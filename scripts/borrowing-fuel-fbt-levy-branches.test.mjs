@@ -132,7 +132,8 @@ test('a borrowing schedule refuses inputs and loans it cannot read, naming the l
   assert.equal(scheduleCode({ year: '2024-25', loans: [] }), 'borrowing.loans_invalid');
   assert.equal(scheduleCode({ year: '2024-25', loans: 'one' }), 'borrowing.loans_invalid');
   for (const value of [null, [loan()], 'loan']) assert.equal(scheduleCode({ year: '2024-25', loans: [value] }), 'borrowing.loans_invalid');
-  const { repaid_on: _, ...noRepaid } = loan();
+  const noRepaid = loan();
+  delete noRepaid.repaid_on;
   assert.throws(() => borrowingSchedule({ year: '2024-25', loans: [loan(), noRepaid] }),
     { code: 'borrowing.loan_fact_missing', message: 'loan 2: repaid_on is required.' });
   for (const start of [20200703, '2020-7-3', '1899-12-31', '2101-01-01', '2021-02-30']) assert.equal(one({ loan_start: start }), 'input.date_invalid', String(start));
@@ -144,7 +145,8 @@ test('a borrowing schedule takes income use by year only as one fraction for eac
   const use = (income_use) => scheduleCode({ year: '2024-25', loans: [loan({ income_use })] });
   assert.equal(use(years), 'computed');
   assert.equal(use({ ...years, '2025-26': '2' }), 'borrowing.income_use_invalid');
-  const { '2025-26': _, ...short } = years;
+  const short = { ...years };
+  delete short['2025-26'];
   assert.equal(use({ ...short, '2026-27': '1' }), 'borrowing.income_use_invalid');
   assert.equal(use(short), 'borrowing.income_use_invalid');
   assert.equal(use(['1']), 'borrowing.income_use_invalid');
