@@ -3,7 +3,8 @@
 
 // Notes, rows and refusals of the calculator engines that their opening examples and suites do not
 // reach: offsets, the surcharge and rebate, residency, pensions, rental property, owner pay, the
-// contractor screen, the SG charge, CGT, the franking account, luxury car tax, leases and deferred tax.
+// contractor screen, the SG charge, CGT, the franking account, luxury car tax, leases, deferred tax and
+// the R&D tax offset.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -175,4 +176,51 @@ test('deferred tax refuses a decimal of more than 8,192 bytes', () => {
   const { cases } = JSON.parse(readFileSync('scripts/deferred-tax-engine-differential.json', 'utf8'));
   const { call } = cases.find((c) => !c.refused);
   assert.throws(() => deferredTax({ ...call, unused_tax_losses: '1'.repeat(8193) }), { code: 'input.decimal_too_long' });
+});
+
+test('the lease page writes a single short payment, prepaid and restoration amounts, and its commencement entries', () => {
+  const r = calculations.leaseResult(page('lease', { payments: '1', prepaid: '100', restoration: '200' }), aud);
+  assert.equal(r.inputs, '1 monthly payment of $1,000.00 in arrears, 7.5% a year discount rate, $100.00 paid before commencement, '
+    + 'initial direct costs $500.00, restoration $200.00, commencing 1 July 2026');
+  assert.match(r.note, /^The lease term is 12 months or less, so unless the lease contains a purchase option, paragraphs 5 and 6/);
+  assert.deepEqual(r.tables.commencement, [['Debit right-of-use asset', '$1,793.79'], ['Credit lease liability', '$993.79'],
+    ['Credit provision for restoration', '$200.00'], ['Credit bank: paid at or before commencement, less incentives', '$600.00']]);
+});
+
+test('the lease page shows a residual paid in advance, ownership passing and incentives above what was paid', () => {
+  const r = calculations.leaseResult(page('lease', { ownership: 'yes', life: '120', incentives: '1500', direct: '0', residual: '5000',
+    timing: 'advance' }), aud);
+  assert.match(r.inputs, /^60 monthly payments of \$1,000\.00 in advance, .*, ownership transfers, useful life 120 months$/);
+  assert.deepEqual(r.tables.schedule.at(-1), ['Residual', '1 July 2031', '$4,968.96', '$5,000.00', '$31.04', '$4,968.96', '$0.00']);
+  assert.equal(rowsOf(r).get('Right-of-use asset depreciated straight line to'), '1 July 2036');
+  assert.deepEqual(r.tables.commencement.at(-1), ['Debit bank: incentives received, less what was paid', '$500.00']);
+  // An incentive equal to the payment made at commencement leaves nothing for the bank.
+  const even = calculations.leaseResult(page('lease', { timing: 'advance', direct: '0', incentives: '1000' }), aud);
+  assert.deepEqual(even.tables.commencement.map(([entry]) => entry), ['Debit right-of-use asset', 'Credit lease liability']);
+});
+
+test('a lease whose rounded interest leaves the last period negative is refused', () => {
+  const terms = { payment: '1.01', payments: '360', frequency: 'monthly', timing: 'arrears', rate: '0.1', start: '2026-07-01', residual: '0',
+    prepaid: '0', incentives: '0', direct: '0', restoration: '0', ownership: 'no', life: '' };
+  assert.throws(() => calculations.lease(/** @type {any} */ (terms)), { message: /leaves the last period with negative interest/ });
+});
+
+const rdForm = readFileSync('_includes/calculators/rd-tax-offset.html', 'utf8');
+const rd = (changes) => calculations.rdTaxOffsetResult(formReader(rdForm, changes), aud);
+
+test('the R&D tax offset page shows a refundable offset, the excess above $150 million and the base under $20,000', () => {
+  const big = rd({ turnover: '1000000', notional: '200000000', recoupment: '0' });
+  assert.deepEqual([big.rows, big.principal], [[['Offset base: the notional deductions', '$200,000,000.00'],
+    ['At 48.5%, the corporate tax rate plus 18.5 points, up to $150 million', '$72,750,000.00'], ['Above $150 million, at 30%', '$15,000,000.00'],
+    ['Tax offset, refundable', '$87,750,000.00']], 3]);
+  assert.equal(big.note, 'Aggregated turnover under $20 million and no exempt entity control: item 1, a refundable offset (section 67-30)');
+  assert.deepEqual(rd({ turnover: '1000000', notional: '15000', 'rsp-crc': '10000', recoupment: '0' }).rows[0],
+    ['Offset base: research service provider and CRC expenditure, the total being under $20,000', '$10,000.00']);
+});
+
+test('the R&D tax offset reads amounts as the command does: Python whitespace stripped, and no more than 8 KiB', () => {
+  const input = calculations.rdFormInput(formReader(rdForm));
+  const spaced = calculations.rdTaxOffset({ ...input, notional_deductions: `\u3000 ${input.notional_deductions}\t\u2029` });
+  assert.deepEqual(spaced.amounts, calculations.rdTaxOffset(input).amounts);
+  assert.throws(() => calculations.rdTaxOffset({ ...input, total_expenses: '1'.repeat(8193) }), { code: 'input.decimal_too_long' });
 });

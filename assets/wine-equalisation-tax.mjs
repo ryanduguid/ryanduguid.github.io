@@ -87,7 +87,7 @@ function scaled(value, places) {
 function amount(fields, item, key) {
   const cents = scaled(required(fields, item, key), 2);
   if (cents === null || cents > 100000000000000n) {
-    refuse('input.amount_invalid', `${item}: enter ${AMOUNT_NAMES[key] ?? key} in dollars and cents, from 0 to 1,000,000,000,000.`);
+    refuse('input.amount_invalid', `${item}: enter ${AMOUNT_NAMES[key]} in dollars and cents, from 0 to 1,000,000,000,000.`);
   }
   return cents;
 }
