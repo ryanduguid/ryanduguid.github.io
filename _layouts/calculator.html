@@ -57,6 +57,7 @@
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="{{ hub_url }}">{{ hub_name }}</a></li><li aria-current="page">{{ page.heading }}</li></ol></nav>
         <h1>{{ page.heading }}</h1>
         <p class="lead-note">{{ page.lead }}</p>
+        {% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}<p class="lead-note">{{ worked | escape }}</p>{% endif %}
         {% assign published = page.date_published | default: "2026-09-20" %}{% assign boundary = hub_cases[page.calculator] %}
         <p class="page-meta">Published {{ published | date: "%-d %B %Y" }}. {% if boundary.checked %}Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>{% else %}Last reviewed 27 September 2026{% endif %}.{% unless page.date_published %} Boundary cases added 5 November 2026.{% endunless %}</p>
       </header>

@@ -590,6 +590,14 @@ Suggested resources should support Australian accounting work, have clear
 documentation and current maintenance where applicable, and be open source
 software, official public resources or free developer interfaces.
 
+Each calculator states one worked example under its lead and at the end of its
+`llms.txt` entry. Its boundary cases declare it as `"example": {"case": ..., "text": ...}`:
+`case` names a row that returns a result, and `text` fills `{call.0.year}` or
+`{result.tax}` from that row (`{path|n}` copies a number as it is; other numbers are
+money, ISO dates read as long dates). Never type a figure into the text. After editing
+an example or a case it names, run `site-tools build_calculator_examples --write`, then
+build the site and run `build_llms_full --write`.
+
 Keep every link to a live target, keep marketing vocabulary out of visible
 text, regenerate `feed.xml` with `site-tools build_feed --write` after a
 changelog edit, and regenerate `llms-full.txt` with `site-tools build_llms_full
