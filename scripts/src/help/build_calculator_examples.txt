@@ -1,9 +1,9 @@
-usage: site-tools build_calculator_examples [-h] [--write] [--check]
+usage: site-tools build_calculator_examples [-h] (--write | --check)
 
-Render each calculator's worked example from its boundary cases into
+Render each calculator's worked example from its first boundary case into
 _data/calculator_examples.json and its llms.txt entry.
 
 options:
   -h, --help  show this help message and exit
-  --write
-  --check
+  --write     rewrite the data file and llms.txt
+  --check     compare the committed files with a fresh render

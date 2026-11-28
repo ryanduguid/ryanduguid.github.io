@@ -7,6 +7,7 @@
 //! Node suites run the calculator on that call, fail when its result differs from the
 //! case and check that the form opens on it, so each figure is the calculator's own
 //! output for the inputs the page shows on arrival.
+use crate::pyargs::{Parsed, Parser};
 use serde_json::{Map, Value};
 use std::path::Path;
 
@@ -18,8 +19,6 @@ const SECTIONS: [(&str, &str); 2] = [
 const OUTPUT: &str = "_data/calculator_examples.json";
 const LLMS: &str = "llms.txt";
 const SITE: &str = "https://duguid.com.au/tools/";
-const USAGE: &str = include_str!("help/build_calculator_examples.usage");
-const HELP: &str = include_str!("help/build_calculator_examples.txt");
 
 type Result<T> = std::result::Result<T, String>;
 
@@ -183,26 +182,30 @@ fn set_note(llms: &mut String, url: &str, old: Option<&str>, new: Option<&str>) 
     true
 }
 
-const PARSER: crate::pyargs::Parser = crate::pyargs::Parser {
+const PARSER: Parser = Parser {
     prog: "site-tools build_calculator_examples",
-    usage: USAGE,
-    help: HELP,
+    usage: include_str!("help/build_calculator_examples.usage"),
+    help: include_str!("help/build_calculator_examples.txt"),
     flags: &["--write", "--check"],
-    exclusive: &[],
-    required: false,
+    exclusive: &["--write", "--check"],
+    required: true,
 };
 
-pub fn run(root: &Path, args: &[String]) -> Result<u8> {
-    let write = match PARSER.parse(args) {
-        crate::pyargs::Parsed::Flags(flags) => flags.contains(&"--write"),
-        crate::pyargs::Parsed::Exit(code) => return Ok(code),
-    };
-    let say = |text: &str| crate::print_text(text, false).map_err(|e| e.to_string());
+/// What the case files make of the data file and `llms.txt`, and what stops them.
+struct Outputs {
+    sentences: Map<String, Value>,
+    llms: String,
+    failures: Vec<String>,
+    calculators: usize,
+}
+
+fn outputs(root: &Path) -> Result<Outputs> {
     let (examples, mut failures) = collect(root)?;
     let data = root.join(OUTPUT);
-    let old: Map<String, Value> = match data.is_file() {
-        true => serde_json::from_str(&crate::read(&data)?).map_err(|e| format!("{OUTPUT}: {e}"))?,
-        false => Map::new(),
+    let old: Map<String, Value> = if data.is_file() {
+        serde_json::from_str(&crate::read(&data)?).map_err(|e| format!("{OUTPUT}: {e}"))?
+    } else {
+        Map::new()
     };
     let mut llms = crate::read(&root.join(LLMS))?;
     let mut sentences = Map::new();
@@ -216,6 +219,26 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             sentences.insert(example.key.clone(), sentence.into());
         }
     }
+    Ok(Outputs {
+        sentences,
+        llms,
+        failures,
+        calculators: examples.len(),
+    })
+}
+
+pub fn run(root: &Path, args: &[String]) -> Result<u8> {
+    let write = match PARSER.parse(args) {
+        Parsed::Flags(flags) => flags.contains(&"--write"),
+        Parsed::Exit(code) => return Ok(code),
+    };
+    let say = |text: &str| crate::print_text(text, false).map_err(|e| e.to_string());
+    let Outputs {
+        sentences,
+        llms,
+        failures,
+        calculators,
+    } = outputs(root)?;
     for failure in &failures {
         say(&format!("{failure}\n"))?;
     }
@@ -223,9 +246,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         return Ok(1);
     }
     let json = serde_json::to_string_pretty(&sentences).map_err(|e| e.to_string())? + "\n";
-    let outputs = [(OUTPUT, json), (LLMS, llms)];
+    let files = [(OUTPUT, json), (LLMS, llms)];
     if write {
-        for (rel, text) in &outputs {
+        for (rel, text) in &files {
             std::fs::write(root.join(rel), text).map_err(|e| format!("{rel}: {e}"))?;
         }
         say(&format!(
@@ -234,7 +257,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         ))?;
         return Ok(0);
     }
-    for (rel, text) in &outputs {
+    for (rel, text) in &files {
         let path = root.join(rel);
         if !path.is_file() || crate::read(&path)? != *text {
             say(&format!(
@@ -243,10 +266,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             return Ok(1);
         }
     }
+    let count = sentences.len();
     say(&format!(
-        "{} of {} calculators state a worked example from their boundary cases\n",
-        sentences.len(),
-        examples.len()
+        "{count} of {calculators} calculators state a worked example from their boundary cases\n"
     ))?;
     Ok(0)
 }
