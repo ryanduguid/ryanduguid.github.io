@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { borrowingAccounting, borrowingSchedule, gstAnnualApportionment } from '../assets/business-calculators.mjs';
 import { RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
 import { capitalWorks, depreciationPoolsResult, lowValuePool, poolInputsText } from '../assets/depreciation-pools.mjs';
+import { paydaySuperCharge, paydaySuperDue, sgcPaydayResult } from '../assets/sgc-payday.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
@@ -94,4 +95,50 @@ test('the depreciation pools refuse an amount, date or taxable use they cannot r
   assert.equal(capitalWorks(works).deduction, 2744.3);
   for (const start of [19910801, '1991-8-1']) assert.throws(() => capitalWorks({ ...works, construction_start: start }), { code: 'input.date_invalid' });
   for (const use of [1, `0.${'0'.repeat(64)}`, '1.5']) assert.throws(() => capitalWorks({ ...works, taxable_use: use }), { code: 'input.fraction_invalid' });
+});
+
+const sgcPage = (changes) => sgcPaydayResult(formReader(readFileSync('_includes/calculators/sgc-payday.html', 'utf8'), changes), aud);
+
+test('an SGC payday past the interest table, with a determination, a disclosure and an assessment that disqualifies', () => {
+  const r = sgcPage({ timing: 'out-of-cycle-exceptional', 'next-payday': '2026-08-06', determination: '2026-08-03', late: '0',
+    assessment: '2027-03-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-08-20' });
+  assert.equal(r.inputs, 'payday 30 July 2026, out-of-cycle earnings and an exceptional circumstances determination, regular qualifying '
+    + 'earnings paid 6 August 2026, determination made 3 August 2026, qualifying earnings $1,000.00, on time $0.00, late $0.00, '
+    + 'assessment 1 March 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 20 August 2026');
+  // 60% less 40 points for a disclosure lodged 21 days after the payday.
+  assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 20%'));
+  assert.equal(r.note, '59 days after December 2026 use the assumed GIC rate of 11.51%');
+});
+
+test('an SGC payday assessed the day after the due date has no notional earnings, and a day late is 1 day', () => {
+  const rows = (changes) => new Map(sgcPage(changes).rows);
+  assert.equal(rows({ late: '0', assessment: '2026-08-12' }).get('Notional earnings'), '$0.00');
+  const dayLate = rows({ received: '2026-08-12' });
+  assert.equal(dayLate.get('Late contributions received'), 'Wednesday 12 August 2026, 1 day late');
+  assert.ok(dayLate.has('Notional earnings, 1 day to 12 August 2026'));
+});
+
+test('a quarterly SGC is nil when contributions meet the charge percentage, and takes 12% of wages with no OTE', () => {
+  const covered = sgcPage({ regime: 'quarter', contributions: '1200' });
+  assert.deepEqual(covered.rows.slice(1), [['Charge percentage after contributions', '0.00%'], ['Individual SG shortfall', '$0.00']]);
+  assert.equal(covered.note, 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge');
+  const noOte = new Map(sgcPage({ regime: 'quarter', ote: '0' }).rows);
+  assert.equal(noOte.get('Charge percentage after contributions'), '12.00%');
+  assert.equal(noOte.get('Individual SG shortfall'), '$1,440.00');
+});
+
+test('a Payday Super due date reached by 2 periods across the part-day scenarios names the latest period', () => {
+  // Counting Christmas Eve, the next regular payday's period ends later; not counting it, the
+  // first-contribution period moves to the same day, so the day is fixed and either period gives it.
+  assert.deepEqual(paydaySuperDue({ payday: '2026-12-08', timing: 'first-out-of-cycle', nextPayday: '2026-12-31', determination: '' }),
+    { due: '2027-01-12', rule: 'the latest applicable period, subsection 18C(2)' });
+});
+
+test('a day of Payday Super notional earnings in 2028 accrues over 366 days, and in 2027 over 365', () => {
+  const pay = { payday: '2026-07-30', timing: 'standard', nextPayday: '', determination: '', earnings: '270830', earlier: '0',
+    onTime: '0', late: '0', received: '', assessed: 'no', disclosure: 'none', lodged: '', assumedRate: '11.51' };
+  const notional = (assessment) => Math.round(paydaySuperCharge({ ...pay, assessment }).notional * 100);
+  // The base shortfall of $32,499.60 has grown to $38,128.87 by 31 December 2027; 11.51% / 366 of it is $11.99.
+  assert.equal(notional('2028-01-02') - notional('2028-01-01'), 1199);
+  assert.equal(notional('2028-01-01') - notional('2027-12-31'), 1202);
 });
