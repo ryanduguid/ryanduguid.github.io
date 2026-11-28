@@ -221,7 +221,8 @@ export function leaseComparison(terms, purchase) {
    * @param {'cash' | 'credits' | 'deductions'} field @param {bigint} value */
   // Every payment, residual and hire purchase row falls from commencement to the lease's end.
   const add = (years, date, field, value) => {
-    /** @type {{cash: bigint, credits: bigint, deductions: bigint}} */ (years.get(yearLabel(yearStarting(dayOf(date)))))[field] += value;
+    const line = /** @type {{cash: bigint, credits: bigint, deductions: bigint}} */ (years.get(yearLabel(yearStarting(dayOf(date)))));
+    line[field] += value;
   };
   const decline = (/** @type {bigint} */ cost, /** @type {Map<string, {cash: bigint, credits: bigint, deductions: bigint}>} */ years) => {
     const lines = declineInValue({ cost, life, start: terms.start, yearEnd: lastYear + 1, method: purchase.method });
