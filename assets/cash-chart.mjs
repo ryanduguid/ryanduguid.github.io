@@ -266,15 +266,15 @@ function queryChartElements(root) {
 /** @param {Element} root @param {ChartElements} els @param {DelayKey} key @param {boolean} announce */
 function applyChartScenario(root, els, key, announce) {
   const scenario = SCENARIOS[key];
-  if (!scenario) return;
   root.setAttribute('data-state', scenario.isAlert ? 'alert' : 'ok');
   els.line.setAttribute('d', buildStepPath(scenario.states));
   els.deficit.setAttribute('d', buildDeficitPath(scenario.states));
   els.negLine.setAttribute('d', buildNegativeStrokePath(scenario.states));
 
   const rx = xPos(scenario.receiptDay);
-  const receiptState = scenario.states.find(([day]) => day === scenario.receiptDay);
-  const ry = yPos(receiptState ? receiptState[1] : 67320);
+  // Every scenario's states include its receipt day (tested in cash-chart.test.mjs).
+  const receiptState = /** @type {readonly [number, number]} */ (scenario.states.find(([day]) => day === scenario.receiptDay));
+  const ry = yPos(receiptState[1]);
   const rxStr = String(rx);
   els.receiptLine.setAttribute('x1', rxStr);
   els.receiptLine.setAttribute('x2', rxStr);

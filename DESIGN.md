@@ -178,7 +178,7 @@ The page behaves like a public workpaper register.
 
 All colour values live in `assets/tokens.css`. Component CSS consumes semantic tokens only.
 
-Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default.
+Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `view-mode.mjs` loads without `defer` at the top of the body, so a stored Light Mode choice applies before first paint and the switch is laid out from the start (no flash, no layout shift); without JavaScript the switch stays hidden.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
@@ -203,20 +203,22 @@ Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabl
 | Code ink | `#FFFFF0` (ivory) | Code text | n/a |
 | Code comment | `#9A9A9A` | Secondary annotation inside code blocks | n/a |
 
-### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026)
+### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026, palette-aligned 29 November 2026)
+
+Every Light Mode value is a palette colour or a documented hue-free grey: an ivory ground replaces white and platinum replaces the raised grey.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
-| Canvas / Paper | `#FFFFFF` | Page ground and grouped surfaces | n/a |
-| Paper raised / Code | `#F5F5F5` | Fields, proof panel and code blocks | n/a |
-| Ink / Masthead / Code ink | `#000000` | Main reading text and code | 21.00:1 |
-| Ink mid / Machine ink | `#262626` | Lead paragraphs and Machine view text | 15.13:1 |
-| Ink soft / Code comment | `#595959` | Supporting copy, metadata and code comments | 7.00:1 |
+| Canvas / Paper | `#FFFFF0` (ivory) | Page ground and grouped surfaces | n/a |
+| Paper raised / Code | `#E5E4E2` (platinum) | Fields, proof panel and code blocks | n/a |
+| Ink / Masthead / Code ink | `#000000` | Main reading text and code | 20.81:1 |
+| Ink mid / Machine ink | `#262626` | Lead paragraphs and Machine view text | 15.00:1 |
+| Ink soft / Code comment | `#606060` | Supporting copy, metadata and code comments | 6.23:1 (4.95:1 on platinum) |
 | Rule | `#DADADA` | Hairlines and table rows | n/a |
-| Rule strong | `#767676` | Structural boundaries and field borders | 4.54:1 |
-| Stamp / Alert | `#990024` | Fills, link hover fills and refusal/warning semantics | 8.82:1 |
+| Rule strong | `#606060` | Structural boundaries and field borders | 6.23:1 |
+| Stamp / Alert | `#990024` | Fills, link hover fills and refusal/warning semantics | 8.75:1 |
 | Stamp strong | `#66023C` | Button hover fills with ivory text | 12.70:1 (on-stamp on stamp strong) |
-| Stroke | `#E7162F` (red) | Link underlines, accent rules and selection marks | 4.61:1 |
+| Stroke | `#E7162F` (red) | Link underlines, accent rules and selection marks | 4.57:1 |
 | Stamp wash | `#E5E4E2` | Selected toggles, tabs and target rows | n/a |
 | Pass | `#0F4B32` (Rhodesian green) | Passed-result labels with ivory text | 10.04:1 (on-stamp on pass) |
 | On stamp | `#FFFFF0` (ivory) | Text on filled brand, hover and pass surfaces | n/a |

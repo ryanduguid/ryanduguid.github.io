@@ -308,14 +308,14 @@ test('colour theme defaults to pure black regardless of OS preference and switch
 
   await light.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#fffff0');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
 
   await page.reload();
   await expect(light).toBeChecked();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
   await page.goto('/about/');
   await expect(light).toBeChecked();
   await expect(page.locator('.about-portrait')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
@@ -327,6 +327,30 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   await expect(dark).toBeChecked();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   health.assertHealthy();
+});
+
+test('a stored Light Mode choice paints before the view script runs and the switch never shifts the header', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/view-mode.mjs', async route => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto('/privacy/', { waitUntil: 'commit' });
+  const tools = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true });
+  let before;
+  try {
+    await expect(page.getByRole('heading', { name: 'Privacy and site use', exact: true })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+    await expect(page.getByRole('radiogroup', { name: 'Colour theme' })).toBeVisible();
+    before = await tools.boundingBox();
+  } finally {
+    release();
+  }
+  await expect(page.getByRole('radio', { name: 'Light', exact: true })).toBeChecked();
+  expect(await tools.boundingBox()).toEqual(before);
 });
 
 test('Light and Dark switch sits left of Tools, matches View mode height, and fits all widths', async ({ page }) => {
@@ -398,7 +422,7 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(255, 255, 240)');
 
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
-  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(255, 255, 240)');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
 
   await page.emulateMedia({ media: 'print' });
@@ -412,7 +436,7 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   });
   await page.goto('/');
   await page.getByRole('radio', { name: 'Light', exact: true }).check();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
 
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const noJsPage = await context.newPage();

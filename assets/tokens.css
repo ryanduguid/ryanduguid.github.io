@@ -157,14 +157,14 @@
 @media screen {
   :root[data-theme="light"] {
     color-scheme: light;
-    --colour-canvas: #ffffff;
-    --colour-paper: #ffffff;
-    --colour-paper-raised: #f5f5f5;
+    --colour-canvas: #fffff0;
+    --colour-paper: #fffff0;
+    --colour-paper-raised: #e5e4e2;
     --colour-ink: #000000;
     --colour-ink-mid: #262626;
-    --colour-ink-soft: #595959;
+    --colour-ink-soft: #606060;
     --colour-rule: #dadada;
-    --colour-rule-strong: #767676;
+    --colour-rule-strong: #606060;
     --colour-stamp: #990024;
     --colour-stamp-strong: #66023c;
     --colour-stroke: #e7162f;
@@ -173,10 +173,10 @@
     --colour-alert: #990024;
     --colour-on-stamp: #fffff0;
     --colour-masthead: #000000;
-    --colour-code: #f5f5f5;
+    --colour-code: #e5e4e2;
     --colour-code-ink: #000000;
-    --colour-code-comment: #595959;
-    --colour-machine-canvas: #ffffff;
+    --colour-code-comment: #606060;
+    --colour-machine-canvas: #fffff0;
     --colour-machine-ink: #262626;
   }
 

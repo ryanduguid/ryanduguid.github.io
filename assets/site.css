@@ -3434,7 +3434,7 @@ button.bonus-remove {
    covers page text whilst scrolling. Both use the site's control shape, strong
    rule and inks: no pill, blur or shadow. */
 .view-mode[hidden],
-.theme-mode[hidden],
+:root:not([data-theme]) .theme-mode,
 .machine-view[hidden],
 .machine-view [hidden] {
   display: none !important;

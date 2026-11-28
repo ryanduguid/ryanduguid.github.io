@@ -23,6 +23,15 @@ test('geometry helpers compute step paths, negative runs and edge exits', () => 
   assert.ok(buildDeficitPath([[10, -50]]).includes(`H ${PLOT_RIGHT} V 182 Z`));
 });
 
+test('every scenario plots a balance on its receipt day', () => {
+  for (const [key, scenario] of Object.entries(SCENARIOS)) {
+    assert.equal(scenario.delay, key);
+    const receipt = scenario.states.find(([day]) => day === scenario.receiptDay);
+    assert.ok(receipt, `${key}-day scenario has no state on day ${scenario.receiptDay}`);
+    assert.ok(receipt[1] > scenario.lowValue, `${key}-day receipt lifts cash above the low`);
+  }
+});
+
 class MockNode {
   constructor() {
     this.attributes = new Map();

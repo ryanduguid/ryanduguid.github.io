@@ -179,7 +179,8 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
       const iso = new Date(baseStartMs + day * 86400000).toISOString().slice(0, 10);
       balCents += flows.get(iso) ?? 0;
       // All daily cash flows in daily-cash.csv are whole dollars (PBT retains cents).
-      expect(balCents % 100).toBe(0);
+      // A negative balance's remainder is -0, which toBe(0) rejects.
+      expect(Math.abs(balCents % 100)).toBe(0);
       const whole = Math.round(balCents / 100);
       if (whole !== states.at(-1)[1]) states.push([day, whole]);
       if (balCents < minCents) {

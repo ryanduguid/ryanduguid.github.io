@@ -18,7 +18,7 @@
   function applyTheme(next) {
     theme = next === 'light' ? 'light' : 'dark';
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#fffff0' : '#000000');
     if (schemeMeta) schemeMeta.setAttribute('content', theme);
   }
   applyTheme(theme);
@@ -106,7 +106,6 @@
       if (event.key === themeKey || event.key === null) setTheme(event.newValue);
     });
     setTheme(theme);
-    if (themeToggle) themeToggle.hidden = false;
     setMode(mode);
     toggle.parentElement.hidden = false;
 

@@ -615,7 +615,7 @@ fn check_light_code_and_home(
         let home_props = css_block_properties(&groups[0]);
         for token in ["--colour-ink-mid", "--colour-ink-soft"] {
             if token_get(&home_props, token).is_some() {
-                check_contrast_tokens(&home_props, "#ffffff", &[token], 4.5, failures);
+                check_contrast_tokens(&home_props, "#fffff0", &[token], 4.5, failures);
             }
         }
     }
@@ -632,19 +632,19 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     if !re(r"\bcolor-scheme\s*:\s*light\s*;", I).is_match(light_block) {
         failures.push("light theme colour scheme must be light".into());
     }
-    if token_get(&properties, "--colour-canvas") != Some("#ffffff") {
-        failures.push("light canvas must be #ffffff".into());
+    if token_get(&properties, "--colour-canvas") != Some("#fffff0") {
+        failures.push("light canvas must be #fffff0".into());
         return failures;
     }
-    if token_get(&properties, "--colour-paper") != Some("#ffffff") {
-        failures.push("light paper must be #ffffff".into());
+    if token_get(&properties, "--colour-paper") != Some("#fffff0") {
+        failures.push("light paper must be #fffff0".into());
     }
-    if token_get(&properties, "--colour-machine-canvas") != Some("#ffffff") {
-        failures.push("light machine canvas must be #ffffff".into());
+    if token_get(&properties, "--colour-machine-canvas") != Some("#fffff0") {
+        failures.push("light machine canvas must be #fffff0".into());
     }
     check_contrast_tokens(
         &properties,
-        "#ffffff",
+        "#fffff0",
         &[
             "--colour-ink",
             "--colour-ink-mid",
@@ -658,7 +658,7 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     );
     check_contrast_tokens(
         &properties,
-        "#ffffff",
+        "#fffff0",
         &["--colour-rule-strong"],
         3.0,
         &mut failures,
