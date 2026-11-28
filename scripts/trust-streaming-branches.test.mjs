@@ -5,7 +5,7 @@
 // and the page's wording of unnamed beneficiaries, unknown choices and blank form rows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { trustStreaming, trustStreamingFormInput, trustStreamingInputsText } from '../assets/trust-streaming.mjs';
+import { trustStreaming, trustStreamingFormInput, trustStreamingInputsText, trustStreamingResult } from '../assets/trust-streaming.mjs';
 
 const aud = (/** @type {number} */ value) => `$${value.toFixed(2)}`;
 const ZERO = { other_trust_income: '0', other_net_income: '0', franked_distributions: '0', franking_credits: '0', franked_deductions: '0',
@@ -41,4 +41,49 @@ test('the page writes franked deductions, an unknown concession and kind, and an
   assert.equal(text, 'other trust income $0.00, other net income $0.00; franked distributions $700.00 with franking credits $300.00 '
     + 'and directly relevant deductions $100.00; capital gain $1000.00, $500.00 after losses and concessions, $1000.00 in trust income; '
     + 'beneficiaries: a beneficiary (fund) entitled to $100.00');
+});
+
+const trust = (figures, beneficiaries) => ({ ...ZERO, franking_credits: String(Number(figures.franked_distributions ?? 0) * 3 / 7), ...figures,
+  beneficiaries: beneficiaries.map(([present, gain = '0', franked = '0'], i) => person(present, franked, { name: `B${i + 1}`, capital_gain_entitled: gain })) });
+
+test('a missing amount and the Division 6E and adjusted percentage cases the engine does not settle are refused', () => {
+  assert.throws(() => trustStreaming({ ...ZERO, other_net_income: undefined }), { message: /^Other net income: / });
+  const refusals = [
+    [trust({ other_trust_income: '300', franked_distributions: '1400', capital_gain: '100', capital_gain_remaining: '25', capital_gain_trust_income: '500' },
+      [['1000', '200'], ['200', '200']]), 'B2: the Division 6E present entitlement is below nil, which the calculator does not settle.'],
+    [trust({ other_trust_income: '200', other_net_income: '-200', franked_distributions: '700', capital_gain: '1000', capital_gain_remaining: '500',
+      capital_gain_trust_income: '100' }, [['200', '100']]), /^Trust income less the amounts specifically entitled to is nil or below/],
+    [trust({ other_trust_income: '100', other_net_income: '1000', franked_distributions: '700', capital_gain: '300', capital_gain_remaining: '75',
+      capital_gain_trust_income: '100' }, [['300', '100']]), /^The income no beneficiary is presently entitled to, less the trustee’s share/],
+    // Franked distributions used up by their deductions leave net income of the franking credits alone: refused, not a division by nil.
+    [trust({ other_trust_income: '100', other_net_income: '-100', franked_distributions: '700', franked_deductions: '700' }, [['100']]),
+      /^Net income without franking credits is nil or below/],
+  ];
+  for (const [input, message] of refusals) assert.throws(() => trustStreaming(input), { message });
+});
+
+const trustPage = (input) => {
+  const fields = { 'other-income': input.other_trust_income, 'other-net': input.other_net_income, franked: input.franked_distributions,
+    credits: input.franking_credits, 'franked-deductions': input.franked_deductions, gain: input.capital_gain,
+    'gain-remaining': input.capital_gain_remaining, concessions: input.capital_gain_concessions, 'gain-income': input.capital_gain_trust_income,
+    ...Object.fromEntries(input.beneficiaries.flatMap((b, i) => [[`b${i + 1}-name`, b.name], [`b${i + 1}-kind`, b.kind],
+      [`b${i + 1}-entitlement`, b.present_entitlement], [`b${i + 1}-gain`, b.capital_gain_entitled], [`b${i + 1}-franked`, b.franked_entitled]])) };
+  return trustStreamingResult((name) => fields[name] ?? '', aud);
+};
+
+test('the page notes a rateable reduction and says when no adjusted Division 6 percentage is needed', () => {
+  // Net income $2,300 less $600 of credits is $1,700, under the $500 gain and $1,400 franked: both scale by 17/19.
+  const reduced = trustPage(trust({ other_trust_income: '-500', other_net_income: '-200', franked_distributions: '1400', capital_gain: '500',
+    capital_gain_remaining: '500', capital_gain_trust_income: '300' }, [['300'], ['200']]));
+  assert.match(reduced.note, /^Net income without franking credits is less than .* so both are reduced rateably, to \$447\.37 and \$1252\.63\. /);
+  // Beneficiary 1 is specifically entitled to all of the gain and the franked distributions, so nothing is left to share.
+  const whole = trustPage(trust({ other_trust_income: '700', other_net_income: '-200', franked_distributions: '700', capital_gain: '100',
+    capital_gain_remaining: '100', capital_gain_trust_income: '100' }, [['1000', '100', '700']]));
+  assert.deepEqual(whole.tables.shares.map((row) => row[4]), ['not needed', 'not needed']);
+});
+
+test('the page names section 99A when the trustee is assessed on nothing, reading a blank entitlement as nil', () => {
+  const r = trustPage(trust({ other_trust_income: '100', capital_gain: '100', capital_gain_remaining: '100', capital_gain_trust_income: '200' },
+    [['200', '200'], ['']]));
+  assert.deepEqual(r.rows[3], ['Trustee assessed under section 99A, no beneficiary presently entitled', '$0.00']);
 });
