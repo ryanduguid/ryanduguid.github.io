@@ -10,10 +10,6 @@ Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and stu
 
 Published 17 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-A resident paid $75,000 a year plus super in 2025-26 takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Take-home pay inputs for one full income year
@@ -72,6 +68,10 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps, compared with the $30,000 annual estimate.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
+
+## Worked example
+
+A resident paid $75,000 a year plus super in 2025-26 takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator opens on these inputs.
 
 ## Boundary cases
 

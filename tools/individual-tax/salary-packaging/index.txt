@@ -10,10 +10,6 @@ Tax saved by salary packaging with a charity, hospital or ambulance service, wit
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-A charity employee on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Salary packaging inputs for one year
@@ -53,6 +49,10 @@ The calculator covers the FBT years ending 31 March 2023 to 2027, for one employ
 - how the FBT year from 1 April to 31 March lines up with the income year from 1 July: the benefits are taken as packaged evenly in the income year.
 
 Confirm the figures with your employer’s salary packaging provider or a registered tax agent.
+
+## Worked example
+
+A charity employee on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
 
 ## Boundary cases
 

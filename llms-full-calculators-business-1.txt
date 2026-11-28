@@ -204,10 +204,6 @@ Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-## Worked example
-
-A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 GST inputs
@@ -225,6 +221,10 @@ The 10% rate and the one-eleventh fraction come from ATO: How GST works and the 
 ## What the GST calculator does not decide
 
 The GST calculator does not decide whether a supply is taxable, whether you must be registered for GST or what a BAS should report. Mixed, GST-free and input-taxed supplies need classification first.
+
+## Worked example
+
+A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator opens on these inputs.
 
 ## Boundary cases
 

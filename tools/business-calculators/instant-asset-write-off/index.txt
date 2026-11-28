@@ -10,10 +10,6 @@ Whether one asset is written off in full, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-## Worked example
-
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 One depreciating asset
@@ -45,6 +41,10 @@ Its results match the instant-asset-write-off command of Ryan Duguid’s austral
 ## What the instant asset write-off calculator does not cover
 
 The calculator does not decide whether a business is a small business entity or medium sized business, whether it chose simplified depreciation, or the taxable use: you state those. It does not work out the small business pool, the car limit, second element costs added later, a balancing adjustment on disposal, backing business investment, or temporary full expensing for entities other than small business entities using simplified depreciation, which it refuses. It refuses an asset acquired on a budget day itself where the limit turns on acquisition after that budget. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator opens on these inputs.
 
 ## Boundary cases
 

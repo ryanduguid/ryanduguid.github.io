@@ -10,10 +10,6 @@ Land tax for a year in each Australian state and territory that levies it, at th
 
 Published 16 November 2026. Last checked 16 November 2026.
 
-## Worked example
-
-New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Land tax inputs
@@ -57,6 +53,10 @@ The land tax calculator applies the scale for the rates and owner you choose. It
 - Australian Capital Territory land tax exemptions, when the foreign ownership surcharge applies, a unit’s share by its unit entitlement and the split into quarters. Land tax there applies to residential property that is not a principal place of residence.
 
 Joint ownership, grouping of related companies and the apportionment of the tax between properties are not computed either. Confirm the figure with the revenue office’s own calculator or assessment notice before relying on it.
+
+## Worked example
+
+New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The calculator opens on these inputs.
 
 ## Boundary cases
 

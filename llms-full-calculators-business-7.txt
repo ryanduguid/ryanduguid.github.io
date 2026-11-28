@@ -311,10 +311,6 @@ A company’s 25% or 30% rate, its rate for franking, the maximum franking credi
 
 Published 18 November 2026. Last checked 18 November 2026.
 
-## Worked example
-
-A company with $104,000 of turnover and $4,000 of passive income pays $26,000 of tax at 25% on $104,000 of taxable income. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Company tax and franking inputs for one income year from 2021-22
@@ -340,6 +336,10 @@ The calculator reproduces the outcome of each ATO example: Happy Feet (3.8% pass
 The calculator does not work out aggregated turnover, assessable income or base rate entity passive income: enter figures you have established, with the turnover of connected entities and affiliates included, as the ATO’s Hats 4 Cats example shows. Taxable income gives the tax before offsets, PAYG instalments and other credits.
 
 Not covered: the rates of RSA providers and pooled development funds (subsections 23(3) to (5)), life insurance companies (section 23A), not-for-profit companies and credit unions; corporate unit trusts and public trading trusts; and income years before 2021-22, when the base rate was 27.5% or 26%. A shareholder that is a company, trust, super fund or non-resident is outside its scope; a company shareholder cannot have excess franking credits refunded (section 67-25). Franking account balances, franking deficit tax, the benchmark rule and the holding period rule are not tested: the company tax and franking worksheets track the franking account and the benchmark rule. Have a registered tax agent confirm the figures and the result.
+
+## Worked example
+
+A company with $104,000 of turnover and $4,000 of passive income pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator opens on these inputs.
 
 ## Boundary cases
 

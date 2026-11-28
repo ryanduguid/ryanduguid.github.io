@@ -10,10 +10,6 @@ Payday Super due dates in business days, and the super guarantee charge for one 
 
 Published 18 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Super guarantee charge inputs for one employee
@@ -47,6 +43,10 @@ The calculator gives an estimate for one employee and one payday or quarter, and
 - paydays after 30 June 2027, whose maximum contributions base is not yet known, and quarters before July 2022.
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
+
+## Worked example
+
+A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge. The calculator opens on these inputs.
 
 ## Boundary cases
 

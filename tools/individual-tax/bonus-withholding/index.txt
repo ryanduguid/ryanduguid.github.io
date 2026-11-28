@@ -10,10 +10,6 @@ PAYG withheld from a 2026-27 pay that includes a bonus, commission or back payme
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-An employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Bonus and back payment withholding inputs for one 2026-27 pay
@@ -62,6 +58,10 @@ The calculator applies the 2026-27 schedules only, to a resident claiming the ta
 - the split of a back payment between this financial year and earlier ones, which you enter; lump sum E reporting; or the tax offset for a lump sum in arrears, which the ATO works out on assessment.
 
 Confirm the figures with the ATO’s tax withheld calculator or a registered tax agent.
+
+## Worked example
+
+An employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator opens on these inputs.
 
 ## Boundary cases
 

@@ -10,10 +10,6 @@ One quarter’s PAYG instalment by the instalment amount or the instalment rate,
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-## Worked example
-
-Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 PAYG instalment inputs for one quarter
@@ -35,6 +31,10 @@ For 2026-27, the instalment amount the ATO notifies already includes its GDP adj
 ## What the PAYG instalments calculator does not cover
 
 The calculator does not work out instalment income, the tax on it or whether you can choose between the 2 options. It does not cover monthly instalments, the 2 instalments a year some payers make, annual instalments or consolidated groups, and it does not estimate general interest charge on a variation that proves too low. It does not check whether you may claim a credit or when an instalment is due. Confirm the figures with the ATO’s PAYG instalments calculator or a registered tax agent.
+
+## Worked example
+
+Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator opens on these inputs.
 
 ## Boundary cases
 

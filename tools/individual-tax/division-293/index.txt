@@ -10,10 +10,6 @@ The extra 15% tax on concessional super contributions when income and contributi
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Division 293 tax inputs for one income year
@@ -46,6 +42,10 @@ The calculator covers 2021-22 to 2026-27, for contributions to accumulation inte
 - the refund for a former temporary resident who receives a departing Australia superannuation payment, interest, or the release from super itself.
 
 Confirm the figures with your Division 293 notice from the ATO or a registered tax agent.
+
+## Worked example
+
+In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator opens on these inputs.
 
 ## Boundary cases
 

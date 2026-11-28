@@ -10,10 +10,6 @@ Income tax, offsets, Medicare levy and surcharge, the private health insurance r
 
 Published 17 November 2026. Last checked 18 November 2026.
 
-## Worked example
-
-A resident with $90,000 of taxable income in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; $27,000 of reportable fringe benefits and no hospital cover add a $1,170 surcharge. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Income tax inputs for one full income year
@@ -125,6 +121,10 @@ Dependent children at any time in the year
 Net medical expenses are what you paid in the year for yourself or a dependant who was an Australian resident, less what a government, a public authority, or a society, association or fund, such as Medicare or a health fund, paid or must pay back for them (section 159P(1)). Only disability aids, attendant care for a person with a disability and aged care from an approved provider count. For a person who died in the year, give the spouse’s income on the day of death.
 
 Calculate Enter the inputs and calculate.
+
+## Worked example
+
+A resident with $90,000 of taxable income in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; $27,000 of reportable fringe benefits and no hospital cover add a $1,170 surcharge. The calculator opens on these inputs.
 
 ## Boundary cases
 

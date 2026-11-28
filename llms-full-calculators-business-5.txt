@@ -134,10 +134,6 @@ The tax-free part of a genuine redundancy payment and the amount to withhold fro
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-## Worked example
-
-For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Inputs for one life benefit ETP paid in 2026-27
@@ -161,6 +157,10 @@ Schedule 11’s example 4 takes Alec, 30, made redundant after 5 years of servic
 ## What the redundancy and ETP withholding calculator does not cover
 
 The calculator does not decide whether a termination is a genuine redundancy, whether a payment is an ETP or which code applies. It takes the taxable component as you enter it and does not work out a tax-free component other than the redundancy limit, such as an invalidity segment. It covers one life benefit ETP for one termination: not death benefit ETPs, delayed termination payments, a later instalment for the same termination, an earlier ETP in the same year, an employee who has not given you their TFN, a foreign resident or a working holiday maker. It does not work out withholding on unused leave, which Schedule 7 covers. Confirm the figures with Schedule 11 or a registered tax agent.
+
+## Worked example
+
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -209,10 +209,6 @@ Land tax for a year in each Australian state and territory that levies it, at th
 
 Published 16 November 2026. Last checked 16 November 2026.
 
-## Worked example
-
-New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Land tax inputs
@@ -256,6 +252,10 @@ The land tax calculator applies the scale for the rates and owner you choose. It
 - Australian Capital Territory land tax exemptions, when the foreign ownership surcharge applies, a unit’s share by its unit entitlement and the split into quarters. Land tax there applies to residential property that is not a principal place of residence.
 
 Joint ownership, grouping of related companies and the apportionment of the tax between properties are not computed either. Confirm the figure with the revenue office’s own calculator or assessment notice before relying on it.
+
+## Worked example
+
+New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -334,10 +334,6 @@ General transfer (stamp) duty on a residential purchase in any Australian state 
 
 Published 15 November 2026. Last checked 16 November 2026.
 
-## Worked example
-
-General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Transfer duty inputs
@@ -388,6 +384,10 @@ The transfer duty calculator gives general transfer duty, and duty for an eligib
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
 Duty on a trust acquisition, a landholder or corporate trustee acquisition, a lease premium or a business sale, and the land tax that follows a purchase, are not computed either. Confirm the figure with the revenue office’s own calculator or a conveyancer before relying on it.
+
+## Worked example
+
+General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -603,10 +603,6 @@ One employer’s annual payroll tax for 2026-27 in any Australian state or terri
 
 Published 17 November 2026. Last checked 20 November 2026.
 
-## Worked example
-
-A New South Wales employer paying $1,500,000 of wages for the full year deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Payroll tax inputs for 2026-27
@@ -636,6 +632,10 @@ The payroll tax calculator gives one annual estimate and no advice. It does not 
 - any year other than 2026-27.
 
 Confirm the figure with the revenue office or a registered tax agent before relying on it.
+
+## Worked example
+
+A New South Wales employer paying $1,500,000 of wages for the full year deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator opens on these inputs.
 
 ## Boundary cases
 

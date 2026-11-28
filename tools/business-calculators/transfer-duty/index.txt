@@ -10,10 +10,6 @@ General transfer (stamp) duty on a residential purchase in any Australian state 
 
 Published 15 November 2026. Last checked 16 November 2026.
 
-## Worked example
-
-General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Transfer duty inputs
@@ -64,6 +60,10 @@ The transfer duty calculator gives general transfer duty, and duty for an eligib
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
 Duty on a trust acquisition, a landholder or corporate trustee acquisition, a lease premium or a business sale, and the land tax that follows a purchase, are not computed either. Confirm the figure with the revenue office’s own calculator or a conveyancer before relying on it.
+
+## Worked example
+
+General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator opens on these inputs.
 
 ## Boundary cases
 

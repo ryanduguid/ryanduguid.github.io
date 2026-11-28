@@ -328,10 +328,6 @@ The capital gain or loss on one sale to 30 June 2027: discount or indexation, lo
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-## Worked example
-
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00 gives an individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The form below opens on these inputs.
-
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 One CGT event: a sale contract from 1 July 2020 to 30 June 2027
@@ -387,6 +383,10 @@ The calculator gives an estimate for one sale, and no advice. It does not cover:
 - indexing capital works deductions, which come off at their face amount, capital works deductions on an asset bought before 13 May 1997 and improved after 30 June 1999 (subsection 110-45(1A)), and a substituted accounting period.
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
+
+## Worked example
+
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00 gives an individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator opens on these inputs.
 
 ## Boundary cases
 
