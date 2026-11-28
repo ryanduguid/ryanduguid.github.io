@@ -591,10 +591,11 @@ documentation and current maintenance where applicable, and be open source
 software, official public resources or free developer interfaces.
 
 Each calculator states one worked example under its lead and at the end of its
-`llms.txt` entry. Its boundary cases declare it as `"example": {"case": ..., "text": ...}`:
-`case` names a row that returns a result, and `text` fills `{call.0.year}` or
-`{result.tax}` from that row (`{path|n}` copies a number as it is; other numbers are
-money, ISO dates read as long dates). Never type a figure into the text. After editing
+`llms.txt` entry. Its boundary cases declare it as `"example": "..."`, a sentence
+that fills `{call.0.year}` or `{result.tax}` from the first case, the one the form
+opens on (`{path|n}` copies a number as it is; other numbers are money and ISO dates
+read as long dates). The builder refuses a `$` or a 4-digit number typed outside a
+placeholder. After editing
 an example or a case it names, run `site-tools build_calculator_examples --write`, then
 build the site and run `build_llms_full --write`.
 

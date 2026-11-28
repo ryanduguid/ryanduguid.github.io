@@ -3,9 +3,10 @@
 
 //! The worked example each calculator page states under its lead and its `llms.txt`
 //! entry repeats: one sentence a calculator's boundary cases declare as a template,
-//! with every figure, date and year read from the named case's call and result. The
-//! Node suites run the calculator on that call and fail when its result differs from
-//! the case, so each figure is the calculator's own output.
+//! with every amount, date and year read from the first case's call and result. The
+//! Node suites run the calculator on that call, fail when its result differs from the
+//! case and check that the form opens on it, so each figure is the calculator's own
+//! output for the inputs the page shows on arrival.
 use serde_json::{Map, Value};
 use std::path::Path;
 
@@ -68,7 +69,7 @@ fn money(cents: i64, show_cents: bool) -> String {
     let whole = (cents.abs() / 100).to_string();
     let mut grouped = String::new();
     for (index, digit) in whole.chars().enumerate() {
-        if index > 0 && (whole.len() - index) % 3 == 0 {
+        if index > 0 && (whole.len() - index).is_multiple_of(3) {
             grouped.push(',');
         }
         grouped.push(digit);
@@ -80,12 +81,24 @@ fn money(cents: i64, show_cents: bool) -> String {
     }
 }
 
+/// Text typed outside a placeholder may not state an amount or a year.
+fn typed(text: &str) -> Result<Piece> {
+    let year = text
+        .as_bytes()
+        .windows(4)
+        .any(|w| w.iter().all(u8::is_ascii_digit));
+    match text.contains('$') || year {
+        true => Err(format!("types a figure outside a placeholder: {text:?}")),
+        false => Ok(Piece::Text(text.to_owned())),
+    }
+}
+
 /// Fill `{path}` and `{path|n}` from the case. Amounts show cents only when one does.
 pub fn render(template: &str, case: &Value) -> Result<String> {
     let mut pieces = Vec::new();
     let mut rest = template;
     while let Some(start) = rest.find('{') {
-        pieces.push(Piece::Text(rest[..start].to_owned()));
+        pieces.push(typed(&rest[..start])?);
         let end = start + rest[start..].find('}').ok_or("has an unclosed {")?;
         let field = &rest[start + 1..end];
         let (path, plain) = field
@@ -95,7 +108,10 @@ pub fn render(template: &str, case: &Value) -> Result<String> {
         pieces.push(piece(value, plain).ok_or(format!("cannot state {{{field}}}"))?);
         rest = &rest[end + 1..];
     }
-    pieces.push(Piece::Text(rest.to_owned()));
+    pieces.push(typed(rest)?);
+    if pieces.len() == 1 {
+        return Err("states no figure from its case".to_owned());
+    }
     let show_cents = pieces
         .iter()
         .any(|p| matches!(p, Piece::Cents(c) if c % 100 != 0));
@@ -131,17 +147,9 @@ pub fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
                 });
                 continue;
             };
-            let named = &example["case"];
-            let case = calculator["rows"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .find(|row| {
-                    named.is_string() && row["case"] == *named && row.get("refused").is_none()
-                });
-            let rendered = match (case, example["text"].as_str()) {
-                (Some(case), Some(text)) => render(text, case),
-                _ => Err("names no boundary case with a result".to_owned()),
+            let rendered = match example.as_str() {
+                Some(text) => render(text, &calculator["rows"][0]),
+                None => Err("is not a template string".to_owned()),
             };
             match rendered {
                 Ok(sentence) => examples.push(Example {
@@ -249,46 +257,42 @@ mod tests {
     use serde_json::json;
 
     fn case() -> Value {
-        json!({"case": "Tom", "call": [{"year": "2026-27", "taxable": "90000", "rate": "8.77", "day": "2026-07-30"}],
+        json!({"call": [{"year": "2026-27", "taxable": "90000", "rate": "8.77", "day": "2026-07-30"}],
             "result": {"tax": 17520, "medicare": 1087.7, "days": 14, "loss": -1234.5, "flag": true}})
     }
 
     #[test]
     fn renders_money_dates_years_and_plain_numbers() {
         let case = case();
+        let whole = "A resident on {call.0.taxable} in {call.0.year} pays {result.tax}.";
         assert_eq!(
-            render(
-                "A resident on {call.0.taxable} in {call.0.year} pays {result.tax}.",
-                &case
-            )
-            .unwrap(),
+            render(whole, &case).unwrap(),
             "A resident on $90,000 in 2026-27 pays $17,520."
         );
+        let cents = "{result.tax} and {result.medicare} at {call.0.rate|n}% for {result.days|n} days \
+            from {call.0.day}, {result.loss}; Division 293";
         assert_eq!(
-            render("{result.tax} and {result.medicare} at {call.0.rate|n}% for {result.days|n} days from {call.0.day}, {result.loss}", &case)
-                .unwrap(),
-            "$17,520.00 and $1,087.70 at 8.77% for 14 days from 30 July 2026, -$1,234.50"
+            render(cents, &case).unwrap(),
+            "$17,520.00 and $1,087.70 at 8.77% for 14 days from 30 July 2026, -$1,234.50; Division 293"
         );
     }
 
     #[test]
     fn refuses_a_template_the_case_cannot_fill() {
         let case = case();
+        let error = |template: &str| render(template, &case).unwrap_err();
+        assert_eq!(error("{result.tax"), "has an unclosed {");
+        assert_eq!(error("{result.gst}"), "has no case value for {result.gst}");
+        assert_eq!(error("{call.x}"), "has no case value for {call.x}");
+        assert_eq!(error("{result.flag}"), "cannot state {result.flag}");
+        assert_eq!(error("No figure."), "states no figure from its case");
         assert_eq!(
-            render("{result.tax", &case).unwrap_err(),
-            "has an unclosed {"
+            error("{result.tax} of $5"),
+            r#"types a figure outside a placeholder: " of $5""#
         );
         assert_eq!(
-            render("{result.gst}", &case).unwrap_err(),
-            "has no case value for {result.gst}"
-        );
-        assert_eq!(
-            render("{call.x}", &case).unwrap_err(),
-            "has no case value for {call.x}"
-        );
-        assert_eq!(
-            render("{result.flag}", &case).unwrap_err(),
-            "cannot state {result.flag}"
+            error("In 2026, {result.tax}"),
+            r#"types a figure outside a placeholder: "In 2026, ""#
         );
     }
 
@@ -296,85 +300,90 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         std::fs::create_dir(dir.path().join("_data")).unwrap();
         std::fs::write(dir.path().join(SECTIONS[0].0), business.to_string()).unwrap();
-        std::fs::write(
-            dir.path().join(SECTIONS[1].0),
-            json!({"spare": {"rows": []}}).to_string(),
-        )
-        .unwrap();
+        let individual = json!({"spare": {"rows": []}}).to_string();
+        std::fs::write(dir.path().join(SECTIONS[1].0), individual).unwrap();
         std::fs::write(dir.path().join(LLMS), llms).unwrap();
         dir
     }
 
-    fn args(flag: &str) -> Vec<String> {
-        vec![flag.to_owned()]
+    fn run_with(root: &Path, flag: &str) -> u8 {
+        run(root, &[flag.to_owned()]).unwrap()
+    }
+
+    fn read(root: &Path, rel: &str) -> String {
+        std::fs::read_to_string(root.join(rel)).unwrap()
     }
 
     const GST: &str = "- [GST calculator](https://duguid.com.au/tools/business-calculators/gst/): Work out GST.\n";
 
     fn gst(text: &str) -> Value {
-        json!({"gst": {"example": {"case": "Round", "text": text},
-            "rows": [{"case": "Refused", "refused": "No."}, {"case": "Round", "call": ["110", true], "result": {"gst": 10}}]}})
+        json!({"gst": {"example": text, "rows": [{"call": ["110", true], "result": {"gst": 10}}]}})
     }
 
     #[test]
     fn writes_then_checks_the_sentences_and_their_llms_entries() {
         let dir = site(&gst("{call.0} holds {result.gst} of GST."), GST);
-        assert_eq!(run(dir.path(), &args("--check")).unwrap(), 1);
-        assert_eq!(run(dir.path(), &args("--write")).unwrap(), 0);
-        let llms = std::fs::read_to_string(dir.path().join(LLMS)).unwrap();
-        assert!(llms.ends_with("Work out GST. $110 holds $10 of GST.\n"));
-        let data = std::fs::read_to_string(dir.path().join(OUTPUT)).unwrap();
-        assert_eq!(data, "{\n  \"gst\": \"$110 holds $10 of GST.\"\n}\n");
-        assert_eq!(run(dir.path(), &args("--check")).unwrap(), 0);
+        let root = dir.path();
+        assert_eq!(run_with(root, "--check"), 1);
+        assert_eq!(run_with(root, "--write"), 0);
+        assert_eq!(
+            read(root, LLMS),
+            GST.replace(".\n", ". $110 holds $10 of GST.\n")
+        );
+        assert_eq!(
+            read(root, OUTPUT),
+            "{\n  \"gst\": \"$110 holds $10 of GST.\"\n}\n"
+        );
+        assert_eq!(run_with(root, "--check"), 0);
         // A changed template replaces the old sentence rather than adding a second.
-        std::fs::write(
-            dir.path().join(SECTIONS[0].0),
-            gst("GST on {call.0} is {result.gst}.").to_string(),
-        )
-        .unwrap();
-        assert_eq!(run(dir.path(), &args("--check")).unwrap(), 1);
-        assert_eq!(run(dir.path(), &args("--write")).unwrap(), 0);
-        let llms = std::fs::read_to_string(dir.path().join(LLMS)).unwrap();
-        assert_eq!(llms, GST.replace(".\n", ". GST on $110 is $10.\n"));
+        let changed = gst("GST on {call.0} is {result.gst}.").to_string();
+        std::fs::write(root.join(SECTIONS[0].0), changed).unwrap();
+        assert_eq!(run_with(root, "--check"), 1);
+        assert_eq!(run_with(root, "--write"), 0);
+        assert_eq!(
+            read(root, LLMS),
+            GST.replace(".\n", ". GST on $110 is $10.\n")
+        );
         // Removing the example removes its sentence too.
         std::fs::write(
-            dir.path().join(SECTIONS[0].0),
+            root.join(SECTIONS[0].0),
             json!({"gst": {"rows": []}}).to_string(),
         )
         .unwrap();
-        assert_eq!(run(dir.path(), &args("--write")).unwrap(), 0);
-        assert_eq!(std::fs::read_to_string(dir.path().join(LLMS)).unwrap(), GST);
-        assert_eq!(run(dir.path(), &args("--help")).unwrap(), 0);
+        assert_eq!(run_with(root, "--write"), 0);
+        assert_eq!(read(root, LLMS), GST);
+        assert_eq!(run_with(root, "--help"), 0);
     }
 
     #[test]
-    fn fails_an_example_without_a_case_result_or_an_llms_entry() {
-        let bad = json!({"gst": {"example": {"case": "Refused", "text": "x"}, "rows": [{"case": "Refused", "refused": "No."}]},
-            "margin": {"example": {"case": "Round", "text": "{result.gst}"}, "rows": [{"case": "Round", "result": {}}]}});
+    fn fails_an_example_it_cannot_render_or_list() {
+        let bad = json!({"gst": {"example": 1, "rows": []},
+            "margin": {"example": "{result.gst}", "rows": [{"refused": "No."}]}});
         let dir = site(&bad, GST);
-        assert_eq!(run(dir.path(), &args("--check")).unwrap(), 1);
+        assert_eq!(run_with(dir.path(), "--check"), 1);
         let (_, failures) = collect(dir.path()).unwrap();
         assert_eq!(
             failures,
             [
-                "_data/calculator_cases.json: gst: worked example names no boundary case with a result",
+                "_data/calculator_cases.json: gst: worked example is not a template string",
                 "_data/calculator_cases.json: margin: worked example has no case value for {result.gst}",
             ]
         );
         let unlisted = site(&gst("{result.gst}"), "# Site\n");
-        assert_eq!(run(unlisted.path(), &args("--write")).unwrap(), 1);
-        std::fs::write(unlisted.path().join(SECTIONS[0].0), "{").unwrap();
+        let root = unlisted.path();
+        assert_eq!(run_with(root, "--write"), 1);
+        std::fs::write(root.join(SECTIONS[0].0), "{").unwrap();
+        let error = run(root, &["--check".to_owned()]).unwrap_err();
         assert!(
-            run(unlisted.path(), &args("--check"))
-                .unwrap_err()
-                .starts_with("_data/calculator_cases.json: ")
+            error.starts_with("_data/calculator_cases.json: "),
+            "{error}"
         );
-        std::fs::write(unlisted.path().join(SECTIONS[0].0), "{}").unwrap();
-        std::fs::write(unlisted.path().join(OUTPUT), "[").unwrap();
+        std::fs::write(root.join(SECTIONS[0].0), "{}").unwrap();
+        std::fs::write(root.join(OUTPUT), "[").unwrap();
+        let error = run(root, &["--check".to_owned()]).unwrap_err();
         assert!(
-            run(unlisted.path(), &args("--check"))
-                .unwrap_err()
-                .starts_with("_data/calculator_examples.json: ")
+            error.starts_with("_data/calculator_examples.json: "),
+            "{error}"
         );
     }
 }
