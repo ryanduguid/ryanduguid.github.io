@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! The worked example each calculator page states under its lead and its `llms.txt`
+//! The worked example each calculator page states in its own section and its `llms.txt`
 //! entry repeats: one sentence a calculator's boundary cases declare as a template,
 //! with every amount, date and year read from the first case's call and result. The
 //! Node suites run the calculator on that call, fail when its result differs from the

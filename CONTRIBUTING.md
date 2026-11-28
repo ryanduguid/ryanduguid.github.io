@@ -590,8 +590,9 @@ Suggested resources should support Australian accounting work, have clear
 documentation and current maintenance where applicable, and be open source
 software, official public resources or free developer interfaces.
 
-Each calculator states one worked example under its lead and at the end of its
-`llms.txt` entry. Its boundary cases declare it as `"example": "..."`, a sentence
+Each calculator states one worked example in a section before its boundary cases
+and at the end of its `llms.txt` entry. The section sits below the calculator so the
+form still opens within a phone's first screen. Its boundary cases declare it as `"example": "..."`, a sentence
 that fills `{call.0.year}` or `{result.tax}` from the first case, the one the form
 opens on (`{path|n}` copies a number as it is; other numbers are money and ISO dates
 read as long dates). The builder refuses a `$` or a 4-digit number typed outside a
