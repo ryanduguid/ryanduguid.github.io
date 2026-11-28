@@ -3,11 +3,15 @@
 
 // Edge cases of the calculator engines at the limits of their tables and arithmetic: a refinancing of
 // a loan with no payment left, a contributions year beyond the interest rate table, and a GST credit
-// whose 40-digit product rounds up to a power of ten.
+// whose 40-digit product rounds up to a power of ten; the depreciation pools page's other outcomes
+// and the amounts, dates and fractions it refuses.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { borrowingAccounting, borrowingSchedule, gstAnnualApportionment } from '../assets/business-calculators.mjs';
 import { RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
+import { capitalWorks, depreciationPoolsResult, lowValuePool, poolInputsText } from '../assets/depreciation-pools.mjs';
+import { aud, formReader } from './form-fields.mjs';
 
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
   // Loan 1 borrows on 3 July 2020 with 24 monthly payments, the last on 3 July 2022.
@@ -50,4 +54,44 @@ test('a GST credit whose product rounds half even up to a power of ten keeps 40 
     annual_tax_period_election: false, election_made: false, gst_on_acquisition: '1000000000000.00', creditable_purpose: `0.${'9'.repeat(40)}4`,
     car: false, reduced_credit_acquisition: false, year: '2025-26', scope_confirmed: true });
   assert.equal(below.amounts.credit_without_annual_apportionment, '1000000000000.00');
+});
+
+const poolForm = readFileSync('_includes/calculators/depreciation-pools.html', 'utf8');
+const pool = (changes) => depreciationPoolsResult(formReader(poolForm, changes), aud);
+
+test('the depreciation pools page shows the outcomes its opening example does not reach', () => {
+  assert.match(pool({ worksheet: 'unknown' }).inputs, /^2025-26 low-value pool;/);
+  assert.deepEqual(pool({ 'lvp-termination': '10000' }).rows.slice(-2),
+    [['Closing pool balance', '$0.00'], ['Assessable income: termination values above the balance', '$6,392.38']]);
+  const small = (changes) => pool({ worksheet: 'small-business-pool', ...changes });
+  const written = small({ opening: '10000', additions: '0', 'sbp-termination': '0' });
+  assert.deepEqual([written.rows, written.principal], [[['Low pool value amount', '$10,000.00'],
+    ['Low pool value deduction, the whole amount', '$10,000.00'], ['Closing pool balance', '$0.00']], 1]);
+  assert.deepEqual(small({ 'sbp-termination': '200000' }).rows, [['Low pool value amount', '-$72,000.00'], ['Deduction', '$0.00'],
+    ['Assessable income', '$72,000.00'], ['Closing pool balance', '$0.00']]);
+  assert.match(small({ year: '2021-22' }).note, /2021-22 has no low pool value limit: any amount above zero is written off$/);
+  const limited = pool({ worksheet: 'capital-works', undeducted: '100' });
+  assert.deepEqual([limited.rows[2], limited.note], [['Capital works deduction', '$100.00'],
+    'Worked under section 43-215. Limited to the undeducted construction expenditure']);
+});
+
+test('the capital works inputs text writes each taxable use and start date as given', () => {
+  const x = { year: '2025-26', construction_expenditure: '1000', construction_start: '1991-02-30', four_percent_manner: true, days_used: 10,
+    undeducted_construction_expenditure: '0' };
+  const use = (taxable_use) => poolInputsText('capitalWorks', { ...x, taxable_use }, aud).match(/taxable use (.*), undeducted/)[1];
+  assert.deepEqual([use('1'), use('0.12345'), use('0.5000'), use(0.25), use('')], ['100%', '12.345%', '50%', '25%', '']);
+  assert.match(poolInputsText('capitalWorks', { ...x, taxable_use: '1' }, aud), /, begun 1991-02-30, used in the 4% manner, 10 days used,/);
+});
+
+test('the depreciation pools refuse an amount, date or taxable use they cannot read', () => {
+  const lvp = { year: '2025-26', previous_closing_pool_balance: '0', low_cost_assets: '0', low_value_assets: '0', second_element_costs: '0',
+    termination_values: '0' };
+  for (const amount of [5000, '1'.repeat(33)]) {
+    assert.throws(() => lowValuePool({ ...lvp, previous_closing_pool_balance: amount }), { code: 'input.amount_invalid' });
+  }
+  const works = { year: '2025-26', construction_expenditure: '115800', construction_start: '1991-08-01', four_percent_manner: false,
+    days_used: 346, taxable_use: '1', undeducted_construction_expenditure: '20000' };
+  assert.equal(capitalWorks(works).deduction, 2744.3);
+  for (const start of [19910801, '1991-8-1']) assert.throws(() => capitalWorks({ ...works, construction_start: start }), { code: 'input.date_invalid' });
+  for (const use of [1, `0.${'0'.repeat(64)}`, '1.5']) assert.throws(() => capitalWorks({ ...works, taxable_use: use }), { code: 'input.fraction_invalid' });
 });
