@@ -253,7 +253,7 @@ function percentFraction(percent) {
 
 /** The command's fraction as the percentage the page shows: 0.5000 is 50%. @param {unknown} text */
 function fractionPercent(text) {
-  const parts = typeof text === 'string' ? /^(\d+)(?:\.(\d+))?$/.exec(text) : null;
+  const parts = /^(\d+)(?:\.(\d+))?$/.exec(String(text));
   if (!parts) return String(text);
   const places = (parts[2] ?? '').padEnd(2, '0');
   const rest = places.slice(2).replace(/0+$/, '');

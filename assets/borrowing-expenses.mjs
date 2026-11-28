@@ -127,17 +127,17 @@ function basis(loan, end) {
 function spreadYears(loan, expenditure) {
   /** @type {SpreadYear[]} */
   const rows = [];
-  let remaining = expenditure;
-  for (let first = loan.firstYear; ; first += 1) {
+  let [remaining, first, ended] = [expenditure, loan.firstYear, false];
+  while (!ended) {
     const [from, last] = [yearStart(first), yearStart(first + 1) - 1];
     const end = endAt(loan, last);
     const begin = Math.max(loan.start, from);
     const [left, days] = [end - begin + 1, Math.min(end, last) - begin + 1];
     const maximum = ratioCents(remaining * BigInt(days), BigInt(left));
     rows.push({ first, end, remaining, left, days, maximum });
-    if (end <= last) return rows;
-    remaining -= maximum;
+    [remaining, first, ended] = [remaining - maximum, first + 1, end <= last];
   }
+  return rows;
 }
 
 /** @param {SpreadYear[]} years @returns {never} */
@@ -428,7 +428,7 @@ export function borrowingAccounting(input, tax) {
     const a = /** @type {AccountingFacts} */ (value);
     const unknown = Object.keys(a ?? {}).find((key) => !ACCOUNTING_FACTS.includes(key));
     if (unknown !== undefined) refuse('input.field_unknown', `${unknown} is not an accounting fact a loan takes`);
-    if (typeof a.qualifying_asset !== 'boolean') refuse('input.flag_invalid', 'qualifying_asset must be a boolean.');
+    if (typeof a?.qualifying_asset !== 'boolean') refuse('input.flag_invalid', 'qualifying_asset must be a boolean.');
     const t = tax.loans[i];
     const k = t.refinances;
     const how = k === null ? null : refinancing(a, t, tax.loans[k - 1], rates[k - 1]);
