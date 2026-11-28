@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as calculations from '../assets/business-calculators.mjs';
-import { borrowingFormInput, borrowingResult } from '../assets/borrowing-expenses.mjs';
+import { borrowingAccounting, borrowingFormInput, borrowingInputsText, borrowingResult, borrowingSchedule } from '../assets/borrowing-expenses.mjs';
 import { fuelTaxCredits, fuelTaxCreditsResult } from '../assets/fuel-tax-credits.mjs';
 import { fbtBenefitResult } from '../assets/fbt-benefit-forms.mjs';
 import { compute, computeEntry } from '../assets/levy-form.mjs';
@@ -112,4 +112,98 @@ test('the levy form reads each bonus row, a blank amount as nil', () => {
     querySelectorAll: (selector) => (selector === '.bonus-row' ? [bonus('300', 'fortnightly'), bonus('', 'weekly')] : []),
   };
   assert.equal(compute(form).eligibleWagesCents, 830000);
+});
+
+const loan = (over = {}) => ({ borrowing_expenses: '1600.00', loan_start: '2020-07-03', loan_term_end: '2045-07-02', repaid_on: null,
+  income_use: '1', section_26_50_applies: false, ...over });
+/** The refusal code a borrowing schedule gives, or 'computed'. @param {any} input */
+const scheduleCode = (input) => {
+  try {
+    borrowingSchedule(input);
+  } catch (error) {
+    return /** @type {{code?: string}} */ (error).code;
+  }
+  return 'computed';
+};
+
+test('a borrowing schedule refuses inputs and loans it cannot read, naming the loan', () => {
+  const one = (over) => scheduleCode({ year: '2024-25', loans: [loan(over)] });
+  assert.equal(scheduleCode({ year: '2024-25', loans: [loan()], lender: 'bank' }), 'input.field_unknown');
+  assert.equal(scheduleCode({ year: '2024-25', loans: [] }), 'borrowing.loans_invalid');
+  assert.equal(scheduleCode({ year: '2024-25', loans: 'one' }), 'borrowing.loans_invalid');
+  for (const value of [null, [loan()], 'loan']) assert.equal(scheduleCode({ year: '2024-25', loans: [value] }), 'borrowing.loans_invalid');
+  const noRepaid = loan();
+  delete noRepaid.repaid_on;
+  assert.throws(() => borrowingSchedule({ year: '2024-25', loans: [loan(), noRepaid] }),
+    { code: 'borrowing.loan_fact_missing', message: 'loan 2: repaid_on is required.' });
+  for (const start of [20200703, '2020-7-3', '1899-12-31', '2101-01-01', '2021-02-30']) assert.equal(one({ loan_start: start }), 'input.date_invalid', String(start));
+  for (const refinances of [-1, 1.5, '1']) assert.equal(one({ refinances }), 'borrowing.refinance_invalid', String(refinances));
+});
+
+test('a borrowing schedule takes income use by year only as one fraction for each year of the spread', () => {
+  const years = { '2020-21': '1', '2021-22': '1', '2022-23': '1', '2023-24': '1', '2024-25': '1', '2025-26': '1' };
+  const use = (income_use) => scheduleCode({ year: '2024-25', loans: [loan({ income_use })] });
+  assert.equal(use(years), 'computed');
+  assert.equal(use({ ...years, '2025-26': '2' }), 'borrowing.income_use_invalid');
+  const short = { ...years };
+  delete short['2025-26'];
+  assert.equal(use({ ...short, '2026-27': '1' }), 'borrowing.income_use_invalid');
+  assert.equal(use(short), 'borrowing.income_use_invalid');
+  assert.equal(use(['1']), 'borrowing.income_use_invalid');
+});
+
+test('other borrowing expenses must be amounts keyed by income year', () => {
+  const other = (value) => scheduleCode({ year: '2024-25', loans: [loan()], other_borrowing_expenses: value });
+  assert.equal(other({ '2024-25': '10.50' }), 'computed');
+  for (const value of [null, ['10'], '10', { '2024-26': '10' }, { '2024': '10' }, { '2024-25': 10 }, { '2024-25': '1e3' }]) {
+    assert.equal(other(value), 'borrowing.other_expenses_invalid', JSON.stringify(value));
+  }
+});
+
+test('the borrowing accounting column refuses facts it cannot work', () => {
+  const facts = (over = {}) => ({ amount: '1000', annual_rate: '6', payments: '12', balloon_percent: '0', qualifying_asset: false, ...over });
+  const account = (loans, accounting) => {
+    const input = { year: '2026-27', loans, accounting };
+    return () => borrowingAccounting(input, borrowingSchedule(input));
+  };
+  const late = loan({ loan_start: '2026-07-01', loan_term_end: null, borrowing_expenses: '999.99' });
+  assert.throws(account([late], [facts(), facts()]), { code: 'accounting.facts_invalid' });
+  assert.throws(account([late], {}), { code: 'accounting.facts_invalid' });
+  assert.throws(account([late], [null]), { code: 'input.flag_invalid', message: 'loan 1: qualifying_asset must be a boolean.' });
+  assert.throws(account([late], [facts({ qualifying_asset: 'no' })]), { code: 'input.flag_invalid' });
+  assert.throws(account([late], [facts({ lender: 'bank' })]), { code: 'input.field_unknown' });
+  // The costs leave a cent borrowed: the payments are worth more than that even at 100% a month.
+  assert.throws(account([late], [facts()]), { code: 'accounting.rate_out_of_range' });
+  assert.throws(account([{ ...late, borrowing_expenses: '1000.00' }], [facts()]), { code: 'accounting.costs_exceed_amount' });
+});
+
+const borrowingField = (changes) => formReader(borrowingForm, { 'expenses-2': '', ...changes });
+
+test('the borrowing form refuses a percentage or a use by year it cannot read', () => {
+  assert.throws(() => borrowingFormInput(borrowingField({ 'use-1': 'all' })), { message: 'Loan 1: enter a percentage from 0 to 100.' });
+  assert.throws(() => borrowingFormInput(borrowingField({ 'use-1': '100.5' })), { message: 'Loan 1: enter a percentage from 0 to 100.' });
+  assert.throws(() => borrowingFormInput(borrowingField({ 'use-by-year-1': '2024-25 half' })), { message: /^Loan 1: write the use by year/ });
+});
+
+test('the borrowing page shows a balloon, other expenses, the flagged years and a loan of $100 or less', () => {
+  const r = borrowingResult(borrowingField({ year: '2027-28', 'start-1': '2027-07-01', 'term-end-1': '', accounting: 'yes', 'balloon-1': '10',
+    'other-amount': '20.00', 'other-year': '2027-28' }), aud);
+  assert.match(r.inputs, /^2027-28; loan 1: .* \$300,000\.00 borrowed at 6% over 300 monthly payments with a 10% balloon; other borrowing expenses \$20\.00 in 2027-28$/);
+  assert.deepEqual(r.tables.years.map((row) => [row[0], row[3]]),
+    [['2027-28', 's 26-155'], ['2028-29', 's 26-155, projected'], ['2029-30', 's 26-155, projected'], ['2030-31', 's 26-155, projected'],
+      ['2031-32', 's 26-155, projected']]);
+  const whole = borrowingResult(borrowingField({ 'expenses-1': '100.00', 'start-1': '2024-07-01' }), aud);
+  assert.deepEqual(whole.tables.loans, [['Loan 1, 2024-25', '$100.00', 'not spread', '$100.00', '100%', '$100.00', '']]);
+});
+
+test('the borrowing page gives nil for a year after the loans end, and no note before the warnings begin', () => {
+  const after = borrowingResult(borrowingField({ 'start-1': '2020-07-03', 'repaid-1': '2021-06-30', accounting: 'yes' }), aud);
+  const rows = new Map(after.rows);
+  assert.deepEqual([rows.get('Section 25-25 amount for 2024-25'), rows.get('Accounting borrowing costs for 2024-25'),
+    rows.get('Section 25-25 amount less accounting costs, 2024-25')], ['$0.00', '$0.00', '$0.00']);
+  const early = borrowingResult(borrowingField({ year: '2017-18', 'start-1': '2017-07-01', 'term-end-1': '2018-06-30' }), aud);
+  assert.equal(early.note, undefined);
+  assert.equal(borrowingInputsText({ year: '2017-18', loans: [loan({ loan_start: '2017-07-01' })], accounting: [
+    { amount: '1000', annual_rate: '6', payments: '12', balloon_percent: '0', qualifying_asset: false }] }, aud),
+  '2017-18; loan 1: $1,600.00 of borrowing expenses from 1 July 2017, contract to 2 July 2045, 100% income use, $1,000.00 borrowed at 6% over 12 monthly payments');
 });
