@@ -10,6 +10,10 @@ How much of each invoice a sole trader keeps for tax, Medicare levy, study loan 
 
 Published 19 November 2026. Last checked 19 November 2026.
 
+## Worked example
+
+A sole trader with $20,000.00 of profit on top of $60,000.00 of wages in 2026-27 should set aside $5,939.00 a year, or $1,484.75 a quarter. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Sole trader inputs for one full income year

@@ -171,6 +171,10 @@ Income tax, offsets, Medicare levy and surcharge, the private health insurance r
 
 Published 17 November 2026. Last checked 18 November 2026.
 
+## Worked example
+
+A resident with $90,000 of taxable income in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; $27,000 of reportable fringe benefits and no hospital cover add a $1,170 surcharge. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Income tax inputs for one full income year
@@ -358,6 +362,10 @@ Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
 Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
 
 Published 17 November 2026. Last checked 19 November 2026.
+
+## Worked example
+
+A resident paid $75,000 a year plus super in 2025-26 takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -567,6 +575,10 @@ The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, margin
 
 Published 17 November 2026. Last checked 18 November 2026.
 
+## Worked example
+
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Study and training loan repayment inputs for one income year
@@ -653,6 +665,10 @@ Source: https://duguid.com.au/tools/individual-tax/sole-trader/
 How much of each invoice a sole trader keeps for tax, Medicare levy, study loan and GST from 2021-22, after the small business income tax offset.
 
 Published 19 November 2026. Last checked 19 November 2026.
+
+## Worked example
+
+A sole trader with $20,000.00 of profit on top of $60,000.00 of wages in 2026-27 should set aside $5,939.00 a year, or $1,484.75 a quarter. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -766,6 +782,10 @@ Source: https://duguid.com.au/tools/individual-tax/division-293/
 The extra 15% tax on concessional super contributions when income and contributions exceed $250,000, for 2021-22 to 2026-27, each step shown.
 
 Published 19 November 2026. Last checked 19 November 2026.
+
+## Worked example
+
+In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 

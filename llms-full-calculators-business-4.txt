@@ -672,6 +672,10 @@ One quarter’s PAYG instalment by the instalment amount or the instalment rate,
 
 Published 15 November 2026. Last checked 15 November 2026.
 
+## Worked example
+
+Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 PAYG instalment inputs for one quarter

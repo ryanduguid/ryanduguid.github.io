@@ -10,6 +10,10 @@ A company’s 25% or 30% rate, its rate for franking, the maximum franking credi
 
 Published 18 November 2026. Last checked 18 November 2026.
 
+## Worked example
+
+A company with $104,000 of turnover and $4,000 of passive income pays $26,000 of tax at 25% on $104,000 of taxable income. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Company tax and franking inputs for one income year from 2021-22

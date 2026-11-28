@@ -10,6 +10,10 @@ One employer’s annual payroll tax for 2026-27 in any Australian state or terri
 
 Published 17 November 2026. Last checked 20 November 2026.
 
+## Worked example
+
+A New South Wales employer paying $1,500,000 of wages for the full year deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Payroll tax inputs for 2026-27

@@ -10,6 +10,10 @@ Land tax for a year in each Australian state and territory that levies it, at th
 
 Published 16 November 2026. Last checked 16 November 2026.
 
+## Worked example
+
+New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Land tax inputs

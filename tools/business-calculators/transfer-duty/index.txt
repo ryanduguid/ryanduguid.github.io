@@ -10,6 +10,10 @@ General transfer (stamp) duty on a residential purchase in any Australian state 
 
 Published 15 November 2026. Last checked 16 November 2026.
 
+## Worked example
+
+General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Transfer duty inputs

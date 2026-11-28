@@ -10,6 +10,10 @@ A year of a novated car lease against paying its costs from after-tax pay, and w
 
 Published 19 November 2026. Last checked 19 November 2026.
 
+## Worked example
+
+Under the electric car exemption, a resident on $100,000.00 who takes a $60,000.00 battery electric car on a novated lease saves $6,047.48 of tax in 2026-27. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Novated lease inputs for one year

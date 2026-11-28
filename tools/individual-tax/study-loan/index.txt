@@ -10,6 +10,10 @@ The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, margin
 
 Published 17 November 2026. Last checked 18 November 2026.
 
+## Worked example
+
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Study and training loan repayment inputs for one income year

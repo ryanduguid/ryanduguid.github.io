@@ -10,6 +10,10 @@ Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the s
 
 Published 15 November 2026. Last checked 19 November 2026.
 
+## Worked example
+
+A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027

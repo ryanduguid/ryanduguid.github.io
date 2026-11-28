@@ -134,6 +134,10 @@ The tax-free part of a genuine redundancy payment and the amount to withhold fro
 
 Published 15 November 2026. Last checked 15 November 2026.
 
+## Worked example
+
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Inputs for one life benefit ETP paid in 2026-27
@@ -204,6 +208,10 @@ Source: https://duguid.com.au/tools/business-calculators/land-tax/
 Land tax for a year in each Australian state and territory that levies it, at the general or trust rates with any foreign owner surcharge, from each revenue office’s current rates.
 
 Published 16 November 2026. Last checked 16 November 2026.
+
+## Worked example
+
+New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -325,6 +333,10 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 General transfer (stamp) duty on a residential purchase in any Australian state or territory, from each revenue office’s current rates, and the duty for an eligible first home buyer.
 
 Published 15 November 2026. Last checked 16 November 2026.
+
+## Worked example
+
+General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -590,6 +602,10 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
 Published 17 November 2026. Last checked 20 November 2026.
+
+## Worked example
+
+A New South Wales employer paying $1,500,000 of wages for the full year deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The form below opens on these inputs.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 

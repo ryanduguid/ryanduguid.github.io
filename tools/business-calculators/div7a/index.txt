@@ -10,6 +10,10 @@ Minimum yearly repayment, interest and principal on one amalgamated loan.
 
 Published 13 November 2026. Last checked 13 November 2026.
 
+## Worked example
+
+A $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Division 7A minimum yearly repayment inputs

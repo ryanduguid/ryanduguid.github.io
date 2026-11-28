@@ -10,6 +10,10 @@ Whether one asset is written off in full, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
+## Worked example
+
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 One depreciating asset

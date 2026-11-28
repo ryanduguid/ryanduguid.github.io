@@ -10,6 +10,10 @@ PAYG withheld from a 2026-27 pay that includes a bonus, commission or back payme
 
 Published 19 November 2026. Last checked 19 November 2026.
 
+## Worked example
+
+An employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The form below opens on these inputs.
+
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Bonus and back payment withholding inputs for one 2026-27 pay
