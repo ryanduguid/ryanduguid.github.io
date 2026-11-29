@@ -11279,7 +11279,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The calculator opens on these inputs.
+Under the statutory formula, a $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -13197,7 +13197,7 @@ Joint ownership, grouping of related companies and the apportionment of the tax 
 
 ## Worked example
 
-New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The calculator opens on these inputs.
+New South Wales land tax at the general rates on $1,100,000 of taxable land value, averaged over three years, is $500 for the year. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -13812,7 +13812,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-A resident with $90,000 of taxable income in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; $27,000 of reportable fringe benefits and no hospital cover add a $1,170 surcharge. The calculator opens on these inputs.
+A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -15333,7 +15333,7 @@ Confirm the figures with your employer’s salary packaging provider or a regist
 
 ## Worked example
 
-A charity employee on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
+An employee of a public benevolent institution or health promotion charity on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -15447,7 +15447,7 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 
 ## Worked example
 
-Under the electric car exemption, a resident on $100,000.00 who takes a $60,000.00 battery electric car on a novated lease saves $6,047.48 of tax in 2026-27. The calculator opens on these inputs.
+Under the electric car exemption, a resident on $100,000.00 who novates a $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -15533,7 +15533,7 @@ Confirm the figure with the revenue office or a registered tax agent before rely
 
 ## Worked example
 
-A New South Wales employer paying $1,500,000 of wages for the full year deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator opens on these inputs.
+A New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -16607,7 +16607,7 @@ Not covered: the rates of RSA providers and pooled development funds (subsection
 
 ## Worked example
 
-A company with $104,000 of turnover and $4,000 of passive income pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator opens on these inputs.
+A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator opens on these inputs.
 
 ## Boundary cases
 

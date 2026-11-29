@@ -60,7 +60,7 @@ Confirm the figures with your employer’s salary packaging provider or a regist
 
 ## Worked example
 
-A charity employee on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
+An employee of a public benevolent institution or health promotion charity on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -174,7 +174,7 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 
 ## Worked example
 
-Under the electric car exemption, a resident on $100,000.00 who takes a $60,000.00 battery electric car on a novated lease saves $6,047.48 of tax in 2026-27. The calculator opens on these inputs.
+Under the electric car exemption, a resident on $100,000.00 who novates a $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator opens on these inputs.
 
 ## Boundary cases
 

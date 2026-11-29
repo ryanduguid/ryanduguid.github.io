@@ -397,7 +397,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The calculator opens on these inputs.
+Under the statutory formula, a $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The calculator opens on these inputs.
 
 ## Boundary cases
 
