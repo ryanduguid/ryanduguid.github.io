@@ -56,7 +56,7 @@ Joint ownership, grouping of related companies and the apportionment of the tax 
 
 ## Worked example
 
-New South Wales land tax at the general rates on $1,100,000 of taxable land value is $500 for the year. The calculator opens on these inputs.
+New South Wales land tax at the general rates on $1,100,000 of taxable land value, averaged over three years, is $500 for the year. The calculator opens on these inputs.
 
 ## Boundary cases
 

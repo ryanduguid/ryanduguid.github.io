@@ -595,8 +595,10 @@ and at the end of its `llms.txt` entry. The section sits below the calculator so
 form still opens within a phone's first screen. Its boundary cases declare it as `"example": "..."`, a sentence
 that fills `{call.0.year}` or `{result.tax}` from the first case, the one the form
 opens on (`{path|n}` copies a number as it is; other numbers are money and ISO dates
-read as long dates). The builder refuses a `$` or a 4-digit number typed outside a
-placeholder. After editing
+read as long dates). The builder refuses an empty value, an amount finer than a cent,
+and a `$` or any digit typed outside a placeholder except a reference after `Division`,
+`section`, `label`, `ITAA` and the like (`Division 7A`, `section 12(3)`, `label 1E`). It
+also refuses an `llms.txt` URL listed twice or text after an entry's example. After editing
 an example or a case it names, run `site-tools build_calculator_examples --write`, then
 build the site and run `build_llms_full --write`.
 

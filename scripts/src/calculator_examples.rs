@@ -35,37 +35,55 @@ fn lookup<'a>(case: &'a Value, path: &str) -> Option<&'a Value> {
     })
 }
 
-/// A value as the sentence states it: a number or numeric string is money, an ISO
+/// A value as the sentence states it: a number or decimal string is money, an ISO
 /// date is a long date and other text is copied. `plain` copies a number as it is.
+/// An empty value, or an amount finer than a cent, has nothing true to state.
 fn piece(value: &Value, plain: bool) -> Option<Piece> {
     let text = match value {
-        Value::Number(number) if plain => return Some(Piece::Text(number.to_string())),
-        Value::Number(number) => return number.as_f64().map(cents),
-        Value::String(text) => text,
+        Value::Number(number) => number.to_string(),
+        Value::String(text) if !text.trim().is_empty() => text.clone(),
         _ => return None,
     };
     if plain {
-        return Some(Piece::Text(text.clone()));
+        return Some(Piece::Text(text));
     }
-    let numeric = text
-        .bytes()
-        .all(|b| b.is_ascii_digit() || b == b'.' || b == b'-');
-    if let (true, Ok(amount)) = (numeric, text.parse::<f64>()) {
-        return Some(cents(amount));
+    match decimal(&text) {
+        Some(parts) => cents(parts).map(Piece::Cents),
+        None if value.is_number() => None,
+        None => Some(Piece::Text(match text.parse::<jiff::civil::Date>() {
+            Ok(date) => date.strftime("%-d %B %Y").to_string(),
+            Err(_) => text,
+        })),
     }
-    Some(Piece::Text(match text.parse::<jiff::civil::Date>() {
-        Ok(date) => date.strftime("%-d %B %Y").to_string(),
-        Err(_) => text.clone(),
-    }))
 }
 
-fn cents(amount: f64) -> Piece {
-    Piece::Cents((amount * 100.0).round() as i64)
+/// `-1087.7` as its sign, whole digits and fraction digits; `None` for other text.
+fn decimal(text: &str) -> Option<(bool, &str, &str)> {
+    let (negative, digits) = text.strip_prefix('-').map_or((false, text), |d| (true, d));
+    let (whole, fraction) = digits.split_once('.').unwrap_or((digits, ""));
+    let all_digits = |part: &str| part.bytes().all(|b| b.is_ascii_digit());
+    let fraction_ok = !digits.contains('.') || !fraction.is_empty();
+    (!whole.is_empty() && all_digits(whole) && all_digits(fraction) && fraction_ok)
+        .then_some((negative, whole, fraction))
+}
+
+/// Whole cents, exactly: `None` past 2 decimal places or beyond `i64`.
+fn cents((negative, whole, fraction): (bool, &str, &str)) -> Option<i64> {
+    if fraction.len() > 2 {
+        return None;
+    }
+    let part = format!("{fraction:0<2}").parse::<i64>().ok()?;
+    let cents = whole
+        .parse::<i64>()
+        .ok()?
+        .checked_mul(100)?
+        .checked_add(part)?;
+    Some(if negative { -cents } else { cents })
 }
 
 /// `$1,087.70`, or `$1,088` style whole dollars when no amount in the sentence has cents.
 fn money(cents: i64, show_cents: bool) -> String {
-    let whole = (cents.abs() / 100).to_string();
+    let whole = (cents.unsigned_abs() / 100).to_string();
     let mut grouped = String::new();
     for (index, digit) in whole.chars().enumerate() {
         if index > 0 && (whole.len() - index).is_multiple_of(3) {
@@ -75,21 +93,44 @@ fn money(cents: i64, show_cents: bool) -> String {
     }
     let sign = if cents < 0 { "-" } else { "" };
     match show_cents {
-        true => format!("{sign}${grouped}.{:02}", cents.abs() % 100),
+        true => format!("{sign}${grouped}.{:02}", cents.unsigned_abs() % 100),
         false => format!("{sign}${grouped}"),
     }
 }
 
-/// Text typed outside a placeholder may not state an amount or a year.
+/// The words after which typed text may number a provision, form label or Act:
+/// `Division 7A`, `section 12(3)`, `label 1E`, `ITAA 1997`.
+const REFERENCES: [&str; 10] = [
+    "Division",
+    "Subdivision",
+    "section",
+    "subsection",
+    "paragraph",
+    "subparagraph",
+    "Schedule",
+    "Part",
+    "label",
+    "ITAA",
+];
+
+/// Text typed outside a placeholder may hold no `$` and no digit, except in a
+/// reference: a word after one of `REFERENCES` that starts with a digit and holds
+/// only letters, digits, brackets and hyphens.
 fn typed(text: &str) -> Result<Piece> {
-    let year = text
-        .as_bytes()
-        .windows(4)
-        .any(|w| w.iter().all(u8::is_ascii_digit));
-    match text.contains('$') || year {
-        true => Err(format!("types a figure outside a placeholder: {text:?}")),
-        false => Ok(Piece::Text(text.to_owned())),
+    let mut before = "";
+    for word in text.split_whitespace() {
+        let core = word.trim_end_matches([',', '.', ';', ':']);
+        let reference = REFERENCES.contains(&before)
+            && core.starts_with(|c: char| c.is_ascii_digit())
+            && core
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "()-".contains(c));
+        if word.contains('$') || (word.contains(|c: char| c.is_ascii_digit()) && !reference) {
+            return Err(format!("types a figure outside a placeholder: {text:?}"));
+        }
+        before = word;
     }
+    Ok(Piece::Text(text.to_owned()))
 }
 
 /// Fill `{path}` and `{path|n}` from the case. Amounts show cents only when one does.
@@ -163,23 +204,37 @@ pub fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
     Ok((examples, failures))
 }
 
-/// Replace the trailing worked example of the `llms.txt` entry for `url`: `old`, or
-/// `new` itself, is removed before `new` is added. False when no entry links to `url`.
-fn set_note(llms: &mut String, url: &str, old: Option<&str>, new: Option<&str>) -> bool {
-    let Some(at) = llms.find(&format!("]({url}): ")) else {
-        return false;
+/// Replace the worked example that ends the one `llms.txt` entry for `url`: `old`, or
+/// `new` itself, is removed before `new` is added. False when no entry links to `url`;
+/// an error when 2 entries do, or when text follows the example in its entry.
+fn set_note(llms: &mut String, url: &str, old: Option<&str>, new: Option<&str>) -> Result<bool> {
+    let link = format!("]({url}): ");
+    let Some(at) = llms.find(&link) else {
+        return Ok(false);
     };
+    if llms[at + link.len()..].contains(&link) {
+        return Err(format!("more than one entry links to {url}"));
+    }
     let end = llms[at..].find('\n').map_or(llms.len(), |n| at + n);
-    let stale = [old, new]
-        .into_iter()
-        .flatten()
-        .find(|sentence| llms[..end].ends_with(&format!(" {sentence}")));
-    let start = stale.map_or(end, |sentence| end - sentence.len() - 1);
+    let entry = &llms[at..end];
+    let sentences = [old, new].into_iter().flatten().map(|s| format!(" {s}"));
+    let (ending, inside): (Vec<String>, Vec<String>) =
+        sentences.partition(|sentence| entry.ends_with(sentence.as_str()));
+    if ending.is_empty()
+        && inside
+            .iter()
+            .any(|sentence| entry.contains(sentence.as_str()))
+    {
+        return Err(format!(
+            "text follows the worked example in the entry for {url}"
+        ));
+    }
+    let start = ending.first().map_or(end, |sentence| end - sentence.len());
     llms.replace_range(
         start..end,
         &new.map(|s| format!(" {s}")).unwrap_or_default(),
     );
-    true
+    Ok(true)
 }
 
 const PARSER: Parser = Parser {
@@ -212,8 +267,12 @@ fn outputs(root: &Path) -> Result<Outputs> {
     for example in &examples {
         let old = old.get(&example.key).and_then(Value::as_str);
         let new = example.sentence.as_deref();
-        if !set_note(&mut llms, &example.url, old, new) && new.is_some() {
-            failures.push(format!("{LLMS}: no entry links to {}", example.url));
+        match set_note(&mut llms, &example.url, old, new) {
+            Ok(false) if new.is_some() => {
+                failures.push(format!("{LLMS}: no entry links to {}", example.url));
+            }
+            Err(error) => failures.push(format!("{LLMS}: {error}")),
+            Ok(_) => {}
         }
         if let Some(sentence) = new {
             sentences.insert(example.key.clone(), sentence.into());
@@ -407,5 +466,85 @@ mod tests {
             error.starts_with("_data/calculator_examples.json: "),
             "{error}"
         );
+    }
+
+    #[test]
+    fn states_only_values_it_can_state_exactly() {
+        let case = json!({"call": ["10.5", "2025-26", "", " ", "10.005", "-0.05", "1.", "92233720368547758"],
+            "result": {"big": 1e17, "fine": 0.125, "whole": 1000}});
+        let say = |template: &str| render(template, &case);
+        assert_eq!(say("{call.0} in {call.1}").unwrap(), "$10.50 in 2025-26");
+        assert_eq!(
+            say("{call.5} and {result.whole}").unwrap(),
+            "-$0.05 and $1,000.00"
+        );
+        assert_eq!(say("{call.6}").unwrap(), "1.");
+        assert_eq!(say("{call.7}").unwrap(), "$92,233,720,368,547,758");
+        for field in [
+            "call.2",
+            "call.3",
+            "call.3|n",
+            "call.4",
+            "result.big",
+            "result.fine",
+        ] {
+            let error = say(&format!("{{{field}}}")).unwrap_err();
+            assert_eq!(error, format!("cannot state {{{field}}}"));
+        }
+        assert_eq!(money(i64::MIN, true), "-$92,233,720,368,547,758.08");
+        assert_eq!(cents((false, "92233720368547759", "")), None);
+    }
+
+    #[test]
+    fn types_only_references_outside_placeholders() {
+        let case = json!({"result": {"tax": 5}});
+        let say = |template: &str| render(template, &case);
+        let fine = "{result.tax} under Division 7A, section 12(3), label 1E and ITAA 1997.";
+        assert_eq!(
+            say(fine).unwrap(),
+            "$5 under Division 7A, section 12(3), label 1E and ITAA 1997."
+        );
+        for typed in [
+            "at 25%",
+            "over 5 years",
+            "at 2.5%",
+            "for 10",
+            "Division 25%",
+            "the 7A",
+            "1,000",
+        ] {
+            let error = say(&format!("{{result.tax}} {typed}")).unwrap_err();
+            assert!(
+                error.starts_with("types a figure outside a placeholder"),
+                "{typed}: {error}"
+            );
+        }
+    }
+
+    #[test]
+    fn keeps_each_llms_entry_its_own() {
+        let url = "https://duguid.com.au/tools/business-calculators/gst/";
+        let longer = "- [GST adjustments](https://duguid.com.au/tools/business-calculators/gst/x/): Other.\n";
+        let mut llms = format!("{longer}{GST}");
+        assert_eq!(set_note(&mut llms, url, None, Some("New.")), Ok(true));
+        assert_eq!(llms, format!("{longer}{}", GST.replace(".\n", ". New.\n")));
+        // Run again with no record of the old sentence: the new one is not added twice.
+        assert_eq!(set_note(&mut llms, url, None, Some("New.")), Ok(true));
+        assert_eq!(llms, format!("{longer}{}", GST.replace(".\n", ". New.\n")));
+        let mut edited = llms.replace("New.\n", "New. Hand text.\n");
+        assert_eq!(
+            set_note(&mut edited, url, Some("New."), Some("Newer.")),
+            Err(format!(
+                "text follows the worked example in the entry for {url}"
+            ))
+        );
+        let mut twice = format!("{GST}{GST}");
+        assert_eq!(
+            set_note(&mut twice, url, None, Some("New.")),
+            Err(format!("more than one entry links to {url}"))
+        );
+        let dir = site(&gst("{result.gst}"), &format!("{GST}{GST}"));
+        assert_eq!(run_with(dir.path(), "--write"), 1);
+        assert_eq!(set_note(&mut String::new(), url, None, None), Ok(false));
     }
 }
