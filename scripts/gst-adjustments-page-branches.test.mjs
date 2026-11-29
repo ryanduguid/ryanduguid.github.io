@@ -4,11 +4,12 @@
 // The GST adjustments page's form reading, wording and result rows on the paths its opening example
 // does not take: each worksheet's other outcomes, the optional fields and the fallbacks for an entry
 // the page cannot word. Every amount agrees with the australian-accounting v1.4.0 release binary's
-// command on the same input.
+// command on the same input. The GST margin scheme page's rows for a valuation and for conditions not met follow.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText } from '../assets/gst-adjustments-page.mjs';
+import { MARGIN_INTERESTS, gstMarginScheme, gstMarginSchemeResult } from '../assets/gst-margin-scheme.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const FORM = readFileSync('_includes/calculators/gst-adjustments.html', 'utf8');
@@ -113,4 +114,32 @@ test('the inputs line writes an entry it cannot read as a percentage, date or wo
     special_rule: 'second_hand_goods' };
   assert.equal(gstInputsText('bad-debt', debt, aud), '2025-26 bad debt; 7, written off, $1.00, a creditable acquisition, not cash basis, '
     + 'special rule second hand goods');
+});
+
+const SALE = { interest: 'freehold', taxable: true, agreed: true, acquired: 'before-2000', associate: false, method: 'valuation',
+  price: '660000', basis: 'inclusive', cost: '440000', part: '1', whole: '1', registrationAtTransition: 'yes', valuationDay: '2000-07-01',
+  valuationProperty: 'unimproved' };
+
+test('the margin scheme page words a whole sale whose margin an approved valuation sets', () => {
+  // s 75-10(3) (https://www.ato.gov.au/law/view/document?docid=PAC/19990055/75-10): the margin is the $660,000 price less the
+  // $440,000 valuation, $220,000, and GST is 1/11 of it, $20,000, against 1/11 of the price, $60,000.
+  const r = gstMarginSchemeResult(SALE, aud);
+  assert.equal(r.inputs, 'A freehold interest in land (paragraph 75-5(1)(a)); agreed in writing: yes; acquired, or contracted to acquire, before '
+    + '1 July 2000 (GSTR 2006/8 paragraph 39A); price $660,000.00 GST-inclusive; approved valuation $440,000.00 as at 2000-07-01');
+  const rows = new Map(r.rows);
+  assert.deepEqual([rows.get('Approved valuation'), rows.get('Margin (subsection 75-10(3))'), rows.get('GST under the margin scheme, 1/11 of the margin'),
+    rows.get('GST the margin scheme saves')], ['$440,000.00', '$220,000.00', '$20,000.00', '$40,000.00']);
+});
+
+test('the margin scheme page names each condition not met and charges GST on the whole price', () => {
+  // s 75-5(1) and (1A) (https://www.ato.gov.au/law/view/document?docid=PAC/19990055/75-5): without an eligible interest and a
+  // written agreement the scheme cannot apply, so GST is 1/11 of the $190,000 price, $17,272.73.
+  const r = gstMarginSchemeResult({ ...SALE, interest: 'other', agreed: false, acquired: 'margin', method: 'consideration', price: '190000',
+    cost: '100000' }, aud);
+  assert.match(r.inputs, /; agreed in writing: no; /);
+  const rows = new Map(r.rows);
+  assert.deepEqual([rows.get(MARGIN_INTERESTS.other), rows.get('Agreed in writing with the buyer (subsections 75-5(1) and (1A))'),
+    rows.get('GST on the sale, 1/11 of the GST-inclusive price')], ['Condition not met', 'Condition not met', '$17,272.73']);
+  assert.throws(() => gstMarginScheme({ ...SALE, part: '0' }), { message: 'Enter this sale’s part and the whole as more than 0.' });
+  assert.throws(() => gstMarginScheme({ ...SALE, whole: '0' }), { message: 'Enter this sale’s part and the whole as more than 0.' });
 });
