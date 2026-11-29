@@ -229,3 +229,39 @@ fn an_image_too_large_for_its_buffer_is_refused() {
     };
     assert!(cash_chart_webp::encode_webp(&image).is_err());
 }
+
+#[test]
+fn a_side_longer_than_webp_allows_fails_to_encode() {
+    let image = Rgba {
+        width: 16_384,
+        height: 1,
+        pixels: vec![0; 16_384 * 4],
+    };
+    assert!(
+        cash_chart_webp::encode_webp(&image)
+            .unwrap_err()
+            .starts_with("WebP encoding failed")
+    );
+}
+
+#[test]
+fn a_webp_that_does_not_decode_to_the_png_is_refused() {
+    let image = |pixel: u8| Rgba {
+        width: 1,
+        height: 1,
+        pixels: vec![pixel; 4],
+    };
+    let webp = cash_chart_webp::encode_webp(&image(1)).unwrap();
+    assert_eq!(
+        cash_chart_webp::verify("x.png", &image(2), webp.clone()).unwrap_err(),
+        "x.png: lossless WebP does not match the PNG"
+    );
+    assert_eq!(
+        cash_chart_webp::verify("x.png", &image(1), webp.clone()).unwrap(),
+        webp
+    );
+    assert_eq!(
+        cash_chart_webp::verify("x.png", &image(1), b"not a webp".to_vec()).unwrap_err(),
+        "x.png: WebP decoding failed"
+    );
+}

@@ -1224,7 +1224,7 @@ const MUTATIONS = [
   { ...rdOffset, name: 'R&D base rate entity at 30%', find: 'const corporateRate = (bre) => (bre ? 250n : 300n);', replace: 'const corporateRate = (bre) => (bre ? 300n : 300n);' },
   { ...rdOffset, name: 'R&D feedstock clawback the greater amount', find: 'const clawback = recoupment + min(revenue, expenditure);', replace: 'const clawback = recoupment + max(revenue, expenditure);' },
   { ...rdOffset, name: 'R&D deduction amount not subtracted', find: 'const income = offset - adjusted[6] - deduction;', replace: 'const income = offset - adjusted[6];' },
-  { ...rdOffset, name: 'R&D clawback income over the offset year rate', find: 'ratioCents((income < 0n ? -income : income), presentRate * 1000n)', replace: 'ratioCents((income < 0n ? -income : income), e.rate * 1000n)' },
+  { ...rdOffset, name: 'R&D clawback income over the offset year rate', find: 'ratioCents(income, presentRate * 1000n)', replace: 'ratioCents(income, e.rate * 1000n)' },
   { ...rdOffset, name: 'R&D clawback below the threshold allowed', find: 'if (clawback !== 0n && e.notional - clawback < THRESHOLD) {', replace: 'if (false) {' },
   { ...contractor, name: 'Contractor labour of exactly half counted as principally', find: 'const principally = 2 * labour > fee;', replace: 'const principally = 2 * labour >= fee;' },
   { ...contractor, name: 'Contractor right to delegate ignored', find: 'personal: !e.delegate,', replace: 'personal: true,' },

@@ -343,25 +343,27 @@ export function lctInputsText(input, aud) {
 
 /** One worked line as the page shows it. @param {LctWorked} l @param {(value: number) => string} aud */
 function lineRow(l, aud) {
-  const over = () => `${aud(l.value ?? 0)}, ${l.thresholdKind === 'fuel_efficient' ? 'fuel-efficient car limit' : 'threshold'} `
-    + `${aud(l.threshold ?? 0).replace(/\.00$/, '')} for ${l.year}, ${aud(l.over ?? 0)} over`;
+  // Each amount below is one the line's kind always sets (luxuryCarTax).
+  const m = (/** @type {number | undefined} */ value) => aud(/** @type {number} */ (value));
+  const over = () => `${m(l.value)}, ${l.thresholdKind === 'fuel_efficient' ? 'fuel-efficient car limit' : 'threshold'} `
+    + `${m(l.threshold).replace(/\.00$/, '')} for ${l.year}, ${m(l.over)} over`;
   const less = l.previous ? `, less ${aud(l.previous)} already payable on the car` : '';
   switch (l.kind) {
     case 'sale':
-      return [`Line ${l.line}: sale at ${over()}${l.previous ? `, tax ${aud(l.tax ?? 0)}${less}` : ''}`, aud(l.payable ?? 0)];
+      return [`Line ${l.line}: sale at ${over()}${l.previous ? `, tax ${m(l.tax)}${less}` : ''}`, m(l.payable)];
     case 'importation':
-      return [`Line ${l.line}: importation at ${over()}, paid to the Department of Home Affairs, not at 1E`, aud(l.tax ?? 0)];
+      return [`Line ${l.line}: importation at ${over()}, paid to the Department of Home Affairs, not at 1E`, m(l.tax)];
     case 'price_adjustment':
-      return [`Line ${l.line}: price adjustment, corrected value ${over()}, corrected tax ${aud(l.corrected ?? 0)}`
-        + `${l.previous ? ` after ${aud(l.previous)} already payable on the car` : ''} against ${aud(l.attributed ?? 0)} attributed: `
-        + `${l.decreasing !== undefined ? 'decreasing adjustment' : l.increasing ? 'increasing adjustment' : 'no adjustment'}`, aud(l.decreasing ?? l.increasing ?? 0)];
+      return [`Line ${l.line}: price adjustment, corrected value ${over()}, corrected tax ${m(l.corrected)}`
+        + `${l.previous ? ` after ${aud(l.previous)} already payable on the car` : ''} against ${m(l.attributed)} attributed: `
+        + `${l.decreasing !== undefined ? 'decreasing adjustment' : l.increasing ? 'increasing adjustment' : 'no adjustment'}`, m(l.decreasing ?? l.increasing)];
     case 'change_of_use_increasing':
-      return [`Line ${l.line}: change of use, increasing adjustment of the tax on the supply at ${over()}${less}`, aud(l.increasing ?? 0)];
+      return [`Line ${l.line}: change of use, increasing adjustment of the tax on the supply at ${over()}${less}`, m(l.increasing)];
     case 'change_of_use_decreasing':
-      return [`Line ${l.line}: change of use, decreasing adjustment of the tax payable on the supply`, aud(l.decreasing ?? 0)];
+      return [`Line ${l.line}: change of use, decreasing adjustment of the tax payable on the supply`, m(l.decreasing)];
     default:
       return [`Line ${l.line}: refund to a ${LCT_CLAIMANTS[/** @type {keyof typeof LCT_CLAIMANTS} */ (l.claimant)]}, `
-        + (l.eligible ? `the lesser of ${aud(l.borne ?? 0)} borne and $10,000` : 'not a refund-eligible car, so nil'), aud(l.refund ?? 0)];
+        + (l.eligible ? `the lesser of ${m(l.borne)} borne and $10,000` : 'not a refund-eligible car, so nil'), m(l.refund)];
   }
 }
 
