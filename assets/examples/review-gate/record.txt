@@ -1,0 +1,23 @@
+Workpaper Review Gate example outputs
+
+Release: review-ready-gate/v1.1.0
+Release commit: d60ba2fb21bbdc15b3a8eeead9b48063ab47efd0
+Asset: review-ready-gate-1.1.0-x86_64-unknown-linux-musl.tar.gz
+Asset SHA-256: c2474c1172c4b90372a95473829979557334a3a52ed0de910712ed254c27d5ad
+Checked against the release's SHA256SUMS before the run.
+Executable: review-ready 1.1.0 (from that asset; no Python or Rust)
+Fixtures: packages/review-ready-gate/examples/bas-ready and bas-not-ready
+at the release commit, unchanged and fictional.
+
+Run on 29 November 2026 on x86_64 Linux, from packages/review-ready-gate:
+review-ready gate --profile bas --pack examples/bas-not-ready --output <outside the clone>/bas-not-ready
+  exit 2: NOT_READY; 3 findings; 2 controls not run (bank_rec, paygw_control_gl)
+review-ready gate --profile bas --pack examples/bas-ready --output <outside the clone>/bas-ready
+  exit 0: READY; 0 findings; 3 controls not run (bank_rec, paygw_control_gl, prior_findings)
+
+Published outputs, byte for byte:
+findings.csv = bas-not-ready/findings.csv
+findings.csv SHA-256: 185785514456d61d8dfd6e56554789a9cab0bcf3465445c7f82137c2fdd60535
+readiness-summary.md = bas-ready/readiness-summary.md
+readiness-summary.md SHA-256: 7622bfbb85619da5e8a60ec0a980b51560ae276418cef5596c08a339a2258878
+A second run produced the same digests.

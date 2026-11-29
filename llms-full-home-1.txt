@@ -14,7 +14,7 @@ Source: https://duguid.com.au/
 
 # Tools for Australian accountants
 
-Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; inputs stay in your browser.
+Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.
 
 Explore the cash flow example
 

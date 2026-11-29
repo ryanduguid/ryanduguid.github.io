@@ -686,7 +686,7 @@ pub const CONTACT_MAILTO_HREFS: [&str; 1] =
 pub const HOMEPAGE_HEADING: &str = "Tools for Australian accountants";
 pub const HOMEPAGE_HEADING_MARKUP: &str =
     "<h1 id=\"home-title\">Tools for Australian accountants</h1>";
-pub const HOMEPAGE_SUPPORT: &str = "Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; inputs stay in your browser.";
+pub const HOMEPAGE_SUPPORT: &str = "Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.";
 pub const HOMEPAGE_ACTIONS: [(&str, &str); 1] = [(
     "/examples/profit-vs-cash-flow/",
     "Explore the cash flow example",
