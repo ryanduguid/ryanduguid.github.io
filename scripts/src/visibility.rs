@@ -849,10 +849,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         return Ok(1);
     }
     if let Mode::Summary(_) = parsed.mode {
-        say(&format!(
-            "{}\n",
-            summarise(&captures, &prompts, parsed.include_fixtures)?
-        ))?;
+        let summary = summarise(&captures, &prompts, parsed.include_fixtures)?;
+        say(&format!("{summary}\n"))?;
         return Ok(0);
     }
     say(&format!(
