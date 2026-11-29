@@ -28,6 +28,10 @@ The 10% rate and the one-eleventh fraction come from ATO: How GST works and the 
 
 The GST calculator does not decide whether a supply is taxable, whether you must be registered for GST or what a BAS should report. Mixed, GST-free and input-taxed supplies need classification first.
 
+## Worked example
+
+A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

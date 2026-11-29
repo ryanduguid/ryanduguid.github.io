@@ -237,6 +237,10 @@ Its results match the instant-asset-write-off command of Ryan Duguid’s austral
 
 The calculator does not decide whether a business is a small business entity or medium sized business, whether it chose simplified depreciation, or the taxable use: you state those. It does not work out the small business pool, the car limit, second element costs added later, a balancing adjustment on disposal, backing business investment, or temporary full expensing for entities other than small business entities using simplified depreciation, which it refuses. It refuses an asset acquired on a budget day itself where the limit turns on acquisition after that budget. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -302,6 +306,10 @@ The ATO’s worked example on Loans by private companies takes $55,000 at 5.95% 
 ## What the Division 7A minimum yearly repayment calculator does not cover
 
 The calculator does not decide whether a payment or loan is a Division 7A loan, whether the loan agreement complies, whether a shortfall is a deemed dividend or how much of it, or how a distributable surplus limits one. It works one income year only, with no repayment schedule, and none for the year in which the loan was made. It takes the balance as you enter it: it does not work it out from the loans made, repayments made before the lodgment day or the previous year’s interest, and it does not combine several loans. It does not handle an income year that ends on a day other than 30 June. Subsection 109E(5) lets regulations set another amount, and this calculator applies the formula only. Confirm the figures with the ATO Division 7A calculator and decision tool or a registered tax agent.
+
+## Worked example
+
+As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -386,6 +394,10 @@ The ATO’s Electric cars exemption page gives 3 examples, each a boundary case 
 ## What the FBT car calculator does not cover
 
 The calculator does not decide whether a vehicle is a car, whether a benefit arises, or whether the work vehicle exemption or a reduction applies. For the electric cars exemption it does not decide the kind of car, its dates, its luxury car tax value or a plug-in hybrid’s commitments, which you state. It takes the fuel-efficient threshold, so it does not cover a car that was not fuel-efficient under the Luxury Car Tax Act when first sold, or a car never sold at retail in Australia, such as one its user imported, and it reads a value above the threshold as luxury car tax payable, so a supply exempt from that tax is not covered either. The changes announced on 5 May 2026 for electric cars from 1 April 2027 were not law when read on 19 November 2026; they are listed under announced, not yet law. It does not work out operating costs: add deemed depreciation, at 25% of the car’s depreciated value for a car acquired on or after 10 May 2006, and deemed interest at the statutory interest rate on the ATO’s FBT rates and thresholds page, both apportioned to the days held. It values one car for one FBT year. It does not work out a leased car value, apply the older statutory percentages kept for commitments made before 10 May 2011, or work out the reportable fringe benefits amount or FBT for other benefits. On 15 November 2026 chapter 7 of the ATO’s guide said it was being reviewed after the Full Federal Court’s decision of 27 March 2026 in SEPL Pty Ltd as trustee of the SFT Trust v Commissioner of Taxation [2026] FCAFC 36, on whether the directors of a discretionary trust’s corporate trustee were employees and whether their cars were provided in respect of employment, a question this calculator leaves to you. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 

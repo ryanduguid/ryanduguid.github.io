@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_effective_life, build_effective_life_pages, build_feed, build_llms_full, build_ozzit_reference, build_rates_json, build_site, check_agent_files, check_ato_sources, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, encode_cash_chart_webp, extract_xero_badge, favicon_render, merge_driver, minify_site, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
+const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_llms_full, build_ozzit_reference, build_rates_json, build_site, check_agent_files, check_ato_sources, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, encode_cash_chart_webp, extract_xero_badge, favicon_render, merge_driver, minify_site, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
 
 /// Commands that write files whatever their arguments, besides the `build_*` commands.
 const WRITING_COMMANDS: [&str; 6] = [
@@ -78,6 +78,7 @@ fn main() -> ExitCode {
         "stamp_source_freshness" => site_tools::source_freshness::run(rest),
         _ => site_tools::root().and_then(|root| match command.as_str() {
             "build_agent_skills_manifest" => site_tools::agent_skills::run(&root, rest),
+            "build_calculator_examples" => site_tools::calculator_examples::run(&root, rest),
             "build_effective_life" => site_tools::effective_life::run(&root, rest),
             "build_effective_life_pages" => site_tools::effective_life_pages::run(&root, rest),
             "build_feed" => site_tools::feed::run(&root, rest),

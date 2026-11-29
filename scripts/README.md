@@ -23,6 +23,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | Command | Purpose |
 | --- | --- |
 | `build_agent_skills_manifest --write \| --check` | `.well-known/agent-skills/index.json` from the pinned skills release |
+| `build_calculator_examples --write \| --check` | each calculator's worked example in `_data/calculator_examples.json` and its `llms.txt` entry |
 | `build_feed [--write \| --check]` | `feed.xml` from the changelog tables |
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
 | `build_ozzit_reference [--write] [--check]` | the Ozzit page's worked examples and function index |
