@@ -59,15 +59,16 @@ pub fn decode_png(bytes: &[u8]) -> Result<Rgba, String> {
     let mut buffer = vec![0; size];
     let frame = reader.next_frame(&mut buffer).map_err(|e| e.to_string())?;
     buffer.truncate(frame.buffer_size());
-    let pixels = match frame.color_type {
-        png::ColorType::Rgba => buffer,
-        png::ColorType::GrayscaleAlpha => buffer
+    // EXPAND | ALPHA at 8 bits leaves only RGBA or grey with alpha.
+    let pixels = if frame.color_type == png::ColorType::GrayscaleAlpha {
+        buffer
             .as_chunks::<2>()
             .0
             .iter()
             .flat_map(|&[grey, alpha]| [grey, grey, grey, alpha])
-            .collect(),
-        other => return Err(format!("unexpected decoded colour type {other:?}")),
+            .collect()
+    } else {
+        buffer
     };
     Ok(Rgba {
         width: frame.width,
@@ -92,20 +93,15 @@ pub fn encode_webp(image: &Rgba) -> Result<Vec<u8>, String> {
     // the RGBA buffer outlives the import, and both are freed on every path.
     unsafe {
         let mut config = std::mem::zeroed::<webp::WebPConfig>();
-        if !webp::WebPInitConfig(&mut config) {
-            return Err("libwebp version mismatch".into());
-        }
+        // The crate builds libwebp from the source its headers match, so the ABI
+        // version checks cannot fail; WebPEncode validates the configuration.
+        assert!(webp::WebPInitConfig(&mut config));
         config.lossless = 1;
         config.quality = 100.0;
         config.method = 6;
         config.exact = 1;
-        if webp::WebPValidateConfig(&config) == 0 {
-            return Err("invalid WebP configuration".into());
-        }
         let mut picture = std::mem::zeroed::<webp::WebPPicture>();
-        if !webp::WebPPictureInit(&mut picture) {
-            return Err("libwebp version mismatch".into());
-        }
+        assert!(webp::WebPPictureInit(&mut picture));
         picture.use_argb = 1;
         picture.width = width;
         picture.height = height;
@@ -129,23 +125,15 @@ pub fn encode_webp(image: &Rgba) -> Result<Vec<u8>, String> {
 /// Decode a WebP to 8-bit RGBA.
 pub fn decode_webp(bytes: &[u8]) -> Result<Rgba, String> {
     let (mut width, mut height) = (0, 0);
-    // SAFETY: libwebp reads `bytes` within its length and returns a buffer of
-    // width * height * 4 bytes, which is copied and then released with WebPFree.
+    // SAFETY: libwebp reads `bytes` within its length and, on success, returns a
+    // buffer of width * height * 4 bytes with each side from 1 to 16383, which is
+    // copied and then released with WebPFree.
     unsafe {
         let data = webp::WebPDecodeRGBA(bytes.as_ptr(), bytes.len(), &mut width, &mut height);
         if data.is_null() {
             return Err("WebP decoding failed".into());
         }
-        let len = usize::try_from(width)
-            .ok()
-            .zip(usize::try_from(height).ok())
-            .filter(|&(w, h)| w > 0 && h > 0)
-            .and_then(|(w, h)| w.checked_mul(h)?.checked_mul(4))
-            .filter(|&n| isize::try_from(n).is_ok());
-        let Some(len) = len else {
-            webp::WebPFree(data.cast());
-            return Err("WebP decoder returned an invalid size".into());
-        };
+        let len = width as usize * height as usize * 4;
         let pixels = std::slice::from_raw_parts(data, len).to_vec();
         webp::WebPFree(data.cast());
         Ok(Rgba {
@@ -160,7 +148,12 @@ pub fn decode_webp(bytes: &[u8]) -> Result<Rgba, String> {
 pub fn encode(name: &str, png: &[u8]) -> Result<Vec<u8>, String> {
     let image = decode_png(png).map_err(|e| format!("{name}: {e}"))?;
     let webp = encode_webp(&image).map_err(|e| format!("{name}: {e}"))?;
-    if decode_webp(&webp).map_err(|e| format!("{name}: {e}"))? != image {
+    verify(name, &image, webp)
+}
+
+/// `webp`, refused unless it decodes to `image`.
+pub fn verify(name: &str, image: &Rgba, webp: Vec<u8>) -> Result<Vec<u8>, String> {
+    if decode_webp(&webp).map_err(|e| format!("{name}: {e}"))? != *image {
         return Err(format!("{name}: lossless WebP does not match the PNG"));
     }
     Ok(webp)

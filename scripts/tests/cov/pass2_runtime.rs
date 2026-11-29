@@ -719,3 +719,77 @@ fn runtime_pass2b_covers_node_pyjson_pyre_pycsv_pyval_pyargs_and_favicon_bigint(
     };
     assert!(!favicon_render::raster(&seal, 180).unwrap().is_empty());
 }
+
+#[test]
+fn badge_extraction_publishing_and_favicon_parsing_edges() {
+    let dir = tempfile::tempdir().unwrap();
+    let pdf = |colour: &[u8], alpha: &[u8]| {
+        let mut bytes =
+            b"1 0 obj << /Image /Width 318 /Height 318 /SMask 2 0 R >> stream\n".to_vec();
+        bytes.extend(favicon_render::compress(colour));
+        bytes.extend_from_slice(b"\nendstream endobj\n2 0 obj << >> stream\n");
+        bytes.extend(favicon_render::compress(alpha));
+        bytes.extend_from_slice(b"\nendstream endobj\n");
+        bytes
+    };
+    let size = extract_xero_badge::BADGE_SIZE;
+    // A certificate holding the badge is published as its PNG.
+    let certificate = dir.path().join("cert.pdf");
+    std::fs::write(
+        &certificate,
+        pdf(&vec![200; size * size * 3], &vec![255; size * size]),
+    )
+    .unwrap();
+    assert_eq!(
+        extract_xero_badge::run(dir.path(), &s(&[certificate.to_str().unwrap()])).unwrap(),
+        0
+    );
+    let target = dir.path().join(extract_xero_badge::TARGET);
+    let badge =
+        extract_xero_badge::build_png(&vec![200; size * size * 3], &vec![255; size * size], size)
+            .unwrap();
+    assert_eq!(std::fs::read(&target).unwrap(), badge);
+    // A different badge replaces the published one.
+    let other = extract_xero_badge::build_png(&[1, 2, 3], &[255], 1).unwrap();
+    assert_eq!(
+        extract_xero_badge::publish(dir.path(), "cert.pdf", &other).unwrap(),
+        0
+    );
+    assert_eq!(std::fs::read(&target).unwrap(), other);
+    // A stream keyword with no data before its end marker is an empty stream.
+    let empty = dir.path().join("empty.pdf");
+    std::fs::write(
+        &empty,
+        b"1 0 obj << /Image /Width 318 /Height 318 /SMask 2 0 R >> endstream endobj\n",
+    )
+    .unwrap();
+    assert!(extract_xero_badge::extract(&empty).unwrap().is_err());
+
+    // bytes.fromhex skips whitespace between pairs.
+    assert_eq!(favicon_render::fromhex(" 0a\t0B \n"), Some(vec![10, 11]));
+    // png_content refuses corrupt image data and an unexpected chunk order.
+    let png = |chunks: &[(&[u8], &[u8])]| {
+        let mut out = favicon_render::PNG_SIGNATURE.to_vec();
+        for (tag, payload) in chunks {
+            out.extend(favicon_render::chunk(tag, payload));
+        }
+        out
+    };
+    assert_eq!(
+        favicon_render::png_content(&png(&[(b"IDAT", b"not zlib")]))
+            .unwrap_err()
+            .0,
+        "invalid PNG image data"
+    );
+    assert_eq!(
+        favicon_render::png_content(&png(&[(b"IEND", b"")]))
+            .unwrap_err()
+            .0,
+        "unexpected PNG chunk structure"
+    );
+    // A favicon that is not UTF-8 is raised, not reported.
+    let site = tempfile::tempdir().unwrap();
+    std::fs::create_dir(site.path().join("assets")).unwrap();
+    std::fs::write(site.path().join("assets/favicon.svg"), b"\xff").unwrap();
+    assert!(favicon_render::run(site.path()).is_err());
+}
