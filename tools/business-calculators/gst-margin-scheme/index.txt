@@ -58,6 +58,10 @@ The GST margin scheme calculator refuses a sale to your associate, because secti
 
 Not covered: adjustments for bad debts and for consideration paid later (sections 75-25 and 75-27), the valuation day for government land under item 4 of subsection 75-10(3), and whether the sale is taxable in the first place, such as whether residential premises are new. The calculator takes your valuation as given and does not check that it meets the Commissioner’s requirements for an approved valuation (section 75-35). Have a registered tax agent confirm eligibility and the result before you settle.
 
+## Worked example
+
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

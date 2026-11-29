@@ -230,7 +230,7 @@ const quarters = (value) => ratioCents(value * 3n, 4n);
  * `price` or `notional`, the notional value (s 136(1)). The first 6 are the in-house rules of
  * s 42(1), the last 3 the external rules of s 43. Airline transport (s 42(1)(ab)) is left out.
  * @type {Record<string, Valuation>} */
-const PROPERTY_RULES = {
+export const PROPERTY_RULES = {
   'in-house-salary-packaging': (p) => money(p.notional), // s 42(1)(aa)
   'in-house-trade-price': (p) => money(p.price), // s 42(1)(a)(i)
   'in-house-public-price': (p) => quarters(money(p.price)), // s 42(1)(a)(ii)
@@ -246,7 +246,7 @@ const PROPERTY_RULES = {
  * s 22A(3) for a period benefit): paragraphs (aa), (a) and (b) of ss 48 and 49. Airline
  * transport is left out.
  * @type {Record<string, Valuation>} */
-const RESIDUAL_RULES = {
+export const RESIDUAL_RULES = {
   'in-house-residual-salary-packaging': PROPERTY_RULES['in-house-salary-packaging'],
   'in-house-residual-public-price': PROPERTY_RULES['in-house-public-price'],
   'in-house-residual-other': PROPERTY_RULES['in-house-other'],

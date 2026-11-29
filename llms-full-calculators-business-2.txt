@@ -239,7 +239,7 @@ The calculator does not decide whether a business is a small business entity or 
 
 ## Worked example
 
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -397,7 +397,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -481,6 +481,10 @@ The method is the employer’s choice, made by election for every method but the
 
 Apart from the threshold test, the calculator does not decide whether a car parking benefit arises. It does not check that a car was parked for more than 4 hours between 7 am and 7 pm at premises the employer controls near the employee’s primary place of employment, that the car was used to travel between home and work that day, and that a facility is a commercial parking station within 1 km by the shortest practicable route. It does not check that a fee is representative (sections 39AA and 39AB) or set at arm’s length (subsection 39E(2)), or that an election, valuer’s report or register is valid; it checks only a register’s age, not the 10% increase rule in subsection 39GF(3). Nor does it check that the numbers of employees and spaces behind the spaces method’s reduction are representative (subsection 39FB(6)). Under the station, market value and average cost methods it takes contributions off in total, which is right only where no benefit’s contribution is more than that benefit’s value: an excess on one benefit does not reduce another. It does not apply exemptions, such as the small business exemption in section 58GA, the exempt employers or the disabled persons’ parking exclusion. It values one work car park: under the commercial parking station method it takes one value for every benefit, and under the spaces method one group of spaces sharing a daily rate amount and availability period. It does not split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each with no employee contribution, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -551,6 +555,10 @@ This page opens on the first example in section 9.4 of the ATO’s guide for emp
 ## What the FBT expense payment calculator does not cover
 
 The calculator does not decide whether an expense payment fringe benefit arises or whether an exemption applies, such as a no-private-use declaration (section 20A), accommodation away from home (section 21), car expenses (section 22) or the exemptions in Division 13. It does not apply the otherwise deductible rule to an in-house expense payment (subparagraph 24(1)(b)(i)): choose 0% and $0 for one. It does not value airline transport, a car expense, whose otherwise deductible amount follows the car substantiation rules, an expense paid for an employee and an associate jointly, whose reduction is limited to the employee’s interest, the reduction for entertainment of others in section 63A, the living-away-from-home food reduction in section 63, or several payments for the same expenditure (subsection 22A(4)). It does not check the documentary evidence, declaration or travel diary the otherwise deductible rule needs (paragraphs 24(1)(c) to (e)) or work out the employee’s deduction. It values one benefit: the $1,000 in-house reduction is for all of an employee’s in-house fringe benefits in the year, so enter what the others have not used. Goods or services you buy and give an employee, or buy on your credit card, are property or residual benefits, not expense payments. It stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -623,6 +631,10 @@ Section 8.8 of the ATO’s guide for employers works a $50,000 loan at 4% for th
 
 The calculator does not decide whether a loan fringe benefit arises or whether an exemption in section 17 applies, such as a loan at an arm’s length rate by a lender to the public or an advance for work expenses accounted for within 6 months. It does not treat deferred or unpaid interest, which can be a further loan or a debt waiver fringe benefit, a loan made before 1 July 1986 or a housing loan made before 3 April 1986, which can take a lower rate, a car loan, whose otherwise deductible amount follows the car substantiation rules in subsection 19(1), or a loan provided jointly to an employee and an associate. It does not work out the employee’s deduction, and it does not check the declaration the rule requires. A loan fringe benefit carries no GST credit, so it is grossed up at the Type 2 rate, 1.8868; this calculator stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate as at 17 November 2026 with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -692,6 +704,10 @@ When the register method is chosen, the result also shows the 50/50 split figure
 ## What the meal entertainment calculator does not cover
 
 The calculator does not decide what is meal entertainment, whether the election is available or made, or whether a register meets the record and representative period rules in sections 37CC and 37CE. It does not value meal entertainment provided under a salary packaging arrangement, which cannot be elected, or entertainment valued by its actual cost as an expense payment, property or residual benefit. It does not apply exemptions; under the 50/50 split the property benefits and minor benefits exemptions do not apply. It does not take a register whose first valid year had nil expenses or check whether a later register replaced this one, split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 

@@ -30,6 +30,10 @@ For car expenses under the cents per kilometre method, the rate by income year i
 
 Phone and internet record checklist
 
+## Worked example
+
+At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
