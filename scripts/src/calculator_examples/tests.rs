@@ -486,9 +486,9 @@ gst-adjustments|call.1.gst_exclusive_value="3000";call.1.relates_to_business_fin
 gst-margin-scheme|call.0.agreed=true;call.0.associate=false|The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate
 hourly|call.1="0"|with no profit added
 pcg-2021-4|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
-pcg-2021-4|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, those 2 factors alone are scored
+pcg-2021-4|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored
 pcg-2021-4-allocation|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
-pcg-2021-4-allocation|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, those 2 factors alone are scored
+pcg-2021-4-allocation|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored
 pcg-2021-4-allocation|call.0.recipients.0.deductions="0";call.0.recipients.0.other="0"|with no deductions or other income
 pcg-2021-4-allocation|call.0.recipients.1.kind="base-rate-company"|an associated base rate company
 gic-payment-plan|result.assumedDays=0|at the rate the ATO publishes for each quarter
