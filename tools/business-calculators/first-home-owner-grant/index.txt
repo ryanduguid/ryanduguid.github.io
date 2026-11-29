@@ -55,6 +55,10 @@ The sources read state these rules. New South Wales: no applicant or spouse owne
 
 The calculator refuses a contract dated before 1 July 2025 or after 22 November 2026, and a value or building contract price below the grant amount in New South Wales, where the source read did not confirm the rule. Without the building contract price, it refuses a Victorian home built whose land and building total is over $750,000, since Victoria caps the building contract alone, and a home built unless you state that the building contract price is at least the grant. With the price entered, a contract below the grant gets the contract price, as each Act read pays the lesser of the consideration and the grant. It does not cover owner-builders, substantially renovated homes, the ADF and family violence exemptions, the Commissioner’s discretion over the residence requirement, or schemes that are not first home owner grants, such as regional building grants, shared equity schemes and Commonwealth deposit schemes. For a home built, the duty falls on the land, and the first home buyer concessions on vacant land are not computed. Confirm the grant with the revenue office or an approved agent before relying on it.
 
+## Worked example
+
+An adult first home buyer who is an Australian citizen or permanent resident signs a contract on 1 August 2026 for a new home in New South Wales worth $600,000 in total, at the price cap. Living in it for the continuous period the grant requires, they get a $10,000 First Home Owner Grant. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

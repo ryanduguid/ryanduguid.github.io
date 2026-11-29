@@ -124,6 +124,10 @@ TD 94/19’s 4-wheel drive wagon, with 5 seats and an 865 kg load, carries passe
 
 The classifier does not decide whether private use was minor, infrequent and irregular, or whether a dual cab, single cab ute or panel van was designed mainly for carrying passengers for the car limit. Nor does it decide whether a ute or van is a commercial vehicle for the GST credit cap, whether a modification permanently changed a vehicle’s design (MT 2033 and LCTD 2023/1 paragraphs 16 to 30), or the principal purpose of a truck, bus or other body under 1 tonne, which turns on factors it does not weigh. Where LCTD 2023/1’s simplified method is not met it says the question is not decided here, and that method assumes a ute the Australian Design Rules class as a goods vehicle. It does not cover cars fitted out to carry people in wheelchairs, emergency vehicles, motor homes and campervans, taxis and limousines, leases and hire, a dealer quoting an ABN, a partly creditable purchase, or a year before 2025-26. It does not work out decline in value, luxury car tax payable or the taxable value of a fringe benefit. A classification is not advice: confirm it with the ATO’s guidance or a registered tax agent.
 
+## Worked example
+
+As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -204,6 +208,10 @@ The scorer reproduces the scores and zones of all 12 case studies in the guideli
 
 The scorer does not decide whether the guideline applies: whether the IPP provides professional services or manages the firm and is an equity holder, whether the firm’s income is personal services income and whether the structure is legally effective (paragraph 28). It does not test the gateways; it takes your answers. It does not work out the entitlement, the tax for each entity under paragraph 85, a part-time IPP’s full-time equivalent (paragraph 71) or a commercial benchmark; the PCG 2021/4 allocation calculator works out each recipient’s tax. A green zone is not a ruling: PCG 2021/4 does not change the law, Part IVA can still apply, and the ATO may still review an arrangement whose profit allocation drifts (paragraph 107). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the total of 7 is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -282,6 +290,10 @@ The PCG 2021/4 allocation calculator does not tax a non-resident, a person under
 
 It offers 2022-23 to 2026-27, the years since the guideline applied from 1 July 2022 (paragraph 17), and 2020-21 for the guideline’s examples. It does not test the gateways or decide whether the guideline applies (paragraph 28), and it takes each figure as you enter it, with no full-time equivalent for a part-time IPP (paragraph 71) and no commercial benchmark of its own. A green zone is not a ruling: Part IVA can still apply (paragraphs 36 and 37). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the arrangement is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -349,6 +361,10 @@ In the example the page opens with, a $1,000 debt is paid in 3 monthly instalmen
 ## What the GIC payment plan calculator does not cover
 
 The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission, a refund offset against the debt or the deductibility of GIC. Rates after December 2026 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
+
+## Worked example
+
+A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalments from that day costs $336.56 an instalment and $9.68 of general interest charge, $1,009.68 in all, with the last instalment on 1 December 2026. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -428,6 +444,10 @@ In the example the page opens with, $10,000 due on 21 November 2025 and unpaid t
 
 Every amount is before remission: the Commissioner can remit GIC, SIC and penalties, and the calculator does not estimate that. It does not work scheme penalties, the trust and partnership items of section 284-90, Division 296 GIC, a payment refunded before its due day or interest on a running balance account surplus. It refuses days without a published rate: GIC after 31 December 2026 unless you assume a rate, which makes the result an estimate, and SIC and credit interest after that day. The October to December 2026 base interest rate of 4.51% is the published GIC rate less 7 points; the ATO’s credit interest page lists quarters only to September 2026. The behaviour behind a shortfall, whether a position is reasonably arguable, whether a disclosure was voluntary and the entity’s size are your facts; the calculator does not decide them. Confirm the amount with the ATO or a registered tax agent.
 
+## Worked example
+
+A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 June 2026 attracts $676.86 of general interest charge, so $10,676.86 is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -497,6 +517,10 @@ The Explanatory Memorandum to the Treasury Laws Amendment (Building a Stronger a
 The calculator works out one year from the balance and earnings you supply. It does not project a balance, compare a withdrawal or set tax inside super against tax outside it: those turn on future earnings, contributions and withdrawals that no source states, and choosing between them is financial advice. It covers 2026-27 only. From 2027-28 the thresholds are indexed (paragraphs 296-30(b) and 296-35(b)) and the balance just before the start of the year counts too, and those figures are not yet published.
 
 It does not work out the total superannuation balance, a fund’s Division 296 fund earnings or how they are attributed to each interest (sections 296-55 to 296-75), or the earnings of defined benefit and other interests under section 296-70. Only tax attributable to a defined benefit interest can be deferred to a debt account. It does not cover temporary residents who depart Australia (sections 296-195 to 296-205), the notice of assessment, payment or release authorities. The ATO assesses the tax from what funds report, and the notice of assessment sets the amount. Confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2026-27, a member with a $4,000,000 total super balance at the end of the year, $100,000 of total super earnings and no exception applying has 25% of the balance above the $3,000,000 threshold. So $25,000 of earnings is taxed at an extra 15%, $3,750 of Division 296 tax, and as the balance is under the $10,000,000 very large threshold, no further component applies. The calculator above opens on this case.
 
 ## Boundary cases
 

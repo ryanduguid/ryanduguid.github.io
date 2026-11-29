@@ -42,6 +42,10 @@ The PCG 2021/4 allocation calculator does not tax a non-resident, a person under
 
 It offers 2022-23 to 2026-27, the years since the guideline applied from 1 July 2022 (paragraph 17), and 2020-21 for the guideline’s examples. It does not test the gateways or decide whether the guideline applies (paragraph 28), and it takes each figure as you enter it, with no full-time equivalent for a part-time IPP (paragraph 71) and no commercial benchmark of its own. A green zone is not a ruling: Part IVA can still apply (paragraphs 36 and 37). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the arrangement is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
