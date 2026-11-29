@@ -85,11 +85,10 @@ const corporateRate = (bre) => (bre ? 250n : 300n);
 const min = (a, b) => (a < b ? a : b);
 /** @param {bigint} a @param {bigint} b */
 const max = (a, b) => (a > b ? a : b);
-/** Millionths of a cent as cents text, half away from zero. @param {bigint} n */
+/** Millionths of a cent, never negative (rdTaxOffset), as cents text, half up. @param {bigint} n */
 const shown = (n) => {
-  const c = n < 0n ? -ratioCents(-n, 1000000n) : ratioCents(n, 1000000n);
-  const abs = c < 0n ? -c : c;
-  return `${c < 0n ? '-' : ''}${abs / 100n}.${String(abs % 100n).padStart(2, '0')}`;
+  const c = ratioCents(n, 1000000n);
+  return `${c / 100n}.${String(c % 100n).padStart(2, '0')}`;
 };
 
 /**
@@ -188,8 +187,10 @@ export function rdTaxOffset(given) {
   const adjusted = offsetValues(e.notional - clawback, e);
   const deduction = clawback * e.rate * 1000n;
   // (offset - adjusted - deduction) / rate: millionths of a cent over thousandths is the same unit times 1000 / rate.
+  // Never negative: check keeps the adjusted total at $20,000 or more, where the offset falls by at
+  // least the corporate rate on each dollar of clawback, which is the deduction amount.
   const income = offset - adjusted[6] - deduction;
-  const incomeCents = (income < 0n ? -1n : 1n) * ratioCents((income < 0n ? -income : income), presentRate * 1000n);
+  const incomeCents = ratioCents(income, presentRate * 1000n);
   /** @type {Record<string, string>} */
   const amounts = {};
   STARTING.forEach((id, k) => { amounts[id] = shown(starting[k]); }); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
