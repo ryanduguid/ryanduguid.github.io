@@ -175,8 +175,7 @@ function readHolding(what, fields, swappedOn) {
   let personal = false;
   if (f.has('personal_use')) {
     const given = fields.personal_use;
-    if (typeof given !== 'boolean') f.invalid('personal_use', 'a JSON boolean');
-    personal = given;
+    personal = typeof given === 'boolean' ? given : f.invalid('personal_use', 'a JSON boolean');
   }
   f.noneLeft();
   return { id, asset, acquired, units, base, how, firstElement, personal, fromSwap: null };

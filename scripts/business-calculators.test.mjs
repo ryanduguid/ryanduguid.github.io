@@ -8526,3 +8526,32 @@ test('crypto is discounted from the day after the 12 months that start the day a
   assert.equal(from('2024-02-28'), '2025-03-01');
   assert.equal(from('2025-12-31'), '2027-01-01');
 });
+
+// The command's refusals the differential leaves out: a number where text is due, a bad or repeated selection, and a
+// selected parcel bought after the sale; then the page's words for income, lost and chain split rows, and a gain that
+// prior losses use up.
+test('crypto CGT refuses a number for an amount or units and a bad selection, and words every event', () => {
+  const parcel = { parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisition_cost: '15000', incidental_costs: '0' };
+  const sale = { event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capital_proceeds: '6000', incidental_costs: '0' };
+  const call = (over = {}) => ({ entity: 'individual', identification: 'first_in_first_out', parcels: [parcel], disposals: [sale],
+    other_discount_capital_gains: '0', other_capital_gains: '0', other_capital_losses: '0', prior_net_capital_losses: '0', year: '2025-26',
+    scope_confirmed: true, ...over });
+  const refused = (over, code, message) => assert.throws(() => calculations.cryptoCgt(call(over)), { code, message }, message.source);
+  refused({ parcels: [{ ...parcel, acquisition_cost: 15000 }] }, 'cgt_parcels.fact_invalid', /acquisition_cost must be a finite non-negative decimal string/);
+  refused({ parcels: [{ ...parcel, units: 100 }] }, 'cgt_parcels.fact_invalid', /units must be a decimal string above 0/);
+  const picked = (picks, parcels = [parcel]) => call({ identification: 'selected', parcels, disposals: [{ ...sale, parcels: picks }] });
+  assert.throws(() => calculations.cryptoCgt(picked(['P1'])), { code: 'cgt_parcels.fact_invalid', message: /parcels must be a non-empty list of objects/ });
+  assert.throws(() => calculations.cryptoCgt(picked([{ parcel: 'P1', units: '10' }, { parcel: 'P1', units: '10' }])),
+    { code: 'cgt_parcels.fact_conflict', message: /parcel P1 is selected twice/ });
+  assert.throws(() => calculations.cryptoCgt(picked([{ parcel: 'P2', units: '20' }], [parcel, { ...parcel, parcel: 'P2', acquired: '2025-12-01' }])),
+    { code: 'cgt_parcels.fact_conflict', message: /parcel P2 was acquired after the disposal/ });
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const words = calculations.cryptoCgtInputsText(call({ parcels: [{ ...parcel, how: 'income', market_value: '40', acquisition_cost: undefined }],
+    disposals: [{ ...sale, event: 'lost_or_stolen' }, { ...sale, event: 'chain_split_ended' }] }), aud);
+  assert.equal(words, '2025-26; a resident individual; 100 Coin A received as income 2025-07-05 for $40.00; '
+    + '20 Coin A lost or stolen on 2025-11-15, proceeds $6,000.00; 20 Coin A ended in a chain split on 2025-11-15, proceeds $6,000.00');
+  // A $3,000 gain that $5,000 of prior losses use up: no net capital gain or loss, $2,000 carried forward.
+  const form = { year: '2025-26', event: 'sale', date: '2025-11-15', units: '20', proceeds: '6000', prior: '5000', 'acquired-1': '2025-07-05', 'units-1': '100', 'cost-1': '15000' };
+  const r = calculations.cryptoCgtResult((name) => form[name] ?? '', aud);
+  assert.deepEqual(r.rows[r.principal], ['Net capital losses carried forward', '$2,000.00']);
+});
