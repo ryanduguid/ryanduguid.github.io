@@ -8520,15 +8520,22 @@ test('the Help to Buy page reproduces the australian-accounting fixtures', () =>
 
 test('the Help to Buy page agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./help-to-buy-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 35e295c /);
+  assert.match(engine, /at 5ede8c7 /);
   let refused = 0;
   let wider = 0;
   for (const { source, call, refused: code, ...want } of cases) {
     // The command refuses a day after 26 November 2026, when it read its figures; the page, checked on 29 November,
-    // takes the rest of 2026-27, so each such case must compute here.
+    // takes the rest of 2026-27, so each such case must end as the same call on 26 November does, its date apart.
     if (code === 'help_to_buy.date_uncovered') {
       wider += 1;
-      assert.ok(call.application_date > '2026-11-26' && calculations.helpToBuy(call).application_date === call.application_date, source);
+      const outcome = (given) => {
+        try {
+          const { application_date: _day, ...rest } = calculations.helpToBuy(given);
+          return rest;
+        } catch (e) { return e.code; }
+      };
+      assert.ok(call.application_date > '2026-11-26', source);
+      assert.deepEqual(outcome(call), outcome({ ...call, application_date: '2026-11-26' }), source);
       continue;
     }
     if (code) {

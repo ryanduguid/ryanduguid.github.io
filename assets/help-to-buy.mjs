@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Help to Buy, for an application in 2025-26 or 2026-27: the `help-to-buy` command of ryanduguid/australian-accounting
-// (main at 35e295c) ported line for line, with its inputs, conditions and refusal codes in the order the command checks
+// (main at 5ede8c7) ported line for line, with its inputs, conditions and refusal codes in the order the command checks
 // them. The command reads the Help to Buy Act 2024 (compilation 1, 21 February 2025) and the Help to Buy Program
 // Directions 2025 (F2025L00682, as made) ss 7, 8, 16, 17, 19, 21 and 25 on 26 November 2026, and Housing Australia's
 // indexed 2026-27 income thresholds; all were reread on 29 November 2026. The command refuses an application day after
