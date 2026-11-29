@@ -1382,7 +1382,6 @@ test('salary against dividends tool returns the page worked example and refuses 
 
 test('SGC and Payday Super tool returns the page worked example, supports quarterly law and refuses mismatched or unknown inputs', async () => {
   const tool = tools['sgc-payday'];
-  assert.match(tool.inputSchema.properties.nextPayday.description, /only if regular qualifying earnings were actually paid that day/);
   const r = await tool.execute({
     regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', receivedLate: '120',
     lateReceiptDate: '2026-08-25', assessmentDate: '2026-12-01',

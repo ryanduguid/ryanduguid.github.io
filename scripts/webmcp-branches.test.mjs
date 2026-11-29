@@ -41,6 +41,7 @@ test('the first home owner grant tool says why it computes no duty for a buildin
 test('the payday super tool ties next payday, determination and late receipt dates to the timing that uses them', async () => {
   const pay = { regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000' };
   const sgc = tools['sgc-payday'];
+  assert.match(sgc.inputSchema.properties.nextPayday.description, /only if regular qualifying earnings were actually paid that day/);
   await assert.rejects(sgc.execute({ ...pay, timing: 'out-of-cycle' }), { message: 'nextPayday is required for out-of-cycle timing.' });
   await assert.rejects(sgc.execute({ ...pay, timing: 'exceptional' }), { message: 'determinationDate is required for exceptional circumstances timing.' });
   await assert.rejects(sgc.execute({ ...pay, determinationDate: '2026-08-01' }), { message: 'determinationDate applies only to exceptional circumstances timing.' });
