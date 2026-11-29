@@ -829,6 +829,10 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+Object.assign(INPUTS, { gstFoodAmounts: (x) => calculations.gstFoodInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { gstFoodAmounts: { gst_free_sales: 'GST-free sales', other_sales: 'other sales', gst_free_purchases: 'GST-free purchases',
+  other_purchases: 'other purchases', trading_stock_input_tax_credits: 'trading stock input tax credits' } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1310,6 +1314,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { gstFoodAmounts: (f) => [calculations.gstFoodFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -8518,4 +8523,65 @@ test('the food retailer sample must fall within 1 June to 31 July for July to De
   const sampled = (start, end) => calculations.gstFoodRetailer({ ...call, purchases_sample: { start, end, gst_free: '29400.00', total: '60000.00' } });
   assert.equal(sampled('2025-07-04', '2025-07-31').amounts.gst_free_purchases, '46550.00');
   assert.throws(() => sampled('2025-07-05', '2025-08-01'), { code: 'gst_food_retailer_sam.sample_invalid' });
+});
+
+test('the food retailer page states the example its form works on arrival', () => {
+  const html = calculatorInclude('gst-food-retailer');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.gstFoodResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(result.tables.rates, [['sales norm percent', '50%'], ['purchases norm percent', '75%']]);
+  assert.equal(result.tables.steps.length, 4);
+  // Every eligibility field the form holds is one of the conditions of some method, named as the command names it.
+  const conditions = new Set(calculations.GST_FOOD_METHODS.flatMap((m) => calculations.gstFoodConditions(m).map(([key]) => key.replaceAll('_', '-'))));
+  for (const name of conditions) assert.ok(name in fields, name);
+});
+
+// Each method sends only the inputs it reads (the command refuses any other), so each form path is worked to an answer.
+test('the food retailer form sends each method only the inputs it reads', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('gst-food-retailer'));
+  const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const call = (more) => calculations.gstFoodFormInput((name) => ({ ...form, ...more })[name] ?? '');
+  const rural = page({ type: 'rural_convenience_store', 'fuel-sales': '20000.00', 'fuel-purchases': '18000.00', sales: '50000.00', purchases: '40000.00' });
+  assert.deepEqual(rural.rows.map((row) => row[1]), ['$6,750.00', '$43,250.00', '$6,600.00', '$33,400.00']);
+  assert.match(rural.inputs, /converter; fuel and post sales \$20,000\.00; fuel and post purchases \$18,000\.00/);
+  const pharmacy = page({ type: 'pharmacy', sales: '100000.00', purchases: '60000.00', pbs: '40000.00', 'non-pbs': '10000.00', otc: '50000.00',
+    'non-pbs-purchases': '10000.00', 'otc-purchases': '50000.00' });
+  assert.deepEqual([pharmacy.rows[0][1], pharmacy.rows[2][1]], ['$73,550.00', '$1,000.00']);
+  assert.deepEqual(pharmacy.tables.rates.at(-1), ['OTC purchases norm percent', '2%']);
+  assert.equal(call({ type: 'convenience_store', 'type-role': 'reseller' }).stock_role, 'reseller');
+  const connie = page({ method: 'stock_purchases_every_period', sales: '219500.00', purchases: '203000.00', 'free-purchases': '99470.00' });
+  assert.equal(connie.rows[0][1], '$107,555.00');
+  assert.equal(call({ method: 'stock_purchases_every_period', 'stock-role': 'converter' }).stock_role, 'converter');
+  const valda = page({ method: 'stock_purchases_five_percent', sales: '40000.00', purchases: '24000.00', 'free-purchases': '750.00',
+    'line-1-cost': '300.00', 'line-1-markup': '40', 'line-2-cost': '450.00', 'line-2-markup': '30' });
+  assert.equal(valda.rows[0][1], '$1,005.00');
+  assert.match(valda.inputs, /product line 1 \$300\.00 at 40% mark-up; product line 2 \$450\.00 at 30% mark-up; .*projected GST-free at most 5% yes/);
+  assert.deepEqual(call({ method: 'snapshot_five_percent', 'line-1-cost': '500.00', 'line-1-markup': '60' }).product_lines,
+    [{ gst_free_purchases: '500.00', markup_percent: '60' }]);
+  const sampled = call({ method: 'snapshot_five_percent', 'ps-start': '2025-06-01', 'ps-end': '2025-06-28', 'ps-free': '1.00', 'ps-total': '2.00',
+    'trading-started': '2025-07-01' });
+  assert.deepEqual([sampled.purchases_sample.total, sampled.gst_free_purchases, sampled.trading_started], ['2.00', undefined, '2025-07-01']);
+  const snapshot = call({ method: 'snapshot_every_period', 'free-purchases': '1.00', 'ss-start': '2025-07-01', 'ss-end': '2025-07-14', 'ss-free': '1.00',
+    'ss-total': '2.00', 'trading-started': '2025-07-01' });
+  assert.deepEqual([snapshot.gst_free_purchases, snapshot.sales_sample.end, snapshot.trading_started, snapshot.purchases_sample], ['1.00', '2025-07-14', '2025-07-01', undefined]);
+  assert.equal(call({ method: 'supermarket_sales_percentage', 'trading-started': '2025-07-01' }).trading_started, undefined);
+  const anita = page({ method: 'supermarket_sales_percentage', start: '2025-10-01', end: '2025-12-31', sales: '200000.00', purchases: '100000.00',
+    'free-sales': '60000.00', 'adequate-point-of-sale-equipment': 'yes', 'gst-turnover': '1800000.00' });
+  assert.deepEqual(anita.rows.at(-1), ['Trading stock input tax credits', '$6,363.64']);
+  assert.match(anita.inputs, /section 7\(3\) goods left out yes/);
+  const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
+    'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
+  assert.deepEqual(page(anil).rows, [['GST-free purchases', '$45,500.00'], ['Other purchases', '$19,500.00'], ['Trading stock input tax credits', '$1,772.73']]);
+  assert.match(page(anil).inputs, /purchases sample 3 July 2026 to 30 July 2026, \$10,500\.00 GST-free of \$15,000\.00/);
+  assert.equal(call(anil).total_sales, undefined);
+  const later = call({ ...anil, start: '2026-11-01', end: '2026-11-30', 'sample-of': 'first', 'trading-started': '2026-07-01', 'method-started': '2026-10-01' });
+  assert.deepEqual([later.purchases_sample, later.first_tax_period_sample.gst_free, later.trading_started, later.method_started],
+    [undefined, '10500.00', '2026-07-01', '2026-10-01']);
+  assert.match(calculations.gstFoodInputsText(call({ ...anil, 'method-started': '2026-10-01' }), aud), /method started 1 October 2026/);
+  assert.deepEqual(Object.keys(call({ method: 'stock_purchases_two_samples' })).filter((k) => k.endsWith('sample')), ['purchases_sample']);
+  assert.throws(() => page({ method: 'other' }), { code: 'gst_food_retailer_sam.method_invalid' });
 });

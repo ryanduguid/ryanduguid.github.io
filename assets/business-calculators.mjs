@@ -690,4 +690,5 @@ export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputs
 export { alcoholExcise, alcoholExciseResult, alcoholFormInput, alcoholInputsText, ALCOHOL_YEARS } from './alcohol-excise.mjs';
 export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
-export { gstFoodRetailer, gstFoodConditions, GST_FOOD_METHODS, GST_FOOD_YEARS } from './gst-food-retailer.mjs';
+export { gstFoodRetailer, gstFoodAmounts, gstFoodConditions, gstFoodFormInput, gstFoodInputsText, gstFoodResult, GST_FOOD_METHODS,
+  GST_FOOD_YEARS } from './gst-food-retailer.mjs';

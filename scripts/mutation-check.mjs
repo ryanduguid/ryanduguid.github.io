@@ -83,6 +83,7 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1496,6 +1497,17 @@ const MUTATIONS = [
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
+  { ...foodRetail, name: 'Food retailer $2 million turnover refused', find: 'lit(\'2000000\')) <= 0', replace: 'lit(\'2000000\')) < 0' },
+  { ...foodRetail, name: 'Food retailer hot bread purchases norm of 70%', find: '[\'hot_bread_shop\', [\'50\', \'75\']]', replace: '[\'hot_bread_shop\', [\'50\', \'70\']]' },
+  { ...foodRetail, name: 'Food retailer sample one day short', find: 'end - start + 1 !== days', replace: 'end - start !== days' },
+  { ...foodRetail, name: 'Food retailer sample a day past its window', find: 'start < low || end > high', replace: 'start < low || end > high + 1' },
+  { ...foodRetail, name: 'Food retailer credits at one-tenth', find: 'div(other, lit(\'11\'))', replace: 'div(other, lit(\'10\'))' },
+  { ...foodRetail, name: 'Food retailer pharmacy over-the-counter sales at 47%', find: 'percent(otc, lit(\'47.5\'))', replace: 'percent(otc, lit(\'47\'))' },
+  { ...foodRetail, name: 'Food retailer sales percentage from 10 September 2025', find: 'supermarket_sales_percentage: \'2025-09-09\'', replace: 'supermarket_sales_percentage: \'2025-09-10\'' },
+  { ...foodRetail, name: 'Food retailer restaurant method from 25 September 2026', find: 'restaurant_purchases_snapshot: \'2026-09-24\'', replace: 'restaurant_purchases_snapshot: \'2026-09-25\'' },
+  { ...foodRetail, name: 'Food retailer rural fuel and post sales kept in', find: 'percent(sub(sales, fuelSales), lit(s))', replace: 'percent(sales, lit(s))' },
+  { ...foodRetail, name: 'Food retailer mark-up left out', find: 'mul(cost, add(HUNDRED, markup))', replace: 'mul(cost, HUNDRED)' },
+  { ...foodRetail, name: 'Food retailer unread input accepted', find: 'if (key !== undefined) refuse(\'input.field_unknown\', `${key} is not an input of method', replace: 'if (key === null) refuse(\'input.field_unknown\', `${key} is not an input of method' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1513,6 +1525,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/gst-food-retailer-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',
