@@ -8505,6 +8505,16 @@ test('the GST corrections page agrees with the australian-accounting commands on
   assert.equal(refused, 245);
 });
 
+// F2023L01284 s 6(b), read 29 November 2026: 'the earlier tax period started on or after 1 July 2012'.
+test('a GST error from a period starting 1 July 2012 meets the start condition and one from the day before does not', () => {
+  const failing = (start) => calculations.gstErrorCorrection({ error_kind: 'credit', earlier_period_start: start,
+    earlier_return_due: '2012-08-28', lodged: '2025-12-28', current_gst_turnover: '0', net_debit_errors: '0', within_period_of_review: true,
+    compliance_activity: false, commissioner_permits: false, already_corrected: false, reckless_or_intentional: false,
+    credit_ceased_under_division_93: false, unrefundable_under_section_105_65: false, year: '2025-26', scope_confirmed: true }).failing_conditions;
+  assert.deepEqual(failing('2012-07-01'), []);
+  assert.deepEqual(failing('2012-06-30'), ['period_started_from_1_july_2012']);
+});
+
 test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
   assert.throws(() => calculations.gstCorrection('vat', {}), { message: 'Choose what to work out.' });
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
