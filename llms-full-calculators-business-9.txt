@@ -245,7 +245,7 @@ Calculate
 
 Enter each fact as established. The calculator works no amount of GST: it tests the conditions and dates.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $4,000.00. Correct in the later GST return Yes Debit error time limit 28 August 2026 Debit error value limit (less than) $12,500.00 Conditions not met None F2023L01284 s 8 provides only that an earlier-period error cannot be corrected by requesting an amendment of an assessment for a later tax period; this worksheet does not amend or revise an earlier assessment or activity statement.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $4,000.00. Debit error time limit 28 August 2026 Correct in the later GST return Yes Debit error value limit (less than) $12,500.00 Conditions not met None F2023L01284 s 8 provides only that an earlier-period error cannot be corrected by requesting an amendment of an assessment for a later tax period; this worksheet does not amend or revise an earlier assessment or activity statement.
 
 ## How the GST corrections calculator works
 
