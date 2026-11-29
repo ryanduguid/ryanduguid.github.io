@@ -508,11 +508,40 @@ fn windows_paths_errors_and_unc_resolution_match_python() {
         ("C:", "C:", false),
         ("/x", r"\x", false),
         ("C:/x", r"C:\x", true),
+        // A verbatim UNC drive runs to the share, as ntpath.splitroot reads it.
+        (r"\\?\UNC\server\share", r"\\?\UNC\server\share\", true),
+        (r"\\?\UNC\server\share\", r"\\?\UNC\server\share\", true),
+        ("//?/unc/server/share", r"\\?\unc\server\share\", true),
+        ("//?/UNC//share", r"\\?\UNC\\share\", true),
+        (r"\\?\UNC\server\share\x", r"\\?\UNC\server\share\x", true),
+        (r"\\?\UNC\", r"\\?\UNC\", true),
+        (r"\\?\UNC", r"\\?\UNC", true),
+        // Device drives, and a `?.` server, get no root.
+        ("//./pipe", r"\\.\pipe", true),
+        ("//?/C:", r"\\?\C:", true),
+        (r"\\?\C:\x", r"\\?\C:\x", true),
+        ("//?./share", r"\\?.\share", true),
+        ("//.?/share", r"\\.?\share\", true),
+        // Any character before a colon is a drive; a relative part that reads as one
+        // prints after `.\`.
+        ("1:/x", r"1:\x", true),
+        ("\u{e9}:/x", "\u{e9}:\\x", true),
+        ("\u{e9}:x", "\u{e9}:x", false),
+        ("/:x", r"\:x", false),
+        ("./C:", r".\C:", false),
+        ("./1:/x", r".\1:\x", false),
+        ("a/C:", r"a\C:", false),
     ] {
         let path = PyPath::new(text);
         assert_eq!(path.display(), shown, "{text}");
         assert_eq!(path.is_absolute(), absolute, "{text}");
     }
+    // Python: the share root has no name and is its own parent.
+    let share = PyPath::new(r"\\?\UNC\server\share\x");
+    assert_eq!(share.name(), "x");
+    assert_eq!(share.parent().display(), r"\\?\UNC\server\share\");
+    assert_eq!(share.parent().name(), "");
+    assert_eq!(share.parent().parent(), share.parent());
     for (code, expected) in [
         (4, "[Errno 24] Too many open files: 'f.txt'"),
         (6, "[Errno 9] Bad file descriptor: 'f.txt'"),
