@@ -128,7 +128,7 @@ const RULES = {
 /** The valuation rule's part of a result's inputs line: its name and the figures it reads.
  * @param {string} method @param {Function} money */
 function ruleSummary(method, money) {
-  const [name, price] = RULES[method] ?? ['', null];
+  const [name, price] = RULES[method];
   const notional = price === null || method === 'in-house-acquired' ? `, notional value ${money('notional')}` : '';
   return `${name}${price ? `, ${price} ${money('price')}` : ''}${notional}`;
 }

@@ -273,3 +273,34 @@ fn calculator_source_date_with_an_unknown_month_is_unreadable() {
         "tools/business-calculators/gst/index.html: unreadable date in 'Official comparison on 12 Smarch 2026'"
     ));
 }
+
+#[test]
+fn homepage_counts_the_calculator_pages() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let wrong = "index.html: the business calculators link must count 1 pages";
+    write(
+        root,
+        contracts::CALCULATOR_HUB_REL,
+        r#"<a href="/tools/business-calculators/gst/">GST</a>"#,
+    );
+    write(root, "tools/business-calculators/gst/index.html", "");
+    assert!(has(
+        &contracts::check_calculator_dates(root).unwrap(),
+        wrong
+    ));
+    for (shown, expected) in [("2", true), ("1", false)] {
+        write(
+            root,
+            "index.html",
+            &format!(
+                r#"<a href="/tools/business-calculators/">{shown} business calculators (GST)</a>"#
+            ),
+        );
+        assert_eq!(
+            has(&contracts::check_calculator_dates(root).unwrap(), wrong),
+            expected,
+            "{shown}"
+        );
+    }
+}
