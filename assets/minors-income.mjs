@@ -50,7 +50,7 @@ const gcd = (/** @type {bigint} */ a, /** @type {bigint} */ b) => {
 };
 /** @param {bigint} n @param {bigint} [d] @returns {[bigint, bigint]} */
 const q = (n, d = 1n) => {
-  const g = gcd(n, d) || 1n;
+  const g = gcd(n, d);
   return [n / g, d / g];
 };
 /** @typedef {[bigint, bigint]} Q */
@@ -63,11 +63,8 @@ const max = (/** @type {Q} */ x, /** @type {Q} */ y) => (gt(y, x) ? y : x);
 const percent = (/** @type {number} */ rate) => q(BigInt(rate), 100n);
 const ZERO = q(0n);
 const SCALES = new Map(Object.entries(RESIDENT_SCALES));
-/** Cents, half up (away from zero), as a number. @param {Q} value */
-const toCents = ([n, d]) => {
-  const whole = ((n < 0n ? -n : n) * 2n + d) / (2n * d);
-  return Number(n < 0n ? -whole : whole);
-};
+/** A non-negative amount in cents, half up, as a number. @param {Q} value */
+const toCents = ([n, d]) => Number((n * 2n + d) / (2n * d));
 
 /** The tax at a scale of [dollars the band starts above, rate per cent] on an amount in cents. */
 function scaleTax(/** @type {number[][]} */ scale, /** @type {Q} */ income) {

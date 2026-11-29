@@ -3,8 +3,8 @@
 
 // Notes, rows and refusals of the calculator engines that their opening examples and suites do not
 // reach: offsets, the surcharge and rebate, residency, pensions, rental property, owner pay, the
-// contractor screen, the SG charge, CGT, the franking account, luxury car tax, leases, deferred tax and
-// the R&D tax offset.
+// contractor screen, the SG charge, CGT, the franking account, luxury car tax, leases, deferred tax,
+// the R&D tax offset, the foreign income tax offset and minors' income.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,6 +16,8 @@ import { residencyDaysResult } from '../assets/residency-days.mjs';
 import { pensionMinimumResult } from '../assets/pension-minimum.mjs';
 import { rentalPropertyResult } from '../assets/rental-property-result.mjs';
 import { deferredTax } from '../assets/deferred-tax.mjs';
+import { foreignTaxOffset, parseDate } from '../assets/foreign-income-tax-offset.mjs';
+import { minorsIncome } from '../assets/minors-income.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const FORMS = new Map([
@@ -257,4 +259,59 @@ test('the R&D tax offset reads amounts as the command does: Python whitespace st
   const spaced = calculations.rdTaxOffset({ ...input, notional_deductions: `\u3000 ${input.notional_deductions}\t\u2029` });
   assert.deepEqual(spaced.amounts, calculations.rdTaxOffset(input).amounts);
   assert.throws(() => calculations.rdTaxOffset({ ...input, total_expenses: '1'.repeat(8193) }), { code: 'input.decimal_too_long' });
+});
+
+/** The code and message an engine call is refused with, or 'computed'. @param {() => unknown} call */
+const refusal = (call) => {
+  try {
+    call();
+  } catch (error) {
+    return `${error.code}: ${error.message}`;
+  }
+  return 'computed';
+};
+
+// A part-year resident's tax-free threshold for the worked foreign income tax offset limit is $13,464 plus $4,736 for each
+// month of residency over 12 (Income Tax Rates Act 1986 s 20(1)): resident from 17 April 2026, 3 months, $14,648. At the
+// 2025-26 resident rate of 16% from $18,201 to $45,000 (https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents),
+// $30,000 of taxable income bears ($30,000 - $14,648) x 16% = $2,456.32.
+test('the foreign income tax offset refuses unknown, missing and malformed inputs, and a residency period that is not an object', () => {
+  const worked = { year: '2025-26', foreign_tax_paid: '2000.00', nane_foreign_tax: '0.00', limit_method: 'worked', taxable_income: '30000',
+    disregarded_income: '10000.00', disregarded_deductions: '0.00', medicare_levy: '0.00', medicare_levy_assumed: '0.00',
+    residency_periods: [{ from: '2026-04-17', to: '2026-06-30' }] };
+  const { steps } = foreignTaxOffset(worked);
+  assert.deepEqual([steps.tax_free_threshold, steps.basic_income_tax], [14648, 2456.32]);
+  const code = (input) => refusal(() => foreignTaxOffset(input));
+  assert.equal(code({ ...worked, offset: '1' }), 'input.field_unknown: offset is not an input of foreign-income-tax-offset');
+  const { year: _year, ...noYear } = worked;
+  assert.equal(code(noYear), 'input.missing_field: year is required');
+  assert.equal(code({ ...worked, residency_periods: worked.residency_periods[0] }),
+    'foreign_income_tax_offset.residency_periods_invalid: residency_periods: must be a list of objects with from and to.');
+  for (const period of [null, ['2026-04-17', '2026-06-30'], '2026-04-17']) {
+    assert.equal(code({ ...worked, residency_periods: [period] }),
+      'foreign_income_tax_offset.residency_periods_invalid: residency_periods: period 1 must be an object with from and to.', String(period));
+  }
+  assert.equal(code({ ...worked, eligible_pensioner: 'yes' }), 'input.flag_invalid: eligible_pensioner must be true or false.');
+  // Dates are text in the form YYYY-MM-DD only: a list holding one is not.
+  assert.deepEqual([parseDate(['2026-04-17']), parseDate('17 April 2026'), parseDate('2026-04-17')], [null, null, 20560]);
+});
+
+// A prescribed minor's $1,000 of eligible taxable income in 2025-26, with no ordinary tax on it, bears 66% of the excess
+// over $416 (Income Tax Rates Act 1986 s 13(2)), $385.44, under 45% of $1,000.
+test('the minors’ income engine refuses amounts that are not text, text over 8,192 bytes and a ground that is not text', () => {
+  const call = (extra = {}) => ({ year: '2025-26', taxable_income: '1000', residency: 'resident', under_18_on_30_june: true,
+    excepted_person: 'none', excepted_income: [], trust_shares: [], other_assessable_income: '1000', deductions_exclusive: '0',
+    deductions_related: '0', apportionable_deductions: '0', special_income_component: false, ...extra });
+  assert.deepEqual([minorsIncome(call()).rule, minorsIncome(call()).taxEligible], ['resident_cap', 38544]);
+  const code = (extra) => refusal(() => minorsIncome(call(extra)));
+  const invalid = 'input.amount_invalid: Amounts must be finite non-negative Decimals, at most 2dp and 1e12.';
+  assert.equal(code({ taxable_income: 1000 }), invalid);
+  assert.equal(code({ deductions_related: 0 }), invalid);
+  // An object is refused as an amount, not read as the unreadable text it would print as.
+  assert.equal(code({ taxable_income: {} }), invalid);
+  assert.equal(code({ other_assessable_income: '1'.repeat(8193) }), 'input.decimal_too_long: Decimal input exceeds 8192 bytes.');
+  // 8,192 bytes are read: 1,000 written with 8,188 leading zeros.
+  assert.equal(minorsIncome(call({ other_assessable_income: `${'0'.repeat(8188)}1000` })).total, 38544);
+  assert.equal(code({ excepted_person: 5 }),
+    'minors_income.excepted_person_invalid: excepted_person must be none or a ground of ITAA 1936 s 102AC(2).');
 });
