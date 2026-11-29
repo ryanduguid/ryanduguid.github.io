@@ -92,8 +92,7 @@ export function landTaxTool(kit, landTaxYear) {
         place, taxableLandValue, rates = 'general', foreignOrAbsentee = false,
         surchargeLandValue, perthMetropolitanRegion = false,
       } = input;
-      const placeData = LAND_TAX_PLACES.get(place);
-      if (!placeData) throw new Error('Choose a state or territory.');
+      const placeData = /** @type {NonNullable<ReturnType<typeof LAND_TAX_PLACES.get>>} */ (LAND_TAX_PLACES.get(place));
       const separate = foreignOrAbsentee && placeData.surchargeBase === 'separate';
       requireWhen(separate, surchargeLandValue, 'surchargeLandValue', 'when foreignOrAbsentee is true in AU-NSW or AU-TAS');
       const r = landTaxYear(String(taxableLandValue), placeData, {
@@ -142,10 +141,9 @@ export function transferDutyTool(kit, calculate) {
       buyer: choice(['general', 'established', 'new'], '"general" (or omitted), "established" (eligible first home buyer, established home) or "new" (eligible first home buyer, new home).'),
     }, ['place', 'dutiableValue']),
     run({ place, dutiableValue, buyer = 'general' }) {
-      const scale = DUTY_SCALES.get(place);
-      if (!scale) throw new Error('Choose a state or territory.');
+      const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
       const general = calculate.transferDuty(String(dutiableValue), scale);
-      const [over = '', to = '', base = '', rate = '', rule = ''] = scale.at(general.bracket) ?? [];
+      const [over = '', to = '', base = '', rate = '', rule = ''] = /** @type {string[]} */ (scale.at(general.bracket));
       const firstHome = buyer === 'general'
         ? null
         : calculate.firstHomeDuty(String(dutiableValue), scale, place, buyer);
