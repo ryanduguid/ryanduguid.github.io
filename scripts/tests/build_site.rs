@@ -261,14 +261,10 @@ fn the_server_builds_and_minifies_a_site_without_a_prebuilt_directory() {
     }
     let source = tempfile::tempdir().unwrap();
     std::fs::create_dir(source.path().join("assets")).unwrap();
-    let json = "{ \"a\": 1 }\n";
-    std::fs::write(source.path().join("assets/d.json"), json).unwrap();
+    let css = "body {\n  color: red;\n}\n";
+    std::fs::write(source.path().join("assets/c.css"), css).unwrap();
     let site = site_tools::serve_site::site_dir(&repository(), source.path(), None).unwrap();
     assert_eq!(site, site_tools::py::resolve(source.path()).join("_site"));
-    let minified = std::fs::read_to_string(site.join("assets/d.json")).unwrap();
-    assert!(minified.len() < json.len(), "{minified:?}");
-    assert_eq!(
-        serde_json::from_str::<serde_json::Value>(&minified).unwrap(),
-        serde_json::json!({"a": 1})
-    );
+    let minified = std::fs::read_to_string(site.join("assets/c.css")).unwrap();
+    assert!(minified.contains("body{color:red}"), "{minified:?}");
 }
