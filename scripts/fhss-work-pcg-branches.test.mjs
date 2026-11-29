@@ -44,6 +44,7 @@ test('FHSS contribution estimates refuse dates, amounts and rows it cannot count
     [[{ ...paid('2020-07-15'), note: 'x' }], 'fhss.contributions_invalid'],
     [[paid('2017-06-30')], 'fhss.contribution_out_of_period'],
     [[paid('2020-07-15', '1500', 'spouse')], 'fhss.contribution_kind_invalid'],
+    [[paid('2020-07-15', '0')], 'input.amount_invalid'],
   ];
   for (const [contributions, code] of refused) {
     assert.throws(() => fhss(estimate(contributions)), { code }, JSON.stringify(contributions));
@@ -53,6 +54,14 @@ test('FHSS contribution estimates refuse dates, amounts and rows it cannot count
   assert.throws(() => fhss(estimate([paid('2020-07-15')], { deductions: 'none' })), { code: 'fhss.deductions_invalid' });
   assert.throws(() => fhss(estimate([paid('2020-07-15')], { determinationRequested: '2018-06-30' })),
     { code: 'fhss.determination_requested_invalid' });
+  assert.throws(() => fhss(estimate([paid('2020-07-15')], { deductions: [{ financial_year: '2019-20', amount: '1' }] })),
+    { code: 'fhss.deductions_invalid', message: "The deduction for 2019-20 exceeds this year's personal contributions." });
+});
+
+test('FHSS refuses a marginal withholding basis without a rate from 0% to 45%', () => {
+  for (const marginalPercent of [undefined, '46', '12.']) {
+    assert.throws(() => fhss({ ...stated, withholdingBasis: 'marginal', marginalPercent }), { code: 'input.fraction_invalid' });
+  }
 });
 
 const fhssForm = (changes) => formReader(readFileSync('_includes/calculators/fhss.html', 'utf8'), { scope: 'yes', 'withholding-basis': 'unable', 'debt-offset': '0', transition: '',
@@ -75,6 +84,67 @@ test('the FHSS estimate form refuses a line without a date, amount and kind, and
   assert.throws(() => fhssResult(fhssForm({ contributions: '2020-07-15,1500,personal', deductions: '2020-21,' }), aud),
     { message: 'Personal deductions, line 1: enter financial_year, amount.' });
   assert.throws(() => fhssResult(fhssForm({ contributions: 'x'.repeat(600001) }), aud), { message: 'Contributions is too long.' });
+});
+
+test('the FHSS estimate table orders capped, split and same-day contributions', () => {
+  const r = fhssResult(fhssForm({ deductions: '2020-21,400', contributions: [
+    '2017-08-01,15000,employer_voluntary', '2017-08-01,100,employer_voluntary', '2020-07-15,1000,personal',
+    '2020-07-15,200,employer_voluntary', '2021-08-01,300,employer_voluntary', '2021-08-01,500,personal'].join('\n') }), aud);
+  const table = r.tables['fhss-contributions'];
+  // The 2017-18 cap leaves nothing for the second same-day payment; the partly deducted personal
+  // contribution splits, with its earnings shown once; a same-day personal payment counts first.
+  assert.deepEqual(table.map((row) => row.slice(0, 5)), [
+    ['2017-08-01 · Salary sacrifice', 'Concessional', '$15,000.00', '$15,000.00', '2017-07-01'],
+    ['2017-08-01 · Salary sacrifice', 'Concessional', '$100.00', '$0.00', ''],
+    ['2020-07-15 · Personal', 'Non-concessional', '$600.00', '$600.00', '2020-07-01'],
+    ['2020-07-15 · Personal', 'Concessional', '$400.00', '$400.00', '2020-07-01'],
+    ['2020-07-15 · Salary sacrifice', 'Concessional', '$200.00', '$200.00', '2020-07-01'],
+    ['2021-08-01 · Personal', 'Non-concessional', '$500.00', '$500.00', '2021-08-01'],
+    ['2021-08-01 · Salary sacrifice', 'Concessional', '$300.00', '$300.00', '2021-08-01']]);
+  assert.equal(table[1][5], '$0.00');
+  assert.equal(table[3][5], '');
+  assert.notEqual(table[2][5], '');
+});
+
+const statedForm = (changes) => fhssForm({ mode: 'stated', 'determination-date': '2025-06-20', concessional: '8500',
+  'non-concessional': '5000', 'associated-earnings': '850', ...changes });
+
+test('the FHSS determination form reports an actual release and the actual amount withheld', () => {
+  const r = fhssResult(statedForm({ 'requested-amount': '12000', 'actual-release': '10000', 'release-request-date': '2025-07-01',
+    'withholding-basis': 'actual', 'withholding-amount': '1000' }), aud);
+  const rows = new Map(r.rows);
+  assert.equal(rows.get('Amount requested'), '$12,000.00');
+  assert.equal(rows.get('Actual gross release'), '$10,000.00');
+  assert.equal(rows.get('Assessable FHSS released amount'), '$5,000.00');
+  assert.equal(rows.get('Income year of the release request'), '2025-26');
+  assert.equal(rows.get('PAYG withheld'), '$1,000.00');
+  assert.equal(rows.get('Amount paid to you'), '$9,000.00');
+  assert.equal(rows.has('Total eligible contribution limit'), false);
+  assert.equal(r.inputs, 'Amounts from the ATO determination, determination 2025-06-20 (2024-25), release request 2025-07-01, actual PAYG withholding entered');
+  assert.equal(r.note, '');
+  assert.deepEqual(r.tables, {});
+});
+
+test('the FHSS determination form leaves unknown withholding open and asks which rules apply', () => {
+  const r = fhssResult(statedForm({ 'determination-date': '2024-06-20', 'withholding-basis': 'unknown' }), aud);
+  const rows = new Map(r.rows);
+  assert.equal(rows.get('Amount assumed requested'), '$14,350.00');
+  assert.equal(rows.get('PAYG withheld'), 'Unknown');
+  assert.equal(rows.get('Release after withholding'), 'Unknown');
+  assert.equal(rows.get('Estimated amount paid to you'), 'Unknown');
+  assert.equal(rows.has('FHSS tax if no qualifying contract or recontribution'), false);
+  assert.match(r.note, /^The assessable amount uses the assumed gross release\. .* The net release and minimum recontribution need the withholding amount\. Confirm which rules apply/);
+});
+
+test('the FHSS determination form estimates marginal withholding on an item 30 release', () => {
+  const r = fhssResult(statedForm({ 'determination-date': '2024-06-20', transition: 'item30', 'actual-release': '14350',
+    'release-request-date': '2024-07-01', 'withholding-basis': 'marginal', 'marginal-percent': '32.5' }), aud);
+  const rows = new Map(r.rows);
+  // ($14,350 - $5,000) x (32.5% + 2% - 30%) = $420.75, cents dropped.
+  assert.equal(rows.get('Estimated PAYG withholding'), '$420.00');
+  assert.equal(rows.get('Estimated amount paid to you'), '$13,930.00');
+  assert.match(r.inputs, /, marginal rate plus the ordinary Medicare levy, less the 30% offset \(marginal rate 32\.5%\)$/);
+  assert.equal(r.note, 'PAYG withholding is an estimate. Item 30 release: the purchase, recontribution and FHSS tax rules do not apply to this release');
 });
 
 const work = (changes) => workExpensesResult(formReader(readFileSync('_includes/calculators/work-expenses.html', 'utf8'), { scope: 'yes', ...changes }), aud);
