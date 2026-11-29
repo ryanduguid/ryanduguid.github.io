@@ -7,7 +7,7 @@
 // The commands read the A New Tax System (Goods and Services Tax) (Correcting GST Errors) Determination 2023
 // (F2023L01284) ss 4, 6 to 8, the GST Act compilation 96 (C2026C00081) ss 29-10, 29-80, 93-5 to 93-15, the GST
 // Regulations 2019 compilation 5 (F2025C01015) reg 29-80.01 and the Taxation Administration Act 1953 Sch 1
-// s 155-35, all on 24 November 2026.
+// s 155-35, all on 24 November 2026 and reread on 29 November 2026.
 
 import { addMonths, dateArg, field, flag, formatDay, money, readFields, refuse, scope } from './aa-command.mjs';
 
