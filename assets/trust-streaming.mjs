@@ -198,8 +198,9 @@ function trustAmounts(input) {
   const netFranked = franked - frankedDeductions;
   const netIncome = otherNet + remaining + netFranked + credits;
   if (netIncome <= 0n) refuse('The trust has no net income, so Division 6 assesses nobody on it.');
-  // Net income of franking credits alone, with nothing streamed, would leave the reduction dividing by nil.
-  if (netIncome - credits <= 0n) {
+  // Below nil, net income without credits 'falls short of' even a nil streamed sum and the reduction would divide by nil.
+  // At nil it falls short only of a streamed sum above nil (ss 115-225(2), 207-37(2)); with nothing streamed no reduction applies.
+  if (netIncome - credits < 0n || (netIncome - credits === 0n && remaining + netFranked > 0n)) {
     refuse('Net income without franking credits is nil or below: the rateable reduction in sections 115-225(3) and 207-37(3) is not settled for that case.');
   }
   return { otherIncome, otherNet, franked, credits, gain, remaining, gainIncome, concessions, rows, netFranked,
