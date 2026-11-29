@@ -41,8 +41,8 @@ const longDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
 /** @param {number} day @returns {string} '11 August 2026' */
 const plainDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
   { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {number} year */
-const yearDays = (year) => (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 366 : 365);
+/** @param {number} year from 2026 to 2031, where every fourth year is a leap year */
+const yearDays = (year) => (year % 4 === 0 ? 366 : 365);
 
 /** A date field as a day number, refused unless it is a real date from `from` to `to`.
  * @param {unknown} value @param {string} what @param {string} from @param {string} to */
@@ -161,7 +161,8 @@ function gicRates(from, to, assumed) {
   /** @type {Array<[number, number]>} */
   const rates = [];
   for (let day = from; day <= to; day += 1) {
-    const rate = day >= tableEnd ? assumed : quarters.filter(([start]) => start <= day).pop()?.[1] ?? assumed;
+    // The table starts in 1999, before any payday.
+    const rate = day >= tableEnd ? assumed : /** @type {number[]} */ (quarters.filter(([start]) => start <= day).pop())[1];
     rates.push([rate, yearDays(new Date(day * DAY).getUTCFullYear())]);
   }
   return { rates, assumedDays: Math.max(0, to - Math.max(from, tableEnd) + 1) };
@@ -219,7 +220,8 @@ export function paydaySuperCharge(inputs) {
   if (inputs.disclosure === 'lodged') {
     const lodged = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', inputs.payday,
       isoOf(assessment - 1));
-    upliftPercent -= DISCLOSURE.find(([upTo]) => lodged - qe <= upTo)?.[1] ?? 0;
+    // DISCLOSURE ends at Infinity, so a band always matches.
+    upliftPercent -= /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => lodged - qe <= upTo))[1];
   } else if (inputs.disclosure !== 'none') {
     throw new Error('Choose whether an approved voluntary disclosure statement was lodged before the assessment day.');
   }
@@ -331,7 +333,7 @@ export function sgcPaydayResult(value, aud) {
     late: value('late'), received: value('received'), assessment: value('assessment'), assessed: value('assessed'),
     disclosure: value('disclosure'), lodged: value('disclosed'), assumedRate: value('assumed-rate') });
   const r = paydaySuperCharge(inputs);
-  const timing = TIMING[inputs.timing] ?? '';
+  const timing = TIMING[inputs.timing];
   const extra = `${inputs.timing.includes('out-of-cycle') ? `, regular qualifying earnings paid ${plainDay(dayOf(inputs.nextPayday))}` : ''}`
     + `${inputs.timing.includes('exceptional') ? `, determination made ${plainDay(dayOf(inputs.determination))}` : ''}`;
   const stated = `payday ${plainDay(dayOf(inputs.payday))}, ${timing}${extra}, qualifying earnings ${money('earnings')}`

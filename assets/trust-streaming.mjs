@@ -40,8 +40,9 @@ const add = (a, b) => [a[0] * b[1] + b[0] * a[1], a[1] * b[1]];
 const sub = (a, b) => [a[0] * b[1] - b[0] * a[1], a[1] * b[1]];
 /** @param {Fraction} a @param {Fraction} b @returns {Fraction} */
 const mul = (a, b) => [a[0] * b[0], a[1] * b[1]];
-/** @param {Fraction} a @param {Fraction} b @returns {Fraction} */
-const div = (a, b) => (b[0] < 0n ? [-a[0] * b[1], a[1] * -b[0]] : [a[0] * b[1], a[1] * b[0]]);
+/** Each caller divides only by an amount it has checked is above nil, so the denominator stays positive.
+ * @param {Fraction} a @param {Fraction} b @returns {Fraction} */
+const div = (a, b) => [a[0] * b[1], a[1] * b[0]];
 /** @param {Fraction} a */
 const sign = (a) => (a[0] > 0n ? 1 : a[0] < 0n ? -1 : 0);
 /** @param {Fraction} a @param {Fraction} b */
@@ -197,7 +198,8 @@ function trustAmounts(input) {
   const netFranked = franked - frankedDeductions;
   const netIncome = otherNet + remaining + netFranked + credits;
   if (netIncome <= 0n) refuse('The trust has no net income, so Division 6 assesses nobody on it.');
-  if (netIncome - credits <= 0n && remaining + netFranked > 0n) {
+  // Net income of franking credits alone, with nothing streamed, would leave the reduction dividing by nil.
+  if (netIncome - credits <= 0n) {
     refuse('Net income without franking credits is nil or below: the rateable reduction in sections 115-225(3) and 207-37(3) is not settled for that case.');
   }
   return { otherIncome, otherNet, franked, credits, gain, remaining, gainIncome, concessions, rows, netFranked,
