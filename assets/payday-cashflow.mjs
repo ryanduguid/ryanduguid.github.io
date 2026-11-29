@@ -112,8 +112,9 @@ const longDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
 /** @param {number} day @returns {string} '11 August 2026' */
 const plainDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
   { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {number} n @param {string} word */
-const count = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`;
+/** Never 1: the fund's 7 business days after a payday in the quarter end well before the quarterly
+ * date, so every count here is plural. @param {number} n @param {string} word */
+const count = (n, word) => `${n.toLocaleString('en-AU')} ${word}s`;
 
 /** The inputs as the page states them.
  * @param {CashflowInputs} inputs @param {(amount: number) => string} aud */
