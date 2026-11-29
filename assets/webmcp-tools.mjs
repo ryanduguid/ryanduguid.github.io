@@ -572,7 +572,8 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS' | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
  *   | 'smsfTax' | 'SMSF_YEARS'
- *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'>} calculate */
+ *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
+ *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),

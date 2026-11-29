@@ -4,6 +4,8 @@
 // WebMCP tool descriptors for Business Calculators Cohort F (the 4 calculators added on 26 November 2026):
 // SMSF tax, trading stock, prepayments and alcohol excise. Imported by assets/webmcp-tools.mjs.
 
+import { consolidationEliminationsTool } from './webmcp-consolidation-eliminations.mjs';
+
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
@@ -197,7 +199,7 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
  * Business Calculators Cohort F (the 4 tools added 26 November 2026), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'smsfTax' | 'SMSF_YEARS' | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS'
- *   | 'alcoholExcise' | 'ALCOHOL_YEARS'>} calculate
+ *   | 'alcoholExcise' | 'ALCOHOL_YEARS' | 'consolidationEliminations' | 'CONSOLIDATION_YEARS'>} calculate
  */
 export function businessCohortFTools(kit, calculate) {
   return {
@@ -205,5 +207,6 @@ export function businessCohortFTools(kit, calculate) {
     'trading-stock': tradingStockTool(kit, calculate.tradingStock, calculate.TRADING_STOCK_YEARS),
     prepayments: prepaymentsTool(kit, calculate.prepayments, calculate.PREPAYMENT_YEARS),
     'alcohol-excise': alcoholExciseTool(kit, calculate.alcoholExcise, calculate.ALCOHOL_YEARS),
+    'consolidation-eliminations': consolidationEliminationsTool(kit, calculate),
   };
 }
