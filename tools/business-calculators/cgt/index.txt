@@ -68,7 +68,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00 gives an individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator opens on these inputs.
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
 
 ## Boundary cases
 

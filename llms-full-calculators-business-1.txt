@@ -224,7 +224,7 @@ The GST calculator does not decide whether a supply is taxable, whether you must
 
 ## Worked example
 
-A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator opens on these inputs.
+A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator above opens on this case.
 
 ## Boundary cases
 

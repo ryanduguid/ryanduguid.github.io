@@ -63,7 +63,7 @@ Duty on a trust acquisition, a landholder or corporate trustee acquisition, a le
 
 ## Worked example
 
-General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator opens on these inputs.
+As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 

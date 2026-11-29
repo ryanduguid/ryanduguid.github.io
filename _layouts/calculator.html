@@ -65,7 +65,7 @@
 {% include calculators/{{ page.calculator }}.html %}
 {% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}        <section aria-labelledby="worked-example">
           <h2 id="worked-example">Worked example</h2>
-          <p>{{ worked | escape }} The calculator opens on these inputs.</p>
+          <p>{{ worked | escape }} The calculator above opens on this case.</p>
         </section>
 {% endif %}        <section aria-labelledby="boundary-cases">
           <h2 id="boundary-cases">Boundary cases</h2>

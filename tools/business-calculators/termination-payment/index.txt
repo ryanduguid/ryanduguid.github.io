@@ -36,7 +36,7 @@ The calculator does not decide whether a termination is a genuine redundancy, wh
 
 ## Worked example
 
-For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator opens on these inputs.
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator above opens on this case.
 
 ## Boundary cases
 

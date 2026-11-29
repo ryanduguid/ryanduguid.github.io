@@ -10096,7 +10096,7 @@ The GST calculator does not decide whether a supply is taxable, whether you must
 
 ## Worked example
 
-A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator opens on these inputs.
+A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11153,7 +11153,7 @@ The calculator does not decide whether a business is a small business entity or 
 
 ## Worked example
 
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator opens on these inputs.
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11223,7 +11223,7 @@ The calculator does not decide whether a payment or loan is a Division 7A loan, 
 
 ## Worked example
 
-A $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator opens on these inputs.
+As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11311,7 +11311,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-Under the statutory formula, a $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT. The calculator opens on these inputs.
+A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12961,7 +12961,7 @@ The calculator does not work out instalment income, the tax on it or whether you
 
 ## Worked example
 
-Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator opens on these inputs.
+Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13158,7 +13158,7 @@ The calculator does not decide whether a termination is a genuine redundancy, wh
 
 ## Worked example
 
-For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator opens on these inputs.
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13253,7 +13253,7 @@ Joint ownership, grouping of related companies and the apportionment of the tax 
 
 ## Worked example
 
-New South Wales land tax at the general rates on $1,100,000 of taxable land value, averaged over three years, is $500 for the year. The calculator opens on these inputs.
+As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13385,7 +13385,7 @@ Duty on a trust acquisition, a landholder or corporate trustee acquisition, a le
 
 ## Worked example
 
-General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator opens on these inputs.
+As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13872,7 +13872,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator opens on these inputs.
+A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14011,7 +14011,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident paid $75,000 a year plus super in 2025-26 takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator opens on these inputs.
+A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14200,7 +14200,7 @@ Confirm the figure with the ATO’s Study and training loan repayment calculator
 
 ## Worked example
 
-In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator opens on these inputs.
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14324,7 +14324,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-A sole trader with $20,000.00 of profit on top of $60,000.00 of wages in 2026-27 should set aside $5,939.00 a year, or $1,484.75 a quarter. The calculator opens on these inputs.
+An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14409,7 +14409,7 @@ Confirm the figures with your Division 293 notice from the ATO or a registered t
 
 ## Worked example
 
-In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator opens on these inputs.
+In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15303,7 +15303,7 @@ Confirm the figures with the ATO’s tax withheld calculator or a registered tax
 
 ## Worked example
 
-An employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator opens on these inputs.
+As at 19 November 2026, a resident employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15401,7 +15401,7 @@ Confirm the figures with your employer’s salary packaging provider or a regist
 
 ## Worked example
 
-An employee of a public benevolent institution or health promotion charity on $70,000.00 in 2026-27 who packages $15,899.93 of benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator opens on these inputs.
+A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15515,7 +15515,7 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 
 ## Worked example
 
-Under the electric car exemption, a resident on $100,000.00 who novates a $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator opens on these inputs.
+A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15601,7 +15601,7 @@ Confirm the figure with the revenue office or a registered tax agent before rely
 
 ## Worked example
 
-A New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator opens on these inputs.
+As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15694,7 +15694,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge. The calculator opens on these inputs.
+A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge: $0.53 of notional earnings and a 40% uplift of $0.21. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with no disqualifying ATO assessment or estimate and no approved voluntary disclosure. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16695,7 +16695,7 @@ Not covered: the rates of RSA providers and pooled development funds (subsection
 
 ## Worked example
 
-A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator opens on these inputs.
+A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -18148,7 +18148,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00 gives an individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator opens on these inputs.
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
 
 ## Boundary cases
 

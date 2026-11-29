@@ -46,7 +46,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge. The calculator opens on these inputs.
+A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge: $0.53 of notional earnings and a 40% uplift of $0.21. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with no disqualifying ATO assessment or estimate and no approved voluntary disclosure. The calculator above opens on this case.
 
 ## Boundary cases
 

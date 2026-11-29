@@ -343,7 +343,7 @@ Not covered: the rates of RSA providers and pooled development funds (subsection
 
 ## Worked example
 
-A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator opens on these inputs.
+A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
 
 ## Boundary cases
 
