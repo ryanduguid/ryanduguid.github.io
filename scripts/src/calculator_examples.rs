@@ -58,6 +58,37 @@ fn piece(value: &Value, plain: bool) -> Option<Piece> {
     }
 }
 
+/// A fraction such as `0.045` as the percentage it is, `4.5%`, moving the point exactly;
+/// `None` for a negative amount or other text.
+fn percent(value: &Value) -> Option<Piece> {
+    let text = match value {
+        Value::Number(number) => number.to_string(),
+        Value::String(text) => text.clone(),
+        _ => return None,
+    };
+    let (false, whole, fraction) = decimal(&text)? else {
+        return None;
+    };
+    let fraction = format!("{fraction:0<2}");
+    let (hundredths, rest) = fraction.split_at(2);
+    let whole = format!("{whole}{hundredths}");
+    let whole = match whole.trim_start_matches('0') {
+        "" => "0",
+        digits => digits,
+    };
+    Some(Piece::Text(match rest.trim_end_matches('0') {
+        "" => format!("{whole}%"),
+        rest => format!("{whole}.{rest}%"),
+    }))
+}
+
+/// The income year, 1 July to 30 June, that holds an ISO date: `2026-11-19` is `2026-27`.
+fn income_year(value: &Value) -> Option<Piece> {
+    let date = value.as_str()?.parse::<jiff::civil::Date>().ok()?;
+    let start = date.year() - i16::from(date.month() < 7);
+    Some(Piece::Text(format!("{start}-{:02}", (start + 1) % 100)))
+}
+
 /// `-1087.7` as its sign, whole digits and fraction digits; `None` for other text.
 fn decimal(text: &str) -> Option<(bool, &str, &str)> {
     let (negative, digits) = text.strip_prefix('-').map_or((false, text), |d| (true, d));
@@ -227,7 +258,8 @@ fn negative(value: &Value, words: &str) -> Result<Piece> {
     }
 }
 
-/// Fill `{path}`, `{path|n}`, `{path=expected:words}` and `{path<0:words}` from the case: only its
+/// Fill `{path}`, `{path|n}`, `{path|%}`, `{checked|fy}`, `{path=expected:words}` and
+/// `{path<0:words}` from the case: only its
 /// `call.` and `result.` paths and the calculator's `checked` date, never its
 /// hand-written title, input or output. Amounts show cents only when one does.
 fn render(template: &str, case: &Value) -> Result<String> {
@@ -249,7 +281,10 @@ fn render(template: &str, case: &Value) -> Result<String> {
         if claim.is_some() && sign.is_some() {
             return Err(format!("holds both <0: and = in {{{field}}}"));
         }
-        let (path, plain) = path.strip_suffix("|n").map_or((path, false), |p| (p, true));
+        let (path, form) = ["|n", "|%", "|fy"]
+            .into_iter()
+            .find_map(|f| path.strip_suffix(f).map(|p| (p, f)))
+            .unwrap_or((path, ""));
         if !(path == "checked" || path.starts_with("call.") || path.starts_with("result.")) {
             return Err(format!(
                 "reads {{{field}}}: only call., result. and checked are filled"
@@ -279,7 +314,13 @@ fn render(template: &str, case: &Value) -> Result<String> {
             }
             (None, None) => {
                 figure = true;
-                piece(value, plain).ok_or(format!("cannot state {{{field}}}"))?
+                match form {
+                    "|%" => percent(value),
+                    "|fy" if path == "checked" => income_year(value),
+                    "|fy" => None,
+                    _ => piece(value, form == "|n"),
+                }
+                .ok_or(format!("cannot state {{{field}}}"))?
             }
         });
         rest = &rest[end + 1..];

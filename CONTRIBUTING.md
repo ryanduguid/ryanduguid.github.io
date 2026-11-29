@@ -594,10 +594,11 @@ Each calculator states one worked example in a section before its boundary cases
 and at the end of its `llms.txt` entry. The section sits below the calculator so the
 form still opens within a phone's first screen. Its boundary cases declare it as `"example": "..."`, a sentence
 that fills `{call.0.year}` or `{result.tax}` from the first case, the one the form
-opens on (`{path|n}` copies a number as it is; other numbers are money, negatives in
+opens on (`{path|n}` copies a number as it is, `{path|%}` states a fraction such as
+`0.045` as `4.5%`; other numbers are money, negatives in
 brackets, and ISO dates read as long dates). `{checked}` gives the calculator's
-`checked` date, so a figure that rests on a rate or threshold set each year names its
-year or an as-at date; a `checked` that is not a real calendar date written
+`checked` date and `{checked|fy}` the income year that holds it, so a figure that rests
+on a rate or threshold set each year names its year or an as-at date; a `checked` that is not a real calendar date written
 `YYYY-MM-DD` is refused.
 `{path=expected:words}` states the typed words only while the case holds exactly
 `expected` there (`true`, `false` and `null` only as those JSON values), so an
