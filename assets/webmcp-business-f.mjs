@@ -208,9 +208,9 @@ export function businessCohortFTools(kit, calculate) {
   return {
     'smsf-tax': smsfTaxTool(kit, calculate.smsfTax, calculate.SMSF_YEARS),
     'trading-stock': tradingStockTool(kit, calculate.tradingStock, calculate.TRADING_STOCK_YEARS),
-    'thin-capitalisation': thinCapitalisationTool(kit, calculate),
     prepayments: prepaymentsTool(kit, calculate.prepayments, calculate.PREPAYMENT_YEARS),
     'alcohol-excise': alcoholExciseTool(kit, calculate.alcoholExcise, calculate.ALCOHOL_YEARS),
+    'thin-capitalisation': thinCapitalisationTool(kit, calculate),
     'consolidation-eliminations': consolidationEliminationsTool(kit, calculate),
   };
 }

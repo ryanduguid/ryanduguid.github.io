@@ -70,7 +70,9 @@ export const shown = (a) => {
 const SPACE = /^[\t\n\v\f\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
 
 /** @param {string} code @param {string} why @returns {never} */
-const bad = (code, why) => refuse(CODE + code, why);
+function bad(code, why) {
+  return refuse(CODE + code, why);
+}
 
 /** @param {unknown} v @param {string} what @param {readonly string[]} keys @returns {Record<string, unknown>} */
 function object(v, what, keys) {

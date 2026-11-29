@@ -24,7 +24,7 @@ const lit = (text) => {
   return { neg: false, c: BigInt(whole + frac), e: -frac.length };
 };
 const ZERO = lit('0');
-const ten = (n) => 10n ** BigInt(n);
+const ten = (/** @type {number} */ n) => 10n ** BigInt(n);
 /** Rounded to the context, a half to even. @param {boolean} neg @param {bigint} c @param {number} e @returns {D} */
 function fix(neg, c, e) {
   const digits = String(c).length;
@@ -100,7 +100,10 @@ const total = (values) => values.reduce(add, ZERO);
 
 // The command's input checks.
 /** A finite decimal, as every caller has checked. @param {import('./aa-command.mjs').Dec} dec @returns {D} */
-const fromDec = (dec) => ({ neg: dec.negative, c: dec.coefficient, e: dec.exponent });
+const fromDec = (dec) => {
+  const d = /** @type {{negative: boolean, coefficient: bigint, exponent: number}} */ (dec);
+  return { neg: d.negative, c: d.coefficient, e: d.exponent };
+};
 /** `money`: a decimal from nil to $1e12 with at most 2 places. @param {import('./aa-command.mjs').Field} f */
 function money(f) {
   moneyCheck(typeof f.value === 'string' ? f.dec : null);
@@ -136,9 +139,18 @@ const signedText = (value) => {
   return v.e < -2 || cmp({ ...v, neg: false }, lit('1000000000000')) > 0 ? null : v;
 };
 
-const fact = (/** @type {string} */ why) => refuse('thin_capitalisation.fact_invalid', why);
-const notUsed = (/** @type {string} */ key, /** @type {string} */ why) => refuse('thin_capitalisation.input_not_used', `${key} is not used here: ${why}.`);
-const missing = (/** @type {string} */ why) => refuse('thin_capitalisation.input_missing', why);
+/** @param {string} why @returns {never} */
+function fact(why) {
+  return refuse('thin_capitalisation.fact_invalid', why);
+}
+/** @param {string} key @param {string} why @returns {never} */
+function notUsed(key, why) {
+  return refuse('thin_capitalisation.input_not_used', `${key} is not used here: ${why}.`);
+}
+/** @param {string} why @returns {never} */
+function missing(why) {
+  return refuse('thin_capitalisation.input_missing', why);
+}
 
 const SUBTRACTED = ['franking_credits', 'associate_dividends', 'rd_notional_deductions'];
 const ADDED = ['division_40_43_deductions', 'forestry_deductions', 'section_70_120_deductions', 'excess_tax_ebitda_amount'];
@@ -211,7 +223,7 @@ function checkUnused(fields, t, general) {
   const group = 'the GR group figures belong to the group ratio test (s 820-53)';
   const third = 'the third party debt test compares debt deductions with the third party earnings limit alone (s 820-50(1)(c))';
   /** @type {Array<readonly [string, string]>} */
-  const unused = { fixed_ratio: GR_GROUP.map((k) => [k, group]),
+  const unused = { fixed_ratio: GR_GROUP.map((k) => /** @type {const} */ ([k, group])),
     group_ratio: [['excess_tax_ebitda_amount', 's 820-60 adds it only where no choice is made (fixed ratio test)'], NIL_CARRY],
     third_party_debt: [...['taxable_income', 'interest_and_equivalent_income', ...SUBTRACTED, ...ADDED, ...GR_GROUP].map((k) => [k, third]),
       NIL_CARRY] }[t] ?? [];

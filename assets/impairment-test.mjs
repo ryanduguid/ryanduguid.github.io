@@ -262,6 +262,6 @@ export function impairmentTestResult(value, aud) {
       ['Goodwill impairment', money(r.amounts.goodwill_impairment)], ['Other assets impairment', money(r.amounts.other_assets_impairment)],
       ['Loss left once every asset is at its floor', money(r.amounts.unallocated)]],
     tables: { years: [...r.years.map((y) => [`Year ${y.year}`, money(y.cash_flow), money(y.present_value)]),
-      ['Terminal value', money(input.terminal_value ?? '0'), money(r.terminal_present_value)]],
+      ['Terminal value', money(/** @type {{terminal_value?: string}} */ (input).terminal_value ?? '0'), money(r.terminal_present_value)]],
     assets: r.assets.map((a) => [a.label, money(a.carrying_amount), money(a.impairment_loss), money(a.carrying_amount_after)]) } };
 }
