@@ -51,7 +51,7 @@ const yearsLater = (iso, years) => {
 };
 /** A calendar date as YYYY-MM-DD from 1 January 1985. @param {string} value @param {string} label */
 function dateOf(value, label) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '') || isoOf(dayOf(value)) !== value || value < '1985-01-01') {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || isoOf(dayOf(value)) !== value || value < '1985-01-01') {
     throw new Error(`Enter the ${label} as a date.`);
   }
   return value;

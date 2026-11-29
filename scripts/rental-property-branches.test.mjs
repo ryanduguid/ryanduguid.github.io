@@ -221,6 +221,7 @@ test('the concessions page restates a ceased business, retirement, incapacity an
   const rows = new Map(r.rows);
   assert.equal(rows.get('Maximum net asset value test (section 152-15)'), '$5,000,000.00, not more than $6,000,000: met');
   assert.match(rows.get('Active asset test (section 152-35)'), /^Active for 3,000 of the 4,138 days from 3 March 2014 to 30 June 2025,/);
+  assert.match(concessions({ ceased: '2025-06-30', extension: 'no' }).inputs, /; active for 3,000 days, business ceased 30 June 2025; born /);
   assert.match(concessions({ entity: 'company', significant: 'yes', fifteen: 'yes' }).inputs,
     /; a significant individual just before the sale, one for 15 years of ownership;/);
   assert.equal(new Map(concessions({ passive: 'affiliate', business: 'no' }).rows).get('Passively held asset (subsection 152-10(1A) or (1B))'),
@@ -289,5 +290,12 @@ test('a Division 7A schedule on a 25-year term works franked funding dividends',
   assert.match(r.inputs, /, 25-year term secured by a registered mortgage, .*, funding dividends franked at 25% at a 47% marginal rate$/);
   assert.deepEqual([r.table[0][4], r.table[0][9]], ['$9,584.87', '$13,563.50']);
   assert.equal(div7aScheduleResult({ ...loan, marginalRate: '' }, aud).table[0][9], 'Not worked');
+  // Unfranked, D(1 - 0.47) = R: $9,584.87 / 0.53 = $18,084.660..., rounded up.
+  assert.match(div7aScheduleResult({ ...loan, franking: 'unfranked' }, aud).inputs, /, funding dividends unfranked at a 47% marginal rate$/);
+  assert.equal(div7aScheduleResult({ ...loan, franking: 'unfranked' }, aud).table[0][9], '$18,084.67');
+  // $1,000 repaid on 30 June 2024 with interest at 8.27% for 365 of 2023-24's 366 days, $82.47: no
+  // projection and no shortfall, so no note.
+  const repaid = div7aScheduleResult({ ...loan, amount: '1000', term: '7', repayments: '1082.47', marginalRate: '' }, aud);
+  assert.deepEqual([repaid.note, repaid.principal, repaid.rows[2]], [undefined, 0, ['Interest at the benchmark rates', '$82.47']]);
   assert.throws(() => div7aSchedule({ ...loan, repayments: 5 }), { message: 'Enter the repayments as amounts separated by semicolons.' });
 });
