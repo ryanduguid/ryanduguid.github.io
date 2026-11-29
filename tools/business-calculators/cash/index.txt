@@ -59,6 +59,10 @@ The funding gap is a planning gap, not a lending decision. The 13-week cash fore
 
 The Lumbridge cash flow case works the same question with a 45-day receipt delay.
 
+## Worked example
+
+A cash flow forecast that opens at ($50), overdrawn, with no cash in or out until a $1,000 receipt in its last week, week 13, keeps a $100 buffer and delays $600 of that receipt by 1 week. That moves it past the forecast's end, so it closes at $350, falls to ($50), overdrawn, at its lowest, needs $150 of funding and shows $600 deferred. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
