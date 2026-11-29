@@ -1175,16 +1175,24 @@ fn structured_breadcrumb(
     }
 }
 
-/// Keep calculator figures in the browser: every form other than a search uses
+/// The one form allowed to send what is typed: the effective life finder's keyword search.
+const SEARCH_FORM: (&str, &str) = ("tools/depreciation-rates/index.html", "finder");
+
+/// Keep calculator figures in the browser: every form other than the site's search uses
 /// `method="dialog"`, which outside a dialog never submits, so a press before the script
-/// loads, or with scripts off, sends nothing. A `formmethod` would override it.
+/// loads, or with scripts off, sends nothing. A `formmethod` would override it, and a
+/// browser obeys the first of a repeated attribute where the parsed tree keeps the last.
 pub fn check_form_submission(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
     let dialog = |id: usize, name: &str| {
-        tree.attr(id, name)
-            .is_some_and(|method| method.eq_ignore_ascii_case("dialog"))
+        !tree.elements[id].repeated.iter().any(|n| n == name)
+            && tree
+                .attr(id, name)
+                .is_some_and(|method| method.eq_ignore_ascii_case("dialog"))
     };
     for form in tree.descendants(Tree::ROOT, Some("form"), false) {
-        if tree.attr(form, "role") != Some("search") && !dialog(form, "method") {
+        if (rel, tree.attr(form, "id")) != (SEARCH_FORM.0, Some(SEARCH_FORM.1))
+            && !dialog(form, "method")
+        {
             failures.push(format!(
                 "{rel}: a form that is not a search must use method=\"dialog\""
             ));

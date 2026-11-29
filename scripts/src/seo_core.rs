@@ -649,6 +649,8 @@ pub struct Element {
     pub tag: String,
     /// Attributes in first-seen order; a repeated name keeps its last value, as a dict does.
     pub attrs: Vec<(String, Option<String>)>,
+    /// Names given more than once; a browser keeps the first value, `attrs` the last.
+    pub repeated: Vec<String>,
     pub parent: Option<usize>,
     pub children: Vec<Child>,
 }
@@ -766,6 +768,7 @@ pub fn parse_structure(html: &str) -> Tree {
         elements: vec![Element {
             tag: "#document".into(),
             attrs: vec![],
+            repeated: vec![],
             parent: None,
             children: vec![],
         }],
@@ -795,10 +798,14 @@ pub fn parse_structure(html: &str) -> Tree {
         {
             {
                 let mut merged: Vec<(String, Option<String>)> = Vec::new();
+                let mut repeated = Vec::new();
                 for (name, value) in attrs {
                     let name = py::casefold(&name);
                     match merged.iter_mut().find(|(k, _)| *k == name) {
-                        Some(slot) => slot.1 = value,
+                        Some(slot) => {
+                            slot.1 = value;
+                            repeated.push(name);
+                        }
                         None => merged.push((name, value)),
                     }
                 }
@@ -808,6 +815,7 @@ pub fn parse_structure(html: &str) -> Tree {
                 tree.elements.push(Element {
                     tag: tag.clone(),
                     attrs: merged,
+                    repeated,
                     parent: Some(parent),
                     children: vec![],
                 });
