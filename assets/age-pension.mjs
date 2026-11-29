@@ -252,7 +252,7 @@ export function agePensionResult(value, aud) {
     ['Maximum rate a fortnight', money(r.max_rate)], ['Deemed income a fortnight', money(r.deemed_income)],
     ['Income test reduction', money(r.income_reduction)], ['Assets test reduction', money(r.assets_reduction)]];
   if (r.remote_area_allowance !== undefined) rows.push(['Remote area allowance', money(r.remote_area_allowance)]);
-  rows.push(['Rates applied', `indexed ${agePensionDay(r.rates_from)}; limits and thresholds for ${r.period}`]);
+  rows.push(['Rates applied', `indexed ${agePensionDay(r.rates_from)}, limits and thresholds for ${r.period}`]);
   const percent = (/** @type {string} */ rate) => `${(Number(rate) * 100).toFixed(2)}%`;
   /** @type {string[][]} */
   const working = [['MBR a year', 's 1064-B1', money(r.rates.mbr)], ['Pension supplement a year', 's 1064-BA', money(r.rates.pension_supplement)]];

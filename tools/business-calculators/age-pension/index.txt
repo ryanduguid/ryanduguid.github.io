@@ -56,7 +56,7 @@ Calculate
 
 Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00. Age pension a fortnight $1,036.70 Maximum rate a fortnight $1,237.70 Deemed income a fortnight $92.85 Income test reduction $83.42 Assets test reduction $201.00 Rates applied indexed 20 September 2026 limits and thresholds for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00. Age pension a fortnight $1,036.70 Maximum rate a fortnight $1,237.70 Deemed income a fortnight $92.85 Income test reduction $83.42 Assets test reduction $201.00 Rates applied indexed 20 September 2026, limits and thresholds for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
 
 ## How the age pension calculator works
 
