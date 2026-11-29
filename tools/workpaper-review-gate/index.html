@@ -132,7 +132,7 @@ tool: workpaper-review-gate
     <h2>Get it</h2>
     <p class="install-needs">Download <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.1.0">review-ready-gate/v1.1.0</a> for Windows, Linux or macOS on x86_64 or aarch64 under the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE">GNU Affero General Public License v3.0 or later</a>. The <code>review-ready</code> executable runs without Python or Rust. The <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/RELEASING.md">release guide</a> shows how to verify the download and its signed provenance.</p>
     <h3>Reproduce the v1.1.0 example</h3>
-    <p>Check the v1.1.0 download for your platform against the release’s <code>SHA256SUMS</code>, unpack it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.</p>
+    <p>Check the v1.1.0 download for your platform against the release’s <code>SHA256SUMS</code>, extract it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.</p>
     <pre tabindex="0" role="region" aria-label="Commands for the v1.1.0 example"><code>git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready</code></pre>

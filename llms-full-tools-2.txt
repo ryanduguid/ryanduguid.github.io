@@ -1212,7 +1212,7 @@ Download review-ready-gate/v1.1.0 for Windows, Linux or macOS on x86_64 or aarch
 
 ### Reproduce the v1.1.0 example
 
-Check the v1.1.0 download for your platform against the release’s SHA256SUMS, unpack it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.
+Check the v1.1.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.
 
 ```
 git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
