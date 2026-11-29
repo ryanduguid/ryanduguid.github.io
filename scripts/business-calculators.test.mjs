@@ -8552,11 +8552,21 @@ test('the payroll tax grouping page refuses what the command refuses', () => {
     [{ controlling_interests: [{ holders: ['A'], business: 'B', test: 'guess' }] }, 'payroll_tax_group.test_invalid'],
     [{ controlling_interests: [{ holders: ['A'], business: 'B', test: 'sole_owner' }] }, 'payroll_tax_group.business_unstated'],
     [{ voting_interests: [{ holders: ['A'], corporation: 'B', percent: '60' }, { holders: ['B'], corporation: 'A', percent: '60' }] }, 'payroll_tax_group.interest_cycle'],
-    [{ unknown: 1 }, 'input.field_unknown']])) {
+    [{ unknown: 1 }, 'input.field_unknown'], [{ related_bodies_corporate: [['A', 7]] }, 'payroll_tax_group.person_unknown'],
+    [{ controlling_interests: [{ holders: ['A'], business: 'B', test: 7 }] }, 'payroll_tax_group.test_invalid']])) {
     assert.equal(ptgCode(() => ptg({ ...base, ...more })), code, code);
   }
   assert.equal(ptgCode(() => ptg(ptgPair('sa', '1', '2', '0.00', { designated_group_employers: [] }))), 'payroll_tax_group.no_dge_unsettled');
   assert.equal(ptgCode(() => ptg(ptgPair('nt', '3000000', '1', '0.00'))), 'payroll_tax_group.nt_annual_unallowed');
+});
+
+test('the payroll tax grouping page brings in every business a group’s members together control (s 74(2))', () => {
+  const call = ptgPair('vic', '1000000.00', '1000000.00', '0.00', { controlling_interests: ['C', 'D'].map((business) =>
+    ({ holders: ['A', 'B'], business, test: 'voting_shares', percent: '60' })) });
+  call.persons.push({ id: 'C', taxable_wages: '1.00', interstate_wages: '0.00' }, { id: 'D', taxable_wages: '1.00', interstate_wages: '0.00' });
+  const r = ptg(call);
+  assert.deepEqual(r.group, ['A', 'B', 'C', 'D']);
+  assert.deepEqual(r.bases.map((/** @type {any} */ b) => b.basis), ['related bodies corporate', 'common control', 'smaller groups subsumed']);
 });
 
 test('the payroll tax grouping page writes South Australia’s phased rate as the command does', () => {
@@ -8564,8 +8574,6 @@ test('the payroll tax grouping page writes South Australia’s phased rate as th
   assert.equal(calculations.saPhased([10000000n, 100n], -2), '0.02475');
   assert.equal(calculations.saPhased([20000000n, 100n], 0), '0.0495');
   assert.equal(calculations.saPhased([1n, 100n], -2), '2.475E-9');
-  assert.equal(calculations.decimalString(123n, 0), '123');
-  assert.equal(calculations.decimalString(5n, -3), '0.005');
 });
 
 test('the payroll tax grouping page’s worked example is the form’s first case, worked by its own function', () => {
@@ -8589,4 +8597,6 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
   assert.match(calculations.payrollGroupResult(on({ dge: '', jurisdiction: 'vic' }), aud).note, /no designated group employer, so no member deducts$/);
   assert.match(calculations.payrollGroupResult(on({ 'taxable-a': '700000', 'taxable-b': '400000', 'interstate-b': '0' }), aud).note, /no member is liable for the year$/);
   assert.match(calculations.payrollGroupInputsText(calculations.payrollGroupFormInput(on({ jurisdiction: 'nt' })), aud), /annual calculation not allowed in writing$/);
+  assert.match(calculations.payrollGroupResult(on({ 'link-2': 'employees', 'from-2': 'A', 'to-2': 'C', 'interstate-c': '5' }), aud).inputs,
+    /, C \$0\.00 \(and \$5\.00 interstate\);/);
 });

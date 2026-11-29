@@ -30,8 +30,8 @@ const add = ([a, b], [c, d]) => [a * d + c * b, b * d];
 const sub = ([a, b], [c, d]) => [a * d - c * b, b * d];
 /** @param {Q} a @param {Q} b @returns {Q} */
 const mul = ([a, b], [c, d]) => [a * c, b * d];
-/** @param {Q} a @param {Q} b @returns {Q} */
-const div = ([a, b], [c, d]) => (c < 0n ? [-a * d, -b * c] : [a * d, b * c]);
+/** Divides by a positive rational. @param {Q} a @param {Q} b @returns {Q} */
+const div = ([a, b], [c, d]) => [a * d, b * c];
 /** @param {Q} a @param {Q} b */
 const cmp = ([a, b], [c, d]) => (a * d > c * b ? 1 : a * d < c * b ? -1 : 0);
 /** @param {Q} a @param {Q} b */
@@ -95,7 +95,8 @@ function amount(value, what) {
   if (value === undefined) return [NIL, 0];
   const dec = typeof value === 'string' ? parseDecimal(value) : null;
   if (!dec) invalid(`${what} must be an amount as a string.`);
-  return [ofCents(money(dec)), dec.finite ? dec.exponent : 0];
+  // money refuses a non-finite decimal, so this one has an exponent.
+  return [ofCents(money(dec)), /** @type {{exponent: number}} */ (dec).exponent];
 }
 
 /** @param {unknown} item @returns {Person} */
@@ -118,7 +119,7 @@ class Index {
   /** @param {unknown} value @returns {number} */
   of(value) {
     const at = typeof value === 'string' ? this.places.get(value) : undefined;
-    if (at === undefined) refuse('payroll_tax_group.person_unknown', `${JSON.stringify(value ?? null)} is not a person listed in persons.`);
+    if (at === undefined) refuse('payroll_tax_group.person_unknown', `${JSON.stringify(value)} is not a person listed in persons.`);
     return at;
   }
 
@@ -345,7 +346,8 @@ function form(f, out) {
       if (holders.length < 2) continue;
       const root = g.root(holders[0]);
       if (holders.every((h) => g.root(h) === root) && [...set].some((b) => g.root(b) !== root)) {
-        grew = g.join(SUBSUMED, [holders[0], ...[...set].sort((a, b) => a - b)]) || grew;
+        g.join(SUBSUMED, [holders[0], ...[...set].sort((a, b) => a - b)]);
+        grew = true;
       }
     }
   }
@@ -393,20 +395,17 @@ export function saPhased(over, exponent) {
   let [coefficient, exp] = [n, 0];
   while (coefficient % d !== 0n) [coefficient, exp] = [coefficient * 10n, exp - 1];
   coefficient /= d;
-  while (coefficient % 10n === 0n) [coefficient, exp] = [coefficient / 10n, exp + 1];
   while (exp > exponent) [coefficient, exp] = [coefficient * 10n, exp - 1];
   return decimalString(coefficient * 495n, exp - 4).replace(/0+$/, '');
 }
 
-/** Python's str() of a non-negative Decimal with this coefficient and exponent (exponent at most nil).
+/** Python's str() of a Decimal below 1 with this coefficient (at least 2 digits) and exponent.
  * @param {bigint} coefficient @param {number} exponent */
-export function decimalString(coefficient, exponent) {
+function decimalString(coefficient, exponent) {
   const digits = coefficient.toString();
   const adjusted = exponent + digits.length - 1;
-  if (adjusted < -6) return `${digits[0]}${digits.length > 1 ? `.${digits.slice(1)}` : ''}E${adjusted}`;
-  if (exponent === 0) return digits;
-  const point = digits.length + exponent;
-  return point > 0 ? `${digits.slice(0, point)}.${digits.slice(point)}` : `0.${'0'.repeat(-point)}${digits}`;
+  if (adjusted < -6) return `${digits[0]}.${digits.slice(1)}E${adjusted}`;
+  return `0.${'0'.repeat(-digits.length - exponent)}${digits}`;
 }
 
 const PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
@@ -602,8 +601,8 @@ export function payrollGroupInputsText(x, aud) {
     ...(x.common_employees ?? []).map((/** @type {string[]} */ [a, b]) => `${a} and ${b} share employees`),
     ...(x.controlling_interests ?? []).map((/** @type {any} */ c) => `${c.holders.join(' and ')} controls ${c.business} (${c.test.replaceAll('_', ' ')}${c.percent ? ` ${c.percent}%` : ''})`),
     ...(x.voting_interests ?? []).map((/** @type {any} */ v) => `${v.holders.join(' and ')} holds ${v.percent}% of the votes in ${v.corporation}`)];
-  return `${PLACE_NAMES.get(x.jurisdiction) ?? x.jurisdiction}, 2026-27, wages all year; employer ${x.employer}; taxable wages ${wages.join(', ')}`
-    + `${links.length ? `; ${links.join('; ')}` : ''}; designated group employer ${x.designated_group_employers?.[0] ?? 'none'}`
+  return `${PLACE_NAMES.get(x.jurisdiction)}, 2026-27, wages all year; employer ${x.employer}; taxable wages ${wages.join(', ')}`
+    + `; ${links.join('; ')}; designated group employer ${x.designated_group_employers?.[0] ?? 'none'}`
     + `${x.exclusions ? `; ${x.exclusions[0]} excluded` : ''}${x.excess_deduction_order ? `; excess to ${x.excess_deduction_order[0]}` : ''}`
     + `${x.jurisdiction === 'nt' ? `; annual calculation ${x.annual_calculation_allowed ? '' : 'not '}allowed in writing` : ''}`;
 }
@@ -620,7 +619,7 @@ export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
   const r = /** @type {any} */ (payrollTaxGroup(input));
   /** @type {[string, string][]} */
-  const rows = Object.entries(r.amounts).map(([id, amount]) => [ROWS.get(id) ?? id, aud(Number(amount))]);
+  const rows = Object.entries(r.amounts).map(([id, amount]) => [/** @type {string} */ (ROWS.get(id)), aud(Number(amount))]);
   for (const { person, share } of r.excess_shares ?? []) rows.push([`Excess taken by ${person} (s 48(2))`, aud(Number(share))]);
   const principal = rows.findIndex(([label]) => label === ROWS.get('group_deduction'));
   const bases = r.bases.map((/** @type {any} */ b) => `${b.persons.join(', ')} by ${b.basis} (${b.provision})`).join('; ');
