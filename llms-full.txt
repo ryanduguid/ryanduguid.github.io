@@ -6598,7 +6598,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 Seventy-one free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 29 November 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
 
 Search 71 calculators
 
@@ -17574,7 +17574,7 @@ Source: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 
 The CGT on a crypto sale or swap in 2025-26 or 2026-27, by parcel, with each step cited.
 
-Published 29 November 2026. Last checked 29 November 2026.
+Published 29 November 2026. Last checked 30 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
