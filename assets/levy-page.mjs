@@ -9,7 +9,7 @@
 import {
   levyCents, LEVY_RATE_AS_AT, LEVY_RATE_FROM_MONTH, LEVY_RATE_NUMERATOR, LEVY_RATE_DENOMINATOR, LEVY_RATE_SOURCE, MAX_WAGES_CENTS,
 } from '/assets/levy.mjs';
-import { explainLevyResult, money } from '/assets/levy-explanation.mjs';
+import { centsText, explainLevyResult, money } from '/assets/levy-explanation.mjs';
 import { compute, computeEntry } from '/assets/levy-form.mjs';
 import {
   clearFieldError, describedByTokens, ensureControlId, reportFirstInvalid,
@@ -384,13 +384,13 @@ document.getElementById('export-csv').addEventListener('click', () => {
   for (const emp of employees) {
     totalWages += emp.eligibleWagesCents;
     lines.push([csvField(emp.label), emp.branch, emp.reportingMonth,
-      (emp.eligibleWagesCents / 100).toFixed(2), (emp.eligibleWagesCents / 100).toFixed(4),
+      centsText(emp.eligibleWagesCents), (emp.eligibleWagesCents / 100).toFixed(4),
       (emp.levyCents / 100).toFixed(2)].join(','));
   }
   // Same rounding rule as the on-page total: round once on the summed
   // eligible wages, not the sum of already rounded per-employee levies.
   lines.push(['Total', '', employees.length ? employees[0].reportingMonth : '',
-    (totalWages / 100).toFixed(2), (totalWages / 100).toFixed(4),
+    centsText(totalWages), (totalWages / 100).toFixed(4),
     (levyCents(totalWages) / 100).toFixed(2)].join(','));
   const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
   const url = URL.createObjectURL(blob);

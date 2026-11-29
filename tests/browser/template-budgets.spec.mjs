@@ -17,11 +17,14 @@ const calculatorIncludes = readdirSync('_includes/calculators')
   .filter((name) => name.endsWith('.html'))
   .map((name) => name.slice(0, -'.html'.length))
   .sort();
+// A fixed 60 seconds for a walk of every page timed out on slow runners once the sitemap passed 150
+// pages; each page loaded gets this long instead.
+const PAGE_BUDGET = 1_000;
 const topics = paths.filter((path) => /^\/tools\/accounting-questions\/[a-z-]+\/$/.test(path));
 
 test('calculator and question pages open on their working control', async ({ page }) => {
-  // The shared timeout must cover navigating to every calculator and question page.
-  test.setTimeout(60_000);
+  // The shared timeout must cover navigating to every calculator and question page; it grows with them.
+  test.setTimeout(PAGE_BUDGET * (calculators.length + topics.length));
   expect(calculators.map((path) => path.split('/').at(-2)).sort()).toEqual(calculatorIncludes);
   expect(topics).toHaveLength(10);
   // Every page is measured before the assertion, so one failure does not hide the rest.
@@ -57,8 +60,8 @@ test('the header scrolls away on phones and stays one sticky line on wide screen
 
 test('reading paragraphs stay within about 75 characters a line', async ({ page }, testInfo) => {
   test.skip(projectKind(testInfo) !== 'desktop', 'line length is a wide-screen measure');
-  // Like the calculator walk above, this visits every sitemap page.
-  test.setTimeout(60_000);
+  // Like the calculator walk above, this visits every sitemap page, so its timeout grows with the sitemap.
+  test.setTimeout(PAGE_BUDGET * paths.length);
   const overWidth = [];
   for (const path of paths) {
     await page.goto(path);
