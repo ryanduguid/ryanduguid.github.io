@@ -507,7 +507,7 @@ division-296|call.0.child=false;call.0.settlement=false;call.0.died=false|no exc
 division-296|result.veryLargePercentage=0;result.component=0;result.veryLargeTax=0|as the balance is under the $10,000,000 very large threshold, no further component applies
 objection-deadline|call.0="assessment"|For an income tax assessment
 objection-deadline|result.periodEnds="2028-11-18";result.lastDay="2028-11-20"|ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028
-vehicle-class|call.0.body="passenger"|a passenger car with 5 seats
+vehicle-class|call.0.body="passenger"|a 5-seat passenger car
 vehicle-class|call.0.credit="full"|for a fully creditable purpose
 vehicle-class|result.passengers=true|is designed mainly to carry passengers
 vehicle-class|result.carLimit=true;call.1.carLimit="69883";result.credit=6353|the 2026-27 car limit of $69,883 caps its GST credit at $6,353
