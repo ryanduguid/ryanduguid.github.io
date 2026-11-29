@@ -8473,3 +8473,9 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
+
+// The command reads an item amount only from a decimal string of at most 32 characters.
+test('a tourist refund item amount longer than 32 characters is refused', () => {
+  assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(27)}`, '30.00')]), { code: 'input.amount_invalid' });
+  assert.equal(trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(26)}`, '30.00')]).eligible, true);
+});
