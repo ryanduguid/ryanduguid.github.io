@@ -2612,7 +2612,7 @@ test('the age pension tool works the rate from every argument it takes', async (
   await assert.rejects(tool.execute({ ...base, underageDeFacto: true }), /s 1064\(4\)/);
   await assert.rejects(tool.execute({ ...base, advanceDeduction: true }), /advance deductions/);
   await assert.rejects(tool.execute({ ...base, date: '2027-03-20' }), /from 20 September 2025 to 19 March 2027/);
-  await assert.rejects(tool.execute({ ...base, financialAssets: '400000.01' }), /financial_assets cannot be more than assets/);
+  await assert.rejects(tool.execute({ ...base, financialAssets: '400000.01' }), /Financial assets cannot be more than assets/);
   await assert.rejects(tool.execute({ ...base, notBlind: false }), /not stated: the person is not permanently blind/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
 });

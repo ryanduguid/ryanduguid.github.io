@@ -5,7 +5,7 @@
 // of 20 September 2026): the `age-pension` command of ryanduguid/australian-accounting (main at 709311b,
 // packages/australian-tax-calculators/src/engine/age_pension.rs) ported line for line, with its inputs, refusal codes
 // and the order it checks them, in the command's 40-digit decimal context (withholding-decimal.mjs). The amounts are
-// the DSS Social Security Guide's (5.1.8.10, 5.2.2.10, 4.4.1.10 and 4.10.3) and Services Australia's, reread on 30
+// the DSS Social Security Guide's (5.1.8.10, 5.2.2.10, 5.2.8.10, 5.1.9.10, 4.4.1.10 and 4.10.3) and Services Australia's, reread on 30
 // November 2026, for each day from 20 September 2025 to 19 March 2027. The command also gives the disability support
 // pension and carer payment rates through this calculator; their own facts differ, so the page works the age pension.
 
@@ -21,7 +21,7 @@ export const AGE_PENSION_FACTS = /** @type {const} */ ([
   ['in_australia', 'the person resides in Australia and is in Australia, or has been temporarily absent for no more than 6 weeks (SS Guide 5.1.8.10: the energy supplement and pension supplement are in the maximum rate)'],
   ['not_blind', 'the person is not permanently blind (Pension Rate Calculator A, s 1064, not B)'],
   ['not_transitional', 'the person is not paid a transitional rate (Schedule 1A clause 146)'],
-  ['no_rent_assistance', 'the person receives no rent assistance (Module D)'],
+  ['no_rent_assistance', 'the person receives no rent assistance (step 3 of the method statement)'],
   ['partner_pensioner', 'the partner also receives age pension and the couple are not illness separated, in respite care or apart because the partner is imprisoned'],
 ]);
 
@@ -66,7 +66,7 @@ const REMOTE_AREA = ['473.20', '405.60'];
 const RATE_LIMIT = '3247.40';
 
 /** @param {string} why @returns {never} */
-const notBuilt = (why) => refuse('age_pension.case_not_built', `Not computed: ${why}; this command does not work that case.`);
+const notBuilt = (why) => refuse('age_pension.case_not_built', `Not computed: ${why}; this calculator does not work that case.`);
 /** @param {import('./withholding-decimal.mjs').Q} a @param {import('./withholding-decimal.mjs').Q} b */
 const min = (a, b) => (cmp(b, a) < 0 ? b : a);
 const NIL = int(0);
@@ -132,6 +132,40 @@ function facts(given, couple) {
  *   assets_reduction: string, provisional_rate?: string, remote_area_allowance?: string, rate: string}} AgePensionResult
  */
 
+/** The minimum pension supplement amount an election takes out of the maximum rate, or null without one.
+ * @param {ReturnType<typeof facts>} c @param {string} day @param {number} i */
+function minimumSupplement(c, day, i) {
+  if (!c.election) return null;
+  if (day < MINIMUM_SUPPLEMENT[0]) notBuilt('s 1064-BA4 subtracts the minimum pension supplement amount, which was read only for days from 20 September 2026 (SS Guide 5.1.9.10)');
+  if (c.limited) notBuilt('s 1064(5) to (7) limit the pension rate and s 1061VA pays the minimum pension supplement amount quarterly; how the limit meets the quarterly amount is not settled here');
+  return dec(MINIMUM_SUPPLEMENT[1][i]);
+}
+
+/** @typedef {import('./withholding-decimal.mjs').Q} Q */
+/** The worked steps in order, each a [name, amount]: the rate from the larger reduction, then the remote area allowance and
+ * the yearly limit where they apply. @param {{maximum: Q, deemed: Q, incomeReduction: Q, assetsReduction: Q, pension: Q,
+ * reduction: Q, remote: Q | null, rateLimit: Q | null, unreduced: Q}} w @returns {[string, Q][]} */
+function rateSteps(w) {
+  /** @type {[string, Q][]} */
+  const steps = [['max_rate', w.maximum], ['deemed_income', w.deemed], ['income_reduction', w.incomeReduction], ['assets_reduction', w.assetsReduction]];
+  if (w.remote || w.rateLimit) {
+    steps.push(['provisional_rate', w.pension]);
+    let rate = w.pension;
+    if (w.remote) {
+      // s 1064-H1(aa): the allowance is paid where the rate apart from it is above nil, or is nil only because the
+      // election took the minimum pension supplement amount out of the maximum rate.
+      const allowance = cmp(w.pension, NIL) > 0 || cmp(w.unreduced, w.reduction) > 0 ? div(w.remote, FORTNIGHTS) : NIL;
+      steps.push(['remote_area_allowance', allowance]);
+      rate = add(rate, allowance);
+    }
+    if (w.rateLimit) rate = min(rate, div(w.rateLimit, FORTNIGHTS));
+    steps.push(['rate', rate]);
+  } else {
+    steps.push(['rate', w.pension]);
+  }
+  return steps;
+}
+
 /** Pension Rate Calculator A, from the command's call. @param {Record<string, unknown>} call @returns {AgePensionResult} */
 export function agePension(call) {
   const fields = readFields(call, 'age-pension', [['date', 'raw'], ['relationship', 'raw'], ['homeowner', 'raw'], ['ordinary_income', 'dec'],
@@ -143,15 +177,10 @@ export function agePension(call) {
   const i = relationship === 'couple' ? 1 : 0;
   const homeowner = flag(field(fields, 'homeowner').value, 'homeowner');
   const c = facts(field(fields, 'facts').value, i === 1);
-  let minimum = null;
-  if (c.election) {
-    if (day < MINIMUM_SUPPLEMENT[0]) notBuilt('s 1064-BA4 subtracts the minimum pension supplement amount, which was read only for days from 20 September 2026 (SS Guide 5.1.9.10)');
-    if (c.limited) notBuilt('s 1064(5) to (7) limit the pension rate and s 1061VA pays the minimum pension supplement amount quarterly; how the limit meets the quarterly amount is not settled here');
-    minimum = dec(MINIMUM_SUPPLEMENT[1][i]);
-  }
+  const minimum = minimumSupplement(c, day, i);
   const [income, financial, assets] = ['ordinary_income', 'financial_assets', 'assets'].map((key) => q(money(field(fields, key).dec), 100n));
   if (cmp(financial, assets) > 0) {
-    refuse('age_pension.assets_inconsistent', 'financial_assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10).');
+    refuse('age_pension.assets_inconsistent', 'Financial assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10).');
   }
   const mbr = dec(indexed[1][i]);
   const supplement = dec(indexed[2][i]);
@@ -178,23 +207,7 @@ export function agePension(call) {
   const assetsReduction = div(mul(blocks, dec('19.5')), FORTNIGHTS);
   const reduction = max(incomeReduction, assetsReduction);
   const pension = max(sub(maximum, reduction), NIL);
-  /** @type {[string, import('./withholding-decimal.mjs').Q][]} */
-  const steps = [['max_rate', maximum], ['deemed_income', deemed], ['income_reduction', incomeReduction], ['assets_reduction', assetsReduction]];
-  if (remote || rateLimit) {
-    steps.push(['provisional_rate', pension]);
-    let rate = pension;
-    if (remote) {
-      // s 1064-H1(aa): the allowance is paid where the rate apart from it is above nil, or is nil only because the
-      // election took the minimum pension supplement amount out of the maximum rate.
-      const allowance = cmp(pension, NIL) > 0 || cmp(maxRate(null), reduction) > 0 ? div(remote, FORTNIGHTS) : NIL;
-      steps.push(['remote_area_allowance', allowance]);
-      rate = add(rate, allowance);
-    }
-    if (rateLimit) rate = min(rate, div(rateLimit, FORTNIGHTS));
-    steps.push(['rate', rate]);
-  } else {
-    steps.push(['rate', pension]);
-  }
+  const steps = rateSteps({ maximum, deemed, incomeReduction, assetsReduction, pension, reduction, remote, rateLimit, unreduced: maxRate(null) });
   /** @type {Record<string, string>} */
   const rates = { mbr: indexed[1][i], pension_supplement: indexed[2][i], deeming_threshold: yearly[3][i], lower_deeming_rate: indexed[3][0],
     upper_deeming_rate: indexed[3][1], income_free_area: cents(freeArea), assets_value_limit: cents(limit) };
@@ -258,10 +271,10 @@ export function agePensionResult(value, aud) {
   const working = [['MBR a year', 's 1064-B1', money(r.rates.mbr)], ['Pension supplement a year', 's 1064-BA', money(r.rates.pension_supplement)]];
   if (r.rates.energy_supplement) working.push(['Energy supplement a year', 's 1064-C', money(r.rates.energy_supplement)]);
   if (r.rates.minimum_pension_supplement) working.push(['Minimum pension supplement taken out a year', 's 1064-BA4', money(r.rates.minimum_pension_supplement)]);
-  working.push(['Deeming threshold', 's 1082', money(r.rates.deeming_threshold)],
+  working.push(['Deeming threshold', 's 1081', money(r.rates.deeming_threshold)],
     ['Deeming rates, below and above the threshold', 's 1082', `${percent(r.rates.lower_deeming_rate)} and ${percent(r.rates.upper_deeming_rate)}`],
-    ['Income free area a fortnight', 's 1064-E10 and E11', money(r.rates.income_free_area)],
-    [r.relationship === 'couple' ? 'Assets value limit, each member' : 'Assets value limit', 's 1064-G4 and G7', money(r.rates.assets_value_limit)]);
+    ['Income free area a fortnight', 's 1064-E4', money(r.rates.income_free_area)],
+    [r.relationship === 'couple' ? 'Assets value limit, each member' : 'Assets value limit', 's 1064-G3', money(r.rates.assets_value_limit)]);
   if (r.rates.remote_area_allowance) working.push(['Remote area allowance a year', 's 1064-H2', money(r.rates.remote_area_allowance)]);
   if (r.rates.rate_limit) working.push(['Rate limit a year', 's 1064(5)(d), (6) and (7)', money(r.rates.rate_limit)]);
   return { inputs: agePensionInputsText(input, aud), rows, principal: 0,

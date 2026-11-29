@@ -8662,7 +8662,7 @@ test('the age pension page opens on its example and dates its rates and sources'
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
   assert.equal(result.rows[0][1], '$1,036.70');
   for (const cited of ['C2004A04121', 'compilation 234, in force from 20 September 2026', 'social-security-guide/5/1/8/10',
-    'social-security-guide/5/2/2/10', 'social-security-guide/4/4/1/10', 'social-security-guide/4/10/3', 'how-much-age-pension-you-can-get',
+    'social-security-guide/5/2/2/10', 'social-security-guide/5/2/8/10', 'social-security-guide/5/1/9/10', 'social-security-guide/4/4/1/10', 'social-security-guide/4/10/3', 'how-much-age-pension-you-can-get',
     'income-test-for-age-pension', 'assets-test-for-age-pension', 'read 30 November 2026', '$1,237.70 single and $933.00 each']) {
     assert.ok(apHtml.includes(cited), cited);
   }
@@ -8702,7 +8702,7 @@ test('the age pension works the rules’ vectors', () => {
   assert.equal(rate(apNil({}, { quarterly_energy_supplement: true })), '1223.60');
   assert.equal(rate(apNil({ relationship: 'couple' }, { quarterly_energy_supplement: true })), '922.40');
   assert.equal(rate(apNil({}, { quarterly_energy_supplement: true, ...elected })), '1176.10');
-  // The election is worked from its first read day; a part block of $250 reduces nothing (s 1064-G4).
+  // The election is worked from its first read day; a part block of $250 reduces nothing (s 1064-G7).
   assert.equal(apCode(apNil({ date: '2026-09-20' }, elected)), 'computed');
   assert.deepEqual(['333249.99', '333250'].map((assets) => calculations.agePension(apNil({ assets })).assets_reduction), ['0.00', '0.75']);
   assert.equal(rate(apNil({ relationship: 'couple' }, limited)), '124.90');
