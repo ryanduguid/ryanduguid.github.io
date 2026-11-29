@@ -1089,6 +1089,7 @@ fn site_runner_passes_link_modes_only_to_the_link_checker() {
             .collect()
         };
         let mut expected = vec![
+            words(&["site-tools", "build_calculator_examples", "--check"]),
             words(&["site-tools", "build_ozzit_reference", "--check"]),
             words(&["site-tools", "build_effective_life_pages", "--check"]),
             cargo("build_site"),

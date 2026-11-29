@@ -1,0 +1,1 @@
+usage: site-tools build_calculator_examples [-h] (--write | --check)
