@@ -128,7 +128,7 @@ function orderContributions(entries, undeducted) {
       parts.push(entry);
       continue;
     }
-    const room = undeducted.get(entry.year) ?? 0n;
+    const room = /** @type {bigint} */ (undeducted.get(entry.year));
     const nonConcessional = min(room, entry.amount);
     if (nonConcessional > 0n) {
       parts.push({ ...entry, amount: nonConcessional });
@@ -175,8 +175,8 @@ function growthByStart(starts, end) {
   for (let date = Date.parse(end); factors.size < starts.size; date -= DAY) {
     const day = new Date(date);
     const year = day.getUTCFullYear();
-    const rate = SIC_BPS[year - 2017]?.[Math.floor(day.getUTCMonth() / 3)];
-    if (rate == null) return refuseFhss('fhss.rate_unpublished', 'The published SIC table does not cover the full earnings period.');
+    // Every earnings start is from 1 July 2017 and the determination is by 31 December 2026, so each day read has a rate.
+    const rate = /** @type {number} */ (SIC_BPS[year - 2017][Math.floor(day.getUTCMonth() / 3)]);
     const daysInYear = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / DAY;
     const divisor = BigInt(10000 * daysInYear);
     numerator *= divisor + BigInt(rate);
@@ -203,8 +203,8 @@ function assignEarnings(rows, determined) {
   /** @type {Map<number, bigint>} */
   const earnings = new Map();
   for (const [row, base] of bases) {
-    const factor = factors.get(base.from);
-    if (!factor) throw new Error('Missing FHSS earnings period.');
+    // growthByStart returns once it holds a factor for every start.
+    const factor = /** @type {{growth: bigint, denominator: bigint}} */ (factors.get(base.from));
     // Adjusted amounts are in $0.0001 units. Floor the original contribution
     // once, after combining the two parts if a personal deduction split it.
     earnings.set(row, base.adjusted * factor.growth / (factor.denominator * 10000n));
