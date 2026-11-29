@@ -1524,6 +1524,7 @@ const MUTATIONS = [
   { ...thinCap, name: 'Thin capitalisation negative member EBITDA subtracted', find: 'negatives.reduce(sub,', replace: 'negatives.reduce(add,' },
   { ...thinCap, name: 'Thin capitalisation interest income not netted', find: 'const ndd = sub(dd, interest);', replace: 'const ndd = dd;' },
   { ...thinCap, name: 'Thin capitalisation unavailable amounts applied', find: '!c.available ? ZERO', replace: 'false ? ZERO' },
+  { ...thinCap, name: 'Thin capitalisation group ratio limit divided first', find: 'limit = div(mul(group.expense, ebitda), group.ebitda);', replace: 'limit = mul(groupRatio, ebitda);' },
 ];
 
 // Runs that must read as invalid, not as caught.

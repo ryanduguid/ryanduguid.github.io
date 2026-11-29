@@ -8486,11 +8486,11 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
 
-test('the thin capitalisation engine agrees with the australian-accounting command on every differential case', () => {
+test('the thin capitalisation engine agrees with the australian-accounting command on every differential case it works', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./thin-capitalisation-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at 709311b /);
-  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 177);
-  assert.equal(cases.length, 519);
+  assert.match(engine, /at e10377e /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 179);
+  assert.equal(cases.length, 521);
   const general = ['general_class_investor', 'not_covered'];
   let [refused, older] = [0, 0];
   for (const { source, call, refused: code, command: _command, ...want } of cases) {
@@ -8509,7 +8509,7 @@ test('the thin capitalisation engine agrees with the australian-accounting comma
     if (code) refused += 1;
     assert.deepEqual(got, code ? { refused: code } : { exemption: null, ...want }, source);
   }
-  assert.deepEqual([refused, older], [294, 55]);
+  assert.deepEqual([refused, older], [294, 56]);
 });
 
 // ITAA 1997 compilation 268 (C2026C00471), read 30 November 2026: s 820-35 ('$2 million or less'), s 820-51(1) (30% of tax
@@ -8570,6 +8570,16 @@ test('thin capitalisation: the group ratio and third party debt tests, with each
   assert.deepEqual(third.debt_deductions.map((d) => d.disallowed), ['666666.67', '222222.22', '111111.11']);
 });
 
+// australian-accounting f6c04c5, a_half_cent_ratio_amount_rounds_up: s 820-51(2) divides last, so
+// 1,000,000 x 20,900.11 / 22,000,000 = 950.005 rounds up to $950.01 (the disallowed 49.995 to $50.00).
+test('thin capitalisation: the group ratio earnings limit divides last, so an exact half cent rounds up', () => {
+  const r = calculations.thinCapitalisation(tcBase('group_ratio', [tcLine('Loan', '1000.00')], { interest_and_equivalent_income: '0.00',
+    taxable_income: '19900.11', division_40_43_deductions: '0.00', gr_group_net_third_party_interest_expense: '1000000.00',
+    gr_group_net_profit: '21999800.00', gr_group_adjusted_net_third_party_interest_expense: '100.00',
+    gr_group_depreciation_and_amortisation: '100.00', gr_group_negative_member_ebitda: [] }));
+  assert.deepEqual([r.amounts.tax_ebitda, r.amounts.group_ratio_earnings_limit, r.amounts.total_disallowed_amount], ['20900.11', '950.01', '50.00']);
+});
+
 test('thin capitalisation refuses what it does not decide, each with its code', () => {
   const group = (more) => tcBase('group_ratio', [tcLine('Loan', '6000000.00')], { interest_and_equivalent_income: '0.00', taxable_income: '1.00',
     division_40_43_deductions: '0.00', gr_group_net_third_party_interest_expense: '1.00', gr_group_net_profit: '1.00',
@@ -8627,6 +8637,37 @@ test('the thin capitalisation page states every fact it was given, and the earli
   assert.match(special.inputs, /; a special purpose entity;/);
   assert.match(special.rows.at(-1)[1], /^s 820-39\(1\)/);
   assert.equal(special.tables.carried, undefined);
+});
+
+// ITAA 1997 compilation 268: s 820-52(1)(a), (1A) and (1)(c), s 820-56(2)(b) ('not already been applied'), s 820-60(1)(d)
+// and (2)(a) (controlled entities, a TC direct control interest of 50% or more) and s 820-37(1) (associates' assets).
+test('the thin capitalisation page words its inputs as ss 820-37, 820-52, 820-56 and 820-60 do', () => {
+  const html = calculatorInclude('thin-capitalisation');
+  for (const words of ['disregarding Division 820 other than Subdivision 820-EAA and with every earlier year’s tax loss deducted (s 820-52(1)(a) and (1A), AUD)',
+    'Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD)',
+    'forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i)',
+    'Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60',
+    'Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD)', 'A trust or partnership uses its net income (s 820-52(4), (6A) and (7))',
+    'are applied against that excess, earliest first and up to the excess', 'its associate entities are at least 90% of their average total assets']) {
+    assert.ok(html.includes(words), words);
+  }
+  assert.doesNotMatch(html, /from associates|its average total assets/);
+  // The group's interest expense and depreciation are from 0, as the engine reads them.
+  for (const name of ['gr-expense', 'gr-da']) assert.match(html, new RegExp(`name="${name}" type="number" inputmode="decimal" min="0"`), name);
+  const page = JSON.parse(readFileSync(new URL('../_data/calculator_cases.json', import.meta.url), 'utf8'))['thin-capitalisation'];
+  assert.doesNotMatch(page.example, /from associates/);
+  assert.match(page.example, /from controlled entities under section 820-60/);
+  assert.equal(page.rows.some((row) => /ATO/.test(row.case)), false);
+});
+
+// 2026-27 can carry fixed ratio test disallowed amounts from 2023-24, 2024-25 and 2025-26 (s 820-56(2)(b)).
+test('the thin capitalisation form enters all 3 earlier years a 2026-27 calculation can carry', () => {
+  const r = tcPage({ year: '2026-27', associates: '3000000.00', 'amount-1': '3000000.00', interest: '0.00', taxable: '12000000.00',
+    'division-40-43': '0.00', excess: '', 'frt-amount-1': '1000000.00', 'frt-amount-2': '800000.00', 'frt-amount-3': '500000.00', 'frt-available-3': 'no' });
+  assert.equal(tcForm()['frt-year-3'], '2025-26');
+  assert.deepEqual(r.tables.carried, [['2023-24', '$1,000,000.00', '$1,000,000.00', '$0.00'], ['2024-25', '$800,000.00', '$500,000.00', '$300,000.00'],
+    ['2025-26', '$500,000.00', '$0.00', '$500,000.00']]);
+  assert.deepEqual(r.rows.find(([label]) => label.startsWith('Special')), ['Special deduction for earlier disallowed amounts', '$1,500,000.00']);
 });
 
 test('the thin capitalisation page works the group ratio and third party debt tests from the form', () => {

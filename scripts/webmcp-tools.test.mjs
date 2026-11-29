@@ -2639,6 +2639,28 @@ test('each thin capitalisation tool input changes the result or is refused', asy
     /"total_disallowed_amount":"4500000.00"/);
 });
 
+// s 820-37(1): an outward investor only whose average Australian assets, associates' included, are at least 90% of its
+// average total assets is exempt; ss 820-52, 820-56 and 820-60 qualify the inputs the descriptions name.
+test('the thin capitalisation tool works s 820-37 and describes each input as the Act and the engine do', async () => {
+  const tool = tools['thin-capitalisation'];
+  const exempt = await tool.execute(tcDefined({ ...tcCall, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00',
+    averageTotalAssets: '100000000.00' }));
+  assert.match(exempt.exemption, /^s 820-37\(1\)/);
+  assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+  assert.equal(tool.description.split('General information only, not advice.').length, 2);
+  const said = (key) => tool.inputSchema.properties[key].description;
+  assert.match(said('taxableIncome'), /disregarding Division 820 other than Subdivision 820-EAA, with every earlier year's tax loss deducted \(s 820-52\(1\)\(a\) and \(1A\)\)/);
+  assert.match(said('division4043Deductions'), /other than deductions for the entire amount of an expense/);
+  assert.match(said('forestryDeductions'), /forestry establishment and preparation costs, other than for clearing native forests/);
+  assert.match(said('excessTaxEbitdaAmount'), /from controlled entities in each of which the entity holds a TC direct control interest of 50% or more/);
+  assert.match(said('frtDisallowedAmounts'), /not yet applied under s 820-56/);
+  assert.doesNotMatch(JSON.stringify(tool.inputSchema), /from associates/);
+  for (const key of ['grGroupNetThirdPartyInterestExpense', 'grGroupDepreciationAndAmortisation']) {
+    assert.doesNotMatch(said(key), /negative allowed/, key);
+    await assert.rejects(tool.execute(tcDefined({ ...tcGroup, [key]: '-1.00' })), new RegExp(key), key);
+  }
+});
+
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one, and each input the chosen
 // test does not use, is refused with a plain Error naming what is wrong.
 test('the thin capitalisation tool refuses every malformed or unused argument with a plain message', async () => {
@@ -2670,7 +2692,7 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
     [{ ...tcCall, outwardInvestorOnly: true }, /average_australian_assets and average_total_assets are needed/],
     [without(tcCall, 'interestAndEquivalentIncome'), /interest_and_equivalent_income is needed/],
     [{ ...tcGroup, grGroupNetProfit: '-30000000.00' }, /GR group EBITDA is nil or less/],
-    [{ ...tcGroup, grGroupNetThirdPartyInterestExpense: '-1.00' }, /negative group ratio/],
+    [{ ...tcGroup, grGroupNetThirdPartyInterestExpense: '-1.00' }, /grGroupNetThirdPartyInterestExpense does not match its description/],
     [{ ...tcCall, frtDisallowedAmounts: [{ year: '2025-26', amount: '1.00', available: true }] }, /is not one of the 15 income years/],
     [{ ...tcCall, associateInclusiveDebtDeductions: '50.00', debtDeductions: [{ label: 'Loan', amount: '50.00' }],
       frtDisallowedAmounts: [{ year: '2024-25', amount: '1.00', available: true }] }, /not settled/],

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Thin capitalisation for a general class investor: the `thin-capitalisation` command of
-// ryanduguid/australian-accounting (main at 709311b) ported line for line for ITAA 1997 Subdivision 820-AA, with its
+// ryanduguid/australian-accounting (main at e10377e, after f6c04c5) ported line for line for ITAA 1997 Subdivision 820-AA, with its
 // inputs, steps and refusal codes in the order the command checks them. The command reads ITAA 1997 compilation 268
 // (C2026C00471): the fixed ratio test (ss 820-50(1)(a), 820-51(1) and 820-52), the group ratio test (ss 820-50(1)(b),
 // 820-51(2) and 820-53 to 820-55), the third party debt test (ss 820-50(1)(c) and 820-427A), each deduction's share
@@ -434,7 +434,8 @@ export function thinCapitalisation(call) {
     let limit;
     if (group) {
       const groupRatio = div(group.expense, group.ebitda);
-      limit = mul(groupRatio, ebitda);
+      // Divide last (engine f6c04c5): the product of 2 two-place amounts is exact, so a half cent stays one.
+      limit = div(mul(group.expense, ebitda), group.ebitda);
       steps.push(['gr_group_ebitda', group.ebitda], ['group_ratio_earnings_limit', limit]);
       rates = { group_ratio: decText(groupRatio) };
     } else {
@@ -464,7 +465,7 @@ export function thinCapitalisationAmounts(call) {
 }
 
 const DEDUCTION_ROWS = [1, 2, 3];
-const CARRY_ROWS = [1, 2];
+const CARRY_ROWS = [1, 2, 3];
 const TEST_NAMES = new Map([['fixed_ratio', 'fixed ratio test'], ['group_ratio', 'group ratio test'], ['third_party_debt', 'third party debt test']]);
 /** The page's optional lines of tax EBITDA and the group ratio test's figures, with their form names. */
 const EBITDA_FORM = [['franking_credits', 'franking'], ['associate_dividends', 'associate-dividends'], ['rd_notional_deductions', 'rd'],
