@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { DASP_YEARS, daspFormInput, daspTax } from '../assets/dasp-tax.mjs';
+import { civil, sbtFormInput, sbtInputsText, superBenefitTax } from '../assets/super-benefit-tax.mjs';
 import { superBenefitTaxResult } from '../assets/super-lump-sum.mjs';
 import { streamFormInput, streamWithholdingResult, superWithholding, swhFormInput } from '../assets/super-withholding.mjs';
 
@@ -222,4 +223,40 @@ test('the income stream page shows the command’s withholding for every case it
   const blank = streamFormInput(form({ 'stream-untaxed': '', 'stream-foreign': '' }));
   assert.deepEqual([blank.untaxed_element, 'foreign_resident' in blank], ['0', false]);
   assert.equal(code(() => superWithholding(streamFormInput(form({ 'stream-born': '1968-02-30' })))), 'input.date_invalid');
+});
+
+// Figures from the ATO's 'Payments from super' (https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super,
+// read 29 November 2026): Table 9 puts the 2023-24 low rate cap at $235,000; Table 12 gives a member born 1 June 1964
+// preservation age 59; Table 13 taxes a taxed element up to the cap at nil and above it at 15%, and a death benefit
+// to a non-dependant at 15% on the taxed element and 30% on the untaxed element.
+test('the tax page states the low rate cap counted, the member’s age and a non-dependant’s answers', () => {
+  const tax = (change) => form({ calc: 'tax', year: '2023-24', paid: '2024-03-01', born: '1964-06-01', benefit: '300000', interest: '300000',
+    'interest-free': '0', untaxed: '0', 'low-used': '0', others: 'no', recipient: 'member', terminal: 'no', disability: 'no', ...change });
+  // Aged 59 on 1 March 2024: $235,000 at nil and $65,000 at 15%, $9,750.
+  const member = superBenefitTaxResult(tax(), aud);
+  assert.deepEqual(member.rows[member.principal], ['Most income tax on the lump sum, before Medicare levy', '$9,750.00']);
+  assert.deepEqual(member.rows.at(-1), ['Low rate cap amount counted', '$235,000.00']);
+  assert.match(member.note, /^Aged 59 on the payment date, preservation age 59: at or above preservation age and under 60/);
+  // $299,000 at 15% is $44,850 and $1,000 at 30% is $300: $45,150, with no age and no cap counted.
+  const other = superBenefitTaxResult(tax({ recipient: 'non_dependant', untaxed: '1000', service: 'no' }), aud);
+  assert.deepEqual(other.rows[other.principal], ['Most income tax on the lump sum, before Medicare levy', '$45,150.00']);
+  assert.equal(other.rows.length, other.principal + 1);
+  assert.match(other.note, /^A death benefit to a non-dependant/);
+  assert.match(other.inputs, /; non-dependant; .*; no service before 1 July 1983$/);
+  // The inputs line names a recipient outside the page's list as given, and states a terminal condition and pre-1983 service.
+  const given = { ...sbtFormInput(tax()), recipient: 'someone_else', terminal_medical_condition: true, service_before_july_1983: true };
+  assert.match(sbtInputsText(given, aud), /^2023-24; someone_else; paid 1 March 2024; .*; terminal medical condition; service before 1 July 1983;/);
+  assert.doesNotMatch(sbtInputsText(sbtFormInput(tax()), aud), /terminal medical condition|service before/);
+});
+
+test('the tax engine refuses a non-object input and an amount too long to read, and reads only text dates', () => {
+  for (const given of [null, [], 'input', 7]) assert.equal(code(() => superBenefitTax(given)), 'input.not_object');
+  const input = sbtFormInput(form({ calc: 'tax' }));
+  assert.equal(code(() => superBenefitTax(input)), 'computed');
+  assert.equal(code(() => superBenefitTax({ ...input, benefit: '1'.repeat(8193) })), 'input.decimal_too_long');
+  assert.equal(code(() => superBenefitTax({ ...input, benefit: ` ${'0'.repeat(8185)}300000` })), 'computed');
+  assert.equal(civil(20240301), null);
+  assert.equal(civil(['2024-03-01']), null);
+  assert.deepEqual(civil('2024-02-29'), [2024, 2, 29]);
+  assert.equal(civil('2023-02-29'), null);
 });

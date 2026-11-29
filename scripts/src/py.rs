@@ -677,13 +677,20 @@ impl PyPath {
         let sep = |i: usize| bytes.get(i).is_some_and(|b| *b == b'/' || *b == b'\\');
         if sep(0) && sep(1) {
             // A UNC anchor, as ntpath.splitroot finds it: up to the second separator after
-            // the leading pair, or the whole text when there is none.
+            // the leading pair (after `\\?\UNC\` in any case), or the whole text when there
+            // is none.
+            let verbatim_unc = text
+                .get(..8)
+                .is_some_and(|head| head.replace('/', "\\").eq_ignore_ascii_case(r"\\?\UNC\"));
+            let start = if verbatim_unc { 8 } else { 2 };
             let next = |from: usize| (from..bytes.len()).find(|&i| sep(i));
-            let Some(end) = next(2).and_then(|server_end| next(server_end + 1)) else {
+            let Some(end) = next(start).and_then(|server_end| next(server_end + 1)) else {
                 let drive = text.replace('/', "\\");
-                // pathlib gives a whole \\server\share drive its root.
+                // pathlib gives a whole \\server\share or \\?\UNC\server\share drive its
+                // root; its server test is `not in '?.'`, a substring test.
                 let parts: Vec<&str> = drive.split('\\').collect();
-                let rooted = parts.len() == 4 && !matches!(parts[2], "" | "?" | ".");
+                let rooted = (parts.len() == 4 && !matches!(parts[2], "" | "?" | "." | "?."))
+                    || parts.len() == 6;
                 let root = if rooted && !drive.ends_with('\\') {
                     "\\"
                 } else {
@@ -696,15 +703,17 @@ impl PyPath {
                 &text[end + 1..],
             );
         }
-        if bytes.len() >= 2 && bytes[1] == b':' && bytes[0].is_ascii_alphabetic() {
-            let drive = &text[..2];
-            if sep(2) {
-                return (format!("{drive}\\"), &text[3..]);
-            }
-            return (drive.to_string(), &text[2..]);
-        }
         if sep(0) {
             return ("\\".into(), &text[1..]);
+        }
+        // splitroot takes any character before the colon as the drive.
+        let mut chars = text.char_indices();
+        if let (Some(_), Some((colon, ':'))) = (chars.next(), chars.next()) {
+            let (drive, rest) = text.split_at(colon + 1);
+            if rest.starts_with(['/', '\\']) {
+                return (format!("{drive}\\"), &rest[1..]);
+            }
+            return (drive.to_string(), rest);
         }
         (String::new(), text)
     }
@@ -744,6 +753,12 @@ impl PyPath {
         if self.anchor.is_empty() && self.parts.is_empty() {
             return ".".into();
         }
+        // pathlib keeps a relative first part that reads as a drive, such as `C:`, off
+        // the drive with a leading `.\`.
+        #[cfg(windows)]
+        if self.anchor.is_empty() && self.parts[0].chars().nth(1) == Some(':') {
+            return format!(".\\{}", self.parts.join(SEP));
+        }
         format!("{}{}", self.anchor, self.parts.join(SEP))
     }
 
@@ -766,7 +781,7 @@ impl PyPath {
 
     #[cfg(windows)]
     pub fn is_absolute(&self) -> bool {
-        self.anchor.len() > 2 || self.anchor.starts_with("\\\\")
+        self.anchor.chars().count() > 2 || self.anchor.starts_with("\\\\")
     }
 
     #[cfg(not(windows))]

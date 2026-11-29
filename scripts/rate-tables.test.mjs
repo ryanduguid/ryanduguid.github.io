@@ -5,6 +5,41 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { periodOf, australianToday, toTabSeparated } from '../assets/rate-tables.mjs';
+import { foreignIncomeConversion, foreignIncomeConversionResult } from '../assets/foreign-income-conversion.mjs';
+
+const refusal = (run) => {
+  try {
+    run();
+  } catch (error) {
+    return error.code;
+  }
+  return 'computed';
+};
+
+// A foreign amount translated at a rate the person states (ITAA 1997 s 960-50(6) item 6(b), the day it is derived):
+// NZ$1,000 at 1.1 NZD to A$1 is A$909.0909..., A$909.09 to the cent.
+test('a stated exchange rate translates a foreign amount and each malformed item is refused with its code', () => {
+  const item = { kind: 'ordinary_income', currency: 'NZD', amount: '1000', rate: '1.1', basis: 'specific', rate_source: 'RBA',
+    derived: '2024-03-01', rate_date: '2024-03-01' };
+  const convert = (change, extra = {}) => foreignIncomeConversion({ year: '2023-24', items: [{ ...item, ...change }], ...extra });
+  assert.equal(convert({}).items[0].aud, 909.09);
+  for (const key of ['amount', 'rate', 'derived', 'rate_date', 'currency']) {
+    const rest = Object.fromEntries(Object.entries(item).filter(([name]) => name !== key));
+    assert.equal(refusal(() => foreignIncomeConversion({ year: '2023-24', items: [rest] })), 'input.missing_field', key);
+  }
+  // An amount must be text of at most 32 characters, spaces included.
+  assert.equal(refusal(() => convert({ amount: 1000 })), 'input.amount_invalid');
+  assert.equal(refusal(() => convert({ amount: '1000'.padStart(33) })), 'input.amount_invalid');
+  assert.equal(convert({ amount: '1000'.padStart(32) }).items[0].aud, 909.09);
+  for (const kind of [6, ['ordinary_income'], { toString: () => 'ordinary_income' }]) {
+    assert.equal(refusal(() => convert({ kind })), 'foreign_income_conversion.kind_invalid');
+  }
+  assert.equal(refusal(() => convert({}, { extra: 1 })), 'input.field_unknown');
+  // The page's form refuses a kind it does not list before it reads any date.
+  const form = new Map(Object.entries({ 'fx-kind': 'gift', 'fx-year': '2023-24', 'fx-currency': 'nzd', 'fx-amount': '1000', 'fx-rate': '1.1',
+    'fx-source': 'RBA', 'fx-basis': 'specific', 'fx-rate-date': '2024-03-01' }));
+  assert.equal(refusal(() => foreignIncomeConversionResult((name) => form.get(name) ?? '', String)), 'foreign_income_conversion.kind_invalid');
+});
 
 test('row headers map to the dates they cover', () => {
   assert.deepEqual(periodOf('2026-27'), ['2026-07-01', '2027-06-30']);

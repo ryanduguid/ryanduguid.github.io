@@ -99,7 +99,8 @@ function readItem(value, name) {
   }
   const fields = new Map(Object.entries(/** @type {object} */ (value)));
   const kind = /** @type {string} */ (fields.get('kind'));
-  const rule = (typeof kind === 'string' ? KIND_RULES.get(kind) : undefined)
+  // The map's keys are all text, so any other kind finds no rule.
+  const rule = KIND_RULES.get(kind)
     ?? refuse('foreign_income_conversion.kind_invalid', `${name}: kind must be ordinary_income, statutory_income, deduction, `
       + 'depreciating_asset_cost, cgt_event or foreign_tax_paid.');
   const allowed = [...COMMON, rule.time, ...(rule.earlier ? [rule.earlier] : []),
