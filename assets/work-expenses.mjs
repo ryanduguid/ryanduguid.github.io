@@ -12,9 +12,10 @@
 // - ITAA 1997 s 8-1, TR 2024/3 and the ATO's 'Self-education expenses' page; the $250 reduction of
 //   ITAA 1936 s 82A as the ATO's 'Self-education reduction in expenses' and TR 98/9 apply it, for
 //   2021-22 and earlier (Act No. 84, 2022, Schedule 3 items 26 and 33).
-// Amounts carry exactly as big integers; a division (the log book's business use percentage)
-// keeps 40 significant digits, rounding half to even, as the command does. Each amount shows
-// rounded half up to the cent, and a return amount disregards the cents of the unrounded total.
+// Amounts carry exactly as big integers; the log book's business use percentage keeps 40
+// significant digits, rounding half to even, as the command does, and its deduction is exact.
+// Each amount shows rounded half up to the cent, and a return amount disregards the cents of the
+// unrounded total.
 
 import { number } from './money.mjs';
 
@@ -256,11 +257,12 @@ function logBook(facts, year, first) {
   if (total === 0n || business > total) {
     refuseWorkExpenses('work_expenses.fact_conflict', 'Total kilometres must be above 0 and at least the business kilometres (s 28-90(3)).');
   }
-  // The percentage keeps 40 digits; times the expenses in cents, 40 digits again; then over 100.
+  // The percentage shown keeps 40 digits. The deduction is exact, the expenses in cents times business over
+  // total kilometres, over 100: a 40-digit percentage leaves a whole dollar deduction, such as a third of $300,
+  // just under it, and the return amount a dollar short.
   const share = quotient(business, total);
   const percentage = { c: share.c, e: share.e + 2 };
-  const product = significant({ c: expenses * percentage.c, e: percentage.e - 2 });
-  const deduction = rational({ c: product.c, e: product.e - 2 });
+  const deduction = { num: expenses * business, den: total * 100n };
   return { method: 'car_log_book', year,
     amounts: { business_use_percentage: centsText(rational(percentage)), deduction: centsText(deduction), return_amount: wholeText(deduction) },
     rates: {}, logBookValidTo: `${kept + 4}-${String((kept + 5) % 100).padStart(2, '0')}` };

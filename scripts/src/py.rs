@@ -676,16 +676,25 @@ impl PyPath {
         let bytes = text.as_bytes();
         let sep = |i: usize| bytes.get(i).is_some_and(|b| *b == b'/' || *b == b'\\');
         if sep(0) && sep(1) {
-            // \\server\share\ : a UNC anchor.
-            let rest = &text[2..];
-            let mut pieces = rest.splitn(3, ['/', '\\']);
-            let server = pieces.next().unwrap_or("");
-            let share = pieces.next().unwrap_or("");
-            let tail = pieces.next().unwrap_or("");
-            if !server.is_empty() && !share.is_empty() {
-                return (format!("\\\\{server}\\{share}\\"), tail);
-            }
-            return ("\\".into(), rest);
+            // A UNC anchor, as ntpath.splitroot finds it: up to the second separator after
+            // the leading pair, or the whole text when there is none.
+            let next = |from: usize| (from..bytes.len()).find(|&i| sep(i));
+            let Some(end) = next(2).and_then(|server_end| next(server_end + 1)) else {
+                let drive = text.replace('/', "\\");
+                // pathlib gives a whole \\server\share drive its root.
+                let parts: Vec<&str> = drive.split('\\').collect();
+                let rooted = parts.len() == 4 && !matches!(parts[2], "" | "?" | ".");
+                let root = if rooted && !drive.ends_with('\\') {
+                    "\\"
+                } else {
+                    ""
+                };
+                return (format!("{drive}{root}"), "");
+            };
+            return (
+                format!("{}\\", text[..end].replace('/', "\\")),
+                &text[end + 1..],
+            );
         }
         if bytes.len() >= 2 && bytes[1] == b':' && bytes[0].is_ascii_alphabetic() {
             let drive = &text[..2];

@@ -3,7 +3,8 @@
 
 // The work expenses page against the examples the ATO, PCG 2023/1 and TR 98/9 publish, every rate
 // for every year, each year boundary and each refusal, all read on 22 November 2026. The results
-// match the `work-expenses` command of ryanduguid/australian-accounting for the same inputs.
+// match the `work-expenses` command of ryanduguid/australian-accounting for the same inputs, except a log
+// book deduction of whole dollars, whose return amount the command's 40-digit percentage leaves a dollar short.
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -131,11 +132,21 @@ test('log book: Lana, the 5 year life, 12 weeks and a log book that still repres
 });
 
 test('a repeating business use percentage keeps 40 digits, as the command does', () => {
-  // 1/12 to 40 digits, times 6 cents, rounds up to exactly half a cent, which shows as 1 cent.
+  // 1/12 of 6 cents is exactly half a cent, which shows as 1 cent.
   assert.equal(work(log({ business_kilometres: '1', total_kilometres: '12', car_expenses: '0.06' })).amounts.deduction, '0.01');
   // 1/3 of $100 is $33.333..., 33.33 to the cent.
   assert.equal(work(log({ business_kilometres: '1', total_kilometres: '3', car_expenses: '100' })).amounts.deduction, '33.33');
   assert.equal(work(log({ business_kilometres: '2', total_kilometres: '3', car_expenses: '100' })).amounts.business_use_percentage, '66.67');
+});
+
+test('a log book deduction of whole dollars keeps every dollar in the return amount', () => {
+  // s 28-90: the expenses times business over total kilometres. A third of $300 and a ninth of $9,000 are whole
+  // dollars, which a 40-digit percentage leaves just under; a third of $100 still loses its cents.
+  for (const [business, total, expenses, exact, back] of [['1', '3', '300.00', '100.00', '100.00'],
+    ['1', '9', '9000.00', '1000.00', '1000.00'], ['1', '3', '100.00', '33.33', '33.00']]) {
+    const { amounts } = work(log({ business_kilometres: business, total_kilometres: total, car_expenses: expenses }));
+    assert.deepEqual([amounts.deduction, amounts.return_amount], [exact, back], `${business}/${total} of $${expenses}`);
+  }
 });
 
 test('the $250 reduction to 2021-22 for a prescribed course, and none from 2022-23', () => {

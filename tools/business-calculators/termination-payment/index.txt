@@ -34,6 +34,10 @@ Schedule 11’s example 4 takes Alec, 30, made redundant after 5 years of servic
 
 The calculator does not decide whether a termination is a genuine redundancy, whether a payment is an ETP or which code applies. It takes the taxable component as you enter it and does not work out a tax-free component other than the redundancy limit, such as an invalidity segment. It covers one life benefit ETP for one termination: not death benefit ETPs, delayed termination payments, a later instalment for the same termination, an earlier ETP in the same year, an employee who has not given you their TFN, a foreign resident or a working holiday maker. It does not work out withholding on unused leave, which Schedule 7 covers. Confirm the figures with Schedule 11 or a registered tax agent.
 
+## Worked example
+
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

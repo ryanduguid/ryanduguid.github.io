@@ -167,7 +167,8 @@ export function optionInputs(value, o, aud) {
     const named = { default: 'the $1,000 limit', stated: 'stated income tax payable figures', worked: 'the limit worked out' };
     parts.push(`foreign income tax of ${aud(Number(o.foreign.foreign_tax_paid))}`
       + `${Number(o.foreign.nane_foreign_tax) > 0 ? ` and ${aud(Number(o.foreign.nane_foreign_tax))} on non-assessable non-exempt income` : ''}`
-      + ` with ${named[/** @type {'default' | 'stated' | 'worked'} */ (o.foreign.limit_method)] ?? 'a limit'}`);
+      + ` with ${named[/** @type {'default' | 'stated' | 'worked'} */ (o.foreign.limit_method)]}`);
   }
-  return parts.length ? `, ${parts.join(', ')}` : '';
+  // incomeTaxOptions sets only keys that add a part, and returns undefined rather than none.
+  return `, ${parts.join(', ')}`;
 }
