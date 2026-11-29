@@ -8473,3 +8473,111 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
+
+test('the thin capitalisation engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./thin-capitalisation-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 177);
+  assert.equal(cases.length, 519);
+  const general = ['general_class_investor', 'not_covered'];
+  let [refused, older] = [0, 0];
+  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+    let got;
+    try {
+      const { year, ...rest } = calculations.thinCapitalisation(call);
+      got = { period: year, ...rest };
+    } catch (e) {
+      got = { refused: e.code };
+    }
+    // A financial entity or ADI that no exemption covers takes Subdivisions 820-B to 820-E, which the page refuses.
+    if (got.refused === 'thin_capitalisation.older_rules_not_on_page' && !general.includes(call.entity_class)) {
+      older += 1;
+      continue;
+    }
+    if (code) refused += 1;
+    assert.deepEqual(got, code ? { refused: code } : { exemption: null, ...want }, source);
+  }
+  assert.deepEqual([refused, older], [294, 55]);
+});
+
+// ITAA 1997 compilation 268 (C2026C00471), read 30 November 2026: s 820-35 ('$2 million or less'), s 820-51(1) (30% of tax
+// EBITDA), s 820-52(1) (a result below zero is treated as zero), s 820-50(2) (each deduction's share), s 820-53(1) (the group
+// ratio), s 820-56 (earlier amounts applied earliest first) and s 820-427A(1) (the third party earnings limit).
+const tcBase = (test, deductions, more = {}) => ({ test, entity_class: 'general_class_investor', plantation_forestry_entity: false,
+  special_purpose_entity: false, outward_investor_only: false, associate_inclusive_debt_deductions: '50000000.00',
+  debt_deductions: deductions, year: '2025-26', scope_confirmed: true, ...more });
+const tcLine = (label, amount, third) => ({ label, amount, ...(third === undefined ? {} : { third_party: third }) });
+const tcFixed = (more = {}) => tcBase('fixed_ratio', [tcLine('Interest', '5000000.00')], { associate_inclusive_debt_deductions: '5000000.00',
+  interest_and_equivalent_income: '1000000.00', taxable_income: '0.00', division_40_43_deductions: '2000000.00',
+  excess_tax_ebitda_amount: '4000000.00', ...more });
+const tcRefusal = (call) => { try { calculations.thinCapitalisation(call); return null; } catch (e) { return e.code; } };
+
+test('thin capitalisation: the fixed ratio test disallows net debt deductions above 30% of tax EBITDA', () => {
+  const r = calculations.thinCapitalisation(tcFixed());
+  assert.deepEqual([r.amounts.net_debt_deductions, r.amounts.tax_ebitda, r.amounts.fixed_ratio_earnings_limit, r.amounts.total_disallowed_amount,
+    r.amounts.allowed_debt_deductions], ['4000000.00', '10000000.00', '3000000.00', '1000000.00', '4000000.00']);
+  assert.equal(r.exemption, null);
+});
+
+test('thin capitalisation: debt deductions with associates of $2 million or less are exempt, a cent more are tested', () => {
+  const at = calculations.thinCapitalisation(tcBase('fixed_ratio', [tcLine('Interest', '2000000.00')], { associate_inclusive_debt_deductions: '2000000.00',
+    interest_and_equivalent_income: '0.00', taxable_income: '1000000.00', division_40_43_deductions: '0.00' }));
+  assert.match(at.exemption, /^s 820-35/);
+  assert.equal(at.amounts.total_disallowed_amount, '0.00');
+  const over = calculations.thinCapitalisation(tcBase('fixed_ratio', [tcLine('Interest', '2000000.00')], { associate_inclusive_debt_deductions: '2000000.01',
+    interest_and_equivalent_income: '0.00', taxable_income: '1000000.00', division_40_43_deductions: '0.00' }));
+  assert.equal(over.amounts.total_disallowed_amount, '1100000.00');
+});
+
+test('thin capitalisation: a negative tax EBITDA counts as nil and earlier amounts apply earliest first', () => {
+  const nil = calculations.thinCapitalisation(tcBase('fixed_ratio', [tcLine('Loan', '3000000.00')], { interest_and_equivalent_income: '0.00',
+    taxable_income: '-10000000.00', division_40_43_deductions: '1000000.00' }));
+  assert.deepEqual([nil.amounts.tax_ebitda, nil.amounts.total_disallowed_amount], ['0.00', '3000000.00']);
+  const carried = calculations.thinCapitalisation(tcBase('fixed_ratio', [tcLine('Loan', '3000000.00')], { year: '2026-27',
+    interest_and_equivalent_income: '0.00', taxable_income: '10000000.00', division_40_43_deductions: '2000000.00',
+    frt_disallowed_amounts: [{ year: '2025-26', amount: '300000.00', available: false }, { year: '2024-25', amount: '800000.00', available: true },
+      { year: '2023-24', amount: '1000000.00', available: true }] }));
+  assert.equal(carried.amounts.special_deduction, '1500000.00');
+  assert.deepEqual(carried.frt_disallowed_amounts.map((c) => [c.year, c.applied, c.remaining]),
+    [['2023-24', '1000000.00', '0.00'], ['2024-25', '500000.00', '300000.00'], ['2025-26', '0.00', '300000.00']]);
+});
+
+test('thin capitalisation: the group ratio and third party debt tests, with each deduction\'s share', () => {
+  const group = calculations.thinCapitalisation(tcBase('group_ratio', [tcLine('Loan A', '4000000.00'), tcLine('Loan B', '2000000.00')], {
+    interest_and_equivalent_income: '500000.00', taxable_income: '4000000.00', division_40_43_deductions: '1000000.00',
+    gr_group_net_third_party_interest_expense: '30000000.00', gr_group_net_profit: '50000000.00',
+    gr_group_adjusted_net_third_party_interest_expense: '30000000.00', gr_group_depreciation_and_amortisation: '20000000.00',
+    gr_group_negative_member_ebitda: ['-5000000.00'] }));
+  assert.deepEqual([group.amounts.gr_group_ebitda, group.amounts.group_ratio_earnings_limit, group.amounts.total_disallowed_amount],
+    ['105000000.00', '3000000.00', '2500000.00']);
+  assert.equal(group.rates.group_ratio, '0.2857142857142857142857142857142857142857');
+  assert.deepEqual(group.debt_deductions.map((d) => d.disallowed), ['1666666.67', '833333.33']);
+  const third = calculations.thinCapitalisation(tcBase('third_party_debt', [tcLine('Bank loan', '3000000.00', true),
+    tcLine('Parent loan', '1000000.00', false), tcLine('Swap on the bank loan', '500000.00', true)]));
+  assert.deepEqual([third.amounts.third_party_earnings_limit, third.amounts.total_disallowed_amount], ['3500000.00', '1000000.00']);
+  assert.deepEqual(third.debt_deductions.map((d) => d.disallowed), ['666666.67', '222222.22', '111111.11']);
+});
+
+test('thin capitalisation refuses what it does not decide, each with its code', () => {
+  const group = (more) => tcBase('group_ratio', [tcLine('Loan', '6000000.00')], { interest_and_equivalent_income: '0.00', taxable_income: '1.00',
+    division_40_43_deductions: '0.00', gr_group_net_third_party_interest_expense: '1.00', gr_group_net_profit: '1.00',
+    gr_group_adjusted_net_third_party_interest_expense: '1.00', gr_group_depreciation_and_amortisation: '1.00', ...more });
+  for (const [call, code] of [
+    [tcFixed({ scope_confirmed: false }), 'scope.not_confirmed'],
+    [tcFixed({ year: '2022-23' }), 'period.unsupported'],
+    [tcFixed({ test: 'maximum_allowable_debt' }), 'thin_capitalisation.fact_invalid'],
+    [tcFixed({ plantation_forestry_entity: true }), 'thin_capitalisation.plantation_forestry'],
+    [tcFixed({ debt_deductions: [] }), 'thin_capitalisation.debt_deductions_invalid'],
+    [tcFixed({ gr_group_net_profit: '1.00' }), 'thin_capitalisation.input_not_used'],
+    [tcFixed({ interest_and_equivalent_income: undefined }), 'thin_capitalisation.input_missing'],
+    [tcFixed({ special_purpose_entity: true, frt_disallowed_amounts: [] }), 'thin_capitalisation.carry_forward_unsettled'],
+    [tcFixed({ year: '2024-25', frt_disallowed_amounts: [{ year: '2024-25', amount: '1.00', available: true }] }), 'thin_capitalisation.carry_forward_invalid'],
+    [group({ gr_group_net_third_party_interest_expense: '-0.01' }), 'thin_capitalisation.group_ratio_negative'],
+    [group({ gr_group_net_profit: '-3.00' }), 'thin_capitalisation.gr_group_ebitda_not_positive'],
+    [tcFixed({ entity_class: 'outward_investing_financial_entity', test: 'maximum_allowable_debt', associate_inclusive_debt_deductions: '50000000.00',
+      interest_and_equivalent_income: undefined, taxable_income: undefined, division_40_43_deductions: undefined, excess_tax_ebitda_amount: undefined }),
+    'thin_capitalisation.older_rules_not_on_page'],
+    [tcFixed({ taxable_income: '1.234' }), 'input.signed_amount_invalid'],
+    [tcFixed({ associate_inclusive_debt_deductions: '-1.00' }), 'input.amount_invalid'],
+  ]) assert.equal(tcRefusal(JSON.parse(JSON.stringify(call))), code, code);
+});
