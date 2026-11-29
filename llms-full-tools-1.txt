@@ -684,7 +684,7 @@ Source: https://duguid.com.au/tools/coal-lsl-levy/
 
 The coal mining long service leave (Coal LSL) levy is 2.7% of monthly eligible wages. Section 3B has separate base rate, annual salary and casual branches. The base rate branch uses the greater of Formula A and Formula B.
 
-Source assets/levy.mjs at revision 516b76a in the ryanduguid.github.io repository. Licence at this revision: Licence for this version. Published 24 August 2026. Last reviewed 23 November 2026.
+Source assets/levy.mjs at revision 516b76a in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
 
 The current website code uses the Apache License 2.0.
 
@@ -837,7 +837,7 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 - 516b76a: https://github.com/ryanduguid/ryanduguid.github.io/commit/516b76a95e1e078a3c3429ebde3f1b9527989daa
 - ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/assets
-- Licence for this version: https://github.com/ryanduguid/ryanduguid.github.io/blob/516b76a95e1e078a3c3429ebde3f1b9527989daa/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/516b76a95e1e078a3c3429ebde3f1b9527989daa/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - Lodgeit’s listing: https://lodgeit.org/coal-lsl.html
 - service/coal-lsl-levy: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/service/coal-lsl-levy
