@@ -211,6 +211,9 @@ test('the CGT tool counts the days before a late move-in, refuses excluded homes
   const home = { purchaseSettlementDate: '2018-02-15', saleSettlementDate: '2026-03-15', movedInDate: '2018-06-15' };
   const late = await tools.cgt.execute({ ...sale, home: { ...home, movedInAsSoonAsPracticable: false } });
   assert.deepEqual([late.ownershipDays, late.nonMainResidenceDays, late.totalCurrentYearGain, late.netCapitalGain], [2951, 120, '10166.05', '5083.02']);
+  // Losses of the rounded gain leave nothing to discount, though the exact gain is $0.0046 less.
+  const absorbed = await tools.cgt.execute({ ...sale, currentYearCapitalLosses: '10166.05', home: { ...home, movedInAsSoonAsPracticable: false } });
+  assert.deepEqual([absorbed.currentYearLossesApplied, absorbed.netCapitalGain], ['10166.05', '0.00']);
   assert.equal((await tools.cgt.execute({ ...sale, home })).netCapitalGain, '0.00');
   assert.equal((await tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: false } })).netCapitalGain, '0.00');
   await assert.rejects(tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: true } }),
