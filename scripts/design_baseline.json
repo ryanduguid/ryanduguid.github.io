@@ -218,6 +218,9 @@
     "tools/business-calculators/gst-adjustments/index.html": [
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
     ],
+    "tools/business-calculators/gst-corrections/index.html": [
+      "9491b99210c90502af81609d27bbdf9d5680b920e589768a24c09b712252feb5"
+    ],
     "tools/business-calculators/gst-margin-scheme/index.html": [
       "ec555031c5a0e1514ebd29f37e8e3448f7627e7db8e11ab56ef27b65819b7694"
     ],
@@ -231,7 +234,7 @@
       "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
     ],
     "tools/business-calculators/index.html": [
-      "017c5417aec4fa67cac2cd5aee9d90d5bf40f8378532c09cf3038cbc263bc7d0"
+      "c63f4d0256ab577f52c5e072d7e2fb9d156746f1ddbccaa47c07acb84ada7051"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -470,7 +473,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "64bdcd207d443f6b883b89b13f3d58791591171c097559e3077275da5a3cf620"
+    "sitemap.xml": "d5fe7b1282e19e2d24e46de70057d3acc84c947517d18e309281ae5dba443c9a"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -530,7 +533,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7825,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7826,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
