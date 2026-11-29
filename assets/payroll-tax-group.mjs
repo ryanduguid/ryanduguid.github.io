@@ -50,18 +50,19 @@ export function centsText([n, d]) {
 }
 
 /** One Act's name, its grouping provisions (related corporations, common employees, common control,
- * tracing, subsumed groups, exclusion, designation) and whether it frees a group under its threshold. */
+ * tracing, subsumed groups, exclusion, designation), whether it frees a group with a designated group employer
+ * under its threshold (Sch 1 cl 8; ACT s 1.8) and whether the command asks for every member's interstate wages. */
 const HARMONISED = ['s 70', 's 71', 's 72', 's 73 and ss 76 to 78', 's 74', 's 79', 's 80'];
-/** @type {Record<string, {name: string, sections: string[], nil: boolean}>} */
+/** @type {Record<string, {name: string, sections: string[], nil: boolean, giw: boolean}>} */
 export const ACTS = {
-  nsw: { name: 'Payroll Tax Act 2007 (NSW)', sections: HARMONISED, nil: true },
-  vic: { name: 'Payroll Tax Act 2007 (Vic)', sections: HARMONISED, nil: false },
-  qld: { name: 'Payroll Tax Act 1971 (Qld)', sections: ['s 69', 's 70', 's 71', 's 72 and ss 74E to 74G', 's 73', 's 74', 's 75'], nil: false },
-  wa: { name: 'Pay-roll Tax Assessment Act 2002 (WA)', sections: ['s 30', 's 31', 'ss 32 to 34', 'ss 35A to 35D', 's 36', 's 38', 's 39'], nil: false },
-  sa: { name: 'Payroll Tax Act 2009 (SA)', sections: HARMONISED, nil: false },
-  tas: { name: 'Payroll Tax Act 2008 (Tas)', sections: HARMONISED, nil: true },
-  act: { name: 'Payroll Tax Act 2011 (ACT)', sections: HARMONISED, nil: false },
-  nt: { name: 'Payroll Tax Act 2009 (NT)', sections: HARMONISED, nil: true },
+  nsw: { name: 'Payroll Tax Act 2007 (NSW)', sections: HARMONISED, nil: true, giw: true },
+  vic: { name: 'Payroll Tax Act 2007 (Vic)', sections: HARMONISED, nil: true, giw: false },
+  qld: { name: 'Payroll Tax Act 1971 (Qld)', sections: ['s 69', 's 70', 's 71', 's 72 and ss 74E to 74G', 's 73', 's 74', 's 75'], nil: false, giw: false },
+  wa: { name: 'Pay-roll Tax Assessment Act 2002 (WA)', sections: ['s 30', 's 31', 'ss 32 to 34', 'ss 35A to 35D', 's 36', 's 38', 's 39'], nil: false, giw: false },
+  sa: { name: 'Payroll Tax Act 2009 (SA)', sections: HARMONISED, nil: true, giw: false },
+  tas: { name: 'Payroll Tax Act 2008 (Tas)', sections: HARMONISED, nil: true, giw: true },
+  act: { name: 'Payroll Tax Act 2011 (ACT)', sections: HARMONISED, nil: true, giw: false },
+  nt: { name: 'Payroll Tax Act 2009 (NT)', sections: HARMONISED, nil: true, giw: true },
 };
 const BASES = ['related bodies corporate', 'common employees', 'common control', 'tracing of interests in corporations',
   'smaller groups subsumed'];
@@ -421,7 +422,7 @@ export function payrollTaxGroup(call) {
   if (!PLACES.includes(place)) refuse('payroll_tax_group.jurisdiction_invalid', 'jurisdiction must be nsw, vic, qld, wa, sa, tas, act or nt.');
   const act = ACTS[place];
   if (!flag(field(fields, 'employed_all_year').value, 'employed_all_year')) {
-    refuse('payroll_tax_group.part_year', `A group whose members paid wages for only part of the year is not worked: each Act scales the group's threshold by the days on which a member paid wages (C / FY)${act.nil ? `, and C is not an input (${act.name} Sch 1 cl 7)` : ''}.`);
+    refuse('payroll_tax_group.part_year', `A group whose members paid wages for only part of the year is not worked: each Act scales the group's threshold by the days on which a member paid wages (C / FY)${act.giw ? `, and C is not an input (${act.name} Sch 1 cl 7)` : ''}.`);
   }
   const allowedArg = field(fields, 'annual_calculation_allowed').value;
   if (allowedArg !== undefined && place !== 'nt') invalid('annual_calculation_allowed is taken in the Northern Territory only (Payroll Tax Act 2009 (NT) Sch 1 cl 9(1)(c)).');
@@ -447,7 +448,7 @@ export function payrollTaxGroup(call) {
   const groups = form(f, out);
   const members = groups.members(employer);
   if (out[employer] || members.length < 2) refuse('payroll_tax_group.not_grouped', `${persons[employer].id} is not a member of a group on these facts: use payroll-tax.`);
-  if (act.nil) {
+  if (act.giw) {
     const unstated = members.find((p) => !persons[p].interstateStated);
     if (unstated !== undefined) invalid(`${persons[unstated].id}'s interstate_wages is not stated: ${act.name} Sch 1 cl 7 counts the group's actual interstate wages (GIW), so state "0.00" where a member paid none.`);
   }
@@ -492,7 +493,7 @@ export function payrollTaxGroup(call) {
     const [base, shown] = deductionBase(place, gaw, exponent);
     rates = shown;
     steps.push(['australian_deduction', base]);
-    if (floored && cmp(gaw, base) <= 0) {
+    if (floored && cmp(gaw, whole(Number(shown.threshold))) <= 0) {
       steps.push(['group_deduction', NIL]);
       liable = false;
     } else {

@@ -2542,6 +2542,7 @@ test('the payroll tax grouping tool works the page example, and every argument i
     excessDeductionOrder: ['B'] });
   assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
   assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
+  assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
 });
 
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain

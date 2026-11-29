@@ -8503,18 +8503,39 @@ test('the payroll tax grouping page agrees with the australian-accounting comman
   assert.match(engine, /at 709311b /);
   assert.equal(cases.filter((/** @type {{source: string}} */ c) => c.source.startsWith('AA test')).length, 145);
   assert.equal(cases.length, 771);
+  // Stated difference, until the command's fix merges: Payroll Tax Act 2007 (Vic) Sch 1 cl 8, Payroll Tax Act 2009 (SA)
+  // Sch 1 cl 8 and Payroll Tax Act 2011 (ACT) Sch 1 s 1.8 free every member of a group with a designated group employer
+  // whose taxable and interstate wages are not more than the group threshold amount. The command at 709311b frees no
+  // group there, so the page adds members_liable to every answer in those places and differs from the command on
+  // exactly these cases, where the page frees the group (the Act's result) and the command refuses or works it.
+  const stated = ['AA test 93', 'AA test 99', 'AA test 118', 'AA test 125', 'AA test 127', 'AA test 134', 'seeded 267', 'seeded 547', 'seeded 611'];
+  const differed = [];
   let refused = 0;
   for (const { source, call, refused: code, ...want } of cases) {
+    const late = ['vic', 'sa', 'act'].includes(call.jurisdiction);
+    if (stated.includes(source)) {
+      differed.push(source);
+      assert.ok(late, source);
+      const got = ptg(structuredClone(call));
+      assert.deepEqual([got.amounts.group_deduction, got.members_liable], ['0.00', false], source);
+      assert.equal(want.members_liable, undefined, source);
+      continue;
+    }
     if (code) {
       refused += 1;
       assert.equal(ptgCode(() => ptg(structuredClone(call))), code, source);
       continue;
     }
     const got = ptg(structuredClone(call));
+    if (late) {
+      assert.equal(got.members_liable, true, source);
+      delete got.members_liable;
+    }
     assert.deepEqual(got, want, source);
     assert.deepEqual(Object.keys(got.amounts), Object.keys(want.amounts), source);
   }
-  assert.equal(refused, 329);
+  assert.deepEqual(differed, stated);
+  assert.equal(refused, 322);
 });
 
 test('the payroll tax grouping page gives the command’s own test answers', () => {
@@ -8546,6 +8567,45 @@ test('the payroll tax grouping page gives the command’s own test answers', () 
       { holders: ['A'], corporation: 'B', percent: '50' }] });
   assert.deepEqual(ptg(traced('40')).group, ['E', 'B']);
   assert.equal(ptgCode(() => ptg(traced('35'))), 'payroll_tax_group.not_grouped');
+});
+
+test('the payroll tax grouping page frees a Victorian, South Australian or ACT group at or under its threshold (Sch 1 cl 8; ACT s 1.8)', () => {
+  const freed = (/** @type {Record<string, unknown>} */ call) => {
+    const r = ptg(call);
+    return [r.amounts.group_deduction, r.members_liable];
+  };
+  for (const [place, at, over] of [['vic', '1000000.00', '1000000.01'], ['sa', '1500000.00', '1500000.01'], ['act', '1750000.00', '1750000.01']]) {
+    assert.deepEqual(freed(ptgPair(place, at, '0.00')), ['0.00', false], place);
+    assert.equal(ptg(ptgPair(place, over, '0.00')).members_liable, true, place);
+  }
+  // The review's cases: the command refuses the first 3 and gives SA a deduction with members liable.
+  assert.deepEqual(freed(ptgPair('vic', '500000.00', '400000.00')), ['0.00', false]);
+  assert.deepEqual(freed(ptgPair('act', '1000000.00', '500000.00')), ['0.00', false]);
+  assert.deepEqual(freed(ptgPair('sa', '300000.00', '900000.00')), ['0.00', false]);
+  assert.deepEqual(freed(ptgPair('sa', '1000000.00', '400000.00')), ['0.00', false]);
+  assert.deepEqual(freed(ptgPair('vic', '0.00', '0.00')), ['0.00', false]);
+  // As the command does there, an interstate figure left out counts as nil.
+  const blank = { ...ptgPair('vic', '500000.00', '400000.00'), persons: [{ id: 'A', taxable_wages: '500000.00' }, { id: 'B', taxable_wages: '400000.00' }] };
+  assert.equal(ptg(blank).members_liable, false);
+  // Without a designated group employer the Part (Sch 1 Part 3; ACT Part 1.3) does not apply.
+  assert.equal(ptg(ptgPair('vic', '500000.00', '400000.00', '0.00', { designated_group_employers: [] })).members_liable, true);
+});
+
+test('the payroll tax grouping page cites each Act’s own grouping sections and states what it leaves out', async () => {
+  const { ACTS } = await import('../assets/payroll-tax-group.mjs');
+  const html = readFileSync(new URL('../_includes/calculators/payroll-tax-group.html', import.meta.url), 'utf8');
+  // The form serves every state and territory, so its labels name no section: Queensland's and Western Australia's differ.
+  const form = html.slice(0, html.indexOf('<div class="sources-applied"'));
+  assert.doesNotMatch(form, /\(s{1,2} \d/);
+  const rows = [...html.matchAll(/<tr><th scope="row">[^<]+<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map((r) => r.slice(1)), ACTS.nsw.sections.map((_, i) => ['nsw', 'qld', 'wa'].map((place) => ACTS[place].sections[i])));
+  for (const place of ['vic', 'sa', 'tas', 'act', 'nt']) assert.deepEqual(ACTS[place].sections, ACTS.nsw.sections, place);
+  // Sch 1 cl 8 (ACT s 1.8) frees a group under the threshold in 6 places, and the page says so for all 6.
+  assert.deepEqual(Object.keys(ACTS).filter((place) => ACTS[place].nil), ['nsw', 'vic', 'sa', 'tas', 'act', 'nt']);
+  assert.match(html, /Everywhere but Queensland, nothing is payable [^.]+: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil\./);
+  assert.match(html, /clauses 7A, 8, 9A\(3\)[^;]+\(Victoria\); clauses 7, 8 and 9\(2\)[^;]+\(South Australia\);[^;]+; sections 1\.7, 1\.8,/);
+  // NSW s 74A (illegal phoenix operators) is not worked, so it is listed as not covered.
+  assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A/);
 });
 
 test('the payroll tax grouping page refuses what the command refuses', () => {
