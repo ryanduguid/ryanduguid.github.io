@@ -23,6 +23,43 @@ fn renders_money_dates_years_and_plain_numbers() {
 }
 
 #[test]
+fn states_fractions_as_percentages_and_dates_as_income_years() {
+    let case = json!({"call": [{"a": "0.03", "b": "0.045", "c": "0.40", "d": "1", "e": 0.8,
+        "f": "0.0425", "g": "0", "h": "-0.1", "i": "ten", "j": true, "k": "2026-06-30"}],
+        "result": {"tax": 5}, "checked": "2026-11-19"});
+    let say = |template: &str| render(template, &case);
+    assert_eq!(
+        say("{call.0.a|%} {call.0.b|%} {call.0.c|%} {call.0.d|%} {call.0.e|%} {call.0.f|%} {call.0.g|%}")
+            .unwrap(),
+        "3% 4.5% 40% 100% 80% 4.25% 0%"
+    );
+    for field in [
+        "call.0.h|%",
+        "call.0.i|%",
+        "call.0.j|%",
+        "call.0.k|fy",
+        "checked|%",
+    ] {
+        assert_eq!(
+            say(&format!("{{{field}}}")).unwrap_err(),
+            format!("cannot state {{{field}}}")
+        );
+    }
+    for (checked, year) in [
+        ("2026-11-19", "2026-27"),
+        ("2026-06-30", "2025-26"),
+        ("2026-07-01", "2026-27"),
+        ("1999-07-01", "1999-00"),
+    ] {
+        let case = json!({"result": {"tax": 5}, "checked": checked});
+        assert_eq!(
+            render("In {checked|fy}.", &case).unwrap(),
+            format!("In {year}.")
+        );
+    }
+}
+
+#[test]
 fn reads_only_the_call_the_result_and_the_checked_date() {
     let case = json!({"case": "A $6,800 computer", "input": "6800", "output": "$5,440",
         "call": [{"year": "2026-27"}], "result": {"tax": 5}, "checked": "2026-11-16"});
@@ -48,7 +85,7 @@ fn reads_only_the_call_the_result_and_the_checked_date() {
         "gst": {"example": "As at {checked}, {result.gst}.", "checked": "2026-11-13",
             "rows": [{"call": ["110"], "result": {"gst": 10}}]},
         "margin": {"example": "As at {checked}, {result.gst}.",
-            "rows": [{"call": ["110"], "result": {"gst": 10}}]}});
+            "rows": [{"call": ["110"], "result": {"gst": 10}, "checked": "2026-11-13"}]}});
     let dir = site(&business, GST);
     let (examples, failures) = collect(dir.path()).unwrap();
     assert_eq!(
@@ -59,6 +96,21 @@ fn reads_only_the_call_the_result_and_the_checked_date() {
         failures,
         ["_data/calculator_cases.json: margin: worked example has no case value for {checked}"]
     );
+    for (checked, shown) in [
+        (json!("2026-02-30"), r#""2026-02-30""#),
+        (json!("November 2026"), r#""November 2026""#),
+        (json!("2026"), r#""2026""#),
+        (json!(20261116), "20261116"),
+        (json!("20261116"), r#""20261116""#),
+        (json!("2026-11-16T00:00"), r#""2026-11-16T00:00""#),
+        (json!(" 2026-11-16"), r#"" 2026-11-16""#),
+    ] {
+        let case = json!({"result": {"tax": 5}, "checked": checked});
+        assert_eq!(
+            render("As at {checked}, {result.tax}.", &case).unwrap_err(),
+            format!("cannot state {{checked}}: {shown} is not a date")
+        );
+    }
 }
 
 #[test]
@@ -76,6 +128,14 @@ fn names_an_assumption_only_when_the_case_holds_it() {
         say("{call.0.resident=false:foreign resident} {result.tax}").unwrap_err(),
         "{call.0.resident=false:foreign resident} expects false but the case holds true"
     );
+    let text = json!({"call": [{"flag": "true", "none": "null"}], "result": {"tax": 5}});
+    for (key, literal) in [("flag", "true"), ("none", "null")] {
+        let field = format!("{{call.0.{key}={literal}:words}}");
+        assert_eq!(
+            render(&format!("{field} {{result.tax}}"), &text).unwrap_err(),
+            format!("{field} expects {literal} but the case holds \"{literal}\"")
+        );
+    }
     assert_eq!(
         say("{call.0.residency=resident} {result.tax}").unwrap_err(),
         "has no words after the expected value in {call.0.residency=resident}"
@@ -88,6 +148,77 @@ fn names_an_assumption_only_when_the_case_holds_it() {
         say("{call.0.residency=resident:A resident}.").unwrap_err(),
         "states no figure from its case"
     );
+}
+
+#[test]
+fn names_a_loss_only_when_the_amount_is_negative() {
+    let case = case();
+    assert_eq!(
+        render("Net rent of {result.loss}{result.loss<0:, a loss}.", &case).unwrap(),
+        "Net rent of ($1,234.50), a loss."
+    );
+    for (field, held) in [("result.tax", "17520"), ("call.0.year", r#""2026-27""#)] {
+        assert_eq!(
+            render(&format!("{{result.loss}}{{{field}<0:, a loss}}"), &case).unwrap_err(),
+            format!("{{{field}<0:, a loss}} expects a negative amount but the case holds {held}")
+        );
+    }
+    assert_eq!(
+        render("{result.loss}{result.loss<0: a loss of 5%}", &case).unwrap_err(),
+        r#"{result.loss<0: a loss of 5%} types a figure outside a placeholder: " a loss of 5%""#
+    );
+    let zero = json!({"result": {"tax": 5, "a": 0, "b": "-0", "c": "-0.00", "d": 0.0}});
+    for (path, held) in [
+        ("a", "0"),
+        ("b", r#""-0""#),
+        ("c", r#""-0.00""#),
+        ("d", "0.0"),
+    ] {
+        assert_eq!(
+            render(
+                &format!("{{result.tax}}{{result.{path}<0:, a loss}}"),
+                &zero
+            )
+            .unwrap_err(),
+            format!(
+                "{{result.{path}<0:, a loss}} expects a negative amount but the case holds {held}"
+            )
+        );
+    }
+    for (template, error) in [
+        (
+            "{result.loss<0:{result.tax}}",
+            "opens a brace inside {result.loss<0:{result.tax}",
+        ),
+        (
+            "{call.0.year=2026-27:{result.tax}}",
+            "opens a brace inside {call.0.year=2026-27:{result.tax}",
+        ),
+        ("{result.loss<0:}", "{result.loss<0:} has no words to state"),
+        (
+            "{result.loss<0: }",
+            "{result.loss<0: } has no words to state",
+        ),
+        (
+            "{call.0.year=2026-27:}",
+            "{call.0.year=2026-27:} has no words to state",
+        ),
+        (
+            "{result.loss<0:a loss=x:y}",
+            "holds both <0: and = in {result.loss<0:a loss=x:y}",
+        ),
+        ("{result.loss<0}", "has no case value for {result.loss<0}"),
+        (
+            "{result.nothing<0:, a loss}",
+            "has no case value for {result.nothing<0:, a loss}",
+        ),
+    ] {
+        assert_eq!(
+            render(&format!("{{result.tax}} {template}"), &case).unwrap_err(),
+            error,
+            "{template}"
+        );
+    }
 }
 
 #[test]
@@ -312,4 +443,81 @@ fn keeps_each_llms_entry_its_own() {
     let dir = site(&gst("{result.gst}"), &format!("{GST}{GST}"));
     assert_eq!(run_with(dir.path(), "--write"), 1);
     assert_eq!(set_note(&mut String::new(), url, None, None), Ok(false));
+}
+
+/// One condition a line: the calculator, the case values it describes (`path=JSON`,
+/// separated by `;`) and the words its sentence states for them, separated by `|`.
+const CONDITIONS: &str = r#"luxury-car-tax|call.0.lines.0.fuel_consumption_litres_per_100km=null|a car that is not a fuel-efficient vehicle
+luxury-car-tax|call.0.lines.1.fuel_consumption_litres_per_100km=null|a car that is not one either
+fbt-property|call.0.available="0"|The employee has no in-house benefit reduction left for the FBT year
+fbt-property|call.0.method="in-house-public-price";call.0.price="900";call.0.incomeUse="0"|identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given for private use outside salary packaging
+div7a-schedule|call.0.repayments=""|minimum repayment made on the last day of the income year
+fbt-car|call.0.accessories="0"|and no accessories
+fbt-car-parking|call.0.contribution="0"|with no employee contribution
+sole-trader|call.0.gst=false|not registered for GST
+fbt-car|call.0.reduced=false|not an exempt electric car, with its base value not yet reduced
+rental-property|call.0.ownership_share="1"|a wholly owned rental property
+franking-account|result.offset=62000;call.0.year="2025-26"|gets a $62,000 offset against its income tax for that year or a later one
+franking-account|call.0.events.0.type="payg_instalment";call.0.events.0.amount="125000";call.0.events.2.type="payg_instalment";call.0.events.2.amount="125000";call.0.events.4.type="payg_instalment";call.0.events.4.amount="250000"|Its only franking credits in the year are PAYG instalments of $125,000, $125,000 and $250,000, all paid by the company
+franking-account|call.0.events.3.type="streaming_determination";call.0.events.3.amount="20000"|the $20,000 debit from a streaming determination is not counted
+franking-account|call.0.determination=false|the Commissioner has not allowed the full offset
+lump-sum-arrears|result.offset=1688.25|against $1,611.75 of notional tax, so the offset is $1,688.25
+bonus-withholding|call.0.residency="resident"|resident employee claiming the tax-free threshold
+bonus-withholding|checked="2026-11-19"|As at 19 November 2026, under the withholding schedules for 2026-27,
+company-tax|checked="2026-11-18"|As at 18 November 2026, a company
+work-expenses|call.0.reimbursed=false|borne by the worker and not reimbursed
+concessional-catch-up|call.0.balance="450000"|was $450,000 at the end of the previous income year
+fbt-expense-payment|call.0.paid="250"|reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work
+leave-provisions|call.0.lines.0.settled_within_12_months=true|all expected to be taken within a year
+leave-provisions|call.0.lines.1.hours="400";call.0.lines.1.hourly_rate="52";call.0.lines.1.can_defer_settlement=false;call.0.lines.1.years_to_settlement=2;call.0.lines.1.salary_growth="0.03";call.0.lines.1.discount_rate="0.045"|400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate
+leave-provisions|call.0.lines.2.hours="120";call.0.lines.2.hourly_rate="38";call.0.lines.2.probability="0.40";call.0.lines.2.years_to_settlement=5;call.0.lines.2.salary_growth="0.035";call.0.lines.2.discount_rate="0.0425";call.0.lines.2.can_defer_settlement=true;call.0.plan_assets=false|120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either
+long-service-leave|call.0.excluded="0";call.0.taken="0";call.0.reason="redundancy"|with every day counting as service and no long service leave taken, and made redundant
+instant-asset-write-off|call.0.taxable_use="0.80"|its 80% taxable purpose share
+fuel-tax-credits|call.0.lines.0.use="heavy_vehicle_public_road"|for a heavy vehicle meeting the environmental criteria, on a public road,
+fuel-tax-credits|call.0.lines.1.acquired="2026-09-15";call.0.lines.1.use="other_business"|2000 more litres acquired that day for other business use
+cgt|call.0.currentLosses="0";call.0.priorLosses="0"|has no capital losses in the year or carried forward
+take-home-pay|call.0.sacrifice="0"|no study loan or salary sacrifice
+novated-lease|call.0.saleYear="2025-26"|first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold
+novated-lease|call.0.hospitalCover=true;call.0.days="365"|with private hospital cover and the car available for private use every day of the FBT year
+sole-trader|result.deduction=1000;call.0.deductions="0";call.0.super="0"|That counts the $1,000.00 standard deduction on the wages and no other deductions or personal super contributions
+salary-packaging|result.taxableBefore=69000;call.0.typeOne="0";call.0.meals="0"|That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, with no type 1 benefits or meal entertainment packaged
+gst-adjustments|call.1.intended_or_former_application="0.90";call.1.actual_application="0.60"|an intended creditable use of 90% and an actual creditable use of 60%
+gst-adjustments|call.1.gst_exclusive_value="3000";call.1.relates_to_business_finance=false;call.1.tax_period_months=3|It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021
+gst-margin-scheme|call.0.agreed=true;call.0.associate=false|The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate
+hourly|call.1="0"|with no profit added"#;
+
+/// Each site example states the conditions its figures rest on, each beside the case
+/// value it describes: the test fails when the words or that value change alone.
+#[test]
+fn the_site_examples_state_the_conditions_their_figures_rest_on() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let (examples, failures) = collect(&root).unwrap();
+    assert_eq!(failures, Vec::<String>::new());
+    let mut calculators = Map::new();
+    for (rel, _) in SECTIONS {
+        let cases: Map<String, Value> =
+            serde_json::from_str(&crate::read(&root.join(rel)).unwrap()).unwrap();
+        calculators.extend(cases);
+    }
+    for line in CONDITIONS.lines() {
+        let mut parts = line.splitn(3, '|');
+        let (key, values, words) = (
+            parts.next().unwrap(),
+            parts.next().unwrap(),
+            parts.next().unwrap(),
+        );
+        let calculator = &calculators[key];
+        let mut case = calculator["rows"][0].clone();
+        case["checked"] = calculator["checked"].clone();
+        for (path, value) in values.split(';').map(|v| v.split_once('=').unwrap()) {
+            let value: Value = serde_json::from_str(value).unwrap();
+            assert_eq!(lookup(&case, path), Some(&value), "{key}: {path}");
+        }
+        let sentence = examples
+            .iter()
+            .find(|e| e.key == key)
+            .and_then(|e| e.sentence.as_deref())
+            .unwrap_or_default();
+        assert!(sentence.contains(words), "{key}: {sentence}");
+    }
 }

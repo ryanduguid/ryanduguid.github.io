@@ -28,6 +28,10 @@ No statutory rate or threshold is applied. The method follows the hourly rate pr
 
 The hourly pricing calculator does not test whether customers will pay the rate, compare it with an award or market rate, or add GST to it.
 
+## Worked example
+
+Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
