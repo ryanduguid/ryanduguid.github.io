@@ -4,8 +4,8 @@
 // Engine paths no other suite runs, which Node's own coverage merge counted as run: a loan's
 // section 26-50 flag that is not a boolean, FHSS personal deductions the estimate refuses, and
 // Northern Territory long service leave on an ending other than serious misconduct; the luxury car
-// tax and wine equalisation tax pages' rarer lines and the inputs they refuse; the workers compensation
-// page's exemption note, credits and each scheme's facts.
+// tax and wine equalisation tax pages' rarer lines and the inputs they refuse; the business WebMCP tools' rarer results;
+// the workers compensation page's exemption note, credits and each scheme's facts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,6 +14,8 @@ import { fhssContributionEstimate } from '../assets/fhss-contributions.mjs';
 import { longServiceLeave } from '../assets/long-service-leave.mjs';
 import { lctInputsText, luxuryCarTax, luxuryCarTaxResult } from '../assets/luxury-car-tax.mjs';
 import { wetInputsText, wineEqualisationTax, wineEqualisationTaxResult } from '../assets/wine-equalisation-tax.mjs';
+import * as calculate from '../assets/business-calculators.mjs';
+import { calculatorTools } from '../assets/webmcp-tools.mjs';
 import { workersCompensationResult } from '../assets/workers-compensation.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
@@ -122,6 +124,60 @@ test('the WET page shows a rebate over the cap and a dealing without a rebate cl
   assert.equal(r.tables.dealings[1][6], 'Not claimed');
   assert.equal(wetInputsText(/** @type {any} */ ({ year: '2026-27', dealings: [{ kind: 'gift', purchaser_intention: 'resale' }] }), aud),
     '2026-27; dealing 1: gift, quote states resale');
+});
+
+const tools = calculatorTools(calculate);
+
+test('the margin and GIC payment plan tools give nil sales no margin and a single payment no regular instalment', async () => {
+  // Margin is profit over sales and markup profit over direct cost (https://duguid.com.au/tools/business-calculators/margin/).
+  const m = await tools.margin.execute({ sales: '0', directCost: '80' });
+  assert.deepEqual([m.grossProfit, m.marginPercent, m.markupPercent], ['-80.00', null, '-100.00']);
+  // One instalment on the start date pays the debt before GIC accrues
+  // (https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates).
+  const once = await tools['gic-payment-plan'].execute({ debt: '1000', startDate: '2026-10-01', instalments: 1, frequency: 'monthly' });
+  assert.deepEqual([once.instalment, once.finalInstalment, once.lastDate, once.totalPaid, once.gic], [null, '1000.00', '2026-10-01', '1000.00', '0.00']);
+});
+
+test('the ASIC fee tool charges no late fee when payment arrives on the due date', async () => {
+  // A late fee applies only after the due date (https://www.asic.gov.au/for-business-and-companies/forms-and-fees/late-fees).
+  const r = await tools['asic-fees'].execute({ fee: 'late-review-payment', dueDate: '2026-09-15', receivedDate: '2026-09-15' });
+  assert.deepEqual([r.code, r.amount, r.tier, r.name, r.legislation],
+    [null, '0.00', 'not late', 'Late payment of an annual review fee', 'Corporations (Review Fees) Regulations 2003, Schedule 1 Part 3 items 1 and 2']);
+});
+
+test('the vehicle class tool treats a single cab carrying 1,500 kg as no car, without a car limit, credit cap or LCT excess', async () => {
+  // GVM 3,500 kg less kerb 2,000 kg designs it to carry 1,500 kg, a tonne or more, so it is not a car (ITAA 1997 s 995-1,
+  // https://www.ato.gov.au/law/view/document?docid=PAC/19970038/995-1) and a GST credit of 1/11 of $75,000 is uncapped.
+  const base = { incomeYear: '2026-27', body: 'single-cab', seats: 2, grossVehicleMassKg: 3500, kerbWeightKg: 2000, price: '75000',
+    gstCredit: 'full', fuelConsumption: 'other', privateUse: 'limited' };
+  const r = await tools['vehicle-class'].execute(base);
+  assert.deepEqual([r.designedLoadKg, r.isCar, r.carLimitApplies, r.gstCreditCap, r.gstCredit, r.firstElementOfCost, r.amountOverThreshold],
+    [1500, false, false, null, '6818.18', null, null]);
+  // A van designed to carry 900 kg is a car whose cap s 69-10(4)(a) leaves undecided, so a price over the $69,883 car limit
+  // leaves the credit and the cost undecided (https://www.ato.gov.au/law/view/document?docid=LCD/LCTD20231/NAT/ATO/00001).
+  const van = await tools['vehicle-class'].execute({ ...base, body: 'van', grossVehicleMassKg: 2900 });
+  assert.deepEqual([van.isCar, van.gstCreditCapApplies, van.gstCredit, van.firstElementOfCost], [true, null, null, null]);
+  // A $100,000 passenger car is $19,191 over the page's $80,809 LCT threshold for 2026-27, its credit is capped at 1/11 of the
+  // $69,883 car limit and its first element of cost is the limit (https://www.ato.gov.au/law/view/document?docid=MTR/MT2024/NAT/ATO/00001).
+  const dear = await tools['vehicle-class'].execute({ ...base, body: 'passenger', seats: 5, grossVehicleMassKg: 3000, kerbWeightKg: 2135, price: '100000' });
+  assert.deepEqual([dear.luxuryCarTaxStatus, dear.amountOverThreshold, dear.gstCredit, dear.firstElementOfCost], ['over', '19191.00', '6353.00', '69883.00']);
+});
+
+test('the GST margin scheme tool charges GST on the whole price when the scheme is not agreed in writing', async () => {
+  // Without written agreement s 75-5 does not apply, so GST is 1/11 of the $190,000 price
+  // (https://www.ato.gov.au/law/view/document?docid=GST/GSTR20068/NAT/ATO/00001).
+  const r = await tools['gst-margin-scheme'].execute({ interest: 'freehold', taxable: true, agreedInWriting: false, acquired: 'margin',
+    method: 'consideration', price: '190000', priceBasis: 'inclusive', cost: '400000', part: '200000', whole: '2000000' });
+  assert.deepEqual([r.applies, r.conditions.agreed, r.consideration, r.gstPayable], [false, false, '190000.00', '17272.73']);
+});
+
+test('the franking account tool compares the first benchmark with the last one the given periods back', async () => {
+  // A 100% benchmark against a last of 50%, 1 period on, varies by more than 20 points
+  // (https://www.ato.gov.au/law/view/document?docid=PAC/19970038/204-70).
+  const r = await tools['franking-account'].execute({ incomeYear: '2025-26', entity: 'public', imputationRatePercent: '30', openingBalance: '1000',
+    lastBenchmarkPercent: '50', periodsSinceLastBenchmark: 1, distributions: [{ date: '2025-09-30', amount: '700', frankingCredit: '300' }] });
+  assert.deepEqual([r.significantVariation, r.periods[0].benchmark, r.periods[0].comparedWith, r.periods[0].threshold],
+    [true, '100.00', '50.00', 20]);
 });
 
 // The workers compensation premium, another charge on the wages an employer declares. NSW, from icare's 'Premium calculation

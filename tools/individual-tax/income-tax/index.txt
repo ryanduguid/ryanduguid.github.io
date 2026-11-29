@@ -122,6 +122,10 @@ Net medical expenses are what you paid in the year for yourself or a dependant w
 
 Calculate Enter the inputs and calculate.
 
+## Worked example
+
+A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

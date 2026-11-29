@@ -205,7 +205,8 @@ export function taxInvoice(x) {
     gst: line.treatment !== 'taxable' ? 0 : showLineGst ? money(lineGst(line.amount)) : null,
   }));
 
-  const supplierShown = { ...supplier, abn: supplierAbn.formatted ?? '' };
+  // checkParties refused a malformed supplier ABN, the only kind without a formatted form.
+  const supplierShown = { ...supplier, abn: /** @type {string} */ (supplierAbn.formatted) };
   const recipientShown = { ...recipient, abn: recipientAbn?.formatted ?? '' };
   const checks = invoiceChecks({ rcti, heading, issued: x.issued, rounding: x.rounding, supplier: supplierShown, recipient: recipientShown,
     recipientRequired, lineCount: lines.length, taxableCount: taxable.length, mixed, statement: statements[0], gst, showLineGst });
@@ -228,7 +229,7 @@ export function taxInvoiceFormInput(value, rows = 5) {
     const line = { description: value(`line-${i}-description`), quantity: value(`line-${i}-quantity`), unit_price: value(`line-${i}-price`),
       treatment: value(`line-${i}-treatment`) };
     // A row with nothing typed in it is not a line.
-    if ([line.description, line.quantity, line.unit_price].some((text) => (text ?? '').trim())) lines.push(line);
+    if ([line.description, line.quantity, line.unit_price].some((text) => text.trim())) lines.push(line);
   }
   return { issuer: value('issuer'), supplier_name: value('supplier-name'), supplier_business_number: value('supplier-abn'),
     supplier_address: value('supplier-address'), recipient_name: value('recipient-name'), recipient_business_number: value('recipient-abn'),
@@ -240,7 +241,7 @@ export function taxInvoiceFormInput(value, rows = 5) {
 export function taxInvoiceInputsText(x) {
   const n = x.lines.length;
   return `${x.issuer === 'recipient' ? 'Issued by the recipient' : 'Issued by the supplier'} on ${x.issued}; ${n} ${n === 1 ? 'line' : 'lines'}, `
-    + `prices ${x.prices === 'inclusive' ? 'including' : 'excluding'} GST, the ${RULE_WORDS[/** @type {'invoice' | 'supply'} */ (x.rounding)] ?? x.rounding}`;
+    + `prices ${x.prices === 'inclusive' ? 'including' : 'excluding'} GST, the ${RULE_WORDS[/** @type {'invoice' | 'supply'} */ (x.rounding)]}`;
 }
 
 /** Text safe inside HTML. @param {string} text */

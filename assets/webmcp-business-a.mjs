@@ -266,11 +266,12 @@ export function asicFeesTool(kit, asicFee, asicFees) {
     run({ fee, dueDate, receivedDate }) {
       const late = checkAsicFeeDates(fee, dueDate, receivedDate);
       const r = asicFee(late ? { fee, due: dueDate, received: receivedDate } : { fee });
-      const entry = feeEntries.get(r.fee);
+      // asicFee refuses a fee that is not a key of the same fee table and returns the key it was given.
+      const entry = /** @type {{name: string, item: string}} */ (feeEntries.get(r.fee));
       return {
-        fee: r.fee, name: entry ? entry.name : r.fee, code: r.code || null, amount: dollars(r.amount),
+        fee: r.fee, name: entry.name, code: r.code || null, amount: dollars(r.amount),
         gstApplies: false, tier: r.tier, firstMonthEnds: r.firstMonthEnds,
-        legislation: entry ? entry.item : '', currency: 'AUD', source: `${CALCULATORS}asic-fees/`,
+        legislation: entry.item, currency: 'AUD', source: `${CALCULATORS}asic-fees/`,
       };
     },
   });
