@@ -9,6 +9,7 @@
 import { agePensionTool } from './webmcp-age-pension.mjs';
 import { gstAdjustmentsTool } from './webmcp-gst-adjustments.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
+import { touristRefundTool } from './webmcp-tourist-refund.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -205,8 +206,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'rdTaxOffset' | 'RD_YEARS' | 'gstAdjustment' | 'percentFraction'
  *   | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany'
- *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'agePension' | 'agePensionYear'
- *   | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'>} calculate
+ *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
+ *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -216,5 +217,6 @@ export function businessCohortETools(kit, calculate) {
     'deferred-tax': deferredTaxTool(kit, calculate.deferredTax, calculate.DEFERRED_TAX_YEARS),
     'sole-trader-company': soleTraderCompanyTool(kit, calculate.soleTraderCompany, calculate.SOLE_TRADER_COMPANY_YEARS),
     'trust-streaming': trustStreamingTool(kit, calculate.trustStreaming, calculate.TRUST_STREAMING_ROWS),
+    'tourist-refund': touristRefundTool(kit, calculate),
   };
 }
