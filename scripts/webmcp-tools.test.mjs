@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 91);
+  assert.equal(registered.length + 2, 92);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2606,6 +2606,8 @@ test('the GST corrections tool gives the worked example’s answer from the fact
     withinPeriodOfReview: true, complianceActivity: false, alreadyCorrected: false, recklessOrIntentional: false,
     creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false });
   assert.deepEqual([r.may_correct, r.debit_error_time_limit], [true, '2026-08-31']);
+});
+
 // GST Regulations regs 168-5.04 and 168-5.10(3) and WET Regulations reg 25-5.03, read 29 November 2026.
 const trsCall = { year: '2025-26', departureDate: '2026-03-20', departingBy: 'aircraft', minutesBeforeDeparture: 45,
   crewOrInChargeInEmployment: false, trsPort: true, accompaniedBaggage: true, verificationComplied: true, acquiredByTraveller: true,

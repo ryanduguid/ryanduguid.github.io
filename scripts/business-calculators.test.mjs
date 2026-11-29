@@ -8634,6 +8634,7 @@ test('the GST corrections page refuses an unknown worksheet and shows each works
   assert.equal(small.rows[2][1], 'No, the supply is $75 or less');
   assert.match(small.inputs, /tax invoice held from 15 September 2025/);
   assert.doesNotMatch(small.note, /this command/);
+});
 
 // A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
 const trsRefusal = (claim) => { try { claim(); return null; } catch (e) { return e.code; } };
