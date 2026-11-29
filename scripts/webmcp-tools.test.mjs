@@ -2553,6 +2553,15 @@ test('crypto CGT tool fills each fact it may leave out and passes each optional 
   assert.deepEqual([swapped.netCapitalGain, swapped.holdings[0].cost_base], ['50.00', '153.00']);
 });
 
+test('crypto CGT tool states its scope, what scopeConfirmed confirms and that an earlier-year disposal is not counted', () => {
+  const t = tools['crypto-cgt'];
+  for (const text of ['A disposal dated before the income year is matched to parcels but not counted', 'Australian resident throughout',
+    'held on capital account', 'trading stock and crypto held in a business, decentralised finance, wrapping, lending, gifts, fees paid in crypto']) {
+    assert.ok(t.description.includes(text), text);
+  }
+  assert.match(t.inputSchema.properties.scopeConfirmed.description, /confirms the scope in the description: an Australian resident, crypto held on capital account/);
+});
+
 test('crypto CGT tool refuses malformed, missing, null, wrong-typed, negative and nil input with a plain error', async () => {
   const parcel = { parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' };
   const sale = { event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' };

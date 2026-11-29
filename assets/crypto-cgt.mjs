@@ -464,9 +464,55 @@ const HOW_WORDS = new Map([['purchase', 'bought'], ['income', 'received as incom
 const ENTITY_WORDS = new Map([['individual', 'a resident individual'], ['trust', 'a trust'], ['complying_superannuation_entity', 'a complying super fund'],
   ['company', 'a company']]);
 
+/** The command's refusals the form's own checks leave reachable, in the page's words. */
+const PAGE_REFUSALS = new Map([
+  ['cgt_parcels.units_not_held', 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.'],
+  ['cgt_parcels.indexation_or_pre_cgt', 'A parcel bought on or before 21 September 1999 is outside this page: its cost base can be indexed, or it is a pre-CGT asset.'],
+]);
+
+/** The form's inputs checked in the page's words before the command's call: the date in the chosen income year, units to at most
+ * 6 decimal places, and a price for each dated parcel. @param {(name: string) => string} value */
+function checkForm(value) {
+  const date = parseDate(value('date'));
+  if (date === null) throw new Error('Enter the date of the sale or swap.');
+  const year = value('year');
+  if (incomeYear(date) !== year) {
+    throw new Error(`The sale or swap on ${formatDay(date)} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
+      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`);
+  }
+  const units = (/** @type {string} */ name, /** @type {string} */ what) => {
+    const dec = parseDecimal(value(name));
+    const n = Number(value(name));
+    if (!(dec?.finite && !dec.negative && dec.exponent >= -UNIT_PLACES && n > 0 && n <= 1e12)) {
+      throw new Error(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`);
+    }
+  };
+  const dollars = (/** @type {string} */ name, /** @type {string} */ what, /** @type {boolean} */ needed) => {
+    if (!needed && !value(name).trim()) return;
+    try { money(parseDecimal(value(name))); } catch { throw new Error(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`); }
+  };
+  units('units', 'the units disposed of');
+  dollars('proceeds', 'the sale price or the market value of the crypto received', true);
+  dollars('selling', 'the fees on the sale or swap', false);
+  if (value('event') === 'swap') units('received-units', 'the units of the crypto received');
+  dollars('losses', 'other capital losses', false);
+  dollars('prior', 'net capital losses from earlier years', false);
+  let dated = 0;
+  for (let n = 1; n <= PARCELS_ON_PAGE; n += 1) {
+    if (value(`acquired-${n}`).trim() === '') continue;
+    dated += 1;
+    if (parseDate(value(`acquired-${n}`)) === null) throw new Error(`Enter the date parcel ${n} was bought, or leave it blank.`);
+    units(`units-${n}`, `parcel ${n}’s units`);
+    dollars(`cost-${n}`, `parcel ${n}’s price paid`, true);
+    dollars(`fees-${n}`, `parcel ${n}’s fees on buying`, false);
+  }
+  if (!dated) throw new Error('Enter the date at least one parcel was bought.');
+}
+
 /** The form's input as the command's call: a resident individual's parcels of one crypto asset, first in first out, and one sale or swap.
  * @param {(name: string) => string} value */
 export function cryptoCgtFormInput(value) {
+  checkForm(value);
   const amount = (/** @type {string} */ name) => value(name).trim() || '0';
   const parcels = [];
   for (let n = 1; n <= PARCELS_ON_PAGE; n += 1) {
@@ -501,11 +547,18 @@ export function cryptoCgtInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function cryptoCgtResult(value, aud) {
   const input = cryptoCgtFormInput(value);
-  const r = cryptoCgt(input);
+  /** @type {CryptoCgtResult} */
+  let r;
+  try {
+    r = cryptoCgt(input);
+  } catch (error) {
+    const words = PAGE_REFUSALS.get(String(/** @type {{code?: string}} */ (error).code));
+    throw words ? new Error(words) : error;
+  }
   const a = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
-  const rows = r.matches.map((m) => [`${m.units} from ${m.parcel.toLowerCase()} (${m.acquired}), ${m.discount === DISCOUNT ? 'held over 12 months'
-    : 'held 12 months or less'}: ${Number(m.capital_loss) ? 'capital loss' : 'capital gain'}`, a(Number(m.capital_loss) ? m.capital_loss : m.capital_gain)]);
+  const rows = r.matches.map((m) => [`${m.units} from ${m.parcel.toLowerCase()} (${m.acquired}), `
+    + `${m.date >= formatDay(discountFrom(/** @type {number} */ (parseDate(m.acquired)))) ? 'held over 12 months' : 'held 12 months or less'}: ${Number(m.capital_loss) ? 'capital loss' : 'capital gain'}`, a(Number(m.capital_loss) ? m.capital_loss : m.capital_gain)]);
   rows.push(['Capital losses applied, before the discount', a(String(Number(r.amounts.losses_applied_to_other_gains) + Number(r.amounts.losses_applied_to_discount_gains)
     + Number(r.amounts.prior_losses_applied_to_other_gains) + Number(r.amounts.prior_losses_applied_to_discount_gains)))],
   ['CGT discount (50%)', a(r.amounts.discount)]);

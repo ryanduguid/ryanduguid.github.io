@@ -52,7 +52,8 @@ function inputSchema(kit, years) {
     otherDiscountCapitalGains: other('Discount capital gains'), otherCapitalGains: other('Other capital gains'),
     otherCapitalLosses: other('Capital losses'),
     priorNetCapitalLosses: cost('Net capital losses carried forward from earlier years; 0 when omitted'),
-    scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
+    scopeConfirmed: { type: 'boolean', description: 'true (the default) confirms the scope in the description: an Australian resident, '
+      + 'crypto held on capital account and none of what it leaves out; false refuses.' },
   }, ['incomeYear', 'entity', 'parcels', 'disposals']);
 }
 
@@ -92,7 +93,11 @@ export function cryptoCgtTool(kit, cryptoCgt, years) {
       + 'market value of the crypto received; lost or stolen crypto is CGT event C1. Parcels are matched first in, first out or as selected, '
       + 'and a gain is discounted when held at least 12 months, counting neither the day acquired nor the day of the event (s 115-25(1)). '
       + 'A personal use asset\'s loss is disregarded, as is its gain where it cost $10,000 or less. A parcel received as staking rewards or '
-      + 'an airdrop takes the market value given. It refuses an asset acquired on or before 21 September 1999. Amounts in AUD.',
+      + 'an airdrop takes the market value given. It refuses an asset acquired on or before 21 September 1999. A disposal dated before the '
+      + 'income year is matched to parcels but not counted in the amounts for the year. Scope: an individual or trust that was an Australian '
+      + 'resident throughout (s 115-100 limits the discount for foreign and temporary residents), a complying super fund or a company, with crypto '
+      + 'held on capital account; it leaves out trading stock and crypto held in a business, decentralised finance, wrapping, lending, gifts, '
+      + 'fees paid in crypto and the small business concessions. Amounts in AUD.',
     inputSchema: inputSchema(kit, years),
     run: (input) => answer(cryptoCgt(call(input)), CALCULATORS),
   });

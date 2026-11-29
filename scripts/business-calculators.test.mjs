@@ -8556,3 +8556,48 @@ test('crypto CGT refuses a number for an amount or units and a bad selection, an
   const r = calculations.cryptoCgtResult((name) => form[name] ?? '', aud);
   assert.deepEqual(r.rows[r.principal], ['Net capital losses carried forward', '$2,000.00']);
 });
+
+// The page refuses, in its own words, a sale or swap outside the chosen income year, a dated parcel with no price and units
+// beyond 6 places; its rows word the holding period from the dates, a loss or nil gain included.
+test('the crypto CGT page refuses what it cannot work in its own words and words each holding from its dates', () => {
+  const html = calculatorInclude('crypto-cgt');
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const fields = formDefaults(html);
+  const result = (over) => calculations.cryptoCgtResult((name) => ({ ...fields, ...over })[name] ?? '', aud);
+  const refused = (over, message) => assert.throws(() => result(over), (error) => message.test(error.message) && error.code === undefined, message.source);
+  refused({ date: '2025-06-15', 'acquired-1': '2024-07-05' }, /^The sale or swap on 2025-06-15 is in the 2024-25 income year, not 2025-26: choose the year it is in\. The page works 2025-26 and 2026-27\.$/);
+  refused({ year: '2026-27' }, /in the 2025-26 income year, not 2026-27/);
+  refused({ date: '2026-07-10' }, /in the 2026-27 income year, not 2025-26/);
+  refused({ date: '' }, /^Enter the date of the sale or swap\.$/);
+  refused({ 'cost-1': '' }, /^Enter parcel 1’s price paid in dollars and cents/);
+  for (const units of ['0.1234567', '', '-1', '0', '2000000000000', 'inf']) refused({ units }, /^Enter the units disposed of above 0 and up to 1 trillion, to at most 6 decimal places\.$/);
+  refused({ 'received-units': '1.0000001' }, /^Enter the units of the crypto received/);
+  refused({ proceeds: '' }, /^Enter the sale price or the market value of the crypto received in dollars and cents/);
+  refused({ selling: '1.234' }, /^Enter the fees on the sale or swap/);
+  refused({ 'acquired-2': '2025-13-01' }, /^Enter the date parcel 2 was bought, or leave it blank\.$/);
+  refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
+  refused({ 'acquired-1': '' }, /^Enter the date at least one parcel was bought\.$/);
+  refused({ units: '200' }, /^The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of\.$/);
+  refused({ 'acquired-1': '1999-09-21' }, /^A parcel bought on or before 21 September 1999 is outside this page/);
+  // A refusal the page has no words for keeps the command's.
+  assert.throws(() => result({ 'acquired-2': '2026-08-01', 'units-2': '1', 'cost-2': '1' }),
+    { code: 'cgt_parcels.fact_conflict', message: 'parcel 2: it was acquired after the 2025-26 income year ended.' });
+  // Bought 1 January 2022 and sold on 15 November 2025: held over 12 months, at a loss or at no gain.
+  const old = { event: 'sale', 'acquired-1': '2022-01-01', 'received-units': '', losses: '', prior: '' };
+  assert.deepEqual(result({ ...old, proceeds: '100' }).rows[0], ['20 from parcel 1 (2022-01-01), held over 12 months: capital loss', '$2,900.00']);
+  assert.deepEqual(result({ ...old, proceeds: '3000' }).rows[0], ['20 from parcel 1 (2022-01-01), held over 12 months: capital gain', '$0.00']);
+  assert.deepEqual(result({ event: 'sale', proceeds: '100' }).rows[0], ['20 from parcel 1 (2025-07-05), held 12 months or less: capital loss', '$2,900.00']);
+  // Units to 6 places are worked; the discount and the net capital gain each round half up, as the page says.
+  assert.equal(result({ units: '0.000001', proceeds: '1' }).rows[0][0], '0.000001 from parcel 1 (2025-07-05), held 12 months or less: capital gain');
+  const odd = result({ event: 'sale', date: '2026-07-06', year: '2026-27', units: '100', proceeds: '16867.51' });
+  assert.deepEqual(odd.rows.slice(-2), [['CGT discount (50%)', '$933.76'], ['Net capital gain', '$933.76']]);
+  const page = readFileSync(new URL('../tools/business-calculators/crypto-cgt/index.html', import.meta.url), 'utf8');
+  for (const text of ['to at most 6 decimal places', 'acquired that day at the market value of the crypto given', 'docid=CGD/TD33/NAT/ATO/00001',
+    'If your records identify the units sold', 'the fees on the sale or swap join the cost base (section 110-25(3))', 'as it applies to 2026-27 and earlier',
+    'received at the time of the swap', 'non-fungible tokens (NFTs)', '$1,867.51 gives $933.76 and $933.76']) {
+    assert.ok(html.includes(text), text);
+  }
+  assert.ok(!html.includes('at the same value') && !html.includes('come off the proceeds'));
+  assert.match(page, /cost base of the market value of the crypto given \(s 110-25\(2\)\(b\)\)/);
+  assert.doesNotMatch(page, /title: "Crypto tax calculator/);
+});
