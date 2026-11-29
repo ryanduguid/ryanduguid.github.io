@@ -59,7 +59,8 @@ if (typeof document !== 'undefined') {
   const today = australianToday();
   for (const table of document.querySelectorAll('table.rate-figures')) {
     for (const header of table.querySelectorAll('tbody th[scope="row"]')) {
-      const period = periodOf(header.textContent ?? '');
+      // An element's textContent is never null.
+      const period = periodOf(/** @type {string} */ (header.textContent));
       if (period && period[0] <= today && today <= period[1]) {
         const label = document.createElement('span');
         label.className = 'rate-current';
@@ -94,7 +95,7 @@ if (typeof document !== 'undefined') {
       const rows = [...table.rows].map((row) => [...row.cells].map((cell) => {
         const copy = /** @type {HTMLElement} */ (cell.cloneNode(true));
         copy.querySelector('.rate-current')?.remove();
-        return copy.textContent ?? '';
+        return /** @type {string} */ (copy.textContent);
       }));
       try {
         await navigator.clipboard.writeText(toTabSeparated(rows));
