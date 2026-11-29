@@ -633,6 +633,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'super-benefit-tax':
             result = calculate.superBenefitTaxResult(value, aud);
             break;
+          case 'gst-food-retailer':
+            result = calculate.gstFoodResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'luxury-car-tax':
             result = calculate.luxuryCarTaxResult(value, aud);
             break;

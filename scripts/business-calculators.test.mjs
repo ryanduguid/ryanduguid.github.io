@@ -829,6 +829,10 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+Object.assign(INPUTS, { gstFoodAmounts: (x) => calculations.gstFoodInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { gstFoodAmounts: { gst_free_sales: 'GST-free sales', other_sales: 'other sales', gst_free_purchases: 'GST-free purchases',
+  other_purchases: 'other purchases', trading_stock_input_tax_credits: 'trading stock input tax credits' } });
 Object.assign(INPUTS, { thinCapitalisationAmounts: (x) => calculations.thinCapitalisationInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { thinCapitalisationAmounts: { exempt: (v) => (v ? 'exempt' : 'not exempt'), debt_deductions: 'debt deductions',
@@ -1310,6 +1314,7 @@ Object.assign(FORM_CALLS, {
 Object.assign(FORM_CALLS, { asicFee: (f) => [calculations.asicFeeFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { atoPenaltiesInterest: (f) => [calculations.atoPenaltiesFormInput((name) => f[name] ?? '')] });
 
+Object.assign(FORM_CALLS, { gstFoodAmounts: (f) => [calculations.gstFoodFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { lowValuePool: (f) => [calculations.poolFormInput((name) => f[name] ?? '').input] });
 
 Object.assign(FORM_CALLS, { wineEqualisationTax: (f) => [calculations.wetFormInput((name) => f[name] ?? '')] });
@@ -9161,4 +9166,159 @@ test('thin capitalisation applies the special deduction past an earlier amount t
     frt_disallowed_amounts: [{ year: '2023-24', amount: '1000000.00', available: false }, { year: '2024-25', amount: '500000.00', available: true }] }))));
   assert.equal(r.amounts.special_deduction, '500000.00');
   assert.deepEqual(r.frt_disallowed_amounts.map((c) => [c.year, c.applied, c.remaining]), [['2023-24', '0.00', '1000000.00'], ['2024-25', '500000.00', '0.00']]);
+});
+
+test('the food retailer methods engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./gst-food-retailer-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 114);
+  assert.equal(cases.length, 638);
+  const refusedCodes = new Set();
+  for (const { source, call, refused: code, message, command: _command, ...want } of cases) {
+    if (code) {
+      refusedCodes.add(code);
+      // Messages match the command's but for 2 stated differences: the page ends the 3 sample messages with a full stop (a
+      // refused case's 'Refused:' line drops the last character), and an unreadable decimal or unsupported year takes the
+      // message of the site's shared reader (assets/aa-command.mjs), so those 2 codes are compared by code alone.
+      const shared = code === 'input.decimal_unreadable' || code === 'period.unsupported';
+      const sampleStop = code === 'gst_food_retailer_sam.sample_invalid' && /^\w+: /.test(message) ? '.' : '';
+      assert.throws(() => calculations.gstFoodRetailer(call), shared ? { code } : { code, message: message + sampleStop }, source);
+      continue;
+    }
+    const { year, amounts, rates } = calculations.gstFoodRetailer(call);
+    assert.deepEqual({ period: year, amounts, rates }, want, source);
+  }
+  // Every refusal the command gives, each reproduced from one of its own recorded cases.
+  assert.deepEqual([...refusedCodes].sort(), ['amount_exceeds_total', 'components_unbalanced', 'first_period_sample_required', 'method_invalid',
+    'method_not_in_force', 'new_business_unsettled', 'not_eligible', 'retailer_type_invalid', 'sample_invalid', 'stock_role_invalid',
+    'tax_period_invalid', 'tax_period_spans_halves', 'total_nil'].map((c) => `gst_food_retailer_sam.${c}`).concat(['input.amount_invalid',
+    'input.count_invalid', 'input.date_invalid', 'input.decimal_unreadable', 'input.field_unknown', 'input.flag_invalid', 'input.missing_field',
+    'input.not_object', 'period.unsupported', 'scope.not_confirmed']).sort());
+});
+
+// F2017L01274 ss 4(1)(b), 5(1) and 6(4), F2025L01055 s 6(d) and F2026L01275 s 7, read 30 November 2026: SAM or GST turnover of
+// $2 million or less, the hot bread shop norms (50% of sales, 75% of purchases), the 4-week sample within 1 June to 31 July
+// and one-eleventh of the purchases left after the GST-free proportion.
+const foodRetail = { same_premises_taxable_and_gst_free_food: true, sam_turnover: '2000000.00', adequate_point_of_sale_equipment: false,
+  retailer_type_definition_met: true };
+const foodCall = (overrides) => ({ method: 'business_norms', tax_period_start: '2025-07-01', tax_period_end: '2025-09-30', total_sales: '120000.00',
+  trading_stock_purchases: '95000.00', retailer_type: 'hot_bread_shop', eligibility: foodRetail, year: '2025-26', scope_confirmed: true, ...overrides });
+
+test('the food retailer methods take $2 million of turnover and refuse a cent more', () => {
+  assert.deepEqual(calculations.gstFoodRetailer(foodCall({})).amounts,
+    { gst_free_sales: '60000.00', other_sales: '60000.00', gst_free_purchases: '71250.00', other_purchases: '23750.00' });
+  assert.throws(() => calculations.gstFoodRetailer(foodCall({ eligibility: { ...foodRetail, sam_turnover: '2000000.01' } })),
+    { code: 'gst_food_retailer_sam.not_eligible' });
+});
+
+test('the food retailer sample must fall within 1 June to 31 July for July to December', () => {
+  const { retailer_type_definition_met: _norms, ...retail } = foodRetail;
+  const { retailer_type: _type, ...call } = foodCall({ method: 'stock_purchases_two_samples', stock_role: 'reseller', eligibility: retail });
+  const sampled = (start, end) => calculations.gstFoodRetailer({ ...call, purchases_sample: { start, end, gst_free: '29400.00', total: '60000.00' } });
+  assert.equal(sampled('2025-07-04', '2025-07-31').amounts.gst_free_purchases, '46550.00');
+  assert.throws(() => sampled('2025-07-05', '2025-08-01'), { code: 'gst_food_retailer_sam.sample_invalid' });
+});
+
+test('the food retailer page states the example its form works on arrival', () => {
+  const html = calculatorInclude('gst-food-retailer');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.gstFoodResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(result.tables.rates, [['sales norm percent', '50%'], ['purchases norm percent', '75%']]);
+  assert.equal(result.tables.steps.length, 4);
+  // Every eligibility field the form holds is one of the conditions of some method, named as the command names it.
+  const conditions = new Set(calculations.GST_FOOD_METHODS.flatMap((m) => calculations.gstFoodConditions(m).map(([key]) => key.replaceAll('_', '-'))));
+  for (const name of conditions) assert.ok(name in fields, name);
+});
+
+// Each method sends only the inputs it reads (the command refuses any other), so each form path is worked to an answer.
+test('the food retailer form sends each method only the inputs it reads', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('gst-food-retailer'));
+  const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const call = (more) => calculations.gstFoodFormInput((name) => ({ ...form, ...more })[name] ?? '');
+  const rural = page({ type: 'rural_convenience_store', 'fuel-sales': '20000.00', 'fuel-purchases': '18000.00', sales: '50000.00', purchases: '40000.00' });
+  assert.deepEqual(rural.rows.map((row) => row[1]), ['$6,750.00', '$43,250.00', '$6,600.00', '$33,400.00']);
+  assert.match(rural.inputs, /converter; fuel and post sales \$20,000\.00; fuel and post purchases \$18,000\.00/);
+  const pharmacy = page({ type: 'pharmacy', sales: '100000.00', purchases: '60000.00', pbs: '40000.00', 'non-pbs': '10000.00', otc: '50000.00',
+    'non-pbs-purchases': '10000.00', 'otc-purchases': '50000.00' });
+  assert.deepEqual([pharmacy.rows[0][1], pharmacy.rows[2][1]], ['$73,550.00', '$1,000.00']);
+  assert.deepEqual(pharmacy.tables.rates.at(-1), ['OTC purchases norm percent', '2%']);
+  assert.equal(call({ type: 'convenience_store', 'type-role': 'reseller' }).stock_role, 'reseller');
+  const connie = page({ method: 'stock_purchases_every_period', sales: '219500.00', purchases: '203000.00', 'free-purchases': '99470.00' });
+  assert.equal(connie.rows[0][1], '$107,555.00');
+  assert.equal(call({ method: 'stock_purchases_every_period', 'stock-role': 'converter' }).stock_role, 'converter');
+  const valda = page({ method: 'stock_purchases_five_percent', sales: '40000.00', purchases: '24000.00', 'free-purchases': '750.00',
+    'line-1-cost': '300.00', 'line-1-markup': '40', 'line-2-cost': '450.00', 'line-2-markup': '30' });
+  assert.equal(valda.rows[0][1], '$1,005.00');
+  assert.match(valda.inputs, /product line 1 \$300\.00 at 40% mark-up; product line 2 \$450\.00 at 30% mark-up; .*projected GST-free at most 5% yes/);
+  assert.deepEqual(call({ method: 'snapshot_five_percent', 'line-1-cost': '500.00', 'line-1-markup': '60' }).product_lines,
+    [{ gst_free_purchases: '500.00', markup_percent: '60' }]);
+  const sampled = call({ method: 'snapshot_five_percent', 'ps-start': '2025-06-01', 'ps-end': '2025-06-28', 'ps-free': '1.00', 'ps-total': '2.00',
+    'trading-started': '2025-07-01' });
+  assert.deepEqual([sampled.purchases_sample.total, sampled.gst_free_purchases, sampled.trading_started], ['2.00', undefined, '2025-07-01']);
+  const snapshot = call({ method: 'snapshot_every_period', 'free-purchases': '1.00', 'ss-start': '2025-07-01', 'ss-end': '2025-07-14', 'ss-free': '1.00',
+    'ss-total': '2.00', 'trading-started': '2025-07-01' });
+  assert.deepEqual([snapshot.gst_free_purchases, snapshot.sales_sample.end, snapshot.trading_started, snapshot.purchases_sample], ['1.00', '2025-07-14', '2025-07-01', undefined]);
+  assert.equal(call({ method: 'supermarket_sales_percentage', 'trading-started': '2025-07-01' }).trading_started, undefined);
+  const anita = page({ method: 'supermarket_sales_percentage', start: '2025-10-01', end: '2025-12-31', sales: '200000.00', purchases: '100000.00',
+    'free-sales': '60000.00', 'adequate-point-of-sale-equipment': 'yes', 'gst-turnover': '1800000.00' });
+  assert.deepEqual(anita.rows.at(-1), ['Trading stock input tax credits', '$6,363.64']);
+  assert.match(anita.inputs, /section 7\(3\) goods left out yes/);
+  const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
+    'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
+  assert.deepEqual(page(anil).rows, [['GST-free purchases', '$45,500.00'], ['Other purchases', '$19,500.00'], ['Trading stock input tax credits', '$1,772.73']]);
+  assert.match(page(anil).inputs, /purchases sample 3 July 2026 to 30 July 2026, \$10,500\.00 GST-free of \$15,000\.00/);
+  assert.equal(call(anil).total_sales, undefined);
+  const later = call({ ...anil, start: '2026-11-01', end: '2026-11-30', 'sample-of': 'first', 'trading-started': '2026-07-01', 'method-started': '2026-10-01' });
+  assert.deepEqual([later.purchases_sample, later.first_tax_period_sample.gst_free, later.trading_started, later.method_started],
+    [undefined, '10500.00', '2026-07-01', '2026-10-01']);
+  assert.match(calculations.gstFoodInputsText(call({ ...anil, 'method-started': '2026-10-01' }), aud), /method started 1 October 2026/);
+  assert.deepEqual(Object.keys(call({ method: 'stock_purchases_two_samples' })).filter((k) => k.endsWith('sample')), ['purchases_sample']);
+  assert.throws(() => page({ method: 'other' }), { code: 'gst_food_retailer_sam.method_invalid' });
+});
+
+// F2026L01275 s 7 (a) to (d), F2017L01274 ss 5(3)(b), 6(5), 7(5) and 8, F2025L01055 ss 6(e) and 7(1), read 30 November 2026.
+test('the food retailer page says which sample case, purchases, turnover and share each field means', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const html = calculatorInclude('gst-food-retailer');
+  const form = formDefaults(html);
+  const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const note = (id) => html.match(new RegExp(`<p class="field-note" id="gst-food-retailer-${id}-note">([^<]*)</p>`))?.[1] ?? '';
+  // The ATO's example (Anil, dated 2015), its facts moved to 2026: the method for October to December on a July sample under s 7(a), $1,772.73. The day
+  // the method started is asked for only in the s 7(d) case, outside the fields for a business new in the year, because a day
+  // entered there moves the sample into the tax period and refuses the July one.
+  const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
+    'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
+  assert.deepEqual(page(anil).rows.at(-1), ['Trading stock input tax credits', '$1,772.73']);
+  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 2026-10-01 to 2026-12-31/ });
+  const newBusiness = html.slice(html.indexOf('<legend>A business new in the year'), html.indexOf('<legend>F2026L01275 s 7(d) only'));
+  assert.ok(newBusiness.includes('trading-started') && !newBusiness.includes('method-started'));
+  assert.match(html, /Day you started using the method, only if you cannot use a June to July or December to January sample/);
+  assert.match(note('method-started'), /Leave this blank .*s 7\(a\) or \(b\), as in the ATO’s example .* applies s 7\(d\)/);
+  assert.match(html, /enter the day you started using the method only in the s 7\(d\) case/);
+  // A pharmacy's purchases that include PBS stock are refused, and the page says so where the pharmacy is chosen.
+  assert.throws(() => page({ type: 'pharmacy', sales: '100000.00', purchases: '90000.00', pbs: '40000.00', 'non-pbs': '10000.00', otc: '50000.00',
+    'non-pbs-purchases': '10000.00', 'otc-purchases': '50000.00' }), { code: 'gst_food_retailer_sam.components_unbalanced' });
+  assert.match(note('pharmacy'), /F2017L01274 s 5\(3\)\(b\), as the ATO reads it, .* refuses purchases that include PBS stock/);
+  assert.match(html, /Trading stock purchases in the tax period, GST included \(AUD\)/);
+  assert.match(note('purchases'), /GST included, .*F2025L01055 s 7\(1\) step 1, F2026L01275 s 7 step 1/);
+  assert.match(note('sam-turnover'), /F2017L01274 s 8: the GST-exclusive trading sales .* pharmacy leaves out PBS .* fuel and Australia Post/);
+  assert.match(note('five-percent'), /resell GST-free, as a share of all trading stock purchases \(F2017L01274 s 6\(5\)\).* trading sales \(s 7\(5\)\)/);
+  assert.match(note('kind'), /cake shop must not operate as a cafe; a continental delicatessen .* health food shop must not be a converter/);
+  // The ATO's example is dated 2015 (method from 1 October 2015, sample 3 to 30 July 2015); the test above moves its facts to
+  // 2026, and the note gives no year that is not the ATO's.
+  assert.match(note('method-started'), /the ATO’s example \(dated 2015\) of a restaurant using the method for an October to December quarter on a July sample/);
+  assert.doesNotMatch(note('method-started'), /\b2026\b/);
+  // Every input on the GST-included basis says so: F2025L01055 s 7(1) steps 1 to 3 and F2026L01275 s 7 steps 1 and 2.
+  assert.match(html, /Trading sales in the tax period \(AUD; GST included for the sales percentage method\)/);
+  assert.match(html, /All trading stock purchases in the sample, GST included \(AUD\)/);
+  assert.match(note('purchases'), /4-week sample’s total \(F2026L01275 s 7, steps 1 and 2 of the proportion\) and the sales percentage method’s sales \(F2025L01055 s 7\(1\) steps 2 and 3\) take the same GST-included basis/);
+  // The prose names the instrument each statement relies on, and the point-of-sale condition of each method.
+  const prose = html.slice(html.indexOf('<h2>How the food retailer'));
+  assert.match(prose, /F2017L01274 are for a retailer without adequate point-of-sale equipment \(s 4\(1\)\(c\)\)\. The sales percentage method of F2025L01055 needs adequate point-of-sale equipment \(s 6\(e\)\)/);
+  assert.doesNotMatch(html, /the determination’s|restaurant determination|against the determination /);
+  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in F2017L01274 s 8/);
 });

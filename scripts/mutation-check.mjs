@@ -83,6 +83,7 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
@@ -1496,6 +1497,17 @@ const MUTATIONS = [
   { ...ws1, name: 'withholding 2026 53rd pay band', find: '[2575, 7]', replace: '[2575, 6]' },
   { ...ws, name: 'Schedule 2 at 14%', find: "foreign ? '0.30' : '0.13'", replace: "foreign ? '0.30' : '0.14'" },
   { ...ws, name: 'daily offsets at 0.40%', find: "dec('0.0038')", replace: "dec('0.0040')" },
+  { ...foodRetail, name: 'Food retailer $2 million turnover refused', find: 'lit(\'2000000\')) <= 0', replace: 'lit(\'2000000\')) < 0' },
+  { ...foodRetail, name: 'Food retailer hot bread purchases norm of 70%', find: '[\'hot_bread_shop\', [\'50\', \'75\']]', replace: '[\'hot_bread_shop\', [\'50\', \'70\']]' },
+  { ...foodRetail, name: 'Food retailer sample one day short', find: 'end - start + 1 !== days', replace: 'end - start !== days' },
+  { ...foodRetail, name: 'Food retailer sample a day past its window', find: 'start < low || end > high', replace: 'start < low || end > high + 1' },
+  { ...foodRetail, name: 'Food retailer credits at one-tenth', find: 'div(other, lit(\'11\'))', replace: 'div(other, lit(\'10\'))' },
+  { ...foodRetail, name: 'Food retailer pharmacy over-the-counter sales at 47%', find: 'percent(otc, lit(\'47.5\'))', replace: 'percent(otc, lit(\'47\'))' },
+  { ...foodRetail, name: 'Food retailer sales percentage from 10 September 2025', find: 'supermarket_sales_percentage: \'2025-09-09\'', replace: 'supermarket_sales_percentage: \'2025-09-10\'' },
+  { ...foodRetail, name: 'Food retailer restaurant method from 25 September 2026', find: 'restaurant_purchases_snapshot: \'2026-09-24\'', replace: 'restaurant_purchases_snapshot: \'2026-09-25\'' },
+  { ...foodRetail, name: 'Food retailer rural fuel and post sales kept in', find: 'percent(sub(sales, fuelSales), lit(s))', replace: 'percent(sales, lit(s))' },
+  { ...foodRetail, name: 'Food retailer mark-up left out', find: 'mul(cost, add(HUNDRED, markup))', replace: 'mul(cost, HUNDRED)' },
+  { ...foodRetail, name: 'Food retailer unread input accepted', find: 'if (key !== undefined) refuse(\'input.field_unknown\', `${key} is not an input of method', replace: 'if (key === null) refuse(\'input.field_unknown\', `${key} is not an input of method' },
   { ...ws, name: 'no ABN withheld at $75', find: 'cmp(total, int(75)) > 0', replace: 'cmp(total, int(75)) >= 0' },
   { ...ws, name: 'Schedule 15 top column rounded', find: 'column <= 4 ? halfUp(product)', replace: 'column <= 5 ? halfUp(product)' },
   { ...consolidation, name: 'Consolidation ownership of 1 refused', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
@@ -1513,6 +1525,7 @@ const MUTATIONS = [
   { ...consolidation, name: 'Consolidation unrealised profit charged to the buyer', find: 'afterTax[seller] = add(/** @type {D} */ (afterTax[seller])', replace: 'afterTax[buyer] = add(/** @type {D} */ (afterTax[buyer])' },
   { ...consolidation, name: 'Consolidation lines sorted by class backwards', find: 'CLASSES.indexOf(a.cls) - CLASSES.indexOf(b.cls)', replace: 'CLASSES.indexOf(b.cls) - CLASSES.indexOf(a.cls)' },
   { ...consolidation, name: 'Consolidation expense rise shown as a credit', find: '(p.cls === \'asset\' || p.cls === \'expense\') === up', replace: '(p.cls === \'asset\') === up' },
+  'scripts/gst-food-retailer-engine-differential.json',
   { ...consolidation, name: 'Consolidation label length in UTF-16 units', find: '[...v].length <= LONGEST_LABEL', replace: 'v.length <= LONGEST_LABEL' },
   { ...thinCap, name: 'Thin capitalisation fixed ratio at 31%', find: "lit('0.3')", replace: "lit('0.31')" },
   { ...thinCap, name: 'Thin capitalisation $2 million with associates tested', find: "cmp(associates, lit('2000000')) <= 0", replace: "cmp(associates, lit('2000000')) < 0" },

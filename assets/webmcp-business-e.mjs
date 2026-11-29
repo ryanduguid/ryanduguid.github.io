@@ -7,6 +7,7 @@
 // Imported by assets/webmcp-tools.mjs.
 
 import { deferredRevenueTool } from './webmcp-deferred-revenue.mjs';
+import { gstFoodRetailerTool } from './webmcp-gst-food-retailer.mjs';
 import { gstAdjustmentsTool } from './webmcp-gst-adjustments.mjs';
 import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
@@ -209,7 +210,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany'
  *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
  *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS'
- *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'>} calculate
+ *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS' | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -218,6 +219,7 @@ export function businessCohortETools(kit, calculate) {
     'deferred-tax': deferredTaxTool(kit, calculate.deferredTax, calculate.DEFERRED_TAX_YEARS),
     'sole-trader-company': soleTraderCompanyTool(kit, calculate.soleTraderCompany, calculate.SOLE_TRADER_COMPANY_YEARS),
     'trust-streaming': trustStreamingTool(kit, calculate.trustStreaming, calculate.TRUST_STREAMING_ROWS),
+    'gst-food-retailer': gstFoodRetailerTool(kit, calculate),
     'tourist-refund': touristRefundTool(kit, calculate),
     'deferred-revenue': deferredRevenueTool(kit, calculate),
     'impairment-test': impairmentTestTool(kit, calculate),

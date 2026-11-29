@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
@@ -1779,7 +1779,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 95);
+  assert.equal(registered.length + 2, 96);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2923,6 +2923,112 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
       frtDisallowedAmounts: [{ year: '2024-25', amount: '1.00', available: true }] }, /not settled/],
     [{ ...tcCall, associateInclusiveDebtDeductions: '1.00' }, /cannot be less than their total/],
     [{ ...tcCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// F2017L01274 ss 4 to 7, F2025L01055 s 7 and F2026L01275 s 7, read 30 November 2026; the ATO's worked examples (Carlo, Valda, Anil), with Anil's 2015 facts moved to 2026.
+const samCall = { method: 'business_norms', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30', tradingStockPurchases: '95000.00',
+  totalSales: '120000.00', retailerType: 'hot_bread_shop', eligibility: { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00',
+    adequatePointOfSaleEquipment: false, retailerTypeDefinitionMet: true } };
+const restaurantFacts = { registeredThroughout: true, restaurantCafeOrCatering: true, gstTurnover: '900000.00' };
+const snapshotFacts = { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00', adequatePointOfSaleEquipment: false };
+
+test('the food retailer tool works the page example and reads every input it is given', async () => {
+  const tool = tools['gst-food-retailer'];
+  const carlo = await tool.execute(samCall);
+  assert.deepEqual([carlo.amounts, carlo.currency, carlo.source], [{ gst_free_sales: '60000.00', other_sales: '60000.00', gst_free_purchases: '71250.00',
+    other_purchases: '23750.00' }, 'AUD', 'https://duguid.com.au/tools/business-calculators/gst-food-retailer/']);
+  const valda = await tool.execute({ method: 'stock_purchases_five_percent', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30',
+    tradingStockPurchases: '24000.00', totalSales: '40000.00', stockRole: 'reseller', gstFreePurchases: '750.00', scopeConfirmed: true,
+    eligibility: { ...snapshotFacts, projectedGstFreeAtMost5Percent: true },
+    productLines: [{ gstFreePurchases: '300.00', markupPercent: '40' }, { gstFreePurchases: '450.00', markupPercent: '30' }] });
+  assert.equal(valda.amounts.gst_free_sales, '1005.00');
+  // A later monthly period in the half takes the first tax period's sample: 3 to 30 July 2026, $10,500 of $15,000.
+  const anil = await tool.execute({ method: 'restaurant_purchases_snapshot', year: '2026-27', taxPeriodStart: '2026-11-01', taxPeriodEnd: '2026-11-30',
+    tradingStockPurchases: '65000.00', eligibility: restaurantFacts,
+    firstTaxPeriodSample: { start: '2026-07-03', end: '2026-07-30', gstFree: '10500.00', total: '15000.00' } });
+  assert.deepEqual(anil.amounts, { gst_free_purchases: '45500.00', other_purchases: '19500.00', trading_stock_input_tax_credits: '1772.73' });
+  // Trading from 1 July 2025: both samples in its first 2 months; 20,000/50,000 of $80,000 and 3,000/12,000 of $100,000.
+  const opened = await tool.execute({ method: 'snapshot_two_samples', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30',
+    tradingStockPurchases: '80000.00', totalSales: '100000.00', eligibility: snapshotFacts, tradingStarted: '2025-07-01',
+    purchasesSample: { start: '2025-07-01', end: '2025-07-28', gstFree: '20000.00', total: '50000.00' },
+    salesSample: { start: '2025-07-01', end: '2025-07-14', gstFree: '3000.00', total: '12000.00' } });
+  assert.deepEqual([opened.amounts.gst_free_purchases, opened.amounts.gst_free_sales], ['32000.00', '25000.00']);
+  // F2017L01274 s 5(3): PBS $40,000 + 98% of non-PBS $10,000 + 47.5% of OTC $50,000; purchases 0% and 2%.
+  const pharmacy = await tool.execute({ ...samCall, retailerType: 'pharmacy', totalSales: '100000.00', tradingStockPurchases: '60000.00',
+    pbsSales: '40000.00', nonPbsSales: '10000.00', otcSales: '50000.00', nonPbsPurchases: '10000.00', otcPurchases: '50000.00' });
+  assert.deepEqual([pharmacy.amounts.gst_free_sales, pharmacy.amounts.gst_free_purchases], ['73550.00', '1000.00']);
+  // F2017L01274 s 5(2): a converter's 22.5% and 30% of what is left after $20,000 and $18,000 of fuel and Australia Post agency.
+  const rural = await tool.execute({ ...samCall, retailerType: 'rural_convenience_store', stockRole: 'converter', totalSales: '50000.00',
+    tradingStockPurchases: '40000.00', fuelAndPostSales: '20000.00', fuelAndPostPurchases: '18000.00' });
+  assert.deepEqual([rural.amounts.gst_free_sales, rural.amounts.gst_free_purchases], ['6750.00', '6600.00']);
+  // F2025L01055 ss 6 and 7 (Anita): each supermarket fact reaches the command under its own name, as its refusal shows.
+  const supermarketFacts = { registeredThroughout: true, mainlySupermarketOrConvenienceRange: true, convertedTaxableSalesUnder5Percent: true,
+    gstTurnover: '1800000.00', adequatePointOfSaleEquipment: true, mainlySellsFuel: false, section7_3GoodsLeftOut: true };
+  const anita = { method: 'supermarket_sales_percentage', year: '2025-26', taxPeriodStart: '2025-10-01', taxPeriodEnd: '2025-12-31',
+    tradingStockPurchases: '100000.00', totalSales: '200000.00', gstFreeSales: '60000.00', eligibility: supermarketFacts };
+  assert.deepEqual((await tool.execute(anita)).amounts, { gst_free_sales: '60000.00', other_sales: '140000.00', gst_free_purchases: '30000.00',
+    other_purchases: '70000.00', trading_stock_input_tax_credits: '6363.64' });
+  for (const [name, key] of [['mainlySupermarketOrConvenienceRange', 'mainly_supermarket_or_convenience_range'],
+    ['convertedTaxableSalesUnder5Percent', 'converted_taxable_sales_under_5_percent'], ['mainlySellsFuel', 'mainly_sells_fuel'],
+    ['section7_3GoodsLeftOut', 'section_7_3_goods_left_out']]) {
+    const flipped = { ...anita, eligibility: { ...supermarketFacts, [name]: !supermarketFacts[name] } };
+    await assert.rejects(tool.execute(flipped), new RegExp(`not met: ${key} `), name);
+  }
+  // F2026L01275 s 7(d): a retailer that starts using the method on 1 October 2026 and cannot use a June to July sample takes
+  // 4 weeks within the tax period. Anil's July sample is refused once methodStarted says so, and worked without it.
+  const anilOctober = { method: 'restaurant_purchases_snapshot', year: '2026-27', taxPeriodStart: '2026-10-01', taxPeriodEnd: '2026-12-31',
+    tradingStockPurchases: '65000.00', eligibility: restaurantFacts };
+  const inPeriod = await tool.execute({ ...anilOctober, methodStarted: '2026-10-01',
+    purchasesSample: { start: '2026-10-01', end: '2026-10-28', gstFree: '10500.00', total: '15000.00' } });
+  assert.equal(inPeriod.amounts.trading_stock_input_tax_credits, '1772.73');
+  const july = { start: '2026-07-03', end: '2026-07-30', gstFree: '10500.00', total: '15000.00' };
+  assert.equal((await tool.execute({ ...anilOctober, purchasesSample: july })).amounts.trading_stock_input_tax_credits, '1772.73');
+  await assert.rejects(tool.execute({ ...anilOctober, methodStarted: '2026-10-01', purchasesSample: july }),
+    /must fall within 2026-10-01 to 2026-12-31/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed, NaN, huge or unknown one is refused with a
+// plain Error naming what is wrong, and an input the chosen method does not read is refused, not ignored.
+test('the food retailer tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['gst-food-retailer'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const sample = { start: '2025-07-04', end: '2025-07-31', gstFree: '29400.00', total: '60000.00' };
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['sam', /input must be an object/],
+    [{ ...samCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(samCall).slice(1)}`), /__proto__ is not an input/],
+    ...['method', 'year', 'taxPeriodStart', 'taxPeriodEnd', 'tradingStockPurchases', 'eligibility']
+      .map((key) => [without(samCall, key), new RegExp(`${key} is required`)]),
+    ...['method', 'year', 'retailerType', 'stockRole'].flatMap((key) => [null, 7, 'other', '']
+      .map((value) => [{ ...samCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['tradingStockPurchases', 'totalSales', 'gstFreeSales', 'pbsSales'].flatMap((key) => [null, 120000, '-1.00', 'NaN', 'Infinity', '1e3',
+      '1.001', '99999999999999', ' 1'].map((value) => [{ ...samCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: 'NaN' } }, /samTurnover does not match/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, other: true } }, /other is not an input/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samePremisesTaxableAndGstFreeFood: 'yes' } }, /must be true or false/],
+    [{ ...samCall, eligibility: without(samCall.eligibility, 'samTurnover') }, /sam_turnover is required/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: '2000000.01' } }, /not met: sam_turnover/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, gstTurnover: '1.00' } }, /gst_turnover is not an input/],
+    [{ ...samCall, taxPeriodStart: '2025-02-30' }, /tax_period_start/], [{ ...samCall, taxPeriodEnd: '2026-07-01' }, /within 2025-26/],
+    [{ ...samCall, gstFreeSales: '1.00' }, /gst_free_sales is not an input of method business_norms/],
+    [{ ...samCall, purchasesSample: sample }, /purchases_sample is not an input of method business_norms/],
+    [{ ...samCall, productLines: [] }, /product_lines is not an input of method business_norms/],
+    ...[null, [], 'sample'].map((value) => [{ ...samCall, purchasesSample: value }, /purchasesSample/]),
+    [{ ...samCall, purchasesSample: {} }, /start is required/],
+    [{ ...samCall, salesSample: without(sample, 'total') }, /total is required/],
+    [{ ...samCall, productLines: Array.from({ length: 51 }, () => ({ gstFreePurchases: '1.00', markupPercent: '1' })) }, /productLines must be a list of at most 50/],
+    [{ ...samCall, productLines: [{ gstFreePurchases: '1.00' }] }, /markupPercent is required/],
+    [{ ...samCall, tradingStarted: '1 July 2025' }, /tradingStarted does not match/],
+    [{ ...samCall, scopeConfirmed: 'true' }, /scopeConfirmed must be true or false/], [{ ...samCall, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);
