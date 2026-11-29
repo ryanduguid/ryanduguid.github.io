@@ -329,7 +329,7 @@ export function sgcPaydayTool(kit, calculate) {
       norfolkIsland: { type: 'boolean', description: 'true when any of the pay is Norfolk Island salary or wages (refused); false when omitted.' },
       payday: text('date', 'Payday regime: payday (QE day) as YYYY-MM-DD, from 2026-07-01 to 2027-06-30.'),
       timing: choice(PAYDAY_TIMINGS, 'Payday regime: due-date period under s 18C(2); "standard" (7 business days) when omitted.'),
-      nextPayday: text('date', 'Payday regime with out-of-cycle timing only: next scheduled regular payday as YYYY-MM-DD.'),
+      nextPayday: text('date', 'For out-of-cycle timing, give the next scheduled payday as YYYY-MM-DD only if regular qualifying earnings were actually paid that day. Otherwise use the applicable timing without the out-of-cycle extension.'),
       determinationDate: text('date', 'Payday regime with exceptional timing only: date ATO determination was made as YYYY-MM-DD.'),
       qualifyingEarnings: text('cost', 'Payday regime: qualifying earnings paid on the payday in AUD, above zero.'),
       earlierEarnings: text('cost', 'Payday regime: earlier qualifying earnings in 2026-27 in AUD; "0" when omitted.'),
