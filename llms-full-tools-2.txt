@@ -878,6 +878,8 @@ Human review required. Optional local library excerpts enter the assistant’s c
 
 Adopt Aus Accounting MCP Try 2 tool calls
 
+The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
+
 ## Run the pinned MCP demo
 
 ```
@@ -1094,6 +1096,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.13.0/apps/aus-accounting-mcp/LICENSE
 - Adopt Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - Try 2 tool calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
+- limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
 - ato-mcp: https://github.com/william-laverty/ato-mcp
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
