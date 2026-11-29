@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-11-27T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>A new business calculator, crypto CGT, works the capital gain or loss when…</title>
+    <link href="https://duguid.com.au/changelog/#entry-ecb3fe02121bbdcd" />
+    <id>https://duguid.com.au/changelog/#entry-ecb3fe02121bbdcd</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.</summary>
+  </entry>
   <entry>
     <title>The depreciation register distinguishes assets with the same name, shows the…</title>
     <link href="https://duguid.com.au/changelog/#entry-812e9c722d31e872" />

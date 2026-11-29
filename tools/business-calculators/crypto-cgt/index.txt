@@ -1,0 +1,89 @@
+# Crypto tax calculator: CGT on a crypto sale or swap
+
+Source: https://duguid.com.au/tools/business-calculators/crypto-cgt/
+
+> CGT on selling or swapping crypto in Australia: a swap at the market value received, cost base by parcel, the 50% discount after 12 months, and losses first.
+
+# Crypto CGT calculator
+
+The capital gain or loss when you sell crypto or swap it for another crypto asset, 2025-26 and 2026-27: parcels first in, first out, the 12-month discount and losses, each step cited.
+
+Published 29 November 2026. Last checked 29 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A resident individual’s sale or swap of one crypto asset
+
+Income year of the sale or swap 2026-27 2025-26
+
+What happened Sold for money, goods or services Swapped for another crypto asset
+
+Date of the sale or swap Units disposed of Sale price, or the market value of the crypto received in a swap (AUD) Fees on the sale or swap (AUD) Units of the crypto received, for a swap Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
+
+## Parcels bought, oldest first
+
+Enter up to 3 parcels of the crypto asset; leave a parcel’s date blank to leave it out. Units are taken first in, first out.
+
+Parcel 1 Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Parcel 2 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Parcel 3 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Calculate
+
+Each parcel is a separate CGT asset. A swap is a disposal of the crypto given at the market value of the crypto received, and the crypto received is acquired that day at the same value.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00. 20 from parcel 1 (2025-07-05), held 12 months or less: capital gain $3,000.00 Capital losses applied, before the discount $0.00 CGT discount (50%) $0.00 Net capital gain $3,000.00 The 100 Coin B received are held from 2025-11-15 with a cost base of $6,000.00.
+
+## How the crypto CGT calculator works
+
+Selling crypto or swapping it for another crypto asset is CGT event A1 (section 104-10). For a swap, the capital proceeds are the market value of the crypto received, or of the crypto given where the one received cannot be valued, and the crypto received is acquired on the day of the swap at that market value (sections 116-20(1)(b) and 110-25(2)(b)). Each parcel is a separate CGT asset, and the units disposed of are taken from the oldest parcel first. A parcel’s cost base is its price plus the fees on buying, shared in proportion to the units taken, and the fees on the sale come off the proceeds. A gain is discounted by 50% when the parcel was held at least 12 months, not counting the day it was bought or the day of the sale or swap (section 115-25(1)): crypto bought on 1 July 2025 needs a sale on or after 2 July 2026. This year’s capital losses, then net capital losses from earlier years, reduce the gains that cannot be discounted first and then the discountable gains, before the discount (section 102-5(1)). Each amount is worked to the cent.
+
+## What the crypto CGT calculator does not cover
+
+On this page the calculator works one sale or swap by a resident individual from up to 3 parcels of one crypto asset, first in, first out. Its tool also takes trusts, super funds and companies, selected parcels, several disposals, staking rewards and airdrops, chain splits, lost or stolen crypto and personal use assets. It does not decide whether crypto is a personal use asset, held as an investment or held in a business, or what a market value is: you establish those. It leaves out crypto held as trading stock or in a business, decentralised finance, wrapping and lending, gifts, fees paid in crypto, transfers between your own wallets, foreign and temporary residents, the small business concessions and crypto bought on or before 21 September 1999, which it refuses. It works 2025-26 and 2026-27. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of them on 15 November 2025 for 100 Coin B worth $6,000 makes a $3,000 capital gain in 2025-26. There is no discount, as the coins were held for less than twelve months, and the Coin B received has a $6,000 cost base. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Crypto CGT calculator
+
+Case | Inputs | Result
+ATO example: Katrina swaps 20 Coin A for 100 Coin B worth $6,000, held under 12 months | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Total capital gains $3,000.00, capital losses $0.00, discount $0.00, net capital gain $3,000.00, net capital losses carried forward $0.00
+ATO example: Katrina swaps for an unlisted Coin D, valued by the $5,000 of Coin A given | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin D worth $5,000.00 | Total capital gains $2,000.00, capital losses $0.00, discount $0.00, net capital gain $2,000.00, net capital losses carried forward $0.00
+ATO example: Alex’s lost private key, a capital loss of the whole cost base with nil proceeds | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $0.00 | Capital losses $2,672.00, net capital loss $2,672.00, net capital losses carried forward $2,672.00
+Compensation of $3,000 for the lost Ethereum: a $328 gain held over 12 months, halved by the discount | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $3,000.00 | Total capital gains $328.00, discount $164.00, net capital gain $164.00
+Exactly 12 months: rewards received 30 June 2025 and 1 July 2025, sold 30 June 2026, are not discounted | 2025-26; a resident individual; 1 Coin S received as income 2025-06-30 for $40.00 plus $1.00; 1 Coin S received as income 2025-07-01 for $60.00; sold 2 Coin S on 2026-06-30 for $200.00 | Total capital gains $99.00, discount $0.00, net capital gain $99.00
+A personal use asset costing $10,000: its $500 gain is disregarded | 2025-26; a resident individual; 1 Coin A bought 2025-08-01 for $10,000.00, for personal use; sold 1 Coin A on 2025-08-02 for $10,500.00 | Total capital gains $0.00, net capital gain $0.00
+A sale of the swapped coins listed before the swap on the same day is refused | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; sold 10 Coin B on 2025-11-15 for $700.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Refused: disposal 1: it takes units of parcel Received, which disposal 2 receives in a swap on the same day; list the swap first
+
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Is swapping one crypto asset for another a CGT event in Australia?
+
+Yes. A crypto-to-crypto swap is CGT event A1: the capital proceeds are the market value of the crypto received, and the crypto received is acquired that day at that value (ITAA 1997 ss 104-10, 116-20(1)(b) and 110-25(2)(b)).
+
+### When does crypto qualify for the 50% CGT discount?
+
+When a resident individual held it for at least 12 months before the sale or swap, not counting the day bought or the day of the event (ITAA 1997 s 115-25(1)). Crypto bought on 1 July 2025 qualifies from 2 July 2026.
+
+## Related
+
+- Capital gains tax calculator
+- Investments and NSW questions
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
+- Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
+- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/

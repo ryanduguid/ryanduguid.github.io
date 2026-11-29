@@ -60,7 +60,7 @@ Under the tax-free threshold all dividends keep the most, as the credit is refun
 A company at 30% in 2021-22, with the low and middle income tax offset | 2021-22, profit $41,000.00, 30% company, salary $20,000.00, other income $0.00 | Super guarantee $2,000.00, company tax $5,700.00, dividend $13,300.00, franking credit $5,700.00, owner’s refund $2,418.00, super tax $300.00, cash kept $35,718.00, super kept $1,700.00, kept in all $37,418.00, all salary keeps $37,467.19, all dividends keep $37,348.00, best salary $35,000.00, best keeps $37,470.50
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, 25% company, salary $95,000.00, other income $0.00 | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -77,7 +77,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 
@@ -134,7 +134,7 @@ Salary at the 2026-27 super guarantee base, with Division 293 tax | 2026-27, pro
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, taken out $95,000.00, salary $95,000.00, 25% company, with the offset | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -149,7 +149,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 
@@ -212,13 +212,13 @@ A fund with a 25% actuary’s proportion and franking credits: $16,559 due | 202
 Non-arm’s length income taxed at 45%, a newly registered fund paying the levy twice | 2025-26; assessable contributions $60,000.00, net non-arm’s length income $10,000.00, other income $120,000.00, deductions $8,000.00, refundable offsets $3,000.00, PAYG instalments $2,000.00; actuary’s proportion 0.25; newly registered | Taxable income $152,000.00, tax payable $22,800.00, amount due or refundable $21,318.00
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -283,13 +283,13 @@ Cost and the lowest value: a $6,000 decrease, the choice not open | 2025-26; a s
 A small business within $5,000 chooses not to account for the change | 2025-26; a small business entity; opening value $36,000.00; 2 items on hand; choosing not to account for the change | Closing value $36,000.00, assessable increase $0.00, deduction $0.00
 An obsolescence value below all 3: an increase | 2025-26; a small business entity; opening value $20,000.00; 2 items on hand | Closing value $27,000.00, assessable increase $7,000.00, deduction $0.00
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -350,13 +350,13 @@ A larger business’s 12 months of services from 1 March: apportioned by days | 
 A small business entity: the 12-month rule allows it all now | 2025-26; a small business entity; $24,000.00 business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2027-02-28 | Deduction in the expenditure year $24,000.00, deduction in later years $0.00
 An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an individual; $3,000.00 non-business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2028-02-29 | Deduction in the expenditure year $500.68, deduction in later years $2,499.32
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -419,13 +419,105 @@ Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 l
 Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
 The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
+
+---
+
+# Crypto tax calculator: CGT on a crypto sale or swap
+
+Source: https://duguid.com.au/tools/business-calculators/crypto-cgt/
+
+> CGT on selling or swapping crypto in Australia: a swap at the market value received, cost base by parcel, the 50% discount after 12 months, and losses first.
+
+# Crypto CGT calculator
+
+The capital gain or loss when you sell crypto or swap it for another crypto asset, 2025-26 and 2026-27: parcels first in, first out, the 12-month discount and losses, each step cited.
+
+Published 29 November 2026. Last checked 29 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A resident individual’s sale or swap of one crypto asset
+
+Income year of the sale or swap 2026-27 2025-26
+
+What happened Sold for money, goods or services Swapped for another crypto asset
+
+Date of the sale or swap Units disposed of Sale price, or the market value of the crypto received in a swap (AUD) Fees on the sale or swap (AUD) Units of the crypto received, for a swap Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
+
+## Parcels bought, oldest first
+
+Enter up to 3 parcels of the crypto asset; leave a parcel’s date blank to leave it out. Units are taken first in, first out.
+
+Parcel 1 Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Parcel 2 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Parcel 3 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
+
+Calculate
+
+Each parcel is a separate CGT asset. A swap is a disposal of the crypto given at the market value of the crypto received, and the crypto received is acquired that day at the same value.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00. 20 from parcel 1 (2025-07-05), held 12 months or less: capital gain $3,000.00 Capital losses applied, before the discount $0.00 CGT discount (50%) $0.00 Net capital gain $3,000.00 The 100 Coin B received are held from 2025-11-15 with a cost base of $6,000.00.
+
+## How the crypto CGT calculator works
+
+Selling crypto or swapping it for another crypto asset is CGT event A1 (section 104-10). For a swap, the capital proceeds are the market value of the crypto received, or of the crypto given where the one received cannot be valued, and the crypto received is acquired on the day of the swap at that market value (sections 116-20(1)(b) and 110-25(2)(b)). Each parcel is a separate CGT asset, and the units disposed of are taken from the oldest parcel first. A parcel’s cost base is its price plus the fees on buying, shared in proportion to the units taken, and the fees on the sale come off the proceeds. A gain is discounted by 50% when the parcel was held at least 12 months, not counting the day it was bought or the day of the sale or swap (section 115-25(1)): crypto bought on 1 July 2025 needs a sale on or after 2 July 2026. This year’s capital losses, then net capital losses from earlier years, reduce the gains that cannot be discounted first and then the discountable gains, before the discount (section 102-5(1)). Each amount is worked to the cent.
+
+## What the crypto CGT calculator does not cover
+
+On this page the calculator works one sale or swap by a resident individual from up to 3 parcels of one crypto asset, first in, first out. Its tool also takes trusts, super funds and companies, selected parcels, several disposals, staking rewards and airdrops, chain splits, lost or stolen crypto and personal use assets. It does not decide whether crypto is a personal use asset, held as an investment or held in a business, or what a market value is: you establish those. It leaves out crypto held as trading stock or in a business, decentralised finance, wrapping and lending, gifts, fees paid in crypto, transfers between your own wallets, foreign and temporary residents, the small business concessions and crypto bought on or before 21 September 1999, which it refuses. It works 2025-26 and 2026-27. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of them on 15 November 2025 for 100 Coin B worth $6,000 makes a $3,000 capital gain in 2025-26. There is no discount, as the coins were held for less than twelve months, and the Coin B received has a $6,000 cost base. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Crypto CGT calculator
+
+Case | Inputs | Result
+ATO example: Katrina swaps 20 Coin A for 100 Coin B worth $6,000, held under 12 months | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Total capital gains $3,000.00, capital losses $0.00, discount $0.00, net capital gain $3,000.00, net capital losses carried forward $0.00
+ATO example: Katrina swaps for an unlisted Coin D, valued by the $5,000 of Coin A given | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin D worth $5,000.00 | Total capital gains $2,000.00, capital losses $0.00, discount $0.00, net capital gain $2,000.00, net capital losses carried forward $0.00
+ATO example: Alex’s lost private key, a capital loss of the whole cost base with nil proceeds | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $0.00 | Capital losses $2,672.00, net capital loss $2,672.00, net capital losses carried forward $2,672.00
+Compensation of $3,000 for the lost Ethereum: a $328 gain held over 12 months, halved by the discount | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $3,000.00 | Total capital gains $328.00, discount $164.00, net capital gain $164.00
+Exactly 12 months: rewards received 30 June 2025 and 1 July 2025, sold 30 June 2026, are not discounted | 2025-26; a resident individual; 1 Coin S received as income 2025-06-30 for $40.00 plus $1.00; 1 Coin S received as income 2025-07-01 for $60.00; sold 2 Coin S on 2026-06-30 for $200.00 | Total capital gains $99.00, discount $0.00, net capital gain $99.00
+A personal use asset costing $10,000: its $500 gain is disregarded | 2025-26; a resident individual; 1 Coin A bought 2025-08-01 for $10,000.00, for personal use; sold 1 Coin A on 2025-08-02 for $10,500.00 | Total capital gains $0.00, net capital gain $0.00
+A sale of the swapped coins listed before the swap on the same day is refused | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; sold 10 Coin B on 2025-11-15 for $700.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Refused: disposal 1: it takes units of parcel Received, which disposal 2 receives in a swap on the same day; list the swap first
+
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Common questions
+
+### Is swapping one crypto asset for another a CGT event in Australia?
+
+Yes. A crypto-to-crypto swap is CGT event A1: the capital proceeds are the market value of the crypto received, and the crypto received is acquired that day at that value (ITAA 1997 ss 104-10, 116-20(1)(b) and 110-25(2)(b)).
+
+### When does crypto qualify for the 50% CGT discount?
+
+When a resident individual held it for at least 12 months before the sale or swap, not counting the day bought or the day of the event (ITAA 1997 s 115-25(1)). Crypto bought on 1 July 2025 qualifies from 2 July 2026.
+
+## Related
+
+- Capital gains tax calculator
+- Investments and NSW questions
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
+- Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
+- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 ---
 
@@ -520,7 +612,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -536,7 +628,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -634,7 +726,7 @@ ASIC code A53 | Annual review fee, special purpose company that is not a proprie
 ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
 ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -646,7 +738,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 - Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
@@ -707,7 +799,7 @@ An end before the start is refused | New South Wales, Wednesday 18 November 2026
 Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to Friday 1 October 2027 | 0 business days
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
-One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the seventy business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -720,7 +812,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/
+- seventy business calculators: https://duguid.com.au/tools/business-calculators/
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
