@@ -397,7 +397,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
+A $60,000.00 car that is not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -558,7 +558,7 @@ The calculator does not decide whether an expense payment fringe benefit arises 
 
 ## Worked example
 
-An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 

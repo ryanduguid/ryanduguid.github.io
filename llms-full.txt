@@ -10891,7 +10891,7 @@ Not covered: a business of letting; a company, trust or other entity; letting pa
 
 ## Worked example
 
-For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
+For 2025-26, a wholly owned rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11325,7 +11325,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
+A $60,000.00 car that is not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11486,7 +11486,7 @@ The calculator does not decide whether an expense payment fringe benefit arises 
 
 ## Worked example
 
-An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11708,7 +11708,7 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 
 ## Worked example
 
-A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
+A desk the employer sells to the public for $900, given to an employee who pays $500 and has no in-house benefit reduction left for the FBT year, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12242,7 +12242,7 @@ The funding dividend is arithmetic on the marginal rate you give. It does not ch
 
 ## Worked example
 
-A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96 and repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
+A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96. With each year's minimum repayment made on the last day of the income year, it repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13723,7 +13723,7 @@ Your carry-forward amounts are on ATO online services (Super, then Information, 
 
 ## Worked example
 
-In 2024-25, a member with a $450,000 total super balance whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
+In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14127,6 +14127,10 @@ The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arre
 The calculator works the offset for a person resident in Australia for the whole of the year of receipt and of each recent accrual year, entitled to the full tax-free threshold, for a year of receipt of 2024-25, 2025-26 or 2026-27. It does not decide what is a lump sum in arrears: it takes the arrears you enter as eligible income that accrued more than 12 months before you received it. It refuses an employment termination payment, unused leave paid on termination, a super lump sum or income stream, above-average special professional income or primary producer averaging in the year of receipt or a recent accrual year, and does not cover a minor’s income or a trustee.
 
 It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15201,7 +15205,7 @@ The calculator refuses an expense reimbursed or paid by an employer or anyone el
 
 ## Worked example
 
-In 2025-26, 843 hours of working from home at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
+In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15313,7 +15317,7 @@ Confirm the figures with the ATO’s tax withheld calculator or a registered tax
 
 ## Worked example
 
-As at 19 November 2026, a resident employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
+As at 19 November 2026, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16331,7 +16335,7 @@ Confirm the result with the ATO’s luxury car tax guidance or a registered tax 
 
 ## Worked example
 
-In 2026-27, a dealer's sale of a car with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E, and importing a car valued at $101,500.00 carries $6,207.30. The calculator above opens on this case.
+In 2026-27, a dealer's sale of a car that is not a fuel-efficient vehicle with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E. Importing a car that is not one either, valued at $101,500.00, carries $6,207.30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16615,7 +16619,7 @@ Confirm the figures with the ATO’s instructions or a registered tax agent befo
 
 ## Worked example
 
-For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax. The calculator above opens on this case.
+For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator above opens on this case.
 
 ## Boundary cases
 

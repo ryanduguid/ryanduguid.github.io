@@ -126,7 +126,7 @@ Your carry-forward amounts are on ATO online services (Super, then Information, 
 
 ## Worked example
 
-In 2024-25, a member with a $450,000 total super balance whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
+In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -530,6 +530,10 @@ The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arre
 The calculator works the offset for a person resident in Australia for the whole of the year of receipt and of each recent accrual year, entitled to the full tax-free threshold, for a year of receipt of 2024-25, 2025-26 or 2026-27. It does not decide what is a lump sum in arrears: it takes the arrears you enter as eligible income that accrued more than 12 months before you received it. It refuses an employment termination payment, unused leave paid on termination, a super lump sum or income stream, above-average special professional income or primary producer averaging in the year of receipt or a recent accrual year, and does not cover a minor’s income or a trustee.
 
 It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 

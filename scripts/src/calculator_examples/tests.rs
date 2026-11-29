@@ -131,21 +131,50 @@ fn names_a_loss_only_when_the_amount_is_negative() {
         r#"{result.loss<0: a loss of 5%} types a figure outside a placeholder: " a loss of 5%""#
     );
     let zero = json!({"result": {"tax": 5, "a": 0, "b": "-0", "c": "-0.00", "d": 0.0}});
-    for (path, held) in [("a", "0"), ("b", r#""-0""#), ("c", r#""-0.00""#), ("d", "0.0")] {
+    for (path, held) in [
+        ("a", "0"),
+        ("b", r#""-0""#),
+        ("c", r#""-0.00""#),
+        ("d", "0.0"),
+    ] {
         assert_eq!(
-            render(&format!("{{result.tax}}{{result.{path}<0:, a loss}}"), &zero).unwrap_err(),
-            format!("{{result.{path}<0:, a loss}} expects a negative amount but the case holds {held}")
+            render(
+                &format!("{{result.tax}}{{result.{path}<0:, a loss}}"),
+                &zero
+            )
+            .unwrap_err(),
+            format!(
+                "{{result.{path}<0:, a loss}} expects a negative amount but the case holds {held}"
+            )
         );
     }
     for (template, error) in [
-        ("{result.loss<0:{result.tax}}", "opens a brace inside {result.loss<0:{result.tax}"),
-        ("{call.0.year=2026-27:{result.tax}}", "opens a brace inside {call.0.year=2026-27:{result.tax}"),
+        (
+            "{result.loss<0:{result.tax}}",
+            "opens a brace inside {result.loss<0:{result.tax}",
+        ),
+        (
+            "{call.0.year=2026-27:{result.tax}}",
+            "opens a brace inside {call.0.year=2026-27:{result.tax}",
+        ),
         ("{result.loss<0:}", "{result.loss<0:} has no words to state"),
-        ("{result.loss<0: }", "{result.loss<0: } has no words to state"),
-        ("{call.0.year=2026-27:}", "{call.0.year=2026-27:} has no words to state"),
-        ("{result.loss<0:a loss=x:y}", "holds both <0: and = in {result.loss<0:a loss=x:y}"),
+        (
+            "{result.loss<0: }",
+            "{result.loss<0: } has no words to state",
+        ),
+        (
+            "{call.0.year=2026-27:}",
+            "{call.0.year=2026-27:} has no words to state",
+        ),
+        (
+            "{result.loss<0:a loss=x:y}",
+            "holds both <0: and = in {result.loss<0:a loss=x:y}",
+        ),
         ("{result.loss<0}", "has no case value for {result.loss<0}"),
-        ("{result.nothing<0:, a loss}", "has no case value for {result.nothing<0:, a loss}"),
+        (
+            "{result.nothing<0:, a loss}",
+            "has no case value for {result.nothing<0:, a loss}",
+        ),
     ] {
         assert_eq!(
             render(&format!("{{result.tax}} {template}"), &case).unwrap_err(),
@@ -387,18 +416,42 @@ fn the_site_examples_state_the_conditions_their_figures_rest_on() {
     let (examples, failures) = collect(&root).unwrap();
     assert_eq!(failures, Vec::<String>::new());
     for (key, words) in [
-        ("luxury-car-tax", "a car that is not a fuel-efficient vehicle"),
+        (
+            "luxury-car-tax",
+            "a car that is not a fuel-efficient vehicle",
+        ),
         ("luxury-car-tax", "a car that is not one either"),
-        ("fbt-property", "has no in-house benefit reduction left for the FBT year"),
-        ("div7a-schedule", "minimum repayment made on the last day of the income year"),
-        ("fbt-car", "not an exempt electric car, with its base value not yet reduced"),
+        (
+            "fbt-property",
+            "has no in-house benefit reduction left for the FBT year",
+        ),
+        (
+            "div7a-schedule",
+            "minimum repayment made on the last day of the income year",
+        ),
+        (
+            "fbt-car",
+            "not an exempt electric car, with its base value not yet reduced",
+        ),
         ("rental-property", "a wholly owned rental property"),
         ("franking-account", "gets a $62,000 offset"),
-        ("lump-sum-arrears", "against $1,611.75 of notional tax, so the offset is $1,688.25"),
-        ("bonus-withholding", "resident employee claiming the tax-free threshold"),
+        (
+            "lump-sum-arrears",
+            "against $1,611.75 of notional tax, so the offset is $1,688.25",
+        ),
+        (
+            "bonus-withholding",
+            "resident employee claiming the tax-free threshold",
+        ),
         ("work-expenses", "borne by the worker and not reimbursed"),
-        ("concessional-catch-up", "at the end of the previous income year"),
-        ("fbt-expense-payment", "without regard to which part was for work"),
+        (
+            "concessional-catch-up",
+            "at the end of the previous income year",
+        ),
+        (
+            "fbt-expense-payment",
+            "without regard to which part was for work",
+        ),
     ] {
         let sentence = examples
             .iter()

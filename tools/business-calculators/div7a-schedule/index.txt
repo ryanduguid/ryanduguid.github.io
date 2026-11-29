@@ -40,7 +40,7 @@ The funding dividend is arithmetic on the marginal rate you give. It does not ch
 
 ## Worked example
 
-A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96 and repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
+A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96. With each year's minimum repayment made on the last day of the income year, it repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
 
 ## Boundary cases
 

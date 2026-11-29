@@ -48,7 +48,7 @@ Your carry-forward amounts are on ATO online services (Super, then Information, 
 
 ## Worked example
 
-In 2024-25, a member with a $450,000 total super balance whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
+In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
