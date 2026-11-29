@@ -8816,3 +8816,12 @@ test('thin capitalisation refuses a number, NaN, Infinity or an amount out of ra
     ...['NaN', 'Infinity'].map((amount) => [tcBase('fixed_ratio', [tcLine('Loan', amount)]), 'thin_capitalisation.debt_deductions_invalid']),
   ]) assert.equal(tcRefusal(JSON.parse(JSON.stringify(call))), code, code);
 });
+
+// ITAA 1997 ss 820-56(3) and 820-58: an amount made nil is skipped, and the special deduction goes to the next available year.
+test('thin capitalisation applies the special deduction past an earlier amount that is no longer available', () => {
+  const r = calculations.thinCapitalisation(JSON.parse(JSON.stringify(tcFixed({ year: '2026-27', associate_inclusive_debt_deductions: '3000000.00', interest_and_equivalent_income: '0.00',
+    debt_deductions: [tcLine('Interest', '3000000.00')], taxable_income: '12000000.00', division_40_43_deductions: '0.00', excess_tax_ebitda_amount: undefined,
+    frt_disallowed_amounts: [{ year: '2023-24', amount: '1000000.00', available: false }, { year: '2024-25', amount: '500000.00', available: true }] }))));
+  assert.equal(r.amounts.special_deduction, '500000.00');
+  assert.deepEqual(r.frt_disallowed_amounts.map((c) => [c.year, c.applied, c.remaining]), [['2023-24', '0.00', '1000000.00'], ['2024-25', '500000.00', '0.00']]);
+});

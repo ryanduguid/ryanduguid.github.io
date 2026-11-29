@@ -84,6 +84,7 @@ const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
+const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1512,6 +1513,17 @@ const MUTATIONS = [
   { ...touristRefund, name: 'Tourist refund form puts July in the earlier year', find: 'Number(parts[2]) < 7', replace: 'Number(parts[2]) <= 7' },
   { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
   { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
+  { ...thinCap, name: 'Thin capitalisation fixed ratio at 31%', find: "lit('0.3')", replace: "lit('0.31')" },
+  { ...thinCap, name: 'Thin capitalisation $2 million with associates tested', find: "cmp(associates, lit('2000000')) <= 0", replace: "cmp(associates, lit('2000000')) < 0" },
+  { ...thinCap, name: 'Thin capitalisation 90% Australian assets not exempt', find: "cmp(ratio, lit('0.9')) >= 0", replace: "cmp(ratio, lit('0.9')) > 0" },
+  { ...thinCap, name: 'Thin capitalisation negative tax EBITDA kept', find: 'return max0(value);', replace: 'return value;' },
+  { ...thinCap, name: 'Thin capitalisation earlier amounts applied latest first', find: 'a.start - b.start', replace: 'b.start - a.start' },
+  { ...thinCap, name: 'Thin capitalisation disallowed amount below nil kept', find: 'disallowed = max0(sub(ndd, limit));', replace: 'disallowed = sub(ndd, limit);' },
+  { ...thinCap, name: 'Thin capitalisation special deduction from a limit below net debt deductions', find: 'const room = max0(sub(limit, ndd));', replace: 'const room = sub(limit, ndd);' },
+  { ...thinCap, name: 'Thin capitalisation shares rounded each on their own', find: 'running = add(running, div(mul(whole, x.amount), dd));', replace: "running = cents(div(mul(whole, x.amount), dd)); before = lit('0.00');" },
+  { ...thinCap, name: 'Thin capitalisation negative member EBITDA subtracted', find: 'negatives.reduce(sub,', replace: 'negatives.reduce(add,' },
+  { ...thinCap, name: 'Thin capitalisation interest income not netted', find: 'const ndd = sub(dd, interest);', replace: 'const ndd = dd;' },
+  { ...thinCap, name: 'Thin capitalisation unavailable amounts applied', find: '!c.available ? ZERO', replace: 'false ? ZERO' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1530,6 +1542,7 @@ const SHARED = [
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
+  'scripts/thin-capitalisation-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',
