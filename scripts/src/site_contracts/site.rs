@@ -2001,12 +2001,7 @@ const COUNTED_PAGES: &str = r"on the (\d+) business calculator pages";
 
 /// Sentences that state a calculator count: file, pattern with the number as group 1, and
 /// whether it is the total of every calculator rather than the business pages.
-const STATED_COUNTS: [(&str, &str, bool); 9] = [
-    (
-        "_layouts/calculator.html",
-        r#"hub_count = "(\d+) business calculators""#,
-        false,
-    ),
+const STATED_COUNTS: [(&str, &str, bool); 8] = [
     (
         "tools/index.html",
         r"(\d+) business planning calculators",
@@ -2037,6 +2032,9 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/">(\d+) business calculators"#)
             .unwrap()
+    });
+    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r#"One of the <a href="[^"]*">(\d+) business calculators</a>"#).unwrap()
     });
     let mut failures = Vec::new();
     let hub_path = site_path(root, CALCULATOR_HUB_REL);
@@ -2094,6 +2092,14 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("{rel}: not listed on {CALCULATOR_HUB_REL}"));
         }
         let html = crate::read(&path)?;
+        for shown in ONE_OF.captures_iter(&html) {
+            if shown[1] != count {
+                failures.push(format!(
+                    "{rel}: states {} where the calculator pages number {count}",
+                    &shown[1]
+                ));
+            }
+        }
         let checked = check_calculator_page(&html, &rel, hub_modified, &mut failures);
         newest = newest.max(checked);
     }

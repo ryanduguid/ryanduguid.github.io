@@ -2586,20 +2586,14 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
     };
     let counted = [
         off_by_ten(
-            "_layouts/calculator.html",
-            format!("hub_count = \"{pages} business"),
+            "tools/business-calculators/gst/index.html",
+            format!(">{pages} business calculators</a>. Calc"),
             "the calculator pages",
             &pages.to_string(),
         ),
         off_by_ten(
             "tools/index.html",
             format!("{pages} business planning"),
-            "the calculator pages",
-            &pages.to_string(),
-        ),
-        off_by_ten(
-            "docs/agent-tooling.md",
-            format!("on the {pages} business calculator pages"),
             "the calculator pages",
             &pages.to_string(),
         ),
