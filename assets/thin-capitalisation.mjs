@@ -55,7 +55,8 @@ function div(a, b) {
   if (a.c === 0n) return { neg, c: 0n, e: a.e - b.e };
   const shift = String(b.c).length - String(a.c).length + PREC + 1;
   let e = a.e - b.e - shift;
-  const [num, den] = shift >= 0 ? [a.c * ten(shift), b.c] : [a.c, b.c * ten(-shift)];
+  // Inputs hold at most 15 digits and a product at most 30, so the shift is never negative.
+  const [num, den] = [a.c * ten(shift), b.c];
   let c = num / den;
   if (num % den !== 0n) {
     if (c % 5n === 0n) c += 1n;
@@ -98,8 +99,8 @@ const shown = (v) => decText(cents(v));
 const total = (values) => values.reduce(add, ZERO);
 
 // The command's input checks.
-/** @param {import('./aa-command.mjs').Dec} dec @returns {D} */
-const fromDec = (dec) => (dec.finite ? { neg: dec.negative, c: dec.coefficient, e: dec.exponent } : ZERO);
+/** A finite decimal, as every caller has checked. @param {import('./aa-command.mjs').Dec} dec @returns {D} */
+const fromDec = (dec) => ({ neg: dec.negative, c: dec.coefficient, e: dec.exponent });
 /** `money`: a decimal from nil to $1e12 with at most 2 places. @param {import('./aa-command.mjs').Field} f */
 function money(f) {
   moneyCheck(typeof f.value === 'string' ? f.dec : null);
@@ -515,14 +516,15 @@ export function thinCapitalisationInputsText(x, aud) {
   const money = (/** @type {string} */ key) => aud(Number(x[key]));
   const items = x.debt_deductions.map((/** @type {Record<string, any>} */ d) => `${d.label} ${aud(Number(d.amount))}`
     + `${d.third_party === undefined ? '' : d.third_party ? ' (third party debt)' : ' (not third party debt)'}`);
-  const parts = [x.year, TEST_NAMES.get(x.test) ?? String(x.test), `debt deductions ${items.join(', ')}`,
-    `with associates ${money('associate_inclusive_debt_deductions')}`];
-  if (x.outward_investor_only) parts.push(`average Australian assets ${money('average_australian_assets')} of ${money('average_total_assets')}`);
+  const parts = [x.year, TEST_NAMES.get(x.test),
+    x.entity_class === 'not_covered' ? 'not a general class investor and not covered by another Subdivision' : 'a general class investor',
+    x.special_purpose_entity ? 'a special purpose entity' : 'not a special purpose entity',
+    x.outward_investor_only ? `outward investor only, average Australian assets ${money('average_australian_assets')} of ${money('average_total_assets')}`
+      : 'not an outward investor only',
+    `debt deductions ${items.join(', ')}`, `debt deductions with associates ${money('associate_inclusive_debt_deductions')}`];
   for (const [key, words] of INPUT_WORDS) if (x[key] !== undefined) parts.push(`${words} ${money(key)}`);
   for (const v of x.gr_group_negative_member_ebitda ?? []) parts.push(`negative member EBITDA ${aud(Number(v))}`);
   for (const c of x.frt_disallowed_amounts ?? []) parts.push(`${c.year} disallowed ${aud(Number(c.amount))}${c.available ? '' : ' (not available)'}`);
-  if (x.special_purpose_entity) parts.push('a special purpose entity');
-  if (x.entity_class === 'not_covered') parts.push('not covered by Division 820');
   return parts.join('; ');
 }
 
@@ -540,5 +542,6 @@ export function thinCapitalisationResult(value, aud) {
   rows.push(['Exemption', r.exemption ?? 'None']);
   return { inputs: thinCapitalisationInputsText(input, aud), principal: 0, rows,
     tables: { deductions: r.debt_deductions.map((d) => [d.label, money(d.amount), money(d.disallowed), money(d.allowed)]),
-      carried: (r.frt_disallowed_amounts ?? []).map((c) => [c.year, money(c.amount), money(c.applied), money(c.remaining)]) } };
+      ...(r.frt_disallowed_amounts?.length
+        ? { carried: r.frt_disallowed_amounts.map((c) => [c.year, money(c.amount), money(c.applied), money(c.remaining)]) } : {}) } };
 }

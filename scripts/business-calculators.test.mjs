@@ -829,6 +829,12 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+Object.assign(INPUTS, { thinCapitalisationAmounts: (x) => calculations.thinCapitalisationInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { thinCapitalisationAmounts: { exempt: (v) => (v ? 'exempt' : 'not exempt'), debt_deductions: 'debt deductions',
+  net_debt_deductions: 'net debt deductions', tax_ebitda: 'tax EBITDA', fixed_ratio_earnings_limit: 'fixed ratio earnings limit',
+  gr_group_ebitda: 'GR group EBITDA', group_ratio_earnings_limit: 'group ratio earnings limit', third_party_earnings_limit: 'third party earnings limit',
+  total_disallowed_amount: 'disallowed', allowed_debt_deductions: 'allowed', special_deduction: 'special deduction' } });
 Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
@@ -1314,6 +1320,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { thinCapitalisationAmounts: (f) => [calculations.thinCapitalisationFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
@@ -8587,6 +8594,57 @@ test('thin capitalisation refuses what it does not decide, each with its code', 
   ]) assert.equal(tcRefusal(JSON.parse(JSON.stringify(call))), code, code);
 });
 
+const tcAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const tcForm = () => formDefaults(calculatorInclude('thin-capitalisation'));
+const tcPage = (more = {}) => calculations.thinCapitalisationResult((name) => ({ ...tcForm(), ...more })[name] ?? '', tcAud);
+
+test('the thin capitalisation page states the example its form works on arrival', () => {
+  const html = calculatorInclude('thin-capitalisation');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const result = tcPage();
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
+  assert.deepEqual(result.rows[0], ['Debt deductions disallowed', '$1,000,000.00']);
+  assert.deepEqual(result.tables, { deductions: [['Interest', '$5,000,000.00', '$1,000,000.00', '$4,000,000.00']] });
+  // Each form field the fixed ratio test reads, and the shown fieldsets that hold them.
+  for (const name of ['year', 'test', 'class', 'special', 'outward', 'associates', 'label-1', 'amount-1', 'interest', 'taxable', 'division-40-43',
+    'franking', 'associate-dividends', 'rd', 'forestry', 's70-120', 'excess', 'frt-year-1', 'frt-amount-1', 'frt-available-1']) {
+    assert.ok(Object.hasOwn(tcForm(), name), name);
+  }
+});
+
+test('the thin capitalisation page states every fact it was given, and the earlier years it applied', () => {
+  const carried = tcPage({ year: '2026-27', associates: '3000000.00', 'amount-1': '3000000.00', interest: '0.00', taxable: '12000000.00',
+    'division-40-43': '0.00', excess: '', 'frt-amount-1': '1000000.00', 'frt-year-2': '2025-26', 'frt-amount-2': '500000.00', 'frt-available-2': 'no' });
+  assert.deepEqual(carried.tables.carried, [['2023-24', '$1,000,000.00', '$1,000,000.00', '$0.00'], ['2025-26', '$500,000.00', '$0.00', '$500,000.00']]);
+  assert.match(carried.inputs, /; 2023-24 disallowed \$1,000,000\.00; 2025-26 disallowed \$500,000\.00 \(not available\)$/);
+  assert.equal(carried.inputs.includes('excess'), false);
+  assert.deepEqual(carried.rows.find(([label]) => label.startsWith('Special')), ['Special deduction for earlier disallowed amounts', '$1,000,000.00']);
+  const outward = tcPage({ outward: 'yes', 'australian-assets': '90000000.00', 'total-assets': '100000000.00', special: 'no', class: 'not_covered' });
+  assert.match(outward.inputs, /^2025-26; fixed ratio test; not a general class investor and not covered by another Subdivision; not a special purpose entity; outward investor only, average Australian assets \$90,000,000\.00 of \$100,000,000\.00;/);
+  assert.equal(outward.rows.at(-1)[0], 'Exemption');
+  assert.match(outward.rows.at(-1)[1], /^s 820-46\(2\)/);
+  const special = tcPage({ special: 'yes' });
+  assert.match(special.inputs, /; a special purpose entity;/);
+  assert.match(special.rows.at(-1)[1], /^s 820-39\(1\)/);
+  assert.equal(special.tables.carried, undefined);
+});
+
+test('the thin capitalisation page works the group ratio and third party debt tests from the form', () => {
+  const group = tcPage({ test: 'group_ratio', associates: '5500000.00', 'amount-1': '4000000.00', 'label-2': 'Guarantee fee', 'amount-2': '1500000.00',
+    interest: '0.00', taxable: '5000000.00', 'division-40-43': '0.00', 'gr-expense': '30000000.00', 'gr-profit': '80000000.00',
+    'gr-adjusted': '20000000.00', 'gr-da': '5000000.00', 'gr-negative': '-1.00', 'frt-amount-1': '1.00' });
+  assert.deepEqual(group.rows.slice(0, 2), [['Debt deductions disallowed', '$2,500,000.03'], ['Debt deductions allowed', '$2,999,999.97']]);
+  assert.deepEqual(group.rows.find(([label]) => label === 'Group ratio'), ['Group ratio', '28.5714%']);
+  assert.match(group.inputs, /group ratio test; .*GR group net third party interest expense \$30,000,000\.00; .*negative member EBITDA -\$1\.00$/);
+  assert.equal(group.inputs.includes('excess'), false);
+  assert.equal(group.tables.deductions.length, 2);
+  const third = tcPage({ test: 'third_party_debt', associates: '4500000.00', 'amount-1': '3500000.00', 'third-1': 'yes', 'label-2': '', 'amount-2': '1000000.00' });
+  assert.deepEqual(third.tables.deductions, [['Interest', '$3,500,000.00', '$777,777.78', '$2,722,222.22'], ['Debt deduction 2', '$1,000,000.00', '$222,222.22', '$777,777.78']]);
+  assert.match(third.inputs, /^2025-26; third party debt test; .*debt deductions Interest \$3,500,000\.00 \(third party debt\), Debt deduction 2 \$1,000,000\.00 \(not third party debt\);/);
+  assert.equal(/interest income|taxable income/.test(third.inputs), false);
+  assert.deepEqual(third.rows.find(([label]) => label.startsWith('Third')), ['Third party earnings limit', '$3,500,000.00']);
+});
+
 // A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
 const trsRefusal = (claim) => { try { claim(); return null; } catch (e) { return e.code; } };
 
@@ -8739,4 +8797,22 @@ test('the tourist refund form takes the financial year from the departure day', 
   assert.equal(Object.hasOwn(form, 'year'), false);
   const blank = calculations.touristRefundFormInput((name) => ({ ...form, departure: '' })[name] ?? '');
   assert.throws(() => calculations.touristRefund(blank), { code: 'input.date_invalid' });
+});
+
+// Each malformed amount is refused with its code: a number for a decimal string, NaN, Infinity, too many places or too large.
+test('thin capitalisation refuses a number, NaN, Infinity or an amount out of range wherever an amount is read', () => {
+  const group = (negatives) => tcBase('group_ratio', [tcLine('Loan', '6000000.00')], { interest_and_equivalent_income: '0.00',
+    taxable_income: '0.00', division_40_43_deductions: '0.00', gr_group_net_third_party_interest_expense: '1.00', gr_group_net_profit: '10.00',
+    gr_group_adjusted_net_third_party_interest_expense: '1.00', gr_group_depreciation_and_amortisation: '1.00', gr_group_negative_member_ebitda: negatives });
+  const carried = (entry) => tcFixed({ excess_tax_ebitda_amount: undefined, frt_disallowed_amounts: [entry] });
+  for (const [call, code] of [
+    [tcFixed({ associate_inclusive_debt_deductions: 5000000 }), 'input.amount_invalid'],
+    [tcFixed({ associate_inclusive_debt_deductions: 'NaN' }), 'input.amount_invalid'],
+    [tcFixed({ taxable_income: 0 }), 'input.signed_amount_invalid'],
+    [tcFixed({ taxable_income: 'NaN' }), 'input.signed_amount_invalid'],
+    ...[['NaN'], [-1], ['-1000000000000.01'], ['-1.001']].map((v) => [group(v), 'thin_capitalisation.fact_invalid']),
+    [carried(null), 'thin_capitalisation.carry_forward_invalid'],
+    [carried({ year: 2024, amount: '1.00', available: true }), 'thin_capitalisation.carry_forward_invalid'],
+    ...['NaN', 'Infinity'].map((amount) => [tcBase('fixed_ratio', [tcLine('Loan', amount)]), 'thin_capitalisation.debt_deductions_invalid']),
+  ]) assert.equal(tcRefusal(JSON.parse(JSON.stringify(call))), code, code);
 });
