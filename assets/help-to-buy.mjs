@@ -13,20 +13,21 @@ import { field, flag, money, parseDate, readFields, refuse, scope } from './aa-c
 
 export const HELP_TO_BUY_YEARS = ['2025-26', '2026-27'];
 
-/** Program Directions s 7 price caps: [code, area, cap in dollars]. */
+/** Program Directions s 7 price caps: [code, area as the page shows it, cap in dollars]. The command's area text has an
+ * em dash where these have a colon. */
 export const HELP_TO_BUY_AREAS = /** @type {const} */ ([
-  ['nsw_capital_regional', 'New South Wales—capital city and regional centre', 1300000n],
-  ['nsw_other', 'New South Wales—other', 800000n],
-  ['vic_capital_regional', 'Victoria—capital city and regional centre', 950000n],
-  ['vic_other', 'Victoria—other', 650000n],
-  ['qld_capital_regional', 'Queensland—capital city and regional centre', 1000000n],
-  ['qld_other', 'Queensland—other', 700000n],
-  ['wa_capital', 'Western Australia—capital city', 850000n],
-  ['wa_other', 'Western Australia—other', 600000n],
-  ['sa_capital', 'South Australia—capital city', 900000n],
-  ['sa_other', 'South Australia—other', 500000n],
-  ['tas_capital', 'Tasmania—capital city', 700000n],
-  ['tas_other', 'Tasmania—other', 550000n],
+  ['nsw_capital_regional', 'New South Wales: capital city and regional centre', 1300000n],
+  ['nsw_other', 'New South Wales: other', 800000n],
+  ['vic_capital_regional', 'Victoria: capital city and regional centre', 950000n],
+  ['vic_other', 'Victoria: other', 650000n],
+  ['qld_capital_regional', 'Queensland: capital city and regional centre', 1000000n],
+  ['qld_other', 'Queensland: other', 700000n],
+  ['wa_capital', 'Western Australia: capital city', 850000n],
+  ['wa_other', 'Western Australia: other', 600000n],
+  ['sa_capital', 'South Australia: capital city', 900000n],
+  ['sa_other', 'South Australia: other', 500000n],
+  ['tas_capital', 'Tasmania: capital city', 700000n],
+  ['tas_other', 'Tasmania: other', 550000n],
   ['act', 'Australian Capital Territory', 1000000n],
   ['nt', 'Northern Territory', 600000n],
   ['jervis_bay_norfolk', 'Jervis Bay Territory and Norfolk Island', 550000n],
@@ -161,7 +162,7 @@ export function helpToBuy(call) {
     { condition: 'deposit_at_least_2_percent', provision: DEPOSIT, met: deposit >= minDeposit },
     { condition: 'income_test', provision: INCOME, met: income <= limit * 100n },
   ];
-  return { year, area: area[1], area_code: area[0], property, applicants, application_date: date, price_cap: text(area[2] * 100n),
+  return { year, area: area[1].replace(': ', '\u2014'), area_code: area[0], property, applicants, application_date: date, price_cap: text(area[2] * 100n),
     contribution: text(contribution), minimum_contribution: text(minimum), minimum_deposit: text(minDeposit),
     income_threshold: text(limit * 100n), share_percentage: share,
     share_percentage_if_increased: increased === null ? null : text(increased), eligible: conditions.every((c) => c.met),
@@ -184,8 +185,7 @@ export function helpToBuyFormInput(value) {
 
 /** How the page writes the input. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function helpToBuyInputsText(x, aud) {
-  // The Directions' names joined with a colon, as the form's options show them.
-  const area = HELP_TO_BUY_AREAS.find(([c]) => c === x.area)?.[1].replace('—', ': ') ?? x.area;
+  const area = HELP_TO_BUY_AREAS.find(([c]) => c === x.area)?.[1] ?? x.area;
   return `${x.year} ${APPLICANTS[/** @type {keyof typeof APPLICANTS} */ (x.applicants)] ?? x.applicants}; ${x.property} home in ${area}, `
     + `price ${aud(Number(x.purchase_price))}, lender’s valuation ${aud(Number(x.lender_valuation))}, deposit ${aud(Number(x.deposit))}, `
     + `agreed share ${x.agreed_percentage}%, taxable income ${aud(Number(x.taxable_income))}, applied ${day(x.application_date)}`;
