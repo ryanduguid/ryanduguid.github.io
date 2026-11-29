@@ -8487,7 +8487,7 @@ test('the crypto CGT page opens on the ATO’s swap example and dates its source
   const r = calculations.cryptoCgtResult((name) => fields[name] ?? '', aud);
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
   assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], example.slice(1));
-  for (const cited of ['Katrina’s examples; last updated 22 June 2026', 'docid=PAC/19970038/115-25', 'last updated 29 June 2026', 'read 29 November 2026']) {
+  for (const cited of ['Katrina’s examples; last updated 22 June 2026', 'docid=PAC/19970038/115-25', 'last updated 29 June 2026', 'read 29 November 2026', 'crypto-asset-investments/crypto-chain-splits']) {
     assert.ok(html.includes(cited), cited);
   }
   const sale = { ...fields, event: 'sale', 'acquired-2': '2025-09-01', 'units-2': '50', 'cost-2': '9000', units: '120', proceeds: '30000', selling: '60', prior: '2000',
