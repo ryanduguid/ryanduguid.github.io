@@ -8478,7 +8478,7 @@ test('the tourist refund engine agrees with the australian-accounting command on
   const { engine, cases } = JSON.parse(readFileSync(new URL('./tourist-refund-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /at a95e9ea /);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 74);
-  assert.equal(cases.length, 474);
+  assert.equal(cases.length, 482);
   let refused = 0;
   for (const { source, call, refused: code, command: _command, ...want } of cases) {
     if (code) {
