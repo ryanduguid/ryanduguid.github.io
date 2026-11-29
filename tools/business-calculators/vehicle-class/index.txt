@@ -38,6 +38,10 @@ TD 94/19’s 4-wheel drive wagon, with 5 seats and an 865 kg load, carries passe
 
 The classifier does not decide whether private use was minor, infrequent and irregular, or whether a dual cab, single cab ute or panel van was designed mainly for carrying passengers for the car limit. Nor does it decide whether a ute or van is a commercial vehicle for the GST credit cap, whether a modification permanently changed a vehicle’s design (MT 2033 and LCTD 2023/1 paragraphs 16 to 30), or the principal purpose of a truck, bus or other body under 1 tonne, which turns on factors it does not weigh. Where LCTD 2023/1’s simplified method is not met it says the question is not decided here, and that method assumes a ute the Australian Design Rules class as a goods vehicle. It does not cover cars fitted out to carry people in wheelchairs, emergency vehicles, motor homes and campervans, taxis and limousines, leases and hire, a dealer quoting an ABN, a partly creditable purchase, or a year before 2025-26. It does not work out decline in value, luxury car tax payable or the taxable value of a fringe benefit. A classification is not advice: confirm it with the ATO’s guidance or a registered tax agent.
 
+## Worked example
+
+As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

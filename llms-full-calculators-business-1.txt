@@ -798,6 +798,10 @@ The schedule does not work out GST, the GST credit or the car limit: it starts f
 
 Leases are not covered: a lessee’s lease under AASB 16 is not worked here. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent.
 
+## Worked example
+
+A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
