@@ -60,10 +60,11 @@ export const FRANKING_EVENTS = {
 // Rationals of BigInts, so 3/7 of a distribution stays exact.
 /** @typedef {{n: bigint, d: bigint}} Q */
 const gcd = (/** @type {bigint} */ a, /** @type {bigint} */ b) => { while (b) [a, b] = [b, a % b]; return a; };
-/** @param {bigint} n @param {bigint} [d] @returns {Q} */
+/** Every denominator is above nil: a product of denominators, a power of 10 or 100, or `div` by a rate, a gross-up or a
+ * maximum credit, each above nil. So the greatest common divisor is at least 1.
+ * @param {bigint} n @param {bigint} [d] @returns {Q} */
 const q = (n, d = 1n) => {
-  if (d < 0n) [n, d] = [-n, -d];
-  const g = gcd(n < 0n ? -n : n, d) || 1n;
+  const g = gcd(n < 0n ? -n : n, d);
   return { n: n / g, d: d / g };
 };
 const ZERO = q(0n);
