@@ -743,7 +743,7 @@ pub const HOMEPAGE_REQUIRED_TEXT: [&str; 3] = [
     "Try each tool with fictional data first",
 ];
 pub const HOMEPAGE_TITLE: &str = "Ryan Duguid: Tools for Australian accountants";
-pub const HOMEPAGE_DESCRIPTION: &str = "Ryan Duguid\{2019}s 92 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.";
+pub const HOMEPAGE_DESCRIPTION: &str = "Ryan Duguid\u{2019}s 92 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.";
 pub const HOMEPAGE_REQUIRED_HREFS: [&str; 4] = [
     "/evidence/",
     "/examples/profit-vs-cash-flow/",
