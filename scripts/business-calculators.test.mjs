@@ -8515,6 +8515,15 @@ test('a GST error from a period starting 1 July 2012 meets the start condition a
   assert.deepEqual(failing('2012-06-30'), ['period_started_from_1_july_2012']);
 });
 
+test('the GST corrections page states the example its form works on arrival', () => {
+  const html = calculatorInclude('gst-corrections');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.gstCorrectionsResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+});
+
 test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
   assert.throws(() => calculations.gstCorrection('vat', {}), { message: 'Choose what to work out.' });
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
