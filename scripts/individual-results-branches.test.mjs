@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
+import { zoneOffset } from '../assets/individual-offsets.mjs';
 import { aud, formReader, openingFields } from './form-fields.mjs';
 
 const FORMS = new Map([
@@ -280,4 +281,28 @@ test('a catch-up year with a balance at or over $500,000 carries no unused cap f
 
 test('income tests without exempt foreign employment income have no surcharge note', () => {
   assert.equal(result('income-tests', { 'exempt-foreign': '0' }).note, undefined);
+});
+
+test('the zone tax offset refuses malformed dependants, areas and earlier years', () => {
+  const zone = (changes) => () => zoneOffset({ year: '2025-26', area: 'zone_a', days: 365, ...changes });
+  const dependants = (list) => zone({ dependants: list });
+  const child = { kind: 'child', adjusted_taxable_income: '0' };
+  for (const [call, code, message] of [
+    [dependants([null]), 'zone_tax_offset.dependants_invalid', 'Dependant 1 must be an object.'],
+    [dependants([child, []]), 'zone_tax_offset.dependants_invalid', 'Dependant 2 must be an object.'],
+    [dependants([{ ...child, age: 3 }]), 'zone_tax_offset.dependants_invalid', 'Dependant 1: age is not a field.'],
+    [dependants([{ ...child, shared: 'no' }]), 'zone_tax_offset.dependants_invalid', 'Dependant 1: shared must be true or false.'],
+    [dependants({}), 'zone_tax_offset.dependants_invalid', 'Dependants must be a list.'],
+    [dependants(Array(51).fill(child)), 'zone_tax_offset.dependants_invalid', 'Enter at most 50 dependants.'],
+    [zone({ area: 'zone_c' }), 'zone_tax_offset.area_invalid', 'Choose a special area, Zone A, Zone B or overseas forces.'],
+    [zone({ prior_year: 2024, prior_days: 10 }), 'zone_tax_offset.prior_year_invalid', 'Enter the earlier year as an income year such as 2024-25.'],
+    [zone({ continuous_residence: true }), 'input.field_unknown',
+      'Continuous residence and the first day apply only with days carried from an earlier year.'],
+    [zone({ area: 'overseas_forces', remote_area_allowance: '0' }), 'input.field_unknown',
+      'Overseas forces service carries no days from an earlier year and takes no remote area allowance (s 79B).'],
+  ]) {
+    assert.throws(call, { code, message }, message);
+  }
+  // A field left undefined is no field: overseas forces service without carried days is worked out.
+  assert.equal(typeof zoneOffset({ year: '2025-26', area: 'overseas_forces', days: 365, prior_year: undefined }), 'object');
 });

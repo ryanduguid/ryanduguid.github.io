@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { fhss } from '../assets/fhss.mjs';
 import { fhssResult } from '../assets/fhss-result.mjs';
 import { workExpensesResult } from '../assets/work-expenses-result.mjs';
+import { workExpenses } from '../assets/work-expenses.mjs';
 import { pcgAllocationResult } from '../assets/pcg-2021-4.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
@@ -200,4 +201,35 @@ test('an IPP returning the whole entitlement is low risk with no other factor sc
   assert.ok(!r.rows.some(([label]) => label.startsWith('Factor 2')));
   assert.match(r.inputs, /; factors 1 and 2$/);
   assert.equal(r.note, 'The IPP returns the whole entitlement, so paragraph 81 makes the arrangement low risk with no other factor scored');
+});
+
+test('the shortcut method before 2022-23, a home without a dedicated office and the 2026-27 rate note', () => {
+  const shortcut = work({ method: 'home_office', year: '2021-22', dedicated: 'no' });
+  assert.ok(shortcut.rows.some(([label]) => label === 'Shortcut method, 843 hours at 80c'));
+  assert.deepEqual(shortcut.rows.slice(-2), [['Higher method', 'Shortcut'], ['Higher method, cents disregarded', '$674.00']]);
+  assert.match(shortcut.inputs, /, no dedicated home office$/);
+  assert.match(work({ method: 'home_office', year: '2026-27' }).note, /The 70c for 2026-27 is PCG 2023\/1 Table 1’s rate from 1 July 2024/);
+});
+
+test('self-education before 2022-23 for a course that is not prescribed has no $250 reduction', () => {
+  const r = work({ method: 'self_education', year: '2021-22', prescribed: 'no', 'category-a': '1000' });
+  assert.equal(r.note, 'No $250 reduction: the course is not a prescribed course of education');
+});
+
+const logBook = (changes) => workExpenses({ method: 'car_log_book', year: '2025-26', scope_confirmed: true, reimbursed: false,
+  allowance_received: false, owned_or_leased: true, business_kilometres: '1', total_kilometres: '3', car_expenses: '0.15',
+  log_book_year: '2025-26', log_book_weeks: '12', log_book_representative: true, ...changes });
+
+test('a log book deduction exactly half way at the 40th digit rounds to the even digit', () => {
+  // A third of 15 cents is 4.999…95 with 40 nines: the half rounds up to the even 5.000…0. A third of 25 cents,
+  // 8.333…325, keeps its even 2.
+  assert.deepEqual(logBook({}).amounts, { business_use_percentage: '33.33', deduction: '0.05', return_amount: '0.00' });
+  assert.deepEqual(logBook({ car_expenses: '0.25' }).amounts, { business_use_percentage: '33.33', deduction: '0.08', return_amount: '0.00' });
+  assert.deepEqual(logBook({ business_kilometres: '0' }).amounts, { business_use_percentage: '0.00', deduction: '0.00', return_amount: '0.00' });
+});
+
+test('a log book without its year or weeks, and an answer that is not yes or no, are refused', () => {
+  assert.throws(() => logBook({ log_book_year: undefined }), { code: 'work_expenses.fact_invalid', message: 'Enter the log book’s income year as YYYY-YY.' });
+  assert.throws(() => logBook({ log_book_weeks: undefined }), { code: 'work_expenses.fact_invalid', message: 'Enter the log book’s weeks as a whole number.' });
+  assert.throws(() => logBook({ reimbursed: 'no' }), { code: 'input.flag_invalid', message: 'Answer yes or no: reimbursed.' });
 });
