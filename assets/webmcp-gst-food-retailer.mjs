@@ -18,7 +18,7 @@ const SAMPLES = [['purchasesSample', 'purchases_sample'], ['firstTaxPeriodSample
 const FACTS = [
   ['samePremisesTaxableAndGstFreeFood', 'same_premises_taxable_and_gst_free_food', 'F2017L01274 s 4(1)(a): sells taxable and GST-free food from the same premises.'],
   ['adequatePointOfSaleEquipment', 'adequate_point_of_sale_equipment', 'Has point-of-sale equipment that records taxable and GST-free sales apart: false for the 2017 methods (s 4(1)(c)), true for supermarket_sales_percentage (F2025L01055 s 6(e)).'],
-  ['projectedGstFreeAtMost5Percent', 'projected_gst_free_at_most_5_percent', 'The 5% methods (F2017L01274 s 6(5) or s 7(5)): the projected GST-free share is 5% or less.'],
+  ['projectedGstFreeAtMost5Percent', 'projected_gst_free_at_most_5_percent', 'The 5% methods: the projected share is 5% or less, of GST-free purchases resold GST-free in all trading stock purchases (stock purchases, F2017L01274 s 6(5)) or of GST-free trading sales in all trading sales (snapshot, s 7(5)).'],
   ['retailerTypeDefinitionMet', 'retailer_type_definition_met', 'business_norms (F2017L01274 ss 5 and 8): the business meets every part of the definition of its retailerType.'],
   ['registeredThroughout', 'registered_throughout', 'F2025L01055 s 6(a) or F2026L01275 s 6(a): registered for GST throughout the tax period.'],
   ['mainlySupermarketOrConvenienceRange', 'mainly_supermarket_or_convenience_range', 'F2025L01055 s 6(b).'],
@@ -27,7 +27,7 @@ const FACTS = [
   ['section7_3GoodsLeftOut', 'section_7_3_goods_left_out', 'F2025L01055 s 7(3): the amounts leave out the goods it excludes, alcoholic beverages included.'],
   ['restaurantCafeOrCatering', 'restaurant_cafe_or_catering', 'F2026L01275 s 6(b): carries on a restaurant, cafe or catering business.'],
 ];
-const TURNOVERS = [['samTurnover', 'sam_turnover', 'F2017L01274 s 4(1)(b) and s 8: SAM turnover in AUD; $2,000,000 or less qualifies.'],
+const TURNOVERS = [['samTurnover', 'sam_turnover', 'F2017L01274 s 4(1)(b) and s 8: SAM turnover in AUD, the GST-exclusive trading sales of the last or projected current financial year, less PBS prescription sales for a pharmacy and fuel and Australia Post agency sales for a rural convenience store under business norms; $2,000,000 or less qualifies.'],
   ['gstTurnover', 'gst_turnover', 'F2025L01055 s 6(d) or F2026L01275 s 6(c): GST turnover in AUD; $2,000,000 or less qualifies.']];
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'>} calculate */
@@ -54,7 +54,7 @@ export function gstFoodRetailerTool(kit, calculate) {
       year: choice([...years], `Financial year holding the tax period, ${years[0]} to ${years.at(-1)}.`),
       taxPeriodStart: text('date', 'First day of the tax period, YYYY-MM-DD.'),
       taxPeriodEnd: text('date', 'Last day of the tax period, YYYY-MM-DD.'),
-      tradingStockPurchases: money('Trading stock purchases in the tax period'),
+      tradingStockPurchases: money('Trading stock purchases in the tax period, GST included (total consideration, F2025L01055 s 7(1) and F2026L01275 s 7 step 1)'),
       eligibility: record(Object.fromEntries([...FACTS.map(([name, , what]) => [name, { type: /** @type {const} */ ('boolean'), description: what }]),
         ...TURNOVERS.map(([name, , what]) => [name, text('trillionCost', what)])]), []),
       totalSales: money('Trading sales in the tax period; every method but restaurant_purchases_snapshot'),
@@ -64,8 +64,8 @@ export function gstFoodRetailerTool(kit, calculate) {
       fuelAndPostSales: money('rural_convenience_store: fuel and Australia Post agency sales'),
       fuelAndPostPurchases: money('rural_convenience_store: fuel and Australia Post agency purchases'),
       pbsSales: money('pharmacy: PBS prescription sales'), nonPbsSales: money('pharmacy: non-PBS prescription sales'),
-      otcSales: money('pharmacy: over-the-counter sales'), nonPbsPurchases: money('pharmacy: non-PBS prescription purchases'),
-      otcPurchases: money('pharmacy: over-the-counter purchases'),
+      otcSales: money('pharmacy: over-the-counter sales'), nonPbsPurchases: money('pharmacy: non-PBS prescription purchases; with otcPurchases it must add up to tradingStockPurchases, so purchases including PBS stock are refused (F2017L01274 s 5(3)(b) names no PBS share)'),
+      otcPurchases: money('pharmacy: over-the-counter purchases; with nonPbsPurchases it must add up to tradingStockPurchases'),
       gstFreePurchases: money('Actual GST-free trading stock purchases (every-period and 5% methods)'),
       gstFreeSales: money('supermarket_sales_percentage: GST-free sales'),
       purchasesSample: purchases,
@@ -75,7 +75,7 @@ export function gstFoodRetailerTool(kit, calculate) {
         items: record({ gstFreePurchases: money('The line\'s GST-free purchases'),
           markupPercent: text('trillionCost', 'The line\'s mark-up in per cent.') }, ['gstFreePurchases', 'markupPercent']) },
       tradingStarted: text('date', 'Day trading started, if in the financial year, YYYY-MM-DD.'),
-      methodStarted: text('date', 'restaurant_purchases_snapshot: day the retailer started using the method, YYYY-MM-DD.'),
+      methodStarted: text('date', 'restaurant_purchases_snapshot, F2026L01275 s 7(d) only: day the retailer started using the method, YYYY-MM-DD, given only if it cannot use a 4-week sample in 1 June to 31 July or 1 December to 31 January under s 7(a) or (b). When given, the sample must fall within the tax period; omit it for a June or July sample.'),
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     }, ['method', 'year', 'taxPeriodStart', 'taxPeriodEnd', 'tradingStockPurchases', 'eligibility']),
     run(input) {

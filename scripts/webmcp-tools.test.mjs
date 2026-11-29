@@ -2536,6 +2536,38 @@ test('the food retailer tool works the page example and reads every input it is 
     purchasesSample: { start: '2025-07-01', end: '2025-07-28', gstFree: '20000.00', total: '50000.00' },
     salesSample: { start: '2025-07-01', end: '2025-07-14', gstFree: '3000.00', total: '12000.00' } });
   assert.deepEqual([opened.amounts.gst_free_purchases, opened.amounts.gst_free_sales], ['32000.00', '25000.00']);
+  // F2017L01274 s 5(3): PBS $40,000 + 98% of non-PBS $10,000 + 47.5% of OTC $50,000; purchases 0% and 2%.
+  const pharmacy = await tool.execute({ ...samCall, retailerType: 'pharmacy', totalSales: '100000.00', tradingStockPurchases: '60000.00',
+    pbsSales: '40000.00', nonPbsSales: '10000.00', otcSales: '50000.00', nonPbsPurchases: '10000.00', otcPurchases: '50000.00' });
+  assert.deepEqual([pharmacy.amounts.gst_free_sales, pharmacy.amounts.gst_free_purchases], ['73550.00', '1000.00']);
+  // F2017L01274 s 5(2): a converter's 22.5% and 30% of what is left after $20,000 and $18,000 of fuel and Australia Post agency.
+  const rural = await tool.execute({ ...samCall, retailerType: 'rural_convenience_store', stockRole: 'converter', totalSales: '50000.00',
+    tradingStockPurchases: '40000.00', fuelAndPostSales: '20000.00', fuelAndPostPurchases: '18000.00' });
+  assert.deepEqual([rural.amounts.gst_free_sales, rural.amounts.gst_free_purchases], ['6750.00', '6600.00']);
+  // F2025L01055 ss 6 and 7 (Anita): each supermarket fact reaches the command under its own name, as its refusal shows.
+  const supermarketFacts = { registeredThroughout: true, mainlySupermarketOrConvenienceRange: true, convertedTaxableSalesUnder5Percent: true,
+    gstTurnover: '1800000.00', adequatePointOfSaleEquipment: true, mainlySellsFuel: false, section7_3GoodsLeftOut: true };
+  const anita = { method: 'supermarket_sales_percentage', year: '2025-26', taxPeriodStart: '2025-10-01', taxPeriodEnd: '2025-12-31',
+    tradingStockPurchases: '100000.00', totalSales: '200000.00', gstFreeSales: '60000.00', eligibility: supermarketFacts };
+  assert.deepEqual((await tool.execute(anita)).amounts, { gst_free_sales: '60000.00', other_sales: '140000.00', gst_free_purchases: '30000.00',
+    other_purchases: '70000.00', trading_stock_input_tax_credits: '6363.64' });
+  for (const [name, key] of [['mainlySupermarketOrConvenienceRange', 'mainly_supermarket_or_convenience_range'],
+    ['convertedTaxableSalesUnder5Percent', 'converted_taxable_sales_under_5_percent'], ['mainlySellsFuel', 'mainly_sells_fuel'],
+    ['section7_3GoodsLeftOut', 'section_7_3_goods_left_out']]) {
+    const flipped = { ...anita, eligibility: { ...supermarketFacts, [name]: !supermarketFacts[name] } };
+    await assert.rejects(tool.execute(flipped), new RegExp(`not met: ${key} `), name);
+  }
+  // F2026L01275 s 7(d): a retailer that starts using the method on 1 October 2026 and cannot use a June to July sample takes
+  // 4 weeks within the tax period. Anil's July sample is refused once methodStarted says so, and worked without it.
+  const anilOctober = { method: 'restaurant_purchases_snapshot', year: '2026-27', taxPeriodStart: '2026-10-01', taxPeriodEnd: '2026-12-31',
+    tradingStockPurchases: '65000.00', eligibility: restaurantFacts };
+  const inPeriod = await tool.execute({ ...anilOctober, methodStarted: '2026-10-01',
+    purchasesSample: { start: '2026-10-01', end: '2026-10-28', gstFree: '10500.00', total: '15000.00' } });
+  assert.equal(inPeriod.amounts.trading_stock_input_tax_credits, '1772.73');
+  const july = { start: '2026-07-03', end: '2026-07-30', gstFree: '10500.00', total: '15000.00' };
+  assert.equal((await tool.execute({ ...anilOctober, purchasesSample: july })).amounts.trading_stock_input_tax_credits, '1772.73');
+  await assert.rejects(tool.execute({ ...anilOctober, methodStarted: '2026-10-01', purchasesSample: july }),
+    /must fall within 2026-10-01 to 2026-12-31/);
 });
 
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed, NaN, huge or unknown one is refused with a

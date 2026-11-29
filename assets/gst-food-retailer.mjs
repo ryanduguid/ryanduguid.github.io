@@ -164,7 +164,7 @@ function amount(fields, item, key) {
 }
 /** @param {Record<string, unknown>} fields @param {string} item @param {string} what @param {readonly string[]} allowed */
 function knownKeys(fields, item, what, allowed) {
-  const key = Object.keys(fields).sort((a, b) => (a < b ? -1 : 1)).find((k) => !allowed.includes(k));
+  const key = Object.keys(fields).find((k) => !allowed.includes(k));
   if (key !== undefined) refuse('input.field_unknown', `${item}: ${key} is not an input of ${what}`);
 }
 /** @param {unknown} value @param {string} name @returns {Record<string, unknown>} */
@@ -667,7 +667,7 @@ export function gstFoodResult(value, aud) {
   const r = gstFoodRetailer(input);
   const label = (/** @type {string} */ id) => STEP_WORDS[/** @type {keyof typeof STEP_WORDS} */ (id)];
   return { inputs: gstFoodInputsText(input, aud), principal: 0,
-    note: 'Each figure is rounded to the cent; a method applies only from the start of a tax period after it is chosen by notice in the approved form (GST Act s 123-10)',
+    note: 'Each figure is rounded to the cent; a method applies from the start of the tax period specified in the notice choosing it, made in the approved form (GST Act s 123-10)',
     rows: r.steps.map((s) => [label(s.id), aud(Number(s.amount))]),
     tables: { steps: r.steps.map((s) => [`${label(s.id)}: ${s.authority}`, aud(Number(s.amount))]),
       rates: Object.entries(r.rates).map(([key, v]) => [words(key), key.endsWith('_percent') ? `${v}%` : aud(Number(v))]) } };

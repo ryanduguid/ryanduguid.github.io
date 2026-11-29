@@ -8485,10 +8485,15 @@ test('the food retailer methods engine agrees with the australian-accounting com
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 114);
   assert.equal(cases.length, 638);
   const refusedCodes = new Set();
-  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+  for (const { source, call, refused: code, message, command: _command, ...want } of cases) {
     if (code) {
       refusedCodes.add(code);
-      assert.throws(() => calculations.gstFoodRetailer(call), { code }, source);
+      // Messages match the command's but for 2 stated differences: the page ends the 3 sample messages with a full stop (a
+      // refused case's 'Refused:' line drops the last character), and an unreadable decimal or unsupported year takes the
+      // message of the site's shared reader (assets/aa-command.mjs), so those 2 codes are compared by code alone.
+      const shared = code === 'input.decimal_unreadable' || code === 'period.unsupported';
+      const sampleStop = code === 'gst_food_retailer_sam.sample_invalid' && /^\w+: /.test(message) ? '.' : '';
+      assert.throws(() => calculations.gstFoodRetailer(call), shared ? { code } : { code, message: message + sampleStop }, source);
       continue;
     }
     const { year, amounts, rates } = calculations.gstFoodRetailer(call);
@@ -8584,4 +8589,39 @@ test('the food retailer form sends each method only the inputs it reads', () => 
   assert.match(calculations.gstFoodInputsText(call({ ...anil, 'method-started': '2026-10-01' }), aud), /method started 1 October 2026/);
   assert.deepEqual(Object.keys(call({ method: 'stock_purchases_two_samples' })).filter((k) => k.endsWith('sample')), ['purchases_sample']);
   assert.throws(() => page({ method: 'other' }), { code: 'gst_food_retailer_sam.method_invalid' });
+});
+
+// F2026L01275 s 7 (a) to (d), F2017L01274 ss 5(3)(b), 6(5), 7(5) and 8, F2025L01055 ss 6(e) and 7(1), read 30 November 2026.
+test('the food retailer page says which sample case, purchases, turnover and share each field means', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const html = calculatorInclude('gst-food-retailer');
+  const form = formDefaults(html);
+  const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const note = (id) => html.match(new RegExp(`<p class="field-note" id="gst-food-retailer-${id}-note">([^<]*)</p>`))?.[1] ?? '';
+  // The ATO's example (Anil) uses the method from October to December 2026 on a July sample under s 7(a): $1,772.73. The day
+  // the method started is asked for only in the s 7(d) case, outside the fields for a business new in the year, because a day
+  // entered there moves the sample into the tax period and refuses the July one.
+  const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
+    'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
+  assert.deepEqual(page(anil).rows.at(-1), ['Trading stock input tax credits', '$1,772.73']);
+  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 2026-10-01 to 2026-12-31/ });
+  const newBusiness = html.slice(html.indexOf('<legend>A business new in the year'), html.indexOf('<legend>F2026L01275 s 7(d) only'));
+  assert.ok(newBusiness.includes('trading-started') && !newBusiness.includes('method-started'));
+  assert.match(html, /Day you started using the method, only if you cannot use a June to July or December to January sample/);
+  assert.match(note('method-started'), /Leave this blank .*s 7\(a\) or \(b\), as in the ATO’s example .* applies s 7\(d\)/);
+  assert.match(html, /enter the day you started using the method only in the s 7\(d\) case/);
+  // A pharmacy's purchases that include PBS stock are refused, and the page says so where the pharmacy is chosen.
+  assert.throws(() => page({ type: 'pharmacy', sales: '100000.00', purchases: '90000.00', pbs: '40000.00', 'non-pbs': '10000.00', otc: '50000.00',
+    'non-pbs-purchases': '10000.00', 'otc-purchases': '50000.00' }), { code: 'gst_food_retailer_sam.components_unbalanced' });
+  assert.match(note('pharmacy'), /F2017L01274 s 5\(3\)\(b\) .* refuses purchases that include PBS stock/);
+  assert.match(html, /Trading stock purchases in the tax period, GST included \(AUD\)/);
+  assert.match(note('purchases'), /GST included, .*F2025L01055 s 7\(1\) step 1, F2026L01275 s 7 step 1/);
+  assert.match(note('sam-turnover'), /F2017L01274 s 8: the GST-exclusive trading sales .* pharmacy leaves out PBS .* fuel and Australia Post/);
+  assert.match(note('five-percent'), /resell GST-free, as a share of all trading stock purchases \(F2017L01274 s 6\(5\)\).* trading sales \(s 7\(5\)\)/);
+  assert.match(note('kind'), /cake shop must not operate as a cafe; a continental delicatessen .* health food shop must not be a converter/);
+  // The prose names the instrument each statement relies on, and the point-of-sale condition of each method.
+  const prose = html.slice(html.indexOf('<h2>How the food retailer'));
+  assert.match(prose, /F2017L01274 are for a retailer without adequate point-of-sale equipment \(s 4\(1\)\(c\)\)\. The sales percentage method of F2025L01055 needs adequate point-of-sale equipment \(s 6\(e\)\)/);
+  assert.doesNotMatch(html, /the determination’s|restaurant determination|against the determination /);
+  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in F2017L01274 s 8/);
 });
