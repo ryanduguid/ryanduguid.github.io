@@ -599,7 +599,7 @@ Not covered: due dates and received dates before 1 July 2026 or after 30 June 20
 
 ## Worked example
 
-An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator opens on these inputs.
+An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
 
 ## Boundary cases
 

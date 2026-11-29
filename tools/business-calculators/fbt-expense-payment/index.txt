@@ -34,7 +34,7 @@ The calculator does not decide whether an expense payment fringe benefit arises 
 
 ## Worked example
 
-An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator opens on these inputs.
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 

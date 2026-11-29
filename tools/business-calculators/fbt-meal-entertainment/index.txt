@@ -36,7 +36,7 @@ The calculator does not decide what is meal entertainment, whether the election 
 
 ## Worked example
 
-Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator opens on these inputs.
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 

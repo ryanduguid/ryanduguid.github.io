@@ -58,7 +58,7 @@ Fuel acquired after 19 November 2026, when the rates were read, carries a warnin
 
 ## Worked example
 
-In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator opens on these inputs.
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
 
 ## Boundary cases
 

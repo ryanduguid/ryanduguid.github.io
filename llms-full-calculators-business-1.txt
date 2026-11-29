@@ -295,7 +295,7 @@ Phone and internet record checklist
 
 ## Worked example
 
-At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator opens on these inputs.
+At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -360,7 +360,7 @@ The margin and markup calculator does not set a price, test whether direct cost 
 
 ## Worked example
 
-Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator opens on these inputs.
+Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -428,7 +428,7 @@ The break-even sales calculator does not forecast demand or say that the units c
 
 ## Worked example
 
-With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator opens on these inputs.
+With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -494,7 +494,7 @@ The hourly pricing calculator does not test whether customers will pay the rate,
 
 ## Worked example
 
-Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator opens on these inputs.
+Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -562,7 +562,7 @@ The fixed fee pricing calculator prices one piece of work. For several services 
 
 ## Worked example
 
-A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator opens on these inputs.
+A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -633,7 +633,7 @@ Monthly Close Controls compares trial balance CSVs and lists material movements 
 
 ## Worked example
 
-Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator opens on these inputs.
+Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -711,7 +711,7 @@ Loan reconciliation checklist
 
 ## Worked example
 
-A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator opens on these inputs.
+A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -1005,7 +1005,7 @@ Not covered: a business of letting; a company, trust or other entity; letting pa
 
 ## Worked example
 
-For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of -$10,893.33. The calculator opens on these inputs.
+For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33). The calculator above opens on this case.
 
 ## Boundary cases
 

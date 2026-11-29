@@ -30,7 +30,7 @@ The break-even sales calculator does not forecast demand or say that the units c
 
 ## Worked example
 
-With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator opens on these inputs.
+With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator above opens on this case.
 
 ## Boundary cases
 

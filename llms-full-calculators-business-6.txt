@@ -223,7 +223,7 @@ The figures follow the Acts read 19 November 2026; Queensland, South Australia a
 
 ## Worked example
 
-A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator opens on these inputs.
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -374,7 +374,7 @@ The calculator does not set the discount rate, salary growth, probability of pay
 
 ## Worked example
 
-For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator opens on these inputs.
+For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -574,7 +574,7 @@ Fuel acquired after 19 November 2026, when the rates were read, carries a warnin
 
 ## Worked example
 
-In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator opens on these inputs.
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -681,7 +681,7 @@ Confirm the result with the ATO’s luxury car tax guidance or a registered tax 
 
 ## Worked example
 
-In 2026-27, a dealer's sale of a car with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E, and importing a car valued at $101,500.00 carries $6,207.30. The calculator opens on these inputs.
+In 2026-27, a dealer's sale of a car with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E, and importing a car valued at $101,500.00 carries $6,207.30. The calculator above opens on this case.
 
 ## Boundary cases
 

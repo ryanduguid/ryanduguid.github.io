@@ -10167,7 +10167,7 @@ Phone and internet record checklist
 
 ## Worked example
 
-At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator opens on these inputs.
+At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10232,7 +10232,7 @@ The margin and markup calculator does not set a price, test whether direct cost 
 
 ## Worked example
 
-Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator opens on these inputs.
+Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10300,7 +10300,7 @@ The break-even sales calculator does not forecast demand or say that the units c
 
 ## Worked example
 
-With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator opens on these inputs.
+With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10366,7 +10366,7 @@ The hourly pricing calculator does not test whether customers will pay the rate,
 
 ## Worked example
 
-Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator opens on these inputs.
+Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10434,7 +10434,7 @@ The fixed fee pricing calculator prices one piece of work. For several services 
 
 ## Worked example
 
-A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator opens on these inputs.
+A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10505,7 +10505,7 @@ Monthly Close Controls compares trial balance CSVs and lists material movements 
 
 ## Worked example
 
-Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator opens on these inputs.
+Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10583,7 +10583,7 @@ Loan reconciliation checklist
 
 ## Worked example
 
-A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator opens on these inputs.
+A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10877,7 +10877,7 @@ Not covered: a business of letting; a company, trust or other entity; letting pa
 
 ## Worked example
 
-For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of -$10,893.33. The calculator opens on these inputs.
+For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33). The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11397,7 +11397,7 @@ Apart from the threshold test, the calculator does not decide whether a car park
 
 ## Worked example
 
-Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator opens on these inputs.
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11472,7 +11472,7 @@ The calculator does not decide whether an expense payment fringe benefit arises 
 
 ## Worked example
 
-An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator opens on these inputs.
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11547,7 +11547,7 @@ The calculator does not decide whether a loan fringe benefit arises or whether a
 
 ## Worked example
 
-A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator opens on these inputs.
+A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate as at 17 November 2026 with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11621,7 +11621,7 @@ The calculator does not decide what is meal entertainment, whether the election 
 
 ## Worked example
 
-Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator opens on these inputs.
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11694,7 +11694,7 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 
 ## Worked example
 
-A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator opens on these inputs.
+A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12228,7 +12228,7 @@ The funding dividend is arithmetic on the marginal rate you give. It does not ch
 
 ## Worked example
 
-A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96 and repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator opens on these inputs.
+A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96 and repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13709,7 +13709,7 @@ Your carry-forward amounts are on ATO online services (Super, then Information, 
 
 ## Worked example
 
-In 2024-25, a member with a $450,000 total super balance whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator opens on these inputs.
+In 2024-25, a member with a $450,000 total super balance whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14116,7 +14116,7 @@ It does not work out the Medicare levy or surcharge on the arrears, which have t
 
 ## Worked example
 
-In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator opens on these inputs.
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15191,7 +15191,7 @@ The calculator refuses an expense reimbursed or paid by an employer or anyone el
 
 ## Worked example
 
-In 2025-26, 843 hours of working from home at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator opens on these inputs.
+In 2025-26, 843 hours of working from home at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15863,7 +15863,7 @@ The figures follow the Acts read 19 November 2026; Queensland, South Australia a
 
 ## Worked example
 
-A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator opens on these inputs.
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16014,7 +16014,7 @@ The calculator does not set the discount rate, salary growth, probability of pay
 
 ## Worked example
 
-For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator opens on these inputs.
+For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16214,7 +16214,7 @@ Fuel acquired after 19 November 2026, when the rates were read, carries a warnin
 
 ## Worked example
 
-In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator opens on these inputs.
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16321,7 +16321,7 @@ Confirm the result with the ATO’s luxury car tax guidance or a registered tax 
 
 ## Worked example
 
-In 2026-27, a dealer's sale of a car with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E, and importing a car valued at $101,500.00 carries $6,207.30. The calculator opens on these inputs.
+In 2026-27, a dealer's sale of a car with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E, and importing a car valued at $101,500.00 carries $6,207.30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16605,7 +16605,7 @@ Confirm the figures with the ATO’s instructions or a registered tax agent befo
 
 ## Worked example
 
-For 2025-26, a public company whose franking account opens at $10,000 and closes at -$80,000 owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator opens on these inputs.
+For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000) owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17628,7 +17628,7 @@ Not covered: due dates and received dates before 1 July 2026 or after 30 June 20
 
 ## Worked example
 
-An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator opens on these inputs.
+An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17822,7 +17822,7 @@ Not covered: adjustments for bad debts and for consideration paid later (section
 
 ## Worked example
 
-A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator opens on these inputs.
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17921,7 +17921,7 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 
 ## Worked example
 
-For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator opens on these inputs.
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator above opens on this case.
 
 ## Boundary cases
 

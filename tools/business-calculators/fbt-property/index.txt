@@ -34,7 +34,7 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 
 ## Worked example
 
-A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator opens on these inputs.
+A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
 
 ## Boundary cases
 

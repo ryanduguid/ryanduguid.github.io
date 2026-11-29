@@ -80,7 +80,7 @@ The calculator does not set the discount rate, salary growth, probability of pay
 
 ## Worked example
 
-For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator opens on these inputs.
+For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator above opens on this case.
 
 ## Boundary cases
 

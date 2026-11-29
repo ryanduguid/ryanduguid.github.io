@@ -46,7 +46,7 @@ It does not work out the Medicare levy or surcharge on the arrears, which have t
 
 ## Worked example
 
-In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator opens on these inputs.
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 

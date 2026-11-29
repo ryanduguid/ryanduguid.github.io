@@ -36,7 +36,7 @@ Monthly Close Controls compares trial balance CSVs and lists material movements 
 
 ## Worked example
 
-Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator opens on these inputs.
+Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator above opens on this case.
 
 ## Boundary cases
 

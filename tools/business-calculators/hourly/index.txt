@@ -30,7 +30,7 @@ The hourly pricing calculator does not test whether customers will pay the rate,
 
 ## Worked example
 
-Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator opens on these inputs.
+Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 

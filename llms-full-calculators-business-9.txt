@@ -68,7 +68,7 @@ Not covered: adjustments for bad debts and for consideration paid later (section
 
 ## Worked example
 
-A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator opens on these inputs.
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -167,7 +167,7 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 
 ## Worked example
 
-For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator opens on these inputs.
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator above opens on this case.
 
 ## Boundary cases
 

@@ -30,7 +30,7 @@ The margin and markup calculator does not set a price, test whether direct cost 
 
 ## Worked example
 
-Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator opens on these inputs.
+Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator above opens on this case.
 
 ## Boundary cases
 

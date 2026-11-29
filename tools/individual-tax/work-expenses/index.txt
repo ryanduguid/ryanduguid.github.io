@@ -52,7 +52,7 @@ The calculator refuses an expense reimbursed or paid by an employer or anyone el
 
 ## Worked example
 
-In 2025-26, 843 hours of working from home at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator opens on these inputs.
+In 2025-26, 843 hours of working from home at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
 
 ## Boundary cases
 

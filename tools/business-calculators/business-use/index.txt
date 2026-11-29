@@ -32,7 +32,7 @@ Phone and internet record checklist
 
 ## Worked example
 
-At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator opens on these inputs.
+At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 

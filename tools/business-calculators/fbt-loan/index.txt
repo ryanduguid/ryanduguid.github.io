@@ -34,7 +34,7 @@ The calculator does not decide whether a loan fringe benefit arises or whether a
 
 ## Worked example
 
-A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator opens on these inputs.
+A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate as at 17 November 2026 with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator above opens on this case.
 
 ## Boundary cases
 
