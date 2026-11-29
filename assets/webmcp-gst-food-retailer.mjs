@@ -35,11 +35,11 @@ export function gstFoodRetailerTool(kit, calculate) {
   const { tool, text, choice, record, CALCULATORS } = kit;
   const years = calculate.GST_FOOD_YEARS;
   const money = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
-  const sample = (/** @type {number} */ days, /** @type {string} */ what) => record({
+  const sample = (/** @type {number} */ days, /** @type {string} */ what, /** @type {string} */ basis) => record({
     start: text('date', `First day of the ${days}-day sample, YYYY-MM-DD.`), end: text('date', `Last day of the ${days}-day sample, YYYY-MM-DD.`),
-    gstFree: money(`GST-free ${what} in the sample`), total: money(`All ${what} in the sample, more than nil`),
+    gstFree: money(`GST-free ${what} in the sample`), total: money(`All ${what} in the sample${basis}, more than nil`),
   }, ['start', 'end', 'gstFree', 'total']);
-  const purchases = sample(28, 'trading stock purchases');
+  const purchases = sample(28, 'trading stock purchases', ', GST included');
   return tool({
     name: 'calculate_gst_food_retailer_sam',
     title: 'Food retailer simplified accounting methods calculator',
@@ -57,7 +57,7 @@ export function gstFoodRetailerTool(kit, calculate) {
       tradingStockPurchases: money('Trading stock purchases in the tax period, GST included (total consideration, F2025L01055 s 7(1) and F2026L01275 s 7 step 1)'),
       eligibility: record(Object.fromEntries([...FACTS.map(([name, , what]) => [name, { type: /** @type {const} */ ('boolean'), description: what }]),
         ...TURNOVERS.map(([name, , what]) => [name, text('trillionCost', what)])]), []),
-      totalSales: money('Trading sales in the tax period; every method but restaurant_purchases_snapshot'),
+      totalSales: money('Trading sales in the tax period, GST included for supermarket_sales_percentage (F2025L01055 s 7(1) step 3); every method but restaurant_purchases_snapshot'),
       retailerType: choice(['cake_shop', 'continental_delicatessen', 'convenience_store', 'fresh_fish_shop', 'health_food_shop', 'hot_bread_shop',
         'rural_convenience_store', 'pharmacy'], 'business_norms: the kind of retailer (F2017L01274 s 5).'),
       stockRole: choice(['converter', 'reseller'], 'business_norms convenience stores, and the stock purchases methods (reseller only).'),
@@ -70,12 +70,12 @@ export function gstFoodRetailerTool(kit, calculate) {
       gstFreeSales: money('supermarket_sales_percentage: GST-free sales'),
       purchasesSample: purchases,
       firstTaxPeriodSample: purchases,
-      salesSample: sample(14, 'trading sales'),
+      salesSample: sample(14, 'trading sales', ''),
       productLines: { type: 'array', maxItems: 50, description: 'The 5% methods: from 1 to 50 product lines resold GST-free.',
         items: record({ gstFreePurchases: money('The line\'s GST-free purchases'),
           markupPercent: text('trillionCost', 'The line\'s mark-up in per cent.') }, ['gstFreePurchases', 'markupPercent']) },
       tradingStarted: text('date', 'Day trading started, if in the financial year, YYYY-MM-DD.'),
-      methodStarted: text('date', 'restaurant_purchases_snapshot, F2026L01275 s 7(d) only: day the retailer started using the method, YYYY-MM-DD, given only if it cannot use a 4-week sample in 1 June to 31 July or 1 December to 31 January under s 7(a) or (b). When given, the sample must fall within the tax period; omit it for a June or July sample.'),
+      methodStarted: text('date', 'restaurant_purchases_snapshot, F2026L01275 s 7(d) only: day the retailer started using the method, YYYY-MM-DD, given only if it cannot use a 4-week sample in 1 June to 31 July or 1 December to 31 January under s 7(a) or (b). When given, the sample for the tax period it started in must fall within that tax period; omit it for a June or July sample.'),
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     }, ['method', 'year', 'taxPeriodStart', 'taxPeriodEnd', 'tradingStockPurchases', 'eligibility']),
     run(input) {

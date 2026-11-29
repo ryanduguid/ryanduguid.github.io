@@ -8598,7 +8598,7 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   const form = formDefaults(html);
   const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const note = (id) => html.match(new RegExp(`<p class="field-note" id="gst-food-retailer-${id}-note">([^<]*)</p>`))?.[1] ?? '';
-  // The ATO's example (Anil) uses the method from October to December 2026 on a July sample under s 7(a): $1,772.73. The day
+  // The ATO's example (Anil, dated 2015), its facts moved to 2026: the method for October to December on a July sample under s 7(a), $1,772.73. The day
   // the method started is asked for only in the s 7(d) case, outside the fields for a business new in the year, because a day
   // entered there moves the sample into the tax period and refuses the July one.
   const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
@@ -8613,12 +8613,20 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   // A pharmacy's purchases that include PBS stock are refused, and the page says so where the pharmacy is chosen.
   assert.throws(() => page({ type: 'pharmacy', sales: '100000.00', purchases: '90000.00', pbs: '40000.00', 'non-pbs': '10000.00', otc: '50000.00',
     'non-pbs-purchases': '10000.00', 'otc-purchases': '50000.00' }), { code: 'gst_food_retailer_sam.components_unbalanced' });
-  assert.match(note('pharmacy'), /F2017L01274 s 5\(3\)\(b\) .* refuses purchases that include PBS stock/);
+  assert.match(note('pharmacy'), /F2017L01274 s 5\(3\)\(b\), as the ATO reads it, .* refuses purchases that include PBS stock/);
   assert.match(html, /Trading stock purchases in the tax period, GST included \(AUD\)/);
   assert.match(note('purchases'), /GST included, .*F2025L01055 s 7\(1\) step 1, F2026L01275 s 7 step 1/);
   assert.match(note('sam-turnover'), /F2017L01274 s 8: the GST-exclusive trading sales .* pharmacy leaves out PBS .* fuel and Australia Post/);
   assert.match(note('five-percent'), /resell GST-free, as a share of all trading stock purchases \(F2017L01274 s 6\(5\)\).* trading sales \(s 7\(5\)\)/);
   assert.match(note('kind'), /cake shop must not operate as a cafe; a continental delicatessen .* health food shop must not be a converter/);
+  // The ATO's example is dated 2015 (method from 1 October 2015, sample 3 to 30 July 2015); the test above moves its facts to
+  // 2026, and the note gives no year that is not the ATO's.
+  assert.match(note('method-started'), /the ATO’s example \(dated 2015\) of a restaurant using the method for an October to December quarter on a July sample/);
+  assert.doesNotMatch(note('method-started'), /\b2026\b/);
+  // Every input on the GST-included basis says so: F2025L01055 s 7(1) steps 1 to 3 and F2026L01275 s 7 steps 1 and 2.
+  assert.match(html, /Trading sales in the tax period \(AUD; GST included for the sales percentage method\)/);
+  assert.match(html, /All trading stock purchases in the sample, GST included \(AUD\)/);
+  assert.match(note('purchases'), /4-week sample’s total \(F2026L01275 s 7, steps 1 and 2 of the proportion\) and the sales percentage method’s sales \(F2025L01055 s 7\(1\) steps 2 and 3\) take the same GST-included basis/);
   // The prose names the instrument each statement relies on, and the point-of-sale condition of each method.
   const prose = html.slice(html.indexOf('<h2>How the food retailer'));
   assert.match(prose, /F2017L01274 are for a retailer without adequate point-of-sale equipment \(s 4\(1\)\(c\)\)\. The sales percentage method of F2025L01055 needs adequate point-of-sale equipment \(s 6\(e\)\)/);

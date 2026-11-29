@@ -2508,7 +2508,7 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
 });
 
-// F2017L01274 ss 4 to 7, F2025L01055 s 7 and F2026L01275 s 7, read 30 November 2026; the ATO's worked examples (Carlo, Valda, Anil).
+// F2017L01274 ss 4 to 7, F2025L01055 s 7 and F2026L01275 s 7, read 30 November 2026; the ATO's worked examples (Carlo, Valda, Anil), with Anil's 2015 facts moved to 2026.
 const samCall = { method: 'business_norms', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30', tradingStockPurchases: '95000.00',
   totalSales: '120000.00', retailerType: 'hot_bread_shop', eligibility: { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00',
     adequatePointOfSaleEquipment: false, retailerTypeDefinitionMet: true } };
