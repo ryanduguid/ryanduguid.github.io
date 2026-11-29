@@ -83,6 +83,7 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1502,6 +1503,18 @@ const MUTATIONS = [
 const CONTROLS = [
   { ...business, name: 'a broken import', find: '// Planning arithmetic.',
     replace: "import './no-such-module.mjs';\n// Planning arithmetic." },
+  { ...touristRefund, name: 'Tourist refund $300 total counted as under it', find: 'price >= 30000n', replace: 'price > 30000n' },
+  { ...touristRefund, name: 'Tourist refund goods bought 60 days before leaving counted as late', find: 'departure - item.date <= 60', replace: 'departure - item.date < 60' },
+  { ...touristRefund, name: 'Tourist refund 31 minutes before a flight', find: "'aircraft' ? 30 : 60", replace: "'aircraft' ? 31 : 60" },
+  { ...touristRefund, name: 'Tourist refund 59 minutes before a ship', find: "'aircraft' ? 30 : 60", replace: "'aircraft' ? 30 : 59" },
+  { ...touristRefund, name: 'Tourist refund wine tax at 30%', find: 'half * 29n', replace: 'half * 30n' },
+  { ...touristRefund, name: 'Tourist refund wine tax on the whole price', find: '[coefficient / 2n, exponent]', replace: '[coefficient, exponent]' },
+  { ...touristRefund, name: 'Tourist refund GST up to one tenth of the price', find: '(2n * cents + 11n) / 22n', replace: '(2n * cents + 11n) / 20n' },
+  { ...touristRefund, name: 'Tourist refund departures from 2 November 2025', find: 'Date.UTC(2025, 10, 1)', replace: 'Date.UTC(2025, 10, 2)' },
+  { ...touristRefund, name: 'Tourist refund late items left out of the unsettled total', find: "itemFailing.every((f) => f === 'within_60_days')", replace: 'itemFailing.length === 0' },
+  { ...touristRefund, name: 'Tourist refund wine without wine tax borne', find: "item.goods === 'wine' && item.wine_tax_borne", replace: "item.goods === 'wine'" },
+  { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
+  { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
 ];
 
 const SHARED = [
@@ -1513,6 +1526,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/tourist-refund-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',
