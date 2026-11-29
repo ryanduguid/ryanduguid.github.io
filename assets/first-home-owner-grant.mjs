@@ -134,8 +134,8 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   const tested = price !== undefined && place === 'AU-VIC' ? price
     : capDollars === undefined ? dollars : home === 'built' ? capDollars : Math.max(dollars, capDollars);
   const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place] };
-  const rule = scheme.rules.find((r) => r.from <= date && date <= r.to);
-  if (!rule) throw new Error(`Not computed: no ${scheme.name} grant rule covers that date.`);
+  // Each place's rules cover every date contractDate accepts, which a test checks day by day.
+  const rule = /** @type {GrantRule} */ (scheme.rules.find((r) => r.from <= date && date <= r.to));
   if (rule.amount === 0) return { ...out, grant: 0, cap: 'none', reason: `the ${scheme.name} has paid none since ${longDate(rule.from)}` };
   const amount = home === 'established' ? rule.established ?? 0 : rule.amount;
   if (amount === 0) return { ...out, grant: 0, cap: 'none', reason: 'the grant is for a new home only' };

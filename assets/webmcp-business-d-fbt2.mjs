@@ -86,9 +86,10 @@ const EXPENSE_MAPS = buildValuationMaps(EXPENSE_PAYMENT_METHODS);
 function formatBenefitValue(r, method, dollars, source) {
   const deductible = r.grossDeduction === undefined ? {} : {
     grossDeduction: dollars(r.grossDeduction),
-    deductionApplied: dollars(r.deductionApplied ?? 0),
-    notionalDeduction: dollars(r.notionalDeduction ?? 0),
-    otherwiseDeductibleReduction: dollars(r.reduction ?? 0),
+    // fbt-benefits.mjs gives these 4 figures together.
+    deductionApplied: dollars(/** @type {number} */ (r.deductionApplied)),
+    notionalDeduction: dollars(/** @type {number} */ (r.notionalDeduction)),
+    otherwiseDeductibleReduction: dollars(/** @type {number} */ (r.reduction)),
   };
   return {
     fbtYearEnding: '2027-03-31',
