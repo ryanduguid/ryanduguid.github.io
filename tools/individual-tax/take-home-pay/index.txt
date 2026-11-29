@@ -71,7 +71,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 

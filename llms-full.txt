@@ -10181,6 +10181,10 @@ For car expenses under the cents per kilometre method, the rate by income year i
 
 Phone and internet record checklist
 
+## Worked example
+
+At 50% business use, the business share of a $20.15 expense is $10.08, with the half cent rounded up. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -10241,6 +10245,10 @@ No statutory rate or threshold is applied. Gross profit and margin follow Busine
 ## What the margin and markup calculator does not decide
 
 The margin and markup calculator does not set a price, test whether direct cost is complete or adjust for GST. Use a consistent GST basis and matching period for both figures.
+
+## Worked example
+
+Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sales and a 25% markup on cost. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10306,6 +10314,10 @@ No statutory rate or threshold is applied. The definitions follow Business Queen
 
 The break-even sales calculator does not forecast demand or say that the units can be sold. It uses one price and one variable cost, so use one product or a stable representative mix and a consistent GST basis.
 
+## Worked example
+
+With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each unit contributes $12, so the business breaks even at 84 units, or $2,520 of sales. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -10367,6 +10379,10 @@ No statutory rate or threshold is applied. The method follows the hourly rate pr
 ## What the hourly pricing calculator does not decide
 
 The hourly pricing calculator does not test whether customers will pay the rate, compare it with an award or market rate, or add GST to it.
+
+## Worked example
+
+Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10431,6 +10447,10 @@ GST at 10% is added to the fee when you tick the box, and the fee including GST 
 ## What the fixed fee pricing calculator leaves out
 
 The fixed fee pricing calculator prices one piece of work. For several services or entities, price each and add the fees. It does not suggest a market rate, allow for work beyond the hours you estimated, or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable.
+
+## Worked example
+
+A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10498,6 +10518,10 @@ The budget variance calculator does not say why a difference arose or whether it
 Budget explanation checklist
 
 Monthly Close Controls compares trial balance CSVs and lists material movements for review.
+
+## Worked example
+
+Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10572,6 +10596,10 @@ Download schedule CSV saves the inputs, totals and every row as plain figures.
 The calculator assumes a rate that does not change, payments on the same day of each period and no fees. It does not work out GST, stamp duty or the tax treatment of the interest or the asset. Lenders that accrue interest daily, or count a weekly year as 365 days, give slightly different figures. The result is not a lender’s quote.
 
 Loan reconciliation checklist
+
+## Worked example
+
+A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -10863,6 +10891,10 @@ The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, fr
 
 Not covered: a business of letting; a company, trust or other entity; letting part of a dwelling or at less than market rent; GST on short stays; the 4% rate for build to rent or short-term traveller accommodation; vacant land under section 26-102; a tax loss under Division 36; and the Medicare levy, the surcharge, offsets and study loan repayments. The calculator never derives construction expenditure from a price or a valuation. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Have a registered tax agent confirm the result before you lodge.
 
+## Worked example
+
+For 2025-26, a wholly owned rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11137,7 +11169,7 @@ The calculator does not decide whether a business is a small business entity or 
 
 ## Worked example
 
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11295,7 +11327,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11379,6 +11411,10 @@ The method is the employer’s choice, made by election for every method but the
 
 Apart from the threshold test, the calculator does not decide whether a car parking benefit arises. It does not check that a car was parked for more than 4 hours between 7 am and 7 pm at premises the employer controls near the employee’s primary place of employment, that the car was used to travel between home and work that day, and that a facility is a commercial parking station within 1 km by the shortest practicable route. It does not check that a fee is representative (sections 39AA and 39AB) or set at arm’s length (subsection 39E(2)), or that an election, valuer’s report or register is valid; it checks only a register’s age, not the 10% increase rule in subsection 39GF(3). Nor does it check that the numbers of employees and spaces behind the spaces method’s reduction are representative (subsection 39FB(6)). Under the station, market value and average cost methods it takes contributions off in total, which is right only where no benefit’s contribution is more than that benefit’s value: an excess on one benefit does not reduce another. It does not apply exemptions, such as the small business exemption in section 58GA, the exempt employers or the disabled persons’ parking exclusion. It values one work car park: under the commercial parking station method it takes one value for every benefit, and under the spaces method one group of spaces sharing a daily rate amount and availability period. It does not split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each with no employee contribution, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11449,6 +11485,10 @@ This page opens on the first example in section 9.4 of the ATO’s guide for emp
 ## What the FBT expense payment calculator does not cover
 
 The calculator does not decide whether an expense payment fringe benefit arises or whether an exemption applies, such as a no-private-use declaration (section 20A), accommodation away from home (section 21), car expenses (section 22) or the exemptions in Division 13. It does not apply the otherwise deductible rule to an in-house expense payment (subparagraph 24(1)(b)(i)): choose 0% and $0 for one. It does not value airline transport, a car expense, whose otherwise deductible amount follows the car substantiation rules, an expense paid for an employee and an associate jointly, whose reduction is limited to the employee’s interest, the reduction for entertainment of others in section 63A, the living-away-from-home food reduction in section 63, or several payments for the same expenditure (subsection 22A(4)). It does not check the documentary evidence, declaration or travel diary the otherwise deductible rule needs (paragraphs 24(1)(c) to (e)) or work out the employee’s deduction. It values one benefit: the $1,000 in-house reduction is for all of an employee’s in-house fringe benefits in the year, so enter what the others have not used. Goods or services you buy and give an employee, or buy on your credit card, are property or residual benefits, not expense payments. It stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11521,6 +11561,10 @@ Section 8.8 of the ATO’s guide for employers works a $50,000 loan at 4% for th
 
 The calculator does not decide whether a loan fringe benefit arises or whether an exemption in section 17 applies, such as a loan at an arm’s length rate by a lender to the public or an advance for work expenses accounted for within 6 months. It does not treat deferred or unpaid interest, which can be a further loan or a debt waiver fringe benefit, a loan made before 1 July 1986 or a housing loan made before 3 April 1986, which can take a lower rate, a car loan, whose otherwise deductible amount follows the car substantiation rules in subsection 19(1), or a loan provided jointly to an employee and an associate. It does not work out the employee’s deduction, and it does not check the declaration the rule requires. A loan fringe benefit carries no GST credit, so it is grossed up at the Type 2 rate, 1.8868; this calculator stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate as at 17 November 2026 with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11591,6 +11635,10 @@ When the register method is chosen, the result also shows the 50/50 split figure
 
 The calculator does not decide what is meal entertainment, whether the election is available or made, or whether a register meets the record and representative period rules in sections 37CC and 37CE. It does not value meal entertainment provided under a salary packaging arrangement, which cannot be elected, or entertainment valued by its actual cost as an expense payment, property or residual benefit. It does not apply exemptions; under the 50/50 split the property benefits and minor benefits exemptions do not apply. It does not take a register whose first valid year had nil expenses or check whether a later register replaced this one, split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11659,6 +11707,10 @@ This page opens on the desk example in section 17.3 of the ATO’s guide for emp
 ## What the FBT property calculator does not cover
 
 The calculator does not decide whether a property fringe benefit arises or whether property is in-house. Nor does it apply an exemption, such as property consumed on your premises on a working day (section 41), a minor benefit (section 58P) or an eligible work-related item such as a portable electronic device (section 58X). It does not value airline transport (paragraph 42(1)(ab)), a car property benefit, whose otherwise deductible amount follows the car substantiation rules, a benefit provided jointly to an employee and an associate, whose reduction is limited to the employee’s interest, or an expense payment, which has its own calculator. It does not check the declaration the otherwise deductible rule needs (paragraph 44(1)(c)) or work out the employee’s deduction. It values one benefit: the $1,000 in-house reduction is for all of an employee’s in-house fringe benefits in the year, so enter what the others have not used. It stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+A desk identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given for private use outside salary packaging to an employee who pays $500, is an in-house property benefit valued at $675. The employee has no in-house benefit reduction left for the FBT year, so the taxable value after the contribution is $175. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12189,6 +12241,10 @@ The calculator does not decide whether a payment is a loan, whether the agreemen
 It assumes each repayment is made on 30 June and that the company’s income year ends on 30 June. A repayment made earlier in a year carries less interest. It does not apply section 109Q, which lets the Commissioner disregard a shortfall that would cause undue hardship, section 109R, which disregards a repayment funded by a new loan from the company, section 109Y’s limit or the regulations that subsection 109E(5) allows. It does not combine loans with different terms: each is a separate amalgamated loan with its own schedule.
 
 The funding dividend is arithmetic on the marginal rate you give. It does not check that the company has the profits or franking credits to pay it, and it is not advice on whether to repay by dividend, salary or cash. Future benchmark rates are not known: the figures from 2027-28 rest on your assumption. Confirm the figures with the ATO Division 7A calculator and decision tool or a registered tax agent.
+
+## Worked example
+
+A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96. With each year's minimum repayment made on the last day of the income year, it repays $137,086.99, $37,086.99 of it interest, by 2029-30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13763,6 +13819,10 @@ The calculator works the cap only. It does not decide what counts as a concessio
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 
+## Worked example
+
+In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -14063,7 +14123,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14165,6 +14225,10 @@ The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arre
 The calculator works the offset for a person resident in Australia for the whole of the year of receipt and of each recent accrual year, entitled to the full tax-free threshold, for a year of receipt of 2024-25, 2025-26 or 2026-27. It does not decide what is a lump sum in arrears: it takes the arrears you enter as eligible income that accrued more than 12 months before you received it. It refuses an employment termination payment, unused leave paid on termination, a super lump sum or income stream, above-average special professional income or primary producer averaging in the year of receipt or a recent accrual year, and does not cover a minor’s income or a trustee.
 
 It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14372,7 +14436,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
+An Australian resident sole trader claiming the small business income tax offset, not registered for GST, with no study loan and $20,000.00 of profit plus $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside ($1,484.75 a quarter). That counts the $1,000.00 standard deduction on the wages and no other deductions or personal super contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15237,6 +15301,10 @@ For self-education, expenses count only when, at the time you incurred them, you
 
 The calculator refuses an expense reimbursed or paid by an employer or anyone else, or covered by an allowance. It also refuses a car you did not own or lease, a log book kept more than 4 years before the claim year, one covering under 12 weeks and one that no longer represents the car’s use. It also refuses cents per kilometre expenses in category D beside log book car expenses in category A. It does not cover occupancy expenses such as rent, mortgage interest, rates and house insurance, or decide whether your home is a place of business. It also leaves out the substantiation rules and their exceptions, occupation-specific guidance, cars taken on hire or jointly owned, a new log book after an ATO notice or an added car, and the electric vehicle home charging rate. It does not work out decline in value, apportion an expense or work out the tax saved. Years before 2020-21 and after 2026-27 are not covered: no cents per kilometre rate had been determined for 2027-28 when the calculator was checked.
 
+## Worked example
+
+In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -15347,7 +15415,7 @@ Confirm the figures with the ATO’s tax withheld calculator or a registered tax
 
 ## Worked example
 
-As at 19 November 2026, a resident employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
+As at 19 November 2026, under the withholding schedules for 2026-27, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15445,7 +15513,7 @@ Confirm the figures with your employer’s salary packaging provider or a regist
 
 ## Worked example
 
-A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator above opens on this case.
+A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, with no type 1 benefits or meal entertainment packaged. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15559,7 +15627,7 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 
 ## Worked example
 
-A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator above opens on this case.
+A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27. The saving is against paying its $16,000.00 of costs after tax, with private hospital cover and the car available for private use every day of the FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15905,6 +15973,10 @@ The calculator gives an estimate under one Act for one employee, and no legal ad
 
 The figures follow the Acts read 19 November 2026; Queensland, South Australia and Tasmania rechecked 24 November 2026. A future date assumes they are unchanged. Confirm the result with the state or territory’s long service leave regulator or a lawyer before relying on it.
 
+## Worked example
+
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 with every day counting as service and no long service leave taken, and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -16051,6 +16123,10 @@ Its results match the leave-provisions command of Ryan Duguid’s australian-acc
 ## What the leave provisions calculator does not cover
 
 The calculator does not set the discount rate, salary growth, probability of payment or settlement pattern: you state those, and it applies them without testing them. It refuses defined benefit plans, plan assets and reimbursement rights, and sick, parental, jury and military service leave, long-term disability and termination benefits. It does not work out entitlements under a State or Territory long service leave Act (the long service leave calculator does), part years to settlement, on-costs such as payroll tax and super unless you include them in the rate, the deferred tax on the provision or the journal entries. Results are planning estimates: check them against your records and your auditor’s view.
+
+## Worked example
+
+For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16248,6 +16324,10 @@ The calculator does not decide whether the business is entitled to a credit: you
 
 Fuel acquired after 19 November 2026, when the rates were read, carries a warning to check the ATO’s rates page for a change since. Confirm the result with the ATO’s fuel tax credit tools or a registered tax or BAS agent before relying on it.
 
+## Worked example
+
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle meeting the environmental criteria, on a public road, and 2000 more litres acquired that day for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -16350,6 +16430,10 @@ Its results match the luxury-car-tax command of Ryan Duguid’s australian-accou
 The calculator does not decide whether a vehicle is a car or a luxury car, whether you could quote or a supply is taxable, the value of a car sold with other goods, or whether a car is refund-eligible: you state those. It does not work bad debt adjustments, the adjustments in subsections 15-30(1A) and (3A), a public institution’s adjustment, the credit for an entity that is not registered, the refund for cars supplied before 1 July 2019, or which tax period a line belongs to. It refuses a tax period outside 2019-20 to 2026-27, a supply year outside 2012-13 to the tax period’s, and a second primary producer refund in the period. A primary producer’s refund in an earlier period of the same year also rules out another, which the page cannot see.
 
 Confirm the result with the ATO’s luxury car tax guidance or a registered tax or BAS agent before relying on it. The vehicle classifier shows whether a vehicle is a car for luxury car tax.
+
+## Worked example
+
+In 2026-27, a dealer's sale of a car that is not a fuel-efficient vehicle with a luxury car tax value of $88,000.00 carries $2,157.30 of luxury car tax, reported as $2,157.00 at label 1E. Importing a car that is not one either, valued at $101,500.00, carries $6,207.30. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16631,6 +16715,10 @@ The calculator gives an estimate for one entity’s income year from 1 July 2025
 
 Confirm the figures with the ATO’s instructions or a registered tax agent before relying on them.
 
+## Worked example
+
+For 2025-26, an Australian resident public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax and gets a $62,000 offset against its income tax for that year or a later one. Its only franking credits in the year are PAYG instalments of $125,000, $125,000 and $250,000, all paid by the company. The deficit left after its $510,000 of franking credits on a distribution and a $60,000 income tax refund is more than a tenth of those PAYG instalment credits, so the offset is cut by three tenths of that deficit; the $20,000 debit from a streaming determination is not counted, and the Commissioner has not allowed the full offset. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -16719,7 +16807,7 @@ Not covered: the rates of RSA providers and pooled development funds (subsection
 
 ## Worked example
 
-A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
+As at 18 November 2026, a company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17650,6 +17738,10 @@ The calculator does not work out a due date. An annual review fee is due 2 month
 
 Not covered: due dates and received dates before 1 July 2026 or after 30 June 2027, including a fee due in one financial year and received in the next, because the sources read do not settle which year’s indexed amount applies; upfront review fees; deregistration and the review fee exceptions in subsection 1351(4); registered schemes, notified foreign passport funds, small transferring financial institutions and CCIVs; registered Australian bodies and foreign companies; credit licensee late fees; fee waivers and reviews of a late fee; and the industry funding levy. Check the amount against ASIC’s invoice before you pay.
 
+## Worked example
+
+An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17840,6 +17932,10 @@ The GST margin scheme calculator refuses a sale to your associate, because secti
 
 Not covered: adjustments for bad debts and for consideration paid later (sections 75-25 and 75-27), the valuation day for government land under item 4 of subsection 75-10(3), and whether the sale is taxable in the first place, such as whether residential premises are new. The calculator takes your valuation as given and does not check that it meets the Commissioner’s requirements for an approved valuation (section 75-35). Have a registered tax agent confirm eligibility and the result before you settle.
 
+## Worked example
+
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17934,6 +18030,10 @@ Annual apportionment tests eligibility under section 131-5 and compares the cred
 ## What the GST adjustments calculator does not cover
 
 The calculator does not decide the facts. You enter each fact, amount and percentage as established, and it does not judge whether an apportionment method is fair or reasonable. It refuses cars and reduced credit acquisitions for annual apportionment, and farm land and part supplies for going concerns. For second-hand goods it refuses goods divided for resupply, valuable metal and goods leased before sale. For bad debts it refuses the margin scheme and other special rules, reduced credit acquisitions and annual apportionment, and a change of accounting basis. It does not work out the tax period an adjustment or credit is attributable to, substituted or concluding tax periods, importations, or a Commissioner’s determination of fewer adjustment periods. It takes as given, without checking, that the 2 applications leave out changes in applying a thing to financial supplies unless the financial acquisitions threshold is exceeded (section 129-5(2)), that there has been no Division 130 adjustment (section 129-15), that a reduced credit acquisition’s percentages are worked as GSTR 2000/24 paragraphs 63 to 65 direct (section 129-40(3)), and that every member of a GST group is eligible before its representative member elects (section 131-15). Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 90% and an actual creditable use of 60% needs a $90 increasing adjustment. It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -18160,7 +18260,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
 
 ## Boundary cases
 

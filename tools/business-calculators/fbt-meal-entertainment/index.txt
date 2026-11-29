@@ -34,6 +34,10 @@ When the register method is chosen, the result also shows the 50/50 split figure
 
 The calculator does not decide what is meal entertainment, whether the election is available or made, or whether a register meets the record and representative period rules in sections 37CC and 37CE. It does not value meal entertainment provided under a salary packaging arrangement, which cannot be elected, or entertainment valued by its actual cost as an expense payment, property or residual benefit. It does not apply exemptions; under the 50/50 split the property benefits and minor benefits exemptions do not apply. It does not take a register whose first valid year had nil expenses or check whether a later register replaced this one, split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
