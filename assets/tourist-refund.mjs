@@ -102,7 +102,7 @@ function readItem(value, n, departure) {
   const name = `item ${n}`;
   if (value === null || typeof value !== 'object' || Array.isArray(value)) refuse('tourist_refund.item_invalid', `${name} must be an object.`);
   const fields = /** @type {Record<string, unknown>} */ (value);
-  const extra = Object.keys(fields).sort().find((key) => !ITEM_FIELDS.includes(key));
+  const extra = Object.keys(fields).sort((a, b) => (a < b ? -1 : 1)).find((key) => !ITEM_FIELDS.includes(key));
   if (extra !== undefined) refuse('input.field_unknown', `${name}: ${extra} is not an input of an item`);
   const goods = required(fields, name, 'goods');
   if (typeof goods !== 'string' || !GOODS.includes(goods)) refuse('tourist_refund.fact_invalid', `${name}: goods must be one of ${GOODS.join(', ')}.`);
