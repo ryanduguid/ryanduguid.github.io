@@ -8473,3 +8473,49 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
+
+test('the food retailer methods engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./gst-food-retailer-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 114);
+  assert.equal(cases.length, 638);
+  const refusedCodes = new Set();
+  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+    if (code) {
+      refusedCodes.add(code);
+      assert.throws(() => calculations.gstFoodRetailer(call), { code }, source);
+      continue;
+    }
+    const { year, amounts, rates } = calculations.gstFoodRetailer(call);
+    assert.deepEqual({ period: year, amounts, rates }, want, source);
+  }
+  // Every refusal the command gives, each reproduced from one of its own recorded cases.
+  assert.deepEqual([...refusedCodes].sort(), ['amount_exceeds_total', 'components_unbalanced', 'first_period_sample_required', 'method_invalid',
+    'method_not_in_force', 'new_business_unsettled', 'not_eligible', 'retailer_type_invalid', 'sample_invalid', 'stock_role_invalid',
+    'tax_period_invalid', 'tax_period_spans_halves', 'total_nil'].map((c) => `gst_food_retailer_sam.${c}`).concat(['input.amount_invalid',
+    'input.count_invalid', 'input.date_invalid', 'input.decimal_unreadable', 'input.field_unknown', 'input.flag_invalid', 'input.missing_field',
+    'input.not_object', 'period.unsupported', 'scope.not_confirmed']).sort());
+});
+
+// F2017L01274 ss 4(1)(b), 5(1) and 6(4), F2025L01055 s 6(d) and F2026L01275 s 7, read 30 November 2026: SAM or GST turnover of
+// $2 million or less, the hot bread shop norms (50% of sales, 75% of purchases), the 4-week sample within 1 June to 31 July
+// and one-eleventh of the purchases left after the GST-free proportion.
+const foodRetail = { same_premises_taxable_and_gst_free_food: true, sam_turnover: '2000000.00', adequate_point_of_sale_equipment: false,
+  retailer_type_definition_met: true };
+const foodCall = (overrides) => ({ method: 'business_norms', tax_period_start: '2025-07-01', tax_period_end: '2025-09-30', total_sales: '120000.00',
+  trading_stock_purchases: '95000.00', retailer_type: 'hot_bread_shop', eligibility: foodRetail, year: '2025-26', scope_confirmed: true, ...overrides });
+
+test('the food retailer methods take $2 million of turnover and refuse a cent more', () => {
+  assert.deepEqual(calculations.gstFoodRetailer(foodCall({})).amounts,
+    { gst_free_sales: '60000.00', other_sales: '60000.00', gst_free_purchases: '71250.00', other_purchases: '23750.00' });
+  assert.throws(() => calculations.gstFoodRetailer(foodCall({ eligibility: { ...foodRetail, sam_turnover: '2000000.01' } })),
+    { code: 'gst_food_retailer_sam.not_eligible' });
+});
+
+test('the food retailer sample must fall within 1 June to 31 July for July to December', () => {
+  const { retailer_type_definition_met: _norms, ...retail } = foodRetail;
+  const { retailer_type: _type, ...call } = foodCall({ method: 'stock_purchases_two_samples', stock_role: 'reseller', eligibility: retail });
+  const sampled = (start, end) => calculations.gstFoodRetailer({ ...call, purchases_sample: { start, end, gst_free: '29400.00', total: '60000.00' } });
+  assert.equal(sampled('2025-07-04', '2025-07-31').amounts.gst_free_purchases, '46550.00');
+  assert.throws(() => sampled('2025-07-05', '2025-08-01'), { code: 'gst_food_retailer_sam.sample_invalid' });
+});
