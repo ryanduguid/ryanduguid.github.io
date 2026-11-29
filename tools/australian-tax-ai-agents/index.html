@@ -93,8 +93,8 @@ tool: australian-tax-ai-agents
       Choose the tool by the work it supports: a calculation on established
       facts, a source lookup or an accounting workflow. Ryan Duguid, a senior
       accountant in Newcastle, NSW, publishes the local engines
-      and the MCP server that runs them. Aus Accounting MCP is a separate project
-      from ato-mcp, the document-retrieval service compared below. The server ships no ATO document library
+      and the MCP server that runs them. Aus Accounting MCP is not a document-retrieval
+      service like the one compared below. The server ships no ATO document library
       and does not retrieve rulings from the web.
     </p>
 
@@ -120,7 +120,7 @@ tool: australian-tax-ai-agents
         </tr>
         <tr>
           <th scope="row" data-label="Job"><span class="comparison-value">Look up ATO guidance, legislation and public rulings</span></th>
-          <td data-label="What to install"><span class="comparison-value">A document-retrieval MCP such as <a href="https://github.com/william-laverty/ato-mcp">ato-mcp</a></span></td>
+          <td data-label="What to install"><span class="comparison-value">A document-retrieval MCP</span></td>
           <td data-label="Where it runs"><span class="comparison-value">Typically a hosted remote MCP</span></td>
           <td data-label="What it will not do"><span class="comparison-value">Not a reviewed calculator for Payday Super timing or ATO benchmark ratios</span></td>
         </tr>
@@ -294,7 +294,7 @@ tool: australian-tax-ai-agents
       <h3>What is aus-accounting-mcp?</h3>
       <p>A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.13.0 serves 148 worksheet kinds with the 1.4.0 calculators executable, alongside GST coding and BAS reconciliation review. Outputs need human review.</p>
       <h3>Is aus-accounting-mcp a hosted ATO document library?</h3>
-      <p>No. Aus Accounting MCP is a separate project from ato-mcp. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context.</p>
+      <p>No. Aus Accounting MCP is not a document-retrieval service. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context.</p>
       <h3>Does it calculate Division 7A repayments?</h3>
       <p>Aus Accounting MCP reviews s 109E minimum yearly repayments for one supplied amalgamated loan. This is experimental and requires human review. It refuses loan formation, s 109R repayment classification, unpaid present entitlements and distributable surplus.</p>
       <h3>Does it lodge with the ATO?</h3>
@@ -477,7 +477,7 @@ tool: australian-tax-ai-agents
           "name": "Is aus-accounting-mcp a hosted ATO document library?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Aus Accounting MCP is a separate project from ato-mcp. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context."
+            "text": "No. Aus Accounting MCP is not a document-retrieval service. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context."
           }
         },
         {
