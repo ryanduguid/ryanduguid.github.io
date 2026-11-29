@@ -32,6 +32,10 @@ The scorer reproduces the scores and zones of all 12 case studies in the guideli
 
 The scorer does not decide whether the guideline applies: whether the IPP provides professional services or manages the firm and is an equity holder, whether the firm’s income is personal services income and whether the structure is legally effective (paragraph 28). It does not test the gateways; it takes your answers. It does not work out the entitlement, the tax for each entity under paragraph 85, a part-time IPP’s full-time equivalent (paragraph 71) or a commercial benchmark; the PCG 2021/4 allocation calculator works out each recipient’s tax. A green zone is not a ruling: PCG 2021/4 does not change the law, Part IVA can still apply, and the ATO may still review an arrangement whose profit allocation drifts (paragraph 107). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Scored on those factors alone, without the remuneration benchmark, the total of 7 is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

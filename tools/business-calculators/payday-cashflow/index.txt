@@ -43,6 +43,10 @@ The calculator is an estimate for planning and gives no advice. It does not cove
 
 Confirm the figures with the ATO or a registered tax agent before relying on them.
 
+## Worked example
+
+An employer paying $10,000 of ordinary time earnings fortnightly from 2 July 2026 owes $8,400 of super guarantee for its paydays in the July to September quarter. Under Payday Super each contribution must reach the fund within the set number of business days after its payday, so the last is due by 7 October 2026. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

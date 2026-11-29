@@ -10680,6 +10680,10 @@ The schedule does not work out GST, the GST credit or the car limit: it starts f
 
 Leases are not covered: a lessee’s lease under AASB 16 is not worked here. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent.
 
+## Worked example
+
+A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11790,6 +11794,10 @@ TD 94/19’s 4-wheel drive wagon, with 5 seats and an 865 kg load, carries passe
 
 The classifier does not decide whether private use was minor, infrequent and irregular, or whether a dual cab, single cab ute or panel van was designed mainly for carrying passengers for the car limit. Nor does it decide whether a ute or van is a commercial vehicle for the GST credit cap, whether a modification permanently changed a vehicle’s design (MT 2033 and LCTD 2023/1 paragraphs 16 to 30), or the principal purpose of a truck, bus or other body under 1 tonne, which turns on factors it does not weigh. Where LCTD 2023/1’s simplified method is not met it says the question is not decided here, and that method assumes a ute the Australian Design Rules class as a goods vehicle. It does not cover cars fitted out to carry people in wheelchairs, emergency vehicles, motor homes and campervans, taxis and limousines, leases and hire, a dealer quoting an ABN, a partly creditable purchase, or a year before 2025-26. It does not work out decline in value, luxury car tax payable or the taxable value of a fringe benefit. A classification is not advice: confirm it with the ATO’s guidance or a registered tax agent.
 
+## Worked example
+
+As at 17 November 2026, a passenger car with 5 seats and a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the $69,883 car limit caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11870,6 +11878,10 @@ The scorer reproduces the scores and zones of all 12 case studies in the guideli
 
 The scorer does not decide whether the guideline applies: whether the IPP provides professional services or manages the firm and is an equity holder, whether the firm’s income is personal services income and whether the structure is legally effective (paragraph 28). It does not test the gateways; it takes your answers. It does not work out the entitlement, the tax for each entity under paragraph 85, a part-time IPP’s full-time equivalent (paragraph 71) or a commercial benchmark; the PCG 2021/4 allocation calculator works out each recipient’s tax. A green zone is not a ruling: PCG 2021/4 does not change the law, Part IVA can still apply, and the ATO may still review an arrangement whose profit allocation drifts (paragraph 107). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Scored on those factors alone, without the remuneration benchmark, the total of 7 is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11948,6 +11960,10 @@ The PCG 2021/4 allocation calculator does not tax a non-resident, a person under
 
 It offers 2022-23 to 2026-27, the years since the guideline applied from 1 July 2022 (paragraph 17), and 2020-21 for the guideline’s examples. It does not test the gateways or decide whether the guideline applies (paragraph 28), and it takes each figure as you enter it, with no full-time equivalent for a part-time IPP (paragraph 71) and no commercial benchmark of its own. A green zone is not a ruling: Part IVA can still apply (paragraphs 36 and 37). Confirm the assessment with the guideline or a registered tax agent.
 
+## Worked example
+
+At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax, and scored on those factors alone, without the remuneration benchmark, the arrangement is in the green risk zone. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12015,6 +12031,10 @@ In the example the page opens with, a $1,000 debt is paid in 3 monthly instalmen
 ## What the GIC payment plan calculator does not cover
 
 The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission, a refund offset against the debt or the deductibility of GIC. Rates after December 2026 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
+
+## Worked example
+
+A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalments from that day costs $336.56 an instalment and $9.68 of general interest charge, $1,009.68 in all, with the last instalment on 1 December 2026. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12094,6 +12114,10 @@ In the example the page opens with, $10,000 due on 21 November 2025 and unpaid t
 
 Every amount is before remission: the Commissioner can remit GIC, SIC and penalties, and the calculator does not estimate that. It does not work scheme penalties, the trust and partnership items of section 284-90, Division 296 GIC, a payment refunded before its due day or interest on a running balance account surplus. It refuses days without a published rate: GIC after 31 December 2026 unless you assume a rate, which makes the result an estimate, and SIC and credit interest after that day. The October to December 2026 base interest rate of 4.51% is the published GIC rate less 7 points; the ATO’s credit interest page lists quarters only to September 2026. The behaviour behind a shortfall, whether a position is reasonably arguable, whether a disclosure was voluntary and the entity’s size are your facts; the calculator does not decide them. Confirm the amount with the ATO or a registered tax agent.
 
+## Worked example
+
+A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 June 2026 attracts $676.86 of general interest charge, so $10,676.86 is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12163,6 +12187,10 @@ The Explanatory Memorandum to the Treasury Laws Amendment (Building a Stronger a
 The calculator works out one year from the balance and earnings you supply. It does not project a balance, compare a withdrawal or set tax inside super against tax outside it: those turn on future earnings, contributions and withdrawals that no source states, and choosing between them is financial advice. It covers 2026-27 only. From 2027-28 the thresholds are indexed (paragraphs 296-30(b) and 296-35(b)) and the balance just before the start of the year counts too, and those figures are not yet published.
 
 It does not work out the total superannuation balance, a fund’s Division 296 fund earnings or how they are attributed to each interest (sections 296-55 to 296-75), or the earnings of defined benefit and other interests under section 296-70. Only tax attributable to a defined benefit interest can be deferred to a debt account. It does not cover temporary residents who depart Australia (sections 296-195 to 296-205), the notice of assessment, payment or release authorities. The ATO assesses the tax from what funds report, and the notice of assessment sets the amount. Confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2026-27, a member with a $4,000,000 total super balance at the end of the year, $100,000 of total super earnings and no exception applying has 25% of the balance above the $3,000,000 threshold. So $25,000 of earnings is taxed at an extra 15%, $3,750 of Division 296 tax, and as the balance is under the $10,000,000 very large threshold, no further component applies. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12347,6 +12375,10 @@ The checker says which concessions are open, and gives no advice. It does not wo
 - involuntary disposals and relationship breakdown roll-overs, which can extend the ownership and active periods (sections 152-45 and 152-115);
 - public entities, which cannot choose the retirement exemption (subsection 152-305(3)), look-through earnout rights, and substituted accounting periods.
 
+## Worked example
+
+An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for that year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12459,6 +12491,10 @@ The checker does not allocate expenses across PSI, business income and other inc
 
 The checker does not apply the agent rules when they could apply (section 87-40), decide a determination, which is the Commissioner’s (sections 87-60 and 87-65), or test Part IVA, which can still apply to a personal services business (TR 2022/3 paragraph 160). Several individuals working through one entity are tested one at a time (paragraph 76). Confirm the result with the ruling or a registered tax agent.
 
+## Worked example
+
+A sole trader whose income is mainly a reward for their personal skills, with no determination in force, is paid $18,000 by a single payer to produce a result, supplying their own tools and liable to fix defects. That is 100% of their personal services income, so they meet the results test in subsection 87-18(1). The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12567,6 +12603,10 @@ Ordinary time earnings are the pay for ordinary hours, the casual loading, penal
 
 The calculator applies no award, enterprise agreement or minimum rate, and does not check that the rates you enter meet one: the Fair Work Ombudsman’s pay guides and Pay and Conditions Tool give award rates. It does not decide which hours are ordinary hours or overtime, whether a casual loading compounds with a penalty rate, or how an award rounds its rates; enter those as your award or agreement states them. It does not check whether the employee or the earnings are excluded from the super guarantee. It leaves out allowances, commission, bonuses, salary sacrifice, other qualifying earnings, PAYG withholding, payroll tax and workers compensation, and it does not track the maximum contribution base across a quarter or year: it assumes earlier pays have not reached it. Paydays before 1 July 2025 or after 30 June 2027 are refused. The calculator follows the ATO’s view of ordinary time earnings. In Department of Education v Commissioner of Taxation [2026] FCA 898 the Federal Court held that a salary loading allowance paid on top of the salary for ordinary hours was not ordinary time earnings; the Commissioner has appealed, will not finalise the draft qualifying earnings ruling until the appeal ends, and meanwhile decides by the existing view. The outcome may change how loadings are treated. Results are planning estimates: check them against the award or agreement and the ATO’s guidance.
 
+## Worked example
+
+A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more ordinary hours on a Saturday at 150% and 3 overtime hours at 175%, earning $1,507.50, of which $1,350.00 is ordinary time earnings. With the award clearly setting the ordinary hours, the overtime is left out, so the 10 July 2026 payday carries $162.00 of super guarantee at the rate for 2026-27. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12630,6 +12670,10 @@ No statutory rate or threshold is applied.
 The staff cost calculator does not work out super, payroll tax or award pay. The super amount is the figure you enter; the super guarantee rate is a separate table and is not applied by this calculator.
 
 Staff cost checklist
+
+## Worked example
+
+Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year, or $4.28 a month with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12838,6 +12882,10 @@ The funding gap is a planning gap, not a lending decision. The 13-week cash fore
 
 The Lumbridge cash flow case works the same question with a 45-day receipt delay.
 
+## Worked example
+
+A cash flow forecast that opens at ($50), overdrawn, with no cash in or out until a $1,000 receipt in its last week, week 13, keeps a $100 buffer and delays $600 of that receipt by 1 week. That moves it past the forecast's end, so it closes at $350, falls to ($50), overdrawn, at its lowest, needs $150 of funding and shows $600 deferred. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -12901,6 +12949,10 @@ Each period starts the day after notice, because subsection 36(1) of the Acts In
 ## What the objection deadline checker does not cover
 
 The checker does not decide whether a decision can be objected to, which item of subsection 170(1) applies, or when notice was given, so keep the notice’s issue and receipt dates. It does not know public holidays: they differ by state and town, so check the last day and the day after it where you lodge. It does not cover private rulings, administrative penalties, retained refunds, deceased estates, specialised taxes or the other decisions for which section 14ZW sets its own period, or the time to seek review of an objection decision. Confirm the date with the notice of decision or a registered tax agent.
+
+## Worked example
+
+For an income tax assessment with a 2-year amendment period, notice given on 18 November 2026 starts a period to object that ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13523,6 +13575,10 @@ The sources read state these rules. New South Wales: no applicant or spouse owne
 ## What the first home owner grant calculator does not compute
 
 The calculator refuses a contract dated before 1 July 2025 or after 22 November 2026, and a value or building contract price below the grant amount in New South Wales, where the source read did not confirm the rule. Without the building contract price, it refuses a Victorian home built whose land and building total is over $750,000, since Victoria caps the building contract alone, and a home built unless you state that the building contract price is at least the grant. With the price entered, a contract below the grant gets the contract price, as each Act read pays the lesser of the consideration and the grant. It does not cover owner-builders, substantially renovated homes, the ADF and family violence exemptions, the Commissioner’s discretion over the residence requirement, or schemes that are not first home owner grants, such as regional building grants, shared equity schemes and Commonwealth deposit schemes. For a home built, the duty falls on the land, and the first home buyer concessions on vacant land are not computed. Confirm the grant with the revenue office or an approved agent before relying on it.
+
+## Worked example
+
+An adult first home buyer who is an Australian citizen or permanent resident signs a contract on 1 August 2026 for a new home in New South Wales worth $600,000 in total, at the price cap. Living in it for the continuous period the grant requires, they get a $10,000 First Home Owner Grant. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15809,6 +15865,10 @@ The calculator is an estimate for planning and gives no advice. It does not cove
 
 Confirm the figures with the ATO or a registered tax agent before relying on them.
 
+## Worked example
+
+An employer paying $10,000 of ordinary time earnings fortnightly from 2 July 2026 owes $8,400 of super guarantee for its paydays in the July to September quarter. Under Payday Super each contribution must reach the fund within the set number of business days after its payday, so the last is due by 7 October 2026. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17532,6 +17592,10 @@ The calculator does not decide exemptions, refunds or ex gratia relief, which ea
 
 Not covered: landholder and corporate trustee acquisitions; concessions on general duty; Queensland’s absentee land tax rates, which replace the general rates; Victorian trust surcharge rates; control of a Western Australian discretionary trust by a foreign person other than its trustee or appointor, such as one whose consent a distribution needs; control of a Victorian company through its board or through influence the Commissioner finds, rather than through shares or votes; a Victorian beneficiary nomination for trust land bought before 2006, under which the surcharge starts at $50,000 rather than $25,000; joint land tax assessments; property converted to residential use later; and a surcharge charged again when a buyer becomes foreign within 3 years. The transfer duty calculator and the land tax calculator work the general duty with first home concessions and the general land tax. Confirm the result with the revenue office or a registered adviser before relying on it.
 
+## Worked example
+
+As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17733,6 +17797,10 @@ The calculator skips Saturdays, Sundays and the public holidays of the state or 
 Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in South Australia and the Northern Territory, count as business days. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
 
 The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
+
+## Worked example
+
+Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has 7 business days once weekends and its public holidays are left out. The calculator above opens on this case.
 
 ## Boundary cases
 

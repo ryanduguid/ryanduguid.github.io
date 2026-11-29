@@ -60,6 +60,10 @@ The checker says which concessions are open, and gives no advice. It does not wo
 - involuntary disposals and relationship breakdown roll-overs, which can extend the ownership and active periods (sections 152-45 and 152-115);
 - public entities, which cannot choose the retirement exemption (subsection 152-305(3)), look-through earnout rights, and substituted accounting periods.
 
+## Worked example
+
+An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for that year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

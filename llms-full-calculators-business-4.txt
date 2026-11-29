@@ -68,6 +68,10 @@ The checker says which concessions are open, and gives no advice. It does not wo
 - involuntary disposals and relationship breakdown roll-overs, which can extend the ownership and active periods (sections 152-45 and 152-115);
 - public entities, which cannot choose the retirement exemption (subsection 152-305(3)), look-through earnout rights, and substituted accounting periods.
 
+## Worked example
+
+An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for that year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -180,6 +184,10 @@ The checker does not allocate expenses across PSI, business income and other inc
 
 The checker does not apply the agent rules when they could apply (section 87-40), decide a determination, which is the Commissioner’s (sections 87-60 and 87-65), or test Part IVA, which can still apply to a personal services business (TR 2022/3 paragraph 160). Several individuals working through one entity are tested one at a time (paragraph 76). Confirm the result with the ruling or a registered tax agent.
 
+## Worked example
+
+A sole trader whose income is mainly a reward for their personal skills, with no determination in force, is paid $18,000 by a single payer to produce a result, supplying their own tools and liable to fix defects. That is 100% of their personal services income, so they meet the results test in subsection 87-18(1). The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -288,6 +296,10 @@ Ordinary time earnings are the pay for ordinary hours, the casual loading, penal
 
 The calculator applies no award, enterprise agreement or minimum rate, and does not check that the rates you enter meet one: the Fair Work Ombudsman’s pay guides and Pay and Conditions Tool give award rates. It does not decide which hours are ordinary hours or overtime, whether a casual loading compounds with a penalty rate, or how an award rounds its rates; enter those as your award or agreement states them. It does not check whether the employee or the earnings are excluded from the super guarantee. It leaves out allowances, commission, bonuses, salary sacrifice, other qualifying earnings, PAYG withholding, payroll tax and workers compensation, and it does not track the maximum contribution base across a quarter or year: it assumes earlier pays have not reached it. Paydays before 1 July 2025 or after 30 June 2027 are refused. The calculator follows the ATO’s view of ordinary time earnings. In Department of Education v Commissioner of Taxation [2026] FCA 898 the Federal Court held that a salary loading allowance paid on top of the salary for ordinary hours was not ordinary time earnings; the Commissioner has appealed, will not finalise the draft qualifying earnings ruling until the appeal ends, and meanwhile decides by the existing view. The outcome may change how loadings are treated. Results are planning estimates: check them against the award or agreement and the ATO’s guidance.
 
+## Worked example
+
+A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more ordinary hours on a Saturday at 150% and 3 overtime hours at 175%, earning $1,507.50, of which $1,350.00 is ordinary time earnings. With the award clearly setting the ordinary hours, the overtime is left out, so the 10 July 2026 payday carries $162.00 of super guarantee at the rate for 2026-27. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -351,6 +363,10 @@ No statutory rate or threshold is applied.
 The staff cost calculator does not work out super, payroll tax or award pay. The super amount is the figure you enter; the super guarantee rate is a separate table and is not applied by this calculator.
 
 Staff cost checklist
+
+## Worked example
+
+Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year, or $4.28 a month with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -559,6 +575,10 @@ The funding gap is a planning gap, not a lending decision. The 13-week cash fore
 
 The Lumbridge cash flow case works the same question with a 45-day receipt delay.
 
+## Worked example
+
+A cash flow forecast that opens at ($50), overdrawn, with no cash in or out until a $1,000 receipt in its last week, week 13, keeps a $100 buffer and delays $600 of that receipt by 1 week. That moves it past the forecast's end, so it closes at $350, falls to ($50), overdrawn, at its lowest, needs $150 of funding and shows $600 deferred. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -622,6 +642,10 @@ Each period starts the day after notice, because subsection 36(1) of the Acts In
 ## What the objection deadline checker does not cover
 
 The checker does not decide whether a decision can be objected to, which item of subsection 170(1) applies, or when notice was given, so keep the notice’s issue and receipt dates. It does not know public holidays: they differ by state and town, so check the last day and the day after it where you lodge. It does not cover private rulings, administrative penalties, retained refunds, deceased estates, specialised taxes or the other decisions for which section 14ZW sets its own period, or the time to seek review of an objection decision. Confirm the date with the notice of decision or a registered tax agent.
+
+## Worked example
+
+For an income tax assessment with a 2-year amendment period, notice given on 18 November 2026 starts a period to object that ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028. The calculator above opens on this case.
 
 ## Boundary cases
 
