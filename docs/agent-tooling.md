@@ -44,7 +44,7 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `calculate_casual_overtime_pay`, `calculate_contractor_employee`, `check_tax_invoice`,
 `calculate_instant_asset_write_off`, `calculate_leave_provisions`, `calculate_smsf_tax`, `calculate_trading_stock`,
 `calculate_prepayments` and `calculate_alcohol_excise`
-on the 69 business calculator pages,
+on the 70 business calculator pages,
 `estimate_income_tax`, `calculate_take_home_pay`, `calculate_study_loan_repayment`, `calculate_sole_trader_set_aside`,
 `calculate_lump_sum_arrears`, `calculate_division_293_tax`, `calculate_income_tests`, `calculate_concessional_catch_up`,
 `calculate_bonus_withholding`, `calculate_salary_packaging`, `calculate_novated_lease`, `project_super_balance`,
