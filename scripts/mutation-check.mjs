@@ -1497,12 +1497,6 @@ const MUTATIONS = [
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
-];
-
-// Runs that must read as invalid, not as caught.
-const CONTROLS = [
-  { ...business, name: 'a broken import', find: '// Planning arithmetic.',
-    replace: "import './no-such-module.mjs';\n// Planning arithmetic." },
   { ...touristRefund, name: 'Tourist refund $300 total counted as under it', find: 'price >= 30000n', replace: 'price > 30000n' },
   { ...touristRefund, name: 'Tourist refund goods bought 60 days before leaving counted as late', find: 'departure - item.date <= 60', replace: 'departure - item.date < 60' },
   { ...touristRefund, name: 'Tourist refund 31 minutes before a flight', find: "'aircraft' ? 30 : 60", replace: "'aircraft' ? 31 : 60" },
@@ -1515,6 +1509,12 @@ const CONTROLS = [
   { ...touristRefund, name: 'Tourist refund wine without wine tax borne', find: "item.goods === 'wine' && item.wine_tax_borne", replace: "item.goods === 'wine'" },
   { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
   { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
+];
+
+// Runs that must read as invalid, not as caught.
+const CONTROLS = [
+  { ...business, name: 'a broken import', find: '// Planning arithmetic.',
+    replace: "import './no-such-module.mjs';\n// Planning arithmetic." },
 ];
 
 const SHARED = [

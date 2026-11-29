@@ -8506,14 +8506,18 @@ const trsClaim = (items, overrides = {}) => calculations.touristRefund({ departu
   crew_or_in_charge_in_employment: false, trs_port: true, accompanied_baggage: true, minutes_before_departure: 45,
   verification_complied: true, acquired_by_traveller: true, supplier_registered: true, items, year: '2025-26',
   scope_confirmed: true, ...overrides });
+// A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
+const trsRefusal = (claim) => { try { claim(); return null; } catch (e) { return e.code; } };
 
 test('the tourist refund threshold is $300 from one supplier: $299.99 fails and $300.00 qualifies', () => {
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2026-03-10', '300.00', '27.27')])), null);
   assert.deepEqual(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '149.99', '13.64')]).failing_conditions,
     ['purchase_threshold']);
   assert.equal(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '150.00', '13.64')]).amounts.gst_refund, '27.28');
 });
 
 test('goods qualify when exported 60 days after acquisition and not 61', () => {
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2026-01-19', '330.00', '30.00')])), null);
   assert.deepEqual(trsClaim([trsItem('2026-01-19', '330.00', '30.00')]).failing_conditions, []);
   assert.deepEqual(trsClaim([trsItem('2026-01-18', '330.00', '30.00'), trsItem('2026-03-10', '330.00', '30.00')]).items[0]
     .failing_conditions, ['within_60_days']);
@@ -8532,6 +8536,7 @@ test('wine refunds 29% of half its GST-inclusive price, and departures start on 
   const r = trsClaim([trsItem('2026-03-10', '330.00', '30.00'), trsItem('2026-03-10', '100.00', '9.09', 'wine')]);
   assert.deepEqual(r.amounts, { qualifying_price: '430.00', gst_refund: '39.09', wine_tax_refund: '14.50', total_refund: '53.59' });
   assert.equal(r.items[1].wine_tax_borne, '14.5000');
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-11-01' })), null);
   assert.equal(trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-11-01' }).eligible, true);
   assert.throws(() => trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-10-31' }),
     { code: 'tourist_refund.departure_not_covered' });
