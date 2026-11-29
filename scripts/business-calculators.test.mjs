@@ -855,7 +855,9 @@ for (const [page, { function: name, peer, rows }] of Object.entries(shownCases))
       assert.equal(INPUTS[engine](...row.call), row.input);
       if (row.refused) {
         assert.throws(() => calculations[engine](...engineArgs(engine, row.call)), { message: row.refused });
-        assert.equal(row.output, `Refused: ${row.refused[0].toLowerCase()}${row.refused.slice(1, -1)}`);
+        // A refusal opening with a name the call gives (an entity's, say) keeps its capital.
+        const named = [...JSON.stringify(row.call).matchAll(/"name":"([^"]+)"/g)].some(([, n]) => row.refused.startsWith(n));
+        assert.equal(row.output, `Refused: ${named ? row.refused[0] : row.refused[0].toLowerCase()}${row.refused.slice(1, -1)}`);
         return;
       }
       assertShown(calculations[engine](...engineArgs(engine, row.call)), row, { ...LABELS, ...ENGINE_LABELS[engine] });
@@ -8538,6 +8540,21 @@ test('consolidation eliminations: goodwill and the non-controlling interest foll
   assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '0.999999'; })), null);
   assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '1'; })), 'consolidation_eliminations.tax_rate_invalid');
   assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = 0.3; })), 'consolidation_eliminations.tax_rate_invalid');
+  // A negative rate is refused; negative nil is nil.
+  assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '-0.000001'; })), 'consolidation_eliminations.tax_rate_invalid');
+  assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '-0'; })), null);
+});
+
+test('consolidation eliminations sums 2 and 3 subsidiaries as the command does', () => {
+  const { cases } = JSON.parse(readFileSync(new URL('./consolidation-eliminations-engine-differential.json', import.meta.url), 'utf8'));
+  const groups = cases.filter((c) => c.call.subsidiaries?.length > 1);
+  assert.deepEqual(groups.map((c) => [c.call.subsidiaries.length, c.amounts?.goodwill ?? c.refused]), [[2, '30000.00'], [2, '30000.00'], [3, '30000.00'],
+    [2, 'consolidation_eliminations.investment_not_eliminated']]);
+  // S Ltd's $20,000 and T Ltd's $10,000 of goodwill, with T Ltd's NCI bearing none of S Ltd's sale to it.
+  const r = calculations.consolidationEliminations(groups[1].call);
+  assert.equal(r.amounts.goodwill, '30000.00');
+  assert.equal(r.amounts.profit_attributable_to_non_controlling_interests, '8820.00');
+  assert.equal(r.lines.find((l) => l.account === 'Investments in subsidiaries').consolidated, '0.00');
 });
 
 test('consolidation eliminations keeps the command’s decimal signs, places and labels', () => {
@@ -8567,4 +8584,15 @@ test('consolidation eliminations reads the page’s text areas and lists each jo
   assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
     { code: 'consolidation_eliminations.item_invalid', message: 'P Ltd line 1: must be a decimal string, at most 2 dp and 1e12 either side of nil.' });
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.subsidiaries[0].ownership = '0.3333'; }), aud), / holds 33\.33% of S Ltd/);
+});
+
+test('the consolidation eliminations page states what its inputs assume and what it leaves out', () => {
+  const html = calculatorInclude('consolidation-eliminations');
+  for (const words of ['AASB 112 <em>Income Taxes</em> paragraphs 11, 24 and 47', 'at fair value, or at its proportionate share',
+    'members of an Australian tax consolidated group leaves no temporary difference: enter 0', 'the buyer’s rate, not the seller’s',
+    'only to the extent that taxable profit is probable', 'one rate serves every unrealised profit', 'unrealised profit in opening inventory',
+    'goodwill impairment under AASB 136', 'intra-group losses that may indicate impairment', 'uniform accounting policies or a common reporting date',
+    'other comprehensive income']) assert.ok(html.includes(words), words);
+  const hub = readFileSync(new URL('../tools/business-calculators/index.html', import.meta.url), 'utf8');
+  assert.match(hub, /consolidation-eliminations\/">Consolidation eliminations calculator<\/a> Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s/);
 });

@@ -1501,6 +1501,8 @@ const MUTATIONS = [
   { ...consolidation, name: 'Consolidation ownership of nil accepted', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
   { ...consolidation, name: 'Consolidation nil tax rate refused', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
   { ...consolidation, name: 'Consolidation tax rate of 1 accepted', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
+  { ...consolidation, name: 'Consolidation negative tax rate accepted', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation goodwill of the last subsidiary only', find: 'goodwill = add(goodwill, investment(g, s));', replace: 'goodwill = investment(g, s);' },
   { ...consolidation, name: 'Consolidation nil goodwill refused as a bargain purchase', find: 'if (cmp(goodwill, ZERO) < 0) {', replace: 'if (cmp(goodwill, ZERO) <= 0) {' },
   { ...consolidation, name: 'Consolidation goodwill without the NCI at acquisition', find: 'sub(add(acq.consideration, acq.nci), net)', replace: 'sub(acq.consideration, net)' },
   { ...consolidation, name: 'Consolidation NCI since acquisition at the parent share', find: 'const share = sub(ONE, acq.ownership);', replace: 'const share = acq.ownership;' },

@@ -7,10 +7,9 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'consolidationEliminations' | 'CONSOLIDATION_YEARS'>} calculate */
-export function consolidationEliminationsTool(kit, calculate) {
-  const { tool, text, choice, record, CALCULATORS } = kit;
-  const years = calculate.CONSOLIDATION_YEARS;
+/** The tool's input schema. @param {ToolKit} kit @param {readonly string[]} years */
+function inputSchema(kit, years) {
+  const { text, choice, record } = kit;
   const name = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('string'), minLength: 1, maxLength: 200, description: what });
   const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: `${what}; true refuses.` });
   const line = record({ account: name('Account name, unique in the entity.'),
@@ -29,6 +28,32 @@ export function consolidationEliminationsTool(kit, calculate) {
     equityAtAcquisition: { type: 'array', maxItems: 500, description: 'The subsidiary\'s equity lines at acquisition.',
       items: record({ account: name('Equity account.'), amount: text('signedTrillionCost', 'Amount in AUD.') }, ['account', 'amount']) } },
   ['name', 'lines', 'ownership', 'investmentAccount', 'consideration', 'nciAtAcquisition', 'equityAtAcquisition']);
+  return record({
+    year: choice([...years], `Financial year, ${years[0]} to ${years.at(-1)}.`),
+    parent: record({ name: name('Parent name.'), lines }, ['name', 'lines']),
+    subsidiaries: { type: 'array', maxItems: 20, items: subsidiary, description: 'From 1 to 20 directly held subsidiaries.' },
+    intraGroupBalances: pairs('receivable', 'payable', 'Intra-group receivables and payables to eliminate; [] when none.'),
+    intraGroupTransactions: pairs('income', 'expense', 'Intra-group income and expenses to eliminate; [] when none.'),
+    unrealisedProfits: { type: 'array', maxItems: 500, description: 'Unrealised profit in a buyer\'s closing inventory; [] when none.',
+      items: record({ seller: name('Selling entity.'), buyer: name('Buying entity.'), inventoryAccount: name('Buyer\'s inventory line.'),
+        costOfSalesAccount: name('Seller\'s cost of sales line.'), profit: text('trillionCost', 'Unrealised profit in AUD above nil.'),
+        incomeTaxAccount: name('Seller\'s income tax expense line.'), deferredTaxAccount: name('Deferred tax asset line to post.') },
+      ['seller', 'buyer', 'inventoryAccount', 'costOfSalesAccount', 'profit', 'incomeTaxAccount', 'deferredTaxAccount']) },
+    taxRate: text('share', 'Tax rate on eliminated unrealised profit, a fraction from 0 up to but not including 1: '
+      + 'the buyer\'s expected rate (AASB 112 para 47); 0 within a tax consolidated group (para 11).'),
+    acquiredInPeriod: fact('A subsidiary was acquired during the year'),
+    fairValueAdjustments: fact('Acquisition-date fair values differ from carrying amounts'),
+    previouslyHeldInterest: fact('Control was achieved in stages'),
+    ownershipChanged: fact('The parent\'s share changed without loss of control'),
+    intraGroupDividends: fact('Dividends were paid within the group'),
+    scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
+  }, ['year', 'parent', 'subsidiaries', 'intraGroupBalances', 'intraGroupTransactions', 'unrealisedProfits', 'taxRate', 'acquiredInPeriod',
+    'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends']);
+}
+
+/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'consolidationEliminations' | 'CONSOLIDATION_YEARS'>} calculate */
+export function consolidationEliminationsTool(kit, calculate) {
+  const { tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_consolidation_eliminations',
     title: 'Consolidation eliminations calculator',
@@ -39,26 +64,7 @@ export function consolidationEliminationsTool(kit, calculate) {
       + 'the consolidated lines, goodwill, profit attributed to the owners and the non-controlling interests, and total assets '
       + 'and liabilities. Accounting consolidation, not tax consolidation. Refuses acquisitions during the year, fair value '
       + 'adjustments, step acquisitions, ownership changes, intra-group dividends and bargain purchases. Amounts in AUD.',
-    inputSchema: record({
-      year: choice([...years], `Financial year, ${years[0]} to ${years.at(-1)}.`),
-      parent: record({ name: name('Parent name.'), lines }, ['name', 'lines']),
-      subsidiaries: { type: 'array', maxItems: 20, items: subsidiary, description: 'From 1 to 20 directly held subsidiaries.' },
-      intraGroupBalances: pairs('receivable', 'payable', 'Intra-group receivables and payables to eliminate; [] when none.'),
-      intraGroupTransactions: pairs('income', 'expense', 'Intra-group income and expenses to eliminate; [] when none.'),
-      unrealisedProfits: { type: 'array', maxItems: 500, description: 'Unrealised profit in a buyer\'s closing inventory; [] when none.',
-        items: record({ seller: name('Selling entity.'), buyer: name('Buying entity.'), inventoryAccount: name('Buyer\'s inventory line.'),
-          costOfSalesAccount: name('Seller\'s cost of sales line.'), profit: text('trillionCost', 'Unrealised profit in AUD above nil.'),
-          incomeTaxAccount: name('Seller\'s income tax expense line.'), deferredTaxAccount: name('Deferred tax asset line to post.') },
-        ['seller', 'buyer', 'inventoryAccount', 'costOfSalesAccount', 'profit', 'incomeTaxAccount', 'deferredTaxAccount']) },
-      taxRate: text('share', 'Tax rate on eliminated unrealised profit, a fraction from 0 up to but not including 1.'),
-      acquiredInPeriod: fact('A subsidiary was acquired during the year'),
-      fairValueAdjustments: fact('Acquisition-date fair values differ from carrying amounts'),
-      previouslyHeldInterest: fact('Control was achieved in stages'),
-      ownershipChanged: fact('The parent\'s share changed without loss of control'),
-      intraGroupDividends: fact('Dividends were paid within the group'),
-      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['year', 'parent', 'subsidiaries', 'intraGroupBalances', 'intraGroupTransactions', 'unrealisedProfits', 'taxRate', 'acquiredInPeriod',
-      'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends']),
+    inputSchema: inputSchema(kit, calculate.CONSOLIDATION_YEARS),
     run(input) {
       // The schema check has already made every list a list and every item an object.
       const r = calculate.consolidationEliminations({ parent: input.parent,
