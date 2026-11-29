@@ -445,6 +445,250 @@ fn keeps_each_llms_entry_its_own() {
     assert_eq!(set_note(&mut String::new(), url, None, None), Ok(false));
 }
 
+/// A calculator, the case values a condition describes (path and JSON value) and the
+/// words its sentence states for them.
+type Condition = (
+    &'static str,
+    &'static [(&'static str, &'static str)],
+    &'static str,
+);
+
+const CONDITIONS: &[Condition] = &[
+    (
+        "luxury-car-tax",
+        &[("call.0.lines.0.fuel_consumption_litres_per_100km", "null")],
+        "a car that is not a fuel-efficient vehicle",
+    ),
+    (
+        "luxury-car-tax",
+        &[("call.0.lines.1.fuel_consumption_litres_per_100km", "null")],
+        "a car that is not one either",
+    ),
+    (
+        "fbt-property",
+        &[("call.0.available", "\"0\"")],
+        "The employer has no in-house benefit reduction left for the FBT year",
+    ),
+    (
+        "fbt-property",
+        &[
+            ("call.0.method", "\"in-house-public-price\""),
+            ("call.0.price", "\"900\""),
+        ],
+        "identical to those the employer makes and sells to the public, not the trade, at a \
+         lowest price of $900 with GST, given outside a salary packaging arrangement",
+    ),
+    (
+        "div7a-schedule",
+        &[("call.0.repayments", "\"\"")],
+        "minimum repayment made on the last day of the income year",
+    ),
+    (
+        "fbt-car",
+        &[("call.0.reduced", "false")],
+        "not an exempt electric car, with its base value not yet reduced",
+    ),
+    (
+        "rental-property",
+        &[("call.0.ownership_share", "\"1\"")],
+        "a wholly owned rental property",
+    ),
+    (
+        "franking-account",
+        &[("result.offset", "62000"), ("call.0.year", "\"2025-26\"")],
+        "gets a $62,000 offset against its income tax for that year or a later one",
+    ),
+    (
+        "franking-account",
+        &[
+            ("call.0.events.0.type", "\"payg_instalment\""),
+            ("call.0.events.0.amount", "\"125000\""),
+            ("call.0.events.2.amount", "\"125000\""),
+            ("call.0.events.2.type", "\"payg_instalment\""),
+            ("call.0.events.4.amount", "\"250000\""),
+            ("call.0.events.4.type", "\"payg_instalment\""),
+        ],
+        "Its only franking credits in the year are PAYG instalments of $125,000, $125,000 and \
+         $250,000, all paid by the company",
+    ),
+    (
+        "franking-account",
+        &[
+            ("call.0.events.3.type", "\"streaming_determination\""),
+            ("call.0.events.3.amount", "\"20000\""),
+        ],
+        "the $20,000 debit from a streaming determination is not counted",
+    ),
+    (
+        "franking-account",
+        &[("call.0.determination", "false")],
+        "the Commissioner has not allowed the full offset",
+    ),
+    (
+        "lump-sum-arrears",
+        &[("result.offset", "1688.25")],
+        "against $1,611.75 of notional tax, so the offset is $1,688.25",
+    ),
+    (
+        "bonus-withholding",
+        &[("call.0.residency", "\"resident\"")],
+        "resident employee claiming the tax-free threshold",
+    ),
+    (
+        "bonus-withholding",
+        &[("checked", "\"2026-11-19\"")],
+        "As at 19 November 2026, under the withholding schedules for 2026-27,",
+    ),
+    (
+        "company-tax",
+        &[("checked", "\"2026-11-18\"")],
+        "As at 18 November 2026, a company",
+    ),
+    (
+        "work-expenses",
+        &[("call.0.reimbursed", "false")],
+        "borne by the worker and not reimbursed",
+    ),
+    (
+        "concessional-catch-up",
+        &[("call.0.balance", "\"450000\"")],
+        "was $450,000 at the end of the previous income year",
+    ),
+    (
+        "fbt-expense-payment",
+        &[("call.0.paid", "\"250\"")],
+        "reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to \
+         which part was for work",
+    ),
+    (
+        "leave-provisions",
+        &[("call.0.lines.0.settled_within_12_months", "true")],
+        "all expected to be taken within a year",
+    ),
+    (
+        "leave-provisions",
+        &[
+            ("call.0.lines.1.hours", "\"400\""),
+            ("call.0.lines.1.hourly_rate", "\"52\""),
+            ("call.0.lines.1.can_defer_settlement", "false"),
+            ("call.0.lines.1.years_to_settlement", "2"),
+            ("call.0.lines.1.salary_growth", "\"0.03\""),
+            ("call.0.lines.1.discount_rate", "\"0.045\""),
+        ],
+        "400 hours at $52.00 an hour, which the employee can take at any time, expected to be \
+         paid in 2 years with 3% a year salary growth and a 4.5% discount rate",
+    ),
+    (
+        "leave-provisions",
+        &[
+            ("call.0.lines.2.hours", "\"120\""),
+            ("call.0.lines.2.hourly_rate", "\"38\""),
+            ("call.0.lines.2.probability", "\"0.40\""),
+            ("call.0.lines.2.years_to_settlement", "5"),
+            ("call.0.lines.2.salary_growth", "\"0.035\""),
+            ("call.0.lines.2.discount_rate", "\"0.0425\""),
+            ("call.0.plan_assets", "false"),
+        ],
+        "120 hours at $38.00 an hour, 40% likely to vest, expected in 5 years with 3.5% growth and \
+         a 4.25% discount rate, with no plan assets held against either",
+    ),
+    (
+        "long-service-leave",
+        &[
+            ("call.0.excluded", "\"0\""),
+            ("call.0.taken", "\"0\""),
+            ("call.0.reason", "\"redundancy\""),
+        ],
+        "with every day counting as service and no long service leave taken, and made redundant",
+    ),
+    (
+        "instant-asset-write-off",
+        &[("call.0.taxable_use", "\"0.80\"")],
+        "its 80% taxable purpose share",
+    ),
+    (
+        "fuel-tax-credits",
+        &[("call.0.lines.0.use", "\"heavy_vehicle_public_road\"")],
+        "for a heavy vehicle meeting the environmental criteria, on a public road,",
+    ),
+    (
+        "fuel-tax-credits",
+        &[
+            ("call.0.lines.1.acquired", "\"2026-09-15\""),
+            ("call.0.lines.1.use", "\"other_business\""),
+        ],
+        "2000 more litres acquired that day for other business use",
+    ),
+    (
+        "cgt",
+        &[
+            ("call.0.currentLosses", "\"0\""),
+            ("call.0.priorLosses", "\"0\""),
+        ],
+        "has no capital losses in the year or carried forward",
+    ),
+    (
+        "take-home-pay",
+        &[("call.0.sacrifice", "\"0\"")],
+        "no study loan or salary sacrifice",
+    ),
+    (
+        "novated-lease",
+        &[("call.0.saleYear", "\"2025-26\"")],
+        "first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold",
+    ),
+    (
+        "novated-lease",
+        &[("call.0.hospitalCover", "true"), ("call.0.days", "\"365\"")],
+        "with private hospital cover and the car available for private use every day of the FBT year",
+    ),
+    (
+        "sole-trader",
+        &[
+            ("result.deduction", "1000"),
+            ("call.0.deductions", "\"0\""),
+            ("call.0.super", "\"0\""),
+        ],
+        "That counts the $1,000.00 standard deduction on the wages and no other deductions or \
+         personal super contributions",
+    ),
+    (
+        "salary-packaging",
+        &[
+            ("result.taxableBefore", "69000"),
+            ("call.0.typeOne", "\"0\""),
+            ("call.0.meals", "\"0\""),
+        ],
+        "That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, \
+         with no type 1 benefits or meal entertainment packaged",
+    ),
+    (
+        "gst-adjustments",
+        &[
+            ("call.1.intended_or_former_application", "\"0.90\""),
+            ("call.1.actual_application", "\"0.60\""),
+        ],
+        "an intended creditable use of 90% and an actual creditable use of 60%",
+    ),
+    (
+        "gst-adjustments",
+        &[
+            ("call.1.gst_exclusive_value", "\"3000\""),
+            ("call.1.relates_to_business_finance", "false"),
+            ("call.1.tax_period_months", "3"),
+        ],
+        "It cost $3,000 before GST, does not relate to business finance and was attributed to the \
+         quarterly tax period ending 31 March 2021",
+    ),
+    (
+        "gst-margin-scheme",
+        &[("call.0.agreed", "true"), ("call.0.associate", "false")],
+        "The parties agreed in writing to use the margin scheme, and the seller did not acquire the \
+         lot from an associate",
+    ),
+    ("hourly", &[("call.1", "\"0\"")], "with no profit added"),
+];
+
 /// Each site example states the conditions its figures rest on, each beside the case
 /// value it describes: the test fails when the words or that value change alone.
 #[test]
@@ -458,279 +702,17 @@ fn the_site_examples_state_the_conditions_their_figures_rest_on() {
             serde_json::from_str(&crate::read(&root.join(rel)).unwrap()).unwrap();
         calculators.extend(cases);
     }
-    let lsl = "call.0.lines.1.";
-    let unvested = "call.0.lines.2.";
-    let events = "call.0.events.";
-    let lines = "call.0.lines.";
-    let checks = [
-        (
-            "luxury-car-tax",
-            vec![(
-                format!("{lines}0.fuel_consumption_litres_per_100km"),
-                Value::Null,
-            )],
-            "a car that is not a fuel-efficient vehicle",
-        ),
-        (
-            "luxury-car-tax",
-            vec![(
-                format!("{lines}1.fuel_consumption_litres_per_100km"),
-                Value::Null,
-            )],
-            "a car that is not one either",
-        ),
-        (
-            "fbt-property",
-            vec![("call.0.available".into(), json!("0"))],
-            "The employer has no in-house benefit reduction left for the FBT year",
-        ),
-        (
-            "fbt-property",
-            vec![
-                ("call.0.method".into(), json!("in-house-public-price")),
-                ("call.0.price".into(), json!("900")),
-            ],
-            "identical to those the employer makes and sells to the public, not the trade, at a \
-             lowest price of $900 with GST, given outside a salary packaging arrangement",
-        ),
-        (
-            "div7a-schedule",
-            vec![("call.0.repayments".into(), json!(""))],
-            "minimum repayment made on the last day of the income year",
-        ),
-        (
-            "fbt-car",
-            vec![("call.0.reduced".into(), json!(false))],
-            "not an exempt electric car, with its base value not yet reduced",
-        ),
-        (
-            "rental-property",
-            vec![("call.0.ownership_share".into(), json!("1"))],
-            "a wholly owned rental property",
-        ),
-        (
-            "franking-account",
-            vec![
-                ("result.offset".into(), json!(62000)),
-                ("call.0.year".into(), json!("2025-26")),
-            ],
-            "gets a $62,000 offset against its income tax for that year or a later one",
-        ),
-        (
-            "franking-account",
-            vec![
-                (format!("{events}0.type"), json!("payg_instalment")),
-                (format!("{events}0.amount"), json!("125000")),
-                (format!("{events}2.amount"), json!("125000")),
-                (format!("{events}4.amount"), json!("250000")),
-                (format!("{events}4.type"), json!("payg_instalment")),
-            ],
-            "Its only franking credits in the year are PAYG instalments of $125,000, $125,000 and \
-             $250,000, all paid by the company",
-        ),
-        (
-            "franking-account",
-            vec![
-                (format!("{events}3.type"), json!("streaming_determination")),
-                (format!("{events}3.amount"), json!("20000")),
-            ],
-            "the $20,000 debit from a streaming determination is not counted",
-        ),
-        (
-            "franking-account",
-            vec![("call.0.determination".into(), json!(false))],
-            "the Commissioner has not allowed the full offset",
-        ),
-        (
-            "lump-sum-arrears",
-            vec![("result.offset".into(), json!(1688.25))],
-            "against $1,611.75 of notional tax, so the offset is $1,688.25",
-        ),
-        (
-            "bonus-withholding",
-            vec![("call.0.residency".into(), json!("resident"))],
-            "resident employee claiming the tax-free threshold",
-        ),
-        (
-            "bonus-withholding",
-            vec![("checked".into(), json!("2026-11-19"))],
-            "As at 19 November 2026, under the withholding schedules for 2026-27,",
-        ),
-        (
-            "company-tax",
-            vec![("checked".into(), json!("2026-11-18"))],
-            "As at 18 November 2026, a company",
-        ),
-        (
-            "work-expenses",
-            vec![("call.0.reimbursed".into(), json!(false))],
-            "borne by the worker and not reimbursed",
-        ),
-        (
-            "concessional-catch-up",
-            vec![("call.0.balance".into(), json!("450000"))],
-            "was $450,000 at the end of the previous income year",
-        ),
-        (
-            "fbt-expense-payment",
-            vec![("call.0.paid".into(), json!("250"))],
-            "reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to \
-             which part was for work",
-        ),
-        (
-            "leave-provisions",
-            vec![(
-                "call.0.lines.0.settled_within_12_months".into(),
-                json!(true),
-            )],
-            "all expected to be taken within a year",
-        ),
-        (
-            "leave-provisions",
-            vec![
-                (format!("{lsl}hours"), json!("400")),
-                (format!("{lsl}hourly_rate"), json!("52")),
-                (format!("{lsl}can_defer_settlement"), json!(false)),
-                (format!("{lsl}years_to_settlement"), json!(2)),
-                (format!("{lsl}salary_growth"), json!("0.03")),
-                (format!("{lsl}discount_rate"), json!("0.045")),
-            ],
-            "400 hours at $52.00 an hour, which the employee can take at any time, expected to be \
-             paid in 2 years with 3% a year salary growth and a 4.5% discount rate",
-        ),
-        (
-            "leave-provisions",
-            vec![
-                (format!("{unvested}hours"), json!("120")),
-                (format!("{unvested}hourly_rate"), json!("38")),
-                (format!("{unvested}probability"), json!("0.40")),
-                (format!("{unvested}years_to_settlement"), json!(5)),
-                (format!("{unvested}salary_growth"), json!("0.035")),
-                (format!("{unvested}discount_rate"), json!("0.0425")),
-                ("call.0.plan_assets".into(), json!(false)),
-            ],
-            "120 hours at $38.00 an hour, 40% likely to vest, expected in 5 years with 3.5% growth and \
-             a 4.25% discount rate, with no plan assets held against either",
-        ),
-        (
-            "long-service-leave",
-            vec![
-                ("call.0.excluded".into(), json!("0")),
-                ("call.0.taken".into(), json!("0")),
-                ("call.0.reason".into(), json!("redundancy")),
-            ],
-            "with every day counting as service and no long service leave taken, and made redundant",
-        ),
-        (
-            "instant-asset-write-off",
-            vec![("call.0.taxable_use".into(), json!("0.80"))],
-            "its 80% taxable purpose share",
-        ),
-        (
-            "fuel-tax-credits",
-            vec![(format!("{lines}0.use"), json!("heavy_vehicle_public_road"))],
-            "for a heavy vehicle meeting the environmental criteria, on a public road,",
-        ),
-        (
-            "fuel-tax-credits",
-            vec![
-                (format!("{lines}1.acquired"), json!("2026-09-15")),
-                (format!("{lines}1.use"), json!("other_business")),
-            ],
-            "2000 more litres acquired that day for other business use",
-        ),
-        (
-            "cgt",
-            vec![
-                ("call.0.currentLosses".into(), json!("0")),
-                ("call.0.priorLosses".into(), json!("0")),
-            ],
-            "has no capital losses in the year or carried forward",
-        ),
-        (
-            "take-home-pay",
-            vec![("call.0.sacrifice".into(), json!("0"))],
-            "no study loan or salary sacrifice",
-        ),
-        (
-            "novated-lease",
-            vec![("call.0.saleYear".into(), json!("2025-26"))],
-            "first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold",
-        ),
-        (
-            "novated-lease",
-            vec![
-                ("call.0.hospitalCover".into(), json!(true)),
-                ("call.0.days".into(), json!("365")),
-            ],
-            "with private hospital cover and the car available for private use every day of the FBT year",
-        ),
-        (
-            "sole-trader",
-            vec![
-                ("result.deduction".into(), json!(1000)),
-                ("call.0.deductions".into(), json!("0")),
-                ("call.0.super".into(), json!("0")),
-            ],
-            "That counts the $1,000.00 standard deduction on the wages and no other deductions or \
-             personal super contributions",
-        ),
-        (
-            "salary-packaging",
-            vec![
-                ("result.taxableBefore".into(), json!(69000)),
-                ("call.0.typeOne".into(), json!("0")),
-                ("call.0.meals".into(), json!("0")),
-            ],
-            "That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, \
-             with no type 1 benefits or meal entertainment packaged",
-        ),
-        (
-            "gst-adjustments",
-            vec![
-                (
-                    "call.1.intended_or_former_application".into(),
-                    json!("0.90"),
-                ),
-                ("call.1.actual_application".into(), json!("0.60")),
-            ],
-            "an intended creditable use of 90% and an actual creditable use of 60%",
-        ),
-        (
-            "gst-adjustments",
-            vec![
-                ("call.1.gst_exclusive_value".into(), json!("3000")),
-                ("call.1.relates_to_business_finance".into(), json!(false)),
-                ("call.1.tax_period_months".into(), json!(3)),
-            ],
-            "It cost $3,000 before GST, does not relate to business finance and was attributed to the \
-             quarterly tax period ending 31 March 2021",
-        ),
-        (
-            "gst-margin-scheme",
-            vec![
-                ("call.0.agreed".into(), json!(true)),
-                ("call.0.associate".into(), json!(false)),
-            ],
-            "The parties agreed in writing to use the margin scheme, and the seller did not acquire the \
-             lot from an associate",
-        ),
-        (
-            "hourly",
-            vec![("call.1".into(), json!("0"))],
-            "with no profit added",
-        ),
-    ];
-    for (key, values, words) in checks {
-        let calculator = &calculators[key];
+    for (key, values, words) in CONDITIONS {
+        let calculator = &calculators[*key];
         let mut case = calculator["rows"][0].clone();
         case["checked"] = calculator["checked"].clone();
-        for (path, value) in values {
-            assert_eq!(lookup(&case, &path), Some(&value), "{key}: {path}");
+        for (path, value) in *values {
+            let value: Value = serde_json::from_str(value).unwrap();
+            assert_eq!(lookup(&case, path), Some(&value), "{key}: {path}");
         }
         let sentence = examples
             .iter()
-            .find(|e| e.key == key)
+            .find(|e| e.key == *key)
             .and_then(|e| e.sentence.as_deref())
             .unwrap_or_default();
         assert!(sentence.contains(words), "{key}: {sentence}");
