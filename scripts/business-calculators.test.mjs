@@ -829,6 +829,10 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
+  gst_refund: 'GST refund', wine_tax_refund: 'wine tax refund', total_refund: 'total refund' } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1310,6 +1314,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -8541,4 +8546,34 @@ test('a tourist refund item amount longer than 32 characters is refused', () => 
 test('the 32-character limit on a tourist refund item amount counts UTF-8 bytes, as the command does', () => {
   assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(14)}`, '30.00')]), { code: 'input.amount_invalid' });
   assert.equal(trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(13)}`, '30.00')]).eligible, true);
+});
+
+test('the tourist refund page states the example its form works on arrival', () => {
+  const html = calculatorInclude('tourist-refund');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.touristRefundResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(result.rows[0], ['Total refund', '$53.59']);
+  assert.deepEqual(result.tables.items, [['Item 1', 'Yes', 'None', '$0.00'], ['Item 2', 'Yes', 'None', '$14.50']]);
+  assert.equal(result.tables.conditions.length, 8);
+  assert.ok(result.tables.conditions.every(([, met]) => met === 'Met'));
+});
+
+test('the tourist refund page leaves out an empty item row and shows each failing condition', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('tourist-refund'));
+  const result = (more) => calculations.touristRefundResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const general = result({ 'goods-2': '', crew: 'yes', 'consumed-1': 'yes' });
+  assert.equal(general.inputs.includes('item 2'), false);
+  assert.deepEqual(general.rows.at(-1), ['Conditions not met', 'not crew or in charge; purchase threshold']);
+  assert.deepEqual(general.tables.items, [['Item 1', 'No', 'not partly consumed', '$0.00']]);
+  assert.deepEqual(general.tables.conditions.map(([, met]) => met), ['Met', 'Met', 'Not met', 'Met', 'Met', 'Met', 'Met', 'Not met']);
+  const third = calculations.touristRefundFormInput((name) => ({ ...form, 'goods-3': 'other_alcohol', 'date-3': '2026-03-11', 'price-3': '50.00',
+    'gst-3': '4.54', 'taxable-3': 'yes', 'invoice-3': 'yes', 'consumed-3': 'no' })[name] ?? '');
+  assert.deepEqual(third.items[2], { date: '2026-03-11', price: '50.00', gst: '4.54', goods: 'other_alcohol', taxable_supply: true, tax_invoice: true,
+    partly_consumed: false });
+  assert.equal(calculations.touristRefundFormInput((name) => ({ ...form, minutes: '4.5' })[name] ?? '').minutes_before_departure, '4.5');
+  assert.throws(() => result({ minutes: '' }), { code: 'tourist_refund.fact_invalid' });
 });

@@ -1,0 +1,74 @@
+<section class="business-calculator" id="tourist-refund">
+<form method="dialog" class="calculator-split" data-calculator="tourist-refund">
+<fieldset disabled><legend>One traveller’s claim for goods bought from one registered supplier</legend><div class="form-grid">
+<div class="field"><label for="tourist-refund-year">Financial year of the departure</label><select name="year" id="tourist-refund-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option></select></div>
+<label class="field" for="tourist-refund-departure">Departure day<input enterkeyhint="next" id="tourist-refund-departure" name="departure" type="date" min="1900-01-01" max="2100-12-31" value="2026-03-20" required /></label>
+<div class="field"><label for="tourist-refund-by">Leaving on</label><select name="by" id="tourist-refund-by"><option value="aircraft" selected>An aircraft</option><option value="ship">A ship</option></select></div>
+<label class="field" for="tourist-refund-minutes">Minutes before the scheduled departure you complete the TRS verification<input enterkeyhint="next" id="tourist-refund-minutes" name="minutes" type="number" inputmode="numeric" min="0" max="10080" step="1" value="45" required /></label>
+<div class="field"><label for="tourist-refund-crew">Leaving in your job as crew, or in charge, of the aircraft or ship</label><select name="crew" id="tourist-refund-crew"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+<div class="field"><label for="tourist-refund-port">Leaving at an airport or seaport where the scheme is run</label><select name="port" id="tourist-refund-port"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
+<div class="field"><label for="tourist-refund-baggage">Taking the goods with you as accompanied baggage</label><select name="baggage" id="tourist-refund-baggage"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
+<div class="field"><label for="tourist-refund-verified">Presenting the tax invoice and what an officer asks for, with checked goods’ invoices endorsed</label><select name="verified" id="tourist-refund-verified"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
+<div class="field"><label for="tourist-refund-acquired">You bought the goods yourself</label><select name="acquired" id="tourist-refund-acquired"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
+<div class="field"><label for="tourist-refund-registered">The supplier is registered for GST</label><select name="registered" id="tourist-refund-registered"><option value="no">No</option><option value="yes" selected>Yes</option></select></div>
+</div>
+<h2>Items from the supplier</h2>
+<div class="form-grid">
+<fieldset class="field"><legend>Item 1</legend>
+<label for="tourist-refund-goods-1">Goods<select name="goods-1" id="tourist-refund-goods-1"><option value="general" selected>Goods other than alcohol or tobacco</option><option value="wine">Wine</option><option value="other_alcohol">Another alcoholic drink</option><option value="tobacco">Tobacco or a tobacco product</option></select></label>
+<label for="tourist-refund-date-1">Day bought<input enterkeyhint="next" id="tourist-refund-date-1" name="date-1" type="date" min="1900-01-01" max="2100-12-31" value="2026-03-10" required /></label>
+<label for="tourist-refund-price-1">Price paid including GST (AUD)<input enterkeyhint="next" id="tourist-refund-price-1" name="price-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="330.00" required /></label>
+<label for="tourist-refund-gst-1">GST on the tax invoice (AUD)<input enterkeyhint="next" id="tourist-refund-gst-1" name="gst-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="30.00" required /></label>
+<label for="tourist-refund-taxable-1">A taxable supply<select name="taxable-1" id="tourist-refund-taxable-1"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-invoice-1">With a tax invoice<select name="invoice-1" id="tourist-refund-invoice-1"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-consumed-1">Partly consumed when you leave<select name="consumed-1" id="tourist-refund-consumed-1"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+<fieldset data-show-field="goods-1" data-show-values="wine" hidden disabled><legend>Wine tax</legend>
+<label for="tourist-refund-borne-1">Wine tax was borne on the wine<select name="borne-1" id="tourist-refund-borne-1"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-reduced-1">Wine tax on it was refunded or credited<select name="reduced-1" id="tourist-refund-reduced-1"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+</fieldset>
+</fieldset>
+<fieldset class="field"><legend>Item 2 (optional)</legend>
+<label for="tourist-refund-goods-2">Goods<select name="goods-2" id="tourist-refund-goods-2"><option value="">No item</option><option value="general">Goods other than alcohol or tobacco</option><option value="wine" selected>Wine</option><option value="other_alcohol">Another alcoholic drink</option><option value="tobacco">Tobacco or a tobacco product</option></select></label>
+<label for="tourist-refund-date-2">Day bought<input enterkeyhint="next" id="tourist-refund-date-2" name="date-2" type="date" min="1900-01-01" max="2100-12-31" value="2026-03-10" /></label>
+<label for="tourist-refund-price-2">Price paid including GST (AUD)<input enterkeyhint="next" id="tourist-refund-price-2" name="price-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="100.00" /></label>
+<label for="tourist-refund-gst-2">GST on the tax invoice (AUD)<input enterkeyhint="next" id="tourist-refund-gst-2" name="gst-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="9.09" /></label>
+<label for="tourist-refund-taxable-2">A taxable supply<select name="taxable-2" id="tourist-refund-taxable-2"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-invoice-2">With a tax invoice<select name="invoice-2" id="tourist-refund-invoice-2"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-consumed-2">Partly consumed when you leave<select name="consumed-2" id="tourist-refund-consumed-2"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+<fieldset data-show-field="goods-2" data-show-values="wine"><legend>Wine tax</legend>
+<label for="tourist-refund-borne-2">Wine tax was borne on the wine<select name="borne-2" id="tourist-refund-borne-2"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-reduced-2">Wine tax on it was refunded or credited<select name="reduced-2" id="tourist-refund-reduced-2"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+</fieldset>
+</fieldset>
+<fieldset class="field"><legend>Item 3 (optional)</legend>
+<label for="tourist-refund-goods-3">Goods<select name="goods-3" id="tourist-refund-goods-3"><option value="" selected>No item</option><option value="general">Goods other than alcohol or tobacco</option><option value="wine">Wine</option><option value="other_alcohol">Another alcoholic drink</option><option value="tobacco">Tobacco or a tobacco product</option></select></label>
+<label for="tourist-refund-date-3">Day bought<input enterkeyhint="next" id="tourist-refund-date-3" name="date-3" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="tourist-refund-price-3">Price paid including GST (AUD)<input enterkeyhint="next" id="tourist-refund-price-3" name="price-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+<label for="tourist-refund-gst-3">GST on the tax invoice (AUD)<input enterkeyhint="next" id="tourist-refund-gst-3" name="gst-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+<label for="tourist-refund-taxable-3">A taxable supply<select name="taxable-3" id="tourist-refund-taxable-3"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-invoice-3">With a tax invoice<select name="invoice-3" id="tourist-refund-invoice-3"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-consumed-3">Partly consumed when you leave<select name="consumed-3" id="tourist-refund-consumed-3"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+<fieldset data-show-field="goods-3" data-show-values="wine" hidden disabled><legend>Wine tax</legend>
+<label for="tourist-refund-borne-3">Wine tax was borne on the wine<select name="borne-3" id="tourist-refund-borne-3"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="tourist-refund-reduced-3">Wine tax on it was refunded or credited<select name="reduced-3" id="tourist-refund-reduced-3"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+</fieldset>
+</fieldset>
+</div>
+<button type="submit" class="button">Calculate</button></fieldset>
+<p class="field-note">Enter each fact as established. The amounts are what the scheme refunds before any rounding for cash.</p>
+{% include calculator-example.html inputs="2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST" rows="Total refund|$53.59;GST refund|$39.09;Wine tax refund|$14.50;Price of the qualifying items|$430.00;Conditions not met|None" principal="0" note="The refund is the unrounded statutory amount displayed to the cent under this worksheet's presentation policy, not a verified ABF settlement amount, and is not rounded for cash: regs 168-5.11 and 25-5.04 round a cash payment to the nearest 5 cents, reg 168-5.14 allows cash only at an airport facility for $200 or less including wine tax, and the ABF states that it does not pay TRS refunds in cash" %}
+<div class="table-scroll" role="region" aria-label="Items" tabindex="0" hidden><table data-results="items"><caption>Items</caption><thead><tr><th scope="col">Item</th><th scope="col">Qualifies</th><th scope="col">Conditions not met</th><th scope="col">Wine tax borne</th></tr></thead><tbody></tbody></table></div>
+<div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>
+<div class="sources-applied" hidden>
+<h2>Sources applied</h2>
+<ul class="sources">
+<li>The refund of GST: section 168-5 of the <a href="https://www.legislation.gov.au/C2004A00446/latest/text"><em>A New Tax System (Goods and Services Tax) Act 1999</em></a>, compilation 96 (C2026C00081), and regulations 168-5.02 to 168-5.11 and 168-5.14 of the <a href="https://www.legislation.gov.au/F2019L00417/latest/text">A New Tax System (Goods and Services Tax) Regulations 2019</a>, compilation 5 (F2025C01015), read 29 November 2026.</li>
+<li>The refund of wine tax: sections 25-5 and 31-10 of the <a href="https://www.legislation.gov.au/C2004A00452/latest/text"><em>A New Tax System (Wine Equalisation Tax) Act 1999</em></a>, compilation 32 (C2026C00149), and regulations 25-5.03 and 25-5.04 of the <a href="https://www.legislation.gov.au/F2019L01154/latest/text">A New Tax System (Wine Equalisation Tax) Regulations 2019</a>, read 29 November 2026.</li>
+<li>How a claim is made: the Australian Border Force’s <a href="https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme">Tourist Refund Scheme</a> page, read 29 November 2026.</li>
+<li>Supplied by you: the year, the departure, each fact as established and each item’s day, price and GST from its tax invoice.</li>
+</ul>
+</div>
+</form>
+<h2>How the tourist refund calculator works</h2><p>The calculator tests one traveller’s claim under the tourist refund scheme (TRS) for goods bought from one registered supplier, with each condition and its authority. An item qualifies when its supply is taxable, it is not tobacco, a tobacco product or an alcoholic drink other than wine on which wine tax was borne, it is not partly consumed when you leave, it has a tax invoice and you leave within 60 days after the day you bought it. The qualifying items must cost at least $300 including GST in total. You must buy the goods yourself, leave at an airport or seaport where the scheme is run other than in your job as crew or in charge of the aircraft or ship, take the goods as accompanied baggage and complete the verification at least 30 minutes before an aircraft’s scheduled departure or 60 minutes before a ship’s. When every condition is met, the refund is the GST on each qualifying item’s tax invoice, plus for wine the wine tax taken to be borne: 29% of half the price paid including GST.</p>
+<h2>What the tourist refund calculator does not cover</h2><p>The scheme refunds tax on goods, so the calculator does not cover services. It refuses departures before 1 November 2025 or outside 2025-26 and 2026-27, wine whose wine tax was refunded or credited, GST above one eleventh of an item’s price, and a total that reaches $300 only with items bought more than 60 days before you leave. It does not work the route for residents of an external Territory, purchases from more than one supplier, or the rounding to 5 cents of a cash payment; the Australian Border Force states that it does not pay refunds in cash. Crew working on the aircraft or ship, partly consumed goods, tobacco and alcohol other than wine are shown as failing a condition. This is general information: the Australian Border Force decides each claim at its TRS facility.</p>
+</section>

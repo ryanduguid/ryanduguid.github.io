@@ -216,3 +216,55 @@ export function touristRefund(call) {
     notes: [CASH],
   };
 }
+
+/** The refund's figures and whether it is payable: what a boundary case on the page states. @param {Record<string, unknown>} call */
+export function touristRefundAmounts(call) {
+  const { eligible, amounts } = touristRefund(call);
+  return { eligible, ...amounts };
+}
+
+/** The item rows the page offers. */
+const FORM_ITEMS = [1, 2, 3];
+/** The conditions not met, in words. @param {string[]} ids */
+const unmet = (ids) => (ids.length ? ids.map((id) => id.replaceAll('_', ' ')).join('; ') : 'None');
+const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** @param {string} iso */
+const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
+
+/** The command's call from the page's form; an item row with no goods chosen is left out.
+ * @param {(name: string) => string} value */
+export function touristRefundFormInput(value) {
+  const yes = (/** @type {string} */ name) => value(name) === 'yes';
+  const minutes = value('minutes');
+  const items = FORM_ITEMS.filter((n) => value(`goods-${n}`) !== '').map((n) => {
+    const goods = value(`goods-${n}`);
+    return { date: value(`date-${n}`), price: value(`price-${n}`), gst: value(`gst-${n}`), goods, taxable_supply: yes(`taxable-${n}`),
+      tax_invoice: yes(`invoice-${n}`), partly_consumed: yes(`consumed-${n}`),
+      ...(goods === 'wine' ? { wine_tax_borne: yes(`borne-${n}`), wine_tax_refunded_or_credited: yes(`reduced-${n}`) } : {}) };
+  });
+  return { departure_date: value('departure'), departing_by: value('by'), crew_or_in_charge_in_employment: yes('crew'), trs_port: yes('port'),
+    accompanied_baggage: yes('baggage'), minutes_before_departure: /^\d{1,5}$/.test(minutes) ? Number(minutes) : minutes,
+    verification_complied: yes('verified'), acquired_by_traveller: yes('acquired'), supplier_registered: yes('registered'), year: value('year'),
+    scope_confirmed: true, items };
+}
+
+/** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */
+export function touristRefundInputsText(x, aud) {
+  const items = x.items.map((/** @type {Record<string, any>} */ item, /** @type {number} */ i) => `item ${i + 1} ${item.goods.replace('_', ' ')} `
+    + `bought ${day(item.date)}, ${aud(Number(item.price))} with ${aud(Number(item.gst))} GST`);
+  return `${x.year}; leaving by ${x.departing_by} on ${day(x.departure_date)}, at the TRS facility ${x.minutes_before_departure} minutes before departure; `
+    + items.join('; ');
+}
+
+/** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
+export function touristRefundResult(value, aud) {
+  const input = touristRefundFormInput(value);
+  const r = touristRefund(input);
+  const money = (/** @type {string} */ text) => aud(Number(text));
+  return { inputs: touristRefundInputsText(input, aud), principal: 0, note: r.notes.join(' ').replace(/\.$/, ''),
+    rows: [['Total refund', money(r.amounts.total_refund)], ['GST refund', money(r.amounts.gst_refund)],
+      ['Wine tax refund', money(r.amounts.wine_tax_refund)], ['Price of the qualifying items', money(r.amounts.qualifying_price)],
+      ['Conditions not met', unmet(r.failing_conditions)]],
+    tables: { conditions: r.conditions.map((c) => [c.authority, c.met ? 'Met' : 'Not met']),
+      items: r.items.map((row) => [`Item ${row.item}`, row.qualifies ? 'Yes' : 'No', unmet(row.failing_conditions), money(row.wine_tax_borne)]) } };
+}
