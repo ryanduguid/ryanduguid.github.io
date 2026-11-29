@@ -56,6 +56,10 @@ Ordinary time earnings are the pay for ordinary hours, the casual loading, penal
 
 The calculator applies no award, enterprise agreement or minimum rate, and does not check that the rates you enter meet one: the Fair Work Ombudsman’s pay guides and Pay and Conditions Tool give award rates. It does not decide which hours are ordinary hours or overtime, whether a casual loading compounds with a penalty rate, or how an award rounds its rates; enter those as your award or agreement states them. It does not check whether the employee or the earnings are excluded from the super guarantee. It leaves out allowances, commission, bonuses, salary sacrifice, other qualifying earnings, PAYG withholding, payroll tax and workers compensation, and it does not track the maximum contribution base across a quarter or year: it assumes earlier pays have not reached it. Paydays before 1 July 2025 or after 30 June 2027 are refused. The calculator follows the ATO’s view of ordinary time earnings. In Department of Education v Commissioner of Taxation [2026] FCA 898 the Federal Court held that a salary loading allowance paid on top of the salary for ordinary hours was not ordinary time earnings; the Commissioner has appealed, will not finalise the draft qualifying earnings ruling until the appeal ends, and meanwhile decides by the existing view. The outcome may change how loadings are treated. Results are planning estimates: check them against the award or agreement and the ATO’s guidance.
 
+## Worked example
+
+A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more ordinary hours on a Saturday at 150% and 3 overtime hours at 175%, earning $1,507.50, of which $1,350.00 is ordinary time earnings. With the award clearly setting the ordinary hours, the overtime is left out, so the 10 July 2026 payday carries $162.00 of super guarantee at the rate for 2026-27. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -30,6 +30,10 @@ In the example the page opens with, a $1,000 debt is paid in 3 monthly instalmen
 
 The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission, a refund offset against the debt or the deductibility of GIC. Rates after December 2026 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
 
+## Worked example
+
+A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalments from that day costs $336.56 an instalment and $9.68 of general interest charge, $1,009.68 in all, with the last instalment on 1 December 2026. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

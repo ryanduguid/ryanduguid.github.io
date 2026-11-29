@@ -32,6 +32,10 @@ Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in
 
 The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
 
+## Worked example
+
+Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has 7 business days once weekends and its public holidays are left out. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

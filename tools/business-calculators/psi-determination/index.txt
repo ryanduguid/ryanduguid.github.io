@@ -51,6 +51,10 @@ The checker does not allocate expenses across PSI, business income and other inc
 
 The checker does not apply the agent rules when they could apply (section 87-40), decide a determination, which is the Commissioner’s (sections 87-60 and 87-65), or test Part IVA, which can still apply to a personal services business (TR 2022/3 paragraph 160). Several individuals working through one entity are tested one at a time (paragraph 76). Confirm the result with the ruling or a registered tax agent.
 
+## Worked example
+
+A sole trader whose income is mainly a reward for their personal skills, with no determination in force, is paid $18,000 by a single payer to produce a result, supplying their own tools and liable to fix defects. That is 100% of their personal services income, so they meet the results test in subsection 87-18(1). The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

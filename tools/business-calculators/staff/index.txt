@@ -30,6 +30,10 @@ The staff cost calculator does not work out super, payroll tax or award pay. The
 
 Staff cost checklist
 
+## Worked example
+
+Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year, or $4.28 a month with the half cent rounded up. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
