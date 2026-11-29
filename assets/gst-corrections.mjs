@@ -65,7 +65,7 @@ function signedMoney(dec) {
  * condition, from the command's call. @param {Record<string, unknown>} call @returns {ErrorCorrectionResult} */
 export function gstErrorCorrection(call) {
   // A credit error takes no turnover or net debit errors, so the command reads neither as a decimal.
-  const credit = call !== null && typeof call === 'object' && call.error_kind === 'credit';
+  const credit = call?.error_kind === 'credit';
   const fields = readFields(call, 'gst-error-correction', [['error_kind', 'raw'], ['earlier_period_start', 'raw'],
     ['earlier_return_due', 'raw'], ['lodged', 'raw'], ['current_gst_turnover', credit ? 'raw' : 'dec'],
     ['net_debit_errors', credit ? 'raw' : 'dec'], ['within_period_of_review', 'raw'], ['compliance_activity', 'raw'],
@@ -214,23 +214,28 @@ export function gstCorrectionsResult(value, aud) {
   const { worksheet, input } = gstCorrectionsFormInput(value);
   /** @type {[string, string][]} */
   const rows = [];
+  let principal = 0;
   let note = '';
   /** @type {Condition[]} */
   let conditions = [];
   if (worksheet === 'credit-time-limit') {
     const r = gstCreditTimeLimit(input);
-    rows.push(['Claim the credit in this return', r.claimable ? 'Yes' : 'No'], ['Tax invoice needed', r.tax_invoice_needed ? 'Yes, the supply is over $75' : 'No, the supply is $75 or less'],
-      ['Entitlement ends (4 years after the due date)', day(r.entitlement_ends)], ['Conditions not met', unmet(r.failing_conditions)]);
+    rows.push(['Entitlement ends (4 years after the due date)', day(r.entitlement_ends)], ['Claim the credit in this return', r.claimable ? 'Yes' : 'No'],
+      ['Tax invoice needed', r.tax_invoice_needed ? 'Yes, the supply is over $75' : 'No, the supply is $75 or less'], ['Conditions not met', unmet(r.failing_conditions)]);
+    principal = 1;
     ({ note, conditions } = r);
   } else {
     const r = gstErrorCorrection(input);
-    rows.push(['Correct in the later GST return', r.may_correct ? 'Yes' : 'No']);
+    const answer = /** @type {[string, string]} */ (['Correct in the later GST return', r.may_correct ? 'Yes' : 'No']);
     if (r.debit_error_time_limit && r.debit_error_value_limit) {
-      rows.push(['Debit error time limit', day(r.debit_error_time_limit)], ['Debit error value limit (less than)', aud(Number(r.debit_error_value_limit))]);
+      rows.push(['Debit error time limit', day(r.debit_error_time_limit)], answer, ['Debit error value limit (less than)', aud(Number(r.debit_error_value_limit))]);
+      principal = 1;
+    } else {
+      rows.push(answer);
     }
     rows.push(['Conditions not met', unmet(r.failing_conditions)]);
     ({ note, conditions } = r);
   }
-  return { inputs: gstCorrectionsInputsText(worksheet, input, aud), rows, principal: 0, note: note.replace(/\.$/, '').replaceAll('this command', 'this calculator'),
+  return { inputs: gstCorrectionsInputsText(worksheet, input, aud), rows, principal, note: note.replace(/\.$/, '').replaceAll('this command', 'this calculator'),
     tables: { conditions: conditions.map((c) => [c.authority, c.met ? 'Met' : 'Not met']) } };
 }

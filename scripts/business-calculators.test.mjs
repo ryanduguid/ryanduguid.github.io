@@ -8521,18 +8521,21 @@ test('the GST corrections page refuses an unknown worksheet and shows each works
   const form = formDefaults(calculatorInclude('gst-corrections'));
   const result = (more) => calculations.gstCorrectionsResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const debit = result({});
-  assert.deepEqual(debit.rows, [['Correct in the later GST return', 'Yes'], ['Debit error time limit', '28 August 2026'],
+  assert.deepEqual(debit.rows, [['Debit error time limit', '28 August 2026'], ['Correct in the later GST return', 'Yes'],
     ['Debit error value limit (less than)', '$12,500.00'], ['Conditions not met', 'None']]);
+  assert.equal(debit.principal, 1);
   assert.equal(debit.tables.conditions.length, 8);
   const credit = result({ 'ec-kind': 'credit', 'ec-review': 'no' });
   assert.deepEqual(credit.rows, [['Correct in the later GST return', 'No'], ['Conditions not met', 'within period of review']]);
+  assert.equal(credit.principal, 0);
   assert.match(credit.inputs, /^2025-26 credit error; .*lodged 28 December 2025$/);
   const late = result({ worksheet: 'credit-time-limit', 'ctl-held-from': '', 'ctl-assessed': '2029-10-29' });
-  assert.deepEqual(late.rows, [['Claim the credit in this return', 'No'], ['Tax invoice needed', 'Yes, the supply is over $75'],
-    ['Entitlement ends (4 years after the due date)', '28 October 2029'], ['Conditions not met', 'tax invoice held; within 4 years']]);
+  assert.deepEqual(late.rows, [['Entitlement ends (4 years after the due date)', '28 October 2029'], ['Claim the credit in this return', 'No'],
+    ['Tax invoice needed', 'Yes, the supply is over $75'], ['Conditions not met', 'tax invoice held; within 4 years']]);
+  assert.equal(late.principal, 1);
   assert.match(late.inputs, /no tax invoice held/);
   const small = result({ worksheet: 'credit-time-limit', 'ctl-supply': '75' });
-  assert.equal(small.rows[1][1], 'No, the supply is $75 or less');
+  assert.equal(small.rows[2][1], 'No, the supply is $75 or less');
   assert.match(small.inputs, /tax invoice held from 15 September 2025/);
   assert.doesNotMatch(small.note, /this command/);
 });
