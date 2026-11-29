@@ -709,6 +709,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             }
             break;
           }
+          case 'age-pension':
+            result = calculate.agePensionResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);

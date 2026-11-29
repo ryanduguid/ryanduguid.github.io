@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 90);
+  assert.equal(registered.length + 2, 91);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2506,4 +2506,54 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+test('the age pension tool works the rate from every argument it takes', async () => {
+  const tool = tools['age-pension'];
+  const base = { date: '2026-10-01', relationship: 'single', homeowner: true, ordinaryIncome: '300', financialAssets: '100000', assets: '400000',
+    inAustralia: true, notBlind: true, notTransitional: true, noRentAssistance: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rate, r.period, r.source], ['1036.70', '2026-27', 'https://duguid.com.au/tools/business-calculators/age-pension/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-06-30' })).period, '2025-26');
+  assert.equal((await tool.execute({ ...base, homeowner: false })).assets_reduction, '0.00');
+  assert.equal((await tool.execute({ ...base, relationship: 'couple', partnerPensioner: true })).max_rate, '933.00');
+  await assert.rejects(tool.execute({ ...base, relationship: 'couple' }), /not stated: the partner also receives age pension/);
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', remoteArea: true })).rate, '1255.90');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', quarterlyEnergySupplement: true })).rate, '1223.60');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1190.20');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', armedServicesPayment: true })).rate, '124.90');
+  await assert.rejects(tool.execute({ ...base, armedServicesPayment: true, rateBeforeNovember1986: true }), /s 1064\(5\)\(c\) limits the rate/);
+  await assert.rejects(tool.execute({ ...base, remoteArea: true, remoteAreaChild: true }), /additional remote area allowance/);
+  await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remote_area_child is an input only where remote_area is true/);
+  await assert.rejects(tool.execute({ ...base, underageDeFacto: true }), /s 1064\(4\)/);
+  await assert.rejects(tool.execute({ ...base, advanceDeduction: true }), /advance deductions/);
+  await assert.rejects(tool.execute({ ...base, date: '2027-03-20' }), /from 20 September 2025 to 19 March 2027/);
+  await assert.rejects(tool.execute({ ...base, financialAssets: '400000.01' }), /financial_assets cannot be more than assets/);
+  await assert.rejects(tool.execute({ ...base, notBlind: false }), /not stated: the person is not permanently blind/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+});
+
+test('the age pension tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['age-pension'];
+  const good = { date: '2026-10-01', relationship: 'single', homeowner: true, ordinaryIncome: '300', financialAssets: '100000', assets: '400000',
+    inAustralia: true, notBlind: true, notTransitional: true, noRentAssistance: true };
+  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [{}, /date is required/], [{ ...good, extra: 1 }, /extra is not an input/],
+    [{ ...good, facts: {} }, /facts is not an input/],
+    ...['date', 'relationship', 'homeowner', 'ordinaryIncome', 'financialAssets', 'assets'].map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...[null, 7, 'other', ''].map((value) => [{ ...good, relationship: value }, /relationship does not match/]),
+    ...['date', 'ordinaryIncome', 'financialAssets', 'assets'].flatMap((key) => [null, 300, '-1', 'abc', [], '1e3']
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['homeowner', 'inAustralia', 'remoteArea', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...good, date: '2026-02-30' }, /from 20 September 2025 to 19 March 2027/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
 });
