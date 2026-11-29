@@ -10094,6 +10094,10 @@ The 10% rate and the one-eleventh fraction come from ATO: How GST works and the 
 
 The GST calculator does not decide whether a supply is taxable, whether you must be registered for GST or what a BAS should report. Mixed, GST-free and input-taxed supplies need classification first.
 
+## Worked example
+
+A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11115,6 +11119,10 @@ Its results match the instant-asset-write-off command of Ryan Duguid’s austral
 
 The calculator does not decide whether a business is a small business entity or medium sized business, whether it chose simplified depreciation, or the taxable use: you state those. It does not work out the small business pool, the car limit, second element costs added later, a balancing adjustment on disposal, backing business investment, or temporary full expensing for entities other than small business entities using simplified depreciation, which it refuses. It refuses an asset acquired on a budget day itself where the limit turns on acquisition after that budget. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11180,6 +11188,10 @@ The ATO’s worked example on Loans by private companies takes $55,000 at 5.95% 
 ## What the Division 7A minimum yearly repayment calculator does not cover
 
 The calculator does not decide whether a payment or loan is a Division 7A loan, whether the loan agreement complies, whether a shortfall is a deemed dividend or how much of it, or how a distributable surplus limits one. It works one income year only, with no repayment schedule, and none for the year in which the loan was made. It takes the balance as you enter it: it does not work it out from the loans made, repayments made before the lodgment day or the previous year’s interest, and it does not combine several loans. It does not handle an income year that ends on a day other than 30 June. Subsection 109E(5) lets regulations set another amount, and this calculator applies the formula only. Confirm the figures with the ATO Division 7A calculator and decision tool or a registered tax agent.
+
+## Worked example
+
+As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11264,6 +11276,10 @@ The ATO’s Electric cars exemption page gives 3 examples, each a boundary case 
 ## What the FBT car calculator does not cover
 
 The calculator does not decide whether a vehicle is a car, whether a benefit arises, or whether the work vehicle exemption or a reduction applies. For the electric cars exemption it does not decide the kind of car, its dates, its luxury car tax value or a plug-in hybrid’s commitments, which you state. It takes the fuel-efficient threshold, so it does not cover a car that was not fuel-efficient under the Luxury Car Tax Act when first sold, or a car never sold at retail in Australia, such as one its user imported, and it reads a value above the threshold as luxury car tax payable, so a supply exempt from that tax is not covered either. The changes announced on 5 May 2026 for electric cars from 1 April 2027 were not law when read on 19 November 2026; they are listed under announced, not yet law. It does not work out operating costs: add deemed depreciation, at 25% of the car’s depreciated value for a car acquired on or after 10 May 2006, and deemed interest at the statutory interest rate on the ATO’s FBT rates and thresholds page, both apportioned to the days held. It values one car for one FBT year. It does not work out a leased car value, apply the older statutory percentages kept for commitments made before 10 May 2011, or work out the reportable fringe benefits amount or FBT for other benefits. On 15 November 2026 chapter 7 of the ATO’s guide said it was being reviewed after the Full Federal Court’s decision of 27 March 2026 in SEPL Pty Ltd as trustee of the SFT Trust v Commissioner of Taxation [2026] FCAFC 36, on whether the directors of a discretionary trust’s corporate trustee were employees and whether their cars were provided in respect of employment, a question this calculator leaves to you. Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value and, at the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12887,6 +12903,10 @@ For 2026-27, the instalment amount the ATO notifies already includes its GDP adj
 
 The calculator does not work out instalment income, the tax on it or whether you can choose between the 2 options. It does not cover monthly instalments, the 2 instalments a year some payers make, annual instalments or consolidated groups, and it does not estimate general interest charge on a variation that proves too low. It does not check whether you may claim a credit or when an instalment is due. Confirm the figures with the ATO’s PAYG instalments calculator or a registered tax agent.
 
+## Worked example
+
+Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -13080,6 +13100,10 @@ Schedule 11’s example 4 takes Alec, 30, made redundant after 5 years of servic
 
 The calculator does not decide whether a termination is a genuine redundancy, whether a payment is an ETP or which code applies. It takes the taxable component as you enter it and does not work out a tax-free component other than the redundancy limit, such as an invalidity segment. It covers one life benefit ETP for one termination: not death benefit ETPs, delayed termination payments, a later instalment for the same termination, an earlier ETP in the same year, an employee who has not given you their TFN, a foreign resident or a working holiday maker. It does not work out withholding on unused leave, which Schedule 7 covers. Confirm the figures with Schedule 11 or a registered tax agent.
 
+## Worked example
+
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -13170,6 +13194,10 @@ The land tax calculator applies the scale for the rates and owner you choose. It
 - Australian Capital Territory land tax exemptions, when the foreign ownership surcharge applies, a unit’s share by its unit entitlement and the split into quarters. Land tax there applies to residential property that is not a principal place of residence.
 
 Joint ownership, grouping of related companies and the apportionment of the tax between properties are not computed either. Confirm the figure with the revenue office’s own calculator or assessment notice before relying on it.
+
+## Worked example
+
+As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13298,6 +13326,10 @@ The transfer duty calculator gives general transfer duty, and duty for an eligib
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
 Duty on a trust acquisition, a landholder or corporate trustee acquisition, a lease premium or a business sale, and the land tax that follows a purchase, are not computed either. Confirm the figure with the revenue office’s own calculator or a conveyancer before relying on it.
+
+## Worked example
+
+As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -13778,6 +13810,10 @@ Net medical expenses are what you paid in the year for yourself or a dependant w
 
 Calculate Enter the inputs and calculate.
 
+## Worked example
+
+A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -13912,6 +13948,10 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 - actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps, compared with the $30,000 annual estimate.
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
+
+## Worked example
+
+A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14094,6 +14134,10 @@ The calculator gives the compulsory repayment for one income year. It does not c
 
 Confirm the figure with the ATO’s Study and training loan repayment calculator or a registered tax agent.
 
+## Worked example
+
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -14214,6 +14258,10 @@ The income requirement adds back the business losses and takes out the first hom
 
 Calculate Enter the inputs and calculate.
 
+## Worked example
+
+An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -14294,6 +14342,10 @@ The calculator covers 2021-22 to 2026-27, for contributions to accumulation inte
 - the refund for a former temporary resident who receives a departing Australia superannuation payment, interest, or the release from super itself.
 
 Confirm the figures with your Division 293 notice from the ATO or a registered tax agent.
+
+## Worked example
+
+In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15181,6 +15233,10 @@ The calculator applies the 2026-27 schedules only, to a resident claiming the ta
 
 Confirm the figures with the ATO’s tax withheld calculator or a registered tax agent.
 
+## Worked example
+
+As at 19 November 2026, a resident employee paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -15274,6 +15330,10 @@ The calculator covers the FBT years ending 31 March 2023 to 2027, for one employ
 - how the FBT year from 1 April to 31 March lines up with the income year from 1 July: the benefits are taken as packaged evenly in the income year.
 
 Confirm the figures with your employer’s salary packaging provider or a registered tax agent.
+
+## Worked example
+
+A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15385,6 +15445,10 @@ The calculator covers the FBT years ending 31 March 2024 to 2027, for one car an
 
 Confirm the figures with your employer, your lease provider or a registered tax agent.
 
+## Worked example
+
+A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -15466,6 +15530,10 @@ The payroll tax calculator gives one annual estimate and no advice. It does not 
 - any year other than 2026-27.
 
 Confirm the figure with the revenue office or a registered tax agent before relying on it.
+
+## Worked example
+
+As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15555,6 +15623,10 @@ The calculator gives an estimate for one employee and one payday or quarter, and
 - paydays after 30 June 2027, whose maximum contributions base is not yet known, and quarters before July 2022.
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
+
+## Worked example
+
+A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge: $0.53 of notional earnings and a 40% uplift of $0.21. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with no disqualifying ATO assessment or estimate and no approved voluntary disclosure. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16532,6 +16604,10 @@ The calculator reproduces the outcome of each ATO example: Happy Feet (3.8% pass
 The calculator does not work out aggregated turnover, assessable income or base rate entity passive income: enter figures you have established, with the turnover of connected entities and affiliates included, as the ATO’s Hats 4 Cats example shows. Taxable income gives the tax before offsets, PAYG instalments and other credits.
 
 Not covered: the rates of RSA providers and pooled development funds (subsections 23(3) to (5)), life insurance companies (section 23A), not-for-profit companies and credit unions; corporate unit trusts and public trading trusts; and income years before 2021-22, when the base rate was 27.5% or 26%. A shareholder that is a company, trust, super fund or non-resident is outside its scope; a company shareholder cannot have excess franking credits refunded (section 67-25). Franking account balances, franking deficit tax, the benchmark rule and the holding period rule are not tested: the company tax and franking worksheets track the franking account and the benchmark rule. Have a registered tax agent confirm the figures and the result.
+
+## Worked example
+
+A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17969,6 +18045,10 @@ The calculator gives an estimate for one sale, and no advice. It does not cover:
 - indexing capital works deductions, which come off at their face amount, capital works deductions on an asset bought before 13 May 1997 and improved after 30 June 1999 (subsection 110-45(1A)), and a substituted accounting period.
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
+
+## Worked example
+
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
 
 ## Boundary cases
 

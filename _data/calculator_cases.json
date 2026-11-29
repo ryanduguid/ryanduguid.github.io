@@ -38,6 +38,7 @@
     "checked": "2026-11-13",
     "function": "gst",
     "peer": {"name": "Moneysmart GST calculator", "url": "https://moneysmart.gov.au/work-and-tax/gst-calculator", "checked": "5 November 2026", "input": "$20.15 excluding GST", "peer_result": "GST $2.02, price including GST $22.17", "call": ["20.15", false], "result": {"gst": 2.02, "gross": 22.17}, "output": "GST $2.02, inclusive $22.17", "verdict": "Both give the same cents on this input"},
+    "example": "A {call.0} price including GST holds {result.gst} of GST, so the GST-exclusive amount is {result.net}.",
     "rows": [
       {"case": "A round GST-inclusive amount", "input": "$110.00 including GST", "call": ["110", true], "result": {"net": 100, "gst": 10, "gross": 110}, "output": "Exclusive $100.00, GST $10.00, inclusive $110.00"},
       {"case": "Half a cent of GST rounds up", "input": "$0.05 excluding GST", "call": ["0.05", false], "result": {"net": 0.05, "gst": 0.01, "gross": 0.06}, "output": "Exclusive $0.05, GST $0.01, inclusive $0.06"},
@@ -117,6 +118,7 @@
   "div7a": {
     "checked": "2026-11-13",
     "function": "div7aMinimumRepayment",
+    "example": "As at {checked}, a {call.0} Division 7A loan at the {call.1|n}% benchmark rate with {call.2|n} year left needs a {result.repayment} minimum yearly repayment: {result.interest} interest and {result.principal} principal.",
     "rows": [
       {"case": "One year left repays the balance and a year’s interest", "input": "$1,000.00 at 8.77% over 1 year", "call": ["1000", "8.77", "1"], "result": {"repayment": 1087.7, "interest": 87.7, "principal": 1000}, "output": "Repayment $1,087.70, interest $87.70, principal $1,000.00"},
       {"case": "The ATO’s worked example, to the cent", "input": "$55,000.00 at 5.95% over 7 years", "call": ["55000", "5.95", "7"], "result": {"repayment": 9834.92, "interest": 3272.5, "principal": 6562.42}, "output": "Repayment $9,834.92, interest $3,272.50, principal $6,562.42"},
@@ -145,6 +147,7 @@
   "fbt-car": {
     "checked": "2026-11-19",
     "function": "fbtCar",
+    "example": "A {call.0.cost} car available for private use on {call.0.days|n} of {call.1.days|n} days, with {call.0.contribution} of employee contributions, has a {result.taxableValue} statutory formula taxable value and, at the {call.1.grossUp|n} {call.1.grossUp=2.0802:type 1} gross-up rate and {call.1.fbtRate|n}% FBT rate as at {checked}, {result.fbt} of FBT.",
     "rows": [
       {"case": "The ATO’s statutory formula example 28, to the cent", "input": "Statutory formula; cost price $60,000.00, 182 of 365 days, contributions $1,000.00, gross-up 2.0802", "call": [{"method": "statutory", "cost": "60000", "accessories": "0", "reduced": false, "days": "182", "costs": "0", "businessUse": "0", "contribution": "1000"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"statutory": 4983.56, "taxableValue": 4983.56, "grossedUp": 10366.8, "fbt": 4872.4}, "output": "Statutory formula value $4,983.56, taxable value $4,983.56, grossed-up value $10,366.80, FBT $4,872.40"},
       {"case": "The ATO’s operating cost example 31, beside a fictional $50,000 cost price", "input": "Operating cost $19,580.00 at 75% business use; cost price $50,000.00, 365 of 365 days, contributions $2,000.00, gross-up 2.0802", "call": [{"method": "operating", "cost": "50000", "accessories": "0", "reduced": false, "days": "365", "costs": "19580", "businessUse": "75", "contribution": "2000"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"operating": 2895, "statutory": 8000, "taxableValue": 2895}, "output": "Operating cost value $2,895.00, statutory formula value $8,000.00, taxable value $2,895.00"},
@@ -341,6 +344,7 @@
   "payg-instalments": {
     "checked": "2026-11-15",
     "function": "paygInstalment",
+    "example": "Instalment income of {call.0.income} at a {call.0.rate|n}% instalment rate gives a {result.instalment} PAYG instalment, with the cents dropped from {result.amount}.",
     "rows": [
       {"case": "The ATO’s T1 × T2 example, cents dropped", "input": "Instalment income $20,100.00 at 1.7%", "call": [{"method": "rate", "notified": "0", "instalment": "1", "estimatedTax": "0", "earlier": "0", "credits": "0", "income": "20100", "rate": "1.7", "estimatedIncome": "0", "earlierIncome": "0", "previousRate": "0"}], "result": {"amount": 341.7, "instalment": 341, "instalmentRate": 1.7}, "output": "Amount $341.70, instalment $341.00, instalment rate 1.70%"},
       {"case": "The ATO’s instalment rate example", "input": "Instalment income $106,000.00 at 11%", "call": [{"method": "rate", "notified": "0", "instalment": "1", "estimatedTax": "0", "earlier": "0", "credits": "0", "income": "106000", "rate": "11", "estimatedIncome": "0", "earlierIncome": "0", "previousRate": "0"}], "result": {"amount": 11660, "instalment": 11660, "instalmentRate": 11}, "output": "Amount $11,660.00, instalment $11,660.00, instalment rate 11.00%"},
@@ -361,6 +365,7 @@
   "termination-payment": {
     "checked": "2026-11-15",
     "function": "terminationPayment",
+    "example": "For the year ending {call.1.yearEnd}, a {call.0.redundancy} genuine redundancy payment after {call.0.years|n} years of service is tax-free up to {result.taxFreeLimit}.",
     "rows": [
       {"case": "Schedule 11’s example 4, Alec: the redundancy payment over its tax-free part first, then the gratuity", "input": "Redundancy payment $48,000.00 after 5 years, other code R $0.00, code O $17,678.00, other payments $140,000.00, born 1 August 1996", "call": [{"redundancy": "48000", "years": "5", "excluded": "0", "nonExcluded": "17678", "other": "140000", "born": "1996-08-01"}, {"yearEnd": "2027-06-30", "etpCap": "270000", "wholeOfIncomeCap": "180000", "baseAmount": "13598", "serviceAmount": "6801", "rateUnder": "32", "rateReached": "17", "rateAbove": "47"}], "result": {"taxFreeLimit": 47603, "taxFree": 47603, "excluded": 397, "excludedWithholding": 127, "wholeOfIncomeCap": 40000, "cap": 40000, "nonExcludedWithholding": 5657, "withholding": 5784}, "output": "Tax-free limit $47,603.00, tax-free part $47,603.00, code R taxable component $397.00, withheld from code R $127.00, whole-of-income cap left $40,000.00, code O cap $40,000.00, withheld from code O $5,657.00, total withheld $5,784.00"},
       {"case": "Schedule 11’s example 3, Chris: a golden handshake over the whole-of-income cap", "input": "Redundancy payment $0.00 after 0 years, other code R $0.00, code O $120,000.00, other payments $100,000.00, born 1 August 1996", "call": [{"redundancy": "0", "years": "0", "excluded": "0", "nonExcluded": "120000", "other": "100000", "born": "1996-08-01"}, {"yearEnd": "2027-06-30", "etpCap": "270000", "wholeOfIncomeCap": "180000", "baseAmount": "13598", "serviceAmount": "6801", "rateUnder": "32", "rateReached": "17", "rateAbove": "47"}], "result": {"wholeOfIncomeCap": 80000, "cap": 80000, "nonExcludedWithholding": 44400, "withholding": 44400}, "output": "Whole-of-income cap left $80,000.00, code O cap $80,000.00, withheld from code O $44,400.00, total withheld $44,400.00"},
@@ -374,6 +379,7 @@
   "land-tax": {
     "checked": "2026-11-16",
     "function": "landTaxYear",
+    "example": "As at {checked}, New South Wales land tax at the general rates on a {call.0} land value, averaged over three years, is {result.tax} for the land tax year.",
     "rows": [
       {"case": "Revenue NSW’s 3-year average example", "input": "New South Wales, $1,100,000.00", "call": ["1100000", "AU-NSW"], "result": {"tax": 500}, "output": "Land tax $500.00"},
       {"case": "Nil at the NSW general threshold itself", "input": "New South Wales, $1,075,000.00", "call": ["1075000", "AU-NSW"], "result": {"tax": 0}, "output": "Land tax $0.00"},
@@ -405,6 +411,7 @@
   "transfer-duty": {
     "checked": "2026-11-16",
     "function": "transferDuty",
+    "example": "As at {checked}, general transfer duty on a {call.0} residential purchase in New South Wales is {result.duty}.",
     "rows": [
       {"case": "Revenue NSW’s auction example", "input": "New South Wales, $1,350,000.00", "call": ["1350000", "AU-NSW"], "result": {"duty": 55537}, "output": "Duty $55,537.00"},
       {"case": "Part of $100 counts as a whole $100, as Revenue NSW’s calculator gave", "input": "New South Wales, $450,050.00", "call": ["450050", "AU-NSW"], "result": {"duty": 14441.5}, "output": "Duty $14,441.50"},
@@ -593,6 +600,7 @@
   "payroll-tax": {
     "checked": "2026-11-20",
     "function": "payrollTax",
+    "example": "As at {checked}, a New South Wales employer outside a group, paying {call.0} of wages for the full year, all of them in New South Wales, deducts {result.deduction} and pays {result.tax} of payroll tax on the {result.taxable} left.",
     "rows": [
       {"case": "Revenue NSW’s example: $1,500,000 of wages, all in NSW, for the full year", "input": "New South Wales, wages $1,500,000.00, Australian wages $1,500,000.00", "call": ["1500000", "", "AU-NSW"], "result": {"deduction": 1200000, "taxable": 300000, "tax": 16350, "total": 16350}, "output": "Deduction $1,200,000.00, taxable amount $300,000.00, payroll tax $16,350.00, total $16,350.00"},
       {"case": "Revenue NSW’s interstate example: a threshold of $360,000", "input": "New South Wales, wages $900,000.00, Australian wages $3,000,000.00", "call": ["900000", "3000000", "AU-NSW"], "result": {"deduction": 360000, "taxable": 540000, "tax": 29430, "total": 29430}, "output": "Deduction $360,000.00, taxable amount $540,000.00, payroll tax $29,430.00, total $29,430.00"},
@@ -614,6 +622,7 @@
   "company-tax": {
     "checked": "2026-11-18",
     "function": "companyTax",
+    "example": "A company with {call.0.turnover} of aggregated turnover and {call.0.passive} of passive income in {call.0.assessable} of assessable income is a base rate entity, so pays {result.tax} of tax at {result.rate|n}% on {call.0.taxable} of taxable income.",
     "rows": [
       {"case":"Happy Feet’s income from the ATO’s example: 3.85% passive, so 25%","input":"Turnover $104,000.00, passive income $4,000.00 of $104,000.00, taxable income $104,000.00; last year turnover $104,000.00, passive income $4,000.00 of $104,000.00; dividend $30,000.00 franked 100%, marginal rate 30%","call":[{"turnover":"104000","assessable":"104000","passive":"4000","taxable":"104000","existed":true,"prior":{"turnover":"104000","assessable":"104000","passive":"4000"},"dividend":"30000","franking":"100","marginal":"30"}],"result":{"rate":25,"tax":26000,"imputationRate":25,"maximum":10000,"credit":10000,"net":2000},"output":"Tax rate 25%, tax $26,000.00, franking rate 25%, maximum franking credit $10,000.00, franking credit $10,000.00, tax left to pay $2,000.00"},
       {"case":"Coffee and Cake’s income from the ATO’s example: 28.57% passive, so 25%","input":"Turnover $700,000.00, passive income $200,000.00 of $700,000.00, taxable income $700,000.00; last year turnover $700,000.00, passive income $200,000.00 of $700,000.00; dividend $70,000.00 franked 100%, marginal rate 47%","call":[{"turnover":"700000","assessable":"700000","passive":"200000","taxable":"700000","existed":true,"prior":{"turnover":"700000","assessable":"700000","passive":"200000"},"dividend":"70000","franking":"100","marginal":"47"}],"result":{"rate":25,"tax":175000,"imputationRate":25,"maximum":23333.33,"credit":23333.33,"net":20533.34},"output":"Tax rate 25%, tax $175,000.00, franking rate 25%, maximum franking credit $23,333.33, franking credit $23,333.33, tax left to pay $20,533.34"},
@@ -778,6 +787,7 @@
   "sgc-payday": {
     "checked": "2026-11-19",
     "function": "paydaySuperCharge",
+    "example": "A {call.0.late} super guarantee contribution for the {call.0.payday} payday, due {result.due} and received {call.0.received}, attracts a {result.charge} super guarantee charge: {result.notional} of notional earnings and a {result.upliftPercent|n}% uplift of {result.uplift}. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with {call.0.assessed=no:no disqualifying ATO assessment or estimate} and {call.0.disclosure=none:no approved voluntary disclosure}.",
     "rows": [
       {"case": "ATO’s 30 July 2026 payday, due a day later for NT Picnic Day, and paid 14 days late", "input": "Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure", "call": [{"payday": "2026-07-30", "timing": "standard", "nextPayday": "2026-07-30", "determination": "2026-07-30", "earnings": "1000", "earlier": "0", "onTime": "0", "late": "120", "received": "2026-08-25", "assessment": "2026-12-01", "assessed": "no", "disclosure": "none", "lodged": "2026-07-30", "assumedRate": "11.51"}], "result": {"due": "2026-08-11", "days": 14, "notional": 0.53, "upliftPercent": 40, "uplift": 0.21, "charge": 0.74}, "output": "Due Tuesday 11 August 2026, 14 days of notional earnings, notional earnings $0.53, uplift 40%, uplift $0.21, SG charge $0.74"},
       {"case": "ATO example 1: Hannah’s first contribution for a new employee, 9 July 2026", "input": "Payday 9 July 2026; 20 business days for a first contribution; earnings $1,000.00; on time $120.00", "call": [{"payday": "2026-07-09", "timing": "first", "nextPayday": "2026-07-30", "determination": "2026-07-30", "earnings": "1000", "earlier": "0", "onTime": "120", "late": "0", "received": "2026-08-25", "assessment": "2026-12-01", "assessed": "no", "disclosure": "none", "lodged": "2026-07-30", "assumedRate": "11.51"}], "result": {"due": "2026-08-07", "rule": "20 business days after payday, subsection 18C(2) item 1", "charge": 0}, "output": "Due Friday 7 August 2026, 20 business days after payday, subsection 18C(2) item 1, SG charge $0.00"},
@@ -833,6 +843,7 @@
   "cgt": {
     "checked": "2026-11-19",
     "function": "capitalGain",
+    "example": "A rental property bought on {call.0.acquired} and sold on {call.0.event} for {call.0.proceeds}, with a {result.costBase} cost base, gives a {call.0.resident=yes:resident} {call.0.entity=individual:individual} a {result.gain} capital gain and, after the discount, a {result.net} net capital gain.",
     "rows": [
       {"case": "ATO example 54: Brett’s rental property, the discount method beating indexation", "input": "Individual, investment; bought 1 July 1997, sold 1 February 2026 for $496,000.00; price $144,000.00, buying $20,000.00 on 1 July 1997, cost $30,000.00 on 1 October 2025, selling $12,500.00, capital works $255.00; other income $90,000.00", "call": [{"entity": "individual", "resident": "yes", "kind": "investment", "acquired": "1997-07-01", "event": "2026-02-01", "proceeds": "496000", "price": "144000", "buying": {"amount": "20000", "date": "1997-07-01"}, "improvements": [{"amount": "30000", "date": "2025-10-01"}, {"amount": "0", "date": ""}], "selling": "12500", "owning": "0", "works": "255", "currentLosses": "0", "priorLosses": "0", "income": "90000", "home": {"purchased": "", "sold": "", "movedIn": "", "practicable": "yes", "exclusions": "none", "away": [{"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}], "partPercent": "0", "partFrom": "", "partTo": "", "market": "0"}}], "result": {"method": "discount", "costBase": 206245, "indexedCostBase": 211493, "gain": 289755, "discount": 144877.5, "net": 144877.5, "labelA": 144877, "tax": 56942.19}, "output": "Discount method, cost base $206,245.00, indexed cost base $211,493.00, capital gain $289,755.00, discount $144,877.50, net capital gain $144,877.50, label A $144,877, extra tax $56,942.19"},
       {"case": "ATO example 9: Marie-Anne’s property bought and sold within 12 months, the other method", "input": "Individual, investment; bought 23 June 2025, sold 16 October 2025 for $315,000.00; price $250,000.00, buying $7,000.00 on 4 August 2025, selling $5,500.00; other income $90,000.00", "call": [{"entity": "individual", "resident": "yes", "kind": "investment", "acquired": "2025-06-23", "event": "2025-10-16", "proceeds": "315000", "price": "250000", "buying": {"amount": "7000", "date": "2025-08-04"}, "improvements": [{"amount": "0", "date": ""}, {"amount": "0", "date": ""}], "selling": "5500", "owning": "0", "works": "0", "currentLosses": "0", "priorLosses": "0", "income": "90000", "home": {"purchased": "", "sold": "", "movedIn": "", "practicable": "yes", "exclusions": "none", "away": [{"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}, {"from": "", "to": "", "rented": false, "choose": false}], "partPercent": "0", "partFrom": "", "partTo": "", "market": "0"}}], "result": {"method": "other", "costBase": 262500, "gain": 52500, "net": 52500}, "output": "Other method, cost base $262,500.00, capital gain $52,500.00, net capital gain $52,500.00"},
@@ -959,6 +970,7 @@
   "instant-asset-write-off": {
     "checked": "2026-11-26",
     "function": "instantAssetWriteOff",
+    "example": "{call.0.entity=small_business_simplified:A small business entity using simplified depreciation} that first used a {call.0.cost} computer on {call.0.first_used} writes off {result.deduction}, its taxable purpose share, in {call.0.year}.",
     "rows": [
       {"case":"The ATO’s Fiona: a $6,800 computer used 80% for business, $5,440 written off","input":"2025-26; a small business entity using simplified depreciation; first acquired 18 November 2025, first used 18 November 2025; cost $6,800.00, taxable use 80%","call":[{"entity":"small_business_simplified","acquired":"2025-11-18","first_used":"2025-11-18","cost":"6800","taxable_use":"0.80","year":"2025-26","scope_confirmed":true}],"result":{"taxablePurposeCost":5440,"deduction":5440,"written":true},"output":"taxable purpose proportion $5,440.00, deduction $5,440.00, written off"},
       {"case":"The ATO’s Daryl: a $40,000 ute used 40%, at or above $20,000, goes to the pool","input":"2025-26; a small business entity using simplified depreciation; first acquired 28 July 2025, first used 28 July 2025; cost $40,000.00, taxable use 40%","call":[{"entity":"small_business_simplified","acquired":"2025-07-28","first_used":"2025-07-28","cost":"40000","taxable_use":"0.40","year":"2025-26","scope_confirmed":true}],"result":{"taxablePurposeCost":16000,"deduction":0,"written":false},"output":"taxable purpose proportion $16,000.00, deduction $0.00, not written off"},
