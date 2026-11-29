@@ -709,6 +709,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             }
             break;
           }
+          case 'help-to-buy':
+            result = calculate.helpToBuyResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
