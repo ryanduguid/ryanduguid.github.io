@@ -8474,6 +8474,64 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
 
+test('the tourist refund engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./tourist-refund-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at a95e9ea /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 74);
+  assert.equal(cases.length, 474);
+  let refused = 0;
+  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.throws(() => calculations.touristRefund(call), { code }, source);
+      continue;
+    }
+    const { year, ...got } = calculations.touristRefund(call);
+    assert.deepEqual({ period: year, ...got }, want, source);
+  }
+  assert.equal(refused, 306);
+});
+
+// GST Regulations 2019 (F2025C01015) regs 168-5.04, 168-5.09 and 168-5.10(3), read 29 November 2026: at least $300 from
+// one registered entity, exported within 60 days after acquisition, compliance at least 30 minutes (aircraft) or 60
+// minutes (ship) before the scheduled departure; WET Regulations 2019 reg 25-5.03: 29% of half the GST-inclusive price.
+const trsItem = (date, price, gst, goods = 'general') => ({ date, price, gst, goods, taxable_supply: true, tax_invoice: true,
+  partly_consumed: false, ...(goods === 'wine' ? { wine_tax_borne: true, wine_tax_refunded_or_credited: false } : {}) });
+const trsClaim = (items, overrides = {}) => calculations.touristRefund({ departure_date: '2026-03-20', departing_by: 'aircraft',
+  crew_or_in_charge_in_employment: false, trs_port: true, accompanied_baggage: true, minutes_before_departure: 45,
+  verification_complied: true, acquired_by_traveller: true, supplier_registered: true, items, year: '2025-26',
+  scope_confirmed: true, ...overrides });
+
+test('the tourist refund threshold is $300 from one supplier: $299.99 fails and $300.00 qualifies', () => {
+  assert.deepEqual(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '149.99', '13.64')]).failing_conditions,
+    ['purchase_threshold']);
+  assert.equal(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '150.00', '13.64')]).amounts.gst_refund, '27.28');
+});
+
+test('goods qualify when exported 60 days after acquisition and not 61', () => {
+  assert.deepEqual(trsClaim([trsItem('2026-01-19', '330.00', '30.00')]).failing_conditions, []);
+  assert.deepEqual(trsClaim([trsItem('2026-01-18', '330.00', '30.00'), trsItem('2026-03-10', '330.00', '30.00')]).items[0]
+    .failing_conditions, ['within_60_days']);
+  assert.throws(() => trsClaim([trsItem('2026-01-18', '200.00', '18.18'), trsItem('2026-03-10', '100.00', '9.09')]),
+    { code: 'tourist_refund.threshold_unsettled' });
+});
+
+test('the claim is made at least 30 minutes before a flight and 60 before a ship', () => {
+  const failing = (by, minutes) => trsClaim([trsItem('2026-03-10', '330.00', '30.00')], { departing_by: by,
+    minutes_before_departure: minutes }).failing_conditions;
+  assert.deepEqual([failing('aircraft', 30), failing('aircraft', 29), failing('ship', 60), failing('ship', 59)],
+    [[], ['presented_in_time'], [], ['presented_in_time']]);
+});
+
+test('wine refunds 29% of half its GST-inclusive price, and departures start on 1 November 2025', () => {
+  const r = trsClaim([trsItem('2026-03-10', '330.00', '30.00'), trsItem('2026-03-10', '100.00', '9.09', 'wine')]);
+  assert.deepEqual(r.amounts, { qualifying_price: '430.00', gst_refund: '39.09', wine_tax_refund: '14.50', total_refund: '53.59' });
+  assert.equal(r.items[1].wine_tax_borne, '14.5000');
+  assert.equal(trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-11-01' }).eligible, true);
+  assert.throws(() => trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-10-31' }),
+    { code: 'tourist_refund.departure_not_covered' });
+});
+
 // The command reads an item amount only from a decimal string of at most 32 characters.
 test('a tourist refund item amount longer than 32 characters is refused', () => {
   assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(27)}`, '30.00')]), { code: 'input.amount_invalid' });
