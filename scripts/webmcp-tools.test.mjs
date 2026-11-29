@@ -280,7 +280,10 @@ test('Coal LSL levy tool gives the levy test cases', async () => {
   // $9,500, the greater: $7,125.00 of eligible wages and $192.38 of levy (192.375 rounds up).
   const base = await levy.execute({ reportingMonth: '2026-09', branch: 'baseRate', baseRate: '6000', overtime: '3000', allowances: '500' });
   assert.deepEqual([base.section, base.eligibleWages, base.levy, base.greaterOf, base.formulaA, base.formulaB],
-    ['s 3B(1)', '7125', '192.38', 'B', '6000', '7125']);
+    ['s 3B(1)', '7125.00', '192.38', 'B', '6000.00', '7125.00']);
+  // 75% of $9,500.01 is $7,125.0075: shown to the cent, rounded half up, whilst the levy uses the exact figure.
+  const odd = await levy.execute({ reportingMonth: '2026-09', branch: 'baseRate', baseRate: '6000.01', overtime: '3000', allowances: '500' });
+  assert.deepEqual([odd.eligibleWages, odd.formulaA, odd.formulaB, odd.levy], ['7125.01', '6000.01', '7125.01', '192.38']);
   // A quarterly bonus does not count; a monthly one does.
   const bonus = { reportingMonth: '2026-09', branch: 'baseRate', baseRate: '6000' };
   const quarterly = await levy.execute({ ...bonus, bonuses: [{ amount: '1000', frequency: 'quarterly' }] });

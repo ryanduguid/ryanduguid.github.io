@@ -495,3 +495,12 @@ test('levyCents prices only non-negative whole quarter cents up to the ceiling',
   assert.equal(levyCents(MAX_WAGES_CENTS), Number((BigInt(MAX_WAGES_CENTS) * 27n + 500n) / 1000n));
   assert.throws(() => levyCents(MAX_WAGES_CENTS + 0.25), RangeError);
 });
+
+test('the CSV two-decimal wages round half up to the cent, as the page shows them', async () => {
+  const { centsText } = await import('../assets/levy-explanation.mjs');
+  // $4,000.00 base plus $2,000.10 overtime, grossed up: 450,007.5 cents. toFixed alone gave 4500.07.
+  assert.equal(centsText(450007.5), '4500.08');
+  assert.equal(centsText(1.5), '0.02');
+  assert.equal(centsText(450007), '4500.07');
+  assert.equal(centsText(0), '0.00');
+});

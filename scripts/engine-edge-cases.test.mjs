@@ -22,7 +22,8 @@ import { financeResult, financeSchedule } from '../assets/finance-schedule.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
 import { businessDays, businessDaysResult, parseHolidays } from '../assets/business-days.mjs';
 import { casualOvertime, casualOvertimeResult } from '../assets/casual-overtime.mjs';
-import { fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
+import { RULES, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
+import { PROPERTY_RULES, RESIDUAL_RULES } from '../assets/fbt-benefits.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
@@ -316,4 +317,8 @@ test('the FBT forms state a plug-in hybrid’s answers, a sale after the year an
     assert.throws(() => fbtBenefitResult({ dataset: { calculator } }, calculations, { aud: String, value: (name) => values[name], money: String }),
       { message: 'Choose a valuation rule.' }, calculator);
   }
+});
+
+test('every valuation rule the FBT engine accepts has a name and price field on the form', () => {
+  assert.deepEqual(Object.keys({ ...PROPERTY_RULES, ...RESIDUAL_RULES }).sort(), Object.keys(RULES).sort());
 });
