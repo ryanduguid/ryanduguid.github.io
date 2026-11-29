@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The ATO interest and penalties engine's refusals of malformed facts, and the page's wording of
-// inputs and results, past what the opening example, the differential cases and the form tests reach.
+// inputs and results, past what the opening example, the differential cases and the form tests reach; the WebMCP tool's rarer inputs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   atoPenaltiesInputsText, atoPenaltiesInterest, atoPenaltiesInterestResult,
 } from '../assets/ato-penalties-interest.mjs';
+import * as calculate from '../assets/business-calculators.mjs';
+import { calculatorTools } from '../assets/webmcp-tools.mjs';
 
 const money = (/** @type {number} */ value) => `$${value.toFixed(2)}`;
 const GIC = { question: 'gic', year: '2026-27', amount: '1000', due_date: '2026-10-01', to: '2026-11-30' };
@@ -96,4 +98,28 @@ test('early payment interest reports no days of interest when the payment is not
     'ep-due': '2025-11-21', 'ep-fsa': 'yes' });
   assert.deepEqual(late.rows.at(-1), ['Days of interest', '0 days']);
   assert.match(late.note, /^The payment was 7 days before the due day, not more than 14/);
+});
+
+const tools = calculatorTools(calculate);
+
+test('the penalties tool works a not-reasonably-arguable part with an accepted-way amount, an increase and a disclosure', async () => {
+  // TAA 1953 Sch 1 (https://www.legislation.gov.au/C1953A00001/latest/text): s 284-90 item 4 gives 25% of a shortfall over the
+  // threshold (the greater of $10,000 and 1% of $200,000 income tax) less the $4,000 treated in an accepted way, $4,000;
+  // the s 284-220 increase of 20% and the s 284-225 reduction of 20% for disclosure during an examination cancel out.
+  const r = await tools['ato-penalties-interest'].execute({ question: 'statement_penalty', incomeYear: '2026-27', statementDate: '2026-08-01',
+    significantGlobalEntity: false, incomeTaxPayable: '200000', parts: [{ shortfallAmount: '20000', behaviour: 'reasonable_care',
+      notReasonablyArguable: true, acceptedWayAmount: '4000', increase: true, disclosure: 'during_examination' }] });
+  assert.deepEqual([r.threshold, r.penalty], ['10000.00', '4000.00']);
+  const [part] = r.parts;
+  assert.deepEqual([part.shortfallAmount, part.acceptedWayAmount, part.aboveThreshold, part.basePercentage, part.basePenaltyAmount,
+    part.increasePercent, part.reduction], ['20000.00', '4000.00', true, 25, '4000.00', 20, '20%']);
+});
+
+test('the penalties tool applies a GIC payment on its day and an assumed rate after the published ones', async () => {
+  // GIC compounds daily from the due date (TAA 1953 s 8AAD, https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates):
+  // $10,000 for 30 days, then $5,000 less from 1 December for 62 days at 11.51% a year is $195.61.
+  const r = await tools['ato-penalties-interest'].execute({ question: 'gic', incomeYear: '2026-27', amount: '10000', dueDate: '2026-11-01',
+    toDate: '2027-01-31', assumedAnnualRate: '11.51', payments: [{ date: '2026-12-01', amount: '5000' }] });
+  assert.deepEqual([r.gic, r.paid, r.balance, r.days, r.assumedDays, r.assumedRatePercent], ['195.61', '5000.00', '5195.61', 92, 31, '11.51']);
+  assert.deepEqual(r.stretches.map((s) => [s.from, s.to, s.assumed]), [['2026-11-01', '2026-12-31', false], ['2027-01-01', '2027-01-31', true]]);
 });
