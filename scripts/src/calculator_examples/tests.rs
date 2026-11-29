@@ -449,9 +449,12 @@ fn keeps_each_llms_entry_its_own() {
 /// separated by `;`) and the words its sentence states for them, separated by `|`.
 const CONDITIONS: &str = r#"luxury-car-tax|call.0.lines.0.fuel_consumption_litres_per_100km=null|a car that is not a fuel-efficient vehicle
 luxury-car-tax|call.0.lines.1.fuel_consumption_litres_per_100km=null|a car that is not one either
-fbt-property|call.0.available="0"|The employer has no in-house benefit reduction left for the FBT year
-fbt-property|call.0.method="in-house-public-price";call.0.price="900"|identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given outside a salary packaging arrangement
+fbt-property|call.0.available="0"|The employee has no in-house benefit reduction left for the FBT year
+fbt-property|call.0.method="in-house-public-price";call.0.price="900";call.0.incomeUse="0"|identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given for private use outside salary packaging
 div7a-schedule|call.0.repayments=""|minimum repayment made on the last day of the income year
+fbt-car|call.0.accessories="0"|and no accessories
+fbt-car-parking|call.0.contribution="0"|with no employee contribution
+sole-trader|call.0.gst=false|not registered for GST
 fbt-car|call.0.reduced=false|not an exempt electric car, with its base value not yet reduced
 rental-property|call.0.ownership_share="1"|a wholly owned rental property
 franking-account|result.offset=62000;call.0.year="2025-26"|gets a $62,000 offset against its income tax for that year or a later one
@@ -467,7 +470,7 @@ concessional-catch-up|call.0.balance="450000"|was $450,000 at the end of the pre
 fbt-expense-payment|call.0.paid="250"|reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work
 leave-provisions|call.0.lines.0.settled_within_12_months=true|all expected to be taken within a year
 leave-provisions|call.0.lines.1.hours="400";call.0.lines.1.hourly_rate="52";call.0.lines.1.can_defer_settlement=false;call.0.lines.1.years_to_settlement=2;call.0.lines.1.salary_growth="0.03";call.0.lines.1.discount_rate="0.045"|400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate
-leave-provisions|call.0.lines.2.hours="120";call.0.lines.2.hourly_rate="38";call.0.lines.2.probability="0.40";call.0.lines.2.years_to_settlement=5;call.0.lines.2.salary_growth="0.035";call.0.lines.2.discount_rate="0.0425";call.0.plan_assets=false|120 hours at $38.00 an hour, 40% likely to vest, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either
+leave-provisions|call.0.lines.2.hours="120";call.0.lines.2.hourly_rate="38";call.0.lines.2.probability="0.40";call.0.lines.2.years_to_settlement=5;call.0.lines.2.salary_growth="0.035";call.0.lines.2.discount_rate="0.0425";call.0.lines.2.can_defer_settlement=true;call.0.plan_assets=false|120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either
 long-service-leave|call.0.excluded="0";call.0.taken="0";call.0.reason="redundancy"|with every day counting as service and no long service leave taken, and made redundant
 instant-asset-write-off|call.0.taxable_use="0.80"|its 80% taxable purpose share
 fuel-tax-credits|call.0.lines.0.use="heavy_vehicle_public_road"|for a heavy vehicle meeting the environmental criteria, on a public road,
