@@ -63,7 +63,7 @@ test('a missing amount and the Division 6E and adjusted percentage cases the eng
 });
 
 // Net income of $300 franking credits alone, with nothing streamed: nil does not fall short of nil, so ss 115-225(2) and 207-37(2)
-// apply no reduction, and s 207-57 allocates the whole credit (https://www.legislation.gov.au/C2004A05138/latest/text).
+// apply no reduction, and s 207-57 allocates the whole credit (https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/capital-gains/rateable-reduction).
 test('net income made only of franking credits is assessed, not refused', () => {
   const r = trustStreaming(trust({ other_trust_income: '100', franked_distributions: '700', franked_deductions: '700' }, [['100']]));
   assert.equal(r.netIncome, 300);
