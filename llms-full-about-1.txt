@@ -14,7 +14,7 @@ Source: https://duguid.com.au/about/
 
 # About Ryan Duguid
 
-I’m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 91 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (165 Excel LAMBDA functions) and Aus Accounting MCP, with primary sources visible.
+I’m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 92 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (165 Excel LAMBDA functions) and Aus Accounting MCP, with primary sources visible.
 
 I hold a Bachelor of Commerce (Accounting) from the University of Newcastle, am a Provisional CA ANZ Member, am SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO), and am a Xero Certified Specialist, Level 3. My LinkedIn profile is linkedin.com/in/ryan-duguid.
 

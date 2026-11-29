@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Seventy free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Seventy-one free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 29 November 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
 
-Search 70 calculators
+Search 71 calculators
 
 ## Pricing, planning and loans
 
@@ -77,6 +77,7 @@ Search 70 calculators
 - Long service leave calculator One employee’s long service leave under each state and territory’s Act: the leave to take now, or the weeks payable when employment ends for a given reason and their value, each step cited.
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
 - Workers compensation premium calculator A 2026-27 premium from the declared wages and the insurer’s rate under each state and territory’s scheme, with GST, duty and the actual wages adjustment, each step cited.
+- Age pension calculator One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.
 - Super lump sum tax The components of a super lump sum and the most tax each part can bear, for members and death benefits, 2020-21 to 2026-27.
 - SMSF tax calculator A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.
 - Redundancy and ETP withholding The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.
@@ -160,6 +161,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
+- Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - Super lump sum tax: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
