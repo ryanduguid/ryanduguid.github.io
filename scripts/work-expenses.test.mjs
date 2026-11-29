@@ -131,7 +131,7 @@ test('log book: Lana, the 5 year life, 12 weeks and a log book that still repres
   refused(log({ total_kilometres: '0', business_kilometres: '0' }), 'work_expenses.fact_conflict');
 });
 
-test('a repeating business use percentage keeps 40 digits, as the command does', () => {
+test('a repeating business use fraction rounds the deduction to the cent from the exact fraction', () => {
   // 1/12 of 6 cents is exactly half a cent, which shows as 1 cent.
   assert.equal(work(log({ business_kilometres: '1', total_kilometres: '12', car_expenses: '0.06' })).amounts.deduction, '0.01');
   // 1/3 of $100 is $33.333..., 33.33 to the cent.

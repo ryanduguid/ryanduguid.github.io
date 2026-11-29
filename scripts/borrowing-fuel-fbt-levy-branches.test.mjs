@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The borrowing expenses accounting column, the fuel tax credit basic heavy vehicle rows and
-// refusals, the FBT loan and meal entertainment forms and the levy's annual salary branch: cases
-// the pages' opening examples reach only in the browser, or not at all.
+// refusals, the FBT loan and meal entertainment forms, the levy's annual salary branch and the
+// contractor and employee comparison's super, GST and section 12(3) answers: cases the pages'
+// opening examples reach only in the browser, or not at all.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { borrowingAccounting, borrowingFormInput, borrowingInputsText, borrowing
 import { fuelTaxCredits, fuelTaxCreditsResult } from '../assets/fuel-tax-credits.mjs';
 import { fbtBenefitResult } from '../assets/fbt-benefit-forms.mjs';
 import { compute, computeEntry } from '../assets/levy-form.mjs';
+import { contractorEmployee, contractorEmployeeResult, contractorFormInput } from '../assets/contractor-employee.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const borrowingForm = readFileSync('_includes/calculators/borrowing-expenses.html', 'utf8');
@@ -206,4 +208,48 @@ test('the borrowing page gives nil for a year after the loans end, and no note b
   assert.equal(borrowingInputsText({ year: '2017-18', loans: [loan({ loan_start: '2017-07-01' })], accounting: [
     { amount: '1000', annual_rate: '6', payments: '12', balloon_percent: '0', qualifying_asset: false }] }, aud),
   '2017-18; loan 1: $1,600.00 of borrowing expenses from 1 July 2017, contract to 2 July 2045, 100% income use, $1,000.00 borrowed at 6% over 12 monthly payments');
+});
+
+// The super guarantee rate for 2025-26 is 12% (the ATO's 'Super guarantee',
+// https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee, read 29 November 2026).
+// $100,000 salary for 38 hours a week with 4 weeks' annual leave at a 17.5% loading that is not ordinary time earnings and
+// 2 weeks' other leave: loading $100,000 x 4/52 x 17.5% = $1,346.15, wages $101,346.15, super $12,000. The contractor at $60
+// an hour works 38 x 46 = 1,748 hours for $104,880; every element of s 12(3) holds, so super is 12%, $12,585.60.
+test('the contractor and employee comparison counts super in payroll tax and workers compensation only when told to', () => {
+  const contractorForm = readFileSync('_includes/calculators/contractor-employee.html', 'utf8');
+  const form = (changes) => formReader(contractorForm, { year: '2025-26', hours: '38', salary: '100000',
+    'annual-leave': '4', 'other-leave': '2', loading: '17.5', 'loading-qualifying': 'no', 'payroll-rate': '5', 'payroll-super': 'yes',
+    'wc-rate': '2', 'wc-super': 'no', rate: '60', 'non-labour': '0', expenses: '0', 'own-super': '0', gst: 'yes', credits: 'no',
+    individual: 'yes', delegate: 'no', result: 'no', 'contractor-payroll': 'yes', 'contractor-wc': 'yes', ...changes });
+  const result = (changes) => contractorEmployeeResult(form(changes), aud);
+  const labourShare = (changes) => contractorEmployee(contractorFormInput(form(changes))).labourShare;
+  const rows = (r) => new Map(r.rows);
+  // Payroll tax at 5% with super, workers compensation at 2% without: employee $5,667.31 and $2,026.92, cost $121,040.38;
+  // contractor $5,873.28 and $2,097.60, plus GST of $10,488 it cannot claim, cost $135,924.48.
+  const payrollSuper = result({});
+  assert.equal(rows(payrollSuper).get('Employee: payroll tax'), '$5,667.31');
+  assert.equal(rows(payrollSuper).get('Employee: workers compensation'), '$2,026.92');
+  assert.equal(rows(payrollSuper).get('Contractor: payroll tax'), '$5,873.28');
+  assert.equal(rows(payrollSuper).get('Contractor: workers compensation'), '$2,097.60');
+  assert.equal(rows(payrollSuper).get('Contractor: GST, not claimable'), '$10,488.00');
+  assert.deepEqual(payrollSuper.rows[payrollSuper.principal], ['Cost to the business: employee less contractor', '-$14,884.10']);
+  // The other way round, with the GST claimed: employee $5,067.31 and $2,266.92, contractor $5,244.00 and $2,349.31.
+  const wcSuper = result({ 'payroll-super': 'no', 'wc-super': 'yes', credits: 'yes' });
+  assert.equal(rows(wcSuper).get('Employee: payroll tax'), '$5,067.31');
+  assert.equal(rows(wcSuper).get('Employee: workers compensation'), '$2,266.92');
+  assert.equal(rows(wcSuper).get('Contractor: payroll tax'), '$5,244.00');
+  assert.equal(rows(wcSuper).get('Contractor: workers compensation'), '$2,349.31');
+  assert.equal(rows(wcSuper).get('Contractor: GST, claimed back as a credit'), '$10,488.00');
+  assert.deepEqual(wcSuper.rows[wcSuper.principal], ['Cost to the business: employee less contractor', '-$4,378.53']);
+  // A contract with an entity, for a result: no super, and the note names both failed elements.
+  const entity = result({ individual: 'no', result: 'yes' });
+  assert.equal(rows(entity).get('Contractor: super guarantee under section 12(3), not owed'), '$0.00');
+  assert.match(entity.note, /no super guarantee: the contract is not with the person as an individual; the contract is for a result\. The/);
+  // No fee: a labour share of nil, so labour is not more than half the fee, and the employee costs more.
+  const nothing = result({ rate: '0', gst: 'no' });
+  assert.equal(rows(nothing).get('Contractor: GST, none as not registered'), '$0.00');
+  assert.match(nothing.note, /no super guarantee: labour is not more than half the fee\. If labour is still the main thing/);
+  assert.deepEqual(nothing.rows[nothing.principal], ['Cost to the business: employee less contractor', '$121,040.38']);
+  // The labour share the agent tool reports: all of the fee, exactly half when $52,440 of it is not labour, and nil with no fee.
+  assert.deepEqual([labourShare({}), labourShare({ 'non-labour': '52440' }), labourShare({ rate: '0' })], [100, 50, 0]);
 });
