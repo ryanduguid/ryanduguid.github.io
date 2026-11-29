@@ -63,8 +63,11 @@ const max = (/** @type {Q} */ x, /** @type {Q} */ y) => (gt(y, x) ? y : x);
 const percent = (/** @type {number} */ rate) => q(BigInt(rate), 100n);
 const ZERO = q(0n);
 const SCALES = new Map(Object.entries(RESIDENT_SCALES));
-/** A non-negative amount in cents, half up, as a number. @param {Q} value */
-const toCents = ([n, d]) => Number((n * 2n + d) / (2n * d));
+/** Cents, half up (away from zero), as a number. @param {Q} value */
+const toCents = ([n, d]) => {
+  const whole = ((n < 0n ? -n : n) * 2n + d) / (2n * d);
+  return Number(n < 0n ? -whole : whole);
+};
 
 /** The tax at a scale of [dollars the band starts above, rate per cent] on an amount in cents. */
 function scaleTax(/** @type {number[][]} */ scale, /** @type {Q} */ income) {
