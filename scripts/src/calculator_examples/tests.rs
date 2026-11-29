@@ -484,7 +484,28 @@ salary-packaging|result.taxableBefore=69000;call.0.typeOne="0";call.0.meals="0"|
 gst-adjustments|call.1.intended_or_former_application="0.90";call.1.actual_application="0.60"|an intended creditable use of 90% and an actual creditable use of 60%
 gst-adjustments|call.1.gst_exclusive_value="3000";call.1.relates_to_business_finance=false;call.1.tax_period_months=3|It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021
 gst-margin-scheme|call.0.agreed=true;call.0.associate=false|The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate
-hourly|call.1="0"|with no profit added"#;
+hourly|call.1="0"|with no profit added
+pcg-2021-4|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
+pcg-2021-4|call.0.factor3=false|without the remuneration benchmark
+pcg-2021-4-allocation|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
+pcg-2021-4-allocation|call.0.factor3=false|without the remuneration benchmark
+pcg-2021-4-allocation|call.0.recipients.0.deductions="0";call.0.recipients.0.other="0"|with no deductions or other income
+pcg-2021-4-allocation|call.0.recipients.1.kind="base-rate-company"|an associated base rate company
+gic-payment-plan|result.assumedDays=0|at the rate the ATO publishes for each quarter
+psi-determination|call.0.mainly=true;call.0.determination=false|whose income is mainly a reward for their personal skills, with no determination in force
+psi-determination|call.0.payers.0.result=true;call.0.payers.0.tools=true;call.0.payers.0.defects=true;call.0.payers.1.amount="0";call.0.payers.2.amount="0";call.0.payers.3.amount="0";call.0.payers.4.amount="0"|by a single payer to produce a result, supplying their own tools and liable to fix defects
+cgt-concessions|call.0.business="yes"|carrying on a business
+cgt-concessions|call.0.used="0"|With no earlier choices made
+casual-overtime|call.0.lines.0.overtime=false|more ordinary hours on a Saturday
+casual-overtime|call.0.lines.1.overtime=true|With the award clearly setting the ordinary hours, the overtime is left out
+cash|call.1.0.receipts="0";call.1.0.payments="0";call.1.1.receipts="0";call.1.1.payments="0";call.1.2.receipts="0";call.1.2.payments="0";call.1.3.receipts="0";call.1.3.payments="0";call.1.4.receipts="0";call.1.4.payments="0";call.1.5.receipts="0";call.1.5.payments="0";call.1.6.receipts="0";call.1.6.payments="0";call.1.7.receipts="0";call.1.7.payments="0";call.1.8.receipts="0";call.1.8.payments="0";call.1.9.receipts="0";call.1.9.payments="0";call.1.10.receipts="0";call.1.10.payments="0";call.1.11.receipts="0";call.1.11.payments="0";call.1.12.payments="0"|with no cash in or out until a $1,000.00 receipt in its last week
+first-home-owner-grant|call.0.facts.person=true;call.0.facts.citizen=true;call.0.facts.first=true|An adult first home buyer who is an Australian citizen or permanent resident
+first-home-owner-grant|call.0.facts.residence=true|Living in it for the continuous period the grant requires
+division-296|call.0.child=false;call.0.settlement=false;call.0.died=false|no exception applying
+vehicle-class|call.0.body="passenger";call.0.credit="full"|a passenger car with 5 seats
+vehicle-class|call.0.credit="full"|for a fully creditable purpose
+foreign-surcharge|call.0.type="individual";call.0.status="other"|a foreign individual holding a temporary visa, or none
+foreign-surcharge|call.1.use="residential"|of residential property"#;
 
 /// Each site example states the conditions its figures rest on, each beside the case
 /// value it describes: the test fails when the words or that value change alone.
