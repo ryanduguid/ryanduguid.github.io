@@ -829,6 +829,14 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+// The payroll tax grouping page's rows (its tests are at the end of this file).
+const ptgAud = (/** @type {string} */ v) => Number(v).toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+Object.assign(INPUTS, { payrollGroupAmounts: (x) => calculations.payrollGroupInputsText(x, (value) => value.toLocaleString('en-AU',
+  { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`, australian_deduction: (v) => `deduction on Australian wages ${ptgAud(v)}`,
+  group_deduction: (v) => `group deduction ${ptgAud(v)}`, dge_deduction: (v) => `designated group employer’s deduction ${ptgAud(v)}`,
+  excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
+  taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1310,6 +1318,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {

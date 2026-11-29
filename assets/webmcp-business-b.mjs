@@ -1,14 +1,15 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (9 calculators):
+// WebMCP tool descriptors for Business Calculators Cohort B (10 calculators):
 // 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
-// first home owner grant, PAYG instalments, payroll tax, salary against dividends,
+// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping, salary against dividends,
 // SGC and Payday Super, and staff cost. Imported by assets/webmcp-tools.mjs.
 
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
 } from './webmcp-business-b-payroll.mjs';
+import { payrollTaxGroupTool } from './webmcp-payroll-tax-group.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {import('./webmcp-tools.mjs').Schema} Schema */
@@ -408,12 +409,12 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
 }
 
 /**
- * Business Calculators Cohort B (9 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort B (10 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool'
  *   | 'capitalWorks' | 'POOL_YEARS' | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG'
  *   | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES' | 'paygInstalment' | 'payrollTax' | 'salaryDividend'
- *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'>} calculate
+ *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroup' | 'PAYROLL_GROUP_YEARS'>} calculate
  */
 export function businessCohortBTools(kit, calculate) {
   return {
@@ -423,6 +424,7 @@ export function businessCohortBTools(kit, calculate) {
     'first-home-owner-grant': firstHomeOwnerGrantTool(kit, calculate),
     'payg-instalments': paygInstalmentsTool(kit, calculate.paygInstalment),
     'payroll-tax': payrollTaxTool(kit, calculate.payrollTax),
+    'payroll-tax-group': payrollTaxGroupTool(kit, calculate),
     'salary-dividend': salaryDividendTool(kit, calculate.salaryDividend),
     'sgc-payday': sgcPaydayTool(kit, calculate),
     staff: staffCostTool(kit, calculate.staffCost),

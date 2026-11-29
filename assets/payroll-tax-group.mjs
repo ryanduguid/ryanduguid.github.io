@@ -547,6 +547,12 @@ export function payrollTaxGroup(call) {
   return result;
 }
 
+/** The group and its amounts, flat, as the page's boundary cases state them. @param {Record<string, unknown>} call */
+export function payrollGroupAmounts(call) {
+  const r = /** @type {any} */ (payrollTaxGroup(call));
+  return { group: r.group.join(', '), ...r.amounts };
+}
+
 /** @returns {never} */
 function belowDeduction() {
   return refuse('payroll_tax_group.dge_wages_below_deduction', 'The designated group employer\'s taxable wages are less than the deduction it takes: the Act\'s formula would go below nil, and the Act does not say where the rest goes.');

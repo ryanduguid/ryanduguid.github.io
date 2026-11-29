@@ -83,6 +83,7 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1265,6 +1266,15 @@ const MUTATIONS = [
   { ...stockEngine, name: 'Trading stock $5,000 limit exclusive', find: 'const available = canChoose && difference <= LIMIT;', replace: 'const available = canChoose && difference < LIMIT;' },
   { ...stockEngine, name: 'Trading stock medium entity in 2020-21', find: "return year !== '2020-21';", replace: 'return true;' },
   { ...stockEngine, name: 'Trading stock lowest takes the highest', find: 'if (!best || value.cents < best[1].cents) best = [i, value];', replace: 'if (!best || value.cents > best[1].cents) best = [i, value];' },
+  { ...payrollGroup, name: 'Payroll tax group control at 50% exactly', find: 'cmp(fraction(item.percent), HALF) > 0', replace: 'cmp(fraction(item.percent), HALF) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group NSW threshold $1,250,000', find: "case 'nsw': return [whole(1200000)", replace: "case 'nsw': return [whole(1250000)" },
+  { ...payrollGroup, name: 'Payroll tax group Victorian phase-out at a third', find: 'div(over(3000000), whole(2))', replace: 'div(over(3000000), whole(3))' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland $1 in $8', find: 'div(over(1300000), whole(7))', replace: 'div(over(1300000), whole(8))' },
+  { ...payrollGroup, name: 'Payroll tax group SA phased rate at 5%', find: 'coefficient * 495n', replace: 'coefficient * 500n' },
+  { ...payrollGroup, name: 'Payroll tax group WA deduction needs a designated employer', find: "dge !== null || place === 'wa'", replace: 'dge !== null' },
+  { ...payrollGroup, name: 'Payroll tax group liable at the threshold itself', find: 'floored && cmp(gaw, base) <= 0', replace: 'floored && cmp(gaw, base) < 0' },
+  { ...payrollGroup, name: 'Payroll tax group Tasmanian top bracket at $2,000,000', find: 'cmp(gaw, whole(2000000)) > 0', replace: 'cmp(gaw, whole(2000000)) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland excess past a member\'s wages', find: 'least(left, persons[p].taxable)', replace: 'left' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },
@@ -1538,6 +1548,7 @@ const SHARED = [
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
+  'scripts/payroll-tax-group-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/ato-penalties-interest-engine-differential.json',
