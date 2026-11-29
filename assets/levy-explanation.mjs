@@ -4,6 +4,9 @@
 export const money = (cents) =>
   (cents / 100).toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 
+/** Cents as a two-decimal dollar string, rounded half up to the cent first (toFixed alone rounds the binary value, so a half cent can drop). */
+export const centsText = (cents) => (Math.round(cents) / 100).toFixed(2);
+
 export function explainLevyResult(result) {
   if (result.branch === 'pre-2024') {
     return `The pre-January-2024 casual method applied this month, before the

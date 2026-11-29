@@ -693,6 +693,7 @@ export function levyTools({ computeEntry, levyCents }) {
         return {
           section: result.branch, reportingMonth: fields.reportingMonth,
           eligibleWages: cent(result.eligibleWagesCents), levy: dollars(levyCents(result.eligibleWagesCents) / 100),
+          // computeEntry sets formulaA, formulaB and winner together, so Number() never sees undefined here.
           ...(result.winner ? { formulaA: cent(Number(result.formulaA)), formulaB: cent(Number(result.formulaB)), greaterOf: result.winner } : {}),
           ...(result.ignored?.length ? { ignored: result.ignored } : {}),
           rate: '2.7%', currency: 'AUD', source: 'https://duguid.com.au/tools/coal-lsl-levy/',
