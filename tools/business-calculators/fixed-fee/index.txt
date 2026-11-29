@@ -32,6 +32,10 @@ GST at 10% is added to the fee when you tick the box, and the fee including GST 
 
 The fixed fee pricing calculator prices one piece of work. For several services or entities, price each and add the fees. It does not suggest a market rate, allow for work beyond the hours you estimated, or decide whether your supply is taxable: add GST only if you are registered for GST and the supply is taxable.
 
+## Worked example
+
+A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

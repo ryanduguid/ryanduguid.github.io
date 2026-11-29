@@ -96,6 +96,10 @@ The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, fr
 
 Not covered: a business of letting; a company, trust or other entity; letting part of a dwelling or at less than market rent; GST on short stays; the 4% rate for build to rent or short-term traveller accommodation; vacant land under section 26-102; a tax loss under Division 36; and the Medicare levy, the surcharge, offsets and study loan repayments. The calculator never derives construction expenditure from a price or a valuation. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Have a registered tax agent confirm the result before you lodge.
 
+## Worked example
+
+For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of -$10,893.33. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

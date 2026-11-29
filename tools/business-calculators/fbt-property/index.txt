@@ -32,6 +32,10 @@ This page opens on the desk example in section 17.3 of the ATO’s guide for emp
 
 The calculator does not decide whether a property fringe benefit arises or whether property is in-house. Nor does it apply an exemption, such as property consumed on your premises on a working day (section 41), a minor benefit (section 58P) or an eligible work-related item such as a portable electronic device (section 58X). It does not value airline transport (paragraph 42(1)(ab)), a car property benefit, whose otherwise deductible amount follows the car substantiation rules, a benefit provided jointly to an employee and an associate, whose reduction is limited to the employee’s interest, or an expense payment, which has its own calculator. It does not check the declaration the otherwise deductible rule needs (paragraph 44(1)(c)) or work out the employee’s deduction. It values one benefit: the $1,000 in-house reduction is for all of an employee’s in-house fringe benefits in the year, so enter what the others have not used. It stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+A desk the employer sells to the public for $900, given to an employee who pays $500, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -55,6 +55,10 @@ The calculator does not work out a due date. An annual review fee is due 2 month
 
 Not covered: due dates and received dates before 1 July 2026 or after 30 June 2027, including a fee due in one financial year and received in the next, because the sources read do not settle which year’s indexed amount applies; upfront review fees; deregistration and the review fee exceptions in subsection 1351(4); registered schemes, notified foreign passport funds, small transferring financial institutions and CCIVs; registered Australian bodies and foreign companies; credit licensee late fees; fee waivers and reviews of a late fee; and the industry funding levy. Check the amount against ASIC’s invoice before you pay.
 
+## Worked example
+
+An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

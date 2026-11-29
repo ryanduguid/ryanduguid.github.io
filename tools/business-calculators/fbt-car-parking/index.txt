@@ -34,6 +34,10 @@ The method is the employer’s choice, made by election for every method but the
 
 Apart from the threshold test, the calculator does not decide whether a car parking benefit arises. It does not check that a car was parked for more than 4 hours between 7 am and 7 pm at premises the employer controls near the employee’s primary place of employment, that the car was used to travel between home and work that day, and that a facility is a commercial parking station within 1 km by the shortest practicable route. It does not check that a fee is representative (sections 39AA and 39AB) or set at arm’s length (subsection 39E(2)), or that an election, valuer’s report or register is valid; it checks only a register’s age, not the 10% increase rule in subsection 39GF(3). Nor does it check that the numbers of employees and spaces behind the spaces method’s reduction are representative (subsection 39FB(6)). Under the station, market value and average cost methods it takes contributions off in total, which is right only where no benefit’s contribution is more than that benefit’s value: an excess on one benefit does not reduce another. It does not apply exemptions, such as the small business exemption in section 58GA, the exempt employers or the disabled persons’ parking exclusion. It values one work car park: under the commercial parking station method it takes one value for every benefit, and under the spaces method one group of spaces sharing a daily rate amount and availability period. It does not split the value between Type 1 and Type 2 benefits, gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the FBT year ending 31 March 2027. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

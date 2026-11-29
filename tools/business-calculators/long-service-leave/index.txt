@@ -37,6 +37,10 @@ The calculator gives an estimate under one Act for one employee, and no legal ad
 
 The figures follow the Acts read 19 November 2026; Queensland, South Australia and Tasmania rechecked 24 November 2026. A future date assumes they are unchanged. Confirm the result with the state or territory’s long service leave regulator or a lawyer before relying on it.
 
+## Worked example
+
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

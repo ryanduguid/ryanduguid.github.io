@@ -32,6 +32,10 @@ Section 8.8 of the ATO’s guide for employers works a $50,000 loan at 4% for th
 
 The calculator does not decide whether a loan fringe benefit arises or whether an exemption in section 17 applies, such as a loan at an arm’s length rate by a lender to the public or an advance for work expenses accounted for within 6 months. It does not treat deferred or unpaid interest, which can be a further loan or a debt waiver fringe benefit, a loan made before 1 July 1986 or a housing loan made before 3 April 1986, which can take a lower rate, a car loan, whose otherwise deductible amount follows the car substantiation rules in subsection 19(1), or a loan provided jointly to an employee and an associate. It does not work out the employee’s deduction, and it does not check the declaration the rule requires. A loan fringe benefit carries no GST credit, so it is grossed up at the Type 2 rate, 1.8868; this calculator stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statutory interest rate with $2,000 of interest accrued, has a $2,135 gross taxable value; at 60% income-producing use, the otherwise deductible rule cuts it to $854. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

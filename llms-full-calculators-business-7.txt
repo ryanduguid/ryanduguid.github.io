@@ -251,6 +251,10 @@ The calculator gives an estimate for one entity’s income year from 1 July 2025
 
 Confirm the figures with the ATO’s instructions or a registered tax agent before relying on them.
 
+## Worked example
+
+For 2025-26, a public company whose franking account opens at $10,000 and closes at -$80,000 owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

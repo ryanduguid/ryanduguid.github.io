@@ -56,6 +56,10 @@ The calculator does not decide whether the business is entitled to a credit: you
 
 Fuel acquired after 19 November 2026, when the rates were read, carries a warning to check the ATO’s rates page for a change since. Confirm the result with the ATO’s fuel tax credit tools or a registered tax or BAS agent before relying on it.
 
+## Worked example
+
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator opens on these inputs.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
