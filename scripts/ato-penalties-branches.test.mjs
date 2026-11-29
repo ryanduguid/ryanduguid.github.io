@@ -117,9 +117,12 @@ test('the penalties tool works a not-reasonably-arguable part with an accepted-w
 
 test('the penalties tool applies a GIC payment on its day and an assumed rate after the published ones', async () => {
   // GIC compounds daily from the due date (TAA 1953 s 8AAD, https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates):
-  // $10,000 for 30 days, then $5,000 less from 1 December for 62 days at 11.51% a year is $195.61.
+  // 11.51% a year (1151/3,650,000 a day) to 31 December 2026, the assumed 10.00% (1000/3,650,000) after it. The engine
+  // applies the payment on its day before that day's charge (s 8AAC(3)). In cents: 1,000,000 x (1 + 1151/3,650,000)^30,
+  // less 500,000 on 1 December, x (1 + 1151/3,650,000)^31 x (1 + 1000/3,650,000)^31 = 518,895.80, so a balance of
+  // $5,188.96 and GIC of $188.96. The published rate on the 31 assumed days would give $195.61; the charge before the payment, $190.56.
   const r = await tools['ato-penalties-interest'].execute({ question: 'gic', incomeYear: '2026-27', amount: '10000', dueDate: '2026-11-01',
-    toDate: '2027-01-31', assumedAnnualRate: '11.51', payments: [{ date: '2026-12-01', amount: '5000' }] });
-  assert.deepEqual([r.gic, r.paid, r.balance, r.days, r.assumedDays, r.assumedRatePercent], ['195.61', '5000.00', '5195.61', 92, 31, '11.51']);
+    toDate: '2027-01-31', assumedAnnualRate: '10.00', payments: [{ date: '2026-12-01', amount: '5000' }] });
+  assert.deepEqual([r.gic, r.paid, r.balance, r.days, r.assumedDays, r.assumedRatePercent], ['188.96', '5000.00', '5188.96', 92, 31, '10.00']);
   assert.deepEqual(r.stretches.map((s) => [s.from, s.to, s.assumed]), [['2026-11-01', '2026-12-31', false], ['2027-01-01', '2027-01-31', true]]);
 });
