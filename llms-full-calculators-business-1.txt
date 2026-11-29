@@ -40,7 +40,7 @@ Search 69 calculators
 
 ## Division 7A, FBT, professional firms and GIC
 
-- Division 7A loan calculator Minimum yearly repayment, interest and principal on one amalgamated loan.
+- Check this year’s Division 7A minimum repayment Division 7A loan calculator: the minimum yearly repayment, interest and principal on one amalgamated loan.
 - FBT car calculator Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or operating cost method.
 - FBT car parking calculator Whether car parking fringe benefits arise against the $11.48 threshold, and their taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.
 - FBT expense payment calculator Taxable value of an expense payment fringe benefit, external with the otherwise deductible rule or in-house by the in-house rules, for the FBT year ending 31 March 2027.
@@ -48,11 +48,11 @@ Search 69 calculators
 - Meal entertainment calculator Taxable value of meal entertainment fringe benefits by the 50/50 split or 12-week register method, for the FBT year ending 31 March 2027.
 - FBT property calculator Taxable value of a property fringe benefit by the in-house or external rules, with the otherwise deductible rule and the $1,000 in-house reduction, for the FBT year ending 31 March 2027.
 - Vehicle classifier Whether a vehicle is a car, and what follows for the car limit, the GST credit, luxury car tax, FBT and records.
-- PCG 2021/4 risk scorer The ATO’s risk zone for a professional firm profit allocation, after both gateways.
-- PCG 2021/4 allocation Each recipient’s tax on a professional firm’s profit, the effective tax rate and the ATO’s risk zone.
+- Score a profit allocation’s risk zone PCG 2021/4 risk scorer: the ATO’s risk zone for a professional firm profit allocation, after both gateways.
+- Work out each recipient’s tax on a firm’s profit PCG 2021/4 allocation: each recipient’s tax on a professional firm’s profit, the effective tax rate and the ATO’s risk zone.
 - GIC payment plan calculator What a tax debt costs by equal instalments, against paying it now, with GIC compounding daily.
 - ATO penalties and interest calculator GIC and SIC by day and quarter, the failure to lodge penalty, statement penalties with increases and reductions, and the interest the ATO pays, all before remission.
-- Division 7A loan schedule calculator A complying Division 7A loan year by year over 7 or 25 years: each minimum repayment, the interest, extra repayments and any shortfall taken to be a dividend.
+- Model a Division 7A loan’s full schedule Division 7A loan schedule calculator: a complying loan year by year over 7 or 25 years, with each minimum repayment, the interest, extra repayments and any shortfall taken to be a dividend.
 - Division 296 tax calculator One person’s Division 296 tax on superannuation earnings for 2026-27, above $3 million and above $10 million.
 - PSI rules checker Whether the personal services income rules apply, step by step through Divisions 84 to 87.
 
@@ -80,8 +80,8 @@ Search 69 calculators
 - Casual and overtime pay calculator Gross pay from the base rate, casual loading and penalty and overtime rates you enter, and the super guarantee on ordinary time earnings.
 - Contractor against employee calculator The cost to a business and the take-home pay of the same person engaged as an employee or as a contractor, and when section 12(3) still makes the super guarantee payable.
 - 13-week cash forecast Weekly closing cash from opening cash, receipts and payments, with one delayed receipt and a funding gap against a buffer. Save, load and export as CSV.
-- SGC and Payday Super calculator When a Payday Super contribution is due, how many days late it was, and one employee’s super guarantee charge, each step cited.
-- Payday Super cashflow calculator Each payday’s super guarantee due date under Payday Super against the old quarterly date, and the peak extra working capital for a quarter of 2026-27.
+- Check whether a Payday Super contribution was late SGC and Payday Super calculator: when a Payday Super contribution is due, how many days late it was, and one employee’s super guarantee charge, each step cited.
+- Plan the extra cash Payday Super needs Payday Super cashflow calculator: each payday’s super guarantee due date under Payday Super against the old quarterly date, and the peak extra working capital for a quarter of 2026-27.
 - Long service leave calculator One employee’s long service leave under each state and territory’s Act: the leave to take now, or the weeks payable when employment ends for a given reason and their value, each step cited.
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
 - Workers compensation premium calculator A 2026-27 premium from the declared wages and the insurer’s rate under each state and territory’s scheme, with GST, duty and the actual wages adjustment, each step cited.
@@ -131,7 +131,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
-- Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
+- Check this year’s Division 7A minimum repayment: https://duguid.com.au/tools/business-calculators/div7a/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
@@ -139,11 +139,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
-- PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
-- PCG 2021/4 allocation: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
+- Score a profit allocation’s risk zone: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
+- Work out each recipient’s tax on a firm’s profit: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
-- Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
+- Model a Division 7A loan’s full schedule: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
@@ -162,8 +162,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Contractor against employee calculator: https://duguid.com.au/tools/business-calculators/contractor-employee/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- Payday Super cashflow calculator: https://duguid.com.au/tools/business-calculators/payday-cashflow/
+- Check whether a Payday Super contribution was late: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Plan the extra cash Payday Super needs: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
