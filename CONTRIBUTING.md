@@ -597,12 +597,17 @@ that fills `{call.0.year}` or `{result.tax}` from the first case, the one the fo
 opens on (`{path|n}` copies a number as it is; other numbers are money, negatives in
 brackets, and ISO dates read as long dates). `{checked}` gives the calculator's
 `checked` date, so a figure that rests on a rate or threshold set each year names its
-year or an as-at date. `{path=expected:words}` states the typed words only while the case
-holds `expected` there, so an assumption such as residency or a gross-up type stays the
-case's. Only `call.`, `result.` and `checked` are read, never a case's hand-written title,
-input or output. The builder refuses an empty value, an amount finer than a cent, a
-control character, a currency sign, a digit in any script and a number word before
-'per cent' or a currency word typed outside a placeholder, except a reference after
+year or an as-at date; a `checked` that is not a `YYYY-MM-DD` date is refused.
+`{path=expected:words}` states the typed words only while the case holds exactly
+`expected` there (`true`, `false` and `null` only as those JSON values), so an
+assumption such as residency or a gross-up type stays the case's. `{path<0:words}`
+states the typed words only while the amount there is negative, so a bracketed
+amount can say it is a loss. Only `call.`,
+`result.` and `checked` are read, never a case's hand-written title, input or output.
+The builder refuses an empty value, an amount finer than a cent, a control character,
+one of the listed currency signs (`$`, `＄`, `﹩`, `€`, `£`, `¥`), a character Rust counts
+as a digit and a number word before 'per cent' or a currency word typed outside a
+placeholder. It has no number-word parser, so check typed words by eye. It allows a reference after
 `Division`, `section`, `label`, `ITAA`, `type` and the like (`Division 7A`,
 `section 12(3)`, `label 1E`, `type 1`). It
 also refuses an `llms.txt` URL listed twice or text after an entry's example. After editing

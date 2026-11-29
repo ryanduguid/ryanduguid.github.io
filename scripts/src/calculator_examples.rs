@@ -160,7 +160,7 @@ const NUMBER_WORDS: [&str; 32] = [
 ];
 const UNITS: [&str; 6] = ["percent", "%", "dollar", "dollars", "cent", "cents"];
 
-/// Text typed outside a placeholder may hold no currency sign, no digit in any script
+/// Text typed outside a placeholder may hold none of `CURRENCY`, no `char::is_numeric`
 /// and no number word before a unit, except in a reference: a word after one of
 /// `REFERENCES` that starts with an ASCII digit and holds only ASCII letters, digits,
 /// brackets and hyphens.
@@ -197,18 +197,29 @@ fn typed(text: &str) -> Result<Piece> {
 
 /// `{path=expected:words}` states `words`, typed, when the case holds `expected` at
 /// `path`, and fails otherwise, so an assumption the sentence names stays the case's.
+/// `true`, `false` and `null` match only those JSON values, never the text `"true"`.
 fn condition(value: &Value, expected: &str, words: &str) -> Result<Piece> {
     let held = match value {
         Value::String(text) => text.clone(),
         other => other.to_string(),
     };
-    match held == expected {
+    let literal = matches!(expected, "true" | "false" | "null");
+    match held == expected && !(literal && value.is_string()) {
         true => typed(words),
-        false => Err(format!("expects {expected} but the case holds {held}")),
+        false => Err(format!("expects {expected} but the case holds {value}")),
     }
 }
 
-/// Fill `{path}`, `{path|n}` and `{path=expected:words}` from the case: only its
+/// `{path<0:words}` states `words`, typed, when the case holds a negative amount at
+/// `path`, so a bracketed amount can say it is a loss and stays one.
+fn negative(value: &Value, words: &str) -> Result<Piece> {
+    match piece(value, false) {
+        Some(Piece::Cents(cents)) if cents < 0 => typed(words),
+        _ => Err(format!("expects a negative amount but the case holds {value}")),
+    }
+}
+
+/// Fill `{path}`, `{path|n}`, `{path=expected:words}` and `{path<0:words}` from the case: only its
 /// `call.` and `result.` paths and the calculator's `checked` date, never its
 /// hand-written title, input or output. Amounts show cents only when one does.
 fn render(template: &str, case: &Value) -> Result<String> {
@@ -221,6 +232,9 @@ fn render(template: &str, case: &Value) -> Result<String> {
         let (path, claim) = field
             .split_once('=')
             .map_or((field, None), |(p, c)| (p, Some(c)));
+        let (path, sign) = path
+            .split_once("<0:")
+            .map_or((path, None), |(p, w)| (p, Some(w)));
         let (path, plain) = path.strip_suffix("|n").map_or((path, false), |p| (p, true));
         if !(path == "checked" || path.starts_with("call.") || path.starts_with("result.")) {
             return Err(format!(
@@ -228,14 +242,20 @@ fn render(template: &str, case: &Value) -> Result<String> {
             ));
         }
         let value = lookup(case, path).ok_or(format!("has no case value for {{{field}}}"))?;
-        pieces.push(match claim {
-            Some(claim) => {
+        if path == "checked" && value.as_str().and_then(|t| t.parse::<jiff::civil::Date>().ok()).is_none() {
+            return Err(format!("cannot state {{{field}}}: {value} is not a date"));
+        }
+        pieces.push(match (claim, sign) {
+            (Some(claim), _) => {
                 let (expected, words) = claim.split_once(':').ok_or(format!(
                     "has no words after the expected value in {{{field}}}"
                 ))?;
                 condition(value, expected, words).map_err(|e| format!("{{{field}}} {e}"))?
             }
-            None => {
+            (None, Some(words)) => {
+                negative(value, words).map_err(|e| format!("{{{field}}} {e}"))?
+            }
+            (None, None) => {
                 figure = true;
                 piece(value, plain).ok_or(format!("cannot state {{{field}}}"))?
             }
@@ -286,8 +306,11 @@ fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
                 continue;
             };
             let mut case = calculator["rows"][0].clone();
-            if let (Some(row), Some(checked)) = (case.as_object_mut(), calculator.get("checked")) {
-                row.insert("checked".to_owned(), checked.clone());
+            if let Some(row) = case.as_object_mut() {
+                row.remove("checked");
+                if let Some(checked) = calculator.get("checked") {
+                    row.insert("checked".to_owned(), checked.clone());
+                }
             }
             let rendered = match example.as_str() {
                 Some(text) => render(text, &case),

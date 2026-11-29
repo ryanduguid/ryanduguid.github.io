@@ -48,7 +48,7 @@ fn reads_only_the_call_the_result_and_the_checked_date() {
         "gst": {"example": "As at {checked}, {result.gst}.", "checked": "2026-11-13",
             "rows": [{"call": ["110"], "result": {"gst": 10}}]},
         "margin": {"example": "As at {checked}, {result.gst}.",
-            "rows": [{"call": ["110"], "result": {"gst": 10}}]}});
+            "rows": [{"call": ["110"], "result": {"gst": 10}, "checked": "2026-11-13"}]}});
     let dir = site(&business, GST);
     let (examples, failures) = collect(dir.path()).unwrap();
     assert_eq!(
@@ -59,6 +59,18 @@ fn reads_only_the_call_the_result_and_the_checked_date() {
         failures,
         ["_data/calculator_cases.json: margin: worked example has no case value for {checked}"]
     );
+    for (checked, shown) in [
+        (json!("2026-02-30"), r#""2026-02-30""#),
+        (json!("November 2026"), r#""November 2026""#),
+        (json!("2026"), r#""2026""#),
+        (json!(20261116), "20261116"),
+    ] {
+        let case = json!({"result": {"tax": 5}, "checked": checked});
+        assert_eq!(
+            render("As at {checked}, {result.tax}.", &case).unwrap_err(),
+            format!("cannot state {{checked}}: {shown} is not a date")
+        );
+    }
 }
 
 #[test]
@@ -76,6 +88,14 @@ fn names_an_assumption_only_when_the_case_holds_it() {
         say("{call.0.resident=false:foreign resident} {result.tax}").unwrap_err(),
         "{call.0.resident=false:foreign resident} expects false but the case holds true"
     );
+    let text = json!({"call": [{"flag": "true", "none": "null"}], "result": {"tax": 5}});
+    for (key, literal) in [("flag", "true"), ("none", "null")] {
+        let field = format!("{{call.0.{key}={literal}:words}}");
+        assert_eq!(
+            render(&format!("{field} {{result.tax}}"), &text).unwrap_err(),
+            format!("{field} expects {literal} but the case holds \"{literal}\"")
+        );
+    }
     assert_eq!(
         say("{call.0.residency=resident} {result.tax}").unwrap_err(),
         "has no words after the expected value in {call.0.residency=resident}"
@@ -87,6 +107,28 @@ fn names_an_assumption_only_when_the_case_holds_it() {
     assert_eq!(
         say("{call.0.residency=resident:A resident}.").unwrap_err(),
         "states no figure from its case"
+    );
+}
+
+#[test]
+fn names_a_loss_only_when_the_amount_is_negative() {
+    let case = case();
+    assert_eq!(
+        render("Net rent of {result.loss}{result.loss<0:, a loss}.", &case).unwrap(),
+        "Net rent of ($1,234.50), a loss."
+    );
+    for (field, held) in [
+        ("result.tax", "17520"),
+        ("call.0.year", r#""2026-27""#),
+    ] {
+        assert_eq!(
+            render(&format!("{{result.loss}}{{{field}<0:, a loss}}"), &case).unwrap_err(),
+            format!("{{{field}<0:, a loss}} expects a negative amount but the case holds {held}")
+        );
+    }
+    assert_eq!(
+        render("{result.loss}{result.loss<0: a loss of 5%}", &case).unwrap_err(),
+        r#"{result.loss<0: a loss of 5%} types a figure outside a placeholder: " a loss of 5%""#
     );
 }
 
