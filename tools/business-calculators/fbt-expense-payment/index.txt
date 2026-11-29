@@ -32,6 +32,10 @@ This page opens on the first example in section 9.4 of the ATO’s guide for emp
 
 The calculator does not decide whether an expense payment fringe benefit arises or whether an exemption applies, such as a no-private-use declaration (section 20A), accommodation away from home (section 21), car expenses (section 22) or the exemptions in Division 13. It does not apply the otherwise deductible rule to an in-house expense payment (subparagraph 24(1)(b)(i)): choose 0% and $0 for one. It does not value airline transport, a car expense, whose otherwise deductible amount follows the car substantiation rules, an expense paid for an employee and an associate jointly, whose reduction is limited to the employee’s interest, the reduction for entertainment of others in section 63A, the living-away-from-home food reduction in section 63, or several payments for the same expenditure (subsection 22A(4)). It does not check the documentary evidence, declaration or travel diary the otherwise deductible rule needs (paragraphs 24(1)(c) to (e)) or work out the employee’s deduction. It values one benefit: the $1,000 in-house reduction is for all of an employee’s in-house fringe benefits in the year, so enter what the others have not used. Goods or services you buy and give an employee, or buy on your credit card, are property or residual benefits, not expense payments. It stops at the taxable value and does not gross it up or work out FBT. Confirm the figures with the ATO’s guide or a registered tax agent.
 
+## Worked example
+
+An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
