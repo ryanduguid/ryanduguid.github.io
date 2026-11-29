@@ -86,8 +86,9 @@ function businessDaysAfter(day, n, excluded) {
  * the usual period, 7 business days after it (s 6(1), s 18C(1)(c)(i)), or a longer period in the
  * table in s 18C(2): item 1, the extended usual period of 20 business days, for the first
  * contribution to a fund after the employee starts or the employer stops paying another fund;
- * item 2, the usual period for the next regular payday, for out-of-cycle earnings; item 3, the
- * later of 20 business days after the payday and 20 business days starting the day after an
+ * item 2, for out-of-cycle earnings, the usual period for the next scheduled payday if the
+ * employer actually paid regular qualifying earnings that day; item 3, the later of 20 business
+ * days after the payday and 20 business days starting the day after an
  * exceptional circumstances determination is made. Item 4 is not applied. Where more than one item
  * applies, the fund has to the end of the latest (s 18C(2); ATO LCR 2026/2 Example 9). Item 3
  * never ends before item 1, so items 1 and 2, and items 2 and 3, are the only pairs to offer.
