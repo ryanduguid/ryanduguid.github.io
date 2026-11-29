@@ -4,7 +4,8 @@
 // The rental property engine's refusals of malformed input, and the page's wording of a disposal, nil
 // capital works and assets, and each capital works rate. Every refusal code and amount agrees with the
 // australian-accounting v1.4.0 release binary's rental-property command on the same input. The rental and PSI
-// WebMCP tools' optional fields follow.
+// WebMCP tools' optional fields follow, then rows and refusals of the CGT, small business concessions, sole trader
+// against company, DASP tax, depreciation working and Division 7A schedule pages that other suites do not reach.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,6 +13,12 @@ import { rentalProperty } from '../assets/rental-property.mjs';
 import { rentalPropertyResult } from '../assets/rental-property-result.mjs';
 import * as calculate from '../assets/business-calculators.mjs';
 import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { capitalGain, cgtEventOf, cgtResult } from '../assets/cgt.mjs';
+import { cgtConcessionsResult } from '../assets/cgt-concessions.mjs';
+import { soleTraderCompanyResult } from '../assets/sole-trader-company.mjs';
+import { daspTax, daspTaxResult } from '../assets/dasp-tax.mjs';
+import { citation, formatUse, place, years } from '../assets/depreciation-working.mjs';
+import { div7aSchedule, div7aScheduleResult } from '../assets/div7a.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const BASE = { ownership_share: '1', acquired: '2020-07-01', disposed: null, days_available: 330, section_26_50_applies: false,
@@ -156,4 +163,142 @@ test('the rental tool turns a second-hand asset acquired after 9 May 2017 on the
     depreciatingAssets: [{ declineInValue: '500', acquiredDate: '2020-07-01', firstUsedDate: '2020-07-01', heldWhenFirstUsed: false,
       residenceOrPrivateUse: false, lowValuePool: false, newPremisesException }] })).amounts.decline_in_value;
   assert.deepEqual([await decline(true), await decline(false)], ['500.00', '0.00']);
+});
+
+const cgtForm = readFileSync('_includes/calculators/cgt.html', 'utf8');
+const cgtPage = (changes = {}, ticked = []) => cgtResult(formReader(cgtForm, changes), (name) => ticked.includes(name), aud);
+const cgtRows = (changes = {}, ticked = []) => new Map(cgtPage(changes, ticked).rows);
+
+// Section 115-100(a): a complying super fund's discount is 33 1/3%, so the opening example's $289,755
+// gain leaves $193,170; a trust's result says its beneficiaries apply their own discount (Subdivision 115-C).
+test('the CGT page shows a super fund’s third discount and a trust’s note', () => {
+  const fund = cgtRows({ entity: 'super' });
+  assert.deepEqual([fund.get('CGT discount of 33 1/3%'), fund.get('Net capital gain')], ['$96,585.00', '$193,170.00']);
+  // Section 115-10: a company gets no discount, and an asset acquired after 21 September 1999 is not indexed (s 114-1).
+  assert.equal(cgtRows({ entity: 'company', acquired: '2005-07-01', 'buying-date': '2005-07-01' }).get('Method'),
+    'Other method: no discount and no indexation (sections 102-5 and 115-25)');
+  assert.match(cgtPage({ entity: 'trust' }).note, /; a beneficiary grosses up their share of a discounted gain and applies their own discount \(Subdivision 115-C\)$/);
+});
+
+// Proceeds equal to the $206,245 cost base: no gain by the discount method, a loss by indexation that
+// is not a capital loss (s 104-10(4) compares the reduced cost base), so section 104-10 gives nil.
+test('proceeds equal to the cost base give no capital gain or loss', () => {
+  const rows = cgtRows({ proceeds: '206245' });
+  assert.equal(rows.get('Method'), 'No capital gain or loss (section 104-10)');
+  assert.deepEqual([rows.get('Net capital gain'), rows.has('By the indexation method instead')], ['$0.00', false]);
+});
+
+test('the CGT page refuses an unknown kind of asset, an answer on moving in and a date before 1985', () => {
+  assert.throws(() => cgtPage({ kind: 'boat' }), { message: 'Choose what kind of asset it is.' });
+  assert.throws(() => cgtPage({ acquired: '1984-12-31' }), { message: 'Enter the date of the purchase contract as a date.' });
+  const event = cgtEventOf(formReader(cgtForm), () => false);
+  assert.throws(() => capitalGain({ ...event, acquired: undefined }), { message: 'Enter the date of the purchase contract as a date.' });
+  assert.throws(() => cgtPage({ ...HOME, practicable: 'maybe' }, ['away-1-rented']), { message: 'Choose whether you moved in as soon as practicable.' });
+});
+
+// A home rented from 1 July 2020 to its sale, not treated as the main residence: section 118-192 takes
+// it to be acquired then for its $600,000 market value, so the cost base is $600,000 + $12,500 selling
+// costs - $255 capital works deductions = $612,245, and the $496,000 sale is a $116,245 capital loss over
+// 1 July 2020 to 1 August 2025 inclusive: 5 years of 365 days, 1 leap day, 31 days and the last day.
+const HOME = { kind: 'home', acquired: '2015-07-01', event: '2025-07-01', purchased: '2015-07-01', sold: '2025-08-01', 'moved-in': '2015-07-01',
+  'improvement-1': '0', 'improvement-1-date': '', buying: '0', 'buying-date': '', practicable: 'yes', 'away-1-from': '2020-07-01',
+  'away-1-to': '2025-08-01', market: '600000' };
+test('a home first rented whilst away restates the absence and is taken to be acquired at its market value', () => {
+  const r = cgtPage(HOME, ['away-1-rented']);
+  assert.match(r.inputs, /; settled 1 July 2015 and 1 August 2025, moved in 1 July 2015 as soon as practicable; away 1 July 2020 to 1 August 2025, rented, not treated as the main residence; market value at first use to produce income \$600,000\.00$/);
+  const rows = new Map(r.rows);
+  assert.deepEqual([rows.get('Home first used to produce income (section 118-192)'), rows.get('Cost base'), rows.get('Capital loss'),
+    rows.get('Ownership period, settlement to settlement')],
+  ['Applies: taken to be acquired on 1 July 2020 for $600,000.00', '$612,245.00', '$116,245.00', `${(5 * 365 + 1 + 31 + 1).toLocaleString('en-AU')} days, 1,858 not the main residence`]);
+  const notChosenOrRented = cgtPage({ ...HOME, practicable: 'no', 'away-1-from': '2020-07-01', 'away-1-to': '2020-07-31' }, ['away-1-choose']);
+  assert.match(notChosenOrRented.inputs, /moved in 1 July 2015; away 1 July 2020 to 31 July 2020, not rented, treated as the main residence/);
+});
+
+const concessionsForm = readFileSync('_includes/calculators/cgt-concessions.html', 'utf8');
+const concessions = (changes) => cgtConcessionsResult(formReader(concessionsForm, changes), aud);
+// Section 152-15: net CGT assets of $5,000,000 are not more than $6,000,000. Subparagraph 152-35(2)(b)(ii)
+// with a longer period allowed ends the active asset test period at the day the business ceased.
+test('the concessions page restates a ceased business, retirement, incapacity and a company’s stakeholders', () => {
+  const r = concessions({ ceased: '2025-06-30', extension: 'yes', retiring: 'yes', incapacitated: 'yes', 'net-assets': '5000000' });
+  assert.match(r.inputs, /; active for 3,000 days, business ceased 30 June 2025 with a longer period allowed; born 14 August 1975, retiring, permanently incapacitated;/);
+  const rows = new Map(r.rows);
+  assert.equal(rows.get('Maximum net asset value test (section 152-15)'), '$5,000,000.00, not more than $6,000,000: met');
+  assert.match(rows.get('Active asset test (section 152-35)'), /^Active for 3,000 of the 4,138 days from 3 March 2014 to 30 June 2025,/);
+  assert.match(concessions({ ceased: '2025-06-30', extension: 'no' }).inputs, /; active for 3,000 days, business ceased 30 June 2025; born /);
+  assert.match(concessions({ entity: 'company', significant: 'yes', fifteen: 'yes' }).inputs,
+    /; a significant individual just before the sale, one for 15 years of ownership;/);
+  assert.equal(new Map(concessions({ passive: 'affiliate', business: 'no' }).rows).get('Passively held asset (subsection 152-10(1A) or (1B))'),
+    'Yes, as you answered');
+  assert.throws(() => concessions({ born: '1899-12-31' }), { message: 'Enter the date of birth as a date.' });
+  assert.throws(() => cgtConcessionsResult((name) => (name === 'born' ? undefined : formReader(concessionsForm)(name)), aud),
+    { message: 'Enter the date of birth as a date.' });
+});
+
+// 2026-27, a base rate entity: super guarantee 12% of $20,000 = $2,400; company tax 25% of $17,600 =
+// $4,400; the franking credit on a $10,000 dividend is $10,000 x 25/75 = $3,333.33; super tax 15% of
+// $2,400 = $360. The owner's tax on the salary is nil and the credit exceeds the tax on the dividend, so
+// the total is $4,400 + $360 - $1,481.18 refunded = $3,278.82, $307.02 more than the sole trader's $2,971.80.
+test('sole trader against company: a franking refund, no offset at 30%, Division 293 and equal totals', () => {
+  const s = { year: '2026-27', profit: '40000', takenOut: '30000', salary: '20000', baseRate: true, offset: true };
+  const low = new Map(soleTraderCompanyResult(s, aud).rows);
+  assert.deepEqual([low.get('Company: super guarantee at 12% of the salary'), low.get('Company: tax at 25% on $17,600.00'),
+    low.get('Company: franking credit on it'), low.get('Super fund: contributions tax and Division 293 tax'),
+    low.get('Owner: refund of franking credits on the dividend'), low.get('Company structure: total tax'), low.get('Company total is more by')],
+  ['$2,400.00', '$4,400.00', '$3,333.33', '$360.00', '$1,481.18', '$3,278.82', '$307.02']);
+  const plain = soleTraderCompanyResult({ ...s, baseRate: false, offset: false }, aud);
+  assert.match(plain.inputs, /company tax at 30%, does not qualify for the small business income tax offset$/);
+  assert.match(plain.note, /\. The sole trader gets no small business income tax offset, as you said the business does not qualify/);
+  // A $200,000 salary with a $24,000 super guarantee and a $100,000 dividend: income over $250,000 (s 293-20).
+  assert.match(soleTraderCompanyResult({ ...s, profit: '400000', takenOut: '300000', salary: '200000' }, aud).note,
+    /\. Division 293 tax is counted in the super tax$/);
+  assert.deepEqual(soleTraderCompanyResult({ ...s, profit: '0', takenOut: '0', salary: '0' }, aud).rows.at(-1), ['The totals are equal', '$0.00']);
+});
+
+// DASP Tax Act s 5(3): 65% on the $10,000 taxed element = $6,500, leaving $4,500 of $11,000; s 5(1): 35%
+// of $1,000 and 45% of $1,000 = $800. A blank untaxed element is nil, so an unclaimed money roll-over is taken.
+test('the DASP tax page works the working holiday maker and ordinary rates from the form', () => {
+  const form = (fields) => (name) => ({ 'dasp-free': '1000', 'dasp-taxed': '10000', 'dasp-untaxed': '', 'dasp-year': '2025-26', whm: '', unclaimed: '', ...fields })[name];
+  const whm = daspTaxResult(form({ whm: 'yes', unclaimed: 'yes' }), aud);
+  assert.equal(whm.inputs, '2025-26; tax free component $1,000.00; taxed element $10,000.00; untaxed element $0.00; working holiday maker contributions; unclaimed money roll-over');
+  assert.deepEqual([whm.rows[2], whm.rows[4], whm.rows[5]], [['Element taxed in the fund, at 65%', '$6,500.00'],
+    ['Departing Australia superannuation payment tax', '$6,500.00'], ['Net payment', '$4,500.00']]);
+  assert.equal(whm.note, 'Working holiday maker contributions: 65% on each element (section 5(3))');
+  const ordinary = daspTaxResult(form({ 'dasp-free': '0', 'dasp-taxed': '1000', 'dasp-untaxed': '1000', whm: 'no', unclaimed: 'no' }), aud);
+  assert.match(ordinary.inputs, /; no working holiday maker contributions$/);
+  assert.deepEqual(ordinary.rows[4], ['Departing Australia superannuation payment tax', '$800.00']);
+  // A question left unanswered is left out of the input, which the command refuses.
+  assert.throws(() => daspTaxResult(form({ whm: 'no' }), aud), { code: 'input.missing_field' });
+  for (const given of [null, [], 'x']) assert.throws(() => daspTax(given), { code: 'input.not_object' }, String(given));
+});
+
+test('the depreciation working names 1 year, an industry row, a 2-place use and a life without an instrument', () => {
+  assert.deepEqual([years('1'), formatUse(6255n), place({ table: 'A', division: 'RETAIL TRADE', section: 'Shops', path: [] })],
+    ['1 year', '62.55', 'Retail trade / Shops']);
+  const runs = [{ method: 'prime-cost', lines: [{ yearEnd: 2027, days: 365, opening: 30_000n, decline: 30_000n, deduction: 30_000n, closing: 0n }] }];
+  const base = { cost: 30_000n, start: '2026-07-01', use: 10_000n, runs, link: 'L' };
+  assert.equal(citation({ ...base, entry: null, source: null, life: '1' }), 'Effective life 1 year, entered for this working and not taken '
+    + 'from a row of the determination. Cost $300.00, first used or installed ready for use on 1 July 2026. Prime cost: decline in value for 2026-27 $300.00. Working: L');
+  // A row from a determination the page has no commencement for: cited by its register number alone, with no 40-95(2) note.
+  const entry = { table: 'A', division: 'RETAIL TRADE', section: 'Shops', path: [], asset: 'Tills' };
+  assert.ok(citation({ ...base, entry, source: { register_id: 'F2000L00001', title: 'Old Determination', read: '2026-11-13' }, life: '4' })
+    .startsWith('Effective life 4 years: ‘Tills’ (Retail trade / Shops), Schedule 2 to the Old Determination (F2000L00001), read on 13 November 2026. Cost'));
+});
+
+// A $100,000 loan made in 2022-23 on a 25-year term: the first year's funding dividend at a 47% marginal
+// rate, franked at 25%, is the $9,584.87 minimum x 0.75 / 0.53 = $13,563.495..., rounded up to $13,563.50.
+test('a Division 7A schedule on a 25-year term works franked funding dividends', () => {
+  const loan = { made: '2022-10-01', amount: '100000', term: '25', assumedRate: '8.77', repayments: '', marginalRate: '47', franking: '25',
+    lodgment: false, refinanced: false, interposed: false };
+  const r = div7aScheduleResult(loan, aud);
+  assert.match(r.inputs, /, 25-year term secured by a registered mortgage, .*, funding dividends franked at 25% at a 47% marginal rate$/);
+  assert.deepEqual([r.table[0][4], r.table[0][9]], ['$9,584.87', '$13,563.50']);
+  assert.equal(div7aScheduleResult({ ...loan, marginalRate: '' }, aud).table[0][9], 'Not worked');
+  // Unfranked, D(1 - 0.47) = R: $9,584.87 / 0.53 = $18,084.660..., rounded up.
+  assert.match(div7aScheduleResult({ ...loan, franking: 'unfranked' }, aud).inputs, /, funding dividends unfranked at a 47% marginal rate$/);
+  assert.equal(div7aScheduleResult({ ...loan, franking: 'unfranked' }, aud).table[0][9], '$18,084.67');
+  // $1,000 repaid on 30 June 2024 with interest at 8.27% for 365 of 2023-24's 366 days, $82.47: no
+  // projection and no shortfall, so no note.
+  const repaid = div7aScheduleResult({ ...loan, amount: '1000', term: '7', repayments: '1082.47', marginalRate: '' }, aud);
+  assert.deepEqual([repaid.note, repaid.principal, repaid.rows[2]], [undefined, 0, ['Interest at the benchmark rates', '$82.47']]);
+  assert.throws(() => div7aSchedule({ ...loan, repayments: 5 }), { message: 'Enter the repayments as amounts separated by semicolons.' });
 });
