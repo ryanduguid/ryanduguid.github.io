@@ -721,6 +721,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
             break;
+          case 'gst-corrections':
+            result = calculate.gstCorrectionsResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;

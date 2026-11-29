@@ -218,14 +218,14 @@
     "tools/business-calculators/gst-adjustments/index.html": [
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
     ],
+    "tools/business-calculators/gst-corrections/index.html": [
+      "f033b81e877fabc39a3df69a9c258946a6ce5ecdfdf7d278ba6ab339da19176e"
+    ],
     "tools/business-calculators/gst-margin-scheme/index.html": [
       "ec555031c5a0e1514ebd29f37e8e3448f7627e7db8e11ab56ef27b65819b7694"
     ],
     "tools/business-calculators/gst/index.html": [
       "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
-    ],
-    "tools/business-calculators/help-to-buy/index.html": [
-      "13186b8b4afdf84e0336a030d5cd58964b75cdbcdc93926eb408db6bcced9520"
     ],
     "tools/business-calculators/hire-purchase/index.html": [
       "7720b82998f9b38df278dba68cc0ef4ea831e426bdb1bfc7415c83818263e622"
@@ -476,7 +476,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "9c514ac5ed65b709aa17e712b75ec5ffdee4e3b301513eae4160247ca4326137"
+    "sitemap.xml": "13a2073b9b730c49a28daf9f2354d3cf5186afd4add27ee18cb183efb8f8576c"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

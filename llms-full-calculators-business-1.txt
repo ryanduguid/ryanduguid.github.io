@@ -14,7 +14,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Seventy free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Seventy-one free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 29 November 2026, the newest of the calculators’ source checks.
 
@@ -101,6 +101,7 @@ Search 71 calculators
 
 ## Indirect taxes, ATO deadlines and ASIC
 
+- GST corrections calculator Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed.
 - PAYG instalments calculator The quarterly PAYG instalment from the notified amount, a varied amount, instalment income times the rate, or a varied rate with its credit.
 - Objection deadline checker The last day to object to an income tax or FBT assessment, an amended assessment or another ATO decision, with the weekend rule.
 - Tax invoice generator A printable tax invoice or RCTI made in your browser and checked against section 29-70 of the GST Act: GST at one-eleventh with the rounding rules, the ABN check digit and the $1,000 recipient rule.
@@ -179,6 +180,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/

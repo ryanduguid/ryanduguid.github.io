@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_help_to_buy', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 92);
+  assert.equal(registered.length + 2, 93);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2523,6 +2523,89 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+test('the GST corrections tool works both worksheets with and without their optional facts', async () => {
+  const tool = tools['gst-corrections'];
+  const debit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '12500', withinPeriodOfReview: true,
+    complianceActivity: false, commissionerPermits: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false, scopeConfirmed: true });
+  assert.deepEqual([debit.may_correct, debit.failing_conditions, debit.debit_error_time_limit, debit.source],
+    [false, ['below_value_limit'], '2026-08-31', 'https://duguid.com.au/tools/business-calculators/gst-corrections/']);
+  const credit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'credit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28' });
+  assert.deepEqual([credit.may_correct, credit.failing_conditions, 'debit_error_time_limit' in credit], [false, ['within_period_of_review'], false]);
+  const claim = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20', earlierAttributableReturnGiven: true,
+    section29105Election: true, supplierReviewEndedWithoutInvoice: true, supplierGstAccountedFor: 'full', specialAttribution: false,
+    section9310Exception: false, scopeConfirmed: true });
+  assert.deepEqual([claim.claimable, claim.entitlement_ends], [true, '2029-10-28']);
+  const unheld = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20' });
+  assert.deepEqual([unheld.claimable, unheld.failing_conditions], [false, ['tax_invoice_held']]);
+  await assert.rejects(tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20', scopeConfirmed: false }), /scope/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed or negative one is refused
+// with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the GST corrections tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['gst-corrections'];
+  const debit = { worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '4000', withinPeriodOfReview: true };
+  const credit = { worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20' };
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  assert.equal((await tool.execute(debit)).may_correct, true);
+  assert.equal((await tool.execute(credit)).claimable, true);
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['debit', /input must be an object/], [7, /input must be an object/],
+    [{}, /worksheet is required/], [without(debit, 'year'), /year is required/], [{ ...debit, extra: 1 }, /extra is not an input/],
+    ...['worksheet', 'year', 'errorKind', 'supplierGstAccountedFor'].flatMap((key) => [null, 7, 'other', '', true]
+      .map((value) => [{ ...(key === 'supplierGstAccountedFor' ? credit : debit), [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors'].flatMap((key) =>
+      [null, 20241001, '-', 'abc', [], {}, '1e3'].map((value) => [{ ...debit, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['supplyValue', 'returnDue', 'taxInvoiceHeldFrom', 'returnGiven', 'assessmentDate'].flatMap((key) =>
+      [null, 500, '-1', '', 'not_held'].map((value) => [{ ...credit, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['withinPeriodOfReview', 'complianceActivity', 'specialAttribution', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...(key === 'specialAttribution' ? credit : debit), [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...debit, currentGstTurnover: '-1500000' }, /currentGstTurnover does not match/],
+    ...['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors'].map((key) =>
+      [without(debit, key), new RegExp(`^${key} is required for the error-correction worksheet[.]$`)]),
+    ...['supplyValue', 'returnDue', 'returnGiven', 'assessmentDate'].map((key) =>
+      [without(credit, key), new RegExp(`^${key} is required for the credit-time-limit worksheet[.]$`)]),
+    [{ ...credit, netDebitErrors: '999999' }, /^netDebitErrors is not an input of the credit-time-limit worksheet\.$/],
+    [{ ...debit, supplyValue: '500' }, /^supplyValue is not an input of the error-correction worksheet\.$/],
+    [{ ...debit, section9310Exception: false }, /^section9310Exception is not an input of the error-correction worksheet\.$/],
+    [{ ...debit, earlierPeriodStart: '2025-02-30' }, /./], [{ ...debit, lodged: '2026-07-01' }, /./],
+    [{ ...debit, earlierReturnDue: '2024-09-30' }, /./], [{ ...debit, lodged: '2025-02-27', earlierReturnDue: '2025-02-28' }, /./],
+    [{ ...credit, returnGiven: '2025-13-01' }, /./], [{ ...credit, specialAttribution: true }, /./],
+    [{ ...credit, section9310Exception: true }, /./], [{ ...debit, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+// The worked example's sentence states each fact its answer rests on: the tool, given those facts alone (the year is the
+// financial year of the day lodged), gives the sentence's answer.
+test('the GST corrections tool gives the worked example’s answer from the facts its sentence states', async () => {
+  const sentence = JSON.parse(readFileSync(new URL('../_data/calculator_examples.json', import.meta.url), 'utf8'))['gst-corrections'];
+  assert.equal(sentence, 'A $4,000 net debit error from the tax period starting 1 October 2024, whose return was due 28 February 2025, may be '
+    + 'corrected in a return lodged 28 December 2025 with $1,500,000 of current GST turnover: the time limit is 31 August 2026. It assumes the '
+    + 'return is lodged within the earlier assessment’s period of review, with no compliance activity notified, and that the error was not '
+    + 'corrected before, was not reckless or intentional and is neither a credit that ceased under Division 93 nor an amount the Commissioner '
+    + 'need not refund under section 105-65.');
+  const r = await tools['gst-corrections'].execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit',
+    netDebitErrors: '4000', earlierPeriodStart: '2024-10-01', earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000',
+    withinPeriodOfReview: true, complianceActivity: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false });
+  assert.deepEqual([r.may_correct, r.debit_error_time_limit], [true, '2026-08-31']);
 });
 
 // GST Regulations regs 168-5.04 and 168-5.10(3) and WET Regulations reg 25-5.03, read 29 November 2026.

@@ -686,6 +686,8 @@ export { gstCreditablePurposeChange, gstAnnualApportionment, gstFinancialAcquisi
 export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
   HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
 export { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText, percentFraction, GST_WORKSHEETS } from './gst-adjustments-page.mjs';
+export { gstErrorCorrection, gstCreditTimeLimit, gstCorrection, gstCorrectionsResult, gstCorrectionsFormInput, gstCorrectionsInputsText,
+  GST_CORRECTION_YEARS, GST_CORRECTION_WORKSHEETS } from './gst-corrections.mjs';
 export { smsfTax, smsfTaxResult, smsfFormInput, smsfInputsText, SMSF_YEARS } from './smsf-tax.mjs';
 export { tradingStock, tradingStockResult, tradingStockFormInput, tradingStockInputsText, TRADING_STOCK_YEARS } from './trading-stock.mjs';
 export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputsText, PREPAYMENT_YEARS } from './prepayments.mjs';
