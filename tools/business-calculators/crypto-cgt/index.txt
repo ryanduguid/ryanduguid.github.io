@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 
 # Crypto CGT calculator
 
-The capital gain or loss when you sell crypto or swap it for another crypto asset, 2025-26 and 2026-27: parcels first in, first out, the 12-month discount and losses, each step cited.
+The CGT on a crypto sale or swap in 2025-26 or 2026-27, by parcel, with each step cited.
 
 Published 29 November 2026. Last checked 29 November 2026.
 
@@ -14,11 +14,13 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 A resident individual’s sale or swap of one crypto asset
 
+Date of the sale or swap
+
 Income year of the sale or swap 2026-27 2025-26
 
 What happened Sold for money, goods or services Swapped for another crypto asset
 
-Date of the sale or swap Units disposed of Sale price, or the market value of the crypto received in a swap (AUD) Fees on the sale or swap (AUD) Units of the crypto received, for a swap Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
+Units disposed of Sale price, or the market value of the crypto received in a swap (AUD) Fees on the sale or swap (AUD) Units of the crypto received, for a swap Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
 ## Parcels bought, oldest first
 
