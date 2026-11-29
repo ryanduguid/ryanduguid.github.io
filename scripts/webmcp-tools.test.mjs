@@ -75,9 +75,9 @@ const levy = levyTools({ computeEntry, levyCents }).levy;
 test('each business calculator tool is keyed by the form that registers it', () => {
   for (const key of Object.keys(tools)) {
     const form = readFileSync(new URL(`../_includes/calculators/${key}.html`, import.meta.url), 'utf8');
-    assert.ok(form.includes(`<form class="calculator-split" data-calculator="${key}">`)
-      || form.includes(`<form class="calculator-split" data-calculator="${key}" `)
-      || form.includes(`<form data-calculator="${key}">`), key);
+    assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`)
+      || form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}" `)
+      || form.includes(`<form method="dialog" data-calculator="${key}">`), key);
   }
 });
 
@@ -481,7 +481,7 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     'calculate_residency_days', 'check_lodgment_required']);
   for (const [key, t] of Object.entries(individual)) {
     const form = readFileSync(new URL(`../_includes/calculators/${key}.html`, import.meta.url), 'utf8');
-    assert.ok(form.includes(`<form class="calculator-split" data-calculator="${key}">`), key);
+    assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`), key);
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
     for (const name of t.inputSchema.required) assert.ok(name in t.inputSchema.properties, `${t.name} ${name}`);

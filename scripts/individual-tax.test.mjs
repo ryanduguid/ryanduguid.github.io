@@ -1621,13 +1621,13 @@ const incomeTaxPage = (fields) => {
 const pageRow = (result, label) => result.rows.find(([name]) => name === label)?.[1];
 
 test('the net medical expenses form opens on the values its tests use and states its differential count', () => {
-  const form = incomeTaxHtml.slice(incomeTaxHtml.indexOf('<form class="calculator-split" data-calculator="net-medical-expenses">'));
+  const form = incomeTaxHtml.slice(incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="net-medical-expenses">'));
   assert.deepEqual(formDefaults(form.slice(0, form.indexOf('</form>'))), NET_MEDICAL_DEFAULTS);
   assert.match(incomeTaxHtml, new RegExp(`net-medical-expenses-tax-offset on ${netMedicalFixture.cases.length.toLocaleString('en-AU')} cases`));
 });
 
 const conversionPage = (fields = {}) => {
-  const start = incomeTaxHtml.indexOf('<form class="calculator-split" data-calculator="foreign-income-conversion">');
+  const start = incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="foreign-income-conversion">');
   const form = { ...formDefaults(incomeTaxHtml.slice(start, incomeTaxHtml.indexOf('</form>', start))), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   return individualResult('foreign-income-conversion', (name) => {
@@ -1639,7 +1639,7 @@ foreignIncomeFormTests(incomeTaxPage, conversionPage);
 partYearFormTests(incomeTaxPage, incomeTaxHtml);
 
 const minorsPage = (fields = {}) => {
-  const start = incomeTaxHtml.indexOf('<form class="calculator-split" data-calculator="minors-income">');
+  const start = incomeTaxHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="minors-income">');
   const html = incomeTaxHtml.slice(start, incomeTaxHtml.indexOf('</form>', start));
   const selects = [...html.matchAll(/<select name="([^"]+)"[\s\S]*?<option value="([^"]+)" selected>/g)].map(([, name, value]) => [name, value]);
   const form = { ...formDefaults(html), ...Object.fromEntries(selects), ...fields };
@@ -1653,7 +1653,7 @@ minorsFormTests(minorsPage);
 
 const soleTraderHtml = readFileSync(new URL('../_includes/calculators/sole-trader.html', import.meta.url), 'utf8');
 const nonCommercialPage = (fields = {}) => {
-  const start = soleTraderHtml.indexOf('<form class="calculator-split" data-calculator="non-commercial-losses">');
+  const start = soleTraderHtml.indexOf('<form method="dialog" class="calculator-split" data-calculator="non-commercial-losses">');
   const html = soleTraderHtml.slice(start, soleTraderHtml.indexOf('</form>', start));
   const selects = [...html.matchAll(/<select name="([^"]+)"[\s\S]*?<option value="([^"]+)" selected>/g)].map(([, name, value]) => [name, value]);
   const form = { ...formDefaults(html), ...Object.fromEntries(selects), ...fields };

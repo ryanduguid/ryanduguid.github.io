@@ -4,7 +4,8 @@
 // Engine paths no other suite runs, which Node's own coverage merge counted as run: a loan's
 // section 26-50 flag that is not a boolean, FHSS personal deductions the estimate refuses, and
 // Northern Territory long service leave on an ending other than serious misconduct; the luxury car
-// tax and wine equalisation tax pages' rarer lines and the inputs they refuse; the business WebMCP tools' rarer results.
+// tax and wine equalisation tax pages' rarer lines and the inputs they refuse; the business WebMCP tools' rarer results;
+// the workers compensation page's exemption note, credits and each scheme's facts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,6 +16,7 @@ import { lctInputsText, luxuryCarTax, luxuryCarTaxResult } from '../assets/luxur
 import { wetInputsText, wineEqualisationTax, wineEqualisationTaxResult } from '../assets/wine-equalisation-tax.mjs';
 import * as calculate from '../assets/business-calculators.mjs';
 import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { workersCompensationResult } from '../assets/workers-compensation.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 test('a loan whose section 26-50 flag is not a boolean is refused as an invalid flag', () => {
@@ -176,4 +178,41 @@ test('the franking account tool compares the first benchmark with the last one t
     lastBenchmarkPercent: '50', periodsSinceLastBenchmark: 1, distributions: [{ date: '2025-09-30', amount: '700', frankingCredit: '300' }] });
   assert.deepEqual([r.significantVariation, r.periods[0].benchmark, r.periods[0].comparedWith, r.periods[0].threshold],
     [true, '100.00', '50.00', 20]);
+});
+
+// The workers compensation premium, another charge on the wages an employer declares. NSW, from icare's 'Premium calculation
+// for small employers' (https://www.icare.nsw.gov.au/workers-compensation/employers/new-policy/premium-calculation-for-small-employers):
+// $7,500 at a 4% WIC rate is $300, GST $30, and a dust diseases rate of 0.02% (GST included) adds $1.50: $331.50. The NT
+// premium is the insurer's rate on wages plus GST (NT WorkSafe's 'Understanding workers compensation premiums',
+// https://worksafe.nt.gov.au/forms-and-resources/bulletins/understanding-workers-compensation-premiums-northern-territory):
+// $400,000 at 3.5% is $14,000 plus $1,400 GST, $15,400; on actual wages of $300,000, $11,550, a credit of $3,850.
+test('the workers compensation page notes the NSW exemption, a credit on lower actual wages and each scheme’s facts', () => {
+  const form = readFileSync('_includes/calculators/workers-compensation.html', 'utf8');
+  const result = (changes) => workersCompensationResult(formReader(form, { actual: '', ...changes }), aud);
+  const exempt = /^Wages of \$7,500 or less with no apprentice or trainee, outside a group: the employer may be exempt/;
+  const small = result({ jurisdiction: 'AU-NSW', wages: '7500', rate: '4', dust: '0.02', reward: '0' });
+  assert.deepEqual(small.rows[small.principal], ['Premium payable on the estimated wages', '$331.50']);
+  assert.match(small.note, exempt);
+  assert.doesNotMatch(result({ jurisdiction: 'AU-NSW', wages: '7500.01', rate: '4', dust: '0.02', reward: '0' }).note, exempt);
+  const lower = result({ jurisdiction: 'AU-NT', actual: '300000' });
+  assert.deepEqual(lower.rows.slice(lower.principal), [['Premium payable on the estimated wages', '$15,400.00'],
+    ['Premium payable on the actual wages', '$11,550.00'], ['Adjustment: a credit, actual less estimate', '$3,850.00']]);
+  assert.match(lower.inputs, /, rate 3\.5%, actual wages \$300,000\.00$/);
+  const estimateOnly = result({ jurisdiction: 'AU-NT' });
+  assert.equal(estimateOnly.rows.length, estimateOnly.principal + 1);
+  assert.equal(estimateOnly.inputs, 'Northern Territory, estimated wages $400,000.00, rate 3.5%');
+  // Each scheme's own facts in the inputs sentence.
+  const inputs = (changes) => result(changes).inputs;
+  assert.match(inputs({ jurisdiction: 'AU-QLD', rate: '1.5', apprentice: '50000', 'qld-start': 'q1' }),
+    /, policy commencing from 1 July to 30 September 2026, apprentice wages \$50,000\.00$/);
+  assert.match(inputs({ jurisdiction: 'AU-QLD', rate: '1.5', apprentice: '0', 'qld-start': 'q1' }), /2026$/);
+  assert.match(inputs({ jurisdiction: 'AU-VIC', 'vic-employer': 'new', buyout: 'yes' }), /, a new employer registered 365 days, excess bought out$/);
+  assert.match(inputs({ jurisdiction: 'AU-VIC', 'vic-employer': 'small', buyout: 'no' }), /, a small employer registered 365 days$/);
+  assert.match(inputs({ jurisdiction: 'AU-SA', 'first-year': 'yes' }), /, first full financial year registered$/);
+  assert.match(inputs({ jurisdiction: 'AU-SA', 'first-year': 'no', claims: '1000' }), /, claims costs \$1,000\.00$/);
+  // Apprentice wages where the scheme has no deduction are refused; Victoria's message also covers exempt pay.
+  assert.throws(() => result({ jurisdiction: 'AU-WA', apprentice: '1000' }),
+    { message: 'There is no apprentice deduction for Western Australia here: enter 0 apprentice wages.' });
+  assert.throws(() => result({ jurisdiction: 'AU-VIC', apprentice: '1000' }), { message: 'There is no apprentice deduction for Victoria here: '
+    + 'enter 0 apprentice wages, and leave exempt apprentice and trainee pay out of the remuneration.' });
 });

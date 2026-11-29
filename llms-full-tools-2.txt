@@ -878,6 +878,8 @@ Human review required. Optional local library excerpts enter the assistant’s c
 
 Adopt Aus Accounting MCP Try 2 tool calls
 
+The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
+
 ## Run the pinned MCP demo
 
 ```
@@ -890,7 +892,7 @@ Runs the pinned v0.2.8 demonstration with fictional facts and no credentials. In
 
 The server runs on your machine and lodges nothing. Outputs need human review.
 
-Choose the tool by the work it supports: a calculation on established facts, a source lookup or an accounting workflow. Ryan Duguid, a senior accountant in Newcastle, NSW, publishes the local engines and the MCP server that runs them. Aus Accounting MCP is a separate project from ato-mcp, the document-retrieval service compared below. The server ships no ATO document library and does not retrieve rulings from the web.
+Choose the tool by the work it supports: a calculation on established facts, a source lookup or an accounting workflow. Ryan Duguid, a senior accountant in Newcastle, NSW, publishes the local engines and the MCP server that runs them. Aus Accounting MCP is not a document-retrieval service like the one compared below. The server ships no ATO document library and does not retrieve rulings from the web.
 
 ## The split, in one table
 
@@ -898,7 +900,7 @@ The comparisons and capability list below describe reference release v0.2.8, so 
 
 Job | What to install | Where it runs | What it will not do
 Apply a statutory test to your own figures | Aus Accounting MCP | Local stdio MCP: Claude Code, Cursor, Claude Desktop, Codex | No hosted ATO corpus, formation of Division 7A amalgamated loans or lodgement.
-Look up ATO guidance, legislation and public rulings | A document-retrieval MCP such as ato-mcp | Typically a hosted remote MCP | Not a reviewed calculator for Payday Super timing or ATO benchmark ratios
+Look up ATO guidance, legislation and public rulings | A document-retrieval MCP | Typically a hosted remote MCP | Not a reviewed calculator for Payday Super timing or ATO benchmark ratios
 Walk an agent through a public practice workflow | australian-accounting-skills | Claude Code / Codex plugin, or npx --yes skills@1.5.22 add | Does not treat recorded figures as current rates. Sends the agent to the applicable authoritative source for current figures.
 Bounded GST, resident tax, CGT, FBT, depreciation, quarterly SG or PAYG withholding arithmetic | Aus Accounting MCP with australian-tax-calculators | Local MCP | No HELP before v0.2.11, Medicare, offsets, scale 4 or irregular-pay PAYG withholding, or full tax return preparation. Each worksheet requires established facts and a supported period.
 
@@ -1051,7 +1053,7 @@ A local Model Context Protocol server for ATO benchmark comparison, Payday Super
 
 ### Is aus-accounting-mcp a hosted ATO document library?
 
-No. Aus Accounting MCP is a separate project from ato-mcp. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context.
+No. Aus Accounting MCP is not a document-retrieval service. It ships no ATO document library and does not fetch rulings or legislation from the web. You can configure a local Markdown folder for search and reading with file and line citations. Retrieved excerpts enter the calling assistant’s context.
 
 ### Does it calculate Division 7A repayments?
 
@@ -1094,8 +1096,8 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.13.0/apps/aus-accounting-mcp/LICENSE
 - Adopt Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - Try 2 tool calls: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
+- limits: https://duguid.com.au/tools/australian-tax-ai-agents/#limits
 - current README: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp/README.md
-- ato-mcp: https://github.com/william-laverty/ato-mcp
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills
 - australian-tax-calculators: https://github.com/ryanduguid/australian-accounting/blob/australian-tax-calculators/v0.1.5/packages/australian-tax-calculators/README.md
 - ATO Legal Database: https://www.ato.gov.au/single-page-applications/legaldatabase
@@ -1169,15 +1171,15 @@ Get review-ready-gate Inspect the fictional BAS pack
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
 
-Overall status: READY (0 findings)
+Overall status: READY (0 findings, v1.1.0)
 
-Incomplete BAS fixture returns NOT_READY with 3 findings in v0.1.3. Inspect both fictional packs.
+Incomplete BAS fixture returns NOT_READY with 3 findings in v1.1.0. Inspect both fictional packs.
 
 A missing GST control export, an unsigned self-review or a trial balance that does not balance never reaches the manager.
 
 ## Inspect a fictional BAS pack
 
-Release review-ready-gate/v0.1.3 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 17 October 2026 using the unchanged fictional fixtures.
+Release review-ready-gate/v1.1.0 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 29 November 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The run record gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.
 
 Three findings in the incomplete pack’s generated findings.csv.
 
@@ -1188,7 +1190,7 @@ Item OI-002 is BLOCKING and OPEN, with no resolution in open_items.csv. | OPEN_I
 
 Download the generated findings.csv, including the reasons, repeat flag and reviewer actions. Inspect the incomplete input pack and corrected input pack at that release.
 
-The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. A human still decides whether the file is acceptable. The fixed-release evaluation gives both reproduction commands.
+The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The fixed-release evaluation records the same 2 packs at v0.1.3, run from source.
 
 Preparation got cheaper and review did not. Offshore teams, juniors and AI agents can produce a file faster than a manager can reconstruct it, so managers spend their review time finding the missing tie-out, the open item still sitting in email and the same error as last period.
 
@@ -1210,19 +1212,17 @@ Release v1.1.0 is under the GNU Affero General Public License v3.0 or later; v1.
 
 Download review-ready-gate/v1.1.0 for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust. The release guide shows how to verify the download and its signed provenance.
 
-### Reproduce the v0.1.3 example
+### Reproduce the v1.1.0 example
 
-The evaluation of 2 fictional BAS packs uses v0.1.3 under the MIT License. To run its corrected pack with the commands below, install Git and Python 3.10 or later.
+Check the v1.1.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.
 
 ```
-git clone https://github.com/ryanduguid/accounting-review-pipeline.git
-git -C accounting-review-pipeline checkout review-ready-gate/v0.1.3
+git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
-python -m pip install -e ".[dev]"
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
 
-The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases v0.1.7 to v0.1.9 refuse an output inside a version control checkout. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
+The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.7 refuse an output inside a version control checkout; v1.1.0 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
 
 Source on GitHub
 
@@ -1258,13 +1258,13 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
 - Get review-ready-gate: https://duguid.com.au/tools/workpaper-review-gate/#get-it
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
+- run record: https://duguid.com.au/assets/examples/review-gate/record.txt
 - Download the generated findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
-- incomplete input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v0.1.3/packages/review-ready-gate/examples/bas-not-ready
-- corrected input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v0.1.3/packages/review-ready-gate/examples/bas-ready
+- incomplete input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready
+- corrected input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready
 - generated cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
 - fixed-release evaluation: https://duguid.com.au/evaluate/manager-review-gate/
 - release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/RELEASING.md
-- MIT License: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v0.1.3/packages/review-ready-gate/LICENSE
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
