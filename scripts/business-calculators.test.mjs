@@ -791,6 +791,13 @@ Object.assign(ENGINE_LABELS, { leaveProvisions: { total: 'total leave provisions
 Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
+Object.assign(INPUTS, { gstCorrection: (worksheet, x) => calculations.gstCorrectionsInputsText(worksheet, x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+// The GST corrections rows write a date without its weekday, as the page does.
+const plainDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+Object.assign(ENGINE_LABELS, { gstCorrection: { may_correct: (v) => (v ? 'may be corrected' : 'may not be corrected'),
+  debit_error_time_limit: (v) => `time limit ${plainDay(v)}`, claimable: (v) => (v ? 'claimable' : 'not claimable'),
+  tax_invoice_needed: (v) => (v ? 'tax invoice needed' : 'no tax invoice needed'), entitlement_ends: (v) => `entitlement ends ${plainDay(v)}` } });
 
 // The deferred tax page's rows (its tests are with the page's other tests below).
 Object.assign(INPUTS, { deferredTax: (x) => calculations.deferredTaxInputsText(x,
@@ -1295,6 +1302,10 @@ Object.assign(FORM_CALLS, { rdTaxOffset: (f) => [calculations.rdFormInput((name)
 
 Object.assign(FORM_CALLS, { contractorEmployee: (f) => [calculations.contractorFormInput((name) => f[name] ?? '')] });
 
+Object.assign(FORM_CALLS, { gstCorrection: (f) => {
+  const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
+  return [worksheet, input];
+} });
 Object.assign(FORM_CALLS, { gstAdjustment: (f) => {
   const { worksheet, input } = calculations.gstFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -8472,4 +8483,46 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
     [['-0.00', '-0.00'], ['-0.00', '0.00'], ['0.00', '0.00'], ['-0.00', '-0.00']]);
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
+});
+
+test('the GST corrections page agrees with the australian-accounting commands on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./gst-corrections-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at d1b4ecf /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 88);
+  assert.equal(cases.length, 408);
+  const engines = { 'gst-error-correction': calculations.gstErrorCorrection, 'gst-credit-time-limit': calculations.gstCreditTimeLimit };
+  let refused = 0;
+  for (const { source, command, call, refused: code, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.throws(() => engines[command](call), { code }, source);
+      continue;
+    }
+    const { year, note, ...got } = engines[command](call);
+    assert.ok(note.length > 0, source);
+    assert.deepEqual({ period: year, ...got }, want, source);
+  }
+  assert.equal(refused, 245);
+});
+
+test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
+  assert.throws(() => calculations.gstCorrection('vat', {}), { message: 'Choose what to work out.' });
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('gst-corrections'));
+  const result = (more) => calculations.gstCorrectionsResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const debit = result({});
+  assert.deepEqual(debit.rows, [['Correct in the later GST return', 'Yes'], ['Debit error time limit', '28 August 2026'],
+    ['Debit error value limit (less than)', '$12,500.00'], ['Conditions not met', 'None']]);
+  assert.equal(debit.tables.conditions.length, 8);
+  const credit = result({ 'ec-kind': 'credit', 'ec-review': 'no' });
+  assert.deepEqual(credit.rows, [['Correct in the later GST return', 'No'], ['Conditions not met', 'within period of review']]);
+  assert.match(credit.inputs, /^2025-26 credit error; .*lodged 28 December 2025$/);
+  const late = result({ worksheet: 'credit-time-limit', 'ctl-held-from': '', 'ctl-assessed': '2029-10-29' });
+  assert.deepEqual(late.rows, [['Claim the credit in this return', 'No'], ['Tax invoice needed', 'Yes, the supply is over $75'],
+    ['Entitlement ends (4 years after the due date)', '28 October 2029'], ['Conditions not met', 'tax invoice held; within 4 years']]);
+  assert.match(late.inputs, /no tax invoice held/);
+  const small = result({ worksheet: 'credit-time-limit', 'ctl-supply': '75' });
+  assert.equal(small.rows[1][1], 'No, the supply is $75 or less');
+  assert.match(small.inputs, /tax invoice held from 15 September 2025/);
+  assert.doesNotMatch(small.note, /this command/);
 });

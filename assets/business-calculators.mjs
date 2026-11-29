@@ -684,6 +684,8 @@ export { businessDays, businessDaysResult, parseHolidays } from './business-days
 export { gstCreditablePurposeChange, gstAnnualApportionment, gstFinancialAcquisitionsThreshold, gstGoingConcern, gstSecondHandGoods, gstBadDebt,
   GST_ADJUSTMENT_YEARS } from './gst-adjustments.mjs';
 export { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText, percentFraction, GST_WORKSHEETS } from './gst-adjustments-page.mjs';
+export { gstErrorCorrection, gstCreditTimeLimit, gstCorrection, gstCorrectionsResult, gstCorrectionsFormInput, gstCorrectionsInputsText,
+  GST_CORRECTION_YEARS, GST_CORRECTION_WORKSHEETS } from './gst-corrections.mjs';
 export { smsfTax, smsfTaxResult, smsfFormInput, smsfInputsText, SMSF_YEARS } from './smsf-tax.mjs';
 export { tradingStock, tradingStockResult, tradingStockFormInput, tradingStockInputsText, TRADING_STOCK_YEARS } from './trading-stock.mjs';
 export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputsText, PREPAYMENT_YEARS } from './prepayments.mjs';

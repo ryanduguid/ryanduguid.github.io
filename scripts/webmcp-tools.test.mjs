@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -1775,7 +1775,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 90);
+  assert.equal(registered.length + 2, 91);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2503,4 +2503,27 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+test('the GST corrections tool works both worksheets with and without their optional facts', async () => {
+  const tool = tools['gst-corrections'];
+  const debit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '12500', withinPeriodOfReview: true,
+    complianceActivity: false, commissionerPermits: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false, scopeConfirmed: true });
+  assert.deepEqual([debit.may_correct, debit.failing_conditions, debit.debit_error_time_limit, debit.source],
+    [false, ['below_value_limit'], '2026-08-28', 'https://duguid.com.au/tools/business-calculators/gst-corrections/']);
+  const credit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'credit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28' });
+  assert.deepEqual([credit.may_correct, credit.failing_conditions, 'debit_error_time_limit' in credit], [false, ['within_period_of_review'], false]);
+  const claim = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20', earlierAttributableReturnGiven: true,
+    section29105Election: true, supplierReviewEndedWithoutInvoice: true, supplierGstAccountedFor: 'full', specialAttribution: false,
+    section9310Exception: false, scopeConfirmed: true });
+  assert.deepEqual([claim.claimable, claim.entitlement_ends], [true, '2029-10-28']);
+  const unheld = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20' });
+  assert.deepEqual([unheld.claimable, unheld.failing_conditions], [false, ['tax_invoice_held']]);
+  await assert.rejects(tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20', scopeConfirmed: false }), /scope/);
 });

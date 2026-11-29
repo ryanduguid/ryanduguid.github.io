@@ -40,7 +40,7 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `calculate_fbt_car`, `calculate_fbt_car_parking`, `calculate_fbt_expense_payment`, `calculate_fbt_loan`,
 `calculate_fbt_meal_entertainment`, `calculate_fbt_property`, `calculate_land_tax`,
 `calculate_termination_payment`, `calculate_transfer_duty`,
-`calculate_rd_tax_offset`, `calculate_gst_adjustments`, `calculate_deferred_tax`, `calculate_sole_trader_vs_company`, `calculate_trust_streaming`,
+`calculate_rd_tax_offset`, `calculate_gst_adjustments`, `calculate_gst_corrections`, `calculate_deferred_tax`, `calculate_sole_trader_vs_company`, `calculate_trust_streaming`,
 `calculate_casual_overtime_pay`, `calculate_contractor_employee`, `check_tax_invoice`,
 `calculate_instant_asset_write_off`, `calculate_leave_provisions`, `calculate_smsf_tax`, `calculate_trading_stock`,
 `calculate_prepayments` and `calculate_alcohol_excise`
