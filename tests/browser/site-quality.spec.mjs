@@ -218,6 +218,9 @@ for (const [label, route] of routes) {
 
     // Moderate and best-practice findings fail too: the 26 September audit found
     // a landmark gap that a serious-or-critical filter let through on every page.
+    // Scan the page its script has made ready: axe counts a focusable table region inside a
+    // still-disabled fieldset as unfocusable, which failed the franking account page on a slow load.
+    await expect(page.locator('main fieldset[disabled]')).toHaveCount(0);
     const scan = await new AxeBuilder({ page }).analyze();
     const violations = scan.violations.map(({ id, impact, nodes }) => `${id} (${impact}): ${nodes[0]?.target}`);
     expect(violations, `${route} has axe violations`).toEqual([]);

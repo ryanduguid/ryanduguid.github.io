@@ -2206,9 +2206,19 @@ fn form_submission() {
             None,
         ),
         (
-            "search form",
-            "<form role=\"search\" method=\"get\"><input name=\"q\"></form>",
-            None,
+            "calculator form calling itself a search",
+            "<form role=\"search\"><input name=\"amount\"></form>",
+            Some(form_failure.as_str()),
+        ),
+        (
+            "repeated method, the first one gets",
+            "<form method=\"get\" method=\"dialog\"><input name=\"amount\"></form>",
+            Some(form_failure.as_str()),
+        ),
+        (
+            "repeated formmethod",
+            "<form method=\"dialog\"><button formmethod=\"get\" formmethod=\"dialog\">Calculate</button></form>",
+            Some(control_failure.as_str()),
         ),
         (
             "dialog override",
@@ -2243,6 +2253,22 @@ fn form_submission() {
             Some(expected) => expect_failure(label, &failures, expected),
         }
     }
+}
+
+#[test]
+fn form_submission_search_exemption() {
+    let finder = "<form id=\"finder\" method=\"get\" role=\"search\"><input name=\"q\"></form>";
+    let mut failures = Vec::new();
+    let tree = core::parse_structure(finder);
+    contracts::check_form_submission(&tree, "tools/depreciation-rates/index.html", &mut failures);
+    assert_clean("the effective life finder", &failures);
+    let rel = "tools/business-calculators/gst/index.html";
+    contracts::check_form_submission(&tree, rel, &mut failures);
+    expect_failure(
+        "the finder's id on another page",
+        &failures,
+        &format!("{rel}: a form that is not a search must use method=\"dialog\""),
+    );
 }
 
 #[test]

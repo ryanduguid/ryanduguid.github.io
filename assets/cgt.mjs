@@ -323,7 +323,11 @@ function netOf(gross, taxable, discount, current, prior) {
   const currentApplied = gain < current ? gain : current;
   const priorApplied = gain - currentApplied < prior ? gain - currentApplied : prior;
   const remaining = gain - currentApplied - priorApplied;
-  const discounted = discount ? share(remaining, discount[1] - discount[0], discount[1]) : remaining;
+  // The discount reduces the gain the s 118-185 formula gives, not that gain rounded to the cent, so
+  // the exact remainder is discounted and rounded once.
+  const [part, whole] = gross > 0n ? taxable : [0n, 1n];
+  const discounted = discount ? share(gross * part - (currentApplied + priorApplied) * whole,
+    discount[1] - discount[0], discount[1] * whole) : remaining;
   return { gross, gain, currentApplied, priorApplied, discount: remaining - discounted, net: discounted,
     carried: current - currentApplied + prior - priorApplied };
 }
