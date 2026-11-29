@@ -159,6 +159,9 @@ test('the review gate example is the current release, with outputs matching its 
   await expect(page.locator('#worked-example')).toContainText(`Release ${tag} returns NOT_READY`);
   await expect(page.locator('.preview-result')).toContainText(`v${version}`);
   await expect(page.getByRole('region', { name: `Commands for the v${version} example` })).toContainText(`--branch ${tag}`);
+  // The refusal is stated for the release the commands use, so a new release rechecks it.
+  await expect(page.locator('main')).toContainText(
+    `Releases since v0.1.7 refuse an output inside a version control checkout; v${version} exits 1.`);
 });
 
 test('Rates leads each table with its value and shows the first one on a laptop screen', async ({ page }) => {
