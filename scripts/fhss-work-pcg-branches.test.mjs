@@ -242,9 +242,10 @@ test('a log book without its year or weeks, and an answer that is not yes or no,
 
 const tools = calculatorTools(calculate);
 const PAY = { regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000' };
-const LATE = { ...PAY, receivedLate: '120', lateReceiptDate: '2026-09-01', assessmentDate: '2026-10-01', assumedGicRate: '11.51' };
+const LATE = { ...PAY, receivedLate: '120', lateReceiptDate: '2026-09-01', assessmentDate: '2026-10-01' };
 // The 12% SG of $120 on $1,000, due 11 August 2026 and received 21 days late: notional earnings at the
-// 11.51% assumed GIC rate are $120 x 11.51% x 21/365 = $0.79. The uplift is 40% ($0.32) with no
+// published GIC rate for July to September 2026 (11.43%, compounding daily over the 21 days from
+// 12 August to 1 September) are $120 x ((1 + 0.1143/365)^21 - 1) = $0.7916, so $0.79. The uplift is 40% ($0.32) with no
 // disqualifying assessment, and 25% ($0.20) with a voluntary disclosure lodged before the assessment.
 test('the payday super tool passes the assessment and disclosure answers to the charge', async () => {
   const plain = await tools['sgc-payday'].execute(LATE);
