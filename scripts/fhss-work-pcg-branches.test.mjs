@@ -221,8 +221,10 @@ const logBook = (changes) => workExpenses({ method: 'car_log_book', year: '2025-
   log_book_year: '2025-26', log_book_weeks: '12', log_book_representative: true, ...changes });
 
 test('a log book deduction exactly half way at the 40th digit rounds to the even digit', () => {
-  // A third of 15 cents is 4.999…95 with 40 nines: the half rounds up to the even 5.000…0. A third of 25 cents,
-  // 8.333…325, keeps its even 2.
+  // A third of $15.00 is 499.9…95 cents with 40 significant digits: the half rounds up to the even 500.0…0,
+  // so the return amount is $5.00; an exact half rounded down would leave 499.9…9 and a return amount of
+  // $4.00. A third of 25 cents, 8.333…325, keeps its even 2, which no amount shows at any scale.
+  assert.deepEqual(logBook({ car_expenses: '15.00' }).amounts, { business_use_percentage: '33.33', deduction: '5.00', return_amount: '5.00' });
   assert.deepEqual(logBook({}).amounts, { business_use_percentage: '33.33', deduction: '0.05', return_amount: '0.00' });
   assert.deepEqual(logBook({ car_expenses: '0.25' }).amounts, { business_use_percentage: '33.33', deduction: '0.08', return_amount: '0.00' });
   assert.deepEqual(logBook({ business_kilometres: '0' }).amounts, { business_use_percentage: '0.00', deduction: '0.00', return_amount: '0.00' });

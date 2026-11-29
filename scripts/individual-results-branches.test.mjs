@@ -304,5 +304,6 @@ test('the zone tax offset refuses malformed dependants, areas and earlier years'
     assert.throws(call, { code, message }, message);
   }
   // A field left undefined is no field: overseas forces service without carried days is worked out.
-  assert.equal(typeof zoneOffset({ year: '2025-26', area: 'overseas_forces', days: 365, prior_year: undefined }), 'object');
+  // A full year of overseas forces service takes the Zone A fixed amount, $338 (s 79B).
+  assert.equal(zoneOffset({ year: '2025-26', area: 'overseas_forces', days: 365, prior_year: undefined }).offset, 338);
 });
