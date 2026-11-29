@@ -398,6 +398,7 @@ fn the_site_examples_state_the_conditions_their_figures_rest_on() {
         ("bonus-withholding", "resident employee claiming the tax-free threshold"),
         ("work-expenses", "borne by the worker and not reimbursed"),
         ("concessional-catch-up", "at the end of the previous income year"),
+        ("fbt-expense-payment", "without regard to which part was for work"),
     ] {
         let sentence = examples
             .iter()
