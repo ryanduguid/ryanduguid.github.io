@@ -250,3 +250,21 @@ fn jekyll_fixture_build_and_preview() {
     let compressed = common::http::get(port, "/", &[("Accept-Encoding", "gzip")]);
     assert_eq!(common::http::gunzip(&compressed.body), expected.as_bytes());
 }
+
+/// Without a prebuilt directory the server builds the source with the locked Jekyll and
+/// serves the minified copy, as the deploy publishes it.
+#[test]
+fn the_server_builds_and_minifies_a_site_without_a_prebuilt_directory() {
+    if !locked_jekyll() {
+        eprintln!("skipped: the locked Jekyll is not installed (the Linux site checks run this)");
+        return;
+    }
+    let source = tempfile::tempdir().unwrap();
+    std::fs::create_dir(source.path().join("assets")).unwrap();
+    let css = "body {\n  color: red;\n}\n";
+    std::fs::write(source.path().join("assets/c.css"), css).unwrap();
+    let site = site_tools::serve_site::site_dir(&repository(), source.path(), None).unwrap();
+    assert_eq!(site, site_tools::py::resolve(source.path()).join("_site"));
+    let minified = std::fs::read_to_string(site.join("assets/c.css")).unwrap();
+    assert!(minified.contains("body{color:red}"), "{minified:?}");
+}

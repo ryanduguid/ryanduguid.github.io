@@ -480,3 +480,78 @@ fn the_source_tree_is_refused_when_its_sitemap_is_unusable() {
         "/: delivers a script the site does not ship: https://duguid.com.au/x.js"
     );
 }
+
+#[test]
+fn an_unclosed_script_tag_is_not_counted() {
+    assert!(inspect("/", &format!("{SOURCE}<script")).notes.is_empty());
+}
+
+#[test]
+fn the_cli_prints_each_note_and_reads_the_site_root_by_default() {
+    let (root, html) = source_tree();
+    // A repeated sitemap entry is checked once.
+    std::fs::write(
+        root.path().join("sitemap.xml"),
+        "<loc>https://duguid.com.au/</loc><loc>https://duguid.com.au/contact/</loc>\
+         <loc>https://duguid.com.au/</loc>",
+    )
+    .unwrap();
+    let verified = Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["check_production", "--source-only"])
+        .env("SITE_ROOT", root.path())
+        .output()
+        .unwrap();
+    assert_eq!(verified.status.code(), Some(0), "{}", output(&verified));
+    assert_eq!(
+        String::from_utf8_lossy(&verified.stdout).trim_end(),
+        "source delivery tree verified (2 pages)"
+    );
+    let port = common::http::fixture(move |path, headers| {
+        if let Some((_, to)) = REDIRECTS.iter().find(|(from, _)| *from == path) {
+            let host = headers.iter().find(|(n, _)| n == "host").unwrap();
+            return (
+                301,
+                vec![("Location".into(), format!("http://{}{to}", host.1))],
+                Vec::new(),
+            );
+        }
+        if path == "/" || path == "/contact/" {
+            let mut headers: Vec<(String, String)> = REQUIRED_HEADERS
+                .iter()
+                .map(|(n, v)| ((*n).to_owned(), (*v).to_owned()))
+                .collect();
+            headers.push((
+                "Content-Security-Policy-Report-Only".into(),
+                "script-src 'self'".into(),
+            ));
+            return (
+                200,
+                headers,
+                format!("{html}<script>x()</script>").into_bytes(),
+            );
+        }
+        (404, Vec::new(), Vec::new())
+    });
+    let base = format!("http://127.0.0.1:{port}");
+    let passed = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--base",
+        &base,
+    ]);
+    assert_eq!(passed.status.code(), Some(0), "{}", output(&passed));
+    let notes = |path: &str| {
+        format!(
+            "note: {path}: report-only CSP delivered: script-src 'self'\n\
+             note: {path}: 1 inline script(s) injected on delivery; the page CSP blocks them\n"
+        )
+    };
+    assert_eq!(
+        String::from_utf8_lossy(&passed.stdout).trim_end(),
+        format!(
+            "{}{}production delivery checks passed (4 notes)",
+            notes("/"),
+            notes("/contact/")
+        )
+    );
+}
