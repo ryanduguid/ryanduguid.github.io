@@ -139,6 +139,40 @@ test('the franking account refuses a permitted percentage above 100', () => {
     { message: 'Distribution 1’s permitted percentage: enter an amount between 0 and 100.' });
 });
 
+test('the franking account refuses missing lists and a distribution outside the year or of nil', () => {
+  const input = calculations.frankingInput(page('franking-account', { 'earlier-liability': '' }));
+  const refused = (changes, message) => assert.throws(() => calculations.frankingAccount({ ...input, ...changes }), { message });
+  refused({ events: null }, 'Supply event and distribution lists.');
+  refused({ distributions: 'none' }, 'Supply event and distribution lists.');
+  const outside = 'Distribution 1: enter a date from 1 July 2025 to 30 June 2026.';
+  refused({ distributions: [{ amount: '700', credit: '300' }] }, outside);
+  refused({ distributions: [{ date: '2026-07-01', amount: '700', credit: '300' }] }, outside);
+  refused({ distributions: [{ date: '2025-09-30', amount: '0', credit: '0' }] }, 'Distribution 1: enter the frankable distribution, above nil.');
+});
+
+test('the franking account debits franking below the benchmark and shows the benchmark compared with', () => {
+  // s 203-50(1)(b) (https://www.ato.gov.au/law/view/document?docid=PAC/19970038/203-55): the first $700 distribution franked
+  // 100% sets the benchmark, so a second franked 50% ($150) gives an under-franking debit of $150; against a last benchmark
+  // of 50%, 1 period back, 100% varies by more than 20 points (s 204-70).
+  const r = franking({ 'distribution-1-date': '2025-09-30', 'distribution-1-amount': '700', 'distribution-1-credit': '300',
+    'distribution-2-date': '2025-10-30', 'distribution-2-amount': '700', 'distribution-2-credit': '150', 'last-benchmark': '50', 'periods-since': '1' });
+  assert.deepEqual(r.tables.distributions, [['30 September 2025', '700.00', '300.00', '100.00%', 'Sets it', '0.00', '0.00'],
+    ['30 October 2025', '700.00', '150.00', '50.00%', '100.00%', '0.00', '150.00']]);
+  assert.equal(rowsOf(r).get('Significant variation in the benchmark (s 204-70)'), 'Yes: disclose it');
+});
+
+test('the franking account takes back only a late refund that puts the account in deficit, whatever order they are entered in', () => {
+  // s 205-50(2) (https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-50): refunds within 3 months after 30 June are
+  // taken in date order; $300 on 15 July twice leaves $1,000 of credits in surplus, and $1,200 on 1 August takes it to a $200 deficit.
+  const blank = Object.fromEntries([2, 3, 4, 5].flatMap((i) => [[`event-${i}-amount`, ''], [`event-${i}-date`, '']]));
+  const refund = (i, date, amount) => ({ [`event-${i}-type`]: 'income_tax_refund', [`event-${i}-date`]: date, [`event-${i}-amount`]: amount });
+  const r = franking({ ...blank, opening: '0', 'event-1-amount': '1000', 'distribution-1-amount': '', 'distribution-1-date': '',
+    'distribution-1-credit': '', ...refund(2, '2026-08-01', '1200'), ...refund(3, '2026-07-15', '300'), ...refund(4, '2026-07-15', '300') });
+  assert.deepEqual(r.tables.ledger.at(-1), ['30 June 2026', 's 205-30(1) item 2: income tax refund received 1 August 2026, taken to be received '
+    + 'just before the year’s end (s 205-50(2))', '', '1200.00', '-200.00']);
+  assert.equal(rowsOf(r).get('Franking deficit tax (label B)'), '200.00');
+});
+
 test('luxury car tax rows name change of use adjustments and refunds', () => {
   const rows = (changes) => calculations.luxuryCarTaxResult(page('luxury-car-tax', changes), aud).rows.slice(2, 4);
   assert.deepEqual(rows({ 'kind-3': 'change_of_use_decreasing', 'on-supply-3': '5000', 'kind-4': 'refund', 'claimant-4': 'primary_producer',
