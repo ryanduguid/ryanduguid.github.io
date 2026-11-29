@@ -1306,7 +1306,7 @@ const MUTATIONS = [
   { ...agePensionEngine, name: "Age pension remote area allowance without the election's nil rate", find: "|| cmp(maxRate(null), reduction) > 0", replace: "|| false" },
   { ...agePensionEngine, name: "Age pension armed services limit not applied", find: "if (rateLimit) rate = min(rate, div(rateLimit, FORTNIGHTS));", replace: "if (rateLimit) rate = rate;" },
   { ...agePensionEngine, name: "Age pension financial assets equal to assets refused", find: "if (cmp(financial, assets) > 0) {", replace: "if (cmp(financial, assets) >= 0) {" },
-  { ...agePensionEngine, name: "Age pension last covered day 18 March 2027", find: "export const AGE_PENSION_LAST = '2027-03-19';", replace: "export const AGE_PENSION_LAST = '2027-03-18';" },
+  { ...agePensionEngine, name: "Age pension last covered day 20 March 2027", find: "export const AGE_PENSION_LAST = '2027-03-19';", replace: "export const AGE_PENSION_LAST = '2027-03-20';" },
   { ...agePensionEngine, name: "Age pension minimum supplement read from 21 September 2026", find: "(['2026-09-20', ['1235.00', '930.80']])", replace: "(['2026-09-21', ['1235.00', '930.80']])" },
   { ...agePensionEngine, name: "Age pension partner fact not needed for a couple", find: "AGE_PENSION_FACTS.slice(0, couple ? 5 : 4)", replace: "AGE_PENSION_FACTS.slice(0, 4)" },
   { ...agePensionEngine, name: "Age pension financial year starting in June", find: "Number(day.slice(5, 7)) >= 7 ? y : y - 1", replace: "Number(day.slice(5, 7)) >= 6 ? y : y - 1" },
