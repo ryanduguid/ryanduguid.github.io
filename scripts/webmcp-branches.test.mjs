@@ -7,7 +7,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as calculate from '../assets/business-calculators.mjs';
-import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { calculatorTools, governmentSuperTools, individualTaxTools } from '../assets/webmcp-tools.mjs';
+import { engines as individualEngines } from '../assets/individual-tax-results.mjs';
+import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
 
 const tools = calculatorTools(calculate);
 
@@ -138,4 +140,31 @@ test('the GST adjustments tool passes each worksheet’s optional facts to the e
   const goods = await tool.execute({ worksheet: 'second-hand-goods', year: '2025-26', consideration: '220', acquiredForSaleOrExchange: true,
     animalsOrPlants: false, supplyToYou: 'neither', imported: false, byWayOfHire: false, resupplyTaxable: true });
   assert.deepEqual([goods.outcome, goods.amount], ['input tax credit', '20.00']);
+});
+
+const individual = { ...individualTaxTools(individualEngines), ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }) };
+
+test('the catch-up and arrears tools pass on an earlier year’s balance and a recent year’s gain and rebate arrears', async () => {
+  const earlierYears = [{ year: '2019-20', contributions: '11000', totalSuperBalance: '400000' }, { year: '2020-21', contributions: '12000' },
+    { year: '2021-22', contributions: '13000' }, { year: '2022-23', contributions: '14000' }, { year: '2023-24', contributions: '15000' }];
+  const catchUp = await individual['concessional-catch-up'].execute({ incomeYear: '2024-25', totalSuperBalance: '450000',
+    concessionalContributions: '97500', earlierYears });
+  assert.equal(catchUp.availableCap, '97500.00');
+  const accrualYears = [{ year: '2023-24', arrears: 3000, taxableIncome: 30000, netCapitalGain: 0, rebateYearArrears: 0, earlierRebateArrears: 0 },
+    { year: '2022-23', arrears: 2500, taxableIncome: 17000 }, { year: '2021-22', arrears: 1400 }, { year: '2020-21', arrears: 1700 },
+    { year: '2019-20', arrears: 1400 }, { year: '2018-19', arrears: 1000 }];
+  const arrears = await individual['lump-sum-arrears'].execute({ receiptYear: '2025-26', taxableIncome: 100000, australianResidentAllYears: true,
+    accrualYears });
+  // Nil gain and rebate arrears leave the page's worked example unchanged.
+  assert.deepEqual([arrears.totalArrears, arrears.offset], ['11000.00', '1688.25']);
+});
+
+test('the government super tool takes nil contributions and unknown cap answers when they are left out, and refuses a spouse offset on them', async () => {
+  const base = { incomeYear: '2023-24', scopeConfirmed: true, residency: 'full_year_resident', assessableIncome: 35000,
+    taxableIncome: 35000, eligibleIncome: '35000', returnLodged: true, under71: true };
+  const r = await individual['government-super'].execute(base);
+  assert.deepEqual([r.amounts.co_contribution, r.amounts.listo], ['0.00', '0.00']);
+  // A spouse's cap answers left out are unknown, which the spouse offset refuses.
+  await assert.rejects(individual['government-super'].execute({ ...base, spouse: { contributions: '3000', assessableIncome: '30000' } }),
+    { message: 'spouse non concessional within cap decides the spouse contribution offset and was not given.' });
 });
