@@ -224,8 +224,8 @@ function checkUnused(fields, t, general) {
   const third = 'the third party debt test compares debt deductions with the third party earnings limit alone (s 820-50(1)(c))';
   /** @type {Array<readonly [string, string]>} */
   const unused = { fixed_ratio: GR_GROUP.map((k) => /** @type {const} */ ([k, group])),
-    group_ratio: [['excess_tax_ebitda_amount', 's 820-60 adds it only where no choice is made (fixed ratio test)'], NIL_CARRY],
-    third_party_debt: [...['taxable_income', 'interest_and_equivalent_income', ...SUBTRACTED, ...ADDED, ...GR_GROUP].map((k) => [k, third]),
+    group_ratio: [/** @type {const} */ (['excess_tax_ebitda_amount', 's 820-60 adds it only where no choice is made (fixed ratio test)']), NIL_CARRY],
+    third_party_debt: [...['taxable_income', 'interest_and_equivalent_income', ...SUBTRACTED, ...ADDED, ...GR_GROUP].map((k) => /** @type {const} */ ([k, third])),
       NIL_CARRY] }[t] ?? [];
   const byClass = general
     ? OLDER.map((k) => [k, 'it belongs to Subdivisions 820-B to 820-E, which do not apply to a general class investor (ss 820-85(2A), 820-185(2A), 820-300(2A) and 820-395(2A))'])
