@@ -63,12 +63,12 @@ test('a missing amount and the Division 6E and adjusted percentage cases the eng
 });
 
 const trustPage = (input) => {
-  const fields = { 'other-income': input.other_trust_income, 'other-net': input.other_net_income, franked: input.franked_distributions,
+  const fields = new Map(Object.entries({ 'other-income': input.other_trust_income, 'other-net': input.other_net_income, franked: input.franked_distributions,
     credits: input.franking_credits, 'franked-deductions': input.franked_deductions, gain: input.capital_gain,
     'gain-remaining': input.capital_gain_remaining, concessions: input.capital_gain_concessions, 'gain-income': input.capital_gain_trust_income,
     ...Object.fromEntries(input.beneficiaries.flatMap((b, i) => [[`b${i + 1}-name`, b.name], [`b${i + 1}-kind`, b.kind],
-      [`b${i + 1}-entitlement`, b.present_entitlement], [`b${i + 1}-gain`, b.capital_gain_entitled], [`b${i + 1}-franked`, b.franked_entitled]])) };
-  return trustStreamingResult((name) => fields[name] ?? '', aud);
+      [`b${i + 1}-entitlement`, b.present_entitlement], [`b${i + 1}-gain`, b.capital_gain_entitled], [`b${i + 1}-franked`, b.franked_entitled]])) }));
+  return trustStreamingResult((name) => fields.get(name) ?? '', aud);
 };
 
 test('the page notes a rateable reduction and says when no adjusted Division 6 percentage is needed', () => {
