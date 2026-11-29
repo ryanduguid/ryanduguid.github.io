@@ -166,6 +166,7 @@ test('the company tax page words a failed passive income test, both tests failed
   const nil = companyTaxResult({ ...COMPANY, ...year('1000000', '0', '0') }, aud);
   assert.match(nil.inputs, /^this year aggregated turnover \$1,000,000\.00, assessable income \$0\.00, base rate entity passive income \$0\.00, taxable income/);
   assert.doesNotMatch(nil.rows[0][1], /with passive income/);
+  assert.match(companyTaxResult({ ...COMPANY, existed: false }, aud).inputs, /; previous year the company did not exist; dividend /);
 });
 
 // The command refuses an amount that is not text, and text longer than 8,192 bytes, before reading it.
@@ -175,6 +176,8 @@ test('the non-commercial losses calculation refuses amounts that are not text or
     business_losses: '1000', assessable_fhss_released_amount: '0', reportable_fringe_benefits: '0', reportable_super_contributions: '0',
     total_net_investment_loss: '0', net_exempt_income: '0', ...extra });
   assert.throws(() => nonCommercialLosses(call({ deductions: 10000 })), { code: 'input.amount_invalid' });
+  // A list is not text either, even one whose only item would be unreadable text.
+  assert.throws(() => nonCommercialLosses(call({ deductions: ['x'] })), { code: 'input.amount_invalid' });
   assert.throws(() => nonCommercialLosses(call({ taxable_income: 50000 })), { code: 'input.signed_amount_invalid' });
   assert.throws(() => nonCommercialLosses(call({ deductions: '1'.repeat(8193) })), { code: 'input.decimal_too_long' });
 });
@@ -188,13 +191,18 @@ test('the PSI page restates ticked payer answers, an apprentice, premises, an ag
   assert.match(r.inputs, /; business premises conditions: at all times, separate from payers’ premises; an agent paid \$500\.00 in commission or performance fees of \$2,000\.00 from the principal$/);
   assert.equal(psiDeterminationResult(formReader(PSI_FORM, { mainly: 'no' }), () => false, aud).inputs,
     'Received by the individual as a contractor, not mainly a reward for personal efforts or skills');
+  // A PSB determination settles it (s 87-60), so the payer and business tests are not restated.
+  assert.equal(psiDeterminationResult(formReader(PSI_FORM, { determination: 'yes' }), () => false, aud).inputs,
+    'Received by the individual as a contractor, mainly a reward for personal efforts or skills, a PSB determination');
 });
 
 const CASHFLOW_FORM = readFileSync('_includes/calculators/payday-cashflow.html', 'utf8');
 const cashflow = (changes) => paydayCashflowResult(formReader(CASHFLOW_FORM, changes), aud);
 test('the cashflow page names one or more paydays whose due date turns on 24 or 31 December', () => {
   const tail = ', the due date depends on whether 24 or 31 December, part-day holidays, are business days; the date shown is the earliest possible';
-  assert.equal(cashflow({ quarter: '2', cycle: 'fortnightly', 'first-payday': '2026-10-08' }).note, `For the 17 December 2026 payday${tail}`);
+  const fortnightly = cashflow({ quarter: '2', cycle: 'fortnightly', 'first-payday': '2026-10-08' });
+  assert.equal(fortnightly.note, `For the 17 December 2026 payday${tail}`);
+  assert.deepEqual(fortnightly.rows.at(-2), ['Peak held', '12 January 2027 to 27 January 2027, 16 days']);
   assert.equal(cashflow({ quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' }).note, `For the 17 December 2026 and 24 December 2026 paydays${tail}`);
   // An exported reader given a quarter the page does not offer states it as given.
   assert.match(cashflowInputsText({ quarter: 'Q9', cycle: 'weekly', firstPayday: '2026-07-02', earnings: '1000' }, aud), /^Q9, paid weekly from 2 July 2026,/);
@@ -225,6 +233,7 @@ const pension = (changes) => pensionMinimumResult(formReader(PENSION_FORM, chang
 test('the pension minimum page works a leap year, a June start and refuses an unreadable start or input', () => {
   assert.deepEqual(pension({ year: '2027-28', started: '2028-02-29' }).rows.slice(2),
     [['Days counted', '123 of 366'], ['Minimum before rounding', '$10,081.97'], ['Minimum annual payment, to the nearest $10', '$10,080.00']]);
+  assert.deepEqual(pension({ year: '2027-28', started: '' }).rows[2], ['Days counted', 'All 366']);
   assert.equal(pension({ started: '2027-06-01' }).note, 'Nothing is required for a pension starting on or after 1 June, in the last 30 days of the year');
   assert.throws(() => pension({ started: 'x' }), { code: 'input.day_count_invalid' });
   for (const given of [null, [], 'x']) assert.throws(() => pensionMinimum(given), { code: 'input.not_object' }, String(given));
