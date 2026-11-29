@@ -355,9 +355,11 @@ export function foreignSurchargeResult(buyer, purchase, generals, firb, aud) {
       return [name, aud(duty), aud(there.duty), aud(sum([duty, there.duty, fee]))];
     });
   }
-  const ownershipText = { sole: 'sole purchaser', joint: 'joint tenant', 'tenant-in-common': `tenant in common with a ${firb.interest} interest` };
+  const ownershipText = ownership === 'joint' ? 'joint tenant'
+    : ownership === 'tenant-in-common' ? `tenant in common with a ${firb.interest} interest` : 'sole purchaser';
+  // firbApplicationFee above refuses an application without a consideration or an ownership type.
   const application = firb.kind === 'none' ? FIRB_KINDS.none
-    : `${FIRB_KINDS[firb.kind]}, federal consideration ${money(firb.consideration ?? '')}, ${ownershipText[ownership ?? 'sole']}`;
+    : `${FIRB_KINDS[firb.kind]}, federal consideration ${money(/** @type {string} */ (firb.consideration))}, ${ownershipText}`;
   return { inputs: `${law.name}, ${buyerText(buyer)}, ${{ residential: 'residential', primary: 'primary production', other: 'other' }[purchase.use]} `
     + `property worth ${money(purchase.value)}, buyer’s share ${money(purchase.share)}, land value for land tax ${money(purchase.land)}, ${application}`,
   rows, principal: 0, note: notes.join('. '), tables };
