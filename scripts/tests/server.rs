@@ -270,3 +270,51 @@ fn prebuilt_dir_validates_the_served_tree() {
         Some(empty.path().to_path_buf())
     );
 }
+
+/// The server announces its port and serves until accepting fails; a listener that could
+/// not bind is reported instead.
+#[test]
+fn serve_announced_serves_the_site_or_reports_the_bind_failure() {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("index.html"), "<p>Served</p>").unwrap();
+    let listener = site_tools::serve_site::create_server(0).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let site = dir.path().to_path_buf();
+    std::thread::spawn(move || site_tools::serve_site::serve_announced(Ok(listener), &site));
+    assert_eq!(get(port, "/", &[]).body, b"<p>Served</p>");
+    let refused = std::io::Error::from(std::io::ErrorKind::AddrInUse);
+    assert_eq!(
+        site_tools::serve_site::serve_announced(Err(refused), dir.path()),
+        Err(std::io::Error::from(std::io::ErrorKind::AddrInUse).to_string())
+    );
+}
+
+/// `site-tools serve_site` refuses a bad `SITE_SERVE_DIR`, and reports a taken port.
+#[test]
+fn the_serve_command_reports_a_bad_directory_and_a_taken_port() {
+    let serve = |dir: &Path| {
+        std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .arg("serve_site")
+            .current_dir(repository())
+            .env("SITE_SERVE_DIR", dir)
+            .output()
+            .unwrap()
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let absent = serve(&dir.path().join("absent"));
+    assert_eq!(absent.status.code(), Some(1));
+    assert!(
+        String::from_utf8_lossy(&absent.stderr).contains("does not name an existing directory"),
+        "{absent:?}"
+    );
+    std::fs::write(dir.path().join("index.html"), "<p>Built</p>").unwrap();
+    // Holding the port makes the command's bind fail; if another process holds it, so does that.
+    let _held =
+        std::net::TcpListener::bind((site_tools::serve_site::HOST, site_tools::serve_site::PORT));
+    let taken = serve(dir.path());
+    assert_eq!(taken.status.code(), Some(1));
+    assert!(
+        String::from_utf8_lossy(&taken.stderr).contains("os error"),
+        "{taken:?}"
+    );
+}
