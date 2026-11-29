@@ -297,9 +297,9 @@ pub fn inflate(data: &[u8]) -> Inflated {
                 return Inflated::Complete(out);
             }
             flate2::Status::StreamEnd => return Inflated::Incomplete,
+            // Inflate stops early only at a full buffer; otherwise the input ran out.
             _ if out.len() == out.capacity() => out.reserve(out.capacity().max(1024)),
-            _ if stream.total_in() as usize == data.len() => return Inflated::Incomplete,
-            _ => {}
+            _ => return Inflated::Incomplete,
         }
     }
 }

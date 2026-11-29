@@ -294,7 +294,8 @@ impl Delivered {
 /// The CDN can answer 5xx for some seconds after a deploy: a 5xx is retried after 1, 2,
 /// 4 and 8 seconds, as check_links does, and the last answer stands.
 fn fetch(agent: &ureq::Agent, url: &str) -> Result<Delivered, String> {
-    for attempt in 1..=MAX_FETCH_ATTEMPTS {
+    let mut attempt = 1;
+    loop {
         let response = node::fetch(agent, url).map_err(|e| node::fetch_failure(&e).0.to_owned())?;
         let status = response.status().as_u16();
         if !(500..600).contains(&status) || attempt == MAX_FETCH_ATTEMPTS {
@@ -308,8 +309,8 @@ fn fetch(agent: &ureq::Agent, url: &str) -> Result<Delivered, String> {
             false,
         );
         std::thread::sleep(Duration::from_secs(1 << (attempt - 1)));
+        attempt += 1;
     }
-    unreachable!("the last attempt returns")
 }
 
 fn check(source_root: &Path, base: Option<&str>, source_only: bool) -> Result<u8, String> {
