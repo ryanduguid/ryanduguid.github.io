@@ -34,7 +34,7 @@ export function impairmentTestTool(kit, calculate) {
           floor: text('trillionCost', 'Optional: the highest of its fair value less costs of disposal, value in use and nil, in AUD; not for goodwill.'),
         }, ['label', 'carryingAmount', 'goodwill']) },
       revalued: fact('The asset is carried at a revalued amount (refused).'),
-      nonControllingInterest: fact('The unit has goodwill and a non-controlling interest (refused).'),
+      nonControllingInterest: fact('The unit has a non-controlling interest (refused when a goodwill line is present).'),
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     }, ['year', 'cashFlows', 'discountRate', 'assets', 'revalued', 'nonControllingInterest']),
     run(input) {

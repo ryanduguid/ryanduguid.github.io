@@ -6,8 +6,8 @@
 // order the command checks them and its 40-digit decimal context. Value in use from stated pre-tax cash flows, a
 // terminal value and one pre-tax rate (paras 30, 31, 33, 39, 55 and A21); recoverable amount as the higher of that
 // and fair value less costs of disposal (para 18); the impairment loss (para 59) allocated to goodwill first and then
-// pro rata by carrying amount, no asset below its floor (paras 104 and 105), with any loss left over shown apart
-// (para 62). The paragraphs are those of the AASB 136 compilation no. 4 (27 February 2026), read on 30 November 2026.
+// pro rata by carrying amount, no asset below its floor (paras 104 and 105), with any loss left over shown apart (para 108:
+// a liability only where another Standard requires it). The paragraphs are those of the AASB 136 compilation no. 4 (27 February 2026), read on 30 November 2026.
 
 import { field, flag, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { percentFraction } from './gst-adjustments-page.mjs';
@@ -119,7 +119,7 @@ function proRata(all, rest) {
   }
 }
 
-/** The loss's allocation in cents (para 104), and what is left once every asset is at its floor (para 62).
+/** The loss's allocation in cents (para 104), and what is left once every asset is at its floor (para 108).
  * @param {Asset[]} all @param {Q} loss @returns {[string[], string]} */
 function allocate(all, loss) {
   const out = all.map(() => '0.00');
@@ -166,7 +166,7 @@ export function impairmentTest(call) {
   }
   const all = assets(given('assets'));
   if (flag(given('non_controlling_interest'), 'non_controlling_interest') && all.some((a) => a.goodwill)) {
-    refuse('impairment_test.non_controlling_interest', 'A unit with goodwill and a non-controlling interest is tested with the goodwill grossed up and allocated under AASB 136 Appendix C, which this worksheet does not apply.');
+    refuse('impairment_test.non_controlling_interest', 'A unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply.');
   }
   const list = given('cash_flows');
   const flows = Array.isArray(list) && list.length >= 1 && list.length <= MOST_YEARS ? list.map((v) => amount(v, true)) : [null];
@@ -188,7 +188,8 @@ export function impairmentTest(call) {
   if (!rate || cmp(rate, ZERO) <= 0 || cmp(rate, ONE) > 0) {
     refuse('impairment_test.rate_invalid', 'discount_rate must be a decimal fraction above 0 and at most 1 (100%), at most 6 places: the stated pre-tax rate (AASB 136 para 55). The bounds are this worksheet\'s, not the Standard\'s.');
   }
-  const fair = fields.has('fair_value_less_costs_of_disposal') ? decimal('fair_value_less_costs_of_disposal', false).value : null;
+  const fairRead = fields.has('fair_value_less_costs_of_disposal') ? decimal('fair_value_less_costs_of_disposal', false) : null;
+  const fair = fairRead?.value ?? null;
   // Paras 31(b), 33 and 39: each year's flow over (1 + rate) to the year, in the command's 40-digit context.
   const onePlus = add(ONE, rate);
   let factor = ONE;
@@ -198,15 +199,17 @@ export function impairmentTest(call) {
     return div(flow.value, factor);
   });
   const tv = div(terminal.value, factor);
-  const viu = value(cents(add(tv, total(pv))));
-  const recoverable = fair && cmp(fair, viu) > 0 ? fair : viu;
+  const viuText = cents(add(tv, total(pv)));
+  const viu = value(viuText);
+  const fairWins = fair && cmp(fair, viu) > 0;
+  const recoverable = fairWins ? fair : viu;
   const carrying = total(all.map((a) => a.carrying));
   const gap = sub(carrying, recoverable);
   const loss = cmp(gap, ZERO) > 0 ? gap : ZERO;
   const [losses, unallocated] = allocate(all, loss);
   const goodwill = total(all.flatMap((a, i) => (a.goodwill ? [value(/** @type {string} */ (losses[i]))] : [])));
-  const amounts = { value_in_use: cents(viu), ...(fair ? { fair_value_less_costs_of_disposal: cents(fair) } : {}),
-    recoverable_amount: cents(recoverable), carrying_amount: cents(carrying), impairment_loss: cents(loss), goodwill_impairment: cents(goodwill),
+  const amounts = { value_in_use: viuText, ...(fair ? { fair_value_less_costs_of_disposal: cents(fair, fairRead?.negative) } : {}),
+    recoverable_amount: fairWins ? cents(fair, fairRead?.negative) : viuText, carrying_amount: cents(carrying), impairment_loss: cents(loss), goodwill_impairment: cents(goodwill),
     other_assets_impairment: cents(sub(sub(loss, goodwill), value(unallocated))), unallocated };
   return { year, amounts,
     years: read.map((flow, t) => ({ year: t + 1, cash_flow: flow.text, present_value: cents(/** @type {Q} */ (pv[t]), flow.negative) })),

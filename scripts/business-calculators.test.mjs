@@ -8644,8 +8644,8 @@ test('the tourist refund form takes the financial year from the departure day', 
 
 // The AASB 15 deferred revenue and AASB 136 impairment test pages: each port against the australian-accounting
 // command's recorded answers (main at 709311b), every refusal code included.
-for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'deferredRevenue', 82, 482, 359],
-  ['impairment-test', 'impairmentTest', 58, 458, 378]]) {
+for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'deferredRevenue', 82, 485, 362],
+  ['impairment-test', 'impairmentTest', 58, 462, 380]]) {
   test(`the ${command} engine agrees with the australian-accounting command on every differential case`, () => {
     const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
     assert.match(engine, /at 709311b0ebc76ebd67d61c8f991fd85b645ff2ca /);
@@ -8709,6 +8709,9 @@ for (const [code, call] of [
   ['deferred_revenue.milestones_invalid', milestoneRevenue([{ label: 'All', date: '2026-07-01', amount: '12000.00' }])],
   ['deferred_revenue.period_ends_invalid', { ...revenueBase(), period_ends: ['2025-12-31', '2025-09-30'] }],
   ['deferred_revenue.period_ends_invalid', { ...revenueBase(), period_ends: ['2025-09-30', '2025-09-30'] }],
+  ['input.decimal_unreadable', { ...revenueBase(), contract_amount: 'abc' }],
+  ['input.decimal_too_long', { ...revenueBase(), contract_amount: '1'.repeat(8193) }],
+  ['input.not_object', null],
   ['deferred_revenue.consideration_invalid', { ...revenueBase(), billed: [{ date: '2025-07-01', amount: '12000.01' }] }],
   ['deferred_revenue.consideration_invalid', { ...revenueBase(), received: [{ date: '2025-07-01', amount: '6000.00' }, { date: '2025-08-01', amount: '6000.01' }] }],
 ]) {
@@ -8737,11 +8740,31 @@ for (const [code, call] of [
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [impairmentBase().assets[0], impairmentBase().assets[0], impairmentBase().assets[1]] }],
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [{ ...impairmentBase().assets[0], floor: '10' }, impairmentBase().assets[1]] }],
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [] }],
+  ['input.decimal_too_long', { ...impairmentBase(), discount_rate: '1'.repeat(8193) }],
+  ['input.not_object', null],
 ]) {
   test(`the impairment test page refuses ${code}: ${JSON.stringify(call).slice(0, 80)}`, () => {
     assert.equal(refusalOf(calculations.impairmentTest, call), code);
   });
 }
+
+// The engine prints Python's negative zero ('-0.00') for a tiny negative sum and for a fair value of '-0'; the page does too.
+test('the impairment test page keeps the negative zero the engine prints', () => {
+  const one = { ...impairmentBase(), cash_flows: ['0', '-0.01'], discount_rate: '1', assets: [{ label: 'A', carrying_amount: '100.00', goodwill: false }] };
+  delete one.fair_value_less_costs_of_disposal;
+  const a = calculations.impairmentTest(one).amounts;
+  assert.deepEqual([a.value_in_use, a.recoverable_amount], ['-0.00', '-0.00']);
+  const b = calculations.impairmentTest({ ...one, cash_flows: ['0'], fair_value_less_costs_of_disposal: '-0' }).amounts;
+  assert.deepEqual([b.value_in_use, b.fair_value_less_costs_of_disposal, b.recoverable_amount], ['0.00', '-0.00', '0.00']);
+});
+
+test('the impairment test page cites paragraph 108 for a unit and words Appendix C as C4 and C6 do', () => {
+  const html = calculatorInclude('impairment-test');
+  assert.match(html, /recognised as a liability only if another Standard requires it \(paragraph 108;/);
+  assert.match(html, /104, 105, 108 and A21/);
+  assert.match(html, /grossed up where the non-controlling interest is measured at its proportionate share, and allocates between the parent and that interest/);
+  assert.doesNotMatch(html, /Appendix C grosses up/);
+});
 
 test('the AASB pages accept the boundaries their refusals guard', () => {
   assert.equal(refusalOf(calculations.deferredRevenue, monthlyRevenue({ end: '2035-06-30', period_ends: ['2035-06-30'] })), null);
