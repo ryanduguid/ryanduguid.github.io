@@ -62,6 +62,19 @@ test('a missing amount and the Division 6E and adjusted percentage cases the eng
   for (const [input, message] of refusals) assert.throws(() => trustStreaming(input), { message });
 });
 
+// Net income of $300 franking credits alone, with nothing streamed: nil does not fall short of nil, so ss 115-225(2) and 207-37(2)
+// apply no reduction, and s 207-57 allocates the whole credit (https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/capital-gains/rateable-reduction).
+test('net income made only of franking credits is assessed, not refused', () => {
+  const r = trustStreaming(trust({ other_trust_income: '100', franked_distributions: '700', franked_deductions: '700' }, [['100']]));
+  assert.equal(r.netIncome, 300);
+  assert.equal(r.b1FrankingCredit, 300);
+  assert.equal(r.b1Assessable, 300);
+  assert.equal(r.amounts.reduced, false);
+  // With net franked distributions above nil, nil net income without credits still falls short, and that case stays refused.
+  assert.throws(() => trustStreaming(trust({ other_trust_income: '100', other_net_income: '-400', franked_distributions: '700', franked_deductions: '300' },
+    [['100']])), { message: /^Net income without franking credits is nil or below/ });
+});
+
 const trustPage = (input) => {
   const fields = new Map(Object.entries({ 'other-income': input.other_trust_income, 'other-net': input.other_net_income, franked: input.franked_distributions,
     credits: input.franking_credits, 'franked-deductions': input.franked_deductions, gain: input.capital_gain,
