@@ -3,12 +3,15 @@
 
 // The rental property engine's refusals of malformed input, and the page's wording of a disposal, nil
 // capital works and assets, and each capital works rate. Every refusal code and amount agrees with the
-// australian-accounting v1.4.0 release binary's rental-property command on the same input.
+// australian-accounting v1.4.0 release binary's rental-property command on the same input. The rental and PSI
+// WebMCP tools' optional fields follow.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { rentalProperty } from '../assets/rental-property.mjs';
 import { rentalPropertyResult } from '../assets/rental-property-result.mjs';
+import * as calculate from '../assets/business-calculators.mjs';
+import { calculatorTools } from '../assets/webmcp-tools.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const BASE = { ownership_share: '1', acquired: '2020-07-01', disposed: null, days_available: 330, section_26_50_applies: false,
@@ -93,4 +96,36 @@ test('a building begun from 18 July 1985 to 15 September 1987 is written off at 
   const label = r.tables.deductions.find(([name]) => name.startsWith('Capital works 1:'));
   assert.deepEqual(label, ['Capital works 1: building begun 1 January 1986, 4% for 200 days, $0.00 undeducted', '$0.00']);
   assert.ok(!r.note.includes('Capital works 1 is nil'), r.note);
+});
+
+const tools = calculatorTools(calculate);
+
+test('the PSI tool groups a payer with its associates and labels clients for the unrelated clients test', async () => {
+  // s 87-15(3) (https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/personal-services-income):
+  // $60,000 and $30,000 from one payer and its associates are 90% of $100,000, 80% or more, so without a determination
+  // Division 85 applies; no client was won by an offer to the public, so none counts for the unrelated clients test (s 87-20).
+  const r = await tools['psi-determination'].execute({ earner: 'sole-trader', mainlyPersonalEfforts: true, hasPsbDetermination: false,
+    payers: [{ amount: '60000', clientLabel: 'Acme' }, { amount: '30000', samePayerAs: 1, clientLabel: 'Acme' }, { amount: '10000', clientLabel: 'Bolt' }] });
+  assert.deepEqual([r.rule, r.isPersonalServicesBusiness, r.largestSingleSourcePercent, r.unrelatedClientsCount],
+    ['subsection 87-15(3)', false, '90.00', 0]);
+});
+
+test('the rental tool spreads a refinancing loan, writes off a 1986 building and words optional asset and works facts', async () => {
+  // s 25-25 (https://www.legislation.gov.au/C2004A05138/latest/text): $500 borrowed on 1 October 2025 over 5 years (1,826 days)
+  // gives 273/1,826 of it in 2025-26, $74.75. A building begun in 1986 at 4% from June 1986 (s 43-25) was written off by 2011,
+  // and a structural improvement begun before 27 February 1992 gets nothing (s 43-20(2),
+  // https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-20).
+  const r = await tools['rental-property'].execute({ incomeYear: '2025-26', ownershipShare: '1', acquiredDate: '2015-07-01', daysAvailable: 365,
+    scopeConfirmed: true,
+    borrowingLoans: [{ borrowingExpenses: '1000', firstBorrowed: '2018-07-01', contractEnd: '2045-06-30', incomeUse: '1', repaidOn: '2025-10-01' },
+      { borrowingExpenses: '500', firstBorrowed: '2025-10-01', contractEnd: '2045-06-30', incomeUse: '1', refinances: 1 }],
+    capitalWorks: [{ constructionExpenditure: '100000', kind: 'building', beganDate: '1986-01-01', firstUsedDate: '1986-06-01' },
+      { constructionExpenditure: '20000', kind: 'structural_improvement', beganDate: '1990-01-01', firstUsedDate: '1990-06-01' }],
+    depreciatingAssets: [{ declineInValue: '500', acquiredDate: '2015-07-01', firstUsedDate: '2015-07-01', heldWhenFirstUsed: false,
+      residenceOrPrivateUse: false, lowValuePool: false, newPremisesException: true, deductibleIn2016_17: true }] });
+  assert.deepEqual([r.amounts.borrowing_expenses, r.amounts.capital_works, r.amounts.decline_in_value, r.totalDeductions], ['74.75', '0.00', '500.00', '574.75']);
+  const [building, improvement] = r.capitalWorks;
+  assert.deepEqual([building.rate, building.undeducted, building.deduction], ['0.04', '0.00', '0.00']);
+  assert.deepEqual([improvement.rate, improvement.undeducted, improvement.reasonNil],
+    [null, null, 'a structural improvement begun before 27 February 1992 (s 43-20(2))']);
 });
