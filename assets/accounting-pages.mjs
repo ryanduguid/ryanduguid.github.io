@@ -281,6 +281,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             csvDownload.disabled = false;
             break;
           }
+          case 'consolidation-eliminations':
+            result = calculate.consolidationResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'borrowing-expenses':
             result = calculate.borrowingResult(value, aud);
             showTables(result.tables);

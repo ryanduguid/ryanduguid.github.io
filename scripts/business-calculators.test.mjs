@@ -830,6 +830,14 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
 
+// The consolidation eliminations page's rows (its tests are at the end of this file).
+Object.assign(INPUTS, { consolidationAmounts: (x) => calculations.consolidationInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { consolidationAmounts: { goodwill: 'goodwill', consolidated_profit: 'consolidated profit',
+  profit_attributable_to_owners: 'owners’ share of profit', profit_attributable_to_non_controlling_interests: 'non-controlling interests’ share of profit',
+  non_controlling_interests: 'non-controlling interests', equity_attributable_to_owners: 'owners’ equity', total_assets: 'total assets',
+  total_liabilities: 'total liabilities' } });
+
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
     test(`${page} official comparison states what this calculator returns`, () => {
@@ -1202,6 +1210,8 @@ const formDefaults = (html) => {
     const options = [...body.matchAll(/<option\b([^>]*)>/g)].map(([, attributes]) => attributes);
     fields[name] = (options.find((attributes) => /\bselected\b/.test(attributes)) ?? options[0]).match(/\bvalue="([^"]*)"/)[1];
   }
+  // A text area opens on its content.
+  for (const [, name, body] of html.matchAll(/<textarea\b[^>]*\bname="([^"]+)"[^>]*>(.*?)<\/textarea>/gs)) fields[name] = body;
   return fields;
 };
 // The Division 7A form passes the chosen year's rate from its option; the test above binds the
@@ -8472,4 +8482,89 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
     [['-0.00', '-0.00'], ['-0.00', '0.00'], ['0.00', '0.00'], ['-0.00', '-0.00']]);
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
+});
+
+// The consolidation eliminations page's rows: AASB 10 paras B86 to B96 and AASB 3 paras 19 and 32, ported from the
+// australian-accounting `consolidation-eliminations` command (main at 709311b).
+Object.assign(FORM_CALLS, { consolidationAmounts: (f) => [calculations.consolidationFormInput((name) => f[name] ?? '')] });
+
+// A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
+const consolRefusal = (call) => { try { calculations.consolidationEliminations(call); return null; } catch (e) { return e.code; } };
+
+test('the consolidation eliminations engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./consolidation-eliminations-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b/);
+  assert.ok(cases.filter((c) => c.source.startsWith('AA test')).length >= 40);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(consolRefusal(call), refused, source);
+      // The command's own refusals carry its words; the shared input and scope checks are the site's.
+      if (refused.startsWith('consolidation_eliminations.')) assert.throws(() => calculations.consolidationEliminations(call), { message }, source);
+      continue;
+    }
+    assert.deepEqual(calculations.consolidationEliminations(call), want, source);
+  }
+  for (const code of ['acquired_in_period', 'fair_value_adjustments', 'previously_held_interest', 'ownership_changed', 'intra_group_dividends',
+    'tax_rate_invalid', 'item_invalid', 'account_invalid', 'unbalanced', 'ownership_invalid', 'nci_invalid', 'bargain_purchase', 'exceeds_line',
+    'investment_not_eliminated', 'entity_unknown', 'class_conflict']) assert.ok(codes.has(`consolidation_eliminations.${code}`), code);
+});
+
+// The case the form opens on, edited: AA's C1.
+const consolCall = (f = () => {}) => {
+  const v = structuredClone(shownCases['consolidation-eliminations'].rows[0].call[0]);
+  f(v);
+  return v;
+};
+
+test('consolidation eliminations: goodwill and the non-controlling interest follow AASB 3 paras 19 and 32', () => {
+  const r = calculations.consolidationEliminations(consolCall());
+  assert.equal(r.journals.length, 5);
+  assert.deepEqual(r.journals[0].lines.map((l) => [l.account, l.debit, l.credit]), [['Share capital', '60000.00', '0.00'],
+    ['Retained earnings', '20000.00', '0.00'], ['Investment in S Ltd', '0.00', '80000.00'], ['Goodwill', '20000.00', '0.00'],
+    ['Non-controlling interests', '0.00', '20000.00']]);
+  for (const j of r.journals) {
+    const total = (side) => j.lines.reduce((t, l) => t + Number(l[side]) * 100, 0);
+    assert.equal(total('debit'), total('credit'), j.journal);
+  }
+  assert.equal(r.lines.find((l) => l.account === 'Deferred tax asset').consolidated, '1500.00');
+  // Ownership at its bounds: 6 places, above 0 and at most 1.
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].ownership = '0.000001'; })), null);
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].ownership = '0.0000001'; })), 'consolidation_eliminations.ownership_invalid');
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].ownership = '0'; })), 'consolidation_eliminations.ownership_invalid');
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].ownership = '1'; })), 'consolidation_eliminations.nci_invalid');
+  // The tax rate from 0 up to but not including 1.
+  assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '0.999999'; })), null);
+  assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '1'; })), 'consolidation_eliminations.tax_rate_invalid');
+  assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = 0.3; })), 'consolidation_eliminations.tax_rate_invalid');
+});
+
+test('consolidation eliminations keeps the command’s decimal signs, places and labels', () => {
+  // Whole-dollar lines combine without places; an elimination posts cents.
+  const r = calculations.consolidationEliminations(consolCall((v) => { v.subsidiaries[0].lines[2].amount = '80000'; }));
+  assert.deepEqual(r.lines.find((l) => l.account === 'Plant'), { account: 'Plant', class: 'asset', combined: '80000', eliminations: '0', consolidated: '80000' });
+  // A negative nil line stays a balanced line; negation of nil is positive.
+  assert.equal(consolRefusal(consolCall((v) => { v.parent.lines.push({ account: 'Suspense', class: 'asset', amount: '-0.00' }); })), null);
+  // Labels: Rust trims its White_Space (U+0085 included, U+FEFF not) and counts characters, not UTF-16 units.
+  assert.equal(consolRefusal(consolCall((v) => { v.parent.name = '\u0085'; })), 'consolidation_eliminations.item_invalid');
+  assert.equal(consolRefusal(consolCall((v) => { v.parent.name = '\ufeff'; v.intra_group_balances[0].receivable.entity = '\ufeff';
+    v.intra_group_transactions[0].expense.entity = '\ufeff'; v.unrealised_profits[0].buyer = '\ufeff'; })), null);
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].lines[0].account = '\u{1f600}'.repeat(200); })), null);
+  assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].lines[0].account = 'x'.repeat(201); })), 'consolidation_eliminations.item_invalid');
+});
+
+test('consolidation eliminations reads the page’s text areas and lists each journal line', () => {
+  const html = calculatorInclude('consolidation-eliminations');
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const r = calculations.consolidationResult((name) => fields[name] ?? '', aud);
+  assert.equal(r.rows[0][1], '$40,500.00');
+  assert.deepEqual(r.tables.journals[0], ['S Ltd: investment and equity at acquisition', 'Share capital', '$60,000.00', '$0.00']);
+  assert.equal(r.tables.journals[1][0], '');
+  assert.deepEqual(r.tables.lines[0], ['Cash', 'asset', '$79,000.00', '$0.00', '$79,000.00']);
+  // A line with too few cells reaches the command, which refuses it by its place.
+  assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
+    { code: 'consolidation_eliminations.item_invalid', message: 'P Ltd line 1: must be a decimal string, at most 2 dp and 1e12 either side of nil.' });
+  assert.match(calculations.consolidationInputsText(consolCall((v) => { v.subsidiaries[0].ownership = '0.3333'; }), aud), / holds 33\.33% of S Ltd/);
 });
