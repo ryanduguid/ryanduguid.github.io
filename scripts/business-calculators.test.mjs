@@ -8473,3 +8473,120 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
+
+const ptgCode = (/** @type {() => unknown} */ run) => {
+  try {
+    run();
+  } catch (error) {
+    return /** @type {{code?: string}} */ (error).code;
+  }
+  return 'accepted';
+};
+/** A pair of related corporations A and B, A the designated group employer, each with its interstate wages stated. */
+const ptgPair = (/** @type {string} */ place, /** @type {string} */ a, /** @type {string} */ b, giw = '0.00', more = {}) => ({
+  jurisdiction: place, employer: 'A', persons: [{ id: 'A', taxable_wages: a, interstate_wages: '0.00' }, { id: 'B', taxable_wages: b, interstate_wages: giw }],
+  employed_all_year: true, year: '2026-27', scope_confirmed: true, related_bodies_corporate: [['A', 'B']], designated_group_employers: ['A'], ...more });
+/** @param {Record<string, unknown>} call @returns {any} */
+const ptg = (call) => calculations.payrollTaxGroup(call);
+
+test('the payroll tax grouping page agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-group-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b /);
+  assert.equal(cases.filter((/** @type {{source: string}} */ c) => c.source.startsWith('AA test')).length, 145);
+  assert.equal(cases.length, 771);
+  let refused = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.equal(ptgCode(() => ptg(structuredClone(call))), code, source);
+      continue;
+    }
+    const got = ptg(structuredClone(call));
+    assert.deepEqual(got, want, source);
+    assert.deepEqual(Object.keys(got.amounts), Object.keys(want.amounts), source);
+  }
+  assert.equal(refused, 329);
+});
+
+test('the payroll tax grouping page gives the command’s own test answers', () => {
+  const amounts = (/** @type {Record<string, unknown>} */ call) => ptg(call).amounts;
+  assert.equal(amounts(ptgPair('vic', '1400000.00', '600000.00')).group_deduction, '1000000.00');
+  assert.equal(amounts(ptgPair('vic', '3000000.00', '1000000.00')).group_deduction, '500000.00');
+  assert.equal(amounts(ptgPair('vic', '1500000.00', '500000.00', '2000000.00')).group_deduction, '250000.00');
+  const qld = ptg(ptgPair('qld', '1000000.00', '400000.00', '0.00', { excess_deduction_order: ['B'] }));
+  assert.deepEqual([qld.amounts.group_deduction, qld.amounts.dge_deduction, qld.amounts.excess_deduction, qld.amounts.excess_unshared],
+    ['1285714.29', '1000000.00', '285714.29', '0.00']);
+  assert.deepEqual(qld.excess_shares, [{ person: 'B', share: '285714.29' }]);
+  assert.equal(ptgCode(() => ptg(ptgPair('qld', '1000000.00', '400000.00'))), 'payroll_tax_group.excess_unnominated');
+  assert.equal(amounts(ptgPair('wa', '800000.00', '700000.00', '0.00', { designated_group_employers: [] })).group_deduction, '923076.92');
+  assert.equal(amounts(ptgPair('sa', '1000000.00', '800000.00')).group_deduction, '600000.00');
+  assert.equal(amounts(ptgPair('act', '2000000.00', '500000.00')).group_deduction, '1750000.00');
+  assert.equal(ptgCode(() => ptg(ptgPair('act', '1000000.00', '1000000.00'))), 'payroll_tax_group.dge_wages_below_deduction');
+  const nsw = ptg(ptgPair('nsw', '2000000.00', '1000000.00', '1000000.00'));
+  assert.deepEqual([nsw.amounts.group_deduction, nsw.members_liable], ['900000.00', true]);
+  // Sch 1 cl 8: exactly the $1,200,000 threshold leaves no member liable; a cent more does not.
+  assert.equal(ptg(ptgPair('nsw', '1199999.99', '0.01')).members_liable, false);
+  assert.equal(ptg(ptgPair('nsw', '1200000.00', '0.01')).members_liable, true);
+  const tas = amounts(ptgPair('tas', '3000000.00', '1000000.00', '1000000.00'));
+  assert.deepEqual([tas.group_deduction, tas.top_bracket_deduction], ['1000000.00', '1600000.00']);
+  assert.equal(amounts(ptgPair('tas', '1500000.00', '500000.00')).top_bracket_deduction, undefined);
+  // Tracing (s 78(3)): 40% direct and 30% x 50% indirect is 55%; 35% and 15% is exactly 50%, not more.
+  const traced = (/** @type {string} */ direct) => ({ jurisdiction: 'vic', employer: 'B', employed_all_year: true, year: '2026-27', scope_confirmed: true,
+    persons: [{ id: 'E', taxable_wages: '0' }, { id: 'A', taxable_wages: '300000' }, { id: 'B', taxable_wages: '900000' }],
+    voting_interests: [{ holders: ['E'], corporation: 'B', percent: direct }, { holders: ['E'], corporation: 'A', percent: '30' },
+      { holders: ['A'], corporation: 'B', percent: '50' }] });
+  assert.deepEqual(ptg(traced('40')).group, ['E', 'B']);
+  assert.equal(ptgCode(() => ptg(traced('35'))), 'payroll_tax_group.not_grouped');
+});
+
+test('the payroll tax grouping page refuses what the command refuses', () => {
+  const base = ptgPair('vic', '1400000.00', '600000.00');
+  for (const [more, code] of /** @type {[Record<string, unknown>, string][]} */ ([[{ scope_confirmed: false }, 'scope.not_confirmed'],
+    [{ year: '2025-26' }, 'period.unsupported'], [{ employed_all_year: 'yes' }, 'input.flag_invalid'], [{ employed_all_year: false }, 'payroll_tax_group.part_year'],
+    [{ jurisdiction: 'nz' }, 'payroll_tax_group.jurisdiction_invalid'], [{ annual_calculation_allowed: true }, 'payroll_tax_group.fact_invalid'],
+    [{ employer: 'Z' }, 'payroll_tax_group.person_unknown'], [{ exclusions: ['B'] }, 'payroll_tax_group.exclusion_barred'],
+    [{ designated_group_employers: ['A', 'B'] }, 'payroll_tax_group.dge_conflict'], [{ excess_deduction_order: ['B'] }, 'payroll_tax_group.excess_order_invalid'],
+    [{ related_bodies_corporate: [] }, 'payroll_tax_group.not_grouped'], [{ persons: 'A' }, 'payroll_tax_group.fact_invalid'],
+    [{ voting_interests: [{ holders: ['A'], corporation: 'B', percent: 'NaN' }] }, 'decimal.invalid_operation'],
+    [{ voting_interests: [{ holders: ['A'], corporation: 'B', percent: '100.01' }] }, 'payroll_tax_group.percent_invalid'],
+    [{ controlling_interests: [{ holders: ['A'], business: 'B', test: 'guess' }] }, 'payroll_tax_group.test_invalid'],
+    [{ controlling_interests: [{ holders: ['A'], business: 'B', test: 'sole_owner' }] }, 'payroll_tax_group.business_unstated'],
+    [{ voting_interests: [{ holders: ['A'], corporation: 'B', percent: '60' }, { holders: ['B'], corporation: 'A', percent: '60' }] }, 'payroll_tax_group.interest_cycle'],
+    [{ unknown: 1 }, 'input.field_unknown']])) {
+    assert.equal(ptgCode(() => ptg({ ...base, ...more })), code, code);
+  }
+  assert.equal(ptgCode(() => ptg(ptgPair('sa', '1', '2', '0.00', { designated_group_employers: [] }))), 'payroll_tax_group.no_dge_unsettled');
+  assert.equal(ptgCode(() => ptg(ptgPair('nt', '3000000', '1', '0.00'))), 'payroll_tax_group.nt_annual_unallowed');
+});
+
+test('the payroll tax grouping page writes South Australia’s phased rate as the command does', () => {
+  // (wages - $1,500,000) / 200000 x 0.0495, as Python's Decimal writes it, then trailing zeros trimmed.
+  assert.equal(calculations.saPhased([10000000n, 100n], -2), '0.02475');
+  assert.equal(calculations.saPhased([20000000n, 100n], 0), '0.0495');
+  assert.equal(calculations.saPhased([1n, 100n], -2), '2.475E-9');
+  assert.equal(calculations.decimalString(123n, 0), '123');
+  assert.equal(calculations.decimalString(5n, -3), '0.005');
+});
+
+test('the payroll tax grouping page’s worked example is the form’s first case, worked by its own function', () => {
+  /** @type {Record<string, string>} */
+  const form = { jurisdiction: 'nsw', employer: 'A', 'taxable-a': '2000000', 'interstate-a': '0', 'taxable-b': '1000000', 'interstate-b': '1000000',
+    'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' };
+  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const on = (/** @type {Record<string, string>} */ more) => (/** @type {string} */ name) => ({ ...form, ...more })[name] ?? '';
+  const r = calculations.payrollGroupResult(on({}), aud);
+  assert.equal(r.rows[r.principal][1], '$900,000.00');
+  assert.match(r.inputs, /^New South Wales, 2026-27, wages all year; employer A; taxable wages A \$2,000,000.00, B \$1,000,000.00 \(and \$1,000,000.00 interstate\)/);
+  assert.match(r.note, /A is the designated group employer and alone deducts it$/);
+  const q = calculations.payrollGroupResult(on({ jurisdiction: 'qld', 'link-2': 'employees', 'from-2': 'A', 'to-2': 'C', 'taxable-c': '1', 'link-3': 'control',
+    'from-3': 'A', 'to-3': 'D', 'test-3': 'voting_shares', 'percent-3': '60', 'taxable-d': '5', 'business-a': 'yes', 'link-4': 'voting', 'from-4': 'D',
+    'to-4': 'C', 'percent-4': '10', order: 'B' }), aud);
+  assert.match(q.inputs, /A controls D \(voting shares 60%\); D holds 10% of the votes in C; designated group employer A; excess to B$/);
+  const input = calculations.payrollGroupFormInput(on({ jurisdiction: 'nt', allowed: 'yes', excluded: 'B', 'link-1': 'control', 'test-1': 'sole_owner',
+    'business-b': 'no' }));
+  assert.match(calculations.payrollGroupInputsText(input, aud), /A controls B \(sole owner\); designated group employer A; B excluded; annual calculation allowed in writing$/);
+  assert.match(calculations.payrollGroupResult(on({ dge: '', jurisdiction: 'wa' }), aud).note, /the group deducts it/);
+  assert.match(calculations.payrollGroupResult(on({ dge: '', jurisdiction: 'vic' }), aud).note, /no designated group employer, so no member deducts$/);
+  assert.match(calculations.payrollGroupResult(on({ 'taxable-a': '700000', 'taxable-b': '400000', 'interstate-b': '0' }), aud).note, /no member is liable for the year$/);
+  assert.match(calculations.payrollGroupInputsText(calculations.payrollGroupFormInput(on({ jurisdiction: 'nt' })), aud), /annual calculation not allowed in writing$/);
+});
