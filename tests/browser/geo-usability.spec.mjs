@@ -304,6 +304,20 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   await expect(group.getByRole('radio', { name: '45 days', exact: true })).toBeChecked();
   await expect(minNote).toHaveText('6 Nov · 16 days below $0');
 
+  // Reduced motion collapses the delay options' colour transition; the paths never animate.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.keyboard.press('ArrowRight');
+  await expect(group.getByRole('radio', { name: '60 days', exact: true })).toBeChecked();
+  const durations = await chart.evaluate(root => [
+    ...[...root.querySelectorAll('.cash-chart__option')].map(el => getComputedStyle(el).transitionDuration),
+    getComputedStyle(root.querySelector('[data-cash-line]')).transitionDuration,
+  ]);
+  for (const duration of durations) {
+    for (const part of duration.split(',')) expect(Number.parseFloat(part)).toBeLessThan(0.001);
+  }
+  await page.keyboard.press('ArrowLeft');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
   // Print hides interactive delay controls and shows the static delay summary.
   await page.emulateMedia({ media: 'print' });
   await expect(group).toBeHidden();

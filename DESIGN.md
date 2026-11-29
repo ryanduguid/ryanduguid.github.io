@@ -178,7 +178,7 @@ The page behaves like a public workpaper register.
 
 All colour values live in `assets/tokens.css`. Component CSS consumes semantic tokens only.
 
-Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `view-mode.mjs` loads without `defer` at the top of the body, so a stored Light Mode choice applies before first paint and the switch is laid out from the start (no flash, no layout shift); without JavaScript the switch stays hidden.
+Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `theme-boot.mjs` loads without `defer` at the top of the body, before the header, so a stored Light Mode choice is set before any content is parsed and the switch is laid out from the start (no layout shift); `view-mode.mjs` stays deferred and syncs the switch and `theme-color` once the page has parsed. Without JavaScript the switch stays hidden. A script in the body cannot block rendering the way one in the head can, so a cold load on a slow link may show the black canvas for a frame before ivory; moving the script into every page's head would close that gap.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
