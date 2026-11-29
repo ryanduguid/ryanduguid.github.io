@@ -124,6 +124,10 @@ The calculator works the cap only. It does not decide what counts as a concessio
 
 Your carry-forward amounts are on ATO online services (Super, then Information, then Carry forward concessional contributions), which use the contributions your funds have reported. Confirm the figures there or with a registered tax agent before you contribute.
 
+## Worked example
+
+In 2024-25, a member whose total super balance was $450,000 at the end of the previous income year and whose $97,500 of concessional contributions passes the $30,000 general cap applies $67,500 of unused cap carried forward, leaving $0 of excess contributions. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -424,7 +428,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -526,6 +530,10 @@ The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arre
 The calculator works the offset for a person resident in Australia for the whole of the year of receipt and of each recent accrual year, entitled to the full tax-free threshold, for a year of receipt of 2024-25, 2025-26 or 2026-27. It does not decide what is a lump sum in arrears: it takes the arrears you enter as eligible income that accrued more than 12 months before you received it. It refuses an employment termination payment, unused leave paid on termination, a super lump sum or income stream, above-average special professional income or primary producer averaging in the year of receipt or a recent accrual year, and does not cover a minor’s income or a trustee.
 
 It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -733,7 +741,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
+An Australian resident sole trader claiming the small business income tax offset, not registered for GST, with no study loan and $20,000.00 of profit plus $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside ($1,484.75 a quarter). That counts the $1,000.00 standard deduction on the wages and no other deductions or personal super contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
