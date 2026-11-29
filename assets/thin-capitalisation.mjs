@@ -408,7 +408,7 @@ export function thinCapitalisation(call) {
     fact('An ADI is tested by its minimum capital amount (s 820-305 or 820-400): test must be minimum_capital_amount.');
   }
   if (flag(field(fields, 'plantation_forestry_entity').value, 'plantation_forestry_entity')) {
-    refuse('thin_capitalisation.plantation_forestry', 'An Australian plantation forestry entity stays under Division 820 as it stood before the 2024 amendments (Treasury Laws Amendment (Making Multinationals Pay Their Fair Share—Integrity and Transparency) Act 2024 Schedule 2 item 146), which this worksheet does not apply.');
+    refuse('thin_capitalisation.plantation_forestry', 'An Australian plantation forestry entity stays under Division 820 as it stood before the 2024 amendments (Treasury Laws Amendment (Making Multinationals Pay Their Fair Share–Integrity and Transparency) Act 2024 Schedule 2 item 146), which this worksheet does not apply.');
   }
   const items = deductions(field(fields, 'debt_deductions').value, t);
   checkUnused(fields, t, general);
