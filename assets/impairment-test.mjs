@@ -52,7 +52,7 @@ const total = (values) => values.reduce((sum, v) => add(sum, v), ZERO);
 /** A cents string as a value. @param {string} text */
 const value = (text) => q(BigInt(text.replace('.', '')), 100n);
 
-/** @typedef {{label: string, carrying: Q, goodwill: boolean, floor: Q}} Asset */
+/** @typedef {{label: string, carrying: Q, negative: boolean, goodwill: boolean, floor: Q}} Asset */
 
 /** @param {unknown} v @param {number} n @returns {Asset} */
 function asset(v, n) {
@@ -71,7 +71,7 @@ function asset(v, n) {
   if (!ready || floor === null) {
     return wrong('needs a label, a carrying_amount in AUD from 0, goodwill true or false and, optionally, a floor in AUD from 0.');
   }
-  return { label, carrying: carrying.value, goodwill, floor: floor?.value ?? ZERO };
+  return { label, carrying: carrying.value, negative: carrying.negative, goodwill, floor: floor?.value ?? ZERO };
 }
 
 /** @param {unknown} given @returns {Asset[]} */
@@ -129,7 +129,8 @@ function allocate(all, loss) {
     const carrying = /** @type {Asset} */ (all[g]).carrying;
     const take = cmp(loss, carrying) < 0 ? loss : carrying;
     rest = sub(rest, take);
-    out[g] = cents(take);
+    // A take equal to a carrying amount typed as a negative zero keeps its sign, as the command prints it.
+    out[g] = cents(take, take === carrying && /** @type {Asset} */ (all[g]).negative);
   }
   const [share, capped, left] = proRata(all, rest);
   let [running, shown] = [ZERO, ZERO];
@@ -214,8 +215,9 @@ export function impairmentTest(call) {
   return { year, amounts,
     years: read.map((flow, t) => ({ year: t + 1, cash_flow: flow.text, present_value: cents(/** @type {Q} */ (pv[t]), flow.negative) })),
     terminal_present_value: cents(tv, terminal.negative),
-    assets: all.map((a, i) => ({ label: a.label, goodwill: a.goodwill, carrying_amount: cents(a.carrying), impairment_loss: /** @type {string} */ (losses[i]),
-      carrying_amount_after: cents(sub(value(cents(a.carrying)), value(/** @type {string} */ (losses[i])))) })) };
+    assets: all.map((a, i) => ({ label: a.label, goodwill: a.goodwill, carrying_amount: cents(a.carrying, a.negative), impairment_loss: /** @type {string} */ (losses[i]),
+      // A negative zero less a nil loss stays a negative zero; less a negative zero loss it is nil.
+      carrying_amount_after: cents(sub(value(cents(a.carrying)), value(/** @type {string} */ (losses[i]))), a.negative && losses[i] === '0.00') })) };
 }
 
 /** The boundary cases' function: the year and the amounts. @param {Record<string, unknown>} call */

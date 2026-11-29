@@ -8645,7 +8645,7 @@ test('the tourist refund form takes the financial year from the departure day', 
 // The AASB 15 deferred revenue and AASB 136 impairment test pages: each port against the australian-accounting
 // command's recorded answers (main at 709311b), every refusal code included.
 for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'deferredRevenue', 82, 485, 362],
-  ['impairment-test', 'impairmentTest', 58, 462, 380]]) {
+  ['impairment-test', 'impairmentTest', 58, 466, 380]]) {
   test(`the ${command} engine agrees with the australian-accounting command on every differential case`, () => {
     const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
     assert.match(engine, /at 709311b0ebc76ebd67d61c8f991fd85b645ff2ca /);
@@ -8756,6 +8756,16 @@ test('the impairment test page keeps the negative zero the engine prints', () =>
   assert.deepEqual([a.value_in_use, a.recoverable_amount], ['-0.00', '-0.00']);
   const b = calculations.impairmentTest({ ...one, cash_flows: ['0'], fair_value_less_costs_of_disposal: '-0' }).amounts;
   assert.deepEqual([b.value_in_use, b.fair_value_less_costs_of_disposal, b.recoverable_amount], ['0.00', '-0.00', '0.00']);
+});
+
+test('the impairment test page keeps the negative zero of a carrying amount, as the engine prints it', () => {
+  const { fair_value_less_costs_of_disposal: _fair, ...base } = impairmentBase();
+  const rows = (assets) => calculations.impairmentTest({ ...base, cash_flows: ['100'], discount_rate: '0.1', assets }).assets
+    .map((a) => [a.carrying_amount, a.impairment_loss, a.carrying_amount_after]);
+  const asset = (label, carrying_amount, goodwill) => ({ label, carrying_amount, goodwill });
+  assert.deepEqual(rows([asset('A', '-0', false), asset('B', '10', false)]), [['-0.00', '0.00', '-0.00'], ['10.00', '0.00', '10.00']]);
+  assert.deepEqual(rows([asset('G', '-0.00', true), asset('B', '200', false)]), [['-0.00', '-0.00', '0.00'], ['200.00', '109.09', '90.91']]);
+  assert.deepEqual(rows([asset('G', '-0', true), asset('B', '10', false)]), [['-0.00', '-0.00', '0.00'], ['10.00', '0.00', '10.00']]);
 });
 
 test('the impairment test page cites paragraph 108 for a unit and words Appendix C as C4 and C6 do', () => {

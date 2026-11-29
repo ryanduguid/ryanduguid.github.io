@@ -81,6 +81,32 @@ const larger = (a, b) => (a > b ? a : b);
  *   receivable: string, contract_liability: string, contract_asset: string}, periods: DeferredRevenuePeriod[]}} DeferredRevenueResult
  */
 
+/** The milestones a pattern takes (none for daily or monthly), refusing a pattern the call does not fit.
+ * @param {unknown} pattern @param {{value: unknown} | undefined} given @param {number} start @param {number} end @param {bigint} amount
+ * @returns {[number, bigint][] | null} */
+function patternMilestones(pattern, given, start, end, amount) {
+  /** @type {[number, bigint][] | null} */
+  let milestones = null;
+  if (pattern === 'milestones' && given !== undefined) {
+    const code = 'deferred_revenue.milestones_invalid';
+    milestones = list(given.value, code, 'milestones', MOST_MILESTONES, 1).map((v, i) => dated(v, code, 'milestone', i + 1));
+    if (milestones.some(([day]) => day < start || day > end) || total(milestones, end) !== amount) {
+      refuse(code, 'Each milestone must fall in the performance period, and the milestones must sum to contract_amount.');
+    }
+  } else if (pattern === 'milestones') {
+    refuse('deferred_revenue.pattern_invalid', 'pattern milestones needs milestones.');
+  } else if ((pattern === 'daily' || pattern === 'monthly') && given !== undefined) {
+    refuse('deferred_revenue.pattern_invalid', 'milestones is taken only with pattern milestones.');
+  } else if (pattern === 'monthly') {
+    if (civil(start)[2] !== 1 || civil(end + 1)[2] !== 1) {
+      refuse('deferred_revenue.month_boundary', 'pattern monthly needs start on a month\'s first day and end on a month\'s last day.');
+    }
+  } else if (pattern !== 'daily') {
+    refuse('deferred_revenue.pattern_invalid', 'pattern must be daily, monthly or milestones.');
+  }
+  return milestones;
+}
+
 /** AASB 15 for one performance obligation's stated pattern of progress, from the command's call.
  * @param {Record<string, unknown>} call @returns {DeferredRevenueResult} */
 export function deferredRevenue(call) {
@@ -107,27 +133,8 @@ export function deferredRevenue(call) {
   if (end < start || end >= addMonths(start, MOST_MONTHS) || start < Date.UTC(first, 6, 1) / 86400000 || start > Date.UTC(first + 1, 5, 30) / 86400000) {
     refuse('deferred_revenue.dates_invalid', `end must be on or after start and the period at most ${MOST_MONTHS} months, with start in ${year}.`);
   }
+  const milestones = patternMilestones(value('pattern'), fields.has('milestones') ? field(fields, 'milestones') : undefined, start, end, amount);
   const pattern = value('pattern');
-  const given = fields.has('milestones');
-  /** @type {[number, bigint][] | null} */
-  let milestones = null;
-  if (pattern === 'milestones' && given) {
-    const code = 'deferred_revenue.milestones_invalid';
-    milestones = list(value('milestones'), code, 'milestones', MOST_MILESTONES, 1).map((v, i) => dated(v, code, 'milestone', i + 1));
-    if (milestones.some(([day]) => day < start || day > end) || total(milestones, end) !== amount) {
-      refuse(code, 'Each milestone must fall in the performance period, and the milestones must sum to contract_amount.');
-    }
-  } else if (pattern === 'milestones') {
-    refuse('deferred_revenue.pattern_invalid', 'pattern milestones needs milestones.');
-  } else if ((pattern === 'daily' || pattern === 'monthly') && given) {
-    refuse('deferred_revenue.pattern_invalid', 'milestones is taken only with pattern milestones.');
-  } else if (pattern === 'monthly') {
-    if (civil(start)[2] !== 1 || civil(end + 1)[2] !== 1) {
-      refuse('deferred_revenue.month_boundary', 'pattern monthly needs start on a month\'s first day and end on a month\'s last day.');
-    }
-  } else if (pattern !== 'daily') {
-    refuse('deferred_revenue.pattern_invalid', 'pattern must be daily, monthly or milestones.');
-  }
   const endsCode = 'deferred_revenue.period_ends_invalid';
   const ends = list(value('period_ends'), endsCode, 'period_ends', MOST_PERIOD_ENDS, 1).map(parseDate);
   if (ends.some((day, i) => day === null || (i > 0 && /** @type {number} */ (ends[i - 1]) >= day))) {
