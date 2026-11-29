@@ -2512,7 +2512,7 @@ test('the GST corrections tool works both worksheets with and without their opti
     complianceActivity: false, commissionerPermits: false, alreadyCorrected: false, recklessOrIntentional: false,
     creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false, scopeConfirmed: true });
   assert.deepEqual([debit.may_correct, debit.failing_conditions, debit.debit_error_time_limit, debit.source],
-    [false, ['below_value_limit'], '2026-08-28', 'https://duguid.com.au/tools/business-calculators/gst-corrections/']);
+    [false, ['below_value_limit'], '2026-08-31', 'https://duguid.com.au/tools/business-calculators/gst-corrections/']);
   const credit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'credit', earlierPeriodStart: '2024-10-01',
     earlierReturnDue: '2025-02-28', lodged: '2025-12-28' });
   assert.deepEqual([credit.may_correct, credit.failing_conditions, 'debit_error_time_limit' in credit], [false, ['within_period_of_review'], false]);
@@ -2551,9 +2551,13 @@ test('the GST corrections tool refuses every malformed argument with a plain mes
     ...['withinPeriodOfReview', 'complianceActivity', 'specialAttribution', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
       .map((value) => [{ ...(key === 'specialAttribution' ? credit : debit), [key]: value }, new RegExp(`${key} must be true or false`)])),
     [{ ...debit, currentGstTurnover: '-1500000' }, /currentGstTurnover does not match/],
-    ...['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged'].map((key) => [without(debit, key), /./]),
-    ...['currentGstTurnover', 'netDebitErrors'].map((key) => [without(debit, key), /./]),
-    ...['supplyValue', 'returnDue', 'returnGiven', 'assessmentDate'].map((key) => [without(credit, key), /./]),
+    ...['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors'].map((key) =>
+      [without(debit, key), new RegExp(`^${key} is required for the error-correction worksheet[.]$`)]),
+    ...['supplyValue', 'returnDue', 'returnGiven', 'assessmentDate'].map((key) =>
+      [without(credit, key), new RegExp(`^${key} is required for the credit-time-limit worksheet[.]$`)]),
+    [{ ...credit, netDebitErrors: '999999' }, /^netDebitErrors is not an input of the credit-time-limit worksheet\.$/],
+    [{ ...debit, supplyValue: '500' }, /^supplyValue is not an input of the error-correction worksheet\.$/],
+    [{ ...debit, section9310Exception: false }, /^section9310Exception is not an input of the error-correction worksheet\.$/],
     [{ ...debit, earlierPeriodStart: '2025-02-30' }, /./], [{ ...debit, lodged: '2026-07-01' }, /./],
     [{ ...debit, earlierReturnDue: '2024-09-30' }, /./], [{ ...debit, lodged: '2025-02-27', earlierReturnDue: '2025-02-28' }, /./],
     [{ ...credit, returnGiven: '2025-13-01' }, /./], [{ ...credit, specialAttribution: true }, /./],
@@ -2566,4 +2570,20 @@ test('the GST corrections tool refuses every malformed argument with a plain mes
     assert.match(error.message, message, JSON.stringify(input));
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
   }
+});
+
+// The worked example's sentence states each fact its answer rests on: the tool, given those facts alone (the year is the
+// financial year of the day lodged), gives the sentence's answer.
+test('the GST corrections tool gives the worked example’s answer from the facts its sentence states', async () => {
+  const sentence = JSON.parse(readFileSync(new URL('../_data/calculator_examples.json', import.meta.url), 'utf8'))['gst-corrections'];
+  assert.equal(sentence, 'A $4,000 net debit error from the tax period starting 1 October 2024, whose return was due 28 February 2025, may be '
+    + 'corrected in a return lodged 28 December 2025 with $1,500,000 of current GST turnover: the time limit is 31 August 2026. It assumes the '
+    + 'return is lodged within the earlier assessment’s period of review, with no compliance activity notified, and that the error was not '
+    + 'corrected before, was not reckless or intentional and is neither a credit that ceased under Division 93 nor an amount the Commissioner '
+    + 'need not refund under section 105-65.');
+  const r = await tools['gst-corrections'].execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit',
+    netDebitErrors: '4000', earlierPeriodStart: '2024-10-01', earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000',
+    withinPeriodOfReview: true, complianceActivity: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false });
+  assert.deepEqual([r.may_correct, r.debit_error_time_limit], [true, '2026-08-31']);
 });

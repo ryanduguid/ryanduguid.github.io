@@ -9,7 +9,7 @@
 // Regulations 2019 compilation 5 (F2025C01015) reg 29-80.01 and the Taxation Administration Act 1953 Sch 1
 // s 155-35, all on 24 November 2026 and reread on 29 November 2026.
 
-import { addMonths, dateArg, field, flag, formatDay, money, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, formatDay, money, monthsEnd, readFields, refuse, scope } from './aa-command.mjs';
 
 export const GST_CORRECTION_YEARS = ['2024-25', '2025-26', '2026-27'];
 
@@ -19,6 +19,11 @@ const condition = (id, authority, met) => ({ condition: id, authority, met });
 /** @param {Condition[]} rows */
 const failing = (rows) => rows.filter((row) => !row.met).map((row) => row.condition);
 
+/** The last day of a period of `months` months after `day`: it starts the next day (Acts Interpretation Act 1901 s 36(1)
+ * item 6) and ends immediately before the same day `months` months on, or at the end of that month where it has no such day
+ * (s 2G(2)). 18 months after 28 February 2025 ends on 31 August 2026. @param {number} day @param {number} months */
+const monthsAfter = (day, months) => monthsEnd(day + 1, months);
+
 /** Whether `day` falls in the financial year `year`, such as 2025-26. @param {number} day @param {string} year */
 function inYear(day, year) {
   const start = Number(year.slice(0, 4));
@@ -27,7 +32,7 @@ function inYear(day, year) {
 
 const RELATES = "F2023L01284 s 4 'error' and s 6(a): a mistake in an earlier tax period's net amount about GST, an input tax credit or an adjustment, not a credit that ceased under Division 93 (s 4(a)) or an amount the Commissioner need not refund under TAA 1953 Sch 1 s 105-65 (s 4(b))";
 const STARTED = 'F2023L01284 s 6(b): the earlier tax period started on or after 1 July 2012';
-const REVIEW = 'F2023L01284 s 6(c): the later GST return is lodged within the period of review for the earlier assessment (TAA 1953 Sch 1 s 155-35(2): 4 years starting the day after notice of it)';
+const REVIEW = 'F2023L01284 s 6(c): the later GST return is lodged within the period of review for the earlier assessment (TAA 1953 Sch 1 s 155-35(2): from the day notice of it is first given to the end of 4 years starting the next day)';
 const COMPLIANCE = 'F2023L01284 s 6(d): at lodgment the error is not about a matter, or a period, you were notified is subject to a compliance activity, unless the Commissioner has notified you in writing that it can be corrected';
 const ONCE = 'F2023L01284 s 6(e): you have not corrected the error, to any extent, in another tax period';
 const NOT_RECKLESS = 'F2023L01284 s 7(a): a debit error not the result of recklessness as to, or intentional disregard of, a GST law';
@@ -84,7 +89,7 @@ export function gstErrorCorrection(call) {
   let debit = null;
   if (kind === 'debit') {
     const [months, limit] = debitLimits(money(field(fields, 'current_gst_turnover').dec));
-    debit = { timeLimit: addMonths(due, months), valueLimit: limit, net: signedMoney(field(fields, 'net_debit_errors').dec),
+    debit = { timeLimit: monthsAfter(due, months), valueLimit: limit, net: signedMoney(field(fields, 'net_debit_errors').dec),
       reckless: flag(field(fields, 'reckless_or_intentional').value, 'reckless_or_intentional') };
   }
   const yes = (/** @type {string} */ name) => flag(field(fields, name).value, name);
@@ -141,7 +146,7 @@ export function gstCreditTimeLimit(call) {
   const needed = money(field(fields, 'supply_value').dec) > 7500n;
   const heldValue = field(fields, 'tax_invoice_held_from').value;
   const held = heldValue === 'not_held' ? null : dateArg(heldValue, 'tax_invoice_held_from');
-  const cutoff = addMonths(due, 48);
+  const cutoff = monthsAfter(due, 48);
   const earlier = yes('earlier_attributable_return_given');
   const election = yes('section_29_10_5_election');
   const reviewEnded = yes('supplier_review_ended_without_invoice');
@@ -202,11 +207,21 @@ export function gstCorrectionsInputsText(worksheet, x, aud) {
   if (worksheet === 'credit-time-limit') {
     return `${x.year} credit time limit; supply value ${aud(Number(x.supply_value))}, return due ${day(x.return_due)}, `
       + `${x.tax_invoice_held_from === 'not_held' ? 'no tax invoice held' : `tax invoice held from ${day(x.tax_invoice_held_from)}`}, `
-      + `return given ${day(x.return_given)}, assessed ${day(x.assessment_date)}`;
+      + `return given ${day(x.return_given)}, assessed ${day(x.assessment_date)}; `
+      + `${x.earlier_attributable_return_given ? 'an earlier attributable return given' : 'no earlier attributable return'}, `
+      + `${x.section_29_10_5_election ? 'a' : 'no'} section 29-10(5) election, supplier’s period of review `
+      + `${x.supplier_review_ended_without_invoice ? `ended without a tax invoice and its GST accounted for ${x.supplier_gst_accounted_for === 'full' ? 'in full' : 'nil'}` : 'not ended without a tax invoice'}`;
   }
+  const debit = x.error_kind === 'debit';
   return `${x.year} ${x.error_kind} error; earlier period from ${day(x.earlier_period_start)}, return due ${day(x.earlier_return_due)}, `
     + `corrected in a return lodged ${day(x.lodged)}`
-    + `${x.error_kind === 'debit' ? `, current GST turnover ${aud(Number(x.current_gst_turnover))}, net debit errors ${aud(Number(x.net_debit_errors))}` : ''}`;
+    + `${debit ? `, current GST turnover ${aud(Number(x.current_gst_turnover))}, net debit errors ${aud(Number(x.net_debit_errors))}` : ''}; `
+    + `${x.within_period_of_review ? 'within' : 'outside'} the period of review, `
+    + `${x.compliance_activity ? `compliance activity notified${x.commissioner_permits ? ' and correction permitted in writing' : ''}` : 'no compliance activity notified'}, `
+    + `${x.already_corrected ? 'already corrected' : 'not corrected before'}, `
+    + `${debit ? `${x.reckless_or_intentional ? '' : 'not '}reckless or intentional, ` : ''}`
+    + `${x.credit_ceased_under_division_93 ? 'a' : 'not a'} credit ceased under Division 93, `
+    + `${x.unrefundable_under_section_105_65 ? 'an' : 'not an'} amount kept under section 105-65`;
 }
 
 /** The page's result for the chosen worksheet. @param {(name: string) => string} value @param {(value: number) => string} aud */

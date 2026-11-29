@@ -7,6 +7,17 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
+/** Each worksheet's arguments, and those it needs (a debit error also needs its turnover and net sum). @type {Record<string, string[]>} */
+const ARGUMENTS = {
+  'error-correction': ['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors', 'withinPeriodOfReview',
+    'complianceActivity', 'commissionerPermits', 'alreadyCorrected', 'recklessOrIntentional', 'creditCeasedUnderDivision93', 'unrefundableUnderSection10565'],
+  'credit-time-limit': ['supplyValue', 'returnDue', 'taxInvoiceHeldFrom', 'returnGiven', 'assessmentDate', 'earlierAttributableReturnGiven',
+    'section29105Election', 'supplierReviewEndedWithoutInvoice', 'supplierGstAccountedFor', 'specialAttribution', 'section9310Exception'],
+};
+/** @type {Record<string, string[]>} */
+const NEEDED = { 'error-correction': ['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged'],
+  'credit-time-limit': ['supplyValue', 'returnDue', 'returnGiven', 'assessmentDate'] };
+
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'gstCorrection' | 'GST_CORRECTION_YEARS'>} calculate */
 export function gstCorrectionsTool(kit, calculate) {
   const { tool, text, choice, record, CALCULATORS } = kit;
@@ -28,7 +39,7 @@ export function gstCorrectionsTool(kit, calculate) {
       earlierPeriodStart: text('date', 'error-correction: first day of the tax period with the error, YYYY-MM-DD.'),
       earlierReturnDue: text('date', 'error-correction: due date of that period\'s return, YYYY-MM-DD.'),
       lodged: text('date', 'error-correction: day the later return is lodged, YYYY-MM-DD, inside the year.'),
-      currentGstTurnover: text('trillionCost', 'error-correction, debit: current GST turnover in AUD.'),
+      currentGstTurnover: text('trillionCost', 'error-correction, debit: current GST turnover in AUD; for a member of a GST group, the group\'s (GST Act s 188-15(2)).'),
       netDebitErrors: text('signedCost', 'error-correction, debit: net sum of the debit errors being corrected in AUD.'),
       withinPeriodOfReview: fact('error-correction: lodged within the period of review of the earlier assessment'),
       complianceActivity: fact('error-correction: notified the matter or period is subject to a compliance activity'),
@@ -51,6 +62,13 @@ export function gstCorrectionsTool(kit, calculate) {
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     }, ['worksheet', 'year']),
     run(input) {
+      const { worksheet } = input;
+      const foreign = Object.entries(ARGUMENTS).filter(([name]) => name !== worksheet).flatMap(([, names]) => names)
+        .find((name) => Object.hasOwn(input, name));
+      if (foreign) throw new Error(`${foreign} is not an input of the ${worksheet} worksheet.`);
+      const missing = [...NEEDED[worksheet], ...(input.errorKind === 'debit' ? ['currentGstTurnover', 'netDebitErrors'] : [])]
+        .find((name) => !Object.hasOwn(input, name));
+      if (missing) throw new Error(`${missing} is required for the ${worksheet} worksheet.`);
       const scope = input.scopeConfirmed ?? true;
       if (input.worksheet === 'credit-time-limit') {
         const r = calculate.gstCorrection('credit-time-limit', { supply_value: input.supplyValue, return_due: input.returnDue,
