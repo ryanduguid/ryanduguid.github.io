@@ -108,9 +108,9 @@ fn inflate_prefix(data: &[u8]) -> Option<Vec<u8>> {
             .ok()?
         {
             flate2::Status::StreamEnd => return Some(out),
+            // Inflate stops early only at a full buffer; otherwise the input ran out.
             _ if out.len() == out.capacity() => out.reserve(out.capacity().max(1024)),
-            _ if stream.total_in() as usize == data.len() => return None,
-            _ => {}
+            _ => return None,
         }
     }
 }
@@ -261,10 +261,9 @@ pub fn publish(root: &Path, name: &str, png: &[u8]) -> Result<u8, String> {
             return Ok(0);
         }
     }
-    if let Some(parent) = target.parent() {
-        std::fs::create_dir_all(parent)
-            .map_err(|e| py::oserror_str(&e, &parent.to_string_lossy(), py::OsStyle::Native))?;
-    }
+    let parent = target.parent().expect("TARGET names a file in a directory");
+    std::fs::create_dir_all(parent)
+        .map_err(|e| py::oserror_str(&e, &parent.to_string_lossy(), py::OsStyle::Native))?;
     std::fs::write(&target, png)
         .map_err(|e| py::oserror_str(&e, &target.to_string_lossy(), py::OsStyle::Errno))?;
     crate::print_text(

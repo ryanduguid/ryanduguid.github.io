@@ -173,7 +173,7 @@ function amountFinanced(payment, count, rate, advance, share, balloon) {
       : ratioCents(payment * k * (growth - scale) * 10000n, rate.num * (10000n * growth - share * scale));
   }
   if (amount > MOST_CENTS) throw new Error('The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.');
-  if (amount === 0n) throw new Error('The amount financed this gives rounds to nil. Use a larger payment.');
+  // Never nil: a payment of at least 1 cent discounted by at most a year at 100% is worth at least half a cent, which rounds up.
   return amount;
 }
 

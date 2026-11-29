@@ -1377,7 +1377,7 @@ const MUTATIONS = [
   { ...workExpenses, name: 'work expenses business above total kilometres', find: 'if (total === 0n || business > total) {', replace: 'if (total === 0n) {' },
   { ...workExpenses, name: 'work expenses return amount rounds', find: 'const wholeText = ({ num, den }) => `${num / den}.00`;', replace: 'const wholeText = ({ num, den }) => `${(2n * num + den) / (2n * den)}.00`;' },
   { ...workExpenses, name: 'work expenses cents round down', find: 'const cents = (2n * num * 100n + den) / (2n * den);', replace: 'const cents = (num * 100n) / den;' },
-  { ...workExpenses, name: 'work expenses product keeps every digit', find: 'const product = significant({ c: expenses * percentage.c, e: percentage.e - 2 });', replace: 'const product = { c: expenses * percentage.c, e: percentage.e - 2 };' },
+  { ...workExpenses, name: 'work expenses log book deduction from the 40-digit percentage', find: 'const deduction = { num: expenses * business, den: total * 100n };', replace: 'const deduction = rational({ c: expenses * percentage.c, e: percentage.e - 4 });' },
   { ...workExpenses, name: 'work expenses reimbursed accepted', find: 'if (flag(facts, \'reimbursed\')) {', replace: 'if (false) {' },
   { ...workExpenses, name: 'work expenses allowance accepted', find: 'if (flag(facts, \'allowance_received\')) {', replace: 'if (false) {' },
   { ...workExpenses, name: 'work expenses amount cap raised', find: 'number(facts[name], { max: 1e12, money: true })', replace: 'number(facts[name], { max: 1e13, money: true })' },

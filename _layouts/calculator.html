@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content="https://duguid.com.au{{ page.url }}" />
-{% if page.url contains '/tools/individual-tax/' %}{% assign social_card = 'social-card-individual-tax-20261123.png' %}{% assign social_alt = 'OLED register card: Australian income tax, pay and super tools.' %}{% else %}{% assign social_card = 'social-card-calculators-20261123.png' %}{% assign social_alt = 'OLED register card: 54 Australian business and tax calculators.' %}{% endif %}  <meta property="og:image" content="https://duguid.com.au/assets/{{ social_card }}" />
+{% if page.url contains '/tools/individual-tax/' %}{% assign social_card = 'social-card-individual-tax-20261123.png' %}{% assign social_alt = 'OLED register card: Australian income tax, pay and super tools.' %}{% else %}{% assign social_card = 'social-card-calculators-20261128.png' %}{% assign social_alt = 'OLED register card: Australian business and tax calculators.' %}{% endif %}  <meta property="og:image" content="https://duguid.com.au/assets/{{ social_card }}" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:alt" content="{{ social_alt }}" />
   <meta property="og:image:width" content="1200" />
@@ -63,7 +63,11 @@
       <div class="site-shell accounting-content">
         <noscript><p>JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.</p></noscript>
 {% include calculators/{{ page.calculator }}.html %}
-        <section aria-labelledby="boundary-cases">
+{% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}        <section aria-labelledby="worked-example">
+          <h2 id="worked-example">Worked example</h2>
+          <p>{{ worked | escape }} The calculator above opens on this case.</p>
+        </section>
+{% endif %}        <section aria-labelledby="boundary-cases">
           <h2 id="boundary-cases">Boundary cases</h2>
           <p>Each row is a test: <code>scripts/{{ hub_test }}.test.mjs</code> runs this calculator on these fictional inputs and fails if the result differs from the one shown.</p>
           <div class="table-scroll" role="region" aria-label="Boundary cases: {{ page.heading }}" tabindex="0">

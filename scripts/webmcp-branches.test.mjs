@@ -7,7 +7,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as calculate from '../assets/business-calculators.mjs';
-import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { calculatorTools, governmentSuperTools, individualTaxTools } from '../assets/webmcp-tools.mjs';
+import { engines as individualEngines } from '../assets/individual-tax-results.mjs';
+import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
 
 const tools = calculatorTools(calculate);
 
@@ -138,4 +140,58 @@ test('the GST adjustments tool passes each worksheet’s optional facts to the e
   const goods = await tool.execute({ worksheet: 'second-hand-goods', year: '2025-26', consideration: '220', acquiredForSaleOrExchange: true,
     animalsOrPlants: false, supplyToYou: 'neither', imported: false, byWayOfHire: false, resupplyTaxable: true });
   assert.deepEqual([goods.outcome, goods.amount], ['input tax credit', '20.00']);
+});
+
+const individual = { ...individualTaxTools(individualEngines), ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }) };
+
+test('the catch-up tool passes on an earlier year’s balance, which decides how that year’s excess is met', async () => {
+  // The ATO's 'Concessional contributions cap' page (read 29 November 2026):
+  // https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+  // Caps $25,000 to 2020-21, $27,500 for 2021-22 to 2023-24, $30,000 for 2024-25; unused cap from 2018-19 carries
+  // 5 years, oldest first, for a year whose total super balance on the 30 June before it is under $500,000.
+  // 2020-21 is $5,000 over its $25,000 cap with a $400,000 balance, so $5,000 of 2019-20's $14,000 unused cap meets
+  // it. 2024-25 carries 2019-20's $9,000 left, 2020-21's nil and 2021-22 to 2023-24's $14,500, $13,500 and $12,500:
+  // $49,500, so $79,500 with its $30,000 cap. At $500,000 or more 2019-20 keeps all $14,000: $84,500.
+  const earlier = (balance) => [{ year: '2018-19', contributions: '25000' }, { year: '2019-20', contributions: '11000' },
+    { year: '2020-21', contributions: '30000', ...balance }, { year: '2021-22', contributions: '13000' },
+    { year: '2022-23', contributions: '14000' }, { year: '2023-24', contributions: '15000' }];
+  const catchUp = (balance) => individual['concessional-catch-up'].execute({ incomeYear: '2024-25', totalSuperBalance: '450000',
+    concessionalContributions: '60000', earlierYears: earlier(balance) });
+  const below = await catchUp({ totalSuperBalance: '400000' });
+  assert.deepEqual([below.unusedCapCarriedForward, below.availableCap, below.earlierApplied],
+    ['49500.00', '79500.00', { '2020-21': { '2019-20': '5000.00' } }]);
+  assert.equal((await catchUp({ totalSuperBalance: '500000' })).availableCap, '84500.00');
+  await assert.rejects(catchUp({}), { message: /^2020-21’s concessional contributions exceed its \$25,000 cap/ });
+});
+
+test('the arrears tool passes on a recent year’s net capital gain and rebate arrears', async () => {
+  // The ATO's 'Lump sum payment in arrears' page (read 29 November 2026) and ITAA 1936 ss 159ZRB to 159ZRD:
+  // https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare/lump-sum-payment-in-arrears
+  // Tax on the $11,000 of arrears at 2025-26's 30% band: $3,300. Notional tax, 2023-24: $30,000 to $33,000 at 19%,
+  // $570; 2022-23: $17,000 to $19,500, $1,300 above $18,200 at 19%, $247. The recent rates are 570 / 3,000 = 0.190
+  // and 247 / 2,500 = 0.0988, which is 0.099; the distant $5,500 at their 0.1445 average is $794.75. The offset is
+  // $3,300 - ($570 + $247 + $794.75) = $1,688.25.
+  const accrual = (recent) => [{ year: '2023-24', arrears: 3000, taxableIncome: 30000, ...recent },
+    { year: '2022-23', arrears: 2500, taxableIncome: 17000 }, { year: '2021-22', arrears: 1400 }, { year: '2020-21', arrears: 1700 },
+    { year: '2019-20', arrears: 1400 }, { year: '2018-19', arrears: 1000 }];
+  const arrears = (recent) => individual['lump-sum-arrears'].execute({ receiptYear: '2025-26', taxableIncome: 100000,
+    australianResidentAllYears: true, accrualYears: accrual(recent) });
+  assert.deepEqual([(await arrears({})).totalArrears, (await arrears({})).offset], ['11000.00', '1688.25']);
+  // 2023-24's rate is worked on normal taxable income, less its own rebate year arrears and plus an earlier rebate
+  // year's that accrued in it: $30,000 - $12,000 - $1,000 + $400 = $17,400; to $20,400 is $2,200 above $18,200 at
+  // 19%, $418, a rate of 0.139. The notional tax keeps taxable income: $29,400 to $32,400 at 19%, $570. The distant
+  // $5,500 at (0.139 + 0.099) / 2 = 0.119 is $654.50, so the offset is $3,300 - ($570 + $247 + $654.50) = $1,828.50.
+  const facts = await arrears({ netCapitalGain: 12000, rebateYearArrears: 1000, earlierRebateArrears: 400 });
+  assert.deepEqual([facts.recentRatesPercent, facts.distantYears.amount, facts.offset],
+    [{ mostRecent: '13.90', secondMostRecent: '9.90', average: '11.90' }, '654.50', '1828.50']);
+});
+
+test('the government super tool takes nil contributions and unknown cap answers when they are left out, and refuses a spouse offset on them', async () => {
+  const base = { incomeYear: '2023-24', scopeConfirmed: true, residency: 'full_year_resident', assessableIncome: 35000,
+    taxableIncome: 35000, eligibleIncome: '35000', returnLodged: true, under71: true };
+  const r = await individual['government-super'].execute(base);
+  assert.deepEqual([r.amounts.co_contribution, r.amounts.listo], ['0.00', '0.00']);
+  // A spouse's cap answers left out are unknown, which the spouse offset refuses.
+  await assert.rejects(individual['government-super'].execute({ ...base, spouse: { contributions: '3000', assessableIncome: '30000' } }),
+    { message: 'spouse non concessional within cap decides the spouse contribution offset and was not given.' });
 });
