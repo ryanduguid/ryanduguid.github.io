@@ -719,6 +719,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
+          case 'crypto-cgt':
+            result = calculate.cryptoCgtResult(value, aud);
+            break;
           case 'prepayments':
             result = calculate.prepaymentsResult(value, aud);
             break;

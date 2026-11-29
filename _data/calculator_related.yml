@@ -231,10 +231,17 @@ sole-trader-company:
   - label: PSI rules checker
     url: /tools/business-calculators/psi-determination/
 cgt:
+  - label: Crypto CGT calculator
+    url: /tools/business-calculators/crypto-cgt/
   - label: Small business CGT concessions checker
     url: /tools/business-calculators/cgt-concessions/
   - label: Rental property calculator
     url: /tools/business-calculators/rental-property/
+  - label: Investments and NSW questions
+    url: /tools/accounting-questions/investments-local/
+crypto-cgt:
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
   - label: Investments and NSW questions
     url: /tools/accounting-questions/investments-local/
 cgt-concessions:
