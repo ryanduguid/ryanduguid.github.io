@@ -217,7 +217,7 @@ export function financeSchedule(terms) {
   const { rows, balloonRow } = scheduleCents(amount, balloon, payment, count, rate, advance, most);
   count = rows.length;
   const totalPaid = rows.reduce((sum, row) => sum + row.payment, 0n) + balloon;
-  // At most 2,600 payments of at most twice the $1,000,000,000 amount financed, and the balloon: under 2^53 cents.
+  if (totalPaid > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('The payments total more than this page can show to the cent. Use smaller amounts.');
   const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   /** @param {{opening: bigint, payment: bigint, interest: bigint, closing: bigint}} row @param {number} period @param {number} time */
   const shown = (row, period, time) => ({ period, date: isoDay(periodsAfter(start, time, frequency)), opening: dollars(row.opening),

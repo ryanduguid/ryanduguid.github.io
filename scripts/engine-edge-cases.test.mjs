@@ -173,11 +173,12 @@ test('an RCTI for a supply priced at nil says no GST is payable by the supplier'
 
 test('the downloaded invoice at GST-exclusive prices without a number adds the GST and shows no invoice number', () => {
   const html = invoiceAsHtml(invoice({ prices: 'exclusive' }), aud);
-  assert.ok(html.includes('<title>Tax invoice</title>'));
-  assert.ok(html.includes('<p>Date issued: 26 November 2026</p>') && !html.includes('Invoice number'));
-  assert.ok(html.includes('<th class="n">Unit price (excluding GST)</th>'));
-  assert.ok(html.includes('<tr><th colspan="5">Total excluding GST</th><td class="n">$110.00</td></tr>'));
-  assert.ok(html.includes('<tr><th colspan="5">GST</th><td class="n">$11.00</td></tr><tr><th colspan="5">Total price</th><td class="n">$121.00</td></tr>'));
+  const cells = [...html.matchAll(/<t[hd][^>]*>([^<]*)<\/t[hd]>/g)].map((m) => m[1]);
+  assert.equal(/<title>([^<]*)<\/title>/.exec(html)[1], 'Tax invoice');
+  assert.equal(/<p>([^<]*)<\/p>/.exec(html)[1], 'Date issued: 26 November 2026');
+  assert.ok(!html.includes('Invoice number'));
+  assert.equal(cells[2], 'Unit price (excluding GST)');
+  assert.deepEqual(cells.slice(-6), ['Total excluding GST', '$110.00', 'GST', '$11.00', 'Total price', '$121.00']);
 });
 
 test('a carer with a spouse and another relative as the dependant gives the spouse’s income to the offset', () => {
@@ -218,6 +219,12 @@ test('at nil interest a percentage balloon is a share of the amount the payments
   assert.deepEqual([s.amount, s.balloon, s.payments], [1250, 250, 10]);
   assert.throws(() => financeSchedule(financeTerms({ solve: 'amount', rate: '0', payments: '600', payment: '1000000000' })),
     { message: 'The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.' });
+});
+
+test('a balloon a period after the last payment in advance can grow past what the page shows to the cent, and is refused', () => {
+  // At 100% a year over 600 months the last payment must cover the balloon's value a period later, about $4.9 x 10^17.
+  assert.throws(() => financeSchedule(financeTerms({ solve: 'payment', amount: '72356.37', rate: '100', payments: '600', balloon: '72356.37',
+    timing: 'advance' })), { message: 'The payments total more than this page can show to the cent. Use smaller amounts.' });
 });
 
 test('a payment worth exactly the amount financed at 100% a year solves to that rate, with a note on how it was found', () => {
