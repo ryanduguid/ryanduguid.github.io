@@ -113,7 +113,7 @@ function circumstances(fields) {
 function facts(given, couple) {
   if (given === null || typeof given !== 'object' || Array.isArray(given)) refuse('age_pension.facts_invalid', 'facts must be an object of booleans.');
   const fields = new Map(Object.entries(given));
-  const known = [...AGE_PENSION_FACTS, ...AGE_PENSION_CIRCUMSTANCES].map(([key]) => key);
+  const known = /** @type {string[]} */ ([...AGE_PENSION_FACTS, ...AGE_PENSION_CIRCUMSTANCES].map(([key]) => key));
   const unknown = [...fields.keys()].find((key) => !known.includes(key));
   if (unknown !== undefined) refuse('input.field_unknown', `facts: ${unknown} is not an input of facts`);
   const missing = [];
@@ -202,8 +202,8 @@ export function agePension(call) {
   if (minimum) rates.minimum_pension_supplement = MINIMUM_SUPPLEMENT[1][i];
   if (remote) rates.remote_area_allowance = REMOTE_AREA[i];
   if (rateLimit) rates.rate_limit = RATE_LIMIT;
-  return { period: year, date: day, relationship, homeowner, rates_from: indexed[0], rates,
-    ...Object.fromEntries(steps.map(([id, value]) => [id, cents(value)])) };
+  return /** @type {AgePensionResult} */ ({ period: year, date: day, relationship, homeowner, rates_from: indexed[0], rates,
+    ...Object.fromEntries(steps.map(([id, value]) => [id, cents(value)])) });
 }
 
 /** The financial year a day falls in, or the last supported year for text that is not a day, so the date check

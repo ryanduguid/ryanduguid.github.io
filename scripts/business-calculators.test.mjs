@@ -793,7 +793,8 @@ Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsT
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
 Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
-Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}` } });
+Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
+  income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
 
 // The deferred tax page's rows (its tests are with the page's other tests below).
 Object.assign(INPUTS, { deferredTax: (x) => calculations.deferredTaxInputsText(x,
