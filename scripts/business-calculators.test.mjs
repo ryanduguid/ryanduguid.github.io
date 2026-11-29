@@ -8479,3 +8479,8 @@ test('a tourist refund item amount longer than 32 characters is refused', () => 
   assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(27)}`, '30.00')]), { code: 'input.amount_invalid' });
   assert.equal(trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(26)}`, '30.00')]).eligible, true);
 });
+
+test('the 32-character limit on a tourist refund item amount counts UTF-8 bytes, as the command does', () => {
+  assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(14)}`, '30.00')]), { code: 'input.amount_invalid' });
+  assert.equal(trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(13)}`, '30.00')]).eligible, true);
+});

@@ -75,7 +75,8 @@ function boolean(fields, item, key) {
  * @returns {[Exact, bigint]} */
 function amount(fields, item, key) {
   const value = required(fields, item, key);
-  const dec = typeof value === 'string' && value.length <= 32 ? parseDecimal(value) : null;
+  // The command counts UTF-8 bytes, so a space such as U+00A0 counts twice.
+  const dec = typeof value === 'string' && new TextEncoder().encode(value).length <= 32 ? parseDecimal(value) : null;
   const cents = money(dec, `${item}: ${key} must be a decimal string, finite and non-negative, at most 2dp and 1e12.`);
   const exact = /** @type {{negative: boolean, coefficient: bigint, exponent: number}} */ (dec);
   return [{ negative: exact.negative, coefficient: exact.coefficient, exponent: exact.exponent }, cents];
