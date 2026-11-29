@@ -829,6 +829,13 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+const audText = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+Object.assign(INPUTS, { deferredRevenueAmounts: (x) => calculations.deferredRevenueInputsText(x, audText),
+  impairmentTestAmounts: (x) => calculations.impairmentTestInputsText(x, audText) });
+Object.assign(ENGINE_LABELS, { deferredRevenueAmounts: { revenue_recognised: 'revenue recognised to date', contract_liability: 'contract liability',
+  contract_asset: 'contract asset', receivable: 'receivable' },
+impairmentTestAmounts: { impairment_loss: 'impairment loss', recoverable_amount: 'recoverable amount', goodwill_impairment: 'goodwill impairment',
+  other_assets_impairment: 'other assets impairment', unallocated: 'loss left once every asset is at its floor' } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1310,6 +1317,8 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferredRevenueFormInput((name) => f[name] ?? '')],
+  impairmentTestAmounts: (f) => [calculations.impairmentTestFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -8506,4 +8515,99 @@ test('the deferred revenue and impairment test pages open on their worked exampl
     const r = result((name) => fields[name] ?? '', aud);
     assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)], example.slice(1), page);
   }
+});
+
+// Each refusal code of the 2 AASB pages by name, at the boundary it guards, from each page's opening case.
+const refusalOf = (engine, call) => { try { engine(call); return null; } catch (e) { return e.code; } };
+const revenueBase = () => structuredClone(shownCases['deferred-revenue'].rows[0].call[0]);
+const impairmentBase = () => structuredClone(shownCases['impairment-test'].rows[0].call[0]);
+const monthlyRevenue = (more) => ({ ...revenueBase(), pattern: 'monthly', ...more });
+const milestoneRevenue = (milestones) => ({ ...revenueBase(), pattern: 'milestones', milestones });
+const { end: _end, ...revenueWithoutEnd } = revenueBase();
+const { assets: _assets, ...impairmentWithoutAssets } = impairmentBase();
+
+for (const [code, call] of [
+  ['scope.not_confirmed', { ...revenueBase(), scope_confirmed: false }],
+  ['period.unsupported', { ...revenueBase(), year: '2019-20' }],
+  ['input.flag_invalid', { ...revenueBase(), variable_consideration: 'no' }],
+  ['input.missing_field', revenueWithoutEnd],
+  ['input.field_unknown', { ...revenueBase(), extra: true }],
+  ['deferred_revenue.variable_consideration', { ...revenueBase(), variable_consideration: true }],
+  ['deferred_revenue.financing_component', { ...revenueBase(), significant_financing_component: true }],
+  ['deferred_revenue.estimate_changed', { ...revenueBase(), estimate_changed: true }],
+  ['input.amount_invalid', { ...revenueBase(), contract_amount: '12000.001' }],
+  ['deferred_revenue.amount_invalid', { ...revenueBase(), contract_amount: '0', billed: [], received: [] }],
+  ['input.date_invalid', { ...revenueBase(), start: '2025-02-30' }],
+  ['deferred_revenue.dates_invalid', { ...revenueBase(), end: '2025-06-30' }],
+  ['deferred_revenue.dates_invalid', { ...revenueBase(), start: '2026-07-01', end: '2026-12-31' }],
+  ['deferred_revenue.dates_invalid', monthlyRevenue({ end: '2035-07-31' })],
+  ['deferred_revenue.pattern_invalid', { ...revenueBase(), pattern: 'weekly' }],
+  ['deferred_revenue.pattern_invalid', { ...revenueBase(), pattern: 'milestones' }],
+  ['deferred_revenue.pattern_invalid', { ...revenueBase(), milestones: [{ label: 'All', date: '2026-06-30', amount: '12000.00' }] }],
+  ['deferred_revenue.month_boundary', monthlyRevenue({ start: '2025-07-02' })],
+  ['deferred_revenue.month_boundary', monthlyRevenue({ end: '2026-06-29' })],
+  ['deferred_revenue.milestones_invalid', milestoneRevenue([{ label: 'Half', date: '2026-01-01', amount: '6000.00' }])],
+  ['deferred_revenue.milestones_invalid', milestoneRevenue([{ label: 'All', date: '2026-07-01', amount: '12000.00' }])],
+  ['deferred_revenue.period_ends_invalid', { ...revenueBase(), period_ends: ['2025-12-31', '2025-09-30'] }],
+  ['deferred_revenue.period_ends_invalid', { ...revenueBase(), period_ends: ['2025-09-30', '2025-09-30'] }],
+  ['deferred_revenue.consideration_invalid', { ...revenueBase(), billed: [{ date: '2025-07-01', amount: '12000.01' }] }],
+  ['deferred_revenue.consideration_invalid', { ...revenueBase(), received: [{ date: '2025-07-01', amount: '6000.00' }, { date: '2025-08-01', amount: '6000.01' }] }],
+]) {
+  test(`the deferred revenue page refuses ${code}: ${JSON.stringify(call).slice(0, 80)}`, () => {
+    assert.equal(refusalOf(calculations.deferredRevenue, call), code);
+  });
+}
+
+for (const [code, call] of [
+  ['scope.not_confirmed', { ...impairmentBase(), scope_confirmed: false }],
+  ['period.unsupported', { ...impairmentBase(), year: '2027-28' }],
+  ['input.flag_invalid', { ...impairmentBase(), revalued: 'no' }],
+  ['input.missing_field', impairmentWithoutAssets],
+  ['input.field_unknown', { ...impairmentBase(), extra: true }],
+  ['impairment_test.revalued', { ...impairmentBase(), revalued: true }],
+  ['impairment_test.non_controlling_interest', { ...impairmentBase(), non_controlling_interest: true }],
+  ['impairment_test.cash_flows_invalid', { ...impairmentBase(), cash_flows: [] }],
+  ['impairment_test.cash_flows_invalid', { ...impairmentBase(), cash_flows: Array(51).fill('1') }],
+  ['input.signed_amount_invalid', { ...impairmentBase(), terminal_value: '1.001' }],
+  ['input.amount_invalid', { ...impairmentBase(), fair_value_less_costs_of_disposal: '-1' }],
+  ['input.decimal_unreadable', { ...impairmentBase(), discount_rate: '' }],
+  ['impairment_test.rate_invalid', { ...impairmentBase(), discount_rate: '0' }],
+  ['impairment_test.rate_invalid', { ...impairmentBase(), discount_rate: '1.000001' }],
+  ['impairment_test.rate_invalid', { ...impairmentBase(), discount_rate: '0.1234567' }],
+  ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [impairmentBase().assets[0]] }],
+  ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [impairmentBase().assets[0], impairmentBase().assets[0], impairmentBase().assets[1]] }],
+  ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [{ ...impairmentBase().assets[0], floor: '10' }, impairmentBase().assets[1]] }],
+  ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [] }],
+]) {
+  test(`the impairment test page refuses ${code}: ${JSON.stringify(call).slice(0, 80)}`, () => {
+    assert.equal(refusalOf(calculations.impairmentTest, call), code);
+  });
+}
+
+test('the AASB pages accept the boundaries their refusals guard', () => {
+  assert.equal(refusalOf(calculations.deferredRevenue, monthlyRevenue({ end: '2035-06-30', period_ends: ['2035-06-30'] })), null);
+  assert.equal(calculations.deferredRevenue({ ...revenueBase(), billed: [{ date: '2025-07-01', amount: '12000.00' }] }).amounts.receivable, '0.00');
+  assert.equal(calculations.impairmentTest({ ...impairmentBase(), discount_rate: '1' }).amounts.recoverable_amount, '700.00');
+  assert.equal(calculations.impairmentTest({ ...impairmentBase(), discount_rate: '0.000001' }).amounts.value_in_use, '100.00');
+  // AASB 136 para 104(b): a $100 loss over 3 equal assets rounds cumulatively, so the cents add up to the loss.
+  const three = calculations.impairmentTest({ ...impairmentBase(), cash_flows: ['230'], discount_rate: '0.15', fair_value_less_costs_of_disposal: '200',
+    assets: ['X', 'Y', 'Z'].map((label) => ({ label, carrying_amount: '100', goodwill: false })) });
+  assert.deepEqual(three.assets.map((a) => a.impairment_loss), ['33.33', '33.34', '33.33']);
+});
+
+test('the AASB page forms leave out blank rows, take milestones only with that pattern and refuse a blank rate', () => {
+  const revenueForm = formDefaults(calculatorInclude('deferred-revenue'));
+  const revenue = (more) => calculations.deferredRevenueFormInput((name) => ({ ...revenueForm, ...more })[name] ?? '');
+  assert.deepEqual(revenue({ 'period-end-2': '' }).period_ends, ['2025-09-30', '2026-03-31']);
+  assert.deepEqual(revenue({ 'billed-date-1': '' }).billed, []);
+  assert.equal(revenue({ 'milestone-date-1': '2026-06-30', 'milestone-label-1': 'All', 'milestone-amount-1': '12000.00' }).milestones, undefined);
+  assert.deepEqual(revenue({ pattern: 'milestones', 'milestone-date-1': '2026-06-30', 'milestone-label-1': 'All', 'milestone-amount-1': '12000.00' })
+    .milestones, [{ label: 'All', date: '2026-06-30', amount: '12000.00' }]);
+  const impairmentForm = formDefaults(calculatorInclude('impairment-test'));
+  const impairment = (more) => calculations.impairmentTestFormInput((name) => ({ ...impairmentForm, ...more })[name] ?? '');
+  assert.deepEqual(impairment({ 'label-3': '' }).assets.map((a) => a.label), ['Goodwill', 'Plant']);
+  assert.deepEqual([impairment({ fair: '' }).fair_value_less_costs_of_disposal, impairment({ terminal: '50' }).terminal_value], [undefined, '50']);
+  assert.equal(impairment({ rate: '9.25' }).discount_rate, '0.0925');
+  assert.throws(() => calculations.impairmentTestResult((name) => ({ ...impairmentForm, rate: '' })[name] ?? '', audText),
+    { code: 'input.decimal_unreadable' });
 });

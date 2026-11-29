@@ -100,6 +100,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
+    'calculate_deferred_revenue', 'calculate_impairment_test',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -1778,7 +1779,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 90);
+  assert.equal(registered.length + 2, 92);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2506,4 +2507,91 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+// AASB 15 paras 39, 105 to 108 and B18 and AASB 136 paras 18, 104 and 105, read 30 November 2026: each tool runs the page's
+// engine, and every input it declares changes the answer or is refused.
+const revenueCall = { year: '2025-26', contractAmount: '12000.00', start: '2025-07-01', end: '2026-06-30', pattern: 'daily',
+  periodEnds: ['2025-09-30', '2025-12-31', '2026-03-31'], billed: [{ date: '2025-07-01', amount: '12000.00' }],
+  received: [{ date: '2025-07-01', amount: '12000.00' }], variableConsideration: false, significantFinancingComponent: false, estimateChanged: false };
+const impairmentCall = { year: '2025-26', cashFlows: ['100'], discountRate: '0.1', fairValueLessCostsOfDisposal: '700',
+  assets: [{ label: 'Goodwill', carryingAmount: '200', goodwill: true }, { label: 'Plant', carryingAmount: '600', goodwill: false, floor: '550' },
+    { label: 'Building', carryingAmount: '400', goodwill: false }], revalued: false, nonControllingInterest: false };
+const outcome = (tool, input) => tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused ${e.code}`);
+
+test('the deferred revenue tool works the page example, and every input changes the answer or is refused', async () => {
+  const tool = tools['deferred-revenue'];
+  const r = await tool.execute(revenueCall);
+  assert.deepEqual([r.amounts.revenue_recognised, r.amounts.contract_liability, r.periods.length, r.currency, r.source],
+    ['9008.22', '2991.78', 3, 'AUD', 'https://duguid.com.au/tools/business-calculators/deferred-revenue/']);
+  const unpaid = { ...revenueCall, billed: [], received: [] };
+  const milestones = [{ label: 'Design', date: '2025-09-15', amount: '4000.00' }, { label: 'Handover', date: '2026-06-30', amount: '8000.00' }];
+  for (const [from, change, want] of [
+    [revenueCall, { year: '2024-25' }, 'refused deferred_revenue.dates_invalid'],
+    [revenueCall, { contractAmount: '24000.00' }], [revenueCall, { start: '2025-07-02' }], [revenueCall, { end: '2026-12-31' }],
+    [revenueCall, { pattern: 'monthly' }], [revenueCall, { milestones }, 'refused deferred_revenue.pattern_invalid'],
+    [revenueCall, { pattern: 'milestones', milestones }], [revenueCall, { periodEnds: ['2025-09-30'] }],
+    [unpaid, { billed: revenueCall.billed }], [unpaid, { received: revenueCall.received }],
+    [revenueCall, { variableConsideration: true }, 'refused deferred_revenue.variable_consideration'],
+    [revenueCall, { significantFinancingComponent: true }, 'refused deferred_revenue.financing_component'],
+    [revenueCall, { estimateChanged: true }, 'refused deferred_revenue.estimate_changed'],
+    [revenueCall, { scopeConfirmed: false }, 'refused scope.not_confirmed'],
+  ]) {
+    const [before, after] = [await outcome(tool, from), await outcome(tool, { ...from, ...change })];
+    if (want) assert.equal(after, want, JSON.stringify(change));
+    else assert.ok(!after.startsWith('refused') && after !== before, JSON.stringify(change));
+  }
+  assert.equal(await outcome(tool, { ...revenueCall, scopeConfirmed: true }), await outcome(tool, revenueCall));
+});
+
+test('the impairment test tool works the page example, and every input changes the answer or is refused', async () => {
+  const tool = tools['impairment-test'];
+  const r = await tool.execute(impairmentCall);
+  assert.deepEqual([r.amounts.impairment_loss, r.assets.map((a) => a.impairment_loss), r.currency, r.source],
+    ['500.00', ['200.00', '50.00', '250.00'], 'AUD', 'https://duguid.com.au/tools/business-calculators/impairment-test/']);
+  const [goodwill, plant, building] = impairmentCall.assets;
+  for (const [change, want] of [
+    [{ year: '2026-27' }], [{ cashFlows: ['900'] }], [{ terminalValue: '1000' }], [{ discountRate: '0.05' }],
+    [{ fairValueLessCostsOfDisposal: '800' }], [{ assets: [goodwill, { ...plant, label: 'Machinery' }, building] }],
+    [{ assets: [goodwill, { ...plant, carryingAmount: '650' }, building] }], [{ assets: [{ ...goodwill, goodwill: false }, plant, building] }],
+    [{ assets: [goodwill, { ...plant, floor: '500' }, building] }],
+    [{ revalued: true }, 'refused impairment_test.revalued'], [{ nonControllingInterest: true }, 'refused impairment_test.non_controlling_interest'],
+    [{ scopeConfirmed: false }, 'refused scope.not_confirmed'],
+  ]) {
+    const after = await outcome(tool, { ...impairmentCall, ...change });
+    if (want) assert.equal(after, want, JSON.stringify(change));
+    else assert.ok(!after.startsWith('refused') && after !== JSON.stringify(r), JSON.stringify(change));
+  }
+});
+
+// A value outside a schema is refused with a plain Error naming the input; the engine's own refusals keep their code.
+test('the deferred revenue and impairment test tools refuse what their schemas or the Standards exclude', async () => {
+  const rows = [
+    [tools['deferred-revenue'], { ...revenueCall, extra: true }, /extra is not an input/],
+    ...['contractAmount', 'periodEnds', 'billed', 'variableConsideration'].map((key) => {
+      const { [key]: _gone, ...rest } = revenueCall;
+      return [tools['deferred-revenue'], rest, new RegExp(`${key} is required`)];
+    }),
+    ...[null, 12000, '-1', '1.001', '1e3'].map((value) => [tools['deferred-revenue'], { ...revenueCall, contractAmount: value }, /contractAmount does not match/]),
+    [tools['deferred-revenue'], { ...revenueCall, pattern: 'weekly' }, /pattern does not match/],
+    [tools['deferred-revenue'], { ...revenueCall, periodEnds: Array(121).fill('2025-09-30') }, /periodEnds must be a list of at most 120/],
+    [tools['deferred-revenue'], { ...revenueCall, periodEnds: [] }, /period_ends must be a list of 1 to 120 entries/],
+    [tools['deferred-revenue'], { ...revenueCall, billed: [{ date: '2025-07-01' }] }, /amount is required/],
+    [tools['deferred-revenue'], { ...revenueCall, received: [{ date: '2025-07-01', amount: '12000.01' }] }, /refund liability/],
+    [tools['deferred-revenue'], { ...revenueCall, start: '2025-02-30' }, /start/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Goodwill', carryingAmount: '200', goodwill: true }] }, /para 81/],
+    [tools['impairment-test'], { ...impairmentCall, discountRate: '0' }, /discount_rate must be a decimal fraction above 0/],
+    [tools['impairment-test'], { ...impairmentCall, discountRate: '0.1234567' }, /at most 6 places/],
+    ...['1.5', '10', '-0.1', 0.1].map((value) => [tools['impairment-test'], { ...impairmentCall, discountRate: value }, /discountRate does not match/]),
+    [tools['impairment-test'], { ...impairmentCall, cashFlows: [] }, /cash_flows must be a list of 1 to 50/],
+    [tools['impairment-test'], { ...impairmentCall, cashFlows: Array(51).fill('1') }, /cashFlows must be a list of at most 50/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Plant', carryingAmount: '600' }] }, /goodwill is required/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ ...impairmentCall.assets[0], floor: '10' }, impairmentCall.assets[1]] }, /asset 1/],
+  ];
+  for (const [tool, input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input).slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input).slice(0, 200));
+  }
 });

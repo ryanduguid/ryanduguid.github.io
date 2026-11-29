@@ -91,6 +91,8 @@ const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const prepaidEngine = { ...business, file: 'assets/prepayments.mjs' };
 const exciseEngine = { ...business, file: 'assets/alcohol-excise.mjs' };
+const deferredRev = { ...business, file: 'assets/deferred-revenue.mjs' };
+const impairment = { ...business, file: 'assets/impairment-test.mjs' };
 const lct = { ...business, file: 'assets/luxury-car-tax.mjs' };
 const fhog = { ...business, file: 'assets/first-home-owner-grant.mjs' };
 const sbt = { ...business, file: 'assets/super-benefit-tax.mjs' };
@@ -1496,6 +1498,21 @@ const MUTATIONS = [
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
+  { ...deferredRev, name: 'Deferred revenue daily share a day short', find: 'day - start + 1, end - start + 1', replace: 'day - start, end - start + 1' },
+  { ...deferredRev, name: 'Deferred revenue month not ended on its last day', find: '(civil(day + 1)[2] === 1 ? 1 : 0)', replace: '0' },
+  { ...deferredRev, name: 'Deferred revenue liability from payments only', find: 'const dueOrPaid = larger(bill, paid);', replace: 'const dueOrPaid = paid;' },
+  { ...deferredRev, name: 'Deferred revenue contract asset holding the receivable', find: 'contract_asset: shownCents(larger(revenue - dueOrPaid, 0n))', replace: 'contract_asset: shownCents(larger(revenue - paid, 0n))' },
+  { ...deferredRev, name: 'Deferred revenue rounded down', find: '(2n * n + BigInt(whole)) / (2n * BigInt(whole))', replace: 'n / BigInt(whole)' },
+  { ...deferredRev, name: 'Deferred revenue consideration equal to the price refused', find: 'total(read, Infinity) > amount', replace: 'total(read, Infinity) >= amount' },
+  { ...deferredRev, name: 'Deferred revenue 120 months refused', find: 'const MOST_MONTHS = 120;', replace: 'const MOST_MONTHS = 119;' },
+  { ...impairment, name: 'Impairment goodwill not reduced first', find: 'const take = cmp(loss, carrying) < 0 ? loss : carrying;', replace: 'const take = ZERO;' },
+  { ...impairment, name: 'Impairment floor ignored', find: 'const cap = sub(a.carrying, a.floor);', replace: 'const cap = a.carrying;' },
+  { ...impairment, name: 'Impairment excess over a floor not passed on', find: 'active = active.filter((i) => !over.includes(i));', replace: 'return [share, capped, sub(rest, total(share))];' },
+  { ...impairment, name: 'Impairment cash flows undiscounted', find: 'factor = mul(factor, onePlus);', replace: 'factor = mul(factor, ONE);' },
+  { ...impairment, name: 'Impairment terminal value undiscounted', find: 'const tv = div(terminal.value, factor);', replace: 'const tv = terminal.value;' },
+  { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'cmp(fair, viu) > 0 ? fair : viu', replace: 'cmp(fair, viu) < 0 ? fair : viu' },
+  { ...impairment, name: 'Impairment shares rounded one by one', find: 'out[i] = cents(sub(now, shown));', replace: 'out[i] = cents(/** @type {Q} */ (share[i]));' },
+  { ...impairment, name: 'Impairment rate of 100% refused', find: 'cmp(rate, ONE) > 0', replace: 'cmp(rate, ONE) >= 0' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1540,6 +1557,8 @@ const SHARED = [
   'scripts/trading-stock-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
+  'scripts/deferred-revenue-engine-differential.json',
+  'scripts/impairment-test-engine-differential.json',
   'scripts/ato-penalties-interest-engine-differential.json',
   'scripts/borrowing-expenses-engine-differential.json',
   'scripts/wine-equalisation-tax-engine-differential.json',
