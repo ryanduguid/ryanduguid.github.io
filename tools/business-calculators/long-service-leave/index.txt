@@ -39,7 +39,7 @@ The figures follow the Acts read 19 November 2026; Queensland, South Australia a
 
 ## Worked example
 
-A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 with every day counting as service and no long service leave taken, and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
 
 ## Boundary cases
 

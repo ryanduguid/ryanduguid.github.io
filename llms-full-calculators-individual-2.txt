@@ -857,7 +857,7 @@ Confirm the figures with the ATO’s tax withheld calculator or a registered tax
 
 ## Worked example
 
-As at 19 November 2026, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
+As at 19 November 2026, under the withholding schedules for 2026-27, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
 
 ## Boundary cases
 

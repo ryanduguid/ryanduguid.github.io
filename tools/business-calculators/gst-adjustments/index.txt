@@ -50,7 +50,7 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 
 ## Worked example
 
-For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator above opens on this case.
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 90% and an actual creditable use of 60% needs a $90 increasing adjustment. It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021. The calculator above opens on this case.
 
 ## Boundary cases
 

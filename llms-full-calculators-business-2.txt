@@ -239,7 +239,7 @@ The calculator does not decide whether a business is a small business entity or 
 
 ## Worked example
 
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
 
 ## Boundary cases
 

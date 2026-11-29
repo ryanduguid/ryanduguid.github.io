@@ -34,7 +34,7 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 
 ## Worked example
 
-A desk the employer sells to the public for $900, given to an employee who pays $500 and has no in-house benefit reduction left for the FBT year, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
+A desk identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given outside a salary packaging arrangement to an employee who pays $500, is an in-house property benefit valued at $675. The employer has no in-house benefit reduction left for the FBT year, so the taxable value after the contribution is $175. The calculator above opens on this case.
 
 ## Boundary cases
 

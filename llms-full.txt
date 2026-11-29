@@ -10380,7 +10380,7 @@ The hourly pricing calculator does not test whether customers will pay the rate,
 
 ## Worked example
 
-Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
+Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.08, with the half cent rounded up. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11167,7 +11167,7 @@ The calculator does not decide whether a business is a small business entity or 
 
 ## Worked example
 
-A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its taxable purpose share, in 2025-26. The calculator above opens on this case.
+A small business entity using simplified depreciation that first used a $6,800 computer on 18 November 2025 writes off $5,440, its 80% taxable purpose share, in 2025-26. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11708,7 +11708,7 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 
 ## Worked example
 
-A desk the employer sells to the public for $900, given to an employee who pays $500 and has no in-house benefit reduction left for the FBT year, is an in-house property benefit valued at $675 with a $175 taxable value after the contribution. The calculator above opens on this case.
+A desk identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given outside a salary packaging arrangement to an employee who pays $500, is an in-house property benefit valued at $675. The employer has no in-house benefit reduction left for the FBT year, so the taxable value after the contribution is $175. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14025,7 +14025,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14338,7 +14338,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
+An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. That counts the $1,000.00 standard deduction on the wages and no other deductions or personal super contributions. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15317,7 +15317,7 @@ Confirm the figures with the ATO’s tax withheld calculator or a registered tax
 
 ## Worked example
 
-As at 19 November 2026, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
+As at 19 November 2026, under the withholding schedules for 2026-27, a resident employee claiming the tax-free threshold paid $1,400 a week with a study loan has $641 withheld when a $900 bonus is spread over 52 pays by Method A. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15415,7 +15415,7 @@ Confirm the figures with your employer’s salary packaging provider or a regist
 
 ## Worked example
 
-A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator above opens on this case.
+A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. That takes taxable income from $69,000.00, after the standard deduction, to $53,100.00, with no type 1 benefits or meal entertainment packaged. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15529,7 +15529,7 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 
 ## Worked example
 
-A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and under the $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27 against paying $16,000.00 of costs after tax. The calculator above opens on this case.
+A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27. The saving is against paying its $16,000.00 of costs after tax, with private hospital cover and the car available for private use every day of the FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15877,7 +15877,7 @@ The figures follow the Acts read 19 November 2026; Queensland, South Australia a
 
 ## Worked example
 
-A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
+A New South Wales employee on $1,500 a week, employed from 1 February 2014 to 31 July 2026 with every day counting as service and no long service leave taken, and made redundant, is paid 10.8333 weeks of long service leave: $16,250. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16028,7 +16028,7 @@ The calculator does not set the discount rate, salary growth, probability of pay
 
 ## Worked example
 
-For 2025-26, 152 hours of annual leave at $45.50 an hour, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The calculator above opens on this case.
+For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16228,7 +16228,7 @@ Fuel acquired after 19 November 2026, when the rates were read, carries a warnin
 
 ## Worked example
 
-In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle on a public road and 2000 litres for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
+In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy vehicle meeting the environmental criteria, on a public road, and 2000 more litres acquired that day for other business use earn $3,204 of fuel tax credits at label 7D. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16619,7 +16619,7 @@ Confirm the figures with the ATO’s instructions or a registered tax agent befo
 
 ## Worked example
 
-For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator above opens on this case.
+For 2025-26, an Australian resident public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax and gets a $62,000 offset against its income tax for that year or a later one. Its only franking credits in the year are PAYG instalments of $125,000, $125,000 and $250,000, all paid by the company. The deficit left after its $510,000 of franking credits on a distribution and a $60,000 income tax refund is more than a tenth of those credits, so the offset is cut by three tenths of that deficit; the $20,000 debit from a streaming determination is not counted, and the Commissioner has not allowed the full offset. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16709,7 +16709,7 @@ Not covered: the rates of RSA providers and pooled development funds (subsection
 
 ## Worked example
 
-A company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
+As at 18 November 2026, a company with $104,000 of aggregated turnover and $4,000 of passive income in $104,000 of assessable income is a base rate entity, so pays $26,000 of tax at 25% on $104,000 of taxable income. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17836,7 +17836,7 @@ Not covered: adjustments for bad debts and for consideration paid later (section
 
 ## Worked example
 
-A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator above opens on this case.
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17935,7 +17935,7 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 
 ## Worked example
 
-For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator above opens on this case.
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 90% and an actual creditable use of 60% needs a $90 increasing adjustment. It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -18162,7 +18162,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
 
 ## Boundary cases
 

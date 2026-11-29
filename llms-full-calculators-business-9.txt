@@ -68,7 +68,7 @@ Not covered: adjustments for bad debts and for consideration paid later (section
 
 ## Worked example
 
-A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The calculator above opens on this case.
+A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -167,7 +167,7 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 
 ## Worked example
 
-For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 0.90 and an actual creditable use of 0.60 needs a $90 increasing adjustment. The calculator above opens on this case.
+For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 90% and an actual creditable use of 60% needs a $90 increasing adjustment. It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -394,7 +394,7 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 
 ## Worked example
 
-A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The calculator above opens on this case.
+A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
 
 ## Boundary cases
 
