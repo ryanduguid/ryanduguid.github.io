@@ -711,7 +711,7 @@ Loan reconciliation checklist
 
 ## Worked example
 
-A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a $18,000.00 balloon, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator opens on these inputs.
+A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all. The calculator opens on these inputs.
 
 ## Boundary cases
 

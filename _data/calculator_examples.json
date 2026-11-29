@@ -7,7 +7,7 @@
   "hourly": "Costs of $20.15 over 2 hours, with $0.00 of profit added, need an hourly rate of $10.08, with the half cent rounded up.",
   "fixed-fee": "A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to the next $10.00, is $2,930.00 plus $293.00 of GST, $3,223.00 in all: 12 instalments of $268.62 first and $268.58 after that.",
   "variance": "Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget, rated Favourable.",
-  "loan": "A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a $18,000.00 balloon, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all.",
+  "loan": "A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 1 July 2026 with a balloon of $18,000.00, needs a $954.09 payment, a last payment of $954.35 and $15,245.66 of interest in all.",
   "div7a": "A $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal.",
   "div7a-schedule": "A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assumed 8.77% from 2027-28, needs a first minimum yearly repayment of $19,384.96 and repays $137,086.99, $37,086.99 of it interest, by 2029-30.",
   "fbt-car": "A $60,000.00 car available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 taxable value and $4,872.40 of FBT.",
