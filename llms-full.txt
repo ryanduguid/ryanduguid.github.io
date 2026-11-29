@@ -11798,7 +11798,7 @@ The classifier does not decide whether private use was minor, infrequent and irr
 
 ## Worked example
 
-As at 17 November 2026, a passenger car with 5 seats and a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the $69,883 car limit caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
+As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11882,7 +11882,7 @@ The scorer does not decide whether the guideline applies: whether the IPP provid
 
 ## Worked example
 
-A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Scored on those factors alone, without the remuneration benchmark, the total of 7 is in the green risk zone. The calculator above opens on this case.
+A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the total of 7 is in the green risk zone. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -11964,7 +11964,7 @@ It offers 2022-23 to 2026-27, the years since the guideline applied from 1 July 
 
 ## Worked example
 
-At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax, and scored on those factors alone, without the remuneration benchmark, the arrangement is in the green risk zone. The calculator above opens on this case.
+At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the arrangement is in the green risk zone. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12379,7 +12379,7 @@ The checker says which concessions are open, and gives no advice. It does not wo
 
 ## Worked example
 
-An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for that year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
+An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for the event's year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17682,7 +17682,7 @@ Not covered: landholder and corporate trustee acquisitions; concessions on gener
 
 ## Worked example
 
-As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax. The calculator above opens on this case.
+As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 

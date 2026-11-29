@@ -60,7 +60,7 @@ Not covered: landholder and corporate trustee acquisitions; concessions on gener
 
 ## Worked example
 
-As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax. The calculator above opens on this case.
+As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 

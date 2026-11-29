@@ -34,7 +34,7 @@ The scorer does not decide whether the guideline applies: whether the IPP provid
 
 ## Worked example
 
-A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Scored on those factors alone, without the remuneration benchmark, the total of 7 is in the green risk zone. The calculator above opens on this case.
+A firm principal who passes both gateways, is entitled to $600,000 of firm income and returns $330,000 of it personally, with $189,367 of tax paid across the group, scores 4 for 55% returned and 3 for a 31.56% effective tax rate. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the total of 7 is in the green risk zone. The calculator above opens on this case.
 
 ## Boundary cases
 

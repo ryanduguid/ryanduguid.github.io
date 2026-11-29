@@ -62,7 +62,7 @@ The checker says which concessions are open, and gives no advice. It does not wo
 
 ## Worked example
 
-An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for that year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
+An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for the event's year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
 
 ## Boundary cases
 

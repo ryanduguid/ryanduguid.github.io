@@ -40,7 +40,7 @@ The classifier does not decide whether private use was minor, infrequent and irr
 
 ## Worked example
 
-As at 17 November 2026, a passenger car with 5 seats and a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the $69,883 car limit caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
+As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
 
 ## Boundary cases
 
