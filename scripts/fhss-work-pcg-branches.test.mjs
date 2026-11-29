@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // FHSS refusals and the contribution estimate's form rows, the car work expense methods and the PCG
-// 2021/4 allocation result: cases the pages' opening examples and the engine suites do not reach.
+// 2021/4 allocation result, then the payday super tool's optional answers and the mode field check: cases the
+// pages' opening examples and the engine suites do not reach.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,6 +12,9 @@ import { fhssResult } from '../assets/fhss-result.mjs';
 import { workExpensesResult } from '../assets/work-expenses-result.mjs';
 import { workExpenses } from '../assets/work-expenses.mjs';
 import { pcgAllocationResult } from '../assets/pcg-2021-4.mjs';
+import * as calculate from '../assets/business-calculators.mjs';
+import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { checkModeFields } from '../assets/webmcp-business-b-payroll.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const stated = { scopeConfirmed: true, mode: 'stated', determinationDate: '2025-06-20', concessional: '8500',
@@ -234,4 +238,36 @@ test('a log book without its year or weeks, and an answer that is not yes or no,
   assert.throws(() => logBook({ log_book_year: undefined }), { code: 'work_expenses.fact_invalid', message: 'Enter the log book’s income year as YYYY-YY.' });
   assert.throws(() => logBook({ log_book_weeks: undefined }), { code: 'work_expenses.fact_invalid', message: 'Enter the log book’s weeks as a whole number.' });
   assert.throws(() => logBook({ reimbursed: 'no' }), { code: 'input.flag_invalid', message: 'Answer yes or no: reimbursed.' });
+});
+
+const tools = calculatorTools(calculate);
+const PAY = { regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000' };
+const LATE = { ...PAY, receivedLate: '120', lateReceiptDate: '2026-09-01', assessmentDate: '2026-10-01', assumedGicRate: '11.51' };
+// The 12% SG of $120 on $1,000, due 11 August 2026 and received 21 days late: notional earnings at the
+// 11.51% assumed GIC rate are $120 x 11.51% x 21/365 = $0.79. The uplift is 40% ($0.32) with no
+// disqualifying assessment, and 25% ($0.20) with a voluntary disclosure lodged before the assessment.
+test('the payday super tool passes the assessment and disclosure answers to the charge', async () => {
+  const plain = await tools['sgc-payday'].execute(LATE);
+  assert.deepEqual([plain.notionalEarnings, plain.upliftPercent, plain.administrativeUplift, plain.sgCharge], ['0.79', 40, '0.32', '1.11']);
+  const disclosed = await tools['sgc-payday'].execute({ ...LATE, disqualifyingAssessment: true, voluntaryDisclosureDate: '2026-09-15' });
+  assert.deepEqual([disclosed.upliftPercent, disclosed.administrativeUplift, disclosed.sgCharge], [25, '0.20', '0.99']);
+  // A late receipt with no assessment date is refused by the engine, not read as some date.
+  const { assessmentDate, ...undated } = LATE;
+  assert.equal(assessmentDate, '2026-10-01');
+  await assert.rejects(tools['sgc-payday'].execute(undated), { message: 'Enter the assessment date from 12 August 2026 to 30 June 2031.' });
+});
+
+// SGAA s 19: a $1,200 shortfall (12% of $10,000, nothing contributed), nominal interest at 10% for the 150
+// days from 1 July to 28 November 2025, $1,200 x 10% x 150/365 = $49.32, and the $20 administration component.
+test('the quarterly SGC tool reads omitted contributions as nil', async () => {
+  const r = await tools['sgc-payday'].execute({ regime: 'quarter', incomeYear: '2025-26', quarter: '1', salaryOrWages: '10000',
+    ordinaryTimeEarnings: '10000', statementLodgedDate: '2025-11-28' });
+  assert.deepEqual([r.shortfall, r.nominalInterest, r.administrationComponent, r.sgCharge], ['1200.00', '49.32', '20.00', '1269.32']);
+});
+
+// The exported field check: a mode with no entry in the maps allows only the common fields and needs none.
+test('the mode field check allows only common fields for a mode it has no entry for', () => {
+  assert.doesNotThrow(() => checkModeFields({ regime: 'other' }, 'other', new Map(), new Map(), new Set(['regime'])));
+  assert.throws(() => checkModeFields({ regime: 'other', payday: '2026-07-30' }, 'other', new Map(), new Map(), new Set(['regime'])),
+    { message: 'payday does not apply when using "other".' });
 });
