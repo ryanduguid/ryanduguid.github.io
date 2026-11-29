@@ -11397,7 +11397,7 @@ Apart from the threshold test, the calculator does not decide whether a car park
 
 ## Worked example
 
-Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the FBT year ending 31 March 2027. The calculator opens on these inputs.
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator opens on these inputs.
 
 ## Boundary cases
 
@@ -11621,7 +11621,7 @@ The calculator does not decide what is meal entertainment, whether the election 
 
 ## Worked example
 
-Under the 50/50 split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the FBT year ending 31 March 2027. The calculator opens on these inputs.
+Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxable value for the 2027 FBT year. The calculator opens on these inputs.
 
 ## Boundary cases
 
