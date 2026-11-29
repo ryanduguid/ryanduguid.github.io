@@ -486,9 +486,9 @@ gst-adjustments|call.1.gst_exclusive_value="3000";call.1.relates_to_business_fin
 gst-margin-scheme|call.0.agreed=true;call.0.associate=false|The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate
 hourly|call.1="0"|with no profit added
 pcg-2021-4|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
-pcg-2021-4|call.0.factor3=false|without the remuneration benchmark
+pcg-2021-4|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, those 2 factors alone are scored
 pcg-2021-4-allocation|call.0.gateway1=true;call.0.gateway2=true|passes both gateways
-pcg-2021-4-allocation|call.0.factor3=false|without the remuneration benchmark
+pcg-2021-4-allocation|call.0.factor3=false|Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, those 2 factors alone are scored
 pcg-2021-4-allocation|call.0.recipients.0.deductions="0";call.0.recipients.0.other="0"|with no deductions or other income
 pcg-2021-4-allocation|call.0.recipients.1.kind="base-rate-company"|an associated base rate company
 gic-payment-plan|result.assumedDays=0|at the rate the ATO publishes for each quarter
@@ -501,11 +501,23 @@ casual-overtime|call.0.lines.1.overtime=true|With the award clearly setting the 
 cash|call.1.0.receipts="0";call.1.0.payments="0";call.1.1.receipts="0";call.1.1.payments="0";call.1.2.receipts="0";call.1.2.payments="0";call.1.3.receipts="0";call.1.3.payments="0";call.1.4.receipts="0";call.1.4.payments="0";call.1.5.receipts="0";call.1.5.payments="0";call.1.6.receipts="0";call.1.6.payments="0";call.1.7.receipts="0";call.1.7.payments="0";call.1.8.receipts="0";call.1.8.payments="0";call.1.9.receipts="0";call.1.9.payments="0";call.1.10.receipts="0";call.1.10.payments="0";call.1.11.receipts="0";call.1.11.payments="0";call.1.12.payments="0"|with no cash in or out until a $1,000 receipt in its last week
 first-home-owner-grant|call.0.facts.person=true;call.0.facts.citizen=true;call.0.facts.first=true|An adult first home buyer who is an Australian citizen or permanent resident
 first-home-owner-grant|call.0.facts.residence=true|Living in it for the continuous period the grant requires
+first-home-owner-grant|call.0.place="AU-NSW";call.0.home="bought"|signs a contract on 1 August 2026 for a new home in New South Wales
+first-home-owner-grant|call.0.value="600000"|worth $600,000 in total, at the price cap
 division-296|call.0.child=false;call.0.settlement=false;call.0.died=false|no exception applying
-vehicle-class|call.0.body="passenger";call.0.credit="full"|a passenger car with 5 seats
+division-296|result.veryLargePercentage=0;result.component=0;result.veryLargeTax=0|as the balance is under the $10,000,000 very large threshold, no further component applies
+objection-deadline|call.0="assessment"|For an income tax assessment
+objection-deadline|result.periodEnds="2028-11-18";result.lastDay="2028-11-20"|ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028
+vehicle-class|call.0.body="passenger"|a passenger car with 5 seats
 vehicle-class|call.0.credit="full"|for a fully creditable purpose
+vehicle-class|result.passengers=true|is designed mainly to carry passengers
+vehicle-class|result.carLimit=true;call.1.carLimit="69883";result.credit=6353|the 2026-27 car limit of $69,883 caps its GST credit at $6,353
+vehicle-class|result.cost=68647;call.1.carLimit="69883"|Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is
 foreign-surcharge|call.0.type="individual";call.0.status="other"|a foreign individual holding a temporary visa, or none
-foreign-surcharge|call.1.use="residential"|of residential property"#;
+foreign-surcharge|call.1.use="residential"|of residential property
+foreign-surcharge|call.1.place="AU-NSW"|of residential property in New South Wales
+business-days|call.0.mode="count";call.0.place="NSW"|Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has
+payday-cashflow|call.0.quarter="1"|for its paydays in the July to September quarter
+hire-purchase|call.0.timing="arrears"|payments in arrears"#;
 
 /// Each site example states the conditions its figures rest on, each beside the case
 /// value it describes: the test fails when the words or that value change alone.
