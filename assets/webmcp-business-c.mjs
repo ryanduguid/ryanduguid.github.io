@@ -355,8 +355,8 @@ export function pcgAllocationTool(kit, pcgAllocation) {
       incomeYear, gateway1Passed, gateway2Passed, includeFactor3 = false, commercialBenchmark, ipp, associates = [],
     }) {
       requireWhen(includeFactor3, commercialBenchmark, 'commercialBenchmark', 'when includeFactor3 is true');
-      const yearRates = PCG_ALLOCATION_YEARS.get(incomeYear);
-      if (!yearRates) throw new Error('Choose a supported income year.');
+      // The schema's enum admits only the table's years.
+      const yearRates = /** @type {import('./pcg-2021-4.mjs').PcgYear} */ (PCG_ALLOCATION_YEARS.get(incomeYear));
       const { firmIncome, firmDeductions = '0', otherNetIncome = '0' } = ipp;
       /** @type {import('./pcg-2021-4.mjs').PcgRecipient[]} */
       const recipients = [
@@ -369,12 +369,13 @@ export function pcgAllocationTool(kit, pcgAllocation) {
         gateway1: gateway1Passed, gateway2: gateway2Passed, factor3: includeFactor3,
         benchmark: commercialBenchmark ?? '0', recipients,
       }, yearRates);
-      const [ippTax, ...associateTaxes] = r.recipients;
+      // Only a recipient of kind 'none' is taxed as null, and the schema admits no such kind.
+      const [ippTax, ...associateTaxes] = /** @type {import('./pcg-2021-4.mjs').PcgTax[]} */ (r.recipients);
       return {
         incomeYear,
-        ipp: ippTax ? { taxCounted: dollars(ippTax.tax), rule: ippTax.rule } : null,
+        ipp: { taxCounted: dollars(ippTax.tax), rule: ippTax.rule },
         associates: associateTaxes.map((t, index) => ({
-          associate: index + 1, taxCounted: t ? dollars(t.tax) : null, rule: t ? t.rule : null,
+          associate: index + 1, taxCounted: dollars(t.tax), rule: t.rule,
         })),
         totalFirmIncome: dollars(r.firmIncome), totalTaxCounted: dollars(r.tax),
         ...pcgScoreFields(r), currency: 'AUD', source: `${CALCULATORS}pcg-2021-4-allocation/`,
