@@ -45,9 +45,9 @@
 //! 52 cent, shortcut and cents per kilometre pages and PCG 2023/1 Table 1, read 22 November 2026,
 //! and works in whole cents and hundredths of an hour with 128-bit integers, where the engine keeps
 //! ten-thousandths of a dollar in big integers and 40-digit quotients. The log book oracle divides
-//! once, the cents times the business over the total kilometres, where the engine forms the
-//! percentage first. Both show half a cent up and take the return amount's cents off the unrounded
-//! total. Self-education applies ITAA 1936 s 82A's $250 reduction, as the ATO's page states it, in
+//! once, the cents times the business over the total kilometres, as the engine does for the
+//! deduction; the engine forms the percentage it shows to 40 digits. Both show half a cent up and
+//! take the return amount's cents off the unrounded total. Self-education applies ITAA 1936 s 82A's $250 reduction, as the ATO's page states it, in
 //! whole cents.
 //!
 //! The government super amounts oracle (`assets/government-super.mjs`) types Table 25's lower
