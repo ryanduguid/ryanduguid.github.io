@@ -9,6 +9,8 @@
 // and finance schedules at nil interest, at exactly 100% a year and solved for the number of payments; the business days
 // page's other places, modes and refusals; the casual and overtime pay page's leave and quarterly rows; and the FBT
 // forms' electric car inputs line, missing register fields and unknown valuation rules.
+// Then the last branches of other engines: refusals, inputs lines and notes, and the table facts that make
+// removed fallbacks unreachable (each first home owner grant date has a rule, each study loan table's first band).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -321,4 +323,240 @@ test('the FBT forms state a plug-in hybrid’s answers, a sale after the year an
 
 test('every valuation rule the FBT engine accepts has a name and price field on the form', () => {
   assert.deepEqual(Object.keys({ ...PROPERTY_RULES, ...RESIDUAL_RULES }).sort(), Object.keys(RULES).sort());
+});
+
+test('the levy explanation names each branch and the winning formula with its figures', async () => {
+  const { explainLevyResult } = await import('../assets/levy-explanation.mjs');
+  const flat = (text) => text.replace(/\s+/g, ' ');
+  assert.equal(flat(explainLevyResult({ branch: 'pre-2024' })), 'The pre-January-2024 casual method applied this month, before the '
+    + 'separate casual loading component existed. There is no greater-of test and no 75 per cent factor.');
+  assert.equal(flat(explainLevyResult({ branch: 's 3B(3)(a)' })),
+    'Section 3B(3)(a) applies. There is no greater-of test and no 75 per cent factor on this branch.');
+  const b = flat(explainLevyResult({ branch: 's 3B(1)', winner: 'B', formulaA: 100000, formulaB: 112550 }));
+  assert.match(b, /^Formula B wins this month\. .*75 per cent of the aggregate \(\$1,125\.50\) exceeded base pay plus at-least-monthly bonuses \(\$1,000\.00\)\.$/);
+  const a = flat(explainLevyResult({ branch: 's 3B(1)', winner: 'A', formulaA: 100000, formulaB: 90000 }));
+  assert.match(a, /^Formula A wins this month\. .*75 per cent of the aggregate \(\$900\.00\) did not exceed base pay plus at-least-monthly bonuses \(\$1,000\.00\)\.$/);
+});
+
+test('an income year ending in a century year has 366 days only when the century divides by 400', async () => {
+  const { daysInYear } = await import('../assets/income-tax.mjs');
+  assert.equal(daysInYear('2099-00'), 365); // 2100 is not a leap year
+  assert.equal(daysInYear('1999-00'), 366); // 2000 is
+  assert.equal(daysInYear('2027-28'), 366);
+  assert.equal(daysInYear('2026-27'), 365);
+});
+
+test('a missing text field asks for a value, and a step finer than four places names the count in digits', async () => {
+  const { fieldErrorMessage } = await import('../assets/field-errors.mjs');
+  const base = { value: '', min: '', max: '', getAttribute: () => null };
+  const validity = { valueMissing: false, badInput: false, rangeUnderflow: false, rangeOverflow: false, stepMismatch: false };
+  assert.equal(fieldErrorMessage({ ...base, type: 'text', validity: { ...validity, valueMissing: true } }), 'Enter a value.');
+  assert.equal(fieldErrorMessage({ ...base, type: 'number', validity: { ...validity, valueMissing: true } }), 'Enter an amount.');
+  assert.equal(fieldErrorMessage({ ...base, type: 'number', step: '0.00001', validity: { ...validity, stepMismatch: true } }),
+    'Use no more than 5 decimal places.');
+  assert.equal(fieldErrorMessage({ ...base, type: 'number', step: '0.0001', validity: { ...validity, stepMismatch: true } }),
+    'Use no more than four decimal places.');
+});
+
+test('ASIC fees: a late fee with a date that is not text is refused, an unknown fee reads as given, and a payment not late has no code', async () => {
+  const { asicFee, asicFeeInputsText, asicFeesResult } = await import('../assets/asic-fees.mjs');
+  assert.throws(() => asicFee({ fee: 'late-lodgement', due: 20260901, received: '2026-09-01' }), /^Error: Enter a real date as YYYY-MM-DD\.$/);
+  assert.equal(asicFeeInputsText({ fee: 'name-reservation' }), 'Reserve a company name, or extend a reservation');
+  assert.equal(asicFeeInputsText({ fee: 'renewal' }), 'renewal');
+  const fields = { fee: 'late-review-payment', due: '2026-09-15', received: '2026-09-14' };
+  const r = asicFeesResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual(r.rows, [['Late fee tier', 'Not late: received on or before the due date'], ['Late fee, no GST', '$0.00']]);
+  assert.match(r.note, /^Corporations \(Review Fees\) Regulations 2003, Schedule 1 Part 3 items 1 and 2\. A late fee is on top/);
+});
+
+test('catch-up concessional contributions refuse earlier years that are not a list, naming the years wanted', async () => {
+  const { concessionalCatchUp } = await import('../assets/concessional-catch-up.mjs');
+  assert.throws(() => concessionalCatchUp({ year: '2026-27', balance: '0', concessional: '0', definedBenefit: false, earlier: '2025-26' }),
+    /^Error: Give the concessional contributions of each year from 2021-22 to 2025-26, and of any years before them back to 2018-19 without a gap; give none for 2026-27 or later\.$/);
+});
+
+test('the deferred tax inputs line lists each item and writes an unknown rate as given', async () => {
+  const { deferredTaxInputsText } = await import('../assets/deferred-tax.mjs');
+  const text = deferredTaxInputsText({ year: '2026-27', base_rate_entity: false, expected_rate: 'standard', opening_expected_rate: 'other',
+    items: [{ label: 'Plant', class: 'asset', carrying_amount: '1000', tax_base: '800', opening_carrying_amount: '900', opening_tax_base: '850' }],
+    accounting_profit: '5000', taxable_income: '4800' }, aud);
+  assert.equal(text, '2026-27, not a base rate entity, rates 30% (opening other); Plant (asset) $1,000.00 on $800.00, opening $900.00 on $850.00; '
+    + 'profit $5,000.00, taxable income $4,800.00');
+});
+
+test('Division 296: the inputs line names every exception that applies', async () => {
+  const { division296Result } = await import('../assets/division-296.mjs');
+  const year = { largeThreshold: '3000000', veryLargeThreshold: '10000000', rate: '15', veryLargeRate: '10' };
+  const r = division296Result({ balance: '4000000', earnings: '100000', child: true, settlement: true, died: true }, year, aud);
+  assert.equal(r.inputs, 'total superannuation balance $4,000,000.00 at 30 June 2027, total superannuation earnings $100,000.00 for 2026-27, '
+    + 'a child recipient of a superannuation income stream in the year, a structured settlement contribution made in 2026-27 or earlier, died by 30 June 2027');
+});
+
+test('first home owner grant: an unknown place is refused, every place has a rule for each contract date taken, and its inputs line reads it as given', async () => {
+  const { FHOG, FHOG_FIRST, FHOG_LAST, firstHomeOwnerGrant, fhogInputsText } = await import('../assets/first-home-owner-grant.mjs');
+  assert.throws(() => firstHomeOwnerGrant({ place: 'AU-XX', date: '2026-01-01', home: 'bought', value: '500000', facts: {} }),
+    /^Error: Choose a state or territory\.$/);
+  for (const [place, { rules }] of Object.entries(FHOG)) {
+    for (let day = Date.parse(`${FHOG_FIRST}T00:00:00Z`); day <= Date.parse(`${FHOG_LAST}T00:00:00Z`); day += 86400000) {
+      const date = new Date(day).toISOString().slice(0, 10);
+      assert.ok(rules.some((r) => r.from <= date && date <= r.to), `${place} ${date}`);
+    }
+  }
+  assert.equal(fhogInputsText({ place: 'AU-XX', date: '2026-01-01', home: 'bought', value: '500000', facts: { person: true, citizen: true, first: true, residence: true } }, aud),
+    'AU-XX, contract 1 January 2026, new home bought, total value $500,000.00, every eligibility fact stated');
+});
+
+test('land tax refuses a missing rate table, and the levy form reads an absent sacrifice as nil', async () => {
+  const { landTaxCents } = await import('../assets/land-tax.mjs');
+  const { computeEntry } = await import('../assets/levy-form.mjs');
+  assert.throws(() => landTaxCents(100, undefined), /^Error: This jurisdiction’s rate table is not usable\.$/);
+  assert.deepEqual(computeEntry({ reportingMonth: '2026-06', branch: 'annual', annualSalary: 10000 }),
+    { branch: 's 3B(2)', eligibleWagesCents: 1000000, reportingMonth: '2026-06' });
+});
+
+test('lump sum arrears refuse an amount or income year that is not text', async () => {
+  const { lumpSumArrears } = await import('../assets/lump-sum-arrears.mjs');
+  const given = { year: '2026-27', resident: true, otherAmounts: false, taxable: '50000', gain: '0' };
+  assert.throws(() => lumpSumArrears({ ...given, taxable: 50000 }), /^Error: Enter taxable income in whole dollars, from 0 to 1000000000\.$/);
+  assert.throws(() => lumpSumArrears({ ...given, accrual: [{ year: 2024, arrears: '1000' }] }),
+    /^Error: Write each accrual year as an income year, such as 2023-24\.$/);
+});
+
+test('a novated lease refuses an unknown residency, and an exempt car whose costs its taxable value exceeds has no contribution case', async () => {
+  const { novatedLease } = await import('../assets/novated-lease.mjs');
+  const LEASE = { year: '2026-27', residency: 'resident', salary: '100000', studyLoan: false, hospitalCover: true, kind: 'bev',
+    firstUsed: '2022-07-01', commitment: false, saleYear: '2026-27', price: '60000', otherSupply: false, reduced: false, days: '365',
+    gstCosts: '15000', otherCosts: '1000' };
+  assert.throws(() => novatedLease({ ...LEASE, residency: 'visitor' }), /^Error: Choose an Australian resident or a foreign resident\.$/);
+  // Taxable value 20% of $60,000 = $12,000; ten elevenths of it, $10,909.09, exceeds the $1,000 of costs net of GST.
+  const r = novatedLease({ ...LEASE, gstCosts: '1100', otherCosts: '0' });
+  assert.equal(r.exempt, true);
+  assert.equal(r.taxableValue, 12000);
+  assert.equal(r.netCosts, 1000);
+  assert.equal(r.contribution, null);
+});
+
+test('PAYG withholding refuses an unknown pay period, an unknown scale and pay not in whole cents', async () => {
+  const { withholding } = await import('../assets/payg-withholding.mjs');
+  assert.throws(() => withholding(100000, 'year', 2, false, '2026-27'), /^Error: Choose weekly, fortnightly or monthly pay\.$/);
+  assert.throws(() => withholding(100000, 'week', 9, false, '2026-27'), /^Error: Choose scale 2 or scale 3\.$/);
+  assert.throws(() => withholding(1000.5, 'week', 2, false, '2026-27'), /^Error: Enter the pay in whole cents\.$/);
+  assert.throws(() => withholding(-1, 'week', 2, false, '2026-27'), /^Error: Enter the pay in whole cents\.$/);
+});
+
+test('payroll tax rows: Victoria shows both surcharges, and Tasmania leaves out its upper band when nothing reaches it', async () => {
+  const { payrollTaxResult } = await import('../assets/payroll-tax.mjs');
+  const vic = payrollTaxResult('20000000', '', 'AU-VIC', aud);
+  assert.equal(vic.inputs, 'Victoria, taxable wages $20,000,000.00, total Australian wages $20,000,000.00');
+  assert.deepEqual(vic.rows.slice(3), [['Mental health and wellbeing surcharge (Sch 1 cl 5)', '$50,000.00'],
+    ['COVID-19 debt temporary surcharge (Sch 1 cl 1B)', '$50,000.00'], ['Payroll tax and surcharges', '$1,070,000.00']]);
+  // $1,500,000 less the $1,250,000 deduction leaves $250,000, all in the 4% band up to $2,000,000.
+  assert.deepEqual(payrollTaxResult('1500000', '1500000', 'AU-TAS', aud).rows, [['Deduction (Payroll Tax Act 2008 (Tas), Sch 1 cl 4)', '$1,250,000.00'],
+    ['Taxable amount: wages less the deduction', '$250,000.00'], ['Payroll tax at 4% on $250,000.00 (Sch 1 cl 1 and 4)', '$10,000.00'],
+    ['Payroll tax', '$10,000.00']]);
+});
+
+test('the private health rebate refuses a line that is not an object or has an unknown field, and residency refuses input that is not an object', async () => {
+  const { privateHealthRebate } = await import('../assets/private-health-rebate.mjs');
+  const { dayOf, residencyTests } = await import('../assets/residency-days.mjs');
+  const given = { year: '2025-26', income_for_surcharge_purposes: '50000' };
+  for (const line of [null, [], 'base']) {
+    assert.throws(() => privateHealthRebate({ ...given, lines: [line] }), { code: 'private_health_insurance_rebate.lines_invalid', message: 'Line 1 must be an object.' });
+  }
+  assert.throws(() => privateHealthRebate({ ...given, lines: [{ benefit_code: 30, colour: 'red' }] }),
+    { code: 'private_health_insurance_rebate.lines_invalid', message: 'Line 1: colour is not a field of a line.' });
+  assert.equal(dayOf(20260101), null);
+  for (const input of [null, [], 'year']) assert.throws(() => residencyTests(input), { code: 'input.not_object', message: 'input must be a JSON object' });
+});
+
+test('the residency days inputs line says when the person intends to take up residence', async () => {
+  const { residencyDaysResult } = await import('../assets/residency-days.mjs');
+  const form = readFileSync(new URL('../_includes/calculators/residency-days.html', import.meta.url), 'utf8');
+  assert.equal(residencyDaysResult(formReader(form, { 'intends-residence': 'yes' })).inputs, '2025-26 (1 July 2025 to 30 June 2026); 2 periods in '
+    + 'Australia; usual place of abode outside Australia: no; intends to take up residence: yes');
+});
+
+test('study loan: each banded year’s first band starts a dollar above its minimum, so every income above it has a rate', async () => {
+  const { STUDY_LOAN_YEARS, studyLoanRepayment } = await import('../assets/study-loan.mjs');
+  for (const [year, table] of Object.entries(STUDY_LOAN_YEARS)) {
+    if (table.bands) assert.equal(table.bands[0][0], table.minimum + 1, year);
+  }
+  // 2024-25: $54,435 is in the 1% band, $544.35.
+  const parts = { taxable: '54435', fringe: '0', losses: '0', super: '0', foreign: '0' };
+  assert.deepEqual(studyLoanRepayment(parts, '2024-25'), { repaymentIncome: 54435, repayment: 544.35, method: 'percent-of-income' });
+});
+
+test('salary against dividends: the largest salary leaves the profit for its super with less than a cent’s salary more to pay', async () => {
+  const { law, largestSalary, superGuaranteeOn } = await import('../assets/salary-dividend.mjs');
+  for (const [year, baseRate] of [['2025-26', true], ['2026-27', false], ['2023-24', true]]) {
+    const y = law(year, baseRate);
+    for (const profit of [0, 1, 99, 12345, 1000000, y.cap - 1, y.cap, y.cap + superGuaranteeOn(y.cap, y) - 1, y.cap + superGuaranteeOn(y.cap, y),
+      Math.ceil(y.cap * (1000 + y.tenths) / 1000), 50000000]) {
+      const salary = largestSalary(profit, y);
+      assert.ok(salary + superGuaranteeOn(salary, y) <= profit, `${year} ${profit}`);
+      assert.ok(salary + 1 + superGuaranteeOn(salary + 1, y) > profit, `${year} ${profit}`);
+    }
+  }
+});
+
+test('salary against dividends: the note counts Division 293 tax, and the inputs line names the 30% rate', async () => {
+  const { salaryDividendResult } = await import('../assets/salary-dividend.mjs');
+  const r = salaryDividendResult({ year: '2025-26', profit: '600000', baseRate: false, salary: '300000', other: '0' }, aud);
+  assert.equal(r.inputs, '2025-26, company profit before the owner’s pay $600,000.00, company tax at 30%, salary $300,000.00, other taxable income $0.00');
+  assert.ok(r.note.includes('Division 293 tax is counted against the super'));
+});
+
+test('the PCG allocation without factor 3 scores factors 1 and 2 only', async () => {
+  const { pcgAllocationResult } = await import('../assets/pcg-2021-4.mjs');
+  const form = readFileSync(new URL('../_includes/calculators/pcg-2021-4-allocation.html', import.meta.url), 'utf8');
+  const [, scale, baseRate, companyRate] = /name="year" value="2020-21" data-scale="([^"]+)" data-base-rate="([^"]+)" data-company-rate="([^"]+)"/.exec(form);
+  const none = Object.fromEntries(Array.from({ length: 5 }, (_, i) => [[`kind-${i + 1}`, 'none'], [`firm-${i + 1}`, '0'],
+    [`deductions-${i + 1}`, '0'], [`other-${i + 1}`, '0']]).flat());
+  const value = formReader(form, { ...none, factor3: 'no', gateway1: 'yes', gateway2: 'yes', 'firm-0': '330000', 'kind-1': 'individual', 'firm-1': '270000' });
+  const r = pcgAllocationResult(value, { name: '2020-21', scale, baseRate, companyRate }, aud, (share) => `${(share * 100).toFixed(2)}%`);
+  assert.deepEqual(r.rows.slice(-4).map(([label]) => label), ['Factor 1: profit entitlement returned by the IPP', 'Factor 2: total effective tax rate',
+    'Aggregate score', 'Risk zone']);
+  assert.deepEqual(r.rows.slice(0, 2), [['IPP: tax counted, paragraph 85(a)', '$119,167.00'], ['Associate 1: tax counted, paragraph 85(a)', '$92,167.00']]);
+});
+
+test('unused leave refuses an accrual day that is not text, and words the withholding with and without the $300 limit or marginal amounts', async () => {
+  const { unusedLeave, unusedLeaveResult } = await import('../assets/unused-leave.mjs');
+  const form = readFileSync(new URL('../_includes/calculators/unused-leave.html', import.meta.url), 'utf8');
+  const leave = (changes) => unusedLeaveResult(formReader(form, { 'accrual-start': '2000-01-01', 'lsl-1978': '0', 'lsl-1993': '0',
+    'long-service': '0', ...changes }), aud);
+  assert.throws(() => unusedLeave({ payee: 'tfn', period: 'week', earnings: '1155', reason: 'normal', accrualStart: 20000101 }),
+    /^Error: Enter the day the leave began to accrue, from 1 January 1900 to 30 June 2027\.$/);
+  // Genuine redundancy: post-1993 annual leave is all lump sum A, type R, withheld at 32%.
+  const redundancy = leave({ annual: '1000', reason: 'genuine-redundancy' });
+  assert.deepEqual(redundancy.rows.slice(-3), [['Withheld at 32% from lump sum A, to the nearest dollar', '$320.00'],
+    ['Withheld from $0.00 at marginal rates', '$0.00'], ['Total to withhold from the leave', '$320.00']]);
+  assert.equal(redundancy.note, 'Nothing is paid at marginal rates, so all the withholding is 32% of lump sum A');
+  // $100 over 52 pays is $1 a pay, under $300, so the marginal withholding is limited to 32%.
+  const small = leave({ annual: '100', earnings: '400' });
+  assert.deepEqual(small.rows.at(-2), ['Withheld from $100.00 at marginal rates, limited to 32% under $300', '$0.00']);
+});
+
+test('the co-contribution and spouse offset pass on the income tests’ refusals with their codes', async () => {
+  const { createRequire } = await import('node:module');
+  const { governmentSuperAmounts } = await import('../assets/government-super.mjs');
+  const fixture = createRequire(import.meta.url)('./government-super-engine-differential.json');
+  const person = (extra) => ({ ...fixture.defaults, taxable_income: '50000', assessable_income: '50000', eligible_income: '50000',
+    year: '2025-26', ...extra });
+  assert.throws(() => governmentSuperAmounts(person({ assessable_fhss_released_amount: '60000' })), { code: 'income_tests.components_inconsistent',
+    message: 'The assessable FHSS released amount cannot exceed assessable income, which includes it.' });
+  assert.throws(() => governmentSuperAmounts(person({ taxable_income: '50000.5' })), { code: 'input.amount_invalid',
+    message: 'Enter each amount in whole dollars, 0 if none.' });
+});
+
+test('the contractor and employee tool takes its defaults when only the required inputs are given', async () => {
+  const { calculatorTools } = await import('../assets/webmcp-tools.mjs');
+  const r = await calculatorTools(calculations)['contractor-employee'].execute({ incomeYear: '2025-26', hoursPerWeek: '38', salary: '80000',
+    contractorHourlyRate: '60' });
+  // 4 weeks' annual leave and no other leave: 38 hours × 48 weeks = 1,824 hours at $60 is $109,440; SG at 12%, GST registered,
+  // and the s 12(3) screen met by default (an individual, no right to delegate, not for a result).
+  assert.deepEqual([r.hoursWorked, r.weeksWorked, r.section12_3Applies, r.labourSharePercent], [1824, 48, true, 100]);
+  assert.deepEqual([r.employee.superGuarantee, r.employee.payrollTax, r.employee.workersCompensation, r.employee.takeHome],
+    ['9600.00', '0.00', '0.00', '63612.00']);
+  assert.deepEqual([r.contractor.fee, r.contractor.gst, r.contractor.unclaimableGst, r.contractor.superGuarantee, r.contractor.cost],
+    ['109440.00', '10944.00', '0.00', '13132.80', '122572.80']);
 });

@@ -30,9 +30,7 @@ export function refuse(code, message) {
 const TEN = 10n;
 const PRECISION = 40;
 /** @param {bigint} n */
-const digits = (n) => (n < 0n ? -n : n).toString().length;
-/** @param {bigint} n */
-const abs = (n) => (n < 0n ? -n : n);
+const digits = (n) => n.toString().length;
 
 /** `c` rounded half even to the context's 40 digits, `sticky` when a discarded remainder follows it.
  * @param {bigint} c @param {number} e @param {boolean} [sticky] @returns {Dec} */
@@ -41,18 +39,15 @@ function rounded(c, e, sticky = false) {
   if (n <= PRECISION && !sticky) return { c, e };
   const drop = Math.max(n - PRECISION, 0);
   const divisor = TEN ** BigInt(drop);
-  const sign = c < 0n ? -1n : 1n;
-  let high = abs(c) / divisor;
-  const low = abs(c) % divisor;
-  const twice = 2n * low;
-  if (drop > 0 && (twice > divisor || (twice === divisor && (sticky || high % 2n === 1n)))) high += 1n;
-  if (drop === 0 && sticky) return { c, e };
+  let high = c / divisor;
+  const twice = 2n * (c % divisor);
+  if (twice > divisor || (twice === divisor && (sticky || high % 2n === 1n))) high += 1n;
   let exponent = e + drop;
   if (digits(high) > PRECISION) {
     high /= TEN;
     exponent += 1;
   }
-  return { c: sign * high, e: exponent };
+  return { c: high, e: exponent };
 }
 /** @param {Dec} a @param {Dec} b */
 const mul = (a, b) => rounded(a.c * b.c, a.e + b.e);
@@ -67,11 +62,8 @@ const sub = (a, b) => { const [x, y, e] = aligned(a, b); return rounded(x - y, e
 /** The quotient rounded half even to 40 digits. @param {Dec} a @param {Dec} b */
 function div(a, b) {
   const shift = Math.max(PRECISION + 2 + digits(b.c) - digits(a.c), 0);
-  const top = abs(a.c) * TEN ** BigInt(shift);
-  const q = top / abs(b.c);
-  const r = top % abs(b.c);
-  const sign = (a.c < 0n) !== (b.c < 0n) ? -1n : 1n;
-  return rounded(sign * q, a.e - b.e - shift, r !== 0n);
+  const top = a.c * TEN ** BigInt(shift);
+  return rounded(top / b.c, a.e - b.e - shift, top % b.c !== 0n);
 }
 /** -1, 0 or 1. @param {Dec} a @param {Dec} b */
 const cmp = (a, b) => { const [x, y] = aligned(a, b); return x < y ? -1 : x > y ? 1 : 0; };
@@ -82,13 +74,13 @@ const ONE = d('1');
 /** The decimal to the cent, half up, as the commands write it. @param {Dec} a */
 function cents(a) {
   let q;
-  if (a.e >= -2) q = abs(a.c) * TEN ** BigInt(a.e + 2);
+  if (a.e >= -2) q = a.c * TEN ** BigInt(a.e + 2);
   else {
     const divisor = TEN ** BigInt(-2 - a.e);
-    q = abs(a.c) / divisor;
-    if (2n * (abs(a.c) % divisor) >= divisor) q += 1n;
+    q = a.c / divisor;
+    if (2n * (a.c % divisor) >= divisor) q += 1n;
   }
-  return `${a.c < 0n ? '-' : ''}${q / 100n}.${String(q % 100n).padStart(2, '0')}`;
+  return `${q / 100n}.${String(q % 100n).padStart(2, '0')}`;
 }
 /** A decimal's value as a JavaScript number, for display. @param {Dec} a */
 
