@@ -34,3 +34,7 @@ scripts/design_baseline.json merge=generated
 changelog/index.html merge=changelog-rows
 changelog/index.txt merge=changelog-rows
 feed.xml merge=changelog-rows
+
+# The review gate example is the release's output byte for byte (CSV rows end
+# in CRLF); its run record holds the SHA-256 the browser test checks.
+assets/examples/review-gate/findings.csv -text
