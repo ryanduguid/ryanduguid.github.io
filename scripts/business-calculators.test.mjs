@@ -8571,15 +8571,23 @@ test('an input tax credit’s 4 years run to the last day the Acts Interpretatio
 
 // The year runs 1 July to 30 June, both days included; s 7(b) sets only a last day, so a return lodged on the earlier
 // return's due date is in time; the command takes a net sum up to $1,000,000,000,000 either side of nil, inclusive.
+// A refusal is returned as its code, so a mutation that refuses one of these fails an assertion.
 test('a GST correction takes 30 June in its year, a return lodged on the due date and a net sum of exactly $1e12', () => {
-  assert.equal(gstDebit({ lodged: '2026-06-30' }).may_correct, true);
-  assert.equal(calculations.gstCreditTimeLimit({ supply_value: '500', return_due: '2026-05-28', tax_invoice_held_from: '2026-05-01',
+  const outcome = (run) => {
+    try {
+      return run();
+    } catch (error) {
+      return error.code;
+    }
+  };
+  assert.equal(outcome(() => gstDebit({ lodged: '2026-06-30' }).may_correct), true);
+  assert.equal(outcome(() => calculations.gstCreditTimeLimit({ supply_value: '500', return_due: '2026-05-28', tax_invoice_held_from: '2026-05-01',
     return_given: '2026-06-30', assessment_date: '2026-06-30', earlier_attributable_return_given: false, section_29_10_5_election: false,
     supplier_review_ended_without_invoice: false, supplier_gst_accounted_for: 'none', special_attribution: false, section_93_10_exception: false,
-    year: '2025-26', scope_confirmed: true }).claimable, true);
-  assert.equal(gstDebit({ lodged: '2025-02-28' }).may_correct, true);
-  assert.deepEqual(gstDebit({ net_debit_errors: '1000000000000' }).failing_conditions, ['below_value_limit']);
-  assert.equal(gstDebit({ net_debit_errors: '-1000000000000' }).may_correct, true);
+    year: '2025-26', scope_confirmed: true }).claimable), true);
+  assert.equal(outcome(() => gstDebit({ lodged: '2025-02-28' }).may_correct), true);
+  assert.deepEqual(outcome(() => gstDebit({ net_debit_errors: '1000000000000' }).failing_conditions), ['below_value_limit']);
+  assert.equal(outcome(() => gstDebit({ net_debit_errors: '-1000000000000' }).may_correct), true);
   assert.throws(() => gstDebit({ net_debit_errors: '1000000000000.01' }), { code: 'input.signed_amount_invalid' });
 });
 
