@@ -14,9 +14,9 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The purchase and the applicants
 
-Financial year of the application 2026-27 2025-26
-
 Day of the application
+
+Financial year of the application 2026-27 2025-26
 
 Price cap area New South Wales: capital city and regional centre New South Wales: other Victoria: capital city and regional centre Victoria: other Queensland: capital city and regional centre Queensland: other Western Australia: capital city Western Australia: other South Australia: capital city South Australia: other Tasmania: capital city Tasmania: other Australian Capital Territory Northern Territory Jervis Bay Territory and Norfolk Island Christmas Island and Cocos (Keeling) Islands
 
