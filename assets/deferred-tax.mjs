@@ -287,8 +287,9 @@ const rateWords = (rate) => (rate === 'base_rate_entity' ? '25%' : rate === 'sta
  * @param {(value: number) => string} aud */
 export function deferredTaxInputsText(x, aud) {
   const money = (/** @type {unknown} */ text) => aud(Number(text));
-  const items = Array.isArray(x.items) ? x.items.map((/** @type {Record<string, any>} */ it) => `${it.label} (${it.class}) ${money(it.carrying_amount)} `
-    + `on ${money(it.tax_base)}, opening ${money(it.opening_carrying_amount)} on ${money(it.opening_tax_base)}`).join('; ') : '';
+  // The engine refuses anything but a list of items before the page writes this line.
+  const items = x.items.map((/** @type {Record<string, any>} */ it) => `${it.label} (${it.class}) ${money(it.carrying_amount)} `
+    + `on ${money(it.tax_base)}, opening ${money(it.opening_carrying_amount)} on ${money(it.opening_tax_base)}`).join('; ');
   const given = (/** @type {string} */ key, /** @type {string} */ words) => (Number(x[key]) ? [`${words} ${money(x[key])}`] : []); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   const extras = [...given('unused_tax_losses', 'losses'), ...given('opening_unused_tax_losses', 'opening losses'),
     ...given('unrecognised_deductible', 'unrecognised'), ...given('opening_unrecognised_deductible', 'opening unrecognised'),

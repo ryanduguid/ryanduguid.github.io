@@ -116,7 +116,8 @@ function residentScale(text) {
  * @param {number} income @param {Array<{over: number, base: number, rate: number}>} scale */
 function scaleTax(income, scale) {
   if (income <= 0) return 0;
-  const band = scale.filter(({ over }) => income >= over).at(-1) ?? scale[0];
+  // The first band is over 0, which every positive income reaches.
+  const band = /** @type {{over: number, base: number, rate: number}} */ (scale.filter(({ over }) => income >= over).at(-1));
   return band.base + Number(ratioCents(BigInt(income - band.over) * BigInt(band.rate), 10000n));
 }
 
