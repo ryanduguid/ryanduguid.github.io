@@ -3,7 +3,7 @@
 
 //! Serve one directory on a free loopback port without building the site, printing the
 //! port first: the Rust side of the serve_site differential harness.
-fn main() -> std::io::Result<()> {
+fn main() -> std::io::Result<std::convert::Infallible> {
     let directory = std::env::args_os()
         .nth(1)
         .expect("usage: serve_dir DIRECTORY");

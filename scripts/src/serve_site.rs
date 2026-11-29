@@ -9,6 +9,8 @@ use crate::html::escape;
 use crate::py;
 use crate::pyurl;
 use flate2::{Compression, GzBuilder};
+use std::convert::Infallible;
+use std::ffi::OsStr;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
@@ -1051,18 +1053,18 @@ pub fn create_server(port: u16) -> io::Result<TcpListener> {
 }
 
 /// `serve_forever`: one thread per connection, as ThreadingHTTPServer runs them.
-pub fn serve(listener: TcpListener, directory: &Path) -> io::Result<()> {
+/// It returns only when accepting a connection fails.
+pub fn serve(listener: TcpListener, directory: &Path) -> io::Result<Infallible> {
     let directory = Arc::new(directory.to_path_buf());
-    for stream in listener.incoming() {
-        let stream = stream?;
+    loop {
+        let (stream, _) = listener.accept()?;
         let directory = Arc::clone(&directory);
         std::thread::spawn(move || handle(stream, directory));
     }
-    Ok(())
 }
 
 /// Validates a prebuilt site directory supplied through `SITE_SERVE_DIR`.
-pub fn prebuilt_dir(value: Option<&std::ffi::OsStr>) -> Result<Option<PathBuf>, String> {
+pub fn prebuilt_dir(value: Option<&OsStr>) -> Result<Option<PathBuf>, String> {
     let Some(raw) = value.filter(|v| !v.is_empty()) else {
         return Ok(None);
     };
@@ -1082,22 +1084,30 @@ pub fn prebuilt_dir(value: Option<&std::ffi::OsStr>) -> Result<Option<PathBuf>, 
     Ok(Some(path))
 }
 
-pub fn run(root: &Path) -> Result<u8, String> {
-    let site = match prebuilt_dir(std::env::var_os("SITE_SERVE_DIR").as_deref())? {
-        Some(prebuilt) => prebuilt,
-        None => {
-            let built = crate::build_site::build(root, root)?;
-            // The browser and Lighthouse checks see the minified files the deploy publishes.
-            crate::minify_site::minify_tree(&built)?;
-            built
-        }
-    };
-    let listener = create_server(PORT).map_err(|e| e.to_string())?;
+/// The site to serve: the prebuilt directory `serve_dir` names, else `source` built with
+/// `root`'s gems and minified.
+pub fn site_dir(root: &Path, source: &Path, serve_dir: Option<&OsStr>) -> Result<PathBuf, String> {
+    if let Some(prebuilt) = prebuilt_dir(serve_dir)? {
+        return Ok(prebuilt);
+    }
+    let built = crate::build_site::build(root, source)?;
+    // The browser and Lighthouse checks see the minified files the deploy publishes.
+    crate::minify_site::minify_tree(&built)?;
+    Ok(built)
+}
+
+/// Announces the listener's port, then serves `site` until accepting fails.
+pub fn serve_announced(listener: io::Result<TcpListener>, site: &Path) -> Result<u8, String> {
+    let listener = listener.map_err(|e| e.to_string())?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     crate::print_text(&format!("Serving HTTP on {HOST} port {port}\n"), false)
         .map_err(|e| e.to_string())?;
-    serve(listener, &site).map_err(|e| e.to_string())?;
-    Ok(0)
+    match serve(listener, site).map_err(|e| e.to_string())? {}
+}
+
+pub fn run(root: &Path) -> Result<u8, String> {
+    let site = site_dir(root, root, std::env::var_os("SITE_SERVE_DIR").as_deref())?;
+    serve_announced(create_server(PORT), &site)
 }
 
 #[cfg(test)]
