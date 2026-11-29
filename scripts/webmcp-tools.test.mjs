@@ -2649,7 +2649,7 @@ test('the thin capitalisation tool works s 820-37 and describes each input as th
   assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
   assert.equal(tool.description.split('General information only, not advice.').length, 2);
   const said = (key) => tool.inputSchema.properties[key].description;
-  assert.match(said('taxableIncome'), /disregarding Division 820 other than Subdivision 820-EAA, with every earlier year's tax loss deducted \(s 820-52\(1\)\(a\) and \(1A\)\)/);
+  assert.match(said('taxableIncome'), /disregarding Division 820 other than Subdivision 820-EAA \(s 820-52\(1\)\(a\)\) and, for a corporate tax entity, with every earlier year's tax loss deducted \(s 820-52\(1A\)\)/);
   assert.match(said('division4043Deductions'), /other than deductions for the entire amount of an expense/);
   assert.match(said('forestryDeductions'), /forestry establishment and preparation costs, other than for clearing native forests/);
   assert.match(said('excessTaxEbitdaAmount'), /from controlled entities in each of which the entity holds a TC direct control interest of 50% or more/);

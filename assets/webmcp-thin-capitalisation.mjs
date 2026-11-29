@@ -53,7 +53,7 @@ export function thinCapitalisationTool(kit, calculate) {
           thirdParty: fact('Third party debt test only, required there: attributable to a debt interest meeting the third party debt conditions.') },
         ['label', 'amount']) },
       interestAndEquivalentIncome: amount(`${fixedOrGroup}: interest and amounts like interest in assessable income`),
-      taxableIncome: signed(`${fixedOrGroup}: taxable income or a tax loss (negative), disregarding Division 820 other than Subdivision 820-EAA, with every earlier year's tax loss deducted (s 820-52(1)(a) and (1A)); a trust or partnership uses net income (s 820-52(4), (6A) and (7)) and an associate entity beneficiary, AMIT member or partner applies s 820-52(6), (6B) and (8)`),
+      taxableIncome: signed(`${fixedOrGroup}: taxable income or a tax loss (negative), disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year's tax loss deducted (s 820-52(1A)); a trust or partnership uses net income (s 820-52(4), (6A) and (7)) and an associate entity beneficiary, AMIT member or partner applies s 820-52(6), (6B) and (8)`),
       division4043Deductions: amount(`${fixedOrGroup}: Division 40 and 43 deductions other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii))`),
       frankingCredits: amount(`${optional}: franking credits`),
       associateDividends: amount(`${optional}: dividends from associate entities`),
