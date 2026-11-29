@@ -1,0 +1,93 @@
+# Help to Buy calculator: contribution, price caps and limits
+
+Source: https://duguid.com.au/tools/business-calculators/help-to-buy/
+
+> Work the Commonwealth’s Help to Buy contribution and test the price cap, share limits, deposit and income threshold for an application.
+
+# Help to Buy calculator
+
+The Commonwealth’s Help to Buy contribution and the entry conditions for an application in 2025-26 or 2026-27.
+
+Published 29 November 2026. Last checked 29 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The purchase and the applicants
+
+Financial year of the application 2026-27 2025-26
+
+Day of the application
+
+Price cap area New South Wales: capital city and regional centre New South Wales: other Victoria: capital city and regional centre Victoria: other Queensland: capital city and regional centre Queensland: other Western Australia: capital city Western Australia: other South Australia: capital city South Australia: other Tasmania: capital city Tasmania: other Australian Capital Territory Northern Territory Jervis Bay Territory and Norfolk Island Christmas Island and Cocos (Keeling) Islands
+
+The home An existing home A new home
+
+Purchase price (whole AUD) Lender’s valuation (whole AUD) Your deposit (whole AUD) Agreed Commonwealth share (% of the price)
+
+Applicants One applicant A single parent Joint applicants
+
+Taxable income on the latest notice of assessment, combined if joint (whole AUD)
+
+Eligibility facts you have established
+
+Every applicant is an Australian citizen aged 18 or over Yes No
+
+Housing Australia believes you could not likely buy without the scheme Yes No
+
+The home will be your principal place of residence Yes No
+
+No other Commonwealth, State or Territory home buyer guarantee, loan or shared equity Yes No
+
+No disqualifying interest in other property Yes No
+
+You will cover every other cost of the purchase Yes No
+
+You will be the only registered owners at settlement Yes No
+
+The home is in a participating State or a Territory Yes No
+
+Calculate
+
+Enter each fact as established. Housing Australia sets the agreed share and decides eligibility; the calculator works the stated figures.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026. Commonwealth contribution $210,000.00 Eligible on these figures Yes Price cap for the area $950,000.00 Least contribution for 20% with the deposit $126,000.00 Least deposit (2% of the price) $14,000.00 Income threshold $103,000.00 Conditions not met None Housing Australia decides the agreed percentage, financial capacity and any share increase; the calculator works only the stated figures.
+
+## How the Help to Buy calculator works
+
+Under the Help to Buy scheme the Commonwealth pays part of the purchase price of a home and holds that share of it. The calculator works the Commonwealth’s contribution as the agreed share of the purchase price, to the cent, and tests the entry conditions of the Program Directions with each authority. The price must not exceed the area’s price cap. The share must be from 5% to 30% of the price for an existing home, or to 40% for a new home. The contribution and deposit together must be at least 20% of the lender’s valuation. The deposit must be at least 2% of the price. Taxable income on the latest notice of assessment must not exceed the threshold for the year of application: $100,000 for one applicant and $160,000 for a single parent or joint applicants in 2025-26, and $103,000 and $165,000 in 2026-27. Where the lender’s valuation is below the price, it also shows the share Housing Australia may set at settlement so the Commonwealth’s share keeps the value of its contribution (section 25(3)).
+
+## What the Help to Buy calculator does not cover
+
+The calculator does not apply for the scheme or decide eligibility. Housing Australia decides the agreed share, financial capacity and any share increase, and a participating lender assesses the loan; you establish each eligibility fact. It does not work the 5-yearly income review or a repayment, the loan, stamp duty or other costs, places in the yearly allocation, or whether a State is a participating State. Its price caps and thresholds are as at 29 November 2026, when they applied to the whole of 2026-27; an amendment of the Directions after that day is not reflected. This is general information, not financial advice: check results with Housing Australia and your lender.
+
+## Worked example
+
+A single applicant buying an existing home in a Victorian capital city or regional centre for $700,000 at an agreed share of 30 per cent can receive a $210,000 Commonwealth contribution. That assumes $95,000 of taxable income, an application on 3 August 2026, a lender’s valuation of $700,000 and a $14,000 deposit, and that every eligibility fact of the Help to Buy Program Directions holds. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Help to Buy calculator
+
+Case | Inputs | Result
+The opening example: a $700,000 existing home in a Victorian capital city at a 30% share: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026 | Contribution $210,000.00, eligible
+Program Directions s 25(3) example: a $500,000 price valued at $475,000 may lift the 30% share to 31.58% | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $500,000.00, lender’s valuation $475,000.00, deposit $10,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026 | Contribution $150,000.00, eligible, share at settlement 31.58%
+A price above the Victorian other-area cap of $650,000: not eligible | 2026-27 single applicant; existing home in Victoria: other, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026 | Contribution $210,000.00, not eligible
+A 30.01% share of an existing home: above the 30% limit | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30.01%, taxable income $95,000.00, applied 3 August 2026 | Contribution $210,070.00, not eligible
+A 40% share of a new home: within the limit | 2026-27 single applicant; new home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 40%, taxable income $95,000.00, applied 3 August 2026 | Contribution $280,000.00, eligible
+A $13,999 deposit: below 2% of the price | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $13,999.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026 | Contribution $210,000.00, not eligible
+A 10% share with a $69,999 deposit: $1 short of 20% of the valuation | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $69,999.00, agreed share 10%, taxable income $95,000.00, applied 3 August 2026 | Contribution $70,000.00, not eligible
+Taxable income of $103,000, the 2026-27 single threshold: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $103,000.00, applied 3 August 2026 | Contribution $210,000.00, eligible
+Taxable income of $103,001 for one applicant in 2026-27: not eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $103,001.00, applied 3 August 2026 | Contribution $210,000.00, not eligible
+Joint applicants with $165,001 in 2026-27: not eligible | 2026-27 joint applicants; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $165,001.00, applied 3 August 2026 | Contribution $210,000.00, not eligible
+One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible | 2025-26 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $100,001.00, applied 30 June 2026 | Contribution $210,000.00, not eligible
+An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
+
+One of the sixty-nine business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- sixty-nine business calculators: https://duguid.com.au/tools/business-calculators/

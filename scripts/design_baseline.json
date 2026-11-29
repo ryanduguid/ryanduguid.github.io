@@ -224,6 +224,9 @@
     "tools/business-calculators/gst/index.html": [
       "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
     ],
+    "tools/business-calculators/help-to-buy/index.html": [
+      "13186b8b4afdf84e0336a030d5cd58964b75cdbcdc93926eb408db6bcced9520"
+    ],
     "tools/business-calculators/hire-purchase/index.html": [
       "7720b82998f9b38df278dba68cc0ef4ea831e426bdb1bfc7415c83818263e622"
     ],
@@ -231,7 +234,7 @@
       "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
     ],
     "tools/business-calculators/index.html": [
-      "017c5417aec4fa67cac2cd5aee9d90d5bf40f8378532c09cf3038cbc263bc7d0"
+      "c63f4d0256ab577f52c5e072d7e2fb9d156746f1ddbccaa47c07acb84ada7051"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -470,7 +473,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "64bdcd207d443f6b883b89b13f3d58791591171c097559e3077275da5a3cf620"
+    "sitemap.xml": "c37e439b0c5af8eabbc77780790325d29bd0a07456d4f9c51833fe2c023b15f5"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -530,7 +533,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7825,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7826,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
