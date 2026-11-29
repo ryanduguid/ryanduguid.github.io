@@ -1,6 +1,9 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
 import { test, expect } from '@playwright/test';
 
 const componentRoutes = [
@@ -141,6 +144,24 @@ test('review previews expose their captured reports before installation', async 
   const summary = await request.get('/assets/examples/review-gate/readiness-summary.md');
   expect(summary.ok()).toBe(true);
   expect(await summary.text()).toContain('A human must still decide whether the file is acceptable.');
+});
+
+test('the review gate example is the current release, with outputs matching its run record', async ({ page, request }) => {
+  const { version, tag } = JSON.parse(readFileSync('_data/tool_releases.json', 'utf8'))['workpaper-review-gate'];
+  const record = await (await request.get('/assets/examples/review-gate/record.txt')).text();
+  expect(record).toContain(`Release: ${tag}\n`);
+  expect(record).toContain(`Executable: review-ready ${version} `);
+  for (const name of ['findings.csv', 'readiness-summary.md']) {
+    const body = await (await request.get(`/assets/examples/review-gate/${name}`)).body();
+    expect(record).toContain(`${name} SHA-256: ${createHash('sha256').update(body).digest('hex')}\n`);
+  }
+  await page.goto('/tools/workpaper-review-gate/');
+  await expect(page.locator('#worked-example')).toContainText(`Release ${tag} returns NOT_READY`);
+  await expect(page.locator('.preview-result')).toContainText(`v${version}`);
+  await expect(page.getByRole('region', { name: `Commands for the v${version} example` })).toContainText(`--branch ${tag}`);
+  // The refusal is stated for the release the commands use, so a new release rechecks it.
+  await expect(page.locator('main')).toContainText(
+    `Releases since v0.1.7 refuse an output inside a version control checkout; v${version} exits 1.`);
 });
 
 test('Rates leads each table with its value and shows the first one on a laptop screen', async ({ page }) => {

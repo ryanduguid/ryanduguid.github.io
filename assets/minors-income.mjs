@@ -50,7 +50,7 @@ const gcd = (/** @type {bigint} */ a, /** @type {bigint} */ b) => {
 };
 /** @param {bigint} n @param {bigint} [d] @returns {[bigint, bigint]} */
 const q = (n, d = 1n) => {
-  const g = gcd(n, d) || 1n;
+  const g = gcd(n, d);
   return [n / g, d / g];
 };
 /** @typedef {[bigint, bigint]} Q */

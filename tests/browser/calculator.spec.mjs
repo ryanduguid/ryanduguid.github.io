@@ -49,44 +49,121 @@ async function unresolvedVisibleMoneyHelp(page) {
   );
 }
 
+// A calculator form's method is dialog, which outside a dialog never submits, so no press
+// may start a navigation or send the typed figure. A submission would ask for the next
+// page at once; 2 seconds without one is the pass.
 async function expectNativeSubmissionBlocked(page, submit) {
   const requests = [];
   page.on('request', (request) => requests.push(request.url() + (request.postData() || '')));
   const url = page.url();
-  const outcome = Promise.race([
-    // Chromium quotes "form-action 'none'"; WebKit names only the form-action directive.
-    page.waitForEvent('console', {
-      predicate: (message) => message.text().includes('form-action'),
-    }).then(() => 'blocked'),
-    page.waitForEvent('request', {
-      predicate: (request) => request.isNavigationRequest(),
-    }).then(() => 'submitted'),
-  ]);
+  const navigation = page.waitForEvent('request', {
+    predicate: (request) => request.isNavigationRequest(),
+    timeout: 2_000,
+  }).then(() => 'submitted', (error) => {
+    if (error.name !== 'TimeoutError') throw error;
+    return 'none';
+  });
   await submit();
-  expect(await outcome).toBe('blocked');
+  expect(await navigation).toBe('none');
   expect(page.url()).toBe(url);
-  expect(requests.filter((request) => /1234567|reportingMonth=|sacrificed=/.test(request)))
-    .toEqual([]);
+  expect(requests.filter((request) => request.includes(FIGURE))).toEqual([]);
 }
 
-for (const failure of ['scripts disabled', 'module failed', 'dependency failed']) {
-  test.describe(`calculator privacy with ${failure}`, () => {
-    test.use({ javaScriptEnabled: failure !== 'scripts disabled' });
-    test('blocks native submission', async ({ page }) => {
-      if (failure !== 'scripts disabled') {
-        const module = failure === 'module failed' ? 'levy-page' : 'levy-form';
-        await page.route(`**/assets/${module}.mjs`, (route) => route.abort());
-      }
-      await page.goto('/tools/coal-lsl-levy/');
-      await page.locator('#reportingMonth').fill('2026-09');
-      await page.locator('#sacrificed').fill('1234567.89');
-      // Keyboard activation also works without script-based stability polling.
-      // A blocked form navigation never completes Playwright's navigation wait.
-      await expectNativeSubmissionBlocked(page, () =>
-        page.getByRole('button', { name: 'Calculate', exact: true }).press('Enter', { noWaitAfter: true }));
+const FIGURE = '1234567.89';
+const PRIVACY_PAGES = [
+  {
+    path: '/tools/coal-lsl-levy/',
+    module: 'levy-page',
+    dependency: 'levy-form',
+    button: 'Calculate',
+    figure: '#sacrificed',
+    fill: (page) => page.locator('#reportingMonth').fill('2026-09'),
+  },
+  {
+    path: '/tools/business-calculators/gst/',
+    module: 'accounting-pages',
+    button: 'Calculate',
+    figure: '#gst-amount',
+    fill: () => undefined,
+  },
+  {
+    path: '/tools/depreciation-rates/',
+    module: 'depreciation-rates-page',
+    button: 'Work out the deduction',
+    figure: '#dep-cost',
+    fill: async (page) => {
+      await page.locator('#dep-life').fill('5');
+      await page.locator('#dep-start').fill('2026-07-01');
+      await page.locator('#dep-year').fill('2027');
+    },
+  },
+];
+
+for (const calculator of PRIVACY_PAGES) {
+  const failures = ['scripts disabled', 'module failed', 'module held'];
+  if (calculator.dependency) failures.push('dependency failed');
+  for (const failure of failures) {
+    test.describe(`calculator privacy on ${calculator.path} with ${failure}`, () => {
+      test.use({ javaScriptEnabled: failure !== 'scripts disabled' });
+      test('sends no figure', async ({ page }) => {
+        const module = failure === 'dependency failed' ? calculator.dependency : calculator.module;
+        if (failure === 'module held') await page.route(`**/assets/${module}.mjs`, () => {});
+        else if (failure !== 'scripts disabled') {
+          await page.route(`**/assets/${module}.mjs`, (route) => route.abort());
+        }
+        // A held module keeps DOMContentLoaded waiting, so the test starts once the page arrives.
+        const open = () => page.goto(calculator.path, { waitUntil: 'commit' });
+        await open();
+        const figure = page.locator(calculator.figure);
+        await figure.waitFor();
+        if (await page.locator('form fieldset[disabled]').count()) {
+          // The controls stay disabled until the script is ready. Enable them as a script that
+          // stopped halfway would, so the form's method alone must stop the submission.
+          await expect(figure).toBeDisabled();
+          await page.route(`**${calculator.path}`, async (route) => {
+            const response = await route.fetch();
+            const body = (await response.text()).replaceAll('<fieldset disabled>', '<fieldset>');
+            await route.fulfill({ response, body });
+          });
+          await open();
+        }
+        await calculator.fill(page);
+        await figure.fill(FIGURE);
+        await expectNativeSubmissionBlocked(page, () =>
+          page.getByRole('button', { name: calculator.button, exact: true }).click({ noWaitAfter: true }));
+        await expectNativeSubmissionBlocked(page, () => figure.press('Enter', { noWaitAfter: true }));
+      });
     });
-  });
+  }
 }
+
+test.describe('calculator privacy check', () => {
+  test.use({ javaScriptEnabled: false });
+  test('sees the figure leave when a form has no dialog method', async ({ page }) => {
+    await page.route('**/tools/business-calculators/gst/', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text())
+        .replaceAll('<fieldset disabled>', '<fieldset>')
+        .replaceAll('<form method="dialog" ', '<form ');
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/tools/business-calculators/gst/');
+    const submitted = page.waitForEvent('request', { predicate: (request) => request.isNavigationRequest() });
+    await page.locator('#gst-amount').fill(FIGURE);
+    await page.locator('#gst-amount').press('Enter', { noWaitAfter: true });
+    expect((await submitted).url()).toContain(`amount=${FIGURE}`);
+  });
+});
+
+test('calculator privacy: Enter still calculates once the script is ready', async ({ page }) => {
+  await page.goto('/tools/business-calculators/gst/');
+  const form = page.locator('#gst form');
+  await waitForCalculator(form);
+  await form.locator('#gst-amount').fill('220');
+  await form.locator('#gst-amount').press('Enter');
+  await expect(form.locator('output')).toContainText('$20.00');
+  expect(new URL(page.url()).search).toBe('');
+});
 
 test('calculator privacy blocks direct native submission after normal keyboard calculation', async ({ page }) => {
   await page.goto('/tools/coal-lsl-levy/');
@@ -95,15 +172,9 @@ test('calculator privacy blocks direct native submission after normal keyboard c
   await page.locator('#sacrificed').fill('0');
   await page.locator('#baseRate').press('Enter');
   await expect(page.locator('[data-result-kind="levy"] strong')).toHaveText('$270.00');
-  await page.locator('#sacrificed').fill('1234567.89');
-  await expectNativeSubmissionBlocked(page, () => page.locator('#calc-form').evaluate((form) => {
-    try {
-      HTMLFormElement.prototype.submit.call(form);
-    } catch (error) {
-      // When form-action blocks submit(), Firefox also throws an exception with nsresult 0x805A0061.
-      if (error?.result !== 0x805a0061) throw error;
-    }
-  }));
+  await page.locator('#sacrificed').fill(FIGURE);
+  await expectNativeSubmissionBlocked(page, () =>
+    page.locator('#calc-form').evaluate((form) => HTMLFormElement.prototype.submit.call(form)));
 });
 
 test('a negative amount gets the page wording, not the browser validation text', async ({ page }) => {
