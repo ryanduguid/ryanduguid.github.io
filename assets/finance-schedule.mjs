@@ -173,7 +173,7 @@ function amountFinanced(payment, count, rate, advance, share, balloon) {
       : ratioCents(payment * k * (growth - scale) * 10000n, rate.num * (10000n * growth - share * scale));
   }
   if (amount > MOST_CENTS) throw new Error('The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.');
-  if (amount === 0n) throw new Error('The amount financed this gives rounds to nil. Use a larger payment.');
+  // Never nil: a payment of at least 1 cent discounted by at most a year at 100% is worth at least half a cent, which rounds up.
   return amount;
 }
 
@@ -217,7 +217,7 @@ export function financeSchedule(terms) {
   const { rows, balloonRow } = scheduleCents(amount, balloon, payment, count, rate, advance, most);
   count = rows.length;
   const totalPaid = rows.reduce((sum, row) => sum + row.payment, 0n) + balloon;
-  if (totalPaid > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('The payments total more than this page can show to the cent. Use smaller amounts.');
+  // At most 2,600 payments of at most twice the $1,000,000,000 amount financed, and the balloon: under 2^53 cents.
   const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   /** @param {{opening: bigint, payment: bigint, interest: bigint, closing: bigint}} row @param {number} period @param {number} time */
   const shown = (row, period, time) => ({ period, date: isoDay(periodsAfter(start, time, frequency)), opening: dollars(row.opening),

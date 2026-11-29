@@ -4,7 +4,9 @@
 // Edge cases of the calculator engines at the limits of their tables and arithmetic: a refinancing of
 // a loan with no payment left, a contributions year beyond the interest rate table, and a GST credit
 // whose 40-digit product rounds up to a power of ten; the depreciation pools page's other outcomes
-// and the amounts, dates and fractions it refuses.
+// and the amounts, dates and fractions it refuses; and the tax invoice's refusals, its nil-GST RCTI and its
+// downloaded invoice without a number at GST-exclusive prices; and the income tax offsets' spouse income, notes and summary;
+// and finance schedules at nil interest, at exactly 100% a year and solved for the number of payments.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,6 +14,9 @@ import { borrowingAccounting, borrowingSchedule, gstAnnualApportionment } from '
 import { RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
 import { capitalWorks, depreciationPoolsResult, lowValuePool, poolInputsText } from '../assets/depreciation-pools.mjs';
 import { paydaySuperCharge, paydaySuperDue, sgcPaydayResult } from '../assets/sgc-payday.mjs';
+import { invoiceAsHtml, taxInvoice } from '../assets/tax-invoice.mjs';
+import { incomeTaxOptions, optionInputs, optionNotes } from '../assets/income-tax-options.mjs';
+import { financeResult, financeSchedule } from '../assets/finance-schedule.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
@@ -141,4 +146,91 @@ test('a day of Payday Super notional earnings in 2028 accrues over 366 days, and
   // The base shortfall of $32,499.60 has grown to $38,128.87 by 31 December 2027; 11.51% / 366 of it is $11.99.
   assert.equal(notional('2028-01-02') - notional('2028-01-01'), 1199);
   assert.equal(notional('2028-01-01') - notional('2027-12-31'), 1202);
+});
+
+// ABN Lookup's worked example in 'Format of the ABN', and ASIC's example ACN 004 085 616 with an ABN's check digits.
+const invoiceBase = { issuer: 'supplier', supplier_name: 'Example Stationery Pty Ltd', supplier_business_number: '51 824 753 556',
+  issued: '2026-11-26', prices: 'inclusive', rounding: 'invoice', lines: [{ description: 'Desk', quantity: '1', unit_price: '110.00', treatment: 'taxable' }] };
+const invoice = (more) => taxInvoice({ ...invoiceBase, ...more });
+
+test('the tax invoice refuses an unknown issuer, an overlong name, a missing or impossible date and a malformed ABN', () => {
+  assert.throws(() => invoice({ issuer: 'agent' }), { message: 'Choose who issues the invoice.' });
+  assert.throws(() => invoice({ supplier_name: 'S'.repeat(201) }), { message: 'Keep the supplier’s name to 200 characters.' });
+  for (const issued of [undefined, '2026-13-01']) {
+    assert.throws(() => invoice({ issued }), { message: 'Enter the date the invoice is issued.' });
+  }
+  assert.throws(() => invoice({ supplier_business_number: undefined }), /enter the supplier’s ABN as 11 digits\.$/);
+  assert.throws(() => invoice({ recipient_business_number: '123' }), /enter the recipient’s ABN as 11 digits, or leave it blank\.$/);
+});
+
+test('an RCTI for a supply priced at nil says no GST is payable by the supplier', () => {
+  const r = invoice({ issuer: 'recipient', recipient_name: 'Example Buyer Pty Ltd', recipient_business_number: '53 004 085 616',
+    rcti_conditions_met: true, lines: [{ description: 'Sample', quantity: '1', unit_price: '0.00', treatment: 'taxable' }] });
+  assert.equal(r.gst, 0);
+  assert.deepEqual(r.checks.at(-1), ['GST payable by the supplier (s 29-70(1)(c)(vii))', 'No GST is payable']);
+  assert.ok(!r.statements.includes('The GST shown is payable by the supplier.'));
+});
+
+test('the downloaded invoice at GST-exclusive prices without a number adds the GST and shows no invoice number', () => {
+  const html = invoiceAsHtml(invoice({ prices: 'exclusive' }), aud);
+  assert.ok(html.includes('<title>Tax invoice</title>'));
+  assert.ok(html.includes('<p>Date issued: 26 November 2026</p>') && !html.includes('Invoice number'));
+  assert.ok(html.includes('<th class="n">Unit price (excluding GST)</th>'));
+  assert.ok(html.includes('<tr><th colspan="5">Total excluding GST</th><td class="n">$110.00</td></tr>'));
+  assert.ok(html.includes('<tr><th colspan="5">GST</th><td class="n">$11.00</td></tr><tr><th colspan="5">Total price</th><td class="n">$121.00</td></tr>'));
+});
+
+test('a carer with a spouse and another relative as the dependant gives the spouse’s income to the offset', () => {
+  const fields = new Map(Object.entries({ 'rebatable-benefit': '0', carer: 'yes', 'carer-case': 'none', 'carer-dependant': 'other',
+    'carer-income': '40000', 'carer-dependant-income': '5000', 'carer-days': '', 'carer-spouse-income': '30000', zone: 'none', phi: 'no', fito: 'no' }));
+  const o = incomeTaxOptions((name) => fields.get(name) ?? '', true);
+  assert.deepEqual(o, { carer: { dependant: 'other', adjusted_taxable_income: '40000', dependant_adjusted_taxable_income: '5000', days: undefined,
+    spouse_adjusted_taxable_income: '30000' } });
+});
+
+test('the offsets summary names a relative, the days, the spouse’s income and every zone detail', () => {
+  const zone = { area: 'zone_a', days: 200, prior_year: '2024-25', prior_days: 50, sole_parent_days: 120, remote_area_allowance: '1500' };
+  const carer = { dependant: 'other', dependant_adjusted_taxable_income: '5000', adjusted_taxable_income: '40000', days: 100,
+    spouse_adjusted_taxable_income: '30000' };
+  assert.equal(optionInputs(() => '', { carer, zone: { ...zone, dependants: [{}, {}] } }, aud),
+    ', an invalid or invalid carer dependant who is another relative, with adjusted taxable income of $5,000.00 over 100 days, '
+    + 'yours $40,000.00 and your spouse’s $30,000.00, Zone A for 200 days with 2 dependants, 50 days carried from 2024-25, '
+    + 'sole parent for 120 days, remote area allowance $1,500.00');
+  assert.equal(optionInputs(() => '', { zone: { ...zone, dependants: [{}] } }, aud).split(', ')[1], 'Zone A for 200 days with 1 dependant');
+  assert.equal(optionInputs(() => '', { carer: { dependant: 'spouse', dependant_adjusted_taxable_income: '5000', adjusted_taxable_income: '40000' } }, aud),
+    ', an invalid or invalid carer dependant who is your spouse, with adjusted taxable income of $5,000.00, yours $40,000.00');
+});
+
+test('the zone notes give an overseas forces fraction under half the year and say whether the person resided in the area', () => {
+  const note = (zone) => optionNotes({ zone: { offset: 0, ...zone }, beneficiary: 0, carerOffset: 0, zoneOffset: 0 }, false)[0];
+  assert.equal(note({ resident: null, days: 200, yearDays: 365, full: 1000 }), 'Overseas forces: the full amount of $1,000');
+  assert.equal(note({ resident: null, days: 100, yearDays: 365, full: 1000 }), 'Overseas forces: 100/183 of the full amount of $1,000');
+  assert.equal(note({ resident: true, residence: 'for 183 days' }), 'Zone tax offset: a resident of the area, for 183 days');
+  assert.equal(note({ resident: false, residence: 'for 20 days' }), 'Zone tax offset: not a resident of the area, for 20 days');
+});
+
+const financeTerms = (more) => ({ frequency: 'monthly', timing: 'arrears', balloonKind: 'amount', balloon: '0', start: '2026-07-01', amount: '',
+  rate: '', payments: '', payment: '', ...more });
+
+test('at nil interest a percentage balloon is a share of the amount the payments finance, which is capped at $1,000,000,000', () => {
+  // 10 payments of $100 repay 80% of the amount: $1,250, with a $250 balloon.
+  const s = financeSchedule(financeTerms({ solve: 'amount', rate: '0', payments: '10', payment: '100', balloonKind: 'percent', balloon: '20' }));
+  assert.deepEqual([s.amount, s.balloon, s.payments], [1250, 250, 10]);
+  assert.throws(() => financeSchedule(financeTerms({ solve: 'amount', rate: '0', payments: '600', payment: '1000000000' })),
+    { message: 'The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.' });
+});
+
+test('a payment worth exactly the amount financed at 100% a year solves to that rate, with a note on how it was found', () => {
+  const r = financeResult(financeTerms({ solve: 'rate', frequency: 'annual', amount: '100', payment: '200', payments: '1' }), aud);
+  assert.equal(r.inputs, 'amount financed $100.00, 1 annual payment of $200.00 in arrears, no balloon, starting 1 July 2026; working out the rate');
+  assert.deepEqual(r.rows[4], ['Annual nominal rate', '100.0000%']);
+  assert.equal(r.principal, 4);
+  assert.match(r.note, /^The rate is the annual nominal rate at which the payments and balloon, discounted, equal the amount financed, found by bisection/);
+});
+
+test('solving for the number of payments leaves the count out of the payments and has no note when the last payment is level', () => {
+  const r = financeResult(financeTerms({ solve: 'term', amount: '1000', rate: '0', payment: '100', balloonKind: 'percent', balloon: '10' }), aud);
+  assert.equal(r.inputs, 'amount financed $1,000.00, 0% annual nominal rate, monthly payments of $100.00 in arrears, '
+    + 'balloon 10% of the amount financed, starting 1 July 2026; working out the number of payments');
+  assert.deepEqual([r.rows[2], r.principal, r.note], [['Number of payments', '9'], 2, undefined]);
 });
