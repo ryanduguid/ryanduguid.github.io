@@ -174,6 +174,9 @@ const cgtRows = (changes = {}, ticked = []) => new Map(cgtPage(changes, ticked).
 test('the CGT page shows a super fund’s third discount and a trust’s note', () => {
   const fund = cgtRows({ entity: 'super' });
   assert.deepEqual([fund.get('CGT discount of 33 1/3%'), fund.get('Net capital gain')], ['$96,585.00', '$193,170.00']);
+  // Section 115-10: a company gets no discount, and an asset acquired after 21 September 1999 is not indexed (s 114-1).
+  assert.equal(cgtRows({ entity: 'company', acquired: '2005-07-01', 'buying-date': '2005-07-01' }).get('Method'),
+    'Other method: no discount and no indexation (sections 102-5 and 115-25)');
   assert.match(cgtPage({ entity: 'trust' }).note, /; a beneficiary grosses up their share of a discounted gain and applies their own discount \(Subdivision 115-C\)$/);
 });
 
