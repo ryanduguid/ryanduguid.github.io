@@ -3,10 +3,12 @@
 
 // WebMCP tool descriptors for Business Calculators Cohort E (the 3 calculators
 // added on 24 November 2026: R&D tax offset, GST adjustments and deferred tax;
-// and trust streaming, added on 26 November 2026).
+// and trust streaming, added on 26 November 2026; AASB 15 deferred revenue and AASB 136 impairment test, 30 November 2026).
 // Imported by assets/webmcp-tools.mjs.
 
+import { deferredRevenueTool } from './webmcp-deferred-revenue.mjs';
 import { gstAdjustmentsTool } from './webmcp-gst-adjustments.mjs';
+import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
 
@@ -205,7 +207,9 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'rdTaxOffset' | 'RD_YEARS' | 'gstAdjustment' | 'percentFraction'
  *   | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany'
- *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'>} calculate
+ *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
+ *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS'
+ *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -215,5 +219,7 @@ export function businessCohortETools(kit, calculate) {
     'sole-trader-company': soleTraderCompanyTool(kit, calculate.soleTraderCompany, calculate.SOLE_TRADER_COMPANY_YEARS),
     'trust-streaming': trustStreamingTool(kit, calculate.trustStreaming, calculate.TRUST_STREAMING_ROWS),
     'tourist-refund': touristRefundTool(kit, calculate),
+    'deferred-revenue': deferredRevenueTool(kit, calculate),
+    'impairment-test': impairmentTestTool(kit, calculate),
   };
 }

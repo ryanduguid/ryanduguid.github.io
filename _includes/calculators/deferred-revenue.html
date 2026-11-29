@@ -1,0 +1,58 @@
+<section class="business-calculator" id="deferred-revenue">
+<form method="dialog" class="calculator-split" data-calculator="deferred-revenue">
+<fieldset disabled><legend>One performance obligation</legend><div class="form-grid">
+<label class="field" for="deferred-revenue-amount">Contract price (AUD)<input enterkeyhint="next" id="deferred-revenue-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" value="12000.00" required /></label>
+<label class="field" for="deferred-revenue-start">First day of performance<input enterkeyhint="next" id="deferred-revenue-start" name="start" type="date" min="1900-01-01" max="2100-12-31" value="2025-07-01" required /></label>
+<label class="field" for="deferred-revenue-end">Last day of performance<input enterkeyhint="next" id="deferred-revenue-end" name="end" type="date" min="1900-01-01" max="2100-12-31" value="2026-06-30" required /></label>
+<div class="field"><label for="deferred-revenue-pattern">Measure of progress</label><select name="pattern" id="deferred-revenue-pattern"><option value="daily" selected>Time elapsed, by day</option><option value="monthly">Time elapsed, by whole month</option><option value="milestones">Milestones reached</option></select></div>
+<div class="field"><label for="deferred-revenue-year">Financial year the performance starts in</label><select name="year" id="deferred-revenue-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option></select></div>
+</div>
+<fieldset class="field" data-show-field="pattern" data-show-values="milestones" hidden disabled><legend>Milestones (they must add up to the price)</legend><div class="form-grid">
+<label for="deferred-revenue-milestone-label-1">Milestone 1<input enterkeyhint="next" id="deferred-revenue-milestone-label-1" name="milestone-label-1" type="text" maxlength="200" /></label>
+<label for="deferred-revenue-milestone-date-1">Day reached<input enterkeyhint="next" id="deferred-revenue-milestone-date-1" name="milestone-date-1" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="deferred-revenue-milestone-amount-1">Revenue (AUD)<input enterkeyhint="next" id="deferred-revenue-milestone-amount-1" name="milestone-amount-1" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" /></label>
+<label for="deferred-revenue-milestone-label-2">Milestone 2<input enterkeyhint="next" id="deferred-revenue-milestone-label-2" name="milestone-label-2" type="text" maxlength="200" /></label>
+<label for="deferred-revenue-milestone-date-2">Day reached<input enterkeyhint="next" id="deferred-revenue-milestone-date-2" name="milestone-date-2" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="deferred-revenue-milestone-amount-2">Revenue (AUD)<input enterkeyhint="next" id="deferred-revenue-milestone-amount-2" name="milestone-amount-2" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" /></label>
+<label for="deferred-revenue-milestone-label-3">Milestone 3<input enterkeyhint="next" id="deferred-revenue-milestone-label-3" name="milestone-label-3" type="text" maxlength="200" /></label>
+<label for="deferred-revenue-milestone-date-3">Day reached<input enterkeyhint="next" id="deferred-revenue-milestone-date-3" name="milestone-date-3" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="deferred-revenue-milestone-amount-3">Revenue (AUD)<input enterkeyhint="next" id="deferred-revenue-milestone-amount-3" name="milestone-amount-3" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" /></label>
+</div></fieldset>
+<fieldset class="field"><legend>Period ends to report</legend><div class="form-grid">
+<label for="deferred-revenue-period-end-1">Period end 1<input enterkeyhint="next" id="deferred-revenue-period-end-1" name="period-end-1" type="date" min="1900-01-01" max="2100-12-31" value="2025-09-30" required /></label>
+<label for="deferred-revenue-period-end-2">Period end 2 (optional)<input enterkeyhint="next" id="deferred-revenue-period-end-2" name="period-end-2" type="date" min="1900-01-01" max="2100-12-31" value="2025-12-31" /></label>
+<label for="deferred-revenue-period-end-3">Period end 3 (optional)<input enterkeyhint="next" id="deferred-revenue-period-end-3" name="period-end-3" type="date" min="1900-01-01" max="2100-12-31" value="2026-03-31" /></label>
+<label for="deferred-revenue-period-end-4">Period end 4 (optional)<input enterkeyhint="next" id="deferred-revenue-period-end-4" name="period-end-4" type="date" min="1900-01-01" max="2100-12-31" /></label>
+</div></fieldset>
+<fieldset class="field"><legend>Invoices issued (amounts due)</legend><div class="form-grid">
+<label for="deferred-revenue-billed-date-1">Day due<input enterkeyhint="next" id="deferred-revenue-billed-date-1" name="billed-date-1" type="date" min="1900-01-01" max="2100-12-31" value="2025-07-01" /></label>
+<label for="deferred-revenue-billed-amount-1">Amount (AUD)<input enterkeyhint="next" id="deferred-revenue-billed-amount-1" name="billed-amount-1" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" value="12000.00" /></label>
+<label for="deferred-revenue-billed-date-2">Day due<input enterkeyhint="next" id="deferred-revenue-billed-date-2" name="billed-date-2" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="deferred-revenue-billed-amount-2">Amount (AUD)<input enterkeyhint="next" id="deferred-revenue-billed-amount-2" name="billed-amount-2" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" /></label>
+</div></fieldset>
+<fieldset class="field"><legend>Payments received</legend><div class="form-grid">
+<label for="deferred-revenue-received-date-1">Day received<input enterkeyhint="next" id="deferred-revenue-received-date-1" name="received-date-1" type="date" min="1900-01-01" max="2100-12-31" value="2025-07-01" /></label>
+<label for="deferred-revenue-received-amount-1">Amount (AUD)<input enterkeyhint="next" id="deferred-revenue-received-amount-1" name="received-amount-1" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" value="12000.00" /></label>
+<label for="deferred-revenue-received-date-2">Day received<input enterkeyhint="next" id="deferred-revenue-received-date-2" name="received-date-2" type="date" min="1900-01-01" max="2100-12-31" /></label>
+<label for="deferred-revenue-received-amount-2">Amount (AUD)<input enterkeyhint="next" id="deferred-revenue-received-amount-2" name="received-amount-2" type="number" inputmode="decimal" min="0.01" max="1000000000000" step=".01" /></label>
+</div></fieldset>
+<div class="form-grid">
+<div class="field"><label for="deferred-revenue-variable">The price includes variable consideration</label><select name="variable" id="deferred-revenue-variable"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+<div class="field"><label for="deferred-revenue-financing">The contract has a significant financing component</label><select name="financing" id="deferred-revenue-financing"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+<div class="field"><label for="deferred-revenue-changed">The measure of progress or its estimates changed</label><select name="changed" id="deferred-revenue-changed"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+</div>
+<button type="submit" class="button">Calculate</button></fieldset>
+<p class="field-note">Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.</p>
+{% include calculator-example.html inputs="2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025" rows="Revenue recognised to date|$9,008.22;Contract liability|$2,991.78;Contract asset|$0.00;Receivable|$0.00;Revenue not yet recognised|$2,991.78" principal="0" %}
+<div class="table-scroll" role="region" aria-label="Schedule by period end" tabindex="0" hidden><table data-results="periods"><caption>Schedule by period end</caption><thead><tr><th scope="col">Period end</th><th scope="col">Revenue in the period</th><th scope="col">Revenue to date</th><th scope="col">Contract liability</th><th scope="col">Contract asset</th><th scope="col">Receivable</th></tr></thead><tbody></tbody></table></div>
+<div class="sources-applied" hidden>
+<h2>Sources applied</h2>
+<ul class="sources">
+<li>AASB 15 <em>Revenue from Contracts with Customers</em>: the <a href="https://standards.aasb.gov.au/aasb-15-dec-2022">compilation no. 8 of 31 December 2022</a>, paragraphs 39, 40, 43, 105 to 108, B14, B15 and B18, read 30 November 2026.</li>
+<li>Supplied by you: the price, the performance period, the measure of progress, the period ends, each amount due and each payment.</li>
+</ul>
+</div>
+</form>
+<h2>How the deferred revenue calculator works</h2><p>The calculator works the revenue recognised and the contract balances at each period end for one performance obligation satisfied over time under AASB 15. Revenue to date is the price times the share of the performance period elapsed by day, or by whole month, or the total of the milestones reached by that day, rounded to the cent (paragraphs 39, B15 and B18). Amounts due and payments received to the period end, whichever total is larger, are set against revenue to date: an excess of consideration is a contract liability and an excess of revenue a contract asset (paragraphs 105 to 107). An amount due and not yet paid is a receivable (paragraph 108). Revenue in the period is the change in revenue to date.</p>
+<h2>What the deferred revenue calculator does not cover</h2><p>The calculator does not judge whether an obligation is satisfied over time or which measure is faithful. It refuses variable consideration (paragraphs 50 to 59), a significant financing component (paragraphs 60 to 65), a change in the measure of progress or its estimates (paragraph 43), consideration above the price, which needs a refund liability (paragraph 55), a performance period over 120 months and a start outside the year chosen. It does not split a contract into obligations or allocate a price between them, or measure costs to obtain or fulfil a contract. This is general information, not advice.</p>
+</section>

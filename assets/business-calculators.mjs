@@ -688,6 +688,8 @@ export { smsfTax, smsfTaxResult, smsfFormInput, smsfInputsText, SMSF_YEARS } fro
 export { tradingStock, tradingStockResult, tradingStockFormInput, tradingStockInputsText, TRADING_STOCK_YEARS } from './trading-stock.mjs';
 export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputsText, PREPAYMENT_YEARS } from './prepayments.mjs';
 export { alcoholExcise, alcoholExciseResult, alcoholFormInput, alcoholInputsText, ALCOHOL_YEARS } from './alcohol-excise.mjs';
+export { deferredRevenue, deferredRevenueAmounts, deferredRevenueFormInput, deferredRevenueInputsText, deferredRevenueResult, DEFERRED_REVENUE_YEARS } from './deferred-revenue.mjs';
+export { impairmentTest, impairmentTestAmounts, impairmentTestFormInput, impairmentTestInputsText, impairmentTestResult, IMPAIRMENT_TEST_YEARS } from './impairment-test.mjs';
 export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
