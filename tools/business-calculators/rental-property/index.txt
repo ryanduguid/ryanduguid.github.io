@@ -98,7 +98,7 @@ Not covered: a business of letting; a company, trust or other entity; letting pa
 
 ## Worked example
 
-For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33). The calculator above opens on this case.
+For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
 
 ## Boundary cases
 

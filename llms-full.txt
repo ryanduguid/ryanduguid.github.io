@@ -10877,7 +10877,7 @@ Not covered: a business of letting; a company, trust or other entity; letting pa
 
 ## Worked example
 
-For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33). The calculator above opens on this case.
+For 2025-26, a rental property held from 20 July 2025 and let or available for 346 days earns $9,300.00 of rent against $20,193.33 of deductions, for net rent of ($10,893.33), a loss. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14114,10 +14114,6 @@ The calculator works the offset for a person resident in Australia for the whole
 
 It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
 
-## Worked example
-
-In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
-
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -16605,7 +16601,7 @@ Confirm the figures with the ATO’s instructions or a registered tax agent befo
 
 ## Worked example
 
-For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000) owes $80,000 of franking deficit tax and gets a $62,000 offset against later income tax. The calculator above opens on this case.
+For 2025-26, a public company whose franking account opens at $10,000 and closes at ($80,000), in deficit, owes $80,000 of franking deficit tax. The calculator above opens on this case.
 
 ## Boundary cases
 

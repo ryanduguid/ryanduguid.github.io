@@ -117,10 +117,7 @@ fn names_a_loss_only_when_the_amount_is_negative() {
         render("Net rent of {result.loss}{result.loss<0:, a loss}.", &case).unwrap(),
         "Net rent of ($1,234.50), a loss."
     );
-    for (field, held) in [
-        ("result.tax", "17520"),
-        ("call.0.year", r#""2026-27""#),
-    ] {
+    for (field, held) in [("result.tax", "17520"), ("call.0.year", r#""2026-27""#)] {
         assert_eq!(
             render(&format!("{{result.loss}}{{{field}<0:, a loss}}"), &case).unwrap_err(),
             format!("{{{field}<0:, a loss}} expects a negative amount but the case holds {held}")

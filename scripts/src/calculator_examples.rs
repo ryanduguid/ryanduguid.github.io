@@ -215,7 +215,9 @@ fn condition(value: &Value, expected: &str, words: &str) -> Result<Piece> {
 fn negative(value: &Value, words: &str) -> Result<Piece> {
     match piece(value, false) {
         Some(Piece::Cents(cents)) if cents < 0 => typed(words),
-        _ => Err(format!("expects a negative amount but the case holds {value}")),
+        _ => Err(format!(
+            "expects a negative amount but the case holds {value}"
+        )),
     }
 }
 
@@ -242,7 +244,12 @@ fn render(template: &str, case: &Value) -> Result<String> {
             ));
         }
         let value = lookup(case, path).ok_or(format!("has no case value for {{{field}}}"))?;
-        if path == "checked" && value.as_str().and_then(|t| t.parse::<jiff::civil::Date>().ok()).is_none() {
+        if path == "checked"
+            && value
+                .as_str()
+                .and_then(|t| t.parse::<jiff::civil::Date>().ok())
+                .is_none()
+        {
             return Err(format!("cannot state {{{field}}}: {value} is not a date"));
         }
         pieces.push(match (claim, sign) {
