@@ -1781,6 +1781,23 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
   assert.equal(registered.length + 2, 91);
 });
 
+// The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
+// hub's cases, so its index.txt mirrors state what the list holds.
+test('llms.txt and the calculator pages state the counts the calculator list gives', () => {
+  const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).length + 2;
+  const business = Object.keys(JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))).length;
+  const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
+  const llms = readFileSync('llms.txt', 'utf8');
+  for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
+    `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`,
+    `/tools/individual-tax/): ${individualCount} free browser calculators`]) {
+    assert.ok(llms.includes(words), words);
+  }
+  assert.ok(readFileSync('tools/business-calculators/tourist-refund/index.txt', 'utf8').includes(`One of the ${business} business calculators`));
+  assert.ok(readFileSync('tools/individual-tax/fhss/index.txt', 'utf8').includes(`One of the ${individualCount} individual tax calculators`));
+  assert.doesNotMatch(readFileSync('_layouts/calculator.html', 'utf8'), /hub_count/);
+});
+
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
   const tool = tools['instant-asset-write-off'];
   const fiona = await tool.execute({ incomeYear: '2025-26', entity: 'small_business_simplified', acquired: '2025-11-18',

@@ -123,9 +123,10 @@ function readItem(value, n, departure) {
   return item;
 }
 
-/** WET Regulations reg 25-5.03: 29% of half the GST-inclusive price paid, exact. @param {Item} item @returns {Exact} */
+/** WET Regulations reg 25-5.03: 29% of half the GST-inclusive price paid, exact; nil unless the item is wine on which
+ * wine tax was borne (the command works it for any wine). @param {Item} item @returns {Exact} */
 function wineTax(item) {
-  if (item.goods !== 'wine') return { negative: false, coefficient: 0n, exponent: 0 };
+  if (item.goods !== 'wine' || !item.wine_tax_borne) return { negative: false, coefficient: 0n, exponent: 0 };
   const { negative, coefficient, exponent } = item.price;
   const [half, at] = coefficient % 2n === 0n ? [coefficient / 2n, exponent] : [coefficient * 5n, exponent - 1];
   return { negative, coefficient: half * 29n, exponent: at - 2 };
@@ -184,9 +185,6 @@ export function touristRefund(call) {
   // Reg 168-5.04's total, refused when only the items exported too late would bring it to $300.
   const price = qualifying.reduce((sum, [item]) => sum + item.cents, 0n);
   const met = price >= 30000n;
-  if (!met && acquisitionPrice >= 30000n) {
-    refuse('tourist_refund.threshold_unsettled', "The items meeting Subdivision 168-A reach $300 only with items exported more than 60 days after acquisition; whether those count towards reg 168-5.04's $300 is not settled by the sources read, so the command does not decide it.");
-  }
   const by = field(fields, 'departing_by').value;
   if (by !== 'aircraft' && by !== 'ship') refuse('tourist_refund.fact_invalid', 'departing_by must be one of aircraft, ship.');
   const minutes = field(fields, 'minutes_before_departure').value;
@@ -205,6 +203,11 @@ export function touristRefund(call) {
     condition('purchase_threshold', THRESHOLD, met),
   ];
   const failingConditions = failing(conditions);
+  // Unsettled only when it decides the claim: another failed condition refuses it whatever the $300 reading (the command
+  // refuses before reading the departure facts).
+  if (failingConditions.length === 1 && !met && acquisitionPrice >= 30000n) {
+    refuse('tourist_refund.threshold_unsettled', "The items meeting Subdivision 168-A reach $300 only with items exported more than 60 days after acquisition; whether those count towards reg 168-5.04's $300 is not settled by the sources read, so the command does not decide it.");
+  }
   const eligible = failingConditions.length === 0;
   const paid = eligible ? qualifying : [];
   const gst = paid.reduce((sum, [item]) => sum + fifths(item.gst), 0n);
@@ -231,8 +234,17 @@ const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long
 /** @param {string} iso */
 const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
-/** The command's call from the page's form; an item row with no goods chosen is left out.
- * @param {(name: string) => string} value */
+/** The financial year holding a YYYY-MM-DD day; the first year read for any other text, so its date refusal shows.
+ * @param {string} iso */
+function yearOf(iso) {
+  const parts = /^(\d{4})-(\d{2})-\d{2}$/.exec(iso);
+  if (!parts) return TOURIST_REFUND_YEARS[0];
+  const start = Number(parts[1]) - (Number(parts[2]) < 7 ? 1 : 0);
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+}
+
+/** The command's call from the page's form, its year taken from the departure day; an item row with no goods chosen is
+ * left out. @param {(name: string) => string} value */
 export function touristRefundFormInput(value) {
   const yes = (/** @type {string} */ name) => value(name) === 'yes';
   const minutes = value('minutes');
@@ -244,8 +256,8 @@ export function touristRefundFormInput(value) {
   });
   return { departure_date: value('departure'), departing_by: value('by'), crew_or_in_charge_in_employment: yes('crew'), trs_port: yes('port'),
     accompanied_baggage: yes('baggage'), minutes_before_departure: /^\d{1,5}$/.test(minutes) ? Number(minutes) : minutes,
-    verification_complied: yes('verified'), acquired_by_traveller: yes('acquired'), supplier_registered: yes('registered'), year: value('year'),
-    scope_confirmed: true, items };
+    verification_complied: yes('verified'), acquired_by_traveller: yes('acquired'), supplier_registered: yes('registered'),
+    year: yearOf(value('departure')), scope_confirmed: true, items };
 }
 
 /** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */

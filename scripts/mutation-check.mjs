@@ -1507,6 +1507,9 @@ const MUTATIONS = [
   { ...touristRefund, name: 'Tourist refund departures from 2 November 2025', find: 'Date.UTC(2025, 10, 1)', replace: 'Date.UTC(2025, 10, 2)' },
   { ...touristRefund, name: 'Tourist refund late items left out of the unsettled total', find: "itemFailing.every((f) => f === 'within_60_days')", replace: 'itemFailing.length === 0' },
   { ...touristRefund, name: 'Tourist refund wine without wine tax borne', find: "item.goods === 'wine' && item.wine_tax_borne", replace: "item.goods === 'wine'" },
+  { ...touristRefund, name: 'Tourist refund wine tax shown on wine without wine tax borne', find: " || !item.wine_tax_borne) return", replace: ') return' },
+  { ...touristRefund, name: 'Tourist refund unsettled total refused whatever else fails', find: 'failingConditions.length === 1 && ', replace: '' },
+  { ...touristRefund, name: 'Tourist refund form puts July in the earlier year', find: 'Number(parts[2]) < 7', replace: 'Number(parts[2]) <= 7' },
   { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
   { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
 ];
