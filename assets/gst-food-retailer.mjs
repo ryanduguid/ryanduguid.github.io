@@ -220,7 +220,8 @@ function ordinaryWindow(p, july) {
   const y = new Date(p.first * 86400000).getUTCFullYear();
   return july ? [day(y, 6, 1), day(y, 7, 31)] : [day(y, 12, 1), day(y + 1, 1, 31)];
 }
-/** The 2017 sample window (F2017L01274 ss 6(4) and 7(3)). @param {Period} p @param {boolean} july @param {number | null} started */
+/** The 2017 sample window (F2017L01274 ss 6(4) and 7(3)). @param {Period} p @param {boolean} july @param {number | null} started
+ * @returns {[number, number]} */
 function window(p, july, started) {
   const ordinary = ordinaryWindow(p, july);
   if (started === null) return ordinary;
@@ -393,7 +394,7 @@ function actual(given, purchases) {
   if (cmp(free, purchases) > 0) exceeds('gst_free_purchases cannot exceed trading_stock_purchases');
   return step('gst_free_purchases', EVERY, free);
 }
-/** @param {Given} given @param {Period} p */
+/** @param {Given} given @param {Period} p @returns {[number, number]} */
 function halfWindow(given, p) {
   const july = half(p);
   if (july === null) {
