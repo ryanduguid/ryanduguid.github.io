@@ -57,6 +57,8 @@ test('the header scrolls away on phones and stays one sticky line on wide screen
 
 test('reading paragraphs stay within about 75 characters a line', async ({ page }, testInfo) => {
   test.skip(projectKind(testInfo) !== 'desktop', 'line length is a wide-screen measure');
+  // Like the calculator walk above, this visits every sitemap page.
+  test.setTimeout(60_000);
   const overWidth = [];
   for (const path of paths) {
     await page.goto(path);
