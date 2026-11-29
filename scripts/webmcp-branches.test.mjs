@@ -114,3 +114,28 @@ test('the penalties tool works a statement part without a shortfall in penalty u
   await assert.rejects(tool.execute({ question: 'overpayment_interest', incomeYear: '2025-26', payments: [], refunded: '2000',
     refundedOn: '2026-02-01', noticeIssued: '2025-10-15', relevantTax: true, decisionToWhichActApplies: true }), /payments must be a list of 1 to/);
 });
+
+test('the GST adjustments tool passes each worksheet’s optional facts to the engine and leaves out the ones not given', async () => {
+  const tool = tools['gst-adjustments'];
+  await assert.rejects(tool.execute({ worksheet: 'creditable-purpose', year: '2021-22', gstExclusiveValue: '3000', relatesToBusinessFinance: false,
+    fullInputTaxCredit: '300', intendedOrFormerApplicationPercent: '90', actualApplicationPercent: '60', applicationBasis: 'Logbook of business use',
+    attributedPeriodEnd: '2021-03-31', taxPeriodMonths: 3, endedOn: '2021-05-01', division132Disposal: false }),
+  { message: /^ended_on falls in a tax period that itself ends on 30 June; whether section 129-25/ });
+  const aa = await tool.execute({ worksheet: 'annual-apportionment', year: '2025-26', smallBusinessEntity: false, carriesOnBusiness: false,
+    gstTurnover: '50000', instalmentElection: false, annualTaxPeriodElection: false, electionMade: true, gstOnAcquisition: '50',
+    creditablePurposePercent: '10', nonInputTaxedExtentPercent: '100', considerationExtentPercent: '100' });
+  assert.deepEqual([aa.eligible, aa.outcome, aa.amount], [true, 'increasing adjustment', '45.00']);
+  // A recipient's overdue debt reverses half the $50 credit at a 50% creditable purpose.
+  const recipient = await tool.execute({ worksheet: 'bad-debt', year: '2021-22', party: 'recipient', event: 'overdue_12_months', amount: '550',
+    taxableOrCreditable: true, cashBasis: false, specialRule: 'none', attributed: true, overdueFrom: '2021-04-16', asAt: '2022-04-16',
+    creditablePurposePercent: '50', considerationExtentPercent: '100' });
+  assert.deepEqual([recipient.direction, recipient.amount], ['increasing', '25.00']);
+  // A recovery after an earlier adjustment restores the GST on the taxable half of $220.
+  const recovered = await tool.execute({ worksheet: 'bad-debt', year: '2025-26', party: 'supplier', event: 'recovered', amount: '220',
+    taxableOrCreditable: true, cashBasis: false, specialRule: 'none', priorAdjustment: true, taxableProportionPercent: '50' });
+  assert.deepEqual([recovered.direction, recovered.amount], ['increasing', '10.00']);
+  // At $300 or less the credit is 1/11 of the consideration, with no resupply GST to compare.
+  const goods = await tool.execute({ worksheet: 'second-hand-goods', year: '2025-26', consideration: '220', acquiredForSaleOrExchange: true,
+    animalsOrPlants: false, supplyToYou: 'neither', imported: false, byWayOfHire: false, resupplyTaxable: true });
+  assert.deepEqual([goods.outcome, goods.amount], ['input tax credit', '20.00']);
+});
