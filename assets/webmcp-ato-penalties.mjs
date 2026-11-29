@@ -173,8 +173,8 @@ export function atoPenaltiesInterestTool(kit, atoPenaltiesInterest, atoPenaltyYe
     inputSchema: atoPenaltiesSchema(kit, atoPenaltyYears),
     run(input) {
       const r = /** @type {Record<string, any>} */ (atoPenaltiesInterest(atoPenaltiesInput(input)));
-      const format = ATO_FORMATTERS.get(r.question);
-      const body = format ? format(r, dollars) : {};
+      // atoPenaltiesInterest refuses any question but the 6 ATO_FORMATTERS keys, and returns the one it worked.
+      const body = /** @type {AtoFormatter} */ (ATO_FORMATTERS.get(r.question))(r, dollars);
       return {
         question: r.question, incomeYear: r.year, ...body,
         warnings: r.warnings, remission: r.remission,
