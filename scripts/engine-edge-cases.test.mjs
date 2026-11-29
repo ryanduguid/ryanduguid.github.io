@@ -174,8 +174,8 @@ test('an RCTI for a supply priced at nil says no GST is payable by the supplier'
 test('the downloaded invoice at GST-exclusive prices without a number adds the GST and shows no invoice number', () => {
   const html = invoiceAsHtml(invoice({ prices: 'exclusive' }), aud);
   const cells = [...html.matchAll(/<t[hd][^>]*>([^<]*)<\/t[hd]>/g)].map((m) => m[1]);
-  assert.equal(/<title>([^<]*)<\/title>/.exec(html)[1], 'Tax invoice');
-  assert.equal(/<p>([^<]*)<\/p>/.exec(html)[1], 'Date issued: 26 November 2026');
+  assert.equal(html.match(/<title>([^<]*)<\/title>/)[1], 'Tax invoice');
+  assert.equal(html.match(/<p>([^<]*)<\/p>/)[1], 'Date issued: 26 November 2026');
   assert.ok(!html.includes('Invoice number'));
   assert.equal(cells[2], 'Unit price (excluding GST)');
   assert.deepEqual(cells.slice(-6), ['Total excluding GST', '$110.00', 'GST', '$11.00', 'Total price', '$121.00']);
