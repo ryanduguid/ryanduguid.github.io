@@ -80,7 +80,7 @@ The calculator does not set the discount rate, salary growth, probability of pay
 
 ## Worked example
 
-For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
+For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
 
 ## Boundary cases
 

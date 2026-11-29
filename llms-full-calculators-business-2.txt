@@ -397,7 +397,7 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 
 ## Worked example
 
-A $60,000.00 car that is not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
+A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the 2.0802 type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.40 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -483,7 +483,7 @@ Apart from the threshold test, the calculator does not decide whether a car park
 
 ## Worked example
 
-Under the commercial parking station method, 22 car parking benefits valued at $12.36 each, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
+Under the commercial parking station method, 22 car parking benefits valued at $12.36 each with no employee contribution, where the station's $12.36 fee is above the $11.48 threshold, have a $271.92 taxable value for the 2027 FBT year. The calculator above opens on this case.
 
 ## Boundary cases
 
