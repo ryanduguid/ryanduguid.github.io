@@ -597,12 +597,14 @@ that fills `{call.0.year}` or `{result.tax}` from the first case, the one the fo
 opens on (`{path|n}` copies a number as it is; other numbers are money, negatives in
 brackets, and ISO dates read as long dates). `{checked}` gives the calculator's
 `checked` date, so a figure that rests on a rate or threshold set each year names its
-year or an as-at date; a `checked` that is not a `YYYY-MM-DD` date is refused.
+year or an as-at date; a `checked` that is not a real calendar date written
+`YYYY-MM-DD` is refused.
 `{path=expected:words}` states the typed words only while the case holds exactly
 `expected` there (`true`, `false` and `null` only as those JSON values), so an
 assumption such as residency or a gross-up type stays the case's. `{path<0:words}`
 states the typed words only while the amount there is negative, so a bracketed
-amount can say it is a loss. Only `call.`,
+amount can say it is a loss (nil is not negative). Either form refuses empty words, a
+brace inside the field and a field holding both `<0:` and `=`. Only `call.`,
 `result.` and `checked` are read, never a case's hand-written title, input or output.
 The builder refuses an empty value, an amount finer than a cent, a control character,
 one of the listed currency signs (`$`, `＄`, `﹩`, `€`, `£`, `¥`), a character Rust counts

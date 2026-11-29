@@ -199,6 +199,9 @@ fn typed(text: &str) -> Result<Piece> {
 /// `path`, and fails otherwise, so an assumption the sentence names stays the case's.
 /// `true`, `false` and `null` match only those JSON values, never the text `"true"`.
 fn condition(value: &Value, expected: &str, words: &str) -> Result<Piece> {
+    if words.trim().is_empty() {
+        return Err("has no words to state".to_owned());
+    }
     let held = match value {
         Value::String(text) => text.clone(),
         other => other.to_string(),
@@ -213,6 +216,9 @@ fn condition(value: &Value, expected: &str, words: &str) -> Result<Piece> {
 /// `{path<0:words}` states `words`, typed, when the case holds a negative amount at
 /// `path`, so a bracketed amount can say it is a loss and stays one.
 fn negative(value: &Value, words: &str) -> Result<Piece> {
+    if words.trim().is_empty() {
+        return Err("has no words to state".to_owned());
+    }
     match piece(value, false) {
         Some(Piece::Cents(cents)) if cents < 0 => typed(words),
         _ => Err(format!(
@@ -231,12 +237,18 @@ fn render(template: &str, case: &Value) -> Result<String> {
         pieces.push(typed(&rest[..start])?);
         let end = start + rest[start..].find('}').ok_or("has an unclosed {")?;
         let field = &rest[start + 1..end];
+        if field.contains('{') {
+            return Err(format!("opens a brace inside {{{field}}}"));
+        }
         let (path, claim) = field
             .split_once('=')
             .map_or((field, None), |(p, c)| (p, Some(c)));
         let (path, sign) = path
             .split_once("<0:")
             .map_or((path, None), |(p, w)| (p, Some(w)));
+        if claim.is_some() && sign.is_some() {
+            return Err(format!("holds both <0: and = in {{{field}}}"));
+        }
         let (path, plain) = path.strip_suffix("|n").map_or((path, false), |p| (p, true));
         if !(path == "checked" || path.starts_with("call.") || path.starts_with("result.")) {
             return Err(format!(
@@ -247,7 +259,10 @@ fn render(template: &str, case: &Value) -> Result<String> {
         if path == "checked"
             && value
                 .as_str()
-                .and_then(|t| t.parse::<jiff::civil::Date>().ok())
+                .and_then(|t| {
+                    let date = t.parse::<jiff::civil::Date>().ok()?;
+                    (date.to_string() == t).then_some(date)
+                })
                 .is_none()
         {
             return Err(format!("cannot state {{{field}}}: {value} is not a date"));
