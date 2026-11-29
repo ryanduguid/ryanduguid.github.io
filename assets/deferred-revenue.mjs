@@ -107,15 +107,8 @@ function patternMilestones(pattern, given, start, end, amount) {
   return milestones;
 }
 
-/** AASB 15 for one performance obligation's stated pattern of progress, from the command's call.
- * @param {Record<string, unknown>} call @returns {DeferredRevenueResult} */
-export function deferredRevenue(call) {
-  const fields = readFields(call, 'deferred-revenue', [['contract_amount', 'dec'], ['start', 'raw'], ['end', 'raw'], ['pattern', 'raw'],
-    ['period_ends', 'raw'], ['billed', 'raw'], ['received', 'raw'], ['variable_consideration', 'raw'],
-    ['significant_financing_component', 'raw'], ['estimate_changed', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']],
-  [['milestones', 'raw']]);
-  const value = (/** @type {string} */ key) => field(fields, key).value;
-  const year = scope(fields, DEFERRED_REVENUE_YEARS);
+/** Refuses the 3 facts this worksheet does not measure. @param {(key: string) => unknown} value */
+function unsupported(value) {
   if (flag(value('variable_consideration'), 'variable_consideration')) {
     refuse('deferred_revenue.variable_consideration', 'Variable consideration is estimated and constrained under AASB 15 paras 50 to 59, which this worksheet does not apply.');
   }
@@ -125,6 +118,28 @@ export function deferredRevenue(call) {
   if (flag(value('estimate_changed'), 'estimate_changed')) {
     refuse('deferred_revenue.estimate_changed', 'A change in the measure of progress or its estimates is accounted for prospectively (AASB 15 para 43; AASB 108 paras 36 to 38), which this worksheet does not model.');
   }
+}
+
+/** The period end days, 1 to MOST_PERIOD_ENDS, strictly ascending. @param {unknown} given @returns {number[]} */
+function periodEnds(given) {
+  const endsCode = 'deferred_revenue.period_ends_invalid';
+  const ends = list(given, endsCode, 'period_ends', MOST_PERIOD_ENDS, 1).map(parseDate);
+  if (ends.some((day, i) => day === null || (i > 0 && /** @type {number} */ (ends[i - 1]) >= day))) {
+    refuse(endsCode, `period_ends must be 1 to ${MOST_PERIOD_ENDS} YYYY-MM-DD dates, strictly ascending.`);
+  }
+  return /** @type {number[]} */ (ends);
+}
+
+/** AASB 15 for one performance obligation's stated pattern of progress, from the command's call.
+ * @param {Record<string, unknown>} call @returns {DeferredRevenueResult} */
+export function deferredRevenue(call) {
+  const fields = readFields(call, 'deferred-revenue', [['contract_amount', 'dec'], ['start', 'raw'], ['end', 'raw'], ['pattern', 'raw'],
+    ['period_ends', 'raw'], ['billed', 'raw'], ['received', 'raw'], ['variable_consideration', 'raw'],
+    ['significant_financing_component', 'raw'], ['estimate_changed', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']],
+  [['milestones', 'raw']]);
+  const value = (/** @type {string} */ key) => field(fields, key).value;
+  const year = scope(fields, DEFERRED_REVENUE_YEARS);
+  unsupported(value);
   const amount = money(field(fields, 'contract_amount').dec);
   if (amount === 0n) refuse('deferred_revenue.amount_invalid', 'contract_amount must be above 0.');
   const start = dateArg(value('start'), 'start');
@@ -135,11 +150,7 @@ export function deferredRevenue(call) {
   }
   const milestones = patternMilestones(value('pattern'), fields.has('milestones') ? field(fields, 'milestones') : undefined, start, end, amount);
   const pattern = value('pattern');
-  const endsCode = 'deferred_revenue.period_ends_invalid';
-  const ends = list(value('period_ends'), endsCode, 'period_ends', MOST_PERIOD_ENDS, 1).map(parseDate);
-  if (ends.some((day, i) => day === null || (i > 0 && /** @type {number} */ (ends[i - 1]) >= day))) {
-    refuse(endsCode, `period_ends must be 1 to ${MOST_PERIOD_ENDS} YYYY-MM-DD dates, strictly ascending.`);
-  }
+  const ends = periodEnds(value('period_ends'));
   const consideration = (/** @type {string} */ what) => {
     const code = 'deferred_revenue.consideration_invalid';
     const read = list(value(what), code, what, MOST_CONSIDERATION, 0).map((v, i) => dated(v, code, what, i + 1));
