@@ -13,6 +13,7 @@ import { paydayCashflowTool } from './webmcp-payday-cashflow.mjs';
 import { taxInvoiceTools } from './webmcp-tax-invoice.mjs';
 import { businessS1Tools } from './webmcp-business-s1.mjs';
 import { businessCohortFTools } from './webmcp-business-f.mjs';
+import { cryptoCgtTool } from './webmcp-crypto-cgt.mjs';
 import {
   concessionalCatchUpTool, fhssTool, governmentSuperTool, lumpSumArrearsTool, studyLoanTool, workExpensesTool,
 } from './webmcp-individual-more.mjs';
@@ -40,6 +41,7 @@ const PATTERNS = {
   month: /^\d{4}-(?:0[1-9]|1[0-2])$/,
   share: /^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/,
   quantity: /^\d{1,12}(?:\.\d{1,4})?$/,
+  units: /^\d{1,13}(?:\.\d{1,6})?$/,
   consumption: /^\d{1,3}(?:\.\d{1,6})?$/,
   incomeYear: /^\d{4}-\d{2}$/,
   signedCost: /^-?\d{1,10}$|^-?\d{1,10}\.\d{1,2}$/,
@@ -571,7 +573,8 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
  *   | 'smsfTax' | 'SMSF_YEARS'
- *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'>} calculate */
+ *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
+ *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),
@@ -596,6 +599,7 @@ export function calculatorTools(calculate) {
     ...taxInvoiceTools(TOOL_KIT, calculate),
     ...businessS1Tools(TOOL_KIT, calculate),
     ...businessCohortFTools(TOOL_KIT, calculate),
+    'crypto-cgt': cryptoCgtTool(TOOL_KIT, calculate.cryptoCgt, calculate.CRYPTO_CGT_YEARS),
   };
 }
 
