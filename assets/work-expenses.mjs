@@ -12,8 +12,7 @@
 // - ITAA 1997 s 8-1, TR 2024/3 and the ATO's 'Self-education expenses' page; the $250 reduction of
 //   ITAA 1936 s 82A as the ATO's 'Self-education reduction in expenses' and TR 98/9 apply it, for
 //   2021-22 and earlier (Act No. 84, 2022, Schedule 3 items 26 and 33).
-// Amounts carry exactly as big integers; the log book's business use percentage keeps 40
-// significant digits, rounding half to even, as the command does, and its deduction is exact.
+// Amounts carry exactly as big integers; the log book's business use percentage and deduction are exact.
 // Each amount shows rounded half up to the cent, and a return amount disregards the cents of the
 // unrounded total.
 
@@ -34,12 +33,10 @@ export const KILOMETRE_CAP = 5000;
 export const SELF_EDUCATION_REDUCTION = 250;
 const CONNECTIONS = ['maintains_or_improves_skills', 'increases_income', 'general_only', 'new_employment'];
 const HOME_AMOUNTS = ['energy', 'phone', 'internet', 'stationery', 'cleaning', 'furniture_decline', 'asset_decline', 'repairs'];
-const PRECISION = 40;
 // Amounts are held in ten-thousandths of a dollar: hundredths of an hour times a rate in cents.
 const UNIT = 10000n;
 
 /** @typedef {Record<string, string | boolean | undefined>} WorkExpensesFacts */
-/** @typedef {{ c: bigint, e: number }} Exact a value c x 10^e */
 /** @typedef {{ method: string, year: string, amounts: Record<string, string>, rates: Record<string, string>,
  *   methodsAvailable?: string[], higherMethod?: string, fixedRateUnavailable?: string | null,
  *   kilometresDiscarded?: boolean, logBookValidTo?: string, deductible?: boolean, reductionApplies?: boolean }} WorkExpenses */
@@ -66,35 +63,6 @@ function amount(facts, name) {
       `${name.replace(/_/g, ' ')} must be a number from 0 to 1,000,000,000,000 with up to 2 decimal places.`);
   }
 }
-
-/** Digits in a positive integer. @param {bigint} n */
-const digits = (n) => n.toString().length;
-
-/** `x` rounded half to even to at most 40 significant digits. @param {Exact} x @returns {Exact} */
-function significant({ c, e }) {
-  const drop = digits(c) - PRECISION;
-  if (drop <= 0) return { c, e };
-  const scale = 10n ** BigInt(drop);
-  let q = c / scale;
-  const twice = 2n * (c % scale);
-  if (twice > scale || (twice === scale && q % 2n === 1n)) q += 1n;
-  return significant({ c: q, e: e + drop });
-}
-
-/** `n / d` for positive integers, to 40 significant digits. @param {bigint} n @param {bigint} d @returns {Exact} */
-function quotient(n, d) {
-  if (n === 0n) return { c: 0n, e: 0 };
-  // At least 42 digits of the quotient, so 2 or more fall below the 40th; a last digit of 1 stands
-  // for any remainder, so a quotient just above a half rounds up and only an exact half goes to even.
-  // The one caller refuses n above d, so the shift is at least 42.
-  const shift = PRECISION + 2 + digits(d) - digits(n);
-  const scaled = n * 10n ** BigInt(shift);
-  const sticky = scaled % d === 0n ? 0n : 1n;
-  return significant({ c: (scaled / d) * 10n + sticky, e: -shift - 1 });
-}
-
-/** An exact value as a fraction. @param {Exact} x @returns {{ num: bigint, den: bigint }} */
-const rational = ({ c, e }) => (e >= 0 ? { num: c * 10n ** BigInt(e), den: 1n } : { num: c, den: 10n ** BigInt(-e) });
 
 /** A value as the command shows it: half up to the cent, 2 places. @param {{ num: bigint, den: bigint }} x */
 function centsText({ num, den }) {
@@ -257,14 +225,14 @@ function logBook(facts, year, first) {
   if (total === 0n || business > total) {
     refuseWorkExpenses('work_expenses.fact_conflict', 'Total kilometres must be above 0 and at least the business kilometres (s 28-90(3)).');
   }
-  // The percentage shown keeps 40 digits. The deduction is exact, the expenses in cents times business over
-  // total kilometres, over 100: a 40-digit percentage leaves a whole dollar deduction, such as a third of $300,
-  // just under it, and the return amount a dollar short.
-  const share = quotient(business, total);
-  const percentage = { c: share.c, e: share.e + 2 };
+  // Both exact. The command rounds the percentage to 40 digits first, which shows the same 2 places: with
+  // total kilometres at most 10^14 hundredths, 100 x business over total is exactly half way between 2
+  // hundredths of a percent or at least 1/(2 x 10^16) of a percent from half way, far beyond a 40-digit error.
+  // The deduction is the expenses in cents times business over total kilometres, over 100: a 40-digit percentage
+  // would leave a whole dollar deduction, such as a third of $300, just under it, and the return amount a dollar short.
   const deduction = { num: expenses * business, den: total * 100n };
   return { method: 'car_log_book', year,
-    amounts: { business_use_percentage: centsText(rational(percentage)), deduction: centsText(deduction), return_amount: wholeText(deduction) },
+    amounts: { business_use_percentage: centsText({ num: business * 100n, den: total }), deduction: centsText(deduction), return_amount: wholeText(deduction) },
     rates: {}, logBookValidTo: `${kept + 4}-${String((kept + 5) % 100).padStart(2, '0')}` };
 }
 
