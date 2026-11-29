@@ -12,11 +12,11 @@ Published 29 November 2026. Last checked 29 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
-One traveller’s claim for goods bought from one registered supplier
-
-Financial year of the departure 2026-27 2025-26
+A traveller’s claim
 
 Departure day
+
+Financial year of the departure 2026-27 2025-26
 
 Leaving on An aircraft A ship
 
