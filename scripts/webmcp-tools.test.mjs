@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
@@ -1779,7 +1779,24 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 92);
+  assert.equal(registered.length + 2, 93);
+});
+
+// The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
+// hub's cases, so its index.txt mirrors state what the list holds.
+test('llms.txt and the calculator pages state the counts the calculator list gives', () => {
+  const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).length + 2;
+  const business = Object.keys(JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))).length;
+  const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
+  const llms = readFileSync('llms.txt', 'utf8');
+  for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
+    `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`,
+    `/tools/individual-tax/): ${individualCount} free browser calculators`]) {
+    assert.ok(llms.includes(words), words);
+  }
+  assert.ok(readFileSync('tools/business-calculators/tourist-refund/index.txt', 'utf8').includes(`One of the ${business} business calculators`));
+  assert.ok(readFileSync('tools/individual-tax/fhss/index.txt', 'utf8').includes(`One of the ${individualCount} individual tax calculators`));
+  assert.doesNotMatch(readFileSync('_layouts/calculator.html', 'utf8'), /hub_count/);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2507,6 +2524,73 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+// GST Regulations regs 168-5.04 and 168-5.10(3) and WET Regulations reg 25-5.03, read 29 November 2026.
+const trsCall = { year: '2025-26', departureDate: '2026-03-20', departingBy: 'aircraft', minutesBeforeDeparture: 45,
+  crewOrInChargeInEmployment: false, trsPort: true, accompaniedBaggage: true, verificationComplied: true, acquiredByTraveller: true,
+  supplierRegistered: true, items: [{ date: '2026-03-10', goods: 'general', price: '330.00', gst: '30.00', taxableSupply: true, taxInvoice: true,
+    partlyConsumed: false }, { date: '2026-03-10', goods: 'wine', price: '100.00', gst: '9.09', taxableSupply: true, taxInvoice: true,
+    partlyConsumed: false, wineTaxBorne: true, wineTaxRefundedOrCredited: false }] };
+
+test('the tourist refund tool works the page example and its failing conditions', async () => {
+  const tool = tools['tourist-refund'];
+  const r = await tool.execute(trsCall);
+  assert.deepEqual([r.eligible, r.amounts, r.currency, r.source], [true, { qualifying_price: '430.00', gst_refund: '39.09',
+    wine_tax_refund: '14.50', total_refund: '53.59' }, 'AUD', 'https://duguid.com.au/tools/business-calculators/tourist-refund/']);
+  const late = await tool.execute({ ...trsCall, departingBy: 'ship', minutesBeforeDeparture: 59, scopeConfirmed: true });
+  assert.deepEqual([late.eligible, late.failing_conditions, late.amounts.total_refund], [false, ['presented_in_time'], '0.00']);
+  const unborne = await tool.execute({ ...trsCall, items: [trsCall.items[0], { ...trsCall.items[1], wineTaxBorne: false }] });
+  assert.deepEqual([unborne.items[1].failing_conditions, unborne.amounts.total_refund], [['goods_kind'], '30.00']);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, negative, NaN, huge or unknown
+// one is refused with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the tourist refund tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['tourist-refund'];
+  const [general, wine] = trsCall.items;
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const withItem = (item) => ({ ...trsCall, items: [item] });
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['trs', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...trsCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(trsCall).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'departureDate', 'departingBy', 'minutesBeforeDeparture', 'crewOrInChargeInEmployment', 'trsPort', 'accompaniedBaggage',
+      'verificationComplied', 'acquiredByTraveller', 'supplierRegistered', 'items'].map((key) => [without(trsCall, key), new RegExp(`${key} is required`)]),
+    ...['year', 'departureDate', 'departingBy'].flatMap((key) => [null, 7, 'other', '', true, []]
+      .map((value) => [{ ...trsCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...[null, '45', -1, 10081, 4.5, Number.NaN, Number.POSITIVE_INFINITY, 1e12, true].map((value) =>
+      [{ ...trsCall, minutesBeforeDeparture: value }, /minutesBeforeDeparture must be a whole number from 0 to 10080/]),
+    ...['crewOrInChargeInEmployment', 'trsPort', 'verificationComplied', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...trsCall, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    ...[null, 'items', {}, Array.from({ length: 1001 }, () => general)].map((value) => [{ ...trsCall, items: value }, /items must be a list of at most 1000/]),
+    [{ ...trsCall, items: [] }, /items must be a list of 1 to 1000 objects/],
+    ...[null, [], 'item', 7].map((value) => [{ ...trsCall, items: [value] }, /items must be an object/]),
+    [withItem({ ...general, extra: true }), /extra is not an input/],
+    ...['date', 'goods', 'price', 'gst', 'taxableSupply', 'taxInvoice', 'partlyConsumed'].map((key) =>
+      [withItem(without(general, key)), new RegExp(`${key} is required`)]),
+    ...['price', 'gst'].flatMap((key) => [null, 330, '-330.00', '-0', 'NaN', 'Infinity', '1e3', '330.001', '99999999999999', ' 330']
+      .map((value) => [withItem({ ...general, [key]: value }), new RegExp(`${key} does not match`)])),
+    ...[null, 20260310, '10/03/2026', ''].map((value) => [withItem({ ...general, date: value }), /date does not match/]),
+    ...[null, 'food', ''].map((value) => [withItem({ ...general, goods: value }), /goods does not match/]),
+    ...['taxableSupply', 'wineTaxBorne'].flatMap((key) => [null, 'yes', 1]
+      .map((value) => [withItem({ ...wine, [key]: value }), new RegExp(`${key} must be true or false`)])),
+    [withItem(without(wine, 'wineTaxBorne')), /wine_tax_borne is required/],
+    [withItem({ ...general, wineTaxBorne: true }), /wine_tax_borne is taken only with goods wine/],
+    [withItem({ ...wine, wineTaxRefundedOrCredited: true }), /wine tax refunded or credited/],
+    [withItem({ ...general, gst: '30.01' }), /more than one eleventh/], [withItem({ ...general, date: '2026-02-30' }), /date/],
+    [withItem({ ...general, date: '2026-03-21' }), /after departure_date/],
+    [{ ...trsCall, departureDate: '2025-10-31' }, /before 1 November 2025/], [{ ...trsCall, departureDate: '2026-07-01' }, /must fall in 2025-26/],
+    [{ ...trsCall, items: [{ ...general, date: '2026-01-18' }] }, /not settled/], [{ ...trsCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });
 
 // AASB 15 paras 39, 105 to 108 and B18 and AASB 136 paras 18, 104 and 105, read 30 November 2026: each tool runs the page's
