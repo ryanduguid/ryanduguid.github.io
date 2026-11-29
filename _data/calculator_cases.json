@@ -914,7 +914,7 @@
     ]
   },
   "crypto-cgt": {
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "function": "cryptoCgt",
     "example": "An {call.0.entity=individual:individual} who bought {call.0.parcels.0.units|n} {call.0.parcels.0.asset} on {call.0.parcels.0.acquired} for {call.0.parcels.0.acquisition_cost} and swapped {call.0.disposals.0.units|n} of them on {call.0.disposals.0.date} for {call.0.disposals.0.received.units|n} {call.0.disposals.0.received.asset} worth {call.0.disposals.0.capital_proceeds} makes a {result.totalCapitalGains} capital gain in {call.0.year}. {result.discount=0:There is no discount, as the coins were held for less than twelve months}, and the {call.0.disposals.0.received.asset} received has a {call.0.disposals.0.received.acquisition_cost} cost base: the market value of the {call.0.disposals.0.asset} given, taken as equal to the value received.",
     "rows": [
