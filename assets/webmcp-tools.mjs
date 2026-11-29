@@ -688,10 +688,13 @@ export function levyTools({ computeEntry, levyCents }) {
           ...Object.fromEntries(['baseRate', 'overtime', 'allowances', 'annualSalary', 'casualBasePay', 'casualLoading',
             'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])),
         });
+        // Formula B keeps quarter cents for the levy; shown, a figure is rounded half up to the cent as on the page.
+        const cent = (/** @type {number} */ cents) => dollars(Math.round(cents) / 100);
         return {
           section: result.branch, reportingMonth: fields.reportingMonth,
-          eligibleWages: String(result.eligibleWagesCents / 100), levy: dollars(levyCents(result.eligibleWagesCents) / 100),
-          ...(result.winner ? { formulaA: String((result.formulaA ?? 0) / 100), formulaB: String((result.formulaB ?? 0) / 100), greaterOf: result.winner } : {}),
+          eligibleWages: cent(result.eligibleWagesCents), levy: dollars(levyCents(result.eligibleWagesCents) / 100),
+          // computeEntry sets formulaA, formulaB and winner together, so Number() never sees undefined here.
+          ...(result.winner ? { formulaA: cent(Number(result.formulaA)), formulaB: cent(Number(result.formulaB)), greaterOf: result.winner } : {}),
           ...(result.ignored?.length ? { ignored: result.ignored } : {}),
           rate: '2.7%', currency: 'AUD', source: 'https://duguid.com.au/tools/coal-lsl-levy/',
         };

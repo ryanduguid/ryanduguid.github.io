@@ -109,7 +109,7 @@ function meal(form, calculate, { aud, value, money }) {
 
 // Each property, in-house property or in-house residual valuation rule: how a result names it, and
 // what its price field holds, or null where it reads only the notional value; the acquired rule reads both.
-const RULES = {
+export const RULES = {
   'in-house-salary-packaging': ['in-house under salary packaging, the notional value', null],
   'in-house-trade-price': ['in-house made and sold to the trade, the lowest arm’s length price', 'lowest trade price'],
   'in-house-public-price': ['in-house made and sold to the public, 75% of the lowest public price', 'lowest public price'],

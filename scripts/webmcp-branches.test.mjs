@@ -203,13 +203,17 @@ test('the government super tool takes nil contributions and unknown cap answers 
 
 // Settled 15 February 2018 and 15 March 2026, 2,951 days; moved in on 15 June 2018, not as soon as practicable, so the
 // 120 days before are not main residence days (ITAA 1997 s 118-135 not applying, s 118-185): $250,000 x 120 / 2,951 is
-// $10,166.05, discounted by half to $5,083.03.
+// $10,166.05 (exactly $10,166.0454), discounted by half to $5,083.02: s 102-5(1) discounts the gain the s 118-185 formula gives,
+// not that gain rounded to the cent.
 test('the CGT tool counts the days before a late move-in, refuses excluded homes and gives no tax estimate for a company', async () => {
   const sale = { entity: 'individual', assetKind: 'home', purchaseContractDate: '2018-01-10', saleContractDate: '2026-02-01',
     proceeds: '850000', purchasePrice: '600000' };
   const home = { purchaseSettlementDate: '2018-02-15', saleSettlementDate: '2026-03-15', movedInDate: '2018-06-15' };
   const late = await tools.cgt.execute({ ...sale, home: { ...home, movedInAsSoonAsPracticable: false } });
-  assert.deepEqual([late.ownershipDays, late.nonMainResidenceDays, late.totalCurrentYearGain, late.netCapitalGain], [2951, 120, '10166.05', '5083.03']);
+  assert.deepEqual([late.ownershipDays, late.nonMainResidenceDays, late.totalCurrentYearGain, late.netCapitalGain], [2951, 120, '10166.05', '5083.02']);
+  // Losses of the rounded gain leave nothing to discount, though the exact gain is $0.0046 less.
+  const absorbed = await tools.cgt.execute({ ...sale, currentYearCapitalLosses: '10166.05', home: { ...home, movedInAsSoonAsPracticable: false } });
+  assert.deepEqual([absorbed.currentYearLossesApplied, absorbed.netCapitalGain], ['10166.05', '0.00']);
   assert.equal((await tools.cgt.execute({ ...sale, home })).netCapitalGain, '0.00');
   assert.equal((await tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: false } })).netCapitalGain, '0.00');
   await assert.rejects(tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: true } }),
