@@ -34,8 +34,8 @@ export const HELP_TO_BUY_AREAS = /** @type {const} */ ([
   ['christmas_cocos', 'Christmas Island and Cocos (Keeling) Islands', 400000n],
 ]);
 
-/** Program Directions s 8 thresholds as indexed under s 9, in dollars: year, single, joint. Earlier years take the
- * unindexed amounts. */
+/** Program Directions s 8 thresholds as indexed under s 9, in dollars: year, single, joint;
+ * 2025-26 holds the unindexed amounts. */
 const THRESHOLDS = /** @type {const} */ ([['2025-26', 100000n, 160000n], ['2026-27', 103000n, 165000n]]);
 
 /** The eligibility facts the command needs stated, in its order. */
@@ -155,7 +155,8 @@ export function helpToBuy(call) {
   // s 25(3) item 1: with a valuation below the price, Housing Australia may increase the share to one worth the
   // contribution at settlement, in hundredths of a per cent, half up.
   const increased = valuation < price ? (2n * contribution * 10000n + valuation) / (2n * valuation) : null;
-  const [, single, joint] = THRESHOLDS.find(([y]) => y === year) ?? THRESHOLDS[0];
+  // scope() admits only the years THRESHOLDS lists.
+  const [, single, joint] = /** @type {typeof THRESHOLDS[number]} */ (THRESHOLDS.find(([y]) => y === year));
   const limit = applicants === 'single' ? single : joint;
   const conditions = [
     { condition: 'price_within_cap', provision: CAP, met: price <= area[2] * 100n },
