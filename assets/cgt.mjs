@@ -308,10 +308,10 @@ function residence(home, acquired, event) {
   return { ...count(main, first, part, start), part, capped, incomeTime: isoOf(start + first) };
 }
 
-/** A signed amount in cents times numerator over denominator, its size rounded half up.
+/** An amount in cents, never negative (each caller passes a gain, a loss's size or what is left of
+ * a gain), times numerator over denominator, rounded half up.
  * @param {bigint} value @param {bigint} numerator @param {bigint} denominator */
-const share = (value, numerator, denominator) => (value < 0n ? -ratioCents(-value * numerator, denominator)
-  : ratioCents(value * numerator, denominator));
+const share = (value, numerator, denominator) => ratioCents(value * numerator, denominator);
 
 /** One method's capital gain after the exemption share, the losses applied in the order of
  * s 102-5(1) steps 1 and 2, the discount (step 3) and the net capital gain, all in cents.
@@ -453,7 +453,8 @@ function homeInputs(h, cost) {
 
 /** The main residence rows. @param {ReturnType<typeof capitalGain>} r @param {CgtEvent} x @param {(amount: number) => string} aud */
 function homeRows(r, x, aud) {
-  const days = (/** @type {number | null} */ n) => (n ?? 0).toLocaleString('en-AU');
+  // A home's day counts are never null; Number() only narrows the type.
+  const days = (/** @type {number | null} */ n) => Number(n).toLocaleString('en-AU');
   const rows = [['Ownership period, settlement to settlement', `${days(r.ownershipDays)} days, ${days(r.nonMainDays)} not the main residence`]];
   if (r.partPercent) {
     rows.push(['Part used to produce income (section 118-190)', `${r.partPercent.toFixed(2)}% of the floor area for ${days(r.partDays)} days`]);
