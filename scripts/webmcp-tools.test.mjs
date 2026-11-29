@@ -103,7 +103,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_deferred_revenue', 'calculate_impairment_test',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
-    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
+    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
     'calculate_consolidation_eliminations', 'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -2806,6 +2806,123 @@ test('the consolidation eliminations tool refuses every malformed argument with 
     ...['acquiredInPeriod', 'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends', 'scopeConfirmed']
       .flatMap((key) => [null, 'false', 0, 1].map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
     [{ ...consolArgs, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 ss 820-35, 820-50 to 820-56 and 820-427A (compilation 268, C2026C00471), read 30 November 2026.
+const tcCall = { year: '2025-26', test: 'fixed_ratio', entityClass: 'general_class_investor', specialPurposeEntity: false,
+  outwardInvestorOnly: false, associateInclusiveDebtDeductions: '5000000.00', debtDeductions: [{ label: 'Interest', amount: '5000000.00' }],
+  interestAndEquivalentIncome: '1000000.00', taxableIncome: '0.00', division4043Deductions: '2000000.00', excessTaxEbitdaAmount: '4000000.00' };
+const tcDefined = (input) => JSON.parse(JSON.stringify(input));
+const tcGroup = tcDefined({ ...tcCall, test: 'group_ratio', excessTaxEbitdaAmount: undefined, grGroupNetThirdPartyInterestExpense: '30000000.00',
+  grGroupNetProfit: '80000000.00', grGroupAdjustedNetThirdPartyInterestExpense: '20000000.00', grGroupDepreciationAndAmortisation: '5000000.00' });
+const tcThird = { year: '2025-26', test: 'third_party_debt', entityClass: 'general_class_investor', specialPurposeEntity: false,
+  outwardInvestorOnly: false, associateInclusiveDebtDeductions: '4500000.00', debtDeductions: [{ label: 'Bank', amount: '3500000.00', thirdParty: true },
+    { label: 'Related', amount: '1000000.00', thirdParty: false }] };
+
+test('the thin capitalisation tool works the page example and the other 2 tests', async () => {
+  const tool = tools['thin-capitalisation'];
+  const r = await tool.execute(tcCall);
+  assert.deepEqual([r.amounts.total_disallowed_amount, r.amounts.tax_ebitda, r.exemption, r.currency, r.source],
+    ['1000000.00', '10000000.00', null, 'AUD', 'https://duguid.com.au/tools/business-calculators/thin-capitalisation/']);
+  const group = await tool.execute(tcGroup);
+  assert.deepEqual([group.rates.group_ratio.slice(0, 12), group.amounts.group_ratio_earnings_limit], ['0.2857142857', '1714285.71']);
+  const third = await tool.execute(tcThird);
+  assert.deepEqual(third.debt_deductions.map((d) => d.disallowed), ['777777.78', '222222.22']);
+});
+
+// Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
+// the result or is refused, never silently dropped.
+test('each thin capitalisation tool input changes the result or is refused', async () => {
+  const tool = tools['thin-capitalisation'];
+  const run = (input) => tool.execute(tcDefined(input)).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const changes = {
+    year: [tcCall, '2026-27'], test: [tcCall, 'third_party_debt'], entityClass: [tcCall, 'not_covered'], specialPurposeEntity: [tcCall, true],
+    outwardInvestorOnly: [tcCall, true], associateInclusiveDebtDeductions: [tcCall, '2000000.00'],
+    debtDeductions: [tcCall, [{ label: 'Loan', amount: '5000000.00' }]], interestAndEquivalentIncome: [tcCall, '0.00'], taxableIncome: [tcCall, '-1.00'],
+    division4043Deductions: [tcCall, '0.00'], frankingCredits: [tcCall, '1.00'], associateDividends: [tcCall, '1.00'], rdNotionalDeductions: [tcCall, '1.00'],
+    forestryDeductions: [tcCall, '1.00'], section70120Deductions: [tcCall, '1.00'], excessTaxEbitdaAmount: [tcCall, '0.00'],
+    frtDisallowedAmounts: [{ ...tcCall, taxableIncome: '10000000.00' }, [{ year: '2024-25', amount: '1.00', available: true }]],
+    averageAustralianAssets: [tcCall, '1.00'], averageTotalAssets: [tcCall, '1.00'],
+    grGroupNetThirdPartyInterestExpense: [tcGroup, '1.00'], grGroupNetProfit: [tcGroup, '1.00'], grGroupAdjustedNetThirdPartyInterestExpense: [tcGroup, '1.00'],
+    grGroupDepreciationAndAmortisation: [tcGroup, '1.00'], grGroupNegativeMemberEbitda: [tcGroup, ['-1.00']], scopeConfirmed: [tcCall, false],
+  };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) {
+    assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  }
+  assert.match(await run({ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '5000000.00' }] }), /"label":"Loan"/);
+  assert.match(await run({ ...tcThird, debtDeductions: [{ ...tcThird.debtDeductions[0], thirdParty: false }, tcThird.debtDeductions[1]] }),
+    /"total_disallowed_amount":"4500000.00"/);
+});
+
+// s 820-37(1): an outward investor only whose average Australian assets, associates' included, are at least 90% of its
+// average total assets is exempt; ss 820-52, 820-56 and 820-60 qualify the inputs the descriptions name.
+test('the thin capitalisation tool works s 820-37 and describes each input as the Act and the engine do', async () => {
+  const tool = tools['thin-capitalisation'];
+  const exempt = await tool.execute(tcDefined({ ...tcCall, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00',
+    averageTotalAssets: '100000000.00' }));
+  assert.match(exempt.exemption, /^s 820-37\(1\)/);
+  assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+  assert.equal(tool.description.split('General information only, not advice.').length, 2);
+  const said = (key) => tool.inputSchema.properties[key].description;
+  assert.match(said('taxableIncome'), /disregarding Division 820 other than Subdivision 820-EAA \(s 820-52\(1\)\(a\)\) and, for a corporate tax entity, with every earlier year's tax loss deducted \(s 820-52\(1A\)\)/);
+  assert.match(said('division4043Deductions'), /other than deductions for the entire amount of an expense/);
+  assert.match(said('forestryDeductions'), /forestry establishment and preparation costs, other than for clearing native forests/);
+  assert.match(said('excessTaxEbitdaAmount'), /from controlled entities in each of which the entity holds a TC direct control interest of 50% or more/);
+  assert.match(said('frtDisallowedAmounts'), /not yet applied under s 820-56/);
+  assert.doesNotMatch(JSON.stringify(tool.inputSchema), /from associates/);
+  for (const key of ['grGroupNetThirdPartyInterestExpense', 'grGroupDepreciationAndAmortisation']) {
+    assert.doesNotMatch(said(key), /negative allowed/, key);
+    await assert.rejects(tool.execute(tcDefined({ ...tcGroup, [key]: '-1.00' })), new RegExp(key), key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one, and each input the chosen
+// test does not use, is refused with a plain Error naming what is wrong.
+test('the thin capitalisation tool refuses every malformed or unused argument with a plain message', async () => {
+  const tool = tools['thin-capitalisation'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
+    [{ ...tcCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tcCall).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions']
+      .map((key) => [without(tcCall, key), new RegExp(`${key} is required`)]),
+    ...['year', 'test', 'entityClass'].flatMap((key) => [null, 7, 'other', ''].map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    [{ ...tcCall, test: 'maximum_allowable_debt' }, /test does not match/],
+    [{ ...tcCall, entityClass: 'authorised_deposit_taking_institution' }, /entityClass does not match/],
+    ...['specialPurposeEntity', 'outwardInvestorOnly', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    ...['associateInclusiveDebtDeductions', 'interestAndEquivalentIncome'].flatMap((key) => [null, 5, '-1.00', 'NaN', '1e3', '1.001', '99999999999999']
+      .map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...[null, 0, 'NaN', '1.001', '--1'].map((value) => [{ ...tcCall, taxableIncome: value }, /taxableIncome does not match/]),
+    [{ ...tcCall, debtDeductions: [] }, /debt_deductions must be a list of 1 to 200/],
+    [{ ...tcCall, debtDeductions: [{ amount: '1.00' }] }, /label is required/],
+    [{ ...tcCall, debtDeductions: [{ label: ' ', amount: '1.00' }] }, /needs a label/],
+    [{ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '1.00', thirdParty: true }] }, /third_party is not used here/],
+    [{ ...tcThird, debtDeductions: [{ label: 'Loan', amount: '4500000.00' }] }, /every debt deduction needs third_party/],
+    [{ ...tcThird, taxableIncome: '0.00' }, /taxable_income is not used here/],
+    [{ ...tcCall, grGroupNetProfit: '1.00' }, /gr_group_net_profit is not used here/],
+    [{ ...tcGroup, excessTaxEbitdaAmount: '1.00' }, /excess_tax_ebitda_amount is not used here/],
+    [{ ...tcCall, averageTotalAssets: '1.00' }, /average_australian_assets and average_total_assets is not used here/],
+    [{ ...tcCall, outwardInvestorOnly: true }, /average_australian_assets and average_total_assets are needed/],
+    [without(tcCall, 'interestAndEquivalentIncome'), /interest_and_equivalent_income is needed/],
+    [{ ...tcGroup, grGroupNetProfit: '-30000000.00' }, /GR group EBITDA is nil or less/],
+    [{ ...tcGroup, grGroupNetThirdPartyInterestExpense: '-1.00' }, /grGroupNetThirdPartyInterestExpense does not match its description/],
+    [{ ...tcCall, frtDisallowedAmounts: [{ year: '2025-26', amount: '1.00', available: true }] }, /is not one of the 15 income years/],
+    [{ ...tcCall, associateInclusiveDebtDeductions: '50.00', debtDeductions: [{ label: 'Loan', amount: '50.00' }],
+      frtDisallowedAmounts: [{ year: '2024-25', amount: '1.00', available: true }] }, /not settled/],
+    [{ ...tcCall, associateInclusiveDebtDeductions: '1.00' }, /cannot be less than their total/],
+    [{ ...tcCall, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);

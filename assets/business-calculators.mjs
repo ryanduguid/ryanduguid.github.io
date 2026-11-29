@@ -692,5 +692,7 @@ export { deferredRevenue, deferredRevenueAmounts, deferredRevenueFormInput, defe
 export { impairmentTest, impairmentTestAmounts, impairmentTestFormInput, impairmentTestInputsText, impairmentTestResult, IMPAIRMENT_TEST_YEARS } from './impairment-test.mjs';
 export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
+export { thinCapitalisation, thinCapitalisationAmounts, thinCapitalisationFormInput, thinCapitalisationInputsText, thinCapitalisationResult,
+  THIN_CAPITALISATION_YEARS } from './thin-capitalisation.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
 export { consolidationAmounts, consolidationEliminations, consolidationFormInput, consolidationInputsText, consolidationResult, CONSOLIDATION_YEARS } from './consolidation-eliminations.mjs';
