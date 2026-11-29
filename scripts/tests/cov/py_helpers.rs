@@ -489,3 +489,41 @@ fn pycsv_ends_on_a_quoted_field_or_empty_text() {
     // A bare carriage return ends a line, as it does for Python's universal newlines.
     assert_eq!(pycsv::reader("a\rb").unwrap(), [["a"], ["b"]]);
 }
+
+/// Windows paths print as `PureWindowsPath` prints them, OS errors carry the CRT errno
+/// Python reports, and a verbatim UNC path resolves without its prefix.
+#[cfg(windows)]
+#[test]
+fn windows_paths_errors_and_unc_resolution_match_python() {
+    // Expected values printed by Python 3.14's str(PureWindowsPath(text)).
+    for (text, shown, absolute) in [
+        ("//server/share/x", r"\\server\share\x", true),
+        ("//server/share", "\\\\server\\share\\", true),
+        ("//server", r"\\server", true),
+        ("//server/", "\\\\server\\", true),
+        ("//server//x", r"\\server\\x", true),
+        ("///x", r"\\\x", true),
+        ("//", r"\\", true),
+        ("C:x", "C:x", false),
+        ("C:", "C:", false),
+        ("/x", r"\x", false),
+        ("C:/x", r"C:\x", true),
+    ] {
+        let path = PyPath::new(text);
+        assert_eq!(path.display(), shown, "{text}");
+        assert_eq!(path.is_absolute(), absolute, "{text}");
+    }
+    for (code, expected) in [
+        (4, "[Errno 24] Too many open files: 'f.txt'"),
+        (6, "[Errno 9] Bad file descriptor: 'f.txt'"),
+        (8, "[Errno 12] Not enough space: 'f.txt'"),
+        (87, "[Errno 22] Invalid argument: 'f.txt'"),
+    ] {
+        let error = std::io::Error::from_raw_os_error(code);
+        assert_eq!(py::oserror_str(&error, "f.txt", OsStyle::Errno), expected);
+    }
+    assert_eq!(
+        py::resolve(std::path::Path::new(r"\\?\UNC\server\share\x")),
+        std::path::PathBuf::from(r"\\server\share\x")
+    );
+}
