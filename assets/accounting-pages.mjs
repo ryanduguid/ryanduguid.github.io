@@ -725,6 +725,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'alcohol-excise':
             result = calculate.alcoholExciseResult(value, aud);
             break;
+          case 'deferred-revenue':
+            result = calculate.deferredRevenueResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'impairment-test':
+            result = calculate.impairmentTestResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'deferred-tax':
             result = calculate.deferredTaxResult(value, aud);
             showTables(result.tables);

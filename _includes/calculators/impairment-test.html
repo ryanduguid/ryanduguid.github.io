@@ -1,0 +1,52 @@
+<section class="business-calculator" id="impairment-test">
+<form method="dialog" class="calculator-split" data-calculator="impairment-test">
+<fieldset disabled><legend>One asset or cash-generating unit</legend><div class="form-grid">
+<label class="field" for="impairment-test-flow-1">Year 1 pre-tax cash flow (AUD)<input enterkeyhint="next" id="impairment-test-flow-1" name="flow-1" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" value="100" required /></label>
+<label class="field" for="impairment-test-rate">Pre-tax discount rate (%)<input enterkeyhint="next" id="impairment-test-rate" name="rate" type="number" inputmode="decimal" min="0.0001" max="100" step=".0001" value="10" required /></label>
+<label class="field" for="impairment-test-fair">Fair value less costs of disposal (AUD, optional)<input enterkeyhint="next" id="impairment-test-fair" name="fair" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="700" /></label>
+<label class="field" for="impairment-test-flow-2">Year 2 cash flow (AUD, optional)<input enterkeyhint="next" id="impairment-test-flow-2" name="flow-2" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="impairment-test-flow-3">Year 3 cash flow (AUD, optional)<input enterkeyhint="next" id="impairment-test-flow-3" name="flow-3" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="impairment-test-flow-4">Year 4 cash flow (AUD, optional)<input enterkeyhint="next" id="impairment-test-flow-4" name="flow-4" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="impairment-test-flow-5">Year 5 cash flow (AUD, optional)<input enterkeyhint="next" id="impairment-test-flow-5" name="flow-5" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<label class="field" for="impairment-test-terminal">Terminal value at the end of the last year (AUD, optional)<input enterkeyhint="next" id="impairment-test-terminal" name="terminal" type="number" inputmode="decimal" min="-1000000000000" max="1000000000000" step=".01" /></label>
+<div class="field"><label for="impairment-test-year">Financial year of the test</label><select name="year" id="impairment-test-year"><option value="2026-27">2026-27</option><option value="2025-26" selected>2025-26</option><option value="2024-25">2024-25</option><option value="2023-24">2023-24</option><option value="2022-23">2022-23</option><option value="2021-22">2021-22</option><option value="2020-21">2020-21</option></select></div>
+<div class="field"><label for="impairment-test-revalued">The asset is carried at a revalued amount</label><select name="revalued" id="impairment-test-revalued"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+<div class="field"><label for="impairment-test-nci">The unit has a non-controlling interest</label><select name="nci" id="impairment-test-nci"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+</div>
+<h2>Assets of the unit</h2>
+<div class="form-grid">
+<fieldset class="field"><legend>Asset 1</legend>
+<label for="impairment-test-label-1">Name<input enterkeyhint="next" id="impairment-test-label-1" name="label-1" type="text" maxlength="200" value="Goodwill" required /></label>
+<label for="impairment-test-carrying-1">Carrying amount (AUD)<input enterkeyhint="next" id="impairment-test-carrying-1" name="carrying-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="200" required /></label>
+<label for="impairment-test-goodwill-1">Goodwill<select name="goodwill-1" id="impairment-test-goodwill-1"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+<label for="impairment-test-floor-1">Floor: not below (AUD, optional; not for goodwill)<input enterkeyhint="next" id="impairment-test-floor-1" name="floor-1" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+</fieldset>
+<fieldset class="field"><legend>Asset 2 (optional)</legend>
+<label for="impairment-test-label-2">Name<input enterkeyhint="next" id="impairment-test-label-2" name="label-2" type="text" maxlength="200" value="Plant" /></label>
+<label for="impairment-test-carrying-2">Carrying amount (AUD)<input enterkeyhint="next" id="impairment-test-carrying-2" name="carrying-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="600" /></label>
+<label for="impairment-test-goodwill-2">Goodwill<select name="goodwill-2" id="impairment-test-goodwill-2"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+<label for="impairment-test-floor-2">Floor: not below (AUD, optional; not for goodwill)<input enterkeyhint="next" id="impairment-test-floor-2" name="floor-2" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="550" /></label>
+</fieldset>
+<fieldset class="field"><legend>Asset 3 (optional)</legend>
+<label for="impairment-test-label-3">Name<input enterkeyhint="next" id="impairment-test-label-3" name="label-3" type="text" maxlength="200" value="Building" /></label>
+<label for="impairment-test-carrying-3">Carrying amount (AUD)<input enterkeyhint="next" id="impairment-test-carrying-3" name="carrying-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="400" /></label>
+<label for="impairment-test-goodwill-3">Goodwill<select name="goodwill-3" id="impairment-test-goodwill-3"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+<label for="impairment-test-floor-3">Floor: not below (AUD, optional; not for goodwill)<input enterkeyhint="next" id="impairment-test-floor-3" name="floor-3" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" /></label>
+</fieldset>
+</div>
+<button type="submit" class="button">Calculate</button></fieldset>
+<p class="field-note">The cash flows, the rate and each floor are your estimates. A floor is the highest of the asset's fair value less costs of disposal, its value in use and nil (AASB 136 paragraph 105).</p>
+{% include calculator-example.html inputs="2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00" rows="Impairment loss|$500.00;Recoverable amount|$700.00;Value in use|$90.91;Carrying amount|$1,200.00;Goodwill impairment|$200.00;Other assets impairment|$300.00;Loss left once every asset is at its floor|$0.00" principal="0" %}
+<div class="table-scroll" role="region" aria-label="Value in use" tabindex="0" hidden><table data-results="years"><caption>Value in use</caption><thead><tr><th scope="col">Year</th><th scope="col">Cash flow</th><th scope="col">Present value</th></tr></thead><tbody></tbody></table></div>
+<div class="table-scroll" role="region" aria-label="Allocation of the loss" tabindex="0" hidden><table data-results="assets"><caption>Allocation of the loss</caption><thead><tr><th scope="col">Asset</th><th scope="col">Carrying amount</th><th scope="col">Impairment loss</th><th scope="col">Carrying amount after</th></tr></thead><tbody></tbody></table></div>
+<div class="sources-applied" hidden>
+<h2>Sources applied</h2>
+<ul class="sources">
+<li>AASB 136 <em>Impairment of Assets</em>: the <a href="https://standards.aasb.gov.au/aasb-136-jan-2026">compilation no. 4 of 27 February 2026</a>, paragraphs 18, 30, 31, 33, 39, 55, 59, 60, 62, 81, 104, 105 and A21 and Appendix C, read 30 November 2026.</li>
+<li>Supplied by you: the cash flows, terminal value and pre-tax rate, fair value less costs of disposal, and each asset's carrying amount and floor.</li>
+</ul>
+</div>
+</form>
+<h2>How the impairment test calculator works</h2><p>The calculator tests one asset or cash-generating unit under AASB 136. Value in use is each year's pre-tax cash flow and the terminal value discounted at one pre-tax rate to the start of year 1 (paragraphs 30, 31, 33, 39, 55 and A21). Recoverable amount is the higher of value in use and fair value less costs of disposal, where you enter one (paragraph 18). When it is below the carrying amount, the difference is an impairment loss (paragraph 59). The loss reduces goodwill first, then the other assets pro rata by carrying amount, none below its floor; what one asset cannot take passes to the others (paragraphs 104 and 105). A loss left once every asset is at its floor is shown apart (paragraph 62). Each asset's share is rounded to the cent so the shares add up to the loss.</p>
+<h2>What the impairment test calculator does not cover</h2><p>The calculator does not estimate cash flows, a terminal value, a discount rate or fair value, or identify the unit. It refuses an asset carried at a revalued amount, whose loss is a revaluation decrease (paragraph 60), a unit with goodwill and a non-controlling interest, which Appendix C grosses up, goodwill on its own (paragraph 81) and a rate of nil or above 100%. It does not reverse an earlier impairment loss, allocate corporate assets or test a group of units. This is general information, not advice.</p>
+</section>

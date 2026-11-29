@@ -8473,3 +8473,37 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
 });
+
+// The AASB 15 deferred revenue and AASB 136 impairment test pages: each port against the australian-accounting
+// command's recorded answers (main at 709311b), every refusal code included.
+for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'deferredRevenue', 82, 482, 359],
+  ['impairment-test', 'impairmentTest', 58, 458, 378]]) {
+  test(`the ${command} engine agrees with the australian-accounting command on every differential case`, () => {
+    const { engine, cases } = JSON.parse(readFileSync(new URL(`./${command}-engine-differential.json`, import.meta.url), 'utf8'));
+    assert.match(engine, /at 709311b0ebc76ebd67d61c8f991fd85b645ff2ca /);
+    assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, tests);
+    assert.equal(cases.length, all);
+    let refused = 0;
+    for (const { source, call, refused: code, command: _command, ...want } of cases) {
+      if (code) {
+        refused += 1;
+        assert.throws(() => calculations[port](call), { code }, source);
+        continue;
+      }
+      const { year, ...got } = calculations[port](call);
+      assert.deepEqual({ period: year, ...got }, want, source);
+    }
+    assert.equal(refused, refusals);
+  });
+}
+
+test('the deferred revenue and impairment test pages open on their worked examples', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  for (const [page, result] of [['deferred-revenue', calculations.deferredRevenueResult], ['impairment-test', calculations.impairmentTestResult]]) {
+    const html = calculatorInclude(page);
+    const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+    const fields = formDefaults(html);
+    const r = result((name) => fields[name] ?? '', aud);
+    assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)], example.slice(1), page);
+  }
+});
