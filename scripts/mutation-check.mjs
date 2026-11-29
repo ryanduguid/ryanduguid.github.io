@@ -1304,7 +1304,7 @@ const MUTATIONS = [
   { ...helpToBuyEngine, name: "Help to Buy 2026-27 single threshold at $103,001", find: "['2026-27', 103000n, 165000n]", replace: "['2026-27', 103001n, 165000n]" },
   { ...helpToBuyEngine, name: "Help to Buy 2025-26 joint threshold at $160,001", find: "['2025-26', 100000n, 160000n]", replace: "['2025-26', 100000n, 160001n]" },
   { ...helpToBuyEngine, name: "Help to Buy contribution half a cent rounded down", find: "(price * agreed + 5000n) / 10000n", replace: "(price * agreed + 4999n) / 10000n" },
-  { ...helpToBuyEngine, name: "Help to Buy applications to 27 November 2026", find: "const LAST = '2026-11-26';", replace: "const LAST = '2026-11-27';" },
+  { ...helpToBuyEngine, name: "Help to Buy 2026-27 applications to 1 July 2027", find: "`${start + 1}-06-30`", replace: "`${start + 1}-07-01`" },
   { ...helpToBuyEngine, name: "Help to Buy share at settlement shown at an equal valuation", find: "valuation < price ?", replace: "valuation <= price ?" },
   { ...helpToBuyEngine, name: "Help to Buy share at settlement rounded down", find: "(2n * contribution * 10000n + valuation) / (2n * valuation)", replace: "(2n * contribution * 10000n) / (2n * valuation)" },
   { ...deferredTaxEngine, name: 'Deferred tax liability differences signed as assets', find: 'const closing = liability ? base - carrying : carrying - base;', replace: 'const closing = carrying - base;' },

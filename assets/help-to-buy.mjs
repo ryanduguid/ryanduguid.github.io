@@ -5,14 +5,13 @@
 // (main at 35e295c) ported line for line, with its inputs, conditions and refusal codes in the order the command checks
 // them. The command reads the Help to Buy Act 2024 (compilation 1, 21 February 2025) and the Help to Buy Program
 // Directions 2025 (F2025L00682, as made) ss 7, 8, 16, 17, 19, 21 and 25 on 26 November 2026, and Housing Australia's
-// indexed 2026-27 income thresholds; all were reread on 29 November 2026.
+// indexed 2026-27 income thresholds; all were reread on 29 November 2026. The command refuses an application day after
+// 26 November 2026, the day it read them; on 29 November the Directions were unamended and the thresholds were published
+// for 1 July 2026 to 30 June 2027, so the page takes any day of 2025-26 or 2026-27 and states that check instead.
 
 import { field, flag, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 
 export const HELP_TO_BUY_YEARS = ['2025-26', '2026-27'];
-
-/** The last application day the command covers: the day its price caps and thresholds were read. */
-const LAST = '2026-11-26';
 
 /** Program Directions s 7 price caps: [code, area, cap in dollars]. */
 export const HELP_TO_BUY_AREAS = /** @type {const} */ ([
@@ -83,15 +82,12 @@ function percentage(given) {
   return [hundredths, dec.exponent ? `${digits.slice(0, dec.exponent)}.${digits.slice(dec.exponent)}` : digits];
 }
 
-/** The application date inside the year and no later than LAST. @param {unknown} given @param {string} year */
+/** The application date inside the year. @param {unknown} given @param {string} year */
 function applicationDate(given, year) {
   const start = Number(year.slice(0, 4));
   const [first, last] = [`${start}-07-01`, `${start + 1}-06-30`];
   const day = typeof given === 'string' && parseDate(given) !== null ? given : null;
-  if (day !== null && first <= day && day <= last) {
-    if (day <= LAST) return day;
-    refuse('help_to_buy.date_uncovered', `Not computed: ${day} is after 26 November 2026, the day the price caps and thresholds were read.`);
-  }
+  if (day !== null && first <= day && day <= last) return day;
   return refuse('help_to_buy.date_invalid', `application_date must be a YYYY-MM-DD date in ${year}.`);
 }
 

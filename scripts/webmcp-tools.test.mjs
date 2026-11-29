@@ -2544,7 +2544,7 @@ test('the Help to Buy tool refuses every malformed argument with a plain message
     ...['citizen', 'soleOwners', 'participatingJurisdiction', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
       .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
     [{ ...good, applicationDate: '2026-02-30' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
-    [{ ...good, applicationDate: '2026-11-27' }, /after 26 November 2026/],
+    [{ ...good, applicationDate: '2027-07-01' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
     [{ ...good, purchasePrice: '0' }, /purchase_price must be whole dollars from 1/],
     [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchase_price/],
     [{ ...good, agreedPercentage: '0' }, /agreed_percentage must be a percentage above 0/],

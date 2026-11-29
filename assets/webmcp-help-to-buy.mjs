@@ -19,14 +19,14 @@ export function helpToBuyTool(kit, calculate) {
     name: 'calculate_help_to_buy',
     title: 'Help to Buy calculator',
     description: 'The Commonwealth\'s Help to Buy contribution, the agreed share of the purchase price to the cent, and the entry '
-      + 'conditions of the Help to Buy Program Directions 2025 for an application from 1 July 2025 to 26 November 2026: the area\'s price '
+      + 'conditions of the Help to Buy Program Directions 2025 for an application from 1 July 2025 to 30 June 2027, as at 29 November 2026: the area\'s price '
       + 'cap (s 7), a share of 5% to 30% (existing home) or 40% (new home), the contribution and deposit at least 20% of the lender\'s '
       + 'valuation (s 16), a deposit of at least 2% (s 17) and taxable income within the threshold ($100,000 single, $160,000 single '
       + 'parent or joint in 2025-26; $103,000 and $165,000 in 2026-27). With a valuation below the price, also the share Housing Australia '
       + 'may set at settlement (s 25(3)). Every eligibility fact must be true or the call is refused. Whole AUD.',
     inputSchema: record({
       year: choice([...years], `Financial year of the application, ${years[0]} or ${years.at(-1)}.`),
-      applicationDate: text('date', 'Day of the application, YYYY-MM-DD, inside the year and no later than 2026-11-26.'),
+      applicationDate: text('date', 'Day of the application, YYYY-MM-DD, inside the year.'),
       area: choice(calculate.HELP_TO_BUY_AREAS.map(([code]) => code), 'Price cap area (Program Directions s 7).'),
       property: choice(['existing', 'new'], 'An existing home or a new home.'),
       purchasePrice: text('cost', 'Purchase price in whole AUD, 1 to 1,000,000,000.'),

@@ -8510,10 +8510,10 @@ test('the Help to Buy page reproduces the australian-accounting fixtures', () =>
   assert.deepEqual(failed({ ...earlier, taxable_income: '100001' }), ['income_test']);
   assert.deepEqual(failed({ ...earlier, applicants: 'joint', taxable_income: '160000' }), []);
   const code = (changes) => { try { run(changes); } catch (e) { return e.code; } return 'none'; };
-  assert.deepEqual([{ application_date: '2026-11-27' }, { application_date: '2025-08-01' }, { area: 'nsw' }, { property: 'land' },
+  assert.deepEqual([{ application_date: '2027-07-01' }, { application_date: '2025-08-01' }, { area: 'nsw' }, { property: 'land' },
     { applicants: 'couple' }, { agreed_percentage: '0' }, { purchase_price: '0' }, { deposit: '490001' }, { facts: { citizen: true } },
     { facts: [] }, { facts: { citizen: 'yes' } }, { facts: { other: true } }].map(code),
-  ['help_to_buy.date_uncovered', 'help_to_buy.date_invalid', 'help_to_buy.area_invalid', 'help_to_buy.property_invalid',
+  ['help_to_buy.date_invalid', 'help_to_buy.date_invalid', 'help_to_buy.area_invalid', 'help_to_buy.property_invalid',
     'help_to_buy.applicants_invalid', 'help_to_buy.percentage_invalid', 'help_to_buy.value_invalid', 'help_to_buy.deposit_exceeds_price',
     'help_to_buy.facts_not_stated', 'help_to_buy.facts_invalid', 'input.flag_invalid', 'input.field_unknown']);
 });
@@ -8522,7 +8522,15 @@ test('the Help to Buy page agrees with the australian-accounting command on ever
   const { engine, cases } = JSON.parse(readFileSync(new URL('./help-to-buy-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /at 35e295c /);
   let refused = 0;
+  let wider = 0;
   for (const { source, call, refused: code, ...want } of cases) {
+    // The command refuses a day after 26 November 2026, when it read its figures; the page, checked on 29 November,
+    // takes the rest of 2026-27, so each such case must compute here.
+    if (code === 'help_to_buy.date_uncovered') {
+      wider += 1;
+      assert.ok(call.application_date > '2026-11-26' && calculations.helpToBuy(call).application_date === call.application_date, source);
+      continue;
+    }
     if (code) {
       refused += 1;
       assert.throws(() => calculations.helpToBuy(call), { code }, source);
@@ -8531,7 +8539,7 @@ test('the Help to Buy page agrees with the australian-accounting command on ever
     const { year, ...got } = calculations.helpToBuy(call);
     assert.deepEqual({ period: year, ...got }, want, source);
   }
-  assert.ok(cases.length >= 300 && refused >= 100 && cases.length - refused >= 100, `${cases.length} cases, ${refused} refused`);
+  assert.ok(cases.length >= 300 && refused >= 100 && cases.length - refused >= 100 && wider >= 1, `${cases.length} cases, ${refused} refused, ${wider} wider`);
 });
 
 // Program Directions s 16(1), s 16(2), s 17(f)(i), s 19 and s 7, read 29 November 2026: each limit on both sides.
@@ -8551,7 +8559,9 @@ test('the Help to Buy limits hold at each boundary', () => {
   assert.equal(run({ purchase_price: '400000', lender_valuation: '399999', deposit: '8000' }).share_percentage_if_increased, '30.00');
   assert.equal(run({ agreed_percentage: '030.0' }).share_percentage, '30.0');
   assert.equal(run({ agreed_percentage: '0.50', deposit: '200000' }).share_percentage, '0.50');
-  assert.equal(run({ application_date: '2026-11-26' }).application_date, '2026-11-26');
+  assert.equal(run({ application_date: '2026-11-27' }).application_date, '2026-11-27');
+  assert.equal(run({ application_date: '2027-06-30' }).application_date, '2027-06-30');
+  assert.throws(() => run({ application_date: '2027-07-01' }), { code: 'help_to_buy.date_invalid' });
   assert.throws(() => run({ application_date: '2026-06-30' }), { code: 'help_to_buy.date_invalid' });
   assert.throws(() => run({ year: '2025-26', application_date: '2025-06-30' }), { code: 'help_to_buy.date_invalid' });
   assert.equal(run({ year: '2025-26', application_date: '2025-07-01' }).income_threshold, '100000.00');
