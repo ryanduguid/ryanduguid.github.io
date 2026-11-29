@@ -83,6 +83,7 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1496,6 +1497,21 @@ const MUTATIONS = [
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
+  { ...consolidation, name: 'Consolidation ownership of 1 refused', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation ownership of nil accepted', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
+  { ...consolidation, name: 'Consolidation nil tax rate refused', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation tax rate of 1 accepted', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
+  { ...consolidation, name: 'Consolidation nil goodwill refused as a bargain purchase', find: 'if (cmp(goodwill, ZERO) < 0) {', replace: 'if (cmp(goodwill, ZERO) <= 0) {' },
+  { ...consolidation, name: 'Consolidation goodwill without the NCI at acquisition', find: 'sub(add(acq.consideration, acq.nci), net)', replace: 'sub(acq.consideration, net)' },
+  { ...consolidation, name: 'Consolidation NCI since acquisition at the parent share', find: 'const share = sub(ONE, acq.ownership);', replace: 'const share = acq.ownership;' },
+  { ...consolidation, name: 'Consolidation NCI profit at the parent share', find: 'sub(ONE, e.acquisition.ownership)', replace: 'e.acquisition.ownership' },
+  { ...consolidation, name: 'Consolidation elimination equal to the line refused', find: 'cmp(left, wanted) < 0 && cmp(wanted, ZERO) > 0', replace: 'cmp(left, wanted) <= 0 && cmp(wanted, ZERO) > 0' },
+  { ...consolidation, name: 'Consolidation unrealised profit before tax in the NCI', find: '(afterTax[seller]), sub(profit, tax))', replace: '(afterTax[seller]), profit)' },
+  { ...consolidation, name: 'Consolidation unrealised profit charged to the buyer', find: 'afterTax[seller] = add(/** @type {D} */ (afterTax[seller])', replace: 'afterTax[buyer] = add(/** @type {D} */ (afterTax[buyer])' },
+  { ...consolidation, name: 'Consolidation lines sorted by class backwards', find: 'CLASSES.indexOf(a.cls) - CLASSES.indexOf(b.cls)', replace: 'CLASSES.indexOf(b.cls) - CLASSES.indexOf(a.cls)' },
+  { ...consolidation, name: 'Consolidation expense rise shown as a credit', find: '(p.cls === \'asset\' || p.cls === \'expense\') === up', replace: '(p.cls === \'asset\') === up' },
+  { ...consolidation, name: 'Consolidation label length in UTF-16 units', find: '[...v].length <= LONGEST_LABEL', replace: 'v.length <= LONGEST_LABEL' },
+  { ...consolidation, name: 'Consolidation NCI at acquisition for a wholly owned subsidiary', find: '(cmp(own, ONE) === 0) !== (nci.c === 0n)', replace: 'false' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1513,6 +1529,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/consolidation-eliminations-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',

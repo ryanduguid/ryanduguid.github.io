@@ -103,7 +103,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
-    'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
+    'calculate_consolidation_eliminations', 'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 90);
+  assert.equal(registered.length + 2, 91);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2506,4 +2506,155 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   // The working holiday maker and SAPTO groups each add their exception's step, paragraph 7(1)(f) and subsection 7(3).
   assert.deepEqual(groups.steps.slice(2).map((s) => s.step.split(':')[0]), ['Paragraph 7(1)(f)', 'Subsection 7(3)']);
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
+});
+
+// The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
+// hub's cases, so every page's index.txt mirror states what the list holds.
+test('llms.txt and the calculator pages state the counts the calculator list gives', () => {
+  const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).length + 2;
+  const business = Object.keys(JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))).length;
+  const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
+  for (const file of ['llms.txt', '.well-known/llms.txt']) {
+    const llms = readFileSync(file, 'utf8');
+    for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
+      `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`]) {
+      assert.ok(llms.includes(words), `${file}: ${words}`);
+    }
+  }
+  assert.ok(readFileSync('tools/business-calculators/consolidation-eliminations/index.txt', 'utf8').includes(`One of the ${business} business calculators`));
+  assert.ok(readFileSync('tools/individual-tax/fhss/index.txt', 'utf8').includes(`One of the ${individualCount} individual tax calculators`));
+  assert.doesNotMatch(readFileSync('_layouts/calculator.html', 'utf8'), /hub_count/);
+});
+
+// AA's C1 (P Ltd owns 80% of S Ltd), the case the page opens on, as the tool's arguments.
+const consolCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['consolidation-eliminations'].rows[0].call[0];
+const consolArgs = (() => {
+  const [s] = consolCase.subsidiaries;
+  const [u] = consolCase.unrealised_profits;
+  return { year: consolCase.year, parent: consolCase.parent, subsidiaries: [{ name: s.name, lines: s.lines, ownership: s.ownership,
+    investmentAccount: s.investment_account, consideration: s.consideration, nciAtAcquisition: s.nci_at_acquisition,
+    equityAtAcquisition: s.equity_at_acquisition }], intraGroupBalances: consolCase.intra_group_balances,
+  intraGroupTransactions: consolCase.intra_group_transactions, unrealisedProfits: [{ seller: u.seller, buyer: u.buyer,
+    inventoryAccount: u.inventory_account, costOfSalesAccount: u.cost_of_sales_account, profit: u.profit,
+    incomeTaxAccount: u.income_tax_account, deferredTaxAccount: u.deferred_tax_account }], taxRate: consolCase.tax_rate,
+  acquiredInPeriod: false, fairValueAdjustments: false, previouslyHeldInterest: false, ownershipChanged: false, intraGroupDividends: false };
+})();
+const consolSub = (change) => ({ ...consolArgs, subsidiaries: [{ ...consolArgs.subsidiaries[0], ...change }] });
+const consolUnrealised = (change) => ({ ...consolArgs, unrealisedProfits: [{ ...consolArgs.unrealisedProfits[0], ...change }] });
+
+test('the consolidation eliminations tool returns the page function\'s result for AA\'s C1', async () => {
+  const r = await tools['consolidation-eliminations'].execute(consolArgs);
+  assert.deepEqual(r, { ...calculate.consolidationEliminations(consolCase), currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/consolidation-eliminations/' });
+  assert.deepEqual([r.amounts.goodwill, r.amounts.profit_attributable_to_non_controlling_interests, r.amounts.non_controlling_interests,
+    r.journals.length], ['20000.00', '4900.00', '26900.00', 5]);
+});
+
+// Every declared input is read: a change to it moves the result or is refused.
+test('every consolidation eliminations tool input changes the result or is refused', async () => {
+  const tool = tools['consolidation-eliminations'];
+  const base = JSON.stringify(await tool.execute(consolArgs));
+  const p = consolArgs.parent;
+  const s = consolArgs.subsidiaries[0];
+  const changed = {
+    year: { ...consolArgs, year: '2024-25' },
+    parent: { ...consolArgs, parent: { ...p, name: 'Q Ltd' } },
+    subsidiaries: { ...consolArgs, subsidiaries: [consolArgs.subsidiaries[0], { ...consolArgs.subsidiaries[0], name: 'T Ltd' }] },
+    'subsidiaries.name': consolSub({ name: 'T Ltd' }),
+    'subsidiaries.lines': consolSub({ lines: s.lines.map((l) => (l.account === 'Cash' ? { ...l, account: 'Bank' } : l)) }),
+    'subsidiaries.ownership': consolSub({ ownership: '0.75' }),
+    'subsidiaries.investmentAccount': consolSub({ investmentAccount: 'Cash' }),
+    'subsidiaries.consideration': consolSub({ consideration: '79999.99' }),
+    'subsidiaries.nciAtAcquisition': consolSub({ nciAtAcquisition: '20000.01' }),
+    'subsidiaries.equityAtAcquisition': consolSub({ equityAtAcquisition: s.equityAtAcquisition.map((e, i) => (i ? e : { ...e, amount: '59999.99' })) }),
+    intraGroupBalances: { ...consolArgs, intraGroupBalances: [] },
+    intraGroupTransactions: { ...consolArgs, intraGroupTransactions: [] },
+    unrealisedProfits: { ...consolArgs, unrealisedProfits: [] },
+    'unrealisedProfits.seller': consolUnrealised({ seller: 'P Ltd' }),
+    'unrealisedProfits.buyer': consolUnrealised({ buyer: 'S Ltd' }),
+    'unrealisedProfits.inventoryAccount': consolUnrealised({ inventoryAccount: 'Cash' }),
+    'unrealisedProfits.costOfSalesAccount': consolUnrealised({ costOfSalesAccount: 'Sales' }),
+    'unrealisedProfits.profit': consolUnrealised({ profit: '5000.01' }),
+    'unrealisedProfits.incomeTaxAccount': consolUnrealised({ incomeTaxAccount: 'Tax on profit' }),
+    'unrealisedProfits.deferredTaxAccount': consolUnrealised({ deferredTaxAccount: 'DTA' }),
+    taxRate: { ...consolArgs, taxRate: '0.25' },
+    acquiredInPeriod: { ...consolArgs, acquiredInPeriod: true },
+    fairValueAdjustments: { ...consolArgs, fairValueAdjustments: true },
+    previouslyHeldInterest: { ...consolArgs, previouslyHeldInterest: true },
+    ownershipChanged: { ...consolArgs, ownershipChanged: true },
+    intraGroupDividends: { ...consolArgs, intraGroupDividends: true },
+    scopeConfirmed: { ...consolArgs, scopeConfirmed: false },
+  };
+  const schema = tool.inputSchema.properties;
+  const declared = [...Object.keys(schema), ...['subsidiaries', 'unrealisedProfits'].flatMap((list) =>
+    Object.keys(schema[list].items.properties).map((key) => `${list}.${key}`))];
+  assert.deepEqual(Object.keys(changed).sort(), declared.sort());
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, base, key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, out-of-range or unknown one is
+// refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
+test('the consolidation eliminations tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['consolidation-eliminations'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const [s] = consolArgs.subsidiaries;
+  const [line] = consolArgs.parent.lines;
+  const parentLine = (change) => ({ ...consolArgs, parent: { ...consolArgs.parent, lines: [{ ...line, ...change }, ...consolArgs.parent.lines.slice(1)] } });
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['consol', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...consolArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(consolArgs).slice(1)}`), /__proto__ is not an input/],
+    ...Object.keys(consolArgs).map((key) => [without(consolArgs, key), new RegExp(`${key} is required`)]),
+    ...[null, 7, '2019-20', '2027-28', '', true, []].map((value) => [{ ...consolArgs, year: value }, /year does not match/]),
+    ...[null, 'P Ltd', [], 7].map((value) => [{ ...consolArgs, parent: value }, /parent must be an object/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, extra: 1 } }, /extra is not an input/],
+    ...['', '   ', 'x'.repeat(201)].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, name: value } }, /parent name: must be text of 1 to 200/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, name: 7 } }, /name does not match/],
+    ...[null, {}, 'lines', Array.from({ length: 501 }, () => line)].map((value) =>
+      [{ ...consolArgs, parent: { ...consolArgs.parent, lines: value } }, /lines must be a list of at most 500/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, lines: [] } }, /P Ltd: lines must be a list of 1 to 500 lines/],
+    ...[null, [], 'line', 7].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, lines: [value] } }, /lines must be an object/]),
+    ...['account', 'class', 'amount'].map((key) => [parentLine({ [key]: undefined }), new RegExp(`${key} (is required|does not match)`)]),
+    ...[null, 'cash', ''].map((value) => [parentLine({ class: value }), /class does not match/]),
+    ...[null, 46000, 'NaN', 'Infinity', '1e3', '46000.001', '99999999999999', ' 46000', '--1'].map((value) =>
+      [parentLine({ amount: value }), /amount does not match/]),
+    [parentLine({ amount: '46000.01' }), /assets and expenses must equal liabilities, equity and income/],
+    ...[null, {}, 'S Ltd', Array.from({ length: 21 }, (_, i) => ({ ...s, name: `S${i}` }))].map((value) =>
+      [{ ...consolArgs, subsidiaries: value }, /subsidiaries must be a list of at most 20/]),
+    [{ ...consolArgs, subsidiaries: [] }, /subsidiaries must be a list of 1 to 20 entries/],
+    ...Object.keys(s).map((key) => [{ ...consolArgs, subsidiaries: [without(s, key)] }, new RegExp(`${key} is required`)]),
+    ...[null, 0.8, '-0.8', '1.5', '0.8.0', ''].map((value) => [consolSub({ ownership: value }), /ownership does not match/]),
+    ...['0', '0.0', '0.8000001'].map((value) => [consolSub({ ownership: value }), /ownership must be a decimal fraction above 0 and at most 1, at most 6 places/]),
+    [consolSub({ ownership: '1' }), /nci_at_acquisition must be nil for a wholly owned subsidiary/],
+    ...['consideration', 'nciAtAcquisition'].flatMap((key) => [null, 1, '-1', '1.001', 'NaN']
+      .map((value) => [consolSub({ [key]: value }), new RegExp(`${key} does not match`)])),
+    [consolSub({ equityAtAcquisition: [] }), /equity_at_acquisition must be a list of 1 to 500 entries/],
+    [consolSub({ investmentAccount: 'Nope' }), /P Ltd has no asset line Nope/],
+    [consolSub({ consideration: '59999.99' }), /bargain purchase/],
+    [consolSub({ name: 'P Ltd' }), /P Ltd names 2 entities/],
+    ...['intraGroupBalances', 'intraGroupTransactions', 'unrealisedProfits'].flatMap((key) => [null, {}, 'none', 7]
+      .map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be a list of at most 500`)])),
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], receivable: { entity: 'Q', account: 'x' } }] },
+      /Q is not the parent or a subsidiary given/],
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], amount: '0' }] }, /needs 2 different entities and an amount above nil/],
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], receivable: null }] }, /receivable must be an object/],
+    ...Object.keys(consolArgs.unrealisedProfits[0]).map((key) =>
+      [{ ...consolArgs, unrealisedProfits: [without(consolArgs.unrealisedProfits[0], key)] }, new RegExp(`${key} is required`)]),
+    ...[null, 0.3, '1', '1.5', '-0.3', ''].map((value) => [{ ...consolArgs, taxRate: value }, /taxRate does not match|tax_rate must be a decimal fraction/]),
+    [{ ...consolArgs, taxRate: '0.3000001' }, /tax_rate must be a decimal fraction from 0 up to but not including 1, at most 6 places/],
+    ...['acquiredInPeriod', 'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends', 'scopeConfirmed']
+      .flatMap((key) => [null, 'false', 0, 1].map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...consolArgs, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });

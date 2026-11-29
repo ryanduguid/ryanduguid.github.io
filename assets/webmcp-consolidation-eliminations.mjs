@@ -60,15 +60,15 @@ export function consolidationEliminationsTool(kit, calculate) {
     }, ['year', 'parent', 'subsidiaries', 'intraGroupBalances', 'intraGroupTransactions', 'unrealisedProfits', 'taxRate', 'acquiredInPeriod',
       'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends']),
     run(input) {
-      const obj = (/** @type {unknown} */ v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+      // The schema check has already made every list a list and every item an object.
       const r = calculate.consolidationEliminations({ parent: input.parent,
-        subsidiaries: Array.isArray(input.subsidiaries) ? input.subsidiaries.map((/** @type {Record<string, any>} */ s) => (!obj(s) ? s : { name: s.name, lines: s.lines,
+        subsidiaries: input.subsidiaries.map((/** @type {Record<string, any>} */ s) => ({ name: s.name, lines: s.lines,
           ownership: s.ownership, investment_account: s.investmentAccount, consideration: s.consideration, nci_at_acquisition: s.nciAtAcquisition,
-          equity_at_acquisition: s.equityAtAcquisition })) : input.subsidiaries,
+          equity_at_acquisition: s.equityAtAcquisition })),
         intra_group_balances: input.intraGroupBalances, intra_group_transactions: input.intraGroupTransactions,
-        unrealised_profits: Array.isArray(input.unrealisedProfits) ? input.unrealisedProfits.map((/** @type {Record<string, any>} */ u) => (!obj(u) ? u : {
+        unrealised_profits: input.unrealisedProfits.map((/** @type {Record<string, any>} */ u) => ({
           seller: u.seller, buyer: u.buyer, inventory_account: u.inventoryAccount, cost_of_sales_account: u.costOfSalesAccount, profit: u.profit,
-          income_tax_account: u.incomeTaxAccount, deferred_tax_account: u.deferredTaxAccount })) : input.unrealisedProfits,
+          income_tax_account: u.incomeTaxAccount, deferred_tax_account: u.deferredTaxAccount })),
         tax_rate: input.taxRate, acquired_in_period: input.acquiredInPeriod, fair_value_adjustments: input.fairValueAdjustments,
         previously_held_interest: input.previouslyHeldInterest, ownership_changed: input.ownershipChanged,
         intra_group_dividends: input.intraGroupDividends, year: input.year, scope_confirmed: input.scopeConfirmed ?? true });
