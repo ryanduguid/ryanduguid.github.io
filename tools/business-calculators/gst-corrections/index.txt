@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/gst-corrections/
 
 # GST corrections calculator
 
-Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed, for returns lodged in 2024-25 to 2026-27.
+Correcting an earlier GST error in a later return, and the time limit on an input tax credit, 2024-25 to 2026-27.
 
 Published 29 November 2026. Last checked 29 November 2026.
 
