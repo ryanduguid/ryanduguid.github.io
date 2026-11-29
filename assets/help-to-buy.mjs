@@ -184,7 +184,8 @@ export function helpToBuyFormInput(value) {
 
 /** How the page writes the input. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function helpToBuyInputsText(x, aud) {
-  const area = HELP_TO_BUY_AREAS.find(([c]) => c === x.area)?.[1] ?? x.area;
+  // The Directions' names joined with a colon, as the form's options show them.
+  const area = HELP_TO_BUY_AREAS.find(([c]) => c === x.area)?.[1].replace('—', ': ') ?? x.area;
   return `${x.year} ${APPLICANTS[/** @type {keyof typeof APPLICANTS} */ (x.applicants)] ?? x.applicants}; ${x.property} home in ${area}, `
     + `price ${aud(Number(x.purchase_price))}, lender’s valuation ${aud(Number(x.lender_valuation))}, deposit ${aud(Number(x.deposit))}, `
     + `agreed share ${x.agreed_percentage}%, taxable income ${aud(Number(x.taxable_income))}, applied ${day(x.application_date)}`;

@@ -8600,7 +8600,7 @@ test('the Help to Buy page shows the share at settlement and the unmet condition
   assert.equal(lower.tables.conditions.length, 5);
   const failing = result({ income: '103001', area: 'vic_other', applicants: 'joint' });
   assert.deepEqual(failing.rows.at(-1), ['Conditions not met', 'price within cap']);
-  assert.match(failing.inputs, /^2026-27 joint applicants; existing home in Victoria—other,/);
+  assert.match(failing.inputs, /^2026-27 joint applicants; existing home in Victoria: other,/);
   assert.equal(failing.rows.length, 7);
   assert.throws(() => result({ 'fact-citizen': 'no' }), { code: 'help_to_buy.facts_not_stated' });
   assert.equal(calculations.helpToBuyInputsText({ ...htbBase(), area: 'mars', applicants: 'trio' }, aud).slice(0, 30), '2026-27 trio; existing home in');
