@@ -44,7 +44,7 @@ Confirm the figure with the ATO’s Study and training loan repayment calculator
 
 ## Worked example
 
-In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator opens on these inputs.
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator above opens on this case.
 
 ## Boundary cases
 

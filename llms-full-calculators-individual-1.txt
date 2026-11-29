@@ -285,7 +285,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator opens on these inputs.
+A single resident with no children, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 pays $17,520 of income tax and $1,800 of Medicare levy; without hospital cover for 365 days, $117,000 of surcharge income adds a $1,170 surcharge. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -424,7 +424,7 @@ Confirm the figures with the ATO’s Simple tax calculator or a registered tax a
 
 ## Worked example
 
-A resident paid $75,000 a year plus super in 2025-26 takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator opens on these inputs.
+A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -609,7 +609,7 @@ Confirm the figure with the ATO’s Study and training loan repayment calculator
 
 ## Worked example
 
-In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator opens on these inputs.
+In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -733,7 +733,7 @@ Calculate Enter the inputs and calculate.
 
 ## Worked example
 
-A sole trader with $20,000.00 of profit on top of $60,000.00 of wages in 2026-27 should set aside $5,939.00 a year, or $1,484.75 a quarter. The calculator opens on these inputs.
+An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -818,7 +818,7 @@ Confirm the figures with your Division 293 notice from the ATO or a registered t
 
 ## Worked example
 
-In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator opens on these inputs.
+In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator above opens on this case.
 
 ## Boundary cases
 

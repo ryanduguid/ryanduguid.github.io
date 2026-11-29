@@ -4,6 +4,7 @@
 # Keep committing them. sitemap.xml is edited by hand, and the agent-skills
 # index stays unfolded because its install commands need review.
 llms-full.txt linguist-generated
+_data/calculator_examples.json linguist-generated
 index.txt linguist-generated
 .well-known/llms.txt linguist-generated
 feed.xml linguist-generated

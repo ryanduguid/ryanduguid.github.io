@@ -3,7 +3,8 @@
 
 //! The worked example each calculator page states in its own section and its `llms.txt`
 //! entry repeats: one sentence a calculator's boundary cases declare as a template,
-//! with every amount, date and year read from the first case's call and result. The
+//! with every amount, date and year read from the first case's call and result, or
+//! from the date the calculator's rates were checked. The
 //! Node suites run the calculator on that call, fail when its result differs from the
 //! case and check that the form opens on it, so each figure is the calculator's own
 //! output for the inputs the page shows on arrival.
@@ -81,7 +82,8 @@ fn cents((negative, whole, fraction): (bool, &str, &str)) -> Option<i64> {
     Some(if negative { -cents } else { cents })
 }
 
-/// `$1,087.70`, or `$1,088` style whole dollars when no amount in the sentence has cents.
+/// `$1,087.70`, or `$1,088` style whole dollars when no amount in the sentence has cents;
+/// a negative amount in brackets, `($1,234.50)`.
 fn money(cents: i64, show_cents: bool) -> String {
     let whole = (cents.unsigned_abs() / 100).to_string();
     let mut grouped = String::new();
@@ -91,16 +93,19 @@ fn money(cents: i64, show_cents: bool) -> String {
         }
         grouped.push(digit);
     }
-    let sign = if cents < 0 { "-" } else { "" };
-    match show_cents {
-        true => format!("{sign}${grouped}.{:02}", cents.unsigned_abs() % 100),
-        false => format!("{sign}${grouped}"),
+    let amount = match show_cents {
+        true => format!("${grouped}.{:02}", cents.unsigned_abs() % 100),
+        false => format!("${grouped}"),
+    };
+    match cents < 0 {
+        true => format!("({amount})"),
+        false => amount,
     }
 }
 
-/// The words after which typed text may number a provision, form label or Act:
-/// `Division 7A`, `section 12(3)`, `label 1E`, `ITAA 1997`.
-const REFERENCES: [&str; 10] = [
+/// The words after which typed text may number a provision, form label, Act or
+/// category: `Division 7A`, `section 12(3)`, `label 1E`, `ITAA 1997`, `type 1`.
+const REFERENCES: [&str; 12] = [
     "Division",
     "Subdivision",
     "section",
@@ -111,21 +116,78 @@ const REFERENCES: [&str; 10] = [
     "Part",
     "label",
     "ITAA",
+    "type",
+    "Type",
 ];
 
-/// Text typed outside a placeholder may hold no `$` and no digit, except in a
-/// reference: a word after one of `REFERENCES` that starts with a digit and holds
-/// only letters, digits, brackets and hyphens.
+const CURRENCY: &[char] = &['$', '＄', '﹩', '€', '£', '¥'];
+
+/// Cardinal words that state a figure when a unit follows: `twenty-five per cent`.
+/// Without a unit they stay text, as in `averaged over three years`.
+const NUMBER_WORDS: [&str; 32] = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+    "hundred",
+    "thousand",
+    "million",
+    "billion",
+];
+const UNITS: [&str; 6] = ["percent", "%", "dollar", "dollars", "cent", "cents"];
+
+/// Text typed outside a placeholder may hold no currency sign, no digit in any script
+/// and no number word before a unit, except in a reference: a word after one of
+/// `REFERENCES` that starts with an ASCII digit and holds only ASCII letters, digits,
+/// brackets and hyphens.
 fn typed(text: &str) -> Result<Piece> {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let core = |at: usize| {
+        words.get(at).map_or(String::new(), |w| {
+            w.trim_end_matches([',', '.', ';', ':']).to_lowercase()
+        })
+    };
     let mut before = "";
-    for word in text.split_whitespace() {
-        let core = word.trim_end_matches([',', '.', ';', ':']);
+    for (at, word) in words.iter().enumerate() {
+        let here = word.trim_end_matches([',', '.', ';', ':']);
         let reference = REFERENCES.contains(&before)
-            && core.starts_with(|c: char| c.is_ascii_digit())
-            && core
+            && here.starts_with(|c: char| c.is_ascii_digit())
+            && here
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || "()-".contains(c));
-        if word.contains('$') || (word.contains(|c: char| c.is_ascii_digit()) && !reference) {
+        let lower = core(at);
+        let (count, percent) = lower
+            .strip_suffix('%')
+            .map_or((lower.as_str(), false), |c| (c, true));
+        let unit = percent
+            || UNITS.contains(&core(at + 1).as_str())
+            || (core(at + 1) == "per" && core(at + 2) == "cent");
+        let spelt = unit && count.split('-').any(|part| NUMBER_WORDS.contains(&part));
+        if word.contains(CURRENCY) || (word.contains(char::is_numeric) && !reference) || spelt {
             return Err(format!("types a figure outside a placeholder: {text:?}"));
         }
         before = word;
@@ -133,46 +195,82 @@ fn typed(text: &str) -> Result<Piece> {
     Ok(Piece::Text(text.to_owned()))
 }
 
-/// Fill `{path}` and `{path|n}` from the case. Amounts show cents only when one does.
-pub fn render(template: &str, case: &Value) -> Result<String> {
-    let mut pieces = Vec::new();
+/// `{path=expected:words}` states `words`, typed, when the case holds `expected` at
+/// `path`, and fails otherwise, so an assumption the sentence names stays the case's.
+fn condition(value: &Value, expected: &str, words: &str) -> Result<Piece> {
+    let held = match value {
+        Value::String(text) => text.clone(),
+        other => other.to_string(),
+    };
+    match held == expected {
+        true => typed(words),
+        false => Err(format!("expects {expected} but the case holds {held}")),
+    }
+}
+
+/// Fill `{path}`, `{path|n}` and `{path=expected:words}` from the case: only its
+/// `call.` and `result.` paths and the calculator's `checked` date, never its
+/// hand-written title, input or output. Amounts show cents only when one does.
+fn render(template: &str, case: &Value) -> Result<String> {
+    let (mut pieces, mut figure) = (Vec::new(), false);
     let mut rest = template;
     while let Some(start) = rest.find('{') {
         pieces.push(typed(&rest[..start])?);
         let end = start + rest[start..].find('}').ok_or("has an unclosed {")?;
         let field = &rest[start + 1..end];
-        let (path, plain) = field
-            .strip_suffix("|n")
-            .map_or((field, false), |p| (p, true));
+        let (path, claim) = field
+            .split_once('=')
+            .map_or((field, None), |(p, c)| (p, Some(c)));
+        let (path, plain) = path.strip_suffix("|n").map_or((path, false), |p| (p, true));
+        if !(path == "checked" || path.starts_with("call.") || path.starts_with("result.")) {
+            return Err(format!(
+                "reads {{{field}}}: only call., result. and checked are filled"
+            ));
+        }
         let value = lookup(case, path).ok_or(format!("has no case value for {{{field}}}"))?;
-        pieces.push(piece(value, plain).ok_or(format!("cannot state {{{field}}}"))?);
+        pieces.push(match claim {
+            Some(claim) => {
+                let (expected, words) = claim.split_once(':').ok_or(format!(
+                    "has no words after the expected value in {{{field}}}"
+                ))?;
+                condition(value, expected, words).map_err(|e| format!("{{{field}}} {e}"))?
+            }
+            None => {
+                figure = true;
+                piece(value, plain).ok_or(format!("cannot state {{{field}}}"))?
+            }
+        });
         rest = &rest[end + 1..];
     }
     pieces.push(typed(rest)?);
-    if pieces.len() == 1 {
+    if !figure {
         return Err("states no figure from its case".to_owned());
     }
     let show_cents = pieces
         .iter()
         .any(|p| matches!(p, Piece::Cents(c) if c % 100 != 0));
-    Ok(pieces
+    let sentence: String = pieces
         .into_iter()
         .map(|p| match p {
             Piece::Text(text) => text,
             Piece::Cents(c) => money(c, show_cents),
         })
-        .collect())
+        .collect();
+    match sentence.contains(char::is_control) {
+        true => Err(format!("holds a control character: {sentence:?}")),
+        false => Ok(sentence),
+    }
 }
 
 /// A calculator's key, page address and, when it declares one, its rendered sentence.
-pub struct Example {
-    pub key: String,
-    pub url: String,
-    pub sentence: Option<String>,
+struct Example {
+    key: String,
+    url: String,
+    sentence: Option<String>,
 }
 
 /// Every calculator in the case files, and a failure for each example that cannot render.
-pub fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
+fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
     let (mut examples, mut failures) = (Vec::new(), Vec::new());
     for (rel, section) in SECTIONS {
         let cases: Map<String, Value> = serde_json::from_str(&crate::read(&root.join(rel))?)
@@ -187,8 +285,12 @@ pub fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
                 });
                 continue;
             };
+            let mut case = calculator["rows"][0].clone();
+            if let (Some(row), Some(checked)) = (case.as_object_mut(), calculator.get("checked")) {
+                row.insert("checked".to_owned(), checked.clone());
+            }
             let rendered = match example.as_str() {
-                Some(text) => render(text, &calculator["rows"][0]),
+                Some(text) => render(text, &case),
                 None => Err("is not a template string".to_owned()),
             };
             match rendered {
@@ -354,8 +456,96 @@ mod tests {
             from {call.0.day}, {result.loss}; Division 293";
         assert_eq!(
             render(cents, &case).unwrap(),
-            "$17,520.00 and $1,087.70 at 8.77% for 14 days from 30 July 2026, -$1,234.50; Division 293"
+            "$17,520.00 and $1,087.70 at 8.77% for 14 days from 30 July 2026, ($1,234.50); Division 293"
         );
+    }
+
+    #[test]
+    fn reads_only_the_call_the_result_and_the_checked_date() {
+        let case = json!({"case": "A $6,800 computer", "input": "6800", "output": "$5,440",
+            "call": [{"year": "2026-27"}], "result": {"tax": 5}, "checked": "2026-11-16"});
+        let say = |template: &str| render(template, &case);
+        assert_eq!(
+            say("As at {checked}, {result.tax} in {call.0.year}.").unwrap(),
+            "As at 16 November 2026, $5 in 2026-27."
+        );
+        for field in [
+            "case",
+            "input",
+            "output",
+            "call",
+            "checked.0",
+            "resultx.tax",
+        ] {
+            assert_eq!(
+                say(&format!("{{result.tax}} {{{field}}}")).unwrap_err(),
+                format!("reads {{{field}}}: only call., result. and checked are filled")
+            );
+        }
+        let business = json!({
+            "gst": {"example": "As at {checked}, {result.gst}.", "checked": "2026-11-13",
+                "rows": [{"call": ["110"], "result": {"gst": 10}}]},
+            "margin": {"example": "As at {checked}, {result.gst}.",
+                "rows": [{"call": ["110"], "result": {"gst": 10}}]}});
+        let dir = site(&business, GST);
+        let (examples, failures) = collect(dir.path()).unwrap();
+        assert_eq!(
+            examples[0].sentence.as_deref(),
+            Some("As at 13 November 2026, $10.")
+        );
+        assert_eq!(
+            failures,
+            ["_data/calculator_cases.json: margin: worked example has no case value for {checked}"]
+        );
+    }
+
+    #[test]
+    fn names_an_assumption_only_when_the_case_holds_it() {
+        let case = json!({"call": [{"residency": "resident", "resident": true, "children": "0",
+            "grossUp": "2.0802"}], "result": {"tax": 5}});
+        let say = |template: &str| render(template, &case);
+        let fine = "A {call.0.resident=true:resident} with {call.0.children=0:no children} pays \
+            {result.tax} at the {call.0.grossUp=2.0802:type 1} gross-up rate.";
+        assert_eq!(
+            say(fine).unwrap(),
+            "A resident with no children pays $5 at the type 1 gross-up rate."
+        );
+        assert_eq!(
+            say("{call.0.resident=false:foreign resident} {result.tax}").unwrap_err(),
+            "{call.0.resident=false:foreign resident} expects false but the case holds true"
+        );
+        assert_eq!(
+            say("{call.0.residency=resident} {result.tax}").unwrap_err(),
+            "has no words after the expected value in {call.0.residency=resident}"
+        );
+        assert_eq!(
+            say("{call.0.residency=resident:at 25%} {result.tax}").unwrap_err(),
+            r#"{call.0.residency=resident:at 25%} types a figure outside a placeholder: "at 25%""#
+        );
+        assert_eq!(
+            say("{call.0.residency=resident:A resident}.").unwrap_err(),
+            "states no figure from its case"
+        );
+    }
+
+    #[test]
+    fn refuses_control_characters_in_a_sentence() {
+        let case = json!({"call": ["line\none", "tab\there"], "result": {"tax": 5}});
+        for template in [
+            "{call.0} {result.tax}",
+            "{call.1} {result.tax}",
+            "{result.tax}\n",
+        ] {
+            assert!(
+                render(template, &case)
+                    .unwrap_err()
+                    .starts_with("holds a control character"),
+                "{template:?}"
+            );
+        }
+        let dir = site(&gst("{result.gst}\nmore"), GST);
+        assert_eq!(run_with(dir.path(), "--write"), 1);
+        assert_eq!(read(dir.path(), LLMS), GST);
     }
 
     #[test]
@@ -476,7 +666,7 @@ mod tests {
         assert_eq!(say("{call.0} in {call.1}").unwrap(), "$10.50 in 2025-26");
         assert_eq!(
             say("{call.5} and {result.whole}").unwrap(),
-            "-$0.05 and $1,000.00"
+            "($0.05) and $1,000.00"
         );
         assert_eq!(say("{call.6}").unwrap(), "1.");
         assert_eq!(say("{call.7}").unwrap(), "$92,233,720,368,547,758");
@@ -491,7 +681,7 @@ mod tests {
             let error = say(&format!("{{{field}}}")).unwrap_err();
             assert_eq!(error, format!("cannot state {{{field}}}"));
         }
-        assert_eq!(money(i64::MIN, true), "-$92,233,720,368,547,758.08");
+        assert_eq!(money(i64::MIN, true), "($92,233,720,368,547,758.08)");
         assert_eq!(cents((false, "92233720368547759", "")), None);
     }
 
@@ -499,10 +689,12 @@ mod tests {
     fn types_only_references_outside_placeholders() {
         let case = json!({"result": {"tax": 5}});
         let say = |template: &str| render(template, &case);
-        let fine = "{result.tax} under Division 7A, section 12(3), label 1E and ITAA 1997.";
+        let fine = "{result.tax} under Division 7A, section 12(3), label 1E and ITAA 1997, \
+            averaged over three years, one-eleventh of the total, at type 1.";
         assert_eq!(
             say(fine).unwrap(),
-            "$5 under Division 7A, section 12(3), label 1E and ITAA 1997."
+            "$5 under Division 7A, section 12(3), label 1E and ITAA 1997, \
+            averaged over three years, one-eleventh of the total, at type 1."
         );
         for typed in [
             "at 25%",
@@ -512,6 +704,16 @@ mod tests {
             "Division 25%",
             "the 7A",
             "1,000",
+            "at ２５%",
+            "Division ７A",
+            "costs ＄",
+            "costs €",
+            "half ½",
+            "at twenty-five per cent",
+            "at Five percent.",
+            "at ten%",
+            "of ninety dollars",
+            "and fifty cents",
         ] {
             let error = say(&format!("{{result.tax}} {typed}")).unwrap_err();
             assert!(

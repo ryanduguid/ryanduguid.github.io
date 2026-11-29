@@ -38,7 +38,7 @@ The calculator does not decide whether a payment or loan is a Division 7A loan, 
 
 ## Worked example
 
-A $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator opens on these inputs.
+As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate with 1 year left needs a $1,087.70 minimum yearly repayment: $87.70 interest and $1,000.00 principal. The calculator above opens on this case.
 
 ## Boundary cases
 

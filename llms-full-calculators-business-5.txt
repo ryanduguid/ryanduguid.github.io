@@ -160,7 +160,7 @@ The calculator does not decide whether a termination is a genuine redundancy, wh
 
 ## Worked example
 
-For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator opens on these inputs.
+For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 years of service is tax-free up to $47,603. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -255,7 +255,7 @@ Joint ownership, grouping of related companies and the apportionment of the tax 
 
 ## Worked example
 
-New South Wales land tax at the general rates on $1,100,000 of taxable land value, averaged over three years, is $500 for the year. The calculator opens on these inputs.
+As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -387,7 +387,7 @@ Duty on a trust acquisition, a landholder or corporate trustee acquisition, a le
 
 ## Worked example
 
-General transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator opens on these inputs.
+As at 16 November 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -635,7 +635,7 @@ Confirm the figure with the revenue office or a registered tax agent before rely
 
 ## Worked example
 
-A New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator opens on these inputs.
+As at 20 November 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 

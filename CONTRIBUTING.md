@@ -594,10 +594,17 @@ Each calculator states one worked example in a section before its boundary cases
 and at the end of its `llms.txt` entry. The section sits below the calculator so the
 form still opens within a phone's first screen. Its boundary cases declare it as `"example": "..."`, a sentence
 that fills `{call.0.year}` or `{result.tax}` from the first case, the one the form
-opens on (`{path|n}` copies a number as it is; other numbers are money and ISO dates
-read as long dates). The builder refuses an empty value, an amount finer than a cent,
-and a `$` or any digit typed outside a placeholder except a reference after `Division`,
-`section`, `label`, `ITAA` and the like (`Division 7A`, `section 12(3)`, `label 1E`). It
+opens on (`{path|n}` copies a number as it is; other numbers are money, negatives in
+brackets, and ISO dates read as long dates). `{checked}` gives the calculator's
+`checked` date, so a figure that rests on a rate or threshold set each year names its
+year or an as-at date. `{path=expected:words}` states the typed words only while the case
+holds `expected` there, so an assumption such as residency or a gross-up type stays the
+case's. Only `call.`, `result.` and `checked` are read, never a case's hand-written title,
+input or output. The builder refuses an empty value, an amount finer than a cent, a
+control character, a currency sign, a digit in any script and a number word before
+'per cent' or a currency word typed outside a placeholder, except a reference after
+`Division`, `section`, `label`, `ITAA`, `type` and the like (`Division 7A`,
+`section 12(3)`, `label 1E`, `type 1`). It
 also refuses an `llms.txt` URL listed twice or text after an entry's example. After editing
 an example or a case it names, run `site-tools build_calculator_examples --write`, then
 build the site and run `build_llms_full --write`.

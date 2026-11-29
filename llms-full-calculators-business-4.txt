@@ -696,7 +696,7 @@ The calculator does not work out instalment income, the tax on it or whether you
 
 ## Worked example
 
-Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator opens on these inputs.
+Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator above opens on this case.
 
 ## Boundary cases
 
