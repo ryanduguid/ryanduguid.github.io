@@ -511,7 +511,7 @@
   "fbt-car-parking": {
     "checked": "2026-11-17",
     "function": "fbtCarParking",
-    "example": "Under the commercial parking station method, {call.0.benefits|n} car parking benefits valued at {call.0.each} each, where the station's {call.0.fee} fee is above the {call.1.threshold} threshold, have a {result.taxableValue} taxable value for the FBT year ending 31 March {call.1.ended|n}.",
+    "example": "Under the commercial parking station method, {call.0.benefits|n} car parking benefits valued at {call.0.each} each, where the station's {call.0.fee} fee is above the {call.1.threshold} threshold, have a {result.taxableValue} taxable value for the {call.1.ended|n} FBT year.",
     "rows": [
       {"case": "The guide’s example 13: 22 days at Rent-a-spot’s $12.36", "input": "Station, 22 at $12.36, contributions $0.00; fee $12.36 against $11.48", "call": [{"method": "station", "fee": "12.36", "benefits": "22", "each": "12.36", "firstFee": "0", "lastFee": "0", "registerValue": "0", "days": "0", "firstYear": "2027", "rate": "0", "spaceDays": "1", "spaces": "1", "employeesStart": "0", "employeesEnd": "0", "spacesStart": "0", "spacesEnd": "0", "contribution": "0"}, {"threshold": "11.48", "days": "365", "ended": "2027"}], "result": {"benefit": true, "gross": 271.92, "contributionApplied": 0, "excess": 0, "taxableValue": 271.92}, "output": "Benefit arises, gross taxable value $271.92, contributions applied $0.00, excess contributions $0.00, taxable value $271.92"},
       {"case": "A first business day fee equal to the threshold gives no benefit", "input": "Station, 22 at $12.36, contributions $0.00; fee $11.48 against $11.48", "call": [{"method": "station", "fee": "11.48", "benefits": "22", "each": "12.36", "firstFee": "0", "lastFee": "0", "registerValue": "0", "days": "0", "firstYear": "2027", "rate": "0", "spaceDays": "1", "spaces": "1", "employeesStart": "0", "employeesEnd": "0", "spacesStart": "0", "spacesEnd": "0", "contribution": "0"}, {"threshold": "11.48", "days": "365", "ended": "2027"}], "result": {"benefit": false, "taxableValue": 0}, "output": "No benefit arises, taxable value $0.00"},
@@ -540,7 +540,7 @@
   "fbt-meal-entertainment": {
     "checked": "2026-11-17",
     "function": "fbtMealEntertainment",
-    "example": "Under the 50/50 split method, {call.0.expenses} of meal entertainment expenses has a {result.taxableValue} taxable value for the FBT year ending 31 March {call.1.ended|n}.",
+    "example": "Under the split method, {call.0.expenses} of meal entertainment expenses has a {result.taxableValue} taxable value for the {call.1.ended|n} FBT year.",
     "rows": [
       {"case": "The ATO’s FBT return example 18: $4,000 at 50%", "input": "50/50 split, expenses $4,000.00", "call": [{"method": "split", "expenses": "4000", "registerBenefits": "0", "registerTotal": "0", "firstYear": "2027", "earlier": []}, {"ended": "2027"}], "result": {"taxableValue": 2000}, "output": "Taxable value $2,000.00"},
       {"case": "Half a cent rounds up", "input": "50/50 split, expenses $0.01", "call": [{"method": "split", "expenses": "0.01", "registerBenefits": "0", "registerTotal": "0", "firstYear": "2027", "earlier": []}, {"ended": "2027"}], "result": {"taxableValue": 0.01}, "output": "Taxable value $0.01"},
