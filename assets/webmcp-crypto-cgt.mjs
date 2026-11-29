@@ -9,9 +9,9 @@
 /** An object without its undefined values, so a fact left out stays out of the command's call. @param {Record<string, unknown>} x */
 const stated = (x) => Object.fromEntries(Object.entries(x).filter(([, value]) => value !== undefined));
 
-/** @param {ToolKit} kit @param {BusinessCalculators['cryptoCgt']} cryptoCgt @param {readonly string[]} years */
-export function cryptoCgtTool(kit, cryptoCgt, years) {
-  const { tool, text, choice, record, CALCULATORS } = kit;
+/** The tool's input schema. @param {ToolKit} kit @param {readonly string[]} years */
+function inputSchema(kit, years) {
+  const { text, choice, record } = kit;
   const name = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('string'), description: `${what}, not blank.` });
   const units = text('units', 'Units of the crypto asset, above 0, at most 6 decimal places.');
   const cost = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
@@ -42,6 +42,48 @@ export function cryptoCgtTool(kit, cryptoCgt, years) {
     received,
   }, ['event', 'asset', 'date', 'units', 'capitalProceeds']);
   const other = (/** @type {string} */ what) => cost(`${what} from other CGT events this year; 0 when omitted`);
+  return record({
+    incomeYear: choice([...years], `Income year, ${years[0]} or ${years.at(-1)}.`),
+    entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'],
+      'The taxpayer: an individual or trust has a 50% discount, a complying super fund 33 1/3%, a company none (s 115-100).'),
+    identification: choice(['first_in_first_out', 'selected'], 'How parcels are matched; first_in_first_out when omitted.'),
+    parcels: { type: 'array', maxItems: 1000, items: parcel, description: 'Each parcel held, 1 to 1,000.' },
+    disposals: { type: 'array', maxItems: 1000, items: disposal, description: 'Each disposal, 1 to 1,000.' },
+    otherDiscountCapitalGains: other('Discount capital gains'), otherCapitalGains: other('Other capital gains'),
+    otherCapitalLosses: other('Capital losses'),
+    priorNetCapitalLosses: cost('Net capital losses carried forward from earlier years; 0 when omitted'),
+    scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
+  }, ['incomeYear', 'entity', 'parcels', 'disposals']);
+}
+
+/** The command's call from the tool's input: facts left out take the page's defaults. @param {Record<string, any>} input */
+function call(input) {
+  const holding = (/** @type {Record<string, any>} */ p, /** @type {boolean} */ bought) => ({
+    parcel: p.parcel, asset: p.asset, units: p.units, acquisition_cost: p.acquisitionCost, market_value: p.marketValue,
+    incidental_costs: p.incidentalCosts ?? (bought ? '0' : undefined), personal_use: p.personalUse });
+  return {
+    entity: input.entity, identification: input.identification ?? 'first_in_first_out',
+    parcels: input.parcels.map((/** @type {Record<string, any>} */ p) => stated({ ...holding(p, p.how === 'purchase'), acquired: p.acquired, how: p.how })),
+    disposals: input.disposals.map((/** @type {Record<string, any>} */ d) => stated({
+      event: d.event, asset: d.asset, date: d.date, units: d.units, capital_proceeds: d.capitalProceeds, incidental_costs: d.incidentalCosts ?? '0',
+      parcels: d.parcels, received: d.received && stated(holding(d.received, true)) })),
+    other_discount_capital_gains: input.otherDiscountCapitalGains ?? '0', other_capital_gains: input.otherCapitalGains ?? '0',
+    other_capital_losses: input.otherCapitalLosses ?? '0', prior_net_capital_losses: input.priorNetCapitalLosses ?? '0',
+    year: input.incomeYear, scope_confirmed: input.scopeConfirmed ?? true };
+}
+
+/** The tool's answer from the command's result. @param {ReturnType<BusinessCalculators['cryptoCgt']>} r @param {string} calculators */
+function answer(r, calculators) {
+  const a = r.amounts;
+  return { incomeYear: r.period, totalCapitalGains: a.total_capital_gains, capitalLosses: a.capital_losses, discount: a.discount,
+    netCapitalGain: a.net_capital_gain, netCapitalLoss: a.net_capital_loss, netCapitalLossesCarriedForward: a.net_capital_losses_carried_forward,
+    ordinaryIncome: a.ordinary_income, matches: r.matches, holdings: r.holdings, amounts: a, currency: 'AUD',
+    source: `${calculators}crypto-cgt/` };
+}
+
+/** @param {ToolKit} kit @param {BusinessCalculators['cryptoCgt']} cryptoCgt @param {readonly string[]} years */
+export function cryptoCgtTool(kit, cryptoCgt, years) {
+  const { tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_crypto_cgt',
     title: 'Crypto CGT calculator',
@@ -51,36 +93,7 @@ export function cryptoCgtTool(kit, cryptoCgt, years) {
       + 'and a gain is discounted when held at least 12 months, counting neither the day acquired nor the day of the event (s 115-25(1)). '
       + 'A personal use asset\'s loss is disregarded, as is its gain where it cost $10,000 or less. A parcel received as staking rewards or '
       + 'an airdrop takes the market value given. It refuses an asset acquired on or before 21 September 1999. Amounts in AUD.',
-    inputSchema: record({
-      incomeYear: choice([...years], `Income year, ${years[0]} or ${years.at(-1)}.`),
-      entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'],
-        'The taxpayer: an individual or trust has a 50% discount, a complying super fund 33 1/3%, a company none (s 115-100).'),
-      identification: choice(['first_in_first_out', 'selected'], 'How parcels are matched; first_in_first_out when omitted.'),
-      parcels: { type: 'array', maxItems: 1000, items: parcel, description: 'Each parcel held, 1 to 1,000.' },
-      disposals: { type: 'array', maxItems: 1000, items: disposal, description: 'Each disposal, 1 to 1,000.' },
-      otherDiscountCapitalGains: other('Discount capital gains'), otherCapitalGains: other('Other capital gains'),
-      otherCapitalLosses: other('Capital losses'),
-      priorNetCapitalLosses: cost('Net capital losses carried forward from earlier years; 0 when omitted'),
-      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['incomeYear', 'entity', 'parcels', 'disposals']),
-    run(input) {
-      const holding = (/** @type {Record<string, any>} */ p, /** @type {boolean} */ bought) => ({
-        parcel: p.parcel, asset: p.asset, units: p.units, acquisition_cost: p.acquisitionCost, market_value: p.marketValue,
-        incidental_costs: p.incidentalCosts ?? (bought ? '0' : undefined), personal_use: p.personalUse });
-      const r = cryptoCgt({
-        entity: input.entity, identification: input.identification ?? 'first_in_first_out',
-        parcels: input.parcels.map((/** @type {Record<string, any>} */ p) => stated({ ...holding(p, p.how === 'purchase'), acquired: p.acquired, how: p.how })),
-        disposals: input.disposals.map((/** @type {Record<string, any>} */ d) => stated({
-          event: d.event, asset: d.asset, date: d.date, units: d.units, capital_proceeds: d.capitalProceeds, incidental_costs: d.incidentalCosts ?? '0',
-          parcels: d.parcels, received: d.received && stated(holding(d.received, true)) })),
-        other_discount_capital_gains: input.otherDiscountCapitalGains ?? '0', other_capital_gains: input.otherCapitalGains ?? '0',
-        other_capital_losses: input.otherCapitalLosses ?? '0', prior_net_capital_losses: input.priorNetCapitalLosses ?? '0',
-        year: input.incomeYear, scope_confirmed: input.scopeConfirmed ?? true });
-      const a = r.amounts;
-      return { incomeYear: r.period, totalCapitalGains: a.total_capital_gains, capitalLosses: a.capital_losses, discount: a.discount,
-        netCapitalGain: a.net_capital_gain, netCapitalLoss: a.net_capital_loss, netCapitalLossesCarriedForward: a.net_capital_losses_carried_forward,
-        ordinaryIncome: a.ordinary_income, matches: r.matches, holdings: r.holdings, amounts: a, currency: 'AUD',
-        source: `${CALCULATORS}crypto-cgt/` };
-    },
+    inputSchema: inputSchema(kit, years),
+    run: (input) => answer(cryptoCgt(call(input)), CALCULATORS),
   });
 }

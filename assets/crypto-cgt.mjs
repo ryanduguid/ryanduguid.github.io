@@ -358,9 +358,9 @@ function amounts(pieces, others, fraction, parcels, first) {
  *   netCapitalGain: number, netCapitalLoss: number, carriedForward: number, matches: MatchRow[], holdings: HoldingRow[]}} CryptoCgtResult
  */
 
-/** The capital gains and losses on crypto asset parcels and the year's net capital gain or loss, from the command's call.
- * @param {Record<string, unknown>} call @returns {CryptoCgtResult} */
-export function cryptoCgt(call) {
+/** The command's call read and checked: the year and its first and last days, the entity's discount fraction, the other amounts,
+ * the parcels (with those received in swaps) and the disposals. @param {Record<string, unknown>} call */
+function readCall(call) {
   const fields = readFields(call, 'cgt-crypto', PARAMS);
   const year = scope(fields, CRYPTO_CGT_YEARS);
   const first = Date.UTC(Number(year.slice(0, 4)), 6, 1) / 86400000;
@@ -391,7 +391,12 @@ export function cryptoCgt(call) {
   }
   const late = disposals.find((d) => d.date > last);
   if (late) conflict(`disposal ${late.n}: its contract is after the ${year} income year ended (s 104-10(3)).`);
+  return { year, first, last, fraction, company, others, parcels, disposals };
+}
 
+/** Each disposal matched in date order to the parcels it takes, as pieces with their gain or loss, and what each parcel still holds.
+ * @param {Parcel[]} parcels @param {Disposal[]} disposals @param {boolean} company @param {number} first @param {number} last */
+function match(parcels, disposals, company, first, last) {
   const held = parcels.map((p) => new Left(p.units, [p.base]));
   const order = parcels.map((_, i) => i).sort((a, b) => /** @type {Parcel} */ (parcels[a]).acquired - /** @type {Parcel} */ (parcels[b]).acquired);
   /** @type {Piece[]} */
@@ -423,6 +428,14 @@ export function cryptoCgt(call) {
     }
     personalUse(piece);
   }
+  return { pieces, held };
+}
+
+/** The capital gains and losses on crypto asset parcels and the year's net capital gain or loss, from the command's call.
+ * @param {Record<string, unknown>} call @returns {CryptoCgtResult} */
+export function cryptoCgt(call) {
+  const { year, first, last, fraction, company, others, parcels, disposals } = readCall(call);
+  const { pieces, held } = match(parcels, disposals, company, first, last);
   const shownAmounts = amounts(pieces, others, fraction, parcels, first);
   const number = (/** @type {string} */ key) => Number(shownAmounts[key]);
   return {
