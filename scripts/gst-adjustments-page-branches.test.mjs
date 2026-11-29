@@ -4,12 +4,19 @@
 // The GST adjustments page's form reading, wording and result rows on the paths its opening example
 // does not take: each worksheet's other outcomes, the optional fields and the fallbacks for an entry
 // the page cannot word. Every amount agrees with the australian-accounting v1.4.0 release binary's
-// command on the same input. The GST margin scheme page's rows for a valuation and for conditions not met follow.
+// command on the same input. The GST margin scheme page's rows for a valuation and for conditions not met follow,
+// then rows and refusals of the company tax, non-commercial losses, PSI, Payday Super cashflow and pension
+// minimum pages that other suites do not reach.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText } from '../assets/gst-adjustments-page.mjs';
 import { MARGIN_INTERESTS, gstMarginScheme, gstMarginSchemeResult } from '../assets/gst-margin-scheme.mjs';
+import { companyTax, companyTaxResult } from '../assets/company-tax.mjs';
+import { nonCommercialLosses } from '../assets/non-commercial-losses.mjs';
+import { psiDeterminationResult } from '../assets/psi-determination.mjs';
+import { CASHFLOW_QUARTERS, cashflowInputsText, paydayCashflow, paydayCashflowResult } from '../assets/payday-cashflow.mjs';
+import { pensionMinimum, pensionMinimumResult } from '../assets/pension-minimum.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 const FORM = readFileSync('_includes/calculators/gst-adjustments.html', 'utf8');
@@ -142,4 +149,94 @@ test('the margin scheme page names each condition not met and charges GST on the
     rows.get('GST on the sale, 1/11 of the GST-inclusive price')], ['Condition not met', 'Condition not met', '$17,272.73']);
   assert.throws(() => gstMarginScheme({ ...SALE, part: '0' }), { message: 'Enter this sale’s part and the whole as more than 0.' });
   assert.throws(() => gstMarginScheme({ ...SALE, whole: '0' }), { message: 'Enter this sale’s part and the whole as more than 0.' });
+});
+
+const year = (turnover, assessable, passive) => ({ turnover, assessable, passive });
+const COMPANY = { ...year('1000000', '1000000', '100000'), taxable: '100000', existed: true, prior: year('1000000', '1000000', '100000'),
+  dividend: '7500', franking: '100', marginal: '0' };
+// Section 23AA: passive income over 80% of assessable income fails the base rate entity test on its own,
+// and with turnover at $50 million or more fails both; nil assessable income has no passive share to state.
+test('the company tax page words a failed passive income test, both tests failed and nil assessable income', () => {
+  const passive = companyTaxResult({ ...COMPANY, ...year('1000000', '1000000', '900000') }, aud);
+  assert.deepEqual(passive.rows[0], ['Company tax rate: 30%', 'Not a base rate entity: base rate entity passive income is over 80% of '
+    + 'assessable income (paragraph 23AA(a)), with passive income 90.00% of assessable income']);
+  // 30% of $100,000; the previous year passes, so the dividend is franked at 25%: $7,500 x 25/75 = $2,500.
+  assert.deepEqual([passive.rows[1][1], passive.rows[4][1]], ['$30,000.00', '$2,500.00']);
+  assert.equal(companyTax({ ...COMPANY, ...year('50000000', '1000000', '900000') }).entity, 'both');
+  const nil = companyTaxResult({ ...COMPANY, ...year('1000000', '0', '0') }, aud);
+  assert.match(nil.inputs, /^this year aggregated turnover \$1,000,000\.00, assessable income \$0\.00, base rate entity passive income \$0\.00, taxable income/);
+  assert.doesNotMatch(nil.rows[0][1], /with passive income/);
+  assert.match(companyTaxResult({ ...COMPANY, existed: false }, aud).inputs, /; previous year the company did not exist; dividend /);
+});
+
+// The command refuses an amount that is not text, and text longer than 8,192 bytes, before reading it.
+test('the non-commercial losses calculation refuses amounts that are not text or too long', () => {
+  const call = (extra) => ({ year: '2025-26', activity: 'other', assessable_income: '9000', deductions: '10000', brought_forward: '0',
+    part_year: false, earlier_years: [null, null, null, null], real_property_value: '0', other_assets_value: '0', taxable_income: '50000',
+    business_losses: '1000', assessable_fhss_released_amount: '0', reportable_fringe_benefits: '0', reportable_super_contributions: '0',
+    total_net_investment_loss: '0', net_exempt_income: '0', ...extra });
+  assert.throws(() => nonCommercialLosses(call({ deductions: 10000 })), { code: 'input.amount_invalid' });
+  // A list is not text either, even one whose only item would be unreadable text.
+  assert.throws(() => nonCommercialLosses(call({ deductions: ['x'] })), { code: 'input.amount_invalid' });
+  assert.throws(() => nonCommercialLosses(call({ taxable_income: 50000 })), { code: 'input.signed_amount_invalid' });
+  assert.throws(() => nonCommercialLosses(call({ deductions: '1'.repeat(8193) })), { code: 'input.decimal_too_long' });
+});
+
+const PSI_FORM = readFileSync('_includes/calculators/psi-determination.html', 'utf8');
+test('the PSI page restates ticked payer answers, an apprentice, premises, an agent and income not mainly for personal effort', () => {
+  const ticked = ['associate-1', 'offer-1', 'premises-times', 'premises-clients'];
+  const r = psiDeterminationResult(formReader(PSI_FORM, { apprentice: 'yes', agent: 'yes', commission: '500', principal: '2000' }),
+    (name) => ticked.includes(name), aud);
+  assert.match(r.inputs, /; payer 1 \$18,000\.00, ticked: an associate, won by a public offer; principal work by others \$0\.00, an apprentice; /);
+  assert.match(r.inputs, /; business premises conditions: at all times, separate from payers’ premises; an agent paid \$500\.00 in commission or performance fees of \$2,000\.00 from the principal$/);
+  assert.equal(psiDeterminationResult(formReader(PSI_FORM, { mainly: 'no' }), () => false, aud).inputs,
+    'Received by the individual as a contractor, not mainly a reward for personal efforts or skills');
+  // A PSB determination settles it (s 87-60), so the payer and business tests are not restated.
+  assert.equal(psiDeterminationResult(formReader(PSI_FORM, { determination: 'yes' }), () => false, aud).inputs,
+    'Received by the individual as a contractor, mainly a reward for personal efforts or skills, a PSB determination');
+});
+
+const CASHFLOW_FORM = readFileSync('_includes/calculators/payday-cashflow.html', 'utf8');
+const cashflow = (changes) => paydayCashflowResult(formReader(CASHFLOW_FORM, changes), aud);
+test('the cashflow page names one or more paydays whose due date turns on 24 or 31 December', () => {
+  const tail = ', the due date depends on whether 24 or 31 December, part-day holidays, are business days; the date shown is the earliest possible';
+  const fortnightly = cashflow({ quarter: '2', cycle: 'fortnightly', 'first-payday': '2026-10-08' });
+  assert.equal(fortnightly.note, `For the 17 December 2026 payday${tail}`);
+  assert.deepEqual(fortnightly.rows.at(-2), ['Peak held', '12 January 2027 to 27 January 2027, 16 days']);
+  assert.equal(cashflow({ quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' }).note, `For the 17 December 2026 and 24 December 2026 paydays${tail}`);
+  // An exported reader given a quarter the page does not offer states it as given.
+  assert.match(cashflowInputsText({ quarter: 'Q9', cycle: 'weekly', firstPayday: '2026-07-02', earnings: '1000' }, aud), /^Q9, paid weekly from 2 July 2026,/);
+});
+
+// The 7 business days after a payday end well before the 28th of the month after the quarter, so no
+// count of days the page states is ever 1: it always says 'days'.
+test('every payday and peak in each quarter, cycle and first payday is more than 1 day before the quarterly date', () => {
+  const spans = { weekly: 7, fortnightly: 14, monthly: 28 };
+  let least = Infinity;
+  for (const quarter of Object.keys(CASHFLOW_QUARTERS)) {
+    for (const [cycle, span] of Object.entries(spans)) {
+      for (let i = 0; i < span; i += 1) {
+        const firstPayday = new Date(Date.parse(`${CASHFLOW_QUARTERS[quarter].from}T00:00:00Z`) + i * 86400000).toISOString().slice(0, 10);
+        const r = paydayCashflow({ quarter, cycle, firstPayday, earnings: '1000' });
+        least = Math.min(least, r.peakDays, ...r.paydays.map((p) => p.daysEarlier));
+      }
+    }
+  }
+  assert.ok(least > 1, `least ${least}`);
+});
+
+const PENSION_FORM = readFileSync('_includes/calculators/pension-minimum.html', 'utf8');
+const pension = (changes) => pensionMinimumResult(formReader(PENSION_FORM, changes), aud);
+// SIS Regulations Schedule 7: 5% under 75; a pension starting on or after 1 June needs nothing (cl 4);
+// one starting on 29 February 2028 counts 123 of 2027-28's 366 days (cl 3): $600,000 x 5% x 123/366 =
+// $10,081.97, $10,080 to the nearest $10.
+test('the pension minimum page works a leap year, a June start and refuses an unreadable start or input', () => {
+  assert.deepEqual(pension({ year: '2027-28', started: '2028-02-29' }).rows.slice(2),
+    [['Days counted', '123 of 366'], ['Minimum before rounding', '$10,081.97'], ['Minimum annual payment, to the nearest $10', '$10,080.00']]);
+  assert.deepEqual(pension({ year: '2027-28', started: '' }).rows[2], ['Days counted', 'All 366']);
+  assert.equal(pension({ started: '2027-06-01' }).note, 'Nothing is required for a pension starting on or after 1 June, in the last 30 days of the year');
+  assert.throws(() => pension({ started: 'x' }), { code: 'input.day_count_invalid' });
+  for (const given of [null, [], 'x']) assert.throws(() => pensionMinimum(given), { code: 'input.not_object' }, String(given));
+  assert.throws(() => pensionMinimum({ account_balance: '1'.repeat(8193), age: 70, days: 365, year: '2025-26', scope_confirmed: true }),
+    { code: 'input.decimal_too_long' });
 });
