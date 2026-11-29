@@ -159,7 +159,7 @@ function measures(facts) {
   try {
     r = incomeTests(parts);
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const { message } = /** @type {Error} */ (error);
     refuseGovernmentSuper(/cannot exceed/.test(message) ? 'income_tests.components_inconsistent' : 'input.amount_invalid', message);
   }
   const values = [r.taxableWithoutFhss, r.fringeTotal, r.adjustedFringe, r.losses, r.contributions, r.adjustedTaxableIncome,

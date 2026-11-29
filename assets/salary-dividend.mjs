@@ -98,7 +98,8 @@ function unrounded(salary, profit, other, y) {
 export function largestSalary(profit, y) {
   let salary = Math.min(Math.floor(profit * 1000 / (1000 + y.tenths)), profit);
   if (salary > y.cap) salary = Math.max(y.cap, profit - superGuaranteeOn(y.cap, y));
-  while (salary > 0 && salary + superGuaranteeOn(salary, y) > profit) salary -= 1;
+  // Neither estimate overshoots: the first is at most profit ÷ (1 + rate), whose super rounds to at most the
+  // remainder, and the capped one leaves exactly the cap's super.
   while (salary + 1 + superGuaranteeOn(salary + 1, y) <= profit) salary += 1;
   return salary;
 }
