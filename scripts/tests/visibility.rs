@@ -1158,3 +1158,74 @@ fn prompts_with_a_repeated_id_are_refused() {
         "{error}"
     );
 }
+
+/// A temporary site root holding only `prompts.json` with `text`.
+fn root_with_prompts(text: &str) -> tempfile::TempDir {
+    let root = tempfile::tempdir().unwrap();
+    let dir = root.path().join("docs/visibility-benchmark");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("prompts.json"), text).unwrap();
+    root
+}
+
+/// A prompt file that is not an object, or names a prompt by a non-string id, is refused.
+#[test]
+fn malformed_prompt_files_are_refused() {
+    let error = load_prompts(root_with_prompts("[]").path()).unwrap_err();
+    assert_eq!(error, "TypeError: 'list' object is not subscriptable");
+    let error = load_prompts(root_with_prompts(r#"{"prompts": [{"id": 1}]}"#).path()).unwrap_err();
+    assert_eq!(error, "TypeError: prompt id 1 is not a string");
+}
+
+/// An observation without `cited_urls` fails, and a factual error against a prompt that
+/// declares no common errors is undeclared.
+#[test]
+fn citations_are_required_and_errors_need_a_declaration() {
+    let mut capture = base_capture();
+    unset(observation(&mut capture, 0), "cited_urls");
+    expect(
+        "no citations",
+        &failures_for(&capture),
+        "cited_urls must be a list, empty when none were shown",
+    );
+
+    let mut prompts = prompts();
+    let (_, branded) = prompts.iter_mut().find(|(id, _)| id == BRANDED_ID).unwrap();
+    unset(branded, "common_errors");
+    let mut capture = base_capture();
+    set(
+        observation(&mut capture, 0),
+        "factual_errors",
+        json(r#"["wrong-year"]"#),
+    );
+    let failures = check_capture_data("capture.json", &capture, &prompts).unwrap();
+    expect(
+        "undeclared error",
+        &failures,
+        &format!("factual error 'wrong-year' is not declared for {BRANDED_ID}"),
+    );
+}
+
+/// A capture without observations, and observations with no known prompt, add nothing.
+#[test]
+fn summary_skips_captures_and_observations_it_cannot_place() {
+    let captures = [
+        json("{}"),
+        json(r#"{"observations": [{"system": "Test Assistant"}, {"prompt_id": "P0-absent"}]}"#),
+    ];
+    let summary = summarise(&captures, &prompts(), false).unwrap();
+    assert!(
+        summary.contains("\nNo observations to summarise.\n"),
+        "{summary}"
+    );
+}
+
+/// With no options and no captures folder, the command checks nothing and passes.
+#[test]
+fn the_default_check_passes_when_no_captures_are_stored() {
+    let prompts =
+        std::fs::read_to_string(repository().join("docs/visibility-benchmark/prompts.json"))
+            .unwrap();
+    let root = root_with_prompts(&prompts);
+    assert_eq!(site_tools::visibility::run(root.path(), &[]), Ok(0));
+}

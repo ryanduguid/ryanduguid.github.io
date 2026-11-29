@@ -75,6 +75,10 @@ The income requirement adds back the business losses and takes out the first hom
 
 Calculate Enter the inputs and calculate.
 
+## Worked example
+
+An Australian resident sole trader claiming the small business income tax offset, with no study loan and $20,000.00 of profit on top of $60,000.00 of wages in 2026-27, has $5,939.00 a year of tax on that profit to set aside, or $1,484.75 a quarter. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

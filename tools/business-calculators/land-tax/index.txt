@@ -54,6 +54,10 @@ The land tax calculator applies the scale for the rates and owner you choose. It
 
 Joint ownership, grouping of related companies and the apportionment of the tax between properties are not computed either. Confirm the figure with the revenue office’s own calculator or assessment notice before relying on it.
 
+## Worked example
+
+As at 16 November 2026, New South Wales land tax at the general rates on a $1,100,000 land value, averaged over three years, is $500 for the land tax year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
