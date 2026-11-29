@@ -94,6 +94,8 @@ pub const CHECKS: &[Check] = &[
     ]),
     Check::External(&["node", "--test", "scripts/fhss-work-pcg-branches.test.mjs"]),
     Check::External(&["node", "--test", "scripts/page-dom.test.mjs"]),
+    Check::External(&["node", "--test", "scripts/cash-chart.test.mjs"]),
+    Check::External(&["node", "--test", "scripts/theme-boot.test.mjs"]),
     Check::External(&["node", "--test", "scripts/webmcp-branches.test.mjs"]),
     Check::External(&[
         "node",
@@ -105,7 +107,9 @@ pub const CHECKS: &[Check] = &[
 ];
 
 /// The steps before the checked tree exists, in order, around the Jekyll build.
-pub const BEFORE_BUILD: [Check; 2] = [
+pub const BEFORE_BUILD: [Check; 3] = [
+    // The worked examples are Jekyll data, so the build must read current ones.
+    Check::Tool(&["build_calculator_examples", "--check"]),
     Check::Tool(&["build_ozzit_reference", "--check"]),
     // The effective life pages are committed output; Jekyll must build current ones.
     Check::Tool(&["build_effective_life_pages", "--check"]),

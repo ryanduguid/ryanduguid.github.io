@@ -69,6 +69,10 @@ The tax and PAYG estimates assume one employer, a salary paid evenly over the fu
 
 Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
 
+## Worked example
+
+A resident with no study loan, paid $75,000 a year plus super in 2025-26, takes home $60,212 after $13,288 of income tax and $1,500 of Medicare levy. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

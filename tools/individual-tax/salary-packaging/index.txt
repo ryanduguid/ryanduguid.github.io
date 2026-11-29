@@ -50,6 +50,10 @@ The calculator covers the FBT years ending 31 March 2023 to 2027, for one employ
 
 Confirm the figures with your employer’s salary packaging provider or a registered tax agent.
 
+## Worked example
+
+A resident employee of a public benevolent institution or health promotion charity with no study loan, on $70,000.00 in 2026-27, who packages $15,899.93 of type 2 benefits fills the $30,000.00 grossed-up cap and saves $5,291.50 of tax. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
