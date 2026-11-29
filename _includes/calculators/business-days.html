@@ -1,5 +1,5 @@
 <section class="business-calculator" id="business-days">
-<form class="calculator-split" data-calculator="business-days" data-holidays="{{ site.data.payday_super_business_days.non_business_days | jsonify | escape }}">
+<form method="dialog" class="calculator-split" data-calculator="business-days" data-holidays="{{ site.data.payday_super_business_days.non_business_days | jsonify | escape }}">
 <fieldset disabled><legend>Business days inputs, 2026 and 2027</legend><div class="form-grid"><fieldset class="field"><legend>Work out</legend>
 <label><input type="radio" name="mode" value="count" checked /> Business days between 2 dates</label>
 <label><input type="radio" name="mode" value="add" /> The date a number of business days after the start</label>

@@ -3,13 +3,18 @@
 
 // WebMCP calculator tool inputs that scripts/webmcp-tools.test.mjs does not send: conditional
 // fields given without their condition, duty cases the grant tool does not compute, plug-in hybrid
-// cars, parking by spaces, business premises, home absences and statement penalties without a shortfall.
+// cars, parking by spaces, business premises, home absences and statement penalties without a shortfall;
+// a home not moved into as soon as practicable, a company's gain, the PCG 2021/4 tools' schema limits and
+// a whole entitlement returned; and the super lump sum withholding page's note for each payee.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as calculate from '../assets/business-calculators.mjs';
 import { calculatorTools, governmentSuperTools, individualTaxTools } from '../assets/webmcp-tools.mjs';
 import { engines as individualEngines } from '../assets/individual-tax-results.mjs';
 import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
+import { readFileSync } from 'node:fs';
+import { superWithholding, superWithholdingResult } from '../assets/super-withholding.mjs';
+import { aud, formReader } from './form-fields.mjs';
 
 const tools = calculatorTools(calculate);
 
@@ -194,4 +199,67 @@ test('the government super tool takes nil contributions and unknown cap answers 
   // A spouse's cap answers left out are unknown, which the spouse offset refuses.
   await assert.rejects(individual['government-super'].execute({ ...base, spouse: { contributions: '3000', assessableIncome: '30000' } }),
     { message: 'spouse non concessional within cap decides the spouse contribution offset and was not given.' });
+});
+
+// Settled 15 February 2018 and 15 March 2026, 2,951 days; moved in on 15 June 2018, not as soon as practicable, so the
+// 120 days before are not main residence days (ITAA 1997 s 118-135 not applying, s 118-185): $250,000 x 120 / 2,951 is
+// $10,166.05, discounted by half to $5,083.03.
+test('the CGT tool counts the days before a late move-in, refuses excluded homes and gives no tax estimate for a company', async () => {
+  const sale = { entity: 'individual', assetKind: 'home', purchaseContractDate: '2018-01-10', saleContractDate: '2026-02-01',
+    proceeds: '850000', purchasePrice: '600000' };
+  const home = { purchaseSettlementDate: '2018-02-15', saleSettlementDate: '2026-03-15', movedInDate: '2018-06-15' };
+  const late = await tools.cgt.execute({ ...sale, home: { ...home, movedInAsSoonAsPracticable: false } });
+  assert.deepEqual([late.ownershipDays, late.nonMainResidenceDays, late.totalCurrentYearGain, late.netCapitalGain], [2951, 120, '10166.05', '5083.03']);
+  assert.equal((await tools.cgt.execute({ ...sale, home })).netCapitalGain, '0.00');
+  assert.equal((await tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: false } })).netCapitalGain, '0.00');
+  await assert.rejects(tools.cgt.execute({ ...sale, home: { ...home, hasExclusions: true } }),
+    /^Error: This page does not work out a home on more than 2 hectares \(section 118-120\)/);
+  // A company's $100,000 gain on an asset held 6 years takes no discount, and no individual's tax estimate.
+  const company = await tools.cgt.execute({ entity: 'company', assetKind: 'investment', purchaseContractDate: '2020-02-03',
+    saleContractDate: '2026-02-02', proceeds: '500000', purchasePrice: '400000' });
+  assert.deepEqual([company.netCapitalGain, company.estimatedExtraTax], ['100000.00', null]);
+});
+
+test('the PCG 2021/4 tools score a whole entitlement returned and take only the years and recipients they can tax', async () => {
+  const whole = await tools['pcg-2021-4'].execute({ gateway1Passed: true, gateway2Passed: true, profitEntitlement: '600000',
+    returnedByIpp: '600000', taxPaid: '189367' });
+  assert.deepEqual([whole.returnedPercent, whole.factor1Score, whole.effectiveTaxRatePercent, whole.aggregateScore, whole.riskZone],
+    ['100.00', 1, null, null, 'green']);
+  // The allocation tool's schema admits only its table's years and the recipients it taxes, so every recipient it
+  // passes on is taxed: a year outside the table and an unused associate are refused before the calculation.
+  const allocation = { incomeYear: '2020-21', gateway1Passed: true, gateway2Passed: true, ipp: { firmIncome: '330000' } };
+  await assert.rejects(tools['pcg-2021-4-allocation'].execute({ ...allocation, incomeYear: '2019-20' }), /^Error: incomeYear does not match its description/);
+  await assert.rejects(tools['pcg-2021-4-allocation'].execute({ ...allocation, associates: [{ kind: 'none', firmIncome: '0' }] }),
+    /^Error: kind does not match its description/);
+  const alone = await tools['pcg-2021-4-allocation'].execute(allocation);
+  assert.deepEqual([alone.ipp, alone.associates], [{ taxCounted: '119167.00', rule: '85(a)' }, []]);
+});
+
+// Schedule 12 (Taxation Administration (Withholding Schedules) Instruments 2024, https://www.legislation.gov.au/F2024L00664/latest),
+// for the page's member, 62 when paid on 1 October 2026: only the $80,000 untaxed element is assessable, withheld at 15% plus
+// the 2% Medicare levy, $13,600, or 15% alone for a foreign resident, $12,000; without a TFN, 47%, $37,600, or 45% for a
+// foreign resident, $36,000.
+test('the super lump sum withholding page says how each payee is treated', () => {
+  const page = readFileSync('_includes/calculators/super-benefit-tax.html', 'utf8');
+  const result = (changes) => superWithholdingResult(formReader(page, { calc: 'withholding', tfn: 'yes', foreign: 'no', ...changes }), aud);
+  const shown = (changes) => {
+    const r = result(changes);
+    return [r.rows.at(-1)[1], r.note.replace(/^Aged 62 on the payment date, preservation age 59: /, ''), r.inputs.replace(/.*; /, '')];
+  };
+  assert.deepEqual(shown({}), ['$13,600.00', '60 or over, so only the untaxed element is assessable (ss 301-10 and 301-95); '
+    + 'Table A’s rate for each part, with the 2% Medicare levy', 'TFN given']);
+  assert.deepEqual(shown({ foreign: 'yes' }), ['$12,000.00', '60 or over, so only the untaxed element is assessable (ss 301-10 and 301-95); '
+    + 'Table A’s rate for each part, without the Medicare levy for a foreign resident', 'TFN given, foreign resident']);
+  assert.deepEqual(shown({ tfn: 'no' }), ['$37,600.00', 'no TFN: 47% with no offsets or Medicare levy, cents ignored', 'no TFN']);
+  assert.deepEqual(shown({ tfn: 'no', foreign: 'yes' }), ['$36,000.00', 'no TFN: 45% with no offsets or Medicare levy, cents ignored',
+    'no TFN, foreign resident']);
+  assert.equal(result({ recipient: 'rollover' }).note, 'a roll-over: 47% of the untaxed element above the untaxed plan cap left, nothing on the rest');
+  assert.equal(result({ recipient: 'rollover', tfn: 'no' }).note,
+    'a roll-over: 47% of the untaxed element above the untaxed plan cap left, nothing on the rest, cents ignored without a TFN');
+  assert.equal(result({ recipient: 'deceased_estate_trustee' }).note, 'nothing is withheld from a death benefit paid to the trustee of a deceased estate');
+  assert.equal(result({ recipient: 'death_benefits_dependant', tfn: 'no' }).note,
+    'A death benefit to a death benefits dependant is wholly tax free (s 302-60), so nothing is withheld');
+  for (const given of [null, [], 'payment', 5]) {
+    assert.throws(() => superWithholding(given), { code: 'input.not_object' }, JSON.stringify(given));
+  }
 });

@@ -1175,6 +1175,28 @@ fn structured_breadcrumb(
     }
 }
 
+/// Keep calculator figures in the browser: every form other than a search uses
+/// `method="dialog"`, which outside a dialog never submits, so a press before the script
+/// loads, or with scripts off, sends nothing. A `formmethod` would override it.
+pub fn check_form_submission(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
+    let dialog = |id: usize, name: &str| {
+        tree.attr(id, name)
+            .is_some_and(|method| method.eq_ignore_ascii_case("dialog"))
+    };
+    for form in tree.descendants(Tree::ROOT, Some("form"), false) {
+        if tree.attr(form, "role") != Some("search") && !dialog(form, "method") {
+            failures.push(format!(
+                "{rel}: a form that is not a search must use method=\"dialog\""
+            ));
+        }
+    }
+    for control in tree.descendants(Tree::ROOT, None, false) {
+        if tree.has_attr(control, "formmethod") && !dialog(control, "formmethod") {
+            failures.push(format!("{rel}: a control overrides its form's method"));
+        }
+    }
+}
+
 /// Open every tax and compliance answer with its checked fact and sources.
 pub fn check_question_answers(html: &str, rel: &str, failures: &mut Vec<String>) {
     if !regulatory_question_page(rel) || html.starts_with("---") {

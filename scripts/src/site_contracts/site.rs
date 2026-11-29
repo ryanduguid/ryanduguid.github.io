@@ -2000,10 +2000,15 @@ fn webpage_date_modified(html: &str, rel: &str, failures: &mut Vec<String>) -> O
 /// text and datetime, which is on or after its official comparison and on or before
 /// its dateModified; a page that states a read must show that date. A calculator citing
 /// no source shows Last reviewed. The hub lists every calculator page, shows the newest
-/// Last checked date, and its dateModified is on or after every calculator's.
+/// Last checked date, and its dateModified is on or after every calculator's. The
+/// homepage's business calculators link counts the calculator pages.
 pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static LISTED: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/([a-z0-9-]+)/""#).unwrap()
+    });
+    static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r#"href="/tools/business-calculators/">(\d+) business calculators"#)
+            .unwrap()
     });
     let mut failures = Vec::new();
     let hub_path = site_path(root, CALCULATOR_HUB_REL);
@@ -2018,8 +2023,19 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
         .captures_iter(&hub)
         .map(|c| c[1].to_owned())
         .collect();
+    let pages = glob_children(root, "tools/business-calculators", "index.html");
+    let count = pages.len().to_string();
+    let home = read_if_file(&site_path(root, "index.html"))?;
+    if HOME_COUNT
+        .captures(&home)
+        .is_none_or(|shown| shown[1] != count)
+    {
+        failures.push(format!(
+            "index.html: the business calculators link must count {count} pages"
+        ));
+    }
     let mut newest: Option<Date> = None;
-    for path in glob_children(root, "tools/business-calculators", "index.html") {
+    for path in pages {
         let rel = core::rel(&path, root);
         let slug = path
             .parent()

@@ -6,7 +6,9 @@
 // whose 40-digit product rounds up to a power of ten; the depreciation pools page's other outcomes
 // and the amounts, dates and fractions it refuses; and the tax invoice's refusals, its nil-GST RCTI and its
 // downloaded invoice without a number at GST-exclusive prices; and the income tax offsets' spouse income, notes and summary;
-// and finance schedules at nil interest, at exactly 100% a year and solved for the number of payments.
+// and finance schedules at nil interest, at exactly 100% a year and solved for the number of payments; the business days
+// page's other places, modes and refusals; the casual and overtime pay page's leave and quarterly rows; and the FBT
+// forms' electric car inputs line, missing register fields and unknown valuation rules.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,6 +19,10 @@ import { paydaySuperCharge, paydaySuperDue, sgcPaydayResult } from '../assets/sg
 import { invoiceAsHtml, taxInvoice } from '../assets/tax-invoice.mjs';
 import { incomeTaxOptions, optionInputs, optionNotes } from '../assets/income-tax-options.mjs';
 import { financeResult, financeSchedule } from '../assets/finance-schedule.mjs';
+import * as calculations from '../assets/business-calculators.mjs';
+import { businessDays, businessDaysResult, parseHolidays } from '../assets/business-days.mjs';
+import { casualOvertime, casualOvertimeResult } from '../assets/casual-overtime.mjs';
+import { fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
@@ -240,4 +246,74 @@ test('solving for the number of payments leaves the count out of the payments an
   assert.equal(r.inputs, 'amount financed $1,000.00, 0% annual nominal rate, monthly payments of $100.00 in arrears, '
     + 'balloon 10% of the amount financed, starting 1 July 2026; working out the number of payments');
   assert.deepEqual([r.rows[2], r.principal, r.note], [['Number of payments', '9'], 2, undefined]);
+});
+
+const holidays = parseHolidays(JSON.stringify(JSON.parse(readFileSync('_data/payday_super_business_days.json', 'utf8')).non_business_days));
+
+// Thursday 24 December 2026, 3 business days on in any state: Friday 25 December and Monday 28 December are
+// skipped, so Tuesday 29, Wednesday 30 and Thursday 31 December. Monday 5 January 2026 less 1 is Friday 2 January.
+test('the business days page counts on and back in words, for any state, and names each holiday skipped', () => {
+  const on = businessDaysResult({ mode: 'add', place: 'any', start: '2026-12-24', end: '', count: '3' }, holidays);
+  assert.equal(on.inputs, 'any state or territory, start 24 December 2026, 3 business days on');
+  assert.deepEqual(on.rows, [['3 business days after the start', '31 December 2026'], ['Weekday public holidays skipped',
+    '25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed))']]);
+  assert.match(on.note, /^A public holiday throughout any one state or territory is skipped/);
+  const back = businessDaysResult({ mode: 'subtract', place: 'NSW', start: '2026-01-05', end: '', count: '1' }, holidays);
+  assert.equal(back.inputs, 'New South Wales, start 5 January 2026, 1 business day back');
+  assert.deepEqual(back.rows, [['1 business day before the start', '2 January 2026'], ['Weekday public holidays skipped', 'none']]);
+  assert.match(back.note, /^Part-day and regional holidays count as business days/);
+  // A count needs an end date, and 2 holidays on one day are named once, by the first.
+  assert.throws(() => businessDays({ mode: 'count', place: 'VIC', start: '2026-03-02' }, holidays), { message: 'Enter the end date as a date.' });
+  const sameDay = [{ date: '2026-03-03', name: 'First', jurisdictions: ['NSW'] }, { date: '2026-03-03', name: 'Second', jurisdictions: ['VIC'] }];
+  assert.deepEqual(businessDays({ mode: 'count', place: 'any', start: '2026-03-02', end: '2026-03-04' }, sameDay),
+    { days: 1, date: null, skipped: [{ date: '2026-03-03', name: 'First' }] });
+});
+
+// The super guarantee is 12% from 1 July 2025 (the ATO's 'Super guarantee',
+// https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee). At $30 an hour,
+// paid 30 June 2026 under the quarterly rules: $30 ordinary, $45 at 150%, $30 of leave and its 17.5% loading of $5.25 for lost
+// overtime, $110.25 gross; the loading is not ordinary time earnings, so $105 and super of $12.60. Paid 1 July 2026: 30 hours
+// $900, 5 at 150% $225, 3 overtime hours at 175% $157.50, 2 hours of leave $60 and its loading $10.50, $1,353 gross; less
+// the overtime, $1,195.50 of qualifying earnings and super of $143.46.
+test('the casual and overtime pay page shows leave and its loading, and names the rules each payday falls under', () => {
+  const coHtml = readFileSync('_includes/calculators/casual-overtime.html', 'utf8');
+  const result = (changes) => casualOvertimeResult(formReader(coHtml, changes), aud);
+  const quarterly = result({ payday: '2026-06-30', casual: '0', ordinary: '1', leave: '1', 'leave-loading': '17.5', 'leave-overtime': 'yes',
+    'line1-hours': '1', 'line2-hours': '' });
+  assert.equal(quarterly.inputs, 'payday 30 June 2026; base rate $30.00 an hour; 1 ordinary hour; 1 hour at 150%, ordinary hours; '
+    + '1 hour of annual leave with 17.5% loading for lost overtime');
+  assert.deepEqual(quarterly.rows, [['Ordinary hours at the base rate', '$30.00'], ['1 hour at 150%, ordinary hours', '$45.00'],
+    ['Annual leave at the base rate', '$30.00'], ['Leave loading, for lost overtime, not ordinary time earnings', '$5.25'],
+    ['Gross pay', '$110.25'], ['Ordinary time earnings', '$105.00'], ['Super guarantee at 12% of ordinary time earnings', '$12.60']]);
+  assert.equal(quarterly.note, 'Paid by 30 June 2026: the quarterly super guarantee rules apply to this pay');
+  const payday = result({ payday: '2026-07-01', casual: '0', leave: '2', 'leave-loading': '17.5', 'leave-overtime': 'no' });
+  assert.deepEqual(payday.rows.slice(3), [['Annual leave at the base rate', '$60.00'], ['Leave loading', '$10.50'], ['Gross pay', '$1,353.00'],
+    ['Qualifying earnings, the ordinary time earnings in this pay', '$1,195.50'], ['Super guarantee at 12% of qualifying earnings', '$143.46']]);
+  assert.match(payday.note, /^Paid from 1 July 2026: under Payday Super/);
+  // An agent passing a number, not text, is refused as any other unreadable rate.
+  assert.throws(() => casualOvertime({ payday: '2026-07-10', base_rate: 30, casual_loading: '0', ordinary_hours: '0', lines: [], leave_hours: '0',
+    leave_loading: '0', leave_loading_overtime: false }), { message: 'Enter the base hourly rate in dollars from 0.01 to 10000, with no more than 2 decimal places.' });
+});
+
+test('the FBT forms state a plug-in hybrid’s answers, a sale after the year and refuse a missing register year or unknown rule', () => {
+  const fields = { kind: 'plug-in-hybrid', 'current-employee': 'no', 'first-used': '2024-07-01', 'first-sale': '2027-07-01', 'lct-value': '60000',
+    'other-supply': 'yes', 'hybrid-committed': 'yes', 'hybrid-new': 'yes', 'hybrid-exempt-before': 'yes' };
+  const ev = () => fbtEvResult({ dataset: { yearEnded: '2027' } }, calculations, { aud: String, value: (name) => fields[name], money: (name) => fields[name] });
+  assert.equal(ev().inputs, 'plug-in hybrid electric car for a former or future employee, first held and used 1 July 2024, first sold at retail '
+    + '1 July 2027 after the FBT year, so after every benefit in it, luxury car tax on another sale or an import before the benefit, '
+    + 'committed before 1 April 2025, a new commitment since, an exempt car benefit before 1 April 2025');
+  Object.assign(fields, { 'hybrid-committed': 'no', 'hybrid-new': 'no', 'hybrid-exempt-before': 'no' });
+  assert.match(ev().inputs, /, not committed before 1 April 2025, no new commitment since, no exempt car benefit before 1 April 2025$/);
+  // A register first valid in a year the form has no field for reads that year's expenses as blank, which is refused.
+  const meal = { method: 'register', expenses: '1000', 'register-benefits': '400', 'register-total': '1000', 'first-year': '2026' };
+  const form = { dataset: { calculator: 'fbt-meal-entertainment', yearEnded: '2027' }, elements: { namedItem: () => null } };
+  assert.throws(() => fbtBenefitResult(form, calculations, { aud: String, value: (name) => meal[name], money: String }),
+    { message: 'Enter a number using digits only.' });
+  // A rule outside the table is refused by the engine before the inputs line names it.
+  const values = { method: 'in-house-bogus', price: '10', notional: '10', contribution: '0', 'income-use': '0', 'contribution-deduction': '0',
+    available: '1000', expenditure: '10', paid: '0', 'portion-deduction': '0' };
+  for (const calculator of ['fbt-property', 'fbt-expense-payment']) {
+    assert.throws(() => fbtBenefitResult({ dataset: { calculator } }, calculations, { aud: String, value: (name) => values[name], money: String }),
+      { message: 'Choose a valuation rule.' }, calculator);
+  }
 });

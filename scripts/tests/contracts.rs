@@ -2195,6 +2195,57 @@ fn question_answers() {
 }
 
 #[test]
+fn form_submission() {
+    let rel = "tools/business-calculators/gst/index.html";
+    let form_failure = format!("{rel}: a form that is not a search must use method=\"dialog\"");
+    let control_failure = format!("{rel}: a control overrides its form's method");
+    for (label, html, expected) in [
+        (
+            "calculator form",
+            "<form method=\"DIALOG\"><input name=\"amount\"><button>Calculate</button></form>",
+            None,
+        ),
+        (
+            "search form",
+            "<form role=\"search\" method=\"get\"><input name=\"q\"></form>",
+            None,
+        ),
+        (
+            "dialog override",
+            "<form method=\"dialog\"><button formmethod=\"dialog\">Calculate</button></form>",
+            None,
+        ),
+        (
+            "form without a method",
+            "<form><input name=\"amount\"></form>",
+            Some(form_failure.as_str()),
+        ),
+        (
+            "form that gets",
+            "<form method=\"get\"></form>",
+            Some(form_failure.as_str()),
+        ),
+        (
+            "form in a template",
+            "<template><form></form></template>",
+            Some(form_failure.as_str()),
+        ),
+        (
+            "control that gets",
+            "<form method=\"dialog\"><button formmethod=\"get\">Calculate</button></form>",
+            Some(control_failure.as_str()),
+        ),
+    ] {
+        let mut failures = Vec::new();
+        contracts::check_form_submission(&core::parse_structure(html), rel, &mut failures);
+        match expected {
+            None => assert_clean(label, &failures),
+            Some(expected) => expect_failure(label, &failures, expected),
+        }
+    }
+}
+
+#[test]
 fn rendered_checked_tree_command_output() {
     if !rendered() {
         return;
