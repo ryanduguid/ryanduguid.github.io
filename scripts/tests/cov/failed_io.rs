@@ -198,6 +198,21 @@ mod unix {
     }
 
     #[test]
+    fn an_unreadable_file_listed_in_the_register_sums_fails_the_check() {
+        let site = tempfile::tempdir().unwrap();
+        let register = site.path().join("register");
+        common::copy_tree(&common::repository().join("rates/register"), &register);
+        if !unreadable(&register.join("README.md")) {
+            return;
+        }
+        let error = site_tools::rates_register::check_register(&register, None).unwrap_err();
+        assert!(
+            error.starts_with("[Errno 13] ") && error.contains("README.md"),
+            "{error}"
+        );
+    }
+
+    #[test]
     fn a_git_that_prints_no_utf8_commit_is_refused() {
         let bin = tempfile::tempdir().unwrap();
         common::write_script(&bin.path().join("git"), "#!/bin/sh\nprintf '\\377\\n'\n");
@@ -217,6 +232,7 @@ mod unix {
 #[cfg(target_os = "linux")]
 mod full_stdout {
     use super::*;
+    use site_tools::extract_xero_badge;
     use std::process::Output;
 
     /// A git checkout holding the 9 records `pin_rates_dataset` pins.
@@ -348,6 +364,28 @@ mod full_stdout {
         assert_ne!(output.status.code(), Some(0));
         let stderr = String::from_utf8_lossy(&output.stderr);
         assert!(stderr.contains("Is a directory"), "{stderr}");
+    }
+
+    #[test]
+    fn a_badge_report_that_cannot_be_written_fails_after_publishing() {
+        let site = tempfile::tempdir().unwrap();
+        let size = extract_xero_badge::BADGE_SIZE;
+        let mut pdf = b"1 0 obj << /Image /Width 318 /Height 318 /SMask 2 0 R >> stream\n".to_vec();
+        pdf.extend(favicon_render::compress(&vec![200; size * size * 3]));
+        pdf.extend_from_slice(b"\nendstream endobj\n2 0 obj << >> stream\n");
+        pdf.extend(favicon_render::compress(&vec![255; size * size]));
+        pdf.extend_from_slice(b"\nendstream endobj\n");
+        let certificate = site.path().join("cert.pdf");
+        std::fs::write(&certificate, pdf).unwrap();
+        let certificate = certificate.to_str().unwrap();
+        // The first run writes the badge; the second finds it already published.
+        for _ in 0..2 {
+            assert_failed_on_stdout(&run_to_full_stdout(&mut site_tools(
+                site.path(),
+                &["extract_xero_badge", certificate],
+            )));
+            assert!(site.path().join(extract_xero_badge::TARGET).is_file());
+        }
     }
 
     #[test]
