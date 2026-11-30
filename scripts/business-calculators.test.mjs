@@ -8810,7 +8810,7 @@ const TOFA_CODES = ['entity_type_invalid', 'threshold_input', 'elections_invalid
 test('the TOFA accruals engine agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./tofa-accruals-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /at 709311b/);
-  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [813, 67, 201]);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [818, 67, 201]);
   const codes = new Set();
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {

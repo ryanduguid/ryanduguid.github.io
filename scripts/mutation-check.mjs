@@ -1533,7 +1533,7 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA s 230-455(3) turnover limit inclusive', find: 'turnover < 20n * MILLION', replace: 'turnover <= 20n * MILLION' },
   { ...tofa, name: 'TOFA 12-month arrangement counted as longer', find: '<= monthsEnd(t.start, 12)', replace: '< monthsEnd(t.start, 12)' },
   { ...tofa, name: 'TOFA earlier failed test read for an individual', find: '!elected && !individual && flag', replace: '!elected && flag' },
-  { ...tofa, name: 'TOFA last accrual not the remainder', find: 'i === net.length - 2 ? sub(gain, soFar) : mul(balance, rate)', replace: 'mul(balance, rate)' },
+  { ...tofa, name: 'TOFA remainder given to the second-last interval', find: 'i === net.length - 2 ?', replace: 'i === net.length - 3 ?' },
   { ...tofa, name: 'TOFA rate bound above 300%', find: 'dec(\'4\')', replace: 'dec(\'5\')' },
   { ...tofa, name: 'TOFA straight line over one day fewer', find: 'int(end - t.start + 1)', replace: 'int(end - t.start)' },
   { ...tofa, name: 'TOFA income years of 2 years', find: '`${y + 1}-07-01`', replace: '`${y + 2}-07-01`' },
