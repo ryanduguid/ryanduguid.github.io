@@ -40,7 +40,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the crypto CGT calculator works
 
-Selling crypto or swapping it for another crypto asset is CGT event A1 (section 104-10). For a swap, the capital proceeds are the market value of the crypto received at the time of the swap, or of the crypto given where the one received cannot be valued (section 116-20(1)(b)). The crypto received is acquired on the day of the swap, and the first element of its cost base is the market value of the crypto given (section 110-25(2)(b)); the page takes that to equal the value of the crypto received, as in a swap at arm’s length. Each parcel is a separate CGT asset, and the units disposed of are taken from the oldest parcel first. A parcel’s cost base is its price plus the fees on buying, shared in proportion to the units taken, and the fees on the sale or swap join the cost base (section 110-25(3)). A gain is discounted by 50% when the parcel was held at least 12 months, not counting the day it was bought or the day of the sale or swap (section 115-25(1)): crypto bought on 1 July 2025 needs a sale on or after 2 July 2026. This year’s capital losses, then net capital losses from earlier years, reduce the gains that cannot be discounted first and then the discountable gains, before the discount (section 102-5(1), as it applies to 2026-27 and earlier). Each amount is worked to the cent, and the discount and the net capital gain are each rounded half up, so an odd cent of discountable gain leaves them 1 cent more than the gain: $1,867.51 gives $933.76 and $933.76.
+Selling crypto or swapping it for another crypto asset is CGT event A1 (section 104-10). For a swap, the capital proceeds are the market value of the crypto received at the time of the swap (section 116-20(1)(b)); where the crypto received cannot be valued, the ATO’s guidance (Crypto to crypto exchange or swap) uses the market value of the crypto given. The crypto received is acquired on the day of the swap, and the first element of its cost base is the market value of the crypto given (section 110-25(2)(b)); the page takes that to equal the value of the crypto received, as in a swap at arm’s length. Each parcel is a separate CGT asset, and the units disposed of are taken from the oldest parcel first. A parcel’s cost base is its price plus the fees on buying, shared in proportion to the units taken, and the fees on the sale or swap join the cost base (section 110-25(3)). A gain is discounted by 50% when the parcel was held at least 12 months, not counting the day it was bought or the day of the sale or swap (section 115-25(1)): crypto bought on 1 July 2025 needs a sale on or after 2 July 2026. This year’s capital losses, then net capital losses from earlier years, reduce the gains that cannot be discounted first and then the discountable gains, before the discount (section 102-5(1), as it applies to 2026-27 and earlier). Each amount is worked to the cent, and the discount and the net capital gain are each rounded half up, so an odd cent of discountable gain leaves them 1 cent more than the gain: $1,867.51 gives $933.76 and $933.76.
 
 ## What the crypto CGT calculator does not cover
 
@@ -65,7 +65,7 @@ Exactly 12 months: rewards received 30 June 2025 and 1 July 2025, sold 30 June 2
 A personal use asset costing $10,000: its $500 gain is disregarded | 2025-26; a resident individual; 1 Coin A bought 2025-08-01 for $10,000.00, for personal use; sold 1 Coin A on 2025-08-02 for $10,500.00 | Total capital gains $0.00, net capital gain $0.00
 A sale of the swapped coins listed before the swap on the same day is refused | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; sold 10 Coin B on 2025-11-15 for $700.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Refused: disposal 1: it takes units of parcel Received, which disposal 2 receives in a swap on the same day; list the swap first
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Common questions
 
@@ -86,6 +86,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 73 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
