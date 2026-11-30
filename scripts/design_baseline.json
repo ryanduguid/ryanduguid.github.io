@@ -1,14 +1,14 @@
 {
   "fonts": {
-    "assets/fonts/Besley-Regular.woff2": "e1982597e2d86dec08f97d4e9d1a40a97561e6b0a822766160e8694a0c31c251",
-    "assets/fonts/Besley-SemiBold.woff2": "a433942cb02f9fd5bfbb5ae3baa3b3dda7e4e7ea36f606ca985b57227c24c97b",
+    "assets/fonts/Besley-Regular.woff2": "766592738d1e1530feaffe32e16b127a03763147705a1e238fc0dbf393d5addb",
+    "assets/fonts/Besley-SemiBold.woff2": "7c8b63cc6dd5bbae94c59f7dc6aed8110caa6e2de6c368555f4049e545027140",
     "assets/fonts/OFL-Besley.txt": "9bbf5945da8d86ae19ce9e08a8e5941ec6f892682d15fa9dfa2bfab59e7dffe1",
     "assets/fonts/OFL-PublicSans.txt": "157a9e77f7580246e97c769490e2e977ae94399f9d30f4556015c41fe8c28bac",
     "assets/fonts/OFL-SplineSansMono.txt": "4abb88162e4c0c5f9fc6c2f15d7085f7b7e27fd89f541a13488e1bcb829bde3f",
-    "assets/fonts/PublicSans-Italic.woff2": "ebea90dd407072e3b438d94ddf6947d453506be4e081591042d93d77b1010a0d",
-    "assets/fonts/PublicSans-Regular.woff2": "74166ad25684c75ad08a310cf8206a828173672f247c688aa14aa0bf494526c0",
-    "assets/fonts/PublicSans-SemiBold.woff2": "ccba2be7061fd162129c8d8531ce8847a24a8624ed9037130261863f0dc6eb19",
-    "assets/fonts/SplineSansMono-Regular.woff2": "fb46f2156e5c972c585cc2e4086f54b239a5ec4ff470e46210985bd57f8c6570"
+    "assets/fonts/PublicSans-Italic.woff2": "35643be3a9f2bf32ec69b52bb453e2339ed0a8bcfccb7a806b47b73afc52698a",
+    "assets/fonts/PublicSans-Regular.woff2": "8e9c54ed4b70ce1bf3bcd2302e58b78b8ffa46dcaa4526f9c07fdd4151f81e4f",
+    "assets/fonts/PublicSans-SemiBold.woff2": "e297e3234789dc783dbf3a496715d703c41c850770ddba9db3d753340e1c632a",
+    "assets/fonts/SplineSansMono-Regular.woff2": "b23b8dc9dda0bd31ba14e8d3486bbc1f242e4ef186f87eeaeef84270fabcfe01"
   },
   "json_ld": {
     "about/index.html": [
