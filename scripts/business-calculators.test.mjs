@@ -6815,6 +6815,7 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   // $600,000 by each measure; s 13B(1)(b) and (2): a home built on the contract plus the land's value, against $750,000.
   const nsw = (home, value, cap) => fhogGrant({ home, value: String(value), 'cap-value': String(cap) });
   const overNsw = '$0.00: the value is over the New South Wales cap';
+  assert.doesNotThrow(() => nsw('bought', 590000, 600001), 'New South Wales takes the value the cap tests');
   assert.equal(nsw('bought', 590000, 600000), '$10,000.00');
   assert.equal(nsw('bought', 590000, 600001), overNsw);
   assert.equal(nsw('bought', 600000, 590000), '$10,000.00');
