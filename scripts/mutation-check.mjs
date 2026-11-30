@@ -87,6 +87,8 @@ const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
+const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
+const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1282,6 +1284,19 @@ const MUTATIONS = [
   { ...cryptoEngine, name: 'Crypto swap parcel from the day after', find: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date);', replace: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date + 1);' },
   { ...cryptoEngine, name: 'Crypto page refuses a leading point', find: ".replace(/^(-?)\\.(?=\\d)/, (_, sign) => `${sign}0.`)", replace: '' },
   { ...cryptoEngine, name: 'Crypto page units limit allows a fraction over', find: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent)', replace: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent) + 1n' },
+  { ...payrollGroup, name: 'Payroll tax group control at 50% exactly', find: 'cmp(fraction(item.percent), HALF) > 0', replace: 'cmp(fraction(item.percent), HALF) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group NSW threshold $1,250,000', find: "case 'nsw': return [whole(1200000)", replace: "case 'nsw': return [whole(1250000)" },
+  { ...payrollGroup, name: 'Payroll tax group Victorian phase-out at a third', find: 'div(over(3000000), whole(2))', replace: 'div(over(3000000), whole(3))' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland $1 in $8', find: 'div(over(1300000), whole(7))', replace: 'div(over(1300000), whole(8))' },
+  { ...payrollGroup, name: 'Payroll tax group SA phased rate at 5%', find: 'coefficient * 495n', replace: 'coefficient * 500n' },
+  { ...payrollGroup, name: 'Payroll tax group WA deduction needs a designated employer', find: "dge !== null || place === 'wa'", replace: 'dge !== null' },
+  { ...payrollGroup, name: 'Payroll tax group liable at the threshold itself', find: 'floored && cmp(gaw, whole(Number(shown.threshold))) <= 0', replace: 'floored && cmp(gaw, whole(Number(shown.threshold))) < 0' },
+  { ...payrollGroup, name: 'Payroll tax group SA freed only under its $600,000 deduction', find: 'cmp(gaw, whole(Number(shown.threshold)))', replace: 'cmp(gaw, base)' },
+  { ...payrollGroup, name: 'Payroll tax group Victorian group under the threshold liable', find: "(Vic)', sections: HARMONISED, nil: true", replace: "(Vic)', sections: HARMONISED, nil: false" },
+  { ...payrollGroup, name: 'Payroll tax group Tasmanian top bracket at $2,000,000', find: 'cmp(gaw, whole(2000000)) > 0', replace: 'cmp(gaw, whole(2000000)) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland excess past a member\'s wages', find: 'least(left, persons[p].taxable)', replace: 'left' },
+  { ...payrollGroupPage, name: 'Payroll tax group page takes blank interstate wages as nil', find: 'r.group.includes(p.id) && p.interstate_wages === undefined', replace: 'false' },
+  { ...payrollGroupPage, name: 'Payroll tax group page asks only the engine', find: 'const r = payrollTaxGroupStated(input);', replace: 'const r = payrollTaxGroup(input);' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },
@@ -1684,6 +1699,7 @@ const SHARED = [
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
+  'scripts/payroll-tax-group-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/deferred-revenue-engine-differential.json',

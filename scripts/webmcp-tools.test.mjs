@@ -91,7 +91,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_gst_margin_scheme', 'calculate_hourly_rate', 'calculate_luxury_car_tax', 'calculate_margin_and_markup',
     'calculate_objection_deadline', 'calculate_budget_variance', 'classify_vehicle', 'calculate_wine_equalisation_tax',
     'calculate_cash_forecast', 'calculate_depreciation_pool', 'calculate_div7a_schedule',
-    'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax',
+    'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax', 'calculate_payroll_tax_group',
     'calculate_salary_vs_dividend', 'calculate_sgc_payday', 'calculate_staff_cost',
     'calculate_capital_gains_tax', 'check_small_business_cgt_concessions', 'score_pcg_2021_4_risk',
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
@@ -3369,4 +3369,93 @@ test('the Help to Buy tool refuses every malformed argument with a plain message
     assert.match(error.message, message, JSON.stringify(input));
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
   }
+});
+
+// The payroll tax grouping page's worked example and the command's own vectors (tests/payroll_tax_group.rs at 709311b).
+const ptgCall = { year: '2026-27', jurisdiction: 'nsw', employer: 'A', employedAllYear: true,
+  persons: [{ id: 'A', taxableWages: '2000000', interstateWages: '0' }, { id: 'B', taxableWages: '1000000', interstateWages: '1000000' }],
+  relatedBodiesCorporate: [['A', 'B']], designatedGroupEmployers: ['A'] };
+
+test('the payroll tax grouping tool works the page example, and every argument it takes changes the answer', async () => {
+  const tool = tools['payroll-tax-group'];
+  const run = (/** @type {Record<string, unknown>} */ more) => tool.execute({ ...ptgCall, ...more });
+  const codeOf = (/** @type {Record<string, unknown>} */ more) => run(more).then(() => 'none', (e) => e.code);
+  const r = await run({});
+  assert.deepEqual([r.amounts.group_deduction, r.group, r.designated_group_employer, r.members_liable, r.currency, r.source],
+    ['900000.00', ['A', 'B'], 'A', true, 'AUD', 'https://duguid.com.au/tools/business-calculators/payroll-tax-group/']);
+  const c = { id: 'C', taxableWages: '1', interstateWages: '0' };
+  // Each argument, given, moves the answer away from the example's.
+  assert.equal((await run({ jurisdiction: 'vic' })).amounts.group_deduction, '375000.00');
+  assert.equal(await codeOf({ employer: 'C', persons: [...ptgCall.persons, c] }), 'payroll_tax_group.not_grouped');
+  assert.equal(await codeOf({ employedAllYear: false }), 'payroll_tax_group.part_year');
+  assert.equal((await run({ persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000', interstateWages: '0' }] })).amounts.group_deduction, '1200000.00');
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], commonEmployees: [['A', 'C']] })).group, ['A', 'B', 'C']);
+  assert.deepEqual((await run({ persons: [{ ...ptgCall.persons[0], carriesOnBusiness: true }, ptgCall.persons[1], { ...c, carriesOnBusiness: true }],
+    controllingInterests: [{ holders: ['A'], business: 'C', test: 'voting_shares', percent: '51' }] })).group, ['A', 'B', 'C']);
+  assert.equal(await codeOf({ persons: [...ptgCall.persons, c], controllingInterests: [{ holders: ['A'], business: 'C', test: 'sole_owner' }] }),
+    'payroll_tax_group.business_unstated');
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], votingInterests: [{ holders: ['A'], corporation: 'C', percent: '51' }] })).group,
+    ['A', 'B', 'C']);
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], commonEmployees: [['A', 'C']], exclusions: ['C'] })).excluded, ['C']);
+  assert.equal((await run({ designatedGroupEmployers: [] })).amounts.group_deduction, '0.00');
+  assert.equal(await codeOf({ excessDeductionOrder: ['B'] }), 'payroll_tax_group.excess_order_invalid');
+  assert.equal(await codeOf({ annualCalculationAllowed: true }), 'payroll_tax_group.fact_invalid');
+  assert.equal(await codeOf({ scopeConfirmed: false }), 'scope.not_confirmed');
+  // Omitted taxable wages are nil: C without them answers as C with '0'.
+  const withC = (/** @type {Record<string, string>} */ wages) => run({ persons: [...ptgCall.persons, { id: 'C', interstateWages: '0', ...wages }],
+    commonEmployees: [['A', 'C']] });
+  const omitted = await withC({});
+  assert.deepEqual([omitted.group, omitted.amounts], [['A', 'B', 'C'], (await withC({ taxableWages: '0' })).amounts]);
+  const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000', interstateWages: '0' }, { id: 'B', taxableWages: '400000', interstateWages: '0' }],
+    excessDeductionOrder: ['B'] });
+  assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
+  assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
+  assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
+  // A member's interstate wages are required in every place, Victoria included, where the command takes a blank as nil.
+  await assert.rejects(run({ jurisdiction: 'vic', persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000' }] }),
+    { code: 'payroll_tax_group.fact_invalid', message: /^B's taxable wages in other states and territories are not stated: Payroll Tax Act 2007 \(Vic\)/ });
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain
+// Error naming what is wrong, never a TypeError from inside the calculator.
+test('the payroll tax grouping tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['payroll-tax-group'];
+  const without = (/** @type {Record<string, unknown>} */ base, /** @type {string} */ key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  /** @type {[unknown, RegExp][]} */
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['x', /input must be an object/],
+    [{ ...ptgCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(ptgCall).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'jurisdiction', 'employer', 'employedAllYear', 'persons'].map((key) => /** @type {[unknown, RegExp]} */ ([without(ptgCall, key), new RegExp(`${key} is required`)])),
+    ...['year', 'jurisdiction'].flatMap((key) => [null, 7, 'NSW', ''].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: value }, new RegExp(`${key} does not match`)]))),
+    ...[null, 7, []].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, employer: value }, /employer does not match/])),
+    ...['employedAllYear', 'annualCalculationAllowed', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: value }, new RegExp(`${key} must be true or false`)]))),
+    ...[null, {}, 'A', Array.from({ length: 51 }, (_, i) => ({ id: String(i) }))]
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: value }, /persons must be a list of at most 50/])),
+    ...[null, 'A', 7].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: [value] }, /persons must be an object/])),
+    [{ ...ptgCall, persons: [{ taxableWages: '1' }] }, /id is required/], [{ ...ptgCall, persons: [{ id: 'A', wages: '1' }] }, /wages is not an input/],
+    ...['taxableWages', 'interstateWages'].flatMap((key) => [null, 1, '-1', '1e3', '1.001', 'NaN', '99999999999999']
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: [{ id: 'A', [key]: value }] }, new RegExp(`${key} does not match`)]))),
+    ...['relatedBodiesCorporate', 'commonEmployees'].flatMap((key) => /** @type {[unknown, RegExp][]} */ ([
+      [{ ...ptgCall, [key]: null }, new RegExp(`${key} must be a list`)], [{ ...ptgCall, [key]: [['A', 'B', 'C']] }, /must be a list of at most 2/],
+      [{ ...ptgCall, [key]: [[7, 'B']] }, /does not match/]])),
+    [{ ...ptgCall, controllingInterests: [{ holders: ['A'], business: 'B' }] }, /test is required/],
+    [{ ...ptgCall, controllingInterests: [{ holders: ['A'], business: 'B', test: 'guess' }] }, /test does not match/],
+    [{ ...ptgCall, controllingInterests: [{ holders: 'A', business: 'B', test: 'sole_owner' }] }, /holders must be a list/],
+    [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B' }] }, /percent is required/],
+    ...[60, '-1', '1000', '50.00001', 'NaN'].map((value) => /** @type {[unknown, RegExp]} */ (
+      [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B', percent: value }] }, /percent does not match/])),
+    ...['exclusions', 'designatedGroupEmployers', 'excessDeductionOrder'].map((key) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: 'A' }, new RegExp(`${key} must be a list`)])),
+    [{ ...ptgCall, employer: 'Z' }, /"Z" is not a person/], [{ ...ptgCall, designatedGroupEmployers: ['A', 'B'] }, /designated group employer/],
+    [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B', percent: '0' }] }, /percent must be/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });

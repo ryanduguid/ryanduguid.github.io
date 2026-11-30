@@ -744,6 +744,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;
+          case 'payroll-tax-group':
+            result = calculate.payrollGroupResult(value, aud);
+            break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
