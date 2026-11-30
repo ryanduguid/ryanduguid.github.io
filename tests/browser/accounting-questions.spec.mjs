@@ -2069,6 +2069,14 @@ for (const id of CALCULATORS) {
     // A page that asks the reader to confirm its scope is answered first, as a reader would.
     const scope = form.locator('select[name="scope"]');
     if (await scope.count()) await scope.selectOption('yes');
+    if (id === 'help-to-buy') {
+      const facts = form.locator('select[name^="fact-"]');
+      await expect(facts).toHaveCount(8);
+      for (const fact of await facts.all()) {
+        await expect(fact).toHaveValue('');
+        await fact.selectOption('yes');
+      }
+    }
     await form.getByRole('button', { name: 'Calculate', exact: true }).click();
     await expect(output.locator('.result-example')).toHaveCount(0);
     // The cash result also names week 1's first day, which the page sets to today.

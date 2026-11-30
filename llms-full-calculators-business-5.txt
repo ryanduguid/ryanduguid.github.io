@@ -627,21 +627,21 @@ Taxable income on the latest notice of assessment, combined if joint (whole AUD)
 
 Eligibility facts you have established
 
-Every applicant is an Australian citizen aged 18 or over Yes No
+Every applicant is an Australian citizen aged 18 or over Choose an answer Yes No
 
-Housing Australia believes you could not likely buy without the scheme Yes No
+Housing Australia believes you could not likely buy without the scheme Choose an answer Yes No
 
-The home will be your principal place of residence Yes No
+The home will be your principal place of residence Choose an answer Yes No
 
-No other Commonwealth, State or Territory home buyer guarantee, loan or shared equity Yes No
+No other Commonwealth, State or Territory home buyer guarantee, loan or shared equity Choose an answer Yes No
 
-No disqualifying interest in other property Yes No
+No disqualifying interest in other property Choose an answer Yes No
 
-You will cover every other cost of the purchase Yes No
+You will cover every other cost of the purchase Choose an answer Yes No
 
-You will be the only registered owners at settlement Yes No
+You will be the only registered owners at settlement Choose an answer Yes No
 
-The home is in a participating State or a Territory Yes No
+The home is in a participating State or a Territory Choose an answer Yes No
 
 Calculate
 

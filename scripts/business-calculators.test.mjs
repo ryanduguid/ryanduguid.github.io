@@ -1332,11 +1332,14 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 
+const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
     const html = calculatorInclude(page);
     assert.equal(first.refused, undefined);
-    assert.deepEqual(FORM_CALLS[name](formDefaults(html)), first.call);
+    const fields = formDefaults(html);
+    assert.deepEqual(FORM_CALLS[name](name === 'helpToBuy' ? { ...fields, ...htbConfirmed } : fields), first.call);
     assert.equal(html.match(/\{% include calculator-example\.html /g)?.length, 1);
   });
 }
@@ -8897,19 +8900,22 @@ test('the Help to Buy limits hold at each boundary', () => {
   assert.throws(() => run({ facts: { ...htbBase().facts, sole_owners: false } }), /not stated: the applicants will be the only registered owners/);
 });
 
-test('the Help to Buy page states the example its form works on arrival', () => {
+test('the worked Help to Buy example is separate from the unanswered form', () => {
   const html = calculatorInclude('help-to-buy');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
   const fields = formDefaults(html);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  const result = calculations.helpToBuyResult((name) => fields[name] ?? '', aud);
+  for (const name of Object.keys(htbConfirmed)) assert.equal(fields[name], '', name);
+  assert.throws(() => calculations.helpToBuyResult((name) => fields[name] ?? '', aud), { code: 'help_to_buy.facts_not_stated' });
+  const answered = { ...fields, ...htbConfirmed };
+  const result = calculations.helpToBuyResult((name) => answered[name] ?? '', aud);
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
-  assert.deepEqual(calculations.helpToBuyFormInput((name) => fields[name] ?? ''), htbBase());
+  assert.deepEqual(calculations.helpToBuyFormInput((name) => answered[name] ?? ''), htbBase());
 });
 
 test('the Help to Buy page shows the share at settlement and the unmet conditions', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  const form = formDefaults(calculatorInclude('help-to-buy'));
+  const form = { ...formDefaults(calculatorInclude('help-to-buy')), ...htbConfirmed };
   const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const lower = result({ price: '500000', valuation: '475000', deposit: '10000' });
   assert.deepEqual(lower.rows.at(-2), ['Share Housing Australia may set at settlement', '31.58%']);
