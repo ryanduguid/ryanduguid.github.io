@@ -513,7 +513,7 @@ function checkForm(value) {
  * A number typed with no digit before the point, as a number input passes '.5', reads as '0.5'.
  * @param {(name: string) => string} typed */
 export function cryptoCgtFormInput(typed) {
-  const value = (/** @type {string} */ name) => typed(name).trim().replace(/^(-?)\.(?=\d)/, '$10.');
+  const value = (/** @type {string} */ name) => typed(name).trim().replace(/^(-?)\.(?=\d)/, (_, sign) => `${sign}0.`);
   checkForm(value);
   const amount = (/** @type {string} */ name) => value(name) || '0';
   const parcels = [];

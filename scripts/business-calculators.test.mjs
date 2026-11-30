@@ -8584,6 +8584,8 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   const rows = (over) => { try { return result({ event: 'sale', ...over }).rows; } catch (error) { return error.message; } };
   assert.match(String(rows({ units: '.5', proceeds: ' .5' })[0]), /^0\.5 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss,/);
   assert.deepEqual(rows({ units: '.5' }), rows({ units: '0.5' }));
+  // Exactly 1 trillion units is worked.
+  assert.match(String(rows({ units: '1000000000000', 'units-1': '1000000000000' })[0]), /^1000000000000 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss,/);
   refused({ selling: '1.234' }, /^Enter the fees on the sale or swap/);
   refused({ 'acquired-2': '2025-13-01' }, /^Enter the date parcel 2 was bought, or leave it blank\.$/);
   refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
