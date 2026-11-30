@@ -880,7 +880,10 @@ pub fn answers_to_recheck(data: &Value, texts: &HashMap<String, String>) -> Resu
 /// A cited page dated after the rate table citing it was last checked against it: its
 /// date and each such table, `rates/<table>/<name>.csv`. A recheck redates the rows it
 /// confirms, so the newest `checked_at` of the rows citing the page stands for the table.
-pub fn rates_to_recheck(directory: &Path, texts: &HashMap<String, String>) -> Result<Stale, String> {
+pub fn rates_to_recheck(
+    directory: &Path,
+    texts: &HashMap<String, String>,
+) -> Result<Stale, String> {
     let rates = directory.join("rates");
     let mut stale: Stale = Vec::new();
     if !rates.is_dir() {

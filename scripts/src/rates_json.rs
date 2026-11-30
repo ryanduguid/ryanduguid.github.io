@@ -93,8 +93,14 @@ pub fn build(root: &Path) -> Result<String> {
         let table = rel.split('/').next().unwrap_or_default().to_owned();
         let rows = table_rows(&crate::read(&csv)?, &rel)?;
         for row in &rows {
-            let date = row.get("checked_at").and_then(Json::as_str).unwrap_or_default();
-            match checks.iter_mut().find(|(d, t, _)| *d == date && *t == table) {
+            let date = row
+                .get("checked_at")
+                .and_then(Json::as_str)
+                .unwrap_or_default();
+            match checks
+                .iter_mut()
+                .find(|(d, t, _)| *d == date && *t == table)
+            {
                 Some((.., count)) => *count += 1,
                 None => checks.push((date.to_owned(), table.clone(), 1)),
             }

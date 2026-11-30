@@ -404,7 +404,13 @@ fn machine_index_directs_tax_figures_to_rates_json() {
     assert!(directive.contains("tax rate or threshold"), "{directive}");
     let built = site_tools::rates_json::build(&root).unwrap();
     for field in ["source_url", "checked_at", "changelog"] {
-        assert!(directive.contains(&format!("`{field}`")), "{field}: {directive}");
-        assert!(built.contains(&format!("\"{field}\"")), "{field} not in rates.json");
+        assert!(
+            directive.contains(&format!("`{field}`")),
+            "{field}: {directive}"
+        );
+        assert!(
+            built.contains(&format!("\"{field}\"")),
+            "{field} not in rates.json"
+        );
     }
 }

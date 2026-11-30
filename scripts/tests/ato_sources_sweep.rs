@@ -233,7 +233,9 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
         &csv(&format!("2027,47,{stale},2026-11-14\n")),
     );
     write(
-        &root.path().join("rates/super-guarantee/super-guarantee-rates.csv"),
+        &root
+            .path()
+            .join("rates/super-guarantee/super-guarantee-rates.csv"),
         &csv(&format!("2026-27,12,{stale},2026-11-15\n")),
     );
     let texts = HashMap::from([
@@ -251,14 +253,20 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
             ]
         )]
     );
-    assert_eq!(rates_to_recheck(&root.path().join("none"), &texts), Ok(Vec::new()));
+    assert_eq!(
+        rates_to_recheck(&root.path().join("none"), &texts),
+        Ok(Vec::new())
+    );
     write(
         &root.path().join("rates/fbt-rate/fbt-rates.csv"),
         &csv(&format!("2027,47,{stale},14/11/2026\n")),
     );
     assert_eq!(
         rates_to_recheck(root.path(), &texts),
-        Err("rates/fbt-rate/fbt-rates.csv: checked_at \"14/11/2026\" is not a YYYY-MM-DD date".into())
+        Err(
+            "rates/fbt-rate/fbt-rates.csv: checked_at \"14/11/2026\" is not a YYYY-MM-DD date"
+                .into()
+        )
     );
 }
 
@@ -268,7 +276,9 @@ fn a_stale_rate_table_fails_the_sweep_and_names_its_csv() {
     let site = site(root.path());
     write(
         &site.join("rates/general-interest-charge/general-interest-charge-rates.csv"),
-        &format!("quarter_start,annual_rate_percent,source_url,checked_at\n2026-10-01,11.17,{PAGE},2026-11-01\n"),
+        &format!(
+            "quarter_start,annual_rate_percent,source_url,checked_at\n2026-10-01,11.17,{PAGE},2026-11-01\n"
+        ),
     );
     let dated = format!("{TEXT}\nLast updated 3 November 2026");
     let out = root.path().join("out");
