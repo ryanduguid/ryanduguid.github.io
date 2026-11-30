@@ -90,10 +90,13 @@ const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
+const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
+const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
+const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
 const prepaidEngine = { ...business, file: 'assets/prepayments.mjs' };
 const exciseEngine = { ...business, file: 'assets/alcohol-excise.mjs' };
 const deferredRev = { ...business, file: 'assets/deferred-revenue.mjs' };
@@ -1272,6 +1275,13 @@ const MUTATIONS = [
   { ...stockEngine, name: 'Trading stock $5,000 limit exclusive', find: 'const available = canChoose && difference <= LIMIT;', replace: 'const available = canChoose && difference < LIMIT;' },
   { ...stockEngine, name: 'Trading stock medium entity in 2020-21', find: "return year !== '2020-21';", replace: 'return true;' },
   { ...stockEngine, name: 'Trading stock lowest takes the highest', find: 'if (!best || value.cents < best[1].cents) best = [i, value];', replace: 'if (!best || value.cents > best[1].cents) best = [i, value];' },
+  { ...cryptoEngine, name: 'Crypto discount counts the day acquired', find: 'const start = acquired + 1;', replace: 'const start = acquired;' },
+  { ...cryptoEngine, name: 'Crypto personal use limit exclusive', find: 'piece.parcel.firstElement.c <= PERSONAL_USE_LIMIT', replace: 'piece.parcel.firstElement.c < PERSONAL_USE_LIMIT' },
+  { ...cryptoEngine, name: 'Crypto personal use loss kept', find: 'if (piece.loss.c) {', replace: 'if (false) {' },
+  { ...cryptoEngine, name: 'Crypto company discounted', find: 'discount: !company && d.date >= discountFrom', replace: 'discount: d.date >= discountFrom' },
+  { ...cryptoEngine, name: 'Crypto swap parcel from the day after', find: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date);', replace: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date + 1);' },
+  { ...cryptoEngine, name: 'Crypto page refuses a leading point', find: ".replace(/^(-?)\\.(?=\\d)/, (_, sign) => `${sign}0.`)", replace: '' },
+  { ...cryptoEngine, name: 'Crypto page units limit allows a fraction over', find: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent)', replace: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent) + 1n' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },
@@ -1296,6 +1306,44 @@ const MUTATIONS = [
   { ...gstAdjustments, name: 'GST bad debt direction reversed', find: 'const increasing = supplier === recovered;', replace: 'const increasing = supplier !== recovered;' },
   { ...gstAdjustments, name: 'GST bad debt consideration extent ignored', find: 'product(full, [purpose, extent])', replace: 'product(full, [purpose])' },
   { ...gstAdjustments, name: 'GST bad debt at 1/10', find: 'const full = div(amount, d(\'11\'));', replace: 'const full = div(amount, d(\'10\'));' },
+  { ...agePensionEngine, name: "Age pension single MBR from 20 September 2026 a dollar higher", find: "['29520.40', '22253.40']", replace: "['29521.40', '22253.40']" },
+  { ...agePensionEngine, name: "Age pension 20 March 2026 deeming rates swapped", find: "['0.0125', '0.0325']", replace: "['0.0325', '0.0125']" },
+  { ...agePensionEngine, name: "Age pension energy supplement left out", find: "const energy = c.quarterly ? null : dec(ENERGY[i]);", replace: "const energy = null;" },
+  { ...agePensionEngine, name: "Age pension 2026-27 deeming threshold at $66,801", find: "['66800', '110600']", replace: "['66801', '110600']" },
+  { ...agePensionEngine, name: "Age pension 2026-27 homeowner limit at $333,001", find: "[['333000', '499000']", replace: "[['333001', '499000']" },
+  { ...agePensionEngine, name: "Age pension income taper at 40 cents", find: "dec(i ? '0.25' : '0.5')", replace: "dec(i ? '0.25' : '0.4')" },
+  { ...agePensionEngine, name: "Age pension couple taper at 50 cents", find: "dec(i ? '0.25' : '0.5')", replace: "dec(i ? '0.5' : '0.5')" },
+  { ...agePensionEngine, name: "Age pension $19.50 per $250 rounded up", find: "const blocks = down(div(", replace: "const blocks = ((x) => x)(div(" },
+  { ...agePensionEngine, name: "Age pension $20 per $250", find: "dec('19.5')", replace: "dec('20')" },
+  { ...agePensionEngine, name: "Age pension couple assets not halved", find: "[div(assets, int(2)), div(yearLimit, int(2))]", replace: "[assets, div(yearLimit, int(2))]" },
+  { ...agePensionEngine, name: "Age pension reductions added, not the larger", find: "const reduction = max(incomeReduction, assetsReduction);", replace: "const reduction = add(incomeReduction, assetsReduction);" },
+  { ...agePensionEngine, name: "Age pension rate allowed below nil", find: "const pension = max(sub(maximum, reduction), NIL);", replace: "const pension = sub(maximum, reduction);" },
+  { ...agePensionEngine, name: "Age pension remote area allowance without the election's nil rate", find: "|| cmp(w.unreduced, w.reduction) > 0", replace: "|| false" },
+  { ...agePensionEngine, name: "Age pension armed services limit not applied", find: "if (w.rateLimit) rate = min(rate, div(w.rateLimit, FORTNIGHTS));", replace: "if (w.rateLimit) rate = rate;" },
+  { ...agePensionEngine, name: "Age pension financial assets equal to assets refused", find: "if (cmp(financial, assets) > 0) {", replace: "if (cmp(financial, assets) >= 0) {" },
+  { ...agePensionEngine, name: "Age pension last covered day 20 March 2027", find: "export const AGE_PENSION_LAST = '2027-03-19';", replace: "export const AGE_PENSION_LAST = '2027-03-20';" },
+  { ...agePensionEngine, name: "Age pension minimum supplement read from 21 September 2026", find: "(['2026-09-20', ['1235.00', '930.80']])", replace: "(['2026-09-21', ['1235.00', '930.80']])" },
+  { ...agePensionEngine, name: "Age pension partner fact not needed for a couple", find: "AGE_PENSION_FACTS.slice(0, couple ? 5 : 4)", replace: "AGE_PENSION_FACTS.slice(0, 4)" },
+  { ...agePensionEngine, name: "Age pension financial year starting in June", find: "Number(day.slice(5, 7)) >= 7 ? y : y - 1", replace: "Number(day.slice(5, 7)) >= 6 ? y : y - 1" },
+  { ...helpToBuyEngine, name: "Help to Buy price on the cap counted as above it", find: "met: price <= area[2] * 100n", replace: "met: price < area[2] * 100n" },
+  { ...helpToBuyEngine, name: "Help to Buy Victorian capital cap at $950,001", find: "950000n]", replace: "950001n]" },
+  { ...helpToBuyEngine, name: "Help to Buy 5% share counted as below the floor", find: "agreed >= 500n", replace: "agreed > 500n" },
+  { ...helpToBuyEngine, name: "Help to Buy existing home share limit at 30.01%", find: "property === 'new' ? 4000n : 3000n", replace: "property === 'new' ? 4000n : 3001n" },
+  { ...helpToBuyEngine, name: "Help to Buy new home share limit at 40.01%", find: "property === 'new' ? 4000n : 3000n", replace: "property === 'new' ? 4001n : 3000n" },
+  { ...helpToBuyEngine, name: "Help to Buy 20% with the deposit met only above it", find: "met: contribution >= minimum", replace: "met: contribution > minimum" },
+  { ...helpToBuyEngine, name: "Help to Buy 25% of the valuation", find: "const fifth = valuation / 5n;", replace: "const fifth = valuation / 4n;" },
+  { ...helpToBuyEngine, name: "Help to Buy 2.5% least deposit", find: "const minDeposit = price / 50n;", replace: "const minDeposit = price / 40n;" },
+  { ...helpToBuyEngine, name: "Help to Buy 2% deposit met only above it", find: "met: deposit >= minDeposit", replace: "met: deposit > minDeposit" },
+  { ...helpToBuyEngine, name: "Help to Buy income on the threshold counted as above it", find: "met: income <= limit * 100n", replace: "met: income < limit * 100n" },
+  { ...helpToBuyEngine, name: "Help to Buy single parent on the single threshold", find: "applicants === 'single' ? single : joint", replace: "applicants === 'joint' ? joint : single" },
+  { ...helpToBuyEngine, name: "Help to Buy 2026-27 single threshold at $103,001", find: "['2026-27', 103000n, 165000n]", replace: "['2026-27', 103001n, 165000n]" },
+  { ...helpToBuyEngine, name: "Help to Buy 2025-26 joint threshold at $160,001", find: "['2025-26', 100000n, 160000n]", replace: "['2025-26', 100000n, 160001n]" },
+  { ...helpToBuyEngine, name: "Help to Buy contribution half a cent rounded down", find: "(price * agreed + 5000n) / 10000n", replace: "(price * agreed + 4999n) / 10000n" },
+  { ...helpToBuyEngine, name: "Help to Buy 2026-27 applications to 1 July 2027", find: "`${start + 1}-06-30`", replace: "`${start + 1}-07-01`" },
+  { ...helpToBuyEngine, name: "Help to Buy share at settlement shown at an equal valuation", find: "valuation < price ?", replace: "valuation <= price ?" },
+  { ...helpToBuyEngine, name: "Help to Buy share at settlement rounded down", find: "(2n * contribution * 10000n + valuation) / (2n * valuation)", replace: "(2n * contribution * 10000n) / (2n * valuation)" },
+  { ...helpToBuyEngine, name: "Help to Buy deposit and contribution equal to the price refused", find: "deposit + contribution > price", replace: "deposit + contribution >= price" },
+  { ...helpToBuyEngine, name: "Help to Buy $1,000,000,000 amount refused", find: "cents > 100000000000n", replace: "cents >= 100000000000n" },
   { ...gstCorrections, name: 'GST correction debit time limit at 19 months', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 19, \'12500\']' },
   { ...gstCorrections, name: 'GST correction $12,501 value limit', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 18, \'12501\']' },
   { ...gstCorrections, name: 'GST correction $20 million turnover counted as under it', find: 'if (turnover < below) return [months, limit];', replace: 'if (turnover <= below) return [months, limit];' },
@@ -1604,6 +1652,7 @@ const SHARED = [
   'rates/maximum-contribution-base', 'rates/car-limit', 'tools/payday-super', 'llms.txt',
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
+  'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
@@ -1629,10 +1678,12 @@ const SHARED = [
   'scripts/instant-asset-write-off-engine-differential.json',
   'scripts/leave-provisions-engine-differential.json',
   'scripts/gst-adjustments-engine-differential.json',
+  'scripts/help-to-buy-engine-differential.json',
   'scripts/gst-corrections-engine-differential.json',
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
+  'scripts/crypto-cgt-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/deferred-revenue-engine-differential.json',

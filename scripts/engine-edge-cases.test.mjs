@@ -28,6 +28,16 @@ import { RULES, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-form
 import { PROPERTY_RULES, RESIDUAL_RULES } from '../assets/fbt-benefits.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
+test('an income variance of zero is on budget', () => {
+  assert.deepEqual(calculations.variance('100', '100', 'income'), { difference: 0, percent: 0, effect: 'On budget' });
+});
+
+test('GIC uses 366 days in a leap year and 365 across a non-leap century', () => {
+  const plan = (start) => calculations.gicPaymentPlan({ debt: '73200', start, count: '2', frequency: 'weekly', assumedRate: '10' });
+  assert.equal(plan('2028-02-28').gic, 69.99);
+  assert.equal(plan('2099-12-31').gic, 70.18);
+});
+
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
   // Loan 1 borrows on 3 July 2020 with 24 monthly payments, the last on 3 July 2022.
   const account = (start) => {
@@ -346,11 +356,12 @@ test('an income year ending in a century year has 366 days only when the century
   assert.equal(daysInYear('2026-27'), 365);
 });
 
-test('a missing text field asks for a value, and a step finer than four places names the count in digits', async () => {
+test('a missing text field asks for a value, a blank select for a choice, and a step finer than four places names the count in digits', async () => {
   const { fieldErrorMessage } = await import('../assets/field-errors.mjs');
   const base = { value: '', min: '', max: '', getAttribute: () => null };
   const validity = { valueMissing: false, badInput: false, rangeUnderflow: false, rangeOverflow: false, stepMismatch: false };
   assert.equal(fieldErrorMessage({ ...base, type: 'text', validity: { ...validity, valueMissing: true } }), 'Enter a value.');
+  assert.equal(fieldErrorMessage({ ...base, type: 'select-one', validity: { ...validity, valueMissing: true } }), 'Choose an option.');
   assert.equal(fieldErrorMessage({ ...base, type: 'number', validity: { ...validity, valueMissing: true } }), 'Enter an amount.');
   assert.equal(fieldErrorMessage({ ...base, type: 'number', step: '0.00001', validity: { ...validity, stepMismatch: true } }),
     'Use no more than 5 decimal places.');

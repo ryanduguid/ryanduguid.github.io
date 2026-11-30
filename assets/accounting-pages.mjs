@@ -725,6 +725,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             }
             break;
           }
+          case 'age-pension':
+            result = calculate.agePensionResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'help-to-buy':
+            result = calculate.helpToBuyResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
@@ -738,6 +746,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
+            break;
+          case 'crypto-cgt':
+            result = calculate.cryptoCgtResult(value, aud);
             break;
           case 'prepayments':
             result = calculate.prepaymentsResult(value, aud);

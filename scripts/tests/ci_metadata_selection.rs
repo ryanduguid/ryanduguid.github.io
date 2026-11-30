@@ -92,6 +92,9 @@ fn bad_comparison_data_keeps_full_checks() {
         let mut git = ScriptedGit::new(vec![Err(error)]);
         assert!(!ci_metadata_only(Some("pull_request"), &mut git));
     }
+    let mut git = ScriptedGit::new(vec![Ok(merge.into()), Err(GitError::Called)]);
+    assert!(!ci_metadata_only(Some("pull_request"), &mut git));
+    assert_eq!(git.calls, 2);
     for parents in [0, 1, 3] {
         let commit = format!("tree abc\n{}\nmessage", "parent sha\n".repeat(parents));
         let mut git = ScriptedGit::new(vec![Ok(commit)]);
@@ -205,6 +208,24 @@ fn cli_emits_one_value_without_building() {
         let code = main_with(Path::new("."), &["--ci-metadata-only".into()], &mut host).unwrap();
         assert_eq!(code, 0);
         assert_eq!(host.said, format!("{selected}\n"));
+    }
+}
+
+#[test]
+fn cli_reports_missing_and_unknown_subcommands() {
+    let repository = repository();
+    for (args, code, diagnostic) in [
+        (&[][..], 2, "usage:"),
+        (&["unknown_subcommand"][..], 1, "unknown command"),
+    ] {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .current_dir(&repository)
+            .args(args)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(code));
+        let stderr = String::from_utf8(output.stderr).unwrap();
+        assert!(stderr.to_ascii_lowercase().contains(diagnostic), "{stderr}");
     }
 }
 
