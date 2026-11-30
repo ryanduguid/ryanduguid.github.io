@@ -6941,7 +6941,8 @@ test('the first home owner grant asks for the facts a home built, Western Austra
   // S2: Western Australia needs the location; north of the 26th parallel takes the $1,000,000 cap.
   assert.throws(() => fhogResult({ jurisdiction: 'AU-WA', 'wa-location': '' }), /choose where the Western Australian home is/);
   const north = fhogResult({ jurisdiction: 'AU-WA', 'wa-location': 'north', value: '950000' });
-  assert.deepEqual(north.rows.slice(0, 2).map((row) => row[1]), ['$10,000.00', 'up to $1,000,000']);
+  assert.deepEqual(north.rows.slice(0, 2).map((row) => row[1]), ['$10,000.00',
+    'up to $1,000,000, tested on the price alone: no grant if the unencumbered value is outside the cap']);
   assert.match(north.inputs, /north of the 26th parallel/);
   assert.equal(fhogResult({ jurisdiction: 'AU-WA', 'wa-location': 'south', value: '950000' }).rows[0][1], '$0.00: the value is over the Western Australia cap');
   // S4 and section 18M(3) of the Tasmanian Act: a replacement contract is not stated away.
