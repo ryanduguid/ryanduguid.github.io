@@ -902,10 +902,38 @@ pub struct RateRechecks {
     pub undated: Vec<(String, Vec<String>)>,
 }
 
+/// Each URL a rate CSV cites, without its fragment, with the newest `checked_at` of the
+/// rows citing it. A CSV with no `source_url` or `checked_at` column cites nothing.
+fn newest_checks(csv: &Path, name: &str) -> Result<Vec<(String, String)>, String> {
+    let mut newest: Vec<(String, String)> = Vec::new();
+    for row in crate::pycsv::dict_reader(&node::read(csv)?)? {
+        let cell = |key: &str| {
+            row.iter()
+                .find(|(k, _)| k == key)
+                .map(|(_, v)| v.clone().unwrap_or_default())
+        };
+        let (Some(url), Some(checked)) = (cell("source_url"), cell("checked_at")) else {
+            break;
+        };
+        // As with an answer, a malformed date would hide a stale row.
+        if crate::iso_day(&checked).is_none() {
+            return Err(format!(
+                "{name}: checked_at {checked:?} is not a YYYY-MM-DD date"
+            ));
+        }
+        // The sweep reads each page without its fragment.
+        let url = url.split('#').next().unwrap_or_default().to_owned();
+        match newest.iter_mut().find(|(u, _)| *u == url) {
+            Some((_, date)) => *date = checked.max(date.clone()),
+            None => newest.push((url, checked)),
+        }
+    }
+    Ok(newest)
+}
+
 /// Each cited page dated after a rate table citing it was last checked against it, and
 /// each read page with no date. A recheck redates the rows it confirms, so the newest
-/// `checked_at` of the rows citing the page stands for the table. A CSV with no
-/// `source_url` or `checked_at` column cites nothing to check.
+/// `checked_at` of the rows citing the page stands for the table.
 pub fn rates_to_recheck(
     directory: &Path,
     texts: &HashMap<String, String>,
@@ -917,30 +945,7 @@ pub fn rates_to_recheck(
     }
     for csv in crate::rates_register::rate_tables(&rates, &mut Vec::new())? {
         let name = format!("rates/{}", crate::rates_register::posix_rel(&csv, &rates));
-        let mut newest: Vec<(String, String)> = Vec::new();
-        for row in crate::pycsv::dict_reader(&node::read(&csv)?)? {
-            let cell = |key: &str| {
-                row.iter()
-                    .find(|(k, _)| k == key)
-                    .map(|(_, v)| v.clone().unwrap_or_default())
-            };
-            let (Some(url), Some(checked)) = (cell("source_url"), cell("checked_at")) else {
-                break;
-            };
-            // As with an answer, a malformed date would hide a stale row.
-            if crate::iso_day(&checked).is_none() {
-                return Err(format!(
-                    "{name}: checked_at {checked:?} is not a YYYY-MM-DD date"
-                ));
-            }
-            // The sweep reads each page without its fragment.
-            let url = url.split('#').next().unwrap_or_default().to_owned();
-            match newest.iter_mut().find(|(u, _)| *u == url) {
-                Some((_, date)) => *date = checked.max(date.clone()),
-                None => newest.push((url, checked)),
-            }
-        }
-        for (url, checked) in newest {
+        for (url, checked) in newest_checks(&csv, &name)? {
             let Some(text) = texts.get(&url) else {
                 continue;
             };

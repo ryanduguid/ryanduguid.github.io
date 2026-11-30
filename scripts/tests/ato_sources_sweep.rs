@@ -239,7 +239,9 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
         &root
             .path()
             .join("rates/super-guarantee/super-guarantee-rates.csv"),
-        &csv(&format!("2026-27,12,{stale},2026-11-15\n")),
+        &csv(&format!(
+            "2026-27,12,{stale},2026-11-15\n2026-27,8,{undated},2026-11-01\n"
+        )),
     );
     write(
         &root.path().join("rates/gic/gic-rates.csv"),
@@ -282,7 +284,10 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
             ],
             undated: vec![(
                 undated.to_owned(),
-                vec!["rates/gic/gic-rates.csv".to_owned()]
+                vec![
+                    "rates/gic/gic-rates.csv".to_owned(),
+                    "rates/super-guarantee/super-guarantee-rates.csv".to_owned(),
+                ]
             )],
         }
     );
