@@ -35,6 +35,8 @@ mod pytime_edges;
 mod quiet_branches;
 #[path = "cov/reachable_edges.rs"]
 mod reachable_edges;
+#[path = "cov/remaining_edges.rs"]
+mod remaining_edges;
 #[path = "cov/seo_core_edges.rs"]
 mod seo_core_edges;
 #[path = "cov/site_contracts.rs"]
