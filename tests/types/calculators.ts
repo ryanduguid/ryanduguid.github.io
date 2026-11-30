@@ -623,6 +623,12 @@ void businessSet['tax-invoice'].execute({ supplierName: 'Example Stationery Pty 
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
 void businessSet['trading-stock'].execute({ incomeYear: '2025-26', entity: 'other', openingValue: '0', items: [{ cost: '10', method: 'cost' }] });
+void businessSet['crypto-cgt'].execute({ incomeYear: '2025-26', entity: 'individual', parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' }] });
+const cryptoNet: number = calculate.cryptoCgt({}).netCapitalGain;
+// @ts-expect-error A crypto CGT match's capital gain is decimal text, not a number.
+const cryptoMatchGain: number = calculate.cryptoCgt({}).matches[0].capital_gain;
+void cryptoNet;
+void cryptoMatchGain;
 void businessSet.prepayments.execute({ incomeYear: '2025-26', taxpayer: 'other', expenditure: '24000', incurred: '2026-03-01', serviceStart: '2026-03-01', serviceEnd: '2027-02-28' });
 void businessSet['alcohol-excise'].execute({ financialYear: '2026-27', lines: [{ date: '2026-09-01', product: 'spirit', volumeLitres: '1', strengthPercent: '40' }] });
 const smsfDue: string = calculate.smsfTax({}).amounts.amount_due_or_refundable ?? '';
