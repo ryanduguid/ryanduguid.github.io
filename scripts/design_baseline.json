@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "6ee87df1d8610c5abf473fdd3ea0b50fd10a687ea72d69ec4179b1edaf62d510"
+      "79c51f97fefa3d645fdc86aa579765a2f473e4befa71e27d710261388d1a0ce9"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -33,13 +33,13 @@
       "19d6d7818c862dfc1c272e9996937d88653c24fc433f52dffc2f50eecf066a91"
     ],
     "evidence/index.html": [
-      "9b7b1b23764e6925f64da17be34f79bd83bd37178fcb48fcaa55e58e5a6fe312"
+      "a85f8fada2750a42ce33612005cce41f441bfc930b11112f5ca096d4c85237c3"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "3c1604e9daed736e19910e5339f54086500888b4704379eeead8622996cd0385"
     ],
     "index.html": [
-      "e4bf9b84609e8cd968870324e6e793d1c83e7d38772a49deeaee171714121fb5"
+      "b8b55838a4811de21ba9278fc9d2307411d425c15f29165dc1db9eb183ef1650"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "8107b5b18487e460168f3ff8d2698b88e2a850e297f19e3e1bb784d7e46c5b13"
+      "625a3888e27d24e28033f465636e5440a4c92559e6527761594da5d404261bf5"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -226,9 +226,6 @@
     ],
     "tools/business-calculators/gst/index.html": [
       "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
-    ],
-    "tools/business-calculators/help-to-buy/index.html": [
-      "13186b8b4afdf84e0336a030d5cd58964b75cdbcdc93926eb408db6bcced9520"
     ],
     "tools/business-calculators/hire-purchase/index.html": [
       "7720b82998f9b38df278dba68cc0ef4ea831e426bdb1bfc7415c83818263e622"
@@ -417,7 +414,7 @@
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
     ],
     "tools/limitations/index.html": [
-      "507b8f20c0df692bdf6739293ba90e0da8c99930dc0ea45db9b632d150de3f28"
+      "d6ccb217663beeb71b31cf0fcdb0297c51ad01ab426d871dafcb5e4ed691c66e"
     ],
     "tools/monthly-close-controls/index.html": [
       "e414af7f8877b29c1dadeae6bfa2324f4fde68b1b57d35031390518b330feec7"
@@ -479,7 +476,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "9de546c63ace588568bb3a1b6a4f8d1d4e737b5f947f80f4b4fd3587f0937c9b"
+    "sitemap.xml": "8b5650a3209da4fea573dfcb3231a75ead2483310e2ed2ba51d4cb6466d2c350"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -539,7 +536,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7828,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7827,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

@@ -18,8 +18,12 @@ import { aud, formReader } from './form-fields.mjs';
 
 const tools = calculatorTools(calculate);
 
-test('the Division 7A schedule tool refuses a repayment past the term or given twice for a year', async () => {
+test('the Division 7A schedule tool refuses an invalid year number, a repayment past the term or a duplicate', async () => {
   const loan = { madeDate: '2022-10-01', amount: '100000', termYears: '7', assumedBenchmarkRate: '8.77' };
+  for (const yearNumber of [0, 1.5, 26]) {
+    await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber, amount: '30000' }] }),
+      /yearNumber must be a whole number from 1 to 25/);
+  }
   await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber: 8, amount: '1000' }] }),
     { message: 'Repayment yearNumber 8 exceeds the 7-year loan term.' });
   await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber: 2, amount: '1000' }, { yearNumber: 2, amount: '5' }] }),
@@ -149,6 +153,43 @@ test('the GST adjustments tool passes each worksheet’s optional facts to the e
 });
 
 const individual = { ...individualTaxTools(individualEngines), ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }) };
+
+test('the take-home pay tool reports the dated Payday Super basis', async () => {
+  const result = await individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    datedPay: [{ payday: '2026-07-01', grossSalary: '3000', superEarnings: '3000' }] });
+  assert.deepEqual([result.superGuaranteeBasis, result.superGuarantee], ['dated-payday-earnings', '360.00']);
+});
+
+test('Method B shows only the withholding method used by the supplied payment', async () => {
+  const tool = individual['bonus-withholding'];
+  const pay = { payPeriod: 'month', residency: 'resident', studyLoan: true, method: 'B', earnings: '7000' };
+  const backPay = await tool.execute({ ...pay,
+    backPayPays: 2, backPayEach: '800', backPayPayEarnings: '6200', backPayPayWithheld: '1257' });
+  const bonus = await tool.execute({ ...pay, additionalPayment: '8800', earningsToDate: '19400', paysToDate: 3 });
+  assert.deepEqual([backPay.methodBi, backPay.methodBii], ['754.00', null]);
+  assert.deepEqual([bonus.methodBi, bonus.methodBii], [null, '4136.00']);
+});
+
+test('the fuel tax credit tool applies the selected rate period and refuses non-object inputs', async () => {
+  const tool = tools['fuel-tax-credits'];
+  const period = await tool.execute({ year: '2025-26', smallClaimant: true,
+    lines: [{ fuel: 'diesel', use: 'other_business', acquired: '2026-01-10', quantity: '1000' }],
+    ratePeriod: { start: '2026-01-01', end: '2026-03-31' }, returnDate: '2026-04-28' });
+  assert.deepEqual([period.lines[0].rateDay, period.fuelTaxCredits, period.timeLimitLines], ['2026-03-31', '526.00', []]);
+  await assert.rejects(tool.execute([]), /input must be an object/i);
+  for (const line of [[], null]) {
+    await assert.rejects(tool.execute({ year: '2026-27', lines: [line] }), /lines must be an object/);
+  }
+});
+
+test('the deferred tax tool returns a null effective rate when there is no accounting profit', async () => {
+  const result = await tools['deferred-tax'].execute({
+    incomeYear: '2025-26',
+    items: [{ label: 'Plant', class: 'asset', carryingAmount: '1000', taxBase: '0', openingCarryingAmount: '0', openingTaxBase: '0' }],
+    accountingProfit: '0', taxableIncome: '0',
+  });
+  assert.equal(result.effectiveTaxRate, null);
+});
 
 test('the catch-up tool passes on an earlier year’s balance, which decides how that year’s excess is met', async () => {
   // The ATO's 'Concessional contributions cap' page (read 29 November 2026):
