@@ -3154,6 +3154,14 @@ const snapshotFacts = { samePremisesTaxableAndGstFreeFood: true, samTurnover: '6
 
 test('the food retailer tool works the page example and reads every input it is given', async () => {
   const tool = tools['gst-food-retailer'];
+  // Each input taken on the consideration basis says so, as the page's labels do.
+  const props = tool.inputSchema.properties;
+  assert.match(props.tradingStockPurchases.description, /, GST included \(total consideration, F2025L01055 s 7\(1\) and F2026L01275 s 7 step 1\)/);
+  assert.match(props.totalSales.description, /GST included for supermarket_sales_percentage \(F2025L01055 s 7\(1\) step 3\)/);
+  for (const name of ['purchasesSample', 'firstTaxPeriodSample']) {
+    assert.equal(props[name].properties.total.description, 'All trading stock purchases in the sample, GST included, more than nil in AUD.');
+  }
+  assert.doesNotMatch(props.salesSample.properties.total.description, /GST included/);
   const carlo = await tool.execute(samCall);
   assert.deepEqual([carlo.amounts, carlo.currency, carlo.source], [{ gst_free_sales: '60000.00', other_sales: '60000.00', gst_free_purchases: '71250.00',
     other_purchases: '23750.00' }, 'AUD', 'https://duguid.com.au/tools/business-calculators/gst-food-retailer/']);

@@ -8,7 +8,7 @@
 // methods), F2025L01055 (supermarkets and convenience stores) and F2026L01275 (restaurants, cafes and caterers), read
 // with the GST Act compilation 96 (C2026C00081) on 24 November 2026 and reread on 30 November 2026.
 
-import { dateArg, field, monthsEnd, parseDecimal, readFields, refuse, scope, yearStart } from './aa-command.mjs';
+import { dateArg, field, formatDay, monthsEnd, parseDecimal, readFields, refuse, scope, yearStart } from './aa-command.mjs';
 
 export const GST_FOOD_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25',
   '2025-26', '2026-27'];
@@ -118,7 +118,7 @@ const cmp = (a, b) => {
 /** @param {D} x */
 const isZero = (x) => x.c === 0n;
 /** The amount to the cent, half up, as the command renders it. @param {D} x */
-export function cents(x) {
+function cents(x) {
   const k = -2 - x.e;
   let n = x.c;
   if (k < 0) n *= TEN ** BigInt(-k);
@@ -196,7 +196,6 @@ function eligible(value, conditions) {
 const day = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000;
 /** @param {string} iso */
 const isoDay = (iso) => /** @type {number} */ (dateArg(iso, 'date'));
-const formatDay = (/** @type {number} */ n) => new Date(n * 86400000).toISOString().slice(0, 10);
 
 /** The tax period inside the financial year. @param {unknown} startValue @param {unknown} endValue @param {string} year @param {string} from */
 function period(startValue, endValue, year, from) {

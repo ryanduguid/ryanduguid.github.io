@@ -116,7 +116,7 @@ function unsupported(value) {
     refuse('deferred_revenue.financing_component', 'A significant financing component adjusts the price under AASB 15 paras 60 to 65, which this worksheet does not apply.');
   }
   if (flag(value('estimate_changed'), 'estimate_changed')) {
-    refuse('deferred_revenue.estimate_changed', 'A change in the measure of progress or its estimates is accounted for prospectively (AASB 15 para 43; AASB 108 paras 36 to 38), which this worksheet does not model.');
+    refuse('deferred_revenue.estimate_changed', 'A change in the measure of progress or its estimates is accounted for prospectively, in the period of the change and future periods (AASB 15 para 43; AASB 108 paras 36 to 38), which this worksheet does not model.');
   }
 }
 

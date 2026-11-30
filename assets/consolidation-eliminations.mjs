@@ -491,14 +491,17 @@ export function consolidationFormInput(value) {
   };
 }
 
+/** The number of items with its noun, plural unless 1. @param {readonly unknown[]} items @param {string} noun */
+const some = (items, noun) => `${items.length} ${noun}${items.length === 1 ? '' : 's'}`;
+
 /** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function consolidationInputsText(x, aud) {
   const s = x.subsidiaries[0];
   const owned = /** @type {import('./aa-command.mjs').Dec & {finite: true}} */ (parseDecimal(s.ownership));
   const percent = shown(mul({ neg: false, c: owned.coefficient, e: owned.exponent }, d('100'))).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   return `${x.year}; ${x.parent.name} holds ${percent}% of ${s.name}, bought for ${aud(Number(s.consideration))} with `
-    + `${aud(Number(s.nci_at_acquisition))} of non-controlling interest; ${x.intra_group_balances.length} intra-group balance(s), `
-    + `${x.intra_group_transactions.length} intra-group transaction(s), ${x.unrealised_profits.length} unrealised profit(s) at a tax rate of ${x.tax_rate}`;
+    + `${aud(Number(s.nci_at_acquisition))} of non-controlling interest; ${some(x.intra_group_balances, 'intra-group balance')}, `
+    + `${some(x.intra_group_transactions, 'intra-group transaction')}, ${some(x.unrealised_profits, 'unrealised profit')} at a tax rate of ${x.tax_rate}`;
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */

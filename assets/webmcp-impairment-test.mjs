@@ -16,7 +16,7 @@ export function impairmentTestTool(kit, calculate) {
     name: 'calculate_impairment_test',
     title: 'Impairment test calculator',
     description: 'For one asset or cash-generating unit under AASB 136, in 2020-21 to 2026-27: value in use as the stated cash flows '
-      + 'and terminal value discounted at one pre-tax rate (paras 30 to 33, 55 and A21), the recoverable amount as the higher of that '
+      + 'and terminal value discounted at one pre-tax rate (paras 30, 31, 33, 39, 55 and A21), the recoverable amount as the higher of that '
       + 'and fair value less costs of disposal (para 18), the impairment loss (para 59) and its allocation to goodwill first, then pro '
       + 'rata by carrying amount, no asset going below its floor (paras 104 and 105). Amounts in AUD, rounded to the cent. Refuses a '
       + 'revalued asset, goodwill alone and goodwill with a non-controlling interest.',

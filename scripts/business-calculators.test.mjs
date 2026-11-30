@@ -9434,6 +9434,9 @@ test('consolidation eliminations reads the page’s text areas and lists each jo
   assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
     { code: 'consolidation_eliminations.item_invalid', message: 'P Ltd line 1: must be a decimal string, at most 2 dp and 1e12 either side of nil.' });
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.subsidiaries[0].ownership = '0.3333'; }), aud), / holds 33\.33% of S Ltd/);
+  // One of each reads in the singular; none or more in the plural.
+  assert.match(calculations.consolidationInputsText(consolCall((v) => { v.intra_group_balances = []; v.unrealised_profits.push(v.unrealised_profits[0]); }), aud),
+    /; 0 intra-group balances, 1 intra-group transaction, 2 unrealised profits at /);
 });
 
 test('the consolidation eliminations page states what its inputs assume and what it leaves out', () => {
