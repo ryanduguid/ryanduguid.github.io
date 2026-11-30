@@ -8,9 +8,9 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 Seventy-one free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 29 November 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
 
-Search 71 calculators
+Search 72 calculators
 
 ## Pricing, planning and loans
 
@@ -86,6 +86,7 @@ Search 71 calculators
 
 - Transfer duty calculator General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
+- Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
@@ -167,6 +168,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/

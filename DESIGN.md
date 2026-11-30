@@ -635,7 +635,8 @@ Each business calculator opens with its first boundary case filled in and its
 result already shown, labelled as a fictional example (13 November 2026). The
 result is in the served HTML, so it takes its space before any script runs and
 the live region announces nothing on load. The first edit replaces it with
-'Enter the inputs and calculate.'
+'Enter the inputs and calculate.' The Help to Buy form leaves its eligibility
+facts unanswered for the visitor to establish before calculating.
 
 Tools uses smaller gaps around its introduction and supporting sections to
 keep the task chooser and delivery labels within the existing page-length

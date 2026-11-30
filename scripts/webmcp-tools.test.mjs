@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 92);
+  assert.equal(registered.length + 2, 93);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2673,4 +2673,66 @@ test('the tourist refund tool refuses every malformed argument with a plain mess
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+test('the Help to Buy tool works the contribution with the facts given or refused when one is omitted', async () => {
+  const tool = tools['help-to-buy'];
+  const facts = { citizen: true, financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true,
+    costsCovered: true, soleOwners: true, participatingJurisdiction: true };
+  const base = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '500000',
+    lenderValuation: '475000', deposit: '10000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', ...facts };
+  const r = await tool.execute({ ...base, scopeConfirmed: true });
+  assert.deepEqual([r.contribution, r.share_percentage_if_increased, r.eligible, r.source],
+    ['150000.00', '31.58', true, 'https://duguid.com.au/tools/business-calculators/help-to-buy/']);
+  assert.equal((await tool.execute(base)).eligible, true);
+  const { soleOwners, ...withoutOne } = base;
+  assert.equal(soleOwners, true);
+  await assert.rejects(tool.execute(withoutOne), /not stated: the applicants will be the only registered owners/);
+  // Act s 10(1)(a): entry only in a participating State or a Territory; Program Directions s 17(e) and s 18.
+  assert.equal(tool.inputSchema.properties.participatingJurisdiction.description,
+    'Established that the property is in a participating State or a Territory (Act s 10); false when omitted.');
+  await assert.rejects(tool.execute({ ...base, noPropertyInterest: false }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  assert.equal((await tool.execute({ ...base, applicants: 'single_parent', taxableIncome: '165000' })).eligible, true);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, negative or unknown one is refused
+// with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the Help to Buy tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['help-to-buy'];
+  const good = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '700000',
+    lenderValuation: '700000', deposit: '14000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', citizen: true,
+    financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true, costsCovered: true,
+    soleOwners: true, participatingJurisdiction: true };
+  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
+  assert.equal((await tool.execute(good)).contribution, '210000.00');
+  const required = ['year', 'applicationDate', 'area', 'property', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage',
+    'applicants', 'taxableIncome'];
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['help', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...good, extra: 1 }, /extra is not an input/], [{ ...good, facts: {} }, /facts is not an input/],
+    ...required.map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...['year', 'area', 'property', 'applicants'].flatMap((key) => [null, 7, 'other', '', true]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['applicationDate', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage', 'taxableIncome'].flatMap((key) =>
+      [null, 700000, '-1', '-', 'abc', [], {}, '1e3'].map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['citizen', 'soleOwners', 'participatingJurisdiction', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...good, applicationDate: '2026-02-30' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, applicationDate: '2027-07-01' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, purchasePrice: '0' }, /purchase_price must be whole dollars from 1/],
+    [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchase_price/],
+    [{ ...good, agreedPercentage: '0' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, agreedPercentage: '100.01' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, deposit: '600000' }, /cannot be more than purchase_price/],
+    [{ ...good, citizen: false }, /not stated: every applicant is an Australian citizen/],
+    [{ ...good, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
 });
