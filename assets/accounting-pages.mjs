@@ -632,6 +632,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'luxury-car-tax':
             result = calculate.luxuryCarTaxResult(value, aud);
             break;
+          case 'debt-forgiveness':
+            result = calculate.debtForgivenessResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'tourist-refund':
             result = calculate.touristRefundResult(value, aud);
             showTables(result.tables);
