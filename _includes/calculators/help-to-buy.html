@@ -12,7 +12,7 @@
 <div class="field"><label for="help-to-buy-applicants">Applicants</label><select name="applicants" id="help-to-buy-applicants"><option value="single" selected>One applicant</option><option value="single_parent">A single parent</option><option value="joint">Joint applicants</option></select></div>
 <label class="field" for="help-to-buy-income">Taxable income on the latest notice of assessment, combined if joint (whole AUD)<input enterkeyhint="next" id="help-to-buy-income" name="income" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="95000" required /></label>
 </div>
-<fieldset><legend>Eligibility facts you have established</legend><div class="form-grid">
+<fieldset><legend>Eligibility facts established</legend><div class="form-grid">
 <div class="field"><label for="help-to-buy-fact-citizen">Every applicant is an Australian citizen aged 18 or over</label><select name="fact-citizen" id="help-to-buy-fact-citizen" required><option value="" selected>Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 <div class="field"><label for="help-to-buy-fact-financial-capacity">Housing Australia believes you could not likely buy without the scheme</label><select name="fact-financial-capacity" id="help-to-buy-fact-financial-capacity" required><option value="" selected>Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 <div class="field"><label for="help-to-buy-fact-principal-residence">The home will be your principal place of residence</label><select name="fact-principal-residence" id="help-to-buy-fact-principal-residence" required><option value="" selected>Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select></div>
@@ -23,7 +23,7 @@
 <div class="field"><label for="help-to-buy-fact-participating-jurisdiction">The home is in a participating State or a Territory</label><select name="fact-participating-jurisdiction" id="help-to-buy-fact-participating-jurisdiction" required><option value="" selected>Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
-<p class="field-note">Enter each fact as established. Housing Australia sets the agreed share and decides eligibility; the calculator works the stated figures.</p>
+<p class="field-note">Enter each fact as established.</p>
 {% include calculator-example.html inputs="2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026" rows="Commonwealth contribution|$210,000.00;Eligible on these figures|Yes;Price cap for the area|$950,000.00;Least contribution for 20% with the deposit|$126,000.00;Least deposit (2% of the price)|$14,000.00;Income threshold|$103,000.00;Conditions not met|None" principal="0" note="Housing Australia decides the agreed percentage, financial capacity and any share increase; the calculator works only the stated figures" %}
 <div class="table-scroll" role="region" aria-label="Conditions" tabindex="0" hidden><table data-results="conditions"><caption>Conditions</caption><thead><tr><th scope="col">Condition and authority</th><th scope="col">Met</th></tr></thead><tbody></tbody></table></div>
 <div class="sources-applied" hidden>
