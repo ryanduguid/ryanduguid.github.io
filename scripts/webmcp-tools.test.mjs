@@ -1304,6 +1304,12 @@ test('first home owner grant tool returns the page worked example, matches form 
     /northOf26thParallel applies only to Western Australia/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts: { ...facts, person: false } }),
     /Not computed/);
+  // NSW s 13B(1)(a): the cap tests the greater of the price and the unencumbered value.
+  const nsw = (capValue) => tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue, facts });
+  assert.equal((await nsw(600000)).grant, '10000.00');
+  assert.deepEqual([(await nsw(600001)).grant, (await nsw(600001)).reason], ['0.00', 'the value is over the New South Wales cap']);
+  await assert.rejects(tool.execute({ place: 'AU-VIC', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue: 600000, facts }),
+    /taken only in New South Wales, Queensland and Western Australia/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts, extra: 1 }),
     /extra is not an input of this tool/);
 });

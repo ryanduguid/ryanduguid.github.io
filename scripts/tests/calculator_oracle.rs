@@ -9705,7 +9705,8 @@ process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, 
 /// each source as read on 22 November 2026 (AEDT), not from the engine's tables:
 /// - NSW: First Home Owner Grant and Shared Equity Act 2000, current version from 10 July 2026,
 ///   <https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2000-021> (through
-///   Firecrawl): $10,000 from 1 January 2016; caps $600,000 bought and $750,000 built.
+///   Firecrawl): $10,000 from 1 January 2016; caps $600,000 bought and $750,000 built; s 18(4)
+///   (read 30 November 2026): no more than the consideration.
 /// - Vic: <https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates>:
 ///   $10,000 up to $750,000; First Home Owner Grant and Home Buyer Schemes Act 2000, authorised
 ///   version 053 (read 24 November 2026), s 18(1A): the lesser of the consideration and $10,000;
@@ -9730,10 +9731,9 @@ process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, 
 ///   an established home bought from 1 October 2024 to 30 September 2025.
 /// - ACT: <https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant>: $0.
 ///
-/// The page covers contracts from 1 July 2025 to 22 November 2026, and refuses a value below the
-/// grant where the source read gives no lesser-of rule (New South Wales). With every fact stated, a
-/// home built has a building contract price of at least the grant, so a total value below the grant
-/// is refused.
+/// The page covers contracts from 1 July 2025 to 22 November 2026. With every fact stated, a home
+/// built has a building contract price of at least the grant, so a total value below the grant is
+/// refused.
 fn fhog_oracle(place: &str, day: Date, home: &str, dollars: u64, north: bool) -> Option<u64> {
     if day < date(2025, 7, 1) || day > date(2026, 11, 22) {
         return None;
@@ -9764,7 +9764,7 @@ fn fhog_oracle(place: &str, day: Date, home: &str, dollars: u64, north: bool) ->
         return (place != "AU-VIC" || home != "built").then_some(0);
     }
     if dollars < amount {
-        return (home != "built" && place != "AU-NSW").then_some(dollars);
+        return (home != "built").then_some(dollars);
     }
     Some(amount)
 }
@@ -10012,8 +10012,8 @@ fn the_first_home_owner_grant_oracle_gives_the_published_figures() {
             "bought",
             5_000,
             false,
-            None,
-            "below the grant",
+            Some(5_000),
+            "NSW s 18(4): the consideration",
         ),
     ] {
         assert_eq!(

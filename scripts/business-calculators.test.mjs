@@ -6742,13 +6742,15 @@ test('the first home owner grant shows the transfer duty calculator’s first ho
   assert.equal(fhogResult({ jurisdiction: 'AU-WA', date: '2026-05-07' }).rows.length, 5);
 });
 
-test('the first home owner grant refuses an unstated fact, a date outside the sources and a value it cannot confirm', () => {
+test('the first home owner grant refuses an unstated fact and a date outside the sources, and pays NSW the lesser of the consideration', () => {
   for (const fact of calculations.FHOG_FACTS) {
     assert.throws(() => fhogResult({}, { [`fact-${fact}`]: false }), /^Error: Not computed: the grant and the first home buyer duty need every eligibility fact stated/);
   }
   assert.throws(() => calculations.firstHomeOwnerGrant({ place: 'AU-NSW', date: '2026-08-01', home: 'bought', value: '500000' }), /not stated: every applicant/);
   for (const date of ['2025-06-30', '2026-11-23', '', '2026-8-1']) assert.throws(() => fhogResult({ date }), /choose a contract date from 1 July 2025 to 22 November 2026/, date);
-  assert.throws(() => fhogResult({ value: '9999' }), /a value below the \$10,000 grant; the New South Wales rule for that case was not confirmed/);
+  // NSW s 18(4): no more than the consideration, which s 13(7)(a) makes the purchase price.
+  assert.equal(fhogResult({ value: '9999' }).rows[0][1], '$9,999.00: the grant cannot be more than the consideration');
+  assert.equal(fhogResult({ value: '10000' }).rows[0][1], '$10,000.00');
   // Tasmania's section 18(1) gives the lesser of the consideration and the amount.
   const tasmania = () => fhogResult({ jurisdiction: 'AU-TAS', value: '19999' }).rows[0][1];
   assert.doesNotThrow(tasmania);
@@ -6786,8 +6788,8 @@ test('the first home owner grant pays the lesser of the consideration and the am
   assert.equal(fhogGrant({ jurisdiction: 'AU-NT', value: '49999' }), '$49,999.00: the grant cannot be more than the consideration');
 });
 
-// Qld s 5(6) to (8) and WA s 14AC(2) and (3) test the cap on a value that can differ from the consideration,
-// which still limits the grant (Qld s 20(1), WA s 19(2CA)). The vectors are australian-accounting PR 836's
+// NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) and (3) test the cap on a value that can differ from the
+// consideration, which still limits the grant (NSW s 18(4), Qld s 20(1), WA s 19(2CA)). The vectors are australian-accounting PR 836's
 // (head b81fa1c1, the_cap_value_is_kept_apart_from_the_consideration), all dated 1 August 2026.
 test('the first home owner grant tests the Qld and WA caps on the value given, and limits the grant to the consideration', () => {
   const lesser = 'the grant cannot be more than the consideration';
@@ -6809,10 +6811,23 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.equal(qld('built', 700000, 750000), '$0.00: the value is $750,000 or more');
   assert.equal(wa('built', 820000, 800000), '$10,000.00');
   assert.equal(wa('built', 700000, 800001), '$0.00: the value is over the Western Australia cap');
+  // NSW s 13B(1)(a): a home bought is tested on the greater of the price and the unencumbered value, either side of
+  // $600,000 by each measure; s 13B(1)(b) and (2): a home built on the contract plus the land's value, against $750,000.
+  const nsw = (home, value, cap) => fhogGrant({ home, value: String(value), 'cap-value': String(cap) });
+  const overNsw = '$0.00: the value is over the New South Wales cap';
+  assert.equal(nsw('bought', 590000, 600000), '$10,000.00');
+  assert.equal(nsw('bought', 590000, 600001), overNsw);
+  assert.equal(nsw('bought', 600000, 590000), '$10,000.00');
+  assert.equal(nsw('bought', 600001, 590000), overNsw);
+  assert.equal(nsw('bought', 5000, 100000), `$5,000.00: ${lesser}`);
+  assert.equal(nsw('built', 760000, 750000), '$10,000.00');
+  assert.equal(nsw('built', 700000, 750001), overNsw);
   // Without a value the total value is tested, as before.
   assert.equal(fhogGrant({ jurisdiction: 'AU-QLD', value: '20000' }), `$20,000.00: ${lesser}`);
-  // Elsewhere the value is refused, as the command refuses it; it must be a whole number of dollars.
-  assert.throws(() => fhogResult({ 'cap-value': '700000' }), /the value the cap tests is taken only in Queensland and Western Australia; clear it for New South Wales/);
+  // Elsewhere the value is refused; it must be a whole number of dollars. The australian-accounting command also refuses
+  // it in New South Wales, whose s 13B(1) the page now follows.
+  assert.throws(() => fhogResult({ jurisdiction: 'AU-VIC', 'cap-value': '700000' }),
+    /the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for Victoria/);
   for (const cap of ['0', '1000000001', '700000.50', '-1']) {
     assert.throws(() => fhogResult({ jurisdiction: 'AU-QLD', 'cap-value': cap }), { message: 'Enter a whole number between 1 and 1000000000.' }, cap);
   }
@@ -6829,8 +6844,9 @@ test('the first home owner grant does not test a Victorian home built against $7
 });
 
 // A home built's consideration is the total payable for the building work (Qld schedule 'consideration' (b),
-// WA s 14AB(b), Vic, SA and Tas s 13(7)(b), NT s 13(8)(b)), and each Act read on 24 November 2026 pays the lesser
-// of it and the amount (Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)); the NSW Act was not read.
+// WA s 14AB(b), NSW, Vic, SA and Tas s 13(7)(b), NT s 13(8)(b)), and each Act read pays the lesser of it and the
+// amount (NSW s 18(4), read 30 November 2026; Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1), read
+// 24 November 2026).
 test('the first home owner grant pays a home built its contract price when that is below the grant', () => {
   const priced = (place, price, change = {}) => fhogResult({ jurisdiction: place, home: 'built', value: '400000', 'contract-price': String(price),
     'fact-contract': false, ...change }).rows[0][1];
@@ -6839,7 +6855,7 @@ test('the first home owner grant pays a home built its contract price when that 
     assert.equal(priced(place, price, change), expected, `${place} ${price}`);
   };
   const lesser = (n) => `$${n.toLocaleString('en-AU')}.00: the grant cannot be more than the consideration`;
-  const paying = [['AU-QLD', 30000], ['AU-VIC', 10000], ['AU-WA', 10000], ['AU-SA', 15000], ['AU-TAS', 20000], ['AU-NT', 50000]];
+  const paying = [['AU-NSW', 10000], ['AU-QLD', 30000], ['AU-VIC', 10000], ['AU-WA', 10000], ['AU-SA', 15000], ['AU-TAS', 20000], ['AU-NT', 50000]];
   for (const [place, amount] of paying) {
     paid(place, 1, lesser(1));
     paid(place, amount - 1, lesser(amount - 1));
@@ -6848,8 +6864,6 @@ test('the first home owner grant pays a home built its contract price when that 
   }
   paid('AU-TAS', 29999, lesser(29999), { date: '2026-06-01' });
   paid('AU-ACT', 5000, '$0.00: the Australian Capital Territory has paid none since 1 July 2019');
-  assert.throws(() => priced('AU-NSW', 9999), /a value below the \$10,000 grant; the New South Wales rule for that case was not confirmed/);
-  paid('AU-NSW', 10000, '$10,000.00');
   // Vic s 13(1A): the cap tests the contract price, so $900,000 of land and building is computed with it.
   paid('AU-VIC', 750000, '$10,000.00', { value: '900000' });
   paid('AU-VIC', 750001, '$0.00: the value is over the Victoria cap', { value: '900000' });

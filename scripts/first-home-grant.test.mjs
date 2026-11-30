@@ -20,8 +20,8 @@ test('the first home owner grant keeps the land out of a home built’s consider
   assert.doesNotMatch(note, /It limits the grant/);
   assert.doesNotMatch(note, /below the grant is the grant/);
   assert.doesNotMatch(note, /the land never limits the grant/);
-  assert.match(note, /^Bought: price \(Victoria: off-the-plan contract price\), which tests any value cap and limits the grant where lower \(NSW refuses it\)\./);
-  assert.match(note, /Built: land plus building contract tests any value cap \(Victoria caps the building contract alone\); land is excluded from the lower-consideration rule, so where the building contract price is below the grant, the grant is limited to that price \(NSW refuses it\)\.$/);
+  assert.match(note, /^Bought: price \(Victoria: off-the-plan contract price\), which tests any value cap and limits the grant where lower; in New South Wales, Queensland and Western Australia the cap tests the greater of the price and the unencumbered value of the property at the contract date, so enter that value where it is higher\./);
+  assert.match(note, /Built: land plus building contract tests any value cap \(Victoria caps the building contract alone\); land is excluded from the lower-consideration rule, so where the building contract price is below the grant, the grant is limited to that price\.$/);
   assert.match(include, /Without the building contract price entered, a home built also needs/);
   // A contract below the grant on $400,000 of land is refused, not paid in full; a $400,000 contract on land below it is.
   const paying = [['AU-NSW', 5000, 10000], ['AU-VIC', 5000, 10000], ['AU-QLD', 15000, 30000], ['AU-WA', 5000, 10000],

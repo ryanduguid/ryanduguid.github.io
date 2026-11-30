@@ -374,10 +374,13 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       contractDate: text('date', `Contract date as YYYY-MM-DD, from ${calculate.FHOG_FIRST} to ${calculate.FHOG_LAST}.`),
       home: choice(calculate.FHOG_HOMES, '"bought" (new home bought), "built" (new home built under a comprehensive building contract) or "established".'),
       value: whole(1, 1000000000, 'Total value of the home and land in whole AUD, from 1 to 1,000,000,000.'),
+      capValue: whole(1, 1000000000, 'New South Wales, Queensland and Western Australia only: the value the cap tests where it differs '
+        + 'from value, in whole AUD. For a home bought, the greater of the price and the unencumbered value at the contract date; '
+        + 'for a home built, the contract plus the land’s value. The grant is still no more than the consideration.'),
       northOf26thParallel: { type: 'boolean', description: 'Western Australia only: true when north of the 26th parallel, false when south; omit for other jurisdictions.' },
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
-    run({ place, contractDate, home, value, northOf26thParallel, facts }) {
+    run({ place, contractDate, home, value, northOf26thParallel, capValue, facts }) {
       const [y, m, d] = contractDate.split('-').map(Number);
       const parsed = new Date(Date.UTC(y, m - 1, d));
       if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() + 1 !== m || parsed.getUTCDate() !== d) {
@@ -389,6 +392,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       const r = calculate.firstHomeOwnerGrant({
         place, date: contractDate, home, value: String(value),
         ...(northOf26thParallel === undefined ? {} : { north: northOf26thParallel }),
+        ...(capValue === undefined ? {} : { capValue: String(capValue) }),
         facts,
       });
       return {
