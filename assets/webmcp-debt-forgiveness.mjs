@@ -21,9 +21,12 @@ const describe = (years) => `For one debtor's commercial debts forgiven in one i
   + 'nil rather than negative, less any amount a creditor under common ownership agreed to forgo (s 245-90). The total net forgiven '
   + 'amount (s 245-105) reduces, in order, tax losses (s 245-115), net capital losses of earlier years (s 245-130), the expenditure in '
   + 'the table in s 245-145 and the cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185); what is left '
-  + 'is disregarded (s 245-195). Within each list the items are reduced in the order given, each in full before the next. The caller '
+  + 'is disregarded (s 245-195). Within each list the items are reduced in the order given, each in full before the next; '
+  + 'ss 245-120(1)(b), 245-135(1)(b), 245-150(1)(b) and 245-180(1)(b) also let the taxpayer choose the amount applied to each, so '
+  + 'long as the class is reduced as far as it can be, and the class totals are the same either way. The caller '
   + 'states which losses, expenditure and assets qualify and the most each may be reduced (for a cost base, s 245-190(3)). Refuses a '
-  + 'partnership (Subdivision 245-F) and attributable income (s 245-100). Amounts in AUD.';
+  + 'partnership (Subdivision 245-F), attributable income (s 245-100), and a forgoneByCreditor without '
+  + 'section24590Agreement or above the provisional net forgiven amount (s 245-90(2)(a) and (3)(a)). Amounts in AUD.';
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
 export function debtForgivenessTool(kit, calculate) {
@@ -36,17 +39,22 @@ export function debtForgivenessTool(kit, calculate) {
     description: `Up to 200 ${what}, reduced in the order given.` });
   const debt = record({
     label,
-    commercialDebt: fact('The debt is a commercial debt (s 245-10): interest on it has been or can be deducted, or could have been had it been payable.'),
+    commercialDebt: fact('The debt is a commercial debt (s 245-10(a) to (c)): interest on it has been or can be deducted, could '
+      + 'have been had it been payable, or could have been but for a provision that prevents the deduction, other than '
+      + 's 8-1(2)(a) to (c).'),
     excluded: fact('Section 245-40 excludes the forgiveness: a waiver that is a fringe benefit, a debt whose amount is assessable to '
       + 'the debtor, a forgiveness under a bankruptcy Act, by will or for natural love and affection, or a tax-related liability or '
       + 'Division 290 civil penalty.'),
     value: aud('Value of the debt when forgiven (ss 245-55 to 245-61)'),
     amountOffset: aud('Amount offset against the debt (s 245-65), 0 when none'),
-    debtors: whole(1, 100, 'Number of entities liable for the debt (s 245-77), 1 when only this debtor.'),
+    debtors: whole(1, 100, 'Number of entities liable for the debt, other than as partners in a '
+      + 'partnership (s 245-77), 1 when only this debtor.'),
     assessableIncome: aud('Amount another provision includes in assessable income because of the forgiveness (s 245-85(1)(a))'),
-    deductionsReduced: aud('Amount by which another provision reduces a deduction because of the forgiveness (s 245-85(1)(b))'),
+    deductionsReduced: aud('Amount by which another provision, other than Division 727, reduces a deduction because of '
+      + 'the forgiveness (s 245-85(1)(b))'),
     costBasesReduced: aud('Amount by which Part 3-1 or 3-3 reduces a cost base because of the forgiveness (s 245-85(1)(c))'),
-    forgoneByCreditor: aud('Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90)'),
+    forgoneByCreditor: aud('Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90), at most the '
+      + 'provisional net forgiven amount, the net forgiven amount before this reduction (more is refused, s 245-90(2)(a) and (3)(a)),'),
     section24590Agreement: fact('Required true with forgoneByCreditor: the companies were under common ownership from when the debt was '
       + 'incurred until it was forgiven and the agreement meets s 245-90(2) or (3) and (4).'),
   }, ['label', 'commercialDebt', 'excluded', 'value']);

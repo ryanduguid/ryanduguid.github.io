@@ -2686,6 +2686,19 @@ test('the debt forgiveness tool works the page example', async () => {
     ['40.00', '2.00', '48.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/debt-forgiveness/']);
 });
 
+// A debt commercial only under s 245-10(c), the choice of amounts within a class and the s 245-90 cap, each stated to the caller.
+test('the debt forgiveness tool states s 245-10(c), the choice of amounts and the refused forgone amount', async () => {
+  const tool = tools['debt-forgiveness'];
+  const debt = tool.inputSchema.properties.debts.items.properties;
+  assert.match(debt.commercialDebt.description, /\(s 245-10\(a\) to \(c\)\).* or could have been but for a provision that prevents the deduction, other than s 8-1\(2\)\(a\) to \(c\)\./);
+  assert.match(tool.description, /245-180\(1\)\(b\) also let the taxpayer choose the amount applied to each/);
+  assert.match(debt.forgoneByCreditor.description, /at most the provisional net forgiven amount.*more is refused, s 245-90\(2\)\(a\) and \(3\)\(a\)/);
+  assert.match(tool.description, /a forgoneByCreditor without section24590Agreement or above the provisional net forgiven amount/);
+  const forgo = (amount) => tool.execute({ ...dfCall, debts: [{ ...dfCall.debts[0], forgoneByCreditor: amount, section24590Agreement: true }] });
+  assert.equal((await forgo('40.00')).amounts.total_net_forgiven_amount, '0.00');
+  await assert.rejects(forgo('40.01'), /forgone_by_creditor 40\.01 is more than the provisional net/);
+});
+
 // Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
 // the result or is refused, never silently dropped.
 test('each debt forgiveness tool input changes the result or is refused', async () => {

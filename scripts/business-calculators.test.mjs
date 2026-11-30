@@ -8891,6 +8891,17 @@ test('debt forgiveness keeps the sign of a zero entered as -0.00, as the command
   assert.deepEqual(r.tax_losses[0], { label: 'A', amount: '-0.00', reduced_by: '-0.00', remaining: '0.00' });
 });
 
+test('the debt forgiveness form opens on its first debt and states s 245-10(c) and the choice of amounts', () => {
+  const html = calculatorInclude('debt-forgiveness');
+  // The phone first screen reaches the first input only when the debtor and year selects follow the lists.
+  assert.match(html.match(/<input[^>]*/)[0], /id="debt-forgiveness-debt-label-1"/);
+  assert.ok(html.indexOf('id="debt-forgiveness-year"') > html.indexOf('id="debt-forgiveness-cb-amount-2"'));
+  const paragraphC = 'could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)';
+  assert.equal(html.split(paragraphC).length - 1, 3);
+  assert.match(html, /Those sections also let you choose the amount applied to each/);
+  assert.match(html, /245-120\(1\)\(b\), 245-135\(1\)\(b\), 245-150\(1\)\(b\) and 245-180\(1\)\(b\) let you choose the amount/);
+});
+
 test('debt forgiveness refuses what it does not decide, each with the command\'s code', () => {
   const good = dfCall([dfLoan('1.00', '0.00')]);
   for (const [call, code] of [
