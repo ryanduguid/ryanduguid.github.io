@@ -242,6 +242,8 @@ fn check_site_covers_selection_git_and_main_with_host() {
     ));
     assert!(check_site::paragraph_structure("<p>Hello</p>").is_some());
     assert!(check_site::paragraph_structure("  ---\nmalformed").is_none());
+    assert!(check_site::paragraph_structure("<p>Outside<p>Nested</p></p>").is_none());
+    assert!(check_site::paragraph_structure("<p>Wrong closing tag</div>").is_none());
 
     assert!(check_site::is_metadata_only(
         "pull_request",
@@ -334,6 +336,10 @@ fn check_site_covers_selection_git_and_main_with_host() {
     );
     assert_eq!(
         check_site::main_with(clean_site.path(), &s(&["--unknown"]), &mut host).unwrap(),
+        2
+    );
+    assert_eq!(
+        check_site::run(clean_site.path(), &s(&["--ci-metadata-only", "--offline"])).unwrap(),
         2
     );
     assert_eq!(

@@ -28,6 +28,16 @@ import { RULES, fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-form
 import { PROPERTY_RULES, RESIDUAL_RULES } from '../assets/fbt-benefits.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
+test('an income variance of zero is on budget', () => {
+  assert.deepEqual(calculations.variance('100', '100', 'income'), { difference: 0, percent: 0, effect: 'On budget' });
+});
+
+test('GIC uses 366 days in a leap year and 365 across a non-leap century', () => {
+  const plan = (start) => calculations.gicPaymentPlan({ debt: '73200', start, count: '2', frequency: 'weekly', assumedRate: '10' });
+  assert.equal(plan('2028-02-28').gic, 69.99);
+  assert.equal(plan('2099-12-31').gic, 70.18);
+});
+
 test('a same-lender refinancing of a loan whose payments have all fallen due is refused, not compared', () => {
   // Loan 1 borrows on 3 July 2020 with 24 monthly payments, the last on 3 July 2022.
   const account = (start) => {
