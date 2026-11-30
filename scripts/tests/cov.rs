@@ -31,6 +31,8 @@ mod py_format_json;
 mod py_helpers;
 #[path = "cov/pytime_edges.rs"]
 mod pytime_edges;
+#[path = "cov/quiet_branches.rs"]
+mod quiet_branches;
 #[path = "cov/reachable_edges.rs"]
 mod reachable_edges;
 #[path = "cov/seo_core_edges.rs"]
