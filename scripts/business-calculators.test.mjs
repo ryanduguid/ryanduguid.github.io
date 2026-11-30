@@ -8605,7 +8605,10 @@ test('the payroll tax grouping page cites each Act’s own grouping sections and
   assert.match(html, /Everywhere but Queensland, nothing is payable [^.]+: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil\./);
   assert.match(html, /clauses 7A, 8, 9A\(3\)[^;]+\(Victoria\); clauses 7, 8 and 9\(2\)[^;]+\(South Australia\);[^;]+; sections 1\.7, 1\.8,/);
   // NSW s 74A (illegal phoenix operators) is not worked, so it is listed as not covered.
-  assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A/);
+  assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A[^<]+section 79\(8\)\);/);
+  // The NSW Act was read in AustLII's consolidation, and South Australia's threshold is the one the page applies.
+  assert.match(html, /so it was read in <a href="https:\/\/www\.austlii\.edu\.au\/[^"]+pta2007155\/">AustLII’s consolidation as at 22 October 2026<\/a>/);
+  assert.match(html, /RevenueSA<\/a> \(\$600,000; threshold \$1,500,000\)/);
 });
 
 test('the payroll tax grouping page refuses what the command refuses', () => {
