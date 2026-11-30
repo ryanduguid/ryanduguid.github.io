@@ -100,25 +100,6 @@ function contractDate(date) {
 }
 
 /**
- * The first home owner grant for one transaction, for applicants who state every eligibility fact.
- * @param {{place: string, date: string, home: string, value: string, north?: boolean, capValue?: string, contractPrice?: string, facts: Record<string, boolean>}} input
- *   `date` is the contract date as YYYY-MM-DD and `value` the total value in whole dollars: for a home bought, the
- *   purchase price (the consideration), which tests any value cap and limits the grant where below it; for a home
- *   built, land plus building contract, which tests any value cap (Victoria caps the building contract alone), whilst
- *   the consideration for the lower-consideration rule is the building contract alone (Qld schedule 'consideration'
- *   (b), WA s 14AB(b), NSW s 13(7)(b), s 13 in Vic, SA, Tas, ACT and NT), so land is excluded from the
- *   lower-consideration limit and the `contract` fact states that the building contract price is at least the grant;
- *   `north` is required in Western Australia; `capValue`, taken only in New South Wales, Queensland and Western Australia,
- *   is the value their caps test where it differs from `value`; NSW tests the greater of the 2 (s 13B(2)).
- *   `contractPrice`, taken only for a home built, is the building contract's price, its consideration (the total
- *   payable for the building work; in the NT the amount actually paid, s 18(1)(a)): where below the grant amount, the
- *   grant is limited to that price (NSW s 18(4), Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)), and
- *   in Victoria it is what the s 13(1A) cap tests. It replaces the `contract` fact.
- * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string}}
- *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
- *   entered, that no grant is payable if the value the Act tests is outside the cap.
- */
-/**
  * The value the cap tests, where given: taken only in New South Wales, Queensland and Western Australia.
  * @param {unknown} capValue
  * @param {string} place
@@ -151,6 +132,25 @@ function contractPriceOf(contractPrice, home, dollars, capDollars) {
   return price;
 }
 
+/**
+ * The first home owner grant for one transaction, for applicants who state every eligibility fact.
+ * @param {{place: string, date: string, home: string, value: string, north?: boolean, capValue?: string, contractPrice?: string, facts: Record<string, boolean>}} input
+ *   `date` is the contract date as YYYY-MM-DD and `value` the total value in whole dollars: for a home bought, the
+ *   purchase price (the consideration), which tests any value cap and limits the grant where below it; for a home
+ *   built, land plus building contract, which tests any value cap (Victoria caps the building contract alone), whilst
+ *   the consideration for the lower-consideration rule is the building contract alone (Qld schedule 'consideration'
+ *   (b), WA s 14AB(b), NSW s 13(7)(b), s 13 in Vic, SA, Tas, ACT and NT), so land is excluded from the
+ *   lower-consideration limit and the `contract` fact states that the building contract price is at least the grant;
+ *   `north` is required in Western Australia; `capValue`, taken only in New South Wales, Queensland and Western Australia,
+ *   is the value their caps test where it differs from `value`; NSW tests the greater of the 2 (s 13B(2)).
+ *   `contractPrice`, taken only for a home built, is the building contract's price, its consideration (the total
+ *   payable for the building work; in the NT the amount actually paid, s 18(1)(a)): where below the grant amount, the
+ *   grant is limited to that price (NSW s 18(4), Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)), and
+ *   in Victoria it is what the s 13(1A) cap tests. It replaces the `contract` fact.
+ * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string}}
+ *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
+ *   entered, that no grant is payable if the value the Act tests is outside the cap.
+ */
 export function firstHomeOwnerGrant({ place, date, home, value, north, capValue, contractPrice, facts }) {
   if (!Object.hasOwn(FHOG, place)) throw new Error('Choose a state or territory.');
   if (!FHOG_HOMES.includes(home)) throw new Error('Choose a home bought, built or established.');
