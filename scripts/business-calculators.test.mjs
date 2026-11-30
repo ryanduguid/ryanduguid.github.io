@@ -9659,7 +9659,7 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   const prose = html.slice(html.indexOf('<h2>How the food retailer'));
   assert.match(prose, /F2017L01274 are for a retailer without adequate point-of-sale equipment \(s 4\(1\)\(c\)\)\. The sales percentage method of F2025L01055 needs adequate point-of-sale equipment \(s 6\(e\)\)/);
   assert.doesNotMatch(html, /the determination’s|restaurant determination|against the determination /);
-  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in section 8 of F2017L01274,/);
+  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in section 8 of F2017L01274}/);
 });
 
 // The age pension page: its example and sources, the command it ports (every differential case), each refusal, the
