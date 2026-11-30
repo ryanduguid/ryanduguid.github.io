@@ -104,7 +104,7 @@ ASIC code A53 | Annual review fee, special purpose company that is not a proprie
 ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
 ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -116,7 +116,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 - Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
@@ -181,7 +181,7 @@ An end before the start is refused | New South Wales, Wednesday 18 November 2026
 Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to Friday 1 October 2027 | 0 business days
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -194,7 +194,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
@@ -291,7 +291,7 @@ A sale to an associate is refused | Freehold, bought under the margin scheme, so
 A valuation for property acquired after 1 July 2000 is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, valuation $400,000.00, 200,000 of 2,000,000 | Refused: an approved valuation sets the margin only for property held since before 1 July 2000 (subsection 75-10(3)); use the consideration you paid for property acquired later
 A part larger than the whole is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, cost $400,000.00, 2,000,001 of 2,000,000 | Refused: this sale’s part cannot be more than the whole it is part of
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -303,10 +303,112 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
+
+---
+
+# Age pension calculator: income and assets tests
+
+Source: https://duguid.com.au/tools/business-calculators/age-pension/
+
+> Work one fortnight’s age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
+
+# Age pension calculator
+
+One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The person, their income and their assets
+
+Day the rate is for
+
+Single or a couple Single A couple who both receive age pension
+
+Homeowner Yes No
+
+Ordinary income a fortnight after any work bonus, a couple’s combined (AUD) Financial assets, deemed, a couple’s combined (AUD) All assessable assets, the financial assets included, a couple’s combined (AUD)
+
+Facts you have established
+
+Lives in Australia and is here, or has been away no more than 6 weeks Yes No
+
+Not permanently blind Yes No
+
+Not paid a transitional rate Yes No
+
+Receives no rent assistance Yes No
+
+A couple only: the partner also receives age pension and they live together Yes No
+
+Circumstances that change the rate
+
+A de facto relationship in which either is under the age of consent No Yes
+
+An advance payment or special employment advance is being deducted No Yes
+
+An armed services widow or widower paid a war widow’s or MRCA pension No Yes
+
+If so: a widow paid that pension since before 1 November 1986, then above $3,247.40 a year No Yes
+
+Lives in the remote area and is there No Yes
+
+If so: has an FTB child or regular care child No Yes
+
+Has elected to take the minimum pension supplement quarterly No Yes
+
+Is paid the energy supplement quarterly No Yes
+
+Calculate
+
+Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00. Age pension a fortnight $1,036.70 Maximum rate a fortnight $1,237.70 Deemed income a fortnight $92.85 Income test reduction $83.42 Assets test reduction $201.00 Rates applied indexed 20 September 2026, limits and thresholds for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+
+## How the age pension calculator works
+
+The calculator works one fortnight’s age pension under Pension Rate Calculator A. It starts from the maximum rate: the maximum basic rate, the pension supplement and the energy supplement, each a year, divided by 26. Financial assets are deemed to earn the lower deeming rate up to the threshold and the upper rate above it. The income test reduces the rate by 50 cents for each dollar of ordinary and deemed income over the free area, or for a couple 25 cents of each member’s rate for each dollar of their combined income over the combined free area. The assets test reduces it by $19.50 a year for each whole $250 of assets over the assets value limit for a homeowner or a non-homeowner, a couple’s assets halved against each member’s half of the limit. The rate is the maximum less the larger reduction, not below nil. Where stated, a minimum pension supplement election takes that amount out of the maximum, quarterly energy supplement leaves the energy supplement out, the remote area allowance is added and the armed services limit of $3,247.40 a year applies. The rates are those in force on the day entered: from 20 September 2026 they are $1,237.70 single and $933.00 each for a couple at most.
+
+## What the age pension calculator does not cover
+
+The calculator does not decide whether someone qualifies for the age pension: age, residence and the claim are for Services Australia. It takes days from 20 September 2025 to 19 March 2027; the rates indexed on 20 March 2027 are not yet known. It does not work rent assistance, the work bonus (enter income after it), transitional rates, the blind, illness separated or respite care couples, a couple with one pensioner, advance deductions, the additional remote area allowance for children, compensation, gifting and deprivation, income streams’ own rules or hardship. Section 1064 also sets the rates of other payments, such as the disability support pension and carer payment, each with its own qualifications; this page works only the age pension. It does not work the home sale proceeds rule of sections 1076(3B) and 1077(3B). This is general information, not financial advice: check a rate with Services Australia.
+
+## Worked example
+
+On 1 October 2026, a single homeowner with $300.00 of ordinary income a fortnight, $100,000.00 of financial assets and $400,000.00 of assets in all can receive $1,036.70 of age pension a fortnight. That is the maximum rate of $1,237.70 less the assets test reduction of $201.00, which is larger than the income test reduction of $83.42. That assumes the person lives in Australia and is here, is not permanently blind, is not paid a transitional rate and gets no rent assistance, and that no under-age de facto relationship, advance deduction, armed services pension, remote area residence, minimum pension supplement election or quarterly energy supplement applies. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Age pension calculator
+
+Case | Inputs | Result
+The opening example: a single homeowner whose assets test reduction is the larger | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00 | Rate $1,036.70, maximum $1,237.70, income test reduction $83.42, assets test reduction $201.00
+A single homeowner with no income or assets: the maximum $1,237.70 | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $1,237.70
+Each member of a couple with no income or assets: the maximum $933.00 | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00 | Rate $933.00
+A single non-homeowner on 1 October 2025, at the rates of 20 September 2025 and the 2025-26 limits | Single, non-homeowner, 1 October 2025; ordinary income $500.00 a fortnight, financial assets $250,000.00, assets $700,000.00 | Rate $817.20
+Remote area allowance added to the full rate | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $1,255.90
+Remote area allowance added to a part rate of $37.70 | Single, homeowner, 1 October 2026; ordinary income $2,626.00 a fortnight, financial assets $0.00, assets $0.00; with remote area allowance | Rate $55.90
+A minimum pension supplement election takes $1,235.00 a year out of the maximum | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $1,190.20
+An election with $2,606.30 of income leaves 5 cents | Single, homeowner, 1 October 2026; ordinary income $2,606.30 a fortnight, financial assets $0.00, assets $0.00; with the minimum pension supplement election | Rate $0.05
+Quarterly energy supplement leaves the energy supplement out | Single, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with quarterly energy supplement | Rate $1,223.60
+The armed services limit holds a couple member to $3,247.40 a year | Each member of a couple, homeowner, 1 October 2026; ordinary income $0.00 a fortnight, financial assets $0.00, assets $0.00; with the armed services rate limit | Rate $124.90
+An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
+Financial assets above all assets are refused | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $400,000.01, assets $400,000.00 | Refused: financial assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10)
+
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -390,13 +492,13 @@ GSTR 2000/2’s ABC: $660 at 40% taxable, decreasing $24 | 2025-26 bad debt; sup
 GSTR 2000/2’s Isabella: recipient, $1,100 at 60% creditable, increasing $60 | 2025-26 bad debt; recipient, written off, $1,100.00, a creditable acquisition, not cash basis, special rule none, attributed, creditable purpose 60%, not reduced credit, not annually apportioned | increasing adjustment, $60.00
 A margin scheme supply is refused: Subdivision 136-B | 2025-26 bad debt; supplier, written off, $550.00, a taxable supply, not cash basis, special rule taxable at less than one eleventh, attributed | Refused: the supply or acquisition was taxable or creditable at less than 1/11 of the price, such as under the margin scheme: Subdivision 136-B works the adjustment (ss 136-30 to 136-45)
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -481,13 +583,13 @@ A $75.01 supply with no tax invoice: not claimable | 2025-26 credit time limit; 
 Assessed on the last day of the 4 years: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 28 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2025
 Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 29 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2025
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -599,11 +701,11 @@ A supplier ABN with a wrong digit is refused | Issued by the supplier on 2026-11
 RCTI: both ABNs (the recipient’s from ASIC’s worked example ACN), GST payable by the supplier | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Recipient created tax invoice, total price $1,100.00, GST $100.00
 RCTI without confirming the Determination allows it is refused | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Refused: to be a recipient created tax invoice, enter confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup: https://abr.business.gov.au/
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 74 business calculators: https://duguid.com.au/tools/business-calculators/
