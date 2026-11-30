@@ -644,6 +644,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.thinCapitalisationResult(value, aud);
             showTables(result.tables);
             break;
+          case 'debt-forgiveness':
+            result = calculate.debtForgivenessResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'tourist-refund':
             result = calculate.touristRefundResult(value, aud);
             showTables(result.tables);

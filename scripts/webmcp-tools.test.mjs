@@ -104,7 +104,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
-    'calculate_consolidation_eliminations', 'calculate_crypto_cgt',
+    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -3458,4 +3458,79 @@ test('the payroll tax grouping tool refuses every malformed argument with a plai
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 Division 245 (compilation 268, C2026C00471), read 30 November 2026.
+const dfCall = { year: '2025-26', debts: [{ label: 'Loan', commercialDebt: true, excluded: false, value: '100.00', amountOffset: '60.00' }],
+  taxLosses: [{ label: '2023-24 tax loss', amount: '25.00' }], netCapitalLosses: [{ label: '2022-23 net capital loss', amount: '10.00' }],
+  expenditures: [{ label: 'Plant', item: 1, amount: '3.00' }], costBases: [{ label: 'Shares', amount: '50.00' }] };
+
+test('the debt forgiveness tool works the page example', async () => {
+  const r = await tools['debt-forgiveness'].execute(dfCall);
+  assert.deepEqual([r.amounts.total_net_forgiven_amount, r.amounts.cost_bases_reduced, r.cost_bases[0].remaining, r.currency, r.source],
+    ['40.00', '2.00', '48.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/debt-forgiveness/']);
+});
+
+// A debt commercial only under s 245-10(c), the choice of amounts within a class and the s 245-90 cap, each stated to the caller.
+test('the debt forgiveness tool states s 245-10(c), the choice of amounts and the refused forgone amount', async () => {
+  const tool = tools['debt-forgiveness'];
+  const debt = tool.inputSchema.properties.debts.items.properties;
+  assert.match(debt.commercialDebt.description, /\(s 245-10\(a\) to \(c\)\).* or could have been but for a provision that prevents the deduction, other than s 8-1\(2\)\(a\) to \(c\)\./);
+  assert.match(tool.description, /245-180\(1\)\(b\) also let the taxpayer choose the amount applied to each/);
+  assert.match(debt.forgoneByCreditor.description, /at most the provisional net forgiven amount.*more is refused, s 245-90\(2\)\(a\) and \(3\)\(a\)/);
+  assert.match(tool.description, /a forgoneByCreditor without section24590Agreement or above the provisional net forgiven amount/);
+  const forgo = (amount) => tool.execute({ ...dfCall, debts: [{ ...dfCall.debts[0], forgoneByCreditor: amount, section24590Agreement: true }] });
+  assert.equal((await forgo('40.00')).amounts.total_net_forgiven_amount, '0.00');
+  await assert.rejects(forgo('40.01'), /forgone_by_creditor 40\.01 is more than the provisional net/);
+});
+
+// Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
+// the result or is refused, never silently dropped.
+test('each debt forgiveness tool input changes the result or is refused', async () => {
+  const tool = tools['debt-forgiveness'];
+  const run = (input) => tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const debt = (more) => ({ ...dfCall, debts: [{ ...dfCall.debts[0], ...more }] });
+  const changes = { year: [dfCall, '2026-27'], debts: [dfCall, [{ ...dfCall.debts[0], value: '200.00' }]],
+    taxLosses: [dfCall, [{ label: 'A', amount: '1.00' }]], netCapitalLosses: [dfCall, []], expenditures: [dfCall, []],
+    costBases: [dfCall, [{ label: 'Shares', amount: '1.00', associate: true }]], partnership: [dfCall, true], attributableIncome: [dfCall, true],
+    scopeConfirmed: [dfCall, false] };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  const r = await tool.execute({ year: dfCall.year, debts: dfCall.debts });
+  assert.deepEqual([r.amounts.tax_losses_reduced, r.amounts.cost_bases_reduced, r.amounts.unapplied_net_forgiven_amount, r.tax_losses],
+    ['0.00', '0.00', '40.00', []]);
+  const debtKeys = { label: 'Other', commercialDebt: false, excluded: true, value: '90.00', amountOffset: '0.00', debtors: 2, assessableIncome: '1.00',
+    deductionsReduced: '1.00', costBasesReduced: '1.00', forgoneByCreditor: '1.00' };
+  assert.deepEqual([...Object.keys(debtKeys), 'section24590Agreement'].sort(),
+    Object.keys(tool.inputSchema.properties.debts.items.properties).sort());
+  for (const [key, value] of Object.entries(debtKeys)) assert.notEqual(await run(debt({ [key]: value })), await run(dfCall), key);
+  assert.notEqual(await run(debt({ forgoneByCreditor: '1.00', section24590Agreement: true })), await run(debt({ forgoneByCreditor: '1.00' })));
+  assert.notEqual(await run({ ...dfCall, expenditures: [{ label: 'Plant', item: 8, amount: '3.00' }] }), await run(dfCall));
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain Error.
+test('the debt forgiveness tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['debt-forgiveness'];
+  const debt = (more) => ({ ...dfCall, debts: [{ ...dfCall.debts[0], ...more }] });
+  const rows = [
+    [null, /input must be an object/], [7, /input must be an object/], [{ ...dfCall, extra: 1 }, /extra is not an input/],
+    [{ ...dfCall, year: undefined }, /year is required/], [{ ...dfCall, debts: undefined }, /debts is required/],
+    ...[null, 7, '2019-20', ''].map((value) => [{ ...dfCall, year: value }, /year does not match/]),
+    [{ ...dfCall, debts: [] }, /debts must be a list of 1 to 200/],
+    [debt({ value: '-1.00' }), /value does not match/], [debt({ value: 'NaN' }), /value does not match/], [debt({ value: 5 }), /value does not match/],
+    [debt({ debtors: 0 }), /debtors must be a whole number from 1 to 100/], [debt({ debtors: 101 }), /debtors must be a whole number from 1 to 100/],
+    [debt({ label: '' }), /label/], [debt({ commercialDebt: 'yes' }), /commercialDebt must be true or false/],
+    [debt({ forgoneByCreditor: '1.00' }), /section_245_90_agreement true/],
+    [debt({ forgoneByCreditor: '41.00', section24590Agreement: true }), /provisional net forgiven amount 40\.00/],
+    [{ ...dfCall, expenditures: [{ label: 'A', item: 9, amount: '1.00' }] }, /item must be a whole number from 1 to 8/],
+    [{ ...dfCall, costBases: [{ label: 'A', amount: '1.00', associate: 'no' }] }, /associate must be true or false/],
+    [{ ...dfCall, partnership: true }, /Subdivision 245-F/], [{ ...dfCall, attributableIncome: true }, /s 245-100/],
+    [{ ...dfCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input === null || typeof input !== 'object' ? input : JSON.parse(JSON.stringify(input))).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+  }
 });

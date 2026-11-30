@@ -858,6 +858,12 @@ Object.assign(ENGINE_LABELS, { thinCapitalisationAmounts: { exempt: (v) => (v ? 
 Object.assign(INPUTS, { cryptoCgt: (x) => calculations.cryptoCgtInputsText(x, (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { cryptoCgt: { totalCapitalGains: 'total capital gains', capitalLosses: 'capital losses', discount: 'discount',
   netCapitalGain: 'net capital gain', netCapitalLoss: 'net capital loss', carriedForward: 'net capital losses carried forward' } });
+Object.assign(INPUTS, { debtForgivenessAmounts: (x) => calculations.debtForgivenessInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { debtForgivenessAmounts: { gross_forgiven_amount: 'gross forgiven amount', brought_to_account: 'brought to account',
+  forgone_by_creditors: 'forgone by creditors', total_net_forgiven_amount: 'total net forgiven amount', tax_losses_reduced: 'tax losses reduced',
+  net_capital_losses_reduced: 'net capital losses reduced', expenditure_reduced: 'expenditure reduced', cost_bases_reduced: 'cost bases reduced',
+  unapplied_net_forgiven_amount: 'left over' } });
 Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
@@ -1382,6 +1388,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { thinCapitalisationAmounts: (f) => [calculations.thinCapitalisationFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cryptoCgt: (f) => [calculations.cryptoCgtFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { debtForgivenessAmounts: (f) => [calculations.debtForgivenessFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferredRevenueFormInput((name) => f[name] ?? '')],
   impairmentTestAmounts: (f) => [calculations.impairmentTestFormInput((name) => f[name] ?? '')] });
@@ -10194,4 +10201,174 @@ test('the payroll tax grouping page refuses a group member whose interstate wage
   // A business outside the group needs no figure.
   assert.equal(result({ jurisdiction: 'vic', 'taxable-a': '600000', 'taxable-b': '300000', 'interstate-b': '0', 'taxable-c': '1' }).rows[0][1],
     '$900,000.00');
+});
+
+test('the debt forgiveness engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./debt-forgiveness-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at e10377e /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 54);
+  assert.equal(cases.length, 454);
+  let refused = 0;
+  for (const { source, call, refused: code, message, ...want } of cases) {
+    let got;
+    try {
+      const { year, ...rest } = calculations.debtForgiveness(call);
+      got = { period: year, ...rest };
+    } catch (e) {
+      got = { refused: e.code, message: e.message };
+    }
+    if (code) refused += 1;
+    // The command's own refusals keep its message; the shared input refusals are compared by code.
+    const expected = code ? { refused: code, message: code.startsWith('debt_forgiveness.') ? message : got.message } : want;
+    assert.deepStrictEqual(got, expected, source);
+  }
+  assert.equal(refused, 139);
+});
+
+// ITAA 1997 compilation 268 (C2026C00471), read 30 November 2026: s 245-75 (value less the amount offset), s 245-77 (an equal
+// share), s 245-85 (nil rather than negative), s 245-90(2)(a) and (3)(a) (forgone up to the provisional net forgiven amount),
+// ss 245-115 to 245-185 (the order, associates last) and s 245-195 (the rest disregarded).
+const dfLoan = (value, offset, more = {}) => ({ label: 'Loan', commercial_debt: true, excluded: false, value, amount_offset: offset, ...more });
+const dfCall = (debts, more = {}) => ({ debts, tax_losses: [], net_capital_losses: [], expenditures: [], cost_bases: [], partnership: false,
+  attributable_income: false, year: '2025-26', scope_confirmed: true, ...more });
+const dfCode = (call) => {
+  try {
+    calculations.debtForgiveness(call);
+  } catch (e) {
+    return e.code;
+  }
+  return 'worked';
+};
+
+test('debt forgiveness: the $100 debt settled for $60 reduces each class in order and the cost base keeps the rest', () => {
+  const r = calculations.debtForgiveness(dfCall([dfLoan('100.00', '60.00')], { tax_losses: [{ label: 'Loss', amount: '25.00' }],
+    net_capital_losses: [{ label: 'Capital', amount: '10.00' }], expenditures: [{ label: 'Plant', item: 1, amount: '3.00' }],
+    cost_bases: [{ label: 'Shares', amount: '50.00' }] }));
+  assert.deepEqual([r.amounts.tax_losses_reduced, r.amounts.net_capital_losses_reduced, r.amounts.expenditure_reduced, r.amounts.cost_bases_reduced,
+    r.amounts.unapplied_net_forgiven_amount], ['25.00', '10.00', '3.00', '2.00', '0.00']);
+  assert.deepEqual(r.cost_bases, [{ label: 'Shares', amount: '50.00', reduced_by: '2.00', remaining: '48.00', associate: false }]);
+  assert.deepEqual(r.expenditures[0].item, 1);
+});
+
+test('debt forgiveness: an offset equal to the value leaves nothing, a cent less leaves a cent', () => {
+  const nets = (offset) => calculations.debtForgiveness(dfCall([dfLoan('100.00', offset)])).debts[0].net_forgiven_amount;
+  assert.deepEqual([nets('100.00'), nets('99.99'), nets('100.01')], ['0.00', '0.01', '0.00']);
+});
+
+test('debt forgiveness: a joint debtor\'s share rounds half up to the cent', () => {
+  const share = (value, debtors) => calculations.debtForgiveness(dfCall([dfLoan(value, '0.00', { debtors })])).debts[0].gross_forgiven_amount_share;
+  assert.deepEqual([share('0.05', 2), share('0.07', 2), share('1000.00', 3), share('0.01', 3)], ['0.03', '0.04', '333.33', '0.00']);
+});
+
+test('debt forgiveness: amounts brought to account beyond the share leave nil, never a negative', () => {
+  const r = calculations.debtForgiveness(dfCall([dfLoan('100.00', '0.00', { assessable_income: '150.00' }), dfLoan('40.00', '0.00')]));
+  assert.deepEqual([r.debts.map((d) => d.net_forgiven_amount), r.amounts.total_net_forgiven_amount], [['0.00', '40.00'], '40.00']);
+});
+
+test('debt forgiveness: a creditor may forgo the provisional net forgiven amount and not a cent more', () => {
+  const debt = (forgone) => dfCall([dfLoan('10000.00', '2000.00', { assessable_income: '1000.00', deductions_reduced: '300.00',
+    cost_bases_reduced: '200.00', forgone_by_creditor: forgone, section_245_90_agreement: true })]);
+  assert.equal(calculations.debtForgiveness(debt('6500.00')).amounts.total_net_forgiven_amount, '0.00');
+  assert.equal(calculations.debtForgiveness(debt('1500.00')).amounts.total_net_forgiven_amount, '5000.00');
+  assert.throws(() => calculations.debtForgiveness(debt('6500.01')), { code: 'debt_forgiveness.forgone_exceeds_provisional',
+    message: 'Loan: forgone_by_creditor 6500.01 is more than the provisional net forgiven amount 6500.00; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.' });
+  assert.throws(() => calculations.debtForgiveness(debt('6501')), { code: 'debt_forgiveness.forgone_exceeds_provisional',
+    message: /^Loan: forgone_by_creditor 6501 is more than the provisional net forgiven amount 6500\.00;/ });
+});
+
+test('debt forgiveness: each class only as far as its amounts go, items in the order given, associates last', () => {
+  const call = (value) => dfCall([dfLoan(value, '0.00')], { tax_losses: [{ label: 'A', amount: '300.00' }, { label: 'B', amount: '200.00' }],
+    net_capital_losses: [{ label: 'C', amount: '100.00' }], expenditures: [{ label: 'D', item: 2, amount: '150.00' }],
+    cost_bases: [{ label: 'Associate', amount: '500.00', associate: true }, { label: 'Land', amount: '100.00', associate: false }] });
+  const full = calculations.debtForgiveness(call('1000.00'));
+  assert.deepEqual(full.cost_bases.map((x) => [x.label, x.reduced_by]), [['Land', '100.00'], ['Associate', '150.00']]);
+  assert.deepEqual(full.tax_losses.map((x) => x.reduced_by), ['300.00', '200.00']);
+  const part = calculations.debtForgiveness(call('350.00'));
+  assert.deepEqual([part.tax_losses.map((x) => x.remaining), part.amounts.net_capital_losses_reduced], [['0.00', '150.00'], '0.00']);
+  const over = calculations.debtForgiveness(call('2000.00'));
+  assert.equal(over.amounts.unapplied_net_forgiven_amount, '650.00');
+});
+
+test('debt forgiveness keeps the sign of a zero entered as -0.00, as the command does', () => {
+  const r = calculations.debtForgiveness(dfCall([dfLoan('-0.00', '-0.00', { forgone_by_creditor: '-0.00' })],
+    { tax_losses: [{ label: 'A', amount: '-0.00' }] }));
+  assert.deepEqual([r.debts[0].value, r.debts[0].amount_offset, r.debts[0].forgone_by_creditor, r.debts[0].net_forgiven_amount],
+    ['-0.00', '-0.00', '-0.00', '0.00']);
+  assert.deepEqual(r.tax_losses[0], { label: 'A', amount: '-0.00', reduced_by: '-0.00', remaining: '0.00' });
+});
+
+test('the debt forgiveness form opens on its first debt and states s 245-10(c) and the choice of amounts', () => {
+  const html = calculatorInclude('debt-forgiveness');
+  // The phone first screen reaches the first input only when the debtor and year selects follow the lists.
+  assert.match(html.match(/<input[^>]*/)[0], /id="debt-forgiveness-debt-label-1"/);
+  assert.ok(html.indexOf('id="debt-forgiveness-year"') > html.indexOf('id="debt-forgiveness-cb-amount-2"'));
+  const paragraphC = 'could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)';
+  assert.equal(html.split(paragraphC).length - 1, 3);
+  assert.match(html, /Those sections also let you choose the amount applied to each/);
+  assert.match(html, /245-120\(1\)\(b\), 245-135\(1\)\(b\), 245-150\(1\)\(b\) and 245-180\(1\)\(b\) let you choose the amount/);
+});
+
+test('debt forgiveness refuses what it does not decide, each with the command\'s code', () => {
+  const good = dfCall([dfLoan('1.00', '0.00')]);
+  for (const [call, code] of [
+    [null, 'input.not_object'], [{ ...good, extra: 1 }, 'input.field_unknown'], [{ ...good, year: undefined }, 'input.missing_field'],
+    [{ ...good, scope_confirmed: false }, 'scope.not_confirmed'], [{ ...good, year: '2019-20' }, 'period.unsupported'],
+    [{ ...good, partnership: 'no' }, 'input.flag_invalid'], [{ ...good, partnership: true }, 'debt_forgiveness.partnership'],
+    [{ ...good, attributable_income: true }, 'debt_forgiveness.attributable_income'],
+    [{ ...good, debts: [] }, 'debt_forgiveness.debt_invalid'], [{ ...good, debts: Array(201).fill(dfLoan('1.00', '0.00')) }, 'debt_forgiveness.debt_invalid'],
+    [{ ...good, debts: ['Loan'] }, 'debt_forgiveness.debt_invalid'], [{ ...good, debts: [{ ...dfLoan('1.00', '0.00'), creditor: 'A' }] }, 'debt_forgiveness.debt_invalid'],
+    [{ ...good, debts: [dfLoan('1.001', '0.00')] }, 'debt_forgiveness.debt_invalid'], [{ ...good, debts: [dfLoan('1.00', '0.00', { debtors: 0 })] }, 'debt_forgiveness.debt_invalid'],
+    [{ ...good, debts: [dfLoan('1.00', '0.00', { label: '\u0085' })] }, 'debt_forgiveness.debt_invalid'],
+    [{ ...good, debts: [dfLoan('1.00', '0.00', { label: '\ufeff' })] }, 'worked'],
+    [{ ...good, debts: [dfLoan('2.00', '0.00', { forgone_by_creditor: '1.00' })] }, 'debt_forgiveness.forgone_not_eligible'],
+    [{ ...good, tax_losses: 'A' }, 'debt_forgiveness.item_invalid'], [{ ...good, tax_losses: ['A'] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, tax_losses: [{ label: 'A', amount: '1.00', item: 1 }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, expenditures: [{ label: 'A', amount: '1.00', item: 9 }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, expenditures: [{ label: 'A', amount: '1.00' }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, cost_bases: [{ label: 'A', amount: '1.00', associate: 'yes' }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, cost_bases: [{ label: 'A', amount: 1 }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, debts: [dfLoan('2.00', '0.00', { forgone_by_creditor: '3.00', section_245_90_agreement: true })] }, 'debt_forgiveness.forgone_exceeds_provisional'],
+  ]) assert.equal(dfCode(call === null ? null : JSON.parse(JSON.stringify(call))), code, code);
+});
+
+const dfAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const dfForm = () => formDefaults(calculatorInclude('debt-forgiveness'));
+const dfPage = (more = {}) => calculations.debtForgivenessResult((name) => ({ ...dfForm(), ...more })[name] ?? '', dfAud);
+
+test('the debt forgiveness page states the example its form works on arrival', () => {
+  const html = calculatorInclude('debt-forgiveness');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const result = dfPage();
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
+  assert.deepEqual(result.tables.debts, [['Loan', 'Yes', '$40.00', '$0.00', '$0.00', '$40.00']]);
+  assert.deepEqual(result.tables.reductions.at(-1), ['Cost base: Shares', '$50.00', '$2.00', '$48.00']);
+});
+
+test('the debt forgiveness page sends a second debt and every item row it is given, and states each fact', () => {
+  const r = dfPage({ 'value-2': '500.00', 'commercial-2': 'no', 'debtors-2': '2', 'income-1': '5.00', 'deductions-1': '1.00', 'bases-1': '1.00',
+    'forgone-1': '3.00', 'agreement-1': 'yes', 'tl-amount-2': '7.00', 'ncl-amount-2': '1.00', 'ex-amount-2': '1.00', 'ex-item-2': '8',
+    'cb-amount-2': '9.00', 'cb-associate-2': 'yes', 'cb-label-2': 'Shares in an associate', partnership: 'no', 'excluded-1': 'no' });
+  assert.match(r.inputs, /^2025-26; debt Loan \$100\.00, amount offset \$60\.00, assessable income \$5\.00, deductions reduced \$1\.00, cost bases reduced \$1\.00, forgone by the creditor \$3\.00 under a s 245-90 agreement; debt Debt 2 \(not a commercial debt\) \$500\.00, 2 debtors; /);
+  assert.match(r.inputs, /tax loss Tax loss 2 \$7\.00; .*expenditure Expenditure 2 \(item 8\) \$1\.00; .*cost base Shares in an associate \(an investment in an associate\) \$9\.00$/);
+  assert.deepEqual(r.rows[0], ['Total net forgiven amount', '$30.00']);
+  assert.equal(r.tables.debts.length, 2);
+  assert.deepEqual(r.tables.reductions.map((row) => row[0]), ['Tax loss: 2023-24 tax loss', 'Tax loss: Tax loss 2', 'Net capital loss: 2022-23 net capital loss',
+    'Net capital loss: Net capital loss 2', 'Expenditure: Plant', 'Expenditure: Expenditure 2', 'Cost base: Shares', 'Cost base: Shares in an associate']);
+  const excluded = dfPage({ 'excluded-1': 'yes' });
+  assert.match(excluded.inputs, /^2025-26; debt Loan \(excluded, s 245-40\) \$100\.00/);
+  assert.deepEqual(excluded.tables.debts[0].slice(0, 2), ['Loan', 'No']);
+  assert.throws(() => dfPage({ partnership: 'yes' }), { code: 'debt_forgiveness.partnership' });
+  assert.throws(() => dfPage({ attributable: 'yes' }), { code: 'debt_forgiveness.attributable_income' });
+  assert.match(calculations.debtForgivenessInputsText({ ...calculations.debtForgivenessFormInput((name) => dfForm()[name] ?? ''), partnership: true,
+    attributable_income: true }, dfAud), /^2025-26; a partnership; working out attributable income; /);
+  assert.equal(calculations.debtForgivenessInputsText(dfCall([dfLoan('2.00', '0.00', { debtors: 1, forgone_by_creditor: '1.00',
+    section_245_90_agreement: false })]),
+    dfAud), '2025-26; debt Loan $2.00, amount offset $0.00, forgone by the creditor $1.00');
+  assert.throws(() => dfPage({ 'debtors-1': 'two' }), { code: 'debt_forgiveness.debt_invalid' });
+});
+
+test('the debt forgiveness page cites Division 245 and says what it does not decide', () => {
+  const html = calculatorInclude('debt-forgiveness');
+  for (const words of ['compilation 268 (C2026C00471), read 30 November 2026', 'investments in associates last (ss 245-175 and 245-185)',
+    'Any part left is disregarded (s 245-195)', 'It refuses a partnership', 'rounds half up to the cent (s 245-77)']) assert.ok(html.includes(words), words);
 });

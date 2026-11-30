@@ -96,6 +96,7 @@ const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
+const debtForgivenessEngine = { ...business, file: 'assets/debt-forgiveness.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
@@ -1385,6 +1386,14 @@ const MUTATIONS = [
   { ...deferredTaxEngine, name: 'Deferred tax unscheduled rate change accepted', find: 'if (openingRate !== closingRate && applicable !== closingRate && (openingLiability !== 0n || openingAsset !== 0n)) {', replace: 'if (false) {' },
   { ...deferredTaxEngine, name: 'Deferred tax half up taken as half down', find: 'const q = (2n * a + b) / (2n * b);', replace: 'const q = (2n * a + b - 1n) / (2n * b);' },
   { ...deferredTaxEngine, name: 'Deferred tax unrecognised above deductible allowed', find: 'if (unrec > ded + loss) {', replace: 'if (unrec > ded + loss + 1000000n) {' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness share rounded down', find: '(2n * gross + BigInt(x.debtors)) / (2n * BigInt(x.debtors))', replace: 'gross / BigInt(x.debtors)' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness offset above the value leaves a negative gross', find: 'x.applies && x.value.cents > x.offset.cents ?', replace: 'x.applies ?' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness on a debt that does not apply', find: 'x.applies && x.value.cents > x.offset.cents ?', replace: 'x.value.cents > x.offset.cents ?' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness provisional amount below nil', find: 'share > x.brought ? share - x.brought : 0n', replace: 'share - x.brought' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness creditor may not forgo the whole provisional amount', find: 'if (x.forgone.cents > provisional) {', replace: 'if (x.forgone.cents >= provisional) {' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness associates not last', find: '[...bases.filter((x) => x.tag === 0), ...bases.filter((x) => x.tag === 1)]', replace: 'bases' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness net capital losses before tax losses', find: '[losses, capital, spend, ordered].map((class_) => {\n    const r = reduce(left, class_);\n    left -= r.applied;\n    return r;\n  });\n  const [tl, ncl, ex, cb]', replace: '[capital, losses, spend, ordered].map((class_) => {\n    const r = reduce(left, class_);\n    left -= r.applied;\n    return r;\n  });\n  const [ncl, tl, ex, cb]' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness items taken last first', find: 'const each = list.map((x) => {\n    const take = rest < x.amount.cents ? plain(rest) : x.amount;\n    rest -= take.cents;\n    return take;\n  });', replace: 'const each = [...list].reverse().map((x) => {\n    const take = rest < x.amount.cents ? plain(rest) : x.amount;\n    rest -= take.cents;\n    return take;\n  }).reverse();' },
   { ...asic, name: 'ASIC month counted from the due date itself', find: 'const start = new Date((due + 1) * DAY);', replace: 'const start = new Date(due * DAY);' },
   { ...asic, name: 'ASIC month ends on the same day number next month', find: 'if (corresponding <= length) return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), corresponding) / DAY - 1;', replace: 'if (corresponding <= length) return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), Math.min(new Date(due * DAY).getUTCDate(), length)) / DAY;' },
   { ...asic, name: 'ASIC month with no corresponding day ends a day early', find: 'return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), length) / DAY;', replace: 'return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), length) / DAY - 1;' },
