@@ -177,7 +177,11 @@ replaced citation starts its own, and a page that reads again clears it. A cited
 date is after the check date of an accounting question answer citing it
 (`fact_checked`, else `facts_checked` in `_data/accounting_questions.json`) also
 fails, even on the run that first reads it; recheck those answers and set their
-`fact_checked`. A change only to
+`fact_checked`. A cited page dated after the newest `checked_at` of a rate CSV's rows
+citing it fails the same way; recheck those rows and set their `checked_at`. For rate
+rows, a page with no 'Last updated' date is dated by its 'Published' date; a page with
+neither is listed in the report's notes as undated and passes, so only the text
+comparison watches it. A change only to
 a legal database page's related documents count, a result count, the external
 link label or the Last updated stamp, or to a hub page, newsroom or single-page
 application, is listed as needing no review and passes; a changed Last updated
@@ -191,7 +195,7 @@ naming only public URLs and repository paths. The command saves the report befor
 moves any baseline, and a rerun the same day adds to that day's report. A run
 reads at most 1,000 URLs: over that it takes the watched pages, then those new to
 the baseline, then those read longest ago, and the report says how many it left for
-a later run. A page with a permanent redirect or answers to recheck counts as read
+a later run. A page with a permanent redirect, or answers or rate rows to recheck, counts as read
 longest ago, so its finding is raised every run unless new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
