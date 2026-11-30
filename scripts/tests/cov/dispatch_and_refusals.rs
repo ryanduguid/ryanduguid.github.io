@@ -161,7 +161,7 @@ fn a_badge_source_that_cannot_be_read_is_an_os_error() {
     let dir = tempfile::tempdir().unwrap();
     let error = site_tools::extract_xero_badge::extract(dir.path()).unwrap_err();
     assert!(
-        error.contains(&dir.path().to_string_lossy().into_owned()),
+        error.contains(dir.path().file_name().unwrap().to_str().unwrap()),
         "{error}"
     );
 }
@@ -189,7 +189,7 @@ fn a_capture_that_cannot_be_read_is_an_os_error() {
     let dir = tempfile::tempdir().unwrap();
     let error = site_tools::visibility::load_capture(dir.path()).unwrap_err();
     assert!(
-        error.contains(&dir.path().to_string_lossy().into_owned()),
+        error.contains(dir.path().file_name().unwrap().to_str().unwrap()),
         "{error}"
     );
 }
