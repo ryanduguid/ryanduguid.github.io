@@ -8580,8 +8580,10 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   refused({ proceeds: '' }, /^Enter the sale price or the market value of the crypto received in dollars and cents/);
   refused({ proceeds: '.' }, /^Enter the sale price or the market value of the crypto received in dollars and cents/);
   // A number input passes '.5' as typed: it reads as 0.5.
-  assert.match(result({ event: 'sale', units: '.5', proceeds: ' .5' }).rows[0][0], /^0\.5 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss$/);
-  assert.deepEqual(result({ event: 'sale', units: '.5' }).rows, result({ event: 'sale', units: '0.5' }).rows);
+  // A refusal is read as its message, so a page that refuses '.5' fails an assertion.
+  const rows = (over) => { try { return result({ event: 'sale', ...over }).rows; } catch (error) { return error.message; } };
+  assert.match(String(rows({ units: '.5', proceeds: ' .5' })[0]), /^0\.5 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss,/);
+  assert.deepEqual(rows({ units: '.5' }), rows({ units: '0.5' }));
   refused({ selling: '1.234' }, /^Enter the fees on the sale or swap/);
   refused({ 'acquired-2': '2025-13-01' }, /^Enter the date parcel 2 was bought, or leave it blank\.$/);
   refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
