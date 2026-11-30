@@ -13,6 +13,8 @@ mod commands;
 mod dispatch_and_refusals;
 #[path = "cov/failed_io.rs"]
 mod failed_io;
+#[path = "cov/helper_edges.rs"]
+mod helper_edges;
 #[path = "cov/node_edges.rs"]
 mod node_edges;
 #[path = "cov/part_b4.rs"]
