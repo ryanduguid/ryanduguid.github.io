@@ -9215,6 +9215,13 @@ const impairmentBase = () => structuredClone(shownCases['impairment-test'].rows[
 const monthlyRevenue = (more) => ({ ...revenueBase(), pattern: 'monthly', ...more });
 const milestoneRevenue = (milestones) => ({ ...revenueBase(), pattern: 'milestones', milestones });
 const { end: _end, ...revenueWithoutEnd } = revenueBase();
+
+test('deferred revenue names the malformed milestone or payment, asking a milestone for its label too', () => {
+  assert.throws(() => calculations.deferredRevenue(milestoneRevenue([{ date: 'x', amount: '1.00' }])), { code: 'deferred_revenue.milestones_invalid',
+    message: 'milestone 1: needs a label, a YYYY-MM-DD date and an amount above 0, at most 2 dp, and nothing else.' });
+  assert.throws(() => calculations.deferredRevenue({ ...revenueBase(), billed: [{ date: 'x', amount: '1.00' }] }), { code: 'deferred_revenue.consideration_invalid',
+    message: 'billed 1: needs a YYYY-MM-DD date and an amount above 0, at most 2 dp, and nothing else.' });
+});
 const { assets: _assets, ...impairmentWithoutAssets } = impairmentBase();
 
 for (const [code, call] of [
@@ -9437,6 +9444,14 @@ test('consolidation eliminations reads the page’s text areas and lists each jo
   // One of each reads in the singular; none or more in the plural.
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.intra_group_balances = []; v.unrealised_profits.push(v.unrealised_profits[0]); }), aud),
     /; 0 intra-group balances, 1 intra-group transaction, 2 unrealised profits at /);
+});
+
+test('consolidation eliminations: an equity account the subsidiary did not have at acquisition is wholly post-acquisition', () => {
+  const r = calculations.consolidationEliminations(consolCall((v) => {
+    v.subsidiaries[0].lines.push({ account: 'Reserves', class: 'equity', amount: '5000.00' }, { account: 'Land', class: 'asset', amount: '5000.00' });
+  }));
+  assert.deepEqual(r.journals[1].lines.map((l) => [l.account, l.debit, l.credit]),
+    [['Retained earnings', '2000.00', '0.00'], ['Reserves', '1000.00', '0.00'], ['Non-controlling interests', '0.00', '3000.00']]);
 });
 
 test('the consolidation eliminations page states what its inputs assume and what it leaves out', () => {
