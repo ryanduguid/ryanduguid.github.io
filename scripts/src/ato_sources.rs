@@ -105,12 +105,18 @@ static EXAMPLE_PROBE: LazyLock<Regex> = LazyLock::new(|| pattern(r"_probe\.rs$")
 // JavaScript line terminator.
 // shortcut: a multi-line literal with a line starting `}` ends the cut early, which only
 // leaves fixture addresses in.
+// The search costs about 2 backtracks a character over the whole file, so a 707 KB
+// texts.rs passed the default limit of 1,000,000 on 30 November 2026; nothing in the
+// pattern nests a repeat, so a higher limit adds no blow-up.
 static RUST_TEST_MODULE: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
     let line_start = r"(?:^|(?<=[\n\r\x{2028}\x{2029}]))";
-    fancy(&format!(
+    fancy_regex::RegexBuilder::new(&format!(
         r"{line_start}#\[cfg\(test\)\][{}]*mod [A-Za-z0-9_]+ \{{(?=[\n\r\x{{2028}}\x{{2029}}]|$)(?s:.)*?{line_start}\}}",
         node::SPACE
     ))
+    .backtrack_limit(1_000_000_000)
+    .build()
+    .expect("valid pattern")
 });
 static ATO_URL: LazyLock<Regex> = LazyLock::new(|| {
     pattern(&format!(
@@ -382,7 +388,10 @@ pub fn collect_sources(directories: &[PathBuf]) -> Result<Sources, String> {
         for (path, rel) in text_files(directory)? {
             let text = node::read(&path)?;
             let text = if node::extname(&rel) == ".rs" {
-                RUST_TEST_MODULE.replace_all(&text, "").into_owned()
+                RUST_TEST_MODULE
+                    .try_replacen(&text, 0, "")
+                    .map_err(|e| format!("{label}/{rel}: {e}"))?
+                    .into_owned()
             } else {
                 text
             };

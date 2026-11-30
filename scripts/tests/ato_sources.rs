@@ -94,6 +94,24 @@ fn sources_include_rust_data_files() {
 }
 
 #[test]
+fn a_large_rust_file_has_its_test_module_cut() {
+    // australian-accounting's texts.rs reached 707 KB on 30 November 2026 and the test-module
+    // cut panicked past fancy-regex's default limit of 1,000,000 backtracks.
+    let root = tempfile::tempdir().unwrap();
+    let filler = "// filler line for size\n".repeat(60_000);
+    write(
+        &root.path().join("texts.rs"),
+        &format!(
+            "const PAGE: &str = \"{PAGE}\";\n{filler}#[cfg(test)]\nmod tests {{\n    \
+             const T: &str = \"https://www.ato.gov.au/in-tests\";\n}}\n"
+        ),
+    );
+    let sources = collect_sources(&[root.path().to_path_buf()]).unwrap();
+    assert!(cited(&sources, PAGE).is_some());
+    assert!(cited(&sources, "https://www.ato.gov.au/in-tests").is_none());
+}
+
+#[test]
 fn sources_skip_generated_output_tests_and_test_files() {
     let root = tempfile::tempdir().unwrap();
     let at = |rel: &str, text: &str| write(&root.path().join(rel), text);
