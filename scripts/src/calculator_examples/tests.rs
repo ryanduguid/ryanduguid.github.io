@@ -49,6 +49,8 @@ fn states_fractions_as_percentages_and_dates_as_income_years() {
         ("2026-11-19", "2026-27"),
         ("2026-06-30", "2025-26"),
         ("2026-07-01", "2026-27"),
+        ("2027-06-30", "2026-27"),
+        ("2027-07-01", "2027-28"),
         ("1999-07-01", "1999-00"),
     ] {
         let case = json!({"result": {"tax": 5}, "checked": checked});
@@ -522,7 +524,7 @@ alcohol-excise|call.0.lines.1.remission=true|claiming the full remission on the 
 alcohol-excise|call.0.remission_used_this_year="0"|with none of the year's remission cap used
 borrowing-expenses|call.0.loans.0.repaid_on=null|the first not repaid early
 borrowing-expenses|call.0.loans.1.repaid_on=null|the second not either
-borrowing-expenses|call.0.loans.0.income_use="1"|With the first loan used wholly to produce income
+borrowing-expenses|call.0.loans.0.income_use="1"|with the first loan used wholly to produce income
 contractor-employee|call.0.payrollSuper=true|on salary and super
 contractor-employee|call.0.wcSuper=false|on salary alone
 contractor-employee|call.0.individual=true|individual
@@ -541,8 +543,8 @@ government-super|call.0.reportable_employer_super_contributions="0"|no reportabl
 government-super|call.0.business_deductions="0"|no business deductions
 government-super|call.0.eligible_income="35000"|all of it eligible income
 government-super|call.0.deductible_personal_super_contributions="0"|without claiming a deduction
-government-super|call.0.under_71=true|is under the age limit
-government-super|call.0.return_lodged=true|has lodged a return
+government-super|call.0.under_71=true|are under the age limit
+government-super|call.0.return_lodged=true|have lodged a return
 government-super|call.0.temporary_visa_held=false|held no temporary visa
 government-super|call.0.non_concessional_within_cap=true|stayed within the non-concessional cap
 government-super|call.0.total_super_balance_below_cap=true|had a total super balance below the cap
@@ -561,10 +563,10 @@ lodgment-required|call.0.working_holiday_maker=null|as they were not a working h
 pension-minimum|call.0.days=365|for the whole year
 prepayments|call.0.taxpayer="other"|taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A)
 prepayments|call.0.business_expenditure=true|business
-prepayments|call.0.exclusion="none"|none of it excluded expenditure
-prepayments|call.0.tax_shelter=false|none under a tax shelter arrangement
+prepayments|call.0.exclusion="none"|None of it is excluded expenditure
+prepayments|call.0.tax_shelter=false|none is under a tax shelter arrangement
 rd-tax-offset|call.0.base_rate_entity=false|that is not a base rate entity
-residency-days|result.days_183=true|so they are a resident under that test
+residency-days|result.days_183=true|So they are a resident under that test
 residency-days|call.2=false|as their usual place of abode is not outside Australia
 residency-days|result.exception_applies=false|the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply
 smsf-tax|call.0.complying_fund=true|complying
@@ -607,6 +609,7 @@ smsf-tax|call.0.australian_superannuation_fund=true;call.0.complying_fund=true|t
 super-benefit-tax|call.0.date_of_birth="1964-05-01";call.0.payment_date="2026-10-01"|and so past the age section 301-95 names
 super-benefit-tax|call.0.untaxed_plan_cap_used="0";result.maximumTax=12000;result.assessable=80000|so at most
 super-projection|call.0.discount="3.7"|the rate ASIC's calculator instrument assumes
+super-projection|checked="2026-11-19"|they are projected a year at a time from 2026-27
 tax-invoice|call.0.lines.0.treatment="taxable";call.0.lines.1.treatment="taxable";call.0.lines.2.treatment="taxable"|every supply taxable
 tax-invoice|result.gst=17;result.totalPrice=187;call.0.prices="inclusive"|is exactly one-eleventh of the total
 tax-invoice|result.totalPrice=187;call.0.recipient_business_number=""|as the total is under the amount at which the buyer's identity or ABN must be shown, it need not show them
