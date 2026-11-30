@@ -261,6 +261,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$GITHUB_WORKSPACE/coverage-rust-windows.lcov"
+          # --no-report skips cargo-llvm-cov's own clean, so clear the site tools'
+          # build and profiles left in the restored cache before measuring.
+          cargo llvm-cov clean --workspace
           cargo llvm-cov --locked --no-report
           cargo llvm-cov report --lcov --output-path "$report"
           # Codecov needs repository paths with forward slashes, not the runner's.
@@ -391,6 +394,9 @@ jobs:
         working-directory: scripts
         shell: bash
         run: |
+          # --no-report skips cargo-llvm-cov's own clean, so clear the site tools'
+          # build and profiles left in the restored cache before measuring.
+          cargo llvm-cov clean --workspace
           cargo llvm-cov --locked --no-report
           cargo llvm-cov report --fail-under-lines 80
           cargo llvm-cov report --lcov --output-path "$GITHUB_WORKSPACE/coverage-rust.lcov"
