@@ -388,10 +388,7 @@ pub fn collect_sources(directories: &[PathBuf]) -> Result<Sources, String> {
         for (path, rel) in text_files(directory)? {
             let text = node::read(&path)?;
             let text = if node::extname(&rel) == ".rs" {
-                RUST_TEST_MODULE
-                    .try_replacen(&text, 0, "")
-                    .map_err(|e| format!("{label}/{rel}: {e}"))?
-                    .into_owned()
+                RUST_TEST_MODULE.replace_all(&text, "").into_owned()
             } else {
                 text
             };
