@@ -1536,7 +1536,7 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA last accrual not the remainder', find: 'i === net.length - 2 ? sub(gain, soFar) : mul(balance, rate)', replace: 'mul(balance, rate)' },
   { ...tofa, name: 'TOFA rate bound above 300%', find: 'dec(\'4\')', replace: 'dec(\'5\')' },
   { ...tofa, name: 'TOFA straight line over one day fewer', find: 'int(end - t.start + 1)', replace: 'int(end - t.start)' },
-  { ...tofa, name: 'TOFA income years split at 30 June', find: '`${y + 1}-07-01`', replace: '`${y + 1}-06-30`' },
+  { ...tofa, name: 'TOFA income years of 2 years', find: '`${y + 1}-07-01`', replace: '`${y + 2}-07-01`' },
   { ...tofa, name: 'TOFA cents not by running total', find: 'centsText(now - before,', replace: 'centsText(now,' },
   { ...tofa, name: 'TOFA negative nil shown as nil', find: 'now === before && nowNegative && !beforeNegative', replace: 'false' },
   { ...tofa, name: 'TOFA subsection (4) despite an election', find: ' && !flag(value(\'division_230_election\'), \'division_230_election\');', replace: ';' },

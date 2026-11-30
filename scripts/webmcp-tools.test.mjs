@@ -2743,7 +2743,7 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     ...['year', 'start', 'end', 'intervalMonths', 'financialBenefits', 'method', 'approximationConfirmed', 'accrualsChosen', 'entityType',
       'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'elections'].map((key) => [without(tofaArgs, key), new RegExp(`${key} is required`)]),
     ...['year', 'start', 'end', 'method', 'entityType', 'aggregatedTurnover', 'assets', 'financialAssets'].flatMap((key) =>
-      [null, 7, 'other', '', true, [], '-1', '1e3'].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} does not match`)])),
+      [null, 7, 'company', '', true, [], '-1', '1e3'].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} does not match`)])),
     ...[null, '12', 0, 13, 1.5, -1, Number.NaN, true].map((value) =>
       [{ ...tofaArgs, intervalMonths: value }, /intervalMonths must be a whole number from 1 to 12/]),
     ...['approximationConfirmed', 'accrualsChosen', 'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'scopeConfirmed']

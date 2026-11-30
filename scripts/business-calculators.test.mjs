@@ -1213,6 +1213,8 @@ const formDefaults = (html) => {
     const options = [...body.matchAll(/<option\b([^>]*)>/g)].map(([, attributes]) => attributes);
     fields[name] = (options.find((attributes) => /\bselected\b/.test(attributes)) ?? options[0]).match(/\bvalue="([^"]*)"/)[1];
   }
+  // A text area opens on its content.
+  for (const [, name, body] of html.matchAll(/<textarea\b[^>]*\bname="([^"]+)"[^>]*>(.*?)<\/textarea>/gs)) fields[name] = body;
   return fields;
 };
 // The Division 7A form passes the chosen year's rate from its option; the test above binds the
