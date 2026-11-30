@@ -87,6 +87,7 @@ const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
+const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
@@ -1300,6 +1301,25 @@ const MUTATIONS = [
   { ...gstAdjustments, name: 'GST bad debt direction reversed', find: 'const increasing = supplier === recovered;', replace: 'const increasing = supplier !== recovered;' },
   { ...gstAdjustments, name: 'GST bad debt consideration extent ignored', find: 'product(full, [purpose, extent])', replace: 'product(full, [purpose])' },
   { ...gstAdjustments, name: 'GST bad debt at 1/10', find: 'const full = div(amount, d(\'11\'));', replace: 'const full = div(amount, d(\'10\'));' },
+  { ...agePensionEngine, name: "Age pension single MBR from 20 September 2026 a dollar higher", find: "['29520.40', '22253.40']", replace: "['29521.40', '22253.40']" },
+  { ...agePensionEngine, name: "Age pension 20 March 2026 deeming rates swapped", find: "['0.0125', '0.0325']", replace: "['0.0325', '0.0125']" },
+  { ...agePensionEngine, name: "Age pension energy supplement left out", find: "const energy = c.quarterly ? null : dec(ENERGY[i]);", replace: "const energy = null;" },
+  { ...agePensionEngine, name: "Age pension 2026-27 deeming threshold at $66,801", find: "['66800', '110600']", replace: "['66801', '110600']" },
+  { ...agePensionEngine, name: "Age pension 2026-27 homeowner limit at $333,001", find: "[['333000', '499000']", replace: "[['333001', '499000']" },
+  { ...agePensionEngine, name: "Age pension income taper at 40 cents", find: "dec(i ? '0.25' : '0.5')", replace: "dec(i ? '0.25' : '0.4')" },
+  { ...agePensionEngine, name: "Age pension couple taper at 50 cents", find: "dec(i ? '0.25' : '0.5')", replace: "dec(i ? '0.5' : '0.5')" },
+  { ...agePensionEngine, name: "Age pension $19.50 per $250 rounded up", find: "const blocks = down(div(", replace: "const blocks = ((x) => x)(div(" },
+  { ...agePensionEngine, name: "Age pension $20 per $250", find: "dec('19.5')", replace: "dec('20')" },
+  { ...agePensionEngine, name: "Age pension couple assets not halved", find: "[div(assets, int(2)), div(yearLimit, int(2))]", replace: "[assets, div(yearLimit, int(2))]" },
+  { ...agePensionEngine, name: "Age pension reductions added, not the larger", find: "const reduction = max(incomeReduction, assetsReduction);", replace: "const reduction = add(incomeReduction, assetsReduction);" },
+  { ...agePensionEngine, name: "Age pension rate allowed below nil", find: "const pension = max(sub(maximum, reduction), NIL);", replace: "const pension = sub(maximum, reduction);" },
+  { ...agePensionEngine, name: "Age pension remote area allowance without the election's nil rate", find: "|| cmp(w.unreduced, w.reduction) > 0", replace: "|| false" },
+  { ...agePensionEngine, name: "Age pension armed services limit not applied", find: "if (w.rateLimit) rate = min(rate, div(w.rateLimit, FORTNIGHTS));", replace: "if (w.rateLimit) rate = rate;" },
+  { ...agePensionEngine, name: "Age pension financial assets equal to assets refused", find: "if (cmp(financial, assets) > 0) {", replace: "if (cmp(financial, assets) >= 0) {" },
+  { ...agePensionEngine, name: "Age pension last covered day 20 March 2027", find: "export const AGE_PENSION_LAST = '2027-03-19';", replace: "export const AGE_PENSION_LAST = '2027-03-20';" },
+  { ...agePensionEngine, name: "Age pension minimum supplement read from 21 September 2026", find: "(['2026-09-20', ['1235.00', '930.80']])", replace: "(['2026-09-21', ['1235.00', '930.80']])" },
+  { ...agePensionEngine, name: "Age pension partner fact not needed for a couple", find: "AGE_PENSION_FACTS.slice(0, couple ? 5 : 4)", replace: "AGE_PENSION_FACTS.slice(0, 4)" },
+  { ...agePensionEngine, name: "Age pension financial year starting in June", find: "Number(day.slice(5, 7)) >= 7 ? y : y - 1", replace: "Number(day.slice(5, 7)) >= 6 ? y : y - 1" },
   { ...helpToBuyEngine, name: "Help to Buy price on the cap counted as above it", find: "met: price <= area[2] * 100n", replace: "met: price < area[2] * 100n" },
   { ...helpToBuyEngine, name: "Help to Buy Victorian capital cap at $950,001", find: "950000n]", replace: "950001n]" },
   { ...helpToBuyEngine, name: "Help to Buy 5% share counted as below the floor", find: "agreed >= 500n", replace: "agreed > 500n" },
@@ -1571,6 +1591,7 @@ const SHARED = [
   'rates/maximum-contribution-base', 'rates/car-limit', 'tools/payday-super', 'llms.txt',
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
+  'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/income-tests-engine-differential.json',

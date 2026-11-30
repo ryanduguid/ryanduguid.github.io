@@ -52,13 +52,13 @@
       <header class="article-header site-shell">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Business calculators</li></ol></nav>
         <h1>Business calculators</h1>
-        <p class="lead-note">Seventy-three free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
+        <p class="lead-note">Seventy-four free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
         <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search 73 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+          <label class="field" for="calc-search">Search 74 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
         <h2>Pricing, planning and loans</h2>
@@ -131,6 +131,10 @@
           <li id="smsf-tax"><a class="collection-entry__title" href="/tools/business-calculators/smsf-tax/">SMSF tax calculator</a> A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.</li>
           <li id="termination-payment"><a class="collection-entry__title" href="/tools/business-calculators/termination-payment/">Redundancy and ETP withholding</a> The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.</li>
           <li id="unused-leave"><a class="collection-entry__title" href="/tools/business-calculators/unused-leave/">Unused leave on termination</a> Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.</li>
+        </ul>
+        <h2>Retirement income</h2>
+        <ul class="calculator-list">
+          <li id="age-pension"><a class="collection-entry__title" href="/tools/business-calculators/age-pension/">Age pension calculator</a> One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.</li>
         </ul>
         <h2>State taxes, property and first home buyers</h2>
         <ul class="calculator-list">
