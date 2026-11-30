@@ -940,3 +940,42 @@ fn plain_help_lines_run_together_and_empty_extra_rows_are_dropped() {
     assert!(html.contains("first second"));
     assert!(html.contains("<li>only row</li>"));
 }
+
+#[test]
+fn an_example_function_without_a_description_is_an_attribute_error() {
+    let root = inputs();
+    let path = root.path().join(index_csv());
+    let text = std::fs::read_to_string(&path).unwrap();
+    // Drop the description cell from the first example's row; the index still parses
+    // and its signature still matches, so only the example page needs the description.
+    let cut: Vec<String> = text
+        .lines()
+        .map(|line| match line.strip_prefix("oz.GSTExtractλ,") {
+            Some(_) => line[..line.find(")\",").unwrap() + 2].to_owned(),
+            None => line.to_owned(),
+        })
+        .collect();
+    assert_ne!(cut.join("\n"), text.trim_end());
+    std::fs::write(&path, cut.join("\n") + "\n").unwrap();
+    assert!(render_index(root.path()).is_ok());
+    assert_eq!(
+        render_error(root.path()),
+        "AttributeError: 'NoneType' object has no attribute 'replace'"
+    );
+}
+
+#[test]
+fn a_documented_function_missing_from_the_index_is_refused() {
+    let root = inputs();
+    let mut reference = load(root.path(), &function_reference());
+    let first = item(
+        member(item(member(&mut reference, "modules"), 0), "functions"),
+        0,
+    );
+    *member(first, "name") = Json::Str("oz.NotInTheIndex".into());
+    save(root.path(), &function_reference(), &reference);
+    assert_eq!(
+        site_tools::ozzit_functions::render_pages(root.path()).unwrap_err(),
+        "oz.NotInTheIndex is not in the pinned index"
+    );
+}
