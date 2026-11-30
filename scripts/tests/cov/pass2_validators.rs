@@ -1210,6 +1210,9 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let root = tmp.path();
 
     // 1. check_design: check_favicon, check_favicon_assets, check_cash_chart_copies, baseline_items/keys errors
+    std::fs::create_dir(root.join("assets")).unwrap();
+    std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
+    assert!(check_design::check_favicon_assets(root).is_err());
     write(root, "assets/favicon.svg", "<svg bad");
     assert!(
         check_design::check_favicon(root)
