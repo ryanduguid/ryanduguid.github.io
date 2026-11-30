@@ -1812,7 +1812,7 @@ pub fn sweep_with(
             findings.review.push(recheck(url, failure));
         }
     }
-    for directory in directories {
+    for directory in &directories {
         for (url, updated, tables) in rates_to_recheck(directory, &texts)? {
             let tables: Vec<String> = tables
                 .iter()
