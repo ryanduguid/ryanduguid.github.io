@@ -9258,6 +9258,9 @@ for (const [code, call] of [
   ['input.not_object', null],
   ['deferred_revenue.consideration_invalid', { ...revenueBase(), billed: [{ date: '2025-07-01', amount: '12000.01' }] }],
   ['deferred_revenue.consideration_invalid', { ...revenueBase(), received: [{ date: '2025-07-01', amount: '6000.00' }, { date: '2025-08-01', amount: '6000.01' }] }],
+  // An entry that is not an object: nil, or a list.
+  ['deferred_revenue.consideration_invalid', { ...revenueBase(), billed: [null] }],
+  ['deferred_revenue.consideration_invalid', { ...revenueBase(), received: [['2025-07-01', '6000.00']] }],
 ]) {
   test(`the deferred revenue page refuses ${code}: ${JSON.stringify(call).slice(0, 80)}`, () => {
     assert.equal(refusalOf(calculations.deferredRevenue, call), code);
