@@ -13,6 +13,8 @@ mod commands;
 mod dispatch_and_refusals;
 #[path = "cov/failed_io.rs"]
 mod failed_io;
+#[path = "cov/helper_edges.rs"]
+mod helper_edges;
 #[path = "cov/node_edges.rs"]
 mod node_edges;
 #[path = "cov/part_b4.rs"]
@@ -29,6 +31,8 @@ mod py_format_json;
 mod py_helpers;
 #[path = "cov/pytime_edges.rs"]
 mod pytime_edges;
+#[path = "cov/reachable_edges.rs"]
+mod reachable_edges;
 #[path = "cov/seo_core_edges.rs"]
 mod seo_core_edges;
 #[path = "cov/site_contracts.rs"]

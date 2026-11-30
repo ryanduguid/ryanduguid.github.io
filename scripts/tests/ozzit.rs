@@ -237,6 +237,20 @@ fn older_documented_release_needs_its_own_hash() {
 }
 
 #[test]
+fn an_index_without_a_function_column_is_a_key_error() {
+    let root = inputs();
+    let path = root.path().join(index_csv());
+    let text = std::fs::read_to_string(&path).unwrap();
+    let renamed = text.replacen("function,", "name,", 1);
+    assert_ne!(renamed, text);
+    std::fs::write(&path, renamed).unwrap();
+    assert_eq!(
+        render_index(root.path()).unwrap_err(),
+        "KeyError: 'function'"
+    );
+}
+
+#[test]
 fn missing_native_result_is_rejected() {
     let root = inputs();
     let mut record = load(root.path(), &native_record());
