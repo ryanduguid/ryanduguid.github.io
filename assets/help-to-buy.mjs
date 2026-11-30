@@ -47,7 +47,7 @@ export const HELP_TO_BUY_FACTS = /** @type {const} */ ([
   ['no_property_interest', 'no applicant holds a disqualifying property interest, or s 18 applies (s 17(e))'],
   ['costs_covered', 'the applicants will cover all other costs of the purchase (s 17(f)(ii))'],
   ['sole_owners', 'the applicants will be the only registered owners on settlement (s 17(g))'],
-  ['participating_jurisdiction', 'the property is in a participating or cooperating State or a Territory (Act ss 10 and 15)'],
+  ['participating_jurisdiction', 'the property is in a participating State or a Territory (Act s 10)'],
 ]);
 
 const CAP = 'Program Directions s 21(b) and s 7: the purchase price does not exceed the area\'s price cap';

@@ -1309,6 +1309,8 @@ const MUTATIONS = [
   { ...helpToBuyEngine, name: "Help to Buy 2026-27 applications to 1 July 2027", find: "`${start + 1}-06-30`", replace: "`${start + 1}-07-01`" },
   { ...helpToBuyEngine, name: "Help to Buy share at settlement shown at an equal valuation", find: "valuation < price ?", replace: "valuation <= price ?" },
   { ...helpToBuyEngine, name: "Help to Buy share at settlement rounded down", find: "(2n * contribution * 10000n + valuation) / (2n * valuation)", replace: "(2n * contribution * 10000n) / (2n * valuation)" },
+  { ...helpToBuyEngine, name: "Help to Buy deposit and contribution equal to the price refused", find: "deposit + contribution > price", replace: "deposit + contribution >= price" },
+  { ...helpToBuyEngine, name: "Help to Buy $1,000,000,000 amount refused", find: "cents > 100000000000n", replace: "cents >= 100000000000n" },
   { ...gstCorrections, name: 'GST correction debit time limit at 19 months', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 19, \'12500\']' },
   { ...gstCorrections, name: 'GST correction $12,501 value limit', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 18, \'12501\']' },
   { ...gstCorrections, name: 'GST correction $20 million turnover counted as under it', find: 'if (turnover < below) return [months, limit];', replace: 'if (turnover <= below) return [months, limit];' },

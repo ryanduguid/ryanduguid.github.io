@@ -8878,6 +8878,8 @@ test('the Help to Buy limits hold at each boundary', () => {
   assert.deepEqual(run({ purchase_price: '950001', lender_valuation: '950001', deposit: '19001' }).conditions_not_met, ['price_within_cap']);
   assert.deepEqual(run({ applicants: 'single_parent', taxable_income: '165001' }).conditions_not_met, ['income_test']);
   assert.throws(() => run({ deposit: '700000', agreed_percentage: '0.01' }), { code: 'help_to_buy.deposit_exceeds_price' });
+  assert.deepEqual(run({ deposit: '490000' }).conditions_not_met, []);
+  assert.deepEqual(run({ purchase_price: '1000000000', lender_valuation: '1000000000', deposit: '20000000' }).conditions_not_met, ['price_within_cap']);
   assert.equal(run({ deposit: '0', agreed_percentage: '30' }).minimum_contribution, '140000.00');
   assert.equal(run({ deposit: '200000' }).minimum_contribution, '0.00');
   // Half a cent rounds up, and the share at settlement rounds half up to 2 places.
@@ -8898,6 +8900,21 @@ test('the Help to Buy limits hold at each boundary', () => {
   assert.throws(() => run({ agreed_percentage: '100.01' }), { code: 'help_to_buy.percentage_invalid' });
   assert.throws(() => run({ facts: null }), { code: 'help_to_buy.facts_invalid' });
   assert.throws(() => run({ facts: { ...htbBase().facts, sole_owners: false } }), /not stated: the applicants will be the only registered owners/);
+});
+
+// Program Directions s 5, s 17(e) and s 18, read 30 November 2026: a disqualifying property interest includes one in the
+// home being bought, and only a single parent is excepted.
+test('the Help to Buy property interest answer follows s 17(e) and s 18', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const html = calculatorInclude('help-to-buy');
+  assert.match(html, />No disqualifying property interest, or the single parent exception applies \(s 18\)</);
+  const form = { ...formDefaults(html), ...htbConfirmed };
+  const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  // A co-owner who is not a single parent, buying out the other owner, holds an interest in this home: No, and is refused.
+  assert.throws(() => result({ 'fact-no-property-interest': 'no' }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  // A single parent selling a home within 4 weeks of settling this one (s 18(2)): Yes, and eligible on the joint threshold.
+  const parent = result({ applicants: 'single_parent', income: '165000' });
+  assert.deepEqual(parent.rows[1], ['Eligible on these figures', 'Yes']);
 });
 
 test('the worked Help to Buy example is separate from the unanswered form', () => {

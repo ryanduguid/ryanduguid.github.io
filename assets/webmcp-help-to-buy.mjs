@@ -19,7 +19,7 @@ export function helpToBuyTool(kit, calculate) {
     name: 'calculate_help_to_buy',
     title: 'Help to Buy calculator',
     description: 'The Commonwealth\'s Help to Buy contribution, the agreed share of the purchase price to the cent, and the entry '
-      + 'conditions of the Help to Buy Program Directions 2025 for an application from 1 July 2025 to 30 June 2027, as at 29 November 2026: the area\'s price '
+      + 'conditions of the Help to Buy Program Directions 2025 for an application from 1 July 2025 to 30 June 2027 (applications opened on 5 December 2025), as at 29 November 2026: the area\'s price '
       + 'cap (s 7), a share of 5% to 30% (existing home) or 40% (new home), the contribution and deposit at least 20% of the lender\'s '
       + 'valuation (s 16), a deposit of at least 2% (s 17) and taxable income within the threshold ($100,000 single, $160,000 single '
       + 'parent or joint in 2025-26; $103,000 and $165,000 in 2026-27). With a valuation below the price, also the share Housing Australia '

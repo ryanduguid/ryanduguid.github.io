@@ -2688,6 +2688,11 @@ test('the Help to Buy tool works the contribution with the facts given or refuse
   const { soleOwners, ...withoutOne } = base;
   assert.equal(soleOwners, true);
   await assert.rejects(tool.execute(withoutOne), /not stated: the applicants will be the only registered owners/);
+  // Act s 10(1)(a): entry only in a participating State or a Territory; Program Directions s 17(e) and s 18.
+  assert.equal(tool.inputSchema.properties.participatingJurisdiction.description,
+    'Established that the property is in a participating State or a Territory (Act s 10); false when omitted.');
+  await assert.rejects(tool.execute({ ...base, noPropertyInterest: false }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  assert.equal((await tool.execute({ ...base, applicants: 'single_parent', taxableIncome: '165000' })).eligible, true);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
 });
 
