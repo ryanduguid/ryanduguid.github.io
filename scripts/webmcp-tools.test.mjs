@@ -1284,8 +1284,7 @@ test('first home owner grant tool returns the page worked example, matches form 
   const tool = tools['first-home-owner-grant'];
   const facts = { person: true, citizen: true, first: true, residence: true };
   const r = await tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts });
-  assert.equal(r.capTested, 'the price alone, as no unencumbered value was entered: no grant is payable if the greater of the price and the '
-    + 'unencumbered value is outside the cap');
+  assert.equal(r.capTested, 'the price alone: no grant if the unencumbered value is outside the cap');
   assert.deepEqual([r.grant, r.valueCap, r.transferDuty.computed, r.transferDuty.firstHomeBuyerDuty, r.transferDuty.generalDuty, r.currency, r.source],
     ['10000.00', 'up to $600,000', true, '0.00', '21187.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/first-home-owner-grant/']);
   assert.doesNotThrow(() => JSON.stringify(r));
@@ -1314,7 +1313,7 @@ test('first home owner grant tool returns the page worked example, matches form 
   // s 13B(1)(a) with s 13A(2)(b): without the unencumbered value of $600,001 the tool pays on the price, and says so.
   const priceOnly = await tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 590000, facts });
   assert.deepEqual([priceOnly.grant, priceOnly.valueCap], ['10000.00', 'up to $600,000']);
-  assert.match(priceOnly.capTested, /^the price alone, .*no grant is payable if the greater of the price and the unencumbered value is outside the cap$/);
+  assert.match(priceOnly.capTested, /^the price alone: no grant if the unencumbered value is outside the cap$/);
   // s 13B(1)(b) and (2): land bought for $400,000, worth $380,000, under a $360,000 contract is over $750,000.
   const built = (value, capValue) => tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'built', value, capValue,
     facts: { ...facts, contract: true } });

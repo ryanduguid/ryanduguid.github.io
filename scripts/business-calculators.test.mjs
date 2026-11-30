@@ -6717,7 +6717,7 @@ test('the first home owner grant page gives no result for a contract date not on
 });
 
 test('the first home owner grant shows the transfer duty calculator’s first home buyer figures beside it', () => {
-  const duty = (result) => result.rows.slice(3).map((row) => row.join('|'));
+  const duty = (result) => result.rows.filter(([label]) => /duty/.test(label)).map((row) => row.join('|'));
   // NSW 2026-27 reduced rate table: $9,796.75 on $850,000; general duty $32,437.
   assert.deepEqual(duty(fhogResult({ value: '850000' })), ['Transfer duty for an eligible first home buyer|$9,796.75',
     'General transfer duty on the same value|$32,437.00']);
@@ -6846,8 +6846,9 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
 });
 
 test('the first home owner grant says which amounts the cap tested, so a price alone never reads as within the cap', () => {
-  const tested = (change) => Object.fromEntries(fhogResult(change).rows)['Cap tested on'];
-  const priceAlone = 'the price alone, as no unencumbered value was entered: no grant is payable if the greater of the price and the unencumbered value is outside the cap';
+  const capRow = (change) => Object.fromEntries(fhogResult(change).rows)['Value cap'];
+  const tested = (change) => capRow(change).split(', tested on ')[1];
+  const priceAlone = 'the price alone: no grant if the unencumbered value is outside the cap';
   // NSW s 13B(1)(a) with s 13A(2)(b): $590,000 paid for a home worth $600,001 unencumbered gets nil; without that value
   // the grant shows, but beside the caveat.
   assert.equal(fhogGrant({ value: '590000' }), '$10,000.00');
@@ -6856,9 +6857,8 @@ test('the first home owner grant says which amounts the cap tested, so a price a
   assert.equal(tested({ jurisdiction: 'AU-WA' }), priceAlone);
   assert.equal(tested({ value: '590000', 'cap-value': '600000' }), 'the greater of the total value and the value the cap tests');
   assert.equal(tested({ home: 'built', value: '740000', 'cap-value': '750000' }), 'the greater of the total value and the value the cap tests');
-  assert.equal(tested({ home: 'built', value: '740000' }), 'the total value alone, as no land value was entered: no grant is payable if the contract plus '
-    + 'the greater of the land’s price and its unencumbered value is outside the cap');
-  const qldBuilt = 'the total value alone, as no other value was entered: no grant is payable if the contract plus the land’s value is outside the cap';
+  assert.equal(tested({ home: 'built', value: '740000' }), 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap');
+  const qldBuilt = 'the total value alone: no grant if the contract plus the land’s value is outside the cap';
   assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built' }), qldBuilt);
   assert.equal(tested({ jurisdiction: 'AU-WA', home: 'built' }), qldBuilt);
   assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built', 'cap-value': '700000' }), 'the value the cap tests');
@@ -6867,9 +6867,10 @@ test('the first home owner grant says which amounts the cap tested, so a price a
   assert.equal(tested({ jurisdiction: 'AU-VIC', home: 'built', 'contract-price': '300000' }), 'the building contract price');
   // An over-cap result still says what was tested; no cap, no row.
   assert.equal(tested({ value: '600001' }), priceAlone);
+  assert.equal(capRow({ value: '590000' }), `up to $600,000, tested on ${priceAlone}`);
   for (const change of [{ jurisdiction: 'AU-SA' }, { jurisdiction: 'AU-NT' }, { jurisdiction: 'AU-ACT' }, { home: 'established' }]) {
     assert.equal(tested(change), undefined, JSON.stringify(change));
-    assert.ok(fhogResult(change).rows.every(([label]) => label !== 'Cap tested on'), JSON.stringify(change));
+    assert.equal(capRow(change), 'none', JSON.stringify(change));
   }
 });
 
@@ -6918,7 +6919,7 @@ test('the first home owner grant pays a home built its contract price when that 
   assert.throws(() => priced('AU-QLD', 750000, { value: '900000', 'cap-value': '749999' }), /more than the value the cap tests, which includes it/);
   assert.throws(() => priced('AU-WA', 800001, { value: '900000', 'cap-value': '800000' }), /more than the value the cap tests, which includes it/);
   // Review S1: the Northern Territory pays on the amount actually paid, and the field says so.
-  assert.match(fhogHtml, /home built only; in the Northern Territory, the amount of it actually paid\)<input id="first-home-owner-grant-contract-price"/);
+  assert.match(fhogHtml, /home built only; NT: the amount actually paid\)<input id="first-home-owner-grant-contract-price"/);
   // Review I1: a total that is all contract price, and the same total without the price.
   paid('AU-SA', 5000, lesser(5000), { value: '5000' });
   assert.throws(() => fhogResult({ jurisdiction: 'AU-SA', home: 'built', value: '5000' }), /cannot hold a building contract price of at least the grant/);
@@ -6949,7 +6950,7 @@ test('the first home owner grant asks for the facts a home built, Western Austra
   // S6 (round 7) and sections 18L(2), (3) and 18M(2), (3): an extended completion period and a replacement
   // of a transaction entered into on or after the period's 1 July are stated as meeting the condition, so the grant
   // follows. The checkbox points to the rule, which keeps the Act's word 'transaction'.
-  assert.match(fhogHtml, /Tasmania only: the transaction meets the completion and replacement conditions set out for Tasmania below</);
+  assert.match(fhogHtml, /Tasmania only: meets the completion and replacement conditions below</);
   assert.match(fhogHtml, /Tasmania: [^<]*completed within 24 months, or a period the Commissioner extends, and not replace a transaction for the same property, between or benefiting substantially the same parties, entered before 1 July 2025 for a 2025-26 contract or 1 July 2026 for a 2026-27 contract\.</);
   assert.equal(fhogResult({ jurisdiction: 'AU-NT', home: 'established', 'fact-nt': false }).rows[0][1], '$0.00: the grant is for a new home only');
   // S3: the prior ownership rules keep each jurisdiction's own period.

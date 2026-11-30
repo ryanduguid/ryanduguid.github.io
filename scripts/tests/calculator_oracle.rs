@@ -10117,12 +10117,30 @@ fn fhog_expected(
 fn the_first_home_owner_grant_oracle_tests_the_value_the_cap_tests() {
     let day = date(2026, 8, 1);
     for (home, dollars, cap_value, grant, source) in [
-        ("bought", 590_000, Some(600_000), Some(10_000), "NSW s 13B(1)(a)"),
+        (
+            "bought",
+            590_000,
+            Some(600_000),
+            Some(10_000),
+            "NSW s 13B(1)(a)",
+        ),
         ("bought", 590_000, Some(600_001), Some(0), "NSW s 13B(1)(a)"),
         ("bought", 600_001, Some(590_000), Some(0), "NSW s 13B(1)(a)"),
         ("bought", 590_000, None, Some(10_000), "the price alone"),
-        ("built", 760_000, Some(740_000), Some(0), "NSW s 13B(2): $400,000 land, $360,000 contract"),
-        ("built", 740_000, Some(750_000), Some(10_000), "NSW s 13B(2)"),
+        (
+            "built",
+            760_000,
+            Some(740_000),
+            Some(0),
+            "NSW s 13B(2): $400,000 land, $360,000 contract",
+        ),
+        (
+            "built",
+            740_000,
+            Some(750_000),
+            Some(10_000),
+            "NSW s 13B(2)",
+        ),
         ("built", 740_000, Some(750_001), Some(0), "NSW s 13B(2)"),
         ("built", 750_001, Some(740_000), Some(0), "NSW s 13B(2)"),
     ] {
@@ -10132,8 +10150,14 @@ fn the_first_home_owner_grant_oracle_tests_the_value_the_cap_tests() {
             "{home} {dollars} {cap_value:?}: {source}"
         );
     }
-    assert_eq!(fhog_oracle("AU-QLD", day, "built", 760_000, false, Some(740_000)), Some(30_000));
-    assert_eq!(fhog_oracle("AU-VIC", day, "bought", 590_000, false, Some(600_000)), None);
+    assert_eq!(
+        fhog_oracle("AU-QLD", day, "built", 760_000, false, Some(740_000)),
+        Some(30_000)
+    );
+    assert_eq!(
+        fhog_oracle("AU-VIC", day, "bought", 590_000, false, Some(600_000)),
+        None
+    );
 }
 
 #[test]
@@ -10142,7 +10166,9 @@ fn the_first_home_owner_grant_engine_agrees_with_the_oracle_on_the_value_the_cap
     for edge in [600_000, 750_000, 800_000, 1_000_000] {
         values.extend([edge - 10_000, edge - 1, edge, edge + 1]);
     }
-    let caps: Vec<Option<u64>> = std::iter::once(None).chain(values.iter().copied().map(Some)).collect();
+    let caps: Vec<Option<u64>> = std::iter::once(None)
+        .chain(values.iter().copied().map(Some))
+        .collect();
     let mut cases = Vec::new();
     let mut expected = Vec::new();
     for place in ["AU-NSW", "AU-QLD", "AU-WA", "AU-VIC", "AU-SA"] {
@@ -10157,7 +10183,8 @@ fn the_first_home_owner_grant_engine_agrees_with_the_oracle_on_the_value_the_cap
                                 case["capValue"] = json!(value.to_string());
                             }
                             cases.push(case);
-                            expected.push(fhog_expected(place, day, home, dollars, north, cap_value));
+                            expected
+                                .push(fhog_expected(place, day, home, dollars, north, cap_value));
                         }
                     }
                 }

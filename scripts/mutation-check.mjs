@@ -976,7 +976,7 @@ const MUTATIONS = [
   { ...fhog, name: 'FHOG a NSW home built tests the cap value alone', find: "const greater = place === 'AU-NSW' || home === 'bought';", replace: "const greater = home === 'bought';" },
   { ...fhog, name: 'FHOG a missing NSW, Qld or WA cap value reads as the total value tested', find: ": place === 'AU-VIC' ? 'the total value'", replace: ": true ? 'the total value'" },
   { ...fhog, name: 'FHOG a capped result says nothing of what was tested', find: 'if (limit !== undefined) {\n    out.capTested', replace: 'if (false) {\n    out.capTested' },
-  { ...fhog, name: 'FHOG the page drops the cap tested row', find: "...(r.capTested === 'none' ? [] : [['Cap tested on', r.capTested]]), ", replace: '' },
+  { ...fhog, name: 'FHOG the page drops what the cap tested', find: "r.capTested === 'none' ? r.cap : `${r.cap}, tested on ${r.capTested}`", replace: 'r.cap' },
   { ...fhog, name: 'FHOG the cap value feeds the grant', find: 'return { ...out, grant: consideration, cap,', replace: 'return { ...out, grant: Math.min(tested, amount), cap,' },
   { ...fhog, name: 'FHOG a cap value taken outside NSW, Qld and WA', find: "if (capDollars !== undefined && place !== 'AU-NSW' && place !== 'AU-QLD' && place !== 'AU-WA') {", replace: 'if (false) {' },
   { ...fhog, name: 'FHOG NSW refuses the cap value', find: "place !== 'AU-NSW' && place !== 'AU-QLD'", replace: "place !== 'AU-QLD'" },

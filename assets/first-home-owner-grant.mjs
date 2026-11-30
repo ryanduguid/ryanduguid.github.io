@@ -164,9 +164,9 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
     out.capTested = price !== undefined && place === 'AU-VIC' ? 'the building contract price'
       : capDollars !== undefined ? (greater ? 'the greater of the total value and the value the cap tests' : 'the value the cap tests')
       : place === 'AU-VIC' ? 'the total value'
-      : home === 'bought' ? 'the price alone, as no unencumbered value was entered: no grant is payable if the greater of the price and the unencumbered value is outside the cap'
-      : place === 'AU-NSW' ? 'the total value alone, as no land value was entered: no grant is payable if the contract plus the greater of the land’s price and its unencumbered value is outside the cap'
-      : 'the total value alone, as no other value was entered: no grant is payable if the contract plus the land’s value is outside the cap';
+      : home === 'bought' ? 'the price alone: no grant if the unencumbered value is outside the cap'
+      : place === 'AU-NSW' ? 'the total value alone: no grant if the contract plus the greater of the land’s price and its unencumbered value is outside the cap'
+      : 'the total value alone: no grant if the contract plus the land’s value is outside the cap';
   }
   if (limit !== undefined && tested > limit) {
     if (place === 'AU-VIC' && home === 'built' && price === undefined) {
@@ -219,8 +219,8 @@ export function firstHomeOwnerGrantResult(value, checked, scale, firstHomeDuty, 
   const input = fhogFormInput(value, checked);
   const r = firstHomeOwnerGrant(input);
   const name = FHOG[input.place].name;
-  const rows = [['First home owner grant', r.reason ? `${aud(r.grant)}: ${r.reason}` : aud(r.grant)], ['Value cap', r.cap],
-    ...(r.capTested === 'none' ? [] : [['Cap tested on', r.capTested]]), ['Residence requirement you stated', r.residence]];
+  const rows = [['First home owner grant', r.reason ? `${aud(r.grant)}: ${r.reason}` : aud(r.grant)],
+    ['Value cap', r.capTested === 'none' ? r.cap : `${r.cap}, tested on ${r.capTested}`], ['Residence requirement you stated', r.residence]];
   if (input.home === 'built') {
     rows.push(['Transfer duty', 'not computed: duty on a building contract falls on the land, and this site does not compute first home buyer concessions on vacant land']);
   } else if (input.date < r.dutyFrom) {
