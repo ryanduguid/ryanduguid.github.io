@@ -14,6 +14,7 @@ use site_tools::pytime;
 use site_tools::serve_site;
 use std::io::{Read, Write};
 use std::net::TcpStream;
+use std::path::Path;
 
 fn s(items: &[&str]) -> Vec<String> {
     items.iter().map(|v| (*v).to_owned()).collect()
@@ -620,5 +621,133 @@ fn publish_directory_serialises_competing_publishers_and_replaces_incomplete() {
     assert!(
         winner == "publisher-0" || winner == "publisher-1",
         "{winner}"
+    );
+}
+
+/// Writes the effective life data file from the sample determination into `root`.
+fn write_effective_life_data(root: &Path) -> Result<u8, String> {
+    let source = root.join("det.html");
+    std::fs::write(&source, sample_effective_life_html()).unwrap();
+    let src = source.to_string_lossy().into_owned();
+    effective_life::run(
+        root,
+        &s(&[
+            "--write",
+            "--source",
+            &src,
+            "--register-id",
+            "F2025L00001",
+            "--registered",
+            "2025-09-02",
+            "--source-url",
+            "https://www.legislation.gov.au/F2025L00001",
+            "--read",
+            "2026-11-24",
+        ]),
+    )
+}
+
+/// A site holding the effective life data file built from the sample determination.
+fn effective_life_site() -> tempfile::TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(dir.path().join(effective_life::DATA_REL).parent().unwrap()).unwrap();
+    assert_eq!(write_effective_life_data(dir.path()).unwrap(), 0);
+    dir
+}
+
+/// `build_effective_life_pages --check` through the binary: its exit code and stdout.
+fn pages_check(root: &Path) -> (i32, String) {
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["build_effective_life_pages", "--check"])
+        .current_dir(root)
+        .env("SITE_ROOT", root)
+        .output()
+        .unwrap();
+    (
+        output.status.code().unwrap(),
+        String::from_utf8(output.stdout).unwrap(),
+    )
+}
+
+#[test]
+fn effective_life_write_into_a_folder_names_the_data_file_and_leaves_the_folder() {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join(effective_life::DATA_REL);
+    std::fs::create_dir_all(&data).unwrap();
+    let error = write_effective_life_data(dir.path()).unwrap_err();
+    assert!(error.contains("effective-life.json"), "{error}");
+    assert!(data.is_dir());
+}
+
+/// Before the first `--write` every page is undated; after it, a review declaration that
+/// lists no path refuses every generated file except the address map, which is an input.
+#[test]
+fn effective_life_pages_check_names_undated_and_undeclared_pages() {
+    let dir = effective_life_site();
+    let (code, out) = pages_check(dir.path());
+    assert_eq!(code, 1);
+    assert!(
+        out.lines()
+            .any(|line| line.starts_with("/tools/depreciation-rates/")
+                && line.ends_with(" is new or changed")),
+        "{out}"
+    );
+    assert_eq!(
+        effective_life_pages::run(dir.path(), &s(&["--write"])).unwrap(),
+        0
+    );
+    let (code, out) = pages_check(dir.path());
+    assert_eq!(code, 0, "{out}");
+    let files: usize = out
+        .strip_prefix("The ")
+        .and_then(|rest| rest.split(' ').next())
+        .and_then(|n| n.parse().ok())
+        .unwrap_or_else(|| panic!("{out}"));
+    let declaration = dir.path().join(".github/review-generated.json");
+    std::fs::create_dir_all(declaration.parent().unwrap()).unwrap();
+    std::fs::write(&declaration, r#"{"paths": []}"#).unwrap();
+    let (code, out) = pages_check(dir.path());
+    assert_eq!(code, 1);
+    assert!(
+        out.contains(" is generated but .github/review-generated.json does not declare it"),
+        "{out}"
+    );
+    assert!(
+        out.ends_with(&format!(
+            "{} files differ: run site-tools build_effective_life_pages --write\n",
+            files - 1
+        )),
+        "{out}"
+    );
+}
+
+#[test]
+fn effective_life_pages_refuse_data_without_a_source_or_its_title() {
+    let dir = effective_life_site();
+    let path = dir.path().join(effective_life::DATA_REL);
+    let mut data: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    data["source"]["title"] = serde_json::Value::Null;
+    std::fs::write(&path, data.to_string()).unwrap();
+    assert_eq!(
+        effective_life_pages::run(dir.path(), &s(&["--check"])).unwrap_err(),
+        format!("{}: title is missing or not text", effective_life::DATA_REL)
+    );
+    data.as_object_mut().unwrap().remove("source");
+    std::fs::write(&path, data.to_string()).unwrap();
+    assert_eq!(
+        effective_life_pages::run(dir.path(), &s(&["--check"])).unwrap_err(),
+        format!("{}: source is missing", effective_life::DATA_REL)
+    );
+}
+
+#[test]
+fn an_address_map_page_without_its_hash_is_refused() {
+    use site_tools::effective_life_pages::map::{AddressMap, MAP_REL};
+    let raw = r#"{"pages": [{"key": ["Table A"], "url": "/tools/depreciation-rates/industry/a/",
+        "published": "2026-01-01", "modified": "2026-01-01"}]}"#;
+    assert_eq!(
+        AddressMap::parse(raw).err().unwrap(),
+        format!("{MAP_REL}: a page has no sha256")
     );
 }
