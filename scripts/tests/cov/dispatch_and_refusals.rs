@@ -116,14 +116,20 @@ fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {
 #[test]
 fn a_hidden_void_element_hides_nothing_after_it() {
     let shown = core::visible_html("<p>before<br hidden>after</p>");
-    assert!(shown.contains("before") && shown.contains("after"), "{shown}");
+    assert!(
+        shown.contains("before") && shown.contains("after"),
+        "{shown}"
+    );
 }
 
 #[test]
 fn an_unclosed_hidden_element_hides_the_rest_of_the_page() {
     let shown = core::visible_html("<p>shown</p><div hidden>secret<p>more");
     assert!(shown.contains("shown"), "{shown}");
-    assert!(!shown.contains("secret") && !shown.contains("more"), "{shown}");
+    assert!(
+        !shown.contains("secret") && !shown.contains("more"),
+        "{shown}"
+    );
 }
 
 #[test]
@@ -140,8 +146,7 @@ fn a_stray_end_tag_leaves_the_open_element_open() {
 
 #[test]
 fn a_repeated_user_agent_adds_to_its_first_group() {
-    let groups =
-        core::robots_groups("User-agent: a\nDisallow: /x\nUser-agent: a\nAllow: /\n");
+    let groups = core::robots_groups("User-agent: a\nDisallow: /x\nUser-agent: a\nAllow: /\n");
     assert_eq!(
         groups,
         [(
@@ -155,7 +160,10 @@ fn a_repeated_user_agent_adds_to_its_first_group() {
 fn a_badge_source_that_cannot_be_read_is_an_os_error() {
     let dir = tempfile::tempdir().unwrap();
     let error = site_tools::extract_xero_badge::extract(dir.path()).unwrap_err();
-    assert!(error.contains(&dir.path().to_string_lossy().into_owned()), "{error}");
+    assert!(
+        error.contains(&dir.path().to_string_lossy().into_owned()),
+        "{error}"
+    );
 }
 
 #[test]
@@ -165,8 +173,8 @@ fn publishing_a_badge_refuses_a_target_it_cannot_write() {
     let blocked = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(blocked.path().join("assets")).unwrap();
     std::fs::write(blocked.path().join("assets/credentials"), b"").unwrap();
-    let error = site_tools::extract_xero_badge::publish(blocked.path(), "badge", b"png")
-        .unwrap_err();
+    let error =
+        site_tools::extract_xero_badge::publish(blocked.path(), "badge", b"png").unwrap_err();
     assert!(error.contains("credentials"), "{error}");
     // A folder where the badge should be.
     let folder = tempfile::tempdir().unwrap();
@@ -180,7 +188,10 @@ fn publishing_a_badge_refuses_a_target_it_cannot_write() {
 fn a_capture_that_cannot_be_read_is_an_os_error() {
     let dir = tempfile::tempdir().unwrap();
     let error = site_tools::visibility::load_capture(dir.path()).unwrap_err();
-    assert!(error.contains(&dir.path().to_string_lossy().into_owned()), "{error}");
+    assert!(
+        error.contains(&dir.path().to_string_lossy().into_owned()),
+        "{error}"
+    );
 }
 
 #[test]
@@ -189,7 +200,39 @@ fn an_agent_file_policy_that_is_not_json_is_refused() {
     std::fs::create_dir_all(site.path().join("scripts")).unwrap();
     std::fs::write(site.path().join("scripts/agent_file_policy.json"), "{").unwrap();
     let error = site_tools::agent_files::load_policy(site.path()).unwrap_err();
-    assert!(error.starts_with("json.decoder.JSONDecodeError: "), "{error}");
+    assert!(
+        error.starts_with("json.decoder.JSONDecodeError: "),
+        "{error}"
+    );
+}
+
+#[test]
+fn a_design_baseline_that_is_not_json_is_not_updated() {
+    let site = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(site.path().join("scripts")).unwrap();
+    let baseline = site.path().join("scripts/design_baseline.json");
+    std::fs::write(&baseline, "{").unwrap();
+    match site_tools::check_design::update_baseline(site.path()) {
+        Err(site_tools::check_design::UpdateError::Raised(error)) => {
+            assert!(
+                error.starts_with("json.decoder.JSONDecodeError: "),
+                "{error}"
+            );
+        }
+        _ => panic!("a malformed baseline was not refused"),
+    }
+    assert_eq!(std::fs::read_to_string(&baseline).unwrap(), "{");
+}
+
+#[test]
+fn a_rates_register_manifest_that_is_not_json_is_refused() {
+    let register = tempfile::tempdir().unwrap();
+    std::fs::write(register.path().join("register.json"), "{").unwrap();
+    let error = site_tools::rates_register::check_register(register.path(), None).unwrap_err();
+    assert!(
+        error.starts_with("json.decoder.JSONDecodeError: "),
+        "{error}"
+    );
 }
 
 #[test]
@@ -203,7 +246,10 @@ fn a_changelog_day_beyond_a_month_is_unreadable() {
 #[test]
 fn a_unicode_escape_with_a_non_hex_digit_is_refused() {
     let error = pyjson::loads(r#""\u12G4""#).unwrap_err();
-    assert!(error.to_string().contains("Invalid \\uXXXX escape"), "{error}");
+    assert!(
+        error.to_string().contains("Invalid \\uXXXX escape"),
+        "{error}"
+    );
 }
 
 #[test]
