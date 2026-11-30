@@ -8866,6 +8866,8 @@ test('debt forgiveness: a creditor may forgo the provisional net forgiven amount
   assert.equal(calculations.debtForgiveness(debt('1500.00')).amounts.total_net_forgiven_amount, '5000.00');
   assert.throws(() => calculations.debtForgiveness(debt('6500.01')), { code: 'debt_forgiveness.forgone_exceeds_provisional',
     message: 'Loan: forgone_by_creditor 6500.01 is more than the provisional net forgiven amount 6500.00; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.' });
+  assert.throws(() => calculations.debtForgiveness(debt('6501')), { code: 'debt_forgiveness.forgone_exceeds_provisional',
+    message: /^Loan: forgone_by_creditor 6501 is more than the provisional net forgiven amount 6500\.00;/ });
 });
 
 test('debt forgiveness: each class only as far as its amounts go, items in the order given, associates last', () => {
@@ -8902,7 +8904,8 @@ test('debt forgiveness refuses what it does not decide, each with the command\'s
     [{ ...good, debts: [dfLoan('1.00', '0.00', { label: '\u0085' })] }, 'debt_forgiveness.debt_invalid'],
     [{ ...good, debts: [dfLoan('1.00', '0.00', { label: '\ufeff' })] }, 'worked'],
     [{ ...good, debts: [dfLoan('2.00', '0.00', { forgone_by_creditor: '1.00' })] }, 'debt_forgiveness.forgone_not_eligible'],
-    [{ ...good, tax_losses: 'A' }, 'debt_forgiveness.item_invalid'], [{ ...good, tax_losses: [{ label: 'A', amount: '1.00', item: 1 }] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, tax_losses: 'A' }, 'debt_forgiveness.item_invalid'], [{ ...good, tax_losses: ['A'] }, 'debt_forgiveness.item_invalid'],
+    [{ ...good, tax_losses: [{ label: 'A', amount: '1.00', item: 1 }] }, 'debt_forgiveness.item_invalid'],
     [{ ...good, expenditures: [{ label: 'A', amount: '1.00', item: 9 }] }, 'debt_forgiveness.item_invalid'],
     [{ ...good, expenditures: [{ label: 'A', amount: '1.00' }] }, 'debt_forgiveness.item_invalid'],
     [{ ...good, cost_bases: [{ label: 'A', amount: '1.00', associate: 'yes' }] }, 'debt_forgiveness.item_invalid'],
@@ -8941,6 +8944,9 @@ test('the debt forgiveness page sends a second debt and every item row it is giv
   assert.throws(() => dfPage({ attributable: 'yes' }), { code: 'debt_forgiveness.attributable_income' });
   assert.match(calculations.debtForgivenessInputsText({ ...calculations.debtForgivenessFormInput((name) => dfForm()[name] ?? ''), partnership: true,
     attributable_income: true }, dfAud), /^2025-26; a partnership; working out attributable income; /);
+  assert.equal(calculations.debtForgivenessInputsText(dfCall([dfLoan('2.00', '0.00', { debtors: 1, forgone_by_creditor: '1.00',
+    section_245_90_agreement: false })]),
+    dfAud), '2025-26; debt Loan $2.00, amount offset $0.00, forgone by the creditor $1.00');
   assert.throws(() => dfPage({ 'debtors-1': 'two' }), { code: 'debt_forgiveness.debt_invalid' });
 });
 

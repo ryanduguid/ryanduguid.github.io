@@ -2698,6 +2698,9 @@ test('each debt forgiveness tool input changes the result or is refused', async 
     scopeConfirmed: [dfCall, false] };
   assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
   for (const [key, [base, value]] of Object.entries(changes)) assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  const r = await tool.execute({ year: dfCall.year, debts: dfCall.debts });
+  assert.deepEqual([r.amounts.tax_losses_reduced, r.amounts.cost_bases_reduced, r.amounts.unapplied_net_forgiven_amount, r.tax_losses],
+    ['0.00', '0.00', '40.00', []]);
   const debtKeys = { label: 'Other', commercialDebt: false, excluded: true, value: '90.00', amountOffset: '0.00', debtors: 2, assessableIncome: '1.00',
     deductionsReduced: '1.00', costBasesReduced: '1.00', forgoneByCreditor: '1.00' };
   assert.deepEqual([...Object.keys(debtKeys), 'section24590Agreement'].sort(),

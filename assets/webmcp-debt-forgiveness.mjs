@@ -5,6 +5,7 @@
 // year. Imported by assets/webmcp-business-f.mjs.
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
+/** @typedef {import('./webmcp-tools.mjs').Schema} Schema */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
@@ -14,7 +15,7 @@ export function debtForgivenessTool(kit, calculate) {
   const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const label = { type: /** @type {const} */ ('string'), minLength: 1, maxLength: 80, description: 'Description.' };
   const aud = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
-  const list = (/** @type {object} */ item, /** @type {string} */ what) => ({ type: /** @type {const} */ ('array'), maxItems: 200, items: item,
+  const list = (/** @type {Schema} */ item, /** @type {string} */ what) => ({ type: /** @type {const} */ ('array'), maxItems: 200, items: item,
     description: `Up to 200 ${what}, reduced in the order given.` });
   const debt = record({
     label,
@@ -47,7 +48,7 @@ export function debtForgivenessTool(kit, calculate) {
       + 'partnership (Subdivision 245-F) and attributable income (s 245-100). Amounts in AUD.',
     inputSchema: record({
       year: choice([...years], `Forgiveness income year, ${years[0]} to ${years.at(-1)}.`),
-      debts: { type: 'array', minItems: 1, maxItems: 200, items: debt, description: 'From 1 to 200 debts forgiven in the year.' },
+      debts: { type: 'array', maxItems: 200, items: debt, description: 'From 1 to 200 debts forgiven in the year.' },
       taxLosses: list(item, 'tax losses deductible in the year or later (s 245-115)'),
       netCapitalLosses: list(item, 'net capital losses of earlier years (s 245-130)'),
       expenditures: list(record({ label, item: whole(1, 8, 'Row of the table in s 245-145 (1 Division 40, 2 borrowing expenses, '
