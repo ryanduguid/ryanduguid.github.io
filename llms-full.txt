@@ -10767,6 +10767,10 @@ The calculator does not decide whether a contract is or contains a lease, the le
 
 The comparison does not discount the cash flows, value the asset at the end of the term, apply the prepayment rules to a payment in advance, the luxury car lease rules (it refuses a car above the car limit), small business simplified depreciation or an instant asset write-off, or an asset first used after the commencement date. It takes GST credits on the payment dates rather than at the end of each tax period, and the tax saved at 30 June of each year. Confirm the treatment with the agreement, the financier’s statements and a registered tax agent or auditor.
 
+## Worked example
+
+A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no residual value guarantee or purchase option, nothing paid at commencement, no incentives and no restoration costs, is discounted at 7.5% a year compounded monthly. It gives a lease liability of $49,905.31 under paragraph 26 of the leases standard and a right-of-use asset of $50,405.31 once paragraph 24 adds $500.00 of initial direct costs; interest over the term totals $10,094.69. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11008,6 +11012,10 @@ The result shows the section 25-25 amount before any applicable limit. Section 2
 
 The accounting column takes every expense as integral to the effective interest rate, fixed monthly payments in arrears and the expected life you give, and shares a month’s amortisation across 30 June by days. It does not work a modification under 10%, a variable rate repricing, fair value through profit or loss, AASB 112 deferred tax or the AASB 123 capitalisation period. Confirm the result with the ATO’s Borrowing expenses page or a registered tax agent before relying on it.
 
+## Worked example
+
+Borrowing expenses of $1,600.00 and $1,670.00 were incurred on loans taken out on 3 July 2020 and 17 July 2020, under contracts running to 2 July 2045 and 16 July 2040, the first not repaid early and the second not either. They are spread by day over the period of each loan, which subsection 25-25(5) caps at five years from the day the money was borrowed. For 2024-25, with the first loan used wholly to produce income, that allows at most $653.65, a deduction of $591.36 once the second loan's income use of 81.3397% is applied, and leaves $16.38 for later years. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -11086,6 +11094,10 @@ A capital works deduction is your construction expenditure times the days used o
 ## What the depreciation pools calculator does not cover
 
 The calculator does not decide which assets may go into a pool, whether you are a small business entity that chose simplified depreciation, or each asset’s taxable use: you enter the amounts after those choices. It does not work out temporary full expensing of individual assets from 2020-21 to 2022-23, the instant asset write-off or backing business investment, and refuses the one 2020-21 small business pool case where the 57.5% rate could apply. It leaves out the change of business use adjustment, roll-over relief, the car limit and balancing adjustments outside a pool. For capital works it refuses works begun before 16 September 1987 and the 4% rate for works begun before 27 February 1992, and does not decide whether the works qualify, work out the undeducted construction expenditure or split it amongst co-owners. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -12795,6 +12807,10 @@ The calculator does not decide whether the person is an employee: it works both 
 
 The calculator does not decide whether the person is an employee, whether section 12(3) applies when labour is the largest part of the fee without being more than half, or whether a contractor is in payroll tax or workers compensation: you answer those. It holds no award or agreement rates: the leave, loading, payroll tax rate and workers compensation rate are what you enter. It does not work payroll tax thresholds, grouping or deductions (see the payroll tax calculator), workers compensation by industry (see the workers compensation calculator), overtime, penalty rates, allowances, long service leave, notice or redundancy pay, or leave paid out when employment ends. It leaves out the PSI rules, Division 293 tax, excess concessional contributions, salary sacrifice, contributions tax in the fund, PAYG withholding and instalments, other income, part years, non-residents, contracts through a company or trust, labour hire and domestic or private work of 30 hours a week or less (section 12(11)). It leaves out public holidays worked, unpaid leave, when super is due, GST turnover from the contractor’s other work and each state’s rules for valuing a contractor’s wages or remuneration. A year is taken as 52 weeks. Results are planning estimates: check them against the contract, your records and the ATO’s guidance.
 
+## Worked example
+
+For 2026-27, an employee on a $100,000.00 salary for 38 hours a week with 4 weeks of annual leave costs $119,604.00 with super guarantee, payroll tax at 5.45% on salary and super and workers compensation at 1.5% on salary alone. An individual contractor works the same hours at $70.00 an hour for their labour alone, with no part of the fee for anything else, such as equipment or materials, cannot delegate the work and is not paid for a result. The contract is wholly for their own labour, so section 12(3) of the super guarantee law makes them an employee for super guarantee: the business owes $15,321.60 of it on top of the fees, $143,001.60 in all, with no payroll tax or workers compensation on the contractor and the GST claimed back. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -13155,6 +13171,10 @@ Its results match the super-benefit-tax command of Ryan Duguid’s australian-ac
 The calculator does not work the tax at the person’s own marginal rates, the Medicare levy or the tax on an income stream in the person’s return. Nor does it work withholding from a capped defined benefit income stream to someone 60 or over (Schedule 13 Parts B to E), a commutation of an income stream, the tax on a roll-over or a deceased estate, a tax treaty, or payments from a non-complying or foreign fund. It does not decide dependency, a terminal medical condition, the components or the elements: you state those. It refuses a disability superannuation benefit, an untaxed element from service before 1 July 1983, and other lump sums in the same year that share the low rate cap.
 
 Confirm the result with the fund, the ATO’s guidance on super lump sums or a registered tax agent before relying on it. The redundancy and ETP withholding calculator covers employment termination payments.
+
+## Worked example
+
+In 2026-27, a member born on 1 May 1964, and so past the age section 301-95 names, without a terminal medical condition, is paid a $300,000 super lump sum on 1 October 2026 from an interest worth $300,000. The interest has a $30,000 tax-free component and a $80,000 element untaxed in the fund, none of the untaxed plan cap used, no part of its service period before the cut-off date in subsection 307-150(4), and the lump sum is not a disability superannuation benefit under section 307-145. Only the untaxed element, $80,000, is assessable, and the section's offset holds the rate of income tax on the part within the untaxed plan cap to the rate the section sets, so at most $12,000 of income tax before the Medicare levy; the other $220,000 is not assessable. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14667,6 +14687,10 @@ The calculator works the measures only. It does not decide whether an offset, th
 
 It does not add a spouse’s income, work out family tax benefit or child care subsidy income, which also count a partner’s, or the Commonwealth Seniors Health Card income test, which Services Australia applies. It takes each amount as you enter it: it does not decide what is a reportable fringe benefit, target foreign income or a tax-free pension, or work out excess concessional contributions. Confirm the figures with the ATO’s income tests calculator or a registered tax agent.
 
+## Worked example
+
+A person has $50,420 of taxable income and no first home super saver amount, $4,560 of reportable fringe benefits from an employer not exempt under section 57A, $15,000 of reportable employer super contributions and no deductible personal contributions. With a $1,250 net financial investment loss and no rental loss and $2,580 of exempt foreign employment income, their study and training support loan repayment income is $73,810. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -14756,6 +14780,10 @@ The projection covers one accumulation account from 2026-27, with the rules of t
 - years of good and bad returns, career breaks, or contribution, activity, switching and adviser fees, any of which can lower the balance.
 
 Use your fund’s own retirement estimate or a financial adviser for a forecast you would act on.
+
+## Worked example
+
+A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contributions of 12% and no salary sacrifice or after-tax contributions. Assuming a 6.1% yearly return, fees of 0.11% of the balance plus $59.00 a year, insurance of $599.00 a year and wage growth of 3.7%, they are projected a year at a time from 2026-27, with the fund's contributions tax and its deduction for fees and premiums, to retire at 67 with $2,068,319.69, or $539,266.80 after deflating to today's dollars at 3.7% a year, the rate ASIC's calculator instrument assumes. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14858,6 +14886,10 @@ The spouse contribution tax offset is 18% of your contributions for your spouse,
 The calculator refuses a person who held a temporary visa at any time in the year: the exceptions for New Zealand citizens and some prescribed visas are not worked out. It also refuses a person not resident in Australia for the whole year, a cap or balance answer of not known where that answer decides an amount, and nil total income where a contribution leaves the 10% test to decide.
 
 It leaves out contributions your fund had not received by 30 June, LISTO the ATO estimates without a return, concessional contributions to constitutionally protected funds and other amounts LISTO disregards, a deceased person’s income, interest on late payments, and 2019-20 and earlier. It does not cover 2027-28, when the law changes LISTO and the co-contribution thresholds are not yet published. It takes each amount and answer as you enter them; confirm them with your fund, the ATO or a registered tax agent.
+
+## Worked example
+
+For 2023-24, a resident has $35,000 of assessable income, no reportable fringe benefits, no reportable employer super contributions and no business deductions, so a total income under section 8 of the co-contribution Act of $35,000, all of it eligible income. They make $1,040 of personal super contributions without claiming a deduction, are under the age limit, have lodged a return, held no temporary visa, stayed within the non-concessional cap and had a total super balance below the cap, so they get a super co-contribution of $500: half the contributions is $520, capped at $500. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -14970,6 +15002,10 @@ The calculator refuses reversionary income streams, a child recipient’s cap, c
 
 The charge ended for 2021-22 and later years; the release needs every base rate of the contributions year, so 2026-27 is not yet worked. A partial release, ENCC tax on amounts not released and the interest on unpaid amounts are not covered. Confirm the result with your fund, the ATO or a registered tax agent before relying on it.
 
+## Worked example
+
+A retirement phase income stream of $1,600,000.00 started on 2 August 2017, a commutation of $1,630,000.00 on 7 September 2019 and a new stream of $1,640,000.00 on 12 October 2019 leave a transfer balance of $1,610,176.42 at 31 December 2019. Excess transfer balance earnings are credited daily, and against a $1,600,000.00 cap the excess is $10,176.42. As a first excess, the tax on $178.65 of those earnings is $26.80. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -15033,6 +15069,10 @@ In the year a pension starts, the balance and age are taken on the start day, an
 ## What the pension minimum calculator does not cover
 
 The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, transition to retirement maximums, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
+
+## Worked example
+
+For 2026-27, a super income stream whose account balance at the start of the year is $600,000, paid to a member aged 67 on that day for the whole year, must pay at least $30,000 in the year. That is the percentage factor for that age, applied to the balance and rounded. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15108,6 +15148,10 @@ The exceptions are a working holiday maker with no other assessable income and t
 
 The calculator covers one individual’s own return for 2020-21 to 2025-26. It does not cover a return as a trustee, partner, agent or ship’s master, a company or other full self-assessment taxpayer, or a substituted accounting period. No instrument for 2026-27 had been made when the calculator was built, so that year is refused. It does not decide your residency or test the conditions it takes as your answers, and it does not apply the separate instrument for parents liable for or entitled to child support: a parent the main instrument does not require to lodge is told to check that one. It does not say whether lodging would be worthwhile: you may still lodge, for example to get a refund of tax withheld, and the ATO may ask you to lodge. A registered tax agent’s lodgment program may allow a later date than 31 October.
 
+## Worked example
+
+An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -15178,6 +15222,10 @@ The exception needs the Commissioner to be satisfied of both facts: your usual p
 ## What the 183-day residency day count does not cover
 
 The calculator does not decide whether you are an Australian resident. The 183-day test is one of 4. You are also a resident if you reside in Australia according to ordinary concepts, if your domicile is in Australia and your permanent place of abode is not outside Australia, or if you are a PSS member or a CSS eligible employee, or the spouse or child under 16 of one (the Commonwealth superannuation fund test). Those tests turn on facts and judgements this page does not ask for; read TR 2023/1 for each. Nor does it test your usual place of abode or intention, apply a tax treaty’s tie-breaker rules for a person resident in 2 countries, or work out part-year residency or the tax that follows. Confirm your residency with the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 15 November 2025 to 31 March 2026 counts 229 days, part days in full, against the 183 days the day-count test in the resident definition needs. So they are a resident under that test, as their usual place of abode is not outside Australia and the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -15276,6 +15324,10 @@ If you do not know the withholding, calculate the assessable amount and offset f
 The 20% FHSS tax and minimum recontribution figures apply conditionally under the First Home Super Saver Tax Act 2017 and Division 313. Check the contract, notification and recontribution deadlines with the ATO. For determinations made before 15 September 2024, see Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30. For an item 30 release, enter the original determination date and the amounts the ATO confirmed.
 
 Confirm eligibility, contribution classification, any transitional treatment and the amount to report with the ATO or a registered tax agent. This calculator works the release figures you enter.
+
+## Worked example
+
+A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16578,6 +16630,10 @@ The calculator gives an estimate for one employee’s unused leave paid on termi
 
 Confirm the figures with Schedule 7 or a registered tax agent before relying on them.
 
+## Worked example
+
+On a normal termination, $22,020 of unused long service leave accrued from 1 January 1977, with no unused annual leave, is $780 for the period before the first cut-off date in section 83-80, $6,420 for the period up to the second and $14,820 after it. That section makes only a twentieth of the first part assessable and all of the others, $21,279 in all, and section 83-85 caps the tax rate on the middle part. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -16667,6 +16723,10 @@ The calculator gives an estimate for one employer and one policy, and no advice.
 - whether an employer is exempt from holding a policy, which the result flags where a scheme’s limit was read, and any policy year other than 2026-27.
 
 Confirm the premium with your insurer before relying on it.
+
+## Worked example
+
+In the Northern Territory, an employer estimating $400,000 of wages at the insurer's 3.5% premium rate pays $14,000 plus $1,400 of GST, $15,400. Recalculated on actual wages of $500,000, the premium for the period becomes $19,250 with GST, an adjustment of $3,850. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -16964,6 +17024,10 @@ A clawback amount is the recoupment amount you enter plus the lesser of the feed
 ## What the R&D tax offset calculator does not cover
 
 The calculator does not decide whether activities are core or supporting R&D activities, whether they are registered with AusIndustry, whether the company is an R&D entity, or which expenditure it can deduct. It leaves out associate expenditure and its payment (section 355-480), overseas findings and activities overseas, R&D partnerships and offsets of earlier years. You enter the notional deductions, total expenses, turnover, control and clawback amounts as established. It does not work out the recoupment amount itself, including the grant cap and repayments, balancing adjustment clawbacks or catch up deductions. It assumes no earlier clawback or catch up amount for the offset year, and covers only companies and income years starting on or after 1 July 2021. It refuses a clawback amount when the notional deductions, or the notional deductions less the clawback, are under $20,000, because the Act and the ATO’s example do not settle how the threshold applies then. It does not carry a non-refundable offset forward. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of aggregated turnover, $3,600,000 of notional R&D deductions and $15,000,000 of total expenses, gets a non-refundable R&D tax offset of $1,650,000 under section 355-100. The offset is its corporate tax rate on the notional deductions plus a premium that is higher on the part above the R&D intensity threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17494,6 +17558,10 @@ The calculator works the income tax calculation statement at item 13 of a comply
 
 The calculator takes a complying Australian superannuation fund only: a non-complying fund, taxed at 45% on all its income, and a fund that is not an Australian superannuation fund are refused. It does not decide which income is non-arm’s length, segregated or exempt, what is deductible, the actuary’s proportion, or the amount of any offset or credit. It does not work out capital gains, losses carried forward from earlier years, the transfer balance cap, Division 296 tax, the tax on contributions above the caps or the fund’s instalment rate. It refuses income from segregated current pension assets when the fund has disregarded small fund assets, as that income goes in with the actuary’s proportion. Results are planning estimates: check them against the fund’s records and the ATO’s instructions.
 
+## Worked example
+
+For 2025-26, a complying self-managed super fund has $60,000 of assessable contributions and $120,000 of other income, of which an actuary's certificate makes 25% exempt current pension income, and $8,000 of deductions, no non-arm's length income and no contributions without a tax file number. Its taxable income of $142,000 is taxed at the complying fund rate. After $3,000 of refundable offsets, tax payable is $18,300; adding the supervisory levy for a fund neither newly registered nor wound up and taking off $2,000 of PAYG instalments leaves $16,559 due. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17565,6 +17633,10 @@ The calculator works one entity’s change in the value of its trading stock for
 
 The calculator does not work out an item’s cost, its market selling or replacement value, or the reasonable estimate: you enter them as established. It does not decide what is trading stock, and leaves out livestock, the special rules for natural increase, stock taken for private use (section 70-110), disposals outside the ordinary course of business (section 70-90), a change of ownership or residence, and stock in the course of manufacture. It takes up to 4 items or classes on this page and up to 500 through its tool. It refuses the choice where it is not open, and a value elected with no value given. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+For 2025-26, a small business entity whose trading stock was worth $40,000 at the start of the year values one item at its cost of $25,000 and another at its market selling value of $9,000, lower than its cost and replacement value. Its stock then closes at $34,000. The fall is more than paragraph 328-285(1)(b) allows for the simplified rules, so subsection 70-35(3) gives a deduction of $6,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -17631,6 +17703,10 @@ The calculator works out when one prepaid amount, incurred in an income year fro
 ## What the prepaid expenses calculator does not cover
 
 The calculator does not decide whether the expenditure is deductible at all, whether a law or contract requires it, or whether section 82KZME applies to an agreement: you state those facts. It refuses an agreement entered into on or before 11 November 1999, which may carry earlier rules, and expenditure incurred before 1 July 2020. It does not cover a later disposal or change of the agreement, or the other rules for a tax shelter arrangement. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+For 2025-26, a taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A) incurs $24,000.00 of business expenditure on 1 March 2026 for services from 1 March 2026 to 28 February 2027. None of it is excluded expenditure and none is under a tax shelter arrangement. Under section 82KZMD it is spread by days over the eligible service period, so $8,021.92 is deductible in that year and $15,978.08 in the next. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17700,6 +17776,10 @@ The calculator works the excise duty on beer, spirits, brandy and other excisabl
 ## What the alcohol excise calculator does not cover
 
 The calculator does not cover wine, which bears wine equalisation tax, imported goods, which bear customs duty, tobacco, fuel, concessional spirit under subitems 3.5 to 3.8, or liquor made for non-commercial purposes. It does not decide whether a manufacturer meets the remission’s independence, 70% and still tests, or whether a business holds a licence or periodic settlement permission. It holds no rate for goods entered after 31 January 2027, before the next indexation was published, and refuses a labelled strength that would move the goods to another subitem. It takes up to 3 lines on this page and up to 1,000 through its tool. Results are planning estimates: check them against your excise returns and the ATO’s guidance.
+
+## Worked example
+
+In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000 litres of beer at 4.8% alcohol in 50-litre containers on 1 September 2026 and 400 litres of spirits at 40% on 15 October 2026. At the rates in force on those dates, with beer taxed only on its alcohol above the threshold strength, the excise duty is $25,542.67; claiming the full remission on the spirits, with none of the year's remission cap used, leaves $7,918.67 to pay. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -18409,6 +18489,10 @@ The supplier’s ABN, and the recipient’s if given, must pass ABN Lookup’s c
 ## What the tax invoice generator does not cover
 
 The generator does not look up an ABN on the Australian Business Register, so it cannot show that either party is registered for GST or that the ABN is active. Only a supplier registered for GST makes a taxable supply and can issue a tax invoice. It does not decide whether a supply is taxable, GST-free or input taxed, or apportion a mixed supply: you enter each part as its own line. It does not cover adjustment notes, credit notes, discounts or negative lines, the margin scheme, wine equalisation tax or luxury car tax, GST groups and joint ventures, agents, co-owners or more than one recipient, non-monetary or foreign currency consideration, or eInvoicing through Peppol. For an RCTI it does not write, hold or check the written agreement, including one embedded in the RCTI (section 9 of the Determination), or check that the recipient may issue RCTIs. Results are review aids: check the invoice against the ATO’s guidance before you issue it.
+
+## Worked example
+
+A tax invoice the supplier issues on 26 November 2026 for pens, boxes of staples and staplers, every supply taxable, totals $187 including GST. Its GST of $17, worked out by the total invoice rule, is exactly one-eleventh of the total, so the invoice may say 'Total price includes GST' instead of the amount, and as the total is under the amount at which the buyer's identity or ABN must be shown, it need not show them. The calculator above opens on this case.
 
 ## Boundary cases
 

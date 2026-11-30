@@ -68,6 +68,10 @@ The result shows the section 25-25 amount before any applicable limit. Section 2
 
 The accounting column takes every expense as integral to the effective interest rate, fixed monthly payments in arrears and the expected life you give, and shares a month’s amortisation across 30 June by days. It does not work a modification under 10%, a variable rate repricing, fair value through profit or loss, AASB 112 deferred tax or the AASB 123 capitalisation period. Confirm the result with the ATO’s Borrowing expenses page or a registered tax agent before relying on it.
 
+## Worked example
+
+Borrowing expenses of $1,600.00 and $1,670.00 were incurred on loans taken out on 3 July 2020 and 17 July 2020, under contracts running to 2 July 2045 and 16 July 2040, the first not repaid early and the second not either. They are spread by day over the period of each loan, which subsection 25-25(5) caps at five years from the day the money was borrowed. For 2024-25, with the first loan used wholly to produce income, that allows at most $653.65, a deduction of $591.36 once the second loan's income use of 81.3397% is applied, and leaves $16.38 for later years. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -146,6 +150,10 @@ A capital works deduction is your construction expenditure times the days used o
 ## What the depreciation pools calculator does not cover
 
 The calculator does not decide which assets may go into a pool, whether you are a small business entity that chose simplified depreciation, or each asset’s taxable use: you enter the amounts after those choices. It does not work out temporary full expensing of individual assets from 2020-21 to 2022-23, the instant asset write-off or backing business investment, and refuses the one 2020-21 small business pool case where the 57.5% rate could apply. It leaves out the change of business use adjustment, roll-over relief, the car limit and balancing adjustments outside a pool. For capital works it refuses works begun before 16 September 1987 and the 4% rate for works begun before 27 February 1992, and does not decide whether the works qualify, work out the undeducted construction expenditure or split it amongst co-owners. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
 
 ## Boundary cases
 

@@ -70,6 +70,10 @@ The 20% FHSS tax and minimum recontribution figures apply conditionally under th
 
 Confirm eligibility, contribution classification, any transitional treatment and the amount to report with the ATO or a registered tax agent. This calculator works the release figures you enter.
 
+## Worked example
+
+A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
