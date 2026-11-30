@@ -42,11 +42,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3"
   },
   "subcontractor-ledgers": {
-    "version": "0.8.1",
-    "tag": "v0.8.1",
-    "date": "2026-11-25",
-    "dateLabel": "25 November 2026",
-    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1"
+    "version": "0.8.2",
+    "tag": "v0.8.2",
+    "date": "2026-11-30",
+    "dateLabel": "30 November 2026",
+    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2"
   },
   "trust-distributions": {
     "version": "1.0.0",
