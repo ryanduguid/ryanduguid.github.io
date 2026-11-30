@@ -1388,8 +1388,8 @@ pub fn check_homepage_refinement(root: &Path) -> Result<Vec<String>, String> {
     if links.iter().filter(|l| *l == "/tools/").count() != 1 {
         failures.push("index.html: expected exactly one /tools/ homepage action".into());
     }
-    if action_links != 1 {
-        failures.push("index.html: expected exactly one action in home-hero__actions".into());
+    if action_links != 2 {
+        failures.push("index.html: expected exactly 2 actions in home-hero__actions".into());
     }
     for identifier in HOMEPAGE_ANCHOR_IDS {
         let count = re(
