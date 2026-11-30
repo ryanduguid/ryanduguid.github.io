@@ -6748,7 +6748,8 @@ test('the first home owner grant refuses an unstated fact and a date outside the
   }
   assert.throws(() => calculations.firstHomeOwnerGrant({ place: 'AU-NSW', date: '2026-08-01', home: 'bought', value: '500000' }), /not stated: every applicant/);
   for (const date of ['2025-06-30', '2026-11-23', '', '2026-8-1']) assert.throws(() => fhogResult({ date }), /choose a contract date from 1 July 2025 to 22 November 2026/, date);
-  // NSW s 18(4): no more than the consideration, which s 13(7)(a) makes the purchase price.
+  // NSW s 18(4): no more than the consideration, which s 13(7)(a) makes the purchase price. The australian-accounting
+  // command first-home-owner-grant still refuses a NSW consideration below the grant.
   assert.equal(fhogResult({ value: '9999' }).rows[0][1], '$9,999.00: the grant cannot be more than the consideration');
   assert.equal(fhogResult({ value: '10000' }).rows[0][1], '$10,000.00');
   // Tasmania's section 18(1) gives the lesser of the consideration and the amount.
@@ -6812,7 +6813,8 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.equal(wa('built', 820000, 800000), '$10,000.00');
   assert.equal(wa('built', 700000, 800001), '$0.00: the value is over the Western Australia cap');
   // NSW s 13B(1)(a): a home bought is tested on the greater of the price and the unencumbered value, either side of
-  // $600,000 by each measure; s 13B(1)(b) and (2): a home built on the contract plus the land's value, against $750,000.
+  // $600,000 by each measure; s 13B(1)(b) and (2): a home built on the contract plus the land at the greater of its price
+  // and its unencumbered value, so on the greater of the total value and the value the cap tests, against $750,000.
   const nsw = (home, value, cap) => fhogGrant({ home, value: String(value), 'cap-value': String(cap) });
   const overNsw = '$0.00: the value is over the New South Wales cap';
   assert.doesNotThrow(() => nsw('bought', 590000, 600001), 'New South Wales takes the value the cap tests');
@@ -6821,12 +6823,17 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   assert.equal(nsw('bought', 600000, 590000), '$10,000.00');
   assert.equal(nsw('bought', 600001, 590000), overNsw);
   assert.equal(nsw('bought', 5000, 100000), `$5,000.00: ${lesser}`);
-  assert.equal(nsw('built', 760000, 750000), '$10,000.00');
+  // Land bought for $400,000 and worth $380,000, under a $360,000 contract: $760,000 by s 13B(2) is over $750,000.
+  assert.equal(nsw('built', 760000, 740000), overNsw);
+  assert.equal(nsw('built', 750000, 740000), '$10,000.00');
+  assert.equal(nsw('built', 750001, 740000), overNsw);
+  assert.equal(nsw('built', 740000, 750000), '$10,000.00');
+  assert.equal(nsw('built', 740000, 750001), overNsw);
   assert.equal(nsw('built', 700000, 750001), overNsw);
   // Without a value the total value is tested, as before.
   assert.equal(fhogGrant({ jurisdiction: 'AU-QLD', value: '20000' }), `$20,000.00: ${lesser}`);
-  // Elsewhere the value is refused; it must be a whole number of dollars. The australian-accounting command also refuses
-  // it in New South Wales, whose s 13B(1) the page now follows.
+  // Elsewhere the value is refused; it must be a whole number of dollars. The australian-accounting command
+  // first-home-owner-grant also refuses it in New South Wales, whose s 13B the page follows, as the page says.
   assert.throws(() => fhogResult({ jurisdiction: 'AU-VIC', 'cap-value': '700000' }),
     /the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for Victoria/);
   for (const cap of ['0', '1000000001', '700000.50', '-1']) {
@@ -6834,6 +6841,36 @@ test('the first home owner grant tests the Qld and WA caps on the value given, a
   }
   assert.match(fhogResult({ jurisdiction: 'AU-QLD', 'cap-value': '700000' }).inputs, /total value \$600,000\.00, value the cap tests \$700,000\.00, /);
   assert.match(fhogHtml, /The cap tests the greater of the price and the unencumbered value of the home and land, or for a home built the contract and the land’s value; enter that value where it differs\./);
+  assert.match(fhogHtml, /for a home built, the contract plus the land at the greater of its price and its unencumbered value \(section 13B\(2\)\)/);
+  assert.match(fhogHtml, /command <code>first-home-owner-grant<\/code> still refuses a New South Wales value the cap tests and a New South Wales consideration below the grant/);
+});
+
+test('the first home owner grant says which amounts the cap tested, so a price alone never reads as within the cap', () => {
+  const tested = (change) => Object.fromEntries(fhogResult(change).rows)['Cap tested on'];
+  const priceAlone = 'the price alone, as no unencumbered value was entered: no grant is payable if the greater of the price and the unencumbered value is outside the cap';
+  // NSW s 13B(1)(a) with s 13A(2)(b): $590,000 paid for a home worth $600,001 unencumbered gets nil; without that value
+  // the grant shows, but beside the caveat.
+  assert.equal(fhogGrant({ value: '590000' }), '$10,000.00');
+  assert.equal(tested({ value: '590000' }), priceAlone);
+  assert.equal(tested({ jurisdiction: 'AU-QLD' }), priceAlone);
+  assert.equal(tested({ jurisdiction: 'AU-WA' }), priceAlone);
+  assert.equal(tested({ value: '590000', 'cap-value': '600000' }), 'the greater of the total value and the value the cap tests');
+  assert.equal(tested({ home: 'built', value: '740000', 'cap-value': '750000' }), 'the greater of the total value and the value the cap tests');
+  assert.equal(tested({ home: 'built', value: '740000' }), 'the total value alone, as no land value was entered: no grant is payable if the contract plus '
+    + 'the greater of the land’s price and its unencumbered value is outside the cap');
+  const qldBuilt = 'the total value alone, as no other value was entered: no grant is payable if the contract plus the land’s value is outside the cap';
+  assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built' }), qldBuilt);
+  assert.equal(tested({ jurisdiction: 'AU-WA', home: 'built' }), qldBuilt);
+  assert.equal(tested({ jurisdiction: 'AU-QLD', home: 'built', 'cap-value': '700000' }), 'the value the cap tests');
+  assert.equal(tested({ jurisdiction: 'AU-QLD', 'cap-value': '700000' }), 'the greater of the total value and the value the cap tests');
+  assert.equal(tested({ jurisdiction: 'AU-VIC' }), 'the total value');
+  assert.equal(tested({ jurisdiction: 'AU-VIC', home: 'built', 'contract-price': '300000' }), 'the building contract price');
+  // An over-cap result still says what was tested; no cap, no row.
+  assert.equal(tested({ value: '600001' }), priceAlone);
+  for (const change of [{ jurisdiction: 'AU-SA' }, { jurisdiction: 'AU-NT' }, { jurisdiction: 'AU-ACT' }, { home: 'established' }]) {
+    assert.equal(tested(change), undefined, JSON.stringify(change));
+    assert.ok(fhogResult(change).rows.every(([label]) => label !== 'Cap tested on'), JSON.stringify(change));
+  }
 });
 
 test('the first home owner grant does not test a Victorian home built against $750,000 of land and building', () => {

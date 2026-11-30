@@ -19,7 +19,10 @@ import { number } from './money.mjs';
 // - NSW, Qld and WA: NSW s 13B(1) and (2), Qld s 5(6) to (8) and WA s 14AC(2) and (3) test the cap on a value
 //   that can differ from the consideration: for a home bought, the greater of the price and the unencumbered
 //   value; for a home built, the contract and the land's value. The page takes that value as `capValue` where
-//   it differs; the consideration still limits the grant (NSW s 18(4), Qld s 20(1), WA s 19(2CA)).
+//   it differs; the consideration still limits the grant (NSW s 18(4), Qld s 20(1), WA s 19(2CA)). NSW s 13B(2)
+//   values the land as the greater of its price and its unencumbered value, so with `value` the contract plus the
+//   land's price and `capValue` the contract plus its unencumbered value, NSW tests the greater of the 2 for
+//   either home. Without `capValue` only `value` is tested, and `capTested` says so.
 // - WA: Department of Treasury and Finance fact sheet as at 28 July 2026: $10,000; caps of $750,000
 //   south and $1,000,000 north of the 26th parallel to 6 May 2026, $800,000 south from 7 May 2026;
 //   First Home Owner Grant Act 2000 (as at 22 October 2026, read 24 November 2026) s 19(2CA): the lesser of
@@ -106,12 +109,14 @@ function contractDate(date) {
  *   (b), WA s 14AB(b), NSW s 13(7)(b), s 13 in Vic, SA, Tas, ACT and NT), so land is excluded from the
  *   lower-consideration limit and the `contract` fact states that the building contract price is at least the grant;
  *   `north` is required in Western Australia; `capValue`, taken only in New South Wales, Queensland and Western Australia,
- *   is the value their caps test where it differs from `value`.
+ *   is the value their caps test where it differs from `value`; NSW tests the greater of the 2 (s 13B(2)).
  *   `contractPrice`, taken only for a home built, is the building contract's price, its consideration (the total
  *   payable for the building work; in the NT the amount actually paid, s 18(1)(a)): where below the grant amount, the
  *   grant is limited to that price (NSW s 18(4), Qld s 20(1), Vic s 18(1A), WA s 19(2CA), SA, Tas and NT s 18(1)), and
  *   in Victoria it is what the s 13(1A) cap tests. It replaces the `contract` fact.
- * @returns {{grant: number, reason: string, cap: string, residence: string, dutyFrom: string}}
+ * @returns {{grant: number, reason: string, cap: string, capTested: string, residence: string, dutyFrom: string}}
+ *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
+ *   entered, that no grant is payable if the value the Act tests is outside the cap.
  */
 export function firstHomeOwnerGrant({ place, date, home, value, north, capValue, contractPrice, facts }) {
   if (!Object.hasOwn(FHOG, place)) throw new Error('Choose a state or territory.');
@@ -131,11 +136,13 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (price !== undefined && capDollars !== undefined && price > capDollars) {
     throw new Error('Not computed: the building contract price cannot be more than the value the cap tests, which includes it.');
   }
-  // NSW s 13B(1), Qld s 5(6) to (8), WA s 14AC(2) and (3): a home bought is tested on the greater of the price and the value,
-  // a home built on the value given; Vic s 13(1A) and (7)(b): a home built on its contract price.
+  // NSW s 13B(1) and (2), Qld s 5(6) to (8), WA s 14AC(2) and (3): a home bought is tested on the greater of the price and
+  // the value, a NSW home built on the greater of the 2 totals, a Qld or WA home built on the value given;
+  // Vic s 13(1A) and (7)(b): a home built on its contract price.
+  const greater = place === 'AU-NSW' || home === 'bought';
   const tested = price !== undefined && place === 'AU-VIC' ? price
-    : capDollars === undefined ? dollars : home === 'built' ? capDollars : Math.max(dollars, capDollars);
-  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place] };
+    : capDollars === undefined ? dollars : greater ? Math.max(dollars, capDollars) : capDollars;
+  const out = { residence: scheme.residence, dutyFrom: DUTY_FROM[place], capTested: 'none' };
   // Each place's rules cover every date contractDate accepts, which a test checks day by day.
   const rule = /** @type {GrantRule} */ (scheme.rules.find((r) => r.from <= date && date <= r.to));
   if (rule.amount === 0) return { ...out, grant: 0, cap: 'none', reason: `the ${scheme.name} has paid none since ${longDate(rule.from)}` };
@@ -151,6 +158,16 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   // An established home has no cap: only the NT's pays, and its rule has none.
   const limit = place === 'AU-WA' && north ? rule.north : home === 'built' ? rule.built : home === 'bought' ? rule.bought : undefined;
   const cap = limit === undefined ? 'none' : place === 'AU-QLD' ? 'under $750,000' : `up to ${whole(limit)}`;
+  // What the cap tested, so a grant tested on the price alone is never read as within the cap (NSW s 13B, Qld s 5(6)
+  // to (8), WA s 14AC). Only Victoria among the capped places takes no `capValue`.
+  if (limit !== undefined) {
+    out.capTested = price !== undefined && place === 'AU-VIC' ? 'the building contract price'
+      : capDollars !== undefined ? (greater ? 'the greater of the total value and the value the cap tests' : 'the value the cap tests')
+      : place === 'AU-VIC' ? 'the total value'
+      : home === 'bought' ? 'the price alone, as no unencumbered value was entered: no grant is payable if the greater of the price and the unencumbered value is outside the cap'
+      : place === 'AU-NSW' ? 'the total value alone, as no land value was entered: no grant is payable if the contract plus the greater of the land’s price and its unencumbered value is outside the cap'
+      : 'the total value alone, as no other value was entered: no grant is payable if the contract plus the land’s value is outside the cap';
+  }
   if (limit !== undefined && tested > limit) {
     if (place === 'AU-VIC' && home === 'built' && price === undefined) {
       throw new Error('Not computed: the Victorian cap applies to the consideration for the building work (First Home Owner Grant and Home Buyer Schemes Act 2000 (Vic) s 13(1A) and (7)(b)), not the land and building total entered.');
@@ -203,7 +220,7 @@ export function firstHomeOwnerGrantResult(value, checked, scale, firstHomeDuty, 
   const r = firstHomeOwnerGrant(input);
   const name = FHOG[input.place].name;
   const rows = [['First home owner grant', r.reason ? `${aud(r.grant)}: ${r.reason}` : aud(r.grant)], ['Value cap', r.cap],
-    ['Residence requirement you stated', r.residence]];
+    ...(r.capTested === 'none' ? [] : [['Cap tested on', r.capTested]]), ['Residence requirement you stated', r.residence]];
   if (input.home === 'built') {
     rows.push(['Transfer duty', 'not computed: duty on a building contract falls on the land, and this site does not compute first home buyer concessions on vacant land']);
   } else if (input.date < r.dutyFrom) {

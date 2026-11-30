@@ -9692,9 +9692,10 @@ import { firstHomeOwnerGrant } from './assets/first-home-owner-grant.mjs';
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
 const facts = { person: true, citizen: true, first: true, residence: true, contract: true, nt: true, tas: true };
-process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, value, north }) => {
+process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, value, north, capValue }) => {
   try {
-    return { grant: String(firstHomeOwnerGrant({ place, date, home, value, north, facts }).grant) };
+    const r = firstHomeOwnerGrant({ place, date, home, value, north, capValue, facts });
+    return { grant: String(r.grant), alone: r.capTested.includes(' alone, ') };
   } catch (error) {
     return { refused: true };
   }
@@ -9706,7 +9707,10 @@ process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, 
 /// - NSW: First Home Owner Grant and Shared Equity Act 2000, current version from 10 July 2026,
 ///   <https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2000-021> (through
 ///   Firecrawl): $10,000 from 1 January 2016; caps $600,000 bought and $750,000 built; s 18(4)
-///   (read 30 November 2026): no more than the consideration.
+///   (read 30 November 2026): no more than the consideration. Section 13B (in force 22 November
+///   2026, read 30 November 2026): a home bought is tested on the greater of the price and the
+///   unencumbered value, a home built on the contract plus the land at the greater of its price and
+///   its unencumbered value, so on the greater of the 2 totals.
 /// - Vic: <https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates>:
 ///   $10,000 up to $750,000; First Home Owner Grant and Home Buyer Schemes Act 2000, authorised
 ///   version 053 (read 24 November 2026), s 18(1A): the lesser of the consideration and $10,000;
@@ -9733,9 +9737,22 @@ process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, 
 ///
 /// The page covers contracts from 1 July 2025 to 22 November 2026. With every fact stated, a home
 /// built has a building contract price of at least the grant, so a total value below the grant is
-/// refused.
-fn fhog_oracle(place: &str, day: Date, home: &str, dollars: u64, north: bool) -> Option<u64> {
+/// refused. `cap_value` is the value the cap tests, taken in NSW, Qld and WA only: NSW and a home
+/// bought in Qld or WA test the greater of it and `dollars` (NSW s 13B, Qld s 5(6) to (8), WA
+/// s 14AC(2)), a Qld or WA home built `cap_value` alone (Qld s 5(8), WA s 14AC(3)).
+fn fhog_oracle(
+    place: &str,
+    day: Date,
+    home: &str,
+    dollars: u64,
+    north: bool,
+    cap_value: Option<u64>,
+) -> Option<u64> {
     if day < date(2025, 7, 1) || day > date(2026, 11, 22) {
+        return None;
+    }
+    let takes_cap_value = matches!(place, "AU-NSW" | "AU-QLD" | "AU-WA");
+    if cap_value.is_some() && !takes_cap_value {
         return None;
     }
     let nt_established = place == "AU-NT" && home == "established" && day <= date(2025, 9, 30);
@@ -9760,7 +9777,12 @@ fn fhog_oracle(place: &str, day: Date, home: &str, dollars: u64, north: bool) ->
         "AU-WA" => Some(750_000),
         _ => None,
     };
-    if cap.is_some_and(|cap| dollars > cap) {
+    let tested = match cap_value {
+        Some(value) if place == "AU-NSW" || home == "bought" => dollars.max(value),
+        Some(value) => value,
+        None => dollars,
+    };
+    if cap.is_some_and(|cap| tested > cap) {
         return (place != "AU-VIC" || home != "built").then_some(0);
     }
     if dollars < amount {
@@ -10017,7 +10039,7 @@ fn the_first_home_owner_grant_oracle_gives_the_published_figures() {
         ),
     ] {
         assert_eq!(
-            fhog_oracle(place, day, home, dollars, north),
+            fhog_oracle(place, day, home, dollars, north, None),
             grant,
             "{place} {day} {home} {dollars}: {source}"
         );
@@ -10058,10 +10080,85 @@ fn the_first_home_owner_grant_engine_agrees_with_the_oracle_on_every_boundary() 
                             json!({"place": place, "date": day.to_string(), "home": home,
                             "value": dollars.to_string(), "north": north}),
                         );
-                        expected.push(fhog_oracle(place, day, home, dollars, north).map_or_else(
-                            || json!({"refused": true}),
-                            |grant| json!({"grant": grant.to_string()}),
-                        ));
+                        expected.push(fhog_expected(place, day, home, dollars, north, None));
+                    }
+                }
+            }
+        }
+    }
+    let actual = run_node(FHOG_HARNESS, &cases);
+    assert_eq!(actual.len(), cases.len());
+    for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
+        assert_eq!(got, want, "{case}");
+    }
+}
+
+/// The harness's answer the oracle expects: a refusal, or the grant and whether the cap was
+/// tested on `value` alone where the place takes a value the cap tests (NSW s 13B, Qld s 5(6) to
+/// (8), WA s 14AC), which the engine must say.
+fn fhog_expected(
+    place: &str,
+    day: Date,
+    home: &str,
+    dollars: u64,
+    north: bool,
+    cap_value: Option<u64>,
+) -> Value {
+    fhog_oracle(place, day, home, dollars, north, cap_value).map_or_else(
+        || json!({"refused": true}),
+        |grant| {
+            let capped = matches!(place, "AU-NSW" | "AU-QLD" | "AU-WA") && home != "established";
+            json!({"grant": grant.to_string(), "alone": capped && cap_value.is_none()})
+        },
+    )
+}
+
+#[test]
+fn the_first_home_owner_grant_oracle_tests_the_value_the_cap_tests() {
+    let day = date(2026, 8, 1);
+    for (home, dollars, cap_value, grant, source) in [
+        ("bought", 590_000, Some(600_000), Some(10_000), "NSW s 13B(1)(a)"),
+        ("bought", 590_000, Some(600_001), Some(0), "NSW s 13B(1)(a)"),
+        ("bought", 600_001, Some(590_000), Some(0), "NSW s 13B(1)(a)"),
+        ("bought", 590_000, None, Some(10_000), "the price alone"),
+        ("built", 760_000, Some(740_000), Some(0), "NSW s 13B(2): $400,000 land, $360,000 contract"),
+        ("built", 740_000, Some(750_000), Some(10_000), "NSW s 13B(2)"),
+        ("built", 740_000, Some(750_001), Some(0), "NSW s 13B(2)"),
+        ("built", 750_001, Some(740_000), Some(0), "NSW s 13B(2)"),
+    ] {
+        assert_eq!(
+            fhog_oracle("AU-NSW", day, home, dollars, false, cap_value),
+            grant,
+            "{home} {dollars} {cap_value:?}: {source}"
+        );
+    }
+    assert_eq!(fhog_oracle("AU-QLD", day, "built", 760_000, false, Some(740_000)), Some(30_000));
+    assert_eq!(fhog_oracle("AU-VIC", day, "bought", 590_000, false, Some(600_000)), None);
+}
+
+#[test]
+fn the_first_home_owner_grant_engine_agrees_with_the_oracle_on_the_value_the_cap_tests() {
+    let mut values = vec![];
+    for edge in [600_000, 750_000, 800_000, 1_000_000] {
+        values.extend([edge - 10_000, edge - 1, edge, edge + 1]);
+    }
+    let caps: Vec<Option<u64>> = std::iter::once(None).chain(values.iter().copied().map(Some)).collect();
+    let mut cases = Vec::new();
+    let mut expected = Vec::new();
+    for place in ["AU-NSW", "AU-QLD", "AU-WA", "AU-VIC", "AU-SA"] {
+        for home in ["bought", "built", "established"] {
+            for day in [date(2026, 5, 6), date(2026, 8, 1)] {
+                for &dollars in &values {
+                    for &cap_value in &caps {
+                        for north in [false, true] {
+                            let mut case = json!({"place": place, "date": day.to_string(), "home": home,
+                                "value": dollars.to_string(), "north": north});
+                            if let Some(value) = cap_value {
+                                case["capValue"] = json!(value.to_string());
+                            }
+                            cases.push(case);
+                            expected.push(fhog_expected(place, day, home, dollars, north, cap_value));
+                        }
                     }
                 }
             }
