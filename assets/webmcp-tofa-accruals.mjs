@@ -13,8 +13,8 @@ export function tofaAccrualsTool(kit, calculate) {
   const { tool, text, choice, record, whole, CALCULATORS } = kit;
   const years = calculate.TOFA_YEARS;
   const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
-  const figure = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD for the income year before the one `
-    + 'the arrangement starts in, worked out at that year\'s end, or for the start year if the entity came into existence in it '
+  const figure = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD at the end of the income year before the one `
+    + 'the arrangement starts in, or of the start year if the entity came into existence in it '
     + '(s 230-455(2) to (4)); assets and financial assets valued under s 230-455(5). Omit for an individual.');
   return tool({
     name: 'calculate_tofa_accruals',
@@ -26,7 +26,8 @@ export function tofaAccrualsTool(kit, calculate) {
       + 'straight line over days where stated to approximate them (s 230-135(2)), each interval\'s accrual and its allocation to '
       + 'income years by days (s 230-170). Intervals are equal whole months, at most 12; each benefit falls on the start or an '
       + 'interval\'s last day. Refuses elective methods, the effective interest method, shorter first or last intervals and '
-      + 'benefits that change sign more than once. Amounts in AUD. Amounts and the rate are decimal text as the command prints it: '
+      + 'benefits that change sign more than once. Does not test the other Subdivision 230-H exceptions, or whether the '
+      + 'arrangement is a financial arrangement or a qualifying security: the caller states those. Amounts in AUD. Amounts and the rate are decimal text as the command prints it: '
       + 'an amount may read \'-0.00\' and the rate \'-0E-12\' or \'2.50000E-7\'.',
     inputSchema: record({
       year: choice([...years], `Income year the arrangement starts in, ${years[0]} to ${years.at(-1)}.`),

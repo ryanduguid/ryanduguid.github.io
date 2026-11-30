@@ -699,7 +699,7 @@ fn rates_json_checks_date_every_row_newest_first() {
             ("2026-11-13", "fbt-rate", 1),
         ]
     );
-    // The committed file's checks are ordered the same way and counts every row.
+    // The committed file's checks are ordered the same way and count every row.
     let committed = pyjson::loads(
         &std::fs::read_to_string(site_root().join(rates_json::RATES_JSON_REL)).unwrap(),
     )

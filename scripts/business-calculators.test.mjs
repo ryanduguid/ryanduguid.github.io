@@ -10457,7 +10457,7 @@ test('the TOFA accruals engine agrees with the australian-accounting command on 
       continue;
     }
     let got;
-    try { got = calculations.tofaAccruals(call); } catch (e) { assert.fail(`${source}: refused with ${e.code}`); }
+    try { got = calculations.tofaAccruals(call); } catch (e) { assert.fail(`${source}: refused with ${e.code ?? e}`); }
     assert.deepEqual(got, want, source);
   }
   for (const code of TOFA_CODES) assert.ok(codes.has(`tofa_accruals.${code}`), code);

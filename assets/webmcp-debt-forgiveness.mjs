@@ -23,9 +23,10 @@ const describe = (years) => `For one debtor's commercial debts forgiven in one i
   + 'the table in s 245-145 and the cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185); what is left '
   + 'is disregarded (s 245-195). Within each list the items are reduced in the order given, each in full before the next; '
   + 'ss 245-120(1)(b), 245-135(1)(b), 245-150(1)(b) and 245-180(1)(b) also let the taxpayer choose the amount applied to each, so '
-  + 'long as the class is reduced as far as it can be, and the class totals are the same either way. The caller '
+  + 'long as the class is reduced as far as it can be, and the class totals are the same either way; the tool returns only the in-order allocation, so for a different split '
+  + 'allocate each class total yourself. The caller '
   + 'states which losses, expenditure and assets qualify and the most each may be reduced (for a cost base, s 245-190(3)). Refuses a '
-  + 'partnership (Subdivision 245-F), attributable income (s 245-100), and a forgoneByCreditor without '
+  + 'partnership (Subdivision 245-F), attributable income (s 245-100), and a forgoneByCreditor above nil without '
   + 'section24590Agreement or above the provisional net forgiven amount (s 245-90(2)(a) and (3)(a)). Amounts in AUD.';
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
