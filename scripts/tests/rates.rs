@@ -654,10 +654,10 @@ fn committed_rates_json_equals_the_rate_csvs() {
     );
 }
 
-/// The changelog counts each table's rows by check date, newest first and then by table,
+/// `checks` counts each table's rows by check date, newest first and then by table,
 /// and accounts for every row once.
 #[test]
-fn rates_json_changelog_dates_every_row_newest_first() {
+fn rates_json_checks_date_every_row_newest_first() {
     let site = tempfile::tempdir().unwrap();
     let write = |table: &str, rows: &str| {
         let dir = site.path().join("rates").join(table);
@@ -674,14 +674,14 @@ fn rates_json_changelog_dates_every_row_newest_first() {
     );
     write("fbt-rate", "2027,47,https://www.ato.gov.au/b,2026-11-13\n");
     let document = pyjson::loads(&rates_json::build(site.path()).unwrap()).unwrap();
-    let Some(Json::Array(changelog)) = document.get("changelog") else {
-        panic!("no changelog");
+    let Some(Json::Array(checks)) = document.get("checks") else {
+        panic!("no checks");
     };
-    let count = |e: &Json| match e.get("rows") {
+    let count = |e: &Json| match e.get("row_count") {
         Some(Json::Int(n)) => n.to_string().parse::<usize>().unwrap(),
-        other => panic!("rows: {other:?}"),
+        other => panic!("row_count: {other:?}"),
     };
-    let got: Vec<(&str, &str, usize)> = changelog
+    let got: Vec<(&str, &str, usize)> = checks
         .iter()
         .map(|e| {
             (
@@ -699,17 +699,17 @@ fn rates_json_changelog_dates_every_row_newest_first() {
             ("2026-11-13", "fbt-rate", 1),
         ]
     );
-    // The committed file's changelog is ordered the same way and counts every row.
+    // The committed file's checks are ordered the same way and counts every row.
     let committed = pyjson::loads(
         &std::fs::read_to_string(site_root().join(rates_json::RATES_JSON_REL)).unwrap(),
     )
     .unwrap();
-    let (Some(Json::Array(changelog)), Some(Json::Array(tables))) =
-        (committed.get("changelog"), committed.get("tables"))
+    let (Some(Json::Array(checks)), Some(Json::Array(tables))) =
+        (committed.get("checks"), committed.get("tables"))
     else {
-        panic!("no changelog or tables");
+        panic!("no checks or tables");
     };
-    let keys: Vec<(String, String)> = changelog
+    let keys: Vec<(String, String)> = checks
         .iter()
         .map(|e| {
             let field = |k| e.get(k).and_then(Json::as_str).unwrap().to_owned();
@@ -719,7 +719,7 @@ fn rates_json_changelog_dates_every_row_newest_first() {
     let mut sorted = keys.clone();
     sorted.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
     assert_eq!(keys, sorted);
-    let counted: usize = changelog.iter().map(count).sum();
+    let counted: usize = checks.iter().map(count).sum();
     let rows: usize = tables
         .iter()
         .map(|t| match t.get("rows") {

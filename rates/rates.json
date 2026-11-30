@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "description": "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. changelog lists each check date, newest first, with the number of each table's rows last checked on it.",
+  "description": "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. checks lists the dates the current rows were last checked, newest first, with the number of each table's rows last checked on each; it is not a history of changes.",
   "licence": "Ryan Duguid’s data compilation retains the Ryan Duguid Public Attribution Licence 1.0. See LICENSE-DATA-AND-ARTWORK and NOTICE. Source material retains its own terms.",
   "licence_url": "https://duguid.com.au/LICENSE-DATA-AND-ARTWORK",
   "advice_status": "Not advice. Verify each figure against its primary source at the time of use.",
-  "changelog": [
+  "checks": [
     {
       "checked_at": "2026-11-17",
       "table": "individual-income-tax",
-      "rows": 1
+      "row_count": 1
     },
     {
       "checked_at": "2026-11-15",
       "table": "general-interest-charge",
-      "rows": 110
+      "row_count": 110
     },
     {
       "checked_at": "2026-11-15",
       "table": "transfer-duty",
-      "rows": 50
+      "row_count": 50
     },
     {
       "checked_at": "2026-11-14",
       "table": "individual-income-tax",
-      "rows": 46
+      "row_count": 46
     },
     {
       "checked_at": "2026-11-14",
       "table": "payg-withholding",
-      "rows": 19
+      "row_count": 19
     },
     {
       "checked_at": "2026-11-14",
       "table": "study-loan-repayment",
-      "rows": 103
+      "row_count": 103
     },
     {
       "checked_at": "2026-11-13",
       "table": "car-limit",
-      "rows": 8
+      "row_count": 8
     },
     {
       "checked_at": "2026-11-13",
       "table": "cents-per-kilometre",
-      "rows": 3
+      "row_count": 3
     },
     {
       "checked_at": "2026-11-13",
       "table": "div7a-benchmark-rate",
-      "rows": 8
+      "row_count": 8
     },
     {
       "checked_at": "2026-11-13",
       "table": "fbt-rate",
-      "rows": 10
+      "row_count": 10
     },
     {
       "checked_at": "2026-11-13",
       "table": "maximum-contribution-base",
-      "rows": 6
+      "row_count": 6
     },
     {
       "checked_at": "2026-11-13",
       "table": "super-guarantee",
-      "rows": 8
+      "row_count": 8
     }
   ],
   "tables": [

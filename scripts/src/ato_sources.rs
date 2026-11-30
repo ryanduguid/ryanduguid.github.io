@@ -20,8 +20,8 @@
 //! ([`QUESTIONS`]). A moved page that still resolves is a permanent redirect when every
 //! hop is 301 or 308, listed for a mechanical update, and otherwise a note. The exit code
 //! ([`exit_code`]) is 1 when any page could not be read and 2 when every other page the
-//! run took was read and one changed, is a dead link, needs answers rechecked or moved
-//! permanently, so the scheduled run can tell findings to act on from a broken sweep.
+//! run took was read and one changed, is a dead link, needs answers or rate rows rechecked
+//! or moved permanently, so the scheduled run can tell findings to act on from a broken sweep.
 //! --issue FILE writes the findings as a GitHub issue body that names only public URLs
 //! and repository paths.
 //!
@@ -817,19 +817,34 @@ pub fn is_iso_date(value: Option<&Value>) -> bool {
         .is_some()
 }
 
-static LAST_UPDATED: LazyLock<Regex> = LazyLock::new(|| {
+/// A page stamp, `<label>[:] D Month YYYY`.
+fn stamp(label: &str) -> Regex {
     let s = node::SPACE;
     pattern(&format!(
-        "Last updated:?[{s}]+([0-9]{{1,2}})[{s}]+([A-Za-z0-9_]+)[{s}]+([0-9]{{4}})"
+        "{label}:?[{s}]+([0-9]{{1,2}})[{s}]+([A-Za-z0-9_]+)[{s}]+([0-9]{{4}})"
     ))
-});
+}
 
-/// The page's 'Last updated' date as YYYY-MM-DD.
-pub fn last_updated(text: &str) -> Option<String> {
-    let found = LAST_UPDATED.captures(text)?;
+static LAST_UPDATED: LazyLock<Regex> = LazyLock::new(|| stamp("Last updated"));
+static PUBLISHED: LazyLock<Regex> = LazyLock::new(|| stamp("Published"));
+
+/// The first date `stamp` finds in `text`, as YYYY-MM-DD.
+fn stamped(stamp: &Regex, text: &str) -> Option<String> {
+    let found = stamp.captures(text)?;
     let month = MONTHS.iter().position(|m| *m == &found[2])? + 1;
     let date = format!("{}-{month:02}-{:0>2}", &found[3], &found[1]);
     is_iso_date(Some(&Value::from(date.as_str()))).then_some(date)
+}
+
+/// The page's 'Last updated' date as YYYY-MM-DD.
+pub fn last_updated(text: &str) -> Option<String> {
+    stamped(&LAST_UPDATED, text)
+}
+
+/// The page's 'Last updated' date, or its 'Published' date when it has none: the ATO
+/// stamps some pages only 'Published'.
+pub fn page_date(text: &str) -> Option<String> {
+    last_updated(text).or_else(|| stamped(&PUBLISHED, text))
 }
 
 /// A cited page dated after the answers citing it were checked: its date and the ids of
@@ -877,17 +892,28 @@ pub fn answers_to_recheck(data: &Value, texts: &HashMap<String, String>) -> Resu
     Ok(stale)
 }
 
-/// A cited page dated after the rate table citing it was last checked against it: its
-/// date and each such table, `rates/<table>/<name>.csv`. A recheck redates the rows it
-/// confirms, so the newest `checked_at` of the rows citing the page stands for the table.
+/// The rate tables to recheck, `rates/<table>/<name>.csv`, by cited page.
+#[derive(Debug, Default, PartialEq)]
+pub struct RateRechecks {
+    /// A page dated after the tables citing it were last checked: its URL, date and tables.
+    pub stale: Vec<(String, String, Vec<String>)>,
+    /// A page read with neither a 'Last updated' nor a 'Published' date, so only the text
+    /// comparison watches it: its URL and the tables citing it.
+    pub undated: Vec<(String, Vec<String>)>,
+}
+
+/// Each cited page dated after a rate table citing it was last checked against it, and
+/// each read page with no date. A recheck redates the rows it confirms, so the newest
+/// `checked_at` of the rows citing the page stands for the table. A CSV with no
+/// `source_url` or `checked_at` column cites nothing to check.
 pub fn rates_to_recheck(
     directory: &Path,
     texts: &HashMap<String, String>,
-) -> Result<Stale, String> {
+) -> Result<RateRechecks, String> {
     let rates = directory.join("rates");
-    let mut stale: Stale = Vec::new();
+    let mut found = RateRechecks::default();
     if !rates.is_dir() {
-        return Ok(stale);
+        return Ok(found);
     }
     for csv in crate::rates_register::rate_tables(&rates, &mut Vec::new())? {
         let name = format!("rates/{}", crate::rates_register::posix_rel(&csv, &rates));
@@ -896,35 +922,44 @@ pub fn rates_to_recheck(
             let cell = |key: &str| {
                 row.iter()
                     .find(|(k, _)| k == key)
-                    .and_then(|(_, v)| v.clone())
-                    .unwrap_or_default()
+                    .map(|(_, v)| v.clone().unwrap_or_default())
             };
-            let (url, checked) = (cell("source_url"), cell("checked_at"));
+            let (Some(url), Some(checked)) = (cell("source_url"), cell("checked_at")) else {
+                break;
+            };
             // As with an answer, a malformed date would hide a stale row.
             if crate::iso_day(&checked).is_none() {
                 return Err(format!(
                     "{name}: checked_at {checked:?} is not a YYYY-MM-DD date"
                 ));
             }
+            // The sweep reads each page without its fragment.
+            let url = url.split('#').next().unwrap_or_default().to_owned();
             match newest.iter_mut().find(|(u, _)| *u == url) {
                 Some((_, date)) => *date = checked.max(date.clone()),
                 None => newest.push((url, checked)),
             }
         }
         for (url, checked) in newest {
-            let Some(updated) = texts.get(&url).and_then(|t| last_updated(t)) else {
+            let Some(text) = texts.get(&url) else {
                 continue;
             };
-            if updated <= checked {
-                continue;
-            }
-            match stale.iter_mut().find(|(u, ..)| *u == url) {
-                Some((_, _, tables)) => tables.push(Value::from(name.as_str())),
-                None => stale.push((url, updated, vec![Value::from(name.as_str())])),
+            match page_date(text) {
+                Some(updated) if updated > checked => {
+                    match found.stale.iter_mut().find(|(u, ..)| *u == url) {
+                        Some((.., tables)) => tables.push(name.clone()),
+                        None => found.stale.push((url, updated, vec![name.clone()])),
+                    }
+                }
+                Some(_) => {}
+                None => match found.undated.iter_mut().find(|(u, _)| *u == url) {
+                    Some((_, tables)) => tables.push(name.clone()),
+                    None => found.undated.push((url, vec![name.clone()])),
+                },
             }
         }
     }
-    Ok(stale)
+    Ok(found)
 }
 
 /// The HTTP status and Location header of one request whose redirect is not followed.
@@ -1215,8 +1250,8 @@ pub struct Findings {
     pub deferred: usize,
 }
 
-/// The pages whose findings stand until their citations or answers change: permanent
-/// redirects and answers to recheck. A run reads them again before other read pages.
+/// The pages whose findings stand until their citations, answers or rate rows change:
+/// permanent redirects and answers or rate rows to recheck. A run reads them again before other read pages.
 pub fn standing_findings(findings: &Findings) -> Vec<&str> {
     findings
         .moves
@@ -1573,9 +1608,9 @@ pub fn save_results(
 }
 
 /// 1 when a page could not be read; 2 when every other page the run took was read and a
-/// page changed substantively, is a dead link (HTTP 404 or 410), needs answers rechecked
-/// or a cited URL moved permanently, so the scheduled task raises the issue until the
-/// citing files are updated; otherwise 0.
+/// page changed substantively, is a dead link (HTTP 404 or 410), needs answers or rate rows
+/// rechecked or a cited URL moved permanently, so the scheduled task raises the issue
+/// until the citing files are updated; otherwise 0.
 pub fn exit_code(review: &[Entry], moves: &[Move]) -> u8 {
     if review
         .iter()
@@ -1815,21 +1850,36 @@ pub fn sweep_with(
             findings.review.push(recheck(url, failure));
         }
     }
+    let mut undated = Vec::new();
     for directory in &directories {
-        for (url, updated, tables) in rates_to_recheck(directory, &texts)? {
-            let tables: Vec<String> = tables
+        let RateRechecks {
+            stale,
+            undated: unstamped,
+        } = rates_to_recheck(directory, &texts)?;
+        let named = |tables: Vec<String>| {
+            tables
                 .iter()
-                .map(|t| format!("`{}/{}`", label(directory), t.as_str().unwrap_or_default()))
-                .collect();
+                .map(|t| format!("`{}/{t}`", label(directory)))
+                .collect::<Vec<_>>()
+                .join(", ")
+        };
+        for (url, updated, tables) in stale {
             let failure = format!(
                 "updated {updated}, after the rate rows citing it in {} were checked; recheck those rows against the page and set their `checked_at`",
-                tables.join(", ")
+                named(tables)
             );
             findings.review.push(recheck(url, failure));
+        }
+        for (url, tables) in unstamped {
+            undated.push(format!(
+                "{url} is undated: it shows no 'Last updated' or 'Published' date, so only the text comparison watches it for the rate rows citing it in {}",
+                named(tables)
+            ));
         }
     }
     (findings.moves, findings.notes) = sort_moves(&moved, &mut |url| follow_redirects(url, get));
     findings.notes.extend(held);
+    findings.notes.extend(undated);
     // The issue file is written before any baseline moves, so a failed write leaves the
     // changes to find again.
     if let Some(issue) = given(&options.issue) {

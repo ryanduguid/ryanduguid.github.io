@@ -2,7 +2,7 @@
 //! the redirect request given in process, and the question rules the sweep leans on.
 use serde_json::json;
 use site_tools::ato_sources::{
-    Page, answers_to_recheck, question_source_urls, rates_to_recheck, sweep_with,
+    Page, RateRechecks, answers_to_recheck, question_source_urls, rates_to_recheck, sweep_with,
 };
 use std::collections::HashMap;
 use std::path::Path;
@@ -214,13 +214,16 @@ fn two_answers_on_one_stale_page_are_listed_together_once_each() {
 
 /// The newest `checked_at` of a table's rows citing a page stands for the table; a page
 /// dated after it lists every such table once, and a page dated on or before it, or not
-/// read, lists none.
+/// read, lists none. A cited fragment is dropped, 'Published' dates a page with no 'Last
+/// updated', and a read page with neither is listed as undated.
 #[test]
 fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
     let root = tempfile::tempdir().unwrap();
     let stale = "https://www.ato.gov.au/stale-page";
     let fresh = "https://www.ato.gov.au/fresh-page";
     let unread = "https://www.ato.gov.au/unread-page";
+    let published = "https://www.ato.gov.au/published-page";
+    let undated = "https://www.ato.gov.au/undated-page";
     let csv = |rows: &str| format!("income_year,value,source_url,checked_at\n{rows}");
     write(
         &root.path().join("rates/car-limit/car-limit.csv"),
@@ -238,24 +241,64 @@ fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
             .join("rates/super-guarantee/super-guarantee-rates.csv"),
         &csv(&format!("2026-27,12,{stale},2026-11-15\n")),
     );
+    write(
+        &root.path().join("rates/gic/gic-rates.csv"),
+        &csv(&format!(
+            "2026-27,11,{stale}#rates,2026-11-02\n2026-27,9,{published},2026-11-01\n2026-27,8,{undated},2026-11-01\n"
+        )),
+    );
+    write(
+        &root.path().join("rates/no-source/no-source.csv"),
+        "income_year,value\n2026-27,1\n",
+    );
     let texts = HashMap::from([
         (stale.to_owned(), "Last updated 15 November 2026".to_owned()),
         (fresh.to_owned(), "Last updated 3 November 2026".to_owned()),
+        (
+            published.to_owned(),
+            "Published 17 June 2026\nLast updated 4 November 2026".to_owned(),
+        ),
+        (undated.to_owned(), "No date here".to_owned()),
     ]);
+    let found = rates_to_recheck(root.path(), &texts).unwrap();
     assert_eq!(
-        rates_to_recheck(root.path(), &texts).unwrap(),
+        found,
+        RateRechecks {
+            stale: vec![
+                (
+                    stale.to_owned(),
+                    "2026-11-15".to_owned(),
+                    vec![
+                        "rates/car-limit/car-limit.csv".to_owned(),
+                        "rates/fbt-rate/fbt-rates.csv".to_owned(),
+                        "rates/gic/gic-rates.csv".to_owned(),
+                    ]
+                ),
+                (
+                    published.to_owned(),
+                    "2026-11-04".to_owned(),
+                    vec!["rates/gic/gic-rates.csv".to_owned()]
+                ),
+            ],
+            undated: vec![(
+                undated.to_owned(),
+                vec!["rates/gic/gic-rates.csv".to_owned()]
+            )],
+        }
+    );
+    // 'Published' dates a page only when it has no 'Last updated'.
+    let texts = HashMap::from([(published.to_owned(), "Published 2 November 2026".to_owned())]);
+    assert_eq!(
+        rates_to_recheck(root.path(), &texts).unwrap().stale,
         [(
-            stale.to_owned(),
-            "2026-11-15".to_owned(),
-            vec![
-                json!("rates/car-limit/car-limit.csv"),
-                json!("rates/fbt-rate/fbt-rates.csv")
-            ]
+            published.to_owned(),
+            "2026-11-02".to_owned(),
+            vec!["rates/gic/gic-rates.csv".to_owned()]
         )]
     );
     assert_eq!(
         rates_to_recheck(&root.path().join("none"), &texts),
-        Ok(Vec::new())
+        Ok(RateRechecks::default())
     );
     write(
         &root.path().join("rates/fbt-rate/fbt-rates.csv"),
@@ -293,6 +336,33 @@ fn a_stale_rate_table_fails_the_sweep_and_names_its_csv() {
     let report = report(&out);
     assert!(
         report.contains("Updated 2026-11-03, after the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv` were checked"),
+        "{report}"
+    );
+}
+
+/// A cited page with no date fails nothing but is named as undated in the report.
+#[test]
+fn an_undated_page_cited_by_a_rate_table_is_noted_and_passes() {
+    let root = tempfile::tempdir().unwrap();
+    let site = site(root.path());
+    write(
+        &site.join("rates/general-interest-charge/general-interest-charge-rates.csv"),
+        &format!(
+            "quarter_start,annual_rate_percent,source_url,checked_at\n2026-10-01,11.17,{PAGE},2026-11-01\n"
+        ),
+    );
+    let out = root.path().join("out");
+    let code = sweep_with(
+        &args(root.path(), &out),
+        &mut pages(&HashMap::new()),
+        &mut |url| panic!("no PDF is cited: {url}"),
+        &mut |url| panic!("nothing moved: {url}"),
+    )
+    .unwrap();
+    assert_eq!(code, 0);
+    let report = report(&out);
+    assert!(
+        report.contains(&format!("{PAGE} is undated: it shows no 'Last updated' or 'Published' date, so only the text comparison watches it for the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv`")),
         "{report}"
     );
 }
