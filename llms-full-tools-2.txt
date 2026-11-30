@@ -1169,11 +1169,11 @@ Get review-ready-gate Inspect the fictional BAS pack
 
 NOT_READY, then READY (release v1.1.0)
 
-Result | Incomplete pack | Corrected pack
-Status | NOT_READY | READY
-Findings | 3 | 0
-Controls not run | 2 | 3
-Evidence | Fixtures, findings.csv | Fixtures, cover sheet
+Incomplete pack | Corrected pack
+NOT_READY | READY
+3 findings | 0 findings
+2 controls not run | 3 controls not run
+Fixtures, findings.csv | Fixtures, cover sheet
 
 Bank reconciliation, PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
 
