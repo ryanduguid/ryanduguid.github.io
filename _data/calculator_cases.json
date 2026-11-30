@@ -714,7 +714,7 @@
   },
 
   "help-to-buy": {
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "function": "helpToBuy",
     "example": "A {call.0.applicants=single:single applicant} buying {call.0.property=existing:an existing home} {call.0.area=vic_capital_regional:in a Victorian capital city or regional centre} for {call.0.purchase_price} at an agreed share of {call.0.agreed_percentage|n} per cent can receive a {result.contribution} Commonwealth contribution. That assumes {call.0.taxable_income} of taxable income, an application on {call.0.application_date}, a lender’s valuation of {call.0.lender_valuation} and a {call.0.deposit} deposit, {call.0.facts.citizen=true:and that every eligibility fact of the Help to Buy Program Directions holds}.",
     "rows": [
