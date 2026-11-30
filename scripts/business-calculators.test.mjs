@@ -791,6 +791,10 @@ Object.assign(ENGINE_LABELS, { leaveProvisions: { total: 'total leave provisions
 Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
+Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
+  income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { helpToBuy: { contribution: (v) => `contribution ${dollars(Number(v))}`,
@@ -1314,6 +1318,7 @@ Object.assign(FORM_CALLS, { rdTaxOffset: (f) => [calculations.rdFormInput((name)
 
 Object.assign(FORM_CALLS, { contractorEmployee: (f) => [calculations.contractorFormInput((name) => f[name] ?? '')] });
 
+Object.assign(FORM_CALLS, { agePension: (f) => [calculations.agePensionFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -8932,6 +8937,165 @@ test('the tourist refund form takes the financial year from the departure day', 
   assert.equal(Object.hasOwn(form, 'year'), false);
   const blank = calculations.touristRefundFormInput((name) => ({ ...form, departure: '' })[name] ?? '');
   assert.throws(() => calculations.touristRefund(blank), { code: 'input.date_invalid' });
+});
+
+// The age pension page: its example and sources, the command it ports (every differential case), each refusal, the
+// rules' vectors and the form. The vectors are AA's tests/age_pension_rules.rs; the rates are the DSS Social Security
+// Guide's and Services Australia's, reread 30 November 2026.
+const apHtml = readFileSync(new URL('../_includes/calculators/age-pension.html', import.meta.url), 'utf8');
+const apAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const apBase = () => structuredClone(shownCases['age-pension'].rows[0].call[0]);
+const apNil = (more = {}, stated = {}) => { const c = apBase(); Object.assign(c, { ordinary_income: '0', financial_assets: '0', assets: '0' }, more);
+  Object.assign(c.facts, stated); return c; };
+const apCode = (call) => {
+  try {
+    calculations.agePension(call);
+  } catch (error) {
+    return error.code;
+  }
+  return 'computed';
+};
+
+test('the age pension page opens on its example and dates its rates and sources', () => {
+  const example = apHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(apHtml);
+  const result = calculations.agePensionResult((name) => fields[name] ?? '', apAud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.equal(result.rows[0][1], '$1,036.70');
+  for (const cited of ['C2004A04121', 'compilation 234, in force from 20 September 2026', 'social-security-guide/5/1/8/10',
+    'social-security-guide/5/2/2/10', 'social-security-guide/5/2/8/10', 'social-security-guide/5/1/9/10', 'social-security-guide/4/4/1/10', 'social-security-guide/4/10/3', 'how-much-age-pension-you-can-get',
+    'income-test-for-age-pension', 'assets-test-for-age-pension', 'read 30 November 2026', '$1,237.70 single and $933.00 each',
+    'C2004A04121/2026-09-20/text', 'sections 1076 (a single person), 1077 (a couple), 1081 and 1082', 'sections 1076(3B) and 1077(3B)']) {
+    assert.ok(apHtml.includes(cited), cited);
+  }
+});
+
+test('the age pension agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./age-pension-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /australian-accounting at 709311b/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 183);
+  assert.equal(cases.length, 193);
+  let refused = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.equal(apCode(call), code, source);
+      continue;
+    }
+    const { date: _date, relationship: _relationship, homeowner: _homeowner, rates_from: _from, rates: _rates, ...got } = calculations.agePension(call);
+    assert.deepEqual(got, want, source);
+  }
+  assert.equal(refused, 33);
+});
+
+test('the age pension works the rules’ vectors', () => {
+  const rate = (call) => calculations.agePension(call).rate;
+  const limited = { armed_services_payment: true, rate_before_november_1986: false };
+  const remote = { remote_area: true, remote_area_child: false };
+  const elected = { pension_supplement_election: true };
+  assert.equal(rate(apNil()), '1237.70');
+  assert.equal(rate(apNil({ relationship: 'couple' })), '933.00');
+  assert.equal(rate(apNil({}, remote)), '1255.90');
+  assert.equal(rate(apNil({ relationship: 'couple' }, remote)), '948.60');
+  assert.equal(rate(apNil({ ordinary_income: '2626.00' }, remote)), '55.90');
+  assert.deepEqual([calculations.agePension(apNil({}, elected)).max_rate, rate(apNil({ relationship: 'couple' }, elected))], ['1190.20', '897.20']);
+  assert.equal(rate(apNil({ ordinary_income: '2606.30' }, elected)), '0.05');
+  assert.equal(rate(apNil({ ordinary_income: '2606.40' }, elected)), '0.00');
+  assert.equal(rate(apNil({}, { quarterly_energy_supplement: true })), '1223.60');
+  assert.equal(rate(apNil({ relationship: 'couple' }, { quarterly_energy_supplement: true })), '922.40');
+  assert.equal(rate(apNil({}, { quarterly_energy_supplement: true, ...elected })), '1176.10');
+  // The election is worked from its first read day; a part block of $250 reduces nothing (s 1064-G7).
+  assert.equal(apCode(apNil({ date: '2026-09-20' }, elected)), 'computed');
+  assert.deepEqual(['333249.99', '333250'].map((assets) => calculations.agePension(apNil({ assets })).assets_reduction), ['0.00', '0.75']);
+  assert.equal(rate(apNil({ relationship: 'couple' }, limited)), '124.90');
+  assert.equal(rate(apNil({ ordinary_income: '2501.40' }, limited)), '100.00');
+  assert.equal(rate(apNil({ ordinary_income: '2481.40' }, { ...limited, ...remote })), '124.90');
+  // The election's nil rate still earns the remote area allowance (s 1064-H1(aa)); income above the cut-off does not.
+  const nilElected = calculations.agePension(apNil({ ordinary_income: '2626.40' }, { ...elected, ...remote }));
+  assert.deepEqual([nilElected.provisional_rate, nilElected.remote_area_allowance, nilElected.rate], ['0.00', '18.20', '18.20']);
+  const nil = calculations.agePension(apNil({ ordinary_income: '5000' }, remote));
+  assert.deepEqual([nil.provisional_rate, nil.remote_area_allowance, nil.rate], ['0.00', '0.00', '0.00']);
+  // Each indexed period, a non-homeowner, a couple's halved assets and both deeming bands.
+  const early = calculations.agePension(apNil({ date: '2025-09-20', year: '2025-26', homeowner: false, financial_assets: '64200', assets: '579750' }));
+  assert.deepEqual([early.max_rate, early.deemed_income, early.assets_reduction, early.rates.assets_value_limit], ['1178.70', '18.52', '0.75', '579500.00']);
+  assert.equal(calculations.agePension(apNil({ date: '2026-03-19', year: '2025-26' })).max_rate, '1178.70');
+  assert.equal(calculations.agePension(apNil({ date: '2026-03-20', year: '2025-26' })).max_rate, '1200.90');
+  const couple = calculations.agePension(apNil({ relationship: 'couple', date: '2027-03-19', financial_assets: '200000', assets: '600000' }));
+  assert.deepEqual([couple.deemed_income, couple.assets_reduction, couple.rates.assets_value_limit, couple.rates.income_free_area],
+    ['203.38', '151.50', '249500.00', '396.00']);
+});
+
+test('the age pension refuses each case the command refuses, with its code', () => {
+  const c = apBase;
+  const facts = (more) => { const x = apBase(); Object.assign(x.facts, more); return x; };
+  const without = (key) => { const x = apBase(); delete x.facts[key]; return x; };
+  for (const [call, code] of [
+    [{ ...c(), scope_confirmed: false }, 'scope.not_confirmed'],
+    [{ ...c(), year: '2027-28' }, 'period.unsupported'],
+    [{ ...c(), date: '2025-09-19', year: '2025-26' }, 'age_pension.date_uncovered'],
+    [{ ...c(), date: '2027-03-20' }, 'age_pension.date_uncovered'],
+    [{ ...c(), date: 20261001 }, 'age_pension.date_uncovered'],
+    [{ ...c(), date: '2026-02-30' }, 'age_pension.date_uncovered'],
+    [{ ...c(), date: '2026-06-30' }, 'age_pension.date_invalid'],
+    [{ ...c(), relationship: 'partnered' }, 'age_pension.relationship_invalid'],
+    [{ ...c(), homeowner: 'yes' }, 'input.flag_invalid'],
+    [{ ...c(), facts: null }, 'age_pension.facts_invalid'],
+    [{ ...c(), facts: [] }, 'age_pension.facts_invalid'],
+    [{ ...c(), facts: 'all' }, 'age_pension.facts_invalid'],
+    [facts({ blind: false }), 'input.field_unknown'],
+    [facts({ not_blind: false }), 'age_pension.facts_not_stated'],
+    [without('in_australia'), 'age_pension.facts_not_stated'],
+    [facts({ not_blind: 'true' }), 'input.flag_invalid'],
+    [{ ...facts({ partner_pensioner: false }), relationship: 'couple' }, 'age_pension.facts_not_stated'],
+    [facts({ partner_pensioner: false }), 'computed'],
+    [facts({ rate_before_november_1986: false }), 'input.field_unknown'],
+    [facts({ remote_area_child: false }), 'input.field_unknown'],
+    [without('remote_area'), 'age_pension.facts_not_stated'],
+    [facts({ armed_services_payment: true }), 'age_pension.facts_not_stated'],
+    [facts({ quarterly_energy_supplement: 1 }), 'input.flag_invalid'],
+    [facts({ underage_de_facto: true }), 'age_pension.case_not_built'],
+    [facts({ advance_deduction: true }), 'age_pension.case_not_built'],
+    [facts({ armed_services_payment: true, rate_before_november_1986: true }), 'age_pension.case_not_built'],
+    [facts({ remote_area: true, remote_area_child: true }), 'age_pension.case_not_built'],
+    [{ ...facts({ pension_supplement_election: true }), date: '2026-09-19' }, 'age_pension.case_not_built'],
+    [facts({ pension_supplement_election: true, armed_services_payment: true, rate_before_november_1986: false }), 'age_pension.case_not_built'],
+    [{ ...c(), ordinary_income: '-1' }, 'input.amount_invalid'],
+    [{ ...c(), assets: '1.001' }, 'input.amount_invalid'],
+    [{ ...c(), financial_assets: '400000.01' }, 'age_pension.assets_inconsistent'],
+    [{ ...c(), financial_assets: '400000.00' }, 'computed'],
+    [{ ...c(), extra: true }, 'input.field_unknown'],
+    [(() => { const x = c(); delete x.assets; return x; })(), 'input.missing_field'],
+    [{ ...c(), assets: 'lots' }, 'input.decimal_unreadable'],
+  ]) {
+    assert.equal(apCode(call), code, JSON.stringify(call));
+  }
+  assert.throws(() => calculations.agePension({ ...c(), facts: { ...c().facts, advance_deduction: true } }),
+    { message: /step 12\(a\) and \(b\) subtract the advance deductions/ });
+});
+
+test('the age pension form derives the year from the day and states only the circumstances that apply', () => {
+  const form = formDefaults(apHtml);
+  const input = (more) => calculations.agePensionFormInput((name) => ({ ...form, ...more })[name] ?? '');
+  assert.deepEqual(input({}), apBase());
+  assert.deepEqual([calculations.agePensionYear('2026-06-30'), calculations.agePensionYear('2026-07-01'), calculations.agePensionYear('')],
+    ['2025-26', '2026-27', '2026-27']);
+  const stated = input({ 'armed-services-payment': 'yes', 'remote-area': 'yes', homeowner: 'no', relationship: 'couple' });
+  assert.deepEqual([stated.facts.rate_before_november_1986, stated.facts.remote_area_child, stated.homeowner], [false, false, false]);
+  assert.equal('remote_area_child' in input({}).facts, false);
+  const result = (more) => calculations.agePensionResult((name) => ({ ...form, ...more })[name] ?? '', apAud);
+  const all = result({ relationship: 'couple', homeowner: 'no', 'remote-area': 'yes', 'armed-services-payment': 'yes',
+    'quarterly-energy-supplement': 'yes' });
+  assert.equal(all.inputs, 'Each member of a couple, non-homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets '
+    + '$100,000.00, assets $400,000.00; with the armed services rate limit, remote area allowance, quarterly energy supplement');
+  assert.deepEqual(all.rows.map(([label]) => label), ['Age pension a fortnight, each member', 'Maximum rate a fortnight', 'Deemed income a fortnight',
+    'Income test reduction', 'Assets test reduction', 'Remote area allowance', 'Rates applied']);
+  assert.deepEqual(all.tables.working.map(([label]) => label), ['MBR a year', 'Pension supplement a year', 'Deeming threshold',
+    'Deeming rates, below and above the threshold', 'Income free area a fortnight', 'Assets value limit, each member', 'Remote area allowance a year',
+    'Rate limit a year']);
+  const elected = result({ 'pension-supplement-election': 'yes' });
+  assert.equal(elected.tables.working[3][0], 'Minimum pension supplement taken out a year');
+  assert.equal(elected.inputs.endsWith('; with the minimum pension supplement election'), true);
+  assert.throws(() => result({ 'advance-deduction': 'yes' }), { code: 'age_pension.case_not_built' });
 });
 
 // ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 35e295c: every Help to

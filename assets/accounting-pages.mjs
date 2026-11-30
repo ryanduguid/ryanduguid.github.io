@@ -713,6 +713,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             }
             break;
           }
+          case 'age-pension':
+            result = calculate.agePensionResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'help-to-buy':
             result = calculate.helpToBuyResult(value, aud);
             showTables(result.tables);
