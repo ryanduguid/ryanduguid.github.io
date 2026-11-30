@@ -356,11 +356,12 @@ test('an income year ending in a century year has 366 days only when the century
   assert.equal(daysInYear('2026-27'), 365);
 });
 
-test('a missing text field asks for a value, and a step finer than four places names the count in digits', async () => {
+test('a missing text field asks for a value, a blank select for a choice, and a step finer than four places names the count in digits', async () => {
   const { fieldErrorMessage } = await import('../assets/field-errors.mjs');
   const base = { value: '', min: '', max: '', getAttribute: () => null };
   const validity = { valueMissing: false, badInput: false, rangeUnderflow: false, rangeOverflow: false, stepMismatch: false };
   assert.equal(fieldErrorMessage({ ...base, type: 'text', validity: { ...validity, valueMissing: true } }), 'Enter a value.');
+  assert.equal(fieldErrorMessage({ ...base, type: 'select-one', validity: { ...validity, valueMissing: true } }), 'Choose an option.');
   assert.equal(fieldErrorMessage({ ...base, type: 'number', validity: { ...validity, valueMissing: true } }), 'Enter an amount.');
   assert.equal(fieldErrorMessage({ ...base, type: 'number', step: '0.00001', validity: { ...validity, stepMismatch: true } }),
     'Use no more than 5 decimal places.');
