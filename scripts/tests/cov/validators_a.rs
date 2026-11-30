@@ -279,6 +279,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
     ));
 
     struct FakeHost {
+        event: &'static str,
         git: FakeGit,
         built: PathBuf,
         fail_at: Option<usize>,
@@ -287,7 +288,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
     }
     impl Host for FakeHost {
         fn event(&self) -> Option<String> {
-            Some("push".into())
+            Some(self.event.into())
         }
         fn git(&mut self) -> &mut dyn Git {
             &mut self.git
@@ -322,6 +323,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
 
     let clean_site = tempfile::tempdir().unwrap();
     let mut host = FakeHost {
+        event: "push",
         git: FakeGit {
             result: Ok(String::new()),
         },
@@ -348,7 +350,52 @@ fn check_site_covers_selection_git_and_main_with_host() {
     );
     assert!(host.calls > 10);
 
+    host.event = "pull_request";
+    host.git.result = Err(GitError::Called);
+    host.logs.clear();
+    host.calls = 0;
+    assert_eq!(
+        check_site::main_with(clean_site.path(), &s(&["--ci"]), &mut host).unwrap(),
+        0
+    );
+    assert!(
+        host.logs
+            .iter()
+            .any(|line| line == "running site-tools check_links --transient-warnings\n")
+    );
+
+    host.fail_at = Some(host.calls - 1);
+    host.calls = 0;
+    assert_eq!(
+        check_site::main_with(clean_site.path(), &s(&["--ci"]), &mut host).unwrap(),
+        1
+    );
+
     host.calls = 0;
     host.fail_at = Some(0);
     assert!(check_site::main_with(clean_site.path(), &s(&["--ci"]), &mut host).is_err());
+}
+
+#[test]
+fn check_site_reports_an_incomplete_build_and_a_failed_git_read() {
+    let source = tempfile::tempdir().unwrap();
+    let rendered = tempfile::tempdir().unwrap();
+    let mut host = check_site::System::new(source.path());
+    let failure = host.checked(rendered.path()).unwrap_err();
+    assert!(failure.contains("scripts"), "{failure}");
+    assert_eq!(
+        host.git().run(&["rev-parse", "--verify", "HEAD"], false),
+        Err(GitError::Called)
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn check_site_returns_the_signal_that_ended_a_child_check() {
+    let root = tempfile::tempdir().unwrap();
+    let mut host = check_site::System::new(root.path());
+    assert_eq!(
+        host.run(&s(&["sh", "-c", "kill -TERM $$"]), root.path(), None),
+        Ok(-15)
+    );
 }
