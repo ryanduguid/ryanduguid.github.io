@@ -305,9 +305,12 @@ export function tofaAccruals(call) {
 }
 
 /** A text area's lines, each split on '|' into a benefit's date and amount; blank lines are skipped, and a missing cell
- * stays undefined so the command refuses it. @param {string} text */
+ * stays undefined and an extra cell is kept, so the command refuses either. @param {string} text */
 const benefitRows = (text) => text.split('\n').filter((row) => row.trim() !== '')
-  .map((row) => { const [date, amount] = row.split('|').map((cell) => cell.trim()); return { date, amount }; });
+  .map((row) => {
+    const [date, amount, ...extra] = row.split('|').map((cell) => cell.trim());
+    return extra.length ? { date, amount, extra: extra.join(' | ') } : { date, amount };
+  });
 
 /** The form's input as the command's call. @param {(name: string) => string} value */
 export function tofaFormInput(value) {
@@ -349,7 +352,8 @@ export function tofaResult(value, aud) {
   const r = tofaAccruals(input);
   const inputs = tofaInputsText(input, aud);
   if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason };
-  const money = (/** @type {string} */ text) => aud(Number(text));
+  // A negative nil ('-0.00') shows as nil.
+  const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   const years = /** @type {NonNullable<TofaResult['income_years']>} */ (r.income_years);
   const key = r.method === 'straight_line' ? 'straight_line' : 'compounding';
   /** @type {[string, string][]} */

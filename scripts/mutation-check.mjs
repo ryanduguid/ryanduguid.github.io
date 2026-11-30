@@ -1541,6 +1541,10 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA negative nil shown as nil', find: 'now === before && nowNegative && !beforeNegative', replace: 'false' },
   { ...tofa, name: 'TOFA subsection (4) despite an election', find: ' && !flag(value(\'division_230_election\'), \'division_230_election\');', replace: ';' },
   { ...tofa, name: 'TOFA benefit on the start day refused', find: 'day === t.start ? 0 : -1', replace: '-1' },
+  { ...tofa, name: 'TOFA 13-month arrangement counted as short', find: '<= monthsEnd(t.start, 12)', replace: '<= monthsEnd(t.start, 13)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
+  { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
 ];
 
 // Runs that must read as invalid, not as caught.
