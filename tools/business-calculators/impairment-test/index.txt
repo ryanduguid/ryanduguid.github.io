@@ -1,0 +1,77 @@
+# Impairment test calculator: AASB 136 value in use
+
+Source: https://duguid.com.au/tools/business-calculators/impairment-test/
+
+> Value in use from pre-tax cash flows, recoverable amount, the impairment loss, and its allocation to goodwill first, then pro rata, none below its floor.
+
+# Impairment test calculator
+
+An AASB 136 impairment test: value in use, recoverable amount and the loss allocated.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One asset or cash-generating unit
+
+Year 1 pre-tax cash flow (AUD) Pre-tax discount rate (%) Fair value less costs of disposal (AUD, optional) Year 2 cash flow (AUD, optional) Year 3 cash flow (AUD, optional) Year 4 cash flow (AUD, optional) Year 5 cash flow (AUD, optional) Terminal value at the end of the last year (AUD, optional)
+
+Financial year of the test 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+The asset is carried at a revalued amount No Yes
+
+The unit has a non-controlling interest No Yes
+
+## Assets of the unit
+
+Asset 1 Name Carrying amount (AUD) GoodwillNo Yes Floor: not below (AUD, optional; not for goodwill)
+
+Asset 2 (optional) Name Carrying amount (AUD) GoodwillNo Yes Floor: not below (AUD, optional; not for goodwill)
+
+Asset 3 (optional) Name Carrying amount (AUD) GoodwillNo Yes Floor: not below (AUD, optional; not for goodwill)
+
+Calculate
+
+The cash flows, the rate and each floor are your estimates. A floor is the highest of the asset's fair value less costs of disposal, its value in use and nil (AASB 136 paragraph 105).
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00. Impairment loss $500.00 Recoverable amount $700.00 Value in use $90.91 Carrying amount $1,200.00 Goodwill impairment $200.00 Other assets impairment $300.00 Loss left once every asset is at its floor $0.00
+
+## How the impairment test calculator works
+
+The calculator tests one asset or cash-generating unit under AASB 136. Value in use is each year's pre-tax cash flow and the terminal value discounted at one pre-tax rate to the start of year 1 (paragraphs 30, 31, 33, 39, 55 and A21). Recoverable amount is the higher of value in use and fair value less costs of disposal, where you enter one (paragraph 18). When it is below the carrying amount, the difference is an impairment loss (paragraph 59). The loss reduces goodwill first, then the other assets pro rata by carrying amount, none below its floor; what one asset cannot take passes to the others (paragraphs 104 and 105). A loss left once every asset is at its floor is shown apart: for a unit it is recognised as a liability only if another Standard requires it (paragraph 108; paragraph 62 says the same of a single asset). Each asset's share is rounded to the cent so the shares add up to the loss.
+
+## What the impairment test calculator does not cover
+
+The calculator does not estimate cash flows, a terminal value, a discount rate or fair value, or identify the unit. It refuses an asset carried at a revalued amount, whose loss is a revaluation decrease (paragraph 60), a unit with goodwill and a non-controlling interest, which Appendix C tests with goodwill grossed up where the non-controlling interest is measured at its proportionate share, and allocates between the parent and that interest, goodwill on its own (paragraph 81) and a rate of nil or above 100%. It does not reverse an earlier impairment loss, allocate corporate assets or test a group of units. This is general information, not advice.
+
+## Worked example
+
+A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 10%, with a fair value less costs of disposal of $700. It carries goodwill of $200, Plant of $600 that cannot go below $550 and Building of $400, all at cost with no non-controlling interest, in 2025-26. The recoverable amount is $700 and the impairment loss $500: $200 to goodwill and $300 to the other assets. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Impairment test calculator
+
+Case | Inputs | Result
+Goodwill first, then pro rata to a floor | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Impairment loss $500.00, recoverable amount $700.00, goodwill impairment $200.00, other assets impairment $300.00, loss left once every asset is at its floor $0.00
+AASB 136 Illustrative Example 2: value in use below carrying amount | 2025-26; cash flows $230.00, $253.00, $273.00, $290.00, $304.00, $313.00, $307.00, $289.00, $245.00, $184.00, $61.00 at 15%; Goodwill (goodwill) $1,000.00; Identifiable assets $1,833.00 | Impairment loss $1,471.80, recoverable amount $1,361.20, goodwill impairment $1,000.00, other assets impairment $471.80, loss left once every asset is at its floor $0.00
+Fair value less costs of disposal equal to the carrying amount: no loss | 2025-26; cash flows $230.00, $253.00, $273.00, $290.00, $304.00, $313.00, $307.00, $289.00, $245.00, $184.00, $61.00 at 15%; fair value less costs of disposal $2,833.00; Goodwill (goodwill) $1,000.00; Identifiable assets $1,833.00 | Impairment loss $0.00, recoverable amount $2,833.00, goodwill impairment $0.00, other assets impairment $0.00, loss left once every asset is at its floor $0.00
+Fair value less costs of disposal below value in use: value in use recovers | 2025-26; cash flows $230.00, $253.00, $273.00, $290.00, $304.00, $313.00, $307.00, $289.00, $245.00, $184.00, $61.00 at 15%; fair value less costs of disposal $1,000.00; Goodwill (goodwill) $1,000.00; Identifiable assets $1,833.00 | Impairment loss $1,471.80, recoverable amount $1,361.20, goodwill impairment $1,000.00, other assets impairment $471.80, loss left once every asset is at its floor $0.00
+Every asset at its floor: the rest is not allocated | 2025-26; cash flows $0.00 at 10%; Goodwill (goodwill) $100.00; A $500.00 floor $450.00; B $300.00 floor $280.00 | Impairment loss $900.00, recoverable amount $0.00, goodwill impairment $100.00, other assets impairment $70.00, loss left once every asset is at its floor $730.00
+A terminal value at 9.25% | 2025-26; cash flows $12,000.00, $12,500.00, $13,000.00, $13,500.00, $14,000.00, terminal value $40,000.00 at 9.25%; Unit $80,000.00 | Impairment loss $4,400.42, recoverable amount $75,599.58, goodwill impairment $0.00, other assets impairment $4,400.42, loss left once every asset is at its floor $0.00
+A $100 loss over 3 equal assets | 2025-26; cash flows $230.00 at 15%; X $100.00; Y $100.00; Z $100.00 | Impairment loss $100.00, recoverable amount $200.00, goodwill impairment $0.00, other assets impairment $100.00, loss left once every asset is at its floor $0.00
+Goodwill alone: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00 | Refused: goodwill does not generate cash flows independently (AASB 136 para 81): list the unit's other assets beside the goodwill line
+A rate of nil: refused | 2025-26; cash flows $100.00 at 0%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: discount_rate must be a decimal fraction above 0 and at most 1 (100%), at most 6 places: the stated pre-tax rate (AASB 136 para 55). The bounds are this worksheet's, not the Standard's
+A rate above 100%: refused | 2025-26; cash flows $100.00 at 100.0001%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: discount_rate must be a decimal fraction above 0 and at most 1 (100%), at most 6 places: the stated pre-tax rate (AASB 136 para 55). The bounds are this worksheet's, not the Standard's
+A revalued asset: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a revalued asset's impairment loss is a revaluation decrease under its own Standard (AASB 136 para 60), which this worksheet does not apply
+Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply
+
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -83,7 +83,10 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
+const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
+const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -96,6 +99,8 @@ const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
 const prepaidEngine = { ...business, file: 'assets/prepayments.mjs' };
 const exciseEngine = { ...business, file: 'assets/alcohol-excise.mjs' };
+const deferredRev = { ...business, file: 'assets/deferred-revenue.mjs' };
+const impairment = { ...business, file: 'assets/impairment-test.mjs' };
 const lct = { ...business, file: 'assets/luxury-car-tax.mjs' };
 const fhog = { ...business, file: 'assets/first-home-owner-grant.mjs' };
 const sbt = { ...business, file: 'assets/super-benefit-tax.mjs' };
@@ -1555,8 +1560,48 @@ const MUTATIONS = [
   { ...ws1, name: 'withholding 2026 53rd pay band', find: '[2575, 7]', replace: '[2575, 6]' },
   { ...ws, name: 'Schedule 2 at 14%', find: "foreign ? '0.30' : '0.13'", replace: "foreign ? '0.30' : '0.14'" },
   { ...ws, name: 'daily offsets at 0.40%', find: "dec('0.0038')", replace: "dec('0.0040')" },
+  { ...foodRetail, name: 'Food retailer $2 million turnover refused', find: 'lit(\'2000000\')) <= 0', replace: 'lit(\'2000000\')) < 0' },
+  { ...foodRetail, name: 'Food retailer hot bread purchases norm of 70%', find: '[\'hot_bread_shop\', [\'50\', \'75\']]', replace: '[\'hot_bread_shop\', [\'50\', \'70\']]' },
+  { ...foodRetail, name: 'Food retailer sample one day short', find: 'end - start + 1 !== days', replace: 'end - start !== days' },
+  { ...foodRetail, name: 'Food retailer sample a day past its window', find: 'start < low || end > high', replace: 'start < low || end > high + 1' },
+  { ...foodRetail, name: 'Food retailer credits at one-tenth', find: 'div(other, lit(\'11\'))', replace: 'div(other, lit(\'10\'))' },
+  { ...foodRetail, name: 'Food retailer pharmacy over-the-counter sales at 47%', find: 'percent(otc, lit(\'47.5\'))', replace: 'percent(otc, lit(\'47\'))' },
+  { ...foodRetail, name: 'Food retailer sales percentage from 10 September 2025', find: 'supermarket_sales_percentage: \'2025-09-09\'', replace: 'supermarket_sales_percentage: \'2025-09-10\'' },
+  { ...foodRetail, name: 'Food retailer restaurant method from 25 September 2026', find: 'restaurant_purchases_snapshot: \'2026-09-24\'', replace: 'restaurant_purchases_snapshot: \'2026-09-25\'' },
+  { ...foodRetail, name: 'Food retailer rural fuel and post sales kept in', find: 'percent(sub(sales, fuelSales), lit(s))', replace: 'percent(sales, lit(s))' },
+  { ...foodRetail, name: 'Food retailer mark-up left out', find: 'mul(cost, add(HUNDRED, markup))', replace: 'mul(cost, HUNDRED)' },
+  { ...foodRetail, name: 'Food retailer unread input accepted', find: 'if (key !== undefined) refuse(\'input.field_unknown\', `${key} is not an input of method', replace: 'if (key === null) refuse(\'input.field_unknown\', `${key} is not an input of method' },
   { ...ws, name: 'no ABN withheld at $75', find: 'cmp(total, int(75)) > 0', replace: 'cmp(total, int(75)) >= 0' },
   { ...ws, name: 'Schedule 15 top column rounded', find: 'column <= 4 ? halfUp(product)', replace: 'column <= 5 ? halfUp(product)' },
+  { ...consolidation, name: 'Consolidation ownership of 1 refused', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation ownership of nil accepted', find: 'cmp(r, ZERO) > 0 && cmp(r, ONE) <= 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
+  { ...consolidation, name: 'Consolidation nil tax rate refused', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) > 0 && cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation tax rate of 1 accepted', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) <= 0' },
+  { ...consolidation, name: 'Consolidation negative tax rate accepted', find: 'cmp(r, ZERO) >= 0 && cmp(r, ONE) < 0', replace: 'cmp(r, ONE) < 0' },
+  { ...consolidation, name: 'Consolidation goodwill of the last subsidiary only', find: 'goodwill = add(goodwill, investment(g, s));', replace: 'goodwill = investment(g, s);' },
+  { ...consolidation, name: 'Consolidation nil goodwill refused as a bargain purchase', find: 'if (cmp(goodwill, ZERO) < 0) {', replace: 'if (cmp(goodwill, ZERO) <= 0) {' },
+  { ...consolidation, name: 'Consolidation goodwill without the NCI at acquisition', find: 'sub(add(acq.consideration, acq.nci), net)', replace: 'sub(acq.consideration, net)' },
+  { ...consolidation, name: 'Consolidation NCI since acquisition at the parent share', find: 'const share = sub(ONE, acq.ownership);', replace: 'const share = acq.ownership;' },
+  { ...consolidation, name: 'Consolidation NCI profit at the parent share', find: 'sub(ONE, e.acquisition.ownership)', replace: 'e.acquisition.ownership' },
+  { ...consolidation, name: 'Consolidation elimination equal to the line refused', find: 'cmp(left, wanted) < 0 && cmp(wanted, ZERO) > 0', replace: 'cmp(left, wanted) <= 0 && cmp(wanted, ZERO) > 0' },
+  { ...consolidation, name: 'Consolidation unrealised profit before tax in the NCI', find: '(afterTax[seller]), sub(profit, tax))', replace: '(afterTax[seller]), profit)' },
+  { ...consolidation, name: 'Consolidation unrealised profit charged to the buyer', find: 'afterTax[seller] = add(/** @type {D} */ (afterTax[seller])', replace: 'afterTax[buyer] = add(/** @type {D} */ (afterTax[buyer])' },
+  { ...consolidation, name: 'Consolidation lines sorted by class backwards', find: 'CLASSES.indexOf(a.cls) - CLASSES.indexOf(b.cls)', replace: 'CLASSES.indexOf(b.cls) - CLASSES.indexOf(a.cls)' },
+  { ...consolidation, name: 'Consolidation expense rise shown as a credit', find: '(p.cls === \'asset\' || p.cls === \'expense\') === up', replace: '(p.cls === \'asset\') === up' },
+  { ...consolidation, name: 'Consolidation label length in UTF-16 units', find: '[...v].length <= LONGEST_LABEL', replace: 'v.length <= LONGEST_LABEL' },
+  { ...thinCap, name: 'Thin capitalisation fixed ratio at 31%', find: "lit('0.3')", replace: "lit('0.31')" },
+  { ...thinCap, name: 'Thin capitalisation $2 million with associates tested', find: "cmp(associates, lit('2000000')) <= 0", replace: "cmp(associates, lit('2000000')) < 0" },
+  { ...thinCap, name: 'Thin capitalisation 90% Australian assets not exempt', find: "cmp(ratio, lit('0.9')) >= 0", replace: "cmp(ratio, lit('0.9')) > 0" },
+  { ...thinCap, name: 'Thin capitalisation negative tax EBITDA kept', find: 'return max0(value);', replace: 'return value;' },
+  { ...thinCap, name: 'Thin capitalisation earlier amounts applied latest first', find: 'a.start - b.start', replace: 'b.start - a.start' },
+  { ...thinCap, name: 'Thin capitalisation disallowed amount below nil kept', find: 'disallowed = max0(sub(ndd, limit));', replace: 'disallowed = sub(ndd, limit);' },
+  { ...thinCap, name: 'Thin capitalisation special deduction from a limit below net debt deductions', find: 'const room = max0(sub(limit, ndd));', replace: 'const room = sub(limit, ndd);' },
+  { ...thinCap, name: 'Thin capitalisation shares rounded each on their own', find: 'running = add(running, div(mul(whole, x.amount), dd));', replace: "running = cents(div(mul(whole, x.amount), dd)); before = lit('0.00');" },
+  { ...thinCap, name: 'Thin capitalisation negative member EBITDA subtracted', find: 'negatives.reduce((left, v) => sub(left, v),', replace: 'negatives.reduce((left, v) => add(left, v),' },
+  { ...thinCap, name: 'Thin capitalisation interest income not netted', find: 'const ndd = sub(dd, interest);', replace: 'const ndd = dd;' },
+  { ...thinCap, name: 'Thin capitalisation unavailable amounts applied', find: '!c.available ? ZERO', replace: 'false ? ZERO' },
+  { ...thinCap, name: 'Thin capitalisation group ratio limit divided first', find: 'limit = div(mul(group.expense, ebitda), group.ebitda);', replace: 'limit = mul(groupRatio, ebitda);' },
+  { ...consolidation, name: 'Consolidation NCI at acquisition for a wholly owned subsidiary', find: '(cmp(own, ONE) === 0) !== (nci.c === 0n)', replace: 'false' },
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
@@ -1575,6 +1620,21 @@ const MUTATIONS = [
   { ...touristRefund, name: 'Tourist refund form puts July in the earlier year', find: 'Number(parts[2]) < 7', replace: 'Number(parts[2]) <= 7' },
   { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
   { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
+  { ...deferredRev, name: 'Deferred revenue daily share a day short', find: 'day - start + 1, end - start + 1', replace: 'day - start, end - start + 1' },
+  { ...deferredRev, name: 'Deferred revenue month not ended on its last day', find: '(civil(day + 1)[2] === 1 ? 1 : 0)', replace: '0' },
+  { ...deferredRev, name: 'Deferred revenue liability from payments only', find: 'const dueOrPaid = larger(bill, paid);', replace: 'const dueOrPaid = paid;' },
+  { ...deferredRev, name: 'Deferred revenue contract asset holding the receivable', find: 'contract_asset: shownCents(larger(revenue - dueOrPaid, 0n))', replace: 'contract_asset: shownCents(larger(revenue - paid, 0n))' },
+  { ...deferredRev, name: 'Deferred revenue rounded down', find: '(2n * n + BigInt(whole)) / (2n * BigInt(whole))', replace: 'n / BigInt(whole)' },
+  { ...deferredRev, name: 'Deferred revenue consideration equal to the price refused', find: 'total(read, Infinity) > amount', replace: 'total(read, Infinity) >= amount' },
+  { ...deferredRev, name: 'Deferred revenue 120 months refused', find: 'const MOST_MONTHS = 120;', replace: 'const MOST_MONTHS = 119;' },
+  { ...impairment, name: 'Impairment goodwill not reduced first', find: 'const take = cmp(loss, carrying) < 0 ? loss : carrying;', replace: 'const take = ZERO;' },
+  { ...impairment, name: 'Impairment floor ignored', find: 'const cap = sub(a.carrying, a.floor);', replace: 'const cap = a.carrying;' },
+  { ...impairment, name: 'Impairment excess over a floor not passed on', find: 'active = active.filter((i) => !over.includes(i));', replace: 'return [share, capped, sub(rest, total(share))];' },
+  { ...impairment, name: 'Impairment cash flows undiscounted', find: 'factor = mul(factor, onePlus);', replace: 'factor = mul(factor, ONE);' },
+  { ...impairment, name: 'Impairment terminal value undiscounted', find: 'const tv = div(terminal.value, factor);', replace: 'const tv = terminal.value;' },
+  { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'const fairWins = fair && cmp(fair, viu) > 0;', replace: 'const fairWins = fair && cmp(fair, viu) < 0;' },
+  { ...impairment, name: 'Impairment shares rounded one by one', find: 'out[i] = cents(sub(now, shown));', replace: 'out[i] = cents(/** @type {Q} */ (share[i]));' },
+  { ...impairment, name: 'Impairment rate of 100% refused', find: 'cmp(rate, ONE) > 0', replace: 'cmp(rate, ONE) >= 0' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1594,6 +1654,8 @@ const SHARED = [
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
+  'scripts/thin-capitalisation-engine-differential.json',
+  'scripts/gst-food-retailer-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',
@@ -1624,6 +1686,9 @@ const SHARED = [
   'scripts/crypto-cgt-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
+  'scripts/deferred-revenue-engine-differential.json',
+  'scripts/impairment-test-engine-differential.json',
+  'scripts/consolidation-eliminations-engine-differential.json',
   'scripts/ato-penalties-interest-engine-differential.json',
   'scripts/borrowing-expenses-engine-differential.json',
   'scripts/wine-equalisation-tax-engine-differential.json',
