@@ -47,11 +47,9 @@ export function debtForgivenessTool(kit, calculate) {
       + 'Division 290 civil penalty.'),
     value: aud('Value of the debt when forgiven (ss 245-55 to 245-61)'),
     amountOffset: aud('Amount offset against the debt (s 245-65), 0 when none'),
-    debtors: whole(1, 100, 'Number of entities liable for the debt, other than as partners in a '
-      + 'partnership (s 245-77), 1 when only this debtor.'),
+    debtors: whole(1, 100, 'Number of entities liable for the debt, other than as partners in a partnership (s 245-77), 1 when only this debtor.'),
     assessableIncome: aud('Amount another provision includes in assessable income because of the forgiveness (s 245-85(1)(a))'),
-    deductionsReduced: aud('Amount by which another provision, other than Division 727, reduces a deduction because of '
-      + 'the forgiveness (s 245-85(1)(b))'),
+    deductionsReduced: aud('Amount by which another provision, other than Division 727, reduces a deduction because of the forgiveness (s 245-85(1)(b))'),
     costBasesReduced: aud('Amount by which Part 3-1 or 3-3 reduces a cost base because of the forgiveness (s 245-85(1)(c))'),
     forgoneByCreditor: aud('Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90), at most the '
       + 'provisional net forgiven amount, the net forgiven amount before this reduction (more is refused, s 245-90(2)(a) and (3)(a)),'),
