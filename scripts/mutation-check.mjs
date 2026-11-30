@@ -1597,7 +1597,7 @@ const MUTATIONS = [
   { ...thinCap, name: 'Thin capitalisation disallowed amount below nil kept', find: 'disallowed = max0(sub(ndd, limit));', replace: 'disallowed = sub(ndd, limit);' },
   { ...thinCap, name: 'Thin capitalisation special deduction from a limit below net debt deductions', find: 'const room = max0(sub(limit, ndd));', replace: 'const room = sub(limit, ndd);' },
   { ...thinCap, name: 'Thin capitalisation shares rounded each on their own', find: 'running = add(running, div(mul(whole, x.amount), dd));', replace: "running = cents(div(mul(whole, x.amount), dd)); before = lit('0.00');" },
-  { ...thinCap, name: 'Thin capitalisation negative member EBITDA subtracted', find: 'negatives.reduce(sub,', replace: 'negatives.reduce(add,' },
+  { ...thinCap, name: 'Thin capitalisation negative member EBITDA subtracted', find: 'negatives.reduce((left, v) => sub(left, v),', replace: 'negatives.reduce((left, v) => add(left, v),' },
   { ...thinCap, name: 'Thin capitalisation interest income not netted', find: 'const ndd = sub(dd, interest);', replace: 'const ndd = dd;' },
   { ...thinCap, name: 'Thin capitalisation unavailable amounts applied', find: '!c.available ? ZERO', replace: 'false ? ZERO' },
   { ...thinCap, name: 'Thin capitalisation group ratio limit divided first', find: 'limit = div(mul(group.expense, ebitda), group.ebitda);', replace: 'limit = mul(groupRatio, ebitda);' },
@@ -1632,7 +1632,7 @@ const MUTATIONS = [
   { ...impairment, name: 'Impairment excess over a floor not passed on', find: 'active = active.filter((i) => !over.includes(i));', replace: 'return [share, capped, sub(rest, total(share))];' },
   { ...impairment, name: 'Impairment cash flows undiscounted', find: 'factor = mul(factor, onePlus);', replace: 'factor = mul(factor, ONE);' },
   { ...impairment, name: 'Impairment terminal value undiscounted', find: 'const tv = div(terminal.value, factor);', replace: 'const tv = terminal.value;' },
-  { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'cmp(fair, viu) > 0 ? fair : viu', replace: 'cmp(fair, viu) < 0 ? fair : viu' },
+  { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'const fairWins = fair && cmp(fair, viu) > 0;', replace: 'const fairWins = fair && cmp(fair, viu) < 0;' },
   { ...impairment, name: 'Impairment shares rounded one by one', find: 'out[i] = cents(sub(now, shown));', replace: 'out[i] = cents(/** @type {Q} */ (share[i]));' },
   { ...impairment, name: 'Impairment rate of 100% refused', find: 'cmp(rate, ONE) > 0', replace: 'cmp(rate, ONE) >= 0' },
 ];

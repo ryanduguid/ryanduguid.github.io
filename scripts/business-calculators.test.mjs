@@ -900,7 +900,10 @@ for (const [page, { function: name, peer, rows }] of Object.entries(shownCases))
         assert.equal(row.output, `Refused: ${named ? row.refused[0] : row.refused[0].toLowerCase()}${row.refused.slice(1, -1)}`);
         return;
       }
-      assertShown(calculations[engine](...engineArgs(engine, row.call)), row, { ...LABELS, ...ENGINE_LABELS[engine] });
+      // An assertion, not the engine's own throw, so a boundary the engine wrongly refuses fails as a test.
+      let shown;
+      assert.doesNotThrow(() => { shown = calculations[engine](...engineArgs(engine, row.call)); }, row.case);
+      assertShown(shown, row, { ...LABELS, ...ENGINE_LABELS[engine] });
     });
   }
 }
@@ -9318,6 +9321,7 @@ test('the impairment test page cites paragraph 108 for a unit and words Appendix
 test('the AASB pages accept the boundaries their refusals guard', () => {
   assert.equal(refusalOf(calculations.deferredRevenue, monthlyRevenue({ end: '2035-06-30', period_ends: ['2035-06-30'] })), null);
   assert.equal(calculations.deferredRevenue({ ...revenueBase(), billed: [{ date: '2025-07-01', amount: '12000.00' }] }).amounts.receivable, '0.00');
+  assert.equal(refusalOf(calculations.impairmentTest, { ...impairmentBase(), discount_rate: '1' }), null);
   assert.equal(calculations.impairmentTest({ ...impairmentBase(), discount_rate: '1' }).amounts.recoverable_amount, '700.00');
   assert.equal(calculations.impairmentTest({ ...impairmentBase(), discount_rate: '0.000001' }).amounts.value_in_use, '100.00');
   // AASB 136 para 104(b): a $100 loss over 3 equal assets rounds cumulatively, so the cents add up to the loss.
