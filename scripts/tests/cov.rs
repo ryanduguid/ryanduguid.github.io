@@ -31,6 +31,8 @@ mod py_helpers;
 mod pytime_edges;
 #[path = "cov/seo_core_edges.rs"]
 mod seo_core_edges;
+#[path = "cov/reachable_edges.rs"]
+mod reachable_edges;
 #[path = "cov/site_contracts.rs"]
 mod site_contracts;
 #[path = "cov/site_contracts_edges.rs"]
