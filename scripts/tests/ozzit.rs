@@ -942,6 +942,17 @@ fn plain_help_lines_run_together_and_empty_extra_rows_are_dropped() {
 }
 
 #[test]
+fn an_extra_section_with_only_empty_rows_is_left_out() {
+    let root = inputs();
+    edit_reference(root.path(), |d| {
+        d["modules"][0]["functions"][0]["extra"] =
+            serde_json::json!([{"heading": "Nothing here", "rows": [{}]}]);
+    });
+    let pages = site_tools::ozzit_functions::render_pages(root.path()).unwrap();
+    assert!(!pages.iter().any(|(_, html)| html.contains("Nothing here")));
+}
+
+#[test]
 fn an_example_function_without_a_description_is_an_attribute_error() {
     let root = inputs();
     let path = root.path().join(index_csv());
