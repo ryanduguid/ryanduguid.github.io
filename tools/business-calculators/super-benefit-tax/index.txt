@@ -76,6 +76,10 @@ The calculator does not work the tax at the person’s own marginal rates, the M
 
 Confirm the result with the fund, the ATO’s guidance on super lump sums or a registered tax agent before relying on it. The redundancy and ETP withholding calculator covers employment termination payments.
 
+## Worked example
+
+In 2026-27, a member born on 1 May 1964, and so past the age section 301-95 names, without a terminal medical condition, is paid a $300,000 super lump sum on 1 October 2026 from an interest worth $300,000. The interest has a $30,000 tax-free component and a $80,000 element untaxed in the fund, none of the untaxed plan cap used, no part of its service period before the cut-off date in subsection 307-150(4), and the lump sum is not a disability superannuation benefit under section 307-145. Only the untaxed element, $80,000, is assessable, and the section's offset holds the rate of income tax on the part within the untaxed plan cap to the rate the section sets, so at most $12,000 of income tax before the Medicare levy; the other $220,000 is not assessable. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

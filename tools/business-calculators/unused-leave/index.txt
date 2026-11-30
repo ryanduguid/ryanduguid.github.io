@@ -40,6 +40,10 @@ The calculator gives an estimate for one employee’s unused leave paid on termi
 
 Confirm the figures with Schedule 7 or a registered tax agent before relying on them.
 
+## Worked example
+
+On a normal termination, $22,020 of unused long service leave accrued from 1 January 1977, with no unused annual leave, is $780 for the period before the first cut-off date in section 83-80, $6,420 for the period up to the second and $14,820 after it. That section makes only a twentieth of the first part assessable and all of the others, $21,279 in all, and section 83-85 caps the tax rate on the middle part. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

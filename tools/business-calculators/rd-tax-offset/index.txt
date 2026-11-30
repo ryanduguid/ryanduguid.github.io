@@ -48,6 +48,10 @@ A clawback amount is the recoupment amount you enter plus the lesser of the feed
 
 The calculator does not decide whether activities are core or supporting R&D activities, whether they are registered with AusIndustry, whether the company is an R&D entity, or which expenditure it can deduct. It leaves out associate expenditure and its payment (section 355-480), overseas findings and activities overseas, R&D partnerships and offsets of earlier years. You enter the notional deductions, total expenses, turnover, control and clawback amounts as established. It does not work out the recoupment amount itself, including the grant cap and repayments, balancing adjustment clawbacks or catch up deductions. It assumes no earlier clawback or catch up amount for the offset year, and covers only companies and income years starting on or after 1 July 2021. It refuses a clawback amount when the notional deductions, or the notional deductions less the clawback, are under $20,000, because the Act and the ATO’s example do not settle how the threshold applies then. It does not carry a non-refundable offset forward. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of aggregated turnover, $3,600,000 of notional R&D deductions and $15,000,000 of total expenses, gets a non-refundable R&D tax offset of $1,650,000 under section 355-100. The offset is its corporate tax rate on the notional deductions plus a premium that is higher on the part above the R&D intensity threshold. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

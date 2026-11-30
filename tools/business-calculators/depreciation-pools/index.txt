@@ -40,6 +40,10 @@ A capital works deduction is your construction expenditure times the days used o
 
 The calculator does not decide which assets may go into a pool, whether you are a small business entity that chose simplified depreciation, or each asset’s taxable use: you enter the amounts after those choices. It does not work out temporary full expensing of individual assets from 2020-21 to 2022-23, the instant asset write-off or backing business investment, and refuses the one 2020-21 small business pool case where the 57.5% rate could apply. It leaves out the change of business use adjustment, roll-over relief, the car limit and balancing adjustments outside a pool. For capital works it refuses works begun before 16 September 1987 and the 4% rate for works begun before 27 February 1992, and does not decide whether the works qualify, work out the undeducted construction expenditure or split it amongst co-owners. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
