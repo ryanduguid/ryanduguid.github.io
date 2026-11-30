@@ -14,11 +14,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Seventy-four free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Seventy-nine free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
 
-Search 74 calculators
+Search 79 calculators
 
 ## Pricing, planning and loans
 
@@ -62,6 +62,8 @@ Search 74 calculators
 - Company tax and franking calculator A company’s 25% or 30% rate from the base rate entity test, its rate for franking dividends, the maximum franking credit and a shareholder’s tax or refund.
 - R&D tax offset calculator A company’s R&D tax incentive offset for 2021-22 to 2026-27, refundable or with the premium tiers, and the amount a grant or feedstock clawback includes in assessable income.
 - Deferred tax calculator A company’s AASB 112 tax effect worksheet: deferred tax liability and asset, the movement, current tax and the reconciliation.
+- Thin capitalisation calculator How much of a general class investor’s debt deductions the fixed ratio, group ratio or third party debt test disallows, and each deduction’s share.
+- Consolidation eliminations calculator Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s trial balances (up to 20 subsidiaries through its WebMCP tool) consolidated with goodwill, the non-controlling interest, intra-group eliminations and unrealised profit, journal by journal.
 - Trading stock calculator The change in value of trading stock for 2020-21 to 2026-27: each item at its elected value, the assessable increase or deduction, and the small business choice not to account for a change of $5,000 or less.
 - Prepaid expenses calculator When one prepaid amount incurred in 2020-21 to 2026-27 is deductible: in full under the 12-month rule or as excluded expenditure, or apportioned by days over the eligible service period.
 - Salary against dividends calculator A company owner’s salary and super guarantee against fully franked dividends for 2021-22 to 2026-27: the cash and super kept after tax, and the split that keeps the most.
@@ -74,6 +76,8 @@ Search 74 calculators
 - Crypto CGT calculator The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.
 - Small business CGT concessions checker Which of the 4 small business CGT concessions in Division 152 are open for one capital gain, each with the provision that decides it.
 - Instant asset write-off calculator Whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full: the cost limit from the dates and the deduction.
+- Impairment test calculator For one asset or cash-generating unit under AASB 136 in 2020-21 to 2026-27: value in use from pre-tax cash flows, the recoverable amount, the impairment loss and its allocation to goodwill first, then pro rata, no asset below its floor.
+- Deferred revenue calculator For one AASB 15 performance obligation satisfied over time in 2020-21 to 2026-27: revenue recognised to each period end by days elapsed, whole months or milestones reached, with the contract liability, contract asset and receivable.
 
 ## Staff, payroll and termination
 
@@ -110,6 +114,7 @@ Search 74 calculators
 - PAYG instalments calculator The quarterly PAYG instalment from the notified amount, a varied amount, instalment income times the rate, or a varied rate with its credit.
 - Objection deadline checker The last day to object to an income tax or FBT assessment, an amended assessment or another ATO decision, with the weekend rule.
 - Tax invoice generator A printable tax invoice or RCTI made in your browser and checked against section 29-70 of the GST Act: GST at one-eleventh with the rounding rules, the ABN check digit and the $1,000 recipient rule.
+- Food retailer simplified accounting methods calculator GST-free sales and purchases for a small food retailer.
 - Fuel tax credit calculator A business’s fuel tax credits at the ATO’s rate for each day since 1 July 2022, by fuel and use, with label 7D and the small claimant methods.
 - Luxury car tax calculator Luxury car tax, its adjustments and refunds for 2019-20 to 2026-27.
 - Wine equalisation tax calculator WET on a tax period’s wholesale sales, retail sales, own use and sales under quote, the producer rebate within the year’s $350,000 or $400,000 cap, and labels 1C and 1D.
@@ -158,6 +163,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
+- Thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- Consolidation eliminations calculator: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Trading stock calculator: https://duguid.com.au/tools/business-calculators/trading-stock/
 - Prepaid expenses calculator: https://duguid.com.au/tools/business-calculators/prepayments/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
@@ -167,6 +174,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
+- Impairment test calculator: https://duguid.com.au/tools/business-calculators/impairment-test/
+- Deferred revenue calculator: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Contractor against employee calculator: https://duguid.com.au/tools/business-calculators/contractor-employee/
@@ -191,6 +200,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
+- Food retailer simplified accounting methods calculator: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
 - Fuel tax credit calculator: https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - Wine equalisation tax calculator: https://duguid.com.au/tools/business-calculators/wine-equalisation-tax/
@@ -252,7 +262,7 @@ GST below half a cent rounds to nil | $0.01 including GST | Exclusive $0.01, GST
 
 Official comparison on 5 November 2026, on one fictional input: for $20.15 excluding GST, the Moneysmart GST calculator gave GST $2.02, price including GST $22.17, and this calculator gave GST $2.02, inclusive $22.17. Both give the same cents on this input. This records that date only and is not a standing match.
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -267,7 +277,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO: How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - A New Tax System (Goods and Services Tax) Act 1999: https://www.legislation.gov.au/C2004A00446/latest/text
 - Moneysmart GST calculator: https://moneysmart.gov.au/work-and-tax/gst-calculator
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST margin scheme calculator: https://duguid.com.au/tools/business-calculators/gst-margin-scheme/
@@ -321,7 +331,7 @@ An exact half cent rounds up | $20.15 at 50% | Business share $10.08
 No business use | $100.00 at 0% | Business share $0.00
 A share over 100% is refused | $100.00 at 100.01% | Refused: enter an amount between 0 and 100
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -335,7 +345,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 
@@ -388,7 +398,7 @@ Nil cost gives no markup | Sales $50.00, cost $0.00 | Profit $50.00, margin 100.
 
 Official comparison on 13 November 2026, on one fictional input: for $450,000 total revenue and $300,000 cost of goods sold, the Business Queensland gross profit and gross profit margin calculators gave a gross profit of $150,000 and a gross profit margin of 33.33%, and this calculator gave profit $150,000.00, margin 33.33%. Business Queensland ignored the cents in amounts entered, so this input is in whole dollars; the 2 agree on it. This records that date only and is not a standing match.
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -402,7 +412,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
@@ -455,7 +465,7 @@ A price equal to variable cost never breaks even | Fixed $1,000.00, price $18.00
 
 Official comparison on 13 November 2026, on one fictional input: for $1,000 fixed costs, a $25 price and $15 variable cost a unit, which is a 40% gross profit margin, the Business Queensland break-even calculator gave a break-even point of $2,500, and this calculator gave 100 units, sales $2,500.00. Business Queensland ignored the cents in amounts entered and does not round up to a whole unit, so this input is in whole dollars and breaks even on a whole unit; the 2 agree on it. This records that date only and is not a standing match.
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -468,7 +478,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - Hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
@@ -519,7 +529,7 @@ Case | Inputs | Result
 An exact half cent rounds up | Costs $20.15, profit $0.00, 2 hours | Rate $10.08
 A rate rounds up so the hours cover the total | Costs $100.00, profit $0.00, 3 hours | Rate $33.34
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -532,7 +542,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Fixed fee pricing calculator: https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
@@ -589,7 +599,7 @@ The first instalment carries the cents left over | 3 hours at $100.00 an hour, 0
 A margin fee rounds up, not to the nearest cent | 1 hour at $120.00 an hour, 45% margin, rounded up to the cent, no GST, 1 instalment | Fee $218.19, GST $0.00, total $218.19, first instalment $218.19, each later instalment $218.19, effective rate $218.19
 A margin of 100% is refused | 10 hours at $100.00 an hour, 100% margin, rounded up to $10, GST added, 12 instalments | Refused: enter an amount between 0 and 99.99
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -602,7 +612,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 
@@ -659,7 +669,7 @@ Income above budget is favourable | Actual $110.00, budget $100.00, income | Dif
 Cost above budget is unfavourable | Actual $110.00, budget $100.00, cost | Difference $10.00, 10.00%, Unfavourable
 A nil budget has no percentage | Actual $10.00, budget $0.00, income | Difference $10.00, no percentage, Favourable
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -673,7 +683,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Budget explanation checklist: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
 - Management reporting questions: https://duguid.com.au/tools/accounting-questions/management-reporting/
@@ -747,7 +757,7 @@ Payments that add up to less than the amount financed have no rate | $1,000.00 f
 
 Official comparison on 5 November 2026, on one fictional input: for $100,000 at 6% over 30 years, repaid monthly, no fees, the Moneysmart mortgage calculator gave repayments of $600 a month, total repayments $215,838, and this calculator gave payment $599.55, total interest $115,838.45 on the $100,000.00 borrowed. Moneysmart shows whole dollars, and the 2 agree to the dollar on this input. This records that date only and is not a standing match.
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -763,7 +773,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
 - Moneysmart mortgage calculator: https://moneysmart.gov.au/home-loans/mortgage-calculator
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 
@@ -824,7 +834,7 @@ The implicit rate of a hire purchase agreement with a residual | $50,000.00 fina
 A residual equal to the amount financed leaves interest only | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.00, from 2026-07-01; working out the payment | Payment $10.00, last payment $10.00, total interest $120.00
 A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 2026-07-01; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -837,7 +847,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
@@ -902,7 +912,7 @@ A payment before commencement and the restoration estimate add to the asset, qua
 Incentives as large as the rest of the cost are refused | 60 monthly payments of $1,000.00, 7.5% a year, incentives $60,000.00, from 2026-07-01 | Refused: the incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate
 Ownership transferring without a useful life is refused | 60 monthly payments of $1,000.00, 7.5% a year, residual $5,000.00, from 2026-07-01, ownership transfers | Refused: enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -915,7 +925,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
@@ -1046,7 +1056,7 @@ A building begun from 22 August 1979 to 17 July 1985 is refused | 2025-26; legal
 The effect on tax before 2024-25 is refused | 2023-24; legal interest 1; held from 1 July 2020; 366 days let or available; rental income $0.00; expenses apportioned by days $0.00; expenses solely for renting $0.00; borrowing expenses $0.00; other taxable income $50,000.00 | Refused: the effect on tax is worked out for 2024-25 to 2026-27, the years the resident scale is held for here; leave other taxable income blank for an earlier year
 2027-28 is refused | 2027-28; legal interest 1; held from 1 July 2020; 365 days let or available; rental income $0.00; expenses apportioned by days $0.00; expenses solely for renting $0.00; borrowing expenses $0.00 | Refused: choose an income year from 2020-21 to 2026-27. From 2027-28 s 26-155 can limit residential rental deductions, which this calculator does not work out
 
-One of the 74 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -1059,6 +1069,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
-- 74 business calculators: https://duguid.com.au/tools/business-calculators/
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
