@@ -9695,7 +9695,7 @@ const facts = { person: true, citizen: true, first: true, residence: true, contr
 process.stdout.write(JSON.stringify(JSON.parse(input).map(({ place, date, home, value, north, capValue }) => {
   try {
     const r = firstHomeOwnerGrant({ place, date, home, value, north, capValue, facts });
-    return { grant: String(r.grant), alone: r.capTested.includes(' alone, ') };
+    return { grant: String(r.grant), alone: r.capTested.includes(' alone: ') };
   } catch (error) {
     return { refused: true };
   }
