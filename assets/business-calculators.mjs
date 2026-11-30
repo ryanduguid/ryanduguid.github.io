@@ -697,8 +697,8 @@ export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputs
 export { alcoholExcise, alcoholExciseResult, alcoholFormInput, alcoholInputsText, ALCOHOL_YEARS } from './alcohol-excise.mjs';
 export { deferredRevenue, deferredRevenueAmounts, deferredRevenueFormInput, deferredRevenueInputsText, deferredRevenueResult, DEFERRED_REVENUE_YEARS } from './deferred-revenue.mjs';
 export { impairmentTest, impairmentTestAmounts, impairmentTestFormInput, impairmentTestInputsText, impairmentTestResult, IMPAIRMENT_TEST_YEARS } from './impairment-test.mjs';
-export { gstFoodRetailer, gstFoodAmounts, gstFoodConditions, gstFoodFormInput, gstFoodInputsText, gstFoodResult, GST_FOOD_METHODS,
-  GST_FOOD_YEARS } from './gst-food-retailer.mjs';
+export { gstFoodRetailer, gstFoodAmounts, gstFoodConditions, GST_FOOD_METHODS, GST_FOOD_YEARS } from './gst-food-retailer.mjs';
+export { gstFoodFormInput, gstFoodInputsText, gstFoodResult } from './gst-food-retailer-page.mjs';
 export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
 export { thinCapitalisation, thinCapitalisationAmounts, thinCapitalisationFormInput, thinCapitalisationInputsText, thinCapitalisationResult,

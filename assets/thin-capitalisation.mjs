@@ -386,14 +386,8 @@ function shares(items, disallowed, dd) {
   });
 }
 
-/**
- * The thin capitalisation command for one entity and one income year, as the command returns it: the amounts by step,
- * the rates, the test, the exemption and each debt deduction's share.
- * @param {Record<string, unknown>} call
- */
-export function thinCapitalisation(call) {
-  const fields = readFields(call, 'thin-capitalisation', PARAMS, OPTIONAL);
-  const year = scope(fields, THIN_CAPITALISATION_YEARS);
+/** The test and the entity class, each refused unless the other allows it. @param {Map<string, import('./aa-command.mjs').Field>} fields */
+function testAndClass(fields) {
   const t = field(fields, 'test').value;
   if (typeof t !== 'string' || !TESTS.includes(t)) fact(`test must be ${TESTS.slice(0, -1).join(', ')} or ${TESTS.at(-1)}.`);
   const c = field(fields, 'entity_class').value;
@@ -407,6 +401,53 @@ export function thinCapitalisation(call) {
   if (!general && !financial && t !== 'minimum_capital_amount') {
     fact('An ADI is tested by its minimum capital amount (s 820-305 or 820-400): test must be minimum_capital_amount.');
   }
+  return { t, c, general };
+}
+
+/**
+ * The fixed ratio or group ratio test (ss 820-51(1) and (2)): pushes its steps and returns the rates, the disallowed
+ * amount and, for the fixed ratio test, the earlier disallowed amounts applied under s 820-56.
+ * @param {Map<string, import('./aa-command.mjs').Field>} fields @param {string} t @param {string} year @param {D} dd
+ * @param {Array<[string, D]>} steps
+ */
+function ratioTest(fields, t, year, dd, steps) {
+  const interest = required(fields, 'interest_and_equivalent_income', 'net debt deductions subtract it (s 820-50(3)(b)); state 0.00 if none');
+  const inputs = taxEbitdaInputs(fields);
+  const group = t === 'group_ratio' ? grGroup(fields) : null;
+  const list = group ? [] : carried(field(fields, 'frt_disallowed_amounts').value, year);
+  const ndd = sub(dd, interest);
+  const ebitda = taxEbitda(inputs, ndd);
+  steps.push(['net_debt_deductions', ndd], ['tax_ebitda', ebitda]);
+  let limit;
+  /** @type {Record<string, string>} */
+  let rates;
+  if (group) {
+    const groupRatio = div(group.expense, group.ebitda);
+    // Divide last (engine f6c04c5): the product of 2 two-place amounts is exact, so a half cent stays one.
+    limit = div(mul(group.expense, ebitda), group.ebitda);
+    steps.push(['gr_group_ebitda', group.ebitda], ['group_ratio_earnings_limit', limit]);
+    rates = { group_ratio: decText(groupRatio) };
+  } else {
+    limit = mul(lit('0.3'), ebitda);
+    steps.push(['fixed_ratio_earnings_limit', limit]);
+    rates = { fixed_ratio: '0.3' };
+  }
+  const disallowed = max0(sub(ndd, limit));
+  if (group) return { rates, disallowed, carriedRows: undefined };
+  const applied = applyCarried(limit, ndd, list);
+  steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)], ['special_deduction', applied.special]);
+  return { rates, disallowed, carriedRows: applied.rows };
+}
+
+/**
+ * The thin capitalisation command for one entity and one income year, as the command returns it: the amounts by step,
+ * the rates, the test, the exemption and each debt deduction's share.
+ * @param {Record<string, unknown>} call
+ */
+export function thinCapitalisation(call) {
+  const fields = readFields(call, 'thin-capitalisation', PARAMS, OPTIONAL);
+  const year = scope(fields, THIN_CAPITALISATION_YEARS);
+  const { t, c, general } = testAndClass(fields);
   if (flag(field(fields, 'plantation_forestry_entity').value, 'plantation_forestry_entity')) {
     refuse('thin_capitalisation.plantation_forestry', 'An Australian plantation forestry entity stays under Division 820 as it stood before the 2024 amendments (Treasury Laws Amendment (Making Multinationals Pay Their Fair Share–Integrity and Transparency) Act 2024 Schedule 2 item 146), which this worksheet does not apply.');
   }
@@ -436,31 +477,7 @@ export function thinCapitalisation(call) {
     disallowed = max0(sub(dd, limit));
     steps.push(['third_party_earnings_limit', limit]);
   } else {
-    const interest = required(fields, 'interest_and_equivalent_income', 'net debt deductions subtract it (s 820-50(3)(b)); state 0.00 if none');
-    const inputs = taxEbitdaInputs(fields);
-    const group = t === 'group_ratio' ? grGroup(fields) : null;
-    const list = group ? [] : carried(field(fields, 'frt_disallowed_amounts').value, year);
-    const ndd = sub(dd, interest);
-    const ebitda = taxEbitda(inputs, ndd);
-    steps.push(['net_debt_deductions', ndd], ['tax_ebitda', ebitda]);
-    let limit;
-    if (group) {
-      const groupRatio = div(group.expense, group.ebitda);
-      // Divide last (engine f6c04c5): the product of 2 two-place amounts is exact, so a half cent stays one.
-      limit = div(mul(group.expense, ebitda), group.ebitda);
-      steps.push(['gr_group_ebitda', group.ebitda], ['group_ratio_earnings_limit', limit]);
-      rates = { group_ratio: decText(groupRatio) };
-    } else {
-      limit = mul(lit('0.3'), ebitda);
-      steps.push(['fixed_ratio_earnings_limit', limit]);
-      rates = { fixed_ratio: '0.3' };
-    }
-    disallowed = max0(sub(ndd, limit));
-    if (!group) {
-      const applied = applyCarried(limit, ndd, list);
-      carriedRows = applied.rows;
-      steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)], ['special_deduction', applied.special]);
-    }
+    ({ rates, disallowed, carriedRows } = ratioTest(fields, t, year, dd, steps));
   }
   if (!steps.some(([id]) => id === 'total_disallowed_amount')) {
     steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)]);
