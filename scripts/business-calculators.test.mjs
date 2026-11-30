@@ -831,7 +831,7 @@ Object.assign(ENGINE_LABELS, { paydayCashflow: { quarterlyDue: (v) => `quarterly
 Object.assign(INPUTS, { trustStreaming: (x) => calculations.trustStreamingInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { trustStreaming: { netIncome: 'net income', trusteeAssessable: 'trustee assessed under s 99A',
-  trusteeTax: 'trustee’s tax at 45%', trusteeTaxAfterOffset: 'trustee’s tax after the offset',
+  trusteeTax: 'trustee’s tax at 45%', trusteeTaxAfterOffset: 'trustee’s income tax after the offset (before the Medicare levy)',
   ...Object.fromEntries([1, 2, 3, 4].flatMap((n) => [['Division6', 'Division 6 share'], ['AttributableGain', 'attributable gain'],
     ['ExtraCapitalGain', 'extra capital gain'], ['AttributableFranked', 'attributable franked distribution'], ['FrankingCredit', 'franking credit'],
     ['Assessable', 'assessable']].map(([field, words]) => [`b${n}${field}`, `beneficiary ${n} ${words}`]))) } });
@@ -5188,6 +5188,7 @@ Object.assign(FORM_CALLS, {
 });
 Object.assign(ENGINE_LABELS, {
   salaryDividend: { superGuarantee: 'super guarantee', companyTax: 'company tax', dividend: 'dividend', credit: 'franking credit',
+    taxable: 'taxable income',
     ownerTax: (v) => (v < 0 ? `owner’s refund ${dollars(-v)}` : `owner’s tax ${dollars(v)}`), superTax: 'super tax', cash: 'cash kept',
     superNet: 'super kept', kept: 'kept in all', allSalary: 'all salary keeps', allDividends: 'all dividends keep',
     bestSalary: 'best salary', bestKept: 'best keeps' },
@@ -5286,7 +5287,8 @@ Object.assign(FORM_CALLS, {
 });
 Object.assign(ENGINE_LABELS, {
   soleTraderCompany: { soleTotal: 'sole trader tax', smallBusinessOffset: 'small business offset', companyTax: 'company tax',
-    credit: 'franking credit', retained: 'kept in the company', superTax: 'super tax', companyTotal: 'company structure tax',
+    credit: 'franking credit', retained: 'kept in the company', salaryTax: 'owner’s salary tax', superTax: 'super tax',
+    companyTotal: 'company structure tax',
     topUp: (v) => (v < 0 ? `refund on the dividend ${dollars(-v)}` : `top-up tax ${dollars(v)}`),
     difference: (v) => (v === 0 ? 'totals equal' : v < 0 ? `company less by ${dollars(-v)}` : `company more by ${dollars(v)}`) },
 });

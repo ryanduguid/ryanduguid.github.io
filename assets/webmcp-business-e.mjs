@@ -176,7 +176,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
       + 'by Division 6E present entitlement; capital gains streamed under Subdivision 115-C and franked distributions and '
       + 'franking credits under Subdivision 207-B ITAA 1997 to beneficiaries specifically entitled, the rest by adjusted '
       + 'Division 6 percentage, with the rateable reduction; and the trustee\'s s 99A assessment at 45% with its franking '
-      + 'credit offset. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice.',
+      + 'credit offset, as income tax before the Medicare levy. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice.',
     inputSchema: record({
       otherTrustIncome: text('signedCost', 'Trust income other than the capital gain and franked distributions, after expenses charged against it, AUD (may be negative).'),
       otherNetIncome: text('signedCost', 'Net income other than the capital gain, franked distributions and franking credits, AUD (may be negative).'),

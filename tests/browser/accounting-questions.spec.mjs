@@ -1452,12 +1452,12 @@ test('Trust streaming page works its example, a third beneficiary and refuses en
   await waitForCalculator(form);
   await context.setOffline(true);
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $20,142.86.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $20,142.86.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(3);
   await form.locator('[name="b3-name"]').fill('Cy');
   await form.locator('[name="b3-entitlement"]').fill('50000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $0.00.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $0.00.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(4);
   await form.locator('[name="b3-entitlement"]').fill('50000.01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();

@@ -618,7 +618,55 @@ trading-stock|call.0.items.1.method="lowest";call.0.items.1.cost="12000";call.0.
 trading-stock|call.0.simplified_choice=false;call.0.estimated_closing_value=null;call.0.opening_value="40000";result.closingValue=34000|The fall is more than paragraph 328-285(1)(b) allows for the simplified rules
 transfer-balance|call.1.events.0.kind="new_income_stream"|A retirement phase income stream of
 transfer-balance|call.1.events.1.kind="commutation"|a commutation of
-transfer-balance|call.1.events.2.kind="new_income_stream"|a new stream of"#;
+transfer-balance|call.1.events.2.kind="new_income_stream"|a new stream of
+deferred-tax|call.0.base_rate_entity=false|a company that is not a base rate entity
+deferred-tax|call.0.expected_rate="standard"|It expects not to be a base rate entity when its differences reverse
+deferred-tax|call.0.opening_expected_rate="standard"|for the prepayment at the same rate
+deferred-tax|call.0.items.0.label="Plant";call.0.items.0.class="asset"|Plant carried at
+deferred-tax|call.0.items.2.label="Prepayment";call.0.items.2.class="asset"|a prepayment, deducted when paid, carried at
+deferred-tax|call.0.items.1.label="Leave provision";call.0.items.1.class="liability"|a leave provision of
+deferred-tax|call.0.unrecognised_deductible="0";call.0.opening_unrecognised_deductible="0"|all of it recognised because future taxable profit is probable
+deferred-tax|call.0.unused_tax_losses="0";call.0.opening_unused_tax_losses="0"|and no tax losses
+deferred-tax|call.0.items.1.opening_tax_base="0";call.0.items.2.opening_tax_base="0"|$10,000 for the provision and $2,000 for the prepayment
+deferred-tax|call.0.outside_profit_or_loss=false|none of it outside profit or loss
+deferred-tax|call.0.year="2025-26";call.0.tax_offsets="0";call.0.non_assessable_income="0"|current tax of $30,000
+deferred-tax|checked="2026-11-22"|the rate in paragraph 23(2)(b) of the Income Tax Rates Act
+salary-dividend|call.0.baseRate=true|a base rate entity this year and on last year's figures
+salary-dividend|checked="2026-11-19"|an Australian resident with private patient hospital cover, no other income and no work-related deductions
+salary-dividend|checked="2026-11-19"|Income tax at the resident rates and the Medicare levy on that
+salary-dividend|call.0.other="0"|no other income
+salary-dividend|call.0.year="2026-27";result.taxable=187000|takes the standard deduction under section 25-130
+salary-dividend|result.credit=22000;result.ownerTax=32000|less the franking credit as a tax offset
+sole-trader-company|call.0.offset=true|that qualifies for the small business income tax offset
+sole-trader-company|result.smallBusinessOffset=1000|the most subsection 328-360(2) allows
+sole-trader-company|call.0.baseRate=true|Through a company that is a base rate entity this year and on last year's figures
+sole-trader-company|checked="2026-11-26"|in both structures an Australian resident with private patient hospital cover, no other income and no work-related deductions
+sole-trader-company|checked="2026-11-26"|of income tax and Medicare levy on the salary
+sole-trader-company|call.0.year="2026-27";result.salaryTax=9285|after the standard deduction under section 25-130 and the low income tax offset
+sole-trader-company|result.difference=-3656.77|less than the sole trader
+sole-trader-company|result.topUp=3848.23|more on the dividend grossed up under section 207-20 less its franking credit
+trust-streaming|call.0.beneficiaries.0.kind="individual"|Alex, an individual,
+trust-streaming|call.0.beneficiaries.1.kind="company"|Bea Pty Ltd, a company,
+trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|makes Alex specifically entitled to $100,000.00 of the gain
+trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|Bea Pty Ltd to $50,000.00 of the franked distributions
+trust-streaming|call.0.capital_gain_concessions="discount"|halved by the CGT discount
+trust-streaming|call.0.franked_deductions="0"|no deductions against the franked distributions
+trust-streaming|call.0.other_net_income="80000";call.0.other_trust_income="80000"|the other income all net income
+trust-streaming|result.trusteeAssessable=54285.71|the share no beneficiary is presently entitled to
+trust-streaming|checked="2026-11-26"|For 2026-27, a resident discretionary trust
+trust-streaming|checked="2026-11-26"|at the rate in subsection 12(9) of the Income Tax Rates Act
+trust-streaming|result.trusteeTaxAfterOffset=20142.86|of income tax after its share of the franking credits as a tax offset, before the Medicare levy that section 251S(1)(c) of ITAA 1936 adds on that share
+trust-streaming|call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.franked_entitled="50000"|the trust records each specific entitlement in time under section 115-228 for the gain and section 207-58 for the franked distributions
+trust-streaming|call.0.capital_gain_remaining="50000";result.b1Assessable=71714.29|Alex, with no other capital gains or losses, is assessed on
+wine-equalisation-tax|call.0.associated_producer=false|with no associated producer
+wine-equalisation-tax|call.0.dealings.1.kind="wholesale_sale"|price of a wholesale sale
+wine-equalisation-tax|call.0.dealings.0.kind="retail_sale";call.0.dealings.4.kind="own_use"|of wine used for tastings, both including wine tax and GST
+wine-equalisation-tax|checked="2026-11-22"|Wine tax is the rate in subsection 5-5(3)
+wine-equalisation-tax|call.0.dealings.2.kind="quoted_sale";call.0.dealings.3.kind="quoted_sale"|Sales under quote of
+wine-equalisation-tax|call.0.dealings.2.purchaser_intention="taxable_dealing"|its quote states a taxable dealing of the buyer's own
+wine-equalisation-tax|call.0.dealings.3.purchaser_intention="gst_free_supply"|its quote states a GST-free supply
+wine-equalisation-tax|call.0.rebate_claimed_earlier_in_year="0"|claimed no rebate earlier in the year
+wine-equalisation-tax|call.0.dealings.0.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.1.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.2.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.3.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.4.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true}|meets the ownership and container rules of subsection 19-5(1) for each dealing"#;
 
 /// Each site example states the conditions its figures rest on, each beside the case
 /// value it describes: the test fails when the words or that value change alone.
