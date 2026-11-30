@@ -6600,7 +6600,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 Seventy-nine free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 1 December 2026, the newest of the calculators’ source checks.
 
 Search 79 calculators
 
@@ -12742,7 +12742,7 @@ Source: https://duguid.com.au/tools/business-calculators/consolidation-eliminati
 
 Consolidate a parent and its subsidiary under AASB 10, with each elimination journal.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 1 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -18898,8 +18898,6 @@ Published 30 November 2026. Last checked 30 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
-The tax period and method
-
 Tax period starts Tax period ends
 
 Simplified accounting method Business norms Stock purchases, every tax period Stock purchases, 2 samples a year Stock purchases, 5% GST-free Snapshot, every tax period Snapshot, 2 samples a year Snapshot, 5% GST-free Sales percentage (supermarkets and convenience stores) Purchases snapshot (restaurants, cafes and caterers)
@@ -18942,7 +18940,7 @@ The calculator does not make the choice of a method, which is made by notice in 
 
 ## Worked example
 
-A hot bread shop sells taxable and GST-free food from the same premises and has no point-of-sale equipment that records them apart. It meets the definition of a hot bread shop in section 8 of the determination, has SAM turnover of $600,000 and uses the business norms method for the tax period from 1 July 2025 to 30 September 2025 in 2025-26. Of its $120,000 of trading sales, $60,000 are GST-free and $60,000 are not; of its $95,000 of trading stock purchases, $71,250 are GST-free and $23,750 are not. The calculator above opens on this case.
+A hot bread shop sells taxable and GST-free food from the same premises and has no point-of-sale equipment that records them apart. It meets the definition of a hot bread shop in section 8 of F2017L01274, has SAM turnover of $600,000 and uses the business norms method for the tax period from 1 July 2025 to 30 September 2025 in 2025-26. Of its $120,000 of trading sales, $60,000 are GST-free and $60,000 are not; of its $95,000 of trading stock purchases, $71,250 are GST-free and $23,750 are not. The calculator above opens on this case.
 
 ## Boundary cases
 

@@ -8662,7 +8662,13 @@ test('thin capitalisation refuses what it does not decide, each with its code', 
   ]) assert.equal(tcRefusal(JSON.parse(JSON.stringify(call))), code, code);
 });
 
-const tcAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+// The Act's short title as the Federal Register of Legislation gives it (C2024A00023, read 1 December 2026), em dash included.
+test('the thin capitalisation forestry refusal names the amending Act by its exact title', () => {
+  assert.throws(() => calculations.thinCapitalisation(tcFixed({ plantation_forestry_entity: true })),
+    { message: /Treasury Laws Amendment \(Making Multinationals Pay Their Fair Share—Integrity and Transparency\) Act 2024 Schedule 2 item 146/ });
+});
+
+const tcAud =(value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 const tcForm = () => formDefaults(calculatorInclude('thin-capitalisation'));
 const tcPage = (more = {}) => calculations.thinCapitalisationResult((name) => ({ ...tcForm(), ...more })[name] ?? '', tcAud);
 
@@ -9653,7 +9659,7 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   const prose = html.slice(html.indexOf('<h2>How the food retailer'));
   assert.match(prose, /F2017L01274 are for a retailer without adequate point-of-sale equipment \(s 4\(1\)\(c\)\)\. The sales percentage method of F2025L01055 needs adequate point-of-sale equipment \(s 6\(e\)\)/);
   assert.doesNotMatch(html, /the determination’s|restaurant determination|against the determination /);
-  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in section 8 of the determination/);
+  assert.match(shownCases['gst-food-retailer'].example, /the definition of a hot bread shop in section 8 of F2017L01274}/);
 });
 
 // The age pension page: its example and sources, the command it ports (every differential case), each refusal, the
