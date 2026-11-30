@@ -18,8 +18,12 @@ import { aud, formReader } from './form-fields.mjs';
 
 const tools = calculatorTools(calculate);
 
-test('the Division 7A schedule tool refuses a repayment past the term or given twice for a year', async () => {
+test('the Division 7A schedule tool refuses an invalid year number, a repayment past the term or a duplicate', async () => {
   const loan = { madeDate: '2022-10-01', amount: '100000', termYears: '7', assumedBenchmarkRate: '8.77' };
+  for (const yearNumber of [0, 1.5, 26]) {
+    await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber, amount: '30000' }] }),
+      /yearNumber must be a whole number from 1 to 25/);
+  }
   await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber: 8, amount: '1000' }] }),
     { message: 'Repayment yearNumber 8 exceeds the 7-year loan term.' });
   await assert.rejects(tools['div7a-schedule'].execute({ ...loan, repayments: [{ yearNumber: 2, amount: '1000' }, { yearNumber: 2, amount: '5' }] }),
@@ -41,6 +45,7 @@ test('the first home owner grant tool says why it computes no duty for a buildin
 test('the payday super tool ties next payday, determination and late receipt dates to the timing that uses them', async () => {
   const pay = { regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000' };
   const sgc = tools['sgc-payday'];
+  assert.match(sgc.inputSchema.properties.nextPayday.description, /only if regular qualifying earnings were actually paid that day/);
   await assert.rejects(sgc.execute({ ...pay, timing: 'out-of-cycle' }), { message: 'nextPayday is required for out-of-cycle timing.' });
   await assert.rejects(sgc.execute({ ...pay, timing: 'exceptional' }), { message: 'determinationDate is required for exceptional circumstances timing.' });
   await assert.rejects(sgc.execute({ ...pay, determinationDate: '2026-08-01' }), { message: 'determinationDate applies only to exceptional circumstances timing.' });
@@ -148,6 +153,43 @@ test('the GST adjustments tool passes each worksheet’s optional facts to the e
 });
 
 const individual = { ...individualTaxTools(individualEngines), ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }) };
+
+test('the take-home pay tool reports the dated Payday Super basis', async () => {
+  const result = await individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    datedPay: [{ payday: '2026-07-01', grossSalary: '3000', superEarnings: '3000' }] });
+  assert.deepEqual([result.superGuaranteeBasis, result.superGuarantee], ['dated-payday-earnings', '360.00']);
+});
+
+test('Method B shows only the withholding method used by the supplied payment', async () => {
+  const tool = individual['bonus-withholding'];
+  const pay = { payPeriod: 'month', residency: 'resident', studyLoan: true, method: 'B', earnings: '7000' };
+  const backPay = await tool.execute({ ...pay,
+    backPayPays: 2, backPayEach: '800', backPayPayEarnings: '6200', backPayPayWithheld: '1257' });
+  const bonus = await tool.execute({ ...pay, additionalPayment: '8800', earningsToDate: '19400', paysToDate: 3 });
+  assert.deepEqual([backPay.methodBi, backPay.methodBii], ['754.00', null]);
+  assert.deepEqual([bonus.methodBi, bonus.methodBii], [null, '4136.00']);
+});
+
+test('the fuel tax credit tool applies the selected rate period and refuses non-object inputs', async () => {
+  const tool = tools['fuel-tax-credits'];
+  const period = await tool.execute({ year: '2025-26', smallClaimant: true,
+    lines: [{ fuel: 'diesel', use: 'other_business', acquired: '2026-01-10', quantity: '1000' }],
+    ratePeriod: { start: '2026-01-01', end: '2026-03-31' }, returnDate: '2026-04-28' });
+  assert.deepEqual([period.lines[0].rateDay, period.fuelTaxCredits, period.timeLimitLines], ['2026-03-31', '526.00', []]);
+  await assert.rejects(tool.execute([]), /input must be an object/i);
+  for (const line of [[], null]) {
+    await assert.rejects(tool.execute({ year: '2026-27', lines: [line] }), /lines must be an object/);
+  }
+});
+
+test('the deferred tax tool returns a null effective rate when there is no accounting profit', async () => {
+  const result = await tools['deferred-tax'].execute({
+    incomeYear: '2025-26',
+    items: [{ label: 'Plant', class: 'asset', carryingAmount: '1000', taxBase: '0', openingCarryingAmount: '0', openingTaxBase: '0' }],
+    accountingProfit: '0', taxableIncome: '0',
+  });
+  assert.equal(result.effectiveTaxRate, null);
+});
 
 test('the catch-up tool passes on an earlier year’s balance, which decides how that year’s excess is met', async () => {
   // The ATO's 'Concessional contributions cap' page (read 29 November 2026):
@@ -266,4 +308,79 @@ test('the super lump sum withholding page says how each payee is treated', () =>
   for (const given of [null, [], 'payment', 5]) {
     assert.throws(() => superWithholding(given), { code: 'input.not_object' }, JSON.stringify(given));
   }
+});
+
+test('the cash tool gives week numbers only without a start date, and dates each week with one', async () => {
+  const weeks = Array.from({ length: 13 }, () => ({ receipts: '100', payments: '50' }));
+  const plain = await tools.cash.execute({ opening: '10', buffer: '0', weeks });
+  assert.deepEqual(plain.weeks[0], { week: 1, opening: '10.00', receipts: '100.00', payments: '50.00', closing: '60.00' });
+  const dated = await tools.cash.execute({ startDate: '2026-07-01', opening: '10', buffer: '0', weeks });
+  assert.deepEqual([dated.weeks[0].startDate, dated.weeks[0].endDate], ['2026-07-01', '2026-07-07']);
+});
+
+test('the depreciation pool tool passes a scope confirmation on and shows no threshold in a write-off year', async () => {
+  const pool = { worksheet: 'small-business-pool', openingPoolBalance: '100', additions: '0', costAdditions: '0', terminationValues: '0' };
+  const rated = await tools['depreciation-pools'].execute({ ...pool, incomeYear: '2025-26', scopeConfirmed: true });
+  assert.equal(rated.lowPoolValueThreshold, '20000.00');
+  const written = await tools['depreciation-pools'].execute({ ...pool, incomeYear: '2020-21', scopeConfirmed: true });
+  assert.equal(written.lowPoolValueThreshold, null);
+  await assert.rejects(tools['depreciation-pools'].execute({ ...pool, incomeYear: '2025-26', scopeConfirmed: false }), /scope/i);
+});
+
+test('the Division 7A schedule tool leaves an earlier year with no repayment given at its minimum', async () => {
+  const r = await tools['div7a-schedule'].execute({ madeDate: '2022-10-01', amount: '100000', termYears: '7', assumedBenchmarkRate: '8.77',
+    repayments: [{ yearNumber: 3, amount: '1000' }] });
+  assert.equal(r.years[0].repayment, r.years[0].minimumRepayment);
+  assert.equal(r.years[2].repayment, '1000.00');
+});
+
+test('the land tax tool takes the separate surcharge land value in New South Wales', async () => {
+  const r = await tools['land-tax'].execute({ place: 'AU-NSW', taxableLandValue: 2000000, foreignOrAbsentee: true, surchargeLandValue: 2000000 });
+  assert.deepEqual([r.landTax, r.foreignSurcharge, r.total], ['14900.00', '100000.00', '114900.00']);
+});
+
+test('the workers compensation tool applies the Victorian excess buy-out and the South Australian first full year', async () => {
+  const tool = tools['workers-compensation'];
+  const vic = { place: 'AU-VIC', estimatedWages: '400000', ratePercent: '1.5', vicEmployerType: 'new' };
+  assert.equal((await tool.execute({ ...vic, vicExcessBuyout: true })).premiumBeforeGst, '6344.25');
+  assert.equal((await tool.execute({ ...vic, vicExcessBuyout: false })).premiumBeforeGst, '5767.50');
+  const sa = { place: 'AU-SA', estimatedWages: '400000', ratePercent: '1.5' };
+  assert.equal((await tool.execute({ ...sa, saFirstFullYear: true })).premiumBeforeGst, '6000.00');
+  assert.equal((await tool.execute({ ...sa, saFirstFullYear: false })).premiumBeforeGst, '5700.00');
+});
+
+test('the unused leave tool shows no flat or marginal working for a payee with no tax file number', async () => {
+  const r = await tools['unused-leave'].execute({ annualLeave: '1000', accrualStartDate: '2020-01-01', reason: 'normal', payee: 'no-tfn' });
+  assert.deepEqual([r.flatWithholding, r.marginalWorking, r.marginalWithholding, r.noTfnRatePercent, r.totalWithholding],
+    [null, null, null, 47, '470.00']);
+});
+
+test('the super lump sum tax tool gives no age for a recipient who is not a member', async () => {
+  const r = await tools['super-benefit-tax'].execute({ calculation: 'tax', incomeYear: '2025-26', paymentDate: '2025-10-01',
+    recipient: 'non_dependant', benefit: '50000', interestValue: '50000', interestTaxFreeComponent: '0' });
+  assert.equal(r.treatment, 'non_dependant');
+  assert.equal('age' in r, false);
+  assert.equal('preservationAge' in r, false);
+});
+
+test('the FBT car tool works the Type 2 gross-up, the operating cost method and a first sale after the FBT year', async () => {
+  const tool = tools['fbt-car'];
+  const car = { method: 'statutory', costPrice: '60000', daysAvailable: 182, gstCreditEntitled: false };
+  const type2 = await tool.execute(car);
+  assert.deepEqual([type2.grossUpType, type2.grossUpRate, type2.statutoryLowerApplied, type2.operatingTaxableValue], [2, '1.8868', false, null]);
+  const higher = await tool.execute({ ...car, method: 'operating', operatingCosts: '10000', businessUsePercent: '0' });
+  assert.deepEqual([higher.statutoryTaxableValue, higher.operatingTaxableValue, higher.statutoryLowerApplied], ['5983.56', '10000.00', true]);
+  const lower = await tool.execute({ ...car, method: 'operating', operatingCosts: '1000', businessUsePercent: '0' });
+  assert.deepEqual([lower.operatingTaxableValue, lower.statutoryLowerApplied], ['1000.00', false]);
+  const facts = { currentEmployee: true, firstHeldAndUsed: '2027-03-01', firstRetailSale: '2027-05-01', lctValue: '60000', lctOnOtherSupply: false };
+  const after = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: facts });
+  assert.equal(after.evExemption.fuelEfficientThreshold, null);
+  const within = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: { ...facts, firstRetailSale: '2026-04-01' } });
+  assert.equal(within.evExemption.fuelEfficientThreshold, '91387.00');
+});
+
+test('the FBT car parking tool gives the average cost per benefit', async () => {
+  const r = await tools['fbt-car-parking'].execute({ method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' });
+  assert.equal(r.averageCostPerBenefit, '12.50');
+  assert.equal('annualisedRegisterValue' in r, false);
 });

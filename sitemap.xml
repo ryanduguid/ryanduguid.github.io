@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/evidence/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/evaluate/</loc>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/limitations/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/coal-lsl-levy/</loc>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/australian-tax-ai-agents/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/workpaper-review-gate/</loc>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/depreciation-rates/</loc>
@@ -513,6 +513,10 @@
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
+    <loc>https://duguid.com.au/tools/business-calculators/tourist-refund/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://duguid.com.au/tools/business-calculators/trust-streaming/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -563,6 +567,10 @@
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/gst-adjustments/</loc>
     <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/gst-corrections/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/tax-invoice/</loc>

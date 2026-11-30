@@ -83,9 +83,11 @@ const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
+const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
+const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
@@ -1289,6 +1291,20 @@ const MUTATIONS = [
   { ...gstAdjustments, name: 'GST bad debt direction reversed', find: 'const increasing = supplier === recovered;', replace: 'const increasing = supplier !== recovered;' },
   { ...gstAdjustments, name: 'GST bad debt consideration extent ignored', find: 'product(full, [purpose, extent])', replace: 'product(full, [purpose])' },
   { ...gstAdjustments, name: 'GST bad debt at 1/10', find: 'const full = div(amount, d(\'11\'));', replace: 'const full = div(amount, d(\'10\'));' },
+  { ...gstCorrections, name: 'GST correction debit time limit at 19 months', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 19, \'12500\']' },
+  { ...gstCorrections, name: 'GST correction $12,501 value limit', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 18, \'12501\']' },
+  { ...gstCorrections, name: 'GST correction $20 million turnover counted as under it', find: 'if (turnover < below) return [months, limit];', replace: 'if (turnover <= below) return [months, limit];' },
+  { ...gstCorrections, name: 'GST correction value limit reached counted as below it', find: 'debit.net < BigInt(debit.valueLimit) * 100n', replace: 'debit.net <= BigInt(debit.valueLimit) * 100n' },
+  { ...gstCorrections, name: 'GST correction lodged on the time limit counted as late', find: 'lodged <= debit.timeLimit', replace: 'lodged < debit.timeLimit' },
+  { ...gstCorrections, name: 'GST correction periods from 2 July 2012', find: 'Date.UTC(2012, 6, 1)', replace: 'Date.UTC(2012, 6, 2)' },
+  { ...gstCorrections, name: 'GST credit tax invoice needed at $75', find: '> 7500n;', replace: '>= 7500n;' },
+  { ...gstCorrections, name: 'GST credit time limit at 47 months', find: 'monthsAfter(due, 48)', replace: 'monthsAfter(due, 47)' },
+  { ...gstCorrections, name: 'GST time limits counted from the due date itself', find: 'monthsEnd(day + 1, months)', replace: 'monthsEnd(day, months)' },
+  { ...gstCorrections, name: 'GST correction 30 June counted outside the year', find: 'day <= Date.UTC(start + 1, 5, 30)', replace: 'day < Date.UTC(start + 1, 5, 30)' },
+  { ...gstCorrections, name: 'GST correction lodged on the due date refused', find: '|| lodged < due)', replace: '|| lodged <= due)' },
+  { ...gstCorrections, name: 'GST correction net sum of $1e12 refused', find: '> 10n ** 14n', replace: '>= 10n ** 14n' },
+  { ...gstCorrections, name: 'GST credit assessed on the last day counted as lapsed', find: 'assessed <= cutoff', replace: 'assessed < cutoff' },
+  { ...gstCorrections, name: 'GST credit tax invoice held after the return accepted', find: 'held <= given', replace: 'held <= given + 1' },
   { ...deferredTaxEngine, name: 'Deferred tax liability differences signed as assets', find: 'const closing = liability ? base - carrying : carrying - base;', replace: 'const closing = carrying - base;' },
   { ...deferredTaxEngine, name: 'Deferred tax asset not reduced by unrecognised amounts', find: 'const asset = at(deductible + losses - unrecognised, closingRate);', replace: 'const asset = at(deductible + losses, closingRate);' },
   { ...deferredTaxEngine, name: 'Deferred tax opening liability at the closing rate', find: 'const openingLiability = at(openingTaxable, openingRate);', replace: 'const openingLiability = at(openingTaxable, closingRate);' },
@@ -1496,6 +1512,21 @@ const MUTATIONS = [
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
   { ...ws, name: 'Schedule 3 offsets per day', find: 'div(div(/** @type {Q} */ (offsets), int(52)), int(week))', replace: 'div(/** @type {Q} */ (offsets), int(52))' },
+  { ...touristRefund, name: 'Tourist refund $300 total counted as under it', find: 'price >= 30000n', replace: 'price > 30000n' },
+  { ...touristRefund, name: 'Tourist refund goods bought 60 days before leaving counted as late', find: 'departure - item.date <= 60', replace: 'departure - item.date < 60' },
+  { ...touristRefund, name: 'Tourist refund 31 minutes before a flight', find: "'aircraft' ? 30 : 60", replace: "'aircraft' ? 31 : 60" },
+  { ...touristRefund, name: 'Tourist refund 59 minutes before a ship', find: "'aircraft' ? 30 : 60", replace: "'aircraft' ? 30 : 59" },
+  { ...touristRefund, name: 'Tourist refund wine tax at 30%', find: 'half * 29n', replace: 'half * 30n' },
+  { ...touristRefund, name: 'Tourist refund wine tax on the whole price', find: '[coefficient / 2n, exponent]', replace: '[coefficient, exponent]' },
+  { ...touristRefund, name: 'Tourist refund GST up to one tenth of the price', find: '(2n * cents + 11n) / 22n', replace: '(2n * cents + 11n) / 20n' },
+  { ...touristRefund, name: 'Tourist refund departures from 2 November 2025', find: 'Date.UTC(2025, 10, 1)', replace: 'Date.UTC(2025, 10, 2)' },
+  { ...touristRefund, name: 'Tourist refund late items left out of the unsettled total', find: "itemFailing.every((f) => f === 'within_60_days')", replace: 'itemFailing.length === 0' },
+  { ...touristRefund, name: 'Tourist refund wine without wine tax borne', find: "item.goods === 'wine' && item.wine_tax_borne", replace: "item.goods === 'wine'" },
+  { ...touristRefund, name: 'Tourist refund wine tax shown on wine without wine tax borne', find: " || !item.wine_tax_borne) return", replace: ') return' },
+  { ...touristRefund, name: 'Tourist refund unsettled total refused whatever else fails', find: 'failingConditions.length === 1 && ', replace: '' },
+  { ...touristRefund, name: 'Tourist refund form puts July in the earlier year', find: 'Number(parts[2]) < 7', replace: 'Number(parts[2]) <= 7' },
+  { ...touristRefund, name: 'Tourist refund 33-byte item amount', find: '.length <= 32', replace: '.length <= 33' },
+  { ...touristRefund, name: 'Tourist refund for crew in their employment', find: "!flag(field(fields, 'crew_or_in_charge_in_employment')", replace: "flag(field(fields, 'crew_or_in_charge_in_employment')" },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1513,6 +1544,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/tourist-refund-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
   'scripts/net-medical-expenses-engine-differential.json',
@@ -1535,6 +1567,7 @@ const SHARED = [
   'scripts/instant-asset-write-off-engine-differential.json',
   'scripts/leave-provisions-engine-differential.json',
   'scripts/gst-adjustments-engine-differential.json',
+  'scripts/gst-corrections-engine-differential.json',
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',

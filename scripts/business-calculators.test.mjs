@@ -791,6 +791,13 @@ Object.assign(ENGINE_LABELS, { leaveProvisions: { total: 'total leave provisions
 Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
+Object.assign(INPUTS, { gstCorrection: (worksheet, x) => calculations.gstCorrectionsInputsText(worksheet, x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+// The GST corrections rows write a date without its weekday, as the page does.
+const plainDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+Object.assign(ENGINE_LABELS, { gstCorrection: { may_correct: (v) => (v ? 'may be corrected' : 'may not be corrected'),
+  debit_error_time_limit: (v) => `time limit ${plainDay(v)}`, claimable: (v) => (v ? 'claimable' : 'not claimable'),
+  tax_invoice_needed: (v) => (v ? 'tax invoice needed' : 'no tax invoice needed'), entitlement_ends: (v) => `entitlement ends ${plainDay(v)}` } });
 
 // The deferred tax page's rows (its tests are with the page's other tests below).
 Object.assign(INPUTS, { deferredTax: (x) => calculations.deferredTaxInputsText(x,
@@ -829,6 +836,10 @@ Object.assign(ENGINE_LABELS, { smsfTax: { taxableIncome: 'taxable income', taxPa
   tradingStock: { closingValue: 'closing value', assessableIncrease: 'assessable increase', deduction: 'deduction' },
   prepayments: { deductionNow: 'deduction in the expenditure year', deductionLater: 'deduction in later years' },
   alcoholExcise: { exciseDuty: 'excise duty', netDuty: 'net duty' } });
+Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
+  gst_refund: 'GST refund', wine_tax_refund: 'wine tax refund', total_refund: 'total refund' } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1295,6 +1306,10 @@ Object.assign(FORM_CALLS, { rdTaxOffset: (f) => [calculations.rdFormInput((name)
 
 Object.assign(FORM_CALLS, { contractorEmployee: (f) => [calculations.contractorFormInput((name) => f[name] ?? '')] });
 
+Object.assign(FORM_CALLS, { gstCorrection: (f) => {
+  const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
+  return [worksheet, input];
+} });
 Object.assign(FORM_CALLS, { gstAdjustment: (f) => {
   const { worksheet, input } = calculations.gstFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -1310,6 +1325,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   tradingStock: (f) => [calculations.tradingStockFormInput((name) => f[name] ?? '')],
   prepayments: (f) => [calculations.prepaymentsFormInput((name) => f[name] ?? '')],
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -8472,4 +8488,304 @@ test('the leave, write-off and SMSF engines show a negative zero and refuse 40-d
     [['-0.00', '-0.00'], ['-0.00', '0.00'], ['0.00', '0.00'], ['-0.00', '-0.00']]);
   const fund = calculations.smsfTax({ ...shownCases['smsf-tax'].rows[0].call[0], no_tfn_contributions: '-0' }).amounts;
   assert.deepEqual([fund.no_tfn_contributions_tax, fund.gross_tax], ['-0.00', '21300.00']);
+});
+
+test('the GST corrections page agrees with the australian-accounting commands on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./gst-corrections-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at d1b4ecf /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 88);
+  assert.equal(cases.length, 408);
+  const engines = { 'gst-error-correction': calculations.gstErrorCorrection, 'gst-credit-time-limit': calculations.gstCreditTimeLimit };
+  let refused = 0;
+  let lawNotCommand = 0;
+  for (const { source, command, call, refused: code, command_result: commandSaid, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.throws(() => engines[command](call), { code }, source);
+      continue;
+    }
+    const { year, note, ...got } = engines[command](call);
+    assert.ok(note.length > 0, source);
+    assert.deepEqual({ period: year, ...got }, want, source);
+    if (commandSaid) {
+      // The command stops a debit error time limit on the due date's day of the month; from a month's last day the page
+      // runs to the later month's end (Acts Interpretation Act 1901 s 2G(2)).
+      lawNotCommand += 1;
+      assert.equal(new Date(Date.parse(`${call.earlier_return_due}T00:00:00Z`) + 86400000).getUTCDate(), 1, source);
+      assert.ok(commandSaid.debit_error_time_limit < want.debit_error_time_limit, source);
+    }
+  }
+  assert.equal(refused, 245);
+  assert.equal(lawNotCommand, 14);
+});
+
+// F2023L01284 s 6(b), read 29 November 2026: 'the earlier tax period started on or after 1 July 2012'.
+test('a GST error from a period starting 1 July 2012 meets the start condition and one from the day before does not', () => {
+  const failing = (start) => calculations.gstErrorCorrection({ error_kind: 'credit', earlier_period_start: start,
+    earlier_return_due: '2012-08-28', lodged: '2025-12-28', current_gst_turnover: '0', net_debit_errors: '0', within_period_of_review: true,
+    compliance_activity: false, commissioner_permits: false, already_corrected: false, reckless_or_intentional: false,
+    credit_ceased_under_division_93: false, unrefundable_under_section_105_65: false, year: '2025-26', scope_confirmed: true }).failing_conditions;
+  assert.deepEqual(failing('2012-07-01'), []);
+  assert.deepEqual(failing('2012-06-30'), ['period_started_from_1_july_2012']);
+});
+
+// Acts Interpretation Act 1901 ss 36(1) item 6 and 2G(2), read 29 November 2026: a period of months 'after' a due date
+// (F2023L01284 s 7 table; GST Act s 93-5(1)) starts the next day and ends immediately before the same day of the later
+// month, or at that month's end where it has no such day.
+const financialYear = (iso) => {
+  const [y, m] = iso.split('-').map(Number);
+  const first = m >= 7 ? y : y - 1;
+  return `${first}-${String(first + 1).slice(2)}`;
+};
+const nextDay = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+const gstDebit = (more) => calculations.gstErrorCorrection({ error_kind: 'debit', earlier_period_start: '2023-01-01',
+  earlier_return_due: '2025-02-28', lodged: '2025-12-28', current_gst_turnover: '1500000', net_debit_errors: '4000', within_period_of_review: true,
+  compliance_activity: false, commissioner_permits: false, already_corrected: false, reckless_or_intentional: false,
+  credit_ceased_under_division_93: false, unrefundable_under_section_105_65: false, scope_confirmed: true,
+  year: financialYear(more.lodged ?? '2025-12-28'), ...more });
+
+test('a debit error time limit runs to the last day the Acts Interpretation Act 1901 gives and not past it', () => {
+  const under = '1500000';
+  const over = '20000000';
+  for (const [due, turnover, last] of [['2025-02-28', under, '2026-08-31'], ['2025-02-28', over, '2026-02-28'],
+    ['2024-02-28', over, '2025-02-28'], ['2024-02-29', over, '2025-02-28'], ['2025-04-30', under, '2026-10-31'],
+    ['2025-01-29', under, '2026-07-29'], ['2025-01-30', under, '2026-07-30'], ['2025-01-31', under, '2026-07-31'],
+    ['2025-08-28', under, '2027-02-28'], ['2025-08-29', under, '2027-02-28'], ['2025-08-30', under, '2027-02-28'],
+    ['2025-08-31', under, '2027-02-28'], ['2024-10-28', under, '2026-04-28']]) {
+    const call = { earlier_return_due: due, current_gst_turnover: turnover };
+    const onLast = gstDebit({ ...call, lodged: last });
+    assert.deepEqual([onLast.debit_error_time_limit, onLast.may_correct], [last, true], `${due} lodged ${last}`);
+    assert.deepEqual(gstDebit({ ...call, lodged: nextDay(last) }).failing_conditions, ['within_time_limit'], `${due} lodged the day after ${last}`);
+  }
+  // 12 months after 28 February 2023 ends on 29 February 2024, a leap day.
+  assert.equal(gstDebit({ earlier_return_due: '2023-02-28', current_gst_turnover: over, lodged: '2024-07-01' }).debit_error_time_limit, '2024-02-29');
+});
+
+test('an input tax credit’s 4 years run to the last day the Acts Interpretation Act 1901 gives and not past it', () => {
+  const credit = (due, assessed) => calculations.gstCreditTimeLimit({ supply_value: '500', return_due: due, tax_invoice_held_from: '2024-01-01',
+    return_given: '2025-10-20', assessment_date: assessed, earlier_attributable_return_given: false, section_29_10_5_election: false,
+    supplier_review_ended_without_invoice: false, supplier_gst_accounted_for: 'none', special_attribution: false, section_93_10_exception: false,
+    year: '2025-26', scope_confirmed: true });
+  for (const [due, last] of [['2023-02-28', '2027-02-28'], ['2024-02-28', '2028-02-28'], ['2024-02-29', '2028-02-29'],
+    ['2025-01-31', '2029-01-31'], ['2025-04-30', '2029-04-30'], ['2021-10-28', '2025-10-28']]) {
+    const onLast = credit(due, last);
+    assert.deepEqual([onLast.entitlement_ends, onLast.claimable], [last, true], `${due} assessed ${last}`);
+    assert.deepEqual(credit(due, nextDay(last)).failing_conditions, ['within_4_years'], `${due} assessed the day after ${last}`);
+  }
+});
+
+// The year runs 1 July to 30 June, both days included; s 7(b) sets only a last day, so a return lodged on the earlier
+// return's due date is in time; the command takes a net sum up to $1,000,000,000,000 either side of nil, inclusive.
+// A refusal is returned as its code, so a mutation that refuses one of these fails an assertion.
+test('a GST correction takes 30 June in its year, a return lodged on the due date and a net sum of exactly $1e12', () => {
+  const outcome = (run) => {
+    try {
+      return run();
+    } catch (error) {
+      return error.code;
+    }
+  };
+  assert.equal(outcome(() => gstDebit({ lodged: '2026-06-30' }).may_correct), true);
+  assert.equal(outcome(() => calculations.gstCreditTimeLimit({ supply_value: '500', return_due: '2026-05-28', tax_invoice_held_from: '2026-05-01',
+    return_given: '2026-06-30', assessment_date: '2026-06-30', earlier_attributable_return_given: false, section_29_10_5_election: false,
+    supplier_review_ended_without_invoice: false, supplier_gst_accounted_for: 'none', special_attribution: false, section_93_10_exception: false,
+    year: '2025-26', scope_confirmed: true }).claimable), true);
+  assert.equal(outcome(() => gstDebit({ lodged: '2025-02-28' }).may_correct), true);
+  assert.deepEqual(outcome(() => gstDebit({ net_debit_errors: '1000000000000' }).failing_conditions), ['below_value_limit']);
+  assert.equal(outcome(() => gstDebit({ net_debit_errors: '-1000000000000' }).may_correct), true);
+  assert.throws(() => gstDebit({ net_debit_errors: '1000000000000.01' }), { code: 'input.signed_amount_invalid' });
+});
+
+test('the GST corrections page states the example its form works on arrival', () => {
+  const html = calculatorInclude('gst-corrections');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.gstCorrectionsResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+});
+
+test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
+  assert.throws(() => calculations.gstCorrection('vat', {}), { message: 'Choose what to work out.' });
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('gst-corrections'));
+  const result = (more) => calculations.gstCorrectionsResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const debit = result({});
+  assert.deepEqual(debit.rows, [['Debit error time limit', '31 August 2026'], ['Correct in the later GST return', 'Yes'],
+    ['Debit error value limit (less than)', '$12,500.00'], ['Conditions not met', 'None']]);
+  assert.equal(debit.principal, 1);
+  assert.equal(debit.tables.conditions.length, 8);
+  const credit = result({ 'ec-kind': 'credit', 'ec-review': 'no' });
+  assert.deepEqual(credit.rows, [['Correct in the later GST return', 'No'], ['Conditions not met', 'within period of review']]);
+  assert.equal(credit.principal, 0);
+  assert.match(credit.inputs, /^2025-26 credit error; .*lodged 28 December 2025; outside the period of review, no compliance activity notified, not corrected before, not a credit ceased under Division 93, not an amount kept under section 105-65$/);
+  assert.match(result({ 'ec-review': 'yes', 'ec-compliance': 'yes', 'ec-permits': 'yes', 'ec-corrected': 'yes', 'ec-reckless': 'yes',
+    'ec-division-93': 'yes', 'ec-105-65': 'yes' }).inputs, /net debit errors \$4,000\.00; within the period of review, compliance activity notified and correction permitted in writing, already corrected, reckless or intentional, a credit ceased under Division 93, an amount kept under section 105-65$/);
+  assert.match(result({ 'ec-compliance': 'yes' }).inputs, /; within the period of review, compliance activity notified, not corrected before, not reckless/);
+  const late = result({ worksheet: 'credit-time-limit', 'ctl-held-from': '', 'ctl-assessed': '2029-10-29' });
+  assert.deepEqual(late.rows, [['Entitlement ends (4 years after the due date)', '28 October 2029'], ['Claim the credit in this return', 'No'],
+    ['Tax invoice needed', 'Yes, the supply is over $75'], ['Conditions not met', 'tax invoice held; within 4 years']]);
+  assert.equal(late.principal, 1);
+  assert.match(late.inputs, /no tax invoice held, .*; no earlier attributable return, no section 29-10\(5\) election, supplier’s period of review not ended without a tax invoice$/);
+  const credits = (more) => result({ worksheet: 'credit-time-limit', 'ctl-earlier': 'yes', 'ctl-election': 'yes', 'ctl-review-ended': 'yes', ...more }).inputs;
+  assert.match(credits({ 'ctl-supplier-gst': 'full' }), /; an earlier attributable return given, a section 29-10\(5\) election, supplier’s period of review ended without a tax invoice and its GST accounted for in full$/);
+  assert.match(credits({}), /its GST accounted for nil$/);
+  const small = result({ worksheet: 'credit-time-limit', 'ctl-supply': '75' });
+  assert.equal(small.rows[2][1], 'No, the supply is $75 or less');
+  assert.match(small.inputs, /tax invoice held from 15 September 2025/);
+  assert.doesNotMatch(small.note, /this command/);
+});
+
+// A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
+const trsRefusal = (claim) => { try { claim(); return null; } catch (e) { return e.code; } };
+
+test('the tourist refund engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./tourist-refund-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at a95e9ea /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 74);
+  assert.equal(cases.length, 482);
+  // Stated differences from the command, each tested: the page shows nil wine tax for wine on which wine tax was not
+  // borne (the command works 29% of half its price), and refuses the $300 total as unsettled only when it decides the
+  // claim, after reading the departure facts (the command refuses before, whatever else fails).
+  const wineDiffers = [];
+  const unsettledDiffers = [];
+  let refused = 0;
+  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+    if (code === 'tourist_refund.threshold_unsettled' && trsRefusal(() => calculations.touristRefund(call)) !== code) {
+      unsettledDiffers.push(source);
+      const got = trsRefusal(() => calculations.touristRefund(call)) ?? calculations.touristRefund(call);
+      if (typeof got === 'string') assert.equal(got, 'tourist_refund.fact_invalid', source);
+      else {
+        assert.ok(got.failing_conditions.length > 1 && got.failing_conditions.includes('purchase_threshold'), source);
+        assert.equal(got.amounts.total_refund, '0.00', source);
+      }
+      continue;
+    }
+    if (code) {
+      refused += 1;
+      assert.throws(() => calculations.touristRefund(call), { code }, source);
+      continue;
+    }
+    const nil = want.items.map((row, i) => (call.items[i].goods === 'wine' && !call.items[i].wine_tax_borne ? { ...row, wine_tax_borne: '0' } : row));
+    if (JSON.stringify(nil) !== JSON.stringify(want.items)) wineDiffers.push(source);
+    const { year, ...got } = calculations.touristRefund(call);
+    assert.deepEqual({ period: year, ...got }, { ...want, items: nil }, source);
+  }
+  assert.deepEqual(wineDiffers, ['AA test 27', 'seeded 42', 'seeded 378']);
+  assert.equal(unsettledDiffers.length, 16);
+  assert.equal(refused, 290);
+});
+
+// GST Regulations 2019 (F2025C01015) regs 168-5.04, 168-5.09 and 168-5.10(3), read 29 November 2026: at least $300 from
+// one registered entity, exported within 60 days after acquisition, compliance at least 30 minutes (aircraft) or 60
+// minutes (ship) before the scheduled departure; WET Regulations 2019 reg 25-5.03: 29% of half the GST-inclusive price.
+const trsItem = (date, price, gst, goods = 'general') => ({ date, price, gst, goods, taxable_supply: true, tax_invoice: true,
+  partly_consumed: false, ...(goods === 'wine' ? { wine_tax_borne: true, wine_tax_refunded_or_credited: false } : {}) });
+const trsClaim = (items, overrides = {}) => calculations.touristRefund({ departure_date: '2026-03-20', departing_by: 'aircraft',
+  crew_or_in_charge_in_employment: false, trs_port: true, accompanied_baggage: true, minutes_before_departure: 45,
+  verification_complied: true, acquired_by_traveller: true, supplier_registered: true, items, year: '2025-26',
+  scope_confirmed: true, ...overrides });
+
+test('the tourist refund threshold is $300 from one supplier: $299.99 fails and $300.00 qualifies', () => {
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2026-03-10', '300.00', '27.27')])), null);
+  assert.deepEqual(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '149.99', '13.64')]).failing_conditions,
+    ['purchase_threshold']);
+  assert.equal(trsClaim([trsItem('2026-03-10', '150.00', '13.64'), trsItem('2026-03-11', '150.00', '13.64')]).amounts.gst_refund, '27.28');
+});
+
+test('goods qualify when exported 60 days after acquisition and not 61', () => {
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2026-01-19', '330.00', '30.00')])), null);
+  assert.deepEqual(trsClaim([trsItem('2026-01-19', '330.00', '30.00')]).failing_conditions, []);
+  assert.deepEqual(trsClaim([trsItem('2026-01-18', '330.00', '30.00'), trsItem('2026-03-10', '330.00', '30.00')]).items[0]
+    .failing_conditions, ['within_60_days']);
+  assert.throws(() => trsClaim([trsItem('2026-01-18', '200.00', '18.18'), trsItem('2026-03-10', '100.00', '9.09')]),
+    { code: 'tourist_refund.threshold_unsettled' });
+});
+
+test('the claim is made at least 30 minutes before a flight and 60 before a ship', () => {
+  const failing = (by, minutes) => trsClaim([trsItem('2026-03-10', '330.00', '30.00')], { departing_by: by,
+    minutes_before_departure: minutes }).failing_conditions;
+  assert.deepEqual([failing('aircraft', 30), failing('aircraft', 29), failing('ship', 60), failing('ship', 59)],
+    [[], ['presented_in_time'], [], ['presented_in_time']]);
+});
+
+test('wine refunds 29% of half its GST-inclusive price, and departures start on 1 November 2025', () => {
+  const r = trsClaim([trsItem('2026-03-10', '330.00', '30.00'), trsItem('2026-03-10', '100.00', '9.09', 'wine')]);
+  assert.deepEqual(r.amounts, { qualifying_price: '430.00', gst_refund: '39.09', wine_tax_refund: '14.50', total_refund: '53.59' });
+  assert.equal(r.items[1].wine_tax_borne, '14.5000');
+  assert.equal(trsRefusal(() => trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-11-01' })), null);
+  assert.equal(trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-11-01' }).eligible, true);
+  assert.throws(() => trsClaim([trsItem('2025-10-01', '330.00', '30.00')], { departure_date: '2025-10-31' }),
+    { code: 'tourist_refund.departure_not_covered' });
+});
+
+// The command reads an item amount only from a decimal string of at most 32 characters.
+test('a tourist refund item amount longer than 32 characters is refused', () => {
+  assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(27)}`, '30.00')]), { code: 'input.amount_invalid' });
+  assert.equal(trsClaim([trsItem('2026-03-10', `330.00${' '.repeat(26)}`, '30.00')]).eligible, true);
+});
+
+test('the 32-character limit on a tourist refund item amount counts UTF-8 bytes, as the command does', () => {
+  assert.throws(() => trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(14)}`, '30.00')]), { code: 'input.amount_invalid' });
+  assert.equal(trsClaim([trsItem('2026-03-10', `330.00${'\u00a0'.repeat(13)}`, '30.00')]).eligible, true);
+});
+
+test('the tourist refund page states the example its form works on arrival', () => {
+  const html = calculatorInclude('tourist-refund');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = calculations.touristRefundResult((name) => fields[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(result.rows[0], ['Total refund', '$53.59']);
+  assert.deepEqual(result.tables.items, [['Item 1', 'Yes', 'None', '$0.00'], ['Item 2', 'Yes', 'None', '$14.50']]);
+  assert.equal(result.tables.conditions.length, 8);
+  assert.ok(result.tables.conditions.every(([, met]) => met === 'Met'));
+});
+
+test('the tourist refund page leaves out an empty item row and shows each failing condition', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('tourist-refund'));
+  const result = (more) => calculations.touristRefundResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const general = result({ 'goods-2': '', crew: 'yes', 'consumed-1': 'yes' });
+  assert.equal(general.inputs.includes('item 2'), false);
+  assert.deepEqual(general.rows.at(-1), ['Conditions not met', 'not crew or in charge; purchase threshold']);
+  assert.deepEqual(general.tables.items, [['Item 1', 'No', 'not partly consumed', '$0.00']]);
+  assert.deepEqual(general.tables.conditions.map(([, met]) => met), ['Met', 'Met', 'Not met', 'Met', 'Met', 'Met', 'Met', 'Not met']);
+  const third = calculations.touristRefundFormInput((name) => ({ ...form, 'goods-3': 'other_alcohol', 'date-3': '2026-03-11', 'price-3': '50.00',
+    'gst-3': '4.54', 'taxable-3': 'yes', 'invoice-3': 'yes', 'consumed-3': 'no' })[name] ?? '');
+  assert.deepEqual(third.items[2], { date: '2026-03-11', price: '50.00', gst: '4.54', goods: 'other_alcohol', taxable_supply: true, tax_invoice: true,
+    partly_consumed: false });
+  assert.equal(calculations.touristRefundFormInput((name) => ({ ...form, minutes: '4.5' })[name] ?? '').minutes_before_departure, '4.5');
+  assert.throws(() => result({ minutes: '' }), { code: 'tourist_refund.fact_invalid' });
+});
+
+test('the tourist refund page shows nil wine tax for wine on which wine tax was not borne, as a stated difference', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = formDefaults(calculatorInclude('tourist-refund'));
+  const page = calculations.touristRefundResult((name) => ({ ...form, 'borne-2': 'no' })[name] ?? '', aud);
+  assert.deepEqual(page.tables.items[1], ['Item 2', 'No', 'goods kind', '$0.00']);
+  assert.deepEqual(page.rows[0], ['Total refund', '$30.00']);
+  const wine = trsItem('2026-03-10', '100.00', '9.09', 'wine');
+  assert.equal(trsClaim([trsItem('2026-03-10', '330.00', '30.00'), { ...wine, wine_tax_borne: false }]).items[1].wine_tax_borne, '0');
+  assert.equal(trsClaim([trsItem('2026-03-10', '330.00', '30.00'), wine]).items[1].wine_tax_borne, '14.5000');
+});
+
+// GST Regulations reg 168-5.06: crew fail the claim whatever the $300 reading, so late items alone are not refused.
+test('crew with only late items fail the crew condition; a claim otherwise met with only late items is refused as unsettled', () => {
+  const late = [trsItem('2026-01-18', '330.00', '30.00')];
+  const crew = trsClaim(late, { crew_or_in_charge_in_employment: true });
+  assert.deepEqual(crew.failing_conditions, ['not_crew_or_in_charge', 'purchase_threshold']);
+  assert.equal(crew.amounts.total_refund, '0.00');
+  assert.equal(trsRefusal(() => trsClaim(late)), 'tourist_refund.threshold_unsettled');
+  assert.equal(trsRefusal(() => trsClaim(late, { departing_by: 'train' })), 'tourist_refund.fact_invalid');
+});
+
+test('the tourist refund form takes the financial year from the departure day', () => {
+  const form = formDefaults(calculatorInclude('tourist-refund'));
+  const year = (departure) => calculations.touristRefundFormInput((name) => ({ ...form, departure })[name] ?? '').year;
+  assert.deepEqual([year('2026-06-30'), year('2026-07-01'), year('2099-12-31'), year('')], ['2025-26', '2026-27', '2099-00', '2025-26']);
+  assert.equal(Object.hasOwn(form, 'year'), false);
+  const blank = calculations.touristRefundFormInput((name) => ({ ...form, departure: '' })[name] ?? '');
+  assert.throws(() => calculations.touristRefund(blank), { code: 'input.date_invalid' });
 });

@@ -632,6 +632,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'luxury-car-tax':
             result = calculate.luxuryCarTaxResult(value, aud);
             break;
+          case 'tourist-refund':
+            result = calculate.touristRefundResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'wine-equalisation-tax':
             result = calculate.wineEqualisationTaxResult(value, aud);
             showTables(result.tables);
@@ -711,6 +715,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'gst-corrections':
+            result = calculate.gstCorrectionsResult(value, aud);
             showTables(result.tables);
             break;
           case 'smsf-tax':

@@ -237,7 +237,7 @@ fn release_claims() {
         replace_file(
             site.path(),
             MCP_REL,
-            "\"softwareVersion\": \"0.13.0\"",
+            "\"softwareVersion\": \"0.14.0\"",
             "\"softwareVersion\": \"0.2.0\"",
         );
         expect_failure(
@@ -396,7 +396,7 @@ fn release_claims() {
         // The limitations page names the real published release; name the documented one.
         rewrite(site.path(), "tools/limitations/index.html", |t| {
             t.replace(
-                "aus-accounting-mcp 0.13.0, pins",
+                "aus-accounting-mcp 0.14.0, pins",
                 "aus-accounting-mcp 0.9.0, pins",
             )
         });
@@ -942,7 +942,12 @@ fn checker_pin(record: &Json) -> String {
 /// The wording the MCP page kept after the registry caught up on 15 November 2026.
 #[test]
 fn an_unrecorded_registry_lag_is_rejected() {
-    let record = current_record();
+    let mut record = current_record();
+    remove(
+        &mut record,
+        &["components", MCP, "published"],
+        "registry_lag",
+    );
     let version = published(&record, "version");
     let stale = format!(
         "The current published release is aus-accounting-mcp/v{version}, verified on GitHub \

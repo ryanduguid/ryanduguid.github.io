@@ -1,0 +1,83 @@
+# Tourist refund calculator: GST and wine tax under the TRS
+
+Source: https://duguid.com.au/tools/business-calculators/tourist-refund/
+
+> Test a tourist refund scheme claim for goods bought from one supplier: the $300 total, 60 days, the verification deadline, and the GST and wine tax refunded.
+
+# Tourist refund calculator
+
+Whether a traveller can claim back the GST and wine tax on goods taken out of Australia, and the refund.
+
+Published 29 November 2026. Last checked 29 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A traveller’s claim
+
+Departure day
+
+Leaving on An aircraft A ship
+
+Minutes before the scheduled departure you complete the TRS verification
+
+Leaving in your job as crew, or in charge, of the aircraft or ship No Yes
+
+Leaving at an airport or seaport where the scheme is run No Yes
+
+Taking the goods with you as accompanied baggage No Yes
+
+Presenting the tax invoice and what an officer asks for, with checked goods’ invoices endorsed No Yes
+
+You bought the goods yourself No Yes
+
+The supplier is registered for GST No Yes
+
+## Items from the supplier
+
+Item 1 GoodsGoods other than alcohol or tobacco Wine Another alcoholic drink Tobacco or a tobacco product Day bought Price paid including GST (AUD) GST on the tax invoice (AUD) A taxable supplyNo Yes With a tax invoiceNo Yes Partly consumed when you leaveNo Yes
+
+Item 2 (optional) GoodsNo item Goods other than alcohol or tobacco Wine Another alcoholic drink Tobacco or a tobacco product Day bought Price paid including GST (AUD) GST on the tax invoice (AUD) A taxable supplyNo Yes With a tax invoiceNo Yes Partly consumed when you leaveNo Yes Wine tax Wine tax was borne on the wineNo Yes Wine tax on it was refunded or creditedNo Yes
+
+Item 3 (optional) GoodsNo item Goods other than alcohol or tobacco Wine Another alcoholic drink Tobacco or a tobacco product Day bought Price paid including GST (AUD) GST on the tax invoice (AUD) A taxable supplyNo Yes With a tax invoiceNo Yes Partly consumed when you leaveNo Yes
+
+Calculate
+
+Enter each fact as established. The amounts are what the scheme refunds before any rounding for cash.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST. Total refund $53.59 GST refund $39.09 Wine tax refund $14.50 Price of the qualifying items $430.00 Conditions not met None The refund is the unrounded statutory amount displayed to the cent under this worksheet's presentation policy, not a verified ABF settlement amount, and is not rounded for cash: regs 168-5.11 and 25-5.04 round a cash payment to the nearest 5 cents, reg 168-5.14 allows cash only at an airport facility for $200 or less including wine tax, and the ABF states that it does not pay TRS refunds in cash.
+
+## How the tourist refund calculator works
+
+The calculator tests one traveller’s claim under the tourist refund scheme (TRS) for goods bought from one registered supplier, with each condition and its authority. An item qualifies when its supply is taxable, it is not tobacco, a tobacco product or an alcoholic drink other than wine on which wine tax was borne, it is not partly consumed when you leave, it has a tax invoice and you leave within 60 days after the day you bought it. The qualifying items must cost at least $300 including GST in total. You must buy the goods yourself, leave at an airport or seaport where the scheme is run other than in your job as crew or in charge of the aircraft or ship, take the goods as accompanied baggage and complete the verification at least 30 minutes before an aircraft’s scheduled departure or 60 minutes before a ship’s. When every condition is met, the refund is the GST on each qualifying item’s tax invoice, plus for wine the wine tax taken to be borne: 29% of half the price paid including GST.
+
+## What the tourist refund calculator does not cover
+
+The scheme refunds tax on goods, so the calculator does not cover services. It refuses departures before 1 November 2025 or outside 2025-26 and 2026-27, wine whose wine tax was refunded or credited, GST above one eleventh of an item’s price, and a total that reaches $300 only with items bought more than 60 days before you leave. It does not work the route for residents of an external Territory, purchases from more than one supplier, or the rounding to 5 cents of a cash payment; the Australian Border Force states that it does not pay refunds in cash. Crew working on the aircraft or ship, partly consumed goods, tobacco and alcohol other than wine are shown as failing a condition. It takes each tax invoice as valid when you say so: one for $1,000 or more must show the buyer’s identity (GST Act s 29-70(1)(c)(ii)), and the Australian Border Force asks for your name as it appears on your passport. The calculator tests only the regulations’ latest time, not the Australian Border Force’s window of 1 to 4 hours before a ship’s departure, and does not ask whether you bought for a business, which the Australian Border Force refuses. If you bring the goods back to Australia, you must declare them on arrival, and GST or duty may be payable above the passenger concession. This is general information: the Australian Border Force decides each claim at its TRS facility.
+
+## Worked example
+
+A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bought for themselves from one registered supplier $330.00 of general goods with $30.00 GST on 10 March 2026. They also bought $100.00 of wine with $9.09 GST on 10 March 2026, with wine tax borne and not refunded or credited. The goods were a taxable supply, not partly consumed and bought with a valid tax invoice, as was the wine (taxable, not partly consumed, with a valid tax invoice); together they cost $430.00 including GST, above the scheme’s minimum. Carrying the goods on board and presenting them and the invoices 45 minutes before the flight, the traveller gets $53.59: the GST of $39.09 and $14.50 of wine tax, which the wine tax regulations take as borne on half the wine’s price. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Tourist refund calculator
+
+Case | Inputs | Result
+$330 of general goods and $100 of wine: GST and wine tax refunded | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Eligible, qualifying price $430.00, GST refund $39.09, wine tax refund $14.50, total refund $53.59
+$299.99 from the supplier: below the $300 total | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $299.99 with $27.27 GST | Not eligible, total refund $0.00
+$300.00 from the supplier: qualifies | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $300.00 with $27.27 GST | Eligible, total refund $27.27
+Bought 60 days before leaving: qualifies | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 19 January 2026, $330.00 with $30.00 GST | Eligible, total refund $30.00
+An item bought 61 days before leaving is left out of the refund | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 45 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 general bought 18 January 2026, $100.00 with $9.09 GST | Eligible, total refund $30.00
+Verified 30 minutes before a flight: in time | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 30 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Eligible, total refund $53.59
+Verified 29 minutes before a flight: too late | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 29 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
+Verified 59 minutes before a ship sails: too late | 2025-26; leaving by ship on 20 March 2026, at the TRS facility 59 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
+
+One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 71 business calculators: https://duguid.com.au/tools/business-calculators/

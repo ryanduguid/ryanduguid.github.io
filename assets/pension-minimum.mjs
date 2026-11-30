@@ -84,7 +84,8 @@ export function pensionMinimum(given) {
   const age = whole(input.get('age'), 150);
   if (age === null) refuse('input.age_invalid', 'Enter the age in whole years, from 0 to 150.');
   const second = Number(year.slice(0, 4)) + 1;
-  const daysInYear = second % 4 === 0 && (second % 100 !== 0 || second % 400 === 0) ? 366 : 365;
+  // Every year from 2024-25 to 2027-28 ends in a year whose leap rule is divisibility by 4.
+  const daysInYear = second % 4 === 0 ? 366 : 365;
   const days = whole(input.get('days'), daysInYear);
   if (days === null || days < 1) refuse('input.day_count_invalid', `Enter the days from 1 to ${daysInYear} for ${year}.`);
   const factor = /** @type {bigint} */ (PENSION_FACTORS.find(([lowest]) => age >= lowest)?.[1]);
@@ -104,7 +105,8 @@ export function pensionMinimumFormInput(value) {
   const year = value('year');
   const start = Number(year.slice(0, 4));
   const second = start + 1;
-  const daysInYear = second % 4 === 0 && (second % 100 !== 0 || second % 400 === 0) ? 366 : 365;
+  // Every year from 2024-25 to 2027-28 ends in a year whose leap rule is divisibility by 4.
+  const daysInYear = second % 4 === 0 ? 366 : 365;
   const started = value('started').trim();
   const days = started === '' ? daysInYear : Math.round((Date.UTC(second, 5, 30) - Date.parse(`${started}T00:00:00Z`)) / 86400000) + 1;
   const age = value('age').trim();
