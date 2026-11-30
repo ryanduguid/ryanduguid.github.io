@@ -408,7 +408,7 @@ Source: https://duguid.com.au/tools/business-calculators/consolidation-eliminati
 
 Consolidate a parent and its subsidiary under AASB 10, with each elimination journal.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 30 November 2026. Last checked 1 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
