@@ -78,7 +78,7 @@
         "0.10.0 adds validate_bsb_format and validate_account_number_format. Its tax worksheets run the separately installed australian-tax-calculators 1.0.0 executable instead of the Python 0.2.0 package; without it they refuse and every other tool works as before. contribution_caps reports a smaller carry_forward_applied in some cases. Other engine pins are unchanged.",
         "0.11.0 advertises 66 calculator worksheet kinds with calculators 1.1.0, verifies the calculator executable by SHA-256 and pins lodgment-calendar 0.2.0.",
         "0.12.0 advertises 102 calculator worksheet kinds with calculators 1.2.0, moves to AGPL-3.0-or-later and is published as latest on the official MCP Registry.",
-        "0.13.0 advertises 148 calculator worksheet kinds with calculators 1.4.0, adds find_citing_provisions and itr_label for 29 tools, and is published as latest on the official MCP Registry. Engine pins other than the calculators are unchanged.",
+        "0.13.0 advertises 148 calculator worksheet kinds with calculators 1.4.0 and adds find_citing_provisions and itr_label for 29 tools. It was published to the official MCP Registry. Engine pins other than the calculators are unchanged.",
         "0.14.0 advertises 179 worksheet kinds with calculators 2.0.0, including the franking account rollover correction. Other engine pins are unchanged."
       ]
     },
