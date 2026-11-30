@@ -465,7 +465,7 @@
       "41503c666e06b658cb23cf9bee82d9b570549de5be2c35fc4627f6797e06d303"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "17b0cd5e6df8e97c08bbdea31b9155e45e450f16f54207fbd3e9f89427375752"
+      "57566ac8b4095aac1478a5dcc2c02b7befc8312b55fb3e8fc8de61ff79bb7f76"
     ],
     "tools/xero-trial-balance/index.html": [
       "387943ac9a8d6081a5fcb9176c65ceeb5820c439589df7b81f019236a1031881"
@@ -482,7 +482,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "c9805cc6d321d53dc78afda1f8dea8781a704d34e45122f7bb40f314dae248c9"
+    "sitemap.xml": "85a56ae0c4aedb54531de93919c9793718f2a45978b5a562d88a38ed69b1c0eb"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
