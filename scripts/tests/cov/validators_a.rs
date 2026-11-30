@@ -345,6 +345,10 @@ fn check_site_covers_selection_git_and_main_with_host() {
         2
     );
     assert_eq!(
+        check_site::run(clean_site.path(), &s(&["--ci-metadata-only"])).unwrap(),
+        0
+    );
+    assert_eq!(
         check_site::main_with(clean_site.path(), &s(&["--offline"]), &mut host).unwrap(),
         0
     );
@@ -387,6 +391,15 @@ fn check_site_reports_an_incomplete_build_and_a_failed_git_read() {
         host.git().run(&["rev-parse", "--verify", "HEAD"], false),
         Err(GitError::Called)
     );
+
+    let missing = source.path().join("missing");
+    assert_eq!(
+        check_site::System::new(&missing)
+            .git()
+            .run(&["status"], false),
+        Err(GitError::Os)
+    );
+    assert!(check_site::System::new(&missing).build().is_err());
 }
 
 #[cfg(unix)]
