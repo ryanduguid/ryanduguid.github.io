@@ -358,6 +358,8 @@ test('company tax tool returns the page worked example and passes the form’s s
 // The foreign surcharge page's example: Revenue NSW's 9% of $1,000,000 and 5% of $1,200,000.
 test('foreign surcharge tool returns the page worked example and refuses what the page refuses', async () => {
   const tool = tools['foreign-surcharge'];
+  // The page lists the NSW transitional trust rules as not covered; the tool says so too.
+  assert.match(tool.description, /Duties Act 1997 Sch 1 cl 139\(3\) and \(4\); Land Tax Management Act 1956 Sch 2 cl 66\(3\) and \(4\)/);
   const r = await tool.execute({ place: 'AU-NSW', buyer: 'individual', status: 'other', use: 'residential', value: 1000000,
     share: 1000000, landValue: 1200000 });
   assert.deepEqual([r.dutySurchargeRatePercent, r.dutySurcharge, r.landTaxSurcharge, r.currency], [9, '90000.00', '60000.00', 'AUD']);

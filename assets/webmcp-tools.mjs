@@ -347,7 +347,10 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
     + 'surcharge for a full year, in one Australian state or territory, each with that jurisdiction\'s own test of whether the '
     + 'buyer is foreign, worded as the result. The Northern Territory charges neither, the ACT no duty surcharge, and Western '
     + 'Australia and South Australia no land tax surcharge. It does not work out exemptions, refunds or relief, which each '
-    + 'Commissioner decides, or the status of a partner or retirement visa holder. An explicit FIRB application gives the 2026-27 '
+    + 'Commissioner decides, or the status of a partner or retirement visa holder. A New South Wales discretionary trust a foreign '
+    + 'person could benefit from is treated as foreign without the transitional rules that exempt some discretionary and Australian '
+    + 'testamentary trusts (Duties Act 1997 Sch 1 cl 139(3) and (4); Land Tax Management Act 1956 Sch 2 cl 66(3) and (4), with '
+    + 'Land Tax Act 1956 s 5D). An explicit FIRB application gives the 2026-27 '
     + 'residential land fee. The federal approval requirement, lower fee rules, waivers and concessions are outside the calculation.',
   inputSchema: record({
     place: choice(SURCHARGE_PLACES, 'State or territory, for example "AU-NSW".'),
