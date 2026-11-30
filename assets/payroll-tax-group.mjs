@@ -85,7 +85,7 @@ function items(value, name) {
 function keys(item, what, allowed) {
   if (item === null || typeof item !== 'object' || Array.isArray(item)) invalid(`Each of ${what} must be an object.`);
   const record = /** @type {Record<string, unknown>} */ (item);
-  const extra = Object.keys(record).sort().find((key) => !allowed.includes(key));
+  const extra = Object.keys(record).sort((a, b) => Number(a > b) - Number(a < b)).find((key) => !allowed.includes(key));
   if (extra !== undefined) refuse('input.field_unknown', `${what} does not take ${extra}; it takes ${allowed.join(', ')}.`);
   return record;
 }
@@ -397,7 +397,10 @@ export function saPhased(over, exponent) {
   while (coefficient % d !== 0n) [coefficient, exp] = [coefficient * 10n, exp - 1];
   coefficient /= d;
   while (exp > exponent) [coefficient, exp] = [coefficient * 10n, exp - 1];
-  return decimalString(coefficient * 495n, exp - 4).replace(/0+$/, '');
+  const text = decimalString(coefficient * 495n, exp - 4);
+  let end = text.length;
+  while (text[end - 1] === '0') end -= 1;
+  return text.slice(0, end);
 }
 
 /** Python's str() of a Decimal below 1 with this coefficient (at least 2 digits) and exponent.
@@ -411,22 +414,23 @@ function decimalString(coefficient, exponent) {
 
 const PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
 
-/**
- * The command's result for a call, or a thrown refusal with its code.
- * @param {Record<string, unknown> | null} call
- */
-export function payrollTaxGroup(call) {
-  const fields = readFields(call, 'payroll-tax-group', PARAMS, OPTIONAL);
-  const period = scope(fields, PAYROLL_GROUP_YEARS);
-  const place = /** @type {string} */ (field(fields, 'jurisdiction').value);
-  if (!PLACES.includes(place)) refuse('payroll_tax_group.jurisdiction_invalid', 'jurisdiction must be nsw, vic, qld, wa, sa, tas, act or nt.');
+/** The persons the commissioner excluded, refusing a related body corporate of another member (Queensland: of a
+ * member not also excluded).
+ * @param {Map<string, import('./aa-command.mjs').Field>} fields @param {Index} index @param {Facts} f
+ * @param {string} place @param {Person[]} persons */
+function exclusions(fields, index, f, place, persons) {
   const act = ACTS[place];
-  if (!flag(field(fields, 'employed_all_year').value, 'employed_all_year')) {
-    refuse('payroll_tax_group.part_year', `A group whose members paid wages for only part of the year is not worked: each Act scales the group's threshold by the days on which a member paid wages (C / FY)${act.giw ? `, and C is not an input (${act.name} Sch 1 cl 7)` : ''}.`);
+  const excluded = named(index, field(fields, 'exclusions').value, 'exclusions');
+  for (const x of excluded) {
+    const barred = f.related.some(([a, b]) => (a === x || b === x) && (place !== 'qld' || !excluded.includes(a === x ? b : a)));
+    if (barred) refuse('payroll_tax_group.exclusion_barred', `${persons[x].id} cannot be excluded: it is a related body corporate of another member, and ${act.name} ${act.sections[5]} bars that.`);
   }
-  const allowedArg = field(fields, 'annual_calculation_allowed').value;
-  if (allowedArg !== undefined && place !== 'nt') invalid('annual_calculation_allowed is taken in the Northern Territory only (Payroll Tax Act 2009 (NT) Sch 1 cl 9(1)(c)).');
-  const allowed = allowedArg === undefined ? null : flag(allowedArg, 'annual_calculation_allowed');
+  return excluded;
+}
+
+/** The persons, refusing an id listed twice, and their index.
+ * @param {Map<string, import('./aa-command.mjs').Field>} fields */
+function readPersons(fields) {
   /** @type {Person[]} */
   const persons = [];
   const places = new Map();
@@ -436,22 +440,13 @@ export function payrollTaxGroup(call) {
     places.set(p.id, persons.length);
     persons.push(p);
   }
-  const index = new Index(places);
-  const f = facts(persons, index, fields);
-  const employer = index.of(field(fields, 'employer').value);
-  const excluded = named(index, field(fields, 'exclusions').value, 'exclusions');
-  for (const x of excluded) {
-    const barred = f.related.some(([a, b]) => (a === x || b === x) && (place !== 'qld' || !excluded.includes(a === x ? b : a)));
-    if (barred) refuse('payroll_tax_group.exclusion_barred', `${persons[x].id} cannot be excluded: it is a related body corporate of another member, and ${act.name} ${act.sections[5]} bars that.`);
-  }
-  const out = persons.map((_, i) => excluded.includes(i));
-  const groups = form(f, out);
-  const members = groups.members(employer);
-  if (out[employer] || members.length < 2) refuse('payroll_tax_group.not_grouped', `${persons[employer].id} is not a member of a group on these facts: use payroll-tax.`);
-  if (act.giw) {
-    const unstated = members.find((p) => !persons[p].interstateStated);
-    if (unstated !== undefined) invalid(`${persons[unstated].id}'s interstate_wages is not stated: ${act.name} Sch 1 cl 7 counts the group's actual interstate wages (GIW), so state "0.00" where a member paid none.`);
-  }
+  return { persons, index: new Index(places) };
+}
+
+/** The group's designated group employer, or null; 2 or a non-member refuse.
+ * @param {Map<string, import('./aa-command.mjs').Field>} fields @param {Index} index @param {Groups} groups
+ * @param {number[]} members @param {Person[]} persons */
+function designated(fields, index, groups, members, persons) {
   const root = groups.root(members[0]);
   /** @type {number | null} */
   let dge = null;
@@ -463,24 +458,32 @@ export function payrollTaxGroup(call) {
     if (dge !== null) refuse('payroll_tax_group.dge_conflict', 'A group has only one designated group employer; 2 are stated for this group.');
     dge = p;
   }
-  const orderArg = field(fields, 'excess_deduction_order').value;
-  /** @type {number[]} */
-  let order = [];
-  if (orderArg !== undefined) {
-    order = Array.isArray(orderArg) ? orderArg.map((id) => index.of(id)) : [-1];
-    const fits = place === 'qld' && dge !== null
-      && order.every((p) => members.includes(p) && p !== dge && persons[p].taxable[0] !== 0n)
-      && order.every((p, i) => !order.slice(0, i).includes(p));
-    if (!fits) refuse('payroll_tax_group.excess_order_invalid', 'excess_deduction_order applies in Queensland only, with a designated group employer, and must name other members of its group with Queensland taxable wages, each once (Payroll Tax Act 1971 (Qld) s 46).');
-  }
-  if (dge === null && place === 'sa') refuse('payroll_tax_group.no_dge_unsettled', 'A South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one.');
+  return dge;
+}
 
+/** Queensland's order for the members sharing the excess deduction (s 46).
+ * @param {Map<string, import('./aa-command.mjs').Field>} fields @param {Index} index @param {string} place
+ * @param {number | null} dge @param {number[]} members @param {Person[]} persons @returns {number[]} */
+function excessOrder(fields, index, place, dge, members, persons) {
+  const orderArg = field(fields, 'excess_deduction_order').value;
+  if (orderArg === undefined) return [];
+  const order = Array.isArray(orderArg) ? orderArg.map((id) => index.of(id)) : [-1];
+  const fits = place === 'qld' && dge !== null
+    && order.every((p) => members.includes(p) && p !== dge && persons[p].taxable[0] !== 0n)
+    && order.every((p, i) => !order.slice(0, i).includes(p));
+  if (!fits) refuse('payroll_tax_group.excess_order_invalid', 'excess_deduction_order applies in Queensland only, with a designated group employer, and must name other members of its group with Queensland taxable wages, each once (Payroll Tax Act 1971 (Qld) s 46).');
+  return order;
+}
+
+/** The group's amounts as the command's steps, the rates shown and whether a member is liable.
+ * @param {string} place @param {{nil: boolean}} act @param {number[]} members @param {Person[]} persons
+ * @param {boolean} claims */
+function groupSteps(place, act, members, persons, claims) {
   const gtw = members.reduce((sum, p) => add(sum, persons[p].taxable), NIL);
   const giw = members.reduce((sum, p) => add(sum, persons[p].interstate), NIL);
   const gaw = add(gtw, giw);
   /** @type {[string, Q][]} */
   const steps = [['taxable_wages', gtw], ['interstate_wages', giw], ['australian_wages', gaw]];
-  const claims = dge !== null || place === 'wa';
   const floored = claims && act.nil;
   let liable = true;
   /** @type {Record<string, string>} */
@@ -501,36 +504,80 @@ export function payrollTaxGroup(call) {
       steps.push(['deduction', shared], ['group_deduction', claims ? shared : NIL]);
     }
   }
+  return { steps, rates, liable, gtw, gaw };
+}
+
+/** The designated group employer's own steps (Queensland's excess, Tasmania's top bracket) and the excess shares.
+ * @param {string} place @param {number | null} dge @param {Person[]} persons @param {[string, Q][]} steps
+ * @param {number[]} order @param {boolean} liable @param {Q} gtw @param {Q} gaw */
+function dgeSteps(place, dge, persons, steps, order, liable, gtw, gaw) {
+  /** @type {{person: string, share: string}[]} */
+  const shares = [];
+  if (dge === null || place === 'wa') return shares;
+  const deduction = steps[steps.length - 1][1];
+  const own = persons[dge].taxable;
+  if (place !== 'qld') {
+    if (cmp(own, deduction) < 0) belowDeduction();
+  } else {
+    const claimed = least(deduction, own);
+    const excess = sub(deduction, claimed);
+    if (excess[0] !== 0n && order.length === 0) {
+      refuse('payroll_tax_group.excess_unnominated', 'The group deduction exceeds the designated group employer\'s wages, and no excess_deduction_order is stated: the DGE nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).');
+    }
+    let left = excess;
+    for (const p of order) {
+      const share = least(left, persons[p].taxable);
+      left = sub(left, share);
+      shares.push({ person: persons[p].id, share: centsText(share) });
+    }
+    steps.push(['dge_deduction', claimed], ['excess_deduction', excess], ['excess_unshared', left]);
+  }
+  if (place === 'tas' && liable && cmp(gaw, whole(2000000)) > 0) {
+    const top = div(mul(gtw, whole(2000000)), gaw);
+    if (cmp(own, top) < 0) belowDeduction();
+    steps.push(['top_bracket_deduction', top]);
+  }
+  return shares;
+}
+
+/**
+ * The command's result for a call, or a thrown refusal with its code.
+ * @param {Record<string, unknown> | null} call
+ */
+export function payrollTaxGroup(call) {
+  const fields = readFields(call, 'payroll-tax-group', PARAMS, OPTIONAL);
+  const period = scope(fields, PAYROLL_GROUP_YEARS);
+  const place = /** @type {string} */ (field(fields, 'jurisdiction').value);
+  if (!PLACES.includes(place)) refuse('payroll_tax_group.jurisdiction_invalid', 'jurisdiction must be nsw, vic, qld, wa, sa, tas, act or nt.');
+  const act = ACTS[place];
+  if (!flag(field(fields, 'employed_all_year').value, 'employed_all_year')) {
+    refuse('payroll_tax_group.part_year', `A group whose members paid wages for only part of the year is not worked: each Act scales the group's threshold by the days on which a member paid wages (C / FY)${act.giw ? `, and C is not an input (${act.name} Sch 1 cl 7)` : ''}.`);
+  }
+  const allowedArg = field(fields, 'annual_calculation_allowed').value;
+  if (allowedArg !== undefined && place !== 'nt') invalid('annual_calculation_allowed is taken in the Northern Territory only (Payroll Tax Act 2009 (NT) Sch 1 cl 9(1)(c)).');
+  const allowed = allowedArg === undefined ? null : flag(allowedArg, 'annual_calculation_allowed');
+  const { persons, index } = readPersons(fields);
+  const f = facts(persons, index, fields);
+  const employer = index.of(field(fields, 'employer').value);
+  const excluded = exclusions(fields, index, f, place, persons);
+  const out = persons.map((_, i) => excluded.includes(i));
+  const groups = form(f, out);
+  const members = groups.members(employer);
+  if (out[employer] || members.length < 2) refuse('payroll_tax_group.not_grouped', `${persons[employer].id} is not a member of a group on these facts: use payroll-tax.`);
+  if (act.giw) {
+    const unstated = members.find((p) => !persons[p].interstateStated);
+    if (unstated !== undefined) invalid(`${persons[unstated].id}'s interstate_wages is not stated: ${act.name} Sch 1 cl 7 counts the group's actual interstate wages (GIW), so state "0.00" where a member paid none.`);
+  }
+  const dge = designated(fields, index, groups, members, persons);
+  const order = excessOrder(fields, index, place, dge, members, persons);
+  if (dge === null && place === 'sa') refuse('payroll_tax_group.no_dge_unsettled', 'A South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one.');
+
+  const claims = dge !== null || place === 'wa';
+  const { steps, rates, liable, gtw, gaw } = groupSteps(place, act, members, persons, claims);
   if (place === 'nt' && dge !== null && liable && allowed !== true) {
     refuse('payroll_tax_group.nt_annual_unallowed', 'Payroll Tax Act 2009 (NT) Sch 1 cl 9 applies to a group with a designated group employer above the group threshold amount only if the Commissioner, by writing, allows the group to calculate payroll tax under it (cl 9(1)(c)); otherwise Sch 2 cl 14 applies, which this worksheet does not work.');
   }
-  const deduction = steps[steps.length - 1][1];
-  /** @type {{person: string, share: string}[]} */
-  const shares = [];
-  if (dge !== null && place !== 'wa') {
-    const own = persons[dge].taxable;
-    if (place !== 'qld') {
-      if (cmp(own, deduction) < 0) belowDeduction();
-    } else {
-      const claimed = least(deduction, own);
-      const excess = sub(deduction, claimed);
-      if (excess[0] !== 0n && order.length === 0) {
-        refuse('payroll_tax_group.excess_unnominated', 'The group deduction exceeds the designated group employer\'s wages, and no excess_deduction_order is stated: the DGE nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).');
-      }
-      let left = excess;
-      for (const p of order) {
-        const share = least(left, persons[p].taxable);
-        left = sub(left, share);
-        shares.push({ person: persons[p].id, share: centsText(share) });
-      }
-      steps.push(['dge_deduction', claimed], ['excess_deduction', excess], ['excess_unshared', left]);
-    }
-    if (place === 'tas' && liable && cmp(gaw, whole(2000000)) > 0) {
-      const top = div(mul(gtw, whole(2000000)), gaw);
-      if (cmp(own, top) < 0) belowDeduction();
-      steps.push(['top_bracket_deduction', top]);
-    }
-  }
+  const shares = dgeSteps(place, dge, persons, steps, order, liable, gtw, gaw);
   const ids = (/** @type {number[]} */ list) => list.map((p) => persons[p].id);
   /** @type {Record<string, unknown>} */
   const result = {

@@ -12,6 +12,13 @@ const PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
 const TESTS = ['board_composition', 'directors_obliged', 'discretionary_object', 'sole_owner', 'board_members', 'director_votes',
   'partnership_capital', 'partnership_profits', 'trust_interests', 'voting_shares'];
 
+const DESCRIPTION = 'The payroll tax group an employer belongs to in one Australian state or territory for 2026-27 and the '
+  + 'single deduction the group shares, worked on the group\'s wages and claimed by the designated group employer alone '
+  + '(Western Australia: by the group). Groups by related bodies corporate (s 70), common employees (s 71), common control '
+  + 'over 50% (s 72, passed along chains), tracing of interests in corporations over 50% (ss 73, 76 to 78) and smaller '
+  + 'groups subsumed (s 74), less persons excluded (s 79); Queensland and Western Australia by their own sections. '
+  + 'Amounts in AUD. Does not cover part-year employment, the tax itself, exemptions or other years.';
+
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'payrollTaxGroup' | 'PAYROLL_GROUP_YEARS'>} calculate */
 export function payrollTaxGroupTool(kit, calculate) {
   const { tool, text, choice, record, CALCULATORS } = kit;
@@ -25,12 +32,7 @@ export function payrollTaxGroupTool(kit, calculate) {
   return tool({
     name: 'calculate_payroll_tax_group',
     title: 'Payroll tax grouping calculator',
-    description: 'The payroll tax group an employer belongs to in one Australian state or territory for 2026-27 and the '
-      + 'single deduction the group shares, worked on the group\'s wages and claimed by the designated group employer alone '
-      + '(Western Australia: by the group). Groups by related bodies corporate (s 70), common employees (s 71), common control '
-      + 'over 50% (s 72, passed along chains), tracing of interests in corporations over 50% (ss 73, 76 to 78) and smaller '
-      + 'groups subsumed (s 74), less persons excluded (s 79); Queensland and Western Australia by their own sections. '
-      + 'Amounts in AUD. Does not cover part-year employment, the tax itself, exemptions or other years.',
+    description: DESCRIPTION,
     inputSchema: record({
       year: choice([...calculate.PAYROLL_GROUP_YEARS], 'Financial year: 2026-27.'),
       jurisdiction: choice(PLACES, 'State or territory, lower case.'),
