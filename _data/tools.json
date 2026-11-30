@@ -38,7 +38,8 @@
     "needs": "Python 3.14 or later and uv",
     "boundary": "Human review required. Optional local library excerpts enter the assistant’s context; Division 7A scope stays limited.",
     "licences": {
-      "0.13.0": "GNU Affero General Public License v3.0 or later"
+      "0.13.0": "GNU Affero General Public License v3.0 or later",
+      "0.14.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "coal-lsl-levy": {
