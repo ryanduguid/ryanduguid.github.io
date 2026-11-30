@@ -1,0 +1,90 @@
+# Thin capitalisation calculator: Subdivision 820-AA tests
+
+Source: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+
+> Subdivision 820-AA for a general class investor: the $2 million and assets exemptions, tax EBITDA, the earnings limit, the amount denied and the special deduction.
+
+# Thin capitalisation calculator
+
+How much of a general class investor’s debt deductions the thin capitalisation rules disallow.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The entity and the income year
+
+Debt deductions of the entity and its associate entities (AUD)
+
+Income year 2026-27 2025-26 2024-25 2023-24
+
+Test Fixed ratio test (no choice made) Group ratio test (chosen, s 820-46(3)) Third party debt test (chosen, s 820-46(4))
+
+The entity A general class investor Not a general class investor, and no other Subdivision of Division 820 covers it
+
+A special purpose entity meeting s 820-39(3) throughout the year No Yes
+
+An outward investor only, not an inward investing entity (s 820-37(1)(b)) No Yes
+
+## Debt deductions for the year
+
+Debt deduction 1 Description Amount (AUD)
+
+Debt deduction 2 (optional) Description Amount (AUD)
+
+Debt deduction 3 (optional) Description Amount (AUD)
+
+Tax EBITDA (s 820-52)
+
+Interest and amounts like interest in assessable income (AUD) Taxable income, or a tax loss as a negative amount, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A), AUD) Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD) Franking credits (optional, AUD) Dividends from associate entities (optional, AUD) R&D notional deductions (optional, AUD) General deductions for forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i), optional, AUD) Section 70-120 deductions (optional, AUD)
+
+Fixed ratio test only
+
+Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD) Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+
+Earlier disallowed amount 2 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+
+Earlier disallowed amount 3 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+
+Calculate
+
+Enter the year’s figures as established, in AUD. Debt deductions are after any disallowance under Subdivision 820-EAA (s 820-31).
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $5,000,000.00; debt deductions with associates $5,000,000.00; interest income $1,000,000.00; taxable income $0.00; Division 40 and 43 deductions $2,000,000.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; excess tax EBITDA amount $4,000,000.00. Debt deductions disallowed $1,000,000.00 Debt deductions allowed $4,000,000.00 Debt deductions $5,000,000.00 Net debt deductions $4,000,000.00 Tax EBITDA $10,000,000.00 Fixed ratio earnings limit $3,000,000.00 Special deduction for earlier disallowed amounts $0.00 Exemption None
+
+## How the thin capitalisation calculator works
+
+The calculator works Subdivision 820-AA of the Income Tax Assessment Act 1997 for a general class investor in one income year from 2023-24. Nothing is disallowed when the debt deductions of the entity and its associate entities are $2 million or less (s 820-35), when the average Australian assets of an outward investor only and its associates are at least 90% of their average total assets (s 820-37), or for a special purpose entity (s 820-39). Otherwise, under the fixed ratio test, net debt deductions (debt deductions less interest and amounts like interest in assessable income) above 30% of tax EBITDA are disallowed. Tax EBITDA is taxable income or a tax loss, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A)), plus net debt deductions, Division 40 and 43 deductions other than deductions for the entire amount of an expense, general deductions for forestry establishment and preparation costs other than for clearing native forests, section 70-120 deductions and any excess tax EBITDA amount from controlled entities (s 820-60), less franking credits, dividends from associate entities and R&D notional deductions, and is nil when below nil (s 820-52). A trust or partnership uses its net income (s 820-52(4), (6A) and (7)), and a beneficiary, AMIT member or partner that is an associate entity disregards what s 820-52(6), (6B) and (8) name. Under the group ratio test the limit is the group ratio times tax EBITDA (ss 820-51(2) and 820-53); under the third party debt test, debt deductions above those attributable to debt meeting the third party debt conditions are disallowed (s 820-427A). Each debt deduction bears its share of the disallowed amount (s 820-50(2)). Under the fixed ratio test, where the earnings limit exceeds net debt deductions, the fixed ratio test disallowed amounts of the previous 15 years not yet applied are applied against that excess, earliest first and up to the excess, and the total applied is a special deduction; ss 820-58 and 820-59 treat some of them as nil (ss 820-56 to 820-59).
+
+## What the thin capitalisation calculator does not cover
+
+The calculator does not work Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions, plantation forestry entities, or debt deduction creation under Subdivision 820-EAA, which the debt deductions entered must already reflect (s 820-31). It does not decide whether a debt interest meets the third party debt conditions, part-year entities and s 820-39(2), or the timing of a choice under s 820-47. It refuses a GR group net third party interest expense below nil and a GR group EBITDA of nil or less, and an earlier disallowed amount carried into a year the entity is exempt. This is general information, not advice.
+
+## Worked example
+
+In 2025-26, a general class investor that is not a special purpose entity, does not use the assets threshold and is not a plantation forestry entity has debt deductions of $5,000,000. With its associate entities they are $5,000,000, so the de minimis exemption of section 820-35 does not apply. Under the fixed ratio test, with $1,000,000 of interest income, its net debt deductions are $4,000,000. Taxable income of nil, disregarding Division 820 other than Subdivision 820-EAA and, for a corporate tax entity, with every earlier year’s tax loss deducted, plus the net debt deductions, $2,000,000 of Division 40 and Division 43 deductions other than for the entire amount of an expense and an excess tax EBITDA amount of $4,000,000 from controlled entities under section 820-60, with no franking credits, no associate dividends, no R&D notional deductions, no forestry establishment and preparation deductions and no section 70-120 deductions, gives tax EBITDA of $10,000,000 and a fixed ratio earnings limit of $3,000,000. Of the debt deductions, $1,000,000 is disallowed and $4,000,000 allowed, and there is no special deduction for earlier years. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Thin capitalisation calculator
+
+Case | Inputs | Result
+The fixed ratio test: net debt deductions above 30% of tax EBITDA are disallowed | 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $5,000,000.00; debt deductions with associates $5,000,000.00; interest income $1,000,000.00; taxable income $0.00; Division 40 and 43 deductions $2,000,000.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; excess tax EBITDA amount $4,000,000.00 | Not exempt, debt deductions $5,000,000.00, net debt deductions $4,000,000.00, tax EBITDA $10,000,000.00, fixed ratio earnings limit $3,000,000.00, disallowed $1,000,000.00, allowed $4,000,000.00, special deduction $0.00
+Debt deductions with associates of exactly $2 million: exempt | 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $2,000,000.00; debt deductions with associates $2,000,000.00; interest income $0.00; taxable income $1,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00 | Exempt, disallowed $0.00
+A cent over $2 million with associates: tested | 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $2,000,000.00; debt deductions with associates $2,000,000.01; interest income $0.00; taxable income $1,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00 | Not exempt, tax EBITDA $3,000,000.00, fixed ratio earnings limit $900,000.00, disallowed $1,100,000.00
+Average Australian assets of exactly 90% for an outward investor only: exempt | 2025-26; fixed ratio test; a general class investor; not a special purpose entity; outward investor only, average Australian assets $90,000,000.00 of $100,000,000.00; debt deductions Interest $5,000,000.00; debt deductions with associates $5,000,000.00; interest income $1,000,000.00; taxable income $0.00; Division 40 and 43 deductions $2,000,000.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00 | Exempt, disallowed $0.00
+A tax loss leaves tax EBITDA at nil, so all net debt deductions are disallowed | 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $3,000,000.00; debt deductions with associates $3,000,000.00; interest income $0.00; taxable income -$10,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00 | Tax EBITDA $0.00, disallowed $3,000,000.00
+Room under the limit applies earlier disallowed amounts, earliest first | 2026-27; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $3,000,000.00; debt deductions with associates $3,000,000.00; interest income $0.00; taxable income $12,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; 2023-24 disallowed $1,000,000.00; 2024-25 disallowed $800,000.00; 2025-26 disallowed $500,000.00 (not available) | Tax EBITDA $15,000,000.00, fixed ratio earnings limit $4,500,000.00, disallowed $0.00, special deduction $1,500,000.00
+The group ratio test: the GR group’s ratio times tax EBITDA | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit $80,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Tax EBITDA $10,500,000.00, GR group EBITDA $105,000,000.00, group ratio earnings limit $3,000,000.00, disallowed $2,500,000.00
+The third party debt test: deductions on other debt are disallowed | 2025-26; third party debt test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Bank loan interest $3,500,000.00 (third party debt), Related party interest $1,000,000.00 (not third party debt); debt deductions with associates $4,500,000.00 | Third party earnings limit $3,500,000.00, disallowed $1,000,000.00, allowed $3,500,000.00
+A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit -$25,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Refused: the GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b))
+
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
