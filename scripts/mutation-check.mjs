@@ -1731,6 +1731,7 @@ const SHARED = [
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
   'scripts/payroll-tax-group-engine-differential.json',
+  'scripts/debt-forgiveness-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/deferred-revenue-engine-differential.json',
