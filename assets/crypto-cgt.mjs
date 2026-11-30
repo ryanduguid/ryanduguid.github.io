@@ -482,8 +482,8 @@ function checkForm(value) {
   }
   const units = (/** @type {string} */ name, /** @type {string} */ what) => {
     const dec = parseDecimal(value(name));
-    const n = Number(value(name));
-    if (!(dec?.finite && !dec.negative && dec.exponent >= -UNIT_PLACES && n > 0 && n <= 1e12)) {
+    if (!(dec?.finite && !dec.negative && dec.exponent >= -UNIT_PLACES && dec.coefficient > 0n
+      && dec.coefficient <= 10n ** BigInt(12 - dec.exponent))) {
       throw new Error(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`);
     }
   };
@@ -510,10 +510,12 @@ function checkForm(value) {
 }
 
 /** The form's input as the command's call: a resident individual's parcels of one crypto asset, first in first out, and one sale or swap.
- * @param {(name: string) => string} value */
-export function cryptoCgtFormInput(value) {
+ * A number typed with no digit before the point, as a number input passes '.5', reads as '0.5'.
+ * @param {(name: string) => string} typed */
+export function cryptoCgtFormInput(typed) {
+  const value = (/** @type {string} */ name) => typed(name).trim().replace(/^(-?)\.(?=\d)/, '$10.');
   checkForm(value);
-  const amount = (/** @type {string} */ name) => value(name).trim() || '0';
+  const amount = (/** @type {string} */ name) => value(name) || '0';
   const parcels = [];
   for (let n = 1; n <= PARCELS_ON_PAGE; n += 1) {
     if (value(`acquired-${n}`).trim() === '') continue;

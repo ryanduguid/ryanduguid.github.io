@@ -8575,9 +8575,13 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   refused({ date: '2026-07-10' }, /in the 2026-27 income year, not 2025-26/);
   refused({ date: '' }, /^Enter the date of the sale or swap\.$/);
   refused({ 'cost-1': '' }, /^Enter parcel 1’s price paid in dollars and cents/);
-  for (const units of ['0.1234567', '', '-1', '0', '2000000000000', 'inf']) refused({ units }, /^Enter the units disposed of above 0 and up to 1 trillion, to at most 6 decimal places\.$/);
+  for (const units of ['0.1234567', '', '-1', '0', '2000000000000', '1000000000000.000001', 'inf', '.', '-.5']) refused({ units }, /^Enter the units disposed of above 0 and up to 1 trillion, to at most 6 decimal places\.$/);
   refused({ 'received-units': '1.0000001' }, /^Enter the units of the crypto received/);
   refused({ proceeds: '' }, /^Enter the sale price or the market value of the crypto received in dollars and cents/);
+  refused({ proceeds: '.' }, /^Enter the sale price or the market value of the crypto received in dollars and cents/);
+  // A number input passes '.5' as typed: it reads as 0.5.
+  assert.match(result({ event: 'sale', units: '.5', proceeds: ' .5' }).rows[0][0], /^0\.5 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss$/);
+  assert.deepEqual(result({ event: 'sale', units: '.5' }).rows, result({ event: 'sale', units: '0.5' }).rows);
   refused({ selling: '1.234' }, /^Enter the fees on the sale or swap/);
   refused({ 'acquired-2': '2025-13-01' }, /^Enter the date parcel 2 was bought, or leave it blank\.$/);
   refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
@@ -8599,10 +8603,10 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   const page = readFileSync(new URL('../tools/business-calculators/crypto-cgt/index.html', import.meta.url), 'utf8');
   for (const text of ['to at most 6 decimal places', 'acquired that day at the market value of the crypto given', 'docid=CGD/TD33/NAT/ATO/00001',
     'If your records identify the units sold', 'the fees on the sale or swap join the cost base (section 110-25(3))', 'as it applies to 2026-27 and earlier',
-    'received at the time of the swap', 'non-fungible tokens (NFTs)', '$1,867.51 gives $933.76 and $933.76']) {
+    'received at the time of the swap (section 116-20(1)(b)); where the crypto received cannot be valued, the ATO’s guidance', 'non-fungible tokens (NFTs)', '$1,867.51 gives $933.76 and $933.76']) {
     assert.ok(html.includes(text), text);
   }
-  assert.ok(!html.includes('at the same value') && !html.includes('come off the proceeds'));
+  assert.ok(!html.includes('at the same value') && !html.includes('come off the proceeds') && !html.includes('where the one received cannot be valued'));
   assert.match(page, /cost base of the market value of the crypto given \(s 110-25\(2\)\(b\)\)/);
   assert.doesNotMatch(page, /title: "Crypto tax calculator/);
 });
