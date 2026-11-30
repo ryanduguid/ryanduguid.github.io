@@ -625,7 +625,7 @@ Applicants One applicant A single parent Joint applicants
 
 Taxable income on the latest notice of assessment, combined if joint (whole AUD)
 
-Eligibility facts you have established
+Eligibility facts established
 
 Every applicant is an Australian citizen aged 18 or over Choose an answer Yes No
 
@@ -645,7 +645,7 @@ The home is in a participating State or a Territory Choose an answer Yes No
 
 Calculate
 
-Enter each fact as established. Housing Australia sets the agreed share and decides eligibility; the calculator works the stated figures.
+Enter each fact as established.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 3 August 2026. Commonwealth contribution $210,000.00 Eligible on these figures Yes Price cap for the area $950,000.00 Least contribution for 20% with the deposit $126,000.00 Least deposit (2% of the price) $14,000.00 Income threshold $103,000.00 Conditions not met None Housing Australia decides the agreed percentage, financial capacity and any share increase; the calculator works only the stated figures.
 
