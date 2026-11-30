@@ -693,3 +693,5 @@ export { alcoholExcise, alcoholExciseResult, alcoholFormInput, alcoholInputsText
 export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
+export { tofaAccruals, tofaAmounts, tofaFormInput, tofaInputsText, tofaResult, TOFA_ELECTIONS, TOFA_ENTITIES, TOFA_YEARS }
+  from './tofa-accruals.mjs';

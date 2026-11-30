@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund', 'calculate_tofa_accruals',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
@@ -2664,6 +2664,111 @@ test('the tourist refund tool refuses every malformed argument with a plain mess
     [withItem({ ...general, date: '2026-03-21' }), /after departure_date/],
     [{ ...trsCall, departureDate: '2025-10-31' }, /before 1 November 2025/], [{ ...trsCall, departureDate: '2026-07-01' }, /must fall in 2025-26/],
     [{ ...trsCall, items: [{ ...general, date: '2026-01-18' }] }, /not settled/], [{ ...trsCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// AA's Chris Co loan, the case the TOFA accruals page opens on, as the tool's arguments.
+const tofaCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['tofa-accruals'].rows[0].call[0];
+const tofaArgs = { year: tofaCase.year, start: tofaCase.start, end: tofaCase.end, intervalMonths: tofaCase.interval_months,
+  financialBenefits: tofaCase.financial_benefits, method: tofaCase.method, approximationConfirmed: false, accrualsChosen: true,
+  entityType: tofaCase.entity_type, aggregatedTurnover: tofaCase.aggregated_turnover, assets: tofaCase.assets,
+  financialAssets: tofaCase.financial_assets, qualifyingSecurity: true, thresholdFailedEarlier: false, division230Election: false, elections: [] };
+
+test('the TOFA accruals tool returns the page function\'s result for the Chris Co loan', async () => {
+  const r = await tools['tofa-accruals'].execute(tofaArgs);
+  assert.deepEqual(r, { ...calculate.tofaAccruals(tofaCase), currency: 'AUD', source: 'https://duguid.com.au/tools/business-calculators/tofa-accruals/' });
+  assert.deepEqual([r.amounts.overall_gain_or_loss, r.rates.rate_of_return_per_interval, r.intervals.length], ['10736.00', '0.200000000000', 4]);
+  // An individual omits the s 230-455 figures: a qualifying security over 12 months is inside Division 230.
+  const { aggregatedTurnover: _t, assets: _a, financialAssets: _f, ...person } = tofaArgs;
+  const own = await tools['tofa-accruals'].execute({ ...person, entityType: 'individual', accrualsChosen: false, scopeConfirmed: true });
+  assert.deepEqual([own.division_230_applies, own.amounts.first_income_year_amount], [true, '2000.00']);
+});
+
+// Every declared input is read: a change to it moves the result or is refused.
+test('every TOFA accruals tool input changes the result or is refused', async () => {
+  const tool = tools['tofa-accruals'];
+  const base = JSON.stringify(await tool.execute(tofaArgs));
+  const small = { aggregatedTurnover: '1000000', assets: '2000000', financialAssets: '500000', qualifyingSecurity: false };
+  const changed = {
+    year: { ...tofaArgs, year: '2022-23' },
+    start: { ...tofaArgs, start: '2021-07-02' },
+    end: { ...tofaArgs, end: '2026-06-30' },
+    intervalMonths: { ...tofaArgs, intervalMonths: 6 },
+    financialBenefits: { ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], { date: '2025-06-30', amount: '20000.00' }] },
+    'financialBenefits.date': { ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], { date: '2024-06-30', amount: '20736.00' }] },
+    'financialBenefits.amount': { ...tofaArgs, financialBenefits: [{ date: '2021-07-01', amount: '-10000.01' }, tofaArgs.financialBenefits[1]] },
+    method: { ...tofaArgs, method: 'straight_line' },
+    approximationConfirmed: { ...tofaArgs, method: 'straight_line', approximationConfirmed: true },
+    accrualsChosen: { ...tofaArgs, accrualsChosen: false },
+    entityType: { ...tofaArgs, entityType: 'individual' },
+    aggregatedTurnover: { ...tofaArgs, ...small, aggregatedTurnover: '100000000' },
+    assets: { ...tofaArgs, ...small, assets: '300000000' },
+    financialAssets: { ...tofaArgs, ...small, financialAssets: '100000000' },
+    qualifyingSecurity: { ...tofaArgs, ...small, qualifyingSecurity: true },
+    thresholdFailedEarlier: { ...tofaArgs, ...small, thresholdFailedEarlier: true },
+    division230Election: { ...tofaArgs, ...small, division230Election: true },
+    elections: { ...tofaArgs, elections: ['fair_value'] },
+    scopeConfirmed: { ...tofaArgs, scopeConfirmed: false },
+  };
+  const schema = tool.inputSchema.properties;
+  const declared = [...Object.keys(schema), ...Object.keys(schema.financialBenefits.items.properties).map((key) => `financialBenefits.${key}`)];
+  assert.deepEqual(Object.keys(changed).sort(), declared.sort());
+  const smallBase = JSON.stringify(await tool.execute({ ...tofaArgs, ...small }));
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    // The s 230-455 facts are read against a smaller entity's arrangement, which Division 230 leaves out.
+    assert.notEqual(out, ['aggregatedTurnover', 'assets', 'financialAssets', 'qualifyingSecurity', 'thresholdFailedEarlier',
+      'division230Election'].includes(key) ? smallBase : base, key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, out-of-range or unknown one is
+// refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
+test('the TOFA accruals tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['tofa-accruals'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const withFlow = (item) => ({ ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], item] });
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['tofa', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...tofaArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tofaArgs).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'start', 'end', 'intervalMonths', 'financialBenefits', 'method', 'approximationConfirmed', 'accrualsChosen', 'entityType',
+      'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'elections'].map((key) => [without(tofaArgs, key), new RegExp(`${key} is required`)]),
+    ...['year', 'start', 'end', 'method', 'entityType', 'aggregatedTurnover', 'assets', 'financialAssets'].flatMap((key) =>
+      [null, 7, 'other', '', true, [], '-1', '1e3'].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...[null, '12', 0, 13, 1.5, -1, Number.NaN, true].map((value) =>
+      [{ ...tofaArgs, intervalMonths: value }, /intervalMonths must be a whole number from 1 to 12/]),
+    ...['approximationConfirmed', 'accrualsChosen', 'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'scopeConfirmed']
+      .flatMap((key) => [null, 'true', 1, 0].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    ...[null, 'x', {}, Array.from({ length: 362 }, () => tofaArgs.financialBenefits[0])].map((value) =>
+      [{ ...tofaArgs, financialBenefits: value }, /financialBenefits must be a list of at most 361/]),
+    [{ ...tofaArgs, financialBenefits: [] }, /financial_benefits must be a list of 2 to 361 objects/],
+    ...[null, [], 'flow', 7].map((value) => [withFlow(value), /financialBenefits must be an object/]),
+    [withFlow({ date: '2025-06-30', amount: '1.00', note: 'x' }), /note is not an input/],
+    ...['date', 'amount'].map((key) => [withFlow(without(tofaArgs.financialBenefits[1], key)), new RegExp(`${key} is required`)]),
+    ...[null, 20736, '1e3', '20736.001', ' 20736', '+20736', '99999999999999'].map((value) =>
+      [withFlow({ date: '2025-06-30', amount: value }), /amount does not match/]),
+    [withFlow({ date: '2025-06-30', amount: '0.00' }), /financial benefit 2: needs a YYYY-MM-DD date and a non-zero amount/],
+    [withFlow({ date: '2025-02-30', amount: '1.00' }), /financial benefit 2: needs a YYYY-MM-DD date/],
+    ...[null, 'x', {}, ['other'], Array.from({ length: 6 }, () => 'hedging')].map((value) =>
+      [{ ...tofaArgs, elections: value }, /elections (must be a list of at most 5|does not match)/]),
+    [{ ...tofaArgs, elections: ['hedging'] }, /A hedging election displaces or changes the accruals method/],
+    [{ ...tofaArgs, entityType: 'individual' }, /An individual's turnover and assets are not tested/],
+    [without(tofaArgs, 'assets'), /assets is required for an entity other than an individual/],
+    [{ ...tofaArgs, start: '2021-06-30' }, /start must fall in 2021-22/], [{ ...tofaArgs, end: '2025-06-29' }, /start must fall in 2021-22/],
+    [{ ...tofaArgs, start: '2021-02-30' }, /start must be a YYYY-MM-DD date/],
+    [{ ...tofaArgs, method: 'effective_interest' }, /s 230-140\(3\)/], [{ ...tofaArgs, method: 'straight_line' }, /approximation_confirmed/],
+    [{ ...tofaArgs, accrualsChosen: false }, /only if chosen or if s 230-100\(4\) applies/],
+    [withFlow({ date: '2025-06-30', amount: '10000.00' }), /net to nil/], [withFlow({ date: '2025-06-30', amount: '2560000.00' }), /-75% to 300%/],
+    [withFlow({ date: '2023-01-01', amount: '1.00' }), /falls inside an interval/], [{ ...tofaArgs, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);

@@ -9,6 +9,7 @@
 import { gstAdjustmentsTool } from './webmcp-gst-adjustments.mjs';
 import { gstCorrectionsTool } from './webmcp-gst-corrections.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
+import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -206,7 +207,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'rdTaxOffset' | 'RD_YEARS' | 'gstAdjustment' | 'percentFraction'
  *   | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany'
- *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS' | 'gstCorrection' | 'GST_CORRECTION_YEARS'>} calculate
+ *   | 'SOLE_TRADER_COMPANY_YEARS' | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS' | 'gstCorrection' | 'GST_CORRECTION_YEARS'
+ *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -217,5 +219,6 @@ export function businessCohortETools(kit, calculate) {
     'sole-trader-company': soleTraderCompanyTool(kit, calculate.soleTraderCompany, calculate.SOLE_TRADER_COMPANY_YEARS),
     'trust-streaming': trustStreamingTool(kit, calculate.trustStreaming, calculate.TRUST_STREAMING_ROWS),
     'tourist-refund': touristRefundTool(kit, calculate),
+    'tofa-accruals': tofaAccrualsTool(kit, calculate),
   };
 }

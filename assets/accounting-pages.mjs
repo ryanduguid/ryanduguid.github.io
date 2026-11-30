@@ -727,6 +727,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
+          case 'tofa-accruals':
+            result = calculate.tofaResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'prepayments':
             result = calculate.prepaymentsResult(value, aud);
             break;
