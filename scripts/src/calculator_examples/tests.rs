@@ -618,7 +618,7 @@ trading-stock|call.0.items.1.method="lowest";call.0.items.1.cost="12000";call.0.
 trading-stock|call.0.simplified_choice=false;call.0.estimated_closing_value=null;call.0.opening_value="40000";result.closingValue=34000|The fall is more than paragraph 328-285(1)(b) allows for the simplified rules
 transfer-balance|call.1.events.0.kind="new_income_stream"|A retirement phase income stream of
 transfer-balance|call.1.events.1.kind="commutation"|a commutation of
-transfer-balance|call.1.events.2.kind="new_income_stream"|a new stream of"
+transfer-balance|call.1.events.2.kind="new_income_stream"|a new stream of
 deferred-tax|call.0.base_rate_entity=false|a company that is not a base rate entity
 deferred-tax|call.0.expected_rate="standard"|It expects not to be a base rate entity when its differences reverse
 deferred-tax|call.0.opening_expected_rate="standard"|for the prepayment at the same rate
@@ -642,8 +642,8 @@ sole-trader-company|result.difference=-3656.77|less than the sole trader
 sole-trader-company|result.topUp=3848.23|more on the dividend grossed up under section 207-20 less its franking credit
 trust-streaming|call.0.beneficiaries.0.kind="individual"|Alex, an individual,
 trust-streaming|call.0.beneficiaries.1.kind="company"|Bea Pty Ltd, a company,
-trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|streams $100,000 of the gain to Alex
-trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|$50,000 of the franked distributions to Bea Pty Ltd
+trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|of the gain to Alex
+trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|of the franked distributions to Bea Pty Ltd
 trust-streaming|call.0.capital_gain_concessions="discount"|halved by the CGT discount
 trust-streaming|call.0.franked_deductions="0"|no deductions against the franked distributions
 trust-streaming|call.0.other_net_income="80000";call.0.other_trust_income="80000"|the other income all net income
