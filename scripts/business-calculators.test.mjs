@@ -8878,8 +8878,12 @@ test('the Help to Buy limits hold at each boundary', () => {
   assert.deepEqual(run({ purchase_price: '950001', lender_valuation: '950001', deposit: '19001' }).conditions_not_met, ['price_within_cap']);
   assert.deepEqual(run({ applicants: 'single_parent', taxable_income: '165001' }).conditions_not_met, ['income_test']);
   assert.throws(() => run({ deposit: '700000', agreed_percentage: '0.01' }), { code: 'help_to_buy.deposit_exceeds_price' });
-  assert.deepEqual(run({ deposit: '490000' }).conditions_not_met, []);
-  assert.deepEqual(run({ purchase_price: '1000000000', lender_valuation: '1000000000', deposit: '20000000' }).conditions_not_met, ['price_within_cap']);
+  // The deposit and contribution may equal the price, and $1,000,000,000 is the largest amount taken.
+  let equal, largest;
+  assert.doesNotThrow(() => { equal = run({ deposit: '490000' }); });
+  assert.deepEqual(equal.conditions_not_met, []);
+  assert.doesNotThrow(() => { largest = run({ purchase_price: '1000000000', lender_valuation: '1000000000', deposit: '20000000' }); });
+  assert.deepEqual(largest.conditions_not_met, ['price_within_cap']);
   assert.equal(run({ deposit: '0', agreed_percentage: '30' }).minimum_contribution, '140000.00');
   assert.equal(run({ deposit: '200000' }).minimum_contribution, '0.00');
   // Half a cent rounds up, and the share at settlement rounds half up to 2 places.

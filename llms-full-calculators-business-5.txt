@@ -605,15 +605,15 @@ Source: https://duguid.com.au/tools/business-calculators/help-to-buy/
 
 The Commonwealth’s Help to Buy contribution and the entry conditions for an application in 2025-26 or 2026-27.
 
-Published 29 November 2026. Last checked 29 November 2026.
+Published 29 November 2026. Last checked 30 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 The purchase and the applicants
 
-Day of the application
+Application day
 
-Financial year of the application 2026-27 2025-26
+Financial year 2026-27 2025-26
 
 Price cap area New South Wales: capital city and regional centre New South Wales: other Victoria: capital city and regional centre Victoria: other Queensland: capital city and regional centre Queensland: other Western Australia: capital city Western Australia: other South Australia: capital city South Australia: other Tasmania: capital city Tasmania: other Australian Capital Territory Northern Territory Jervis Bay Territory and Norfolk Island Christmas Island and Cocos (Keeling) Islands
 
@@ -635,7 +635,7 @@ The home will be your principal place of residence Choose an answer Yes No
 
 No other Commonwealth, State or Territory home buyer guarantee, loan or shared equity Choose an answer Yes No
 
-No disqualifying interest in other property Choose an answer Yes No
+No disqualifying property interest, or the single parent exception applies (s 18) Choose an answer Yes No
 
 You will cover every other cost of the purchase Choose an answer Yes No
 
@@ -655,7 +655,7 @@ Under the Help to Buy scheme the Commonwealth pays part of the purchase price of
 
 ## What the Help to Buy calculator does not cover
 
-The calculator does not apply for the scheme or decide eligibility. Housing Australia decides the agreed share, financial capacity and any share increase, and a participating lender assesses the loan; you establish each eligibility fact. It does not work the 5-yearly income review or a repayment, the loan, stamp duty or other costs, places in the yearly allocation, or whether a State is a participating State. Its price caps and thresholds are as at 29 November 2026, when they applied to the whole of 2026-27; an amendment of the Directions after that day is not reflected. This is general information, not financial advice: check results with Housing Australia and your lender.
+The calculator does not apply for the scheme or decide eligibility. Housing Australia decides the agreed share, financial capacity and any share increase, and a participating lender assesses the loan; you establish each eligibility fact. It does not work the 5-yearly income review or a repayment, the loan, stamp duty or other costs, places in the yearly allocation, or whether a State is a participating State. Nor does it test the other approval criteria of Directions s 14(4): dealing with the vendor at arm’s length, buying the whole property, the mortgage requirements of s 22, the new home contract and timeframe requirements of ss 23 and 24, and insurance. Applications opened on 5 December 2025, so no application could be made on an earlier day of 2025-26. Its price caps and thresholds are as at 29 November 2026, when they applied to the whole of 2026-27; an amendment of the Directions after that day is not reflected. This is general information, not financial advice: check results with Housing Australia and your lender.
 
 ## Worked example
 

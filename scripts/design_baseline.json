@@ -228,7 +228,7 @@
       "e58667f58c54736b4d5ca05454740962f92cd91470625349e9bb4e555ad649a3"
     ],
     "tools/business-calculators/help-to-buy/index.html": [
-      "13186b8b4afdf84e0336a030d5cd58964b75cdbcdc93926eb408db6bcced9520"
+      "4d25eabed17ce5986aa5cff9bfa501b3ecfd3ac16d7b35827074dd915d6a3dd1"
     ],
     "tools/business-calculators/hire-purchase/index.html": [
       "7720b82998f9b38df278dba68cc0ef4ea831e426bdb1bfc7415c83818263e622"
@@ -237,7 +237,7 @@
       "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
     ],
     "tools/business-calculators/index.html": [
-      "c63f4d0256ab577f52c5e072d7e2fb9d156746f1ddbccaa47c07acb84ada7051"
+      "e9626b17e21985d6efee75ce6309dcf730753f86e591c6b2d8c5c4c109a04440"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -479,7 +479,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "ba4a6329db2856f76479f284ad7897c8c6e2dcd382a7f6b94de0ab56043bca2e"
+    "sitemap.xml": "88237d6e19ca5c1095b6ffbbe4c2a49033504689f8d9eb990f816d0d1cfd69ba"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
