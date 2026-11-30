@@ -14,6 +14,7 @@ import { gstFoodRetailerTool } from './webmcp-gst-food-retailer.mjs';
 import { helpToBuyTool } from './webmcp-help-to-buy.mjs';
 import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
+import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -216,7 +217,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS' | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
  *   | 'gstCorrection' | 'GST_CORRECTION_YEARS'
  *   | 'helpToBuy' | 'HELP_TO_BUY_YEARS' | 'HELP_TO_BUY_AREAS' | 'HELP_TO_BUY_FACTS'
- *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'>} calculate
+ *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -232,5 +234,6 @@ export function businessCohortETools(kit, calculate) {
     'tourist-refund': touristRefundTool(kit, calculate),
     'deferred-revenue': deferredRevenueTool(kit, calculate),
     'impairment-test': impairmentTestTool(kit, calculate),
+    'tofa-accruals': tofaAccrualsTool(kit, calculate),
   };
 }

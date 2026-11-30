@@ -709,3 +709,5 @@ export { debtForgiveness, debtForgivenessAmounts, debtForgivenessFormInput, debt
   DEBT_FORGIVENESS_ROWS, DEBT_FORGIVENESS_YEARS } from './debt-forgiveness.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
 export { consolidationAmounts, consolidationEliminations, consolidationFormInput, consolidationInputsText, consolidationResult, CONSOLIDATION_YEARS } from './consolidation-eliminations.mjs';
+export { tofaAccruals, tofaAmounts, tofaFormInput, tofaInputsText, tofaResult, TOFA_ELECTIONS, TOFA_ENTITIES, TOFA_YEARS }
+  from './tofa-accruals.mjs';

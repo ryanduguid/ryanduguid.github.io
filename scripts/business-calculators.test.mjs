@@ -891,6 +891,11 @@ Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`
   group_deduction: (v) => `group deduction ${ptgAud(v)}`, dge_deduction: (v) => `designated group employer’s deduction ${ptgAud(v)}`,
   excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
   taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
+const tofaAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud) });
+Object.assign(ENGINE_LABELS, { tofaAmounts: { provided: 'provided', received: 'received', overall_gain_or_loss: 'overall gain or loss',
+  first_income_year_amount: 'first income year', rate_of_return_per_interval: (v) => `rate of return ${v} per interval`,
+  division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1395,6 +1400,7 @@ Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferre
 
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -10371,4 +10377,140 @@ test('the debt forgiveness page cites Division 245 and says what it does not dec
   const html = calculatorInclude('debt-forgiveness');
   for (const words of ['compilation 268 (C2026C00471), read 30 November 2026', 'investments in associates last (ss 245-175 and 245-185)',
     'Any part left is disregarded (s 245-195)', 'It refuses a partnership', 'rounds half up to the cent (s 245-77)']) assert.ok(html.includes(words), words);
+});
+
+// The TOFA accruals page: ITAA 1997 ss 230-100, 230-130, 230-135, 230-170 and 230-455, ported from the
+// australian-accounting `tofa-accruals` command (main at 709311b). Its rows read as the command's amounts; its
+// INPUTS, ENGINE_LABELS and FORM_CALLS entries are registered beside the other pages', before the generic case tests.
+
+// A refusal read as a value, so a rule broken in the engine fails an assertion and does not crash the test.
+const tofaRefusal = (call) => { try { calculations.tofaAccruals(call); return null; } catch (e) { return e.code; } };
+const TOFA_CODES = ['entity_type_invalid', 'threshold_input', 'elections_invalid', 'election_not_built', 'interval_invalid', 'term_invalid',
+  'benefits_invalid', 'benefit_within_interval', 'accruals_not_chosen', 'approximation_not_confirmed', 'method_not_built', 'method_invalid',
+  'rate_not_unique', 'rate_out_of_range', 'no_gain_or_loss'];
+
+test('the TOFA accruals engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./tofa-accruals-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 709311b/);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length], [823, 67, 202]);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(tofaRefusal(call), refused, source);
+      // The command's own refusals carry its words; the shared input and scope checks are the site's.
+      if (refused.startsWith('tofa_accruals.')) assert.throws(() => calculations.tofaAccruals(call), { message }, source);
+      continue;
+    }
+    let got;
+    try { got = calculations.tofaAccruals(call); } catch (e) { assert.fail(`${source}: refused with ${e.code}`); }
+    assert.deepEqual(got, want, source);
+  }
+  for (const code of TOFA_CODES) assert.ok(codes.has(`tofa_accruals.${code}`), code);
+});
+
+// The case the form opens on (AA's Chris Co loan, from the ATO's guide), edited.
+const tofaCall = (f = () => {}) => {
+  const v = structuredClone(shownCases['tofa-accruals'].rows[0].call[0]);
+  f(v);
+  return v;
+};
+const flow = (date, amount) => ({ date, amount });
+
+test('every tofa-accruals refusal is a page refusal: one edit to the opening case each', () => {
+  const short = (v) => Object.assign(v, { end: '2022-06-30', financial_benefits: [flow('2021-07-01', '-100.00'), flow('2022-06-30', '110.00')] });
+  const edits = {
+    entity_type_invalid: (v) => { v.entity_type = 'company'; },
+    threshold_input: (v) => { delete v.assets; },
+    elections_invalid: (v) => { v.elections = ['other']; },
+    election_not_built: (v) => { v.elections = ['hedging']; },
+    interval_invalid: (v) => { v.interval_months = 13; },
+    term_invalid: (v) => { v.end = '2025-06-29'; },
+    benefits_invalid: (v) => { v.financial_benefits[1].amount = '0.00'; },
+    benefit_within_interval: (v) => { v.financial_benefits[1].date = '2023-01-01'; },
+    accruals_not_chosen: (v) => { v.accruals_chosen = false; },
+    approximation_not_confirmed: (v) => { v.method = 'straight_line'; },
+    method_not_built: (v) => { v.method = 'effective_interest'; },
+    method_invalid: (v) => { v.method = 'Compounding'; },
+    rate_not_unique: (v) => { v.financial_benefits.push(flow('2022-06-30', '1.00'), flow('2023-06-30', '-1.00')); },
+    rate_out_of_range: (v) => { v.financial_benefits[1].amount = '2560000.00'; },
+    no_gain_or_loss: (v) => { v.financial_benefits[1].amount = '10000.00'; },
+  };
+  assert.deepEqual(Object.keys(edits).sort(), [...TOFA_CODES].sort());
+  for (const [code, edit] of Object.entries(edits)) assert.equal(tofaRefusal(tofaCall(edit)), `tofa_accruals.${code}`, code);
+  // A smaller entity's 12-month arrangement is outside Division 230, so its method is never read.
+  const small = (v) => Object.assign(short(v), { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000' });
+  assert.equal(calculations.tofaAccruals(tofaCall((v) => { small(v); v.method = 'effective_interest'; })).division_230_applies, false);
+  assert.equal(tofaRefusal(tofaCall((v) => { small(v); v.qualifying_security = 'yes'; })), 'input.flag_invalid');
+  assert.equal(tofaRefusal(tofaCall((v) => { small(v); v.division_230_election = true; v.method = 'effective_interest'; })),
+    'tofa_accruals.method_not_built');
+});
+
+test('TOFA accruals follow the ATO guide: 20% compounding on the Chris Co loan, 10% on the Iron Co bond', () => {
+  const r = calculations.tofaAccruals(tofaCall());
+  assert.deepEqual([r.rates.rate_of_return_per_interval, r.intervals.map((i) => i.accrual), r.amounts.overall_gain_or_loss],
+    ['0.200000000000', ['2000.00', '2400.00', '2880.00', '3456.00'], '10736.00']);
+  assert.deepEqual(r.intervals.map((i) => i.closing_balance), ['12000.00', '14400.00', '17280.00', '0.00']);
+  const iron = calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { start: '2021-01-01', end: '2023-12-31', year: '2020-21',
+    financial_benefits: [flow('2021-01-01', '-100.00'), flow('2023-12-31', '133.10')] })));
+  assert.deepEqual([iron.intervals.map((i) => i.accrual), iron.income_years.map((y) => y.compounding)],
+    [['10.00', '11.00', '12.10'], ['4.96', '10.49', '11.55', '6.10']]);
+});
+
+test('the TOFA accruals form passes the command the call its fields describe', () => {
+  const html = calculatorInclude('tofa-accruals');
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.tofaAmounts(fields)[0], shownCases['tofa-accruals'].rows[0].call[0]);
+  const form = (change) => calculations.tofaFormInput((name) => ({ ...fields, ...change })[name] ?? '');
+  const person = form({ entity: 'individual', elective: 'hedging', benefits: '2021-07-01 | -100.00\n\n 2022-06-30|110.00 \n2023-01-01' });
+  assert.deepEqual([Object.hasOwn(person, 'assets'), person.elections, person.financial_benefits],
+    [false, ['hedging'], [flow('2021-07-01', '-100.00'), flow('2022-06-30', '110.00'), { date: '2023-01-01', amount: undefined }]]);
+  assert.equal(tofaRefusal({ ...person, elections: [] }), 'tofa_accruals.benefits_invalid');
+  // A third cell is passed on, so the command refuses the row rather than reading its first 2 cells.
+  const extra = form({ benefits: '2021-07-01 | -10000.00\n2025-06-30 | 20736.00 | 500' });
+  assert.deepEqual(extra.financial_benefits[1], { date: '2025-06-30', amount: '20736.00', extra: '500' });
+  assert.equal(tofaRefusal(extra), 'tofa_accruals.benefits_invalid');
+  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)];
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  assert.deepEqual(shown(calculations.tofaResult((name) => fields[name] ?? '', tofaAud)), example);
+  // Each select offers what the command takes; the interval select every length from 1 to 12 months.
+  const options = (name) => [...html.match(new RegExp(`<select name="${name}"[^>]*>(.*?)</select>`, 's'))[1].matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(options('entity'), calculations.TOFA_ENTITIES);
+  assert.deepEqual(options('elective'), ['none', ...calculations.TOFA_ELECTIONS]);
+  assert.deepEqual(options('interval').map(Number).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(options('year'), [...calculations.TOFA_YEARS].reverse());
+});
+
+test('the TOFA accruals page shows the exclusion, both spreads and each interval', () => {
+  const fields = formDefaults(calculatorInclude('tofa-accruals'));
+  const page = (change) => calculations.tofaResult((name) => ({ ...fields, ...change })[name] ?? '', tofaAud);
+  const out = page({ turnover: '1000000', assets: '2000000', financial: '500000', qualifying: 'no' });
+  assert.deepEqual([out.rows, out.principal, out.note], [[['Division 230', 'Does not apply (section 230-455(1))']], 0,
+    calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000',
+      qualifying_security: false }))).reason]);
+  const line = page({ method: 'straight_line', approximation: 'yes' });
+  assert.deepEqual(line.rows.slice(2).map((r) => r[1]), ['$2,682.16', '$2,682.17', '$2,689.51', '$2,682.16']);
+  assert.deepEqual(line.tables.years[0], ['2021-22', '$2,000.00', '$2,682.16']);
+  const compound = page({});
+  assert.deepEqual([compound.tables.intervals[3], compound.tables.years[0]],
+    [['4', '2024-07-01 to 2025-06-30', '$17,280.00', '$3,456.00', '$20,736.00', '$0.00'], ['2021-22', '$2,000.00', '']]);
+  // The command's '-0.00' for a year's share of a 1 cent loss shows as nil.
+  const cent = page({ end: '2051-06-30', benefits: '2021-07-01 | -1000000000.00\n2051-06-30 | 999999999.99' });
+  assert.deepEqual([cent.rows[0][1], cent.rows[2]], ['-$0.01', ['Gain or loss for 2021-22', '$0.00']]);
+  assert.match(calculations.tofaInputsText({ ...tofaCall(), entity_type: 'trust' }, tofaAud), /^2021-22; trust with aggregated turnover/);
+  assert.match(calculations.tofaInputsText(tofaCall((v) => { v.entity_type = 'individual'; v.qualifying_security = false; }), tofaAud),
+    /^2021-22; an individual; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding$/);
+  assert.deepEqual(calculations.tofaAmounts(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000',
+    financial_assets: '500000', qualifying_security: false }))), { division_230_applies: false });
+});
+
+test('the TOFA accruals page states the sections it applies and what it leaves out', () => {
+  const html = calculatorInclude('tofa-accruals');
+  for (const words of ['section 230-455(1) to (9), compilation 268', 'sections 230-100(2), (4) and (5), 230-105, 230-115 and 230-130(1)',
+    'section 230-135(2) to (8)', 'section 230-140(3)', 'section 230-170(1) and (2)', 'subsection (6)(b)', 'Subdivisions 230-C to 230-F',
+    'the realisation method (section 230-180)', 'sections 230-185 to 230-200', 'Subdivision 230-G', 'section 230-135(6A)',
+    'shorter than the rest', 'It takes up to 361 benefits and 360 intervals.', 'the income year before the one you start to have',
+    'section 230-455(5)', 'any of the limits of section 230-455(2) to (4)', 'Division 16E of Part III', 'section 230-450',
+    'sections 230-465 to 230-481', 'running balancing adjustments (section 230-175)', 'section 230-100(4)(c)'])
+    assert.ok(html.includes(words), words);
 });

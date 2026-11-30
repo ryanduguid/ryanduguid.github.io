@@ -85,6 +85,7 @@ const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
+const tofa = { ...business, file: 'assets/tofa-accruals.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
@@ -1659,6 +1660,23 @@ const MUTATIONS = [
   { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'const fairWins = fair && cmp(fair, viu) > 0;', replace: 'const fairWins = fair && cmp(fair, viu) < 0;' },
   { ...impairment, name: 'Impairment shares rounded one by one', find: 'out[i] = cents(sub(now, shown));', replace: 'out[i] = cents(/** @type {Q} */ (share[i]));' },
   { ...impairment, name: 'Impairment rate of 100% refused', find: 'cmp(rate, ONE) > 0', replace: 'cmp(rate, ONE) >= 0' },
+  { ...tofa, name: 'TOFA intervals of 13 months', find: 'months > 12)', replace: 'months > 13)' },
+  { ...tofa, name: 'TOFA s 230-455(4) assets limit inclusive', find: 'assets < 300n * MILLION', replace: 'assets <= 300n * MILLION' },
+  { ...tofa, name: 'TOFA s 230-455(3) turnover limit inclusive', find: 'turnover < 20n * MILLION', replace: 'turnover <= 20n * MILLION' },
+  { ...tofa, name: 'TOFA 12-month arrangement counted as longer', find: '<= monthsEnd(t.start, 12)', replace: '< monthsEnd(t.start, 12)' },
+  { ...tofa, name: 'TOFA earlier failed test read for an individual', find: '!elected && !individual && flag', replace: '!elected && flag' },
+  { ...tofa, name: 'TOFA remainder given to the second-last interval', find: 'i === net.length - 2 ?', replace: 'i === net.length - 3 ?' },
+  { ...tofa, name: 'TOFA rate bound above 300%', find: 'dec(\'4\')', replace: 'dec(\'5\')' },
+  { ...tofa, name: 'TOFA straight line over one day fewer', find: 'int(end - t.start + 1)', replace: 'int(end - t.start)' },
+  { ...tofa, name: 'TOFA income years of 2 years', find: '`${y + 1}-07-01`', replace: '`${y + 2}-07-01`' },
+  { ...tofa, name: 'TOFA cents not by running total', find: 'centsText(now - before,', replace: 'centsText(now,' },
+  { ...tofa, name: 'TOFA negative nil shown as nil', find: 'now === before && nowNegative && !beforeNegative', replace: 'false' },
+  { ...tofa, name: 'TOFA subsection (4) despite an election', find: ' && !flag(value(\'division_230_election\'), \'division_230_election\');', replace: ';' },
+  { ...tofa, name: 'TOFA benefit on the start day refused', find: 'day === t.start ? 0 : -1', replace: '-1' },
+  { ...tofa, name: 'TOFA 13-month arrangement counted as short', find: '<= monthsEnd(t.start, 12)', replace: '<= monthsEnd(t.start, 13)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
+  { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1677,6 +1695,7 @@ const SHARED = [
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/tofa-accruals-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',
