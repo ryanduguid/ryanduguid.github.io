@@ -110,13 +110,13 @@ A base rate entity in 2021-22: the opening balance remeasured from 30% to 25%, a
 The same company not a base rate entity: the year’s 30% is not the closing 25%, refused | 2021-22, not a base rate entity, rates 25% (opening 30%); Equipment (asset) $150,000.00 on $100,000.00, opening $200,000.00 on $100,000.00; profit $50,000.00, taxable income $100,000.00 | Refused: the expected rate changed while the year’s rate is not the closing rate: opening balances that reversed in the year did so at the year’s rate and only the rest is remeasured, which needs a reversal schedule this worksheet does not take
 Deferred tax arising in a business combination is refused | 2025-26, not a base rate entity, rates 30% (opening 30%); Plant (asset) $70,000.00 on $50,000.00, opening $80,000.00 on $65,000.00; Leave provision (liability) $12,000.00 on $0.00, opening $10,000.00 on $0.00; Prepayment (asset) $3,000.00 on $0.00, opening $2,000.00 on $0.00; profit $100,000.00, taxable income $100,000.00, non-deductible $4,000.00, a business combination | Refused: deferred tax arising in a business combination follows AASB 112 paras 19 and 66 to 68 and AASB 3, which this worksheet does not apply
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -174,7 +174,7 @@ Under the tax-free threshold all dividends keep the most, as the credit is refun
 A company at 30% in 2021-22, with the low and middle income tax offset | 2021-22, profit $41,000.00, 30% company, salary $20,000.00, other income $0.00 | Super guarantee $2,000.00, company tax $5,700.00, dividend $13,300.00, franking credit $5,700.00, owner’s refund $2,418.00, super tax $300.00, cash kept $35,718.00, super kept $1,700.00, kept in all $37,418.00, all salary keeps $37,467.19, all dividends keep $37,348.00, best salary $35,000.00, best keeps $37,470.50
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, 25% company, salary $95,000.00, other income $0.00 | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -191,7 +191,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 
@@ -248,7 +248,7 @@ Salary at the 2026-27 super guarantee base, with Division 293 tax | 2026-27, pro
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, taken out $95,000.00, salary $95,000.00, 25% company, with the offset | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -263,7 +263,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 
@@ -326,13 +326,13 @@ A fund with a 25% actuary’s proportion and franking credits: $16,559 due | 202
 Non-arm’s length income taxed at 45%, a newly registered fund paying the levy twice | 2025-26; assessable contributions $60,000.00, net non-arm’s length income $10,000.00, other income $120,000.00, deductions $8,000.00, refundable offsets $3,000.00, PAYG instalments $2,000.00; actuary’s proportion 0.25; newly registered | Taxable income $152,000.00, tax payable $22,800.00, amount due or refundable $21,318.00
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -397,13 +397,13 @@ Cost and the lowest value: a $6,000 decrease, the choice not open | 2025-26; a s
 A small business within $5,000 chooses not to account for the change | 2025-26; a small business entity; opening value $36,000.00; 2 items on hand; choosing not to account for the change | Closing value $36,000.00, assessable increase $0.00, deduction $0.00
 An obsolescence value below all 3: an increase | 2025-26; a small business entity; opening value $20,000.00; 2 items on hand | Closing value $27,000.00, assessable increase $7,000.00, deduction $0.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -464,13 +464,13 @@ A larger business’s 12 months of services from 1 March: apportioned by days | 
 A small business entity: the 12-month rule allows it all now | 2025-26; a small business entity; $24,000.00 business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2027-02-28 | Deduction in the expenditure year $24,000.00, deduction in later years $0.00
 An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an individual; $3,000.00 non-business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2028-02-29 | Deduction in the expenditure year $500.68, deduction in later years $2,499.32
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -533,13 +533,13 @@ Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 l
 Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
 The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -638,7 +638,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -654,7 +654,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -756,7 +756,7 @@ ASIC code A53 | Annual review fee, special purpose company that is not a proprie
 ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
 ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -768,7 +768,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 - Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/

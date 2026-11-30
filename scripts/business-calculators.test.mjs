@@ -791,6 +791,10 @@ Object.assign(ENGINE_LABELS, { leaveProvisions: { total: 'total leave provisions
 Object.assign(INPUTS, { gstAdjustment: (worksheet, x) => calculations.gstInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { gstAdjustment: { outcome: (v) => v, amount: (v) => dollars(v) } });
+Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { helpToBuy: { contribution: (v) => `contribution ${dollars(Number(v))}`,
+  eligible: (v) => (v ? 'eligible' : 'not eligible'), share_percentage_if_increased: (v) => `share at settlement ${v}%` } });
 Object.assign(INPUTS, { gstCorrection: (worksheet, x) => calculations.gstCorrectionsInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 // The GST corrections rows write a date without its weekday, as the page does.
@@ -1310,6 +1314,7 @@ Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
   return [worksheet, input];
 } });
+Object.assign(FORM_CALLS, { helpToBuy: (f) => [calculations.helpToBuyFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstAdjustment: (f) => {
   const { worksheet, input } = calculations.gstFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -1327,11 +1332,14 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 
+const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
     const html = calculatorInclude(page);
     assert.equal(first.refused, undefined);
-    assert.deepEqual(FORM_CALLS[name](formDefaults(html)), first.call);
+    const fields = formDefaults(html);
+    assert.deepEqual(FORM_CALLS[name](name === 'helpToBuy' ? { ...fields, ...htbConfirmed } : fields), first.call);
     assert.equal(html.match(/\{% include calculator-example\.html /g)?.length, 1);
   });
 }
@@ -8788,4 +8796,155 @@ test('the tourist refund form takes the financial year from the departure day', 
   assert.equal(Object.hasOwn(form, 'year'), false);
   const blank = calculations.touristRefundFormInput((name) => ({ ...form, departure: '' })[name] ?? '');
   assert.throws(() => calculations.touristRefund(blank), { code: 'input.date_invalid' });
+});
+
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 35e295c: every Help to
+// Buy fixture of help_to_buy_follows_the_s_25_example, help_to_buy_tests_each_limit and
+// help_to_buy_refuses_what_it_cannot_work, with the same expected figures and codes.
+const htbBase = () => ({ area: 'vic_capital_regional', property: 'existing', purchase_price: '700000', agreed_percentage: '30',
+  deposit: '14000', lender_valuation: '700000', applicants: 'single', taxable_income: '95000', application_date: '2026-08-03',
+  facts: { citizen: true, financial_capacity: true, principal_residence: true, no_other_assistance: true, no_property_interest: true,
+    costs_covered: true, sole_owners: true, participating_jurisdiction: true }, year: '2026-27', scope_confirmed: true });
+
+test('the Help to Buy page reproduces the australian-accounting fixtures', () => {
+  const run = (changes) => calculations.helpToBuy({ ...htbBase(), ...changes });
+  const s25 = run({ purchase_price: '500000', lender_valuation: '475000', deposit: '10000' });
+  assert.deepEqual([s25.contribution, s25.share_percentage_if_increased, s25.share_percentage, s25.minimum_contribution, s25.eligible],
+    ['150000.00', '31.58', '30', '85000.00', true]);
+  const out = run({});
+  assert.deepEqual([out.contribution, out.price_cap, out.minimum_deposit, out.share_percentage, out.share_percentage_if_increased, out.eligible],
+    ['210000.00', '950000.00', '14000.00', '30', null, true]);
+  const failed = (changes) => run(changes).conditions_not_met;
+  assert.deepEqual(failed({ area: 'vic_other' }), ['price_within_cap']);
+  assert.deepEqual(failed({ agreed_percentage: '30.01' }), ['percentage_within_limits']);
+  assert.deepEqual(failed({ agreed_percentage: '40', property: 'new' }), []);
+  assert.deepEqual(failed({ agreed_percentage: '4.99', deposit: '200000' }), ['percentage_within_limits']);
+  assert.deepEqual(failed({ deposit: '13999' }), ['deposit_at_least_2_percent']);
+  assert.deepEqual(failed({ agreed_percentage: '10', deposit: '69999' }), ['deposit_with_contribution_20_percent']);
+  assert.deepEqual(failed({ taxable_income: '103001' }), ['income_test']);
+  assert.deepEqual(failed({ taxable_income: '103000' }), []);
+  assert.deepEqual(failed({ applicants: 'single_parent', taxable_income: '165000' }), []);
+  assert.deepEqual(failed({ applicants: 'joint', taxable_income: '165001' }), ['income_test']);
+  const earlier = { year: '2025-26', application_date: '2026-06-30' };
+  assert.deepEqual(failed({ ...earlier, taxable_income: '100001' }), ['income_test']);
+  assert.deepEqual(failed({ ...earlier, applicants: 'joint', taxable_income: '160000' }), []);
+  const code = (changes) => { try { run(changes); } catch (e) { return e.code; } return 'none'; };
+  assert.deepEqual([{ application_date: '2027-07-01' }, { application_date: '2025-08-01' }, { area: 'nsw' }, { property: 'land' },
+    { applicants: 'couple' }, { agreed_percentage: '0' }, { purchase_price: '0' }, { deposit: '490001' }, { facts: { citizen: true } },
+    { facts: [] }, { facts: { citizen: 'yes' } }, { facts: { other: true } }].map(code),
+  ['help_to_buy.date_invalid', 'help_to_buy.date_invalid', 'help_to_buy.area_invalid', 'help_to_buy.property_invalid',
+    'help_to_buy.applicants_invalid', 'help_to_buy.percentage_invalid', 'help_to_buy.value_invalid', 'help_to_buy.deposit_exceeds_price',
+    'help_to_buy.facts_not_stated', 'help_to_buy.facts_invalid', 'input.flag_invalid', 'input.field_unknown']);
+});
+
+test('the Help to Buy page agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./help-to-buy-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 5ede8c7 /);
+  let refused = 0;
+  let wider = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    // The command refuses a day after 26 November 2026, when it read its figures; the page, checked on 29 November,
+    // takes the rest of 2026-27, so each such case must end as the same call on 26 November does, its date apart.
+    if (code === 'help_to_buy.date_uncovered') {
+      wider += 1;
+      const outcome = (given) => {
+        try {
+          const { application_date: _day, ...rest } = calculations.helpToBuy(given);
+          return rest;
+        } catch (e) { return e.code; }
+      };
+      assert.ok(call.application_date > '2026-11-26', source);
+      assert.deepEqual(outcome(call), outcome({ ...call, application_date: '2026-11-26' }), source);
+      continue;
+    }
+    if (code) {
+      refused += 1;
+      assert.throws(() => calculations.helpToBuy(call), { code }, source);
+      continue;
+    }
+    const { year, ...got } = calculations.helpToBuy(call);
+    assert.deepEqual({ period: year, ...got }, want, source);
+  }
+  assert.ok(cases.length >= 300 && refused >= 100 && cases.length - refused >= 100 && wider >= 1, `${cases.length} cases, ${refused} refused, ${wider} wider`);
+});
+
+// Program Directions s 16(1), s 16(2), s 17(f)(i), s 19 and s 7, read 29 November 2026: each limit on both sides.
+test('the Help to Buy limits hold at each boundary', () => {
+  const run = (changes) => calculations.helpToBuy({ ...htbBase(), ...changes });
+  assert.deepEqual(run({ agreed_percentage: '5', deposit: '200000' }).conditions_not_met, []);
+  assert.deepEqual(run({ agreed_percentage: '40.01', property: 'new', deposit: '14000' }).conditions_not_met, ['percentage_within_limits']);
+  assert.deepEqual(run({ agreed_percentage: '10', deposit: '70000' }).conditions_not_met, []);
+  assert.deepEqual(run({ purchase_price: '950000', lender_valuation: '950000', deposit: '19000' }).conditions_not_met, []);
+  assert.deepEqual(run({ purchase_price: '950001', lender_valuation: '950001', deposit: '19001' }).conditions_not_met, ['price_within_cap']);
+  assert.deepEqual(run({ applicants: 'single_parent', taxable_income: '165001' }).conditions_not_met, ['income_test']);
+  assert.throws(() => run({ deposit: '700000', agreed_percentage: '0.01' }), { code: 'help_to_buy.deposit_exceeds_price' });
+  // The deposit and contribution may equal the price, and $1,000,000,000 is the largest amount taken.
+  let equal, largest;
+  assert.doesNotThrow(() => { equal = run({ deposit: '490000' }); });
+  assert.deepEqual(equal.conditions_not_met, []);
+  assert.doesNotThrow(() => { largest = run({ purchase_price: '1000000000', lender_valuation: '1000000000', deposit: '20000000' }); });
+  assert.deepEqual(largest.conditions_not_met, ['price_within_cap']);
+  assert.equal(run({ deposit: '0', agreed_percentage: '30' }).minimum_contribution, '140000.00');
+  assert.equal(run({ deposit: '200000' }).minimum_contribution, '0.00');
+  // Half a cent rounds up, and the share at settlement rounds half up to 2 places.
+  assert.equal(run({ purchase_price: '1', lender_valuation: '1', deposit: '0', agreed_percentage: '0.5' }).contribution, '0.01');
+  assert.equal(run({ purchase_price: '400000', lender_valuation: '399999', deposit: '8000' }).share_percentage_if_increased, '30.00');
+  assert.equal(run({ agreed_percentage: '030.0' }).share_percentage, '30.0');
+  assert.equal(run({ agreed_percentage: '0.50', deposit: '200000' }).share_percentage, '0.50');
+  assert.equal(run({ application_date: '2026-11-27' }).application_date, '2026-11-27');
+  assert.equal(run({ application_date: '2027-06-30' }).application_date, '2027-06-30');
+  assert.throws(() => run({ application_date: '2027-07-01' }), { code: 'help_to_buy.date_invalid' });
+  assert.throws(() => run({ application_date: '2026-06-30' }), { code: 'help_to_buy.date_invalid' });
+  assert.throws(() => run({ year: '2025-26', application_date: '2025-06-30' }), { code: 'help_to_buy.date_invalid' });
+  assert.equal(run({ year: '2025-26', application_date: '2025-07-01' }).income_threshold, '100000.00');
+  assert.deepEqual(run({ year: '2025-26', application_date: '2025-07-01', applicants: 'joint', taxable_income: '160001' }).conditions_not_met, ['income_test']);
+  assert.throws(() => run({ application_date: 20260803 }), { code: 'help_to_buy.date_invalid' });
+  assert.throws(() => run({ purchase_price: '700000.50' }), { code: 'input.amount_not_whole_dollars' });
+  assert.throws(() => run({ purchase_price: '1000000001' }), { code: 'help_to_buy.value_invalid' });
+  assert.throws(() => run({ agreed_percentage: '100.01' }), { code: 'help_to_buy.percentage_invalid' });
+  assert.throws(() => run({ facts: null }), { code: 'help_to_buy.facts_invalid' });
+  assert.throws(() => run({ facts: { ...htbBase().facts, sole_owners: false } }), /not stated: the applicants will be the only registered owners/);
+});
+
+// Program Directions s 5, s 17(e) and s 18, read 30 November 2026: a disqualifying property interest includes one in the
+// home being bought, and only a single parent is excepted.
+test('the Help to Buy property interest answer follows s 17(e) and s 18', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const html = calculatorInclude('help-to-buy');
+  assert.match(html, />No disqualifying property interest, or the single parent exception applies \(s 18\)</);
+  const form = { ...formDefaults(html), ...htbConfirmed };
+  const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  // A co-owner who is not a single parent, buying out the other owner, holds an interest in this home: No, and is refused.
+  assert.throws(() => result({ 'fact-no-property-interest': 'no' }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  // A single parent selling a home within 4 weeks of settling this one (s 18(2)): Yes, and eligible on the joint threshold.
+  const parent = result({ applicants: 'single_parent', income: '165000' });
+  assert.deepEqual(parent.rows[1], ['Eligible on these figures', 'Yes']);
+});
+
+test('the worked Help to Buy example is separate from the unanswered form', () => {
+  const html = calculatorInclude('help-to-buy');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  for (const name of Object.keys(htbConfirmed)) assert.equal(fields[name], '', name);
+  assert.throws(() => calculations.helpToBuyResult((name) => fields[name] ?? '', aud), { code: 'help_to_buy.facts_not_stated' });
+  const answered = { ...fields, ...htbConfirmed };
+  const result = calculations.helpToBuyResult((name) => answered[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(calculations.helpToBuyFormInput((name) => answered[name] ?? ''), htbBase());
+});
+
+test('the Help to Buy page shows the share at settlement and the unmet conditions', () => {
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const form = { ...formDefaults(calculatorInclude('help-to-buy')), ...htbConfirmed };
+  const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
+  const lower = result({ price: '500000', valuation: '475000', deposit: '10000' });
+  assert.deepEqual(lower.rows.at(-2), ['Share Housing Australia may set at settlement', '31.58%']);
+  assert.equal(lower.tables.conditions.length, 5);
+  const failing = result({ income: '103001', area: 'vic_other', applicants: 'joint' });
+  assert.deepEqual(failing.rows.at(-1), ['Conditions not met', 'price within cap']);
+  assert.match(failing.inputs, /^2026-27 joint applicants; existing home in Victoria: other,/);
+  assert.equal(failing.rows.length, 7);
+  assert.throws(() => result({ 'fact-citizen': 'no' }), { code: 'help_to_buy.facts_not_stated' });
+  assert.equal(calculations.helpToBuyInputsText({ ...htbBase(), area: 'mars', applicants: 'trio' }, aud).slice(0, 30), '2026-27 trio; existing home in');
 });
