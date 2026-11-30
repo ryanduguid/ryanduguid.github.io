@@ -94,7 +94,10 @@ const homeHeightBaseline = {
   // calculators, individual tax, depreciation rates and BAS due dates) and
   // 3 footer links. Measured at 4,293px mobile and 2,515px desktop; keep the
   // 234px guard.
-  mobile: 4527,
+  // On 30 November 2026 the hero's 'Check a BAS pack' action wraps below the
+  // cash flow example on phones, adding a measured 56px mobile and 0px desktop.
+  // Keep the previous headroom above the new content height.
+  mobile: 4583,
   desktop: 2749,
 };
 
