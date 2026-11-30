@@ -2041,7 +2041,9 @@ test('first home owner grant page works its example, a northern WA home and a re
   await form.getByLabel('Total value of the home and land (whole dollars)').fill('950000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('First home owner grant: $10,000.00.');
-  await expect(form.locator('output')).toContainText('Value cap: up to $1,000,000.');
+  await expect(form.locator('output')).toContainText(
+    'Value cap: up to $1,000,000, tested on the price alone: no grant if the unencumbered value is outside the cap.',
+  );
   await form.locator('[name="fact-residence"]').uncheck();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText('Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: the residence requirement will be met.');
