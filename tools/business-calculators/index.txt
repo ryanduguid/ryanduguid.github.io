@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Seventy-nine free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 30 November 2026, the newest of the calculators’ source checks.
 
-Search 79 calculators
+Search 82 calculators
 
 ## Pricing, planning and loans
 
@@ -99,6 +99,7 @@ Search 79 calculators
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
+- Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
@@ -110,6 +111,7 @@ Search 79 calculators
 - Fuel tax credit calculator A business’s fuel tax credits at the ATO’s rate for each day since 1 July 2022, by fuel and use, with label 7D and the small claimant methods.
 - Luxury car tax calculator Luxury car tax, its adjustments and refunds for 2019-20 to 2026-27.
 - Wine equalisation tax calculator WET on a tax period’s wholesale sales, retail sales, own use and sales under quote, the producer rebate within the year’s $350,000 or $400,000 cap, and labels 1C and 1D.
+- Commercial debt forgiveness calculator How a forgiven commercial debt reduces tax losses, capital losses, expenditure and cost bases under Division 245.
 - Tourist refund calculator Whether a traveller’s goods qualify for a refund of GST and wine tax under the tourist refund scheme, and the refund.
 - Alcohol excise calculator Excise duty on beer, spirits and other excisable beverages entered from 1 July 2022 to 31 January 2027, at the rate in force on the day, with the alcohol manufacturer remission under its yearly cap.
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
@@ -188,6 +190,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
@@ -196,6 +199,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Fuel tax credit calculator: https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - Wine equalisation tax calculator: https://duguid.com.au/tools/business-calculators/wine-equalisation-tax/
+- Commercial debt forgiveness calculator: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Tourist refund calculator: https://duguid.com.au/tools/business-calculators/tourist-refund/
 - Alcohol excise calculator: https://duguid.com.au/tools/business-calculators/alcohol-excise/
 - Business days calculator: https://duguid.com.au/tools/business-calculators/business-days/

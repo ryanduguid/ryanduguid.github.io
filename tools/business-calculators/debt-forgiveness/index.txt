@@ -1,0 +1,95 @@
+# Commercial debt forgiveness calculator (Division 245)
+
+Source: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+
+> Division 245 for one debtor: each debt’s gross and net forgiven amount, then the total applied to tax losses, capital losses, expenditure and cost bases, in order.
+
+# Commercial debt forgiveness calculator
+
+How a forgiven commercial debt reduces a debtor’s tax losses, capital losses, expenditure and cost bases.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One debtor, one forgiveness income year
+
+Forgiven debt 1 Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
+
+Forgiven debt 2 (optional) Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
+
+## Tax losses deductible in the year or later (s 245-115)
+
+Tax loss 1 Description Amount (AUD)
+
+Tax loss 2 (optional) Description Amount (AUD)
+
+## Net capital losses of earlier years (s 245-130)
+
+Net capital loss 1 Description Amount (AUD)
+
+Net capital loss 2 (optional) Description Amount (AUD)
+
+## Expenditure incurred before the year (s 245-145)
+
+Expenditure 1 Description Item of the table in s 245-1451: Division 40 capital allowances 2: Borrowing expenses (s 25-25) 3: Scientific research (ITAA 1936 s 73A(2)) 4: R&D (Division 355) 5: Advance revenue expenditure 6: Industrial property (ITAA 1936 s 124M(1)) 7: Australian films (ITAA 1936 s 124ZAFA) 8: Capital works (s 43-10) Amount still deductible (AUD)
+
+Expenditure 2 (optional) Description Item of the table in s 245-1451: Division 40 capital allowances 2: Borrowing expenses (s 25-25) 3: Scientific research (ITAA 1936 s 73A(2)) 4: R&D (Division 355) 5: Advance revenue expenditure 6: Industrial property (ITAA 1936 s 124M(1)) 7: Australian films (ITAA 1936 s 124ZAFA) 8: Capital works (s 43-10) Amount still deductible (AUD)
+
+## CGT assets held at the start of the year (s 245-175)
+
+CGT asset 1 Description An investment in an associate, reduced last (s 245-185)No Yes Most its cost base may be reduced by (s 245-190(3), AUD)
+
+CGT asset 2 (optional) Description An investment in an associate, reduced last (s 245-185)No Yes Most its cost base may be reduced by (s 245-190(3), AUD)
+
+## The debtor and the forgiveness income year
+
+Forgiveness income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+The debtor is a partnership (Subdivision 245-F) No Yes
+
+Working out attributable income of a non-resident trust estate or a CFC (s 245-100) No Yes
+
+Calculate
+
+Enter each fact as established. Each list is reduced in the order entered, each amount in full before the next: put the losses, expenditure and assets in the order you choose under ss 245-120, 245-135, 245-150 and 245-180. Those sections also let you choose the amount applied to each, so long as the class is reduced as far as it can be; the class totals are the same either way, but the calculator shows only the in-order allocation: to apply a different split, allocate each class total yourself. A row with no amount is left out.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00. Total net forgiven amount $40.00 Tax losses reduced $25.00 Net capital losses reduced $10.00 Expenditure reduced $3.00 Cost bases reduced $2.00 Left over and disregarded $0.00
+
+## How the commercial debt forgiveness calculator works
+
+The calculator works Division 245 of the Income Tax Assessment Act 1997 for one debtor’s commercial debts forgiven in one income year from 2020-21. A debt is commercial when interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10), and the rules do not apply to a forgiveness s 245-40 excludes. Each debt’s gross forgiven amount is its value when forgiven less the amount offset, such as what the creditor accepted, and is nil when the value is not more (ss 245-65 and 245-75). Where 2 or more entities were liable, each takes an equal share, which the calculator rounds half up to the cent (s 245-77). The net forgiven amount is the gross forgiven amount less what other provisions include in assessable income or take off deductions or cost bases because of the forgiveness, and is nil rather than negative (s 245-85); a creditor company under common ownership may agree to forgo a capital loss or deduction of up to that amount, which then comes off it too (s 245-90). The total net forgiven amount (s 245-105) reduces, in this order and each class only as far as its amounts go, tax losses deductible in the year or later (s 245-115), net capital losses of earlier years (s 245-130), the expenditure in the table in s 245-145 incurred before the year, and the cost bases and reduced cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185). Any part left is disregarded (s 245-195).
+
+## What the commercial debt forgiveness calculator does not cover
+
+It does not decide whether a debt is a commercial debt or is forgiven (Subdivisions 245-A and 245-B), its value or the amount offset (ss 245-55 to 245-65), the amounts other provisions bring to account, whether a s 245-90 agreement is valid, which losses, expenditure and assets qualify, or the most each may be reduced (ss 245-155, 245-157 and 245-190(3)), and it does not split the amount within a class other than in order, though ss 245-120(1)(b), 245-135(1)(b), 245-150(1)(b) and 245-180(1)(b) let you choose the amount applied to each item. It does not work the later effect of a reduction on deductions and cost bases (ss 245-155 to 245-160 and 245-190), transferred losses of a consolidated group (s 707-415) or record keeping (Subdivision 245-G). It refuses a partnership, whose unapplied amount passes to its partners (Subdivision 245-F), the attributable income of a non-resident trust estate or a CFC (s 245-100), and an amount forgone by a creditor without a s 245-90 agreement or above the provisional net forgiven amount.
+
+## Worked example
+
+A creditor accepts $60 in full settlement of a $100 commercial debt that section 245-40 does not exclude, owed by the debtor alone, not a partnership, so the net forgiven amount for 2025-26 is $40. In the order Subdivision 245-E sets, it reduces the 2023-24 tax loss of $25 by $25, the 2022-23 net capital loss of $10 by $10, Division 40 expenditure on Plant of $3 by $3, and the cost base of the Shares, not an investment in an associate, by $2, leaving nothing for section 245-195 to disregard. With a single item in each class, the choice Subdivision 245-E gives the taxpayer of the order and of the amount applied to each cannot change these figures; with more, the calculator applies each in full in the order entered. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Commercial debt forgiveness calculator
+
+Case | Inputs | Result
+A $100 debt settled for $60: the $40 forgiven reduces each class in order | 2025-26; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00 | Gross forgiven amount $40.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $40.00, tax losses reduced $25.00, net capital losses reduced $10.00, expenditure reduced $3.00, cost bases reduced $2.00, left over $0.00
+Three joint debtors each take a third, rounded half up to the cent | 2025-26; debt Loan $1,000.00, amount offset $0.00, 3 debtors | Gross forgiven amount $333.33, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $333.33, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $333.33
+Amounts other provisions bring to account and an agreed forgone loss come off | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $1,500.00 under a s 245-90 agreement | Gross forgiven amount $8,000.00, brought to account $1,500.00, forgone by creditors $1,500.00, total net forgiven amount $5,000.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $5,000.00
+A creditor may forgo up to the provisional net forgiven amount and no more | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $6,500.00 under a s 245-90 agreement | Gross forgiven amount $8,000.00, brought to account $1,500.00, forgone by creditors $6,500.00, total net forgiven amount $0.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $0.00
+Excluded and non-commercial debts, and an offset at or above the value, give nil | 2025-26; debt Loan (excluded, s 245-40) $500.00, amount offset $0.00; debt Loan (not a commercial debt) $700.00, amount offset $0.00; debt Loan $100.00, amount offset $100.00; debt Loan $100.00, amount offset $100.01; debt Loan $250.00, amount offset $50.00 | Gross forgiven amount $200.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $200.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $200.00
+Each class in turn, investments in an associate reduced last | 2025-26; debt Loan $1,000.00, amount offset $0.00; tax loss 2021-22 $300.00; tax loss 2022-23 $200.00; net capital loss 2020-21 $100.00; expenditure Borrowing costs (item 2) $150.00; cost base Shares in an associate (an investment in an associate) $500.00; cost base Land $100.00 | Gross forgiven amount $1,000.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $1,000.00, tax losses reduced $500.00, net capital losses reduced $100.00, expenditure reduced $150.00, cost bases reduced $250.00, left over $0.00
+A smaller amount stops part way through the tax losses | 2025-26; debt Loan $350.00, amount offset $0.00; tax loss 2021-22 $300.00; tax loss 2022-23 $200.00; net capital loss 2020-21 $100.00; expenditure Borrowing costs (item 2) $150.00; cost base Shares in an associate (an investment in an associate) $500.00; cost base Land $100.00 | Gross forgiven amount $350.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $350.00, tax losses reduced $350.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $0.00
+With nothing to reduce, the whole amount is disregarded | 2025-26; debt Loan $1,000.00, amount offset $0.00 | Gross forgiven amount $1,000.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $1,000.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $1,000.00
+A partnership is refused | 2025-26; a partnership; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00 | Refused: a partnership's unapplied net forgiven amount passes to its partners (Subdivision 245-F), which this worksheet does not apply
+An amount forgone above the provisional net forgiven amount is refused | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $6,500.01 under a s 245-90 agreement | Refused: loan: forgone_by_creditor 6500.01 is more than the provisional net forgiven amount 6500.00; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it
+
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/
