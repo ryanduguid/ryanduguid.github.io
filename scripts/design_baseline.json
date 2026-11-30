@@ -33,7 +33,7 @@
       "19d6d7818c862dfc1c272e9996937d88653c24fc433f52dffc2f50eecf066a91"
     ],
     "evidence/index.html": [
-      "9b7b1b23764e6925f64da17be34f79bd83bd37178fcb48fcaa55e58e5a6fe312"
+      "a85f8fada2750a42ce33612005cce41f441bfc930b11112f5ca096d4c85237c3"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "3c1604e9daed736e19910e5339f54086500888b4704379eeead8622996cd0385"
@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "8107b5b18487e460168f3ff8d2698b88e2a850e297f19e3e1bb784d7e46c5b13"
+      "625a3888e27d24e28033f465636e5440a4c92559e6527761594da5d404261bf5"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -414,7 +414,7 @@
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
     ],
     "tools/limitations/index.html": [
-      "507b8f20c0df692bdf6739293ba90e0da8c99930dc0ea45db9b632d150de3f28"
+      "d6ccb217663beeb71b31cf0fcdb0297c51ad01ab426d871dafcb5e4ed691c66e"
     ],
     "tools/monthly-close-controls/index.html": [
       "e414af7f8877b29c1dadeae6bfa2324f4fde68b1b57d35031390518b330feec7"
@@ -476,7 +476,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "13a2073b9b730c49a28daf9f2354d3cf5186afd4add27ee18cb183efb8f8576c"
+    "sitemap.xml": "8b5650a3209da4fea573dfcb3231a75ead2483310e2ed2ba51d4cb6466d2c350"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
