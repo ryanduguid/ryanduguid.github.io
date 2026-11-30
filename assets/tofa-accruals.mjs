@@ -186,7 +186,7 @@ function byYear(shares) {
 
 /** The gain or loss spread and allocated. @param {Term} t @param {Q[]} net @param {boolean} straight */
 function spread(t, net, straight) {
-  const gain = net.reduce(add, ZERO);
+  const gain = net.reduce((a, b) => add(a, b), ZERO);
   if (sign(gain) === 0) {
     refuse('tofa_accruals.no_gain_or_loss', 'The financial benefits net to nil, so there is no overall gain or loss for the accruals method '
       + 'to spread (s 230-100(2)(a)).');
