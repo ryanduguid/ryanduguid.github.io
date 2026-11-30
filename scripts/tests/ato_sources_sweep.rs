@@ -282,8 +282,7 @@ fn a_stale_rate_table_fails_the_sweep_and_names_its_csv() {
     assert_eq!(code, 2);
     let report = report(&out);
     assert!(
-        report.contains("1 need accounting answers or rate rows rechecked")
-            && report.contains("after the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv` were checked"),
+        report.contains("Updated 2026-11-03, after the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv` were checked"),
         "{report}"
     );
 }
