@@ -12748,9 +12748,11 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The group’s trial balances
 
+Parent
+
 Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Parent Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
+Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
 
 One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
 
@@ -17113,6 +17115,8 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The entity and the income year
 
+Debt deductions of the entity and its associate entities (AUD)
+
 Income year 2026-27 2025-26 2024-25 2023-24
 
 Test Fixed ratio test (no choice made) Group ratio test (chosen, s 820-46(3)) Third party debt test (chosen, s 820-46(4))
@@ -17122,8 +17126,6 @@ The entity A general class investor Not a general class investor, and no other S
 A special purpose entity meeting s 820-39(3) throughout the year No Yes
 
 An outward investor only, not an inward investing entity (s 820-37(1)(b)) No Yes
-
-Debt deductions of the entity and its associate entities (AUD)
 
 ## Debt deductions for the year
 
@@ -18890,7 +18892,7 @@ Source: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
 
 # Food retailer simplified accounting methods calculator
 
-A small food retailer’s GST-free and other sales and purchases for a tax period under the ATO’s simplified accounting methods.
+A food retailer’s GST-free sales and purchases for one tax period.
 
 Published 30 November 2026. Last checked 30 November 2026.
 
@@ -18898,11 +18900,13 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The tax period and method
 
+Tax period starts Tax period ends
+
 Simplified accounting method Business norms Stock purchases, every tax period Stock purchases, 2 samples a year Stock purchases, 5% GST-free Snapshot, every tax period Snapshot, 2 samples a year Snapshot, 5% GST-free Sales percentage (supermarkets and convenience stores) Purchases snapshot (restaurants, cafes and caterers)
 
 Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018-19 2017-18
 
-Tax period starts Tax period ends Trading stock purchases in the tax period, GST included (AUD)
+Trading stock purchases in the tax period, GST included (AUD)
 
 Enter the total consideration for trading stock acquisitions, GST included, as each determination’s first step counts it (F2025L01055 s 7(1) step 1, F2026L01275 s 7 step 1). The trading stock input tax credits are one-eleventh of the taxable part, so figures without GST give credits that are too low. The 4-week sample’s total (F2026L01275 s 7, steps 1 and 2 of the proportion) and the sales percentage method’s sales (F2025L01055 s 7(1) steps 2 and 3) take the same GST-included basis.
 

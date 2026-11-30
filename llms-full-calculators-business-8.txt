@@ -22,6 +22,8 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The entity and the income year
 
+Debt deductions of the entity and its associate entities (AUD)
+
 Income year 2026-27 2025-26 2024-25 2023-24
 
 Test Fixed ratio test (no choice made) Group ratio test (chosen, s 820-46(3)) Third party debt test (chosen, s 820-46(4))
@@ -31,8 +33,6 @@ The entity A general class investor Not a general class investor, and no other S
 A special purpose entity meeting s 820-39(3) throughout the year No Yes
 
 An outward investor only, not an inward investing entity (s 820-37(1)(b)) No Yes
-
-Debt deductions of the entity and its associate entities (AUD)
 
 ## Debt deductions for the year
 

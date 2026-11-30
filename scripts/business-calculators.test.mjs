@@ -8670,7 +8670,9 @@ test('the thin capitalisation page states the example its form works on arrival'
   const html = calculatorInclude('thin-capitalisation');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
   const result = tcPage();
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
+  // The include escapes the ampersand in 'R&D', as HTML must for the served markup to match the browser's.
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)],
+    example.slice(1).map((text) => text.replaceAll('&amp;', '&')));
   assert.deepEqual(result.rows[0], ['Debt deductions disallowed', '$1,000,000.00']);
   assert.deepEqual(result.tables, { deductions: [['Interest', '$5,000,000.00', '$1,000,000.00', '$4,000,000.00']] });
   // Each form field the fixed ratio test reads, and the shown fieldsets that hold them.

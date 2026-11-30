@@ -414,9 +414,11 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The group’s trial balances
 
+Parent
+
 Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Parent Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
+Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
 
 One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
 

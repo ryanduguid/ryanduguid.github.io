@@ -315,7 +315,7 @@ Source: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
 
 # Food retailer simplified accounting methods calculator
 
-A small food retailer’s GST-free and other sales and purchases for a tax period under the ATO’s simplified accounting methods.
+A food retailer’s GST-free sales and purchases for one tax period.
 
 Published 30 November 2026. Last checked 30 November 2026.
 
@@ -323,11 +323,13 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The tax period and method
 
+Tax period starts Tax period ends
+
 Simplified accounting method Business norms Stock purchases, every tax period Stock purchases, 2 samples a year Stock purchases, 5% GST-free Snapshot, every tax period Snapshot, 2 samples a year Snapshot, 5% GST-free Sales percentage (supermarkets and convenience stores) Purchases snapshot (restaurants, cafes and caterers)
 
 Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018-19 2017-18
 
-Tax period starts Tax period ends Trading stock purchases in the tax period, GST included (AUD)
+Trading stock purchases in the tax period, GST included (AUD)
 
 Enter the total consideration for trading stock acquisitions, GST included, as each determination’s first step counts it (F2025L01055 s 7(1) step 1, F2026L01275 s 7 step 1). The trading stock input tax credits are one-eleventh of the taxable part, so figures without GST give credits that are too low. The 4-week sample’s total (F2026L01275 s 7, steps 1 and 2 of the proportion) and the sales percentage method’s sales (F2025L01055 s 7(1) steps 2 and 3) take the same GST-included basis.
 
