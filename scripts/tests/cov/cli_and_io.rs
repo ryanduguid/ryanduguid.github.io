@@ -712,13 +712,11 @@ fn effective_life_pages_check_names_undated_and_undeclared_pages() {
         out.contains(" is generated but .github/review-generated.json does not declare it"),
         "{out}"
     );
-    assert!(
-        out.ends_with(&format!(
-            "{} files differ: run site-tools build_effective_life_pages --write\n",
-            files - 1
-        )),
-        "{out}"
+    let summary = format!(
+        "{} files differ: run site-tools build_effective_life_pages --write",
+        files - 1
     );
+    assert_eq!(out.lines().last(), Some(summary.as_str()), "{out}");
 }
 
 #[test]
