@@ -192,6 +192,121 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
+# Payroll tax grouping calculator: the group deduction
+
+Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+
+> Find the payroll tax group an employer belongs to in any state or territory for 2026-27, and the single threshold deduction the designated group employer claims.
+
+# Payroll tax grouping calculator
+
+Which businesses form a payroll tax group, and the single deduction the group shares.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A payroll tax group for 2026-27, wages paid all year Person A Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person B Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person C (optional) Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person D (optional) Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Enter each business’s taxable wages in the state or territory and its wages in other states for 2026-27, entering 0 where it paid none there; leave a business blank to leave it out.
+
+## How the members are linked
+
+A percentage test passes above 50%; a votes link counts for tracing interests through chains of corporations. Each Act’s section for each kind of link is in the sources.
+
+Link 1 Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+Link 2 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+## Links 3 and 4 (optional)
+
+Leave the kind of link at No link to skip it.
+
+Link 3 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+Link 4 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+## The state or territory and the group’s settings
+
+State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
+
+The employer asking Person A Person B Person C Person D
+
+Designated group employer None designated Person A Person B Person C Person D
+
+Excluded by the commissioner No one Person A Person B Person C Person D
+
+Queensland: excess deduction to No one nominated Person A Person B Person C Person D
+
+Northern Territory: annual calculation allowed in writing No Yes
+
+Calculate
+
+The group is worked from the links you enter, as the Act groups them; the commissioner can exclude a member but not one that is a related body corporate of another. The designated group employer alone claims the group’s deduction. With none designated, no member claims it, except in Western Australia, where the group does; a South Australian group with none is refused.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, 2026-27, wages all year; employer A; taxable wages A $2,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A. Group taxable wages in the jurisdiction (GTW) $3,000,000.00 Group interstate wages (GIW) $1,000,000.00 Group Australian wages (GTW + GIW) $4,000,000.00 Deduction on the group’s Australian wages $1,200,000.00 That deduction shared by GTW over the Australian wages $900,000.00 The group’s single deduction $900,000.00 The group is A, B: A, B by related bodies corporate (Payroll Tax Act 2007 (NSW) s 70). A is the designated group employer and alone deducts it.
+
+## How the payroll tax grouping calculator works
+
+The calculator finds the payroll tax group an employer belongs to in one state or territory for the whole of 2026-27, and the single deduction the group shares. Businesses are grouped when they are related bodies corporate, share employees, or one controls another (more than 50% of the votes, capital, profits or trust interests, or control of the board), with control passed along chains and interests traced through chains of corporations. Groups that share members merge, and a smaller group whose members together control a business takes that business in. The group’s deduction is worked on the group’s wages as if it were one employer: the jurisdiction’s deduction on the group’s Australian wages, shared by its taxable wages there over its Australian wages. The designated group employer alone claims it. Everywhere but Queensland, nothing is payable when the group’s wages in Australia are not more than the threshold: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil. In Queensland the designated group employer takes the deduction up to its own wages and the excess goes to the member you nominate. In Tasmania, above $2,000,000, the designated group employer also deducts the group’s share of the top bracket.
+
+The tests hold the worked figures of the payroll-tax-group command in the australian-accounting tax engine and agree with it on 762 of 771 cases. On the other 9, groups in Victoria, South Australia and the ACT at or under the threshold, the engine does not yet free the members and the page follows the Act. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714.29: A takes $1,000,000.00 and B the $285,714.29 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
+
+## What the payroll tax grouping calculator does not cover
+
+The calculator works the group and its deduction from the links you enter. It does not decide which payments are taxable wages, whether a link exists or whether the commissioner would exclude a member, and does not cover:
+
+- a member that paid wages for only part of 2026-27, or a group formed or ended during the year;
+- the payroll tax itself, Victoria’s regional rate, and exemptions, rebates and discounts: use the payroll tax calculator for one employer’s tax;
+- control held by 2 or more people together, which the page takes one holder at a time (its WebMCP tool takes several);
+- the Northern Territory’s Schedule 2 clause 14 and Tasmania’s top bracket tax under Schedule 1 clause 9B(2), beyond the deduction;
+- in New South Wales, the grouping of a successor with a former entity influenced by the same third party (illegal phoenix operators, section 74A), and its bar on excluding a member grouped that way (section 79(8));
+- whether the designated group employer you name was validly designated (in Victoria, for one, section 80 needs the commissioner’s approval and a qualified member);
+- a commissioner’s determination of a member’s share, any year other than 2026-27, and more than 4 businesses or links.
+
+Confirm the figure with the revenue office or a registered tax agent before relying on it.
+
+## Worked example
+
+Company A, with $2,000,000 of taxable wages in New South Wales and $0 in other states, and company B, with $1,000,000 there and $1,000,000 in other states, are related bodies corporate, each paying wages for the whole of 2026-27. A, the designated group employer, alone deducts the group’s $900,000: the $1,200,000 threshold on the group’s Australian wages, shared by its $3,000,000 of New South Wales wages over its $4,000,000 of Australian wages. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Payroll tax grouping calculator
+
+Case | Inputs | Result
+New South Wales: $1,200,000 shared by $3,000,000 of $4,000,000 | New South Wales, 2026-27, wages all year; employer A; taxable wages A $2,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group A, B, deduction on Australian wages $1,200,000.00, group deduction $900,000.00, taxable wages $3,000,000.00, Australian wages $4,000,000.00
+New South Wales: $1,200,000.00 of group Australian wages, no member liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $0.00
+New South Wales: $1,200,000.01 of group Australian wages, liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.01 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,099,999.99
+Victoria: the $1,000,000 deduction, wages under $3,000,000 | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,400,000.00, B $600,000.00; A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00
+Victoria: half the wages above $3,000,000 phased out | Victoria, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Group deduction $500,000.00
+Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.29, designated group employer’s deduction $1,000,000.00, excess $285,714.29
+Western Australia: common employees, no designated group employer | Western Australia, 2026-27, wages all year; employer A; taxable wages A $800,000.00, B $700,000.00; A and B share employees; designated group employer none | Group deduction $923,076.92
+Tasmania: the top bracket share above $2,000,000 | Tasmania, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00, top bracket deduction $1,600,000.00
+Tracing: 40% direct and 15% through C (half of C’s 30%), grouped | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 40% of the votes in B; A holds 50% of the votes in C; C holds 30% of the votes in B; designated group employer A | Group A, B
+Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 35% of the votes in B; A holds 50% of the votes in C; C holds 15% of the votes in B; designated group employer A | Refused: a is not a member of a group on these facts: use payroll-tax
+South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
+The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
+
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+
+---
+
 # Super guarantee charge and Payday Super due date calculator
 
 Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
@@ -592,116 +707,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - 82 business calculators: https://duguid.com.au/tools/business-calculators/
-
----
-
-# Wine equalisation tax calculator: WET, rebate, 1C and 1D
-
-Source: https://duguid.com.au/tools/business-calculators/wine-equalisation-tax/
-
-> Wine equalisation tax at 29% by the price, half retail or average wholesale method, the producer rebate under its cap and BAS labels 1C and 1D.
-
-# Wine equalisation tax calculator
-
-WET on a tax period’s dealings in wine, the producer rebate within the year’s cap, and BAS labels 1C and 1D.
-
-Published 22 November 2026. Last checked 22 November 2026.
-
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
-
-WET and the producer rebate for one tax period
-
-Rebates claimed earlier this financial year (AUD)
-
-Financial year of the dealings 2027-28 2026-27 2025-26 2024-25 2023-24
-
-## Dealings
-
-Each dealing takes the price its kind is valued on. Enter a wholesale sale or a sale under quote at its price excluding WET and GST; a retail sale or own use at its retail price including WET and GST (for own use, the price it would normally sell for by retail); and own use of wine bought under quote at the purchase price excluding GST. Prices are taken as stated: use the arm’s length price for a dealing that is not at arm’s length.
-
-Dealing 1 KindWholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-Dealing 2 (optional) KindNo dealing Wholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-Dealing 3 (optional) KindNo dealing Wholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-## More dealings
-
-Dealings 4 to 6 take the same fields; choose No dealing to leave one out.
-
-Dealing 4 (optional) KindNo dealing Wholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-Dealing 5 (optional) KindNo dealing Wholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-Dealing 6 (optional) KindNo dealing Wholesale sale Retail sale Own use, such as tastings Sale under quote Own use of wine bought under quote Price (AUD) A retail sale or own use valued byThe half retail price method The average wholesale price method Quantity, for the average method, in the wholesale sales’ unit A sale under quote: the quote statesA taxable dealing of its own Using the wine in manufacture A GST-free supply, such as an export Selling it on under quote Producer rebateClaimed Not claimed
-
-## The average wholesale price method
-
-Only for grape wine, and only if at least 10% by value of the tax period’s sales of grape wine of the same vintage and the same variety or blend are wholesale sales (subsection 9-25(3)). Enter that period’s wholesale sales of it, excluding WET and GST; every dealing valued by this method uses them. The form takes 4 sales: enter any more as part of one of them, adding their quantities and prices, which leaves the average unchanged.
-
-Is the wine grape wine? Yes No Are at least 10% of those sales by value wholesale sales? Yes No Wholesale sale 1 Quantity Price excluding WET and GST (AUD) Wholesale sale 2 Quantity Price excluding WET and GST (AUD) Wholesale sale 3 Quantity Price excluding WET and GST (AUD) Wholesale sale 4 Quantity Price excluding WET and GST (AUD)
-
-## The producer rebate
-
-The answers below apply to every dealing that claims the rebate. Answer for the wine in those dealings, and work wine that differs separately.
-
-Are you the producer: you made the wine, or had it made from source product you owned? Yes No Did you own the source product, such as the grapes, for at least 85% of the wine by volume, from before crushing (or initial fermentation) until the wine was in its container? Yes No At each dealing, is the wine in a container of 5 litres or less (51 litres for cider or perry), suitable for retail sale and branded with a trade mark that identifies you, is owned by you or an associated producer and is registered, pending or used since 1 July 2015? Yes No Are you an associated producer of another producer (section 19-20)? If so, enter the group’s claims above No Yes
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; dealing 1: retail sale at a retail price of $20,000.00 including WET and GST, rebate claimed; dealing 2: wholesale sale at $30,000.00 excluding WET and GST, rebate claimed; dealing 3: sale under quote at $15,000.00 excluding WET and GST, quote states a taxable dealing of its own, rebate claimed; dealing 4: sale under quote at $20,000.00 excluding WET and GST, quote states a GST-free supply, such as an export, rebate claimed; dealing 5: own use at a retail price of $2,000.00 including WET and GST, rebate claimed; rebates claimed earlier this year $0.00. Wine tax for the period $11,890.00 Label 1C, WET payable, in whole dollars $11,890.00 Producer rebate earned on these dealings $16,240.00 Cap left for 2026-27, of $400,000 $400,000.00 Producer rebate within the cap $16,240.00 Label 1D, WET refundable, in whole dollars $16,240.00 The rebates already claimed reduce what is left of the year’s cap: the ATO accepts rebates claimed in the activity statement for the period the wine tax is attributed to (WETR 2009/2 paragraph 67). No rebate on dealing 4: a condition of subsection 19-5(1) is not met, or the quote states the purchaser will not make a taxable dealing (paragraph 5-50(1)(b)). Report 1C and 1D separately; do not net them.
-
-## How the wine equalisation tax calculator works
-
-Wine equalisation tax (WET) is 29% of the taxable value of each assessable dealing in wine (section 5-5). A wholesale sale’s taxable value is its price excluding WET and GST, and GST is then 10% of the price including WET: the ATO’s $120 dozen bears WET of $34.80 and GST of $15.48, $170.28 in all. A retail sale or own use, such as wine used for tastings, is valued at a notional wholesale selling price; own use of wine bought under quote is valued at its purchase price excluding GST (section 5-5, items AD3c and AD13c). By the half retail price method that is 50% of the retail price including WET and GST (section 9-35), so the ATO’s $140 dozen at the cellar door bears WET of $20.30. Grape wine may instead use the average wholesale price method, the weighted average of the tax period’s wholesale prices for wine of the same vintage and variety (section 9-40), but only if at least 10% by value of those sales are wholesale sales (subsection 9-25(3)); wine that is not grape wine must use half retail (section 9-30). A sale under quote bears no WET (section 7-10). Each amount is rounded half up to the cent.
-
-A producer that meets the conditions of section 19-5 earns a producer rebate of 29% of the wholesale price, or of the notional wholesale selling price, on each dealing it is liable for, and on a sale under quote unless the quote states the buyer will use the wine in manufacture, make a GST-free supply of it or sell it on under quote. The rebates for a financial year are capped, for the producer or for its group of associated producers together: $350,000 for dealings to 30 June 2026 and $400,000 from 1 July 2026 (subsections 19-15(2) and (3)). The calculator takes the rebates already claimed this year off the cap and gives what is left. The wine tax goes to label 1C and the rebate to label 1D of the business activity statement, each in whole dollars, never netted. It reproduces the ATO’s rebate table for 2026-27: WET of $11,890 and rebates of $16,240 on its retail, wholesale, quoted and tasting dealings.
-
-## What the wine equalisation tax calculator does not cover
-
-The calculator works dealings in the financial years 2023-24 to 2027-28 and refuses earlier years, which carry the transitional rebate rules for 2017 and earlier vintage wine. It refuses the average wholesale price method for wine that is not grape wine or without the 10% share of wholesale sales, and a rebate on own use of wine bought under quote. It takes each price as given, so it does not work out an arm’s length price (section 27-10) or the price of wine sold with other goods; it assumes GST applies to a sale and does not decide whether a supply is GST-free.
-
-Not covered: imports and other customs dealings, whose WET the Department of Home Affairs collects; the special valuations of section 9-45; wine tax credits other than the producer rebate, such as bad debts and overpaid WET; the reduction of a rebate for earlier producers’ rebates on wine used in a blend; New Zealand participants’ rebates; whether producers are associated (the group’s claims are taken as given); and the tax period a dealing belongs to. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Rebates claimed above the cap are flagged, not worked out: section 19-25 makes the excess payable as wine tax at the end of the financial year. Have a registered tax agent confirm the result before you lodge.
-
-## Worked example
-
-For 2026-27, a wine producer with no associated producer reports $11,890 of wine tax at label 1C and claims $16,240 of producer rebate at label 1D. Wine tax is the rate in subsection 5-5(3) of the taxable value: the $30,000 price of a wholesale sale, and half the retail price of a $20,000 retail sale and of $2,000 of wine used for tastings, both including wine tax and GST, under the half retail price method. Sales under quote of $15,000 and $20,000 bear no wine tax. The rebate equals the wine tax on the other dealings plus the tax the first quoted sale would have borne, as its quote states a taxable dealing of the buyer's own, under subparagraph 19-5(1)(b)(ii); the second earns none, as its quote states a GST-free supply, such as an export, which paragraph 19-5(1)(c) excludes. The producer meets the ownership and container rules of subsection 19-5(1) for each dealing and, having claimed no rebate earlier in the year, stays inside the yearly cap in section 19-15. The calculator above opens on this case.
-
-## Boundary cases
-
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: Wine equalisation tax calculator
-
-Case | Inputs | Result
-QC22758 rebate table, 2026-27: WET $11,890, rebates $16,240 | 2026-27; dealing 1: retail sale at a retail price of $20,000.00 including WET and GST, rebate claimed; dealing 2: wholesale sale at $30,000.00 excluding WET and GST, rebate claimed; dealing 3: sale under quote at $15,000.00 excluding WET and GST, quote states a taxable dealing of its own, rebate claimed; dealing 4: sale under quote at $20,000.00 excluding WET and GST, quote states a GST-free supply, such as an export, rebate claimed; dealing 5: own use at a retail price of $2,000.00 including WET and GST, rebate claimed; rebates claimed earlier this year $0.00 | wine tax $11,890.00, label 1C $11,890.00, producer rebate $16,240.00, label 1D $16,240.00
-QC22750 Alison and the Library’s Swillo: WET $34.80 and $174.00 | 2026-27; dealing 1: wholesale sale at $120.00 excluding WET and GST; dealing 2: wholesale sale at $600.00 excluding WET and GST | wine tax $208.80, label 1C $208.00, producer rebate $0.00, label 1D $0.00
-QC22751 Happy Valley, WETR 2009/1 example 15 and para 159 | 2025-26; dealing 1: retail sale at a retail price of $140.00 including WET and GST; dealing 2: own use at a retail price of $11.67 including WET and GST; dealing 3: retail sale at a retail price of $22.00 including WET and GST; dealing 4: retail sale at a retail price of $150.00 including WET and GST | wine tax $46.93, label 1C $46.00, producer rebate $0.00, label 1D $0.00
-WETR 2009/1 example 16, QC22751 Good Wines: average $83, WET $24.07 | 2024-25; dealing 1: retail sale at a retail price of $190.00 including WET and GST, by the average wholesale price for 1; dealing 2: own use, by the average wholesale price for 1; the period’s wholesale sales 7 for $560.00 and 3 for $270.00 | wine tax $48.14, label 1C $48.00, producer rebate $0.00, label 1D $0.00
-Cap 2025-26: $340,000 claimed, $10,000 of $14,500 fits | 2025-26; dealing 1: wholesale sale at $50,000.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $340,000.00 | wine tax $14,500.00, label 1C $14,500.00, producer rebate $10,000.00, label 1D $10,000.00
-Cap 2026-27: $390,000 claimed, $10,000 of $14,500 fits | 2026-27; dealing 1: wholesale sale at $50,000.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $390,000.00 | wine tax $14,500.00, label 1C $14,500.00, producer rebate $10,000.00, label 1D $10,000.00
-Cap 2027-28: $390,000 claimed, $10,000 of $14,500 fits | 2027-28; dealing 1: wholesale sale at $50,000.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $390,000.00 | wine tax $14,500.00, label 1C $14,500.00, producer rebate $10,000.00, label 1D $10,000.00
-Cap 2023-24 reached at $350,000: no rebate | 2023-24; dealing 1: wholesale sale at $50,000.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $350,000.00 | wine tax $14,500.00, label 1C $14,500.00, producer rebate $0.00, label 1D $0.00
-Claims already above the cap: no rebate, s 19-25 flagged | 2026-27; dealing 1: wholesale sale at $100.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $410,000.00 | wine tax $29.00, label 1C $29.00, producer rebate $0.00, label 1D $0.00
-An associated producer shares the cap | 2026-27; dealing 1: wholesale sale at $100.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $0.00, an associated producer | wine tax $29.00, label 1C $29.00, producer rebate $29.00, label 1D $29.00
-Purchase price, the Library’s hamper and $12.995 rounding up | 2026-27; dealing 1: own use of wine bought under quote bought for $100.00 excluding GST; dealing 2: wholesale sale at $150.00 excluding WET and GST; dealing 3: retail sale at a retail price of $25.99 including WET and GST | wine tax $76.27, label 1C $76.00, producer rebate $0.00, label 1D $0.00
-A container condition not met: no rebate | 2026-27; dealing 1: wholesale sale at $1,000.00 excluding WET and GST, rebate claimed; rebates claimed earlier this year $0.00 | wine tax $290.00, label 1C $290.00, producer rebate $0.00, label 1D $0.00
-Average method for wine that is not grape wine is refused | 2026-27; dealing 1: retail sale at a retail price of $10.00 including WET and GST, by the average wholesale price for 1; the period’s wholesale sales 1 for $5.00 | Refused: dealing 1: wine that is not grape wine is valued by the half retail price method only (section 9-30); enter its retail price instead
-Average method without the 10% wholesale share is refused | 2026-27; dealing 1: retail sale at a retail price of $10.00 including WET and GST, by the average wholesale price for 1; the period’s wholesale sales 1 for $5.00 | Refused: dealing 1: the average wholesale price method is open only if at least 10% by value of the tax period’s sales of grape wine of that vintage and variety are wholesale sales (subsection 9-25(3)); use the half retail price method
-A rebate on own use of wine bought under quote is refused | 2026-27; dealing 1: own use of wine bought under quote bought for $1.00 excluding GST, rebate claimed; rebates claimed earlier this year $0.00 | Refused: dealing 1: own use of wine bought under quote earns no producer rebate (section 19-5): the producer is the seller
-2022-23 is refused | 2022-23; dealing 1: wholesale sale at $1.00 excluding WET and GST | Refused: choose a financial year from 2023-24 to 2027-28: earlier years carry the transitional producer rebate rules for 2017 and earlier vintage wine, which this calculator does not work out
-
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- GST calculator
-- 2026-27 BAS due dates
-- GST and BAS questions
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
-- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
-- 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
