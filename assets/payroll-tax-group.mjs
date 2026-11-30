@@ -17,9 +17,10 @@ export const PAYROLL_GROUP_READ = '2026-11-30';
 
 const PARAMS = /** @type {const} */ ([['jurisdiction', 'raw'], ['employer', 'raw'], ['persons', 'raw'],
   ['employed_all_year', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
-const OPTIONAL = /** @type {const} */ (['related_bodies_corporate', 'common_employees', 'controlling_interests',
+/** @type {ReadonlyArray<readonly [string, 'raw']>} */
+const OPTIONAL = ['related_bodies_corporate', 'common_employees', 'controlling_interests',
   'voting_interests', 'exclusions', 'designated_group_employers', 'excess_deduction_order', 'annual_calculation_allowed']
-  .map((key) => /** @type {const} */ ([key, 'raw'])));
+  .map((key) => /** @type {const} */ ([key, 'raw']));
 
 /** @typedef {[bigint, bigint]} Q an exact value, numerator over a positive denominator */
 /** @param {bigint} c @returns {Q} */
@@ -69,7 +70,9 @@ const BASES = ['related bodies corporate', 'common employees', 'common control',
 const [CORPORATIONS, EMPLOYEES, CONTROL, TRACING, SUBSUMED] = [0, 1, 2, 3, 4];
 
 /** @param {string} message @returns {never} */
-const invalid = (message) => refuse('payroll_tax_group.fact_invalid', message);
+function invalid(message) {
+  return refuse('payroll_tax_group.fact_invalid', message);
+}
 
 /** @typedef {{id: string, taxable: Q, interstate: Q, exponent: number, interstateStated: boolean, business: boolean | null}} Person */
 

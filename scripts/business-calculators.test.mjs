@@ -8559,6 +8559,9 @@ test('the payroll tax grouping page gives the command’s own test answers', () 
   assert.equal(ptg(ptgPair('nsw', '1200000.00', '0.01')).members_liable, true);
   const tas = amounts(ptgPair('tas', '3000000.00', '1000000.00', '1000000.00'));
   assert.deepEqual([tas.group_deduction, tas.top_bracket_deduction], ['1000000.00', '1600000.00']);
+  // Sch 1 cl 8(2): the top bracket share applies only above $2,000,000 of Australian wages.
+  assert.equal(amounts(ptgPair('tas', '1500000.00', '0.00', '500000.00')).top_bracket_deduction, undefined);
+  assert.equal(amounts(ptgPair('tas', '1500000.01', '0.00', '500000.00')).top_bracket_deduction, '1500000.00');
   assert.equal(amounts(ptgPair('tas', '1500000.00', '500000.00')).top_bracket_deduction, undefined);
   // Tracing (s 78(3)): 40% direct and 30% x 50% indirect is 55%; 35% and 15% is exactly 50%, not more.
   const traced = (/** @type {string} */ direct) => ({ jurisdiction: 'vic', employer: 'B', employed_all_year: true, year: '2026-27', scope_confirmed: true,

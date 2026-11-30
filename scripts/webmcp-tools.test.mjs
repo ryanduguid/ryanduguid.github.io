@@ -2538,6 +2538,11 @@ test('the payroll tax grouping tool works the page example, and every argument i
   assert.equal(await codeOf({ excessDeductionOrder: ['B'] }), 'payroll_tax_group.excess_order_invalid');
   assert.equal(await codeOf({ annualCalculationAllowed: true }), 'payroll_tax_group.fact_invalid');
   assert.equal(await codeOf({ scopeConfirmed: false }), 'scope.not_confirmed');
+  // Omitted taxable wages are nil: C without them answers as C with '0'.
+  const withC = (/** @type {Record<string, string>} */ wages) => run({ persons: [...ptgCall.persons, { id: 'C', interstateWages: '0', ...wages }],
+    commonEmployees: [['A', 'C']] });
+  const omitted = await withC({});
+  assert.deepEqual([omitted.group, omitted.amounts], [['A', 'B', 'C'], (await withC({ taxableWages: '0' })).amounts]);
   const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000' }, { id: 'B', taxableWages: '400000' }],
     excessDeductionOrder: ['B'] });
   assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
