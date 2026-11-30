@@ -5142,6 +5142,7 @@ Object.assign(FORM_CALLS, {
 });
 Object.assign(ENGINE_LABELS, {
   salaryDividend: { superGuarantee: 'super guarantee', companyTax: 'company tax', dividend: 'dividend', credit: 'franking credit',
+    taxable: 'taxable income',
     ownerTax: (v) => (v < 0 ? `owner’s refund ${dollars(-v)}` : `owner’s tax ${dollars(v)}`), superTax: 'super tax', cash: 'cash kept',
     superNet: 'super kept', kept: 'kept in all', allSalary: 'all salary keeps', allDividends: 'all dividends keep',
     bestSalary: 'best salary', bestKept: 'best keeps' },
@@ -5240,7 +5241,8 @@ Object.assign(FORM_CALLS, {
 });
 Object.assign(ENGINE_LABELS, {
   soleTraderCompany: { soleTotal: 'sole trader tax', smallBusinessOffset: 'small business offset', companyTax: 'company tax',
-    credit: 'franking credit', retained: 'kept in the company', superTax: 'super tax', companyTotal: 'company structure tax',
+    credit: 'franking credit', retained: 'kept in the company', salaryTax: 'owner’s salary tax', superTax: 'super tax',
+    companyTotal: 'company structure tax',
     topUp: (v) => (v < 0 ? `refund on the dividend ${dollars(-v)}` : `top-up tax ${dollars(v)}`),
     difference: (v) => (v === 0 ? 'totals equal' : v < 0 ? `company less by ${dollars(-v)}` : `company more by ${dollars(v)}`) },
 });
