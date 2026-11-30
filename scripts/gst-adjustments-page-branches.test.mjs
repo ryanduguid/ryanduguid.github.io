@@ -10,6 +10,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gstFinancialAcquisitionsThreshold } from '../assets/gst-adjustments.mjs';
 import { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText } from '../assets/gst-adjustments-page.mjs';
 import { MARGIN_INTERESTS, gstMarginScheme, gstMarginSchemeResult } from '../assets/gst-margin-scheme.mjs';
 import { companyTax, companyTaxResult } from '../assets/company-tax.mjs';
@@ -239,4 +240,13 @@ test('the pension minimum page works a leap year, a June start and refuses an un
   for (const given of [null, [], 'x']) assert.throws(() => pensionMinimum(given), { code: 'input.not_object' }, String(given));
   assert.throws(() => pensionMinimum({ account_balance: '1'.repeat(8193), age: 70, days: 365, year: '2025-26', scope_confirmed: true }),
     { code: 'input.decimal_too_long' });
+});
+
+// A decimal that reads as infinity or NaN is not a finite amount, so the amount check refuses it.
+test('the GST adjustment engine refuses an infinite or not-a-number amount', () => {
+  for (const text of ['Infinity', '-inf', 'NaN', ' sNaN12 ']) {
+    assert.throws(() => gstFinancialAcquisitionsThreshold({ current_financial_credits: text, current_total_credits: '1.00',
+      future_financial_credits: '0.00', future_total_credits: '1.00', gst_group: false, year: '2025-26', scope_confirmed: true }),
+    { code: 'input.amount_invalid' }, text);
+  }
 });

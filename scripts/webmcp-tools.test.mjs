@@ -99,10 +99,10 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
-    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
+    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1778,7 +1778,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 92);
+  assert.equal(registered.length + 2, 94);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -2525,6 +2525,216 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
 });
 
+// A boundary case's call in the tool's camelCase names: the year as incomeYear, every other key camelCased.
+const cryptoToolInput = (value) => (Array.isArray(value) ? value.map(cryptoToolInput) : value !== null && typeof value === 'object'
+  ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key === 'year' ? 'incomeYear'
+    : key.replace(/_(\w)/g, (_, c) => c.toUpperCase()), cryptoToolInput(item)])) : value);
+
+test('crypto CGT tool returns the engine’s figures for every boundary case and refuses the one it refuses', async () => {
+  const cases = JSON.parse(readFileSync(new URL('../_data/calculator_cases.json', import.meta.url), 'utf8'))['crypto-cgt'].rows;
+  for (const row of cases) {
+    const call = row.call[0];
+    let expected;
+    try { expected = calculate.cryptoCgt(call); } catch (error) {
+      await assert.rejects(tools['crypto-cgt'].execute(cryptoToolInput(call)), { message: error.message }, row.case);
+      continue;
+    }
+    const got = await tools['crypto-cgt'].execute(cryptoToolInput(call));
+    assert.deepEqual([got.amounts, got.matches, got.holdings], [expected.amounts, expected.matches, expected.holdings], row.case);
+  }
+  // The ATO's swap example: 20 of 100 Coin A bought for $15,000 swapped for Coin B worth $6,000, under 12 months.
+  const swap = await tools['crypto-cgt'].execute(cryptoToolInput(cases[0].call[0]));
+  assert.deepEqual([swap.incomeYear, swap.totalCapitalGains, swap.discount, swap.netCapitalGain, swap.holdings[1].cost_base, swap.currency, swap.source],
+    ['2025-26', '3000.00', '0.00', '3000.00', '6000.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/crypto-cgt/']);
+});
+
+test('crypto CGT tool fills each fact it may leave out and passes each optional one', async () => {
+  const base = { incomeYear: '2025-26', entity: 'individual' };
+  // A purchase's incidental costs and a disposal's default to 0; held from 1 July 2024, a sale on 2 July 2025 is discounted.
+  const held = await tools['crypto-cgt'].execute({ ...base, parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2024-07-01', units: '2',
+    how: 'purchase', acquisitionCost: '1000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-07-02', units: '1', capitalProceeds: '900' }] });
+  assert.deepEqual([held.totalCapitalGains, held.discount, held.netCapitalGain, held.holdings[0].cost_base], ['400.00', '200.00', '200.00', '500.00']);
+  // Staking rewards are income at market value, with no incidental costs unless stated; a chain split's new asset has a nil cost base.
+  const income = await tools['crypto-cgt'].execute({ ...base, identification: 'selected', otherCapitalGains: '10', otherCapitalLosses: '5',
+    priorNetCapitalLosses: '1', otherDiscountCapitalGains: '0', scopeConfirmed: true,
+    parcels: [{ parcel: 'R', asset: 'Coin S', acquired: '2025-08-01', units: '1.5', how: 'income', marketValue: '30', incidentalCosts: '1' },
+      { parcel: 'C', asset: 'Coin T', acquired: '2025-08-01', units: '3', how: 'chain_split', personalUse: false }],
+    disposals: [{ event: 'sale', asset: 'Coin T', date: '2025-09-01', units: '3', capitalProceeds: '60', incidentalCosts: '2',
+      parcels: [{ parcel: 'C', units: '3' }] }] });
+  assert.deepEqual([income.ordinaryIncome, income.matches[0].capital_gain, income.netCapitalGain, income.holdings[0].cost_base],
+    ['30.00', '58.00', '62.00', '31.00']);
+  // A swap's received parcel takes the market value given, with its incidental costs 0 unless stated, and may be personal use.
+  const swapped = await tools['crypto-cgt'].execute({ ...base, parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '10',
+    how: 'airdrop', marketValue: '100' }], disposals: [{ event: 'swap', asset: 'Coin A', date: '2025-08-01', units: '10', capitalProceeds: '150',
+    received: { parcel: 'B', asset: 'Coin B', units: '5', acquisitionCost: '150', incidentalCosts: '3', personalUse: true } }] });
+  assert.deepEqual([swapped.netCapitalGain, swapped.holdings[0].cost_base], ['50.00', '153.00']);
+});
+
+test('crypto CGT tool states its scope, what scopeConfirmed confirms and that an earlier-year disposal is not counted', () => {
+  const t = tools['crypto-cgt'];
+  for (const text of ['A disposal dated before the income year is matched to parcels but not counted', 'Australian resident throughout',
+    'held on capital account', 'trading stock and crypto held in a business, decentralised finance, wrapping, lending, gifts, fees paid in crypto']) {
+    assert.ok(t.description.includes(text), text);
+  }
+  assert.match(t.inputSchema.properties.scopeConfirmed.description, /confirms the scope in the description: an Australian resident, crypto held on capital account/);
+});
+
+test('crypto CGT tool refuses malformed, missing, null, wrong-typed, negative and nil input with a plain error', async () => {
+  const parcel = { parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' };
+  const sale = { event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' };
+  const valid = { incomeYear: '2025-26', entity: 'individual', parcels: [parcel], disposals: [sale] };
+  const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([k]) => k !== key));
+  const withParcel = (fields) => ({ ...valid, parcels: [{ ...parcel, ...fields }] });
+  const withSale = (fields) => ({ ...valid, disposals: [{ ...sale, ...fields }] });
+  const selected = (fields) => ({ ...withSale(fields), identification: 'selected' });
+  const received = { parcel: 'B', asset: 'Coin B', units: '100', acquisitionCost: '6000' };
+  const rows = [
+    [undefined, /incomeYear is required/], [null, /input must be an object/], [[], /input must be an object/],
+    ['2025-26', /input must be an object/], [42, /input must be an object/],
+    [without(valid, 'incomeYear'), /incomeYear is required/], [without(valid, 'entity'), /entity is required/],
+    [without(valid, 'parcels'), /parcels is required/], [without(valid, 'disposals'), /disposals is required/],
+    [{ ...valid, wallet: 'x' }, /wallet is not an input of this tool/],
+    [{ ...valid, incomeYear: '2024-25' }, /incomeYear does not match/], [{ ...valid, incomeYear: null }, /incomeYear does not match/],
+    [{ ...valid, incomeYear: 2025 }, /incomeYear does not match/], [{ ...valid, entity: 'partnership' }, /entity does not match/],
+    [{ ...valid, identification: 'last_in_first_out' }, /identification does not match/],
+    [{ ...valid, parcels: null }, /parcels must be a list/], [{ ...valid, parcels: {} }, /parcels must be a list/],
+    [{ ...valid, parcels: [] }, /parcels must be a list of 1 to 1000 objects/],
+    [{ ...valid, parcels: Array(1001).fill(parcel) }, /parcels must be a list of at most 1000 items/],
+    [{ ...valid, parcels: [null] }, /parcels must be an object/], [{ ...valid, parcels: ['P1'] }, /parcels must be an object/],
+    [{ ...valid, disposals: [] }, /disposals must be a list of 1 to 1000 objects/], [{ ...valid, disposals: [7] }, /disposals must be an object/],
+    [withParcel({ units: 100 }), /units does not match/], [withParcel({ units: null }), /units does not match/],
+    [withParcel({ units: '-1' }), /units does not match/], [withParcel({ units: '0' }), /units must be a decimal string above 0/],
+    [withParcel({ units: '0.0000001' }), /units does not match/], [withParcel({ units: '10000000000000' }), /units does not match/],
+    [withParcel({ units: '1000000000001' }), /units must be a decimal string above 0, at most 6dp and 1e12/],
+    [withParcel({ acquired: '2025-02-30' }), /acquired must be a YYYY-MM-DD date/], [withParcel({ acquired: '5 July 2025' }), /acquired does not match/],
+    [withParcel({ acquired: '1999-09-21' }), /at or before 21 September 1999/],
+    [withParcel({ acquired: '2026-07-01' }), /acquired after the 2025-26 income year ended/],
+    [{ ...valid, parcels: [without(parcel, 'how')] }, /how is required/],
+    [withParcel({ how: 'gift' }), /how does not match/], [withParcel({ wallet: 'cold' }), /wallet is not an input of this tool/],
+    [withParcel({ parcel: '  ' }), /parcel must be a non-empty string/], [withParcel({ asset: 7 }), /asset does not match/],
+    [withParcel({ acquisitionCost: '-5' }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: null }), /acquisitionCost does not match/],
+    [withParcel({ acquisitionCost: 15000 }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: '0.001' }), /acquisitionCost does not match/],
+    [withParcel({ acquisitionCost: '9999999999999' }), /acquisition_cost must be a finite non-negative decimal string, at most 2dp and 1e12/],
+    [{ ...valid, parcels: [without(parcel, 'acquisitionCost')] }, /acquisition_cost is required/],
+    [withParcel({ how: 'income' }), /market_value is required/], [withParcel({ marketValue: '1' }), /market_value is not a fact/],
+    [withParcel({ how: 'chain_split' }), /acquisition_cost is not a fact/],
+    [withParcel({ personalUse: 'yes' }), /personalUse must be true or false/], [withParcel({ personalUse: null }), /personalUse must be true or false/],
+    [{ ...valid, disposals: [without(sale, 'capitalProceeds')] }, /capitalProceeds is required/],
+    [withSale({ capitalProceeds: '-1' }), /capitalProceeds does not match/],
+    [withSale({ incidentalCosts: null }), /incidentalCosts does not match/], [withSale({ event: 'gift' }), /event does not match/],
+    [withSale({ units: '0' }), /units must be a decimal string above 0/], [withSale({ units: '101' }), /more than the parcels acquired by then still hold/],
+    [withSale({ asset: 'Coin Z' }), /more than the parcels acquired by then still hold/], [withSale({ date: '2026-07-01' }), /after the 2025-26 income year ended/],
+    [withSale({ event: 'swap' }), /received is required/], [withSale({ received }), /received is not a fact/],
+    [withSale({ event: 'swap', received: null }), /received must be an object/],
+    [withSale({ event: 'swap', received: { ...received, units: '0' } }), /received: units must be a decimal string above 0/],
+    [withSale({ event: 'swap', received: without(received, 'acquisitionCost') }), /acquisitionCost is required/],
+    [withSale({ event: 'swap', received: { ...received, acquired: '2025-11-15' } }), /acquired is not an input of this tool/],
+    [withSale({ event: 'swap', received: { ...received, parcel: 'P1' } }), /the name P1 is used twice/],
+    [withSale({ parcels: [{ parcel: 'P1', units: '20' }] }), /parcels is not a fact/],
+    [{ ...valid, identification: 'selected' }, /parcels is required/],
+    [selected({ parcels: [] }), /parcels must be a non-empty list/],
+    [selected({ parcels: [{ parcel: 'P9', units: '20' }] }), /no parcel is named P9/],
+    [selected({ parcels: [{ parcel: 'P1', units: '10' }] }), /add up to 10, not the 20 disposed of/],
+    [selected({ parcels: [{ parcel: 'P1' }] }), /units is required/], [selected({ parcels: [null] }), /parcels must be an object/],
+    [{ ...valid, otherCapitalLosses: 5 }, /otherCapitalLosses does not match/],
+    [{ ...valid, priorNetCapitalLosses: '-0.01' }, /priorNetCapitalLosses does not match/],
+    [{ ...valid, entity: 'company', otherDiscountCapitalGains: '1' }, /must be 0.00 for a company/],
+    [{ ...valid, scopeConfirmed: false }, /Establish all stated scope conditions/],
+    [{ ...valid, scopeConfirmed: 'true' }, /scopeConfirmed must be true or false/],
+  ];
+  for (const [input, message] of rows) {
+    await assert.rejects(tools['crypto-cgt'].execute(input), (error) => {
+      assert.equal(error.constructor, Error, `${message}: ${error.constructor.name}`);
+      assert.match(error.message, message);
+      return true;
+    }, String(message));
+  }
+  assert.equal((await tools['crypto-cgt'].execute(valid)).netCapitalGain, '3000.00');
+});
+
+test('the GST corrections tool works both worksheets with and without their optional facts', async () => {
+  const tool = tools['gst-corrections'];
+  const debit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '12500', withinPeriodOfReview: true,
+    complianceActivity: false, commissionerPermits: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false, scopeConfirmed: true });
+  assert.deepEqual([debit.may_correct, debit.failing_conditions, debit.debit_error_time_limit, debit.source],
+    [false, ['below_value_limit'], '2026-08-31', 'https://duguid.com.au/tools/business-calculators/gst-corrections/']);
+  const credit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'credit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28' });
+  assert.deepEqual([credit.may_correct, credit.failing_conditions, 'debit_error_time_limit' in credit], [false, ['within_period_of_review'], false]);
+  const claim = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20', earlierAttributableReturnGiven: true,
+    section29105Election: true, supplierReviewEndedWithoutInvoice: true, supplierGstAccountedFor: 'full', specialAttribution: false,
+    section9310Exception: false, scopeConfirmed: true });
+  assert.deepEqual([claim.claimable, claim.entitlement_ends], [true, '2029-10-28']);
+  const unheld = await tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20' });
+  assert.deepEqual([unheld.claimable, unheld.failing_conditions], [false, ['tax_invoice_held']]);
+  await assert.rejects(tool.execute({ worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    returnGiven: '2025-10-20', assessmentDate: '2025-10-20', scopeConfirmed: false }), /scope/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed or negative one is refused
+// with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the GST corrections tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['gst-corrections'];
+  const debit = { worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
+    earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000', netDebitErrors: '4000', withinPeriodOfReview: true };
+  const credit = { worksheet: 'credit-time-limit', year: '2025-26', supplyValue: '500', returnDue: '2025-10-28',
+    taxInvoiceHeldFrom: '2025-09-15', returnGiven: '2025-10-20', assessmentDate: '2025-10-20' };
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  assert.equal((await tool.execute(debit)).may_correct, true);
+  assert.equal((await tool.execute(credit)).claimable, true);
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['debit', /input must be an object/], [7, /input must be an object/],
+    [{}, /worksheet is required/], [without(debit, 'year'), /year is required/], [{ ...debit, extra: 1 }, /extra is not an input/],
+    ...['worksheet', 'year', 'errorKind', 'supplierGstAccountedFor'].flatMap((key) => [null, 7, 'other', '', true]
+      .map((value) => [{ ...(key === 'supplierGstAccountedFor' ? credit : debit), [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors'].flatMap((key) =>
+      [null, 20241001, '-', 'abc', [], {}, '1e3'].map((value) => [{ ...debit, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['supplyValue', 'returnDue', 'taxInvoiceHeldFrom', 'returnGiven', 'assessmentDate'].flatMap((key) =>
+      [null, 500, '-1', '', 'not_held'].map((value) => [{ ...credit, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['withinPeriodOfReview', 'complianceActivity', 'specialAttribution', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...(key === 'specialAttribution' ? credit : debit), [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...debit, currentGstTurnover: '-1500000' }, /currentGstTurnover does not match/],
+    ...['errorKind', 'earlierPeriodStart', 'earlierReturnDue', 'lodged', 'currentGstTurnover', 'netDebitErrors'].map((key) =>
+      [without(debit, key), new RegExp(`^${key} is required for the error-correction worksheet[.]$`)]),
+    ...['supplyValue', 'returnDue', 'returnGiven', 'assessmentDate'].map((key) =>
+      [without(credit, key), new RegExp(`^${key} is required for the credit-time-limit worksheet[.]$`)]),
+    [{ ...credit, netDebitErrors: '999999' }, /^netDebitErrors is not an input of the credit-time-limit worksheet\.$/],
+    [{ ...debit, supplyValue: '500' }, /^supplyValue is not an input of the error-correction worksheet\.$/],
+    [{ ...debit, section9310Exception: false }, /^section9310Exception is not an input of the error-correction worksheet\.$/],
+    [{ ...debit, earlierPeriodStart: '2025-02-30' }, /./], [{ ...debit, lodged: '2026-07-01' }, /./],
+    [{ ...debit, earlierReturnDue: '2024-09-30' }, /./], [{ ...debit, lodged: '2025-02-27', earlierReturnDue: '2025-02-28' }, /./],
+    [{ ...credit, returnGiven: '2025-13-01' }, /./], [{ ...credit, specialAttribution: true }, /./],
+    [{ ...credit, section9310Exception: true }, /./], [{ ...debit, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+// The worked example's sentence states each fact its answer rests on: the tool, given those facts alone (the year is the
+// financial year of the day lodged), gives the sentence's answer.
+test('the GST corrections tool gives the worked example’s answer from the facts its sentence states', async () => {
+  const sentence = JSON.parse(readFileSync(new URL('../_data/calculator_examples.json', import.meta.url), 'utf8'))['gst-corrections'];
+  assert.equal(sentence, 'A $4,000 net debit error from the tax period starting 1 October 2024, whose return was due 28 February 2025, may be '
+    + 'corrected in a return lodged 28 December 2025 with $1,500,000 of current GST turnover: the time limit is 31 August 2026. It assumes the '
+    + 'return is lodged within the earlier assessment’s period of review, with no compliance activity notified, and that the error was not '
+    + 'corrected before, was not reckless or intentional and is neither a credit that ceased under Division 93 nor an amount the Commissioner '
+    + 'need not refund under section 105-65.');
+  const r = await tools['gst-corrections'].execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit',
+    netDebitErrors: '4000', earlierPeriodStart: '2024-10-01', earlierReturnDue: '2025-02-28', lodged: '2025-12-28', currentGstTurnover: '1500000',
+    withinPeriodOfReview: true, complianceActivity: false, alreadyCorrected: false, recklessOrIntentional: false,
+    creditCeasedUnderDivision93: false, unrefundableUnderSection10565: false });
+  assert.deepEqual([r.may_correct, r.debit_error_time_limit], [true, '2026-08-31']);
+});
+
 // GST Regulations regs 168-5.04 and 168-5.10(3) and WET Regulations reg 25-5.03, read 29 November 2026.
 const trsCall = { year: '2025-26', departureDate: '2026-03-20', departingBy: 'aircraft', minutesBeforeDeparture: 45,
   crewOrInChargeInEmployment: false, trsPort: true, accompaniedBaggage: true, verificationComplied: true, acquiredByTraveller: true,
@@ -2632,6 +2842,68 @@ test('the age pension tool refuses every malformed argument with a plain message
     ...['homeowner', 'inAustralia', 'remoteArea', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
       .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
     [{ ...good, date: '2026-02-30' }, /from 20 September 2025 to 19 March 2027/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+test('the Help to Buy tool works the contribution with the facts given or refused when one is omitted', async () => {
+  const tool = tools['help-to-buy'];
+  const facts = { citizen: true, financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true,
+    costsCovered: true, soleOwners: true, participatingJurisdiction: true };
+  const base = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '500000',
+    lenderValuation: '475000', deposit: '10000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', ...facts };
+  const r = await tool.execute({ ...base, scopeConfirmed: true });
+  assert.deepEqual([r.contribution, r.share_percentage_if_increased, r.eligible, r.source],
+    ['150000.00', '31.58', true, 'https://duguid.com.au/tools/business-calculators/help-to-buy/']);
+  assert.equal((await tool.execute(base)).eligible, true);
+  const { soleOwners, ...withoutOne } = base;
+  assert.equal(soleOwners, true);
+  await assert.rejects(tool.execute(withoutOne), /not stated: the applicants will be the only registered owners/);
+  // Act s 10(1)(a): entry only in a participating State or a Territory; Program Directions s 17(e) and s 18.
+  assert.equal(tool.inputSchema.properties.participatingJurisdiction.description,
+    'Established that the property is in a participating State or a Territory (Act s 10); false when omitted.');
+  await assert.rejects(tool.execute({ ...base, noPropertyInterest: false }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  assert.equal((await tool.execute({ ...base, applicants: 'single_parent', taxableIncome: '165000' })).eligible, true);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, negative or unknown one is refused
+// with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the Help to Buy tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['help-to-buy'];
+  const good = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '700000',
+    lenderValuation: '700000', deposit: '14000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', citizen: true,
+    financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true, costsCovered: true,
+    soleOwners: true, participatingJurisdiction: true };
+  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
+  assert.equal((await tool.execute(good)).contribution, '210000.00');
+  const required = ['year', 'applicationDate', 'area', 'property', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage',
+    'applicants', 'taxableIncome'];
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['help', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...good, extra: 1 }, /extra is not an input/], [{ ...good, facts: {} }, /facts is not an input/],
+    ...required.map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...['year', 'area', 'property', 'applicants'].flatMap((key) => [null, 7, 'other', '', true]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['applicationDate', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage', 'taxableIncome'].flatMap((key) =>
+      [null, 700000, '-1', '-', 'abc', [], {}, '1e3'].map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['citizen', 'soleOwners', 'participatingJurisdiction', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...good, applicationDate: '2026-02-30' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, applicationDate: '2027-07-01' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, purchasePrice: '0' }, /purchase_price must be whole dollars from 1/],
+    [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchase_price/],
+    [{ ...good, agreedPercentage: '0' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, agreedPercentage: '100.01' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, deposit: '600000' }, /cannot be more than purchase_price/],
+    [{ ...good, citizen: false }, /not stated: every applicant is an Australian citizen/],
+    [{ ...good, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);

@@ -1,0 +1,88 @@
+# GST corrections calculator: errors and credit time limits
+
+Source: https://duguid.com.au/tools/business-calculators/gst-corrections/
+
+> Test whether a GST error from an earlier period can be corrected in a later return, its time and value limits, and whether an input tax credit is still claimable.
+
+# GST corrections calculator
+
+Correcting an earlier GST error in a later return, and the time limit on an input tax credit, 2024-25 to 2026-27.
+
+Published 29 November 2026. Last checked 29 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One GST error, or one input tax credit, for a later GST return
+
+Work out Whether an earlier error can be corrected in a later return Whether an input tax credit can still be claimed
+
+Financial year the later return is lodged in 2026-27 2025-26 2024-25
+
+The error and the later return
+
+The error A debit error: you underpaid, or were refunded too much A credit error: you overpaid, or were refunded too little
+
+First day of the tax period with the error Due date of that period’s return Day the later return is lodged
+
+Lodged within the period of review of the earlier assessment No Yes
+
+You were told the matter or period is subject to a compliance activity No Yes
+
+The Commissioner has told you in writing you can correct it No Yes
+
+Already corrected, to any extent, in another period No Yes
+
+A credit that ceased under Division 93 No Yes
+
+An amount the Commissioner need not refund (section 105-65) No Yes
+
+A debit error’s limits
+
+Current GST turnover (AUD) Net sum of the debit errors being corrected (AUD)
+
+The result of recklessness or intentional disregard of a GST law No Yes
+
+Calculate
+
+Enter each fact as established. The calculator works no amount of GST: it tests the conditions and dates.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $4,000.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65. Debit error time limit 31 August 2026 Correct in the later GST return Yes Debit error value limit (less than) $12,500.00 Conditions not met None F2023L01284 s 8 provides only that an earlier-period error cannot be corrected by requesting an amendment of an assessment for a later tax period; this worksheet does not amend or revise an earlier assessment or activity statement.
+
+## How the GST corrections calculator works
+
+The calculator answers one of 2 questions for a later GST return lodged in 2024-25, 2025-26 or 2026-27, with each condition and its authority. For an error in an earlier tax period, it tests the conditions of sections 6 and 7 of the Correcting GST Errors Determination 2023. Every error must relate to GST, input tax credits or adjustments, be from a period starting on or after 1 July 2012, be corrected within the period of review, be free of a compliance activity unless the Commissioner agrees in writing, and not have been corrected before. A debit error must also not be reckless or intentional, be corrected within 18 months of the earlier return’s due date where current GST turnover is under $20 million (12 months otherwise), and the net sum of the debit errors must be less than the value limit: $12,500 under $20 million of turnover, $25,000 under $100 million, $50,000 under $500 million, $100,000 under $1 billion and $560,000 from $1 billion. The net sum is the debit errors less the credit errors you include in the later return (section 4), and the answer is for the amount entered. Each time limit starts the day after the due date (Acts Interpretation Act 1901 section 36(1)). The 18 and 12 months end the day before the same date that many months later, or at the end of that month where it has no such date (section 2G(2)), so 18 months after 28 February 2025 ends on 31 August 2026; the 4 years are counted as years from the day after (section 36(1)). For an input tax credit, it tests whether a tax invoice is held when the return is given (none is needed for a supply of $75 or less), whether this return is the one the credit is attributable to, whether the assessment falls within 4 years after the due date of the return the credit would first be attributable to, and whether the supplier’s period of review has ended without you holding a tax invoice.
+
+## What the GST corrections calculator does not cover
+
+The calculator works no amount of GST and does not amend or revise an assessment or activity statement. It does not decide the facts: you establish the period of review, the compliance activity, the current GST turnover (for a member of a GST group, the group’s, under section 188-15(2) of the GST Act) and the net sum of the debit errors. It assumes the mistake is about GST, an input tax credit or an adjustment under the GST Act (section 6(a)), not another tax. It refuses a Commissioner’s attribution determination, the exceptions in section 93-10(4) and (5), and a supplier who accounted for only part of the GST after its period of review ended. Where a last day is a Saturday, Sunday or public holiday, section 36(2) of the Acts Interpretation Act lets the thing be done on the next working day; the calculator shows the unextended date. Returns lodged before 1 July 2024 or after 30 June 2027 are outside its years. Results are planning estimates: check them against your records and the ATO’s guidance.
+
+## Worked example
+
+A $4,000 net debit error from the tax period starting 1 October 2024, whose return was due 28 February 2025, may be corrected in a return lodged 28 December 2025 with $1,500,000 of current GST turnover: the time limit is 31 August 2026. It assumes the return is lodged within the earlier assessment’s period of review, with no compliance activity notified, and that the error was not corrected before, was not reckless or intentional and is neither a credit that ceased under Division 93 nor an amount the Commissioner need not refund under section 105-65. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: GST corrections calculator
+
+Case | Inputs | Result
+A $4,000 debit error under $20 million turnover, corrected 10 months after the due date: may be corrected | 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $4,000.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65 | May be corrected, time limit 31 August 2026
+Lodged on the last day of the 18 months: may be corrected | 2026-27 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 31 August 2026, current GST turnover $1,500,000.00, net debit errors $4,000.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65 | May be corrected, time limit 31 August 2026
+Lodged the day after the 18 months: may not be corrected | 2026-27 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 1 September 2026, current GST turnover $1,500,000.00, net debit errors $4,000.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65 | May not be corrected, time limit 31 August 2026
+Net debit errors of exactly $12,500: not less than the value limit | 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $12,500.00; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65 | May not be corrected, time limit 31 August 2026
+Net debit errors of $12,499.99: below the value limit | 2025-26 debit error; earlier period from 1 October 2024, return due 28 February 2025, corrected in a return lodged 28 December 2025, current GST turnover $1,500,000.00, net debit errors $12,499.99; within the period of review, no compliance activity notified, not corrected before, not reckless or intentional, not a credit ceased under Division 93, not an amount kept under section 105-65 | May be corrected, time limit 31 August 2026
+A $500 credit with its tax invoice held before the return is given: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2025, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 20 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2029
+The tax invoice first held the day after the return is given: not claimable in it | 2025-26 credit time limit; supply value $500.00, return due 28 October 2025, tax invoice held from 21 October 2025, return given 20 October 2025, assessed 20 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2029
+A $75.00 supply with no tax invoice: claimable | 2025-26 credit time limit; supply value $75.00, return due 28 October 2025, no tax invoice held, return given 20 October 2025, assessed 20 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, no tax invoice needed, entitlement ends 28 October 2029
+A $75.01 supply with no tax invoice: not claimable | 2025-26 credit time limit; supply value $75.01, return due 28 October 2025, no tax invoice held, return given 20 October 2025, assessed 20 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2029
+Assessed on the last day of the 4 years: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 28 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2025
+Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 29 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2025
+
+One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 73 business calculators: https://duguid.com.au/tools/business-calculators/

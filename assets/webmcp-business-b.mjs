@@ -338,8 +338,7 @@ function formatFhogTransferDuty(place, home, contractDate, value, dutyFrom, firs
       firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null,
     };
   }
-  const scale = DUTY_SCALES.get(place);
-  if (!scale) throw new Error('Choose a state or territory.');
+  const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
   const f = firstHomeDuty(String(value), scale, place, home === 'bought' ? 'new' : 'established');
   return {
     computed: true, reason: null,

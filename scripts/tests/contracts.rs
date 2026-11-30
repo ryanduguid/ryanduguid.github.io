@@ -2565,6 +2565,60 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
     let hub_modified = page_date(hub, MODIFIED);
     let gst_header = header(checked, checked);
     let site = copied_site();
+    let pages = std::fs::read_dir(root().join("tools/business-calculators"))
+        .unwrap()
+        .filter(|entry| entry.as_ref().unwrap().path().join("index.html").is_file())
+        .count();
+    let total = contracts::HOMEPAGE_DESCRIPTION
+        .split(' ')
+        .find(|word| word.chars().all(|c| c.is_ascii_digit()))
+        .unwrap();
+    let off_by_ten = |rel: &str, before: String, of: &str, want: &str| {
+        let shown = format!("{}0", before.trim_matches(|c: char| !c.is_ascii_digit()));
+        let new = before.replacen(want, &shown, 1);
+        (
+            "a count that no longer matches",
+            rel.to_owned(),
+            before,
+            new,
+            format!("{rel}: states {shown} where {of} number {want}"),
+        )
+    };
+    let counted = [
+        off_by_ten(
+            "tools/business-calculators/gst/index.html",
+            format!(">{pages} business calculators</a>. Calc"),
+            "the calculator pages",
+            &pages.to_string(),
+        ),
+        off_by_ten(
+            "tools/index.html",
+            format!("{pages} business planning"),
+            "the calculator pages",
+            &pages.to_string(),
+        ),
+        off_by_ten(
+            "about/index.html",
+            format!("{total} AU calculators"),
+            "the site's calculator total",
+            total,
+        ),
+        off_by_ten(
+            ".well-known/llms.txt",
+            format!("including {total} browser"),
+            "the site's calculator total",
+            total,
+        ),
+    ];
+    for (label, rel, old, new, expected) in counted {
+        let _saved = SavedFile::capture(site.path(), &rel);
+        replace_file(site.path(), &rel, &old, &new);
+        expect_failure(
+            label,
+            &contracts::check_calculator_dates(site.path()).unwrap(),
+            &expected,
+        );
+    }
     for (label, rel, old, new, expected) in [
         (
             "a source read after the check",

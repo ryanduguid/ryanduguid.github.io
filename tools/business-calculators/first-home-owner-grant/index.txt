@@ -55,6 +55,10 @@ The sources read state these rules. New South Wales: no applicant or spouse owne
 
 The calculator refuses a contract dated before 1 July 2025 or after 22 November 2026, and a value or building contract price below the grant amount in New South Wales, where the source read did not confirm the rule. Without the building contract price, it refuses a Victorian home built whose land and building total is over $750,000, since Victoria caps the building contract alone, and a home built unless you state that the building contract price is at least the grant. With the price entered, a contract below the grant gets the contract price, as each Act read pays the lesser of the consideration and the grant. It does not cover owner-builders, substantially renovated homes, the ADF and family violence exemptions, the Commissioner’s discretion over the residence requirement, or schemes that are not first home owner grants, such as regional building grants, shared equity schemes and Commonwealth deposit schemes. For a home built, the duty falls on the land, and the first home buyer concessions on vacant land are not computed. Confirm the grant with the revenue office or an approved agent before relying on it.
 
+## Worked example
+
+An adult first home buyer who is an Australian citizen or permanent resident signs a contract on 1 August 2026 for a new home in New South Wales worth $600,000 in total, at the price cap. Living in it for the continuous period the grant requires, they get a $10,000 First Home Owner Grant. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -105,7 +109,7 @@ A Victorian home built for $750,000 on $900,000 of land and building takes the c
 A New South Wales home built for less than the grant is refused | New South Wales, contract 1 August 2026, new home built under a contract, total value $400,000.00, building contract price $9,999.00, every eligibility fact stated | Refused: not computed: a value below the $10,000 grant; the New South Wales rule for that case was not confirmed
 The ACT pays nothing on a home built for less than any grant | Australian Capital Territory, contract 1 August 2026, new home built under a contract, total value $400,000.00, building contract price $5,000.00, every eligibility fact stated | Grant $0.00, the Australian Capital Territory has paid none since 1 July 2019
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Common questions
 
@@ -127,7 +131,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 73 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
 - Transfer duty rates by state: https://duguid.com.au/rates/transfer-duty/

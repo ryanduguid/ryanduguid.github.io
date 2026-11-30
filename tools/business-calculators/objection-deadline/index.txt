@@ -32,6 +32,10 @@ Each period starts the day after notice, because subsection 36(1) of the Acts In
 
 The checker does not decide whether a decision can be objected to, which item of subsection 170(1) applies, or when notice was given, so keep the notice’s issue and receipt dates. It does not know public holidays: they differ by state and town, so check the last day and the day after it where you lodge. It does not cover private rulings, administrative penalties, retained refunds, deceased estates, specialised taxes or the other decisions for which section 14ZW sets its own period, or the time to seek review of an objection decision. Confirm the date with the notice of decision or a registered tax agent.
 
+## Worked example
+
+For an income tax assessment with a 2-year amendment period, notice given on 18 November 2026 starts a period to object that ends on 18 November 2028 under subparagraph 14ZW(1)(aa)(i). That day is a Saturday, so section 36 of the Acts Interpretation Act moves the last day to object to 20 November 2028. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -50,7 +54,7 @@ A first notice after the notice of the assessment amended is refused | Amended F
 A second amendment counts subsection (1BA) from the assessment amended | Amended income tax assessment, 2 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1BA), 60 days after the amended notice Monday 31 July 2028, original period ends Thursday 10 January 2030, period ends Thursday 10 January 2030, last day Thursday 10 January 2030
 Subsection (1C) counts subsection (1B) from the first assessment | Amended income tax assessment, 4 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1B), 60 days after the amended notice Monday 31 July 2028, original period ends Wednesday 1 March 2028, period ends Monday 31 July 2028, last day Monday 31 July 2028
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -62,7 +66,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 73 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
