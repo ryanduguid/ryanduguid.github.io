@@ -96,7 +96,7 @@ export function decText(v) {
 /** @param {D} v */
 const shown = (v) => decText(cents(v));
 /** @param {D[]} values */
-const total = (values) => values.reduce(add, ZERO);
+const total = (values) => values.reduce((sum, v) => add(sum, v), ZERO);
 
 // The command's input checks.
 /** A finite decimal, as every caller has checked. @param {import('./aa-command.mjs').Dec} dec @returns {D} */
@@ -310,7 +310,7 @@ function grGroup(fields) {
   if (cmp(expense, ZERO) < 0) {
     refuse('thin_capitalisation.group_ratio_negative', 'A GR group net third party interest expense below nil gives a negative group ratio and earnings limit; whether s 820-50(1)(b) then disallows more than the net debt deductions is not settled by the sources read, so the worksheet does not decide it.');
   }
-  const ebitda = negatives.reduce(sub, add(add(profit, adjusted), da));
+  const ebitda = negatives.reduce((left, v) => sub(left, v), add(add(profit, adjusted), da));
   if (cmp(ebitda, ZERO) <= 0) {
     refuse('thin_capitalisation.gr_group_ebitda_not_positive', 'The GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b)).');
   }
