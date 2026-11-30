@@ -177,7 +177,8 @@ replaced citation starts its own, and a page that reads again clears it. A cited
 date is after the check date of an accounting question answer citing it
 (`fact_checked`, else `facts_checked` in `_data/accounting_questions.json`) also
 fails, even on the run that first reads it; recheck those answers and set their
-`fact_checked`. A change only to
+`fact_checked`. A cited page dated after the newest `checked_at` of a rate CSV's rows
+citing it fails the same way; recheck those rows and set their `checked_at`. A change only to
 a legal database page's related documents count, a result count, the external
 link label or the Last updated stamp, or to a hub page, newsroom or single-page
 application, is listed as needing no review and passes; a changed Last updated
