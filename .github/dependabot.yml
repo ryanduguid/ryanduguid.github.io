@@ -89,3 +89,9 @@ updates:
       lint-tools:
         patterns:
           - "*"
+  - package-ecosystem: rust-toolchain
+    directory: /scripts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
