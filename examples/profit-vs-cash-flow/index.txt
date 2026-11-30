@@ -18,7 +18,7 @@ XLSX, 23,506 bytes. Source revision 386c7ff, MIT License. Needs desktop Excel wi
 
 Lumbridge Services is fictional. Every business, customer, invoice, balance and date here is fictional, and all amounts are Australian dollars (AUD). No client outcome is described.
 
-Published 18 September 2026. Last reviewed 23 November 2026.
+Published 18 September 2026. Last reviewed 1 December 2026.
 
 One receipt arrives 45 days late. Weekly closing cash falls to ($25,160) against a $15,000 buffer. Compare both cases. Exported from Excel on 4 November 2026; capture record.
 

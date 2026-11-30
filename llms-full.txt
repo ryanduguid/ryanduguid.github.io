@@ -485,7 +485,7 @@ Source: https://duguid.com.au/evidence/
 
 Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.
 
-Last reviewed 30 November 2026.
+Last reviewed 1 December 2026.
 
 ## Results you can check
 
@@ -4838,7 +4838,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.8.2, 30 November 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Current release australian-accounting-skills v0.8.2, 30 November 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 1 December 2026.
 
 Delivery
 
@@ -5250,7 +5250,7 @@ Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
 Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and 148 tax and super worksheet kinds with the calculators executable.
 
-Current release aus-accounting-mcp v0.14.0, 30 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 30 November 2026.
+Current release aus-accounting-mcp v0.14.0, 30 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 1 December 2026.
 
 Delivery
 
@@ -19338,7 +19338,7 @@ XLSX, 23,506 bytes. Source revision 386c7ff, MIT License. Needs desktop Excel wi
 
 Lumbridge Services is fictional. Every business, customer, invoice, balance and date here is fictional, and all amounts are Australian dollars (AUD). No client outcome is described.
 
-Published 18 September 2026. Last reviewed 23 November 2026.
+Published 18 September 2026. Last reviewed 1 December 2026.
 
 One receipt arrives 45 days late. Weekly closing cash falls to ($25,160) against a $15,000 buffer. Compare both cases. Exported from Excel on 4 November 2026; capture record.
 
