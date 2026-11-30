@@ -647,8 +647,8 @@ sole-trader-company|result.difference=-3656.77|less than the sole trader
 sole-trader-company|result.topUp=3848.23|more on the dividend grossed up under section 207-20 less its franking credit
 trust-streaming|call.0.beneficiaries.0.kind="individual"|Alex, an individual,
 trust-streaming|call.0.beneficiaries.1.kind="company"|Bea Pty Ltd, a company,
-trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|makes Alex specifically entitled to $100,000 of the gain
-trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|Bea Pty Ltd to $50,000 of the franked distributions
+trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|makes Alex specifically entitled to $100,000.00 of the gain
+trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|Bea Pty Ltd to $50,000.00 of the franked distributions
 trust-streaming|call.0.capital_gain_concessions="discount"|halved by the CGT discount
 trust-streaming|call.0.franked_deductions="0"|no deductions against the franked distributions
 trust-streaming|call.0.other_net_income="80000";call.0.other_trust_income="80000"|the other income all net income
