@@ -92,6 +92,7 @@ const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
+const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
 const prepaidEngine = { ...business, file: 'assets/prepayments.mjs' };
 const exciseEngine = { ...business, file: 'assets/alcohol-excise.mjs' };
 const lct = { ...business, file: 'assets/luxury-car-tax.mjs' };
@@ -1268,6 +1269,13 @@ const MUTATIONS = [
   { ...stockEngine, name: 'Trading stock $5,000 limit exclusive', find: 'const available = canChoose && difference <= LIMIT;', replace: 'const available = canChoose && difference < LIMIT;' },
   { ...stockEngine, name: 'Trading stock medium entity in 2020-21', find: "return year !== '2020-21';", replace: 'return true;' },
   { ...stockEngine, name: 'Trading stock lowest takes the highest', find: 'if (!best || value.cents < best[1].cents) best = [i, value];', replace: 'if (!best || value.cents > best[1].cents) best = [i, value];' },
+  { ...cryptoEngine, name: 'Crypto discount counts the day acquired', find: 'const start = acquired + 1;', replace: 'const start = acquired;' },
+  { ...cryptoEngine, name: 'Crypto personal use limit exclusive', find: 'piece.parcel.firstElement.c <= PERSONAL_USE_LIMIT', replace: 'piece.parcel.firstElement.c < PERSONAL_USE_LIMIT' },
+  { ...cryptoEngine, name: 'Crypto personal use loss kept', find: 'if (piece.loss.c) {', replace: 'if (false) {' },
+  { ...cryptoEngine, name: 'Crypto company discounted', find: 'discount: !company && d.date >= discountFrom', replace: 'discount: d.date >= discountFrom' },
+  { ...cryptoEngine, name: 'Crypto swap parcel from the day after', find: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date);', replace: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date + 1);' },
+  { ...cryptoEngine, name: 'Crypto page refuses a leading point', find: ".replace(/^(-?)\\.(?=\\d)/, (_, sign) => `${sign}0.`)", replace: '' },
+  { ...cryptoEngine, name: 'Crypto page units limit allows a fraction over', find: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent)', replace: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent) + 1n' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },
@@ -1592,6 +1600,7 @@ const SHARED = [
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
+  'scripts/crypto-cgt-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/ato-penalties-interest-engine-differential.json',

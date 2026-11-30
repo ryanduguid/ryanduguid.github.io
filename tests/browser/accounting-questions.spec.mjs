@@ -1355,6 +1355,23 @@ test('trading stock page works its example and the small business choice offline
   await expect(form.locator('output .result-row--principal')).toHaveText('Assessable increase (section 70-35(2)): $0.00.');
 });
 
+// The crypto CGT example is the form's default, the ATO's swap; Coin A bought on 5 July 2025 is discounted from 6 July 2026.
+test('crypto CGT page works its swap example and the 12-month day count offline', async ({ page, context }) => {
+  await page.goto('/tools/business-calculators/crypto-cgt/');
+  const form = page.locator('#crypto-cgt form');
+  await waitForCalculator(form);
+  await context.setOffline(true);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $3,000.00.');
+  await form.locator('[name="year"]').selectOption('2026-27');
+  await form.locator('[name="date"]').fill('2026-07-05');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $3,000.00.');
+  await form.locator('[name="date"]').fill('2026-07-06');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $1,500.00.');
+});
+
 // The prepaid expenses example is the form's default; a small business entity takes the 12-month rule.
 test('prepaid expenses page apportions its example and applies the 12-month rule offline', async ({ page, context }) => {
   await page.goto('/tools/business-calculators/prepayments/');
@@ -2037,7 +2054,7 @@ const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'f
   'div7a-schedule', 'division-296', 'payroll-tax', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
-  'gst-adjustments', 'gst-corrections', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise'];
+  'gst-adjustments', 'gst-corrections', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'crypto-cgt'];
 
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
