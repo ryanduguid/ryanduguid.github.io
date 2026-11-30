@@ -771,3 +771,52 @@ fn a_csv_edit_a_missing_file_or_a_ragged_row_fails_the_rates_json_check() {
         "{error}"
     );
 }
+
+/// json.loads(path.read_bytes().decode()) raises on bytes that are not UTF-8.
+#[test]
+fn a_series_that_is_not_utf8_is_refused() {
+    let register = Register::new();
+    let mut raw = std::fs::read(register.series()).unwrap();
+    raw.push(0xff);
+    std::fs::write(register.series(), raw).unwrap();
+    register.resum();
+    let error = check_register(&register.root, None).unwrap_err();
+    assert!(error.starts_with("UnicodeDecodeError: "), "{error}");
+}
+
+/// An unverified row needs a note saying why, and one with a note passes that rule.
+#[test]
+fn an_unverified_row_with_a_note_needs_no_other_note() {
+    for (note, flagged) in [(Json::Null, true), (s("source offline"), false)] {
+        let register = Register::new();
+        let mut payload = register.live_series();
+        let row = &mut rows(&mut payload)[0];
+        *member(row, "status") = s("unverified");
+        *member(row, "verified_at") = Json::Null;
+        *member(row, "verified_by") = Json::Null;
+        *member(row, "verification_note") = note;
+        register.rewrite(&register.series(), &payload);
+        let failures = register.check();
+        assert_eq!(
+            any(&failures, "needs a verification_note"),
+            flagged,
+            "{failures:?}"
+        );
+    }
+}
+
+/// A superseded row listed twice is still the one row its replacement names.
+#[test]
+fn a_repeated_superseded_row_is_not_an_orphan() {
+    let register = Register::new();
+    let mut payload = register.load(&register.series());
+    let superseded = rows(&mut payload)
+        .iter()
+        .find(|row| matches!(row.get("status"), Some(Json::Str(status)) if status == "superseded"))
+        .cloned()
+        .unwrap();
+    rows(&mut payload).push(superseded);
+    register.rewrite(&register.series(), &payload);
+    let failures = register.check();
+    assert!(!any(&failures, "no row names it"), "{failures:?}");
+}
