@@ -384,11 +384,13 @@ fn types_only_references_outside_placeholders() {
     let case = json!({"result": {"tax": 5}});
     let say = |template: &str| render(template, &case);
     let fine = "{result.tax} under Division 7A, section 12(3), label 1E and ITAA 1997, \
-        averaged over three years, one-eleventh of the total, at type 1.";
+        averaged over three years, one-eleventh of the total, at type 1, \
+        section 8 of F2017L01274 (C2004A05138).";
     assert_eq!(
         say(fine).unwrap(),
         "$5 under Division 7A, section 12(3), label 1E and ITAA 1997, \
-        averaged over three years, one-eleventh of the total, at type 1."
+        averaged over three years, one-eleventh of the total, at type 1, \
+        section 8 of F2017L01274 (C2004A05138)."
     );
     for typed in [
         "at 25%",
@@ -408,6 +410,11 @@ fn types_only_references_outside_placeholders() {
         "at ten%",
         "of ninety dollars",
         "and fifty cents",
+        "f2017L01274",
+        "F2017l01274",
+        "F2017L0127",
+        "F20X7L01274",
+        "F2017L0127X",
     ] {
         let error = say(&format!("{{result.tax}} {typed}")).unwrap_err();
         assert!(
