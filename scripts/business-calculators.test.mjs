@@ -8609,8 +8609,8 @@ test('the payroll tax grouping page cites each Act’s own grouping sections and
   assert.match(html, /clauses 7A, 8, 9A\(3\)[^;]+\(Victoria\); clauses 7, 8 and 9\(2\)[^;]+\(South Australia\);[^;]+; sections 1\.7, 1\.8,/);
   // NSW s 74A (illegal phoenix operators) is not worked, so it is listed as not covered.
   assert.match(html.slice(html.indexOf('does not cover')), /<li>in New South Wales, the grouping of a successor with a former entity[^<]+section 74A[^<]+section 79\(8\)\);/);
-  // The NSW Act was read in AustLII's consolidation, and South Australia's threshold is the one the page applies.
-  assert.match(html, /so it was read in <a href="https:\/\/www\.austlii\.edu\.au\/[^"]+pta2007155\/">AustLII’s consolidation as at 22 October 2026<\/a>/);
+  // The NSW numbers come from the Parliament's bills, and South Australia's threshold is the one the page applies.
+  assert.match(html, /read in the Parliament of New South Wales’s copies of the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F342%2F[^"]+">Payroll Tax Bill 2007<\/a> and, for section 79\(8\), the <a href="https:\/\/files\.parliament\.nsw\.gov\.au\/[^"]+%2F18471%2F[^"]+">Revenue, Fines and Other Legislation Amendment Bill 2023<\/a>, each as introduced\./);
   assert.match(html, /RevenueSA<\/a> \(\$600,000; threshold \$1,500,000\)/);
 });
 
@@ -8661,8 +8661,8 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
   assert.equal(r.rows[r.principal][1], '$900,000.00');
   assert.match(r.inputs, /^New South Wales, 2026-27, wages all year; employer A; taxable wages A \$2,000,000.00, B \$1,000,000.00 \(and \$1,000,000.00 interstate\)/);
   assert.match(r.note, /A is the designated group employer and alone deducts it$/);
-  const q = calculations.payrollGroupResult(on({ jurisdiction: 'qld', 'link-2': 'employees', 'from-2': 'A', 'to-2': 'C', 'taxable-c': '1', 'link-3': 'control',
-    'from-3': 'A', 'to-3': 'D', 'test-3': 'voting_shares', 'percent-3': '60', 'taxable-d': '5', 'business-a': 'yes', 'link-4': 'voting', 'from-4': 'D',
+  const q = calculations.payrollGroupResult(on({ jurisdiction: 'qld', 'link-2': 'employees', 'from-2': 'A', 'to-2': 'C', 'taxable-c': '1', 'interstate-c': '0', 'link-3': 'control',
+    'from-3': 'A', 'to-3': 'D', 'test-3': 'voting_shares', 'percent-3': '60', 'taxable-d': '5', 'interstate-d': '0', 'business-a': 'yes', 'link-4': 'voting', 'from-4': 'D',
     'to-4': 'C', 'percent-4': '10', order: 'B' }), aud);
   assert.match(q.inputs, /A controls D \(voting shares 60%\); D holds 10% of the votes in C; designated group employer A; excess to B$/);
   const input = calculations.payrollGroupFormInput(on({ jurisdiction: 'nt', allowed: 'yes', excluded: 'B', 'link-1': 'control', 'test-1': 'sole_owner',
@@ -8674,4 +8674,30 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
   assert.match(calculations.payrollGroupInputsText(calculations.payrollGroupFormInput(on({ jurisdiction: 'nt' })), aud), /annual calculation not allowed in writing$/);
   assert.match(calculations.payrollGroupResult(on({ 'link-2': 'employees', 'from-2': 'A', 'to-2': 'C', 'interstate-c': '5' }), aud).inputs,
     /, C \$0\.00 \(and \$5\.00 interstate\);/);
+});
+
+// Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: the
+// command refuses the blank only in New South Wales, Tasmania and the Northern Territory, and the page in every place.
+test('the payroll tax grouping page refuses a group member whose interstate wages are blank, in every place', () => {
+  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
+    { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
+  // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
+  // liable with a nil deduction. South Australia, the ACT and Western Australia likewise.
+  for (const [jurisdiction, a, b, deduction] of [['vic', '600000', '300000', '$0.00'], ['sa', '900000', '500000', '$131,250.00'],
+    ['act', '1000000', '700000', '$444,029.85'], ['wa', '900000', '500000', '$37,019.23']]) {
+    const form = { jurisdiction, 'taxable-a': a, 'taxable-b': b };
+    assert.throws(() => result(form), { code: 'payroll_tax_group.fact_invalid',
+      message: /^B's taxable wages in other states and territories are not stated: [^:]+ works the group's deduction on its Australian wages, its taxable wages plus its interstate wages, so enter 0 where B paid none\.$/ }, jurisdiction);
+    const r = result({ ...form, 'interstate-b': '5000000' });
+    assert.equal(r.rows[r.principal][1], deduction, jurisdiction);
+    assert.doesNotMatch(r.note, /no member is liable/, jurisdiction);
+  }
+  for (const jurisdiction of ['nsw', 'qld', 'tas', 'nt']) {
+    assert.throws(() => result({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }),
+      { code: 'payroll_tax_group.fact_invalid', message: /^B's / }, jurisdiction);
+  }
+  // A business outside the group needs no figure.
+  assert.equal(result({ jurisdiction: 'vic', 'taxable-a': '600000', 'taxable-b': '300000', 'interstate-b': '0', 'taxable-c': '1' }).rows[0][1],
+    '$900,000.00');
 });

@@ -84,6 +84,7 @@ const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
+const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1277,6 +1278,8 @@ const MUTATIONS = [
   { ...payrollGroup, name: 'Payroll tax group Victorian group under the threshold liable', find: "(Vic)', sections: HARMONISED, nil: true", replace: "(Vic)', sections: HARMONISED, nil: false" },
   { ...payrollGroup, name: 'Payroll tax group Tasmanian top bracket at $2,000,000', find: 'cmp(gaw, whole(2000000)) > 0', replace: 'cmp(gaw, whole(2000000)) >= 0' },
   { ...payrollGroup, name: 'Payroll tax group Queensland excess past a member\'s wages', find: 'least(left, persons[p].taxable)', replace: 'left' },
+  { ...payrollGroupPage, name: 'Payroll tax group page takes blank interstate wages as nil', find: 'r.group.includes(p.id) && p.interstate_wages === undefined', replace: 'false' },
+  { ...payrollGroupPage, name: 'Payroll tax group page asks only the engine', find: 'const r = payrollTaxGroupStated(input);', replace: 'const r = payrollTaxGroup(input);' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },

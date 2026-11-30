@@ -4,12 +4,28 @@
 // The payroll tax grouping page's layer over assets/payroll-tax-group.mjs: the command's input from the form,
 // how the page writes that input, and the result it shows.
 
-import { FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
+import { refuse } from './aa-command.mjs';
+import { ACTS, FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
 
 const PERSONS_ON_PAGE = ['A', 'B', 'C', 'D'];
 const LINKS_ON_PAGE = 4;
-export const PLACE_NAMES = new Map([['nsw', 'New South Wales'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['wa', 'Western Australia'],
+const PLACE_NAMES = new Map([['nsw', 'New South Wales'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['wa', 'Western Australia'],
   ['sa', 'South Australia'], ['tas', 'Tasmania'], ['act', 'the Australian Capital Territory'], ['nt', 'the Northern Territory']]);
+
+/**
+ * The command's result, refusing a member of the group whose interstate wages are not stated. Every Act's deduction
+ * turns on the group's Australian wages (its taxable wages plus its interstate wages), so a blank taken as nil can
+ * free a liable group; the command refuses the blank only in New South Wales, Tasmania and the Northern Territory.
+ * @param {Record<string, any>} call
+ */
+export function payrollTaxGroupStated(call) {
+  const r = /** @type {any} */ (payrollTaxGroup(call));
+  const blank = call.persons.find((/** @type {any} */ p) => r.group.includes(p.id) && p.interstate_wages === undefined);
+  if (blank) {
+    refuse('payroll_tax_group.fact_invalid', `${blank.id}'s taxable wages in other states and territories are not stated: ${ACTS[call.jurisdiction].name} works the group's deduction on its Australian wages, its taxable wages plus its interstate wages, so enter 0 where ${blank.id} paid none.`);
+  }
+  return r;
+}
 
 /** The command's input from the page's form. @param {(name: string) => string} value */
 export function payrollGroupFormInput(value) {
@@ -71,7 +87,7 @@ const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
-  const r = /** @type {any} */ (payrollTaxGroup(input));
+  const r = payrollTaxGroupStated(input);
   /** @type {[string, string][]} */
   const rows = Object.entries(r.amounts).map(([id, amount]) => [/** @type {string} */ (ROWS.get(id)), aud(Number(amount))]);
   for (const { person, share } of r.excess_shares ?? []) rows.push([`Excess taken by ${person} (s 48(2))`, aud(Number(share))]);

@@ -414,7 +414,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
  * @param {Pick<BusinessCalculators, 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool'
  *   | 'capitalWorks' | 'POOL_YEARS' | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG'
  *   | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES' | 'paygInstalment' | 'payrollTax' | 'salaryDividend'
- *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroup' | 'PAYROLL_GROUP_YEARS'>} calculate
+ *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS'>} calculate
  */
 export function businessCohortBTools(kit, calculate) {
   return {

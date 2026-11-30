@@ -2543,11 +2543,14 @@ test('the payroll tax grouping tool works the page example, and every argument i
     commonEmployees: [['A', 'C']] });
   const omitted = await withC({});
   assert.deepEqual([omitted.group, omitted.amounts], [['A', 'B', 'C'], (await withC({ taxableWages: '0' })).amounts]);
-  const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000' }, { id: 'B', taxableWages: '400000' }],
+  const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000', interstateWages: '0' }, { id: 'B', taxableWages: '400000', interstateWages: '0' }],
     excessDeductionOrder: ['B'] });
   assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
   assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
   assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
+  // A member's interstate wages are required in every place, Victoria included, where the command takes a blank as nil.
+  await assert.rejects(run({ jurisdiction: 'vic', persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000' }] }),
+    { code: 'payroll_tax_group.fact_invalid', message: /^B's taxable wages in other states and territories are not stated: Payroll Tax Act 2007 \(Vic\)/ });
 });
 
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain
