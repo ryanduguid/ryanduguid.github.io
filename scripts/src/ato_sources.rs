@@ -877,6 +877,53 @@ pub fn answers_to_recheck(data: &Value, texts: &HashMap<String, String>) -> Resu
     Ok(stale)
 }
 
+/// A cited page dated after the rate table citing it was last checked against it: its
+/// date and each such table, `rates/<table>/<name>.csv`. A recheck redates the rows it
+/// confirms, so the newest `checked_at` of the rows citing the page stands for the table.
+pub fn rates_to_recheck(directory: &Path, texts: &HashMap<String, String>) -> Result<Stale, String> {
+    let rates = directory.join("rates");
+    let mut stale: Stale = Vec::new();
+    if !rates.is_dir() {
+        return Ok(stale);
+    }
+    for csv in crate::rates_register::rate_tables(&rates, &mut Vec::new())? {
+        let name = format!("rates/{}", crate::rates_register::posix_rel(&csv, &rates));
+        let mut newest: Vec<(String, String)> = Vec::new();
+        for row in crate::pycsv::dict_reader(&node::read(&csv)?)? {
+            let cell = |key: &str| {
+                row.iter()
+                    .find(|(k, _)| k == key)
+                    .and_then(|(_, v)| v.clone())
+                    .unwrap_or_default()
+            };
+            let (url, checked) = (cell("source_url"), cell("checked_at"));
+            // As with an answer, a malformed date would hide a stale row.
+            if crate::iso_day(&checked).is_none() {
+                return Err(format!(
+                    "{name}: checked_at {checked:?} is not a YYYY-MM-DD date"
+                ));
+            }
+            match newest.iter_mut().find(|(u, _)| *u == url) {
+                Some((_, date)) => *date = checked.max(date.clone()),
+                None => newest.push((url, checked)),
+            }
+        }
+        for (url, checked) in newest {
+            let Some(updated) = texts.get(&url).and_then(|t| last_updated(t)) else {
+                continue;
+            };
+            if updated <= checked {
+                continue;
+            }
+            match stale.iter_mut().find(|(u, ..)| *u == url) {
+                Some((_, _, tables)) => tables.push(Value::from(name.as_str())),
+                None => stale.push((url, updated, vec![Value::from(name.as_str())])),
+            }
+        }
+    }
+    Ok(stale)
+}
+
 /// The HTTP status and Location header of one request whose redirect is not followed.
 pub type Get<'a> = dyn FnMut(&str) -> Result<(u16, Option<String>), String> + 'a;
 
@@ -1375,7 +1422,7 @@ pub fn render_issue(findings: &Findings, diffs: bool) -> String {
         .collect();
     let mut lines = vec![
         format!(
-            "The weekly ATO source sweep of {} read {} pages: {} changed substantively, {} changed with nothing to review, {} returned HTTP 404 or 410 (dead links), {} need accounting answers rechecked, {} could not be read and {} cited URLs redirect permanently.{}",
+            "The weekly ATO source sweep of {} read {} pages: {} changed substantively, {} changed with nothing to review, {} returned HTTP 404 or 410 (dead links), {} need accounting answers or rate rows rechecked, {} could not be read and {} cited URLs redirect permanently.{}",
             findings.date,
             findings.read,
             changed.len(),
@@ -1421,7 +1468,7 @@ pub fn render_issue(findings: &Findings, diffs: bool) -> String {
         lines.push(String::new());
     }
     if !recheck.is_empty() {
-        section(&mut lines, "Answers to recheck");
+        section(&mut lines, "Answers and rate rows to recheck");
         lines.extend(
             recheck
                 .iter()
@@ -1733,6 +1780,17 @@ pub fn sweep_with(
             (None, None) => {}
         }
     }
+    let recheck = |url: String, failure: String| Entry {
+        files: sources
+            .iter()
+            .find(|(u, _)| *u == url)
+            .map(|(_, f)| f.clone())
+            .unwrap_or_default(),
+        url,
+        failure,
+        recheck: true,
+        ..Entry::default()
+    };
     for directory in directories.iter().filter(|d| d.join(QUESTIONS).exists()) {
         let data = parse(&node::read(&directory.join(QUESTIONS))?)?;
         for (url, updated, ids) in answers_to_recheck(&data, &texts)? {
@@ -1751,18 +1809,20 @@ pub fn sweep_with(
                 ids.join(", "),
                 label(directory)
             );
-            let files = sources
+            findings.review.push(recheck(url, failure));
+        }
+    }
+    for directory in directories {
+        for (url, updated, tables) in rates_to_recheck(directory, &texts)? {
+            let tables: Vec<String> = tables
                 .iter()
-                .find(|(u, _)| *u == url)
-                .map(|(_, f)| f.clone())
-                .unwrap_or_default();
-            findings.review.push(Entry {
-                url,
-                files,
-                failure,
-                recheck: true,
-                ..Entry::default()
-            });
+                .map(|t| format!("`{}/{}`", label(directory), t.as_str().unwrap_or_default()))
+                .collect();
+            let failure = format!(
+                "updated {updated}, after the rate rows citing it in {} were checked; recheck those rows against the page and set their `checked_at`",
+                tables.join(", ")
+            );
+            findings.review.push(recheck(url, failure));
         }
     }
     (findings.moves, findings.notes) = sort_moves(&moved, &mut |url| follow_redirects(url, get));

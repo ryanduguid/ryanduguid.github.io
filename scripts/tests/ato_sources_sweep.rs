@@ -1,7 +1,9 @@
 //! `site-tools check_ato_sources` end to end, with the browser batch, the PDF reader and
 //! the redirect request given in process, and the question rules the sweep leans on.
 use serde_json::json;
-use site_tools::ato_sources::{Page, answers_to_recheck, question_source_urls, sweep_with};
+use site_tools::ato_sources::{
+    Page, answers_to_recheck, question_source_urls, rates_to_recheck, sweep_with,
+};
 use std::collections::HashMap;
 use std::path::Path;
 use std::process::Command;
@@ -207,6 +209,82 @@ fn two_answers_on_one_stale_page_are_listed_together_once_each() {
             "2026-11-03".to_owned(),
             vec![json!(1), json!(2)]
         )]
+    );
+}
+
+/// The newest `checked_at` of a table's rows citing a page stands for the table; a page
+/// dated after it lists every such table once, and a page dated on or before it, or not
+/// read, lists none.
+#[test]
+fn a_rate_table_checked_before_its_page_was_updated_is_listed_for_recheck() {
+    let root = tempfile::tempdir().unwrap();
+    let stale = "https://www.ato.gov.au/stale-page";
+    let fresh = "https://www.ato.gov.au/fresh-page";
+    let unread = "https://www.ato.gov.au/unread-page";
+    let csv = |rows: &str| format!("income_year,value,source_url,checked_at\n{rows}");
+    write(
+        &root.path().join("rates/car-limit/car-limit.csv"),
+        &csv(&format!(
+            "2026-27,1,{stale},2026-11-10\n2025-26,2,{stale},2026-11-01\n2026-27,3,{fresh},2026-11-03\n2026-27,4,{unread},2026-11-01\n"
+        )),
+    );
+    write(
+        &root.path().join("rates/fbt-rate/fbt-rates.csv"),
+        &csv(&format!("2027,47,{stale},2026-11-14\n")),
+    );
+    write(
+        &root.path().join("rates/super-guarantee/super-guarantee-rates.csv"),
+        &csv(&format!("2026-27,12,{stale},2026-11-15\n")),
+    );
+    let texts = HashMap::from([
+        (stale.to_owned(), "Last updated 15 November 2026".to_owned()),
+        (fresh.to_owned(), "Last updated 3 November 2026".to_owned()),
+    ]);
+    assert_eq!(
+        rates_to_recheck(root.path(), &texts).unwrap(),
+        [(
+            stale.to_owned(),
+            "2026-11-15".to_owned(),
+            vec![
+                json!("rates/car-limit/car-limit.csv"),
+                json!("rates/fbt-rate/fbt-rates.csv")
+            ]
+        )]
+    );
+    assert_eq!(rates_to_recheck(&root.path().join("none"), &texts), Ok(Vec::new()));
+    write(
+        &root.path().join("rates/fbt-rate/fbt-rates.csv"),
+        &csv(&format!("2027,47,{stale},14/11/2026\n")),
+    );
+    assert_eq!(
+        rates_to_recheck(root.path(), &texts),
+        Err("rates/fbt-rate/fbt-rates.csv: checked_at \"14/11/2026\" is not a YYYY-MM-DD date".into())
+    );
+}
+
+#[test]
+fn a_stale_rate_table_fails_the_sweep_and_names_its_csv() {
+    let root = tempfile::tempdir().unwrap();
+    let site = site(root.path());
+    write(
+        &site.join("rates/general-interest-charge/general-interest-charge-rates.csv"),
+        &format!("quarter_start,annual_rate_percent,source_url,checked_at\n2026-10-01,11.17,{PAGE},2026-11-01\n"),
+    );
+    let dated = format!("{TEXT}\nLast updated 3 November 2026");
+    let out = root.path().join("out");
+    let code = sweep_with(
+        &args(root.path(), &out),
+        &mut pages(&HashMap::from([(PAGE, (PAGE, dated.as_str()))])),
+        &mut |url| panic!("no PDF is cited: {url}"),
+        &mut |url| panic!("nothing moved: {url}"),
+    )
+    .unwrap();
+    assert_eq!(code, 2);
+    let report = report(&out);
+    assert!(
+        report.contains("1 need accounting answers or rate rows rechecked")
+            && report.contains("after the rate rows citing it in `site/rates/general-interest-charge/general-interest-charge-rates.csv` were checked"),
+        "{report}"
     );
 }
 

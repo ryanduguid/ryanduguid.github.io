@@ -5,7 +5,8 @@
 //! rate CSVs under `rates/` in one file.
 //!
 //! Each row keeps its CSV header names and cell text unchanged, so `source_url` and
-//! `checked_at` come through as `check_rates_register` holds them. The announced measures
+//! `checked_at` come through as `check_rates_register` holds them, and `changelog` counts
+//! the rows of each table by their `checked_at`, newest date first. The announced measures
 //! and the register are not rate tables (see `rates_register::rate_tables`) and stay out.
 //! `--write` rewrites the file; `--check` fails when the committed file differs.
 use crate::py;
@@ -85,30 +86,50 @@ pub fn build(root: &Path) -> Result<String> {
         return Err(failures.join("; "));
     }
     let mut tables = Vec::new();
+    // Each check date with the rows of each table checked on it.
+    let mut checks: Vec<(String, String, u32)> = Vec::new();
     for csv in paths {
         let rel = posix_rel(&csv, &rates);
         let table = rel.split('/').next().unwrap_or_default().to_owned();
+        let rows = table_rows(&crate::read(&csv)?, &rel)?;
+        for row in &rows {
+            let date = row.get("checked_at").and_then(Json::as_str).unwrap_or_default();
+            match checks.iter_mut().find(|(d, t, _)| *d == date && *t == table) {
+                Some((.., count)) => *count += 1,
+                None => checks.push((date.to_owned(), table.clone(), 1)),
+            }
+        }
         tables.push(Json::Object(vec![
             ("table".into(), text(&table)),
             ("page".into(), Json::Str(format!("{SITE}/rates/{table}/"))),
             ("csv".into(), Json::Str(format!("{SITE}/rates/{rel}"))),
-            (
-                "rows".into(),
-                Json::Array(table_rows(&crate::read(&csv)?, &rel)?),
-            ),
+            ("rows".into(), Json::Array(rows)),
         ]));
     }
+    // Newest first, then by table: a reader sees the latest checks without reading the rows.
+    checks.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+    let changelog = checks
+        .into_iter()
+        .map(|(date, table, rows)| {
+            Json::Object(vec![
+                ("checked_at".into(), Json::Str(date)),
+                ("table".into(), Json::Str(table)),
+                ("rows".into(), Json::Int(BigInt::from(rows))),
+            ])
+        })
+        .collect();
     let document = Json::Object(vec![
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
             "description".into(),
             text(
-                "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it.",
+                "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. changelog lists each check date, newest first, with the number of each table's rows last checked on it.",
             ),
         ),
         ("licence".into(), text(LICENCE)),
         ("licence_url".into(), text(LICENCE_URL)),
         ("advice_status".into(), text(ADVICE_STATUS)),
+        ("changelog".into(), Json::Array(changelog)),
         ("tables".into(), Json::Array(tables)),
     ]);
     Ok(pyjson::dumps(

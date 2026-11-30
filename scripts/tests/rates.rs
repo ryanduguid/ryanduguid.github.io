@@ -654,6 +654,82 @@ fn committed_rates_json_equals_the_rate_csvs() {
     );
 }
 
+/// The changelog counts each table's rows by check date, newest first and then by table,
+/// and accounts for every row once.
+#[test]
+fn rates_json_changelog_dates_every_row_newest_first() {
+    let site = tempfile::tempdir().unwrap();
+    let write = |table: &str, rows: &str| {
+        let dir = site.path().join("rates").join(table);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join(format!("{table}.csv")),
+            format!("income_year,value,source_url,checked_at\n{rows}"),
+        )
+        .unwrap();
+    };
+    write(
+        "car-limit",
+        "2026-27,1,https://www.ato.gov.au/a,2026-11-13\n2025-26,2,https://www.ato.gov.au/a,2026-11-17\n2024-25,3,https://www.ato.gov.au/a,2026-11-13\n",
+    );
+    write("fbt-rate", "2027,47,https://www.ato.gov.au/b,2026-11-13\n");
+    let document = pyjson::loads(&rates_json::build(site.path()).unwrap()).unwrap();
+    let Some(Json::Array(changelog)) = document.get("changelog") else {
+        panic!("no changelog");
+    };
+    let count = |e: &Json| match e.get("rows") {
+        Some(Json::Int(n)) => n.to_string().parse::<usize>().unwrap(),
+        other => panic!("rows: {other:?}"),
+    };
+    let got: Vec<(&str, &str, usize)> = changelog
+        .iter()
+        .map(|e| {
+            (
+                e.get("checked_at").and_then(Json::as_str).unwrap(),
+                e.get("table").and_then(Json::as_str).unwrap(),
+                count(e),
+            )
+        })
+        .collect();
+    assert_eq!(
+        got,
+        [
+            ("2026-11-17", "car-limit", 1),
+            ("2026-11-13", "car-limit", 2),
+            ("2026-11-13", "fbt-rate", 1),
+        ]
+    );
+    // The committed file's changelog is ordered the same way and counts every row.
+    let committed = pyjson::loads(
+        &std::fs::read_to_string(site_root().join(rates_json::RATES_JSON_REL)).unwrap(),
+    )
+    .unwrap();
+    let (Some(Json::Array(changelog)), Some(Json::Array(tables))) =
+        (committed.get("changelog"), committed.get("tables"))
+    else {
+        panic!("no changelog or tables");
+    };
+    let keys: Vec<(String, String)> = changelog
+        .iter()
+        .map(|e| {
+            let field = |k| e.get(k).and_then(Json::as_str).unwrap().to_owned();
+            (field("checked_at"), field("table"))
+        })
+        .collect();
+    let mut sorted = keys.clone();
+    sorted.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+    assert_eq!(keys, sorted);
+    let counted: usize = changelog.iter().map(count).sum();
+    let rows: usize = tables
+        .iter()
+        .map(|t| match t.get("rows") {
+            Some(Json::Array(rows)) => rows.len(),
+            _ => 0,
+        })
+        .sum();
+    assert_eq!(counted, rows);
+}
+
 #[test]
 fn a_csv_edit_a_missing_file_or_a_ragged_row_fails_the_rates_json_check() {
     let site = tempfile::tempdir().unwrap();

@@ -389,3 +389,22 @@ fn part_index_ignores_separators_inside_pages() {
         "{index}"
     );
 }
+
+/// The summary sends a reader to rates.json for a tax figure, naming the fields that give
+/// each row's source and check date, and every field it names is in the built file.
+#[test]
+fn machine_index_directs_tax_figures_to_rates_json() {
+    let root = common::repository();
+    let llms = std::fs::read_to_string(root.join("llms.txt")).unwrap();
+    let intro = llms.split("\n## ").next().unwrap();
+    let directive = intro
+        .split("\n\n")
+        .find(|p| p.contains("https://duguid.com.au/rates/rates.json"))
+        .expect("a paragraph before the first section names rates.json");
+    assert!(directive.contains("tax rate or threshold"), "{directive}");
+    let built = site_tools::rates_json::build(&root).unwrap();
+    for field in ["source_url", "checked_at", "changelog"] {
+        assert!(directive.contains(&format!("`{field}`")), "{field}: {directive}");
+        assert!(built.contains(&format!("\"{field}\"")), "{field} not in rates.json");
+    }
+}
