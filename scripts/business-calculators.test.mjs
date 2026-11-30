@@ -8663,7 +8663,8 @@ test('the age pension page opens on its example and dates its rates and sources'
   assert.equal(result.rows[0][1], '$1,036.70');
   for (const cited of ['C2004A04121', 'compilation 234, in force from 20 September 2026', 'social-security-guide/5/1/8/10',
     'social-security-guide/5/2/2/10', 'social-security-guide/5/2/8/10', 'social-security-guide/5/1/9/10', 'social-security-guide/4/4/1/10', 'social-security-guide/4/10/3', 'how-much-age-pension-you-can-get',
-    'income-test-for-age-pension', 'assets-test-for-age-pension', 'read 30 November 2026', '$1,237.70 single and $933.00 each']) {
+    'income-test-for-age-pension', 'assets-test-for-age-pension', 'read 30 November 2026', '$1,237.70 single and $933.00 each',
+    'C2004A04121/2026-09-20/text', 'sections 1076 (a single person), 1077 (a couple), 1081 and 1082', 'sections 1076(3B) and 1077(3B)']) {
     assert.ok(apHtml.includes(cited), cited);
   }
 });

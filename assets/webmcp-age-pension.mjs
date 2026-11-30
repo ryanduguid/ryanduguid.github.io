@@ -21,7 +21,7 @@ export function agePensionTool(kit, calculate) {
     description: 'One fortnight\'s age pension for a single person or each member of a couple who both receive it, on a day from 20 September '
       + '2025 to 19 March 2027, under Pension Rate Calculator A (Social Security Act 1991 s 1064): the maximum rate (MBR, pension supplement '
       + 'and energy supplement) less the larger of the income test reduction (ordinary income plus deemed income from financial assets, '
-      + 'ss 1081 and 1082) and the assets test reduction. From 20 September 2026 the maximum is $1,237.70 single and $933.00 each for a couple. '
+      + 'ss 1076, 1077, 1081 and 1082) and the assets test reduction. From 20 September 2026 the maximum is $1,237.70 single and $933.00 each for a couple. '
       + 'Every fact must be true or the call is refused; a circumstance left out is taken as not applying, and one the calculator does not work '
       + 'is refused with its provision. Amounts in AUD with at most 2 decimal places.',
     inputSchema: record({

@@ -42,7 +42,7 @@ export const AGE_PENSION_CIRCUMSTANCES = /** @type {const} */ ([
   ['quarterly_energy_supplement', 'quarterly_energy_supplement: quarterly energy supplement is payable to the person (s 1064-C2)', null, null],
 ]);
 
-/** The amounts indexed on 20 March and 20 September (SS Guide 5.2.2.10, 5.1.8.10 and 4.4.1.10), each from its day to
+/** The amounts indexed on 20 March and 20 September (SS Guide 5.1.8.10; MBR 5.2.2.10, pension supplement 5.2.8.10, deeming 4.4.1.10), each from its day to
  * the next and the last to AGE_PENSION_LAST: [from, MBR a year [single, partnered each], pension supplement a year,
  * deeming rates [below, above the threshold]]. */
 export const AGE_PENSION_RATES = /** @type {const} */ ([
