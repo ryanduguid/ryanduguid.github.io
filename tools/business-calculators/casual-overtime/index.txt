@@ -56,6 +56,10 @@ Ordinary time earnings are the pay for ordinary hours, the casual loading, penal
 
 The calculator applies no award, enterprise agreement or minimum rate, and does not check that the rates you enter meet one: the Fair Work Ombudsman’s pay guides and Pay and Conditions Tool give award rates. It does not decide which hours are ordinary hours or overtime, whether a casual loading compounds with a penalty rate, or how an award rounds its rates; enter those as your award or agreement states them. It does not check whether the employee or the earnings are excluded from the super guarantee. It leaves out allowances, commission, bonuses, salary sacrifice, other qualifying earnings, PAYG withholding, payroll tax and workers compensation, and it does not track the maximum contribution base across a quarter or year: it assumes earlier pays have not reached it. Paydays before 1 July 2025 or after 30 June 2027 are refused. The calculator follows the ATO’s view of ordinary time earnings. In Department of Education v Commissioner of Taxation [2026] FCA 898 the Federal Court held that a salary loading allowance paid on top of the salary for ordinary hours was not ordinary time earnings; the Commissioner has appealed, will not finalise the draft qualifying earnings ruling until the appeal ends, and meanwhile decides by the existing view. The outcome may change how loadings are treated. Results are planning estimates: check them against the award or agreement and the ATO’s guidance.
 
+## Worked example
+
+A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more ordinary hours on a Saturday at 150% and 3 overtime hours at 175%, earning $1,507.50, of which $1,350.00 is ordinary time earnings. With the award clearly setting the ordinary hours, the overtime is left out, so the 10 July 2026 payday carries $162.00 of super guarantee at the rate for 2026-27. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -75,7 +79,7 @@ Above the $62,500 quarterly maximum contribution base is refused | payday 30 Jun
 A casual loading and paid annual leave together are refused | payday 10 July 2026; base rate $30.00 an hour; casual loading 25%; 10 ordinary hours; 8 hours of annual leave | Refused: a casual employee’s loading is paid instead of paid leave: enter either a casual loading or hours of paid annual leave, not both
 A payday before 1 July 2025 is refused | payday 30 June 2025; base rate $30.00 an hour; 38 ordinary hours | Refused: enter a payday from 1 July 2025 to 30 June 2027, the paydays this calculator holds the 12% super guarantee and maximum contribution base for
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -84,4 +88,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/

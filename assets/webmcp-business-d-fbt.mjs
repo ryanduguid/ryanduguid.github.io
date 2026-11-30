@@ -204,7 +204,7 @@ function formatParkingResult(r, method, dollars, source) {
     }),
     ...(r.contributionApplied === undefined ? {} : {
       contributionApplied: dollars(r.contributionApplied),
-      excessContribution: dollars(r.excess ?? 0),
+      excessContribution: dollars(/** @type {number} */ (r.excess)),
     }),
     taxableValue: dollars(r.taxableValue),
     currency: 'AUD',

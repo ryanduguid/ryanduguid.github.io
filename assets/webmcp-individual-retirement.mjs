@@ -27,20 +27,18 @@ const TBA_REQUIRED = new Map([
   ['non_concessional_release', ['incomeYear', 'excess', 'determinationDate']],
 ]);
 
-/** Exact days in the financial year starting 1 July `first`. @param {number} first */
-const yearDays = (first) => {
-  const second = first + 1;
-  return second % 4 === 0 && (second % 100 !== 0 || second % 400 === 0) ? 366 : 365;
-};
+/** Exact days in the financial year starting 1 July `first`, one of 2024 to 2027 (the tool's years), whose 30 June falls in 2025 to
+ * 2028: only 2028 is a leap year, so the century rules never apply. @param {number} first */
+const yearDays = (first) => ((first + 1) % 4 === 0 ? 366 : 365);
 
 /** Exact days from a real calendar YYYY-MM-DD `startDate` to 30 June `first + 1`, or throws if outside the year.
  * @param {string} startDate @param {number} first @param {number} totalDays */
 function pensionStartDays(startDate, first, totalDays) {
   const second = first + 1;
-  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(startDate);
-  const [y, m, d] = parts ? [Number(parts[1]), Number(parts[2]), Number(parts[3])] : [0, 0, 0];
+  // The tool's date schema has already matched YYYY-MM-DD, so the pattern always matches.
+  const [y, m, d] = /** @type {RegExpExecArray} */ (/^(\d{4})-(\d{2})-(\d{2})$/.exec(startDate)).slice(1).map(Number);
   const parsed = new Date(Date.UTC(y, m - 1, d));
-  const valid = Boolean(parts) && parsed.toISOString().slice(0, 10) === startDate;
+  const valid = parsed.toISOString().slice(0, 10) === startDate;
   const days = valid ? Math.round((Date.UTC(second, 5, 30) - parsed.getTime()) / 86400000) + 1 : -1;
   if (days < 1 || days > totalDays) {
     throw new Error(`Enter a start day from 1 July ${first} to 30 June ${second}, or leave it blank.`);
@@ -135,13 +133,13 @@ function runTransferBalanceMode(input, engine, source) {
       excessConcessionalContributionsCharge: r.amounts.excess_concessional_contributions_charge, currency: 'AUD', source,
     };
   }
-  const ato = ATO_TABLE_5.get(r.year);
+  const ato = /** @type {string[]} */ (ATO_TABLE_5.get(r.year));
   return {
     calculation: 'non_concessional_release', incomeYear: r.year, days: r.days, proxyRatePercent: r.rates.proxy_rate_percent,
     associatedEarnings: r.amounts.associated_earnings, totalReleaseAmount: r.amounts.total_release_amount,
     assessableAssociatedEarnings: r.amounts.assessable_associated_earnings,
     associatedEarningsTaxOffset: r.amounts.associated_earnings_tax_offset,
-    atoPublishedTable5AnnualPercent: ato?.[0] ?? null, atoPublishedTable5DailyPercent: ato?.[1] ?? null,
+    atoPublishedTable5AnnualPercent: ato[0], atoPublishedTable5DailyPercent: ato[1],
     currency: 'AUD', source,
   };
 }

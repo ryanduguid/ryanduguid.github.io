@@ -110,13 +110,13 @@ A base rate entity in 2021-22: the opening balance remeasured from 30% to 25%, a
 The same company not a base rate entity: the year’s 30% is not the closing 25%, refused | 2021-22, not a base rate entity, rates 25% (opening 30%); Equipment (asset) $150,000.00 on $100,000.00, opening $200,000.00 on $100,000.00; profit $50,000.00, taxable income $100,000.00 | Refused: the expected rate changed while the year’s rate is not the closing rate: opening balances that reversed in the year did so at the year’s rate and only the rest is remeasured, which needs a reversal schedule this worksheet does not take
 Deferred tax arising in a business combination is refused | 2025-26, not a base rate entity, rates 30% (opening 30%); Plant (asset) $70,000.00 on $50,000.00, opening $80,000.00 on $65,000.00; Leave provision (liability) $12,000.00 on $0.00, opening $10,000.00 on $0.00; Prepayment (asset) $3,000.00 on $0.00, opening $2,000.00 on $0.00; profit $100,000.00, taxable income $100,000.00, non-deductible $4,000.00, a business combination | Refused: deferred tax arising in a business combination follows AASB 112 paras 19 and 66 to 68 and AASB 3, which this worksheet does not apply
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -174,7 +174,7 @@ Under the tax-free threshold all dividends keep the most, as the credit is refun
 A company at 30% in 2021-22, with the low and middle income tax offset | 2021-22, profit $41,000.00, 30% company, salary $20,000.00, other income $0.00 | Super guarantee $2,000.00, company tax $5,700.00, dividend $13,300.00, franking credit $5,700.00, owner’s refund $2,418.00, super tax $300.00, cash kept $35,718.00, super kept $1,700.00, kept in all $37,418.00, all salary keeps $37,467.19, all dividends keep $37,348.00, best salary $35,000.00, best keeps $37,470.50
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, 25% company, salary $95,000.00, other income $0.00 | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -191,7 +191,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 
@@ -248,7 +248,7 @@ Salary at the 2026-27 super guarantee base, with Division 293 tax | 2026-27, pro
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, taken out $95,000.00, salary $95,000.00, 25% company, with the offset | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 Taking out more than the salary and the profit after company tax is refused | 2025-26, profit $80,000.00, taken out $80,000.00, salary $0.00, 30% company, with the offset | Refused: enter an amount taken out of no more than $56,000.00: the salary and the profit left after company tax
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -263,7 +263,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 
@@ -326,13 +326,13 @@ A fund with a 25% actuary’s proportion and franking credits: $16,559 due | 202
 Non-arm’s length income taxed at 45%, a newly registered fund paying the levy twice | 2025-26; assessable contributions $60,000.00, net non-arm’s length income $10,000.00, other income $120,000.00, deductions $8,000.00, refundable offsets $3,000.00, PAYG instalments $2,000.00; actuary’s proportion 0.25; newly registered | Taxable income $152,000.00, tax payable $22,800.00, amount due or refundable $21,318.00
 A fund wholly in pension phase with franking credits: a refund | 2025-26; other income $120,000.00, refundable offsets $3,000.00; actuary’s proportion 1 | Taxable income $0.00, tax payable $0.00, amount due or refundable -$2,741.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -397,13 +397,13 @@ Cost and the lowest value: a $6,000 decrease, the choice not open | 2025-26; a s
 A small business within $5,000 chooses not to account for the change | 2025-26; a small business entity; opening value $36,000.00; 2 items on hand; choosing not to account for the change | Closing value $36,000.00, assessable increase $0.00, deduction $0.00
 An obsolescence value below all 3: an increase | 2025-26; a small business entity; opening value $20,000.00; 2 items on hand | Closing value $27,000.00, assessable increase $7,000.00, deduction $0.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -464,13 +464,13 @@ A larger business’s 12 months of services from 1 March: apportioned by days | 
 A small business entity: the 12-month rule allows it all now | 2025-26; a small business entity; $24,000.00 business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2027-02-28 | Deduction in the expenditure year $24,000.00, deduction in later years $0.00
 An individual’s non-business prepayment for 2 years: apportioned | 2025-26; an individual; $3,000.00 non-business expenditure incurred 2026-03-01 for services from 2026-03-01 to 2028-02-29 | Deduction in the expenditure year $500.68, deduction in later years $2,499.32
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -533,107 +533,13 @@ Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 l
 Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
 The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
-
----
-
-# Crypto CGT calculator: a sale or swap, by parcel
-
-Source: https://duguid.com.au/tools/business-calculators/crypto-cgt/
-
-> CGT on selling or swapping crypto in Australia: a swap at the market value received, cost base by parcel, the 50% discount after 12 months, and losses first.
-
-# Crypto CGT calculator
-
-The CGT on a crypto sale or swap in 2025-26 or 2026-27, by parcel, with each step cited.
-
-Published 29 November 2026. Last checked 30 November 2026.
-
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
-
-A resident individual’s sale or swap of one crypto asset
-
-Date of the sale or swap
-
-Income year of the sale or swap 2026-27 2025-26
-
-What happened Sold for money, goods or services Swapped for another crypto asset
-
-Units disposed of Sale price, or the market value of the crypto received in a swap (AUD) Fees on the sale or swap (AUD) Units of the crypto received, for a swap Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
-
-## Parcels bought, oldest first
-
-Enter up to 3 parcels of the crypto asset; leave a parcel’s date blank to leave it out. Units are taken first in, first out, to at most 6 decimal places.
-
-Parcel 1 Date bought Units Price paid (AUD) Fees on buying (AUD)
-
-Parcel 2 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
-
-Parcel 3 (optional) Date bought Units Price paid (AUD) Fees on buying (AUD)
-
-Calculate
-
-Each parcel is a separate CGT asset. A swap is a disposal of the crypto given at the market value, at the time of the swap, of the crypto received. The crypto received is acquired that day at the market value of the crypto given, which the page takes to equal the value received, as in a swap at arm’s length.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00. 20 from parcel 1 (2025-07-05), held 12 months or less: capital gain $3,000.00 Capital losses applied, before the discount $0.00 CGT discount (50%) $0.00 Net capital gain $3,000.00 The 100 Coin B received are held from 2025-11-15 with a cost base of $6,000.00.
-
-## How the crypto CGT calculator works
-
-Selling crypto or swapping it for another crypto asset is CGT event A1 (section 104-10). For a swap, the capital proceeds are the market value of the crypto received at the time of the swap, or of the crypto given where the one received cannot be valued (section 116-20(1)(b)). The crypto received is acquired on the day of the swap, and the first element of its cost base is the market value of the crypto given (section 110-25(2)(b)); the page takes that to equal the value of the crypto received, as in a swap at arm’s length. Each parcel is a separate CGT asset, and the units disposed of are taken from the oldest parcel first. A parcel’s cost base is its price plus the fees on buying, shared in proportion to the units taken, and the fees on the sale or swap join the cost base (section 110-25(3)). A gain is discounted by 50% when the parcel was held at least 12 months, not counting the day it was bought or the day of the sale or swap (section 115-25(1)): crypto bought on 1 July 2025 needs a sale on or after 2 July 2026. This year’s capital losses, then net capital losses from earlier years, reduce the gains that cannot be discounted first and then the discountable gains, before the discount (section 102-5(1), as it applies to 2026-27 and earlier). Each amount is worked to the cent, and the discount and the net capital gain are each rounded half up, so an odd cent of discountable gain leaves them 1 cent more than the gain: $1,867.51 gives $933.76 and $933.76.
-
-## What the crypto CGT calculator does not cover
-
-On this page the calculator works one sale or swap by a resident individual from up to 3 parcels of one crypto asset, first in, first out. If your records identify the units sold, you may use those parcels instead (TD 33). Its tool also takes trusts, super funds and companies, selected parcels, several disposals, staking rewards and airdrops, chain splits, lost or stolen crypto and personal use assets. It does not decide whether crypto is a personal use asset, held as an investment or held in a business, or what a market value is: you establish those. It leaves out crypto held as trading stock or in a business, decentralised finance, wrapping and lending, gifts, fees paid in crypto, non-fungible tokens (NFTs), transfers between your own wallets, foreign and temporary residents, the small business concessions and crypto bought on or before 21 September 1999, which it refuses. It works 2025-26 and 2026-27. Results are planning estimates: check them against your records and the ATO’s guidance.
-
-## Worked example
-
-An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of them on 15 November 2025 for 100 Coin B worth $6,000 makes a $3,000 capital gain in 2025-26. There is no discount, as the coins were held for less than twelve months, and the Coin B received has a $6,000 cost base: the market value of the Coin A given, taken as equal to the value received. The calculator above opens on this case.
-
-## Boundary cases
-
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: Crypto CGT calculator
-
-Case | Inputs | Result
-ATO example: Katrina swaps 20 Coin A for 100 Coin B worth $6,000, held under 12 months | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Total capital gains $3,000.00, capital losses $0.00, discount $0.00, net capital gain $3,000.00, net capital losses carried forward $0.00
-ATO example: Katrina swaps for an unlisted Coin D, valued by the $5,000 of Coin A given | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; swapped 20 Coin A on 2025-11-15 for 100 Coin D worth $5,000.00 | Total capital gains $2,000.00, capital losses $0.00, discount $0.00, net capital gain $2,000.00, net capital losses carried forward $0.00
-ATO example: Alex’s lost private key, a capital loss of the whole cost base with nil proceeds | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $0.00 | Capital losses $2,672.00, net capital loss $2,672.00, net capital losses carried forward $2,672.00
-Compensation of $3,000 for the lost Ethereum: a $328 gain held over 12 months, halved by the discount | 2025-26; a resident individual; 2 Ethereum bought 2025-01-10 for $2,672.00; 2 Ethereum lost or stolen on 2026-05-21, proceeds $3,000.00 | Total capital gains $328.00, discount $164.00, net capital gain $164.00
-Exactly 12 months: rewards received 30 June 2025 and 1 July 2025, sold 30 June 2026, are not discounted | 2025-26; a resident individual; 1 Coin S received as income 2025-06-30 for $40.00 plus $1.00; 1 Coin S received as income 2025-07-01 for $60.00; sold 2 Coin S on 2026-06-30 for $200.00 | Total capital gains $99.00, discount $0.00, net capital gain $99.00
-A personal use asset costing $10,000: its $500 gain is disregarded | 2025-26; a resident individual; 1 Coin A bought 2025-08-01 for $10,000.00, for personal use; sold 1 Coin A on 2025-08-02 for $10,500.00 | Total capital gains $0.00, net capital gain $0.00
-A sale of the swapped coins listed before the swap on the same day is refused | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; sold 10 Coin B on 2025-11-15 for $700.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Refused: disposal 1: it takes units of parcel Received, which disposal 2 receives in a swap on the same day; list the swap first
-
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Common questions
-
-### Is swapping one crypto asset for another a CGT event in Australia?
-
-Yes. A crypto-to-crypto swap is CGT event A1: the capital proceeds are the market value of the crypto received at the time of the swap (ITAA 1997 ss 104-10 and 116-20(1)(b)), and the crypto received is acquired that day with a cost base of the market value of the crypto given (s 110-25(2)(b)).
-
-### When does crypto qualify for the 50% CGT discount?
-
-When a resident individual held it for at least 12 months before the sale or swap, not counting the day bought or the day of the event (ITAA 1997 s 115-25(1)). Crypto bought on 1 July 2025 qualifies from 2 July 2026.
-
-## Related
-
-- Capital gains tax calculator
-- Investments and NSW questions
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
-- Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
-- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -697,6 +603,10 @@ The calculator does not decide exemptions, refunds or ex gratia relief, which ea
 
 Not covered: landholder and corporate trustee acquisitions; concessions on general duty; Queensland’s absentee land tax rates, which replace the general rates; Victorian trust surcharge rates; control of a Western Australian discretionary trust by a foreign person other than its trustee or appointor, such as one whose consent a distribution needs; control of a Victorian company through its board or through influence the Commissioner finds, rather than through shares or votes; a Victorian beneficiary nomination for trust land bought before 2006, under which the surcharge starts at $50,000 rather than $25,000; joint land tax assessments; property converted to residential use later; and a surcharge charged again when a buyer becomes foreign within 3 years. The transfer duty calculator and the land tax calculator work the general duty with first home concessions and the general land tax. Confirm the result with the revenue office or a registered adviser before relying on it.
 
+## Worked example
+
+As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -728,7 +638,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -744,4 +654,121 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
+
+---
+
+# ASIC fees 2026-27 and late fee calculator
+
+Source: https://duguid.com.au/tools/business-calculators/asic-fees/
+
+> ASIC’s fees from 1 July 2026 for company registration, name reservation, annual reviews and business names, and the $102 or $428 late fee tier.
+
+# ASIC fees calculator
+
+ASIC’s 2026-27 fees and late fee tiers.
+
+Published 22 November 2026. Last checked 22 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+ASIC fee and late fee tier for 2026-27
+
+FeeRegister a company with share capital Register a company without share capital Reserve a company name, or extend a reservation Annual review fee, proprietary company (not special purpose) Annual review fee, public company (not special purpose or a small transferring financial institution) Annual review fee, special purpose proprietary company Annual review fee, special purpose company that is not proprietary Register or renew a business name for 1 year Register or renew a business name for 3 years Late payment of an annual review fee Late lodgement of a document Late fees only: the due date Late fees only: the day ASIC received the payment or document
+
+Enter the due date from ASIC’s invoice or statement, or, for a document, the last day of the time allowed to lodge it, and the day ASIC received the payment or document, both from 1 July 2026 to 30 June 2027. The calculator does not work the due date out from a review date or move it for a weekend or holiday.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Late payment of an annual review fee, due Tuesday 15 September 2026, payment received by ASIC Thursday 15 October 2026. Last day of the first month after the due date Thursday 15 October 2026 Late fee tier Late, within one month after the due date Late fee, no GST $102.00 ASIC code LPF1_ETM; Corporations (Review Fees) Regulations 2003, Schedule 1 Part 3 items 1 and 2. A late fee is on top of the fee itself. Public holidays are not checked: if the due date or the last day of the first month is one where you pay or lodge, check ASIC’s invoice.
+
+## ASIC fees from 1 July 2026
+
+ASIC’s standard fees from 1 July 2026 are listed below as ASIC’s fee data and INFO 30 gave them on 22 November 2026. GST does not apply to ASIC fees.
+
+ASIC fees from 1 July 2026 (AUD, no GST)
+
+Fee | ASIC code | Amount | Imposed by
+Register a company with share capital | I02 | $636 | Corporations (Fees) Regulations 2001, Schedule 2 item 1(a)(i)
+Register a company without share capital | I01 | $524 | Schedule 2 item 1(a)(ii)
+Reserve a company name, or extend a reservation | R01 | $65 | Schedule 2 item 8
+Annual review fee, proprietary company (not a special purpose company) | A52 | $342 | Corporations (Review Fees) Regulations 2003, Schedule 1 Part 1 item 2
+Annual review fee, public company (not a special purpose company or small transferring financial institution) | A51 | $1,591 | Schedule 1 Part 1 item 1
+Annual review fee, special purpose company that is a proprietary company | A58 | $70 | Schedule 1 Part 1 item 5
+Annual review fee, special purpose company that is not a proprietary company | A53 | $65 | Schedule 1 Part 1 item 4
+Late payment of a review fee, within one month after the due date | LPF1_ETM | $102 | Schedule 1 Part 3 item 1
+Late payment of a review fee, more than one month after the due date | LPF2_ETM | $428 | Schedule 1 Part 3 item 2
+Late lodgement, within one month after the prescribed time | LPF1_ETM | $102 | Corporations (Fees) Regulations 2001, Schedule 2 item 14(a)
+Late lodgement, more than one month after the prescribed time | LPF2_ETM | $428 | Schedule 2 item 14(b)
+Register or renew a business name for 1 year | BZA, BZC | $47 | Business Names Registration (Fees) Regulations 2022, section 6 items 1 and 2
+Register or renew a business name for 3 years | BZB, BZD | $108 | Section 6 items 3 and 4
+
+The regulations state base amounts, and ASIC raises some of them each 1 July in line with the Consumer Price Index; the table gives ASIC’s indexed amounts. A special purpose company is defined in regulation 3 of the review fees regulations; it includes a company whose constitution prohibits distributions to its members and whose sole purpose is to act as trustee of a regulated superannuation fund. A company in liquidation and an entity registered with the Australian Charities and Not-for-profits Commission pay no review fee (Schedule 1 Part 1 items 10 and 11).
+
+## How the ASIC fees calculator works
+
+For a standard fee, the calculator returns ASIC’s 2026-27 amount. For a late fee, it compares the day ASIC received the payment or document with the due date you enter, as INFO 30 sets the tiers by the day ASIC receives them. A payment or document received on or before the due date is not late. A review fee paid after its due date but within one month after it costs $102, and later $428 (Schedule 1 Part 3 of the review fees regulations); a document lodged late attracts the same 2 amounts (Schedule 2 item 14 of the fees regulations). A late fee is on top of the fee itself, and ASIC can charge more than one late fee when several obligations are missed.
+
+The one month begins the day after the due date, which is not counted (item 6 of subsection 36(1) of the Acts Interpretation Act 1901). Under subsection 2G(1), a month runs to just before the same day of the next calendar month, or to the end of that month when it has no such day. A fee due on Tuesday 15 September 2026 is within one month if received by Thursday 15 October; one due on Monday 30 November 2026 is within one month if received by Thursday 31 December, because that month starts on 1 December.
+
+## What the ASIC fees calculator does not cover
+
+The calculator does not work out a due date. An annual review fee is due 2 months after the review date (subsection 1351(3) of the Corporations Act 2001), a review date can change, and a document’s lodgement period depends on the document, so you enter the due date shown by ASIC or the form’s rules. When a deadline falls on a weekend or public holiday, subsection 105(3) of the Corporations Act or subsection 36(2) of the Acts Interpretation Act may allow the next business day. The calculator does not apply that. When the due date or the last day of the first month is a Saturday or Sunday, it declines to give a tier for a received date that such a move could change, up to the following Wednesday and, after a weekend due date, the end of the month that would follow the moved date. It does not check public holidays.
+
+Not covered: due dates and received dates before 1 July 2026 or after 30 June 2027, including a fee due in one financial year and received in the next, because the sources read do not settle which year’s indexed amount applies; upfront review fees; deregistration and the review fee exceptions in subsection 1351(4); registered schemes, notified foreign passport funds, small transferring financial institutions and CCIVs; registered Australian bodies and foreign companies; credit licensee late fees; fee waivers and reviews of a late fee; and the industry funding levy. Check the amount against ASIC’s invoice before you pay.
+
+## Worked example
+
+An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: ASIC fees calculator
+
+Case | Inputs | Result
+Received exactly one month after the due date: $102 | Late payment of an annual review fee, due Tuesday 15 September 2026, payment received by ASIC Thursday 15 October 2026 | First month ends Thursday 15 October 2026, within one month, fee $102.00
+Received on the due date: not late | Late payment of an annual review fee, due Tuesday 15 September 2026, payment received by ASIC Tuesday 15 September 2026 | Not late, fee $0.00
+Received the day after the due date: $102 | Late payment of an annual review fee, due Tuesday 15 September 2026, payment received by ASIC Wednesday 16 September 2026 | First month ends Thursday 15 October 2026, within one month, fee $102.00
+Received the day after the first month: $428 | Late payment of an annual review fee, due Tuesday 15 September 2026, payment received by ASIC Friday 16 October 2026 | First month ends Thursday 15 October 2026, more than one month, fee $428.00
+Due on a month’s last day: the month runs to 31 December, s 2G(1)(b)(i) | Late lodgement of a document, due Monday 30 November 2026, document received by ASIC Thursday 31 December 2026 | First month ends Thursday 31 December 2026, within one month, fee $102.00
+Due on a month’s last day, received the day after the month: $428 | Late lodgement of a document, due Monday 30 November 2026, document received by ASIC Friday 1 January 2027 | First month ends Thursday 31 December 2026, more than one month, fee $428.00
+No 31 November: the month ends on 30 November, s 2G(1)(b)(ii) | Late payment of an annual review fee, due Friday 30 October 2026, payment received by ASIC Monday 30 November 2026 | First month ends Monday 30 November 2026, within one month, fee $102.00
+No 31 November, received on 1 December: $428 | Late payment of an annual review fee, due Friday 30 October 2026, payment received by ASIC Tuesday 1 December 2026 | First month ends Monday 30 November 2026, more than one month, fee $428.00
+No 30 February: the month ends on 28 February 2027 | Late payment of an annual review fee, due Friday 29 January 2027, payment received by ASIC Sunday 28 February 2027 | First month ends Sunday 28 February 2027, within one month, fee $102.00
+A first month ending on a Sunday, received on the Monday: refused | Late payment of an annual review fee, due Friday 29 January 2027, payment received by ASIC Monday 1 March 2027 | Refused: the first month after the due date ends on a Saturday or Sunday: subsection 105(3) of the Corporations Act or subsection 36(2) of the Acts Interpretation Act may extend it; this page does not decide that. Check ASIC’s invoice
+A first month ending on a Sunday, received on the Thursday: $428 | Late payment of an annual review fee, due Friday 29 January 2027, payment received by ASIC Thursday 4 March 2027 | First month ends Sunday 28 February 2027, more than one month, fee $428.00
+A due date on a Saturday, received on the Monday: refused | Late payment of an annual review fee, due Saturday 15 August 2026, payment received by ASIC Monday 17 August 2026 | Refused: the due date is a Saturday or Sunday, so subsection 105(3) of the Corporations Act or subsection 36(2) of the Acts Interpretation Act may move it; this page does not decide that. Check ASIC’s invoice
+A due date on a Saturday, received on the Thursday: $102 | Late payment of an annual review fee, due Saturday 15 August 2026, payment received by ASIC Thursday 20 August 2026 | First month ends Tuesday 15 September 2026, within one month, fee $102.00
+A Saturday due date that may move to Wednesday 3 March, received on 1 April: refused | Late payment of an annual review fee, due Saturday 27 February 2027, payment received by ASIC Thursday 1 April 2027 | Refused: the due date is a Saturday or Sunday, so the first month after it may end later: subsection 105(3) of the Corporations Act or subsection 36(2) of the Acts Interpretation Act may extend it; this page does not decide that. Check ASIC’s invoice
+The same due date, received on 8 April: $428 | Late payment of an annual review fee, due Saturday 27 February 2027, payment received by ASIC Thursday 8 April 2027 | First month ends Saturday 27 March 2027, more than one month, fee $428.00
+Due in 2025-26, received on 2 July 2026: refused, the year’s amount is not settled | Late payment of an annual review fee, due Monday 15 June 2026, payment received by ASIC Thursday 2 July 2026 | Refused: this page holds ASIC’s 2026-27 amounts: enter a due date and a received date from 1 July 2026 to 30 June 2027
+Received on 30 June 2026: refused, before 2026-27 | Late lodgement of a document, due Monday 15 June 2026, document received by ASIC Tuesday 30 June 2026 | Refused: this page holds ASIC’s 2026-27 amounts: enter a due date and a received date from 1 July 2026 to 30 June 2027
+Received on 30 June 2027: $102 | Late lodgement of a document, due Tuesday 15 June 2027, document received by ASIC Wednesday 30 June 2027 | First month ends Thursday 15 July 2027, within one month, fee $102.00
+Received on 1 July 2027: refused, after 2026-27 | Late lodgement of a document, due Tuesday 15 June 2027, document received by ASIC Thursday 1 July 2027 | Refused: this page holds ASIC’s 2026-27 amounts: enter a due date and a received date from 1 July 2026 to 30 June 2027
+Received the day before the due date: not late | Late lodgement of a document, due Tuesday 15 September 2026, document received by ASIC Monday 14 September 2026 | Not late, fee $0.00
+ASIC code I02 | Register a company with share capital | Fee $636.00, ASIC code I02
+ASIC code I01 | Register a company without share capital | Fee $524.00, ASIC code I01
+ASIC code R01 | Reserve a company name, or extend a reservation | Fee $65.00, ASIC code R01
+ASIC code A52 | Annual review fee, proprietary company (not a special purpose company) | Fee $342.00, ASIC code A52
+ASIC code A51 | Annual review fee, public company (not a special purpose company or small transferring financial institution) | Fee $1,591.00, ASIC code A51
+ASIC code A58 | Annual review fee, special purpose company that is a proprietary company | Fee $70.00, ASIC code A58
+ASIC code A53 | Annual review fee, special purpose company that is not a proprietary company | Fee $65.00, ASIC code A53
+ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
+ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
+
+One of the 72 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- Starting a business questions
+- Companies and trusts questions
+- Company tax and franking calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 72 business calculators: https://duguid.com.au/tools/business-calculators/
+- Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
+- Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/

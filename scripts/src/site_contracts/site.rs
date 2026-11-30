@@ -1995,13 +1995,36 @@ fn webpage_date_modified(html: &str, rel: &str, failures: &mut Vec<String>) -> O
         .and_then(|text| iso_date(text, "dateModified", rel, failures))
 }
 
+const COUNTED_TOTAL: &str =
+    r"(\d+) (?:AU |browser |(?:browser |Australian )?tax and business )calculators";
+const COUNTED_PAGES: &str = r"on the (\d+) business calculator pages";
+
+/// Sentences that state a calculator count: file, pattern with the number as group 1, and
+/// whether it is the total of every calculator rather than the business pages.
+const STATED_COUNTS: [(&str, &str, bool); 8] = [
+    (
+        "tools/index.html",
+        r"(\d+) business planning calculators",
+        false,
+    ),
+    ("docs/agent-tooling.md", COUNTED_PAGES, false),
+    ("llms.txt", COUNTED_PAGES, false),
+    (".well-known/llms.txt", COUNTED_PAGES, false),
+    ("README.md", r"indexes (\d+) business calculators", false),
+    ("about/index.html", COUNTED_TOTAL, true),
+    ("llms.txt", COUNTED_TOTAL, true),
+    (".well-known/llms.txt", COUNTED_TOTAL, true),
+];
+
 /// A business calculator shows Last checked only on the date of its newest stated source
 /// read ('read <date>' in its one Sources applied list), shown as that date in its header
 /// text and datetime, which is on or after its official comparison and on or before
 /// its dateModified; a page that states a read must show that date. A calculator citing
 /// no source shows Last reviewed. The hub lists every calculator page, shows the newest
 /// Last checked date, and its dateModified is on or after every calculator's. The
-/// homepage's business calculators link counts the calculator pages.
+/// homepage's business calculators link counts the calculator pages, and so does every
+/// other sentence in `STATED_COUNTS`; those that state the total match the homepage
+/// description's.
 pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static LISTED: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/([a-z0-9-]+)/""#).unwrap()
@@ -2009,6 +2032,9 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/">(\d+) business calculators"#)
             .unwrap()
+    });
+    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r#"One of the <a href="[^"]*">(\d+) business calculators</a>"#).unwrap()
     });
     let mut failures = Vec::new();
     let hub_path = site_path(root, CALCULATOR_HUB_REL);
@@ -2034,6 +2060,26 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             "index.html: the business calculators link must count {count} pages"
         ));
     }
+    let total = regex::Regex::new(r"(\d+) free Australian tax and business calculators")
+        .unwrap()
+        .captures(HOMEPAGE_DESCRIPTION)
+        .map_or_else(String::new, |shown| shown[1].to_owned());
+    for (rel, pattern, is_total) in STATED_COUNTS {
+        let (want, of) = if is_total {
+            (&total, "the site's calculator total")
+        } else {
+            (&count, "the calculator pages")
+        };
+        let text = read_if_file(&site_path(root, rel))?;
+        for shown in regex::Regex::new(pattern).unwrap().captures_iter(&text) {
+            if shown[1] != *want {
+                failures.push(format!(
+                    "{rel}: states {} where {of} number {want}",
+                    &shown[1]
+                ));
+            }
+        }
+    }
     let mut newest: Option<Date> = None;
     for path in pages {
         let rel = core::rel(&path, root);
@@ -2046,6 +2092,14 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("{rel}: not listed on {CALCULATOR_HUB_REL}"));
         }
         let html = crate::read(&path)?;
+        for shown in ONE_OF.captures_iter(&html) {
+            if shown[1] != count {
+                failures.push(format!(
+                    "{rel}: states {} where the calculator pages number {count}",
+                    &shown[1]
+                ));
+            }
+        }
         let checked = check_calculator_page(&html, &rel, hub_modified, &mut failures);
         newest = newest.max(checked);
     }

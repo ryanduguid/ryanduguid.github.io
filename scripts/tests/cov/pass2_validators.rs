@@ -369,6 +369,10 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
             ".route-note.boundary { border: 1px solid var(--x); }\n",
         ),
     );
+    assert_eq!(
+        check_design::check_stylesheets(root, &empty_base).unwrap(),
+        ["stylesheet missing: assets/tokens.css"]
+    );
     write(
         root,
         "assets/tokens.css",
@@ -427,10 +431,15 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     write(
         root,
         "index.html",
-        "<main><div class=\"home-hero__actions\"><a href=\"/tools/\">A</a><a href=\"/tools/\">B</a></div><p class=\"technical-label\">01 / Intro</p></main>",
+        "<main><div class=\"home-hero__actions\"><a href=\"/tools/\">A</a><a href=\"/tools/\">B</a></div><p class=\"technical-label\">01 / Intro</p><p class=\"technical-label\">Results / 05</p></main>",
     );
     let hf = check_design::check_homepage_refinement(root).unwrap();
-    assert!(hf.iter().any(|m| m.contains("decorative ordinal")));
+    for label in ["01 / Intro", "Results / 05"] {
+        assert!(
+            hf.iter()
+                .any(|m| m.contains("decorative ordinal") && m.contains(label))
+        );
+    }
 
     // check_opening_review_dates: bad pattern, invalid date, missing dateModified, non-ISO, mismatch
     let rel = "tools/index.html";
@@ -471,11 +480,10 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     assert!(check_design::check_repository(root).is_err());
 
     write(root, "assets/coal-lsl-calculator.webp", "not-webp");
-    write(root, "assets/coal-lsl-calculator-mobile.webp", "not-webp");
     write(
         root,
         "plain.html",
-        r#"<html><head><script type="application/ld+json">{"@type":"WebPage"}</script></head><body><main><a href="/a">A</a><p>hello</p></main></body></html>"#,
+        r#"<html><head><link rel="stylesheet" href="/assets/accounting-pages.css"><script type="application/ld+json">{"@type":"WebPage"}</script></head><body><main><a href="/a">A</a><p>hello</p></main></body></html>"#,
     );
     write(
         root,
@@ -517,7 +525,17 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
             .any(|m| m.contains("protected text count changed"))
     );
     assert!(rf.iter().any(|m| m.contains("protected font changed")));
+    assert!(
+        rf.iter()
+            .any(|m| m.contains("plain.html: expected one versioned accounting stylesheet"))
+    );
     assert!(rf.iter().any(|m| m.contains("not a WebP container")));
+    assert!(rf.iter().any(|m| m.contains("proof image is missing")));
+    let mut oversized = b"RIFF\0\0\0\0WEBP".to_vec();
+    oversized.resize(80_001, 0);
+    std::fs::write(root.join(check_design::PROOF_MOBILE_ASSET), oversized).unwrap();
+    let failures = check_design::check_repository(root).unwrap();
+    assert!(failures.iter().any(|m| m.contains("proof image exceeds")));
 
     // update_baseline: success (plain + layout frontmatter -> _site), plus Exit/Raised error branches
     write(
@@ -1192,6 +1210,9 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let root = tmp.path();
 
     // 1. check_design: check_favicon, check_favicon_assets, check_cash_chart_copies, baseline_items/keys errors
+    std::fs::create_dir(root.join("assets")).unwrap();
+    std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
+    assert!(check_design::check_favicon_assets(root).is_err());
     write(root, "assets/favicon.svg", "<svg bad");
     assert!(
         check_design::check_favicon(root)
