@@ -8,6 +8,23 @@
 /** @typedef {import('./webmcp-tools.mjs').Schema} Schema */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
+/** A camelCase argument as the command's snake_case field, or nothing when absent. */
+const given = (/** @type {Record<string, any>} */ x, /** @type {string} */ key, /** @type {string} */ to) => (x[key] === undefined ? {} : { [to]: x[key] });
+/** An item list as the command takes it; an omitted list is empty. */
+const items = (/** @type {Array<Record<string, any>> | undefined} */ rows, /** @type {string} */ extra = '') => (rows ?? [])
+  .map((x) => ({ label: x.label, amount: x.amount, ...given(x, extra, extra) }));
+
+/** The tool's description for the years it covers. @param {readonly string[]} years */
+const describe = (years) => `For one debtor's commercial debts forgiven in one income year from ${years[0]} to ${years.at(-1)}: ITAA 1997 Division 245. `
+  + 'Each debt\'s gross forgiven amount is its value less the amount offset (s 245-75), shared equally between debtors and rounded '
+  + 'half up to the cent (s 245-77); its net forgiven amount is that less the amounts other provisions bring to account (s 245-85), '
+  + 'nil rather than negative, less any amount a creditor under common ownership agreed to forgo (s 245-90). The total net forgiven '
+  + 'amount (s 245-105) reduces, in order, tax losses (s 245-115), net capital losses of earlier years (s 245-130), the expenditure in '
+  + 'the table in s 245-145 and the cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185); what is left '
+  + 'is disregarded (s 245-195). Within each list the items are reduced in the order given, each in full before the next. The caller '
+  + 'states which losses, expenditure and assets qualify and the most each may be reduced (for a cost base, s 245-190(3)). Refuses a '
+  + 'partnership (Subdivision 245-F) and attributable income (s 245-100). Amounts in AUD.';
+
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
 export function debtForgivenessTool(kit, calculate) {
   const { tool, text, choice, record, whole, CALCULATORS } = kit;
@@ -37,15 +54,7 @@ export function debtForgivenessTool(kit, calculate) {
   return tool({
     name: 'calculate_debt_forgiveness',
     title: 'Commercial debt forgiveness calculator',
-    description: `For one debtor's commercial debts forgiven in one income year from ${years[0]} to ${years.at(-1)}: ITAA 1997 Division 245. `
-      + 'Each debt\'s gross forgiven amount is its value less the amount offset (s 245-75), shared equally between debtors and rounded '
-      + 'half up to the cent (s 245-77); its net forgiven amount is that less the amounts other provisions bring to account (s 245-85), '
-      + 'nil rather than negative, less any amount a creditor under common ownership agreed to forgo (s 245-90). The total net forgiven '
-      + 'amount (s 245-105) reduces, in order, tax losses (s 245-115), net capital losses of earlier years (s 245-130), the expenditure in '
-      + 'the table in s 245-145 and the cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185); what is left '
-      + 'is disregarded (s 245-195). Within each list the items are reduced in the order given, each in full before the next. The caller '
-      + 'states which losses, expenditure and assets qualify and the most each may be reduced (for a cost base, s 245-190(3)). Refuses a '
-      + 'partnership (Subdivision 245-F) and attributable income (s 245-100). Amounts in AUD.',
+    description: describe(years),
     inputSchema: record({
       year: choice([...years], `Forgiveness income year, ${years[0]} to ${years.at(-1)}.`),
       debts: { type: 'array', maxItems: 200, items: debt, description: 'From 1 to 200 debts forgiven in the year.' },
@@ -62,9 +71,6 @@ export function debtForgivenessTool(kit, calculate) {
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     }, ['year', 'debts']),
     run(input) {
-      const given = (/** @type {Record<string, any>} */ x, /** @type {string} */ key, /** @type {string} */ to) => (x[key] === undefined ? {} : { [to]: x[key] });
-      const items = (/** @type {Array<Record<string, any>> | undefined} */ rows, /** @type {string} */ extra = '') => (rows ?? [])
-        .map((x) => ({ label: x.label, amount: x.amount, ...given(x, extra, extra) }));
       const r = calculate.debtForgiveness({
         debts: input.debts.map((/** @type {Record<string, any>} */ x) => ({ label: x.label, commercial_debt: x.commercialDebt, excluded: x.excluded,
           value: x.value, ...given(x, 'amountOffset', 'amount_offset'), ...given(x, 'debtors', 'debtors'),
