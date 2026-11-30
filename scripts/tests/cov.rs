@@ -9,6 +9,8 @@ mod common;
 mod cli_and_io;
 #[path = "cov/commands.rs"]
 mod commands;
+#[path = "cov/dispatch_and_refusals.rs"]
+mod dispatch_and_refusals;
 #[path = "cov/node_edges.rs"]
 mod node_edges;
 #[path = "cov/part_b4.rs"]
