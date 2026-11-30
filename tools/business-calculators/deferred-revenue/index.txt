@@ -1,0 +1,85 @@
+# Deferred revenue calculator: AASB 15 revenue schedule
+
+Source: https://duguid.com.au/tools/business-calculators/deferred-revenue/
+
+> Revenue recognised over time by day, month or milestone, with the contract liability, contract asset and receivable at each period end under AASB 15.
+
+# Deferred revenue calculator
+
+An AASB 15 schedule of revenue, contract liability and contract asset at each period end.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One performance obligation
+
+Contract price (AUD) First day of performance Last day of performance
+
+Measure of progress Time elapsed, by day Time elapsed, by whole month Milestones reached
+
+Financial year the performance starts in 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+Period ends to report
+
+Period end 1 Period end 2 (optional) Period end 3 (optional) Period end 4 (optional)
+
+Invoices issued (amounts due)
+
+Day due Amount (AUD) Day due Amount (AUD)
+
+Payments received
+
+Day received Amount (AUD) Day received Amount (AUD)
+
+The price includes variable consideration No Yes
+
+The contract has a significant financing component No Yes
+
+The measure of progress or its estimates changed No Yes
+
+Calculate
+
+Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025. Revenue recognised to date $9,008.22 Contract liability $2,991.78 Contract asset $0.00 Receivable $0.00 Revenue not yet recognised $2,991.78
+
+## How the deferred revenue calculator works
+
+The calculator works the revenue recognised and the contract balances at each period end for one performance obligation satisfied over time under AASB 15. Revenue to date is the price times the share of the performance period elapsed by day, or by whole month, or the total of the milestones reached by that day, rounded to the cent (paragraphs 39, B15 and B18). Amounts due and payments received to the period end, whichever total is larger, are set against revenue to date: an excess of consideration is a contract liability and an excess of revenue a contract asset (paragraphs 105 to 107). An amount due and not yet paid is a receivable (paragraph 108). Revenue in the period is the change in revenue to date.
+
+## What the deferred revenue calculator does not cover
+
+The calculator does not judge whether an obligation is satisfied over time or which measure is faithful. It refuses variable consideration (paragraphs 50 to 59), a significant financing component (paragraphs 60 to 65), a change in the measure of progress or its estimates (paragraph 43), consideration above the price, which needs a refund liability (paragraph 55), a performance period over 120 months and a start outside the year chosen. It does not split a contract into obligations or allocate a price between them, or measure costs to obtain or fulfil a contract. This is general information, not advice.
+
+## Worked example
+
+A $12,000.00 contract performed from 1 July 2025 to 30 June 2026 in 2025-26, its progress measured by days elapsed, at a fixed price with no significant financing component and no change in that measure. The customer was billed $12,000.00 on 1 July 2025 and paid $12,000.00 on 1 July 2025. With period ends on 30 September 2025, 31 December 2025 and 31 March 2026, revenue recognised to 31 March 2026 is $9,008.22, with a contract liability of $2,991.78 and a contract asset of $0.00. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Deferred revenue calculator
+
+Case | Inputs | Result
+A year paid up front, by day: at the third quarter end | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Revenue recognised to date $9,008.22, contract liability $2,991.78, contract asset $0.00, receivable $0.00
+The same contract at its last day: all revenue recognised | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026, 30 June 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Revenue recognised to date $12,000.00, contract liability $0.00, contract asset $0.00, receivable $0.00
+A period end the day before the start, then the first day: one day earned | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 June 2025, 1 July 2025; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Revenue recognised to date $32.88, contract liability $11,967.12, contract asset $0.00, receivable $0.00
+Monthly over 3 years: a part month earns nothing | 2025-26; $36,000.00 from 1 July 2025 to 30 June 2028, monthly; period ends 31 December 2025, 30 June 2026, 15 September 2026; billed $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027; received $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027 | Revenue recognised to date $14,000.00, contract liability $4,000.00, contract asset $0.00, receivable $0.00
+Monthly starting on the 2nd of a month: refused | 2025-26; $36,000.00 from 2 July 2025 to 30 June 2028, monthly; period ends 31 December 2025, 30 June 2026, 15 September 2026; billed $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027; received $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027 | Refused: pattern monthly needs start on a month's first day and end on a month's last day
+Milestones reached ahead of payment: a contract asset | 2025-26; $50,000.00 from 1 August 2025 to 31 March 2026, milestones (Design 15 September 2025 $10,000.00, Build 20 December 2025 $30,000.00, Handover 31 March 2026 $10,000.00); period ends 30 September 2025, 31 December 2025; nothing billed; received $15,000.00 on 1 August 2025 and $20,000.00 on 15 January 2026 | Revenue recognised to date $40,000.00, contract liability $0.00, contract asset $25,000.00, receivable $0.00
+Milestones that do not add up to the price: refused | 2025-26; $50,000.00 from 1 August 2025 to 31 March 2026, milestones (Design 15 September 2025 $10,000.00, Build 20 December 2025 $30,000.00); period ends 30 September 2025, 31 December 2025; nothing billed; received $15,000.00 on 1 August 2025 and $20,000.00 on 15 January 2026 | Refused: each milestone must fall in the performance period, and the milestones must sum to contract_amount
+Nothing billed: the contract asset equals the revenue | 2025-26; $1,000.00 from 15 July 2025 to 14 January 2026, daily; period ends 31 July 2025, 31 December 2025; nothing billed; nothing received | Revenue recognised to date $923.91, contract liability $0.00, contract asset $923.91, receivable $0.00
+120 months by month: accepted | 2025-26; $36,000.00 from 1 July 2025 to 30 June 2035, monthly; period ends 30 June 2035; billed $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027; received $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027 | Revenue recognised to date $36,000.00, contract liability $0.00, contract asset $0.00, receivable $0.00
+121 months: refused | 2025-26; $36,000.00 from 1 July 2025 to 31 July 2035, monthly; period ends 31 July 2035; billed $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027; received $18,000.00 on 1 July 2025 and $18,000.00 on 1 July 2027 | Refused: end must be on or after start and the period at most 120 months, with start in 2025-26
+Billed above the price: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.01 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: billed above contract_amount needs a refund liability (AASB 15 para 55), which this worksheet does not measure
+Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: variable consideration is estimated and constrained under AASB 15 paras 50 to 59, which this worksheet does not apply
+
+One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 79 business calculators: https://duguid.com.au/tools/business-calculators/
