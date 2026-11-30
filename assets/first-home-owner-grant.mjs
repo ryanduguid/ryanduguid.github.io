@@ -118,6 +118,39 @@ function contractDate(date) {
  *   `capTested` names the amounts the cap tested ('none' where no cap applies) and, where a place's `capValue` was not
  *   entered, that no grant is payable if the value the Act tests is outside the cap.
  */
+/**
+ * The value the cap tests, where given: taken only in New South Wales, Queensland and Western Australia.
+ * @param {unknown} capValue
+ * @param {string} place
+ * @param {{name: string}} scheme
+ * @returns {number | undefined}
+ */
+function capValueOf(capValue, place, scheme) {
+  const capDollars = capValue ? number(capValue, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
+  if (capDollars !== undefined && place !== 'AU-NSW' && place !== 'AU-QLD' && place !== 'AU-WA') {
+    throw new Error(`Not computed: the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for ${scheme.name}.`);
+  }
+  return capDollars;
+}
+
+/**
+ * The building contract price, where given: a home built's, within the total value and the value the cap tests.
+ * @param {unknown} contractPrice
+ * @param {string} home
+ * @param {number} dollars
+ * @param {number | undefined} capDollars
+ * @returns {number | undefined}
+ */
+function contractPriceOf(contractPrice, home, dollars, capDollars) {
+  const price = contractPrice ? number(contractPrice, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
+  if (price !== undefined && home !== 'built') throw new Error('Not computed: the building contract price is taken only for a home built; clear it.');
+  if (price !== undefined && price > dollars) throw new Error('Not computed: the building contract price cannot be more than the total value, which includes it.');
+  if (price !== undefined && capDollars !== undefined && price > capDollars) {
+    throw new Error('Not computed: the building contract price cannot be more than the value the cap tests, which includes it.');
+  }
+  return price;
+}
+
 export function firstHomeOwnerGrant({ place, date, home, value, north, capValue, contractPrice, facts }) {
   if (!Object.hasOwn(FHOG, place)) throw new Error('Choose a state or territory.');
   if (!FHOG_HOMES.includes(home)) throw new Error('Choose a home bought, built or established.');
@@ -125,17 +158,9 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   const missing = FHOG_FACTS.filter((f) => facts?.[f] !== true);
   if (missing.length) throw new Error(`Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: ${missing.map((f) => FACT_NAMES[f]).join('; ')}.`);
   const dollars = number(value, { min: 1, max: 1e9, integer: true, money: true });
-  const capDollars = capValue ? number(capValue, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
   const scheme = FHOG[place];
-  if (capDollars !== undefined && place !== 'AU-NSW' && place !== 'AU-QLD' && place !== 'AU-WA') {
-    throw new Error(`Not computed: the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for ${scheme.name}.`);
-  }
-  const price = contractPrice ? number(contractPrice, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
-  if (price !== undefined && home !== 'built') throw new Error('Not computed: the building contract price is taken only for a home built; clear it.');
-  if (price !== undefined && price > dollars) throw new Error('Not computed: the building contract price cannot be more than the total value, which includes it.');
-  if (price !== undefined && capDollars !== undefined && price > capDollars) {
-    throw new Error('Not computed: the building contract price cannot be more than the value the cap tests, which includes it.');
-  }
+  const capDollars = capValueOf(capValue, place, scheme);
+  const price = contractPriceOf(contractPrice, home, dollars, capDollars);
   // NSW s 13B(1) and (2), Qld s 5(6) to (8), WA s 14AC(2) and (3): a home bought is tested on the greater of the price and
   // the value, a NSW home built on the greater of the 2 totals, a Qld or WA home built on the value given;
   // Vic s 13(1A) and (7)(b): a home built on its contract price.

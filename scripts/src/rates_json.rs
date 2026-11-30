@@ -80,6 +80,36 @@ fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
     Ok(out)
 }
 
+/// Rows per (check date, table), newest date first and then by table.
+type Checks = BTreeMap<(Reverse<String>, String), u32>;
+
+/// Count each of `table`'s rows under its check date.
+fn count_checks(checks: &mut Checks, table: &str, rows: &[Json]) {
+    for row in rows {
+        let date = row
+            .get("checked_at")
+            .and_then(Json::as_str)
+            .unwrap_or_default();
+        *checks
+            .entry((Reverse(date.to_owned()), table.to_owned()))
+            .or_default() += 1;
+    }
+}
+
+/// Newest first, then by table: a reader sees the latest checks without reading the rows.
+fn checks_list(checks: Checks) -> Vec<Json> {
+    checks
+        .into_iter()
+        .map(|((Reverse(date), table), count)| {
+            Json::Object(vec![
+                ("checked_at".into(), Json::Str(date)),
+                ("table".into(), Json::Str(table)),
+                ("row_count".into(), Json::Int(BigInt::from(count))),
+            ])
+        })
+        .collect()
+}
+
 /// The text `rates/rates.json` should hold for the CSVs under `root/rates`.
 pub fn build(root: &Path) -> Result<String> {
     let rates = py::resolve(root).join("rates");
@@ -89,21 +119,12 @@ pub fn build(root: &Path) -> Result<String> {
         return Err(failures.join("; "));
     }
     let mut tables = Vec::new();
-    // Rows per (check date, table), newest date first and then by table.
-    let mut checks: BTreeMap<(Reverse<String>, String), u32> = BTreeMap::new();
+    let mut checks = Checks::new();
     for csv in paths {
         let rel = posix_rel(&csv, &rates);
         let table = rel.split('/').next().unwrap_or_default().to_owned();
         let rows = table_rows(&crate::read(&csv)?, &rel)?;
-        for row in &rows {
-            let date = row
-                .get("checked_at")
-                .and_then(Json::as_str)
-                .unwrap_or_default();
-            *checks
-                .entry((Reverse(date.to_owned()), table.clone()))
-                .or_default() += 1;
-        }
+        count_checks(&mut checks, &table, &rows);
         tables.push(Json::Object(vec![
             ("table".into(), text(&table)),
             ("page".into(), Json::Str(format!("{SITE}/rates/{table}/"))),
@@ -111,17 +132,7 @@ pub fn build(root: &Path) -> Result<String> {
             ("rows".into(), Json::Array(rows)),
         ]));
     }
-    // Newest first, then by table: a reader sees the latest checks without reading the rows.
-    let checks = checks
-        .into_iter()
-        .map(|((Reverse(date), table), count)| {
-            Json::Object(vec![
-                ("checked_at".into(), Json::Str(date)),
-                ("table".into(), Json::Str(table)),
-                ("row_count".into(), Json::Int(BigInt::from(count))),
-            ])
-        })
-        .collect();
+    let checks = checks_list(checks);
     let document = Json::Object(vec![
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
