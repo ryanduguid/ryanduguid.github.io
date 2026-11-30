@@ -162,10 +162,13 @@ test('the review gate example is the current release, with outputs matching its 
   const runs = [...record.matchAll(/: (NOT_READY|READY); (\d+) findings; (\d+) controls not run/g)];
   expect(runs.map((run) => run[1])).toEqual(['NOT_READY', 'READY']);
   const comparison = page.getByRole('region', { name: 'Gate results for the incomplete and corrected fictional BAS packs' });
-  for (const [row, column] of [['Status', 1], ['Findings', 2], ['Controls not run', 3]]) {
-    await expect(comparison.getByRole('row', { name: new RegExp(`^${row}`) }).getByRole('cell'))
-      .toHaveText(runs.map((run) => run[column]));
-  }
+  await expect(comparison.getByRole('columnheader')).toHaveText(['Incomplete pack', 'Corrected pack']);
+  const rows = comparison.getByRole('row');
+  await expect(rows.nth(1).getByRole('cell')).toHaveText(runs.map((run) => run[1]));
+  await expect(rows.nth(2).getByRole('cell')).toHaveText(runs.map((run) => `${run[2]} findings`));
+  await expect(rows.nth(3).getByRole('cell')).toHaveText(runs.map((run) => `${run[3]} controls not run`));
+  // The 2 columns fit a phone screen without scrolling.
+  expect(await comparison.evaluate((region) => region.scrollWidth - region.clientWidth)).toBeLessThanOrEqual(0);
   await expect(page.getByRole('region', { name: `Commands for the v${version} example` })).toContainText(`--branch ${tag}`);
   // The refusal is stated for the release the commands use, so a new release rechecks it.
   await expect(page.locator('main')).toContainText(
