@@ -26,11 +26,7 @@
         "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0",
         "pypi_url": "https://pypi.org/project/aus-accounting-mcp/",
         "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest",
-        "registry_status": "active, latest",
-        "registry_lag": {
-          "version": "0.13.0",
-          "sentence": "The MCP Registry still lists 0.13.0."
-        }
+        "registry_status": "active, latest"
       },
       "documented": {
         "page": "tools/australian-tax-ai-agents/index.html",
@@ -68,7 +64,7 @@
         }
       ],
       "notes": [
-        "GitHub and PyPI publish 0.14.0, verified on 30 November 2026. The MCP Registry still lists 0.13.0. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
+        "GitHub, PyPI and the MCP Registry list 0.14.0, verified on 30 November 2026. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
         "0.6.0 adds GST coding review and BAS reconciliation through gst-review 0.1.0 and pins the Apache-2.0 releases of the payday, benchmark and Division 7A engines, which change no check, comparison or review.",
         "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.14.0 overview records the separately verified calculator requirements.",
         "0.7.0 adds lodgment due-date lookup through lodgment-calendar 0.1.0 and a bundled-data freshness report. Missing facts or recorded periods remain UNKNOWN.",
