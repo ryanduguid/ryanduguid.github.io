@@ -35,7 +35,7 @@ export const formReader = (form, changes = {}) => {
 /** Read an `_includes/calculators/<name>.html` fragment, expanding any nested calculator includes.
  * @param {string} name @param {(path: string) => string} read */
 export const readCalculatorInclude = (name, read) => read(`_includes/calculators/${name}.html`)
-  .replace(/\{%\s*include\s+(calculators\/[a-z0-9-]+\.html)(?:\s+[^%]*)?%\}/g, (_, rel) => read(`_includes/${rel}`));
+  .replace(/\{%\s*include\s+(calculators\/[a-z0-9-]+\.html)(?:%\}|\s[^%]*%\})/g, (_, rel) => read(`_includes/${rel}`));
 
 /** Money as the pages write it. @param {number} value */
 export const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });

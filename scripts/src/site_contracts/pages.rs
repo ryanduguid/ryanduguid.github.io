@@ -777,9 +777,7 @@ pub fn check_shared_shell(html: &str, rel: &str, failures: &mut Vec<String>) {
     shared_shell(&core::parse_structure(html), rel, failures);
 }
 
-/// Check the minimal embed layout on the designated income-tax embed route.
-pub fn check_embed_contract(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
-    skip_target(tree, rel, failures);
+fn check_embed_meta_and_chrome(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
     let has_noindex_follow = tree
         .descendants(Tree::ROOT, Some("meta"), true)
         .into_iter()
@@ -808,12 +806,9 @@ pub fn check_embed_contract(tree: &Tree, rel: &str, failures: &mut Vec<String>) 
             "{rel}: embed page must omit site header, primary navigation and breadcrumb"
         ));
     }
-    let has_form = rendered(tree, Some("form"))
-        .into_iter()
-        .any(|f| tree.attr(f, "data-calculator") == Some("income-tax"));
-    if !has_form {
-        failures.push(format!("{rel}: embed page must carry the income-tax form"));
-    }
+}
+
+fn check_embed_footer(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
     let footers = rendered(tree, Some("footer"));
     let has_disclaimer = footers.iter().any(|f| {
         tree.text(*f).contains(
@@ -839,6 +834,19 @@ pub fn check_embed_contract(tree: &Tree, rel: &str, failures: &mut Vec<String>) 
             "{rel}: embed footer must link to https://duguid.com.au/tools/individual-tax/income-tax/ with target=\"_top\" rel=\"noopener\""
         ));
     }
+}
+
+/// Check the minimal embed layout on the designated income-tax embed route.
+pub fn check_embed_contract(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
+    skip_target(tree, rel, failures);
+    check_embed_meta_and_chrome(tree, rel, failures);
+    let has_form = rendered(tree, Some("form"))
+        .into_iter()
+        .any(|f| tree.attr(f, "data-calculator") == Some("income-tax"));
+    if !has_form {
+        failures.push(format!("{rel}: embed page must carry the income-tax form"));
+    }
+    check_embed_footer(tree, rel, failures);
 }
 
 /// `check_shared_shell` on a page already parsed.

@@ -361,6 +361,73 @@ fn inspect_live_page(
     Ok(())
 }
 
+fn inspect_pages(
+    agent: &ureq::Agent,
+    source_root: &Path,
+    base: Option<&str>,
+    pages: &[(String, String)],
+    check_embed: bool,
+    failures: &mut Vec<String>,
+    notes: &mut Vec<String>,
+) -> Result<(), String> {
+    let base_text = base.unwrap_or("undefined");
+    for (path, source) in pages {
+        inspect_live_page(
+            agent,
+            base_text,
+            path,
+            source,
+            source_root,
+            base,
+            failures,
+            notes,
+        )?;
+    }
+    if check_embed {
+        let embed_source = read_source_page(source_root, EMBED_PATH, base)?;
+        inspect_live_page(
+            agent,
+            base_text,
+            EMBED_PATH,
+            &embed_source,
+            source_root,
+            base,
+            failures,
+            notes,
+        )?;
+    }
+    Ok(())
+}
+
+fn inspect_redirects_and_absent(
+    agent: &ureq::Agent,
+    base_text: &str,
+    failures: &mut Vec<String>,
+) -> Result<(), String> {
+    for (from, to) in REDIRECTS {
+        let response = fetch(agent, &format!("{base_text}{from}"))?;
+        let location = response.header("location");
+        if response.status != 301 || location.as_deref() != Some(&format!("{base_text}{to}")) {
+            let line = format!(
+                "{from}: expected 301 to {to}, got HTTP {} {}",
+                response.status,
+                location.unwrap_or_default()
+            );
+            failures.push(node::trim(&line).to_owned());
+        }
+    }
+    for path in EXPECTED_ABSENT {
+        let response = fetch(agent, &format!("{base_text}{path}"))?;
+        if response.status != 404 {
+            failures.push(format!(
+                "{path}: expected HTTP 404, got {}; the Pages build published a page the site never made",
+                response.status
+            ));
+        }
+    }
+    Ok(())
+}
+
 fn check(
     source_root: &Path,
     base: Option<&str>,
@@ -384,52 +451,16 @@ fn check(
     let agent = node::fetch_agent(TIMEOUT, false, USER_AGENT, ACCEPT);
     let mut failures = Vec::new();
     let mut notes = Vec::new();
-    for (path, source) in &pages {
-        inspect_live_page(
-            &agent,
-            base_text,
-            path,
-            source,
-            source_root,
-            base,
-            &mut failures,
-            &mut notes,
-        )?;
-    }
-    if check_embed {
-        let embed_source = read_source_page(source_root, EMBED_PATH, base)?;
-        inspect_live_page(
-            &agent,
-            base_text,
-            EMBED_PATH,
-            &embed_source,
-            source_root,
-            base,
-            &mut failures,
-            &mut notes,
-        )?;
-    }
-    for (from, to) in REDIRECTS {
-        let response = fetch(&agent, &format!("{base_text}{from}"))?;
-        let location = response.header("location");
-        if response.status != 301 || location.as_deref() != Some(&format!("{base_text}{to}")) {
-            let line = format!(
-                "{from}: expected 301 to {to}, got HTTP {} {}",
-                response.status,
-                location.unwrap_or_default()
-            );
-            failures.push(node::trim(&line).to_owned());
-        }
-    }
-    for path in EXPECTED_ABSENT {
-        let response = fetch(&agent, &format!("{base_text}{path}"))?;
-        if response.status != 404 {
-            failures.push(format!(
-                "{path}: expected HTTP 404, got {}; the Pages build published a page the site never made",
-                response.status
-            ));
-        }
-    }
+    inspect_pages(
+        &agent,
+        source_root,
+        base,
+        &pages,
+        check_embed,
+        &mut failures,
+        &mut notes,
+    )?;
+    inspect_redirects_and_absent(&agent, base_text, &mut failures)?;
     for note in &notes {
         node::log(&format!("note: {note}"), false);
     }
