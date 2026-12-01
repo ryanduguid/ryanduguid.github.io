@@ -34,7 +34,8 @@ on a ryanduguid GitHub file view switches subsequent attempts to the exact
 public raw file, preserving its ref and path. A successful raw fetch validates
 the file target, not availability of GitHub's HTML viewer. 4. The HTML parses
 cleanly and links carry no empty href. 5. Retired repository names and em or
-en dashes must not appear. 6. No github.com/ryanduguid/<repo> link may resolve
+en dashes must not appear, except inside a <cite> element quoting an official
+title. 6. No github.com/ryanduguid/<repo> link may resolve
 to an archived repository. The consolidation of September 2026 archived
 thirteen public repositories after their code moved into the monorepos (two
 more source repositories were renamed into the monorepos, which the redirect

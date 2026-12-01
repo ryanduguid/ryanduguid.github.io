@@ -1938,6 +1938,97 @@ fn retired_names_fail_and_depreciation_pages_keep_their_dashes() {
 }
 
 #[test]
+fn a_dash_passes_only_inside_a_cited_title() {
+    use site_tools::check_links::uncited;
+    let title = "<cite>Treasury Laws Amendment (Making Multinationals Pay Their Fair Share\u{2014}Integrity and Transparency) Act 2024</cite>";
+    assert_eq!(uncited(&format!("<p>See {title}.</p>")), "<p>See .</p>");
+    assert_eq!(
+        uncited(
+            "<cite class=\"act\">A\u{2013}B</cite> and <CITE><a href=\"/act\">C\u{2014}D</a></CITE>"
+        ),
+        " and "
+    );
+    assert_eq!(
+        uncited("ATO\u{2019}s <cite>A\u{2014}B</cite>\r\n<cite>C\u{2013}D</cite>."),
+        "ATO\u{2019}s \r\n."
+    );
+    assert_eq!(
+        uncited("<cite>Outer \u{2014} <cite>Inner \u{2013} 1</cite> \u{2014} 2</cite>"),
+        ""
+    );
+
+    let unclosed = "<cite>A \u{2014} b";
+    assert_eq!(uncited(unclosed), unclosed);
+    let unclosed_before_cited = format!("<p><cite>unclosed \u{2014} prose</p><p>{title}</p>");
+    assert_eq!(
+        uncited(&unclosed_before_cited),
+        "<p><cite>unclosed \u{2014} prose</p><p></p>"
+    );
+    let crossed_block = "<p><cite>A \u{2014} B</p><p>C \u{2013} D</cite></p>";
+    assert_eq!(uncited(crossed_block), crossed_block);
+    let stray_close = "<p>A \u{2014} B</cite></p>";
+    assert_eq!(uncited(stray_close), stray_close);
+
+    let dir = tempfile::tempdir().unwrap();
+    let write_page = |name: &str, body: &str| {
+        let path = dir.path().join(name);
+        std::fs::write(&path, body).unwrap();
+        path
+    };
+    let cited = write_page(
+        "cited.html",
+        &format!("<p>Under {title} and <cite>Determination \u{2013} 2017</cite>.</p>"),
+    );
+    let unquoted = write_page("unquoted.html", "<p>Body prose \u{2014} not cited</p>");
+    let outside = write_page("outside.html", &format!("<p>{title} \u{2013} in force</p>"));
+    let unmatched = write_page(
+        "unmatched.html",
+        &format!("<p><cite>Unclosed \u{2014} prose</p><p>{title}</p>"),
+    );
+    let crossed = write_page("crossed.html", crossed_block);
+    let in_script = write_page(
+        "script.html",
+        "<script type=\"application/ld+json\">{\"name\":\"<cite>Fake \u{2014} Act</cite>\"}</script>",
+    );
+    let in_meta = write_page(
+        "meta.html",
+        "<meta name=\"description\" content=\"<cite>Fake \u{2014} Act</cite>\" />",
+    );
+    let in_comment = write_page(
+        "comment.html",
+        "<!-- <cite> --><p>Body \u{2014} prose</p><!-- </cite> -->",
+    );
+
+    let harness = Harness::new(vec![]);
+    let results = harness.with(dir.path().to_path_buf(), |c| {
+        [
+            c.check_file(&cited, true).unwrap(),
+            c.check_file(&unquoted, true).unwrap(),
+            c.check_file(&outside, true).unwrap(),
+            c.check_file(&unmatched, true).unwrap(),
+            c.check_file(&crossed, true).unwrap(),
+            c.check_file(&in_script, true).unwrap(),
+            c.check_file(&in_meta, true).unwrap(),
+            c.check_file(&in_comment, true).unwrap(),
+        ]
+    });
+    assert!(results[0].is_empty(), "{:?}", results[0]);
+    assert_eq!(results[1], ["unquoted.html: em dash present"]);
+    assert_eq!(results[2], ["outside.html: en dash present"]);
+    assert_eq!(results[3], ["unmatched.html: em dash present"]);
+    assert_eq!(
+        results[4],
+        [
+            "crossed.html: em dash present",
+            "crossed.html: en dash present"
+        ]
+    );
+    assert_eq!(results[5], ["script.html: em dash present"]);
+    assert_eq!(results[6], ["meta.html: em dash present"]);
+    assert_eq!(results[7], ["comment.html: em dash present"]);
+}
+
+#[test]
 fn own_repositories_are_named_once_in_first_use_order() {
     let targets = strings(&[
         "https://github.com/ryanduguid/Ozzit/blob/v1/a.txt",
