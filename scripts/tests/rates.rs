@@ -965,6 +965,10 @@ fn rate_tables_accept_explicit_status_and_refuse_invalid_or_empty_csvs() {
     std::fs::write(table.join("car-limit.csv"), "").unwrap();
     let err = rates_json::build(site.path()).unwrap_err();
     assert!(err.contains("no header"), "{err}");
+
+    std::fs::remove_file(table.join("car-limit.csv")).unwrap();
+    let err = rates_json::build(site.path()).unwrap_err();
+    assert!(err.contains("car-limit: no rate CSV"), "{err}");
 }
 
 #[test]

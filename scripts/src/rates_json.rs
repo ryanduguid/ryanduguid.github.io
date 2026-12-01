@@ -140,6 +140,22 @@ fn classify_measure(
     Err(format!("{at}: unsupported stage_source_url {stage_url}"))
 }
 
+fn measure_row(header: &[String], row: &[String], legal_status: &str, stage_url: &str) -> Json {
+    let mut pairs = Vec::with_capacity(header.len() + 2);
+    for (col, val) in header.iter().zip(row.iter()) {
+        if col == "status" {
+            pairs.push(("status".into(), text(legal_status)));
+            pairs.push(("ato_status".into(), text(val)));
+        } else if col == "checked_at" {
+            pairs.push(("source_url".into(), text(stage_url)));
+            pairs.push(("checked_at".into(), text(val)));
+        } else {
+            pairs.push((col.clone(), text(val)));
+        }
+    }
+    Json::Object(pairs)
+}
+
 fn announced_measures(csv: &str) -> Result<Json> {
     let (header, records) = csv_records(csv, ANNOUNCED_REL)?;
     if records.is_empty() {
@@ -157,20 +173,7 @@ fn announced_measures(csv: &str) -> Result<Json> {
         let stage_url = &row[stage_url_col];
         let legal_status = classify_measure(&row[status_col], stage_url, &row[bill_col], &at)?;
         *checks.entry(Reverse(row[checked_col].clone())).or_default() += 1;
-
-        let mut pairs = Vec::with_capacity(header.len() + 2);
-        for (col, val) in header.iter().zip(row.iter()) {
-            if col == "status" {
-                pairs.push(("status".into(), text(legal_status)));
-                pairs.push(("ato_status".into(), text(val)));
-            } else if col == "checked_at" {
-                pairs.push(("source_url".into(), text(stage_url)));
-                pairs.push(("checked_at".into(), text(val)));
-            } else {
-                pairs.push((col.clone(), text(val)));
-            }
-        }
-        rows.push(Json::Object(pairs));
+        rows.push(measure_row(&header, &row, legal_status, stage_url));
     }
 
     let checks_json: Vec<Json> = checks
@@ -238,13 +241,7 @@ fn compile_regex<'a>(
     Ok(&cache[pattern])
 }
 
-fn check_schema_node(
-    value: &Json,
-    schema: &Json,
-    at: &str,
-    patterns: &mut HashMap<String, Regex>,
-    out: &mut Vec<String>,
-) -> Result<()> {
+fn check_schema_meta(value: &Json, schema: &Json, at: &str, out: &mut Vec<String>) -> Result<bool> {
     if let Some(expected) = schema.get("const")
         && value != expected
     {
@@ -259,32 +256,127 @@ fn check_schema_node(
     {
         out.push(format!("{at}: {} not in allowed enum", value.repr()));
     }
-    if let Some(Json::Str(kind)) = schema.get("type") {
-        let matches_type = match kind.as_str() {
-            "object" => matches!(value, Json::Object(_)),
-            "array" => matches!(value, Json::Array(_)),
-            "string" => matches!(value, Json::Str(_)),
-            "integer" => matches!(value, Json::Int(_)),
-            other => return Err(format!("{at}: unsupported schema type {other}")),
-        };
-        if !matches_type {
-            out.push(format!("{at}: expected {kind}, got {}", value.repr()));
-            return Ok(());
+    let Some(Json::Str(kind)) = schema.get("type") else {
+        return Ok(true);
+    };
+    let matches_type = match kind.as_str() {
+        "object" => matches!(value, Json::Object(_)),
+        "array" => matches!(value, Json::Array(_)),
+        "string" => matches!(value, Json::Str(_)),
+        "integer" => matches!(value, Json::Int(_)),
+        other => return Err(format!("{at}: unsupported schema type {other}")),
+    };
+    if !matches_type {
+        out.push(format!("{at}: expected {kind}, got {}", value.repr()));
+        return Ok(false);
+    }
+    Ok(true)
+}
+
+fn check_schema_string(
+    s: &str,
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    if let Some(Json::Int(min)) = schema.get("minLength")
+        && BigInt::from(s.chars().count()) < *min
+    {
+        out.push(format!("{at}: shorter than minLength {min}"));
+    }
+    if let Some(Json::Str(pat)) = schema.get("pattern")
+        && !compile_regex(patterns, pat, at)?.is_match(s)
+    {
+        out.push(format!("{at}: {} does not match /{pat}/", py::repr_str(s)));
+    }
+    Ok(())
+}
+
+fn check_schema_array(
+    items: &[Json],
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    if let Some(Json::Int(min)) = schema.get("minItems")
+        && BigInt::from(items.len()) < *min
+    {
+        out.push(format!("{at}: has {} items, minimum {min}", items.len()));
+    }
+    if let Some(item_schema) = schema.get("items") {
+        for (index, item) in items.iter().enumerate() {
+            check_schema_node(item, item_schema, &format!("{at}[{index}]"), patterns, out)?;
         }
     }
-    match value {
-        Json::Str(s) => {
-            if let Some(Json::Int(min)) = schema.get("minLength")
-                && BigInt::from(s.chars().count()) < *min
-            {
-                out.push(format!("{at}: shorter than minLength {min}"));
-            }
-            if let Some(Json::Str(pat)) = schema.get("pattern")
-                && !compile_regex(patterns, pat, at)?.is_match(s)
-            {
-                out.push(format!("{at}: {} does not match /{pat}/", py::repr_str(s)));
+    Ok(())
+}
+
+fn check_schema_object(
+    pairs: &[(String, Json)],
+    value: &Json,
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    if let Some(Json::Array(required)) = schema.get("required") {
+        for key in required.iter().filter_map(Json::as_str) {
+            if value.get(key).is_none() {
+                out.push(format!("{at}: missing required field {key}"));
             }
         }
+    }
+    let props = schema.get("properties");
+    let additional = schema.get("additionalProperties");
+    for (key, member) in pairs {
+        let child = format!("{at}.{key}");
+        if let Some(sub) = props.and_then(|p| p.get(key)) {
+            check_schema_node(member, sub, &child, patterns, out)?;
+        } else if matches!(additional, Some(Json::Bool(false))) {
+            out.push(format!("{at}: unexpected field {key}"));
+        } else if let Some(sub @ Json::Object(_)) = additional {
+            check_schema_node(member, sub, &child, patterns, out)?;
+        }
+    }
+    Ok(())
+}
+
+fn check_schema_allof(
+    value: &Json,
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    let Some(Json::Array(rules)) = schema.get("allOf") else {
+        return Ok(());
+    };
+    for rule in rules {
+        if let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) {
+            let mut condition = Vec::new();
+            check_schema_node(value, if_schema, at, patterns, &mut condition)?;
+            if condition.is_empty() {
+                check_schema_node(value, then_schema, at, patterns, out)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn check_schema_node(
+    value: &Json,
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    if !check_schema_meta(value, schema, at, out)? {
+        return Ok(());
+    }
+    match value {
+        Json::Str(s) => check_schema_string(s, schema, at, patterns, out)?,
         Json::Int(n) => {
             if let Some(Json::Int(min)) = schema.get("minimum")
                 && n < min
@@ -292,53 +384,11 @@ fn check_schema_node(
                 out.push(format!("{at}: {n} is below minimum {min}"));
             }
         }
-        Json::Array(items) => {
-            if let Some(Json::Int(min)) = schema.get("minItems")
-                && BigInt::from(items.len()) < *min
-            {
-                out.push(format!("{at}: has {} items, minimum {min}", items.len()));
-            }
-            if let Some(item_schema) = schema.get("items") {
-                for (index, item) in items.iter().enumerate() {
-                    check_schema_node(item, item_schema, &format!("{at}[{index}]"), patterns, out)?;
-                }
-            }
-        }
-        Json::Object(pairs) => {
-            if let Some(Json::Array(required)) = schema.get("required") {
-                for key in required.iter().filter_map(Json::as_str) {
-                    if value.get(key).is_none() {
-                        out.push(format!("{at}: missing required field {key}"));
-                    }
-                }
-            }
-            let props = schema.get("properties");
-            let additional = schema.get("additionalProperties");
-            for (key, member) in pairs {
-                let child = format!("{at}.{key}");
-                if let Some(sub) = props.and_then(|p| p.get(key)) {
-                    check_schema_node(member, sub, &child, patterns, out)?;
-                } else if matches!(additional, Some(Json::Bool(false))) {
-                    out.push(format!("{at}: unexpected field {key}"));
-                } else if let Some(sub @ Json::Object(_)) = additional {
-                    check_schema_node(member, sub, &child, patterns, out)?;
-                }
-            }
-        }
+        Json::Array(items) => check_schema_array(items, schema, at, patterns, out)?,
+        Json::Object(pairs) => check_schema_object(pairs, value, schema, at, patterns, out)?,
         _ => {}
     }
-    if let Some(Json::Array(rules)) = schema.get("allOf") {
-        for rule in rules {
-            if let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) {
-                let mut condition = Vec::new();
-                check_schema_node(value, if_schema, at, patterns, &mut condition)?;
-                if condition.is_empty() {
-                    check_schema_node(value, then_schema, at, patterns, out)?;
-                }
-            }
-        }
-    }
-    Ok(())
+    check_schema_allof(value, schema, at, patterns, out)
 }
 
 /// Validate a decoded `rates.json` document against a decoded schema object.
@@ -354,17 +404,16 @@ pub fn validate_against_schema(
     check_schema_node(document, schema, "$", &mut patterns, failures)
 }
 
-fn build_document(root: &Path) -> Result<(Json, String)> {
-    let rates = py::resolve(root).join("rates");
+fn build_tables(rates: &Path) -> Result<(Vec<Json>, Vec<Json>)> {
     let mut failures = Vec::new();
-    let paths = rate_tables(&rates, &mut failures)?;
+    let paths = rate_tables(rates, &mut failures)?;
     if !failures.is_empty() {
         return Err(failures.join("; "));
     }
     let mut tables = Vec::new();
     let mut checks = Checks::new();
     for csv in paths {
-        let rel = posix_rel(&csv, &rates);
+        let rel = posix_rel(&csv, rates);
         let table = rel.split('/').next().unwrap_or_default().to_owned();
         let rows = table_rows(&crate::read(&csv)?, &rel)?;
         count_checks(&mut checks, &table, &rows);
@@ -375,7 +424,12 @@ fn build_document(root: &Path) -> Result<(Json, String)> {
             ("rows".into(), Json::Array(rows)),
         ]));
     }
-    let checks = checks_list(checks);
+    Ok((checks_list(checks), tables))
+}
+
+fn build_document(root: &Path) -> Result<(Json, String)> {
+    let rates = py::resolve(root).join("rates");
+    let (checks, tables) = build_tables(&rates)?;
     let mut fields = vec![
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
