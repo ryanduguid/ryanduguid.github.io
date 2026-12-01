@@ -19,8 +19,9 @@ const BLANK = /^[\t\n\v\f\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u2
 /** A decimal of at most 2 places: a signed coefficient, its exponent and, for nil, its sign.
  * @typedef {{i: bigint, e: number, neg: boolean}} Num */
 
-/** @param {import('./aa-command.mjs').Dec} dec @returns {Num} */
-const fromDec = (dec) => (dec.finite ? { i: dec.negative ? -dec.coefficient : dec.coefficient, e: dec.exponent, neg: dec.negative } : ZERO);
+/** A finite decimal, as parseDecimal gives one. @typedef {{negative: boolean, coefficient: bigint, exponent: number}} Finite */
+/** @param {Finite} dec @returns {Num} */
+const fromDec = (dec) => ({ i: dec.negative ? -dec.coefficient : dec.coefficient, e: dec.exponent, neg: dec.negative });
 /** @type {Num} */
 const ZERO = { i: 0n, e: 0, neg: false };
 /** @param {Num} x @param {number} e */
@@ -56,7 +57,7 @@ function signedMoney(dec) {
   if (!dec || c === null || c > big) {
     refuse('input.signed_amount_invalid', 'Amounts that may be negative must be finite Decimals, at most 2dp and 1e12 either side of nil.');
   }
-  return fromDec(dec);
+  return fromDec(/** @type {Finite} */ (dec));
 }
 
 /** @typedef {{label: string, temporary: boolean, add: boolean, amount: Num}} Line */
@@ -72,7 +73,7 @@ function line(value, n) {
   const dec = typeof amount === 'string' ? parseDecimal(amount) : null;
   let cash = null;
   try {
-    if (dec) cash = (money(dec), fromDec(dec));
+    if (dec) cash = (money(dec), fromDec(/** @type {Finite} */ (dec)));
   } catch { /* an amount money refuses */ }
   if (typeof label !== 'string' || BLANK.test(label) || [...label].length > 200 || !['permanent', 'temporary'].includes(String(difference))
     || !['add', 'subtract'].includes(String(effect)) || typeof difference !== 'string' || typeof effect !== 'string' || !cash) {
@@ -105,7 +106,7 @@ export function bookToTax(call) {
   const [exempt, opening, chosen] = ['net_exempt_income', 'opening_tax_losses', 'tax_losses_deducted'].map((key) => {
     const dec = field(fields, key).dec;
     money(dec);
-    return fromDec(/** @type {import('./aa-command.mjs').Dec} */ (dec));
+    return fromDec(/** @type {Finite} */ (dec));
   });
   const [pa, ps, ta, ts] = [[false, true], [false, false], [true, true], [true, false]].map(([temporary, adds]) => lines
     .filter((l) => l.temporary === temporary && l.add === adds).reduce((sum, l) => add(sum, l.amount), ZERO));
