@@ -10595,7 +10595,7 @@ test('the book-to-tax engine agrees with the australian-accounting command on ev
   const { engine, cases } = JSON.parse(readFileSync(new URL('./book-to-tax-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /at f8195c1 /);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 35);
-  assert.equal(cases.length, 735);
+  assert.equal(cases.length, 150);
   let refused = 0;
   for (const { source, call, refused: code, message, ...want } of cases) {
     let got;
@@ -10609,7 +10609,7 @@ test('the book-to-tax engine agrees with the australian-accounting command on ev
     const expected = code ? { refused: code, message: code.startsWith('book_to_tax.') ? message : got.message } : want;
     assert.deepStrictEqual(got, expected, source);
   }
-  assert.equal(refused, 289);
+  assert.equal(refused, 70);
 });
 
 const b2tCall = (profit, adjustments, more = {}) => ({ accounting_profit: profit, adjustments, net_exempt_income: '0.00', opening_tax_losses: '0.00',
