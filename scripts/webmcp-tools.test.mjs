@@ -92,6 +92,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_objection_deadline', 'calculate_budget_variance', 'classify_vehicle', 'calculate_wine_equalisation_tax',
     'calculate_cash_forecast', 'calculate_depreciation_pool', 'calculate_div7a_schedule',
     'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax', 'calculate_payroll_tax_group',
+    'calculate_payroll_tax_monthly',
     'calculate_salary_vs_dividend', 'calculate_sgc_payday', 'calculate_staff_cost',
     'calculate_capital_gains_tax', 'check_small_business_cgt_concessions', 'score_pcg_2021_4_risk',
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
@@ -1803,7 +1804,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 104);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3661,4 +3662,73 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+const ptmCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['payroll-tax-monthly'].rows[0].call[0];
+const ptmArgs = { year: ptmCase.year, jurisdiction: ptmCase.jurisdiction, month: ptmCase.month, taxableWages: ptmCase.taxable_wages,
+  interstateWages: ptmCase.interstate_wages, estimatedTaxableWages: ptmCase.estimated_taxable_wages,
+  estimatedInterstateWages: ptmCase.estimated_interstate_wages, groupMember: false, employedAllYear: true };
+
+test('the monthly payroll tax tool matches payrollTaxMonthly across jurisdictions', async () => {
+  const r = await tools['payroll-tax-monthly'].execute(ptmArgs);
+  assert.deepEqual(r, { ...calculate.payrollTaxMonthly(ptmCase), currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/' });
+  const qld = await tools['payroll-tax-monthly'].execute({ ...ptmArgs, jurisdiction: 'qld', taxableWages: '2000000', interstateWages: '0',
+    estimatedTaxableWages: '24000000', estimatedInterstateWages: '0', regionalEmployer: false, previousInterstateWagePayer: false,
+    statedDeduction: '50000', statedPrimaryThreshold: '700000', statedAdditionalThreshold: '6000000', scopeConfirmed: true });
+  assert.deepEqual([qld.amounts.deduction, qld.amounts.mental_health_levy_primary, qld.amounts.total],
+    ['50000.00', '3250.00', '99775.00']);
+});
+
+test('every monthly payroll tax tool input moves the result or refuses', async () => {
+  const tool = tools['payroll-tax-monthly'];
+  const qldBase = { ...ptmArgs, jurisdiction: 'qld', taxableWages: '900000', interstateWages: '0', estimatedTaxableWages: '2400000',
+    estimatedInterstateWages: '600000', regionalEmployer: false, previousInterstateWagePayer: false };
+  const baseOut = JSON.stringify(await tool.execute(qldBase));
+  const changed = {
+    year: { ...qldBase, year: '2025-26' },
+    jurisdiction: { ...qldBase, jurisdiction: 'sa' },
+    month: { ...qldBase, month: '2027-06' },
+    taxableWages: { ...qldBase, taxableWages: '900001' },
+    interstateWages: { ...qldBase, interstateWages: '100' },
+    estimatedTaxableWages: { ...qldBase, estimatedTaxableWages: '3600000' },
+    estimatedInterstateWages: { ...qldBase, estimatedInterstateWages: '1200000' },
+    regionalEmployer: { ...qldBase, regionalEmployer: true },
+    previousInterstateWagePayer: { ...qldBase, previousInterstateWagePayer: true },
+    statedDeduction: { ...qldBase, statedDeduction: '50000' },
+    statedPrimaryThreshold: { ...qldBase, statedPrimaryThreshold: '500000' },
+    statedAdditionalThreshold: { ...qldBase, statedAdditionalThreshold: '500000' },
+    groupMember: { ...qldBase, groupMember: true },
+    employedAllYear: { ...qldBase, employedAllYear: false },
+    scopeConfirmed: { ...qldBase, scopeConfirmed: false },
+  };
+  assert.deepEqual(Object.keys(changed).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, baseOut, key);
+  }
+});
+
+test('the monthly payroll tax tool refuses invalid or unknown arguments cleanly', async () => {
+  const tool = tools['payroll-tax-monthly'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['nsw', /input must be an object/],
+    [{}, /year is required/], [{ ...ptmArgs, extra: 1 }, /extra is not an input/],
+    ...['year', 'jurisdiction', 'month', 'taxableWages', 'interstateWages', 'estimatedTaxableWages',
+      'estimatedInterstateWages', 'groupMember', 'employedAllYear'].map((k) => [without(ptmArgs, k), new RegExp(`${k} is required`)]),
+    ...['year', 'jurisdiction', 'month', 'taxableWages', 'interstateWages', 'estimatedTaxableWages',
+      'estimatedInterstateWages', 'statedDeduction', 'statedPrimaryThreshold', 'statedAdditionalThreshold'].map((k) =>
+      [{ ...ptmArgs, [k]: 'bad' }, new RegExp(`${k} does not match`)]),
+    ...['regionalEmployer', 'previousInterstateWagePayer', 'groupMember', 'employedAllYear', 'scopeConfirmed'].map((k) =>
+      [{ ...ptmArgs, [k]: 'yes' }, new RegExp(`${k} must be true or false`)]),
+    [{ ...ptmArgs, month: '2027-06' }, /June is not worked in New South Wales/],
+    [{ ...ptmArgs, scopeConfirmed: false }, /Establish all stated scope conditions/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, JSON.stringify(input));
+    assert.equal(error.constructor, Error);
+    assert.match(error.message, message);
+  }
 });

@@ -751,6 +751,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'payroll-tax-group':
             result = calculate.payrollGroupResult(value, aud);
             break;
+          case 'payroll-tax-monthly':
+            result = calculate.payrollMonthlyResult(value, aud);
+            break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;

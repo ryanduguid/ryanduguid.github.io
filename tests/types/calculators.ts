@@ -583,6 +583,8 @@ void businessSet['first-home-owner-grant'].execute({ place: 'AU-NSW', contractDa
   facts: { person: true, citizen: true, first: true, residence: true } });
 void businessSet['payg-instalments'].execute({ method: 'rate', instalmentIncome: '20100', instalmentRatePercent: '1.7' });
 void businessSet['payroll-tax'].execute({ place: 'AU-NSW', wages: '1500000' });
+void businessSet['payroll-tax-monthly'].execute({ year: '2026-27', jurisdiction: 'nsw', month: '2026-08', taxableWages: '150000',
+  interstateWages: '0', estimatedTaxableWages: '1800000', estimatedInterstateWages: '0', groupMember: false, employedAllYear: true });
 void businessSet['salary-dividend'].execute({ incomeYear: '2026-27', companyProfit: '200000', baseRateEntity: true, salary: '100000' });
 void businessSet['sole-trader-company'].execute({ incomeYear: '2026-27', businessProfit: '150000', amountTakenOut: '100000',
   salary: '60000', baseRateEntity: true, smallBusinessOffset: true });

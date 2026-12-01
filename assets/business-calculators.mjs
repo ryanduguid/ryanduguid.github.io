@@ -665,6 +665,8 @@ export function gicPaymentPlan(plan) {
 export { division296, division296Result } from './division-296.mjs';
 export { payrollTax, payrollTaxResult } from './payroll-tax.mjs';
 export { payrollTaxGroup, payrollGroupAmounts, saPhased, PAYROLL_GROUP_YEARS } from './payroll-tax-group.mjs';
+export { payrollTaxMonthly, payrollMonthlyAmounts, payrollMonthlyFormInput, payrollMonthlyInputsText, payrollMonthlyResult,
+  PAYROLL_MONTHLY_YEARS, PAYROLL_MONTHLY_PLACES, PAYROLL_MONTHLY_MONTHS } from './payroll-tax-monthly.mjs';
 export { payrollGroupResult, payrollGroupFormInput, payrollGroupInputsText, payrollTaxGroupStated } from './payroll-tax-group-page.mjs';
 export { companyTax, companyTaxResult } from './company-tax.mjs';
 export { gstMarginScheme, gstMarginSchemeResult } from './gst-margin-scheme.mjs';
