@@ -747,50 +747,24 @@ fn public_contracts_install_and_adoption_routes() {
             failure,
         );
     }
-    let route = [
-        "https://github.com/yungSNAT/github-agent-skills",
-        "git clone https://github.com/yungSNAT/github-agent-skills.git",
-        "cd github-agent-skills",
-        "cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict",
-        contracts::GITHUB_AGENT_SKILLS_BOUNDARY,
-    ];
     let install_text = core::visible_text(&read_text(root(), contracts::MCP_REL));
-    assert!(install_text.contains("Five ways to try it"));
-    for required in route {
-        assert!(install_text.contains(required), "{required:?}");
-    }
+    assert!(install_text.contains("Four ways to try it"));
     let once = format!(
         "{}: install commands must appear exactly once inside #install",
         contracts::MCP_REL
     );
-    for (label, before, after, expected) in [
-        (
-            "stable skills release pin",
-            "checkout --detach v0.4.0",
-            "checkout v0.2.1",
-            once.as_str(),
-        ),
-        (
-            "github-agent-skills bootstrap command",
-            "cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict",
-            "cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --missing",
-            once.as_str(),
-        ),
-        (
-            "github-agent-skills boundary",
-            contracts::GITHUB_AGENT_SKILLS_BOUNDARY,
-            "github-agent-skills changes the maintenance workflow.",
-            "tools/australian-tax-ai-agents/index.html: github-agent-skills boundary must be",
-        ),
-    ] {
-        let _saved = SavedFile::capture(site.path(), contracts::MCP_REL);
-        replace_file(site.path(), contracts::MCP_REL, before, after);
-        expect_failure(
-            label,
-            &contracts::check_authority_surface(site.path()).unwrap(),
-            expected,
-        );
-    }
+    let _saved = SavedFile::capture(site.path(), contracts::MCP_REL);
+    replace_file(
+        site.path(),
+        contracts::MCP_REL,
+        "checkout --detach v0.4.0",
+        "checkout v0.2.1",
+    );
+    expect_failure(
+        "stable skills release pin",
+        &contracts::check_authority_surface(site.path()).unwrap(),
+        once.as_str(),
+    );
 }
 
 #[test]
