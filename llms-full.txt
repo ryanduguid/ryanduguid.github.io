@@ -20,7 +20,7 @@ Explore the cash flow example
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 28 November 2026.
+Last reviewed 1 December 2026.
 
 ## Compare profit with cash flow
 
@@ -133,7 +133,7 @@ To send feedback on a tool or example, use the Contact page.
 
 See my accounting work samples, including a cash forecast, month-end checks and Excel functions.
 
-Last reviewed 24 November 2026.
+Last reviewed 1 December 2026.
 
 ## The short facts
 
@@ -3199,7 +3199,7 @@ Source: https://duguid.com.au/tools/
 
 Choose a task below to find an example, browser calculator or accounting workflow. Each tool page links to the licence for the version it describes.
 
-Last reviewed 23 November 2026.
+Last reviewed 1 December 2026.
 
 ## Start with what you came to do
 
@@ -5723,7 +5723,9 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
 30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
+30 November 2026 | A new business calculator, Help to Buy, works the Commonwealth’s contribution at the agreed share of the purchase price for an application in 2025-26 or 2026-27 and tests each condition of the Help to Buy Program Directions 2025 with its section: the price cap, the share limits, the deposit, the income threshold and the share at settlement. It refuses an arrangement unless every eligibility fact is stated. Its WebMCP tool is calculate_help_to_buy.
 27 November 2026 | The depreciation register distinguishes assets with the same name, shows the dates recorded against asset group headings and links directly to sections of long tables. The work expenses and rental property calculators now label telephone expenses as dollar amounts.
 27 November 2026 | The Markdown editions of calculators now preserve the instructions shown when JavaScript is off, including the link to the depreciation register data file.
 27 November 2026 | Reference tables now carry names for screen readers. Calculator fields and reference pages have more space between headings, instructions and tables. The depreciation register identifies the industry or asset group on links that share a name. Each indexed page also has a Markdown edition at index.md.
@@ -5996,7 +5998,9 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- age pension: https://duguid.com.au/tools/business-calculators/age-pension/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
+- Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - depreciation register: https://duguid.com.au/tools/depreciation-rates/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
@@ -17410,7 +17414,7 @@ Forgiven debt 1 Description A commercial debt: interest on it has been or can be
 
 Leave the value blank to skip debt 2.
 
-Forgiven debt 2 (optional) Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
+Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
 
 ## Tax losses deductible in the year or later (s 245-115)
 
@@ -17549,7 +17553,7 @@ The accruals method applies to an overall gain or loss that you choose to spread
 
 ## What the TOFA accruals calculator does not cover
 
-The calculator does not decide whether the gain or loss, or any benefit, is sufficiently certain (sections 230-105 and 230-115): enter only the benefits you are sufficiently certain to provide or receive. It refuses the elective methods of Subdivisions 230-C to 230-F, the effective interest method, a benefit dated inside an interval, first or last intervals shorter than the rest, benefits that change sign more than once, a rate of -75% or less, or 300% or more, an interval, and an overall gain or loss you have not chosen to spread where subsection (4) does not apply. It does not test whether the arrangement is a financial arrangement, or whether it is a qualifying security, a term with the meaning in Division 16E of Part III of the Income Tax Assessment Act 1936 (section 995-1 of the 1997 Act). Of the exceptions in Subdivision 230-H it tests only section 230-455: not section 230-450’s short-term arrangements involving a non-money amount, section 230-460’s leases, partnership and trust interests, insurance policies, guarantees and other rights and obligations, or sections 230-465 to 230-481. It reads a subsection (7) election that does not cover this arrangement as none, though section 230-100(4)(c) asks only whether you have made one. It does not apply particular gains or losses (section 230-100(3) and (3A)), the realisation method (section 230-180), running balancing adjustments (section 230-175), re-estimation and reassessment (sections 230-185 to 230-200), balancing adjustments on ceasing to have the arrangement (Subdivision 230-G), foreign currency or a single benefit’s notional principal (section 230-135(6A)). It takes up to 361 benefits and 360 intervals.
+The calculator does not decide whether the gain or loss, or any benefit, is sufficiently certain (sections 230-105 and 230-115): enter only the benefits you are sufficiently certain to provide or receive. It refuses the elective methods of Subdivisions 230-C to 230-F, the effective interest method, a benefit dated inside an interval, first or last intervals shorter than the rest, benefits that change sign more than once, a rate per interval of -75% or less, or of 300% or more, and an overall gain or loss you have not chosen to spread where subsection (4) does not apply. It does not test whether the arrangement is a financial arrangement, or whether it is a qualifying security, a term with the meaning in Division 16E of Part III of the Income Tax Assessment Act 1936 (section 995-1 of the 1997 Act). Of the exceptions in Subdivision 230-H it tests only section 230-455: not section 230-450’s short-term arrangements involving a non-money amount, section 230-460’s leases, partnership and trust interests, insurance policies, guarantees and other rights and obligations, or sections 230-465 to 230-481. It reads a subsection (7) election that does not cover this arrangement as none, though section 230-100(4)(c) asks only whether you have made one. It does not apply particular gains or losses (section 230-100(3) and (3A)), the realisation method (section 230-180), running balancing adjustments (section 230-175), re-estimation and reassessment (sections 230-185 to 230-200), balancing adjustments on ceasing to have the arrangement (Subdivision 230-G), foreign currency or a single benefit’s notional principal (section 230-135(6A)). It takes up to 361 benefits and 360 intervals.
 
 ## Worked example
 
