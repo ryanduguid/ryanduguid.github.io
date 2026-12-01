@@ -19,7 +19,7 @@ const MOST = 1000;
 const MAX_SHARES = 1_000_000_000;
 const PRE_CGT = /** @type {number} */ (parseDate('1985-09-20'));
 const INDEXATION_LAST_DAY = /** @type {number} */ (parseDate('1999-09-21'));
-const AGREEMENT_BASES = ['financial_agreement', 'part_viiiab_financial_agreement', 'state_law_agreement'];
+export const AGREEMENT_BASES = ['financial_agreement', 'part_viiiab_financial_agreement', 'state_law_agreement'];
 
 const WARN_DWELLING = 'Where the asset is a dwelling, ss 118-178 and 118-180 decide how the transferor\'s use counts towards the transferee\'s '
   + 'main residence exemption; this worksheet does not apply them.';
@@ -49,6 +49,11 @@ const CREATION_AUTH = 'ITAA 1997 s 126-5(8) (and s 126-15(1)): the first element
 const COMPANY_AUTH = 'ITAA 1997 s 122-70(2): each asset other than a precluded asset has, in the company\'s hands, the transferor\'s cost base '
   + 'and reduced cost base when disposed of; for the discount tests the company is taken to have acquired it when the transferor did '
   + '(s 115-30(1) item 1)';
+const SHARE_AUTH_ASSET = 'ITAA 1997 s 122-40(2): the first element of each share\'s cost base is the asset\'s cost base when disposed of, less the liabilities '
+  + 'the company undertakes to discharge in respect of it, divided by the number of shares; the reduced cost base is worked out similarly';
+const SHARE_AUTH_BUS = 'ITAA 1997 s 122-50(1): the first element of each share\'s cost base is the market values of the precluded assets and the cost bases of '
+  + 'the other assets, less the liabilities the company undertakes to discharge in respect of them, divided by the number of shares; the '
+  + 'reduced cost base is worked out similarly';
 
 /** A non-negative decimal with its original scale (0..2) and whether zero carried '-'. @typedef {{c: bigint, dp: number, nz: boolean}} Dec */
 const ZERO0 = /** @type {Dec} */ ({ c: 0n, dp: 0, nz: false });
@@ -169,6 +174,34 @@ function inYear(day, year, name) {
   if (day < from || day > to) conflict(`${name} must be in the ${year} income year, from ${formatDay(from)} to ${formatDay(to)}.`);
 }
 
+/** Subdivision 126-A disposal branch (events A1 and B1).
+ * @param {Fields} f @param {string} year @param {string} transferor @param {string} event @param {number} eventDate
+ * @returns {CgtRolloverResult} */
+function mbDisposal(f, year, transferor, event, eventDate) {
+  const transferorAcquired = f.date('transferor_acquired');
+  if (transferorAcquired > eventDate) conflict('transferor_acquired must be on or before event_date.');
+  if (transferorAcquired < PRE_CGT) {
+    refuse('cgt_rollover.pre_cgt', 'The transferor acquired the asset before 20 September 1985, so the transferee is taken to have acquired it '
+      + 'before that day (ITAA 1997 s 126-5(6)) and no cost base carries; this worksheet has nothing to work out.');
+  }
+  const costBase = /** @type {Dec} */ (f.dec('cost_base', false));
+  const reducedCostBase = /** @type {Dec} */ (f.dec('reduced_cost_base', false));
+  const assetClass = f.choice('asset_class', ['ordinary', 'collectable', 'personal_use']);
+  const proceeds = f.dec('capital_proceeds', true);
+  f.noneLeft();
+  const disregarded = proceeds ? disregardedPair(proceeds, costBase, reducedCostBase) : null;
+  const warnings = [WARN_DWELLING];
+  if (transferorAcquired <= INDEXATION_LAST_DAY) warnings.push(WARN_INDEXED);
+  if (transferor !== 'individual') warnings.push(WARN_ENTITY);
+  return {
+    period: year,
+    amounts: { cost_base: decCentsStr(costBase), reduced_cost_base: decCentsStr(reducedCostBase),
+      ...(disregarded ? { disregarded_capital_gain: shownCents(disregarded.gain), disregarded_capital_loss: shownCents(disregarded.loss) } : {}) },
+    warnings, rollover: 'marriage_breakdown', transferor, event, acquired: formatDay(eventDate),
+    authority: DISPOSAL_AUTH, acquired_for_discount: formatDay(transferorAcquired), asset_class: assetClass,
+  };
+}
+
 /** Subdivision 126-A: marriage or relationship breakdown roll-over.
  * @param {Fields} f @param {string} year @returns {CgtRolloverResult} */
 function marriageBreakdown(f, year) {
@@ -190,30 +223,7 @@ function marriageBreakdown(f, year) {
     refuse('cgt_rollover.not_available', 'There is no roll-over for CGT event B1 where title does not pass to the transferee at or before '
       + 'the end of the agreement (ITAA 1997 s 126-5(3)(b)).');
   }
-  if (disposal) {
-    const transferorAcquired = f.date('transferor_acquired');
-    if (transferorAcquired > eventDate) conflict('transferor_acquired must be on or before event_date.');
-    if (transferorAcquired < PRE_CGT) {
-      refuse('cgt_rollover.pre_cgt', 'The transferor acquired the asset before 20 September 1985, so the transferee is taken to have acquired it '
-        + 'before that day (ITAA 1997 s 126-5(6)) and no cost base carries; this worksheet has nothing to work out.');
-    }
-    const costBase = /** @type {Dec} */ (f.dec('cost_base', false));
-    const reducedCostBase = /** @type {Dec} */ (f.dec('reduced_cost_base', false));
-    const assetClass = f.choice('asset_class', ['ordinary', 'collectable', 'personal_use']);
-    const proceeds = f.dec('capital_proceeds', true);
-    f.noneLeft();
-    const disregarded = proceeds ? disregardedPair(proceeds, costBase, reducedCostBase) : null;
-    const warnings = [WARN_DWELLING];
-    if (transferorAcquired <= INDEXATION_LAST_DAY) warnings.push(WARN_INDEXED);
-    if (transferor !== 'individual') warnings.push(WARN_ENTITY);
-    return {
-      period: year,
-      amounts: { cost_base: decCentsStr(costBase), reduced_cost_base: decCentsStr(reducedCostBase),
-        ...(disregarded ? { disregarded_capital_gain: shownCents(disregarded.gain), disregarded_capital_loss: shownCents(disregarded.loss) } : {}) },
-      warnings, rollover: 'marriage_breakdown', transferor, event, acquired: formatDay(eventDate),
-      authority: DISPOSAL_AUTH, acquired_for_discount: formatDay(transferorAcquired), asset_class: assetClass,
-    };
-  }
+  if (disposal) return mbDisposal(f, year, transferor, event, eventDate);
   const expenditure = /** @type {Dec} */ (f.dec('expenditure', false));
   f.noneLeft();
   const warnings = transferor === 'individual' ? [] : [WARN_ENTITY];
@@ -232,6 +242,51 @@ function objectList(value, name) {
     refuse('cgt_parcels.fact_invalid', `facts: ${name} must be a list of 1 to ${MOST} objects.`);
   }
   return value;
+}
+
+/** @param {Fields} f @param {number} from @param {number} to @param {string} fromStr @param {string} toStr */
+function parseReplacementAssets(f, from, to, fromStr, toStr) {
+  if (!f.has('replacement_assets')) return null;
+  const raw = objectList(f.required('replacement_assets'), 'replacement_assets');
+  const repAssets = [];
+  let totalIncurred = 0n;
+  let qualCount = 0;
+  for (const [i, row] of raw.entries()) {
+    const what = `replacement asset ${i + 1}`;
+    const rf = new Fields(what, row);
+    const label = rf.text('label');
+    const date = rf.date('date');
+    const first = /** @type {Dec} */ (rf.dec('first_element_cost_base', false));
+    const inc = rf.dec('incidental_costs', true) ?? ZERO0;
+    const fourth = rf.dec('fourth_element_expenditure', true) ?? ZERO0;
+    const qualifies = rf.yes('qualifies');
+    rf.noneLeft();
+    if (date < from || date > to) {
+      conflict(`${what}: date must be in the replacement asset period, ${fromStr} to ${toStr} (ITAA 1997 s 104-190(1A)).`);
+    }
+    const incurred = decAdd(decAdd(first, inc), fourth);
+    if (qualifies) {
+      qualCount += 1;
+      totalIncurred += incurred.c;
+    }
+    repAssets.push({ label, date: formatDay(date), amount_incurred: decRawStr(incurred), qualifies });
+  }
+  return { repAssets, totalIncurred, qualCount };
+}
+
+/** @param {Dec} disregarded @param {number} qualCount @param {bigint} totalIncurred */
+function sbEndEvent(disregarded, qualCount, totalIncurred) {
+  /** @type {string | null} */
+  let cgtEvent = null;
+  let endGain = 0n;
+  if (qualCount === 0) {
+    cgtEvent = 'J5';
+    endGain = disregarded.c;
+  } else if (totalIncurred < disregarded.c) {
+    cgtEvent = 'J6';
+    endGain = disregarded.c - totalIncurred;
+  }
+  return { cgtEvent, endGain };
 }
 
 /** Subdivision 152-E: small business roll-over and CGT events J5 and J6.
@@ -254,81 +309,29 @@ function smallBusiness(f, year) {
   const twoYears = anniversary(lastEvent, 2);
   const to = earnout === null ? twoYears : Math.max(twoYears, addMonths(earnout, 6));
   const [fromStr, toStr] = [formatDay(from), formatDay(to)];
-  /** @type {{label: string, date: string, amount_incurred: string, qualifies: boolean}[] | null} */
-  let repAssets = null;
-  let totalIncurred = 0n;
-  let qualCount = 0;
-  if (f.has('replacement_assets')) {
-    const raw = objectList(f.required('replacement_assets'), 'replacement_assets');
-    repAssets = [];
-    for (const [i, row] of raw.entries()) {
-      const what = `replacement asset ${i + 1}`;
-      const rf = new Fields(what, row);
-      const label = rf.text('label');
-      const date = rf.date('date');
-      const first = /** @type {Dec} */ (rf.dec('first_element_cost_base', false));
-      const inc = rf.dec('incidental_costs', true) ?? ZERO0;
-      const fourth = rf.dec('fourth_element_expenditure', true) ?? ZERO0;
-      const qualifies = rf.yes('qualifies');
-      rf.noneLeft();
-      if (date < from || date > to) {
-        conflict(`${what}: date must be in the replacement asset period, ${fromStr} to ${toStr} (ITAA 1997 s 104-190(1A)).`);
-      }
-      const incurred = decAdd(decAdd(first, inc), fourth);
-      if (qualifies) {
-        qualCount += 1;
-        totalIncurred += incurred.c;
-      }
-      repAssets.push({ label, date: formatDay(date), amount_incurred: decRawStr(incurred), qualifies });
-    }
-  }
+  const rep = parseReplacementAssets(f, from, to, fromStr, toStr);
   f.noneLeft();
-  const remaining = capitalGain.c - disregarded.c;
   const warnings = [WARN_J2, WARN_PERIOD];
   /** @type {Record<string, string>} */
   const baseAmounts = { capital_gain: decCentsStr(capitalGain), disregarded_capital_gain: decCentsStr(disregarded),
-    remaining_capital_gain: shownCents(remaining) };
-  if (repAssets === null) {
+    remaining_capital_gain: shownCents(capitalGain.c - disregarded.c) };
+  if (rep === null) {
     warnings.push(WARN_NO_REP);
     return { period: year, amounts: baseAmounts, warnings, rollover: 'small_business',
       replacement_asset_period: { from: fromStr, to: toStr }, cgt_event: null };
   }
-  /** @type {string | null} */
-  let cgtEvent = null;
-  let endGain = 0n;
-  if (qualCount === 0) {
-    cgtEvent = 'J5';
-    endGain = disregarded.c;
-  } else if (totalIncurred < disregarded.c) {
-    cgtEvent = 'J6';
-    endGain = disregarded.c - totalIncurred;
-  }
+  const { cgtEvent, endGain } = sbEndEvent(disregarded, rep.qualCount, rep.totalIncurred);
   if (cgtEvent !== null) warnings.push(WARN_J5_J6);
   /** @type {Record<string, string>} */
-  const endAmounts = { ...baseAmounts, amount_incurred: shownCents(totalIncurred), capital_gain_at_period_end: shownCents(endGain) };
+  const endAmounts = { ...baseAmounts, amount_incurred: shownCents(rep.totalIncurred), capital_gain_at_period_end: shownCents(endGain) };
   return {
     period: year, amounts: endAmounts, warnings, rollover: 'small_business',
-    replacement_asset_period: { from: fromStr, to: toStr }, cgt_event: cgtEvent, cgt_event_date: toStr, replacement_assets: repAssets,
+    replacement_asset_period: { from: fromStr, to: toStr }, cgt_event: cgtEvent, cgt_event_date: toStr, replacement_assets: rep.repAssets,
   };
 }
 
-/** Subdivision 122-A: disposal of an asset or business assets to a wholly-owned company.
- * @param {Fields} f @param {string} year @returns {CgtRolloverResult} */
-function whollyOwnedCompany(f, year) {
-  const transferor = f.choice('transferor', ['individual', 'trustee']);
-  const caseKind = f.choice('case', ['asset', 'business']);
-  if (!f.yes('conditions_met')) {
-    refuse('cgt_rollover.not_available', 'The roll-over needs the conditions of ITAA 1997 ss 122-20 and 122-25: only non-redeemable shares '
-      + '(and, for a disposal, liabilities undertaken) as consideration, of substantially the same market value, all the shares owned just '
-      + 'after, a company that is not an exempt entity, and the residency requirements.');
-  }
-  const eventDate = f.date('event_date');
-  inYear(eventDate, year, 'event_date');
-  const shares = f.required('shares');
-  if (typeof shares !== 'number' || !Number.isInteger(shares) || shares < 1 || shares > MAX_SHARES) {
-    f.invalid('shares', 'a JSON integer from 1 to 1,000,000,000');
-  }
-  const liabilities = f.dec('liabilities', true) ?? ZERO0;
+/** @param {Fields} f @param {number} eventDate */
+function parseCompanyAssets(f, eventDate) {
   const rawAssets = objectList(f.has('assets') ? f.fields.assets : null, 'assets');
   const parsed = [];
   for (const [i, row] of rawAssets.entries()) {
@@ -354,12 +357,11 @@ function whollyOwnedCompany(f, year) {
     }
     parsed.push({ label, acquired, costBase, reducedCostBase, marketValue, precluded, proceeds });
   }
-  f.noneLeft();
-  if (caseKind === 'asset' && parsed.length !== 1) f.invalid('assets', 'a list of one asset when case is asset');
-  if (caseKind === 'asset' && parsed[0].precluded) {
-    refuse('cgt_rollover.not_available', 'Subdivision 122-A does not apply to the disposal of a precluded asset on its own '
-      + '(ITAA 1997 s 122-25(2) item 1(c)).');
-  }
+  return parsed;
+}
+
+/** @param {ReturnType<typeof parseCompanyAssets>} parsed */
+function sumCompanyAssets(parsed) {
   let costLimit = ZERO0;
   let reducedSum = 0n;
   let anyPrecluded = false;
@@ -394,6 +396,12 @@ function whollyOwnedCompany(f, year) {
       });
     }
   }
+  return { costLimit, reducedSum, anyPrecluded, anyProceeds, anyIndexed, hasDisregarded, sumGain, sumLoss, outAssets };
+}
+
+/** @param {number} shares @param {Dec} liabilities @param {ReturnType<typeof sumCompanyAssets>} summary @param {string} caseKind */
+function companyShareAmounts(shares, liabilities, summary, caseKind) {
+  const { costLimit, reducedSum, hasDisregarded, sumGain, sumLoss } = summary;
   if (liabilities.c > costLimit.c) {
     const [item, basis] = caseKind === 'asset'
       ? ['1', "the asset's cost base"]
@@ -406,25 +414,47 @@ function whollyOwnedCompany(f, year) {
   const count = BigInt(shares);
   const perCost = (2n * sharesCost + count) / (2n * count);
   const perReduced = (2n * sharesReduced + count) / (2n * count);
-  const warnings = [WARN_SHARES];
-  if (anyPrecluded) warnings.push(WARN_PRECLUDED);
-  if (anyProceeds) warnings.push(WARN_PROCEEDS);
-  if (anyIndexed) warnings.push(WARN_INDEXED);
   return {
-    period: year,
-    amounts: {
-      shares_cost_base: shownCents(sharesCost), shares_reduced_cost_base: shownCents(sharesReduced),
-      cost_base_per_share: shownCents(perCost), reduced_cost_base_per_share: shownCents(perReduced),
-      ...(hasDisregarded ? { disregarded_capital_gain: shownCents(sumGain), disregarded_capital_loss: shownCents(sumLoss) } : {}),
-    },
-    warnings, rollover: 'wholly_owned_company', transferor, case: caseKind,
-    shares_authority: caseKind === 'asset'
-      ? 'ITAA 1997 s 122-40(2): the first element of each share\'s cost base is the asset\'s cost base when disposed of, less the liabilities '
-        + 'the company undertakes to discharge in respect of it, divided by the number of shares; the reduced cost base is worked out similarly'
-      : 'ITAA 1997 s 122-50(1): the first element of each share\'s cost base is the market values of the precluded assets and the cost bases of '
-        + 'the other assets, less the liabilities the company undertakes to discharge in respect of them, divided by the number of shares; the '
-        + 'reduced cost base is worked out similarly',
-    shares_acquired: formatDay(eventDate), company_authority: COMPANY_AUTH, assets: outAssets,
+    shares_cost_base: shownCents(sharesCost), shares_reduced_cost_base: shownCents(sharesReduced),
+    cost_base_per_share: shownCents(perCost), reduced_cost_base_per_share: shownCents(perReduced),
+    ...(hasDisregarded ? { disregarded_capital_gain: shownCents(sumGain), disregarded_capital_loss: shownCents(sumLoss) } : {}),
+  };
+}
+
+/** Subdivision 122-A: disposal of an asset or business assets to a wholly-owned company.
+ * @param {Fields} f @param {string} year @returns {CgtRolloverResult} */
+function whollyOwnedCompany(f, year) {
+  const transferor = f.choice('transferor', ['individual', 'trustee']);
+  const caseKind = f.choice('case', ['asset', 'business']);
+  if (!f.yes('conditions_met')) {
+    refuse('cgt_rollover.not_available', 'The roll-over needs the conditions of ITAA 1997 ss 122-20 and 122-25: only non-redeemable shares '
+      + '(and, for a disposal, liabilities undertaken) as consideration, of substantially the same market value, all the shares owned just '
+      + 'after, a company that is not an exempt entity, and the residency requirements.');
+  }
+  const eventDate = f.date('event_date');
+  inYear(eventDate, year, 'event_date');
+  const shares = f.required('shares');
+  if (typeof shares !== 'number' || !Number.isInteger(shares) || shares < 1 || shares > MAX_SHARES) {
+    f.invalid('shares', 'a JSON integer from 1 to 1,000,000,000');
+  }
+  const liabilities = f.dec('liabilities', true) ?? ZERO0;
+  const parsed = parseCompanyAssets(f, eventDate);
+  f.noneLeft();
+  if (caseKind === 'asset' && parsed.length !== 1) f.invalid('assets', 'a list of one asset when case is asset');
+  if (caseKind === 'asset' && parsed[0].precluded) {
+    refuse('cgt_rollover.not_available', 'Subdivision 122-A does not apply to the disposal of a precluded asset on its own '
+      + '(ITAA 1997 s 122-25(2) item 1(c)).');
+  }
+  const summary = sumCompanyAssets(parsed);
+  const warnings = [WARN_SHARES];
+  if (summary.anyPrecluded) warnings.push(WARN_PRECLUDED);
+  if (summary.anyProceeds) warnings.push(WARN_PROCEEDS);
+  if (summary.anyIndexed) warnings.push(WARN_INDEXED);
+  return {
+    period: year, amounts: companyShareAmounts(shares, liabilities, summary, caseKind), warnings,
+    rollover: 'wholly_owned_company', transferor, case: caseKind,
+    shares_authority: caseKind === 'asset' ? SHARE_AUTH_ASSET : SHARE_AUTH_BUS,
+    shares_acquired: formatDay(eventDate), company_authority: COMPANY_AUTH, assets: summary.outAssets,
   };
 }
 
@@ -458,157 +488,3 @@ export function cgtRollover(call) {
 /** Summary amounts of a `cgt-rollover` call for worked examples and boundary rows.
  * @param {Parameters<typeof cgtRollover>[0]} call */
 export const cgtRolloverAmounts = (call) => cgtRollover(call).amounts;
-
-/** Parse pipe-delimited table lines from a form textarea. @param {string} text @param {(cells: string[]) => Record<string, unknown>} map */
-const parseLines = (text, map) => text.split('\n').map((s) => s.trim()).filter(Boolean).map((line) => {
-  const cells = line.split('|').map((c) => c.trim());
-  return map(cells);
-});
-
-/** Form values shaped as the `cgt-rollover` command's call. @param {(name: string) => string} value */
-export function cgtRolloverFormInput(value) {
-  const year = value('year');
-  const rollover = value('rollover');
-  const yes = (/** @type {string} */ k) => value(k) === 'yes';
-  const opt = (/** @type {string} */ key, /** @type {string} */ val) => (val.trim() ? { [key]: val.trim() } : {});
-  if (rollover === 'marriage_breakdown') {
-    const basis = value('mb-basis');
-    const event = value('mb-event');
-    const disposal = event === 'A1' || event === 'B1';
-    const facts = {
-      transferor: value('mb-transferor'), event, event_date: value('mb-event-date'), basis,
-      ...(AGREEMENT_BASES.includes(basis) ? { separated_and_breakdown_connected: yes('mb-separated') } : {}),
-      ...(disposal ? {
-        trading_stock: yes('mb-trading-stock'),
-        ...(event === 'B1' ? { title_passes: yes('mb-title-passes') } : {}),
-        transferor_acquired: value('mb-acquired'), cost_base: value('mb-cost-base'),
-        reduced_cost_base: value('mb-reduced-cost-base'), asset_class: value('mb-asset-class'),
-        ...opt('capital_proceeds', value('mb-proceeds')),
-      } : { expenditure: value('mb-expenditure') }),
-    };
-    return { rollover, facts, year, scope_confirmed: true };
-  }
-  if (rollover === 'small_business') {
-    const repRaw = value('sb-replacement-assets');
-    const rep = parseLines(repRaw, ([label = '', date = '', first = '', inc = '', fourth = '', qualifies = '']) => ({
-      label, date, first_element_cost_base: first, ...opt('incidental_costs', inc), ...opt('fourth_element_expenditure', fourth),
-      qualifies: qualifies === 'yes' || qualifies === 'true',
-    }));
-    const facts = {
-      basic_conditions_met: yes('sb-basic'), capital_gain: value('sb-capital-gain'), disregarded: value('sb-disregarded'),
-      last_cgt_event: value('sb-last-event'), ...opt('earnout_latest_due', value('sb-earnout-due')),
-      ...(rep.length ? { replacement_assets: rep } : {}),
-    };
-    return { rollover, facts, year, scope_confirmed: true };
-  }
-  const assets = parseLines(value('co-assets'), ([label = '', acquired = '', assetClass = 'ordinary', cost = '', reduced = '', mv = '',
-    precluded = 'no', proceeds = '']) => ({
-    label, acquired, asset_class: assetClass, cost_base: cost, reduced_cost_base: reduced, market_value: mv,
-    precluded: precluded === 'yes' || precluded === 'true', ...opt('capital_proceeds', proceeds),
-  }));
-  const facts = {
-    transferor: value('co-transferor'), case: value('co-case'), conditions_met: yes('co-conditions'),
-    event_date: value('co-event-date'), shares: Number(value('co-shares')),
-    ...opt('liabilities', value('co-liabilities')), assets,
-  };
-  return { rollover, facts, year, scope_confirmed: true };
-}
-
-const MODE_WORDS = new Map([['marriage_breakdown', 'Subdivision 126-A marriage or relationship breakdown'],
-  ['small_business', 'Subdivision 152-E small business roll-over'], ['wholly_owned_company', 'Subdivision 122-A wholly-owned company roll-over']]);
-const BASIS_WORDS = new Map([['court_order', 'court order'], ['maintenance_agreement', 'court-approved maintenance agreement'],
-  ['arbitral_award', 'arbitral award'], ['financial_agreement', 'Part VIIIA financial agreement'],
-  ['part_viiiab_financial_agreement', 'Part VIIIAB financial agreement'], ['state_law_agreement', 'binding state, territory or foreign agreement']]);
-
-/** Plain-English summary of a `cgt-rollover` input for the result box and boundary table.
- * @param {ReturnType<typeof cgtRolloverFormInput>} x @param {(n: number) => string} aud */
-export function cgtRolloverInputsText(x, aud) {
-  const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
-  const f = /** @type {Record<string, any>} */ (x.facts);
-  if (x.rollover === 'marriage_breakdown') {
-    const head = `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, event ${f.event} on ${f.event_date}, ${BASIS_WORDS.get(f.basis)}`;
-    if (f.event !== 'A1' && f.event !== 'B1') return `${head}; expenditure ${moneyStr(f.expenditure)}`;
-    const proc = f.capital_proceeds ? `; capital proceeds ${moneyStr(f.capital_proceeds)}` : '';
-    return `${head}; ${f.asset_class.replace('_', ' ')} asset acquired ${f.transferor_acquired}; cost base ${moneyStr(f.cost_base)}, `
-      + `reduced cost base ${moneyStr(f.reduced_cost_base)}${proc}`;
-  }
-  if (x.rollover === 'small_business') {
-    const count = f.replacement_assets?.length ?? 0;
-    const earnout = f.earnout_latest_due ? `; earnout due ${f.earnout_latest_due}` : '';
-    return `${x.year}; ${MODE_WORDS.get(x.rollover)}; capital gain ${moneyStr(f.capital_gain)}, disregard ${moneyStr(f.disregarded)}; `
-      + `last CGT event ${f.last_cgt_event}${earnout}; ${count} replacement ${count === 1 ? 'asset' : 'assets'}`;
-  }
-  const liab = f.liabilities ? `; liabilities undertaken ${moneyStr(f.liabilities)}` : '';
-  return `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, ${f.case} case on ${f.event_date}; ${f.shares} `
-    + `${f.shares === 1 ? 'share' : 'shares'}${liab}; ${f.assets.length} ${f.assets.length === 1 ? 'asset' : 'assets'}`;
-}
-
-/** Rendered calculator result rows and optional tables for the page.
- * @param {(name: string) => string} value @param {(n: number) => string} aud */
-export function cgtRolloverResult(value, aud) {
-  const input = cgtRolloverFormInput(value);
-  const r = cgtRollover(input);
-  const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
-  const inputs = cgtRolloverInputsText(input, aud);
-  const a = r.amounts;
-  if (r.rollover === 'marriage_breakdown') {
-    /** @type {[string, string][]} */
-    const rows = [
-      ['Transferee first element of cost base', moneyStr(a.cost_base)],
-      ['Transferee first element of reduced cost base', moneyStr(a.reduced_cost_base)],
-      ['Transferee acquisition date', /** @type {string} */ (r.acquired)],
-      ['Acquisition date for CGT discount', /** @type {string} */ (r.acquired_for_discount)],
-      ['Asset character carried', /** @type {string} */ (r.asset_class).replace('_', ' ')],
-      ...(a.disregarded_capital_gain !== undefined ? /** @type {[string, string][]} */ ([
-        ['Disregarded capital gain', moneyStr(a.disregarded_capital_gain)],
-        ['Disregarded capital loss', moneyStr(a.disregarded_capital_loss)],
-      ]) : []),
-    ];
-    return { inputs, rows, principal: 0, note: `${r.authority}; ${r.warnings.join(' ')}`.replace(/\.$/, '') };
-  }
-  if (r.rollover === 'small_business') {
-    const p = /** @type {{from: string, to: string}} */ (r.replacement_asset_period);
-    const eventText = r.cgt_event === null
-      ? (r.replacement_assets ? 'No CGT event J5 or J6 (disregarded gain met)' : 'Not worked: no replacement assets stated')
-      : `CGT event ${r.cgt_event} on ${r.cgt_event_date}`;
-    /** @type {[string, string][]} */
-    const rows = [
-      ['Capital gain after earlier concessions', moneyStr(a.capital_gain)],
-      ['Capital gain disregarded (Subdivision 152-E)', moneyStr(a.disregarded_capital_gain)],
-      ['Remaining capital gain', moneyStr(a.remaining_capital_gain)],
-      ['Replacement asset period (s 104-190(1A))', `${p.from} to ${p.to}`],
-      ['Period-end CGT event', eventText],
-      ...(a.amount_incurred !== undefined ? /** @type {[string, string][]} */ ([
-        ['Qualifying replacement amount incurred', moneyStr(a.amount_incurred)],
-        ['Capital gain at period end', moneyStr(a.capital_gain_at_period_end)],
-      ]) : []),
-    ];
-    /** @type {Record<string, string[][]> | undefined} */
-    const tables = r.replacement_assets ? {
-      replacement: r.replacement_assets.map((item) => [item.label, item.date, moneyStr(item.amount_incurred), item.qualifies ? 'Yes' : 'No']),
-    } : undefined;
-    return { inputs, rows, principal: 1, note: r.warnings.join(' ').replace(/\.$/, ''), ...(tables ? { tables } : {}) };
-  }
-  /** @type {[string, string][]} */
-  const rows = [
-    ['Shares cost base in total', moneyStr(a.shares_cost_base)],
-    ['Shares reduced cost base in total', moneyStr(a.shares_reduced_cost_base)],
-    ['Cost base per share', moneyStr(a.cost_base_per_share)],
-    ['Reduced cost base per share', moneyStr(a.reduced_cost_base_per_share)],
-    ['Shares acquired', /** @type {string} */ (r.shares_acquired)],
-    ...(a.disregarded_capital_gain !== undefined ? /** @type {[string, string][]} */ ([
-      ['Disregarded capital gain', moneyStr(a.disregarded_capital_gain)],
-      ['Disregarded capital loss', moneyStr(a.disregarded_capital_loss)],
-    ]) : []),
-  ];
-  /** @type {Record<string, string[][]>} */
-  const tables = {
-    company: /** @type {NonNullable<CgtRolloverResult['assets']>} */ (r.assets).map((item) => (item.precluded
-      ? [item.label, 'Precluded', 'Outside s 122-70', 'Outside s 122-70', '-', '-', '-']
-      : [item.label, 'Ordinary', moneyStr(/** @type {string} */ (item.cost_base)),
-        moneyStr(/** @type {string} */ (item.reduced_cost_base)), /** @type {string} */ (item.acquired_for_discount),
-        item.disregarded_capital_gain === undefined ? '-' : moneyStr(item.disregarded_capital_gain),
-        item.disregarded_capital_loss === undefined ? '-' : moneyStr(item.disregarded_capital_loss)])),
-  };
-  return { inputs, rows, principal: 2, note: `${r.shares_authority}. ${r.warnings.join(' ')}`.replace(/\.$/, ''), tables };
-}
