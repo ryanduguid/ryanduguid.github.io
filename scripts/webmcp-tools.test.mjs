@@ -1803,7 +1803,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 104);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3661,4 +3661,34 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+// AASB 112 paras 5 and 17 and ITAA 1997 ss 4-15, 36-10 and 36-17, read 1 December 2026.
+const b2tArgs = { year: '2025-26', accountingProfit: '100000.00', adjustments: [
+  { label: 'Entertainment', difference: 'permanent', effect: 'add', amount: '4000.00' },
+  { label: 'Depreciation above the accounts', difference: 'temporary', effect: 'subtract', amount: '5000.00' },
+  { label: 'Increase in leave provision', difference: 'temporary', effect: 'add', amount: '2000.00' },
+  { label: 'Prepayment deducted', difference: 'temporary', effect: 'subtract', amount: '1000.00' }],
+netExemptIncome: '0.00', openingTaxLosses: '30000.00', taxLossesDeducted: '30000.00', lossCarryBack: false, excessFrankingOffsets: false,
+subdivision165B: false, taxConsolidatedGroup: false };
+
+test('the book-to-tax tool works the page example and hands on the deferred tax inputs', async () => {
+  const r = await tools['book-to-tax'].execute(b2tArgs);
+  assert.deepEqual([r.amounts.taxable_income, r.amounts.net_taxable_temporary_difference_change, r.deferred_tax.non_deductible_expenses,
+    r.deferred_tax.unused_tax_losses, r.currency, r.source],
+  ['70000.00', '4000.00', '4000.00', '0.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/book-to-tax/']);
+  assert.equal((await tools['book-to-tax'].execute({ ...b2tArgs, scopeConfirmed: true })).amounts.taxable_income, '70000.00');
+});
+
+test('the book-to-tax tool refuses malformed arguments and each fact outside the worksheet', async () => {
+  const tool = tools['book-to-tax'];
+  for (const [args, pattern] of [
+    [{}, /year is required/], [{ ...b2tArgs, extra: 1 }, /extra is not an input/],
+    [{ ...b2tArgs, accountingProfit: '1.001' }, /accountingProfit does not match/],
+    [{ ...b2tArgs, adjustments: [{ ...b2tArgs.adjustments[0], difference: 'timing' }] }, /difference/],
+    [{ ...b2tArgs, lossCarryBack: true }, /Division 160/], [{ ...b2tArgs, excessFrankingOffsets: true }, /s 36-17\(5\)/],
+    [{ ...b2tArgs, subdivision165B: true }, /Subdivision 165-B/], [{ ...b2tArgs, taxConsolidatedGroup: true }, /Part 3-90/],
+    [{ ...b2tArgs, taxLossesDeducted: '30000.01' }, /more than the company can choose: 30000\.00/],
+    [{ ...b2tArgs, scopeConfirmed: false }, /scope/],
+  ]) await assert.rejects(async () => tool.execute(args), pattern);
 });
