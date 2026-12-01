@@ -206,14 +206,13 @@ mod win_cred {
 
     pub(crate) struct SystemWinCred;
 
+    /// Owns a non-null credential record pointer returned by a successful `CredReadW`.
     struct CredGuard(*mut CREDENTIALW);
 
     impl Drop for CredGuard {
         fn drop(&mut self) {
-            if !self.0.is_null() {
-                // SAFETY: `self.0` was allocated by `CredReadW` and has not been freed.
-                unsafe { CredFree(self.0.cast()) };
-            }
+            // SAFETY: `self.0` was allocated by `CredReadW` and has not been freed.
+            unsafe { CredFree(self.0.cast()) };
         }
     }
 
@@ -224,56 +223,51 @@ mod win_cred {
         Ok(value.encode_utf16().chain(std::iter::once(0)).collect())
     }
 
-    /// SAFETY: `ptr` must be null or point to a valid NUL-terminated UTF-16 string.
-    pub(super) unsafe fn from_wide_ptr(ptr: *const u16) -> Result<String, String> {
-        if ptr.is_null() {
-            return Ok(String::new());
-        }
-        let mut len = 0usize;
-        // SAFETY: caller guarantees `ptr` is valid up to the terminating NUL.
-        while unsafe { *ptr.add(len) } != 0 {
-            len += 1;
-        }
-        // SAFETY: `len` spans the initialized UTF-16 code units before NUL.
-        let slice = unsafe { std::slice::from_raw_parts(ptr, len) };
-        String::from_utf16(slice)
+    pub(super) fn decode_wide_units(units: &[u16]) -> Result<String, String> {
+        String::from_utf16(units)
             .map_err(|_| "The stored Search Console credential has an invalid account name.".into())
     }
 
     impl WinCredApi for SystemWinCred {
         fn read_target(&self, target: &str) -> Result<Option<(String, Vec<u8>)>, String> {
             let target_w = to_wide(target, "target")?;
-            let mut raw: *mut CREDENTIALW = ptr::null_mut();
-            // SAFETY: `target_w` is NUL-terminated UTF-16; `raw` receives an owned pointer on success.
-            let ok = unsafe { CredReadW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0, &mut raw) };
-            if ok == 0 {
-                // SAFETY: `GetLastError` reads the calling thread's Win32 error code immediately.
-                let err = unsafe { GetLastError() };
-                if err == ERROR_NOT_FOUND {
-                    return Ok(None);
+            // SAFETY: `target_w` is NUL-terminated UTF-16; `guard` frees any non-null record,
+            // and `UserName` / `CredentialBlob` slices are copied before `guard` drops.
+            let (user_units, blob) = unsafe {
+                let mut raw: *mut CREDENTIALW = ptr::null_mut();
+                if CredReadW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0, &mut raw) == 0 {
+                    let err = GetLastError();
+                    if err == ERROR_NOT_FOUND {
+                        return Ok(None);
+                    }
+                    return Err(format!(
+                        "Windows Credential Manager read failed (Win32 error {err})"
+                    ));
                 }
-                return Err(format!(
-                    "Windows Credential Manager read failed (Win32 error {err})"
-                ));
-            }
-            let guard = CredGuard(raw);
-            // SAFETY: `CredReadW` succeeded and `guard` keeps `raw` valid until return.
-            let cred = unsafe { &*guard.0 };
-            // SAFETY: `cred.UserName` is null or NUL-terminated UTF-16 allocated by `CredReadW`.
-            let user = unsafe { from_wide_ptr(cred.UserName) }?;
-            let blob = if cred.CredentialBlob.is_null() || cred.CredentialBlobSize == 0 {
-                Vec::new()
-            } else {
-                // SAFETY: `CredentialBlob` points to `CredentialBlobSize` bytes inside the freed block.
-                unsafe {
+                let guard = CredGuard(raw);
+                let cred = &*guard.0;
+                let user_units = if cred.UserName.is_null() {
+                    Vec::new() // LCOV_EXCL_LINE: Win32 CredReadW sets UserName when written
+                } else {
+                    let mut len = 0usize;
+                    while *cred.UserName.add(len) != 0 {
+                        len += 1;
+                    }
+                    std::slice::from_raw_parts(cred.UserName, len).to_vec()
+                };
+                let blob = if cred.CredentialBlob.is_null() || cred.CredentialBlobSize == 0 {
+                    Vec::new()
+                } else {
                     std::slice::from_raw_parts(
                         cred.CredentialBlob,
                         cred.CredentialBlobSize as usize,
                     )
-                }
-                .to_vec()
+                    .to_vec()
+                };
+                drop(guard);
+                (user_units, blob)
             };
-            Ok(Some((user, blob)))
+            Ok(Some((decode_wide_units(&user_units)?, blob)))
         }
 
         fn write_target(&self, target: &str, user: &str, blob: &[u8]) -> Result<(), String> {
@@ -304,13 +298,17 @@ mod win_cred {
                 TargetAlias: ptr::null_mut(),
                 UserName: user_w.as_mut_ptr(),
             };
-            // SAFETY: all pointers inside `cred` live for the duration of `CredWriteW`.
-            let ok = unsafe { CredWriteW(&cred, 0) };
-            if ok == 0 {
-                // SAFETY: `GetLastError` reads the error set by `CredWriteW`.
-                let err = unsafe { GetLastError() };
+            // SAFETY: all pointers inside `cred` live across `CredWriteW` and `GetLastError` reads its thread error.
+            let err = unsafe {
+                if CredWriteW(&cred, 0) == 0 {
+                    Some(GetLastError())
+                } else {
+                    None
+                }
+            };
+            if let Some(code) = err {
                 return Err(format!(
-                    "Windows Credential Manager write failed (Win32 error {err})"
+                    "Windows Credential Manager write failed (Win32 error {code})"
                 ));
             }
             Ok(())
@@ -318,19 +316,21 @@ mod win_cred {
 
         fn delete_target(&self, target: &str) -> Result<bool, String> {
             let target_w = to_wide(target, "target")?;
-            // SAFETY: `target_w` is NUL-terminated UTF-16.
-            let ok = unsafe { CredDeleteW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0) };
-            if ok == 0 {
-                // SAFETY: `GetLastError` reads the error set by `CredDeleteW`.
-                let err = unsafe { GetLastError() };
-                if err == ERROR_NOT_FOUND {
-                    return Ok(false);
+            // SAFETY: `target_w` is NUL-terminated UTF-16 and `GetLastError` reads `CredDeleteW`'s result.
+            let err = unsafe {
+                if CredDeleteW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0) == 0 {
+                    Some(GetLastError())
+                } else {
+                    None
                 }
-                return Err(format!(
-                    "Windows Credential Manager delete failed (Win32 error {err})"
-                ));
+            };
+            match err {
+                None => Ok(true),
+                Some(ERROR_NOT_FOUND) => Ok(false),
+                Some(code) => Err(format!(
+                    "Windows Credential Manager delete failed (Win32 error {code})"
+                )),
             }
-            Ok(true)
         }
     }
 }
@@ -492,22 +492,28 @@ mod tests {
         assert!(DefaultCredentialStore.delete(&service, account).unwrap());
         assert_eq!(DefaultCredentialStore.get(&service, account).unwrap(), None);
 
-        // Empty target triggers Win32 ERROR_INVALID_PARAMETER without touching any stored record.
+        // Empty target triggers Win32 ERROR_INVALID_PARAMETER across read, write and delete.
         assert!(DefaultCredentialStore.get("", account).is_err());
-        assert!(DefaultCredentialStore.set("", account, "x").is_err());
-        assert!(DefaultCredentialStore.delete("", account).is_err());
+        assert!(
+            win_cred::SystemWinCred
+                .write_target("", account, b"x")
+                .is_err()
+        );
+        assert!(
+            !win_cred::SystemWinCred
+                .delete_target("duguid-sc-missing-target-for-test")
+                .unwrap()
+        );
+        assert!(win_cred::SystemWinCred.delete_target("").is_err());
         assert!(DefaultCredentialStore.delete("svc\0bad", account).is_err());
 
-        // Exercise empty-blob write/read and wide-pointer null/surrogate helpers safely.
+        // Exercise empty-blob write/read and wide-unit decoding cleanly.
         DefaultCredentialStore.set(&service, account, "").unwrap();
         assert_eq!(
             DefaultCredentialStore.get(&service, account).unwrap(),
             Some(String::new())
         );
-        // SAFETY: passing null or static NUL-terminated UTF-16 slice obeys `from_wide_ptr`.
-        unsafe {
-            assert_eq!(win_cred::from_wide_ptr(std::ptr::null()).unwrap(), "");
-            assert!(win_cred::from_wide_ptr([0xd800u16, 0].as_ptr()).is_err());
-        }
+        assert_eq!(win_cred::decode_wide_units(&[]).unwrap(), "");
+        assert!(win_cred::decode_wide_units(&[0xd800u16]).is_err());
     }
 }

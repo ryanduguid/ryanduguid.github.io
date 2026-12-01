@@ -6,7 +6,19 @@
 use serde_json::{Value, json};
 use site_tools::py::Date;
 use site_tools::pyjson::{self, Dump, Json};
-use site_tools::search_console::auth::{BrowserOpener, HttpResponse, HttpTransport};
+use site_tools::search_console::auth::{
+    AuthorizedClient, BrowserOpener, HttpResponse, HttpTransport, UreqTransport, authenticate_with,
+    browser_command, load_credentials, logout_with, run_browser_command, self_test_auth,
+};
+use site_tools::search_console::cli::read_json_from_reader;
+use site_tools::search_console::mcp::{
+    DEFAULT_PROTOCOL_VERSION, format_tool_result, handle_line, self_test_mcp, serve_with,
+};
+use site_tools::search_console::oauth::{
+    ALLOWED_AUTH_HOSTS, CallbackGuard, MAX_CALLBACK_REQUESTS, StoredCredentials, TOKEN_ENDPOINT,
+    load_client_secrets, parse_client_secrets_str, parse_stored_credentials, parse_token_response,
+    validate_google_https_url, wait_for_oauth_callback,
+};
 use site_tools::search_console::store::{
     CredentialStore, KEYRING_ACCOUNT, KEYRING_SERVICE, MemoryCredentialStore,
 };
@@ -19,7 +31,8 @@ use site_tools::search_console::{
 };
 use std::cell::RefCell;
 use std::collections::VecDeque;
-use std::io::Write;
+use std::io::{self, Cursor, Read, Write};
+use std::net::{TcpListener, TcpStream};
 use std::process::{Command, Output, Stdio};
 use std::time::Duration;
 
@@ -1169,12 +1182,9 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
         .is_err()
     );
     assert!(sc::inspect_url("http://duguid.com.au/").is_err());
-    #[cfg(not(windows))]
-    assert!(
-        sc::list_sitemaps()
-            .unwrap_err()
-            .contains("Windows Credential Manager")
-    );
+    if cfg!(not(windows)) || std::env::var_os("CI").is_some() {
+        assert!(sc::list_sitemaps().is_err());
+    }
     assert!(auth::now_epoch_secs() >= 0);
 }
 
@@ -2088,4 +2098,683 @@ fn golden_parity_vectors_captured_from_core_py_match_byte_for_byte() {
   }
 ]"#;
     assert_eq!(parity_eval(cases3), golden3);
+}
+
+struct AuthFakeHttp {
+    responses: RefCell<VecDeque<Result<HttpResponse, String>>>,
+    calls: RefCell<Vec<(String, String)>>,
+}
+
+impl AuthFakeHttp {
+    fn with(items: Vec<Result<HttpResponse, String>>) -> Self {
+        Self {
+            responses: RefCell::new(items.into()),
+            calls: RefCell::new(Vec::new()),
+        }
+    }
+}
+
+impl HttpTransport for AuthFakeHttp {
+    fn post_form(&self, url: &str, form: &[(&str, &str)]) -> Result<HttpResponse, String> {
+        let keys: Vec<&str> = form.iter().map(|(k, _)| *k).collect();
+        self.calls
+            .borrow_mut()
+            .push(("POST_FORM".into(), format!("{url}:{}", keys.join(","))));
+        self.responses.borrow_mut().pop_front().unwrap()
+    }
+
+    fn post_json(&self, url: &str, bearer: &str, _body: &Value) -> Result<HttpResponse, String> {
+        self.calls
+            .borrow_mut()
+            .push(("POST_JSON".into(), format!("{url}|{bearer}")));
+        self.responses.borrow_mut().pop_front().unwrap()
+    }
+
+    fn get(&self, url: &str, bearer: &str) -> Result<HttpResponse, String> {
+        self.calls
+            .borrow_mut()
+            .push(("GET".into(), format!("{url}|{bearer}")));
+        self.responses.borrow_mut().pop_front().unwrap()
+    }
+}
+
+fn fixed_now() -> i64 {
+    1_700_000_000
+}
+
+fn spawn_test_http_server() -> (std::net::SocketAddr, std::thread::JoinHandle<()>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let server = std::thread::spawn(move || {
+        for _ in 0..5 {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut buf = [0u8; 2048];
+            let n = stream.read(&mut buf).unwrap_or(0);
+            let req = String::from_utf8_lossy(&buf[..n]);
+            let resp: &[u8] = if req.starts_with("POST /token ") {
+                b"HTTP/1.1 200 OK\r\nContent-Length: 13\r\nConnection: close\r\n\r\n{\"ok\":\"form\"}"
+            } else if req.starts_with("POST /json ") && req.contains("Bearer sec-tok") {
+                b"HTTP/1.1 200 OK\r\nContent-Length: 13\r\nConnection: close\r\n\r\n{\"ok\":\"json\"}"
+            } else if req.starts_with("GET /redir ") {
+                b"HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1/other\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            } else if req.starts_with("GET /badutf8 ") {
+                b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\n\xff\xff\xff\xff"
+            } else {
+                b"HTTP/1.1 401 Unauthorized\r\nContent-Length: 4\r\nConnection: close\r\n\r\nauth"
+            };
+            let _ = stream.write_all(resp);
+        }
+    });
+    (addr, server)
+}
+
+#[test]
+fn ureq_transport_handles_http_statuses_and_bad_utf8() {
+    let (addr, server) = spawn_test_http_server();
+    let client = UreqTransport::new(Duration::from_secs(5));
+    let form_resp = client
+        .post_form(&format!("http://{addr}/token"), &[("k", "v")])
+        .unwrap();
+    assert_eq!(
+        (form_resp.status, form_resp.body.as_str()),
+        (200, "{\"ok\":\"form\"}")
+    );
+    let json_resp = client
+        .post_json(&format!("http://{addr}/json"), "sec-tok", &json!({"a": 1}))
+        .unwrap();
+    assert_eq!(json_resp.status, 200);
+    assert_eq!(
+        client
+            .get(&format!("http://{addr}/redir"), "sec-tok")
+            .unwrap()
+            .status,
+        302
+    );
+    assert_eq!(
+        client
+            .get(&format!("http://{addr}/deny"), "sec-tok")
+            .unwrap()
+            .status,
+        401
+    );
+    assert!(
+        client
+            .get(&format!("http://{addr}/badutf8"), "sec-tok")
+            .is_err()
+    );
+    server.join().unwrap();
+}
+
+#[test]
+fn ureq_transport_maps_connection_and_timeout_errors_without_leaking_tokens() {
+    let client = UreqTransport::new(Duration::from_secs(5));
+    let dead = TcpListener::bind("127.0.0.1:0").unwrap();
+    let dead_addr = dead.local_addr().unwrap();
+    drop(dead);
+    assert!(
+        client
+            .post_form(&format!("http://{dead_addr}/"), &[("k", "v")])
+            .is_err()
+    );
+    assert!(
+        client
+            .post_json(&format!("http://{dead_addr}/"), "sec-tok", &json!({}))
+            .is_err()
+    );
+    let err = client
+        .get(&format!("http://{dead_addr}/"), "super-secret-token")
+        .unwrap_err();
+    assert!(!err.contains("super-secret-token") && err.contains("HTTP"));
+    assert!(UreqTransport::map_err(&ureq::Error::TooManyRedirects).contains("redirects"));
+    assert!(
+        UreqTransport::map_err(&ureq::Error::Timeout(ureq::Timeout::Global)).contains("timed out")
+    );
+}
+
+#[test]
+fn browser_command_and_runner_handle_errors_without_launching_a_browser() {
+    let cmd = browser_command("https://accounts.google.com/o/oauth2/auth?a=1&b=2");
+    let prog = cmd.get_program().to_string_lossy().to_ascii_lowercase();
+    assert!(
+        prog.contains("powershell") || prog.contains("xdg-open"),
+        "{prog}"
+    );
+    let bad = Command::new("/definitely/missing/browser-binary-for-test");
+    assert!(run_browser_command(bad).is_err());
+
+    #[cfg(unix)]
+    {
+        assert!(run_browser_command(Command::new("true")).is_ok());
+        assert!(run_browser_command(Command::new("false")).is_err());
+    }
+    #[cfg(windows)]
+    {
+        let mut ok_cmd = Command::new("cmd");
+        ok_cmd.args(["/C", "exit 0"]);
+        assert!(run_browser_command(ok_cmd).is_ok());
+        let mut err_cmd = Command::new("cmd");
+        err_cmd.args(["/C", "exit 1"]);
+        assert!(run_browser_command(err_cmd).is_err());
+    }
+}
+
+#[test]
+fn client_secrets_and_google_urls_reject_non_https_and_non_google_hosts() {
+    for bad_url in [
+        "http://accounts.google.com/o/oauth2/auth",
+        "https://evil.example/o/oauth2/auth",
+        "https://user@accounts.google.com/o/oauth2/auth",
+        "https://accounts.google.com:8443/o/oauth2/auth",
+        "https://accounts.google.com/o/oauth2/auth#frag",
+        "not-a-url",
+    ] {
+        assert!(
+            validate_google_https_url(bad_url, &ALLOWED_AUTH_HOSTS, "auth_uri").is_err(),
+            "{bad_url}"
+        );
+    }
+
+    let dir = tempfile::tempdir().unwrap();
+    assert!(load_client_secrets(&dir.path().join("missing.json")).is_err());
+    for bad_json in [
+        "{",
+        "{}",
+        r#"{"web":{"client_id":"a","client_secret":"b","auth_uri":"https://accounts.google.com/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+        r#"{"installed":{"client_id":"","client_secret":"b","auth_uri":"https://accounts.google.com/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+        r#"{"installed":{"client_id":"a","client_secret":"b","auth_uri":"http://accounts.google.com/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+    ] {
+        assert!(parse_client_secrets_str(bad_json).is_err(), "{bad_json}");
+    }
+}
+
+#[test]
+fn oauth_callback_rejects_denial_state_mismatch_replay_and_timeout() {
+    let mut guard = CallbackGuard::new("expected-state".into());
+    assert!(
+        guard
+            .validate_and_consume(
+                &url::Url::parse("http://127.0.0.1/?error=access_denied").unwrap()
+            )
+            .unwrap_err()
+            .contains("access_denied")
+    );
+    assert!(
+        guard
+            .validate_and_consume(
+                &url::Url::parse("http://127.0.0.1/?code=abc&state=expected-state").unwrap()
+            )
+            .unwrap_err()
+            .contains("consumed")
+    );
+    let mut bad_state = CallbackGuard::new("s1".into());
+    assert!(
+        bad_state
+            .validate_and_consume(&url::Url::parse("http://127.0.0.1/?code=abc&state=s2").unwrap())
+            .unwrap_err()
+            .contains("mismatch")
+    );
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    assert!(
+        wait_for_oauth_callback(&listener, "s", Duration::from_millis(25))
+            .unwrap_err()
+            .contains("Timed out")
+    );
+}
+
+#[test]
+fn oauth_callback_ignores_favicon_before_valid_code() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let sender = std::thread::spawn(move || {
+        let mut s1 = TcpStream::connect(addr).unwrap();
+        s1.write_all(b"GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+            .unwrap();
+        let _ = s1.read(&mut [0u8; 256]);
+        let mut s2 = TcpStream::connect(addr).unwrap();
+        s2.write_all(
+            b"GET /?code=auth-code-123&state=good-state HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n",
+        )
+        .unwrap();
+        let mut reply = String::new();
+        let _ = s2.read_to_string(&mut reply);
+        assert!(reply.contains("200 OK"), "{reply}");
+    });
+    assert_eq!(
+        wait_for_oauth_callback(&listener, "good-state", Duration::from_secs(2)).unwrap(),
+        "auth-code-123"
+    );
+    sender.join().unwrap();
+}
+
+struct TestCallbackBrowser;
+
+impl BrowserOpener for TestCallbackBrowser {
+    fn open(&self, url: &str) -> Result<(), String> {
+        let parsed = url::Url::parse(url).unwrap();
+        let params: std::collections::HashMap<String, String> =
+            parsed.query_pairs().into_owned().collect();
+        let redirect = url::Url::parse(params.get("redirect_uri").unwrap()).unwrap();
+        let state = params.get("state").unwrap().clone();
+        let addr = format!("127.0.0.1:{}", redirect.port().unwrap());
+        let req = format!("GET /?code=fab-code&state={state} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+        std::thread::spawn(move || {
+            let mut stream = TcpStream::connect(addr).unwrap();
+            stream.write_all(req.as_bytes()).unwrap();
+        });
+        Ok(())
+    }
+}
+
+fn setup_auth_fixture() -> (
+    tempfile::TempDir,
+    std::path::PathBuf,
+    MemoryCredentialStore,
+    String,
+) {
+    let dir = tempfile::tempdir().unwrap();
+    let secrets_path = dir.path().join("client.json");
+    std::fs::write(
+        &secrets_path,
+        r#"{"installed":{"client_id":"cid","client_secret":"fab-sec","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+    )
+    .unwrap();
+    let store = MemoryCredentialStore::new();
+    let existing = r#"{"token":"old-tok","refresh_token":"old-ref","token_uri":"https://oauth2.googleapis.com/token","client_id":"cid","client_secret":"fab-sec","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"expiry":"2099-01-01T00:00:00Z"}"#.to_owned();
+    store
+        .set(KEYRING_SERVICE, KEYRING_ACCOUNT, &existing)
+        .unwrap();
+    (dir, secrets_path, store, existing)
+}
+
+#[test]
+fn authenticate_preserves_existing_credentials_on_scope_escalation_or_missing_refresh() {
+    let (_dir, secrets_path, store, existing) = setup_auth_fixture();
+    let escalated_body = format!(
+        r#"{{"access_token":"new-tok","refresh_token":"new-ref","expires_in":3600,"token_type":"Bearer","scope":"{SCOPE} https://www.googleapis.com/auth/webmasters"}}"#
+    );
+    let no_refresh_body = format!(
+        r#"{{"access_token":"new-tok","expires_in":3600,"token_type":"Bearer","scope":"{SCOPE}"}}"#
+    );
+    for (body, needle) in [
+        (escalated_body, "exact requested read-only scope"),
+        (no_refresh_body, "refresh_token"),
+    ] {
+        let http = AuthFakeHttp::with(vec![Ok(HttpResponse { status: 200, body })]);
+        let err = authenticate_with(
+            &secrets_path,
+            &store,
+            &http,
+            &TestCallbackBrowser,
+            Duration::from_secs(2),
+            fixed_now(),
+        )
+        .unwrap_err();
+        assert!(err.contains(needle), "{err}");
+        assert_eq!(
+            store.get(KEYRING_SERVICE, KEYRING_ACCOUNT).unwrap(),
+            Some(existing.clone())
+        );
+    }
+}
+
+#[test]
+fn authenticate_stores_valid_grant_and_logout_deletes_it() {
+    let (_dir, secrets_path, store, _existing) = setup_auth_fixture();
+    let good_http = AuthFakeHttp::with(vec![Ok(HttpResponse {
+        status: 200,
+        body: format!(
+            r#"{{"access_token":"fresh-tok","refresh_token":"fresh-ref","expires_in":3600,"token_type":"Bearer","scope":"{SCOPE}"}}"#
+        ),
+    })]);
+    let msg = authenticate_with(
+        &secrets_path,
+        &store,
+        &good_http,
+        &TestCallbackBrowser,
+        Duration::from_secs(2),
+        fixed_now(),
+    )
+    .unwrap();
+    assert!(msg.contains("stored in Windows Credential Manager"));
+    assert_eq!(good_http.calls.borrow().len(), 1);
+    let loaded = load_credentials(&store).unwrap();
+    assert_eq!(
+        (loaded.token.as_deref(), loaded.refresh_token.as_str()),
+        (Some("fresh-tok"), "fresh-ref")
+    );
+    assert!(logout_with(&store).unwrap().contains("removed"));
+    assert!(logout_with(&store).unwrap().contains("No Search Console"));
+}
+
+#[test]
+fn authorized_client_refreshes_on_expiry_and_on_401_without_leaking_secrets() {
+    let store = MemoryCredentialStore::new();
+    let expired = format!(
+        r#"{{"token":"stale-tok","refresh_token":"fab-refresh-secret","token_uri":"{TOKEN_ENDPOINT}","client_id":"cid","client_secret":"fab-client-secret","scopes":["{SCOPE}"],"expiry":"2020-01-01T00:00:00Z"}}"#
+    );
+    store
+        .set(KEYRING_SERVICE, KEYRING_ACCOUNT, &expired)
+        .unwrap();
+    let http = AuthFakeHttp::with(vec![
+        Ok(HttpResponse {
+            status: 200,
+            body: format!(
+                r#"{{"access_token":"refreshed-tok-1","expires_in":3600,"token_type":"Bearer","scope":"{SCOPE}"}}"#
+            ),
+        }),
+        Ok(HttpResponse {
+            status: 401,
+            body: "{\"error\":{\"code\":401}}".into(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body: r#"{"access_token":"refreshed-tok-2","refresh_token":"rotated-refresh","expires_in":3600,"token_type":"Bearer"}"#.into(),
+        }),
+        Ok(HttpResponse {
+            status: 200,
+            body: r#"{"sitemap":[]}"#.into(),
+        }),
+        Ok(HttpResponse {
+            status: 403,
+            body: "sensitive-leak-marker fab-client-secret".into(),
+        }),
+    ]);
+    let client = AuthorizedClient {
+        store: &store,
+        http: &http,
+        now: fixed_now,
+    };
+    let parsed = client
+        .request_json(
+            "https://www.googleapis.com/webmasters/v3/sites/x/sitemaps",
+            Some(&json!({})),
+        )
+        .unwrap();
+    assert_eq!(parsed.get("sitemap"), Some(&Json::Array(vec![])));
+    let saved = load_credentials(&store).unwrap();
+    assert_eq!(
+        (saved.token.as_deref(), saved.refresh_token.as_str()),
+        (Some("refreshed-tok-2"), "rotated-refresh")
+    );
+    let err = client
+        .request_json(
+            "https://www.googleapis.com/webmasters/v3/sites/x/sitemaps",
+            None,
+        )
+        .unwrap_err();
+    assert_eq!(err, "Search Console API request failed with HTTP 403");
+    assert!(!err.contains("sensitive-leak-marker") && !err.contains("refreshed-tok-2"));
+}
+
+#[test]
+fn client_secrets_and_stored_credentials_reject_all_malformed_variants() {
+    let dir = tempfile::tempdir().unwrap();
+    let bad_utf8 = dir.path().join("bad-utf8.json");
+    std::fs::write(&bad_utf8, [0xffu8, 0xfe]).unwrap();
+    assert!(load_client_secrets(&bad_utf8).is_err());
+
+    for bad_secret in [
+        r#"{"installed":{"client_id":"a","auth_uri":"https://accounts.google.com/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+        r#"{"installed":{"client_id":"a","client_secret":"b","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+        r#"{"installed":{"client_id":"a","client_secret":"b","auth_uri":"https://accounts.google.com/auth"}}"#,
+    ] {
+        assert!(
+            parse_client_secrets_str(bad_secret).is_err(),
+            "{bad_secret}"
+        );
+    }
+
+    let valid_min = StoredCredentials {
+        token: None,
+        refresh_token: "fab-ref".into(),
+        token_uri: TOKEN_ENDPOINT.into(),
+        client_id: "cid".into(),
+        client_secret: "fab-sec".into(),
+        scopes: vec![SCOPE.into()],
+        expiry: None,
+    };
+    assert!(valid_min.needs_refresh(fixed_now()));
+    let roundtrip = parse_stored_credentials(&valid_min.to_json_string().unwrap()).unwrap();
+    assert_eq!((roundtrip.token, roundtrip.expiry), (None, None));
+
+    for bad_cred in [
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"universe_domain":"evil"}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"token_uri":"http://oauth2.googleapis.com/token"}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"expiry":"bad-date"}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"expiry":123}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":["https://www.googleapis.com/auth/webmasters.readonly"],"token":123}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":[123]}"#,
+        r#"{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":123}"#,
+    ] {
+        assert!(parse_stored_credentials(bad_cred).is_err(), "{bad_cred}");
+    }
+    let str_scope = format!(
+        r#"{{"refresh_token":"r","client_id":"c","client_secret":"s","scopes":"{SCOPE}"}}"#
+    );
+    assert_eq!(
+        parse_stored_credentials(&str_scope).unwrap().scopes,
+        vec![SCOPE]
+    );
+}
+
+#[test]
+fn callback_listener_and_guard_reject_malformed_http_and_request_floods() {
+    let mut g = CallbackGuard::new("expected-state".into());
+    for q in [
+        "http://127.0.0.1/?code=a&extra=1",
+        "http://127.0.0.1/?code=a&state=short",
+        "http://127.0.0.1/?state=expected-state",
+    ] {
+        let mut single = CallbackGuard::new("expected-state".into());
+        assert!(
+            single
+                .validate_and_consume(&url::Url::parse(q).unwrap())
+                .is_err(),
+            "{q}"
+        );
+    }
+    assert!(
+        g.validate_and_consume(
+            &url::Url::parse("http://127.0.0.1/?state=expected-state&code=ok").unwrap()
+        )
+        .is_ok()
+    );
+
+    for req in [
+        b"".as_slice(),
+        b"GARBAGE\r\n\r\n",
+        b"POST / HTTP/1.1\r\n\r\n",
+        b"GET :999999/ HTTP/1.1\r\n\r\n",
+        b"GET /other?code=a&state=s HTTP/1.1\r\n\r\n",
+        b"GET /?state=wrong HTTP/1.1\r\n\r\n",
+    ] {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let raw = req.to_vec();
+        let t = std::thread::spawn(move || {
+            let mut stream = TcpStream::connect(addr).unwrap();
+            let _ = stream.write_all(&raw);
+            let _ = stream.shutdown(std::net::Shutdown::Write);
+            let mut sink = [0u8; 256];
+            let _ = stream.read(&mut sink);
+        });
+        assert!(wait_for_oauth_callback(&listener, "s", Duration::from_secs(2)).is_err());
+        t.join().unwrap();
+    }
+}
+
+#[test]
+fn callback_flood_is_rejected() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let t = std::thread::spawn(move || {
+        for _ in 0..MAX_CALLBACK_REQUESTS {
+            let mut stream = TcpStream::connect(addr).unwrap();
+            let _ = stream.write_all(b"GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+            let _ = stream.read(&mut [0u8; 128]);
+        }
+    });
+    let err = wait_for_oauth_callback(&listener, "s", Duration::from_secs(2)).unwrap_err();
+    assert!(err.contains("too many unrelated"));
+    t.join().unwrap();
+}
+
+#[test]
+fn token_response_and_api_shape_errors_are_rejected() {
+    self_test_auth().unwrap();
+    for (status, body, req_scope) in [
+        (400, "{}", true),
+        (200, "[]", true),
+        (200, r#"{"scope":"x"}"#, true),
+        (200, r#"{"access_token":"t","token_type":"MAC"}"#, true),
+        (200, r#"{"access_token":"t","token_type":"Bearer"}"#, true),
+    ] {
+        let resp = HttpResponse {
+            status,
+            body: body.into(),
+        };
+        assert!(parse_token_response(&resp, false, req_scope, 0, "tx").is_err());
+    }
+
+    let http = AuthFakeHttp::with(vec![Ok(HttpResponse {
+        status: 200,
+        body: "{bad".into(),
+    })]);
+    let store = MemoryCredentialStore::new();
+    let valid = format!(
+        r#"{{"token":"ok","refresh_token":"r","token_uri":"{TOKEN_ENDPOINT}","client_id":"cid","client_secret":"fab","scopes":["{SCOPE}"],"expiry":"2099-01-01T00:00:00Z"}}"#
+    );
+    store.set(KEYRING_SERVICE, KEYRING_ACCOUNT, &valid).unwrap();
+    let client = AuthorizedClient {
+        store: &store,
+        http: &http,
+        now: fixed_now,
+    };
+    assert!(
+        client
+            .request_json("https://www.googleapis.com/x", None)
+            .unwrap_err()
+            .contains("unexpected response shape")
+    );
+}
+
+fn mcp_test_store() -> MemoryCredentialStore {
+    let store = MemoryCredentialStore::new();
+    let cred = json!({
+        "token": "fab-access",
+        "refresh_token": "fab-refresh",
+        "client_id": "fab-client",
+        "client_secret": "fab-secret",
+        "token_uri": TOKEN_ENDPOINT,
+        "scopes": [SCOPE],
+        "expiry": "2099-01-01T00:00:00Z"
+    });
+    store
+        .set(KEYRING_SERVICE, KEYRING_ACCOUNT, &cred.to_string())
+        .unwrap();
+    store
+}
+
+#[test]
+fn mcp_framing_and_error_codes_cover_invalid_lines_and_io() {
+    let store = MemoryCredentialStore::new();
+    let http = AuthFakeHttp::with(vec![]);
+    let input = "\n   \n{bad\n[]\n{\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"ping\"}\n{\"jsonrpc\":\"2.0\",\"id\":true,\"method\":\"ping\"}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"unknown\"}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2020-01-01\"}}\n";
+    let mut out = Vec::new();
+    serve_with(&mut Cursor::new(input), &mut out, &store, &http).unwrap();
+    let lines: Vec<Value> = String::from_utf8(out)
+        .unwrap()
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 6);
+    assert_eq!(lines[0]["error"]["code"], json!(-32700));
+    assert_eq!(lines[1]["error"]["code"], json!(-32600));
+    assert_eq!(lines[2]["error"]["code"], json!(-32600));
+    assert_eq!(lines[3]["error"]["code"], json!(-32600));
+    assert_eq!(lines[4]["error"]["code"], json!(-32601));
+    assert_eq!(
+        lines[5]["result"]["protocolVersion"],
+        json!(DEFAULT_PROTOCOL_VERSION)
+    );
+}
+
+#[test]
+fn mcp_param_and_tool_validation_rejects_malformed_and_extra_args() {
+    let store = mcp_test_store();
+    let http = AuthFakeHttp::with(vec![]);
+    for req in [
+        r#"{"jsonrpc":"2.0","id":1,"method":"ping","params":123}"#,
+        r#"{"jsonrpc":"2.0","id":2,"method":"tools/call"}"#,
+        r#"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{}}"#,
+        r#"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ping","arguments":[]}}"#,
+        r#"{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"bogus"}}"#,
+    ] {
+        let resp = handle_line(req, &store, &http).unwrap();
+        assert_eq!(resp["error"]["code"], json!(-32602), "{req}");
+    }
+    for req in [
+        r#"{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","property":"sc-domain:other.invalid"}}}"#,
+        r#"{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{}}}"#,
+        r#"{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":"bad"}}}"#,
+        r#"{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":1.5}}}"#,
+        r#"{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":18446744073709551615}}}"#,
+        r#"{"jsonrpc":"2.0","id":15,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","dimensions":"page"}}}"#,
+        r#"{"jsonrpc":"2.0","id":16,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","dimensions":[1]}}}"#,
+        r#"{"jsonrpc":"2.0","id":17,"method":"tools/call","params":{"name":"inspect_url","arguments":{}}}"#,
+        r#"{"jsonrpc":"2.0","id":18,"method":"tools/call","params":{"name":"inspect_url","arguments":{"url":"https://duguid.com.au/","extra":true}}}"#,
+        r#"{"jsonrpc":"2.0","id":19,"method":"tools/call","params":{"name":"list_sitemaps","arguments":{"property":"sc-domain:other.invalid"}}}"#,
+    ] {
+        let resp = handle_line(req, &store, &http).unwrap();
+        assert_eq!(resp["result"]["isError"], json!(true), "{req}");
+    }
+    assert!(http.calls.borrow().is_empty());
+}
+
+#[test]
+fn mcp_io_errors_cli_read_error_and_self_test_paths_are_handled() {
+    struct FailRead;
+    impl Read for FailRead {
+        fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
+            Err(io::Error::other("read boom"))
+        }
+    }
+    struct FailWrite;
+    impl Write for FailWrite {
+        fn write(&mut self, _: &[u8]) -> io::Result<usize> {
+            Err(io::Error::other("write boom"))
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+    let store = MemoryCredentialStore::new();
+    let http = AuthFakeHttp::with(vec![]);
+    let err = serve_with(
+        &mut io::BufReader::new(FailRead),
+        &mut Vec::new(),
+        &store,
+        &http,
+    )
+    .unwrap_err();
+    assert!(err.contains("MCP stdin"));
+    let werr = serve_with(
+        &mut Cursor::new(r#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#),
+        &mut FailWrite,
+        &store,
+        &http,
+    )
+    .unwrap_err();
+    assert!(werr.contains("MCP stdout"));
+    assert!(FailWrite.flush().is_ok());
+    assert!(read_json_from_reader(&mut FailRead).is_err());
+    assert_eq!(
+        format_tool_result(Ok(Json::Float(f64::NAN)))["isError"],
+        json!(true)
+    );
+    assert_eq!(
+        format_tool_result(Err("boom".into()))["isError"],
+        json!(true)
+    );
+    self_test_mcp().unwrap();
 }

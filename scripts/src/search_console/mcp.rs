@@ -23,26 +23,15 @@ use std::io::{self, BufRead, Write};
 const SERVER_NAME: &str = "duguid-search-console";
 const SERVER_VERSION: &str = "1.0.0";
 const SERVER_INSTRUCTIONS: &str = "Bounded, read-only evidence from one Search Console property.";
-const DEFAULT_PROTOCOL_VERSION: &str = "2025-03-26";
+pub const DEFAULT_PROTOCOL_VERSION: &str = "2025-03-26";
 const SUPPORTED_PROTOCOLS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 fn error_response(id: Value, code: i64, message: &str) -> Value {
-    json!({
-        "jsonrpc": "2.0",
-        "id": id,
-        "error": {
-            "code": code,
-            "message": message,
-        }
-    })
+    json!({"jsonrpc": "2.0", "id": id, "error": {"code": code, "message": message}})
 }
 
 fn ok_response(id: Value, result: Value) -> Value {
-    json!({
-        "jsonrpc": "2.0",
-        "id": id,
-        "result": result,
-    })
+    json!({"jsonrpc": "2.0", "id": id, "result": result})
 }
 
 fn negotiate_protocol(params: Option<&Map<String, Value>>) -> String {
@@ -205,33 +194,21 @@ fn call_sitemaps_tool(
     list_sitemaps_with(store, http)
 }
 
-fn format_tool_result(outcome: Result<Json, String>) -> Value {
-    match outcome {
-        Ok(payload) => match json_to_serde(&payload) {
-            Ok(structured) => {
-                let text = pyjson::dumps(
-                    &payload,
-                    Dump {
-                        indent: Some(2),
-                        sort_keys: true,
-                        ..Dump::default()
-                    },
-                );
-                json!({
-                    "content": [{ "type": "text", "text": text }],
-                    "structuredContent": structured,
-                    "isError": false,
-                })
-            }
-            Err(err) => json!({
-                "content": [{ "type": "text", "text": err }],
-                "isError": true,
-            }),
-        },
-        Err(err) => json!({
-            "content": [{ "type": "text", "text": err }],
-            "isError": true,
-        }),
+/// Format a tool result or error string into MCP tool content JSON.
+pub fn format_tool_result(outcome: Result<Json, String>) -> Value {
+    match outcome.and_then(|payload| json_to_serde(&payload).map(|s| (payload, s))) {
+        Ok((payload, structured)) => {
+            let text = pyjson::dumps(
+                &payload,
+                Dump {
+                    indent: Some(2),
+                    sort_keys: true,
+                    ..Dump::default()
+                },
+            );
+            json!({"content": [{"type": "text", "text": text}], "structuredContent": structured, "isError": false})
+        }
+        Err(err) => json!({"content": [{"type": "text", "text": err}], "isError": true}),
     }
 }
 
@@ -466,6 +443,10 @@ fn check_tool_listing(store: &dyn CredentialStore, http: &dyn HttpTransport) -> 
 }
 
 fn check_mcp_calls(store: &dyn CredentialStore, http: &SelfTestHttp) -> Result<(), String> {
+    super::ensure(
+        (http as &dyn HttpTransport).post_form("", &[]).is_err(),
+        "unexpected post_form",
+    )?;
     let cmp_req = json!({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":7,"row_limit":50}}}).to_string();
     let cmp_resp = handle_line(&cmp_req, store, http).ok_or("missing compare response")?;
     let insp_req = json!({"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"inspect_url","arguments":{"url":"https://duguid.com.au/tools/coal-lsl-levy/"}}}).to_string();
@@ -532,107 +513,4 @@ pub fn self_test_mcp() -> Result<(), String> {
         .ok_or("missing ping response")?;
     super::ensure(ping_resp["result"] == json!({}), "unexpected ping result")?;
     check_mcp_calls(&store, &http)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::io::Cursor;
-
-    #[test]
-    fn mcp_framing_and_error_codes_cover_invalid_lines_and_io() {
-        let store = MemoryCredentialStore::new();
-        let http = SelfTestHttp::default();
-        let input = "\n   \n{bad\n[]\n{\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"ping\"}\n{\"jsonrpc\":\"2.0\",\"id\":true,\"method\":\"ping\"}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"unknown\"}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2020-01-01\"}}\n";
-        let mut out = Vec::new();
-        serve_with(&mut Cursor::new(input), &mut out, &store, &http).unwrap();
-        let lines: Vec<Value> = String::from_utf8(out)
-            .unwrap()
-            .lines()
-            .map(|l| serde_json::from_str(l).unwrap())
-            .collect();
-        assert_eq!(lines.len(), 6);
-        assert_eq!(lines[0]["error"]["code"], json!(-32700));
-        assert_eq!(lines[1]["error"]["code"], json!(-32600));
-        assert_eq!(lines[2]["error"]["code"], json!(-32600));
-        assert_eq!(lines[3]["error"]["code"], json!(-32600));
-        assert_eq!(lines[4]["error"]["code"], json!(-32601));
-        assert_eq!(
-            lines[5]["result"]["protocolVersion"],
-            json!(DEFAULT_PROTOCOL_VERSION)
-        );
-    }
-
-    #[test]
-    fn mcp_param_and_tool_validation_rejects_malformed_and_extra_args() {
-        let store = self_test_store().unwrap();
-        let http = SelfTestHttp::default();
-        for req in [
-            r#"{"jsonrpc":"2.0","id":1,"method":"ping","params":123}"#,
-            r#"{"jsonrpc":"2.0","id":2,"method":"tools/call"}"#,
-            r#"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{}}"#,
-            r#"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"ping","arguments":[]}}"#,
-            r#"{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"bogus"}}"#,
-        ] {
-            let resp = handle_line(req, &store, &http).unwrap();
-            assert_eq!(resp["error"]["code"], json!(-32602), "{req}");
-        }
-        for req in [
-            r#"{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","property":"sc-domain:other.invalid"}}}"#,
-            r#"{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{}}}"#,
-            r#"{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":"bad"}}}"#,
-            r#"{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":1.5}}}"#,
-            r#"{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","days":18446744073709551615}}}"#,
-            r#"{"jsonrpc":"2.0","id":15,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","dimensions":"page"}}}"#,
-            r#"{"jsonrpc":"2.0","id":16,"method":"tools/call","params":{"name":"compare_search_performance","arguments":{"end_date":"2026-08-28","dimensions":[1]}}}"#,
-            r#"{"jsonrpc":"2.0","id":17,"method":"tools/call","params":{"name":"inspect_url","arguments":{}}}"#,
-            r#"{"jsonrpc":"2.0","id":18,"method":"tools/call","params":{"name":"inspect_url","arguments":{"url":"https://duguid.com.au/","extra":true}}}"#,
-            r#"{"jsonrpc":"2.0","id":19,"method":"tools/call","params":{"name":"list_sitemaps","arguments":{"property":"sc-domain:other.invalid"}}}"#,
-        ] {
-            let resp = handle_line(req, &store, &http).unwrap();
-            assert_eq!(resp["result"]["isError"], json!(true), "{req}");
-        }
-        assert_eq!(*http.calls.borrow(), 0);
-    }
-
-    #[test]
-    fn mcp_io_errors_and_self_test_paths_are_handled() {
-        struct FailRead;
-        impl io::Read for FailRead {
-            fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
-                Err(io::Error::other("read boom"))
-            }
-        }
-        struct FailWrite;
-        impl io::Write for FailWrite {
-            fn write(&mut self, _: &[u8]) -> io::Result<usize> {
-                Err(io::Error::other("write boom"))
-            }
-            fn flush(&mut self) -> io::Result<()> {
-                Ok(())
-            }
-        }
-        let store = MemoryCredentialStore::new();
-        let http = SelfTestHttp::default();
-        let err = serve_with(
-            &mut io::BufReader::new(FailRead),
-            &mut Vec::new(),
-            &store,
-            &http,
-        )
-        .unwrap_err();
-        assert!(err.contains("MCP stdin"));
-        let werr = serve_with(
-            &mut Cursor::new(r#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#),
-            &mut FailWrite,
-            &store,
-            &http,
-        )
-        .unwrap_err();
-        assert!(werr.contains("MCP stdout"));
-        assert!(FailWrite.flush().is_ok());
-        assert!(http.post_form("https://example.invalid", &[]).is_err());
-        assert!(format_tool_result(Ok(Json::Float(f64::NAN)))["isError"] == json!(true));
-        self_test_mcp().unwrap();
-    }
 }

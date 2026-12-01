@@ -8,6 +8,7 @@
 pub mod auth;
 pub mod cli;
 pub mod mcp;
+pub mod oauth;
 pub mod store;
 
 pub use cli::run;

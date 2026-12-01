@@ -298,21 +298,24 @@ fn require_arg<'a>(sub: &str, flag: &str, value: Option<&'a str>) -> CliResult<&
     })
 }
 
-fn read_input_json(input: Option<&str>) -> CliResult<Json> {
-    let bytes = match input {
-        Some(path) if path != "-" => std::fs::read(Path::new(path))
-            .map_err(|e| py::oserror_str(&e, path, py::OsStyle::Errno))?,
-        _ => {
-            let mut buf = Vec::new();
-            std::io::stdin()
-                .read_to_end(&mut buf)
-                .map_err(|e| e.to_string())?;
-            buf
-        }
-    };
-    let text = py::decode_utf8(&bytes).map_err(|e| e.to_string())?;
+/// Parse JSON from any `Read` source using Python universal-newline decoding.
+pub fn read_json_from_reader(reader: &mut dyn Read) -> Result<Json, String> {
+    let mut buf = Vec::new();
+    reader.read_to_end(&mut buf).map_err(|e| e.to_string())?;
+    let text = py::decode_utf8(&buf).map_err(|e| e.to_string())?;
     let text = py::universal_newlines(&text);
-    pyjson::loads(&text).map_err(|e| Exit::Error(format!("json.decoder.JSONDecodeError: {e}")))
+    pyjson::loads(&text).map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
+}
+
+fn read_input_json(input: Option<&str>) -> CliResult<Json> {
+    match input {
+        Some(path) if path != "-" => {
+            let bytes = std::fs::read(Path::new(path))
+                .map_err(|e| py::oserror_str(&e, path, py::OsStyle::Errno))?;
+            read_json_from_reader(&mut &bytes[..]).map_err(Exit::Error)
+        }
+        _ => read_json_from_reader(&mut std::io::stdin().lock()).map_err(Exit::Error),
+    }
 }
 
 fn json_string_list(value: &Json, field: &str) -> CliResult<Vec<String>> {
