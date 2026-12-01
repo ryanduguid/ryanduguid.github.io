@@ -17510,11 +17510,13 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 The company’s profit, differences and losses
 
+Accounting profit before tax (AUD)
+
 Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Accounting profit before tax, a loss below nil (AUD) Reconciling items: label | permanent or temporary | add or subtract | amountEntertainment | permanent | add | 4000.00 Depreciation above the accounts | temporary | subtract | 5000.00 Increase in leave provision | temporary | add | 2000.00 Prepayment deducted | temporary | subtract | 1000.00
+Reconciling items: label | permanent or temporary | add or subtract | amountEntertainment | permanent | add | 4000.00 Depreciation above the accounts | temporary | subtract | 5000.00 Increase in leave provision | temporary | add | 2000.00 Prepayment deducted | temporary | subtract | 1000.00
 
-One item a line. A permanent difference never reverses, such as entertainment that is never deductible; a temporary difference reverses in a later year, such as a provision deducted when paid.
+Enter a loss below nil. One reconciling item a line. A permanent difference never reverses, such as entertainment that is never deductible; a temporary difference reverses in a later year, such as a provision deducted when paid.
 
 Net exempt income (AUD) Tax losses of earlier years not yet used (AUD) Tax losses the company chooses to deduct (AUD)
 
