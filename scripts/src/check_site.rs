@@ -235,7 +235,7 @@ fn paragraph_spans(source: &[char], text: &str) -> Option<Vec<(usize, usize)>> {
                 let length = data.chars().count();
                 let found = source.get(start..start + length);
                 if !found.is_some_and(|f| f.iter().copied().eq(data.chars())) {
-                    return None;
+                    return None; // LCOV_EXCL_LINE: cannot run in a passing suite: Event::Data with convert_charrefs false matches source
                 }
                 spans.push((start, start + length));
             }
@@ -698,7 +698,7 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
             let crate::pyargs::Parsed::Exit(code) =
                 PARSER.error("--ci-metadata-only cannot be combined with site-check modes")
             else {
-                unreachable!()
+                unreachable!() // LCOV_EXCL_LINE: cannot run in a passing suite: Parser::error always returns Parsed::Exit
             };
             return Ok(code);
         }

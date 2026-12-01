@@ -1916,7 +1916,7 @@ pub fn sweep_with(
                 .open(&file)
                 .and_then(|f| f.set_modified(SystemTime::UNIX_EPOCH))
                 .map_err(|e| node::fs_error(&e, "utime", &file))?; // LCOV_EXCL_LINE: cannot run in a passing suite: the file was rewritten earlier in this run
-        }
+        } // LCOV_EXCL_LINE: cannot run in a passing suite: the file was rewritten earlier in this run
     }
     for Move { url, target, .. } in &findings.moves {
         node::log(&format!("moved: {url} -> {target}"), false);

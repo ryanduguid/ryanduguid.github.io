@@ -267,7 +267,7 @@ pub fn description_candidates(
             let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
             out.push(format!("{}{tail}", fit_end(label, room)));
         }
-    }
+    } // LCOV_EXCL_LINE: cannot run in a passing suite: h1_candidates always returns entries
     out.dedup();
     out.sort_by_key(|description| description.chars().count() < 120);
     out
@@ -501,7 +501,7 @@ fn nearby(site: &Site, row: RowRef) -> String {
 fn elsewhere(site: &Site, row: RowRef) -> String {
     let entry = site.entry(row);
     let Some(rows) = site.same_words.get(&key(entry.text())) else {
-        return String::new();
+        return String::new(); // LCOV_EXCL_LINE: cannot run in a passing suite: Site indexes every asset row in same_words
     };
     let others: Vec<RowRef> = rows
         .iter()

@@ -211,7 +211,7 @@ pub fn urljoin(base: &str, url: &str) -> Result<String, String> {
             ));
         }
         netloc = b.netloc.clone();
-    }
+    } // LCOV_EXCL_LINE: cannot run in a passing suite: every scheme in USES_RELATIVE is in USES_NETLOC
     if path.is_empty() {
         path = b.path.clone();
         if query.is_none() {

@@ -653,7 +653,7 @@ fn wait_up_to(
                 return Err(Refusal::External);
             }
             Ok(None) => std::thread::sleep(Duration::from_millis(20)),
-            Err(_) => return Err(Refusal::External),
+            Err(_) => return Err(Refusal::External), // LCOV_EXCL_LINE: cannot run in a passing suite: child try_wait only fails on an OS wait error
         }
     }
 }

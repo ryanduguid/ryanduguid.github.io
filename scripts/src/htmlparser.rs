@@ -404,8 +404,8 @@ impl Parser {
         }
         let end = crate::py::strip(&rawdata[k..endpos]);
         if end != ">" && end != "/>" {
-            self.emit(Event::Data(rawdata[i..endpos].to_owned()));
-            return endpos as isize;
+            self.emit(Event::Data(rawdata[i..endpos].to_owned())); // LCOV_EXCL_LINE: cannot run in a passing suite: check_for_whole_start_tag leaves only > or />
+            return endpos as isize; // LCOV_EXCL_LINE: cannot run in a passing suite: check_for_whole_start_tag leaves only > or />
         }
         if end.ends_with("/>") {
             self.emit(Event::StartEndTag(tag, attrs));

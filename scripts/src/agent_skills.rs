@@ -408,7 +408,7 @@ fn run_with(root: &Path, args: &[String], fetch: Fetch) -> Result<u8> {
         let manifest = build(fetch)?;
         let count = match manifest.get("skills") {
             Some(Json::Array(skills)) => skills.len(),
-            _ => 0,
+            _ => 0, // LCOV_EXCL_LINE: cannot run in a passing suite: build always emits skills as an array
         };
         let path = manifest_path(root);
         let parent = path.parent().expect("a parent");
