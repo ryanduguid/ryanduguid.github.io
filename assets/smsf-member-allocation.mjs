@@ -184,7 +184,120 @@ function pensionFactor(age) {
  *   earnings_taxed: boolean, earnings_tax: string, closing_balance: string, pension?: SmsfPensionSummary}} SmsfAccountRow
  * @typedef {{period: string, amounts: Record<string, string>, rates: Record<string, string>,
  *   accounts: SmsfAccountRow[], warnings: string[]}} SmsfAllocationResult
+ * @typedef {ReturnType<typeof parseAccounts>[number]} SmsfParsedAccount
  */
+
+/** @param {SmsfParsedAccount} a @param {string[]} warnings @returns {{ exempt: boolean, pension?: SmsfPensionSummary }} */
+function checkPension(a, warnings) {
+  if (a.accum) return { exempt: false };
+  const factorText = pensionFactor(/** @type {number} */ (a.age));
+  const minimum = mul(halfUp(div(mul(a.opening, dec(factorText)), TEN), 0), TEN);
+  const ttrMax = a.kind === 'transition_to_retirement' ? down(mul(a.opening, TTR_MAX_RATE), 2) : null;
+  const paid = sumKind(a.txs, 'pension_payment');
+  const shortfall = cmp(paid, minimum) < 0 ? sub(minimum, paid) : ZERO;
+  const met = cmp(shortfall, ZERO) === 0;
+  const over = ttrMax !== null && cmp(paid, ttrMax) > 0;
+  if (!met || over) {
+    warnings.push(`${a.label} did not meet the pension standards for the year: under the ATO's 'Income stream (pension) rules and payments' `
+      + 'the income stream is taken to have ceased at the start of the year for income tax purposes, its payments are not super income '
+      + 'stream benefits, the fund cannot claim exempt current pension income on it for this or later years and there are transfer '
+      + 'balance account consequences, so this worksheet charges it earnings tax. For an account-based pension the Commissioner\'s '
+      + 'exception may apply (an honest mistake giving an underpayment of no more than one-twelfth of the minimum, or matters outside '
+      + "the trustee's control, with a catch-up payment): state minimum_exception only once the trustee has self-assessed it or the ATO has "
+      + 'allowed it.');
+  }
+  return {
+    exempt: a.kind === 'account_based_pension' && (met || a.minimumException),
+    pension: {
+      account_balance_used: a.openingText,
+      percentage_factor: factorText,
+      minimum_payment: cents(minimum),
+      pension_payments: cents(paid),
+      shortfall: cents(shortfall),
+      one_twelfth_of_minimum: cents(halfUp(div(minimum, TWELVE), 2)),
+      minimum_met: met,
+      minimum_exception_stated: a.minimumException,
+      ...(ttrMax !== null ? { maximum_payment: cents(ttrMax), maximum_exceeded: over } : {}),
+    },
+  };
+}
+
+/** @param {SmsfParsedAccount} a @param {{ start: number, end: number, length: number }} span @param {string[]} warnings */
+function evaluateAccount(a, span, warnings) {
+  if (!a.accum && a.openingZero) {
+    refuse('smsf_member_allocation.pension_not_whole_year', `${a.label}: a pension account must run for the whole year (opening_balance `
+      + 'above 0 and closing above 0 on every day).');
+  }
+  const moves = [...a.txs].sort((x, y) => x.day - y.day);
+  let balance = a.opening;
+  moves.forEach((m, i) => {
+    const adds = ADDS.has(m.kind);
+    if ((adds && !a.accum) || (m.kind === 'pension_payment' && a.accum)) {
+      const message = a.accum
+        ? `${a.label}: a pension_payment is allowed only from a pension account.`
+        : `${a.label}: ${m.kind} is not allowed into a pension account.`;
+      refuse('smsf_member_allocation.transaction_not_allowed', message);
+    }
+    balance = adds ? add(balance, m.amount) : sub(balance, m.amount);
+    const lastToday = i + 1 === moves.length || moves[i + 1].day !== m.day;
+    if (lastToday) {
+      if (cmp(balance, ZERO) < 0) {
+        refuse('smsf_member_allocation.balance_negative', `${a.label}: balance falls below 0 on ${m.date}; check the transactions and `
+          + 'losses.');
+      }
+      if (!a.accum && cmp(balance, ZERO) === 0) {
+        refuse('smsf_member_allocation.pension_not_whole_year', `${a.label}: a pension account must run for the whole year (opening_balance `
+          + 'above 0 and closing above 0 on every day).');
+      }
+    }
+  });
+  const weightedNumerator = moves.reduce((sum, m) => {
+    const term = mul(m.amount, int(span.end - m.day + 1));
+    return ADDS.has(m.kind) ? add(sum, term) : sub(sum, term);
+  }, mul(a.opening, int(span.length)));
+  const weight = div(weightedNumerator, int(span.length));
+  const weightNegZero = cmp(weight, ZERO) === 0 && a.openingNegZero && moves.length === 0;
+  const { exempt, pension } = checkPension(a, warnings);
+  return { a, weight, weightNegZero, taxed: !exempt, pension };
+}
+
+/** @param {ReturnType<typeof evaluateAccount>} w @param {{ value: Q, text: string }} earnShare
+ * @param {Q} contribTax @param {{ value: Q, text: string }} taxShare @returns {{ closing: Q, row: SmsfAccountRow }} */
+function buildAccountRow(w, earnShare, contribTax, taxShare) {
+  const a = w.a;
+  const conc = sumKind(a.txs, 'concessional_contribution');
+  const nonConc = sumKind(a.txs, 'non_concessional_contribution');
+  const rollIn = sumKind(a.txs, 'rollover_in');
+  const pen = sumKind(a.txs, 'pension_payment');
+  const lump = sumKind(a.txs, 'lump_sum');
+  const rollOut = sumKind(a.txs, 'rollover_out');
+  const closing = sub(sub(sub(sub(sub(add(add(add(add(a.opening, conc), nonConc), rollIn), earnShare.value), pen), lump), rollOut),
+    contribTax), taxShare.value);
+  if (cmp(closing, ZERO) < 0) {
+    refuse('smsf_member_allocation.balance_negative', `${a.label}: closing balance falls below 0 after earnings and tax (${cents(closing)}).`);
+  }
+  return {
+    closing,
+    row: {
+      label: a.label,
+      kind: a.kind,
+      opening_balance: a.openingText,
+      concessional_contribution: cents(conc),
+      non_concessional_contribution: cents(nonConc),
+      rollover_in: cents(rollIn),
+      pension_payment: cents(pen),
+      lump_sum: cents(lump),
+      rollover_out: cents(rollOut),
+      weighted_balance: w.weightNegZero ? '-0.00' : cents(w.weight),
+      earnings: earnShare.text,
+      contributions_tax: cents(contribTax),
+      earnings_taxed: w.taxed,
+      earnings_tax: taxShare.text,
+      closing_balance: cents(closing),
+      ...(w.pension ? { pension: w.pension } : {}),
+    },
+  };
+}
 
 /** Allocate an SMSF's net earnings and income tax across its member accounts for the year.
  * @param {Record<string, unknown>} call @returns {SmsfAllocationResult} */
@@ -202,81 +315,7 @@ export function smsfMemberAllocation(call) {
 
   /** @type {string[]} */
   const warnings = [...BASE_WARNINGS];
-  const worked = accounts.map((a) => {
-    const isPension = a.kind === 'account_based_pension';
-    if (!a.accum && a.openingZero) {
-      refuse('smsf_member_allocation.pension_not_whole_year', `${a.label}: a pension account must run for the whole year (opening_balance `
-        + 'above 0 and closing above 0 on every day).');
-    }
-    const moves = [...a.txs].sort((x, y) => x.day - y.day);
-    let balance = a.opening;
-    moves.forEach((m, i) => {
-      const adds = ADDS.has(m.kind);
-      if ((adds && !a.accum) || (m.kind === 'pension_payment' && a.accum)) {
-        const message = a.accum
-          ? `${a.label}: a pension_payment is allowed only from a pension account.`
-          : `${a.label}: ${m.kind} is not allowed into a pension account.`;
-        refuse('smsf_member_allocation.transaction_not_allowed', message);
-      }
-      balance = adds ? add(balance, m.amount) : sub(balance, m.amount);
-      const lastToday = i + 1 === moves.length || moves[i + 1].day !== m.day;
-      if (lastToday) {
-        if (cmp(balance, ZERO) < 0) {
-          refuse('smsf_member_allocation.balance_negative', `${a.label}: balance falls below 0 on ${m.date}; check the transactions and `
-            + 'losses.');
-        }
-        if (!a.accum && cmp(balance, ZERO) === 0) {
-          refuse('smsf_member_allocation.pension_not_whole_year', `${a.label}: a pension account must run for the whole year (opening_balance `
-            + 'above 0 and closing above 0 on every day).');
-        }
-      }
-    });
-
-    const weightedNumerator = moves.reduce((sum, m) => {
-      const term = mul(m.amount, int(span.end - m.day + 1));
-      return ADDS.has(m.kind) ? add(sum, term) : sub(sum, term);
-    }, mul(a.opening, int(span.length)));
-    const weight = div(weightedNumerator, int(span.length));
-    const weightNegZero = cmp(weight, ZERO) === 0 && a.openingNegZero && moves.length === 0;
-
-    /** @type {SmsfPensionSummary | undefined} */
-    let pension;
-    let exempt = false;
-    if (!a.accum) {
-      const factorText = pensionFactor(/** @type {number} */ (a.age));
-      const minimum = mul(halfUp(div(mul(a.opening, dec(factorText)), TEN), 0), TEN);
-      const ttrMax = a.kind === 'transition_to_retirement' ? down(mul(a.opening, TTR_MAX_RATE), 2) : null;
-      const paid = sumKind(a.txs, 'pension_payment');
-      const shortfall = cmp(paid, minimum) < 0 ? sub(minimum, paid) : ZERO;
-      const twelfth = halfUp(div(minimum, TWELVE), 2);
-      const met = cmp(shortfall, ZERO) === 0;
-      const over = ttrMax !== null && cmp(paid, ttrMax) > 0;
-      exempt = isPension && (met || a.minimumException);
-      if (!met || over) {
-        warnings.push(`${a.label} did not meet the pension standards for the year: under the ATO's 'Income stream (pension) rules and payments' `
-          + 'the income stream is taken to have ceased at the start of the year for income tax purposes, its payments are not super income '
-          + 'stream benefits, the fund cannot claim exempt current pension income on it for this or later years and there are transfer '
-          + 'balance account consequences, so this worksheet charges it earnings tax. For an account-based pension the Commissioner\'s '
-          + 'exception may apply (an honest mistake giving an underpayment of no more than one-twelfth of the minimum, or matters outside '
-          + "the trustee's control, with a catch-up payment): state minimum_exception only once the trustee has self-assessed it or the ATO has "
-          + 'allowed it.');
-      }
-      pension = {
-        account_balance_used: a.openingText,
-        percentage_factor: factorText,
-        minimum_payment: cents(minimum),
-        pension_payments: cents(paid),
-        shortfall: cents(shortfall),
-        one_twelfth_of_minimum: cents(twelfth),
-        minimum_met: met,
-        minimum_exception_stated: a.minimumException,
-        ...(ttrMax !== null ? { maximum_payment: cents(ttrMax), maximum_exceeded: over } : {}),
-      };
-    }
-
-    return { a, weight, weightNegZero, taxed: !exempt, pension };
-  });
-
+  const worked = accounts.map((a) => evaluateAccount(a, span, warnings));
   const weights = worked.map((w) => w.weight);
   if (cmp(earnings, ZERO) !== 0 && weights.every((w) => cmp(w, ZERO) === 0)) {
     refuse('smsf_member_allocation.no_balance', 'Every account has a daily weighted balance of 0, so non-zero net_earnings cannot be '
@@ -298,43 +337,9 @@ export function smsfMemberAllocation(call) {
   }
   const earnTax = shares(restTax, taxedWeights);
 
-  let sumOpen = ZERO;
-  let sumClose = ZERO;
-  /** @type {SmsfAccountRow[]} */
-  const rows = worked.map((w, i) => {
-    const a = w.a;
-    const conc = sumKind(a.txs, 'concessional_contribution');
-    const nonConc = sumKind(a.txs, 'non_concessional_contribution');
-    const rollIn = sumKind(a.txs, 'rollover_in');
-    const pen = sumKind(a.txs, 'pension_payment');
-    const lump = sumKind(a.txs, 'lump_sum');
-    const rollOut = sumKind(a.txs, 'rollover_out');
-    const closing = sub(sub(sub(sub(sub(add(add(add(add(a.opening, conc), nonConc), rollIn), earned[i].value), pen), lump), rollOut),
-      contribsTax[i]), earnTax[i].value);
-    if (cmp(closing, ZERO) < 0) {
-      refuse('smsf_member_allocation.balance_negative', `${a.label}: closing balance falls below 0 after earnings and tax (${cents(closing)}).`);
-    }
-    sumOpen = add(sumOpen, a.opening);
-    sumClose = add(sumClose, closing);
-    return {
-      label: a.label,
-      kind: a.kind,
-      opening_balance: a.openingText,
-      concessional_contribution: cents(conc),
-      non_concessional_contribution: cents(nonConc),
-      rollover_in: cents(rollIn),
-      pension_payment: cents(pen),
-      lump_sum: cents(lump),
-      rollover_out: cents(rollOut),
-      weighted_balance: w.weightNegZero ? '-0.00' : cents(w.weight),
-      earnings: earned[i].text,
-      contributions_tax: cents(contribsTax[i]),
-      earnings_taxed: w.taxed,
-      earnings_tax: earnTax[i].text,
-      closing_balance: cents(closing),
-      ...(w.pension ? { pension: w.pension } : {}),
-    };
-  });
+  const built = worked.map((w, i) => buildAccountRow(w, earned[i], contribsTax[i], earnTax[i]));
+  const sumOpen = worked.reduce((acc, w) => add(acc, w.a.opening), ZERO);
+  const sumClose = built.reduce((acc, b) => add(acc, b.closing), ZERO);
 
   return {
     period: year,
@@ -347,7 +352,7 @@ export function smsfMemberAllocation(call) {
       closing_balances: cents(sumClose),
     },
     rates: { contributions_tax_rate: '0.15', days_in_year: String(span.length) },
-    accounts: rows,
+    accounts: built.map((b) => b.row),
     warnings,
   };
 }
