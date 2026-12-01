@@ -80,6 +80,10 @@ The calculator does not decide whether the person is an employee: it works both 
 
 The calculator does not decide whether the person is an employee, whether section 12(3) applies when labour is the largest part of the fee without being more than half, or whether a contractor is in payroll tax or workers compensation: you answer those. It holds no award or agreement rates: the leave, loading, payroll tax rate and workers compensation rate are what you enter. It does not work payroll tax thresholds, grouping or deductions (see the payroll tax calculator), workers compensation by industry (see the workers compensation calculator), overtime, penalty rates, allowances, long service leave, notice or redundancy pay, or leave paid out when employment ends. It leaves out the PSI rules, Division 293 tax, excess concessional contributions, salary sacrifice, contributions tax in the fund, PAYG withholding and instalments, other income, part years, non-residents, contracts through a company or trust, labour hire and domestic or private work of 30 hours a week or less (section 12(11)). It leaves out public holidays worked, unpaid leave, when super is due, GST turnover from the contractor’s other work and each state’s rules for valuing a contractor’s wages or remuneration. A year is taken as 52 weeks. Results are planning estimates: check them against the contract, your records and the ATO’s guidance.
 
+## Worked example
+
+For 2026-27, an employee on a $100,000.00 salary for 38 hours a week with 4 weeks of annual leave costs $119,604.00 with super guarantee, payroll tax at 5.45% on salary and super and workers compensation at 1.5% on salary alone. An individual contractor works the same hours at $70.00 an hour for their labour alone, with no part of the fee for anything else, such as equipment or materials, cannot delegate the work and is not paid for a result. The contract is wholly for their own labour, so section 12(3) of the super guarantee law makes them an employee for super guarantee: the business owes $15,321.60 of it on top of the fees, $143,001.60 in all, with no payroll tax or workers compensation on the contractor and the GST claimed back. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -100,7 +104,7 @@ The small business income tax offset and own super of $10,000 | 2026-27; 38 hour
 Own super above the concessional cap with the super guarantee: refused | 2026-27; 38 hours a week; salary $100,000.00, 4 weeks annual leave, 0% loading, 0 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $20,000.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan | Refused: enter the contractor’s own super so that it and any super guarantee total no more than the 2026-27 concessional contributions cap of $32,500: excess contributions are not worked here
 Leave of 52 weeks: refused | 2026-27; 38 hours a week; salary $100,000.00, 50 weeks annual leave, 0% loading, 2 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $0.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan | Refused: enter leave of fewer than 52 weeks in all
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -110,4 +114,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - workers compensation calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -15,7 +15,7 @@ pub fn get(url: &str, user_agent: &str, timeout: Duration) -> Result<Vec<u8>, St
             .with_config()
             .limit(u64::MAX)
             .read_to_vec()
-            .map_err(|e| format!("urllib.error.URLError: <urlopen error {e}>")),
+            .map_err(|e| format!("urllib.error.URLError: <urlopen error {e}>")), // LCOV_EXCL_LINE: needs the network: a request that fails in transport
         Err(ureq::Error::StatusCode(code)) => {
             let reason = ureq::http::StatusCode::from_u16(code)
                 .ok()

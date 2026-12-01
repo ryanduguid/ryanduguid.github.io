@@ -60,6 +60,10 @@ The calculator refuses a person who held a temporary visa at any time in the yea
 
 It leaves out contributions your fund had not received by 30 June, LISTO the ATO estimates without a return, concessional contributions to constitutionally protected funds and other amounts LISTO disregards, a deceased person’s income, interest on late payments, and 2019-20 and earlier. It does not cover 2027-28, when the law changes LISTO and the co-contribution thresholds are not yet published. It takes each amount and answer as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
+## Worked example
+
+For 2023-24, a resident has $35,000 of assessable income, no reportable fringe benefits, no reportable employer super contributions and no business deductions, so a total income under section 8 of the co-contribution Act of $35,000, all of it eligible income. They make $1,040 of personal super contributions without claiming a deduction, are under the age limit, have lodged a return, held no temporary visa, stayed within the non-concessional cap and had a total super balance below the cap, so they get a super co-contribution of $500: half the contributions is $520, capped at $500. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

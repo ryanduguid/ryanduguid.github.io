@@ -40,6 +40,10 @@ A capital works deduction is your construction expenditure times the days used o
 
 The calculator does not decide which assets may go into a pool, whether you are a small business entity that chose simplified depreciation, or each asset’s taxable use: you enter the amounts after those choices. It does not work out temporary full expensing of individual assets from 2020-21 to 2022-23, the instant asset write-off or backing business investment, and refuses the one 2020-21 small business pool case where the 57.5% rate could apply. It leaves out the change of business use adjustment, roll-over relief, the car limit and balancing adjustments outside a pool. For capital works it refuses works begun before 16 September 1987 and the 4% rate for works begun before 27 February 1992, and does not decide whether the works qualify, work out the undeducted construction expenditure or split it amongst co-owners. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -67,7 +71,7 @@ Limited to the undeducted construction expenditure | 2025-26 capital works; cons
 Works begun on 15 September 1987 are refused | 2025-26 capital works; construction expenditure $100,000.00, begun 15 September 1987, not used in the 4% manner, 365 days used, taxable use 100%, undeducted construction expenditure $100,000.00 | Refused: capital works begun before 16 September 1987 (the 4% rate from 22 August 1984 and the earlier rules of section 43-215) are outside this calculator
 4% for works begun on 26 February 1992 is refused | 2025-26 capital works; construction expenditure $100,000.00, begun 26 February 1992, used in the 4% manner, 365 days used, taxable use 100%, undeducted construction expenditure $100,000.00 | Refused: capital works begun before 27 February 1992 have only the 2.5% rate (section 43-215 step 1(b)); the 4% manner (section 43-145) is for works begun later
 
-One of the 73 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -79,7 +83,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 73 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/
 - Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/

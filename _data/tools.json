@@ -164,7 +164,7 @@
     "needs": "An AI coding agent such as Claude Code or Codex, and Node",
     "boundary": "Requires human review of contracts, classifications and source records.",
     "licences": {
-      "0.8.1": "Apache License 2.0"
+      "0.8.2": "Apache License 2.0"
     }
   },
   "trust-distributions": {

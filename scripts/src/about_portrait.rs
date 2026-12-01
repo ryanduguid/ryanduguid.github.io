@@ -238,7 +238,7 @@ fn blur(image: &Grey, sigma: f64) -> Grey {
                         j = j.rem_euclid(period);
                         if j >= len as isize {
                             j = period - 1 - j;
-                        }
+                        } // LCOV_EXCL_LINE: cannot run in a passing suite: the reflected index is always at least len
                     }
                     sum += w * get(line, j as usize);
                 }
@@ -493,7 +493,7 @@ fn glyph_samples(font: &[u8]) -> Result<Vec<Samples>, String> {
             if let Some(glyph) = scaler.outline(charmap.map_unicode(ch).unwrap_or_default()) {
                 glyph
                     .draw(DrawMemory::Scratch, &mut outline)
-                    .map_err(|e| format!("glyph {ch:?}: {e}"))?;
+                    .map_err(|e| format!("glyph {ch:?}: {e}"))?; // LCOV_EXCL_LINE: needs a WOFF2 font whose glyph outline fails to draw
             }
             Ok(rasterise_glyph(&outline, cell_w, cell_h, px, baseline))
         })
@@ -659,7 +659,7 @@ pub fn plain_text(art: &str) -> String {
         } else if let Some(ch) = rest.chars().next() {
             out.push(ch);
             rest = &rest[ch.len_utf8()..];
-        }
+        } // LCOV_EXCL_LINE: cannot run in a passing suite: non-empty text always has a next char
     }
     out
 }

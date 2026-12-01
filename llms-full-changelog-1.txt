@@ -21,7 +21,9 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
-29 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
+30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
+30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
+30 November 2026 | A new business calculator, Help to Buy, works the Commonwealth’s contribution at the agreed share of the purchase price for an application in 2025-26 or 2026-27 and tests each condition of the Help to Buy Program Directions 2025 with its section: the price cap, the share limits, the deposit, the income threshold and the share at settlement. It refuses an arrangement unless every eligibility fact is stated. Its WebMCP tool is calculate_help_to_buy.
 27 November 2026 | The depreciation register distinguishes assets with the same name, shows the dates recorded against asset group headings and links directly to sections of long tables. The work expenses and rental property calculators now label telephone expenses as dollar amounts.
 27 November 2026 | The Markdown editions of calculators now preserve the instructions shown when JavaScript is off, including the link to the depreciation register data file.
 27 November 2026 | Reference tables now carry names for screen readers. Calculator fields and reference pages have more space between headings, instructions and tables. The depreciation register identifies the industry or asset group on links that share a name. Each indexed page also has a Markdown edition at index.md.
@@ -202,6 +204,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
 25 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.13.0
 25 November 2026 | Subcontract ledger skills | v0.8.1
@@ -293,7 +296,9 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- age pension: https://duguid.com.au/tools/business-calculators/age-pension/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
+- Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - depreciation register: https://duguid.com.au/tools/depreciation-rates/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
@@ -333,6 +338,7 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - v0.8.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1
 - monthly-close-control-plane/v1.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.2.0
@@ -373,13 +379,3 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 - xero-trial-balance-export/v0.1.15: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15
 - the-exchequer-tally/v0.1.8: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.8
 - v0.3.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.2
-- aus-accounting-mcp/v0.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.3.0
-- solomons-sword/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.2.0
-- div7a-loan-review/v0.2.0: https://github.com/ryanduguid/australian-accounting/releases/tag/div7a-loan-review/v0.2.0
-- monthly-close-control-plane/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v0.2.0
-- review-ready-gate/v0.2.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.2.0
-- v0.3.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.3.1
-- aus-accounting-mcp/v0.2.12: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.2.12
-- payday-super-checker/v0.1.9: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.9
-- solomons-sword/v0.1.10: https://github.com/ryanduguid/australian-accounting/releases/tag/solomons-sword/v0.1.10
-- the-wip-tally/v0.1.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v0.1.3

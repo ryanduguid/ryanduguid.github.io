@@ -1452,12 +1452,12 @@ test('Trust streaming page works its example, a third beneficiary and refuses en
   await waitForCalculator(form);
   await context.setOffline(true);
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $20,142.86.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $20,142.86.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(3);
   await form.locator('[name="b3-name"]').fill('Cy');
   await form.locator('[name="b3-entitlement"]').fill('50000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $0.00.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $0.00.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(4);
   await form.locator('[name="b3-entitlement"]').fill('50000.01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -2041,7 +2041,7 @@ test('first home owner grant page works its example, a northern WA home and a re
   await form.getByLabel('Total value of the home and land (whole dollars)').fill('950000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('First home owner grant: $10,000.00.');
-  await expect(form.locator('output')).toContainText('Value cap: up to $1,000,000.');
+  await expect(form.locator('output')).toContainText('Value cap: up to $1,000,000, tested on the price alone: no grant if the unencumbered value is outside the cap.');
   await form.locator('[name="fact-residence"]').uncheck();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText('Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: the residence requirement will be met.');
@@ -2050,11 +2050,11 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
-  'div7a-schedule', 'division-296', 'payroll-tax', 'psi-determination', 'cgt-concessions',
+  'termination-payment', 'age-pension', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
-  'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
-  'gst-adjustments', 'gst-corrections', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'crypto-cgt'];
+  'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
+  'gst-adjustments', 'gst-corrections', 'gst-food-retailer', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'deferred-revenue', 'impairment-test', 'crypto-cgt', 'tofa-accruals'];
 
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });

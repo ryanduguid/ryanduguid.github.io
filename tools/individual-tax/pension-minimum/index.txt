@@ -34,6 +34,10 @@ In the year a pension starts, the balance and age are taken on the start day, an
 
 The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, transition to retirement maximums, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
+## Worked example
+
+For 2026-27, a super income stream whose account balance at the start of the year is $600,000, paid to a member aged 67 on that day for the whole year, must pay at least $30,000 in the year. That is the percentage factor for that age, applied to the balance and rounded. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

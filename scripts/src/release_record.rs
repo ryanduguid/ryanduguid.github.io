@@ -144,7 +144,7 @@ pub fn get_with(
             .with_config()
             .limit(u64::MAX)
             .read_to_vec()
-            .map_err(|e| LiveError::Error("URLError".into(), format!("<urlopen error {e}>"))),
+            .map_err(|e| LiveError::Error("URLError".into(), format!("<urlopen error {e}>"))), // LCOV_EXCL_LINE: needs the network: a request that fails in transport
         Err(ureq::Error::StatusCode(code)) => Err(LiveError::Http(code)),
         Err(ureq::Error::Timeout(_)) => Err(LiveError::Error(
             "TimeoutError".into(),
@@ -812,7 +812,7 @@ fn registry_version(live: &mut dyn Live, published: &Json) -> LiveResult<String>
         }
     };
     let claimed = registry_claims(published)
-        .map_err(|e| LiveError::Error("AttributeError".into(), e))?
+        .map_err(|e| LiveError::Error("AttributeError".into(), e))? // LCOV_EXCL_LINE: needs the network: a live registry record of the wrong shape
         .map_err(|e| LiveError::value(&e))?;
     if !claimed.is_empty() {
         let official = match payload.get("_meta") {
@@ -1172,7 +1172,7 @@ mod tests {
             self.0
                 .iter()
                 .find(|(u, _)| u == url)
-                .unwrap_or_else(|| panic!("unexpected read {url}"))
+                .unwrap_or_else(|| panic!("unexpected read {url}")) // LCOV_EXCL_LINE: cannot run in a passing suite: the test double panics only when a test fails
                 .1
                 .clone()
         }

@@ -191,10 +191,20 @@ const NUMBER_WORDS: [&str; 32] = [
 ];
 const UNITS: [&str; 6] = ["percent", "%", "dollar", "dollars", "cent", "cents"];
 
+/// A Federal Register of Legislation id such as `F2017L01274`: a capital, the year, a
+/// capital and 5 digits.
+fn register_id(word: &str) -> bool {
+    let b = word.as_bytes();
+    b.len() == 11
+        && b[0].is_ascii_uppercase()
+        && b[5].is_ascii_uppercase()
+        && b[1..5].iter().chain(&b[6..]).all(u8::is_ascii_digit)
+}
+
 /// Text typed outside a placeholder may hold none of `CURRENCY`, no `char::is_numeric`
 /// and no number word before a unit, except in a reference: a word after one of
 /// `REFERENCES` that starts with an ASCII digit and holds only ASCII letters, digits,
-/// brackets and hyphens.
+/// brackets and hyphens, or a Federal Register of Legislation id.
 fn typed(text: &str) -> Result<Piece> {
     let words: Vec<&str> = text.split_whitespace().collect();
     let core = |at: usize| {
@@ -205,11 +215,12 @@ fn typed(text: &str) -> Result<Piece> {
     let mut before = "";
     for (at, word) in words.iter().enumerate() {
         let here = word.trim_end_matches([',', '.', ';', ':']);
-        let reference = REFERENCES.contains(&before)
+        let reference = (REFERENCES.contains(&before)
             && here.starts_with(|c: char| c.is_ascii_digit())
             && here
                 .chars()
-                .all(|c| c.is_ascii_alphanumeric() || "()-".contains(c));
+                .all(|c| c.is_ascii_alphanumeric() || "()-".contains(c)))
+            || register_id(here.trim_start_matches('(').trim_end_matches(')'));
         let lower = core(at);
         let (count, percent) = lower
             .strip_suffix('%')

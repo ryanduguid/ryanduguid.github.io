@@ -1037,7 +1037,7 @@ impl Host for System {
             if !stderr.is_empty() {
                 message.push('\n');
                 message.push_str(&String::from_utf8_lossy(&stderr));
-            }
+            } // LCOV_EXCL_LINE: needs the network: gh failing with empty stderr
             return Err(message);
         }
         Ok(String::from_utf8_lossy(&stdout).into_owned())

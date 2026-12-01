@@ -535,7 +535,7 @@ fn seo_core_check_seo_and_llms_full_cover_remaining_branches() {
     write(
         root,
         "index.html",
-        r##"<!doctype html><html><head><title>Short</title></head><body><main><a href="/linked/">L</a><a href="mailto:x@example.com">M</a><a href="#top">T</a></main></body></html>"##,
+        r##"<!doctype html><html><head><title>Short</title></head><body><main><a href="/linked/">L</a><a href="/about/index.html">A</a><a href="mailto:x@example.com">M</a><a href="#top">T</a></main></body></html>"##,
     );
     write(
         root,

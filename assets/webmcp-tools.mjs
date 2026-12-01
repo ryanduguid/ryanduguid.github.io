@@ -347,7 +347,10 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
     + 'surcharge for a full year, in one Australian state or territory, each with that jurisdiction\'s own test of whether the '
     + 'buyer is foreign, worded as the result. The Northern Territory charges neither, the ACT no duty surcharge, and Western '
     + 'Australia and South Australia no land tax surcharge. It does not work out exemptions, refunds or relief, which each '
-    + 'Commissioner decides, or the status of a partner or retirement visa holder. An explicit FIRB application gives the 2026-27 '
+    + 'Commissioner decides, or the status of a partner or retirement visa holder. A New South Wales discretionary trust a foreign '
+    + 'person could benefit from is treated as foreign without the transitional rules that exempt some discretionary and Australian '
+    + 'testamentary trusts (Duties Act 1997 Sch 1 cl 139(3) and (4); Land Tax Management Act 1956 Sch 2 cl 66(3) and (4), with '
+    + 'Land Tax Act 1956 s 5D). An explicit FIRB application gives the 2026-27 '
     + 'residential land fee. The federal approval requirement, lower fee rules, waivers and concessions are outside the calculation.',
   inputSchema: record({
     place: choice(SURCHARGE_PLACES, 'State or territory, for example "AU-NSW".'),
@@ -561,7 +564,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'vehicleClass' | 'wineEqualisationTax' | 'WET_YEARS'
  *   | 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool' | 'capitalWorks' | 'POOL_YEARS'
  *   | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG' | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES'
- *   | 'paygInstalment' | 'payrollTax' | 'salaryDividend' | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'
+ *   | 'paygInstalment' | 'payrollTax' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS' | 'salaryDividend' | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'
  *   | 'capitalGain' | 'cgtConcessions' | 'pcgRisk' | 'pcgAllocation' | 'psiDetermination' | 'RENTAL_YEARS'
  *   | 'rentalProperty' | 'SBT_YEARS' | 'superBenefitTax' | 'SWH_FIRST_DAY' | 'superWithholding' | 'DASP_YEARS'
  *   | 'daspTax' | 'unusedLeave' | 'WC_SCHEMES' | 'workersCompensation'
@@ -570,13 +573,18 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'rdTaxOffset' | 'RD_YEARS' | 'gstAdjustment' | 'percentFraction' | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'gstCorrection'
  *   | 'GST_CORRECTION_YEARS'
  *   | 'helpToBuy' | 'HELP_TO_BUY_YEARS' | 'HELP_TO_BUY_AREAS' | 'HELP_TO_BUY_FACTS'
+ *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
  *   | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany' | 'SOLE_TRADER_COMPANY_YEARS' | 'casualOvertime'
  *   | 'contractorEmployee' | 'CONTRACTOR_YEARS' | 'paydayCashflow' | 'taxInvoice' | 'TREATMENTS' | 'MAX_LINES'
  *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
+ *   | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
+ *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS' | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'
+ *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
  *   | 'smsfTax' | 'SMSF_YEARS'
  *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
- *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS'>} calculate */
+ *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS' | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
+ *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),

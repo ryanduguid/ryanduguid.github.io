@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://duguid.com.au/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/about/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/works-with/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/evidence/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/evaluate/</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/refusals/</loc>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/subcontractor-ledgers/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/wip-schedule/</loc>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/australian-tax-ai-agents/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/workpaper-review-gate/</loc>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/depreciation-rates/</loc>
@@ -345,6 +345,10 @@
     <lastmod>2026-11-13</lastmod>
   </url>
   <url>
+    <loc>https://duguid.com.au/tools/business-calculators/consolidation-eliminations/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://duguid.com.au/tools/business-calculators/contractor-employee/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -378,7 +382,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/first-home-owner-grant/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/help-to-buy/</loc>
@@ -386,7 +390,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/individual-tax/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/individual-tax/concessional-catch-up/</loc>
@@ -466,7 +470,11 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/payroll-tax/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/payroll-tax-group/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/sgc-payday/</loc>
@@ -502,7 +510,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/workers-compensation/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/franking-account/</loc>
@@ -515,6 +523,18 @@
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/rd-tax-offset/</loc>
     <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/thin-capitalisation/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/debt-forgiveness/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/tofa-accruals/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/tourist-refund/</loc>
@@ -553,12 +573,24 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://duguid.com.au/tools/business-calculators/deferred-revenue/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/impairment-test/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://duguid.com.au/tools/business-calculators/crypto-cgt/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/foreign-surcharge/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/gst-corrections/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/asic-fees/</loc>
@@ -573,12 +605,16 @@
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
+    <loc>https://duguid.com.au/tools/business-calculators/age-pension/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://duguid.com.au/tools/business-calculators/gst-adjustments/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
-    <loc>https://duguid.com.au/tools/business-calculators/gst-corrections/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://duguid.com.au/tools/business-calculators/gst-food-retailer/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/tax-invoice/</loc>
@@ -594,7 +630,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/examples/profit-vs-cash-flow/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/ozzit/</loc>

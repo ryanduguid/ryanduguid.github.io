@@ -42,6 +42,10 @@ The exception needs the Commissioner to be satisfied of both facts: your usual p
 
 The calculator does not decide whether you are an Australian resident. The 183-day test is one of 4. You are also a resident if you reside in Australia according to ordinary concepts, if your domicile is in Australia and your permanent place of abode is not outside Australia, or if you are a PSS member or a CSS eligible employee, or the spouse or child under 16 of one (the Commonwealth superannuation fund test). Those tests turn on facts and judgements this page does not ask for; read TR 2023/1 for each. Nor does it test your usual place of abode or intention, apply a tax treaty’s tie-breaker rules for a person resident in 2 countries, or work out part-year residency or the tax that follows. Confirm your residency with the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 15 November 2025 to 31 March 2026 counts 229 days, part days in full, against the 183 days the day-count test in the resident definition needs. So they are a resident under that test, as their usual place of abode is not outside Australia and the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

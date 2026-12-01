@@ -654,6 +654,82 @@ fn committed_rates_json_equals_the_rate_csvs() {
     );
 }
 
+/// `checks` counts each table's rows by check date, newest first and then by table,
+/// and accounts for every row once.
+#[test]
+fn rates_json_checks_date_every_row_newest_first() {
+    let site = tempfile::tempdir().unwrap();
+    let write = |table: &str, rows: &str| {
+        let dir = site.path().join("rates").join(table);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join(format!("{table}.csv")),
+            format!("income_year,value,source_url,checked_at\n{rows}"),
+        )
+        .unwrap();
+    };
+    write(
+        "car-limit",
+        "2026-27,1,https://www.ato.gov.au/a,2026-11-13\n2025-26,2,https://www.ato.gov.au/a,2026-11-17\n2024-25,3,https://www.ato.gov.au/a,2026-11-13\n",
+    );
+    write("fbt-rate", "2027,47,https://www.ato.gov.au/b,2026-11-13\n");
+    let document = pyjson::loads(&rates_json::build(site.path()).unwrap()).unwrap();
+    let Some(Json::Array(checks)) = document.get("checks") else {
+        panic!("no checks");
+    };
+    let count = |e: &Json| match e.get("row_count") {
+        Some(Json::Int(n)) => n.to_string().parse::<usize>().unwrap(),
+        other => panic!("row_count: {other:?}"),
+    };
+    let got: Vec<(&str, &str, usize)> = checks
+        .iter()
+        .map(|e| {
+            (
+                e.get("checked_at").and_then(Json::as_str).unwrap(),
+                e.get("table").and_then(Json::as_str).unwrap(),
+                count(e),
+            )
+        })
+        .collect();
+    assert_eq!(
+        got,
+        [
+            ("2026-11-17", "car-limit", 1),
+            ("2026-11-13", "car-limit", 2),
+            ("2026-11-13", "fbt-rate", 1),
+        ]
+    );
+    // The committed file's checks are ordered the same way and count every row.
+    let committed = pyjson::loads(
+        &std::fs::read_to_string(site_root().join(rates_json::RATES_JSON_REL)).unwrap(),
+    )
+    .unwrap();
+    let (Some(Json::Array(checks)), Some(Json::Array(tables))) =
+        (committed.get("checks"), committed.get("tables"))
+    else {
+        panic!("no checks or tables");
+    };
+    let keys: Vec<(String, String)> = checks
+        .iter()
+        .map(|e| {
+            let field = |k| e.get(k).and_then(Json::as_str).unwrap().to_owned();
+            (field("checked_at"), field("table"))
+        })
+        .collect();
+    let mut sorted = keys.clone();
+    sorted.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+    assert_eq!(keys, sorted);
+    let counted: usize = checks.iter().map(count).sum();
+    let rows: usize = tables
+        .iter()
+        .map(|t| match t.get("rows") {
+            Some(Json::Array(rows)) => rows.len(),
+            _ => 0,
+        })
+        .sum();
+    assert_eq!(counted, rows);
+}
+
 #[test]
 fn a_csv_edit_a_missing_file_or_a_ragged_row_fails_the_rates_json_check() {
     let site = tempfile::tempdir().unwrap();
@@ -694,4 +770,53 @@ fn a_csv_edit_a_missing_file_or_a_ragged_row_fails_the_rates_json_check() {
         error.contains("car-limit/car-limit.csv: column car_limit appears more than once"),
         "{error}"
     );
+}
+
+/// json.loads(path.read_bytes().decode()) raises on bytes that are not UTF-8.
+#[test]
+fn a_series_that_is_not_utf8_is_refused() {
+    let register = Register::new();
+    let mut raw = std::fs::read(register.series()).unwrap();
+    raw.push(0xff);
+    std::fs::write(register.series(), raw).unwrap();
+    register.resum();
+    let error = check_register(&register.root, None).unwrap_err();
+    assert!(error.starts_with("UnicodeDecodeError: "), "{error}");
+}
+
+/// An unverified row needs a note saying why, and one with a note passes that rule.
+#[test]
+fn an_unverified_row_with_a_note_needs_no_other_note() {
+    for (note, flagged) in [(Json::Null, true), (s("source offline"), false)] {
+        let register = Register::new();
+        let mut payload = register.live_series();
+        let row = &mut rows(&mut payload)[0];
+        *member(row, "status") = s("unverified");
+        *member(row, "verified_at") = Json::Null;
+        *member(row, "verified_by") = Json::Null;
+        *member(row, "verification_note") = note;
+        register.rewrite(&register.series(), &payload);
+        let failures = register.check();
+        assert_eq!(
+            any(&failures, "needs a verification_note"),
+            flagged,
+            "{failures:?}"
+        );
+    }
+}
+
+/// A superseded row listed twice is still the one row its replacement names.
+#[test]
+fn a_repeated_superseded_row_is_not_an_orphan() {
+    let register = Register::new();
+    let mut payload = register.load(&register.series());
+    let superseded = rows(&mut payload)
+        .iter()
+        .find(|row| matches!(row.get("status"), Some(Json::Str(status)) if status == "superseded"))
+        .cloned()
+        .unwrap();
+    rows(&mut payload).push(superseded);
+    register.rewrite(&register.series(), &payload);
+    let failures = register.check();
+    assert!(!any(&failures, "no row names it"), "{failures:?}");
 }

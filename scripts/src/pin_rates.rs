@@ -75,7 +75,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
             Git::Failed(_) => {
                 let short = crate::py::prefix_chars(&commit, 12);
                 crate::print_text(&format!("{shown} has no {record} at {short}\n"), true)
-                    .map_err(|e| e.to_string())?;
+                    .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stderr is full; the command exits 1 either way
                 return Ok(1);
             }
         };

@@ -49,6 +49,8 @@ fn states_fractions_as_percentages_and_dates_as_income_years() {
         ("2026-11-19", "2026-27"),
         ("2026-06-30", "2025-26"),
         ("2026-07-01", "2026-27"),
+        ("2027-06-30", "2026-27"),
+        ("2027-07-01", "2027-28"),
         ("1999-07-01", "1999-00"),
     ] {
         let case = json!({"result": {"tax": 5}, "checked": checked});
@@ -384,11 +386,13 @@ fn types_only_references_outside_placeholders() {
     let case = json!({"result": {"tax": 5}});
     let say = |template: &str| render(template, &case);
     let fine = "{result.tax} under Division 7A, section 12(3), label 1E and ITAA 1997, \
-        averaged over three years, one-eleventh of the total, at type 1.";
+        averaged over three years, one-eleventh of the total, at type 1, \
+        section 8 of F2017L01274 (C2004A05138).";
     assert_eq!(
         say(fine).unwrap(),
         "$5 under Division 7A, section 12(3), label 1E and ITAA 1997, \
-        averaged over three years, one-eleventh of the total, at type 1."
+        averaged over three years, one-eleventh of the total, at type 1, \
+        section 8 of F2017L01274 (C2004A05138)."
     );
     for typed in [
         "at 25%",
@@ -408,6 +412,11 @@ fn types_only_references_outside_placeholders() {
         "at ten%",
         "of ninety dollars",
         "and fifty cents",
+        "f2017L01274",
+        "F2017l01274",
+        "F2017L0127",
+        "F20X7L01274",
+        "F2017L0127X",
     ] {
         let error = say(&format!("{{result.tax}} {typed}")).unwrap_err();
         assert!(
@@ -517,7 +526,154 @@ foreign-surcharge|call.1.use="residential"|of residential property
 foreign-surcharge|call.1.place="AU-NSW"|of residential property in New South Wales
 business-days|call.0.mode="count";call.0.place="NSW"|Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has
 payday-cashflow|call.0.quarter="1"|for its paydays in the July to September quarter
-hire-purchase|call.0.timing="arrears"|payments in arrears"#;
+hire-purchase|call.0.timing="arrears"|payments in arrears
+alcohol-excise|call.0.lines.1.remission=true|claiming the full remission on the spirits
+alcohol-excise|call.0.remission_used_this_year="0"|with none of the year's remission cap used
+borrowing-expenses|call.0.loans.0.repaid_on=null|the first not repaid early
+borrowing-expenses|call.0.loans.1.repaid_on=null|the second not either
+borrowing-expenses|call.0.loans.0.income_use="1"|with the first loan used wholly to produce income
+contractor-employee|call.0.payrollSuper=true|on salary and super
+contractor-employee|call.0.wcSuper=false|on salary alone
+contractor-employee|call.0.individual=true|individual
+contractor-employee|call.0.nonLabour="0"|for their labour alone, with no part of the fee for anything else, such as equipment or materials
+contractor-employee|call.0.delegate=false|cannot delegate the work
+contractor-employee|call.0.result=false|is not paid for a result
+contractor-employee|call.0.contractorPayroll=false|with no payroll tax
+contractor-employee|call.0.contractorWc=false|workers compensation on the contractor
+contractor-employee|call.0.credits=true|the GST claimed back
+depreciation-pools|call.0.low_value_assets="0"|with no low-value assets
+depreciation-pools|call.0.second_element_costs="0"|no second element costs
+depreciation-pools|call.0.termination_values="0"|no termination values
+government-super|call.0.residency="full_year_resident"|resident
+government-super|call.0.reportable_fringe_benefits_other="0"|no reportable fringe benefits
+government-super|call.0.reportable_employer_super_contributions="0"|no reportable employer super contributions
+government-super|call.0.business_deductions="0"|no business deductions
+government-super|call.0.eligible_income="35000"|all of it eligible income
+government-super|call.0.deductible_personal_super_contributions="0"|without claiming a deduction
+government-super|call.0.under_71=true|are under the age limit
+government-super|call.0.return_lodged=true|have lodged a return
+government-super|call.0.temporary_visa_held=false|held no temporary visa
+government-super|call.0.non_concessional_within_cap=true|stayed within the non-concessional cap
+government-super|call.0.total_super_balance_below_cap=true|had a total super balance below the cap
+income-tests|call.0.fhss="0"|no first home super saver amount
+income-tests|call.0.personalSuper="0"|no deductible personal contributions
+income-tests|call.0.rentalLoss="0"|no rental loss
+lease|call.0.frequency="monthly"|monthly
+lease|call.0.timing="arrears"|in arrears
+lease|call.0.residual="0"|with no residual value guarantee or purchase option
+lease|call.0.prepaid="0"|nothing paid at commencement
+lease|call.0.incentives="0"|no incentives
+lease|call.0.restoration="0"|no restoration costs
+lodgment-required|call.0.residency.status="whole_year"|An Australian resident for the whole of
+lodgment-required|call.0.triggers.0="payg_withheld"|had an amount withheld under PAYG withholding from payments other than those the paragraph excludes
+lodgment-required|call.0.working_holiday_maker=null|as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve
+pension-minimum|call.0.days=365|for the whole year
+prepayments|call.0.taxpayer="other"|taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A)
+prepayments|call.0.business_expenditure=true|business
+prepayments|call.0.exclusion="none"|None of it is excluded expenditure
+prepayments|call.0.tax_shelter=false|none is under a tax shelter arrangement
+rd-tax-offset|call.0.base_rate_entity=false|that is not a base rate entity
+residency-days|result.days_183=true|So they are a resident under that test
+residency-days|call.2=false|as their usual place of abode is not outside Australia
+residency-days|result.exception_applies=false|the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply
+smsf-tax|call.0.complying_fund=true|complying
+smsf-tax|call.0.net_non_arms_length_income="0"|no non-arm's length income
+smsf-tax|call.0.no_tfn_contributions="0"|no contributions without a tax file number
+smsf-tax|call.0.newly_registered=false|neither newly registered
+smsf-tax|call.0.wound_up=false|nor wound up
+super-benefit-tax|call.0.recipient="member"|member
+super-benefit-tax|call.0.terminal_medical_condition=false|without a terminal medical condition
+super-benefit-tax|call.0.untaxed_plan_cap_used="0"|none of the untaxed plan cap used
+super-benefit-tax|call.0.service_before_july_1983=false|no part of its service period before the cut-off date in subsection 307-150(4)
+super-benefit-tax|call.0.disability_superannuation_benefit=false|not a disability superannuation benefit under section 307-145
+super-projection|call.0.sacrifice="0"|no salary sacrifice
+super-projection|call.0.afterTax="0"|after-tax contributions
+tax-invoice|call.0.issuer="supplier"|supplier
+tax-invoice|call.0.prices="inclusive"|including GST
+tax-invoice|call.0.rounding="invoice"|worked out by the total invoice rule
+trading-stock|call.0.entity="small_business_entity"|small business entity
+transfer-balance|call.1.previously_liable=false|As a first excess
+unused-leave|call.0.reason="normal"|On a normal termination
+unused-leave|call.0.annual="0"|with no unused annual leave
+workers-compensation|call.0.place="AU-NT"|In the Northern Territory
+alcohol-excise|call.0.lines.0.product="beer"|litres of beer
+alcohol-excise|call.0.lines.1.product="spirit"|litres of spirits
+alcohol-excise|call.0.lines.1.remission=true;call.0.duty_paid=false|a manufacturer eligible for the alcohol remission scheme
+borrowing-expenses|call.0.loans.0.loan_term_end="2045-07-02"|caps at five years from the day the money was borrowed
+contractor-employee|call.0.nonLabour="0";call.0.delegate=false;call.0.result=false;call.0.individual=true|The contract is wholly for their own labour, so section 12(3) of the super guarantee law makes them an employee
+fhss|call.0.mode="stated"|A first home super saver determination stating
+government-super|call.0.reportable_fringe_benefits_section_57a="0";call.0.reportable_fringe_benefits_other="0"|no reportable fringe benefits
+government-super|call.0.assessable_income="35000";call.0.assessable_fhss_released_amount="0";call.0.excess_concessional_contributions="0"|so a total income under section 8 of the co-contribution Act of
+income-tests|call.0.fringe57a="0"|from an employer not exempt under section 57A
+lease|call.0.frequency="monthly";call.0.rate="7.5"|a year compounded monthly
+pension-minimum|call.0.age=67;call.0.days=365|on that day
+prepayments|call.0.individual=false;call.0.taxpayer="other"|taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A)
+prepayments|call.0.chose_82kzmd=false;call.0.service_start="2026-03-01";call.0.service_end="2027-02-28"|it is spread by days over the eligible service period
+rd-tax-offset|result.nonRefundableOffset=1650000;result.taxOffset=1650000|gets a non-refundable R&D tax offset
+residency-days|call.0="2025-26";result.days_in_australia=229|part days in full
+smsf-tax|call.0.segregated_pension_income="0";call.0.exempt_proportion="0.25"|of which an actuary's certificate makes
+smsf-tax|call.0.australian_superannuation_fund=true;call.0.complying_fund=true|taxed at the complying fund rate
+super-benefit-tax|call.0.date_of_birth="1964-05-01";call.0.payment_date="2026-10-01"|and so past the age section 301-95 names
+super-benefit-tax|call.0.untaxed_plan_cap_used="0";result.maximumTax=12000;result.assessable=80000|so at most
+super-projection|call.0.discount="3.7"|the rate ASIC's calculator instrument assumes
+super-projection|checked="2026-11-19"|they are projected a year at a time from 2026-27
+tax-invoice|call.0.lines.0.treatment="taxable";call.0.lines.1.treatment="taxable";call.0.lines.2.treatment="taxable"|every supply taxable
+tax-invoice|result.gst=17;result.totalPrice=187;call.0.prices="inclusive"|is exactly one-eleventh of the total
+tax-invoice|result.totalPrice=187;call.0.recipient_business_number=""|as the total is under the amount at which the buyer's identity or ABN must be shown, it need not show them
+trading-stock|call.0.items.0.method="cost"|values one item at its cost of
+trading-stock|call.0.items.1.method="lowest";call.0.items.1.cost="12000";call.0.items.1.replacement_value="11500";call.0.items.1.market_selling_value="9000"|lower than its cost and replacement value
+trading-stock|call.0.simplified_choice=false;call.0.estimated_closing_value=null;call.0.opening_value="40000";result.closingValue=34000|The fall is more than paragraph 328-285(1)(b) allows for the simplified rules
+transfer-balance|call.1.events.0.kind="new_income_stream"|A retirement phase income stream of
+transfer-balance|call.1.events.1.kind="commutation"|a commutation of
+transfer-balance|call.1.events.2.kind="new_income_stream"|a new stream of
+deferred-tax|call.0.base_rate_entity=false|a company that is not a base rate entity
+deferred-tax|call.0.expected_rate="standard"|It expects not to be a base rate entity when its differences reverse
+deferred-tax|call.0.opening_expected_rate="standard"|for the prepayment at the same rate
+deferred-tax|call.0.items.0.label="Plant";call.0.items.0.class="asset"|Plant carried at
+deferred-tax|call.0.items.2.label="Prepayment";call.0.items.2.class="asset"|a prepayment, deducted when paid, carried at
+deferred-tax|call.0.items.1.label="Leave provision";call.0.items.1.class="liability"|a leave provision of
+deferred-tax|call.0.unrecognised_deductible="0";call.0.opening_unrecognised_deductible="0"|all of it recognised because future taxable profit is probable
+deferred-tax|call.0.unused_tax_losses="0";call.0.opening_unused_tax_losses="0"|and no tax losses
+deferred-tax|call.0.items.1.opening_tax_base="0";call.0.items.2.opening_tax_base="0"|$10,000 for the provision and $2,000 for the prepayment
+deferred-tax|call.0.outside_profit_or_loss=false|none of it outside profit or loss
+deferred-tax|call.0.year="2025-26";call.0.tax_offsets="0";call.0.non_assessable_income="0"|current tax of $30,000
+deferred-tax|checked="2026-11-22"|the rate in paragraph 23(2)(b) of the Income Tax Rates Act
+salary-dividend|call.0.baseRate=true|a base rate entity this year and on last year's figures
+salary-dividend|checked="2026-11-19"|an Australian resident with private patient hospital cover, no other income and no work-related deductions
+salary-dividend|checked="2026-11-19"|Income tax at the resident rates and the Medicare levy on that
+salary-dividend|call.0.other="0"|no other income
+salary-dividend|call.0.year="2026-27";result.taxable=187000|takes the standard deduction under section 25-130
+salary-dividend|result.credit=22000;result.ownerTax=32000|less the franking credit as a tax offset
+sole-trader-company|call.0.offset=true|that qualifies for the small business income tax offset
+sole-trader-company|result.smallBusinessOffset=1000|the most subsection 328-360(2) allows
+sole-trader-company|call.0.baseRate=true|Through a company that is a base rate entity this year and on last year's figures
+sole-trader-company|checked="2026-11-26"|in both structures an Australian resident with private patient hospital cover, no other income and no work-related deductions
+sole-trader-company|checked="2026-11-26"|of income tax and Medicare levy on the salary
+sole-trader-company|call.0.year="2026-27";result.salaryTax=9285|after the standard deduction under section 25-130 and the low income tax offset
+sole-trader-company|result.difference=-3656.77|less than the sole trader
+sole-trader-company|result.topUp=3848.23|more on the dividend grossed up under section 207-20 less its franking credit
+trust-streaming|call.0.beneficiaries.0.kind="individual"|Alex, an individual,
+trust-streaming|call.0.beneficiaries.1.kind="company"|Bea Pty Ltd, a company,
+trust-streaming|call.0.capital_gain_trust_income="100000";call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.capital_gain_entitled="0"|makes Alex specifically entitled to $100,000.00 of the gain
+trust-streaming|call.0.beneficiaries.0.franked_entitled="0";call.0.beneficiaries.1.franked_entitled="50000"|Bea Pty Ltd to $50,000.00 of the franked distributions
+trust-streaming|call.0.capital_gain_concessions="discount"|halved by the CGT discount
+trust-streaming|call.0.franked_deductions="0"|no deductions against the franked distributions
+trust-streaming|call.0.other_net_income="80000";call.0.other_trust_income="80000"|the other income all net income
+trust-streaming|result.trusteeAssessable=54285.71|the share no beneficiary is presently entitled to
+trust-streaming|checked="2026-11-26"|For 2026-27, a resident discretionary trust
+trust-streaming|checked="2026-11-26"|at the rate in subsection 12(9) of the Income Tax Rates Act
+trust-streaming|result.trusteeTaxAfterOffset=20142.86|of income tax after its share of the franking credits as a tax offset, before the Medicare levy that section 251S(1)(c) of ITAA 1936 adds on that share
+trust-streaming|call.0.beneficiaries.0.capital_gain_entitled="100000";call.0.beneficiaries.1.franked_entitled="50000"|the trust records each specific entitlement in time under section 115-228 for the gain and section 207-58 for the franked distributions
+trust-streaming|call.0.capital_gain_remaining="50000";result.b1Assessable=71714.29|Alex, with no other capital gains or losses, is assessed on
+wine-equalisation-tax|call.0.associated_producer=false|with no associated producer
+wine-equalisation-tax|call.0.dealings.1.kind="wholesale_sale"|price of a wholesale sale
+wine-equalisation-tax|call.0.dealings.0.kind="retail_sale";call.0.dealings.4.kind="own_use"|of wine used for tastings, both including wine tax and GST
+wine-equalisation-tax|checked="2026-11-22"|Wine tax is the rate in subsection 5-5(3)
+wine-equalisation-tax|call.0.dealings.2.kind="quoted_sale";call.0.dealings.3.kind="quoted_sale"|Sales under quote of
+wine-equalisation-tax|call.0.dealings.2.purchaser_intention="taxable_dealing"|its quote states a taxable dealing of the buyer's own
+wine-equalisation-tax|call.0.dealings.3.purchaser_intention="gst_free_supply"|its quote states a GST-free supply
+wine-equalisation-tax|call.0.rebate_claimed_earlier_in_year="0"|claimed no rebate earlier in the year
+wine-equalisation-tax|call.0.dealings.0.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.1.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.2.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.3.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true};call.0.dealings.4.rebate_conditions={"producer":true,"source_product_owned_85_percent":true,"container_and_trade_mark":true}|meets the ownership and container rules of subsection 19-5(1) for each dealing"#;
 
 /// Each site example states the conditions its figures rest on, each beside the case
 /// value it describes: the test fails when the words or that value change alone.

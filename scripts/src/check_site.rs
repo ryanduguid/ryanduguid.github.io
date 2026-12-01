@@ -568,7 +568,7 @@ impl Host for System<'_> {
     fn exe(&self) -> String {
         std::env::current_exe()
             .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_else(|_| "site-tools".into())
+            .unwrap_or_else(|_| "site-tools".into()) // LCOV_EXCL_LINE: cannot run in a passing suite: current_exe failing
     }
 
     fn build(&mut self) -> Result<PathBuf, String> {

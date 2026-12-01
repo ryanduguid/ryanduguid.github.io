@@ -292,3 +292,42 @@ fn the_command_needs_exactly_one_photo() {
         );
     }
 }
+
+#[test]
+fn a_missing_photo_is_named_in_the_error() {
+    let root = tempfile::tempdir().unwrap();
+    let photo = root
+        .path()
+        .join("cutout.png")
+        .to_string_lossy()
+        .into_owned();
+    let error = about_portrait::run(root.path(), std::slice::from_ref(&photo)).unwrap_err();
+    assert!(error.starts_with(&format!("{photo}: ")), "{error}");
+    assert!(!root.path().join(PAGE).exists());
+}
+
+/// The page is rewritten before the summary; a summary that cannot be written
+/// fails the command rather than reporting success.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_summary_that_cannot_be_written_fails_the_command() {
+    let root = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(root.path().join("about")).unwrap();
+    std::fs::create_dir_all(root.path().join("assets/fonts")).unwrap();
+    std::fs::write(root.path().join(FONT), font()).unwrap();
+    let photo = root.path().join("cutout.png");
+    std::fs::write(&photo, cutout(false)).unwrap();
+    let page = "<div class=\"about-portrait\" role=\"img\"><pre aria-hidden=\"true\">\nold art\n</pre></div>\n";
+    std::fs::write(root.path().join(PAGE), page).unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["render_about_portrait", photo.to_str().unwrap()])
+        .env("SITE_ROOT", root.path())
+        .stdout(std::fs::File::create("/dev/full").unwrap())
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("No space left on device"), "{stderr}");
+    let after = std::fs::read_to_string(root.path().join(PAGE)).unwrap();
+    assert!(!after.contains("old art"), "the page was rewritten first");
+}

@@ -555,3 +555,16 @@ fn the_cli_prints_each_note_and_reads_the_site_root_by_default() {
         )
     );
 }
+
+#[test]
+fn a_mailto_link_repeated_in_the_source_is_reported_once() {
+    let root = tempfile::tempdir().unwrap();
+    let source = r#"<a href="mailto:a@example.com">a</a> <a href="mailto:a@example.com">b</a>"#;
+    let findings = inspect_html("/", source, "<p></p>", root.path(), Some(BASE)).unwrap();
+    let mailto = findings
+        .failures
+        .iter()
+        .filter(|f| f.contains("a mailto link is not delivered intact"))
+        .count();
+    assert_eq!(mailto, 1, "{findings:?}");
+}
