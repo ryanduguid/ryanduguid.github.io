@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Eighty-three free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 1 December 2026, the newest of the calculators’ source checks.
 
-Search 82 calculators
+Search 83 calculators
 
 ## Pricing, planning and loans
 
@@ -67,6 +67,7 @@ Search 82 calculators
 - Capital gains tax calculator The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 - Crypto CGT calculator The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.
 - Small business CGT concessions checker Which of the 4 small business CGT concessions in Division 152 are open for one capital gain, each with the provision that decides it.
+- Book-to-tax calculator A company’s accounting profit reconciled to taxable income through permanent and temporary differences, with earlier tax losses under section 36-17.
 - Commercial debt forgiveness calculator How a forgiven commercial debt reduces tax losses, capital losses, expenditure and cost bases under Division 245.
 - TOFA accruals calculator Whether Division 230 applies under section 230-455, and a sufficiently certain gain or loss spread by compounding accruals across income years.
 - Instant asset write-off calculator Whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full: the cost limit from the dates and the deduction.
@@ -168,6 +169,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Commercial debt forgiveness calculator: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - TOFA accruals calculator: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/

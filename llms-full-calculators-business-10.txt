@@ -105,7 +105,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -121,7 +121,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -206,13 +206,13 @@ A $75.01 supply with no tax invoice: not claimable | 2025-26 credit time limit; 
 Assessed on the last day of the 4 years: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 28 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2025
 Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 29 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2025
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -314,7 +314,7 @@ ASIC code A53 | Annual review fee, special purpose company that is not a proprie
 ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
 ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -326,7 +326,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
@@ -391,7 +391,7 @@ An end before the start is refused | New South Wales, Wednesday 18 November 2026
 Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to Friday 1 October 2027 | 0 business days
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -404,7 +404,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
@@ -501,7 +501,7 @@ A sale to an associate is refused | Freehold, bought under the margin scheme, so
 A valuation for property acquired after 1 July 2000 is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, valuation $400,000.00, 200,000 of 2,000,000 | Refused: an approved valuation sets the margin only for property held since before 1 July 2000 (subsection 75-10(3)); use the consideration you paid for property acquired later
 A part larger than the whole is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, cost $400,000.00, 2,000,001 of 2,000,000 | Refused: this sale’s part cannot be more than the whole it is part of
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -513,7 +513,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -612,13 +612,13 @@ The armed services limit holds a couple member to $3,247.40 a year | Each member
 An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
 Financial assets above all assets are refused | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $400,000.01, assets $400,000.00 | Refused: financial assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10)
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -702,10 +702,10 @@ GSTR 2000/2’s ABC: $660 at 40% taxable, decreasing $24 | 2025-26 bad debt; sup
 GSTR 2000/2’s Isabella: recipient, $1,100 at 60% creditable, increasing $60 | 2025-26 bad debt; recipient, written off, $1,100.00, a creditable acquisition, not cash basis, special rule none, attributed, creditable purpose 60%, not reduced credit, not annually apportioned | increasing adjustment, $60.00
 A margin scheme supply is refused: Subdivision 136-B | 2025-26 bad debt; supplier, written off, $550.00, a taxable supply, not cash basis, special rule taxable at less than one eleventh, attributed | Refused: the supply or acquisition was taxable or creditable at less than 1/11 of the price, such as under the margin scheme: Subdivision 136-B works the adjustment (ss 136-30 to 136-45)
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/

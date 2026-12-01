@@ -1714,6 +1714,7 @@ const SHARED = [
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
+  'scripts/book-to-tax-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',
