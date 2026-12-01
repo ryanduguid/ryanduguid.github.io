@@ -68,6 +68,10 @@ The calculator refuses reversionary income streams, a child recipient’s cap, c
 
 The charge ended for 2021-22 and later years; the release needs every base rate of the contributions year, so 2026-27 is not yet worked. A partial release, ENCC tax on amounts not released and the interest on unpaid amounts are not covered. Confirm the result with your fund, the ATO or a registered tax agent before relying on it.
 
+## Worked example
+
+A retirement phase income stream of $1,600,000.00 started on 2 August 2017, a commutation of $1,630,000.00 on 7 September 2019 and a new stream of $1,640,000.00 on 12 October 2019 leave a transfer balance of $1,610,176.42 at 31 December 2019. Excess transfer balance earnings are credited daily, and against a $1,600,000.00 cap the excess is $10,176.42. As a first excess, the tax on $178.65 of those earnings is $26.80. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

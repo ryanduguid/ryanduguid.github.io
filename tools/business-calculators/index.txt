@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Seventy-nine free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 1 December 2026, the newest of the calculators’ source checks.
 
-Search 79 calculators
+Search 82 calculators
 
 ## Pricing, planning and loans
 
@@ -67,6 +67,8 @@ Search 79 calculators
 - Capital gains tax calculator The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 - Crypto CGT calculator The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.
 - Small business CGT concessions checker Which of the 4 small business CGT concessions in Division 152 are open for one capital gain, each with the provision that decides it.
+- Commercial debt forgiveness calculator How a forgiven commercial debt reduces tax losses, capital losses, expenditure and cost bases under Division 245.
+- TOFA accruals calculator Whether Division 230 applies under section 230-455, and a sufficiently certain gain or loss spread by compounding accruals across income years.
 - Instant asset write-off calculator Whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full: the cost limit from the dates and the deduction.
 - Impairment test calculator For one asset or cash-generating unit under AASB 136 in 2020-21 to 2026-27: value in use from pre-tax cash flows, the recoverable amount, the impairment loss and its allocation to goodwill first, then pro rata, no asset below its floor.
 - Deferred revenue calculator For one AASB 15 performance obligation satisfied over time in 2020-21 to 2026-27: revenue recognised to each period end by days elapsed, whole months or milestones reached, with the contract liability, contract asset and receivable.
@@ -99,6 +101,7 @@ Search 79 calculators
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
+- Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
@@ -165,6 +168,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- Commercial debt forgiveness calculator: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+- TOFA accruals calculator: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Impairment test calculator: https://duguid.com.au/tools/business-calculators/impairment-test/
 - Deferred revenue calculator: https://duguid.com.au/tools/business-calculators/deferred-revenue/
@@ -188,6 +193,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/

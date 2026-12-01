@@ -48,6 +48,10 @@ The calculator works one entity’s change in the value of its trading stock for
 
 The calculator does not work out an item’s cost, its market selling or replacement value, or the reasonable estimate: you enter them as established. It does not decide what is trading stock, and leaves out livestock, the special rules for natural increase, stock taken for private use (section 70-110), disposals outside the ordinary course of business (section 70-90), a change of ownership or residence, and stock in the course of manufacture. It takes up to 4 items or classes on this page and up to 500 through its tool. It refuses the choice where it is not open, and a value elected with no value given. Results are planning estimates: check them against your records and the ATO’s guidance.
 
+## Worked example
+
+For 2025-26, a small business entity whose trading stock was worth $40,000 at the start of the year values one item at its cost of $25,000 and another at its market selling value of $9,000, lower than its cost and replacement value. Its stock then closes at $34,000. The fall is more than paragraph 328-285(1)(b) allows for the simplified rules, so subsection 70-35(3) gives a deduction of $6,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -59,10 +63,10 @@ Cost and the lowest value: a $6,000 decrease, the choice not open | 2025-26; a s
 A small business within $5,000 chooses not to account for the change | 2025-26; a small business entity; opening value $36,000.00; 2 items on hand; choosing not to account for the change | Closing value $36,000.00, assessable increase $0.00, deduction $0.00
 An obsolescence value below all 3: an increase | 2025-26; a small business entity; opening value $20,000.00; 2 items on hand | Closing value $27,000.00, assessable increase $7,000.00, deduction $0.00
 
-One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 79 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

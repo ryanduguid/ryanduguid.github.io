@@ -14,6 +14,7 @@ import { gstFoodRetailerTool } from './webmcp-gst-food-retailer.mjs';
 import { helpToBuyTool } from './webmcp-help-to-buy.mjs';
 import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
+import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -176,7 +177,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
       + 'by Division 6E present entitlement; capital gains streamed under Subdivision 115-C and franked distributions and '
       + 'franking credits under Subdivision 207-B ITAA 1997 to beneficiaries specifically entitled, the rest by adjusted '
       + 'Division 6 percentage, with the rateable reduction; and the trustee\'s s 99A assessment at 45% with its franking '
-      + 'credit offset. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice.',
+      + 'credit offset, as income tax before the Medicare levy. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice.',
     inputSchema: record({
       otherTrustIncome: text('signedCost', 'Trust income other than the capital gain and franked distributions, after expenses charged against it, AUD (may be negative).'),
       otherNetIncome: text('signedCost', 'Net income other than the capital gain, franked distributions and franking credits, AUD (may be negative).'),
@@ -216,7 +217,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS' | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
  *   | 'gstCorrection' | 'GST_CORRECTION_YEARS'
  *   | 'helpToBuy' | 'HELP_TO_BUY_YEARS' | 'HELP_TO_BUY_AREAS' | 'HELP_TO_BUY_FACTS'
- *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'>} calculate
+ *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -232,5 +234,6 @@ export function businessCohortETools(kit, calculate) {
     'tourist-refund': touristRefundTool(kit, calculate),
     'deferred-revenue': deferredRevenueTool(kit, calculate),
     'impairment-test': impairmentTestTool(kit, calculate),
+    'tofa-accruals': tofaAccrualsTool(kit, calculate),
   };
 }

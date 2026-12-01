@@ -644,6 +644,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.thinCapitalisationResult(value, aud);
             showTables(result.tables);
             break;
+          case 'debt-forgiveness':
+            result = calculate.debtForgivenessResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'tourist-refund':
             result = calculate.touristRefundResult(value, aud);
             showTables(result.tables);
@@ -744,11 +748,18 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;
+          case 'payroll-tax-group':
+            result = calculate.payrollGroupResult(value, aud);
+            break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
           case 'crypto-cgt':
             result = calculate.cryptoCgtResult(value, aud);
+            break;
+          case 'tofa-accruals':
+            result = calculate.tofaResult(value, aud);
+            showTables(result.tables);
             break;
           case 'prepayments':
             result = calculate.prepaymentsResult(value, aud);

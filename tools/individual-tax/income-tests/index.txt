@@ -39,6 +39,10 @@ The calculator works the measures only. It does not decide whether an offset, th
 
 It does not add a spouse’s income, work out family tax benefit or child care subsidy income, which also count a partner’s, or the Commonwealth Seniors Health Card income test, which Services Australia applies. It takes each amount as you enter it: it does not decide what is a reportable fringe benefit, target foreign income or a tax-free pension, or work out excess concessional contributions. Confirm the figures with the ATO’s income tests calculator or a registered tax agent.
 
+## Worked example
+
+A person has $50,420 of taxable income and no first home super saver amount, $4,560 of reportable fringe benefits from an employer not exempt under section 57A, $15,000 of reportable employer super contributions and no deductible personal contributions. With a $1,250 net financial investment loss and no rental loss and $2,580 of exempt foreign employment income, their study and training support loan repayment income is $73,810. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

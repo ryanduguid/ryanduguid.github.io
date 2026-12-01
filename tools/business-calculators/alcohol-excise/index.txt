@@ -46,6 +46,10 @@ The calculator works the excise duty on beer, spirits, brandy and other excisabl
 
 The calculator does not cover wine, which bears wine equalisation tax, imported goods, which bear customs duty, tobacco, fuel, concessional spirit under subitems 3.5 to 3.8, or liquor made for non-commercial purposes. It does not decide whether a manufacturer meets the remission’s independence, 70% and still tests, or whether a business holds a licence or periodic settlement permission. It holds no rate for goods entered after 31 January 2027, before the next indexation was published, and refuses a labelled strength that would move the goods to another subitem. It takes up to 3 lines on this page and up to 1,000 through its tool. Results are planning estimates: check them against your excise returns and the ATO’s guidance.
 
+## Worked example
+
+In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000 litres of beer at 4.8% alcohol in 50-litre containers on 1 September 2026 and 400 litres of spirits at 40% on 15 October 2026. At the rates in force on those dates, with beer taxed only on its alcohol above the threshold strength, the excise duty is $25,542.67; claiming the full remission on the spirits, with none of the year's remission cap used, leaves $7,918.67 to pay. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -57,10 +61,10 @@ Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 l
 Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
 The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
-One of the 79 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 79 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -316,7 +316,7 @@ export function trustStreamingResult(value, aud) {
   const rows = [['Net income of the trust', aud(r.amounts.netIncome)], ['Division 6E net income, shared by present entitlement', aud(r.amounts.division6ENetIncome)],
     ['Beneficiaries’ assessable income from the trust, together', aud(r.beneficiaries.reduce((s, b) => s + b.assessable, 0))],
     [`Trustee assessed under ${t.provision ?? 'section 99A'}, no beneficiary presently entitled`, aud(t.assessable)],
-    ['Trustee’s tax at 45%', aud(t.tax)], ['Less the trustee’s franking credit offset', aud(t.offset)], ['Trustee’s tax after the offset', aud(t.taxAfterOffset)]];
+    ['Trustee’s tax at 45%', aud(t.tax)], ['Less the trustee’s franking credit offset', aud(t.offset)], ['Trustee’s income tax after the offset (before the Medicare levy)', aud(t.taxAfterOffset)]];
   const tables = {
     beneficiaries: [...r.beneficiaries.map((b) => [b.name, aud(b.division6), aud(b.extraCapitalGain), aud(b.netCapitalGain), aud(b.attributableFranked),
       aud(b.frankingCredit), aud(b.assessable)]),

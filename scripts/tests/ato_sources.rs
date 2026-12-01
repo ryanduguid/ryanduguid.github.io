@@ -705,8 +705,8 @@ fn the_issue_lists_answers_to_recheck_apart_from_pages_that_could_not_be_read() 
         },
         true,
     );
-    assert!(body.contains("1 need accounting answers rechecked, 0 could not be read"));
-    assert!(body.contains(&format!("## Answers to recheck\n\n- {PAGE}: updated 2026-10-15, after the answers to questions 6 were checked; recheck them. Cited in:")));
+    assert!(body.contains("1 need accounting answers or rate rows rechecked, 0 could not be read"));
+    assert!(body.contains(&format!("## Answers and rate rows to recheck\n\n- {PAGE}: updated 2026-10-15, after the answers to questions 6 were checked; recheck them. Cited in:")));
     assert!(!body.contains("## Pages that could not be read"));
 }
 
@@ -736,7 +736,7 @@ fn the_issue_lists_dead_links_apart_from_pages_that_could_not_be_read() {
         },
         true,
     );
-    assert!(body.contains("1 returned HTTP 404 or 410 (dead links), 0 need accounting answers rechecked, 1 could not be read"));
+    assert!(body.contains("1 returned HTTP 404 or 410 (dead links), 0 need accounting answers or rate rows rechecked, 1 could not be read"));
     assert!(body.contains(&format!("## Dead links\n\nRepoint each citation of these pages in every file listed.\n\n- {PAGE}-gone: HTTP 404. Cited in: `tools/a/index.html`")));
     assert!(body.contains(&format!(
         "## Pages that could not be read\n\n- {PAGE}-slow: navigation timed out."
@@ -1485,7 +1485,7 @@ fn sort_moves_lists_permanent_redirects_and_keeps_the_rest_as_notes() {
 #[test]
 fn the_issue_body_lists_each_finding_with_its_citing_files_and_names_no_local_path() {
     let body = render_issue(&findings(), true);
-    assert!(body.starts_with("The weekly ATO source sweep of 2026-10-19 read 370 pages: 1 changed substantively, 1 changed with nothing to review, 0 returned HTTP 404 or 410 (dead links), 0 need accounting answers rechecked, 1 could not be read and 2 cited URLs redirect permanently."));
+    assert!(body.starts_with("The weekly ATO source sweep of 2026-10-19 read 370 pages: 1 changed substantively, 1 changed with nothing to review, 0 returned HTTP 404 or 410 (dead links), 0 need accounting answers or rate rows rechecked, 1 could not be read and 2 cited URLs redirect permanently."));
     assert!(body.contains(&format!("### {PAGE}\n\nChanged since the previous run. Cited in: `ryanduguid.github.io/rates/index.html`\n\nLast updated moved from 2 May 2026 to 1 May 2026.")));
     assert!(body.contains("<details><summary>Changed lines</summary>\n\n```diff\n- The rate for the September quarter is 11.36%.\n+ The rate for the September quarter is 11.36%.!\n```\n\n</details>"));
     assert!(body.contains(&format!("## Pages that could not be read\n\n- {PAGE}-old: PermissionError: (local path). Cited in: no file")));

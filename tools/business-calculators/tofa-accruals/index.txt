@@ -1,0 +1,86 @@
+# TOFA accruals calculator: Division 230 compounding accruals
+
+Source: https://duguid.com.au/tools/business-calculators/tofa-accruals/
+
+> Test whether Division 230 applies (section 230-455), then spread a sufficiently certain gain or loss by compounding accruals across income years.
+
+# TOFA accruals calculator
+
+Spread a sufficiently certain TOFA gain or loss under Division 230.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The arrangement and its benefits
+
+Day you start to have the arrangement Last day of its life
+
+Income year you start to have the arrangement 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+Length of each interval in months 12 6 4 3 2 1 11 10 9 8 7 5
+
+Financial benefits: date | amount, received positive and provided negative2021-07-01 | -10000.00 2025-06-30 | 20736.00
+One benefit a line: date | amount. Date each on the start day or an interval’s last day; benefits on one day are added.
+
+How the gain or loss is spread Compounding accruals Straight line over days, as an approximation The effective interest method (section 230-140)
+
+A straight line’s results approximate compounding accruals over this life No, or not established Yes
+
+You choose the accruals method for this gain or loss Yes No
+
+You are An individual A superannuation entity or fund, or a managed investment scheme An ADI, a securitisation vehicle or a registered financial sector entity Another entity, such as a company or trust
+
+Aggregated turnover for the tested year (AUD) Value of your assets for that year (AUD) Value of your financial assets for that year (AUD)
+
+The arrangement is a qualifying security Yes No
+
+You failed the section 230-455 size test for an earlier income year No Yes
+
+An election under section 230-455(7) covers this arrangement No Yes
+
+An elective method you have chosen None Fair value Foreign exchange retranslation Hedging financial arrangement Reliance on financial reports Portfolio fees
+
+Calculate
+
+Enter only benefits that are sufficiently certain when you start to have the arrangement, assuming you hold it for its life. The tested year, measured at its end, is the income year before the one you start to have the arrangement in, or the start year if you came into existence in it; value assets and financial assets under section 230-455(5). An individual omits the 3 figures and the earlier test.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding. Overall gain or loss $10,736.00 Rate of return per interval 20.0000000000% Gain or loss for 2021-22 $2,000.00 Gain or loss for 2022-23 $2,400.00 Gain or loss for 2023-24 $2,880.00 Gain or loss for 2024-25 $3,456.00
+
+## How the TOFA accruals calculator works
+
+The calculator first tests whether Division 230 applies. Section 230-455(1) keeps it off an individual’s arrangement, and off a smaller entity’s (under the asset or turnover limits of subsections (2) to (4) for its kind), when the arrangement ends within 12 months or is not a qualifying security, unless a subsection (7) election covers it or the entity failed its test in an earlier year (subsection (9)). Where it applies, the accruals method spreads the overall gain or loss, the benefits received less those provided, from the start to the end of the arrangement’s life. It finds the one rate of return per interval at which the benefits balance, applies it to each interval’s opening balance and gives the last interval what remains, then rounds each interval to the cent on the running total so the parts add to the whole. An interval that straddles 30 June is split between the 2 income years by days.
+
+The accruals method applies to an overall gain or loss that you choose to spread, or where section 230-100(4)’s conditions hold: you are an individual or an entity under any of the limits of section 230-455(2) to (4), whatever its kind, the arrangement is a qualifying security and no subsection (7) election applies. As compiled, subsection (4) speaks of particular gains under subsections (3) and (3A); the worksheet reads paragraph (2)(c)’s reference to it as those conditions being met. An election under section 230-455(7) applies only to arrangements you start to have after the start of the year you make it (subsection (6)(b)): answer yes only if it covers this one.
+
+## What the TOFA accruals calculator does not cover
+
+The calculator does not decide whether the gain or loss, or any benefit, is sufficiently certain (sections 230-105 and 230-115): enter only the benefits you are sufficiently certain to provide or receive. It refuses the elective methods of Subdivisions 230-C to 230-F, the effective interest method, a benefit dated inside an interval, first or last intervals shorter than the rest, benefits that change sign more than once, a rate of -75% or less, or 300% or more, an interval, and an overall gain or loss you have not chosen to spread where subsection (4) does not apply. It does not test whether the arrangement is a financial arrangement, or whether it is a qualifying security, a term with the meaning in Division 16E of Part III of the Income Tax Assessment Act 1936 (section 995-1 of the 1997 Act). Of the exceptions in Subdivision 230-H it tests only section 230-455: not section 230-450’s short-term arrangements involving a non-money amount, section 230-460’s leases, partnership and trust interests, insurance policies, guarantees and other rights and obligations, or sections 230-465 to 230-481. It reads a subsection (7) election that does not cover this arrangement as none, though section 230-100(4)(c) asks only whether you have made one. It does not apply particular gains or losses (section 230-100(3) and (3A)), the realisation method (section 230-180), running balancing adjustments (section 230-175), re-estimation and reassessment (sections 230-185 to 230-200), balancing adjustments on ceasing to have the arrangement (Subdivision 230-G), foreign currency or a single benefit’s notional principal (section 230-135(6A)). It takes up to 361 benefits and 360 intervals.
+
+## Worked example
+
+An entity with aggregated turnover of $150,000,000 lends $10,000 on 1 July 2021 and is to receive $20,736 on 30 June 2025: a sufficiently certain gain of $10,736, which Division 230 spreads by compounding accruals at 20% an interval. Its turnover is over the section 230-455(4) limit, so the Division applies, and its gain for 2021-22 is $2,000. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: TOFA accruals calculator
+
+Case | Inputs | Result
+A $10,000 loan repaid with $20,736 after 4 years: $10,736 spread at 20% a year | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Provided $10,000.00, received $20,736.00, overall gain or loss $10,736.00, first income year $2,000.00, rate of return 0.200000000000 per interval
+The borrower’s side of the same loan: a $10,736 loss | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Provided $20,736.00, received $10,000.00, overall gain or loss -$10,736.00, first income year -$2,000.00, rate of return 0.200000000000 per interval
+Straight line over days instead, its results stated to approximate compounding | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; straight line | Provided $10,000.00, received $20,736.00, overall gain or loss $10,736.00, first income year $2,682.16, rate of return 0.200000000000 per interval
+A bond bought at $950 with $50 coupons, repaid at $1,050: $200 spread at 6.9% | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 4 financial benefits from 2021-07-01 to 2024-06-30 in 12-month intervals, a qualifying security; compounding | Provided $950.00, received $1,150.00, overall gain or loss $200.00, first income year $65.57, rate of return 0.069018424518 per interval
+A smaller entity’s arrangement that is not a qualifying security, assets a cent under $300 million: Division 230 does not apply | 2021-22; another entity with aggregated turnover of $1,000,000.00, assets of $299,999,999.99 and financial assets of $500,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding | Division 230 does not apply
+Assets of exactly $300 million: outside section 230-455(4), so Division 230 applies | 2021-22; another entity with aggregated turnover of $1,000,000.00, assets of $300,000,000.00 and financial assets of $500,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding | Provided $10,000.00, received $20,736.00, overall gain or loss $10,736.00, first income year $2,000.00, rate of return 0.200000000000 per interval
+A benefit dated inside an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: financial benefit 2: falls inside an interval; the amount the rate applies to must then have regard to its timing (s 230-135(6)), which this worksheet does not apply. Date each benefit on start or an interval's last day
+A rate of return of exactly 300% an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: the rate of return per interval falls outside -75% to 300%, the bounds of this worksheet
+
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -85,8 +85,11 @@ const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
+const tofa = { ...business, file: 'assets/tofa-accruals.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
+const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
+const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -94,6 +97,7 @@ const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
+const debtForgivenessEngine = { ...business, file: 'assets/debt-forgiveness.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
@@ -978,21 +982,24 @@ const MUTATIONS = [
   { ...fhog, name: 'FHOG an established home gets the grant', find: "home === 'established' ? rule.established ?? 0 : rule.amount", replace: 'rule.amount' },
   { ...fhog, name: 'FHOG the Qld and WA cap value is ignored', find: 'if (limit !== undefined && tested > limit) {', replace: 'if (limit !== undefined && dollars > limit) {' },
   { ...fhog, name: 'FHOG a home bought takes a lower cap value', find: 'Math.max(dollars, capDollars)', replace: 'capDollars' },
-  { ...fhog, name: 'FHOG a home built takes the greater of total and cap value', find: "home === 'built' ? capDollars :", replace: 'false ? capDollars :' },
+  { ...fhog, name: 'FHOG a Qld or WA home built takes the greater of total and cap value', find: "const greater = place === 'AU-NSW' || home === 'bought';", replace: 'const greater = true;' },
+  { ...fhog, name: 'FHOG a NSW home built tests the cap value alone', find: "const greater = place === 'AU-NSW' || home === 'bought';", replace: "const greater = home === 'bought';" },
+  { ...fhog, name: 'FHOG a missing NSW, Qld or WA cap value reads as the total value tested', find: ": place === 'AU-VIC' ? 'the total value'", replace: ": true ? 'the total value'" },
+  { ...fhog, name: 'FHOG a capped result says nothing of what was tested', find: 'if (limit !== undefined) {\n    out.capTested', replace: 'if (false) {\n    out.capTested' },
+  { ...fhog, name: 'FHOG the page drops what the cap tested', find: "r.capTested === 'none' ? r.cap : `${r.cap}, tested on ${r.capTested}`", replace: 'r.cap' },
   { ...fhog, name: 'FHOG the cap value feeds the grant', find: 'return { ...out, grant: consideration, cap,', replace: 'return { ...out, grant: Math.min(tested, amount), cap,' },
-  { ...fhog, name: 'FHOG a cap value taken outside Qld and WA', find: "if (capDollars !== undefined && place !== 'AU-QLD' && place !== 'AU-WA') {", replace: 'if (false) {' },
+  { ...fhog, name: 'FHOG a cap value taken outside NSW, Qld and WA', find: "if (capDollars !== undefined && place !== 'AU-NSW' && place !== 'AU-QLD' && place !== 'AU-WA') {", replace: 'if (false) {' },
+  { ...fhog, name: 'FHOG NSW refuses the cap value', find: "place !== 'AU-NSW' && place !== 'AU-QLD'", replace: "place !== 'AU-QLD'" },
+  { ...fhog, name: 'FHOG NSW tests the cap on the price alone', find: 'capDollars === undefined ? dollars :', replace: "capDollars === undefined || place === 'AU-NSW' ? dollars :" },
   { ...fhog, name: 'FHOG NT established home window a day late', find: "to: '2025-09-30', amount: 50000, established: 10000", replace: "to: '2025-10-01', amount: 50000, established: 10000" },
-  { ...fhog, name: 'FHOG NT established home at $50,000', find: 'established: 10000, lesser: true', replace: 'established: 50000, lesser: true' },
+  { ...fhog, name: 'FHOG NT established home at $50,000', find: 'established: 10000 }', replace: 'established: 50000 }' },
   { ...fhog, name: 'FHOG NT established home value taken as a cap', find: "home === 'bought' ? rule.bought : undefined;", replace: "home === 'bought' ? rule.bought : rule.established;" },
-  { ...fhog, name: 'FHOG Victoria pays the amount on a smaller consideration', find: 'bought: 750000, built: 750000, lesser: true }', replace: 'bought: 750000, built: 750000 }' },
-  { ...fhog, name: 'FHOG Western Australia pays the amount on a smaller consideration', find: 'north: 1000000, lesser: true }] }', replace: 'north: 1000000 }] }' },
-  { ...fhog, name: 'FHOG NT pays the amount on a smaller consideration', find: "to: '2027-09-30', amount: 50000, lesser: true", replace: "to: '2027-09-30', amount: 50000" },
   { ...fhog, name: 'FHOG a Victorian home built tests land and building against the cap', find: "if (place === 'AU-VIC' && home === 'built' && price === undefined) {", replace: 'if (false) {' },
   { ...fhog, name: 'FHOG a value at the cap is refused the grant', find: 'tested > limit) {', replace: 'tested >= limit) {' },
   { ...fhog, name: 'FHOG a home built needs no contract fact', find: "(f === 'contract' ? home === 'built'", replace: "(f === 'contract' ? false" },
   { ...fhog, name: 'FHOG Western Australia assumes south', find: "if (place === 'AU-WA' && typeof north !== 'boolean') throw", replace: 'if (false) throw' },
-  { ...fhog, name: 'FHOG Tasmania pays the amount on a smaller consideration', find: "amount: 20000, lesser: true", replace: 'amount: 20000' },
   { ...fhog, name: 'FHOG a home built takes the lesser of its total value', find: "if (home === 'built' && price === undefined) throw", replace: 'if (false) throw' },
+  { ...fhog, name: 'FHOG a consideration below the grant gets the grant', find: 'if (consideration < amount) {', replace: 'if (false) {' },
   { ...fhog, name: 'FHOG the lesser of the consideration ignored', find: 'return { ...out, grant: consideration, cap,', replace: 'return { ...out, grant: rule.amount, cap,' },
   { ...fhog, name: 'FHOG a home built ignores its contract price', find: 'const consideration = price ?? dollars;', replace: 'const consideration = dollars;' },
   { ...fhog, name: 'FHOG a contract price at the grant takes the lesser', find: 'if (consideration < amount) {', replace: 'if (consideration <= amount) {' },
@@ -1282,6 +1289,19 @@ const MUTATIONS = [
   { ...cryptoEngine, name: 'Crypto swap parcel from the day after', find: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date);', replace: 'received = readHolding(`disposal ${n}, received`, /** @type {Record<string, unknown>} */ (given), date + 1);' },
   { ...cryptoEngine, name: 'Crypto page refuses a leading point', find: ".replace(/^(-?)\\.(?=\\d)/, (_, sign) => `${sign}0.`)", replace: '' },
   { ...cryptoEngine, name: 'Crypto page units limit allows a fraction over', find: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent)', replace: 'dec.coefficient <= 10n ** BigInt(12 - dec.exponent) + 1n' },
+  { ...payrollGroup, name: 'Payroll tax group control at 50% exactly', find: 'cmp(fraction(item.percent), HALF) > 0', replace: 'cmp(fraction(item.percent), HALF) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group NSW threshold $1,250,000', find: "case 'nsw': return [whole(1200000)", replace: "case 'nsw': return [whole(1250000)" },
+  { ...payrollGroup, name: 'Payroll tax group Victorian phase-out at a third', find: 'div(over(3000000), whole(2))', replace: 'div(over(3000000), whole(3))' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland $1 in $8', find: 'div(over(1300000), whole(7))', replace: 'div(over(1300000), whole(8))' },
+  { ...payrollGroup, name: 'Payroll tax group SA phased rate at 5%', find: 'coefficient * 495n', replace: 'coefficient * 500n' },
+  { ...payrollGroup, name: 'Payroll tax group WA deduction needs a designated employer', find: "dge !== null || place === 'wa'", replace: 'dge !== null' },
+  { ...payrollGroup, name: 'Payroll tax group liable at the threshold itself', find: 'floored && cmp(gaw, whole(Number(shown.threshold))) <= 0', replace: 'floored && cmp(gaw, whole(Number(shown.threshold))) < 0' },
+  { ...payrollGroup, name: 'Payroll tax group SA freed only under its $600,000 deduction', find: 'cmp(gaw, whole(Number(shown.threshold)))', replace: 'cmp(gaw, base)' },
+  { ...payrollGroup, name: 'Payroll tax group Victorian group under the threshold liable', find: "(Vic)', sections: HARMONISED, nil: true", replace: "(Vic)', sections: HARMONISED, nil: false" },
+  { ...payrollGroup, name: 'Payroll tax group Tasmanian top bracket at $2,000,000', find: 'cmp(gaw, whole(2000000)) > 0', replace: 'cmp(gaw, whole(2000000)) >= 0' },
+  { ...payrollGroup, name: 'Payroll tax group Queensland excess past a member\'s wages', find: 'least(left, persons[p].taxable)', replace: 'left' },
+  { ...payrollGroupPage, name: 'Payroll tax group page takes blank interstate wages as nil', find: 'r.group.includes(p.id) && p.interstate_wages === undefined', replace: 'false' },
+  { ...payrollGroupPage, name: 'Payroll tax group page asks only the engine', find: 'const r = payrollTaxGroupStated(input);', replace: 'const r = payrollTaxGroup(input);' },
   { ...prepaidEngine, name: 'Prepayments $1,000 exclusion inclusive', find: "const excluded = exclusion !== 'none' || expenditure < EXCLUDED_BELOW;", replace: "const excluded = exclusion !== 'none' || expenditure <= EXCLUDED_BELOW;" },
   { ...prepaidEngine, name: 'Prepayments 12-month rule over 13 months', find: 'end <= monthsEnd(start, 12)', replace: 'end <= monthsEnd(start, 13)' },
   { ...prepaidEngine, name: 'Prepayments apportioned without the running total', find: 'const running = (2n * f.expenditure * counted + total) / (2n * total);', replace: 'const running = (f.expenditure * counted) / total;' },
@@ -1370,6 +1390,14 @@ const MUTATIONS = [
   { ...deferredTaxEngine, name: 'Deferred tax unscheduled rate change accepted', find: 'if (openingRate !== closingRate && applicable !== closingRate && (openingLiability !== 0n || openingAsset !== 0n)) {', replace: 'if (false) {' },
   { ...deferredTaxEngine, name: 'Deferred tax half up taken as half down', find: 'const q = (2n * a + b) / (2n * b);', replace: 'const q = (2n * a + b - 1n) / (2n * b);' },
   { ...deferredTaxEngine, name: 'Deferred tax unrecognised above deductible allowed', find: 'if (unrec > ded + loss) {', replace: 'if (unrec > ded + loss + 1000000n) {' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness share rounded down', find: '(2n * gross + BigInt(x.debtors)) / (2n * BigInt(x.debtors))', replace: 'gross / BigInt(x.debtors)' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness offset above the value leaves a negative gross', find: 'x.applies && x.value.cents > x.offset.cents ?', replace: 'x.applies ?' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness on a debt that does not apply', find: 'x.applies && x.value.cents > x.offset.cents ?', replace: 'x.value.cents > x.offset.cents ?' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness provisional amount below nil', find: 'share > x.brought ? share - x.brought : 0n', replace: 'share - x.brought' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness creditor may not forgo the whole provisional amount', find: 'if (x.forgone.cents > provisional) {', replace: 'if (x.forgone.cents >= provisional) {' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness associates not last', find: '[...bases.filter((x) => x.tag === 0), ...bases.filter((x) => x.tag === 1)]', replace: 'bases' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness net capital losses before tax losses', find: '[losses, capital, spend, ordered].map((class_) => {\n    const r = reduce(left, class_);\n    left -= r.applied;\n    return r;\n  });\n  const [tl, ncl, ex, cb]', replace: '[capital, losses, spend, ordered].map((class_) => {\n    const r = reduce(left, class_);\n    left -= r.applied;\n    return r;\n  });\n  const [ncl, tl, ex, cb]' },
+  { ...debtForgivenessEngine, name: 'Debt forgiveness items taken last first', find: 'const each = list.map((x) => {\n    const take = rest < x.amount.cents ? plain(rest) : x.amount;\n    rest -= take.cents;\n    return take;\n  });', replace: 'const each = [...list].reverse().map((x) => {\n    const take = rest < x.amount.cents ? plain(rest) : x.amount;\n    rest -= take.cents;\n    return take;\n  }).reverse();' },
   { ...asic, name: 'ASIC month counted from the due date itself', find: 'const start = new Date((due + 1) * DAY);', replace: 'const start = new Date(due * DAY);' },
   { ...asic, name: 'ASIC month ends on the same day number next month', find: 'if (corresponding <= length) return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), corresponding) / DAY - 1;', replace: 'if (corresponding <= length) return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), Math.min(new Date(due * DAY).getUTCDate(), length)) / DAY;' },
   { ...asic, name: 'ASIC month with no corresponding day ends a day early', find: 'return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), length) / DAY;', replace: 'return Date.UTC(next.getUTCFullYear(), next.getUTCMonth(), length) / DAY - 1;' },
@@ -1635,6 +1663,23 @@ const MUTATIONS = [
   { ...impairment, name: 'Impairment lower of FVLCD and value in use', find: 'const fairWins = fair && cmp(fair, viu) > 0;', replace: 'const fairWins = fair && cmp(fair, viu) < 0;' },
   { ...impairment, name: 'Impairment shares rounded one by one', find: 'out[i] = cents(sub(now, shown));', replace: 'out[i] = cents(/** @type {Q} */ (share[i]));' },
   { ...impairment, name: 'Impairment rate of 100% refused', find: 'cmp(rate, ONE) > 0', replace: 'cmp(rate, ONE) >= 0' },
+  { ...tofa, name: 'TOFA intervals of 13 months', find: 'months > 12)', replace: 'months > 13)' },
+  { ...tofa, name: 'TOFA s 230-455(4) assets limit inclusive', find: 'assets < 300n * MILLION', replace: 'assets <= 300n * MILLION' },
+  { ...tofa, name: 'TOFA s 230-455(3) turnover limit inclusive', find: 'turnover < 20n * MILLION', replace: 'turnover <= 20n * MILLION' },
+  { ...tofa, name: 'TOFA 12-month arrangement counted as longer', find: '<= monthsEnd(t.start, 12)', replace: '< monthsEnd(t.start, 12)' },
+  { ...tofa, name: 'TOFA earlier failed test read for an individual', find: '!elected && !individual && flag', replace: '!elected && flag' },
+  { ...tofa, name: 'TOFA remainder given to the second-last interval', find: 'i === net.length - 2 ?', replace: 'i === net.length - 3 ?' },
+  { ...tofa, name: 'TOFA rate bound above 300%', find: 'dec(\'4\')', replace: 'dec(\'5\')' },
+  { ...tofa, name: 'TOFA straight line over one day fewer', find: 'int(end - t.start + 1)', replace: 'int(end - t.start)' },
+  { ...tofa, name: 'TOFA income years of 2 years', find: '`${y + 1}-07-01`', replace: '`${y + 2}-07-01`' },
+  { ...tofa, name: 'TOFA cents not by running total', find: 'centsText(now - before,', replace: 'centsText(now,' },
+  { ...tofa, name: 'TOFA negative nil shown as nil', find: 'now === before && nowNegative && !beforeNegative', replace: 'false' },
+  { ...tofa, name: 'TOFA subsection (4) despite an election', find: ' && !flag(value(\'division_230_election\'), \'division_230_election\');', replace: ';' },
+  { ...tofa, name: 'TOFA benefit on the start day refused', find: 'day === t.start ? 0 : -1', replace: '-1' },
+  { ...tofa, name: 'TOFA 13-month arrangement counted as short', find: '<= monthsEnd(t.start, 12)', replace: '<= monthsEnd(t.start, 13)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
+  { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
+  { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1653,6 +1698,7 @@ const SHARED = [
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
+  'scripts/tofa-accruals-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',
@@ -1684,6 +1730,8 @@ const SHARED = [
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
+  'scripts/payroll-tax-group-engine-differential.json',
+  'scripts/debt-forgiveness-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
   'scripts/deferred-revenue-engine-differential.json',

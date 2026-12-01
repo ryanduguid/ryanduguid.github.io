@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "4dee939f203f2071fe1bd9b7d1cbbce2e9d04771f598e17fa5c5d04d020804dc"
+      "94e365f56c4c5d199cd3a5d6c286ed3aa1c1f75d21974019785c34ede8414e2b"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -39,7 +39,7 @@
       "58a9145793be4bf0f6a0a14bac408aedc6a3e079412c23da21984fe38042c532"
     ],
     "index.html": [
-      "ca372345939b942e18d7df02249c88aaca62ac6ec8b9f247ffce9ff0748b43d7"
+      "452409c518e0905622f04fe75580a64c7d0ba92792e7367997c6490b22a580ff"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -173,6 +173,9 @@
     "tools/business-calculators/crypto-cgt/index.html": [
       "54aecd6ae5149fd175c67932e41d4b20ffc247c802d1c0dd167a48ad3d39e1e3"
     ],
+    "tools/business-calculators/debt-forgiveness/index.html": [
+      "ad85192863dad42a6aca434c04077e856604dd7642d6655517ae76fd9f1bcfe8"
+    ],
     "tools/business-calculators/deferred-revenue/index.html": [
       "22fcc505a9abdd6ae6f41295ecea124dd2b281549ff9e379c8d12bbbe113c1aa"
     ],
@@ -210,13 +213,13 @@
       "07e42ba739f6d623f294db90379905130f183fd1ffddcf1d2a110a72126e35b3"
     ],
     "tools/business-calculators/first-home-owner-grant/index.html": [
-      "a9a6f2f893d3289d5ce70307636441f4fecba8aede440cb69409fbb4b0f2708a"
+      "bb78a5b0a5176769eba8b3dab4163b74b257a068964a1038fc1d3a7622cb1499"
     ],
     "tools/business-calculators/fixed-fee/index.html": [
       "b58b8e866b88bdf3791c8485dd5a9679bf982f24ce705ff357c6478cebf1ad9a"
     ],
     "tools/business-calculators/foreign-surcharge/index.html": [
-      "d36fd67557eb7b44b59ebf6c05527ef7202bc4f82a457aa123642939a741953a"
+      "564794868beb757f3c644199fcc5751a2ee6e1ca113d68d7029423edac6b45b8"
     ],
     "tools/business-calculators/franking-account/index.html": [
       "e3972170c071272ba1384a38cf13db424ce6659aa9f71735f7a6d445fe8c4198"
@@ -290,8 +293,11 @@
     "tools/business-calculators/payg-instalments/index.html": [
       "53bdce1e630ba7b97a352724618a68773c9fa941b0c4afb52464ce86f2b42e14"
     ],
+    "tools/business-calculators/payroll-tax-group/index.html": [
+      "49c9e58ca40e38b32f8e353fd652de5a35cbd8aeeb77e5a2d316039005f2f52c"
+    ],
     "tools/business-calculators/payroll-tax/index.html": [
-      "3f882e4911396cb2d5dbdc3980ad6fe9248ef346ef9971e4c1482aca6c07aee8"
+      "f2c1856b60bd6e38f8eb41495565689aa01bffd50980935a3fcd160577608c37"
     ],
     "tools/business-calculators/pcg-2021-4-allocation/index.html": [
       "7546c6afe979a4dbad3a4801a9d805a3bcedc08c6134a43b48d063954e9c8a66"
@@ -338,6 +344,9 @@
     "tools/business-calculators/thin-capitalisation/index.html": [
       "5707cd39363de253ee842b0d7d78815bb08b9007fb802f91274b8b299e078184"
     ],
+    "tools/business-calculators/tofa-accruals/index.html": [
+      "dc09cca642a491a7ffe984e0fb5e44942b3d4f72944d036f9a458566e42f246c"
+    ],
     "tools/business-calculators/tourist-refund/index.html": [
       "344132dee8e442c61b22c5d400ccfca02980d6017c1bd69950de9a3dd3e3e659"
     ],
@@ -363,7 +372,7 @@
       "b7210b8a88ca2c95183d376e721f87f0dfcdad70e16e36d4cd327551c093e9d9"
     ],
     "tools/business-calculators/workers-compensation/index.html": [
-      "7eacb23cd7bb65714ffcb6b964fa9351fedb0e9586af46a7b05ffa2fd5db89fa"
+      "dd7478684fe2bfd328f0162a6a75630c705af94fefd18ca71c08b9384e6109d9"
     ],
     "tools/coal-lsl-levy/index.html": [
       "61f52a3135625a969c11ed0811de74be3c5eea9742e919427538e67c111e6340"
@@ -500,7 +509,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "d27c6fbb00e99fdc93ef2644ded5f218e031495445e766b7a5ab5a5a948cb7a5"
+    "sitemap.xml": "25f4d13d960155f869cf36daeb0505f5968c7515161d5d8e4854be4e7b29b8fa"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -560,7 +569,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7835,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7838,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

@@ -5,7 +5,9 @@
 //! rate CSVs under `rates/` in one file.
 //!
 //! Each row keeps its CSV header names and cell text unchanged, so `source_url` and
-//! `checked_at` come through as `check_rates_register` holds them. The announced measures
+//! `checked_at` come through as `check_rates_register` holds them, and `checks` counts
+//! the rows of each table by their `checked_at`, newest date first: the dates the current
+//! figures were last checked, not a history of changes. The announced measures
 //! and the register are not rate tables (see `rates_register::rate_tables`) and stay out.
 //! `--write` rewrites the file; `--check` fails when the committed file differs.
 use crate::py;
@@ -13,6 +15,8 @@ use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Dump, Json};
 use crate::rates_register::{posix_rel, rate_tables};
 use num_bigint::BigInt;
+use std::cmp::Reverse;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 pub const RATES_JSON_REL: &str = "rates/rates.json";
@@ -76,6 +80,36 @@ fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
     Ok(out)
 }
 
+/// Rows per (check date, table), newest date first and then by table.
+type Checks = BTreeMap<(Reverse<String>, String), u32>;
+
+/// Count each of `table`'s rows under its check date.
+fn count_checks(checks: &mut Checks, table: &str, rows: &[Json]) {
+    for row in rows {
+        let date = row
+            .get("checked_at")
+            .and_then(Json::as_str)
+            .unwrap_or_default();
+        *checks
+            .entry((Reverse(date.to_owned()), table.to_owned()))
+            .or_default() += 1;
+    }
+}
+
+/// Newest first, then by table: a reader sees the latest checks without reading the rows.
+fn checks_list(checks: Checks) -> Vec<Json> {
+    checks
+        .into_iter()
+        .map(|((Reverse(date), table), count)| {
+            Json::Object(vec![
+                ("checked_at".into(), Json::Str(date)),
+                ("table".into(), Json::Str(table)),
+                ("row_count".into(), Json::Int(BigInt::from(count))),
+            ])
+        })
+        .collect()
+}
+
 /// The text `rates/rates.json` should hold for the CSVs under `root/rates`.
 pub fn build(root: &Path) -> Result<String> {
     let rates = py::resolve(root).join("rates");
@@ -85,30 +119,32 @@ pub fn build(root: &Path) -> Result<String> {
         return Err(failures.join("; "));
     }
     let mut tables = Vec::new();
+    let mut checks = Checks::new();
     for csv in paths {
         let rel = posix_rel(&csv, &rates);
         let table = rel.split('/').next().unwrap_or_default().to_owned();
+        let rows = table_rows(&crate::read(&csv)?, &rel)?;
+        count_checks(&mut checks, &table, &rows);
         tables.push(Json::Object(vec![
             ("table".into(), text(&table)),
             ("page".into(), Json::Str(format!("{SITE}/rates/{table}/"))),
             ("csv".into(), Json::Str(format!("{SITE}/rates/{rel}"))),
-            (
-                "rows".into(),
-                Json::Array(table_rows(&crate::read(&csv)?, &rel)?),
-            ),
+            ("rows".into(), Json::Array(rows)),
         ]));
     }
+    let checks = checks_list(checks);
     let document = Json::Object(vec![
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
             "description".into(),
             text(
-                "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it.",
+                "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. checks lists the dates the current rows were last checked, newest first, with the number of each table's rows last checked on each; it is not a history of changes.",
             ),
         ),
         ("licence".into(), text(LICENCE)),
         ("licence_url".into(), text(LICENCE_URL)),
         ("advice_status".into(), text(ADVICE_STATUS)),
+        ("checks".into(), Json::Array(checks)),
         ("tables".into(), Json::Array(tables)),
     ]);
     Ok(pyjson::dumps(
