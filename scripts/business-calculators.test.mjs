@@ -10649,9 +10649,9 @@ test('the annual payroll tax reconciliation page opens on Victoria and covers al
   assert.match(html.match(/<input[^>]*/)[0], /id="ptr-taxable-wages"/);
   const fields = formDefaults(html);
   assert.deepEqual(FORM_CALLS.payrollReconcileAmounts(fields), shownCases['payroll-tax-reconcile'].rows[0].call);
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
   const open = calculations.payrollTaxReconcileResult((name) => fields[name] ?? '', prAud);
-  assert.deepEqual([open.inputs, open.rows.map((row) => row.join('|')).join(';'), String(open.principal)], example);
+  assert.deepEqual([open.inputs, open.rows.map((row) => row.join('|')).join(';'), String(open.principal), open.note], example);
   const page = (more) => calculations.payrollTaxReconcileResult((name) => ({ ...fields, ...more })[name] ?? '', prAud);
   const over = page({ 'periodic-tax': '190000.00', 'other-refunds': '5000.00' });
   assert.equal(over.principal, over.rows.findIndex(([k]) => k === 'Adjustment refund'));

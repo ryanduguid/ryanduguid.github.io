@@ -1,3 +1,6 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
 import { PAYROLL_TAX_2026_27 } from './payroll-tax.mjs';
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
 
@@ -63,6 +66,12 @@ const qDec = (s) => {
 };
 /** @param {string} s */
 const qPct = (s) => qDiv(qDec(s), qInt(100));
+/** @param {string} s */
+const trimZeros = (s) => {
+  let out = s;
+  while (out.endsWith('0')) out = out.slice(0, -1);
+  return out;
+};
 /** @param {bigint} overCents */
 const qStr = (overCents) => {
   let d1 = overCents % 2n === 0n ? overCents / 2n : overCents * 5n;
@@ -70,14 +79,14 @@ const qStr = (overCents) => {
   while (d1 % 10n === 0n && e1 < -2) { d1 /= 10n; e1 += 1; }
   const digits = String(d1 * 495n);
   const adj = e1 - 4 + digits.length - 1;
-  if (adj >= -6) return `0.${'0'.repeat(-adj - 1)}${digits}`.replace(/0+$/, '');
+  if (adj >= -6) return trimZeros(`0.${'0'.repeat(-adj - 1)}${digits}`);
   return `${digits[0]}.${digits.slice(1)}E${adj}`;
 };
 /** @param {string} s */
 const pctText = (s) => {
   const [p, q] = qPct(s);
   const scale = 10n ** 15n;
-  return `0.${String((p * scale) / q).padStart(15, '0').replace(/0+$/, '')}`;
+  return `0.${trimZeros(String((p * scale) / q).padStart(15, '0'))}`;
 };
 
 /** @param {Q} v */
@@ -304,12 +313,11 @@ function workNt(w) {
 
 /** @param {string} place @param {Wages} w @param {boolean} regional @returns {Worked} */
 function workYear(place, w, regional) {
-  /** @type {Record<string, (v: Wages) => Worked>} */
-  const fns = {
-    nsw: (v) => workNsw(v), vic: (v) => workVic(v, regional), qld: (v) => workQld(v), wa: (v) => workWa(v),
-    sa: (v) => workSa(v), tas: (v) => workTas(v), act: (v) => workAct(v), nt: (v) => workNt(v),
-  };
-  const fn = fns[place];
+  const fns = new Map(/** @type {ReadonlyArray<readonly [string, (v: Wages) => Worked]>} */ ([
+    ['nsw', (v) => workNsw(v)], ['vic', (v) => workVic(v, regional)], ['qld', (v) => workQld(v)], ['wa', (v) => workWa(v)],
+    ['sa', (v) => workSa(v)], ['tas', (v) => workTas(v)], ['act', (v) => workAct(v)], ['nt', (v) => workNt(v)],
+  ]));
+  const fn = /** @type {(v: Wages) => Worked} */ (fns.get(place));
   if (w.aus[0] !== 0n) return fn(w);
   const model = fn({ tax: ZERO, aus: qInt(1), negZero: false });
   const amounts = Object.fromEntries(Object.keys(model.amounts).map((k) => [k, '0.00']));

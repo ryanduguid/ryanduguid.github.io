@@ -75,25 +75,25 @@ function buildRows(a, aud) {
     ['Deduction for jurisdiction', money(a.deduction)],
     ['Taxable amount', money(a.taxable_amount)],
   ];
-  if (a.tax_at_lower_rate !== undefined) {
+  if ('tax_at_lower_rate' in a) {
     rows.push(['Tax at lower rate (4%)', money(a.tax_at_lower_rate)], ['Tax at higher rate (6.1%)', money(a.tax_at_higher_rate)]);
   }
   rows.push(['Payroll tax', money(a.payroll_tax)]);
-  if (a.mental_health_and_wellbeing_surcharge !== undefined) {
+  if ('mental_health_and_wellbeing_surcharge' in a) {
     rows.push(['Mental health and wellbeing surcharge', money(a.mental_health_and_wellbeing_surcharge)],
       ['COVID-19 debt temporary surcharge', money(a.covid_19_debt_temporary_surcharge)]);
   }
-  if (a.mental_health_levy_primary !== undefined) {
+  if ('mental_health_levy_primary' in a) {
     rows.push(['Mental health levy (primary)', money(a.mental_health_levy_primary)],
       ['Mental health levy (additional)', money(a.mental_health_levy_additional)]);
   }
   rows.push(['Total annual liability', money(a.total)]);
-  if (a.periodic_tax !== undefined) {
+  if ('periodic_tax' in a) {
     rows.push(['Periodic tax paid or payable', money(a.periodic_tax)],
       ['Adjustment payable', money(a.adjustment_payable)],
       ['Adjustment refund', money(a.adjustment_refund)]);
   }
-  if (a.annual_levy_amount !== undefined) {
+  if ('annual_levy_amount' in a) {
     rows.push(['Annual levy amount', money(a.annual_levy_amount)],
       ['Periodic levy paid or payable', money(a.periodic_levy)],
       ['Levy adjustment payable', money(a.levy_adjustment_payable)],
@@ -108,7 +108,7 @@ export function payrollTaxReconcileResult(value, aud) {
   const { amounts: a } = payrollTaxReconcile(call);
   const rows = buildRows(a, aud);
   let principal = rows.length - 1;
-  if (a.periodic_tax !== undefined) {
+  if ('periodic_tax' in a) {
     const label = Number(a.adjustment_refund) > 0 && Number(a.adjustment_payable) === 0
       ? 'Adjustment refund' : 'Adjustment payable';
     principal = rows.findIndex(([k]) => k === label);
