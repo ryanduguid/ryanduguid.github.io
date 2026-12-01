@@ -864,6 +864,20 @@ Object.assign(ENGINE_LABELS, { debtForgivenessAmounts: { gross_forgiven_amount: 
   forgone_by_creditors: 'forgone by creditors', total_net_forgiven_amount: 'total net forgiven amount', tax_losses_reduced: 'tax losses reduced',
   net_capital_losses_reduced: 'net capital losses reduced', expenditure_reduced: 'expenditure reduced', cost_bases_reduced: 'cost bases reduced',
   unapplied_net_forgiven_amount: 'left over' } });
+Object.assign(INPUTS, { bookToTaxAmounts: (x) => calculations.bookToTaxInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { bookToTaxAmounts: { permanent_additions: 'permanent additions',
+  permanent_subtractions: 'permanent subtractions',
+  temporary_additions: 'temporary additions',
+  temporary_subtractions: 'temporary subtractions',
+  net_income_before_tax_losses: 'net income before tax losses',
+  excess_deductions: 'excess deductions',
+  net_exempt_income_left: 'net exempt income left',
+  tax_losses_against_exempt_income: 'losses against net exempt income',
+  taxable_income: 'taxable income',
+  tax_loss_for_year: 'tax loss for the year',
+  closing_tax_losses: 'losses carried forward',
+  net_taxable_temporary_difference_change: 'temporary difference change' } });
 Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
@@ -1393,6 +1407,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { thinCapitalisationAmounts: (f) => [calculations.thinCapitalisationFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cryptoCgt: (f) => [calculations.cryptoCgtFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { bookToTaxAmounts: (f) => [calculations.bookToTaxFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { debtForgivenessAmounts: (f) => [calculations.debtForgivenessFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferredRevenueFormInput((name) => f[name] ?? '')],

@@ -152,9 +152,11 @@ export function bookToTaxFormInput(value) {
 
 /** How the page writes a call. @param {ReturnType<typeof bookToTaxFormInput>} x @param {(value: number) => string} aud */
 export function bookToTaxInputsText(x, aud) {
-  const lines = x.adjustments.map((l) => `${l.label} (${l.difference}, ${l.effect}) ${aud(Number(l.amount))}`);
-  return [x.year, `accounting profit ${aud(Number(x.accounting_profit))}`, ...lines, `net exempt income ${aud(Number(x.net_exempt_income))}`,
-    `earlier tax losses ${aud(Number(x.opening_tax_losses))}`, `tax losses chosen ${aud(Number(x.tax_losses_deducted))}`].join('; ');
+  // A negative nil ('-0.00') reads as nil.
+  const money = (/** @type {string} */ v) => aud(Number(v) || 0);
+  const lines = x.adjustments.map((l) => `${l.label} (${l.difference}, ${l.effect}) ${money(l.amount)}`);
+  return [x.year, `accounting profit ${money(x.accounting_profit)}`, ...lines, `net exempt income ${money(x.net_exempt_income)}`,
+    `earlier tax losses ${money(x.opening_tax_losses)}`, `tax losses chosen ${money(x.tax_losses_deducted)}`].join('; ');
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
