@@ -1,11 +1,14 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! `.agents/tools/search-console/{core,server}.py`: pure validation, reporting
-//! window calculation, request construction, same-site URL verification and
-//! period-over-period row comparison for `sc-domain:duguid.com.au`.
+//! Bounded, read-only Google Search Console reader for `sc-domain:duguid.com.au`
+//! (validation, reporting windows, request/response shaping, Windows Credential
+//! Manager storage, OAuth2 PKCE loopback authentication, CLI and stdio MCP server).
 
-mod cli;
+pub mod auth;
+pub mod cli;
+pub mod mcp;
+pub mod store;
 
 pub use cli::run;
 
@@ -429,6 +432,138 @@ pub(crate) fn default_dimensions() -> Vec<String> {
     vec!["page".into(), "query".into()]
 }
 
+/// Convert a [`Json`] tree to [`serde_json::Value`], rejecting non-finite numbers.
+pub fn json_to_serde(value: &Json) -> Result<serde_json::Value> {
+    match value {
+        Json::Null => Ok(serde_json::Value::Null),
+        Json::Bool(b) => Ok(serde_json::Value::Bool(*b)),
+        Json::Int(n) => n
+            .to_i64()
+            .map(serde_json::Value::from)
+            .or_else(|| n.to_u64().map(serde_json::Value::from))
+            .ok_or_else(|| "Search Console integer exceeds JSON range".to_owned()),
+        Json::Float(f) => serde_json::Number::from_f64(*f)
+            .map(serde_json::Value::Number)
+            .ok_or_else(|| "Search Console response contains non-finite float".to_owned()),
+        Json::Str(s) => Ok(serde_json::Value::String(s.clone())),
+        Json::Array(items) => items
+            .iter()
+            .map(json_to_serde)
+            .collect::<Result<Vec<_>>>()
+            .map(serde_json::Value::Array),
+        Json::Object(pairs) => {
+            let mut map = serde_json::Map::with_capacity(pairs.len());
+            for (k, v) in pairs {
+                map.insert(k.clone(), json_to_serde(v)?);
+            }
+            Ok(serde_json::Value::Object(map))
+        }
+    }
+}
+
+/// Validate parameters, fetch both periods via an injected store/HTTP boundary
+/// and format the ranked comparison report.
+pub fn compare_search_performance_with(
+    end_date: Date,
+    days: i64,
+    dimensions: &[String],
+    row_limit: i64,
+    store: &dyn store::CredentialStore,
+    http: &dyn auth::HttpTransport,
+) -> Result<Json> {
+    let requests = build_compare_requests(end_date, days, dimensions, row_limit)?;
+    let endpoint = requests
+        .get("endpoint")
+        .and_then(Json::as_str)
+        .expect("endpoint");
+    let current_body = json_to_serde(requests.get("current_request").expect("current_request"))?;
+    let previous_body = json_to_serde(requests.get("previous_request").expect("previous_request"))?;
+    let client = auth::AuthorizedClient {
+        store,
+        http,
+        now: auth::now_epoch_secs,
+    };
+    let current_payload = client.request_json(endpoint, Some(&current_body))?;
+    let previous_payload = client.request_json(endpoint, Some(&previous_body))?;
+    format_compare_response(
+        end_date,
+        days,
+        dimensions,
+        row_limit,
+        &current_payload,
+        &previous_payload,
+    )
+}
+
+/// Validate inspection target, contact Search Console and shape the response.
+pub fn inspect_url_with(
+    url: &str,
+    store: &dyn store::CredentialStore,
+    http: &dyn auth::HttpTransport,
+) -> Result<Json> {
+    let request = build_inspect_request(url)?;
+    let endpoint = request
+        .get("endpoint")
+        .and_then(Json::as_str)
+        .expect("endpoint");
+    let body = json_to_serde(request.get("body").expect("body"))?;
+    let client = auth::AuthorizedClient {
+        store,
+        http,
+        now: auth::now_epoch_secs,
+    };
+    let payload = client.request_json(endpoint, Some(&body))?;
+    format_inspect_response(url, &payload)
+}
+
+/// Fetch and shape the sitemap list for `sc-domain:duguid.com.au`.
+pub fn list_sitemaps_with(
+    store: &dyn store::CredentialStore,
+    http: &dyn auth::HttpTransport,
+) -> Result<Json> {
+    let client = auth::AuthorizedClient {
+        store,
+        http,
+        now: auth::now_epoch_secs,
+    };
+    let payload = client.request_json(&sitemaps_endpoint(), None)?;
+    format_sitemaps_response(&payload)
+}
+
+/// Compare adjacent finalised periods using Windows Credential Manager and `ureq`.
+pub fn compare_search_performance(
+    end_date: Date,
+    days: i64,
+    dimensions: &[String],
+    row_limit: i64,
+) -> Result<Json> {
+    compare_search_performance_with(
+        end_date,
+        days,
+        dimensions,
+        row_limit,
+        &store::DefaultCredentialStore,
+        &auth::UreqTransport::default(),
+    )
+}
+
+/// Inspect one same-site HTTPS URL using Windows Credential Manager and `ureq`.
+pub fn inspect_url(url: &str) -> Result<Json> {
+    inspect_url_with(
+        url,
+        &store::DefaultCredentialStore,
+        &auth::UreqTransport::default(),
+    )
+}
+
+/// List sitemaps for `sc-domain:duguid.com.au` using Windows Credential Manager and `ureq`.
+pub fn list_sitemaps() -> Result<Json> {
+    list_sitemaps_with(
+        &store::DefaultCredentialStore,
+        &auth::UreqTransport::default(),
+    )
+}
+
 /// A fixed fixture below; it is valid JSON, so a parse failure is a bug.
 fn fixture(text: &str) -> Json {
     pyjson::loads(text).expect("fixture JSON")
@@ -436,7 +571,7 @@ fn fixture(text: &str) -> Json {
 
 /// `Err(message)` unless `ok`, kept on one line so the never-taken failure
 /// branch of a passing self-test leaves no line uncovered.
-fn ensure(ok: bool, message: &str) -> Result<()> {
+pub(crate) fn ensure(ok: bool, message: &str) -> Result<()> {
     ok.then_some(()).ok_or_else(|| message.into())
 }
 
@@ -481,7 +616,8 @@ fn self_test_inspect_and_sitemaps() -> Result<()> {
     ))
 }
 
-/// Offline self-test covering pure windows, request limits, URL checks and shaping.
+/// Offline self-test covering pure windows, request limits, URL checks,
+/// OAuth PKCE construction, credential validation and stdio MCP dispatch.
 pub fn self_test() -> Result<()> {
     let end = parse_date("2026-08-28", "end_date")?;
     self_test_compare(end)?;
@@ -491,5 +627,7 @@ pub fn self_test() -> Result<()> {
         build_compare_requests(end, DEFAULT_DAYS, &bad_dimension, MAX_ROWS).is_err();
     let http_refused = validate_site_url("http://duguid.com.au/").is_err();
     ensure(dimension_refused, "invalid dimension accepted")
-        .and(ensure(http_refused, "non-HTTPS URL accepted"))
+        .and(ensure(http_refused, "non-HTTPS URL accepted"))?;
+    auth::self_test_auth()?;
+    mcp::self_test_mcp()
 }

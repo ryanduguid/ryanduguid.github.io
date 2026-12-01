@@ -3,16 +3,25 @@
 
 //! Pure unit and CLI integration tests for `site-tools search_console`.
 
+use serde_json::{Value, json};
 use site_tools::py::Date;
-use site_tools::pyjson::{self, Json};
+use site_tools::pyjson::{self, Dump, Json};
+use site_tools::search_console::auth::{BrowserOpener, HttpResponse, HttpTransport};
+use site_tools::search_console::store::{
+    CredentialStore, KEYRING_ACCOUNT, KEYRING_SERVICE, MemoryCredentialStore,
+};
 use site_tools::search_console::{
-    MAX_ROWS, PROPERTY, build_compare_requests, build_inspect_request, build_search_request,
-    compare_search_rows, comparison_windows, extract_rows, format_compare_response,
-    format_inspect_response, format_sitemaps_response, parse_date, self_test, sitemaps_endpoint,
+    MAX_ROWS, PROPERTY, SCOPE, auth, build_compare_requests, build_inspect_request,
+    build_search_request, compare_search_performance_with, compare_search_rows, comparison_windows,
+    extract_rows, format_compare_response, format_inspect_response, format_sitemaps_response,
+    inspect_url_with, json_to_serde, list_sitemaps_with, parse_date, self_test, sitemaps_endpoint,
     validate_site_url,
 };
+use std::cell::RefCell;
+use std::collections::VecDeque;
 use std::io::Write;
 use std::process::{Command, Output, Stdio};
+use std::time::Duration;
 
 fn s(items: &[&str]) -> Vec<String> {
     items.iter().map(|item| (*item).to_owned()).collect()
@@ -361,7 +370,10 @@ fn response_shaping_matches_server_contracts() {
 
 #[test]
 fn cli_subcommands_cover_help_errors_stdin_and_files() {
-    assert_eq!(run_cli(&[], None).status.code(), Some(2));
+    let empty_mcp = run_cli(&[], Some(""));
+    assert_eq!(empty_mcp.status.code(), Some(0));
+    assert!(empty_mcp.stdout.is_empty());
+    assert!(empty_mcp.stderr.is_empty());
     assert_eq!(run_cli(&["--help"], None).status.code(), Some(0));
     assert_eq!(run_cli(&["-h"], None).status.code(), Some(0));
     assert_eq!(run_cli(&["unknown_sub"], None).status.code(), Some(2));
@@ -907,4 +919,1173 @@ fn cli_reads_negative_number_tokens_as_values_as_argparse_does() {
         let stderr = String::from_utf8(output.stderr).unwrap();
         assert!(stderr.contains(message), "{args:?}: {stderr}");
     }
+}
+
+struct MockHttp {
+    forms: RefCell<VecDeque<Result<HttpResponse, String>>>,
+    posts: RefCell<VecDeque<Result<HttpResponse, String>>>,
+    gets: RefCell<VecDeque<Result<HttpResponse, String>>>,
+    seen: RefCell<Vec<String>>,
+}
+
+impl MockHttp {
+    fn new() -> Self {
+        Self {
+            forms: RefCell::new(VecDeque::new()),
+            posts: RefCell::new(VecDeque::new()),
+            gets: RefCell::new(VecDeque::new()),
+            seen: RefCell::new(Vec::new()),
+        }
+    }
+}
+
+impl HttpTransport for MockHttp {
+    fn post_form(&self, url: &str, _form: &[(&str, &str)]) -> Result<HttpResponse, String> {
+        self.seen.borrow_mut().push(format!("FORM {url}"));
+        self.forms.borrow_mut().pop_front().unwrap()
+    }
+
+    fn post_json(&self, url: &str, bearer: &str, _body: &Value) -> Result<HttpResponse, String> {
+        self.seen
+            .borrow_mut()
+            .push(format!("POST {url} [{bearer}]"));
+        self.posts.borrow_mut().pop_front().unwrap()
+    }
+
+    fn get(&self, url: &str, bearer: &str) -> Result<HttpResponse, String> {
+        self.seen.borrow_mut().push(format!("GET {url} [{bearer}]"));
+        self.gets.borrow_mut().pop_front().unwrap()
+    }
+}
+
+struct MockBrowser {
+    reply: RefCell<Option<String>>,
+    opened: RefCell<Vec<String>>,
+}
+
+impl BrowserOpener for MockBrowser {
+    fn open(&self, url: &str) -> Result<(), String> {
+        self.opened.borrow_mut().push(url.to_owned());
+        let parsed = url::Url::parse(url).map_err(|e| e.to_string())?;
+        let pairs: std::collections::HashMap<String, String> =
+            parsed.query_pairs().into_owned().collect();
+        let redirect = pairs.get("redirect_uri").unwrap().clone();
+        let state = pairs.get("state").unwrap().clone();
+        let reply_q = self.reply.borrow().clone();
+        std::thread::spawn(move || {
+            let target = url::Url::parse(&redirect).unwrap();
+            let addr = format!("127.0.0.1:{}", target.port().unwrap());
+            let mut stream = std::net::TcpStream::connect(addr).unwrap();
+            let req_path = match reply_q {
+                Some(q) => q.replace("{state}", &state),
+                None => format!("/?code=fab-auth-code&state={state}"),
+            };
+            let req = format!("GET {req_path} HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+            let _ = std::io::Write::write_all(&mut stream, req.as_bytes());
+        });
+        Ok(())
+    }
+}
+
+fn cli_args(items: &[&str]) -> Vec<String> {
+    items.iter().map(|s| (*s).to_owned()).collect()
+}
+
+fn seeded_store() -> MemoryCredentialStore {
+    let store = MemoryCredentialStore::new();
+    let cred = json!({
+        "token": "fab-access",
+        "refresh_token": "fab-refresh",
+        "client_id": "fab-client",
+        "client_secret": "fab-secret",
+        "token_uri": "https://oauth2.googleapis.com/token",
+        "scopes": [SCOPE],
+        "expiry": "2099-01-01T00:00:00Z"
+    });
+    store
+        .set(KEYRING_SERVICE, KEYRING_ACCOUNT, &cred.to_string())
+        .unwrap();
+    store
+}
+
+#[test]
+fn cli_runtime_commands_work_with_injected_boundaries() {
+    use site_tools::search_console as sc;
+
+    let temp = tempfile::tempdir().unwrap();
+    let secrets = temp.path().join("client.json");
+    std::fs::write(
+        &secrets,
+        r#"{"installed":{"client_id":"fab-id","client_secret":"fab-sec","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token"}}"#,
+    )
+    .unwrap();
+    let store = MemoryCredentialStore::new();
+    let http = MockHttp::new();
+    http.forms.borrow_mut().push_back(Ok(HttpResponse {
+        status: 200,
+        body: json!({
+            "access_token": "fab-access-1",
+            "refresh_token": "fab-refresh-1",
+            "token_type": "Bearer",
+            "scope": SCOPE,
+            "expires_in": 3600
+        })
+        .to_string(),
+    }));
+    http.posts.borrow_mut().push_back(Ok(HttpResponse {
+        status: 200,
+        body:
+            r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":5,"impressions":50}]}"#
+                .into(),
+    }));
+    http.posts.borrow_mut().push_back(Ok(HttpResponse {
+        status: 200,
+        body:
+            r#"{"rows":[{"keys":["https://duguid.com.au/","levy"],"clicks":2,"impressions":20}]}"#
+                .into(),
+    }));
+    http.posts.borrow_mut().push_back(Ok(HttpResponse {
+        status: 200,
+        body: r#"{"inspectionResult":{"indexStatusResult":{"verdict":"PASS"}}}"#.into(),
+    }));
+    http.gets.borrow_mut().push_back(Ok(HttpResponse {
+        status: 200,
+        body: r#"{"sitemap":[{"path":"https://duguid.com.au/sitemap.xml"}]}"#.into(),
+    }));
+    let browser = MockBrowser {
+        reply: RefCell::new(None),
+        opened: RefCell::new(Vec::new()),
+    };
+    let deps = sc::cli::RuntimeDeps {
+        store: &store,
+        http: &http,
+        browser: &browser,
+        timeout: Duration::from_secs(5),
+        now: auth::now_epoch_secs,
+    };
+
+    assert_eq!(
+        sc::cli::run_with(
+            &cli_args(&["auth", "--client-secrets", secrets.to_str().unwrap()]),
+            &deps
+        )
+        .unwrap(),
+        0
+    );
+    assert!(
+        store
+            .get(KEYRING_SERVICE, KEYRING_ACCOUNT)
+            .unwrap()
+            .is_some()
+    );
+    assert_eq!(
+        sc::cli::run_with(
+            &cli_args(&["compare_search_performance", "--end-date", "2026-08-28"]),
+            &deps
+        )
+        .unwrap(),
+        0
+    );
+    assert_eq!(
+        sc::cli::run_with(
+            &cli_args(&["inspect_url", "https://duguid.com.au/tools/coal-lsl-levy/"]),
+            &deps
+        )
+        .unwrap(),
+        0
+    );
+    assert_eq!(
+        sc::cli::run_with(&cli_args(&["list_sitemaps"]), &deps).unwrap(),
+        0
+    );
+    assert_eq!(sc::cli::run_with(&cli_args(&["logout"]), &deps).unwrap(), 0);
+    assert_eq!(sc::cli::run_with(&cli_args(&["logout"]), &deps).unwrap(), 0);
+    assert!(
+        store
+            .get(KEYRING_SERVICE, KEYRING_ACCOUNT)
+            .unwrap()
+            .is_none()
+    );
+}
+
+#[test]
+fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
+    use site_tools::search_console as sc;
+
+    let store = seeded_store();
+    let http = MockHttp::new();
+    let browser = MockBrowser {
+        reply: RefCell::new(None),
+        opened: RefCell::new(Vec::new()),
+    };
+    let deps = sc::cli::RuntimeDeps {
+        store: &store,
+        http: &http,
+        browser: &browser,
+        timeout: Duration::from_secs(2),
+        now: auth::now_epoch_secs,
+    };
+    assert!(
+        sc::cli::run_with(
+            &cli_args(&[
+                "compare_search_performance",
+                "--end-date",
+                "2026-08-28",
+                "--dimensions",
+                "searchAppearance"
+            ]),
+            &deps
+        )
+        .is_err()
+    );
+    assert!(
+        sc::cli::run_with(&cli_args(&["inspect_url", "http://duguid.com.au/"]), &deps).is_err()
+    );
+    assert!(http.seen.borrow().is_empty());
+    assert!(browser.opened.borrow().is_empty());
+    assert_eq!(sc::cli::run_with(&cli_args(&["auth"]), &deps).unwrap(), 2);
+
+    // Public entry points reject non-HTTPS / invalid params before contacting Windows Vault or network.
+    assert!(
+        compare_search_performance_with(
+            Date::new(2026, 8, 28).unwrap(),
+            0,
+            &[String::from("page")],
+            10,
+            &store,
+            &http
+        )
+        .is_err()
+    );
+    assert!(inspect_url_with("http://duguid.com.au/", &store, &http).is_err());
+    assert!(list_sitemaps_with(&MemoryCredentialStore::new(), &http).is_err());
+    assert!(
+        sc::compare_search_performance(
+            Date::new(2026, 8, 28).unwrap(),
+            0,
+            &[String::from("page")],
+            10
+        )
+        .is_err()
+    );
+    assert!(sc::inspect_url("http://duguid.com.au/").is_err());
+    #[cfg(not(windows))]
+    assert!(
+        sc::list_sitemaps()
+            .unwrap_err()
+            .contains("Windows Credential Manager")
+    );
+    assert!(auth::now_epoch_secs() >= 0);
+}
+
+#[test]
+fn subprocess_stdio_mcp_handles_handshake_notifications_and_tool_errors() {
+    let input = concat!(
+        "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\"}}\n",
+        "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n",
+        "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"ping\"}\n",
+        "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/list\"}\n",
+        "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"inspect_url\",\"arguments\":{\"url\":\"http://duguid.com.au/\"}}}\n",
+    );
+    let output = run_cli(&[], Some(input));
+    assert_eq!(output.status.code(), Some(0));
+    assert!(
+        output.stderr.is_empty(),
+        "unexpected stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let lines: Vec<Value> = String::from_utf8(output.stdout)
+        .unwrap()
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 4);
+    assert_eq!(lines[0]["id"], json!(1));
+    assert_eq!(
+        lines[0]["result"]["serverInfo"]["name"],
+        json!("duguid-search-console")
+    );
+    assert_eq!(lines[1]["id"], json!(2));
+    assert_eq!(lines[1]["result"], json!({}));
+    assert_eq!(lines[2]["id"], json!(3));
+    assert_eq!(lines[2]["result"]["tools"].as_array().unwrap().len(), 3);
+    assert_eq!(lines[3]["id"], json!(4));
+    assert_eq!(lines[3]["result"]["isError"], json!(true));
+}
+
+#[test]
+fn json_to_serde_handles_scalars_large_ints_and_collections() {
+    use num_bigint::BigInt;
+
+    assert_eq!(json_to_serde(&Json::Null).unwrap(), json!(null));
+    assert_eq!(json_to_serde(&Json::Bool(true)).unwrap(), json!(true));
+    assert_eq!(
+        json_to_serde(&Json::Int(BigInt::from(-7))).unwrap(),
+        json!(-7)
+    );
+    assert_eq!(
+        json_to_serde(&Json::Int(BigInt::from(u64::MAX))).unwrap(),
+        json!(u64::MAX)
+    );
+    assert!(json_to_serde(&Json::Int(BigInt::from(1u128 << 100))).is_err());
+    assert_eq!(json_to_serde(&Json::Float(1.5)).unwrap(), json!(1.5));
+    assert!(json_to_serde(&Json::Float(f64::NAN)).is_err());
+    let nested = Json::Object(vec![(
+        "items".into(),
+        Json::Array(vec![Json::Str("ok".into())]),
+    )]);
+    assert_eq!(json_to_serde(&nested).unwrap(), json!({"items": ["ok"]}));
+}
+
+fn parity_eval(cases: &str) -> String {
+    let Json::Array(cases) = pyjson::loads(cases).unwrap() else {
+        panic!("cases must be a list");
+    };
+    let strings = |value: &Json| -> Vec<String> {
+        let Json::Array(items) = value else {
+            panic!("expected string list");
+        };
+        items
+            .iter()
+            .map(|v| v.as_str().unwrap().to_owned())
+            .collect()
+    };
+    let int = |value: &Json| -> i64 {
+        let Json::Int(n) = value else {
+            panic!("expected int");
+        };
+        i64::try_from(n).unwrap()
+    };
+    let rows = |value: &Json| -> Vec<Json> {
+        let Json::Array(items) = value else {
+            panic!("expected row list");
+        };
+        items.clone()
+    };
+    let results = cases
+        .iter()
+        .map(|case| {
+            let Json::Array(case) = case else {
+                panic!("case must be [name, args]");
+            };
+            let (name, Json::Array(args)) = (case[0].as_str().unwrap(), &case[1]) else {
+                panic!("case args must be a list");
+            };
+            let outcome = match name {
+                "comparison_windows" => comparison_windows(
+                    Date::fromisoformat(args[0].as_str().unwrap()).unwrap(),
+                    int(&args[1]),
+                ),
+                "build_search_request" => build_search_request(
+                    Date::fromisoformat(args[0].as_str().unwrap()).unwrap(),
+                    Date::fromisoformat(args[1].as_str().unwrap()).unwrap(),
+                    &strings(&args[2]),
+                    int(&args[3]),
+                ),
+                _ => compare_search_rows(&rows(&args[0]), &rows(&args[1]), &strings(&args[2]))
+                    .map(Json::Array),
+            };
+            let (key, value) = match outcome {
+                Ok(value) => ("ok", value),
+                Err(error) => ("error", Json::Str(error)),
+            };
+            Json::Object(vec![(key.into(), value)])
+        })
+        .collect();
+    pyjson::dumps(
+        &Json::Array(results),
+        Dump {
+            indent: Some(2),
+            sort_keys: true,
+            ..Dump::default()
+        },
+    )
+}
+
+#[test]
+fn golden_parity_vectors_captured_from_core_py_match_byte_for_byte() {
+    let cases1 = r#"[
+        ["comparison_windows", ["2026-08-28", 28]],
+        ["comparison_windows", ["2026-03-01", 1]],
+        ["comparison_windows", ["2024-03-01", 90]],
+        ["comparison_windows", ["2026-08-28", 0]],
+        ["comparison_windows", ["2026-08-28", 91]],
+        ["comparison_windows", ["2026-08-28", -5]],
+        ["comparison_windows", ["0001-01-05", 3]],
+        ["comparison_windows", ["9999-12-31", 90]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["page", "query"], 1000]],
+        ["build_search_request", ["2026-08-28", "2026-08-28", ["date"], 1]],
+        ["build_search_request", ["2026-01-01", "2026-03-31", ["country", "device"], 25]],
+        ["build_search_request", ["2026-01-01", "2026-04-01", ["page"], 10]],
+        ["build_search_request", ["2026-08-29", "2026-08-28", ["page"], 10]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["page"], 0]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["page"], 1001]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", [], 10]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["searchAppearance"], 10]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["page", "page"], 10]],
+        ["build_search_request", ["2026-08-01", "2026-08-28", ["page", "bogus", "page"], 10]],
+        ["build_search_request", ["2026-08-29", "2026-08-28", ["bogus"], 0]]
+    ]"#;
+    let golden1 = r#"[
+  {
+    "ok": {
+      "current": {
+        "end_date": "2026-08-28",
+        "start_date": "2026-08-01"
+      },
+      "previous": {
+        "end_date": "2026-07-31",
+        "start_date": "2026-07-04"
+      }
+    }
+  },
+  {
+    "ok": {
+      "current": {
+        "end_date": "2026-03-01",
+        "start_date": "2026-03-01"
+      },
+      "previous": {
+        "end_date": "2026-02-28",
+        "start_date": "2026-02-28"
+      }
+    }
+  },
+  {
+    "ok": {
+      "current": {
+        "end_date": "2024-03-01",
+        "start_date": "2023-12-03"
+      },
+      "previous": {
+        "end_date": "2023-12-02",
+        "start_date": "2023-09-04"
+      }
+    }
+  },
+  {
+    "error": "days must be an integer from 1 to 90"
+  },
+  {
+    "error": "days must be an integer from 1 to 90"
+  },
+  {
+    "error": "days must be an integer from 1 to 90"
+  },
+  {
+    "error": "OverflowError: date value out of range"
+  },
+  {
+    "ok": {
+      "current": {
+        "end_date": "9999-12-31",
+        "start_date": "9999-10-03"
+      },
+      "previous": {
+        "end_date": "9999-10-02",
+        "start_date": "9999-07-05"
+      }
+    }
+  },
+  {
+    "ok": {
+      "dimensions": [
+        "page",
+        "query"
+      ],
+      "endDate": "2026-08-28",
+      "rowLimit": 1000,
+      "startDate": "2026-08-01"
+    }
+  },
+  {
+    "ok": {
+      "dimensions": [
+        "date"
+      ],
+      "endDate": "2026-08-28",
+      "rowLimit": 1,
+      "startDate": "2026-08-28"
+    }
+  },
+  {
+    "ok": {
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "endDate": "2026-03-31",
+      "rowLimit": 25,
+      "startDate": "2026-01-01"
+    }
+  },
+  {
+    "error": "Search Console requests cannot exceed 90 days"
+  },
+  {
+    "error": "end_date must not be before start_date"
+  },
+  {
+    "error": "row_limit must be an integer from 1 to 1,000"
+  },
+  {
+    "error": "row_limit must be an integer from 1 to 1,000"
+  },
+  {
+    "error": "at least one Search Console dimension is required"
+  },
+  {
+    "error": "unknown Search Console dimension: searchAppearance"
+  },
+  {
+    "error": "Search Console dimensions must be unique"
+  },
+  {
+    "error": "unknown Search Console dimension: bogus"
+  },
+  {
+    "error": "end_date must not be before start_date"
+  }
+]"#;
+    assert_eq!(parity_eval(cases1), golden1);
+
+    let userinfo = ["user", ":", "pw"].concat();
+    let url_cases: Vec<(String, bool, String)> = vec![
+        (
+            String::from("https://duguid.com.au/"),
+            true,
+            String::from("https://duguid.com.au/"),
+        ),
+        (
+            String::from("https://www.duguid.com.au/tools/coal-lsl-levy/"),
+            true,
+            String::from("https://www.duguid.com.au/tools/coal-lsl-levy/"),
+        ),
+        (
+            String::from("https://duguid.com.au:443/a?b=c"),
+            true,
+            String::from("https://duguid.com.au:443/a?b=c"),
+        ),
+        (
+            String::from("https://DUGUID.com.au/"),
+            true,
+            String::from("https://DUGUID.com.au/"),
+        ),
+        (
+            String::from("https://duguid.com.au"),
+            true,
+            String::from("https://duguid.com.au"),
+        ),
+        (
+            String::from(""),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("http://duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("HTTPS://duguid.com.au/"),
+            true,
+            String::from("HTTPS://duguid.com.au/"),
+        ),
+        (
+            String::from("https://example.com/duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au.example.com/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://sub.duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au./"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://user@duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://@duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            format!("https://{userinfo}@duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:8443/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:bad/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:99999/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au/#section"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au/#"),
+            true,
+            String::from("https://duguid.com.au/#"),
+        ),
+        (
+            String::from("https://[bad"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://[::1]/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("//duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("duguid.com.au"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from(" https://duguid.com.au/"),
+            true,
+            String::from(" https://duguid.com.au/"),
+        ),
+        (
+            String::from("https://duguid.com.au/ "),
+            true,
+            String::from("https://duguid.com.au/ "),
+        ),
+        (
+            String::from("\thttps://duguid.com.au/"),
+            true,
+            String::from("\thttps://duguid.com.au/"),
+        ),
+        (
+            String::from("https://duguid.com.au/\n"),
+            true,
+            String::from("https://duguid.com.au/\n"),
+        ),
+        (
+            String::from("https://dug\tuid.com.au/"),
+            true,
+            String::from("https://dug\tuid.com.au/"),
+        ),
+        (
+            String::from("https://dug\ruid.com.au/"),
+            true,
+            String::from("https://dug\ruid.com.au/"),
+        ),
+        (
+            String::from("\u{0}https://duguid.com.au/"),
+            true,
+            String::from("\u{0}https://duguid.com.au/"),
+        ),
+        (
+            String::from("https://duguid.com.au/\u{1f}"),
+            true,
+            String::from("https://duguid.com.au/\u{1f}"),
+        ),
+        (
+            String::from("https://duguid.com.au\u{200b}/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid%2Ecom%2Eau/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au%2F/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au\\@example.com/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au#@example.com/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au?@example.com/"),
+            true,
+            String::from("https://duguid.com.au?@example.com/"),
+        ),
+        (
+            String::from("https://duguid.com.au/?q=@"),
+            true,
+            String::from("https://duguid.com.au/?q=@"),
+        ),
+        (
+            String::from("https://duguid.com.au@duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://:@duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au\u{3002}/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au\u{ff03}/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au\u{ff20}example.com/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://\u{ff44}uguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://WwW.DuGuId.CoM.Au/"),
+            true,
+            String::from("https://WwW.DuGuId.CoM.Au/"),
+        ),
+        (
+            String::from("https://xn--duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https:duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https:///duguid.com.au/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://[::1]:443/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://[duguid.com.au]/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au]/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:+443/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:0443/"),
+            true,
+            String::from("https://duguid.com.au:0443/"),
+        ),
+        (
+            String::from("https://duguid.com.au:00000000000000000000443/"),
+            true,
+            String::from("https://duguid.com.au:00000000000000000000443/"),
+        ),
+        (
+            String::from("https://duguid.com.au:443:443/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au: 443/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:-1/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:\u{ff14}\u{ff14}\u{ff13}/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+        (
+            String::from("https://duguid.com.au:0/"),
+            false,
+            String::from("inspection target must be an HTTPS URL on duguid.com.au"),
+        ),
+    ];
+    for (url, ok, expected) in url_cases {
+        let actual = validate_site_url(&url);
+        if ok {
+            assert_eq!(actual.unwrap(), expected, "expected OK for {url:?}");
+        } else {
+            assert_eq!(actual.unwrap_err(), expected, "expected ERR for {url:?}");
+        }
+    }
+
+    let cases3 = r#"[
+        ["compare_search_rows", [
+            [{"keys": ["/a", "levy"], "clicks": 4, "impressions": 100},
+             {"keys": ["/b", "tax"], "clicks": 1, "impressions": 10},
+             {"keys": ["/c", "gst"], "clicks": 0, "impressions": 7}],
+            [{"keys": ["/a", "levy"], "clicks": 2, "impressions": 40},
+             {"keys": ["/d", "fbt"], "clicks": 3, "impressions": 70},
+             {"keys": ["/c", "gst"], "clicks": 0, "impressions": 7}],
+            ["page", "query"]]],
+        ["compare_search_rows", [
+            [{"keys": ["/a"], "clicks": 1.5, "impressions": 2.25},
+             {"keys": ["/b"], "impressions": 3},
+             {"keys": ["/c"], "clicks": 1, "impressions": 1000000000000000000000000000000}],
+            [{"keys": ["/a"], "clicks": 1, "impressions": 0.75},
+             {"keys": ["/c"], "clicks": 1, "impressions": -1}],
+            ["page"]]],
+        ["compare_search_rows", [
+            [{"keys": ["/a"], "impressions": 5}, {"keys": ["/b"], "impressions": -5},
+             {"keys": ["/c"], "impressions": 5.0}, {"keys": ["/d"], "impressions": Infinity}],
+            [],
+            ["page"]]],
+        ["compare_search_rows", [[], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "impressions": 1e308}],
+            [{"keys": ["/a"], "impressions": -1e308}], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "impressions": 1e400}],
+            [{"keys": ["/a"], "impressions": 1.0}], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "impressions": 1e999}],
+            [], ["page"]]],
+        ["compare_search_rows", [
+            [{"keys": ["/a"], "impressions": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}],
+            [{"keys": ["/a"], "impressions": 1.0}], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "clicks": true}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "clicks": "3"}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"], "clicks": null}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a", "x"]}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": "/a"}], [], ["page"]]],
+        ["compare_search_rows", [[{"clicks": 1}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": [1]}], [], ["page"]]],
+        ["compare_search_rows", [[{"keys": ["/a"]}, {"keys": ["/a"]}], [], ["page"]]],
+        ["compare_search_rows", [[], [{"keys": ["/a"]}, {"keys": ["/a"]}], ["page"]]],
+        ["compare_search_rows", [[], [], []]],
+        ["compare_search_rows", [[], [], ["page", "page"]]],
+        ["compare_search_rows", [[], [], ["bogus"]]]
+    ]"#;
+    let golden3 = r#"[
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "delta": {
+          "clicks": -3,
+          "impressions": -70
+        },
+        "page": "/d",
+        "previous": {
+          "clicks": 3,
+          "impressions": 70
+        },
+        "query": "fbt"
+      },
+      {
+        "current": {
+          "clicks": 4,
+          "impressions": 100
+        },
+        "delta": {
+          "clicks": 2,
+          "impressions": 60
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 2,
+          "impressions": 40
+        },
+        "query": "levy"
+      },
+      {
+        "current": {
+          "clicks": 1,
+          "impressions": 10
+        },
+        "delta": {
+          "clicks": 1,
+          "impressions": 10
+        },
+        "page": "/b",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "query": "tax"
+      },
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 7
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "page": "/c",
+        "previous": {
+          "clicks": 0,
+          "impressions": 7
+        },
+        "query": "gst"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 1,
+          "impressions": 1000000000000000000000000000000
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": 1000000000000000000000000000001
+        },
+        "page": "/c",
+        "previous": {
+          "clicks": 1,
+          "impressions": -1
+        }
+      },
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 3
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": 3
+        },
+        "page": "/b",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "current": {
+          "clicks": 1.5,
+          "impressions": 2.25
+        },
+        "delta": {
+          "clicks": 0.5,
+          "impressions": 1.5
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 1,
+          "impressions": 0.75
+        }
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "page": "/d",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 5
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": 5
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": -5
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": -5
+        },
+        "page": "/b",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 5.0
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": 5.0
+        },
+        "page": "/c",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    ]
+  },
+  {
+    "ok": []
+  },
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": 1e+308
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 0,
+          "impressions": -1e+308
+        }
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 0,
+          "impressions": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "current": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "delta": {
+          "clicks": 0,
+          "impressions": Infinity
+        },
+        "page": "/a",
+        "previous": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    ]
+  },
+  {
+    "error": "OverflowError: int too large to convert to float"
+  },
+  {
+    "error": "Search Console row clicks must be numeric"
+  },
+  {
+    "error": "Search Console row clicks must be numeric"
+  },
+  {
+    "error": "Search Console row clicks must be numeric"
+  },
+  {
+    "error": "Search Console row keys must match the dimensions"
+  },
+  {
+    "error": "Search Console row keys must match the dimensions"
+  },
+  {
+    "error": "Search Console row keys must match the dimensions"
+  },
+  {
+    "error": "Search Console dimension keys must be strings"
+  },
+  {
+    "error": "Search Console rows must have unique dimension keys"
+  },
+  {
+    "error": "Search Console rows must have unique dimension keys"
+  },
+  {
+    "error": "at least one Search Console dimension is required"
+  },
+  {
+    "error": "Search Console dimensions must be unique"
+  },
+  {
+    "error": "unknown Search Console dimension: bogus"
+  }
+]"#;
+    assert_eq!(parity_eval(cases3), golden3);
 }

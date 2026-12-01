@@ -4,9 +4,8 @@
 //! scripts/check_site.py: run every repository-defined site check through one command.
 //!
 //! The Python checks it ran are now `site-tools` commands and the Rust suites in
-//! `scripts/tests`, run with `cargo test`; the search-console tool and the Node tests
-//! keep their own runtimes. Suites that read the rendered site get the checked tree
-//! through `SITE_CHECKED`.
+//! `scripts/tests`, run with `cargo test`; the Node tests keep their own runtime.
+//! Suites that read the rendered site get the checked tree through `SITE_CHECKED`.
 use crate::htmlparser::{self, Event};
 use crate::pyre::{I, M, re};
 use crate::seo_core::VOID_ELEMENTS;
@@ -50,15 +49,8 @@ pub const CHECKS: &[Check] = &[
     Check::Tool(&["check_design"]),
     Check::Tests(&["links"]),
     Check::Tests(&["ci_metadata_selection"]),
-    Check::External(&["python", "scripts/test_search_console.py"]),
-    Check::External(&[
-        "uv",
-        "run",
-        "--locked",
-        "--script",
-        ".agents/tools/search-console/server.py",
-        "self-test",
-    ]),
+    Check::Tests(&["search_console"]),
+    Check::Tool(&["search_console", "self-test"]),
     Check::Tool(&["check_rates_register"]),
     Check::Tool(&["build_rates_json", "--check"]),
     Check::Tests(&["rates"]),
