@@ -104,7 +104,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
-    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_crypto_cgt',
+    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1803,7 +1803,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 104);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3661,4 +3661,50 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 Subdivisions 126-A, 152-E and 122-A (Compilation No. 268), read 1 December 2026.
+const cgtRolloverMarriageArgs = {
+  rollover: 'marriage_breakdown', year: '2025-26', scopeConfirmed: true,
+  facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
+    transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary', capitalProceeds: '25000.00' },
+};
+
+test('the CGT roll-overs tool works Subdivisions 126-A, 152-E and 122-A', async () => {
+  const tool = tools['cgt-rollover'];
+  const mb = await tool.execute(cgtRolloverMarriageArgs);
+  assert.deepEqual([mb.amounts.cost_base, mb.amounts.disregarded_capital_gain, mb.acquired_for_discount, mb.currency, mb.source],
+    ['10000.00', '15000.00', '2012-05-14', 'AUD', 'https://duguid.com.au/tools/business-calculators/cgt-rollover/']);
+
+  const sb = await tool.execute({
+    rollover: 'small_business', year: '2025-26',
+    facts: { basicConditionsMet: true, capitalGain: '25000.00', disregarded: '20000.00', lastCgtEvent: '2025-09-30',
+      replacementAssets: [{ label: 'Shop', date: '2026-03-01', firstElementCostBase: '15000.00', incidentalCosts: '1000.00', qualifies: true }] },
+  });
+  assert.deepEqual([sb.cgt_event, sb.amounts.capital_gain_at_period_end], ['J6', '4000.00']);
+
+  const co = await tool.execute({
+    rollover: 'wholly_owned_company', year: '2025-26',
+    facts: { transferor: 'trustee', case: 'asset', conditionsMet: true, eventDate: '2026-02-01', shares: 3, liabilities: '50000.00',
+      assets: [{ label: 'Land', acquired: '2018-03-01', assetClass: 'ordinary', costBase: '300000.00', reducedCostBase: '300000.00',
+        marketValue: '400000.00', precluded: false, capitalProceeds: '400000.00' }] },
+  });
+  assert.deepEqual([co.amounts.cost_base_per_share, co.amounts.disregarded_capital_gain], ['83333.33', '100000.00']);
+});
+
+test('the CGT roll-overs tool refuses malformed inputs and out-of-scope roll-overs', async () => {
+  const tool = tools['cgt-rollover'];
+  for (const [args, pattern] of [
+    [{}, /rollover is required/],
+    [{ ...cgtRolloverMarriageArgs, extra: 1 }, /extra is not an input/],
+    [{ ...cgtRolloverMarriageArgs, rollover: 'scrip_for_scrip' }, /rollover does not match/],
+    [{ ...cgtRolloverMarriageArgs, scopeConfirmed: false }, /scope/],
+    [{ ...cgtRolloverMarriageArgs, facts: { ...cgtRolloverMarriageArgs.facts, transferorAcquired: '1985-09-19' } }, /20 September 1985/],
+    [{ rollover: 'small_business', year: '2025-26',
+      facts: { basicConditionsMet: true, capitalGain: '100.00', disregarded: '100.01', lastCgtEvent: '2025-09-30' } }, /at most capital_gain/],
+    [{ rollover: 'wholly_owned_company', year: '2025-26',
+      facts: { transferor: 'company', case: 'asset', conditionsMet: true, eventDate: '2026-02-01', shares: 1,
+        assets: [{ label: 'A', acquired: '2020-01-01', assetClass: 'ordinary', costBase: '1', reducedCostBase: '1', marketValue: '1', precluded: false }] } },
+    /one of individual, trustee/],
+  ]) await assert.rejects(async () => tool.execute(args), pattern);
 });

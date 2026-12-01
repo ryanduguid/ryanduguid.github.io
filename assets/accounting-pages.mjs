@@ -757,6 +757,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'crypto-cgt':
             result = calculate.cryptoCgtResult(value, aud);
             break;
+          case 'cgt-rollover':
+            result = calculate.cgtRolloverResult(value, aud);
+            if (result.tables) showTables(result.tables);
+            break;
           case 'tofa-accruals':
             result = calculate.tofaResult(value, aud);
             showTables(result.tables);

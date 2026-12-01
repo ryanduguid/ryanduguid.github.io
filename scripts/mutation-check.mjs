@@ -98,6 +98,7 @@ const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const debtForgivenessEngine = { ...business, file: 'assets/debt-forgiveness.mjs' };
+const cgtRolloverEngine = { ...business, file: 'assets/cgt-rollover.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
@@ -1680,6 +1681,22 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
   { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
   { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over agreement ground does not check s 126-25', find: 'if (AGREEMENT_BASES.includes(basis) && !f.yes(\'separated_and_breakdown_connected\')) {', replace: 'if (false && AGREEMENT_BASES.includes(basis) && !f.yes(\'separated_and_breakdown_connected\')) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over pre-CGT asset accepted under s 126-5(6)', find: 'if (transferorAcquired < PRE_CGT) {', replace: 'if (false) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over 1999 indexation warning dropped on disposal', find: 'if (transferorAcquired <= INDEXATION_LAST_DAY) warnings.push(WARN_INDEXED);', replace: 'if (false) warnings.push(WARN_INDEXED);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over disregarded gain shifts by 1 cent', find: 'gain: proceeds.c > cost.c ? proceeds.c - cost.c : 0n,', replace: 'gain: proceeds.c > cost.c ? proceeds.c - cost.c + 1n : 0n,' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over disregarded loss dropped', find: 'loss: reduced.c > proceeds.c ? reduced.c - proceeds.c : 0n,', replace: 'loss: 0n,' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over s 152-415 permits disregarding above capital_gain', find: 'if (disregarded.c === 0n || disregarded.c > capitalGain.c) {', replace: 'if (disregarded.c === 0n || disregarded.c > capitalGain.c + 1n) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset period drops earnout 6-month extension', find: 'const to = earnout === null ? twoYears : Math.max(twoYears, addMonths(earnout, 6));', replace: 'const to = twoYears;' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset period starts 2 years early', find: 'const from = anniversary(lastEvent, -1);', replace: 'const from = anniversary(lastEvent, -2);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset counts non-qualifying expenditure', find: 'if (qualifies) {\n        qualCount += 1;', replace: 'if (true) {\n        qualCount += 1;' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over skips CGT event J5 when no asset qualifies', find: 'if (qualCount === 0) {\n    cgtEvent = \'J5\';', replace: 'if (false) {\n    cgtEvent = \'J5\';' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over skips CGT event J6 when qualifying cost falls short', find: '} else if (totalIncurred < disregarded.c) {\n    cgtEvent = \'J6\';', replace: '} else if (false && totalIncurred < disregarded.c) {\n    cgtEvent = \'J6\';' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over single precluded asset allowed under s 122-25(2)', find: 'if (caseKind === \'asset\' && parsed[0].precluded) {', replace: 'if (false && caseKind === \'asset\' && parsed[0].precluded) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over s 122-35 allows 1 cent extra liability', find: 'if (liabilities.c > costLimit.c) {', replace: 'if (liabilities.c > costLimit.c + 1n) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over precluded business asset counts cost base instead of market value', find: 'costLimit = decAdd(costLimit, a.marketValue);', replace: 'costLimit = decAdd(costLimit, a.costBase);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over per-share cost base truncates instead of rounding half up', find: 'const perCost = (2n * sharesCost + count) / (2n * count);', replace: 'const perCost = (2n * sharesCost) / (2n * count);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over shares reduced cost base goes negative instead of nil floor', find: 'const sharesReduced = reducedSum > liabilities.c ? reducedSum - liabilities.c : 0n;', replace: 'const sharesReduced = reducedSum - liabilities.c;' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1749,6 +1766,7 @@ const SHARED = [
   'scripts/super-lump-sum-options-engine-differential.json',
   'scripts/super-income-stream-engine-differential.json',
   'scripts/withholding-schedules-engine-differential.json',
+  'scripts/cgt-rollover-engine-differential.json',
 ];
 
 const TEST_FILES = [
