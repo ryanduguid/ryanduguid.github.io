@@ -52,7 +52,7 @@ test('current tool routes lead to maintained component source and support', asyn
 });
 
 test('adoption routes survive sharing, reload and browser history', async ({ page }) => {
-  for (const route of ['none', 'claude', 'codex', 'skills', 'github']) {
+  for (const route of ['none', 'claude', 'codex', 'skills']) {
     await page.goto(`/?source=shared#adopt-${route}`);
     await expect(page).toHaveURL(new RegExp(`/tools/australian-tax-ai-agents/\\?source=shared#adopt-${route}$`));
     await expect(page.locator(`#adopt-${route}`)).toBeChecked();

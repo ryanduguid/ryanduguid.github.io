@@ -104,7 +104,7 @@ Release v0.9.0 requires Python 3.14 or later; v0.3.0 remains available for Pytho
 
 Release v0.9.0 pins payday-super-checker 0.2.3, ato-benchmark-compare 0.2.2 and australian-tax-calculators 0.2.0. The pinned v0.2.8 example ranks local legislation search results best first and reads long provisions in parts.
 
-### Five ways to try it
+### Four ways to try it
 
 Start with the Excel cash flow example or browser calculator. Firms using Claude Code or Codex can use the commands below. An MCP server gives an AI assistant access to a defined set of tools.
 
@@ -154,22 +154,6 @@ This command installs the default branch, which can be ahead of the v0.4.0 relea
 ```
 npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 ```
-
-GitHub workflows
-
-github-agent-skills gives Codex and Claude Code the GitHub maintenance workflows this portfolio uses, and keeps the fictional-data and human review boundaries.
-
-Needs Git and rustup for validation. Development checkout: clones the default branch, not a tagged release.
-
-```
-# GitHub maintenance workflows for Codex and Claude Code: https://github.com/yungSNAT/github-agent-skills
-git clone https://github.com/yungSNAT/github-agent-skills.git
-cd github-agent-skills
-rustup toolchain install
-cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict
-```
-
-A fresh clone includes both runtime copies and needs no synchronisation. For another project, copy .claude/skills/ for Claude Code or .agents/skills/ for Codex into that project’s matching directory.
 
 ### Pinned and unpinned installs
 
