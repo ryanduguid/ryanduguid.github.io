@@ -834,7 +834,7 @@ fn check_font_sizes(
             continue;
         }
         let size = std::fs::metadata(&path)
-            .map_err(|e| py::oserror_str(&e, &path.to_string_lossy(), py::OsStyle::Native))?
+            .map_err(|e| py::oserror_str(&e, &path.to_string_lossy(), py::OsStyle::Native))? // LCOV_EXCL_LINE: cannot run in a passing suite: metadata failing just after is_file, a race
             .len();
         total += size;
         if size > MAX_FONT_BYTES {

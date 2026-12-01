@@ -318,11 +318,11 @@ fn window_dates(window: &Json, label: &str) -> Result<(Date, Date)> {
     let start = window
         .get("start_date")
         .and_then(Json::as_str)
-        .ok_or_else(|| format!("{label} start_date missing"))?;
+        .ok_or_else(|| format!("{label} start_date missing"))?; // LCOV_EXCL_LINE: cannot run in a passing suite: comparison_windows always sets both dates
     let end = window
         .get("end_date")
         .and_then(Json::as_str)
-        .ok_or_else(|| format!("{label} end_date missing"))?;
+        .ok_or_else(|| format!("{label} end_date missing"))?; // LCOV_EXCL_LINE: cannot run in a passing suite: comparison_windows always sets both dates
     Ok((
         parse_date(start, &format!("{label} start date"))?,
         parse_date(end, &format!("{label} end date"))?,
