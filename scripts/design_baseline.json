@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "198ae9c88dec381926177c1543237689653c48c6e2dbb9cbbd9f064ddd0d854e"
+      "9178dd054b447b3cda30ea09c9a2cca010ae085a1b5b19111cb23d0662a69f7c"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -39,7 +39,7 @@
       "58a9145793be4bf0f6a0a14bac408aedc6a3e079412c23da21984fe38042c532"
     ],
     "index.html": [
-      "f3f00592fc31c30ab81c85a060b865bd40f30b4ce80b6c1536b70b3c38077933"
+      "fd0e7cb4ce5592f1a01c19b44d170aa1445e62b0dde367818317cf05dd4dd075"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -323,6 +323,9 @@
     "tools/business-calculators/sgc-payday/index.html": [
       "e973ac852c84dc22cd7ceda86113c1cac5ff87eefb33dc3d1a4bc2d0fec0e1c3"
     ],
+    "tools/business-calculators/smsf-member-allocation/index.html": [
+      "766cf72b10c6afc77d1a0e7e30ee0cb55bbea24897649912d4ea852d09eeea25"
+    ],
     "tools/business-calculators/smsf-tax/index.html": [
       "4e8574dc3288c9426413c0923e8e4c20bb13c106337d1573347fbd1eb7e4885e"
     ],
@@ -509,7 +512,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "79146fe7732e3423c556b61df67739d845d4d2c10f4044650652cc29fff4d599"
+    "sitemap.xml": "87b8aa9a8d057bfd58b332118dc243d198d32c9fbc72ef1fe3a973f6b8f15a60"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -569,7 +572,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7838,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7839,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

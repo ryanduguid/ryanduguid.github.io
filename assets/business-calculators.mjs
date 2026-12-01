@@ -711,3 +711,6 @@ export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRef
 export { consolidationAmounts, consolidationEliminations, consolidationFormInput, consolidationInputsText, consolidationResult, CONSOLIDATION_YEARS } from './consolidation-eliminations.mjs';
 export { tofaAccruals, tofaAmounts, tofaFormInput, tofaInputsText, tofaResult, TOFA_ELECTIONS, TOFA_ENTITIES, TOFA_YEARS }
   from './tofa-accruals.mjs';
+export { smsfMemberAllocation, smsfMemberAllocationAmounts, smsfMemberAllocationFormInput, smsfMemberAllocationInputsText,
+  smsfMemberAllocationResult, SMSF_ALLOCATION_YEARS, SMSF_ALLOCATION_METHODS, SMSF_ACCOUNT_KINDS,
+  SMSF_TRANSACTION_TYPES } from './smsf-member-allocation.mjs';

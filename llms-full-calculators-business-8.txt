@@ -68,7 +68,7 @@ A company new this year franks at 25% whatever its own year | Turnover $60,000,0
 Partly franked: 50% of the maximum, rounded down to the cent | Turnover $104,000.00, passive income $4,000.00 of $104,000.00, taxable income $104,000.00; last year turnover $104,000.00, passive income $4,000.00 of $104,000.00; dividend $1,000.01 franked 50%, marginal rate 32% | Tax rate 25%, tax $26,000.00, franking rate 25%, maximum franking credit $333.33, franking credit $166.66, tax left to pay $206.67
 Passive income above assessable income is refused | Turnover $100,000.00, passive income $100,000.01 of $100,000.00, taxable income $100,000.00; last year turnover $104,000.00, passive income $4,000.00 of $104,000.00; dividend $0.00 franked 100%, marginal rate 30% | Refused: base rate entity passive income cannot be more than assessable income
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -81,7 +81,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -161,13 +161,13 @@ Exempt entity control under $20 million turnover: non-refundable | 2024-25; noti
 The ATO’s feedstock example: a clawback leaving $13,000 is refused | 2024-25; notional deductions $22,000.00, aggregated turnover $10,000,000.00, a base rate entity, total expenses $0.00; feedstock revenue $9,000.00 and expenditure $10,000.00, a base rate entity in the present year | Refused: with a clawback amount, the notional deductions or the adjusted total is under $20,000: section 355-100(2) then limits the adjusted offset to research service provider and CRC expenditure, but neither section 355-450 nor the ATO says how the clawback reduces that expenditure, and the ATO’s feedstock example applies the full rate below $20,000; this calculator does not choose between them
 2020-21 is refused: the earlier rates and clawback rules | 2020-21; notional deductions $100,000.00, aggregated turnover $10,000,000.00, a base rate entity, total expenses $0.00 | Refused: choose an income year from 2021-22 to 2026-27. Income years starting before 1 July 2021 used the earlier R&D offset rates, cap and clawback rules, replaced by Act No. 92 of 2020 (Sch 4 item 14, Sch 5 item 56(3)); this calculator does not hold them
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -254,13 +254,13 @@ The group ratio test: the GR group’s ratio times tax EBITDA | 2025-26; group r
 The third party debt test: deductions on other debt are disallowed | 2025-26; third party debt test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Bank loan interest $3,500,000.00 (third party debt), Related party interest $1,000,000.00 (not third party debt); debt deductions with associates $4,500,000.00 | Third party earnings limit $3,500,000.00, disallowed $1,000,000.00, allowed $3,500,000.00
 A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit -$25,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Refused: the GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b))
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -358,13 +358,13 @@ With nothing to reduce, the whole amount is disregarded | 2025-26; debt Loan $1,
 A partnership is refused | 2025-26; a partnership; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00 | Refused: a partnership's unapplied net forgiven amount passes to its partners (Subdivision 245-F), which this worksheet does not apply
 An amount forgone above the provisional net forgiven amount is refused | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $6,500.01 under a s 245-90 agreement | Refused: loan: forgone_by_creditor 6500.01 is more than the provisional net forgiven amount 6500.00; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -447,13 +447,13 @@ Assets of exactly $300 million: outside section 230-455(4), so Division 230 appl
 A benefit dated inside an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: financial benefit 2: falls inside an interval; the amount the rate applies to must then have regard to its timing (s 230-135(6)), which this worksheet does not apply. Date each benefit on start or an interval's last day
 A rate of return of exactly 300% an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: the rate of return per interval falls outside -75% to 300%, the bounds of this worksheet
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -533,13 +533,13 @@ Verified 30 minutes before a flight: in time | 2025-26; leaving by aircraft on 2
 Verified 29 minutes before a flight: too late | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 29 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
 Verified 59 minutes before a ship sails: too late | 2025-26; leaving by ship on 20 March 2026, at the TRS facility 59 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -642,10 +642,10 @@ Present entitlements above the trust’s income: refused | other trust income $1
 No net income: refused, Division 6 assesses nobody | other trust income $100.00, other net income -$100.00; beneficiaries: Lee (an individual) entitled to $100.00 | Refused: the trust has no net income, so Division 6 assesses nobody on it
 Franking credits above 30/70 of the distributions: refused | other trust income $0.00, other net income $0.00; franked distributions $70.00 with franking credits $30.02; beneficiaries: Lee (an individual) entitled to $70.00 | Refused: franking credits cannot exceed 30/70 of the franked distributions
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -892,10 +892,13 @@ Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`
   excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
   taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
 const tofaAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud) });
+Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud),
+  smsfMemberAllocationAmounts: (x) => calculations.smsfMemberAllocationInputsText(x, tofaAud) });
 Object.assign(ENGINE_LABELS, { tofaAmounts: { provided: 'provided', received: 'received', overall_gain_or_loss: 'overall gain or loss',
   first_income_year_amount: 'first income year', rate_of_return_per_interval: (v) => `rate of return ${v} per interval`,
-  division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') } });
+  division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') },
+smsfMemberAllocationAmounts: { net_earnings: 'net earnings', income_tax: 'income tax', contributions_tax: 'contributions tax',
+  earnings_tax: 'earnings tax', opening_balances: 'opening balances', closing_balances: 'closing balances' } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1400,7 +1403,8 @@ Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferre
 
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
-Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')],
+  smsfMemberAllocationAmounts: (f) => [calculations.smsfMemberAllocationFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -10573,4 +10577,150 @@ test('the TOFA accruals page states the sections it applies and what it leaves o
     'section 230-455(5)', 'any of the limits of section 230-455(2) to (4)', 'Division 16E of Part III', 'section 230-450',
     'sections 230-465 to 230-481', 'running balancing adjustments (section 230-175)', 'section 230-100(4)(c)'])
     assert.ok(html.includes(words), words);
+});
+
+// The SMSF member allocation page: port of australian-accounting's `smsf-member-allocation` command (fb4f1cf),
+// checked against every test case from AA tests and 115 curated seeded cases (plus 598 full differential run on ll).
+const smsfAllocRefusal = (call) => { try { calculations.smsfMemberAllocation(call); return null; } catch (e) { return e.code; } };
+
+test('the SMSF member allocation engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./smsf-member-allocation-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at fb4f1cf/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 48);
+  const codes = new Set();
+  for (const { source, call, refused, pension_warnings, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(smsfAllocRefusal(call), refused, source);
+      continue;
+    }
+    const r = calculations.smsfMemberAllocation(call);
+    assert.deepEqual(r.warnings.slice(0, 3), [
+      'Operator-confirmed facts and scope; eligibility is not independently verified.',
+      'Worksheet only, not advice, an assessment or a lodgment. Obtain human review.',
+      "The allocation method is the trustee's, under the fund's deed and SISR reg 5.03(2); daily weighted balances are one fair and "
+        + "reasonable method, not the only one. Contributions tax and earnings tax are shared from the fund's stated tax, which the worksheet "
+        + 'does not check.',
+    ]);
+    const got = {
+      period: r.period,
+      amounts: r.amounts,
+      rates: r.rates,
+      accounts: r.accounts,
+      pension_warnings: r.warnings.slice(3).map((w) => w.split(' did not meet ')[0]),
+    };
+    assert.deepEqual(got, { ...want, pension_warnings }, source);
+  }
+  for (const code of ['method_unsupported', 'account_invalid', 'transition_reaches_65', 'transaction_invalid',
+    'pension_not_whole_year', 'transaction_not_allowed', 'balance_negative', 'no_balance', 'tax_unallocable',
+    'refund_with_retirement_phase']) assert.ok(codes.has(`smsf_member_allocation.${code}`), code);
+  for (const shared of ['input.not_object', 'input.field_unknown', 'input.missing_field', 'input.decimal_unreadable',
+    'input.signed_amount_invalid', 'scope.not_confirmed', 'period.unsupported']) assert.ok(codes.has(shared), shared);
+});
+
+test('SMSF member allocation checks limits, rounding ties, 15% tax and signed zeroes across every path', () => {
+  const base = shownCases['smsf-member-allocation'].rows[0].call[0];
+  const makeCall = (over = {}) => ({ ...structuredClone(base), ...over });
+  // 8193-byte decimal refused; 1001 transactions refused; 30 accounts accepted and 31 refused.
+  assert.equal(smsfAllocRefusal(makeCall({ net_earnings: '1'.repeat(8193) })), 'input.decimal_too_long');
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [{ label: 'A', kind: 'accumulation', opening_balance: '1000',
+    transactions: Array.from({ length: 1001 }, () => ({ date: '2025-07-01', type: 'concessional_contribution', amount: '1' })) }] })),
+  'smsf_member_allocation.transaction_invalid');
+  const thirty = Array.from({ length: 30 }, (_, i) => ({ label: `M${i + 1}`, kind: 'accumulation', opening_balance: '1000' }));
+  assert.equal(calculations.smsfMemberAllocation(makeCall({ accounts: thirty, income_tax: '1000' })).accounts.length, 30);
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [...thirty, { label: 'M31', kind: 'accumulation', opening_balance: '1000' }] })),
+    'smsf_member_allocation.account_invalid');
+  // NaN in amount_of is refused cleanly; -0.00 preserves signed zero weighted balance.
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [{ label: 'A', kind: 'accumulation', opening_balance: 'NaN' }] })),
+    'smsf_member_allocation.account_invalid');
+  const negNil = calculations.smsfMemberAllocation(makeCall({
+    accounts: [
+      { label: 'Nil', kind: 'accumulation', opening_balance: '-0.00' },
+      { label: 'Pen', kind: 'account_based_pension', opening_balance: '500000', age: 75,
+        transactions: [{ date: '2026-06-01', type: 'pension_payment', amount: '30000' }] },
+    ],
+    net_earnings: '1000',
+    income_tax: '0',
+  }));
+  assert.deepEqual([negNil.accounts[0].opening_balance, negNil.accounts[0].weighted_balance, negNil.accounts[1].pension.minimum_payment],
+    ['-0.00', '-0.00', '30000.00']);
+  // All 7 Schedule 7 age brackets and exact $5 half-up $10 rounding.
+  const brackets = [[64, '0.04', '4000.00'], [65, '0.05', '5000.00'], [75, '0.06', '6000.00'], [80, '0.07', '7000.00'],
+    [85, '0.09', '9000.00'], [90, '0.11', '11000.00'], [95, '0.14', '14000.00']];
+  for (const [age, factor, min] of brackets) {
+    const r = calculations.smsfMemberAllocation({
+      accounts: [{ label: 'P', kind: 'account_based_pension', opening_balance: '100000', age,
+        transactions: [{ date: '2026-06-01', type: 'pension_payment', amount: min }] }],
+      net_earnings: '5000', income_tax: '0', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+    });
+    assert.deepEqual([r.accounts[0].pension.percentage_factor, r.accounts[0].pension.minimum_payment, r.accounts[0].earnings_taxed],
+      [factor, min, false]);
+  }
+  // TTR over 10% cap loses pension standards and keeps taxed status.
+  const ttrOver = calculations.smsfMemberAllocation({
+    accounts: [{ label: 'T', kind: 'transition_to_retirement', opening_balance: '200000', age: 60,
+      transactions: [{ date: '2025-12-01', type: 'pension_payment', amount: '20000.01' }] }],
+    net_earnings: '10000', income_tax: '1500', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+  });
+  assert.deepEqual([ttrOver.accounts[0].pension.maximum_payment, ttrOver.accounts[0].pension.maximum_exceeded, ttrOver.accounts[0].earnings_taxed],
+    ['20000.00', true, true]);
+});
+
+test('the SMSF member allocation form maps text areas, rejects unknown tx accounts and formats every table row', () => {
+  const html = calculatorInclude('smsf-member-allocation');
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.smsfMemberAllocationAmounts(fields)[0], shownCases['smsf-member-allocation'].rows[0].call[0]);
+  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)];
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  assert.deepEqual(shown(calculations.smsfMemberAllocationResult((name) => fields[name] ?? '', tofaAud)), example);
+  const page = (change) => calculations.smsfMemberAllocationResult((name) => ({ ...fields, ...change })[name] ?? '', tofaAud);
+  // Extra columns and unknown account labels in transactions reach refusals cleanly.
+  const withAgeOnAcc = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    accounts: 'A | accumulation | 100000 | 55 | no | extra', transactions: '' })[name] ?? '');
+  assert.deepEqual(withAgeOnAcc.accounts[0], { label: 'A', kind: 'accumulation', opening_balance: '100000', transactions: [],
+    age: 55, minimum_exception: false, extra: 'extra' });
+  const cellBranches = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    accounts: 'A | account_based_pension | 100000 | bad | false\nB | account_based_pension | 100000 | 70 | maybe', transactions: '' })[name] ?? '');
+  assert.equal(cellBranches.accounts[0].age, 'bad');
+  assert.equal(cellBranches.accounts[0].minimum_exception, false);
+  assert.equal(cellBranches.accounts[1].minimum_exception, 'maybe');
+  const twoZeroNeg = calculations.smsfMemberAllocation({
+    accounts: [
+      { label: 'A', kind: 'accumulation', opening_balance: '0' },
+      { label: 'B', kind: 'accumulation', opening_balance: '0' },
+      { label: 'C', kind: 'accumulation', opening_balance: '100' },
+    ],
+    net_earnings: '-0.01', income_tax: '0', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+  });
+  assert.deepEqual(twoZeroNeg.accounts.map((a) => a.earnings), ['-0.00', '0.00', '-0.01']);
+  assert.throws(() => page({ transactions: 'Unknown | 2025-09-01 | lump_sum | 100' }), { code: 'smsf_member_allocation.transaction_invalid' });
+  const txExtra = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    transactions: 'Member A | 2025-12-31 | pension_payment | 20000 | extra\nMember B | 2025-07-01 | concessional_contribution | 20000' })[name] ?? '');
+  assert.equal(txExtra.accounts[0].transactions[0].extra, 'extra');
+  assert.equal(smsfAllocRefusal(txExtra), 'smsf_member_allocation.transaction_invalid');
+  // Exercise shortfall, exception, TTR over-cap and inputsText edge branches on page result.
+  const shortfallRes = page({ transactions: 'Member A | 2025-12-31 | pension_payment | 19000\nMember B | 2025-07-01 | concessional_contribution | 20000' });
+  assert.equal(shortfallRes.tables.accounts[0][8], 'Shortfall $1,000.00');
+  assert.match(shortfallRes.note, /Member A did not meet the pension standards/);
+  const excRes = page({ accounts: 'Member A | account_based_pension | 400000 | 70 | yes\nMember B | accumulation | 200000',
+    transactions: 'Member A | 2025-12-31 | pension_payment | 19000\nMember B | 2025-07-01 | concessional_contribution | 20000' });
+  assert.equal(excRes.tables.accounts[0][8], 'Exception (min $20,000.00)');
+  const ttrRes = page({ accounts: 'T | transition_to_retirement | 200000 | 60',
+    transactions: 'T | 2025-12-01 | pension_payment | 20001', 'net-earnings': '10000', 'income-tax': '1500' });
+  assert.equal(ttrRes.tables.accounts[0][8], 'Over TTR max $20,000.00');
+  const nilTax = page({ 'net-earnings': '-0.00', 'income-tax': '3000', transactions: 'Member B | 2025-07-01 | concessional_contribution | 20000\nMember A | 2025-12-31 | pension_payment | 20000' });
+  assert.equal(nilTax.rows[1][1], '$0.00');
+  // Branch checks on inputsText (1 account singular, 0 transactions plural, unknown kind & unparseable opening fallback).
+  assert.match(calculations.smsfMemberAllocationInputsText({ year: '2025-26',
+    accounts: [{ label: 'One', kind: 'custom', opening_balance: 'bad', transactions: [] }], net_earnings: '', income_tax: '' }, tofaAud),
+  /1 account \(One \(custom, \$0\.00\)\); 0 transactions; net earnings \$0\.00, income tax \$0\.00/);
+  const options = [...html.match(/<select name="year"[^>]*>(.*?)<\/select>/s)[1].matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(options, [...calculations.SMSF_ALLOCATION_YEARS].reverse());
+});
+
+test('the SMSF member allocation page cites live legislation and states its bounds', () => {
+  const html = calculatorInclude('smsf-member-allocation');
+  for (const words of ['regulation 5.03(2), Schedule 7', 'regulation 6.01(2)', 'section 26(1)(a)', 'section 295-160',
+    '295-385', '295-390', '307-80', 'read 1 December 2026', 'exception-to-minimum-pension-payment-requirements',
+    'up to 30 member accounts', 'aged 64 or over on 1 July']) assert.ok(html.includes(words), words);
 });

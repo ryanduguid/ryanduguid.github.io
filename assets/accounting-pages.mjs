@@ -748,6 +748,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;
+          case 'smsf-member-allocation':
+            result = calculate.smsfMemberAllocationResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'payroll-tax-group':
             result = calculate.payrollGroupResult(value, aud);
             break;
