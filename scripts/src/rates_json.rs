@@ -2,24 +2,30 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! `site-tools build_rates_json`: build and check `rates/rates.json`, every row of the
-//! rate CSVs under `rates/` in one file.
+//! rate CSVs under `rates/` and the tracked measures under `rates/announced-not-yet-law/`.
 //!
-//! Each row keeps its CSV header names and cell text unchanged, so `source_url` and
-//! `checked_at` come through as `check_rates_register` holds them, and `checks` counts
-//! the rows of each table by their `checked_at`, newest date first: the dates the current
-//! figures were last checked, not a history of changes. The announced measures
-//! and the register are not rate tables (see `rates_register::rate_tables`) and stay out.
-//! `--write` rewrites the file; `--check` fails when the committed file differs.
+//! Each rate row keeps its CSV header names and cell text plus `status` (`"announced"`
+//! or `"legislated"`), so `source_url` and `checked_at` come through as
+//! `check_rates_register` holds them, and `checks` counts the rows of each table by their
+//! `checked_at`, newest date first. When `rates/announced-not-yet-law/announced-measures.csv`
+//! exists, `announced_measures` carries each tracked measure with its verified `status`
+//! (`"announced"` or `"legislated"`), its ATO summary text in `ato_status` and its primary
+//! `source_url`. When `rates/rates.schema.json` exists, `--check` validates the document
+//! against it.
 use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Dump, Json};
 use crate::rates_register::{posix_rel, rate_tables};
 use num_bigint::BigInt;
+use regex::Regex;
 use std::cmp::Reverse;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
 pub const RATES_JSON_REL: &str = "rates/rates.json";
+pub const RATES_SCHEMA_REL: &str = "rates/rates.schema.json";
+pub const RATES_SCHEMA_ID: &str = "https://duguid.com.au/rates/rates.schema.json";
+const ANNOUNCED_REL: &str = "announced-not-yet-law/announced-measures.csv";
 const SITE: &str = "https://duguid.com.au";
 /// Rights in the rate compilation and its source material.
 pub const LICENCE: &str = "Ryan Duguid’s data compilation retains the Ryan Duguid Public Attribution Licence 1.0. See LICENSE-DATA-AND-ARTWORK and NOTICE. Source material retains its own terms.";
@@ -45,10 +51,9 @@ fn text(value: &str) -> Json {
     Json::Str(value.to_owned())
 }
 
-/// One table's rows, each an object of its header names and cell text. A row with more
-/// or fewer cells than the header is an error, not a padded or truncated row, as is a
-/// header that names a column twice, which would give a row the same key twice.
-fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
+/// Header columns and non-empty data rows from one CSV, rejecting missing headers,
+/// duplicate columns and ragged rows.
+fn csv_records(csv: &str, name: &str) -> Result<(Vec<String>, Vec<Vec<String>>)> {
     let csv = csv.strip_prefix('\u{feff}').unwrap_or(csv);
     let mut rows = crate::pycsv::reader(csv)?.into_iter();
     let header = rows.next().ok_or_else(|| format!("{name}: no header"))?;
@@ -69,15 +74,125 @@ fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
                 header.len()
             ));
         }
-        out.push(Json::Object(
-            header
-                .iter()
-                .cloned()
-                .zip(row.into_iter().map(Json::Str))
-                .collect(),
-        ));
+        out.push(row);
+    }
+    Ok((header, out))
+}
+
+/// One rate table's rows, keeping CSV header names and cell text and ensuring each row
+/// carries `status` (`"announced"` or `"legislated"`).
+fn table_rows(csv: &str, name: &str) -> Result<Vec<Json>> {
+    let (header, rows) = csv_records(csv, name)?;
+    let status_col = header.iter().position(|column| column == "status");
+    let mut out = Vec::with_capacity(rows.len());
+    for (index, row) in rows.into_iter().enumerate() {
+        if let Some(i) = status_col
+            && !matches!(row[i].as_str(), "announced" | "legislated")
+        {
+            return Err(format!(
+                "{name} row {}: status {} must be 'announced' or 'legislated'",
+                index + 1,
+                py::repr_str(&row[i])
+            ));
+        }
+        let mut pairs: Vec<(String, Json)> = header
+            .iter()
+            .cloned()
+            .zip(row.into_iter().map(Json::Str))
+            .collect();
+        if status_col.is_none() {
+            pairs.push(("status".into(), text("legislated")));
+        }
+        out.push(Json::Object(pairs));
     }
     Ok(out)
+}
+
+fn col_idx(header: &[String], column: &str) -> Result<usize> {
+    header
+        .iter()
+        .position(|h| h == column)
+        .ok_or_else(|| format!("{ANNOUNCED_REL}: missing column {column}"))
+}
+
+fn classify_measure(
+    ato_status: &str,
+    stage_url: &str,
+    bill_stage: &str,
+    at: &str,
+) -> Result<&'static str> {
+    if stage_url.starts_with("https://www.legislation.gov.au/") {
+        if bill_stage.is_empty() {
+            return Err(format!("{at}: enacted row needs bill_stage"));
+        }
+        return Ok("legislated");
+    }
+    if ato_status.starts_with("ATO-reported legislation") {
+        return Err(format!(
+            "{at}: ATO-reported legislation requires legislation.gov.au stage_source_url"
+        ));
+    }
+    if stage_url.starts_with("https://www.aph.gov.au/")
+        || stage_url.starts_with("https://consult.treasury.gov.au/")
+    {
+        return Ok("announced");
+    }
+    Err(format!("{at}: unsupported stage_source_url {stage_url}"))
+}
+
+fn announced_measures(csv: &str) -> Result<Json> {
+    let (header, records) = csv_records(csv, ANNOUNCED_REL)?;
+    if records.is_empty() {
+        return Err(format!("{ANNOUNCED_REL}: no rows"));
+    }
+    let status_col = col_idx(&header, "status")?;
+    let checked_col = col_idx(&header, "checked_at")?;
+    let bill_col = col_idx(&header, "bill_stage")?;
+    let stage_url_col = col_idx(&header, "stage_source_url")?;
+
+    let mut checks: BTreeMap<Reverse<String>, u32> = BTreeMap::new();
+    let mut rows = Vec::with_capacity(records.len());
+    for (index, row) in records.into_iter().enumerate() {
+        let at = format!("{ANNOUNCED_REL} row {}", index + 1);
+        let stage_url = &row[stage_url_col];
+        let legal_status = classify_measure(&row[status_col], stage_url, &row[bill_col], &at)?;
+        *checks.entry(Reverse(row[checked_col].clone())).or_default() += 1;
+
+        let mut pairs = Vec::with_capacity(header.len() + 2);
+        for (col, val) in header.iter().zip(row.iter()) {
+            if col == "status" {
+                pairs.push(("status".into(), text(legal_status)));
+                pairs.push(("ato_status".into(), text(val)));
+            } else if col == "checked_at" {
+                pairs.push(("source_url".into(), text(stage_url)));
+                pairs.push(("checked_at".into(), text(val)));
+            } else {
+                pairs.push((col.clone(), text(val)));
+            }
+        }
+        rows.push(Json::Object(pairs));
+    }
+
+    let checks_json: Vec<Json> = checks
+        .into_iter()
+        .map(|(Reverse(date), count)| {
+            Json::Object(vec![
+                ("checked_at".into(), text(&date)),
+                ("row_count".into(), Json::Int(BigInt::from(count))),
+            ])
+        })
+        .collect();
+
+    Ok(Json::Object(vec![
+        ("table".into(), text("announced-not-yet-law")),
+        (
+            "page".into(),
+            text(&format!("{SITE}/rates/announced-not-yet-law/")),
+        ),
+        ("csv".into(), text(&format!("{SITE}/rates/{ANNOUNCED_REL}"))),
+        ("checks".into(), Json::Array(checks_json)),
+        ("rows".into(), Json::Array(rows)),
+    ]))
 }
 
 /// Rows per (check date, table), newest date first and then by table.
@@ -110,8 +225,136 @@ fn checks_list(checks: Checks) -> Vec<Json> {
         .collect()
 }
 
-/// The text `rates/rates.json` should hold for the CSVs under `root/rates`.
-pub fn build(root: &Path) -> Result<String> {
+fn compile_regex<'a>(
+    cache: &'a mut HashMap<String, Regex>,
+    pattern: &str,
+    at: &str,
+) -> Result<&'a Regex> {
+    if !cache.contains_key(pattern) {
+        let compiled =
+            Regex::new(pattern).map_err(|e| format!("{at}: invalid schema pattern: {e}"))?;
+        cache.insert(pattern.to_owned(), compiled);
+    }
+    Ok(&cache[pattern])
+}
+
+fn check_schema_node(
+    value: &Json,
+    schema: &Json,
+    at: &str,
+    patterns: &mut HashMap<String, Regex>,
+    out: &mut Vec<String>,
+) -> Result<()> {
+    if let Some(expected) = schema.get("const")
+        && value != expected
+    {
+        out.push(format!(
+            "{at}: expected {}, got {}",
+            expected.repr(),
+            value.repr()
+        ));
+    }
+    if let Some(Json::Array(allowed)) = schema.get("enum")
+        && !allowed.contains(value)
+    {
+        out.push(format!("{at}: {} not in allowed enum", value.repr()));
+    }
+    if let Some(Json::Str(kind)) = schema.get("type") {
+        let matches_type = match kind.as_str() {
+            "object" => matches!(value, Json::Object(_)),
+            "array" => matches!(value, Json::Array(_)),
+            "string" => matches!(value, Json::Str(_)),
+            "integer" => matches!(value, Json::Int(_)),
+            other => return Err(format!("{at}: unsupported schema type {other}")),
+        };
+        if !matches_type {
+            out.push(format!("{at}: expected {kind}, got {}", value.repr()));
+            return Ok(());
+        }
+    }
+    match value {
+        Json::Str(s) => {
+            if let Some(Json::Int(min)) = schema.get("minLength")
+                && BigInt::from(s.chars().count()) < *min
+            {
+                out.push(format!("{at}: shorter than minLength {min}"));
+            }
+            if let Some(Json::Str(pat)) = schema.get("pattern")
+                && !compile_regex(patterns, pat, at)?.is_match(s)
+            {
+                out.push(format!("{at}: {} does not match /{pat}/", py::repr_str(s)));
+            }
+        }
+        Json::Int(n) => {
+            if let Some(Json::Int(min)) = schema.get("minimum")
+                && n < min
+            {
+                out.push(format!("{at}: {n} is below minimum {min}"));
+            }
+        }
+        Json::Array(items) => {
+            if let Some(Json::Int(min)) = schema.get("minItems")
+                && BigInt::from(items.len()) < *min
+            {
+                out.push(format!("{at}: has {} items, minimum {min}", items.len()));
+            }
+            if let Some(item_schema) = schema.get("items") {
+                for (index, item) in items.iter().enumerate() {
+                    check_schema_node(item, item_schema, &format!("{at}[{index}]"), patterns, out)?;
+                }
+            }
+        }
+        Json::Object(pairs) => {
+            if let Some(Json::Array(required)) = schema.get("required") {
+                for key in required.iter().filter_map(Json::as_str) {
+                    if value.get(key).is_none() {
+                        out.push(format!("{at}: missing required field {key}"));
+                    }
+                }
+            }
+            let props = schema.get("properties");
+            let additional = schema.get("additionalProperties");
+            for (key, member) in pairs {
+                let child = format!("{at}.{key}");
+                if let Some(sub) = props.and_then(|p| p.get(key)) {
+                    check_schema_node(member, sub, &child, patterns, out)?;
+                } else if matches!(additional, Some(Json::Bool(false))) {
+                    out.push(format!("{at}: unexpected field {key}"));
+                } else if let Some(sub @ Json::Object(_)) = additional {
+                    check_schema_node(member, sub, &child, patterns, out)?;
+                }
+            }
+        }
+        _ => {}
+    }
+    if let Some(Json::Array(rules)) = schema.get("allOf") {
+        for rule in rules {
+            if let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) {
+                let mut condition = Vec::new();
+                check_schema_node(value, if_schema, at, patterns, &mut condition)?;
+                if condition.is_empty() {
+                    check_schema_node(value, then_schema, at, patterns, out)?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Validate a decoded `rates.json` document against a decoded schema object.
+pub fn validate_against_schema(
+    document: &Json,
+    schema: &Json,
+    failures: &mut Vec<String>,
+) -> Result<()> {
+    if schema.get("$id").and_then(Json::as_str) != Some(RATES_SCHEMA_ID) {
+        failures.push(format!("{RATES_SCHEMA_REL}: $id must be {RATES_SCHEMA_ID}"));
+    }
+    let mut patterns = HashMap::new();
+    check_schema_node(document, schema, "$", &mut patterns, failures)
+}
+
+fn build_document(root: &Path) -> Result<(Json, String)> {
     let rates = py::resolve(root).join("rates");
     let mut failures = Vec::new();
     let paths = rate_tables(&rates, &mut failures)?;
@@ -133,12 +376,12 @@ pub fn build(root: &Path) -> Result<String> {
         ]));
     }
     let checks = checks_list(checks);
-    let document = Json::Object(vec![
+    let mut fields = vec![
         ("schema_version".into(), Json::Int(BigInt::from(1))),
         (
             "description".into(),
             text(
-                "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. checks lists the dates the current rows were last checked, newest first, with the number of each table's rows last checked on each; it is not a history of changes.",
+                "Every row of the 11 rate tables and the announced tax measures under https://duguid.com.au/rates/, built from their CSVs. Each row carries status ('announced' or 'legislated'), its source_url and checked_at. checks lists the dates each table's current rows were last checked, newest first; it is not a history of changes.",
             ),
         ),
         ("licence".into(), text(LICENCE)),
@@ -146,20 +389,44 @@ pub fn build(root: &Path) -> Result<String> {
         ("advice_status".into(), text(ADVICE_STATUS)),
         ("checks".into(), Json::Array(checks)),
         ("tables".into(), Json::Array(tables)),
-    ]);
-    Ok(pyjson::dumps(
+    ];
+    let announced = rates.join(ANNOUNCED_REL);
+    if announced.is_file() {
+        fields.push((
+            "announced_measures".into(),
+            announced_measures(&crate::read(&announced)?)?,
+        ));
+    }
+    let document = Json::Object(fields);
+    let text = pyjson::dumps(
         &document,
         Dump {
             indent: Some(2),
             ensure_ascii: false,
             ..Dump::default()
         },
-    ) + "\n")
+    ) + "\n";
+    Ok((document, text))
 }
 
-/// The failures of the committed file against the CSVs: none when it matches byte for byte.
+/// The text `rates/rates.json` should hold for the CSVs under `root/rates`.
+pub fn build(root: &Path) -> Result<String> {
+    build_document(root).map(|(_, text)| text)
+}
+
+/// The failures of the committed file against the CSVs and `rates/rates.schema.json`: none
+/// when the bytes match and the document satisfies the schema.
 pub fn check(root: &Path) -> Result<Vec<String>> {
-    let expected = build(root)?;
+    let (doc, expected) = build_document(root)?;
+    let schema_path = py::resolve(root).join(RATES_SCHEMA_REL);
+    if schema_path.is_file() {
+        let schema = pyjson::loads(&crate::read(&schema_path)?).map_err(|e| e.to_string())?;
+        let mut failures = Vec::new();
+        validate_against_schema(&doc, &schema, &mut failures)?;
+        if !failures.is_empty() {
+            return Ok(failures);
+        }
+    }
     let committed = std::fs::read_to_string(path(root)).ok();
     Ok(match committed {
         Some(text) if text == expected => Vec::new(),
