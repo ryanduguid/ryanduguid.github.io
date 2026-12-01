@@ -67,6 +67,9 @@ test('adoption routes survive sharing, reload and browser history', async ({ pag
     expect(bounds.copyButtonRight, `${route} copy button`).toBeLessThanOrEqual(bounds.viewportWidth);
   }
   await page.goto('/tools/australian-tax-ai-agents/#install');
+  await expect(page.locator('.adopt-input')).toHaveCount(4);
+  expect(await page.locator('.adopt-input').evaluateAll((inputs) => inputs.map((el) => el.id)))
+    .toEqual(['adopt-none', 'adopt-claude', 'adopt-codex', 'adopt-skills']);
   await expect(page.locator('#adopt-none')).toBeChecked();
   // Position each label before clicking so WebKit cannot scroll it between pointer events.
   await page.locator('label[for="adopt-codex"]').evaluate((label) => label.scrollIntoView({ block: 'center', behavior: 'instant' }));
