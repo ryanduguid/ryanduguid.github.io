@@ -458,7 +458,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let alias = root.join(".well-known/llms.txt");
     let expected_parts: HashSet<&str> = parts.iter().map(|p| p.name.as_str()).collect();
     let stale_parts: Vec<String> = std::fs::read_dir(root)
-        .map_err(|e| py::oserror_str(&e, &root.to_string_lossy(), py::OsStyle::Errno))?
+        .map_err(|e| py::oserror_str(&e, &root.to_string_lossy(), py::OsStyle::Errno))? // LCOV_EXCL_LINE: cannot run in a passing suite: read_dir of a root that was just read
         .filter_map(|entry| entry.ok())
         .filter_map(|entry| entry.file_name().into_string().ok())
         .filter(|name| {

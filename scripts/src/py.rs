@@ -449,7 +449,7 @@ pub fn parse_float(s: &str) -> Result<f64, String> {
     if matches!(lower.as_str(), "inf" | "infinity" | "nan") {
         return format!("{sign}{lower}")
             .parse::<f64>()
-            .map_err(|_| invalid());
+            .map_err(|_| invalid()); // LCOV_EXCL_LINE: cannot run in a passing suite: f64 parses every signed inf, infinity and nan
     }
     // Digits with single underscores between them, an optional fraction and
     // an optional exponent: the grammar float() accepts.

@@ -10663,7 +10663,7 @@ test('the book-to-tax page sends each fact and line, and shows a negative nil as
 
 test('the book-to-tax page cites its sources and says what it does not cover', () => {
   const html = calculatorInclude('book-to-tax');
-  for (const words of ['sections 36-10 and 36-17(2) to (7)', 'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7',
+  for (const words of ['sections 36-10 and 36-17(2) to (4)', 'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7',
     'worksheet 2: other reconciliation items', 'read 1 December 2026', 'It refuses a loss carried back under Division 160',
     'section 36-17(4A)’s rule for exempt shipping income']) assert.ok(html.includes(words), words);
 });
