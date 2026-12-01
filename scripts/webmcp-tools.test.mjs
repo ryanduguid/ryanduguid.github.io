@@ -25,6 +25,9 @@ import { DUTY_SCALES } from '../assets/webmcp-business-b.mjs';
 import { CONFIRMED_HOLIDAYS, DIVISION_296_YEAR, ETP_YEAR } from '../assets/webmcp-business-d.mjs';
 import { FBT_CAR_YEAR, FBT_LOAN_YEAR, FBT_MEAL_YEAR, FBT_PARKING_YEAR } from '../assets/webmcp-business-d-fbt.mjs';
 import { LAND_TAX_PLACES } from '../assets/webmcp-business-d-property.mjs';
+import { readCalculatorInclude } from './form-fields.mjs';
+
+const readInclude = (name) => readCalculatorInclude(name, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 
 const tool = calculatorTools(calculate).gst;
 
@@ -487,7 +490,7 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     'calculate_government_super_amounts', 'calculate_pension_minimum', 'calculate_transfer_balance',
     'calculate_residency_days', 'check_lodgment_required']);
   for (const [key, t] of Object.entries(individual)) {
-    const form = readFileSync(new URL(`../_includes/calculators/${key}.html`, import.meta.url), 'utf8');
+    const form = readInclude(key);
     assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`), key);
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
@@ -1798,7 +1801,7 @@ test('Payday Super cashflow tool returns the page worked example and refuses wha
 
 test('every calculator include in _includes/calculators has a registered WebMCP tool', () => {
   const slugs = readdirSync('_includes/calculators')
-    .filter((name) => name.endsWith('.html'))
+    .filter((name) => name.endsWith('.html') && !name.endsWith('-form.html'))
     .map((name) => name.slice(0, -5))
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
@@ -1809,7 +1812,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
 // hub's cases, so its index.txt mirrors state what the list holds.
 test('llms.txt and the calculator pages state the counts the calculator list gives', () => {
-  const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).length + 2;
+  const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html') && !name.endsWith('-form.html')).length + 2;
   const business = Object.keys(JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))).length;
   const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
   for (const file of ['llms.txt', '.well-known/llms.txt']) {

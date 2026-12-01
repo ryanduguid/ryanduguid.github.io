@@ -777,6 +777,70 @@ pub fn check_shared_shell(html: &str, rel: &str, failures: &mut Vec<String>) {
     shared_shell(&core::parse_structure(html), rel, failures);
 }
 
+/// Check the minimal embed layout on the designated income-tax embed route.
+pub fn check_embed_contract(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
+    skip_target(tree, rel, failures);
+    let has_noindex_follow = tree
+        .descendants(Tree::ROOT, Some("meta"), true)
+        .into_iter()
+        .any(|m| {
+            tree.attr(m, "name")
+                .is_some_and(|n| n.eq_ignore_ascii_case("robots"))
+                && tree.attr(m, "content").is_some_and(|c| {
+                    let directives: Vec<_> =
+                        c.split(',').map(|d| py::casefold(py::strip(d))).collect();
+                    directives.iter().any(|d| d == "noindex")
+                        && directives.iter().any(|d| d == "follow")
+                })
+        });
+    if !has_noindex_follow {
+        failures.push(format!("{rel}: embed page must declare noindex, follow"));
+    }
+    let has_header = rendered(tree, Some("header"))
+        .into_iter()
+        .any(|h| tree.has_class(h, "site-header"));
+    let has_primary = rendered(tree, Some("nav"))
+        .into_iter()
+        .any(|n| tree.attr(n, "aria-label") == Some("Primary"));
+    let has_crumb = !rendered_with_class(tree, Tree::ROOT, Some("nav"), "article-crumb").is_empty();
+    if has_header || has_primary || has_crumb {
+        failures.push(format!(
+            "{rel}: embed page must omit site header, primary navigation and breadcrumb"
+        ));
+    }
+    let has_form = rendered(tree, Some("form"))
+        .into_iter()
+        .any(|f| tree.attr(f, "data-calculator") == Some("income-tax"));
+    if !has_form {
+        failures.push(format!("{rel}: embed page must carry the income-tax form"));
+    }
+    let footers = rendered(tree, Some("footer"));
+    let has_disclaimer = footers.iter().any(|f| {
+        tree.text(*f).contains(
+            "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.",
+        )
+    });
+    if !has_disclaimer {
+        failures.push(format!(
+            "{rel}: embed footer must keep the advice disclaimer"
+        ));
+    }
+    let has_canonical_link = footers.iter().any(|f| {
+        tree.descendants(*f, Some("a"), true).into_iter().any(|a| {
+            tree.attr(a, "href") == Some("https://duguid.com.au/tools/individual-tax/income-tax/")
+                && tree.attr(a, "target") == Some("_top")
+                && tree
+                    .attr(a, "rel")
+                    .is_some_and(|r| r.split_ascii_whitespace().any(|w| w == "noopener"))
+        })
+    });
+    if !has_canonical_link {
+        failures.push(format!(
+            "{rel}: embed footer must link to https://duguid.com.au/tools/individual-tax/income-tax/ with target=\"_top\" rel=\"noopener\""
+        ));
+    }
+}
+
 /// `check_shared_shell` on a page already parsed.
 pub(super) fn shared_shell(tree: &Tree, rel: &str, failures: &mut Vec<String>) {
     skip_target(tree, rel, failures);
@@ -950,6 +1014,9 @@ pub fn collection_breadcrumb_shape(
     current_name: &str,
     group: &str,
 ) -> Option<Vec<(String, Option<String>, String)>> {
+    if rel == EMBED_REL {
+        return None;
+    }
     let home = step("Home", "/");
     let mut parents = if let Some(parents) = effective_life_parents(rel, group) {
         parents
