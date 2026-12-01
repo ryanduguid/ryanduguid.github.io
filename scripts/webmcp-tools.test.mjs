@@ -99,7 +99,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
@@ -1803,7 +1803,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 104);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3661,4 +3661,41 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+test('the Home Guarantee Scheme tool tests First Home and Family Home loans and refuses omitted or cross-stream facts', async () => {
+  const tool = tools['home-guarantee'];
+  const baseFirst = {
+    year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
+    propertyValue: '1500000.00', loanAmount: '1425000.00', borrowers: 2,
+    noProperty10Years: true, adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true,
+    principalAndInterest: true, term30Years: true,
+  };
+  const firstOut = await tool.execute({ ...baseFirst, scopeConfirmed: true });
+  assert.deepEqual([firstOut.eligible, firstOut.price_cap, firstOut.deposit, firstOut.loan_to_value_ratio, firstOut.currency, firstOut.source],
+    [true, '1500000.00', '75000.00', '95.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/home-guarantee/']);
+  const baseFamily = {
+    year: '2026-27', stream: 'family_home', issueDate: '2026-08-03', area: 'sa_other',
+    propertyValue: '500000', loanAmount: '490000', borrowers: 1,
+    singleWithDependant: true, propertyInterestAllowed: true, noRelevantInterest: true,
+    adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true, principalAndInterest: true, term30Years: true,
+  };
+  const famOut = await tool.execute(baseFamily);
+  assert.deepEqual([famOut.stream, famOut.eligible, famOut.loan_to_value_ratio], ['family_home', true, '98.00']);
+  const { noProperty10Years: _, ...withoutFact } = baseFirst;
+  await assert.rejects(tool.execute(withoutFact), /not stated: no borrower has held a freehold interest/);
+  await assert.rejects(tool.execute({ ...baseFirst, singleWithDependant: true }), /single_with_dependant is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFamily, noProperty10Years: true }), /no_property_10_years is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFirst, scopeConfirmed: false }), /scope/);
+  for (const [bad, msg] of [
+    [null, /input must be an object/],
+    [{}, /year is required/],
+    [{ ...baseFirst, extra: 1 }, /extra is not an input/],
+    [{ ...baseFirst, borrowers: 0 }, /borrowers must be a whole number/],
+    [{ ...baseFirst, stream: 'new_home' }, /stream does not match/],
+    [{ ...baseFirst, issueDate: '2026-02-30' }, /issue_date must be a YYYY-MM-DD date/],
+    [{ ...baseFirst, area: 'nt' }, /Northern Territory is one item/],
+  ]) {
+    await assert.rejects(tool.execute(bad), msg);
+  }
 });

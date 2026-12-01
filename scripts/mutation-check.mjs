@@ -95,6 +95,7 @@ const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
 const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
+const homeGuaranteeEngine = { ...business, file: 'assets/home-guarantee.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const debtForgivenessEngine = { ...business, file: 'assets/debt-forgiveness.mjs' };
@@ -1364,6 +1365,20 @@ const MUTATIONS = [
   { ...helpToBuyEngine, name: "Help to Buy share at settlement rounded down", find: "(2n * contribution * 10000n + valuation) / (2n * valuation)", replace: "(2n * contribution * 10000n) / (2n * valuation)" },
   { ...helpToBuyEngine, name: "Help to Buy deposit and contribution equal to the price refused", find: "deposit + contribution > price", replace: "deposit + contribution >= price" },
   { ...helpToBuyEngine, name: "Help to Buy $1,000,000,000 amount refused", find: "cents > 100000000000n", replace: "cents >= 100000000000n" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee property value on cap counted as above it", find: "met: value <= limit * 100n", replace: "met: value < limit * 100n" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NSW capital cap at $1,500,001", find: "1500000n, 1500000n]", replace: "1500001n, 1500001n]" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NT capital cap at $750,001", find: "0n, 750000n]", replace: "0n, 750001n]" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NT split delayed to 2 July 2026", find: "const SPLIT = '2026-07-01';", replace: "const SPLIT = '2026-07-02';" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee earliest date moved to 2 October 2025", find: "const FIRST = '2025-10-01';", replace: "const FIRST = '2025-10-02';" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee ratio at 80% counted inside band", find: "scaled > 80n * value", replace: "scaled >= 80n * value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee ratio on upper cap excluded", find: "scaled <= top * value", replace: "scaled < top * value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee First Home top ratio raised to 96%", find: "const top = family ? 98n : 95n;", replace: "const top = family ? 98n : 96n;" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee Family Home top ratio raised to 99%", find: "const top = family ? 98n : 95n;", replace: "const top = family ? 99n : 95n;" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee LVR rounded down instead of half up", find: "(2n * loan * 10000n + value) / (2n * value)", replace: "(loan * 10000n) / value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee First Home allows 3 borrowers", find: "borrowers <= (family ? 1 : 2)", replace: "borrowers <= (family ? 1 : 3)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee Family Home allows 2 borrowers", find: "borrowers <= (family ? 1 : 2)", replace: "borrowers <= (family ? 2 : 2)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee pre-July 2026 exact 80% boundary allowed", find: "if ((at80 || atTop) && !later)", replace: "if (atTop && !later)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee exact upper boundary refused from 1 July 2026 too", find: "if ((at80 || atTop) && !later)", replace: "if (at80 || atTop)" },
   { ...gstCorrections, name: 'GST correction debit time limit at 19 months', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 19, \'12500\']' },
   { ...gstCorrections, name: 'GST correction $12,501 value limit', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 18, \'12501\']' },
   { ...gstCorrections, name: 'GST correction $20 million turnover counted as under it', find: 'if (turnover < below) return [months, limit];', replace: 'if (turnover <= below) return [months, limit];' },
@@ -1725,6 +1740,7 @@ const SHARED = [
   'scripts/leave-provisions-engine-differential.json',
   'scripts/gst-adjustments-engine-differential.json',
   'scripts/help-to-buy-engine-differential.json',
+  'scripts/home-guarantee-engine-differential.json',
   'scripts/gst-corrections-engine-differential.json',
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',

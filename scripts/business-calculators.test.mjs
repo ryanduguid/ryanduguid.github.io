@@ -799,6 +799,11 @@ Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { helpToBuy: { contribution: (v) => `contribution ${dollars(Number(v))}`,
   eligible: (v) => (v ? 'eligible' : 'not eligible'), share_percentage_if_increased: (v) => `share at settlement ${v}%` } });
+Object.assign(INPUTS, { homeGuarantee: (x) => calculations.homeGuaranteeInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { homeGuarantee: { loan_to_value_ratio: (v) => `loan-to-value ratio ${v}%`,
+  eligible: (v) => (v ? 'eligible' : 'not eligible'), deposit: (v) => `deposit ${dollars(Number(v))}`,
+  price_cap: (v) => `price cap ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { gstCorrection: (worksheet, x) => calculations.gstCorrectionsInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 // The GST corrections rows write a date without its weekday, as the page does.
@@ -1376,6 +1381,7 @@ Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   return [worksheet, input];
 } });
 Object.assign(FORM_CALLS, { helpToBuy: (f) => [calculations.helpToBuyFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { homeGuarantee: (f) => [calculations.homeGuaranteeFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstAdjustment: (f) => {
   const { worksheet, input } = calculations.gstFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -1399,6 +1405,10 @@ Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferre
   impairmentTestAmounts: (f) => [calculations.impairmentTestFormInput((name) => f[name] ?? '')] });
 
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+const hgConfirmed = Object.fromEntries([...calculations.HOME_GUARANTEE_FIRST_FACTS, ...calculations.HOME_GUARANTEE_LOAN_FACTS]
+  .map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+const hgFamilyConfirmed = Object.fromEntries([...calculations.HOME_GUARANTEE_FAMILY_FACTS, ...calculations.HOME_GUARANTEE_LOAN_FACTS]
+  .map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
 
@@ -1407,7 +1417,9 @@ for (const [page, { function: name, rows: [first] }] of Object.entries(shownCase
     const html = calculatorInclude(page);
     assert.equal(first.refused, undefined);
     const fields = formDefaults(html);
-    assert.deepEqual(FORM_CALLS[name](name === 'helpToBuy' ? { ...fields, ...htbConfirmed } : fields), first.call);
+    const withFacts = name === 'helpToBuy' ? { ...fields, ...htbConfirmed }
+      : (name === 'homeGuarantee' ? { ...fields, ...hgConfirmed } : fields);
+    assert.deepEqual(FORM_CALLS[name](withFacts), first.call);
     assert.equal(html.match(/\{% include calculator-example\.html /g)?.length, 1);
   });
 }
@@ -10504,6 +10516,120 @@ test('every tofa-accruals refusal is a page refusal: one edit to the opening cas
   assert.equal(tofaRefusal(tofaCall((v) => { small(v); v.qualifying_security = 'yes'; })), 'input.flag_invalid');
   assert.equal(tofaRefusal(tofaCall((v) => { small(v); v.division_230_election = true; v.method = 'effective_interest'; })),
     'tofa_accruals.method_not_built');
+});
+
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 1c62498:
+// Home Guarantee Scheme (First Home Guarantee and Family Home Guarantee), Housing Australia Investment Mandate
+// Direction 2018 Part 5A ss 4A, 29C, 29D, 29F, 29I, 29IB, 44 and 46 (compilation 22 F2026C00787, read 2 December 2026).
+const hgFirstFacts = () => ({ no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true,
+  owner_occupied: true, principal_and_interest: true, term_30_years: true });
+const hgFamilyFacts = () => ({ single_with_dependant: true, property_interest_allowed: true, no_relevant_interest: true,
+  adult_citizen_or_resident: true, eligible_lender: true, owner_occupied: true, principal_and_interest: true, term_30_years: true });
+const hgBase = () => ({ stream: 'first_home', area: 'nsw_capital_regional', issue_date: '2026-08-03',
+  property_value: '1500000.00', loan_amount: '1425000.00', borrowers: 2, facts: hgFirstFacts(), year: '2026-27',
+  scope_confirmed: true });
+
+test('the Home Guarantee Scheme page reproduces the australian-accounting fixtures', () => {
+  const run = (changes) => calculations.homeGuarantee({ ...hgBase(), ...changes });
+  const out = run({});
+  assert.deepEqual([out.price_cap, out.deposit, out.loan_to_value_ratio, out.eligible], ['1500000.00', '75000.00', '95.00', true]);
+  const failed = (changes) => run(changes).conditions_not_met;
+  assert.deepEqual(failed({ property_value: '1500000.01', loan_amount: '1400000.00' }), ['price_within_cap']);
+  assert.deepEqual(failed({ loan_amount: '1200000.00' }), ['loan_to_value_ratio']);
+  assert.deepEqual(failed({ loan_amount: '1425000.01' }), ['loan_to_value_ratio']);
+  assert.deepEqual(failed({ borrowers: 3 }), ['borrowers']);
+  const family = { stream: 'family_home', facts: hgFamilyFacts(), borrowers: 1,
+    property_value: '500000.00', loan_amount: '490000.00', area: 'sa_other' };
+  assert.deepEqual(failed(family), []);
+  assert.deepEqual(failed({ ...family, borrowers: 2 }), ['borrowers']);
+  // NT split before vs from 1 July 2026 (s 29F(1) items 14 and 14A).
+  const before = run({ issue_date: '2026-06-30', area: 'nt', year: '2025-26', property_value: '700000.00', loan_amount: '630000.00' });
+  assert.deepEqual([before.price_cap, before.conditions_not_met], ['600000.00', ['price_within_cap']]);
+  const after = run({ issue_date: '2026-07-01', area: 'nt_capital', year: '2026-27', property_value: '700000.00', loan_amount: '630000.00' });
+  assert.deepEqual([after.price_cap, after.eligible], ['750000.00', true]);
+  const code = (changes) => { try { run(changes); } catch (e) { return e.code; } return 'none'; };
+  assert.deepEqual([
+    { issue_date: '2026-07-01', area: 'nt' },
+    { issue_date: '2026-06-30', area: 'nt_other', year: '2025-26' },
+    { issue_date: '2026-03-02', year: '2025-26' },
+    { issue_date: '2026-03-02', year: '2025-26', loan_amount: '1200000.00' },
+    { ...family, issue_date: '2026-03-02', year: '2025-26' },
+    { issue_date: '2025-09-30', year: '2025-26' },
+    { issue_date: '2025-12-01' },
+    { stream: 'new_home' },
+    { area: 'nowhere' },
+    { property_value: '0.00' },
+    { borrowers: 0 },
+    { facts: { eligible_lender: true } },
+    { facts: 'yes' },
+    { stream: 'family_home' },
+  ].map(code), [
+    'home_guarantee.area_invalid', 'home_guarantee.area_invalid', 'home_guarantee.ratio_boundary',
+    'home_guarantee.ratio_boundary', 'home_guarantee.ratio_boundary', 'home_guarantee.date_uncovered',
+    'home_guarantee.date_invalid', 'home_guarantee.stream_invalid', 'home_guarantee.area_invalid',
+    'home_guarantee.value_invalid', 'home_guarantee.borrowers_invalid', 'home_guarantee.facts_not_stated',
+    'home_guarantee.facts_invalid', 'input.field_unknown',
+  ]);
+});
+
+test('the Home Guarantee Scheme page agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./home-guarantee-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /command home-guarantee /);
+  let refused = 0;
+  let wider = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code === 'home_guarantee.date_uncovered' && typeof call?.issue_date === 'string' && call.issue_date > '2026-11-26') {
+      wider += 1;
+      const outcome = (given) => {
+        try {
+          const { issue_date: _day, ...rest } = calculations.homeGuarantee(given);
+          return rest;
+        } catch (e) { return e.code; }
+      };
+      assert.deepEqual(outcome(call), outcome({ ...call, issue_date: '2026-11-26' }), source);
+      continue;
+    }
+    if (code) {
+      refused += 1;
+      assert.throws(() => calculations.homeGuarantee(call), { code }, source);
+      continue;
+    }
+    let got;
+    assert.doesNotThrow(() => {
+      const { year: _year, ...rest } = calculations.homeGuarantee(call);
+      got = rest;
+    }, source);
+    assert.deepEqual({ period: call.year, ...got }, want, source);
+  }
+  assert.ok(cases.length >= 300 && refused >= 100 && cases.length - refused >= 100 && wider >= 1,
+    `${cases.length} cases, ${refused} refused, ${wider} wider`);
+});
+
+test('the worked Home Guarantee Scheme example is separate from the unanswered form and handles all UI branches', () => {
+  const html = calculatorInclude('home-guarantee');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  for (const name of Object.keys(hgConfirmed)) assert.equal(fields[name], '', name);
+  assert.throws(() => calculations.homeGuaranteeResult((name) => fields[name] ?? '', aud), { code: 'home_guarantee.facts_not_stated' });
+  const answered = { ...fields, ...hgConfirmed };
+  const result = calculations.homeGuaranteeResult((name) => answered[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  const familyOut = calculations.homeGuaranteeResult((name) => ({ ...fields, ...hgFamilyConfirmed, stream: 'family_home',
+    borrowers: '2', value: '500000', loan: '490000', area: 'sa_other' })[name] ?? '', aud);
+  assert.equal(familyOut.rows[1][1], 'No');
+  assert.equal(familyOut.rows.at(-1)[1], 'borrowers');
+  assert.equal(calculations.homeGuaranteeResult((name) => ({ ...answered, borrowers: '1' })[name] ?? '', aud).inputs
+    .includes('1 borrower,'), true);
+  assert.match(calculations.homeGuaranteeInputsText({ ...hgBase(), stream: 'custom', area: 'mars', borrowers: 2 }, aud),
+    /^2026-27 custom; mars,/);
+  // Pre-1 July 2026 boundary ratio refuses 80% and 95%/98%, whilst 1 July 2026+ admits >80% to <=top%.
+  assert.throws(() => calculations.homeGuarantee({ ...hgBase(), issue_date: '2026-06-30', year: '2025-26' }),
+    { code: 'home_guarantee.ratio_boundary' });
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2026-11-27' }).issue_date, '2026-11-27');
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2027-06-30' }).issue_date, '2027-06-30');
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '300000.00', loan_amount: '310000.00' }).deposit, '-10000.00');
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '500000.00', loan_amount: '450005.00' }).loan_to_value_ratio, '90.00');
 });
 
 test('TOFA accruals follow the ATO guide: 20% compounding on the Chris Co loan, 10% on the Iron Co bond', () => {

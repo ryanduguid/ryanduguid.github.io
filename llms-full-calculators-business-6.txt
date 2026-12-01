@@ -92,13 +92,110 @@ Joint applicants with $165,001 in 2026-27: not eligible | 2026-27 joint applican
 One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible | 2025-26 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $100,001.00, applied 30 June 2026 | Contribution $210,000.00, not eligible
 An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+
+---
+
+# Home Guarantee Scheme calculator: price caps and LVR
+
+Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
+
+> Test a First Home Guarantee or Family Home Guarantee loan against the s 29F(1) price cap, loan-to-value ratio and borrower count rules.
+
+# Home Guarantee Scheme calculator
+
+Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
+
+Published 2 December 2026. Last checked 2 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The property, loan and borrowers
+
+Day Housing Australia approved the guarantee (s 44(2))
+
+Financial year 2026-27 2025-26
+
+Guarantee stream First Home Guarantee (s 29I) Family Home Guarantee (s 29IB)
+
+Price cap area New South Wales: capital city and regional centre New South Wales: other Victoria: capital city and regional centre Victoria: other Queensland: capital city and regional centre Queensland: other Western Australia: capital city Western Australia: other South Australia: capital city South Australia: other Tasmania: capital city Tasmania: other Australian Capital Territory Northern Territory (before 1 July 2026) Northern Territory: capital city (from 1 July 2026) Northern Territory: other (from 1 July 2026) Jervis Bay Territory and Norfolk Island Christmas Island and Cocos (Keeling) Islands
+
+Property value (AUD) Loan amount (AUD) Borrowers
+
+First Home Guarantee eligibility established
+
+No borrower held a freehold property or relevant land interest in Australia in the last 10 years (s 29D(1)(a)) Choose an answer Yes No
+
+Borrower and loan facts established
+
+Each borrower is at least 18 and an Australian citizen or permanent resident (s 29D(1)(b), (3)(b), (3A)(c)) Choose an answer Yes No
+
+The loan is made by an eligible lender (s 29C(2)(a)) Choose an answer Yes No
+
+The property is to be owner-occupied (s 29C(2)(h)) Choose an answer Yes No
+
+The loan requires scheduled repayments of principal for its full term, apart from interest-only during construction (s 29C(2)(j), (3)(a)) Choose an answer Yes No
+
+The loan term is no more than 30 years after any construction (s 29C(2)(k), (3)(b)) Choose an answer Yes No
+
+Calculate
+
+Enter each fact as established.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026. Loan-to-value ratio 95.00% Eligible on these figures Yes Deposit $75,000.00 Price cap for the area $1,500,000.00 Conditions not met None Housing Australia and the lender decide each guarantee; the price cap tests the property value, and Housing Australia also tests the purchase price.
+
+## How the Home Guarantee Scheme calculator works
+
+Under Part 5A of the Housing Australia Investment Mandate Direction 2018, Housing Australia may guarantee part of a low-deposit home loan so an eligible buyer pays no lenders mortgage insurance. The calculator applies sections 29C, 29D and 29F to a First Home Guarantee (section 29I) or Family Home Guarantee (section 29IB) issued from 1 October 2025. It tests the property value against the section 29F(1) price cap for the chosen area, splitting the Northern Territory into capital city ($750,000) and other ($600,000) from 1 July 2026 (section 46). It calculates the loan-to-value ratio without rounding, tests whether it exceeds 80% and stays at or below 95% (or 98% for a Family Home Guarantee), shows the deposit as property value less loan, and checks the borrower limit (up to 2 borrowers, or 1 for a Family Home Guarantee).
+
+## What the Home Guarantee Scheme calculator does not cover
+
+The calculator does not assess eligibility, reserve a guarantee place or replace a lender’s credit assessment. Housing Australia and a participating lender decide each guarantee (section 29C(1)(b)), and Housing Australia’s guidance says the purchase price must not exceed the cap either. The calculator excludes the New Home Guarantee (section 29IA), the closed Regional First Home Buyer Guarantee (section 29IBA(9)), construction-loan rules (sections 29CA and 29CB) and refinancing (section 29C(4)). For an issue date before 1 July 2026, subsections 29C(2)(i) and 29C(2B)(c) required a ratio ‘between’ 80 and 95 or 98 per cent, so the calculator refuses an exact 80%, 95% or 98% ratio in that period. Housing Australia now titles the scheme the Australian Government 5% Deposit Scheme with no income caps or place limits from 1 October 2025. General information only, not financial advice.
+
+## Worked example
+
+On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New South Wales capital city or regional centre for 2 borrowers on a $1,500,000 home gives a 95.00% loan-to-value ratio and $75,000 deposit. It sits within the $1,500,000 price cap, assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Home Guarantee Scheme calculator
+
+Case | Inputs | Result
+The opening example: a $1,500,000 NSW capital home with a $1,425,000 loan for 2 borrowers on 3 August 2026: eligible | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, eligible, deposit $75,000.00, price cap $1,500,000.00
+Property valued at $1,500,000.01 against the $1,500,000.00 cap: above price cap | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.01, loan $1,400,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 93.33%, not eligible, deposit $100,000.01, price cap $1,500,000.00
+An 80.00% ratio on 3 August 2026: not eligible because the ratio must exceed 80% | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,200,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 80.00%, not eligible, deposit $300,000.00, price cap $1,500,000.00
+A $1,425,000.01 loan on $1,500,000.00: unrounded ratio exceeds 95% even when rounded to 95.00% | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.01, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, not eligible, deposit $74,999.99, price cap $1,500,000.00
+Three borrowers on a First Home Guarantee: above the 2-borrower limit | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 3 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, not eligible, deposit $75,000.00, price cap $1,500,000.00
+Family Home Guarantee for 1 borrower at 98.00% ratio in South Australia other areas: eligible | 2026-27 Family Home Guarantee; South Australia: other, property value $500,000.00, loan $490,000.00, 1 borrower, issued 3 August 2026 | Loan-to-value ratio 98.00%, eligible, deposit $10,000.00, price cap $500,000.00
+Two borrowers on a Family Home Guarantee: not eligible (single borrower only) | 2026-27 Family Home Guarantee; South Australia: other, property value $500,000.00, loan $490,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 98.00%, not eligible, deposit $10,000.00, price cap $500,000.00
+Northern Territory $700,000 home issued 30 June 2026: above the $600,000 single NT cap | 2025-26 First Home Guarantee; Northern Territory, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 30 June 2026 | Loan-to-value ratio 90.00%, not eligible, deposit $70,000.00, price cap $600,000.00
+Northern Territory capital city $700,000 home from 1 July 2026: within the $750,000 split cap | 2026-27 First Home Guarantee; Northern Territory: capital city, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 1 July 2026 | Loan-to-value ratio 90.00%, eligible, deposit $70,000.00, price cap $750,000.00
+Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ wording | 2025-26 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 2 March 2026 | Refused: not computed: before 1 July 2026 s 29C(2)(i) and (2B)(c) required a ratio 'between' 80 and 95 per cent, which does not settle a ratio of exactly 95
+
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- First home owner grant calculator
+- Help to Buy calculator
+- Transfer duty calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+- First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 ---
 
@@ -171,7 +268,7 @@ The Northern Territory, worked from the Act: the deduction tapers to $2,250,000 
 Australian wages below the state’s wages are refused | New South Wales, wages $2,000,000.00, Australian wages $1,000,000.00 | Refused: enter total Australian wages of at least the wages in the state or territory
 Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100000000000
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -185,7 +282,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - data file: https://duguid.com.au/tools/business-calculators/payroll-tax/payroll-tax-rates.csv
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
@@ -296,14 +393,14 @@ Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victo
 South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
 The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -390,7 +487,7 @@ Interest across 29 February 2024 | Quarter 3 of 2023-24; salary or wages $12,000
 Contributions with no ordinary time earnings | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $0.00; contributions $100.00; lodged 20 November 2025 | Refused: enter the ordinary time earnings for the quarter: contributions reduce the charge percentage in proportion to them
 A statement lodged by the contribution due date | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 28 October 2025 | Refused: enter the day the statement was or will be lodged from 29 October 2025 to 30 June 2031
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -405,7 +502,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
 
@@ -475,7 +572,7 @@ The smallest earnings with a cent of super guarantee, weekly to 30 June 2027 | A
 A first weekly payday after the quarter’s first 7 days is refused | July to September 2026, paid weekly from 8 July 2026, one employee’s ordinary time earnings $10,000.00 each payday | Refused: enter the first payday of the quarter: a date in its first 7 days
 Earnings whose 12% rounds to nil are refused | July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $0.04 each payday | Refused: enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -483,7 +580,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -577,7 +674,7 @@ A last day before the first is refused | New South Wales, 1 August 2026 to 31 Ju
 Excluded days that use up the service are refused | New South Wales, 1 July 2026 to 31 July 2026, 31 days excluded, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Refused: excluded days must be fewer than the days from the first day to the last
 More leave taken than the entitlement is refused | New South Wales, 1 February 2014 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, 11 weeks taken, pay $1,500.00 a week | Refused: leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -591,119 +688,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
-
----
-
-# Leave provisions calculator, AASB 119, 2020-21 to 2026-27
-
-Source: https://duguid.com.au/tools/business-calculators/leave-provisions/
-
-> Annual and long service leave provisions under AASB 119: short-term lines undiscounted, long-term lines projected and discounted, split current and non-current.
-
-# Leave provisions calculator
-
-Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
-
-Published 26 November 2026. Last checked 26 November 2026.
-
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
-
-Leave at one reporting date Line 1
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Line 2
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Line 3
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Financial year of the reporting date 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
-
-Calculate
-
-## What the inputs need
-
-Each line is one employee or group: the leave hours accrued and unused at the reporting date and the hourly rate the leave would be paid at today, with any on-costs you treat as part of the benefit. Leave a line’s name and hours blank to drop it.
-
-A line expected to be settled wholly within 12 months after the reporting date is short-term: measured undiscounted and current. Any other line is other long-term: give the whole years to settlement (1 to 50) and whether the entity has a right at the reporting date to defer settlement for at least 12 months. Without that right the line is current, whenever settlement is expected.
-
-The probability of payment, salary growth and discount rate are yours, as percentages to 4 decimal places. AASB 119 para 83 sets the discount rate from market yields on high quality corporate bonds at the reporting date, or government bond yields where there is no deep market in such bonds.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement. Annual leave provision $6,916.00 Long service leave provision $21,966.49 Total leave provisions $28,882.49 Current (AASB 101 para 69) $27,123.16 Non-current $1,759.33 Annual leave: short-term, current, $6,916.00. Long service leave, vested: other long-term, current, $20,207.16. Long service leave, unvested: other long-term, non-current, $1,759.33. The discount rate, salary growth, probabilities, settlement expectations and rights to defer are the preparer's stated assumptions and judgements (AASB 119 paras 75 to 87; AASB 101 para 69); the worksheet applies them and does not test them.
-
-## How the leave provisions calculator works
-
-The leave provisions calculator measures an entity’s annual and long service leave at one reporting date, line by line, under AASB 119 Employee Benefits, and splits the total into current and non-current under AASB 101. A short-term line is the hours times the rate times the probability of payment, undiscounted. An other long-term line projects the value at today’s rate forward by salary growth for each whole year to settlement, weights it by the probability of payment and discounts it back at the discount rate over the same years. The arithmetic is carried to 40 significant digits and each line’s amounts are rounded to the cent. Lines the entity has no right to defer for 12 months are current.
-
-Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 347 test cases, refusals included.
-
-## What the leave provisions calculator does not cover
-
-The calculator does not set the discount rate, salary growth, probability of payment or settlement pattern: you state those, and it applies them without testing them. It refuses defined benefit plans, plan assets and reimbursement rights, and sick, parental, jury and military service leave, long-term disability and termination benefits. It does not work out entitlements under a State or Territory long service leave Act (the long service leave calculator does), part years to settlement, on-costs such as payroll tax and super unless you include them in the rate, the deferred tax on the provision or the journal entries. Results are planning estimates: check them against your records and your auditor’s view.
-
-## Worked example
-
-For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
-
-## Boundary cases
-
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: Leave provisions calculator
-
-Case | Inputs | Result
-The page example: annual leave, vested and unvested long service leave | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $28,882.49, current $27,123.16, non-current $1,759.33
-A short-term line at 50% probability is half its value, undiscounted | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 50%, settled within 12 months | total leave provisions $3,458.00, current $3,458.00, non-current $0.00
-Salary growth equal to the discount rate leaves the value at today’s rate | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 5 years, salary growth 4%, discount rate 4%, can defer settlement | total leave provisions $4,560.00, current $0.00, non-current $4,560.00
-The same long-term line with no right to defer is current | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, cannot defer settlement | total leave provisions $4,398.31, current $4,398.31, non-current $0.00
-1 year to settlement, the fewest a long-term line takes | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 1 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $4,527.19, current $0.00, non-current $4,527.19
-50 years to settlement, the most a long-term line takes | 2026-27; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 50 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $3,178.18, current $0.00, non-current $3,178.18
-51 years to settlement is refused | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 51 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: line 1: years_to_settlement must be a whole number from 1 to 50; the part of a long-term benefit expected within 12 months stays long-term (AASB 119 para 8) at 1 year, the nearest whole year this worksheet takes
-A probability to 7 decimal places is refused | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 12.34567%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: line 1: probability must be a decimal string from 0 to 1, at most 6 places
-Sick leave is outside the worksheet | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months | Refused: line 1: leave must be annual or long_service; sick, parental, jury and military service leave, long-term disability and termination benefits are outside this worksheet (AASB 119 paras 17, 18, 157 and 159)
-A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: a defined benefit plan or other post-employment benefit is measured under AASB 119 paras 26 to 152, which this worksheet does not apply
-
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- australian-accounting: https://github.com/ryanduguid/australian-accounting
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/

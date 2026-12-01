@@ -689,6 +689,9 @@ export { agePension, agePensionResult, agePensionFormInput, agePensionInputsText
   AGE_PENSION_CIRCUMSTANCES, AGE_PENSION_RATES, AGE_PENSION_YEARLY } from './age-pension.mjs';
 export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
   HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
+export { homeGuarantee, homeGuaranteeResult, homeGuaranteeFormInput, homeGuaranteeInputsText, HOME_GUARANTEE_YEARS,
+  HOME_GUARANTEE_STREAMS, HOME_GUARANTEE_AREAS, HOME_GUARANTEE_FIRST_FACTS, HOME_GUARANTEE_FAMILY_FACTS,
+  HOME_GUARANTEE_LOAN_FACTS } from './home-guarantee.mjs';
 export { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText, percentFraction, GST_WORKSHEETS } from './gst-adjustments-page.mjs';
 export { gstErrorCorrection, gstCreditTimeLimit, gstCorrection, gstCorrectionsResult, gstCorrectionsFormInput, gstCorrectionsInputsText,
   GST_CORRECTION_YEARS, GST_CORRECTION_WORKSHEETS } from './gst-corrections.mjs';
