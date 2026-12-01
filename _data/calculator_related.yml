@@ -370,6 +370,13 @@ payroll-tax:
     url: /tools/business-calculators/workers-compensation/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
+payroll-tax-reconcile:
+  - label: Payroll tax calculator
+    url: /tools/business-calculators/payroll-tax/
+  - label: Payroll tax grouping calculator
+    url: /tools/business-calculators/payroll-tax-group/
+  - label: Payroll and super questions
+    url: /tools/accounting-questions/payroll-super/
 foreign-surcharge:
   - label: Transfer duty calculator
     url: /tools/business-calculators/transfer-duty/

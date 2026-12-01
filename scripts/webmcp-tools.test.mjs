@@ -92,6 +92,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_objection_deadline', 'calculate_budget_variance', 'classify_vehicle', 'calculate_wine_equalisation_tax',
     'calculate_cash_forecast', 'calculate_depreciation_pool', 'calculate_div7a_schedule',
     'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax', 'calculate_payroll_tax_group',
+    'calculate_payroll_tax_reconcile',
     'calculate_salary_vs_dividend', 'calculate_sgc_payday', 'calculate_staff_cost',
     'calculate_capital_gains_tax', 'check_small_business_cgt_concessions', 'score_pcg_2021_4_risk',
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
@@ -1803,7 +1804,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 104);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3659,6 +3660,93 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
     assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+const prCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['payroll-tax-reconcile'].rows[0].call[0];
+const prArgs = {
+  jurisdiction: prCase.jurisdiction,
+  taxableWages: prCase.taxable_wages,
+  australianWages: prCase.australian_wages,
+  groupMember: prCase.group_member,
+  employedAllYear: prCase.employed_all_year,
+  year: prCase.year,
+  scopeConfirmed: true,
+  regionalEmployer: prCase.regional_employer,
+  periodicTax: prCase.periodic_tax,
+  otherRefunds: prCase.other_refunds,
+};
+
+test('the annual payroll tax reconciliation WebMCP tool matches the engine and enforces its schema', async () => {
+  const tool = tools['payroll-tax-reconcile'];
+  const got = await tool.execute(prArgs);
+  assert.deepEqual(got, {
+    ...calculate.payrollTaxReconcile(prCase),
+    currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/',
+  });
+  const base = JSON.stringify(got);
+  const changed = {
+    jurisdiction: { jurisdiction: 'wa', taxableWages: '1104000.00', australianWages: '1104000.00', groupMember: false,
+      employedAllYear: true, periodicTax: '7000.00' },
+    taxableWages: { ...prArgs, taxableWages: '4100000.00' },
+    australianWages: { ...prArgs, australianWages: '4500000.00' },
+    groupMember: { ...prArgs, groupMember: true },
+    employedAllYear: { ...prArgs, employedAllYear: false },
+    year: { ...prArgs, year: '2026-27' },
+    scopeConfirmed: { ...prArgs, scopeConfirmed: false },
+    regionalEmployer: { ...prArgs, regionalEmployer: true },
+    periodicTax: { ...prArgs, periodicTax: '175000.00' },
+    periodicLevy: { jurisdiction: 'qld', taxableWages: '1356789.00', australianWages: '1789776.00', groupMember: false,
+      employedAllYear: true, periodicTax: '20000.00', periodicLevy: '10.00' },
+    otherRefunds: { ...prArgs, periodicTax: '190000.00', otherRefunds: '5000.00' },
+  };
+  assert.deepEqual(Object.keys(changed).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, input] of Object.entries(changed)) {
+    if (key === 'year') {
+      assert.equal((await tool.execute(input)).period, '2026-27');
+      continue;
+    }
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, base, key);
+  }
+  const annual = await tool.execute({ jurisdiction: 'nsw', taxableWages: '1500000.00', australianWages: '1500000.00',
+    groupMember: false, employedAllYear: true });
+  assert.equal(annual.amounts.payroll_tax, '16350.00');
+  assert.equal(annual.amounts.periodic_tax, undefined);
+});
+
+test('the annual payroll tax reconciliation tool refuses every malformed or out-of-scope input', async () => {
+  const tool = tools['payroll-tax-reconcile'];
+  const without = (k) => Object.fromEntries(Object.entries(prArgs).filter(([name]) => name !== k));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['vic', /input must be an object/],
+    [{}, /jurisdiction is required/], [{ ...prArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(prArgs).slice(1)}`), /__proto__ is not an input/],
+    ...['jurisdiction', 'taxableWages', 'australianWages', 'groupMember', 'employedAllYear'].map((k) => [without(k), new RegExp(`${k} is required`)]),
+    ...['taxableWages', 'australianWages', 'periodicTax', 'otherRefunds'].flatMap((k) =>
+      [null, 100, '-1', '1.001', '1e3', '99999999999999'].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} does not match`)])),
+    [{ ...prArgs, jurisdiction: 'nz' }, /jurisdiction does not match/],
+    [{ ...prArgs, year: '2025-26' }, /year does not match/],
+    ...['groupMember', 'employedAllYear', 'scopeConfirmed', 'regionalEmployer'].flatMap((k) =>
+      [null, 'yes', 1].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} must be true or false`)])),
+    [without('regionalEmployer'), /regional_employer is required for Victoria/],
+    [{ ...prArgs, jurisdiction: 'nsw' }, /regional_employer is an input only for Victoria/],
+    [{ jurisdiction: 'qld', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
+      periodicTax: '1000' }, /periodic_levy is required for Queensland/],
+    [{ ...prArgs, periodicLevy: '0' }, /periodic_levy is an input only for Queensland/],
+    [{ jurisdiction: 'wa', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
+      periodicTax: '1000', otherRefunds: '0' }, /other_refunds is an input only/],
+    [{ ...prArgs, australianWages: '4199999.99' }, /cannot be less than taxable_wages/],
+    [{ ...prArgs, groupMember: true }, /member of a group is not worked/],
+    [{ ...prArgs, employedAllYear: false }, /part of the year is not worked/],
+    [{ ...prArgs, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.match(error.message, message, JSON.stringify(input));
   }
   assert.equal(Object.prototype.polluted, undefined);
 });

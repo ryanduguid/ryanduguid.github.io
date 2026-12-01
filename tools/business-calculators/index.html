@@ -52,13 +52,13 @@
       <header class="article-header site-shell">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Business calculators</li></ol></nav>
         <h1>Business calculators</h1>
-        <p class="lead-note">Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
+        <p class="lead-note">Eighty-three free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
         <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search 82 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+          <label class="field" for="calc-search">Search 83 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
         <h2>Pricing, planning and loans</h2>
@@ -151,6 +151,7 @@
           <li id="foreign-surcharge"><a class="collection-entry__title" href="/tools/business-calculators/foreign-surcharge/">Foreign purchaser surcharge calculator</a> Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.</li>
           <li id="payroll-tax"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax/">Payroll tax calculator</a> One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.</li>
           <li id="payroll-tax-group"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-group/">Payroll tax grouping calculator</a> The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.</li>
+          <li id="payroll-tax-reconcile"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-reconcile/">Annual payroll tax reconciliation calculator</a> Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.</li>
         </ul>
         <h2>Indirect taxes, ATO deadlines and ASIC</h2>
         <ul class="calculator-list">
@@ -183,7 +184,7 @@
       "description": "Calculate GST, margins, loans, Division 7A, FBT, payroll tax, land tax, transfer duty, PAYG instalments, fixed fees and 13-week cash flow in your browser.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

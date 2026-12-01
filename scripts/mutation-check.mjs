@@ -90,6 +90,8 @@ const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
 const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
+const payrollReconcile = { ...business, file: 'assets/payroll-tax-reconcile.mjs' };
+const payrollReconcilePage = { ...business, file: 'assets/payroll-tax-reconcile-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1680,6 +1682,16 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
   { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
   { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile ACT shortfall floor inclusive of $20', find: 'smallThreshold !== null && payable < smallThreshold', replace: 'smallThreshold !== null && payable <= smallThreshold' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile skips prior refund deduction', find: 'const refund = excess > otherRefunds ? excess - otherRefunds : 0n;', replace: 'const refund = excess;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile SA phased check includes threshold', find: 'else if (qCmp(w.aus, thr) > 0)', replace: 'else if (qCmp(w.aus, thr) >= 0)' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile NT cliff exclusive of $100M', find: "qCmp(w.aus, qDec(cfg.rates[1][0])) > 0 ? cfg.rates[1][1] : cfg.rates[0][1];\n  const worked = oneRate(w, baseQ, qPct(rateRaw));", replace: "qCmp(w.aus, qDec(cfg.rates[1][0])) >= 0 ? cfg.rates[1][1] : cfg.rates[0][1];\n  const worked = oneRate(w, baseQ, qPct(rateRaw));" },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Tas adds unrounded bands', find: 'const taxCents = firstCents + secondCents;', replace: 'const taxCents = firstCents + secondCents + 1n;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Qld adds levy to periodic tax', find: 'const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);', replace: 'const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.tax + periodic.levy, null, 0n);' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile half cent rounded down', find: 'const roundCents = ([p, q]) => (2n * p * 100n + q) / (2n * q);', replace: 'const roundCents = ([p, q]) => (2n * p * 100n) / (2n * q);' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Vic drops COVID surcharge', find: 'const totalCents = taxCents + scCents + scCents;', replace: 'const totalCents = taxCents + scCents;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile WA deducts prior refunds field', find: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'sa', 'tas', 'act', 'nt'];", replace: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];" },
+  { ...payrollReconcilePage, name: 'Payroll tax reconcile page skips periodic levy in Qld', find: "if (place === 'qld') call.periodic_levy = value('periodic-levy').trim() || '0.00';", replace: "if (place === 'qld' && value('periodic-levy').trim()) call.periodic_levy = value('periodic-levy').trim();" },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1731,6 +1743,7 @@ const SHARED = [
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
   'scripts/payroll-tax-group-engine-differential.json',
+'scripts/payroll-tax-reconcile-engine-differential.json',
   'scripts/debt-forgiveness-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',

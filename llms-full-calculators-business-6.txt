@@ -92,13 +92,13 @@ Joint applicants with $165,001 in 2026-27: not eligible | 2026-27 joint applican
 One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible | 2025-26 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $100,001.00, applied 30 June 2026 | Contribution $210,000.00, not eligible
 An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -171,7 +171,7 @@ The Northern Territory, worked from the Act: the deduction tapers to $2,250,000 
 Australian wages below the state’s wages are refused | New South Wales, wages $2,000,000.00, Australian wages $1,000,000.00 | Refused: enter total Australian wages of at least the wages in the state or territory
 Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100000000000
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -185,7 +185,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - data file: https://duguid.com.au/tools/business-calculators/payroll-tax/payroll-tax-rates.csv
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
@@ -296,14 +296,103 @@ Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victo
 South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
 The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+
+---
+
+# Annual payroll tax reconciliation calculator: 2026-27
+
+Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
+
+> Work out 2026-27 annual payroll tax across all 8 Australian states and territories and reconcile it against periodic returns, surcharges, levies and refunds.
+
+# Annual payroll tax reconciliation calculator
+
+Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
+
+Published 2 December 2026. Last checked 2 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+Annual wages and periodic tax paid (2026-27)
+
+Taxable wages in the jurisdiction (AUD) Australian wages, taxable plus interstate (AUD) Payroll tax and surcharge on periodic returns (AUD)
+
+## Jurisdiction and scope conditions
+
+State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
+
+Victoria
+
+Regional employer (Payroll Tax Act 2007 (Vic) s 3A) No Yes
+
+Other refunds (s 83) Other payroll tax refunds made for the year (AUD)
+
+Member of a payroll tax group No Yes (refused; use grouping calculator)
+
+Paid or liable for wages on every day of the year Yes No (part-year; refused)
+
+Financial year 2026-27
+
+Calculate
+
+Enter established taxable and Australian wages for one non-grouped employer employing on every day of 2026-27. Clear the periodic tax box if you want only the annual liability. See also the annual payroll tax calculator and the payroll tax grouping calculator.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $180,000.00; other refunds $0.00. Australian deduction $400,000.00 Deduction for jurisdiction $400,000.00 Taxable amount $3,800,000.00 Payroll tax $184,300.00 Mental health and wellbeing surcharge $0.00 COVID-19 debt temporary surcharge $0.00 Total annual liability $184,300.00 Periodic tax paid or payable $180,000.00 Adjustment payable $4,300.00 Adjustment refund $0.00
+
+## How the annual payroll tax reconciliation calculator works
+
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding.
+
+Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
+
+## What the annual payroll tax reconciliation calculator does not cover
+
+The annual payroll tax reconciliation calculator does not work out payroll tax for members of a group or for part-year employers, both of which it refuses (use the payroll tax grouping calculator to determine group membership and the designated group employer’s deduction). It takes the employer’s established taxable wages, interstate wages, periodic return totals and prior refund amounts as given without assessing wage exemptions, contractor deeming rules, rebates or statutory concessions such as Queensland’s regional discount (s 10A) or the ACT’s 6.85% eligible university cap (DI2026-151 s 5(c)(i)).
+
+Nor does this page check lodgement due dates such as the 28 July annual return date, interest, penalties or each Act’s refund application time limit (for example Revenue NSW’s five-year limit). Obtain human review before lodging a return, paying an adjustment or applying for a refund.
+
+## Worked example
+
+In 2026-27, a non-regional Victorian employer (ungrouped, employing all year) with taxable wages of $4,200,000 in Victoria and $4,200,000 across Australia deducts $400,000 for $184,300 payroll tax; against $180,000 paid periodically and $0 earlier refunded, $4,300 remains payable. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Annual payroll tax reconciliation calculator
+
+Case | Inputs | Result
+Victoria: $4,200,000 wages against $180,000 paid periodically leaves $4,300 payable | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $180,000.00; other refunds $0.00 | Deduction on Australian wages $400,000.00, jurisdiction deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $184,300.00, mental health surcharge $0.00, COVID-19 debt surcharge $0.00, annual liability $184,300.00, periodic tax $180,000.00, adjustment payable $4,300.00, adjustment refund $0.00
+Victoria s 83(4): $5,700 overpayment reduced by $5,000 prior refunds to $700 refund | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $190,000.00; other refunds $5,000.00 | Annual liability $184,300.00, periodic tax $190,000.00, adjustment payable $0.00, adjustment refund $700.00
+ACT s 83(3): $19.99 shortfall under $20.00 determined to be $0.00 | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.01; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.01, adjustment payable $0.00, adjustment refund $0.00
+ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.00; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.00, adjustment payable $20.00, adjustment refund $0.00
+Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
+Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
+
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- Payroll tax calculator
+- Payroll tax grouping calculator
+- Payroll and super questions
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
 ---
 
@@ -390,7 +479,7 @@ Interest across 29 February 2024 | Quarter 3 of 2023-24; salary or wages $12,000
 Contributions with no ordinary time earnings | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $0.00; contributions $100.00; lodged 20 November 2025 | Refused: enter the ordinary time earnings for the quarter: contributions reduce the charge percentage in proportion to them
 A statement lodged by the contribution due date | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 28 October 2025 | Refused: enter the day the statement was or will be lodged from 29 October 2025 to 30 June 2031
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -405,7 +494,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
 
@@ -475,7 +564,7 @@ The smallest earnings with a cent of super guarantee, weekly to 30 June 2027 | A
 A first weekly payday after the quarter’s first 7 days is refused | July to September 2026, paid weekly from 8 July 2026, one employee’s ordinary time earnings $10,000.00 each payday | Refused: enter the first payday of the quarter: a date in its first 7 days
 Earnings whose 12% rounds to nil are refused | July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $0.04 each payday | Refused: enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -483,7 +572,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -577,7 +666,7 @@ A last day before the first is refused | New South Wales, 1 August 2026 to 31 Ju
 Excluded days that use up the service are refused | New South Wales, 1 July 2026 to 31 July 2026, 31 days excluded, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, pay $1,500.00 a week | Refused: excluded days must be fewer than the days from the first day to the last
 More leave taken than the entitlement is refused | New South Wales, 1 February 2014 to 31 July 2026, ends by redundancy or another dismissal not about the employee’s conduct, capacity or performance, 11 weeks taken, pay $1,500.00 a week | Refused: leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -591,119 +680,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
-
----
-
-# Leave provisions calculator, AASB 119, 2020-21 to 2026-27
-
-Source: https://duguid.com.au/tools/business-calculators/leave-provisions/
-
-> Annual and long service leave provisions under AASB 119: short-term lines undiscounted, long-term lines projected and discounted, split current and non-current.
-
-# Leave provisions calculator
-
-Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
-
-Published 26 November 2026. Last checked 26 November 2026.
-
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
-
-Leave at one reporting date Line 1
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Line 2
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Line 3
-
-Employee or group
-
-Leave Annual leave Long service leave
-
-Hours accrued at the reporting date Hourly rate, with any on-costs you include (AUD) Probability of payment (%)
-
-Expected to be settled wholly within 12 months Yes: short-term, undiscounted No: other long-term
-
-Years to settlement (long-term only) Salary growth a year (%, long-term only) Discount rate a year (%, long-term only)
-
-Right to defer settlement for 12 months (long-term only) No Yes
-
-Financial year of the reporting date 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
-
-Calculate
-
-## What the inputs need
-
-Each line is one employee or group: the leave hours accrued and unused at the reporting date and the hourly rate the leave would be paid at today, with any on-costs you treat as part of the benefit. Leave a line’s name and hours blank to drop it.
-
-A line expected to be settled wholly within 12 months after the reporting date is short-term: measured undiscounted and current. Any other line is other long-term: give the whole years to settlement (1 to 50) and whether the entity has a right at the reporting date to defer settlement for at least 12 months. Without that right the line is current, whenever settlement is expected.
-
-The probability of payment, salary growth and discount rate are yours, as percentages to 4 decimal places. AASB 119 para 83 sets the discount rate from market yields on high quality corporate bonds at the reporting date, or government bond yields where there is no deep market in such bonds.
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement. Annual leave provision $6,916.00 Long service leave provision $21,966.49 Total leave provisions $28,882.49 Current (AASB 101 para 69) $27,123.16 Non-current $1,759.33 Annual leave: short-term, current, $6,916.00. Long service leave, vested: other long-term, current, $20,207.16. Long service leave, unvested: other long-term, non-current, $1,759.33. The discount rate, salary growth, probabilities, settlement expectations and rights to defer are the preparer's stated assumptions and judgements (AASB 119 paras 75 to 87; AASB 101 para 69); the worksheet applies them and does not test them.
-
-## How the leave provisions calculator works
-
-The leave provisions calculator measures an entity’s annual and long service leave at one reporting date, line by line, under AASB 119 Employee Benefits, and splits the total into current and non-current under AASB 101. A short-term line is the hours times the rate times the probability of payment, undiscounted. An other long-term line projects the value at today’s rate forward by salary growth for each whole year to settlement, weights it by the probability of payment and discounts it back at the discount rate over the same years. The arithmetic is carried to 40 significant digits and each line’s amounts are rounded to the cent. Lines the entity has no right to defer for 12 months are current.
-
-Its results match the leave-provisions command of Ryan Duguid’s australian-accounting calculators on 347 test cases, refusals included.
-
-## What the leave provisions calculator does not cover
-
-The calculator does not set the discount rate, salary growth, probability of payment or settlement pattern: you state those, and it applies them without testing them. It refuses defined benefit plans, plan assets and reimbursement rights, and sick, parental, jury and military service leave, long-term disability and termination benefits. It does not work out entitlements under a State or Territory long service leave Act (the long service leave calculator does), part years to settlement, on-costs such as payroll tax and super unless you include them in the rate, the deferred tax on the provision or the journal entries. Results are planning estimates: check them against your records and your auditor’s view.
-
-## Worked example
-
-For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be taken within a year, with vested and unvested long service leave, make a $28,882.49 leave provision: $27,123.16 current and $1,759.33 non-current. The vested long service leave is 400 hours at $52.00 an hour, which the employee can take at any time, expected to be paid in 2 years with 3% a year salary growth and a 4.5% discount rate; the unvested leave is 120 hours at $38.00 an hour, 40% likely to vest, with settlement the employer can defer, expected in 5 years with 3.5% growth and a 4.25% discount rate, with no plan assets held against either. The calculator above opens on this case.
-
-## Boundary cases
-
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: Leave provisions calculator
-
-Case | Inputs | Result
-The page example: annual leave, vested and unvested long service leave | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $28,882.49, current $27,123.16, non-current $1,759.33
-A short-term line at 50% probability is half its value, undiscounted | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 50%, settled within 12 months | total leave provisions $3,458.00, current $3,458.00, non-current $0.00
-Salary growth equal to the discount rate leaves the value at today’s rate | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 5 years, salary growth 4%, discount rate 4%, can defer settlement | total leave provisions $4,560.00, current $0.00, non-current $4,560.00
-The same long-term line with no right to defer is current | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, cannot defer settlement | total leave provisions $4,398.31, current $4,398.31, non-current $0.00
-1 year to settlement, the fewest a long-term line takes | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 1 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $4,527.19, current $0.00, non-current $4,527.19
-50 years to settlement, the most a long-term line takes | 2026-27; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 50 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | total leave provisions $3,178.18, current $0.00, non-current $3,178.18
-51 years to settlement is refused | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 100%, settled in 51 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: line 1: years_to_settlement must be a whole number from 1 to 50; the part of a long-term benefit expected within 12 months stays long-term (AASB 119 para 8) at 1 year, the nearest whole year this worksheet takes
-A probability to 7 decimal places is refused | 2025-26; Long service leave: long service leave, 120 hours at $38.00, probability 12.34567%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: line 1: probability must be a decimal string from 0 to 1, at most 6 places
-Sick leave is outside the worksheet | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months | Refused: line 1: leave must be annual or long_service; sick, parental, jury and military service leave, long-term disability and termination benefits are outside this worksheet (AASB 119 paras 17, 18, 157 and 159)
-A defined benefit plan is refused | 2025-26; Annual leave: annual leave, 152 hours at $45.50, probability 100%, settled within 12 months; Long service leave, vested: long service leave, 400 hours at $52.00, probability 100%, settled in 2 years, salary growth 3%, discount rate 4.5%, cannot defer settlement; Long service leave, unvested: long service leave, 120 hours at $38.00, probability 40%, settled in 5 years, salary growth 3.5%, discount rate 4.25%, can defer settlement | Refused: a defined benefit plan or other post-employment benefit is measured under AASB 119 paras 26 to 152, which this worksheet does not apply
-
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- australian-accounting: https://github.com/ryanduguid/australian-accounting
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/

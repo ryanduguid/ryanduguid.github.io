@@ -666,6 +666,12 @@ export { division296, division296Result } from './division-296.mjs';
 export { payrollTax, payrollTaxResult } from './payroll-tax.mjs';
 export { payrollTaxGroup, payrollGroupAmounts, saPhased, PAYROLL_GROUP_YEARS } from './payroll-tax-group.mjs';
 export { payrollGroupResult, payrollGroupFormInput, payrollGroupInputsText, payrollTaxGroupStated } from './payroll-tax-group-page.mjs';
+export {
+  payrollTaxReconcile, PAYROLL_RECONCILE_YEAR, PAYROLL_RECONCILE_YEARS, PAYROLL_RECONCILE_PLACES, PAYROLL_RECONCILE_REDUCED,
+} from './payroll-tax-reconcile.mjs';
+export {
+  payrollReconcileAmounts, payrollReconcileFormInput, payrollReconcileInputsText, payrollTaxReconcileResult,
+} from './payroll-tax-reconcile-page.mjs';
 export { companyTax, companyTaxResult } from './company-tax.mjs';
 export { gstMarginScheme, gstMarginSchemeResult } from './gst-margin-scheme.mjs';
 export { lowValuePool, smallBusinessPool, capitalWorks, depreciationPoolsResult, poolFormInput, poolInputsText, POOL_YEARS } from './depreciation-pools.mjs';

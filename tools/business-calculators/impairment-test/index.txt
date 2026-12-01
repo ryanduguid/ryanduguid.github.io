@@ -68,10 +68,10 @@ A rate above 100%: refused | 2025-26; cash flows $100.00 at 100.0001%; fair valu
 A revalued asset: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a revalued asset's impairment loss is a revaluation decrease under its own Standard (AASB 136 para 60), which this worksheet does not apply
 Goodwill with a non-controlling interest: refused | 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00 | Refused: a unit with goodwill and a non-controlling interest is tested under AASB 136 Appendix C (goodwill grossed up where the non-controlling interest is measured at its proportionate share, and the loss allocated between the parent and that interest), which this worksheet does not apply
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 83 business calculators: https://duguid.com.au/tools/business-calculators/
