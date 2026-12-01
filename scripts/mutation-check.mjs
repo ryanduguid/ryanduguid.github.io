@@ -1684,7 +1684,7 @@ const MUTATIONS = [
   { ...smsfAlloc, name: 'SMSF allocation age 75 pension factor dropped', find: "if (age >= 75) return '0.06';", replace: "if (age >= 75) return '0.05';" },
   { ...smsfAlloc, name: 'SMSF allocation pension minimum not rounded to $10', find: 'const minimum = mul(halfUp(div(mul(a.opening, dec(factorText)), TEN), 0), TEN);', replace: 'const minimum = halfUp(mul(a.opening, dec(factorText)), 2);' },
   { ...smsfAlloc, name: 'SMSF allocation TRIS turning 65 check skipped', find: "if (kind === 'transition_to_retirement' && age >= 64)", replace: "if (kind === 'transition_to_retirement' && age >= 65)" },
-  { ...smsfAlloc, name: 'SMSF allocation TRIS treated as tax exempt', find: 'exempt = isPension && (met || a.minimumException);', replace: 'exempt = met || a.minimumException;' },
+  { ...smsfAlloc, name: 'SMSF allocation TRIS treated as tax exempt', find: "exempt: a.kind === 'account_based_pension' && (met || a.minimumException),", replace: 'exempt: met || a.minimumException,' },
   { ...smsfAlloc, name: 'SMSF allocation shares not rounded cumulatively', find: 'const upto = halfUp(div(mul(total, running), whole), 2);\n    const part = sub(upto, before);', replace: 'const upto = before;\n    const part = halfUp(div(mul(total, w), whole), 2);' },
 ];
 

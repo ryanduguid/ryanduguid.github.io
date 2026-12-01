@@ -299,23 +299,8 @@ function buildAccountRow(w, earnShare, contribTax, taxShare) {
   };
 }
 
-/** Allocate an SMSF's net earnings and income tax across its member accounts for the year.
- * @param {Record<string, unknown>} call @returns {SmsfAllocationResult} */
-export function smsfMemberAllocation(call) {
-  const fields = readFields(call, 'smsf-member-allocation', PARAMS);
-  const year = scope(fields, SMSF_ALLOCATION_YEARS);
-  if (field(fields, 'allocation_method').value !== 'daily_weighted_balance') {
-    refuse('smsf_member_allocation.method_unsupported', 'allocation_method must be daily_weighted_balance: this worksheet shares earnings '
-      + 'by daily weighted balance (SISR reg 5.03(2)).');
-  }
-  const span = yearBounds(year);
-  const accounts = parseAccounts(field(fields, 'accounts').value, span);
-  const earnings = signedMoney(field(fields, 'net_earnings'));
-  const tax = signedMoney(field(fields, 'income_tax'));
-
-  /** @type {string[]} */
-  const warnings = [...BASE_WARNINGS];
-  const worked = accounts.map((a) => evaluateAccount(a, span, warnings));
+/** @param {ReturnType<typeof evaluateAccount>[]} worked @param {Q} earnings @param {Q} tax */
+function allocateFundShares(worked, earnings, tax) {
   const weights = worked.map((w) => w.weight);
   if (cmp(earnings, ZERO) !== 0 && weights.every((w) => cmp(w, ZERO) === 0)) {
     refuse('smsf_member_allocation.no_balance', 'Every account has a daily weighted balance of 0, so non-zero net_earnings cannot be '
@@ -335,8 +320,27 @@ export function smsfMemberAllocation(call) {
       + 'alongside a tax-exempt retirement-phase pension account: check whether the refund belongs to refundable tax offsets on exempt '
       + 'income rather than to taxed accounts alone.');
   }
-  const earnTax = shares(restTax, taxedWeights);
+  return { earned, contribsTax, ctTotal, restTax, earnTax: shares(restTax, taxedWeights) };
+}
 
+/** Allocate an SMSF's net earnings and income tax across its member accounts for the year.
+ * @param {Record<string, unknown>} call @returns {SmsfAllocationResult} */
+export function smsfMemberAllocation(call) {
+  const fields = readFields(call, 'smsf-member-allocation', PARAMS);
+  const year = scope(fields, SMSF_ALLOCATION_YEARS);
+  if (field(fields, 'allocation_method').value !== 'daily_weighted_balance') {
+    refuse('smsf_member_allocation.method_unsupported', 'allocation_method must be daily_weighted_balance: this worksheet shares earnings '
+      + 'by daily weighted balance (SISR reg 5.03(2)).');
+  }
+  const span = yearBounds(year);
+  const accounts = parseAccounts(field(fields, 'accounts').value, span);
+  const earnings = signedMoney(field(fields, 'net_earnings'));
+  const tax = signedMoney(field(fields, 'income_tax'));
+
+  /** @type {string[]} */
+  const warnings = [...BASE_WARNINGS];
+  const worked = accounts.map((a) => evaluateAccount(a, span, warnings));
+  const { earned, contribsTax, ctTotal, restTax, earnTax } = allocateFundShares(worked, earnings, tax);
   const built = worked.map((w, i) => buildAccountRow(w, earned[i], contribsTax[i], earnTax[i]));
   const sumOpen = worked.reduce((acc, w) => add(acc, w.a.opening), ZERO);
   const sumClose = built.reduce((acc, b) => add(acc, b.closing), ZERO);
