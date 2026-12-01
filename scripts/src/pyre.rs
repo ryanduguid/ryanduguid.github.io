@@ -32,7 +32,7 @@ fn build(pattern: &str, translated: &str) -> Regex {
     RegexBuilder::new(translated)
         .backtrack_limit(usize::MAX)
         .build()
-        .unwrap_or_else(|e| panic!("pattern {pattern:?} as {translated:?}: {e}"))
+        .unwrap_or_else(|e| panic!("pattern {pattern:?} as {translated:?}: {e}")) // LCOV_EXCL_LINE: cannot run in a passing suite: a built-in pattern that fails to compile
 }
 
 /// Compiled patterns by pattern text, then by flags (I | S | M, so 0 to 7). Keyed by
@@ -235,7 +235,7 @@ impl Parser<'_> {
         let c = *self
             .chars
             .get(self.i)
-            .unwrap_or_else(|| panic!("truncated {:?}", self.pattern));
+            .unwrap_or_else(|| panic!("truncated {:?}", self.pattern)); // LCOV_EXCL_LINE: cannot run in a passing suite: a built-in pattern that is truncated
         self.i += 1;
         c
     }

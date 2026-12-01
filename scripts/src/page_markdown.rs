@@ -147,7 +147,7 @@ pub fn render(html: &str, url: &str) -> Result<String, String> {
     });
     let body = CONVERTER
         .convert(resolved.as_ref())
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: cannot run in a passing suite: htmd's convert of a str always returns Ok
     let description = crate::seo_core::meta(html, "name", "description").unwrap_or_default();
     let summary = if description.is_empty() {
         String::new()
