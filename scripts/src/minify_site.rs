@@ -343,7 +343,7 @@ pub fn minify_tree(directory: &Path) -> Result<(usize, u64, u64), String> {
             let path = entry.path();
             let kind = entry
                 .file_type()
-                .map_err(|e| format!("{}: {e}", path.display()))?;
+                .map_err(|e| format!("{}: {e}", path.display()))?; // LCOV_EXCL_LINE: cannot run in a passing suite: file_type failing after read_dir, a race
             if kind.is_dir() {
                 pending.push(path);
                 continue;
@@ -444,7 +444,7 @@ fn write_generated(path: &Path, contents: &str) -> Result<(), String> {
     match std::fs::File::create_new(path) {
         Ok(mut file) => file
             .write_all(contents.as_bytes())
-            .map_err(|e| format!("{}: {e}", path.display())),
+            .map_err(|e| format!("{}: {e}", path.display())), // LCOV_EXCL_LINE: cannot run in a passing suite: a write into a file just created fails only on a full disk
         Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
             let kind =
                 std::fs::symlink_metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;

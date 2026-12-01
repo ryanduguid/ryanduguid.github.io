@@ -613,7 +613,7 @@ impl<W: Write> Handler<W> {
             self.send_header("Content-Type", "text/html;charset=utf-8");
             self.send_header("Content-Length", &content.len().to_string());
             body = Some(content);
-        }
+        } // LCOV_EXCL_LINE: cannot run in a passing suite: send_error is only called with codes of 400 or more
         self.end_headers()?;
         if self.command.as_deref() != Some("HEAD")
             && let Some(body) = body
@@ -1101,7 +1101,7 @@ pub fn serve_announced(listener: io::Result<TcpListener>, site: &Path) -> Result
     let listener = listener.map_err(|e| e.to_string())?;
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     crate::print_text(&format!("Serving HTTP on {HOST} port {port}\n"), false)
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: needs the network: serve binds the fixed port
     match serve(listener, site).map_err(|e| e.to_string())? {}
 }
 

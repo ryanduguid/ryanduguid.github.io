@@ -1033,7 +1033,7 @@ pub fn run_batch_within(
     let directory = tempfile::Builder::new()
         .prefix("ato-batch-")
         .tempdir()
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: cannot run in a passing suite: only a failing temp directory reaches it
     let list = directory.path().join("urls.txt");
     let out = directory.path().join("pages");
     node::write(&list, &urls.join("\n"))?;
@@ -1133,7 +1133,7 @@ fn fetch_pdf(url: &str) -> Result<Page, String> {
         .with_config()
         .limit(u64::MAX)
         .read_to_vec()
-        .map_err(|e| failure_text(&e))?;
+        .map_err(|e| failure_text(&e))?; // LCOV_EXCL_LINE: needs the network: a PDF body that fails mid-read
     Ok(Page {
         status: Some(200.0),
         final_url: Some(final_url),
@@ -1915,7 +1915,7 @@ pub fn sweep_with(
                 .write(true)
                 .open(&file)
                 .and_then(|f| f.set_modified(SystemTime::UNIX_EPOCH))
-                .map_err(|e| node::fs_error(&e, "utime", &file))?;
+                .map_err(|e| node::fs_error(&e, "utime", &file))?; // LCOV_EXCL_LINE: cannot run in a passing suite: the file was rewritten earlier in this run
         }
     }
     for Move { url, target, .. } in &findings.moves {

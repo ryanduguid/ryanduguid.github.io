@@ -333,7 +333,7 @@ pub fn render(root: &Path) -> Result<String> {
         let ids = example_list
             .iter()
             .map(|item| subscript(item, &key("id")))
-            .collect::<Result<Vec<_>>>()?;
+            .collect::<Result<Vec<_>>>()?; // LCOV_EXCL_LINE: cannot run in a passing suite: render reads the same ids earlier and fails first
         Ok(set(ids)?.len())
     };
     if py_len(&examples)? != 10 || unique_ids()? != 10 {

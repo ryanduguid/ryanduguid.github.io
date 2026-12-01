@@ -221,7 +221,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     };
     if !source.is_file() {
         crate::print_text(&format!("certificate not found: {shown}\n"), true)
-            .map_err(|e| e.to_string())?;
+            .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stderr is full; the command exits 1 either way
         return Ok(1);
     }
     let png = match extract(&source)? {

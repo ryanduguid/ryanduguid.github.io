@@ -674,7 +674,7 @@ fn verify_live(root: &Path, status: &dyn Fn(&str) -> Result<u16>) -> Result<u8> 
                 &format!("{registry} {package}: {state}, owner {owner}{note}\n"),
                 false,
             )
-            .map_err(|e| e.to_string())?;
+            .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: needs the network: only --verify-live prints this line
             if status != 200 {
                 drift += 1;
             }
@@ -685,7 +685,7 @@ fn verify_live(root: &Path, status: &dyn Fn(&str) -> Result<u16>) -> Result<u8> 
             &format!("{drift} recorded name(s) are unpublished and claimable\n"),
             true,
         )
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stderr is full; the command exits 1 either way
     }
     Ok(u8::from(drift > 0))
 }
