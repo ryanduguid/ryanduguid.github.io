@@ -511,3 +511,13 @@ test('the schedule downloads as CSV from the keyboard and prints alone', async (
   // Printing from the browser prints the whole page.
   await expect(page.locator('#find')).toBeVisible();
 });
+
+test('depreciation rates renders the photocopier worked example section', async ({ page }) => {
+  await page.goto(PAGE);
+  const section = page.locator('section[aria-labelledby="worked-example"]');
+  await expect(section.locator('#worked-example')).toHaveText('Worked example');
+  await expect(section).toContainText('$600');
+  await expect(section).toContainText('$900');
+  await expect(section).toContainText('$1,500');
+  await expect(section).toContainText('40.00%');
+});

@@ -3662,3 +3662,139 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
   }
   assert.equal(Object.prototype.polluted, undefined);
 });
+
+function formatGroupNumber(v) {
+  const [head, tail] = String(v).split('.');
+  const grouped = head.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return tail === undefined ? grouped : `${grouped}.${tail}`;
+}
+
+function assertExampleCondition(sentence, slug, caseObj, cond, words) {
+  const lookup = (path) => path.split('.').reduce((cur, part) => (cur == null ? undefined : cur[part]), caseObj);
+  if (cond.endsWith('<0')) {
+    if (Number(lookup(cond.slice(0, -2))) < 0) assert.ok(sentence.includes(words), `${slug}: ${cond}`);
+    return;
+  }
+  const [path, want] = cond.split('=', 2);
+  const val = lookup(path);
+  if (JSON.stringify(val) === want || String(val) === want) assert.ok(sentence.includes(words), `${slug}: ${cond}`);
+}
+
+function assertWorkedExampleFigures(sentence, slug, calc) {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const fmtDate = (s) => {
+    const m = typeof s === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${Number(m[1])}` : null;
+  };
+  const caseObj = { ...calc.rows[0] };
+  delete caseObj.checked;
+  if (calc.checked !== undefined) caseObj.checked = calc.checked;
+  for (const [, token] of calc.example.matchAll(/\{([^}]+)\}/g)) {
+    const splitAt = token.indexOf(':');
+    if (splitAt !== -1) {
+      assertExampleCondition(sentence, slug, caseObj, token.slice(0, splitAt), token.slice(splitAt + 1));
+      continue;
+    }
+    const [path, fmt = ''] = token.split('|', 2);
+    const v = path.split('.').reduce((cur, part) => (cur == null ? undefined : cur[part]), caseObj);
+    assert.notEqual(v, undefined, `${slug}: unresolved {${token}}`);
+    if (token === 'checked') assert.ok(sentence.includes(fmtDate(v)), `${slug}: {checked}`);
+    else if (token === 'checked|fy') {
+      const m = /^(\d{4})-(\d{2})/.exec(String(v));
+      const start = Number(m[2]) >= 7 ? Number(m[1]) : Number(m[1]) - 1;
+      assert.ok(sentence.includes(`${start}-${String((start + 1) % 100).padStart(2, '0')}`), `${slug}: {checked|fy}`);
+    } else if (fmt === 'n') {
+      assert.ok(sentence.includes(formatGroupNumber(v)) || sentence.includes(String(v)), `${slug}: {${token}}`);
+    } else if (fmt === '%') {
+      assert.ok(sentence.includes(`${Number((Number(v) * 100).toFixed(6))}%`), `${slug}: {${token}}`);
+    } else if (fmtDate(v)) {
+      assert.ok(sentence.includes(fmtDate(v)), `${slug}: {${token}}`);
+    } else if (typeof v === 'number' || (typeof v === 'string' && /^-?\d+(?:\.\d+)?$/.test(v))) {
+      const abs = Math.abs(Number(v));
+      const whole = `$${formatGroupNumber(Math.round(abs))}`;
+      const cents = `$${formatGroupNumber(abs.toFixed(2))}`;
+      const candidates = [Number(v) < 0 ? `(${whole})` : whole, Number(v) < 0 ? `(${cents})` : cents];
+      assert.ok(candidates.some((c) => sentence.includes(c)), `${slug}: {${token}}`);
+    } else {
+      assert.ok(sentence.includes(String(v)), `${slug}: {${token}}`);
+    }
+  }
+}
+
+test('every live calculator has an answer-first worked example pinned to its fixture', () => {
+  const expectedSlugs = [
+    ...readdirSync('_includes/calculators').filter((n) => n.endsWith('.html')).map((n) => n.slice(0, -5)),
+    'coal-lsl-levy',
+    'depreciation-rates',
+  ].sort();
+  const examples = JSON.parse(readFileSync('_data/calculator_examples.json', 'utf8'));
+  const llmsFiles = ['llms.txt', '.well-known/llms.txt'].map((path) => {
+    const text = readFileSync(path, 'utf8');
+    const start = text.indexOf('\n## Choose a route\n');
+    const rest = text.slice(start + 1);
+    return [path, text.slice(start + 1 + rest.indexOf('\n## '))];
+  });
+  const seenSlugs = [];
+  for (const [file, section] of [
+    ['_data/calculator_cases.json', 'business-calculators'],
+    ['_data/individual_tax_cases.json', 'individual-tax'],
+    ['_data/tool_calculator_cases.json', ''],
+  ]) {
+    for (const [slug, calc] of Object.entries(JSON.parse(readFileSync(file, 'utf8')))) {
+      seenSlugs.push(slug);
+      assert.equal(typeof calc.example, 'string', `${slug}: missing example template`);
+      const sentence = examples[slug];
+      assert.equal(typeof sentence, 'string', `${slug}: missing _data/calculator_examples.json entry`);
+      assertWorkedExampleFigures(sentence, slug, calc);
+      const rel = section ? `${section}/${slug}` : slug;
+      const url = `https://duguid.com.au/tools/${rel}/`;
+      const suffix = ` ${sentence}`;
+      for (const [path, directory] of llmsFiles) {
+        const needle = `](${url}): `;
+        const at = directory.indexOf(needle);
+        assert.notEqual(at, -1, `${path}: missing ${url}`);
+        assert.equal(directory.indexOf(needle, at + needle.length), -1, `${path}: duplicate ${url}`);
+        const end = directory.indexOf('\n', at);
+        const line = directory.slice(at, end === -1 ? directory.length : end);
+        assert.ok(line.endsWith(suffix), `${path}: missing example at ${url}`);
+        assert.ok(!line.slice(0, -suffix.length).includes(sentence.slice(0, 25)), `${path}: duplicate example at ${url}`);
+      }
+      const indexTxt = readFileSync(`tools/${rel}/index.txt`, 'utf8');
+      assert.ok(indexTxt.includes('## Worked example') && indexTxt.includes(sentence), `tools/${rel}/index.txt`);
+    }
+  }
+  assert.deepEqual(seenSlugs.sort(), expectedSlugs);
+  assert.deepEqual(Object.keys(examples).sort(), expectedSlugs);
+});
+
+test('standalone tool calculator fixtures match live levy and depreciation engines', async () => {
+  const { COAL_LSL_PROOF } = await import('./coal-lsl-proof-fixture.mjs');
+  const toolCases = JSON.parse(readFileSync('_data/tool_calculator_cases.json', 'utf8'));
+
+  const levyCall = toolCases['coal-lsl-levy'].rows[0].call[0];
+  assert.equal(levyCall.baseRate, COAL_LSL_PROOF.inputs.baseRate);
+  assert.equal(levyCall.overtime, COAL_LSL_PROOF.inputs.overtimeAndPenalties);
+  assert.equal(levyCall.allowances, COAL_LSL_PROOF.inputs.allowances);
+  assert.equal(levyCall.sacrificed, COAL_LSL_PROOF.inputs.salarySacrifice);
+  const levyOut = await levy.execute(levyCall);
+  assert.deepEqual(
+    {
+      section: levyOut.section, reportingMonth: levyOut.reportingMonth,
+      eligibleWages: levyOut.eligibleWages, levy: levyOut.levy,
+      formulaA: levyOut.formulaA, formulaB: levyOut.formulaB,
+      greaterOf: levyOut.greaterOf, rate: levyOut.rate,
+    },
+    toolCases['coal-lsl-levy'].rows[0].result,
+  );
+  assert.equal(`$${formatGroupNumber(levyOut.eligibleWages)}`, COAL_LSL_PROOF.expected.eligibleWages);
+  assert.equal(`$${formatGroupNumber(levyOut.levy)}`, COAL_LSL_PROOF.expected.levy);
+  assert.equal(`$${formatGroupNumber(levyOut.formulaA)}`, COAL_LSL_PROOF.expected.formulaA);
+  assert.equal(`$${formatGroupNumber(levyOut.formulaB)}`, COAL_LSL_PROOF.expected.formulaB);
+
+  const depCall = toolCases['depreciation-rates'].rows[0].call[0];
+  const depOut = await declineInValue.execute(depCall);
+  assert.deepEqual(
+    { method: depOut.method, rate: depOut.rate, years: depOut.years },
+    toolCases['depreciation-rates'].rows[0].result,
+  );
+});
