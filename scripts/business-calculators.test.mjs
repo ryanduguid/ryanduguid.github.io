@@ -10631,9 +10631,19 @@ test('book-to-tax works s 36-17(3) and (4) and keeps the command\'s exponents an
   assert.throws(() => calculations.bookToTax(b2tCall('10', [], { opening_tax_losses: '50.0', tax_losses_deducted: '10.01' })),
     { code: 'book_to_tax.losses_deducted_invalid', message: /^tax_losses_deducted, 10\.01, is more than the company can choose: 10, / });
   for (const [key, code] of [['loss_carry_back', 'book_to_tax.loss_carry_back'], ['excess_franking_offsets', 'book_to_tax.excess_franking_offsets'],
-    ['subdivision_165_b', 'book_to_tax.subdivision_165_b'], ['tax_consolidated_group', 'book_to_tax.tax_consolidated_group']]) {
+    ['subdivision_165_b', 'book_to_tax.subdivision_165_b'], ['tax_consolidated_group', 'book_to_tax.tax_consolidated_group'],
+    ['exempt_shipping_income', 'book_to_tax.exempt_shipping_income']]) {
     assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { [key]: true })), { code });
   }
+  assert.equal(a(b2tCall('1.00', [], { exempt_shipping_income: false })).taxable_income, '1.00');
+  assert.throws(() => calculations.bookToTax(b2tCall('-100.00', [], { net_exempt_income: '100.00', exempt_shipping_income: true })),
+    { code: 'book_to_tax.exempt_shipping_income', message: /s 36-10\(5\).*s 36-17\(4A\)/ });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { exempt_shipping_income: 'yes' })),
+    { code: 'input.flag_invalid', message: 'exempt_shipping_income must be a boolean.' });
+  const protoLine = { label: 'Inherited', difference: 'permanent', effect: 'add', amount: '1.00' };
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.create(protoLine)])), { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.assign(Object.create(protoLine), { label: 'Own' })])),
+    { code: 'book_to_tax.adjustment_invalid' });
   assert.throws(() => calculations.bookToTax(b2tCall('1.00', [{ ...b2tLine('permanent', 'add', '1.00'), note: 'x', aside: 'y' }])),
     { message: 'adjustment 1: note is not taken; give label, difference, effect and amount.' });
   assert.throws(() => calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'x'.repeat(201))])),
@@ -10642,8 +10652,9 @@ test('book-to-tax works s 36-17(3) and (4) and keeps the command\'s exponents an
 });
 
 const b2tAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const b2tBrowserAud = (value) => b2tAud(value).replace(/^-/, '−');
 const b2tForm = () => formDefaults(calculatorInclude('book-to-tax'));
-const b2tPage = (more = {}) => calculations.bookToTaxResult((name) => ({ ...b2tForm(), ...more })[name] ?? '', b2tAud);
+const b2tPage = (more = {}, aud = b2tAud) => calculations.bookToTaxResult((name) => ({ ...b2tForm(), ...more })[name] ?? '', aud);
 
 test('the book-to-tax page states the example its form works on arrival', () => {
   const html = calculatorInclude('book-to-tax');
@@ -10652,18 +10663,55 @@ test('the book-to-tax page states the example its form works on arrival', () => 
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
 });
 
-test('the book-to-tax page sends each fact and line, and shows a negative nil as nil', () => {
+test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precision and minus sign conventions', () => {
   for (const [name, code] of [['carry_back', 'loss_carry_back'], ['franking', 'excess_franking_offsets'], ['continuity', 'subdivision_165_b'],
-    ['consolidated', 'tax_consolidated_group']]) assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
+    ['consolidated', 'tax_consolidated_group'], ['shipping', 'exempt_shipping_income']]) {
+    assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
+  }
   assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
   const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
   assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
   assert.deepEqual(nil.rows[0], ['Taxable income', '$0.00']);
+  // M2: 0.01 + 100 x 1000000000000 exceeds IEEE-754 safe integers; BigInt keeps $...01 instead of Number's $...02.
+  const large = b2tPage({
+    profit: '0.01',
+    adjustments: 'Trillion | permanent | add | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  });
+  assert.deepEqual(large.rows[0], ['Taxable income', '$100,000,000,000,000.01']);
+  assert.ok(large.inputs.includes('Trillion (permanent, add) $1,000,000,000,000.00;'));
+  const bigLoss = {
+    profit: '-0.01',
+    adjustments: 'Trillion loss | permanent | subtract | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  };
+  assert.deepEqual(b2tPage(bigLoss, b2tAud).rows[1], ['Net income before tax losses', '-$100,000,000,000,000.01']);
+  assert.deepEqual(b2tPage(bigLoss, b2tBrowserAud).rows[1], ['Net income before tax losses', '−$100,000,000,000,000.01']);
+  assert.equal(b2tPage({ profit: '-0.01', adjustments: '', opening: '0.00', deducted: '0.00' }, b2tBrowserAud).rows[1][1], '−$0.01');
+  assert.equal(calculations.bookToTaxInputsText({
+    year: '2025-26',
+    accounting_profit: '',
+    adjustments: [{ label: 'Short', difference: 'permanent', effect: 'add', amount: '5' }],
+    net_exempt_income: '5.5',
+    opening_tax_losses: '0',
+    tax_losses_deducted: '-0.00',
+    loss_carry_back: false,
+    excess_franking_offsets: false,
+    subdivision_165_b: false,
+    tax_consolidated_group: false,
+    exempt_shipping_income: false,
+    scope_confirmed: true,
+  }, undefined), '2025-26; accounting profit $0.00; Short (permanent, add) $5.00; net exempt income $5.50; earlier tax losses $0.00; tax losses chosen $0.00');
 });
 
 test('the book-to-tax page cites its sources and says what it does not cover', () => {
   const html = calculatorInclude('book-to-tax');
-  for (const words of ['sections 36-10 and 36-17(2) to (4)', 'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7',
-    'worksheet 2: other reconciliation items', 'read 1 December 2026', 'It refuses a loss carried back under Division 160',
-    'section 36-17(4A)’s rule for exempt shipping income']) assert.ok(html.includes(words), words);
+  for (const words of ['sections 36-10 and 36-17(2) to (4)', 'sections 36-10(5) and 36-17(4A)', 'Subdivision 165-A',
+    'Eligible earlier tax losses not yet used (Subdivision 165-A) (AUD)', 'in this income year (Subdivision 165-B)',
+    'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7', 'worksheet 2: other reconciliation items',
+    'read 1 December 2026', 'It refuses a loss carried back under Division 160',
+    'net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A))',
+    'balance-sheet temporary differences outside profit or loss']) assert.ok(html.includes(words), words);
 });

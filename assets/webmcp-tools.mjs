@@ -46,6 +46,7 @@ const PATTERNS = {
   incomeYear: /^\d{4}-\d{2}$/,
   signedCost: /^-?\d{1,10}$|^-?\d{1,10}\.\d{1,2}$/,
   trillionCost: /^\d{1,13}$|^\d{1,13}\.\d{1,2}$/,
+  signedNilTrillionCost: /^(?:\d{1,13}(?:\.\d{1,2})?|-0{1,13}(?:\.0{1,2})?)$/,
   signedTrillionCost: /^-?\d{1,13}$|^-?\d{1,13}\.\d{1,2}$/,
 };
 

@@ -20,17 +20,19 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Reconciling items: label | permanent or temporary | add or subtract | amountEntertainment | permanent | add | 4000.00 Depreciation above the accounts | temporary | subtract | 5000.00 Increase in leave provision | temporary | add | 2000.00 Prepayment deducted | temporary | subtract | 1000.00
 
-Enter a loss below nil. One reconciling item a line. A permanent difference never reverses, such as entertainment that is never deductible; a temporary difference reverses in a later year, such as a provision deducted when paid.
+Enter a loss below nil. One reconciling item a line. A permanent difference never reverses, such as entertainment that is never deductible; a temporary difference reverses in a later year, such as a provision deducted when paid, and covers only profit-or-loss items entered here. Enter only earlier tax losses already eligible for deduction under Subdivision 165-A and other loss recoupment rules.
 
-Net exempt income (AUD) Tax losses of earlier years not yet used (AUD) Tax losses the company chooses to deduct (AUD)
+Net exempt income (AUD) Eligible earlier tax losses not yet used (Subdivision 165-A) (AUD) Tax losses the company chooses to deduct (AUD)
 
 The company carries a loss back under Division 160 No Yes
 
 The company has excess franking offsets No Yes
 
-The company fails the continuity of ownership and business continuity tests (Subdivision 165-B) No Yes
+The company fails the continuity of ownership and business continuity tests in this income year (Subdivision 165-B) No Yes
 
 The company is a member of a consolidated group No Yes
+
+Net exempt income includes exempt shipping income (sections 36-10(5) and 36-17(4A)) No Yes
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; accounting profit $100,000.00; Entertainment (permanent, add) $4,000.00; Depreciation above the accounts (temporary, subtract) $5,000.00; Increase in leave provision (temporary, add) $2,000.00; Prepayment deducted (temporary, subtract) $1,000.00; net exempt income $0.00; earlier tax losses $30,000.00; tax losses chosen $30,000.00. Taxable income $70,000.00 Net income before tax losses $100,000.00 Permanent differences added $4,000.00 Permanent differences subtracted $0.00 Temporary differences added $2,000.00 Temporary differences subtracted $6,000.00 Tax losses deducted from net exempt income $0.00 Tax loss for the year $0.00 Tax losses carried forward $0.00 Change in net taxable temporary differences $4,000.00
 
@@ -38,11 +40,11 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 The calculator starts from accounting profit, the profit before tax expense (AASB 112 paragraph 5), and adds or subtracts each reconciling item you enter. Permanent differences never reverse; temporary differences fall in accounting profit in one year and in taxable income in another (paragraph 17). The result is net income before tax losses: assessable income less deductions other than tax losses (section 4-15, steps 1 to 3).
 
-Earlier tax losses then come off under section 36-17. Where income exceeds deductions, the losses come first off net exempt income (subsection (3)(a)), and the company then deducts as much of the rest as it chooses, a nil amount included, up to that excess (subsections (2) and (3)(b)). Where deductions exceed income, the excess first reduces net exempt income and the losses come off what remains (subsection (4)); any excess above net exempt income is the year’s tax loss (section 36-10). The losses carried forward are the earlier losses not used, with the year’s loss. The calculator also shows the change in net taxable temporary differences that the deferred tax calculator’s items should match.
+Earlier tax losses eligible for deduction under Subdivision 165-A and other loss recoupment rules then come off under section 36-17. Where income exceeds deductions, the losses come first off net exempt income (subsection (3)(a)), and the company then deducts as much of the rest as it chooses, a nil amount included, up to that excess (subsections (2) and (3)(b)). Where deductions exceed income, the excess first reduces net exempt income and the losses come off what remains (subsection (4)); any excess above net exempt income is the year’s tax loss (section 36-10). The losses carried forward are the earlier losses not used, with the year’s loss. The calculator also shows the change in net taxable temporary differences from the profit-or-loss items entered on this worksheet (not balance-sheet temporary differences outside profit or loss, such as other comprehensive income revaluations or business combinations), which the corresponding profit-or-loss items in the deferred tax calculator should match.
 
 ## What the book-to-tax calculator does not cover
 
-The calculator does not decide whether an item is assessable, deductible or exempt, or whether a difference is permanent or temporary: you state each. It refuses a loss carried back under Division 160, excess franking offsets (section 36-17(5) and section 36-55), a company that fails the continuity of ownership and business continuity tests (Subdivision 165-B) and a member of a consolidated group (Part 3-90). It does not apply section 36-17(4A)’s rule for exempt shipping income, the order in which 2 or more earlier losses are used (subsection (7)), net capital losses or the tax payable on taxable income. It takes up to 500 reconciling items, for the 2020-21 to 2026-27 income years.
+The calculator does not decide whether an item is assessable, deductible or exempt, or whether a difference is permanent or temporary: you state each. Nor does it test whether earlier tax losses are eligible for deduction under Subdivision 165-A or other loss recoupment rules: enter only eligible earlier losses. Nor does it reconcile balance-sheet temporary differences outside profit or loss (such as other comprehensive income revaluations or business combinations). It refuses a loss carried back under Division 160, excess franking offsets (section 36-17(5) and section 36-55), a company that fails the continuity of ownership and business continuity tests in this income year (Subdivision 165-B), a member of a consolidated group (Part 3-90) and net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A)). It does not cover the order in which 2 or more earlier losses are used (section 36-17(7)), net capital losses or the tax payable on taxable income. It takes up to 500 reconciling items, for the 2020-21 to 2026-27 income years.
 
 ## Worked example
 

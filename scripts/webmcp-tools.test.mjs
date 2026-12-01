@@ -3670,7 +3670,7 @@ const b2tArgs = { year: '2025-26', accountingProfit: '100000.00', adjustments: [
   { label: 'Increase in leave provision', difference: 'temporary', effect: 'add', amount: '2000.00' },
   { label: 'Prepayment deducted', difference: 'temporary', effect: 'subtract', amount: '1000.00' }],
 netExemptIncome: '0.00', openingTaxLosses: '30000.00', taxLossesDeducted: '30000.00', lossCarryBack: false, excessFrankingOffsets: false,
-subdivision165B: false, taxConsolidatedGroup: false };
+subdivision165B: false, taxConsolidatedGroup: false, exemptShippingIncome: false };
 
 test('the book-to-tax tool works the page example and hands on the deferred tax inputs', async () => {
   const r = await tools['book-to-tax'].execute(b2tArgs);
@@ -3678,17 +3678,46 @@ test('the book-to-tax tool works the page example and hands on the deferred tax 
     r.deferred_tax.unused_tax_losses, r.currency, r.source],
   ['70000.00', '4000.00', '4000.00', '0.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/book-to-tax/']);
   assert.equal((await tools['book-to-tax'].execute({ ...b2tArgs, scopeConfirmed: true })).amounts.taxable_income, '70000.00');
+  const tool = tools['book-to-tax'];
+  for (const words of ['Subdivision 165-A', 'in this income year (Subdivision 165-B)', 'ss 36-10(5) and 36-17(4A)', 'outside profit or loss']) {
+    assert.ok(tool.description.includes(words), words);
+  }
+  assert.ok(tool.inputSchema.properties.openingTaxLosses.description.includes('Subdivision 165-A'));
+  assert.ok(tool.inputSchema.properties.subdivision165B.description.includes('in this income year'));
+  for (const nil of ['-0.00', '-0', '-0.0']) {
+    const res = await tool.execute({
+      ...b2tArgs,
+      accountingProfit: nil,
+      adjustments: [{ label: 'Nil', difference: 'temporary', effect: 'add', amount: nil }],
+      netExemptIncome: nil,
+      openingTaxLosses: nil,
+      taxLossesDeducted: nil,
+    });
+    assert.deepEqual([res.amounts.taxable_income, res.deferred_tax.accounting_profit, res.deferred_tax.opening_unused_tax_losses],
+      ['0.00', '-0.00', '-0.00']);
+  }
 });
 
-test('the book-to-tax tool refuses malformed arguments and each fact outside the worksheet', async () => {
+test('the book-to-tax tool refuses malformed arguments, negative non-nil amounts and each fact outside the worksheet', async () => {
   const tool = tools['book-to-tax'];
   for (const [args, pattern] of [
     [{}, /year is required/], [{ ...b2tArgs, extra: 1 }, /extra is not an input/],
+    [{ ...b2tArgs, exemptShippingIncome: undefined }, /exemptShippingIncome does not match|must be true or false/],
     [{ ...b2tArgs, accountingProfit: '1.001' }, /accountingProfit does not match/],
     [{ ...b2tArgs, adjustments: [{ ...b2tArgs.adjustments[0], difference: 'timing' }] }, /difference/],
     [{ ...b2tArgs, lossCarryBack: true }, /Division 160/], [{ ...b2tArgs, excessFrankingOffsets: true }, /s 36-17\(5\)/],
     [{ ...b2tArgs, subdivision165B: true }, /Subdivision 165-B/], [{ ...b2tArgs, taxConsolidatedGroup: true }, /Part 3-90/],
+    [{ ...b2tArgs, exemptShippingIncome: true }, /s 36-10\(5\).*s 36-17\(4A\)/],
     [{ ...b2tArgs, taxLossesDeducted: '30000.01' }, /more than the company can choose: 30000\.00/],
     [{ ...b2tArgs, scopeConfirmed: false }, /scope/],
   ]) await assert.rejects(async () => tool.execute(args), pattern);
+  const { exemptShippingIncome: _, ...withoutShipping } = b2tArgs;
+  await assert.rejects(async () => tool.execute(withoutShipping), /exemptShippingIncome is required/);
+  for (const neg of ['-0.01', '-1', '-0.1']) {
+    await assert.rejects(async () => tool.execute({ ...b2tArgs, adjustments: [{ ...b2tArgs.adjustments[0], amount: neg }] }),
+      /amount does not match/);
+    for (const field of ['netExemptIncome', 'openingTaxLosses', 'taxLossesDeducted']) {
+      await assert.rejects(async () => tool.execute({ ...b2tArgs, [field]: neg }), new RegExp(`${field} does not match`));
+    }
+  }
 });

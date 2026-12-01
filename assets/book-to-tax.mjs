@@ -67,9 +67,10 @@ function line(value, n) {
   const invalid = (/** @type {string} */ why) => refuse('book_to_tax.adjustment_invalid', why);
   if (value === null || typeof value !== 'object' || Array.isArray(value)) invalid(`adjustment ${n} must be an object.`);
   const o = /** @type {Record<string, unknown>} */ (value);
-  const extra = Object.keys(o).find((k) => !['label', 'difference', 'effect', 'amount'].includes(k));
+  const keys = ['label', 'difference', 'effect', 'amount'];
+  const extra = Object.keys(o).find((k) => !keys.includes(k));
   if (extra !== undefined) invalid(`adjustment ${n}: ${extra} is not taken; give label, difference, effect and amount.`);
-  const { label, difference, effect, amount } = o;
+  const [label, difference, effect, amount] = keys.map((k) => (Object.hasOwn(o, k) ? o[k] : undefined));
   const dec = typeof amount === 'string' ? parseDecimal(amount) : null;
   let cash = null;
   try {
@@ -96,9 +97,13 @@ const EXCLUDED = [
 export function bookToTax(call) {
   const fields = readFields(call, 'book-to-tax', [['accounting_profit', 'dec'], ['adjustments', 'raw'], ['net_exempt_income', 'dec'],
     ['opening_tax_losses', 'dec'], ['tax_losses_deducted', 'dec'], ['loss_carry_back', 'raw'], ['excess_franking_offsets', 'raw'],
-    ['subdivision_165_b', 'raw'], ['tax_consolidated_group', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
+    ['subdivision_165_b', 'raw'], ['tax_consolidated_group', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']],
+  [['exempt_shipping_income', 'raw']]);
   const period = scope(fields, BOOK_TO_TAX_YEARS);
   for (const [key, why] of EXCLUDED) if (flag(field(fields, key).value, key)) refuse(`book_to_tax.${key}`, why);
+  if (fields.has('exempt_shipping_income') && flag(field(fields, 'exempt_shipping_income').value, 'exempt_shipping_income')) {
+    refuse('book_to_tax.exempt_shipping_income', 'Exempt shipping income has 90% disregarded under ITAA 1997 s 36-10(5) when working out a current-year tax loss and s 36-17(4A) when working out earlier tax losses absorbed; this worksheet does not apply either rule.');
+  }
   const list = field(fields, 'adjustments').value;
   if (!Array.isArray(list) || list.length > MOST) refuse('book_to_tax.adjustment_invalid', `adjustments must be a list of 0 to ${MOST} objects.`);
   const lines = /** @type {unknown[]} */ (list).map((v, i) => line(v, i + 1));
@@ -148,29 +153,47 @@ export function bookToTaxFormInput(value) {
   return { accounting_profit: value('profit'), adjustments: adjustmentRows(value('adjustments')), net_exempt_income: value('exempt'),
     opening_tax_losses: value('opening'), tax_losses_deducted: value('deducted'), loss_carry_back: yes('carry_back'),
     excess_franking_offsets: yes('franking'), subdivision_165_b: yes('continuity'), tax_consolidated_group: yes('consolidated'),
-    year: value('year'), scope_confirmed: true };
+    exempt_shipping_income: yes('shipping'), year: value('year'), scope_confirmed: true };
 }
+
+/** Exact AUD currency text from a decimal string of at most 2 places, keeping nil as '$0.00'.
+ * @param {string | undefined} text @param {string} minusSign */
+function formatAud(text, minusSign) {
+  const dec = parseDecimal(text ?? '');
+  if (!dec?.finite || dec.exponent < -2) return '$0.00';
+  const scaled = dec.coefficient * 10n ** BigInt(2 + dec.exponent);
+  if (scaled === 0n) return '$0.00';
+  const digits = scaled.toString().padStart(3, '0');
+  const raw = digits.slice(0, -2);
+  let whole = '';
+  for (let i = raw.length; i > 0; i -= 3) whole = `${i > 3 ? ',' : ''}${raw.slice(Math.max(0, i - 3), i)}${whole}`;
+  return `${dec.negative ? minusSign : ''}$${whole}.${digits.slice(-2)}`;
+}
+
+/** @param {(value: number) => string} aud @returns {(text: string | undefined) => string} */
+const audMoney = (aud) => {
+  const minusSign = aud?.(-1)?.startsWith('−') ? '−' : '-';
+  return (text) => formatAud(text, minusSign);
+};
 
 /** How the page writes a call. @param {ReturnType<typeof bookToTaxFormInput>} x @param {(value: number) => string} aud */
 export function bookToTaxInputsText(x, aud) {
-  // A negative nil ('-0.00') reads as nil.
-  const money = (/** @type {string} */ v) => aud(Number(v) || 0);
-  const lines = x.adjustments.map((l) => `${l.label} (${l.difference}, ${l.effect}) ${money(l.amount)}`);
-  return [x.year, `accounting profit ${money(x.accounting_profit)}`, ...lines, `net exempt income ${money(x.net_exempt_income)}`,
-    `earlier tax losses ${money(x.opening_tax_losses)}`, `tax losses chosen ${money(x.tax_losses_deducted)}`].join('; ');
+  const formatted = audMoney(aud);
+  const lines = x.adjustments.map((l) => `${l.label} (${l.difference}, ${l.effect}) ${formatted(l.amount)}`);
+  return [x.year, `accounting profit ${formatted(x.accounting_profit)}`, ...lines, `net exempt income ${formatted(x.net_exempt_income)}`,
+    `earlier tax losses ${formatted(x.opening_tax_losses)}`, `tax losses chosen ${formatted(x.tax_losses_deducted)}`].join('; ');
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function bookToTaxResult(value, aud) {
   const input = bookToTaxFormInput(value);
   const a = bookToTax(input).amounts;
-  // A negative nil ('-0.00') shows as nil.
-  const money = (/** @type {string | undefined} */ text) => aud(Number(text) || 0);
+  const formatted = audMoney(aud);
   return { inputs: bookToTaxInputsText(input, aud), principal: 0,
-    rows: [['Taxable income', money(a.taxable_income)], ['Net income before tax losses', money(a.net_income_before_tax_losses)],
-      ['Permanent differences added', money(a.permanent_additions)], ['Permanent differences subtracted', money(a.permanent_subtractions)],
-      ['Temporary differences added', money(a.temporary_additions)], ['Temporary differences subtracted', money(a.temporary_subtractions)],
-      ['Tax losses deducted from net exempt income', money(a.tax_losses_against_exempt_income)], ['Tax loss for the year', money(a.tax_loss_for_year)],
-      ['Tax losses carried forward', money(a.closing_tax_losses)],
-      ['Change in net taxable temporary differences', money(a.net_taxable_temporary_difference_change)]] };
+    rows: [['Taxable income', formatted(a.taxable_income)], ['Net income before tax losses', formatted(a.net_income_before_tax_losses)],
+      ['Permanent differences added', formatted(a.permanent_additions)], ['Permanent differences subtracted', formatted(a.permanent_subtractions)],
+      ['Temporary differences added', formatted(a.temporary_additions)], ['Temporary differences subtracted', formatted(a.temporary_subtractions)],
+      ['Tax losses deducted from net exempt income', formatted(a.tax_losses_against_exempt_income)], ['Tax loss for the year', formatted(a.tax_loss_for_year)],
+      ['Tax losses carried forward', formatted(a.closing_tax_losses)],
+      ['Change in net taxable temporary differences', formatted(a.net_taxable_temporary_difference_change)]] };
 }

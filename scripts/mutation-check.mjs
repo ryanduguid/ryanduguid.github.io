@@ -1695,6 +1695,8 @@ const MUTATIONS = [
   { ...bookToTax, name: 'Book-to-tax signed nil lost in a sum', find: '(i === 0n && a.i === 0n && b.i === 0n && a.neg && b.neg)', replace: '(i === 0n && a.neg)' },
   { ...bookToTax, name: 'Book-to-tax label of 201 characters taken', find: '[...label].length > 200', replace: '[...label].length > 201' },
   { ...bookToTax, name: 'Book-to-tax deferred tax profit not to the cent', find: 'deferred_tax: { accounting_profit: cents(profit)', replace: 'deferred_tax: { accounting_profit: show(profit)' },
+  { ...bookToTax, name: 'Book-to-tax exempt shipping income not refused', find: "if (fields.has('exempt_shipping_income') && flag(field(fields, 'exempt_shipping_income').value, 'exempt_shipping_income')) {", replace: 'if (false) {' },
+  { ...bookToTax, name: 'Book-to-tax adjustment prototype keys read', find: 'Object.hasOwn(o, k) ? o[k] : undefined', replace: 'k in o ? o[k] : undefined' },
 ];
 
 // Runs that must read as invalid, not as caught.
