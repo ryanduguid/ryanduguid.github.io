@@ -10520,7 +10520,7 @@ test('every tofa-accruals refusal is a page refusal: one edit to the opening cas
 
 // ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 1c62498:
 // Home Guarantee Scheme (First Home Guarantee and Family Home Guarantee), Housing Australia Investment Mandate
-// Direction 2018 Part 5A ss 4A, 29C, 29D, 29F, 29I, 29IB, 44 and 46 (compilation 22 F2026C00787, read 2 December 2026).
+// Direction 2018 s 4A and Part 5A ss 29C, 29D, 29F, 29I, 29IB, 44 and 46 (compilation 22 F2026C00787, read 2 December 2026).
 const hgFirstFacts = () => ({ no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true,
   owner_occupied: true, principal_and_interest: true, term_30_years: true });
 const hgFamilyFacts = () => ({ single_with_dependant: true, property_interest_allowed: true, no_relevant_interest: true,
@@ -10628,6 +10628,7 @@ test('the worked Home Guarantee Scheme example is separate from the unanswered f
     { code: 'home_guarantee.ratio_boundary' });
   assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2026-11-27' }).issue_date, '2026-11-27');
   assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2027-06-30' }).issue_date, '2027-06-30');
+  assert.throws(() => calculations.homeGuarantee({ ...hgBase(), issue_date: '2025-09-30', year: '2025-26' }), (err) => err.code === 'home_guarantee.date_uncovered' && /to 30 June 2027\.$/.test(err.message) && !err.message.includes('26 November 2026'));
   assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '300000.00', loan_amount: '310000.00' }).deposit, '-10000.00');
   assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '500000.00', loan_amount: '450005.00' }).loan_to_value_ratio, '90.00');
 });
