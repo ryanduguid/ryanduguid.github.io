@@ -1006,36 +1006,34 @@ fn byte_at(text: &str, starts: &[usize], line: usize, offset: usize) -> usize {
         .0
 }
 
-/// The page without the text of its paired `<cite>` elements, where an official title is
-/// quoted as published, dashes included. Unclosed `<cite>` tags, `<cite>` spans that
-/// cross non-phrasing tags or mismatched phrasing tags, attributes, comments, scripts and
-/// styles exempt nothing.
-pub fn uncited(html: &str) -> String {
-    struct CiteFrame {
-        inner: Vec<String>,
-        texts: Vec<(usize, usize)>,
-    }
+#[derive(Default)]
+struct CiteFrame {
+    inner: Vec<String>,
+    texts: Vec<(usize, usize)>,
+}
 
+fn close_phrasing(frames: &mut Vec<CiteFrame>, tag: &str) {
+    if let Some(frame) = frames.last_mut()
+        && CITE_PHRASING.contains(&tag)
+        && frame.inner.last().is_some_and(|open| open == tag)
+    {
+        frame.inner.pop();
+    } else {
+        frames.clear();
+    }
+}
+
+fn cite_spans(html: &str) -> Vec<(usize, usize)> {
     let starts = line_starts(html);
     let mut frames: Vec<CiteFrame> = Vec::new();
     let mut spans: Vec<(usize, usize)> = Vec::new();
     for positioned in htmlparser::parse(html, false) {
         match positioned.event {
-            Event::StartTag(ref tag, _) if tag == "cite" => {
-                frames.push(CiteFrame {
-                    inner: Vec::new(),
-                    texts: Vec::new(),
-                });
-            }
-            Event::EndTag(ref tag) if tag == "cite" => {
-                if let Some(frame) = frames.pop() {
-                    if frame.inner.is_empty() {
-                        spans.extend(frame.texts);
-                    } else {
-                        frames.clear();
-                    }
-                }
-            }
+            Event::StartTag(ref tag, _) if tag == "cite" => frames.push(CiteFrame::default()),
+            Event::EndTag(ref tag) if tag == "cite" => match frames.pop() {
+                Some(frame) if frame.inner.is_empty() => spans.extend(frame.texts),
+                _ => frames.clear(),
+            },
             Event::StartTag(ref tag, _) => {
                 if let Some(frame) = frames.last_mut() {
                     if !CITE_PHRASING.contains(&tag.as_str()) {
@@ -1045,22 +1043,10 @@ pub fn uncited(html: &str) -> String {
                     }
                 }
             }
-            Event::StartEndTag(ref tag, _) => {
-                if !frames.is_empty() && !CITE_PHRASING.contains(&tag.as_str()) {
-                    frames.clear();
-                }
+            Event::StartEndTag(ref tag, _) if !CITE_PHRASING.contains(&tag.as_str()) => {
+                frames.clear();
             }
-            Event::EndTag(ref tag) => {
-                if let Some(frame) = frames.last_mut() {
-                    if !CITE_PHRASING.contains(&tag.as_str()) {
-                        frames.clear();
-                    } else if frame.inner.last().is_some_and(|open| open == tag) {
-                        frame.inner.pop();
-                    } else {
-                        frames.clear();
-                    }
-                }
-            }
+            Event::EndTag(ref tag) if !frames.is_empty() => close_phrasing(&mut frames, tag),
             Event::Data(ref text) => {
                 if let Some(frame) = frames.last_mut() {
                     let start = byte_at(html, &starts, positioned.line, positioned.offset);
@@ -1070,6 +1056,15 @@ pub fn uncited(html: &str) -> String {
             _ => {}
         }
     }
+    spans
+}
+
+/// The page without the text of its paired `<cite>` elements, where an official title is
+/// quoted as published, dashes included. Unclosed `<cite>` tags, `<cite>` spans that
+/// cross non-phrasing tags or mismatched phrasing tags, attributes, comments, scripts and
+/// styles exempt nothing.
+pub fn uncited(html: &str) -> String {
+    let mut spans = cite_spans(html);
     if spans.is_empty() {
         return html.to_owned();
     }
