@@ -105,6 +105,30 @@ fn documented_engine_pins() {
         &check(root(), &missing),
         "missing engine pin for australian-tax-calculators",
     );
+
+    let mut historical = record.clone();
+    *at(
+        &mut historical,
+        &[
+            "components",
+            "aus-accounting-mcp",
+            "documented",
+            "pinned_engines",
+            "fixture-engine",
+        ],
+    ) = s("1.0.0");
+    replace_file(
+        site.path(),
+        MCP_REL,
+        "<p class=\"page-meta\">",
+        "<p>Uses fixture-engine 0.1.0.</p>\n<p class=\"page-meta\">",
+    );
+    expect_failure(
+        "engine pinned by the documented release",
+        &check(site.path(), &historical),
+        "names fixture-engine ['0.1.0'] but aus-accounting-mcp 0.9.0 pins 1.0.0",
+    );
+
     let mut newer = load(root()).unwrap();
     *at(
         &mut newer,
