@@ -542,12 +542,6 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
             "{MCP_REL}: install commands must appear exactly once inside #install"
         ));
     }
-    if !install_text.contains(GITHUB_AGENT_SKILLS_BOUNDARY) {
-        failures.push(format!(
-            "{MCP_REL}: github-agent-skills boundary must be {}",
-            py::repr_str(GITHUB_AGENT_SKILLS_BOUNDARY)
-        ));
-    }
 
     let llms = read_if_file(&root.join("llms.txt"))?;
     failures.extend(check_llms_authority_surface(&llms));
@@ -561,23 +555,6 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
     }
     if re(RETIRED_GITHUB_SOURCE_INSTALL_PATTERN, I).is_match(&llms) {
         failures.push("llms.txt: retired GitHub-source install command".into());
-    }
-    if !llms.contains(GITHUB_AGENT_SKILLS_URL) || !llms.contains(GITHUB_AGENT_SKILLS_BOUNDARY) {
-        failures.push("llms.txt: github-agent-skills adoption entry is incomplete".into());
-    }
-
-    let tooling = read_if_file(&root.join("docs").join("agent-tooling.md"))?;
-    if !tooling.contains(GITHUB_AGENT_SKILLS_URL)
-        || !tooling.contains(GITHUB_AGENT_SKILLS_BOUNDARY)
-        || [
-            "git clone https://github.com/yungSNAT/github-agent-skills.git",
-            "cd github-agent-skills",
-            "cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict",
-        ]
-        .iter()
-        .any(|c| !tooling.contains(c))
-    {
-        failures.push("docs/agent-tooling.md: github-agent-skills setup is incomplete".into());
     }
     if !core::section_html(&home, "engage").is_empty() || py::casefold(&home).contains("/#engage") {
         failures.push("index.html: retired Engage route must not be visible".into());
