@@ -31,6 +31,25 @@ function attachSecurityObservers(page) {
   };
 }
 
+async function collectSvgStrokes(container) {
+  return container.locator('[data-bklit-mount] svg path').evaluateAll((paths) =>
+    paths.map((p) => getComputedStyle(p).stroke),
+  );
+}
+
+async function measureChipFocusOutline(figure, page) {
+  await figure.getByRole('button', { name: '0d', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  return figure.getByRole('button', { name: '15d', exact: true }).evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      focusVisible: el.matches(':focus-visible'),
+      outlineColor: cs.outlineColor,
+      outlineStyle: cs.outlineStyle,
+    };
+  });
+}
+
 test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light contrast, and zero CSP/axe issues', async ({ page }) => {
   const checkClean = attachSecurityObservers(page);
   await page.goto('/');
@@ -39,16 +58,6 @@ test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light cont
   await expect(root).toHaveAttribute('data-bklit-mounted', 'true');
   await expect(root.locator('[data-bklit-mount] svg').first()).toBeVisible();
   await expect(root.locator('[data-chart-ssr]')).toBeHidden();
-
-  await root.locator('[data-cash-controls] input[value="0"]').check({ force: true });
-  await expect(root).toHaveAttribute('data-state', 'ok');
-  await expect(root.locator('[data-cash-min-value]')).toHaveText('$16,800');
-  await expect(root.locator('[data-cash-status]')).toContainText('0 days');
-
-  const chartBox = await root.locator('[data-bklit-mount]').boundingBox();
-  if (chartBox) {
-    await page.mouse.move(chartBox.x + chartBox.width * 0.5, chartBox.y + chartBox.height * 0.5);
-  }
 
   const chartRoot = root.locator('.bklit-chart-root');
   const darkTokens = await chartRoot.evaluate((el) => {
@@ -59,8 +68,11 @@ test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light cont
     };
   });
   expect(darkTokens).toEqual({ primary: '#fffff0', secondary: '#e7162f' });
+  await expect.poll(() => collectSvgStrokes(root)).toEqual(
+    expect.arrayContaining(['rgb(255, 255, 240)', 'rgb(255, 156, 145)']),
+  );
 
-  // Light theme switch parity
+  // Light theme switch parity (at 45d delay so both positive and negative strokes render)
   const lightRadio = page.locator('input[name="theme-mode"][value="light"]');
   await lightRadio.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -72,6 +84,19 @@ test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light cont
     };
   });
   expect(lightTokens).toEqual({ primary: '#0f4b32', secondary: '#000000' });
+  await expect.poll(() => collectSvgStrokes(root)).toEqual(
+    expect.arrayContaining(['rgb(15, 75, 50)', 'rgb(153, 0, 36)']),
+  );
+
+  await root.locator('[data-cash-controls] input[value="0"]').check({ force: true });
+  await expect(root).toHaveAttribute('data-state', 'ok');
+  await expect(root.locator('[data-cash-min-value]')).toHaveText('$16,800');
+  await expect(root.locator('[data-cash-status]')).toContainText('0 days');
+
+  const chartBox = await root.locator('[data-bklit-mount]').boundingBox();
+  if (chartBox) {
+    await page.mouse.move(chartBox.x + chartBox.width * 0.5, chartBox.y + chartBox.height * 0.5);
+  }
 
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
@@ -86,6 +111,26 @@ test('cash flow case study mounts LumbridgeComparisonChart and retains provenanc
   await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
   await expect(figure.locator('[data-bklit-mount] svg').first()).toBeVisible();
   await expect(figure.locator('[data-chart-ssr]')).toBeHidden();
+
+  await expect.poll(() => collectSvgStrokes(figure)).toEqual(
+    expect.arrayContaining(['rgb(255, 255, 240)', 'rgb(255, 156, 145)', 'rgb(154, 154, 154)']),
+  );
+  expect(await measureChipFocusOutline(figure, page)).toEqual({
+    focusVisible: true,
+    outlineColor: 'rgb(255, 255, 240)',
+    outlineStyle: 'solid',
+  });
+
+  await page.locator('input[name="theme-mode"][value="light"]').check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect.poll(() => collectSvgStrokes(figure)).toEqual(
+    expect.arrayContaining(['rgb(15, 75, 50)', 'rgb(153, 0, 36)', 'rgb(96, 96, 96)']),
+  );
+  expect(await measureChipFocusOutline(figure, page)).toEqual({
+    focusVisible: true,
+    outlineColor: 'rgb(0, 0, 0)',
+    outlineStyle: 'solid',
+  });
 
   await figure.getByRole('button', { name: 'Daily' }).click();
   await figure.getByRole('button', { name: '0d', exact: true }).click();
@@ -104,6 +149,9 @@ test('historical /rates/ pages render Bklit charts from HTML tables cleanly', as
     '/rates/individual-income-tax/',
     '/rates/study-loan-repayment/',
     '/rates/maximum-contribution-base/',
+    '/rates/car-limit/',
+    '/rates/cents-per-kilometre/',
+    '/rates/div7a-benchmark-rate/',
   ];
   const checkClean = attachSecurityObservers(page);
   for (const route of routes) {
@@ -145,6 +193,17 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
   await waitForCalculators(page);
   const form = page.locator('form[data-calculator="super-projection"]');
   const fig = page.locator('[data-bklit-chart="calculator"]');
+  await fig.scrollIntoViewIfNeeded();
+  await expect(fig.locator('[data-bklit-mount] svg').first()).toBeVisible();
+  await expect.poll(() => collectSvgStrokes(fig)).toEqual(
+    expect.arrayContaining(['rgb(255, 255, 240)', 'rgb(231, 22, 47)']),
+  );
+  await page.locator('input[name="theme-mode"][value="light"]').check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect.poll(() => collectSvgStrokes(fig)).toEqual(
+    expect.arrayContaining(['rgb(15, 75, 50)', 'rgb(0, 0, 0)']),
+  );
+
   await form.locator('[name="salary"]').fill('95000');
   await fig.scrollIntoViewIfNeeded();
   await expect(fig).toHaveAttribute('data-bklit-mounted', 'true');

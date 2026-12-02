@@ -434,7 +434,7 @@
 }
 
 .bklit-chart-root .bklit-chart-chip:focus-visible {
-  outline: 2px solid var(--colour-stamp);
+  outline: 0.1875rem solid var(--colour-ink);
   outline-offset: 2px;
 }
 
@@ -487,6 +487,10 @@
     background-color: Canvas;
     color: CanvasText;
     border: 1px solid CanvasText;
+  }
+
+  .bklit-chart-root .bklit-chart-chip:focus-visible {
+    outline: 3px solid Highlight;
   }
 }
 
