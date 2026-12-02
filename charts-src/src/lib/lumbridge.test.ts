@@ -4,6 +4,7 @@ import {
   buildLumbridgeDailyData,
   buildLumbridgeStatusText,
   countNegativeRuns,
+  getLumbridgeScenario,
   isDelayKey,
   LUMBRIDGE_SCENARIOS,
   stepValueAtDay,
@@ -11,8 +12,9 @@ import {
 
 describe("lumbridge data model", () => {
   it("validates delay keys", () => {
-    for (const k of ["0", "15", "30", "45", "60"]) {
+    for (const k of ["0", "15", "30", "45", "60"] as const) {
       expect(isDelayKey(k)).toBe(true);
+      expect(getLumbridgeScenario(k).delay).toBe(k);
     }
     expect(isDelayKey("10")).toBe(false);
   });

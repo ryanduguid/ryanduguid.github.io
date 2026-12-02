@@ -13,9 +13,17 @@ function escapeNonAscii(code: string): string {
   let out = "";
   for (let i = 0; i < code.length; i += 1) {
     const codeUnit = code.charCodeAt(i);
-    out += codeUnit < 0x80 ? code[i] : `\\u${codeUnit.toString(16).padStart(4, "0")}`;
+    out += codeUnit < 0x80 ? code.charAt(i) : `\\u${codeUnit.toString(16).padStart(4, "0")}`;
   }
   return out;
+}
+
+function assertAsciiOnly(code: string, fileName: string): void {
+  for (let i = 0; i < code.length; i += 1) {
+    if (code.charCodeAt(i) > 0x7f) {
+      throw new Error(`Non-ASCII codepoint emitted in ${fileName}`);
+    }
+  }
 }
 
 function asciiBundlePlugin(): Plugin {
@@ -36,9 +44,7 @@ function asciiBundlePlugin(): Plugin {
         });
         const asciiBody = escapeNonAscii(minified.code);
         await esbuildTransform(asciiBody, { loader: "js", format: "esm" });
-        if (/[^\x00-\x7f]/.test(asciiBody)) {
-          throw new Error(`Non-ASCII codepoint emitted in ${item.fileName}`);
-        }
+        assertAsciiOnly(asciiBody, item.fileName);
         item.code = `${BUNDLE_HEADER}${asciiBody}`;
       }
     },

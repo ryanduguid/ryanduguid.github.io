@@ -13,9 +13,9 @@ import {
   buildLumbridgeDailyData,
   buildLumbridgeStatusText,
   type DelayKey,
+  getLumbridgeScenario,
   isDelayKey,
   LUMBRIDGE_BUFFER,
-  LUMBRIDGE_SCENARIOS,
 } from "@/lib/lumbridge";
 
 function readSelectedDelay(containerEl: HTMLElement): DelayKey {
@@ -33,7 +33,7 @@ export function syncLumbridgeDom(
   delay: DelayKey,
   announce: boolean
 ): void {
-  const scenario = LUMBRIDGE_SCENARIOS[delay];
+  const scenario = getLumbridgeScenario(delay);
   containerEl.setAttribute("data-state", scenario.isAlert ? "alert" : "ok");
 
   const minVal = containerEl.querySelector("[data-cash-min-value]");
@@ -92,10 +92,12 @@ export function LumbridgeDailyChart({
     }
     const onChange = (event: Event) => {
       const target = event.target;
-      if (target instanceof HTMLInputElement && isDelayKey(target.value)) {
-        const nextDelay = target.value;
-        setDelay(nextDelay);
-        syncLumbridgeDom(containerEl, nextDelay, true);
+      if (target instanceof Element && target.tagName === "INPUT" && "value" in target) {
+        const raw = String((target as { value: unknown }).value);
+        if (isDelayKey(raw)) {
+          setDelay(raw);
+          syncLumbridgeDom(containerEl, raw, true);
+        }
       }
     };
     controls.addEventListener("change", onChange);

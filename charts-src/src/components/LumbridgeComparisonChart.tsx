@@ -12,12 +12,105 @@ import { formatAccountingAud, formatAudCompact } from "@/lib/formatters";
 import {
   buildLumbridgeComparisonData,
   type DelayKey,
+  getLumbridgeScenario,
   LUMBRIDGE_BUFFER,
   LUMBRIDGE_PROFIT_BEFORE_TAX,
-  LUMBRIDGE_SCENARIOS,
+  type LumbridgeScenario,
 } from "@/lib/lumbridge";
 
 const DELAYS: readonly DelayKey[] = ["0", "15", "30", "45", "60"];
+
+interface ComparisonHeaderProps {
+  delay: DelayKey;
+  granularity: "weekly" | "daily";
+  scenario: LumbridgeScenario;
+  onSelectDelay: (key: DelayKey) => void;
+  onSelectGranularity: (mode: "weekly" | "daily") => void;
+}
+
+function ComparisonHeader({
+  delay,
+  granularity,
+  scenario,
+  onSelectDelay,
+  onSelectGranularity,
+}: ComparisonHeaderProps) {
+  return (
+    <>
+      <div className="bklit-chart-toolbar">
+        <div className="bklit-chart-chip-group" role="group" aria-label="Receipt delay comparison">
+          {DELAYS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className="bklit-chart-chip"
+              aria-pressed={delay === key}
+              onClick={() => {
+                onSelectDelay(key);
+              }}
+            >
+              {key}d
+            </button>
+          ))}
+        </div>
+        <div className="bklit-chart-chip-group" role="group" aria-label="Granularity">
+          <button
+            type="button"
+            className="bklit-chart-chip"
+            aria-pressed={granularity === "weekly"}
+            onClick={() => {
+              onSelectGranularity("weekly");
+            }}
+          >
+            Weekly
+          </button>
+          <button
+            type="button"
+            className="bklit-chart-chip"
+            aria-pressed={granularity === "daily"}
+            onClick={() => {
+              onSelectGranularity("daily");
+            }}
+          >
+            Daily
+          </button>
+        </div>
+      </div>
+
+      <dl className="bklit-chart-summary">
+        <div>
+          <dt>Quarterly profit</dt>
+          <dd className="tabular-nums">{LUMBRIDGE_PROFIT_BEFORE_TAX}</dd>
+        </div>
+        <div>
+          <dt>{scenario.buttonLabel} low</dt>
+          <dd className="tabular-nums">{scenario.lowDisplay}</dd>
+        </div>
+        <div>
+          <dt>Timing impact</dt>
+          <dd>{scenario.lowNote}</dd>
+        </div>
+      </dl>
+
+      <div className="bklit-chart-legend">
+        <span className="bklit-chart-legend-item">
+          <span
+            className="bklit-chart-legend-swatch"
+            style={{ backgroundColor: "var(--chart-positive)" }}
+          />
+          {scenario.buttonLabel} closing cash
+        </span>
+        <span className="bklit-chart-legend-item">
+          <span
+            className="bklit-chart-legend-swatch"
+            style={{ backgroundColor: "var(--colour-ink-soft)" }}
+          />
+          On-time baseline (0d)
+        </span>
+      </div>
+    </>
+  );
+}
 
 export interface LumbridgeComparisonChartProps {
   initialDelay?: DelayKey;
@@ -31,7 +124,7 @@ export function LumbridgeComparisonChart({
   const [delay, setDelay] = useState<DelayKey>(initialDelay);
   const [granularity, setGranularity] = useState<"weekly" | "daily">("weekly");
 
-  const scenario = LUMBRIDGE_SCENARIOS[delay];
+  const scenario = getLumbridgeScenario(delay);
   const points = useMemo(
     () => buildLumbridgeComparisonData(delay, granularity),
     [delay, granularity]
@@ -44,71 +137,13 @@ export function LumbridgeComparisonChart({
         className="bklit-chart-panel"
         data-state={scenario.isAlert ? "alert" : "ok"}
       >
-        <div className="bklit-chart-toolbar">
-          <div className="bklit-chart-chip-group" role="group" aria-label="Receipt delay comparison">
-            {DELAYS.map((key) => (
-              <button
-                key={key}
-                type="button"
-                className="bklit-chart-chip"
-                aria-pressed={delay === key}
-                onClick={() => setDelay(key)}
-              >
-                {key}d
-              </button>
-            ))}
-          </div>
-          <div className="bklit-chart-chip-group" role="group" aria-label="Granularity">
-            <button
-              type="button"
-              className="bklit-chart-chip"
-              aria-pressed={granularity === "weekly"}
-              onClick={() => setGranularity("weekly")}
-            >
-              Weekly
-            </button>
-            <button
-              type="button"
-              className="bklit-chart-chip"
-              aria-pressed={granularity === "daily"}
-              onClick={() => setGranularity("daily")}
-            >
-              Daily
-            </button>
-          </div>
-        </div>
-
-        <dl className="bklit-chart-summary">
-          <div>
-            <dt>Quarterly profit</dt>
-            <dd className="tabular-nums">{LUMBRIDGE_PROFIT_BEFORE_TAX}</dd>
-          </div>
-          <div>
-            <dt>{scenario.buttonLabel} low</dt>
-            <dd className="tabular-nums">{scenario.lowDisplay}</dd>
-          </div>
-          <div>
-            <dt>Timing impact</dt>
-            <dd>{scenario.lowNote}</dd>
-          </div>
-        </dl>
-
-        <div className="bklit-chart-legend">
-          <span className="bklit-chart-legend-item">
-            <span
-              className="bklit-chart-legend-swatch"
-              style={{ backgroundColor: "var(--chart-positive)" }}
-            />
-            {scenario.buttonLabel} closing cash
-          </span>
-          <span className="bklit-chart-legend-item">
-            <span
-              className="bklit-chart-legend-swatch"
-              style={{ backgroundColor: "var(--colour-ink-soft)" }}
-            />
-            On-time baseline (0d)
-          </span>
-        </div>
+        <ComparisonHeader
+          delay={delay}
+          granularity={granularity}
+          scenario={scenario}
+          onSelectDelay={setDelay}
+          onSelectGranularity={setGranularity}
+        />
 
         <div
           className="bklit-chart-host"

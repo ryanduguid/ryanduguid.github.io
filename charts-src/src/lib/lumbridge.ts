@@ -157,8 +157,23 @@ export interface LumbridgeDailyPoint {
   [key: string]: unknown;
 }
 
+export function getLumbridgeScenario(delay: DelayKey): LumbridgeScenario {
+  switch (delay) {
+    case "0":
+      return LUMBRIDGE_SCENARIOS["0"];
+    case "15":
+      return LUMBRIDGE_SCENARIOS["15"];
+    case "30":
+      return LUMBRIDGE_SCENARIOS["30"];
+    case "45":
+      return LUMBRIDGE_SCENARIOS["45"];
+    case "60":
+      return LUMBRIDGE_SCENARIOS["60"];
+  }
+}
+
 export function buildLumbridgeDailyData(delay: DelayKey): LumbridgeDailyPoint[] {
-  const scenario = LUMBRIDGE_SCENARIOS[delay];
+  const scenario = getLumbridgeScenario(delay);
   const baselineStates = LUMBRIDGE_SCENARIOS["0"].states;
   const points: LumbridgeDailyPoint[] = [];
   for (let day = 0; day < LUMBRIDGE_DAYS; day += 1) {
@@ -186,7 +201,7 @@ export function buildLumbridgeComparisonData(
   delay: DelayKey,
   granularity: "weekly" | "daily"
 ): LumbridgeComparisonPoint[] {
-  const scenario = LUMBRIDGE_SCENARIOS[delay];
+  const scenario = getLumbridgeScenario(delay);
   const baselineStates = LUMBRIDGE_SCENARIOS["0"].states;
   if (granularity === "daily") {
     return buildLumbridgeDailyData(delay).map((pt) => ({
@@ -211,7 +226,7 @@ export function buildLumbridgeComparisonData(
 }
 
 export function buildLumbridgeStatusText(delay: DelayKey): string {
-  const scenario = LUMBRIDGE_SCENARIOS[delay];
+  const scenario = getLumbridgeScenario(delay);
   const negPeriods = countNegativeRuns(scenario.states);
   let note = scenario.lowNote.replace(" \u00b7 ", ", ");
   if (negPeriods > 1) {

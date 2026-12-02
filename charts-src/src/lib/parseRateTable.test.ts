@@ -47,8 +47,8 @@ describe("parseRateTable", () => {
     const brackets = makeTable(`
       <tr><th>$0 to $18,200</th><td>Nil</td></tr>
       <tr><th>$18,201 to $45,000</th><td>15% of the excess over $18,200</td></tr>
-      <tr><th>$190,001 and over</th><td>17c for each $1</td></tr>
-      <tr><th>Invalid</th><td>Invalid text</td></tr>
+      <tr><th>$190,001 and over</th><td>Rate % is 17c for each $1</td></tr>
+      <tr><th>Invalid</th><td>Invalid cents only %</td></tr>
     `);
     const points = parseRateTable(brackets, { mode: "brackets", unit: "percent" });
     expect(points.map((p) => [p.label, p.value])).toEqual([

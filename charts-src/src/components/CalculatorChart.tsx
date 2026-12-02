@@ -10,6 +10,7 @@ import { XAxis } from "@/bklit/x-axis";
 import { YAxis } from "@/bklit/y-axis";
 import {
   buildCalculatorChartModel,
+  type CalculatorChartModel,
   type CalculatorEventDetail,
 } from "@/lib/calculatorSeries";
 import { formatAccountingAud, formatAudCompact } from "@/lib/formatters";
@@ -24,12 +25,8 @@ interface FormWithCachedChart extends HTMLFormElement {
   __duguidChartDirty?: boolean;
 }
 
-export function CalculatorChart({
-  figureEl,
-  animationDuration = 650,
-}: CalculatorChartProps) {
-  const calculator = figureEl.dataset.calculator ?? "";
-  const [detail, setDetail] = useState<CalculatorEventDetail | null>(() => {
+function useCalculatorChartState(figureEl: HTMLElement, calculator: string) {
+  const [detail, setDetail] = useState(() => {
     const form = figureEl.ownerDocument.querySelector<FormWithCachedChart>(
       `form[data-calculator="${calculator}"]`
     );
@@ -61,7 +58,9 @@ export function CalculatorChart({
         setStale(false);
       }
     };
-    const onDirty = () => setStale(true);
+    const onDirty = () => {
+      setStale(true);
+    };
 
     form.addEventListener("duguid:calculator-preview", onPreviewOrResult);
     form.addEventListener("duguid:calculator-result", onPreviewOrResult);
@@ -72,6 +71,71 @@ export function CalculatorChart({
       form.removeEventListener("duguid:calculator-dirty", onDirty);
     };
   }, [calculator, figureEl]);
+
+  return { detail, stale };
+}
+
+function CalculatorChartCanvas({
+  model,
+  animationDuration,
+}: {
+  model: CalculatorChartModel;
+  animationDuration: number;
+}) {
+  const labels = model.points.map((pt) => pt.label);
+  const curve = model.curve === "step" ? curveStepAfter : curveMonotoneX;
+  const tooltipRows = (point: Record<string, unknown>) =>
+    model.series.map((s) => ({
+      color: s.color,
+      label: s.label,
+      value: formatAccountingAud(Number(point[s.key] ?? 0)),
+    }));
+  const shared = (
+    <>
+      <Grid highlightRowValues={[0]} horizontal numTicksRows={4} />
+      {model.referenceLine ? (
+        <ReferenceArea
+          y1={0}
+          y2={model.referenceLine.value}
+          fill="var(--colour-paper-raised)"
+          fillOpacity={0.35}
+          stroke="var(--colour-ink-soft)"
+          strokeStyle="dashed"
+          fadeEdges={false}
+        />
+      ) : null}
+      <XAxis numTicks={{ base: Math.min(3, model.points.length), sm: Math.min(5, model.points.length) }} tickMode="data" labels={labels} />
+      <YAxis numTicks={4} formatValue={formatAudCompact} />
+      <ChartTooltip showDatePill dateLabels={labels} rows={tooltipRows} />
+    </>
+  );
+
+  if (model.chartType === "area") {
+    return (
+      <AreaChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
+        {model.series.map((s) => (
+          <Area key={s.key} curve={curve} dataKey={s.key} fill={s.color} stroke={s.color} fillOpacity={0.18} strokeWidth={2} fadeEdges={false} />
+        ))}
+        {shared}
+      </AreaChart>
+    );
+  }
+  return (
+    <LineChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="" className="bklit-chart-surface" animationDuration={animationDuration}>
+      {model.series.map((s) => (
+        <Line key={s.key} curve={curve} dataKey={s.key} stroke={s.color} strokeWidth={2.5} fadeEdges={false} />
+      ))}
+      {shared}
+    </LineChart>
+  );
+}
+
+export function CalculatorChart({
+  figureEl,
+  animationDuration = 650,
+}: CalculatorChartProps) {
+  const calculator = figureEl.dataset.calculator ?? "";
+  const { detail, stale } = useCalculatorChartState(figureEl, calculator);
 
   const model = useMemo(
     () => (detail ? buildCalculatorChartModel(detail) : null),
@@ -86,43 +150,6 @@ export function CalculatorChart({
     );
   }
 
-  const labels = model.points.map((pt) => pt.label);
-  const curve = model.curve === "step" ? curveStepAfter : curveMonotoneX;
-
-  const tooltipRows = (point: Record<string, unknown>) =>
-    model.series.map((s) => ({
-      color: s.color,
-      label: s.label,
-      value: formatAccountingAud(Number(point[s.key] ?? 0)),
-    }));
-
-  const commonChildren = (
-    <>
-      <Grid highlightRowValues={[0]} horizontal numTicksRows={4} />
-      {model.referenceLine ? (
-        <ReferenceArea
-          y1={0}
-          y2={model.referenceLine.value}
-          fill="var(--colour-paper-raised)"
-          fillOpacity={0.35}
-          stroke="var(--colour-ink-soft)"
-          strokeStyle="dashed"
-          fadeEdges={false}
-        />
-      ) : null}
-      <XAxis
-        numTicks={{
-          base: Math.min(3, model.points.length),
-          sm: Math.min(5, model.points.length),
-        }}
-        tickMode="data"
-        labels={labels}
-      />
-      <YAxis numTicks={4} formatValue={formatAudCompact} />
-      <ChartTooltip showDatePill dateLabels={labels} rows={tooltipRows} />
-    </>
-  );
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="bklit-chart-panel">
@@ -130,68 +157,17 @@ export function CalculatorChart({
           <div className="bklit-chart-legend">
             {model.series.map((s) => (
               <span className="bklit-chart-legend-item" key={s.key}>
-                <span
-                  className="bklit-chart-legend-swatch"
-                  style={{ backgroundColor: s.color }}
-                />
+                <span className="bklit-chart-legend-swatch" style={{ backgroundColor: s.color }} />
                 {s.label}
               </span>
             ))}
           </div>
           {stale ? (
-            <span className="bklit-chart-stale">
-              Inputs changed; select Calculate to refresh
-            </span>
+            <span className="bklit-chart-stale">Inputs changed; select Calculate to refresh</span>
           ) : null}
         </div>
-        <div
-          className="bklit-chart-host bklit-chart-host--compact"
-          role="img"
-          aria-label={model.title}
-        >
-          {model.chartType === "area" ? (
-            <AreaChart
-              data={model.points}
-              margin={{ top: 20, right: 32, bottom: 44, left: 64 }}
-              aspectRatio="auto"
-              className="bklit-chart-surface"
-              animationDuration={animationDuration}
-            >
-              {model.series.map((s) => (
-                <Area
-                  key={s.key}
-                  curve={curve}
-                  dataKey={s.key}
-                  fill={s.color}
-                  stroke={s.color}
-                  fillOpacity={0.18}
-                  strokeWidth={2}
-                  fadeEdges={false}
-                />
-              ))}
-              {commonChildren}
-            </AreaChart>
-          ) : (
-            <LineChart
-              data={model.points}
-              margin={{ top: 20, right: 32, bottom: 44, left: 64 }}
-              aspectRatio=""
-              className="bklit-chart-surface"
-              animationDuration={animationDuration}
-            >
-              {model.series.map((s) => (
-                <Line
-                  key={s.key}
-                  curve={curve}
-                  dataKey={s.key}
-                  stroke={s.color}
-                  strokeWidth={2.5}
-                  fadeEdges={false}
-                />
-              ))}
-              {commonChildren}
-            </LineChart>
-          )}
+        <div className="bklit-chart-host bklit-chart-host--compact" role="img" aria-label={model.title}>
+          <CalculatorChartCanvas model={model} animationDuration={animationDuration} />
         </div>
       </div>
     </MotionConfig>

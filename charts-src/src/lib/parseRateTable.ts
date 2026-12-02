@@ -100,20 +100,46 @@ export function parsePeriodDate(raw: string, fallbackIndex: number): { date: Dat
   };
 }
 
+function parseUnitNumber(text: string, unit: "%" | "c"): number | null {
+  const lower = text.toLowerCase();
+  let searchFrom = 0;
+  while (searchFrom < lower.length) {
+    const idx = lower.indexOf(unit, searchFrom);
+    if (idx < 0) {
+      return null;
+    }
+    const after = lower.charAt(idx + 1);
+    if (unit === "c" && after !== "" && /[a-z0-9_]/.test(after)) {
+      searchFrom = idx + 1;
+      continue;
+    }
+    let pos = idx - 1;
+    while (pos >= 0 && /\s/.test(lower.charAt(pos))) {
+      pos -= 1;
+    }
+    const end = pos + 1;
+    while (pos >= 0 && /[\d.]/.test(lower.charAt(pos))) {
+      pos -= 1;
+    }
+    const numStr = text.slice(pos + 1, end);
+    if (/^\d+(?:\.\d+)?$/.test(numStr)) {
+      return Number(numStr);
+    }
+    searchFrom = idx + 1;
+  }
+  return null;
+}
+
 function extractBracketRate(text: string): number | null {
   const trimmed = text.trim();
   if (/^nil$/i.test(trimmed)) {
     return 0;
   }
-  const pctMatch = trimmed.match(/(\d+(?:\.\d+)?)\s*%/);
-  if (pctMatch) {
-    return Number(pctMatch[1]);
+  const pct = parseUnitNumber(trimmed, "%");
+  if (pct !== null) {
+    return pct;
   }
-  const centsMatch = trimmed.match(/(\d+(?:\.\d+)?)\s*c\b/i);
-  if (centsMatch) {
-    return Number(centsMatch[1]);
-  }
-  return null;
+  return parseUnitNumber(trimmed, "c");
 }
 
 function parseBracketRowBounds(rawRange: string): { lower: number; upper: number | null } | null {

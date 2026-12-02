@@ -103,7 +103,7 @@ export function initBklitLoader(options = {}) {
       return;
     }
     if (el.closest('[data-bklit-chart], [data-cash-controls], form[data-calculator]')) {
-      triggerMount();
+      void triggerMount();
     }
   }
 
@@ -116,14 +116,14 @@ export function initBklitLoader(options = {}) {
   const scheduleIdle = () => {
     if (win && typeof win.requestIdleCallback === 'function') {
       idleHandle = win.requestIdleCallback(() => {
-        triggerMount();
+        void triggerMount();
       }, { timeout: 2000 });
     } else if (win && typeof win.setTimeout === 'function') {
       timerHandle = win.setTimeout(() => {
-        triggerMount();
+        void triggerMount();
       }, 120);
     } else {
-      triggerMount();
+      void triggerMount();
     }
   };
 

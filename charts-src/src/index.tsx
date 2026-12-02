@@ -10,7 +10,7 @@ export interface MountResult {
   mounted: number;
 }
 
-const MOUNTED_ROOTS = new WeakMap<HTMLElement, Root>();
+const MOUNTED_ROOTS = new WeakMap<Element, Root>();
 
 function resolveMountSlot(target: HTMLElement): HTMLElement {
   const existing = target.querySelector<HTMLElement>("[data-bklit-mount]");

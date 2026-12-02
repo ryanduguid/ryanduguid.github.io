@@ -306,3 +306,38 @@ test('bootstrapBklitLoader handles null, loading DOMContentLoaded and complete d
   assert.equal(typeof stopReady, 'function');
   stopReady();
 });
+
+test('initBklitLoader and bootstrapBklitLoader use global defaults when options are omitted', async () => {
+  const prevDoc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  let targetCalls = 0;
+  let globalTargets = [];
+  const noop = () => {};
+  const fakeGlobalDoc = {
+    readyState: 'complete',
+    addEventListener: noop,
+    removeEventListener: noop,
+    querySelectorAll() {
+      targetCalls += 1;
+      return globalTargets;
+    },
+  };
+  Object.defineProperty(globalThis, 'document', { value: fakeGlobalDoc, configurable: true, writable: true });
+  Object.defineProperty(globalThis, 'window', { value: {}, configurable: true, writable: true });
+  try {
+    const stopBoot = bootstrapBklitLoader();
+    assert.equal(targetCalls, 1);
+    stopBoot();
+
+    globalTargets = [{ dataset: {} }];
+    const stopInit = initBklitLoader();
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(targetCalls >= 2, true);
+    stopInit();
+  } finally {
+    if (prevDoc) Object.defineProperty(globalThis, 'document', prevDoc);
+    else delete globalThis.document;
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete globalThis.window;
+  }
+});

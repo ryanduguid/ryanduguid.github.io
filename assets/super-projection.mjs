@@ -58,15 +58,9 @@ function projectYear(balance, y, rates) {
   return { closing: available - taken, employer, concessional, contributed, earnings, fees: taken };
 }
 
-/** The account at the retirement age, projected a whole year at a time from the current age. The
- * salary, the voluntary contributions, the dollar fee, the premiums and the maximum contribution base
- * all grow at the wage growth rate after the first year; the employer pays its rate on the salary up
- * to the base. The present value divides the final balance by (1 + the discount rate) to the power of
- * the years projected, half up to the cent. Money is in dollars, rates in per cent.
+/** Validate and parse projection inputs and check first-year contribution caps.
  * @param {Projection} p */
-/** Internal shared runner returning both the summary object and yearly schedule.
- * @param {Projection} p */
-function runProjection(p) {
+function parseProjectionInputs(p) {
   const age = number(p.age, { min: 15, max: LAST_AGE - 1, integer: true });
   // Instrument s 4: the assumed retirement age is the greater of the age entered and the preservation age.
   const retire = Math.max(number(p.retire, { min: 15, max: LAST_AGE, integer: true }), PRESERVATION_AGE);
@@ -76,10 +70,10 @@ function runProjection(p) {
   }
   const rates = { employer: percent(p.employer, 30), earn: percent(p.returnRate, 20), fee: percent(p.percentFee, 5) };
   const [growth, discount] = [percent(p.growth, 10), percent(p.discount, 10)];
-  let y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n,
+  const y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n,
     sacrifice: BigInt(cents(p.sacrifice)), afterTax: BigInt(cents(p.afterTax)), fee: BigInt(cents(p.adminFee)),
     insurance: BigInt(cents(p.insurance)) };
-  let balance = BigInt(cents(p.balance));
+  const balance = BigInt(cents(p.balance));
   const first = projectYear(balance, y, rates);
   if (first.concessional > BigInt(CONCESSIONAL_CAP[PROJECTION_YEAR]) * 100n) {
     throw new Error('Your concessional contributions for 2026-27 are above the $32,500 cap; '
@@ -89,6 +83,19 @@ function runProjection(p) {
     throw new Error('Your after-tax contributions for 2026-27 are above the $130,000 cap; '
       + 'this projection does not compute excess contributions.');
   }
+  return { age, retire, rates, growth, discount, y, balance, first };
+}
+
+/** The account at the retirement age, projected a whole year at a time from the current age. The
+ * salary, the voluntary contributions, the dollar fee, the premiums and the maximum contribution base
+ * all grow at the wage growth rate after the first year; the employer pays its rate on the salary up
+ * to the base. The present value divides the final balance by (1 + the discount rate) to the power of
+ * the years projected, half up to the cent. Money is in dollars, rates in per cent.
+ * @param {Projection} p */
+function runProjection(p) {
+  const parsed = parseProjectionInputs(p);
+  const { age, retire, rates, growth, discount, first } = parsed;
+  let { y, balance } = parsed;
   const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   const totals = { contributed: 0n, earnings: 0n, fees: 0n };
   const schedule = [];
