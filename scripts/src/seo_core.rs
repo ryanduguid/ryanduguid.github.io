@@ -1275,3 +1275,18 @@ fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path
         walk(&directory, paths, listed);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::page_date_modified;
+
+    #[test]
+    fn sitemap_fallback_ignores_software_release_dates() {
+        let html = r#"<script type="application/ld+json">{"@graph":[
+          {"@type":"SoftwareApplication","dateModified":"2026-11-30"},
+          {"@type":"SoftwareSourceCode","dateModified":"2026-11-25"},
+          {"@type":"Dataset","dateModified":"2026-10-21"}
+        ]}</script>"#;
+        assert_eq!(page_date_modified(html, "index.html"), ["2026-10-21"]);
+    }
+}
