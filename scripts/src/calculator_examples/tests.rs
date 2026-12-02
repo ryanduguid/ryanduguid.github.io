@@ -266,9 +266,9 @@ fn site(business: &Value, llms: &str) -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
     std::fs::create_dir(dir.path().join("_data")).unwrap();
     std::fs::write(dir.path().join(SECTIONS[0].0), business.to_string()).unwrap();
-    let individual = json!({"spare": {"rows": []}}).to_string();
-    for (rel, _) in &SECTIONS[1..] {
-        std::fs::write(dir.path().join(rel), &individual).unwrap();
+    for (index, (rel, _)) in SECTIONS[1..].iter().enumerate() {
+        let extra = json!({format!("spare-{index}"): {"rows": []}}).to_string();
+        std::fs::write(dir.path().join(rel), &extra).unwrap();
     }
     std::fs::write(dir.path().join(LLMS), llms).unwrap();
     dir
@@ -573,8 +573,12 @@ pension-minimum|call.0.days=365|for the whole year
 prepayments|call.0.taxpayer="other"|taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A)
 prepayments|call.0.business_expenditure=true|business
 prepayments|call.0.exclusion="none"|None of it is excluded expenditure
-coal-lsl-levy|call.0.branch="baseRate";call.0.sacrificed="0"|non-casual employee paid a base rate
-depreciation-rates|result.method="diminishing-value"|diminishing value
+coal-lsl-levy|call.0.branch="baseRate";call.0.sacrificed="0";call.0.bonuses=[]|non-casual employee paid a base rate
+coal-lsl-levy|call.0.bonuses=[]|no bonuses
+coal-lsl-levy|call.0.sacrificed="0"|no salary sacrifice
+depreciation-rates|result.method="diminishing-value"|diminishing value under section 40-72
+depreciation-rates|call.0.taxableUse="100"|100% taxable use
+depreciation-rates|call.0.startDate="2025-07-01"|first held and first used on 1 July 2025
 prepayments|call.0.tax_shelter=false|none is under a tax shelter arrangement
 rd-tax-offset|call.0.base_rate_entity=false|that is not a base rate entity
 residency-days|result.days_183=true|So they are a resident under that test
@@ -758,6 +762,27 @@ fn skips_choose_a_route_and_collects_root_tool_calculators() {
     assert_eq!(
         set_note(&mut only_routes, url, None, Some("A 2.7% levy is $192.38.")),
         Ok(false)
+    );
+    assert_eq!(
+        directory_start("## Choose a route\n- [R](u): S.\n## List\n"),
+        "## Choose a route\n- [R](u): S.".len()
+    );
+    std::fs::write(
+        dir.path().join(SECTIONS[0].0),
+        json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 1}}]}})
+            .to_string(),
+    )
+    .unwrap();
+    std::fs::write(
+        dir.path().join(SECTIONS[2].0),
+        json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 2}}]}})
+            .to_string(),
+    )
+    .unwrap();
+    let (_, dup_failures) = collect(dir.path()).unwrap();
+    assert_eq!(
+        dup_failures,
+        ["_data/tool_calculator_cases.json: coal-lsl-levy: duplicate calculator key"]
     );
 }
 

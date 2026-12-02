@@ -2,11 +2,11 @@
   "coal-lsl-levy": {
     "checked": "2026-11-23",
     "function": "calculate_coal_lsl_levy",
-    "example": "For {call.0.reportingMonth}, eligible wages are {result.eligibleWages} and the {result.rate} levy is {result.levy} for a {call.0.branch=baseRate:non-casual employee paid a base rate} with {call.0.baseRate} base pay, {call.0.overtime} overtime and penalty rates and {call.0.allowances} non-reimbursement allowances{call.0.sacrificed=0:, and no salary sacrifice}. Under {result.section}, Formula B ({result.formulaB}) exceeds Formula A ({result.formulaA}) and applies.",
+    "example": "For {call.0.reportingMonth}, eligible wages are {result.eligibleWages} and the {result.rate} levy is {result.levy}, rounded half up to the cent, for a {call.0.branch=baseRate:non-casual employee paid a base rate} with {call.0.baseRate} base pay, {call.0.overtime} overtime and penalty rates, {call.0.allowances} non-reimbursement allowances{call.0.bonuses=[]:, no bonuses} and {call.0.sacrificed=0:no salary sacrifice}. Under {result.section}, Formula B ({result.formulaB}) exceeds Formula A ({result.formulaA}) and applies.",
     "rows": [
       {
         "case": "Published Coal LSL proof: Formula B ($7,125.00) beats Formula A ($6,000.00), $192.38 levy",
-        "input": "2026-09, base rate branch, $6,000 base pay, $3,000 overtime, $500 allowances, $0 salary sacrifice",
+        "input": "2026-09, base rate branch, $6,000 base pay, $3,000 overtime, $500 allowances, no bonuses, $0 salary sacrifice",
         "call": [
           {
             "reportingMonth": "2026-09",
@@ -14,7 +14,8 @@
             "baseRate": "6000",
             "overtime": "3000",
             "allowances": "500",
-            "sacrificed": "0"
+            "sacrificed": "0",
+            "bonuses": []
           }
         ],
         "result": {
@@ -34,7 +35,7 @@
   "depreciation-rates": {
     "checked": "2026-11-23",
     "function": "calculate_decline_in_value",
-    "example": "For {result.years.0.incomeYear}, {result.method=diminishing-value:diminishing value} gives a {result.years.0.declineInValue} decline in value and deduction and a {result.years.0.closingValue} closing value for a {call.0.cost} photocopier with a {call.0.effectiveLife|n}-year effective life first used {call.0.startDate} ({result.years.0.daysHeld|n} days at {result.rate} and {call.0.taxableUse|n}% taxable use).",
+    "example": "For {result.years.0.incomeYear}, {result.method=diminishing-value:diminishing value} under section 40-72 gives a {result.years.0.declineInValue} decline in value and deduction and a {result.years.0.closingValue} closing value for a {call.0.cost} photocopier with a {call.0.effectiveLife|n}-year effective life first held and first used on {call.0.startDate} ({result.years.0.daysHeld|n} days at {result.rate} and {call.0.taxableUse|n}% taxable use), held for the full year outside Subdivision 328-D simplified depreciation, with no second element of cost and not denied under section 40-27.",
     "rows": [
       {
         "case": "ATO Guide to depreciating assets 2026 photocopier: $1,500 over 5 years, $600 decline, $900 closing value",

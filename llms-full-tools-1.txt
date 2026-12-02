@@ -750,7 +750,7 @@ Download CSV before leaving. This table is not saved and clears when you reload 
 
 ## Worked example
 
-For 2026-09, eligible wages are $7,125.00 and the 2.7% levy is $192.38 for a non-casual employee paid a base rate with $6,000.00 base pay, $3,000.00 overtime and penalty rates and $500.00 non-reimbursement allowances, and no salary sacrifice. Under s 3B(1), Formula B ($7,125.00) exceeds Formula A ($6,000.00) and applies. Choose ‘Load the fictional example’ above to run this case.
+For 2026-09, eligible wages are $7,125.00 and the 2.7% levy is $192.38, rounded half up to the cent, for a non-casual employee paid a base rate with $6,000.00 base pay, $3,000.00 overtime and penalty rates, $500.00 non-reimbursement allowances, no bonuses and no salary sacrifice. Under s 3B(1), Formula B ($7,125.00) exceeds Formula A ($6,000.00) and applies. Choose ‘Load the fictional example’ above to run this case.
 
 ## What this tool does not resolve
 

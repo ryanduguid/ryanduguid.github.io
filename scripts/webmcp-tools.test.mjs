@@ -3730,9 +3730,12 @@ test('every live calculator has an answer-first worked example pinned to its fix
   const examples = JSON.parse(readFileSync('_data/calculator_examples.json', 'utf8'));
   const llmsFiles = ['llms.txt', '.well-known/llms.txt'].map((path) => {
     const text = readFileSync(path, 'utf8');
-    const start = text.indexOf('\n## Choose a route\n');
-    const rest = text.slice(start + 1);
-    return [path, text.slice(start + 1 + rest.indexOf('\n## '))];
+    const found = text.startsWith('## Choose a route\n') ? 0 : text.indexOf('\n## Choose a route\n');
+    assert.notEqual(found, -1, `${path}: missing Choose a route section`);
+    const routeStart = text.startsWith('## Choose a route\n') ? 0 : found + 1;
+    const next = text.indexOf('\n## ', routeStart);
+    assert.notEqual(next, -1, `${path}: missing directory heading`);
+    return [path, text.slice(next)];
   });
   const seenSlugs = [];
   for (const [file, section] of [
