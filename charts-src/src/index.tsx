@@ -1,4 +1,5 @@
 import "./styles/bklit-charts.css";
+import { Component, type ReactNode, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { CalculatorChart } from "@/components/CalculatorChart";
 import { LumbridgeComparisonChart } from "@/components/LumbridgeComparisonChart";
@@ -8,6 +9,62 @@ import { isDelayKey } from "@/lib/lumbridge";
 
 export interface MountResult {
   mounted: number;
+}
+
+export interface ChartErrorBoundaryProps {
+  onError?: () => void;
+  children: ReactNode;
+}
+
+interface ChartErrorBoundaryState {
+  hasError: boolean;
+}
+
+/** Catches render errors inside a chart island so the static fallback stays intact. */
+export class ChartErrorBoundary extends Component<
+  ChartErrorBoundaryProps,
+  ChartErrorBoundaryState
+> {
+  override state: ChartErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ChartErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  override componentDidCatch() {
+    this.props.onError?.();
+  }
+
+  override render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
+
+function ChartIsland({
+  target,
+  slot,
+  children,
+}: {
+  target: HTMLElement;
+  slot: HTMLElement;
+  children: ReactNode;
+}) {
+  useEffect(() => {
+    if (slot.childElementCount > 0) {
+      target.setAttribute("data-bklit-mounted", "true");
+    } else {
+      target.removeAttribute("data-bklit-mounted");
+    }
+  }, [target, slot, children]);
+
+  return (
+    <ChartErrorBoundary onError={() => target.removeAttribute("data-bklit-mounted")}>
+      {children}
+    </ChartErrorBoundary>
+  );
 }
 
 const MOUNTED_ROOTS = new WeakMap<Element, Root>();
@@ -57,14 +114,17 @@ export function mountBklitCharts(root: ParentNode = document): MountResult {
     if (!node) {
       continue;
     }
+    const slot = resolveMountSlot(target);
     let reactRoot = MOUNTED_ROOTS.get(target);
     if (!reactRoot) {
-      const slot = resolveMountSlot(target);
       reactRoot = createRoot(slot);
       MOUNTED_ROOTS.set(target, reactRoot);
     }
-    reactRoot.render(node);
-    target.setAttribute("data-bklit-mounted", "true");
+    reactRoot.render(
+      <ChartIsland target={target} slot={slot}>
+        {node}
+      </ChartIsland>
+    );
     mounted += 1;
   }
 

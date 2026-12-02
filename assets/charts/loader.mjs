@@ -82,11 +82,16 @@ export function initBklitLoader(options = {}) {
     doc.removeEventListener('submit', onInteract, true);
   };
 
+  let activeMount = null;
+
   const triggerMount = () => {
     if (destroyed) {
       return Promise.resolve({ mounted: 0 });
     }
-    return state
+    if (activeMount) {
+      return activeMount;
+    }
+    activeMount = state
       .loadAndMount(doc, () => !destroyed)
       .then((result) => {
         if (result && result.mounted > 0) {
@@ -94,7 +99,11 @@ export function initBklitLoader(options = {}) {
         }
         return result;
       })
-      .catch(() => ({ mounted: 0 }));
+      .catch(() => ({ mounted: 0 }))
+      .finally(() => {
+        activeMount = null;
+      });
+    return activeMount;
   };
 
   function onInteract(event) {

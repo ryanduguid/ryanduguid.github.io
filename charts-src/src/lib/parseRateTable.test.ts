@@ -52,11 +52,11 @@ describe("parseRateTable", () => {
       <tr><th>Invalid</th><td>Invalid cents only %</td></tr>
     `);
     const points = parseRateTable(brackets, { mode: "brackets", unit: "percent" });
-    expect(points.map((p) => [p.label, p.value])).toEqual([
-      ["$0", 0],
-      ["$18k", 15],
-      ["$190k", 17],
-      ["$257k+", 17],
+    expect(points.map((p) => [p.label, p.income, p.value])).toEqual([
+      ["$0", 0, 0],
+      ["$18,201", 18201, 15],
+      ["$190,001", 190001, 17],
+      ["$256,501+", 256501, 17],
     ]);
   });
 });

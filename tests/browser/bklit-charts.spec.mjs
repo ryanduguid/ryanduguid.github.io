@@ -50,10 +50,28 @@ test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light cont
     await page.mouse.move(chartBox.x + chartBox.width * 0.5, chartBox.y + chartBox.height * 0.5);
   }
 
+  const chartRoot = root.locator('.bklit-chart-root');
+  const darkTokens = await chartRoot.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      primary: cs.getPropertyValue('--chart-line-primary').trim().toLowerCase(),
+      secondary: cs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+    };
+  });
+  expect(darkTokens).toEqual({ primary: '#fffff0', secondary: '#e7162f' });
+
   // Light theme switch parity
   const lightRadio = page.locator('input[name="theme-mode"][value="light"]');
   await lightRadio.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const lightTokens = await chartRoot.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      primary: cs.getPropertyValue('--chart-line-primary').trim().toLowerCase(),
+      secondary: cs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+    };
+  });
+  expect(lightTokens).toEqual({ primary: '#0f4b32', secondary: '#000000' });
 
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
@@ -95,10 +113,10 @@ test('historical /rates/ pages render Bklit charts from HTML tables cleanly', as
     await expect(figure, route).toHaveAttribute('data-bklit-mounted', 'true');
     await expect(figure.locator('[data-bklit-mount] svg').first(), route).toBeVisible();
     await expect(figure.locator('[data-chart-ssr]'), route).toBeHidden();
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(axe.violations, route).toEqual([]);
+    await checkClean();
   }
-  const axe = await new AxeBuilder({ page }).analyze();
-  expect(axe.violations).toEqual([]);
-  await checkClean();
 });
 
 test('time-series calculators preview defaults, mark stale on edit, and refresh live outside <output>', async ({ page }) => {
@@ -108,6 +126,9 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
     '/tools/individual-tax/super-projection/',
     '/tools/business-calculators/loan/',
     '/tools/business-calculators/div7a-schedule/',
+    '/tools/business-calculators/tofa-accruals/',
+    '/tools/business-calculators/payday-cashflow/',
+    '/tools/business-calculators/deferred-revenue/',
   ]) {
     await page.goto(route);
     await waitForCalculators(page);
@@ -115,6 +136,9 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
     await fig.scrollIntoViewIfNeeded();
     await expect(fig, route).toHaveAttribute('data-bklit-mounted', 'true');
     await expect(fig.locator('[data-bklit-mount] svg').first(), route).toBeVisible();
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(axe.violations, route).toEqual([]);
+    await checkClean();
   }
 
   await page.goto('/tools/individual-tax/super-projection/');

@@ -19,6 +19,8 @@ describe("formatters", () => {
     expect(formatAudPrecise(35957.55)).toBe("$35,957.55");
     expect(formatAudPrecise(1000)).toBe("$1,000");
     expect(formatAudPrecise(-1234.5)).toBe("($1,234.50)");
+    expect(formatAudPrecise(-0.25)).toBe("($0.25)");
+    expect(formatAudPrecise(60829.25)).toBe("$60,829.25");
   });
 
   it("formats compact AUD ticks including millions, thousands, and negatives", () => {

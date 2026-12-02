@@ -90,7 +90,7 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       reportsDirectory: "./coverage",
       include: ["src/**/*.ts", "src/**/*.tsx"],
-      exclude: ["src/bklit/**", "src/lib/utils.ts", "src/**/*.test.ts", "src/**/*.test.tsx"],
+      exclude: ["src/bklit/**", "src/**/*.test.ts", "src/**/*.test.tsx"],
       thresholds: {
         lines: 100,
       },

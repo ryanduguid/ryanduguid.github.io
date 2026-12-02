@@ -9,7 +9,6 @@
 ignore:
   - "assets/charts/bklit-charts.mjs"
   - "charts-src/src/bklit/**"
-  - "charts-src/src/lib/utils.ts"
 
 coverage:
   round: down

@@ -183,11 +183,8 @@ export function parseRateTable(
       .filter((item): item is NonNullable<typeof item> => item !== null);
 
     parsedRows.forEach((item, idx) => {
-      const startIncome = idx === 0 ? 0 : Math.max(0, item.bounds.lower - 1);
-      const label =
-        startIncome === 0
-          ? "$0"
-          : `$${Math.round(startIncome / 1000).toLocaleString("en-AU")}k`;
+      const startIncome = item.bounds.lower;
+      const label = `$${startIncome.toLocaleString("en-AU")}`;
       points.push({
         date: new Date(originMs + startIncome),
         label,
@@ -199,7 +196,7 @@ export function parseRateTable(
         const tailIncome = Math.round(startIncome * 1.35);
         points.push({
           date: new Date(originMs + tailIncome),
-          label: `$${Math.round(tailIncome / 1000).toLocaleString("en-AU")}k+`,
+          label: `$${tailIncome.toLocaleString("en-AU")}+`,
           rawPeriod: item.labelText,
           value: item.rate,
           income: tailIncome,

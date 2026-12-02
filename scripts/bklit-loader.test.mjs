@@ -389,3 +389,46 @@ test('initBklitLoader and bootstrapBklitLoader use global defaults when options 
     else delete globalThis.window;
   }
 });
+
+test('initBklitLoader shares one in-flight mount across concurrent interactions and retries after failure', async () => {
+  const env = createFakeEnv({ withObserver: false, withIdle: false, withTimer: false });
+  let resolveImport = null;
+  let importCalls = 0;
+  let mountCalls = 0;
+  let shouldReject = true;
+  const stop = initBklitLoader({
+    document: env.doc,
+    window: env.win,
+    importer: () => {
+      importCalls += 1;
+      if (shouldReject) {
+        shouldReject = false;
+        return Promise.reject(new Error('transient'));
+      }
+      return new Promise((resolve) => {
+        resolveImport = resolve;
+      });
+    },
+  });
+
+  // Wait for initial rejected attempt so activeMount clears cleanly via finally().
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(importCalls, 1);
+
+  const hit = { closest: () => ({}) };
+  env.listeners.get('pointerover')({ target: hit });
+  env.listeners.get('focusin')({ target: hit });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(importCalls, 2);
+
+  resolveImport({
+    mountBklitCharts() {
+      mountCalls += 1;
+      return { mounted: 1 };
+    },
+  });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(mountCalls, 1);
+  assert.equal(env.listeners.size, 0);
+  stop();
+});

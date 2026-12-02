@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { mountBklitCharts, unmountBklitCharts } from "@/index";
+import { ChartErrorBoundary, mountBklitCharts, unmountBklitCharts } from "@/index";
 import { CalculatorChart } from "./CalculatorChart";
 import { LumbridgeComparisonChart } from "./LumbridgeComparisonChart";
 import { LumbridgeDailyChart, syncLumbridgeDom } from "./LumbridgeDailyChart";
@@ -277,6 +277,28 @@ describe("Bklit chart components", () => {
     await waitFor(() => {
       expect(container.textContent).toContain("Future dollars");
     });
+
+    fireEvent(
+      form,
+      new CustomEvent("duguid:calculator-result", {
+        detail: {
+          calculator: "tofa-accruals",
+          result: {
+            tables: {
+              intervals: [
+                ["1", "2026-07-01 to 2026-12-31", "$60,000.00", "−$0.25", "$0.00", "$60,829.25"],
+                ["2", "2027-01-01 to 2027-06-30", "$60,829.25", "−$0.25", "$0.00", "$60,829.25"],
+              ],
+            },
+          },
+        },
+      })
+    );
+    await triggerChartHover(container);
+    await waitFor(() => {
+      expect(container.textContent).toContain("($0.25)");
+      expect(container.textContent).toContain("$60,829.25");
+    });
   });
 
   it("mounts all registered chart targets via mountBklitCharts and skips unknown kinds", async () => {
@@ -307,5 +329,60 @@ describe("Bklit chart components", () => {
     });
     unmountBklitCharts();
     expect(document.querySelectorAll('[data-bklit-mounted="true"]')).toHaveLength(0);
+  });
+
+  it("keeps static fallback visible when a rate chart model is empty or throws inside ChartErrorBoundary", async () => {
+    document.body.innerHTML = `
+      <main>
+        <table></table>
+        <figure id="empty-rate" data-bklit-chart="rate" data-rate-mode="time-series" data-rate-table-index="0">
+          <div data-chart-ssr>Fallback</div>
+        </figure>
+      </main>
+    `;
+    const emptyFig = document.getElementById("empty-rate")!;
+    emptyFig.setAttribute("data-bklit-mounted", "true");
+    mountBklitCharts();
+    await waitFor(() => {
+      expect(emptyFig.hasAttribute("data-bklit-mounted")).toBe(false);
+    });
+    unmountBklitCharts();
+
+    document.body.innerHTML = `
+      <main>
+        <table id="bad-table"></table>
+        <figure id="broken-rate" data-bklit-chart="rate" data-rate-table-index="0">
+          <div data-chart-ssr>Fallback</div>
+        </figure>
+      </main>
+    `;
+    const badTable = document.getElementById("bad-table")!;
+    Object.defineProperty(badTable, "tBodies", {
+      get() {
+        throw new Error("bad table");
+      },
+    });
+    const brokenFig = document.getElementById("broken-rate")!;
+    brokenFig.setAttribute("data-bklit-mounted", "true");
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mountBklitCharts();
+      await waitFor(() => {
+        expect(brokenFig.hasAttribute("data-bklit-mounted")).toBe(false);
+      });
+      unmountBklitCharts();
+
+      function Boom(): never {
+        throw new Error("boom");
+      }
+      const { container } = render(
+        <ChartErrorBoundary>
+          <Boom />
+        </ChartErrorBoundary>
+      );
+      expect(container.textContent).toBe("");
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 });

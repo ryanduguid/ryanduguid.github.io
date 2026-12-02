@@ -13,7 +13,7 @@ import {
   type CalculatorChartModel,
   type CalculatorEventDetail,
 } from "@/lib/calculatorSeries";
-import { formatAccountingAud, formatAudCompact } from "@/lib/formatters";
+import { formatAudCompact, formatAudPrecise } from "@/lib/formatters";
 
 export interface CalculatorChartProps {
   figureEl: HTMLElement;
@@ -89,7 +89,7 @@ function CalculatorChartCanvas({
     model.series.map((s) => ({
       color: s.color,
       label: s.label,
-      value: formatAccountingAud(Number(point[s.key] ?? 0)),
+      value: formatAudPrecise(Number(point[s.key] ?? 0)),
     }));
   const shared = (
     <>
@@ -122,7 +122,7 @@ function CalculatorChartCanvas({
     );
   }
   return (
-    <LineChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="" className="bklit-chart-surface" animationDuration={animationDuration}>
+    <LineChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
       {model.series.map((s) => (
         <Line key={s.key} curve={curve} dataKey={s.key} stroke={s.color} strokeWidth={2.5} fadeEdges={false} />
       ))}
