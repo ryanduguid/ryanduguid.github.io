@@ -9,6 +9,8 @@
 #![allow(clippy::manual_strip)]
 use crate::html;
 use crate::pyre::re;
+mod citation_context;
+use citation_context::CitationContext;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Event {
@@ -75,10 +77,12 @@ fn unescape_attrvalue(value: &str) -> String {
     })
 }
 
-struct Parser {
+struct Parser<'a> {
     rawdata: String,
     convert_charrefs: bool,
     html5_raw: bool,
+    input_len: usize,
+    citation_context: Option<&'a CitationContext>,
     cdata_elem: Option<String>,
     escapable: bool,
     line: usize,
@@ -95,7 +99,7 @@ fn chars_from_end(text: &str, from: usize, count: usize) -> usize {
         .map_or(from, |(i, _)| from + i)
 }
 
-impl Parser {
+impl Parser<'_> {
     fn emit(&mut self, event: Event) {
         self.events.push(Positioned {
             event,
@@ -431,7 +435,13 @@ impl Parser {
                 }
             }
         }
-        if self.html5_raw && RAW_TEXT_TAGS.contains(&tag.as_str()) {
+        if self.html5_raw
+            && RAW_TEXT_TAGS.contains(&tag.as_str())
+            && self.citation_context.is_none_or(|ctx| {
+                ctx.raw_starts
+                    .contains(&(self.input_len - rawdata.len() + i))
+            })
+        {
             return find_html5_raw_end(&rawdata, endpos, &tag) as isize;
         }
         endpos as isize
@@ -689,11 +699,18 @@ fn find_html5_raw_end(text: &str, from: usize, tag: &str) -> usize {
     }
 }
 
-fn run_parser(text: &str, convert_charrefs: bool, html5_raw: bool) -> Vec<Positioned> {
+fn run_parser(
+    text: &str,
+    convert_charrefs: bool,
+    html5_raw: bool,
+    citation_context: Option<&CitationContext>,
+) -> Vec<Positioned> {
     let mut parser = Parser {
         rawdata: String::new(),
         convert_charrefs,
         html5_raw,
+        input_len: text.len(),
+        citation_context,
         cdata_elem: None,
         escapable: true,
         line: 1,
@@ -710,13 +727,19 @@ fn run_parser(text: &str, convert_charrefs: bool, html5_raw: bool) -> Vec<Positi
 
 /// `parser.feed(text); parser.close()`, returning the handler calls in order.
 pub fn parse(text: &str, convert_charrefs: bool) -> Vec<Positioned> {
-    run_parser(text, convert_charrefs, false)
+    run_parser(text, convert_charrefs, false, None)
+}
+
+pub(crate) fn citation_events(text: &str) -> (Vec<Positioned>, Option<CitationContext>) {
+    let context = CitationContext::for_document(text);
+    let events = run_parser(text, false, true, context.as_ref());
+    (events, context)
 }
 
 /// Like [`parse`], but closes raw-text and script elements by WHATWG HTML5 rules even when
 /// written with a trailing slash.
 pub fn parse_html5_raw(text: &str) -> Vec<Positioned> {
-    run_parser(text, false, true)
+    citation_events(text).0
 }
 
 #[cfg(test)]
@@ -725,6 +748,12 @@ mod tests {
 
     fn events(text: &str) -> Vec<Event> {
         parse(text, true).into_iter().map(|p| p.event).collect()
+    }
+
+    #[test]
+    fn foreign_style_does_not_swallow_the_following_html() {
+        let parsed = parse_html5_raw("<svg><style/></svg><cite>A—B</cite>");
+        assert_eq!(parsed.last().unwrap().event, Event::EndTag("cite".into()));
     }
 
     #[test]

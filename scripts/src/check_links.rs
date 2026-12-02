@@ -1008,6 +1008,7 @@ fn byte_at(text: &str, starts: &[usize], line: usize, offset: usize) -> usize {
 
 #[derive(Default)]
 struct CiteFrame {
+    start: (usize, usize),
     inner: Vec<String>,
     texts: Vec<(usize, usize)>,
 }
@@ -1037,11 +1038,25 @@ fn cite_spans(html: &str) -> Vec<(usize, usize)> {
     let starts = line_starts(html);
     let mut frames: Vec<CiteFrame> = Vec::new();
     let mut spans: Vec<(usize, usize)> = Vec::new();
-    for positioned in htmlparser::parse_html5_raw(html) {
+    let (events, context) = htmlparser::citation_events(html);
+    for positioned in events {
         match positioned.event {
-            Event::StartTag(ref tag, _) if tag == "cite" => frames.push(CiteFrame::default()),
+            Event::StartTag(ref tag, _) if tag == "cite" => frames.push(CiteFrame {
+                start: (positioned.line, positioned.offset),
+                ..Default::default()
+            }),
             Event::EndTag(ref tag) if tag == "cite" => match frames.pop() {
-                Some(frame) if frame.inner.is_empty() => spans.extend(frame.texts),
+                Some(frame)
+                    if frame.inner.is_empty()
+                        && context.as_ref().is_none_or(|ctx| {
+                            ctx.pairs.contains(&(
+                                byte_at(html, &starts, frame.start.0, frame.start.1),
+                                byte_at(html, &starts, positioned.line, positioned.offset),
+                            ))
+                        }) =>
+                {
+                    spans.extend(frame.texts)
+                }
                 _ => frames.clear(),
             },
             Event::StartTag(ref tag, _) => open_in_cite(&mut frames, tag),

@@ -2255,6 +2255,127 @@ fn raw_text_harness_matches_reproduced_script_and_style_cases() {
 }
 
 #[test]
+fn only_html_citations_exempt_dashes_in_mixed_namespace_documents() {
+    let cases = [
+        (
+            "svg-style-comment",
+            "<svg><style/><!--</style><cite>A—B</cite>--></svg>",
+            1,
+        ),
+        (
+            "svg-comment",
+            "<svg><!-- Artwork <cite>A—B</cite> --></svg>",
+            1,
+        ),
+        (
+            "svg-cdata",
+            "<svg><g><![CDATA[<cite>A—B</cite>]]></g></svg>",
+            1,
+        ),
+        ("svg-element", "<svg><g><cite>A—B</cite></g></svg>", 1),
+        (
+            "foreign-object",
+            "<svg><foreignObject><p><cite>A—B</cite></p></foreignObject></svg>",
+            0,
+        ),
+        (
+            "abrupt-empty-comment",
+            "<svg><foreignObject><!--><p><cite>A—B</cite></p><!-- tail --></foreignObject></svg>",
+            0,
+        ),
+        ("svg-title", "<svg><title><cite>A—B</cite></title></svg>", 0),
+        ("after-svg", "<svg><style/></svg><p><cite>A—B</cite></p>", 0),
+        (
+            "math-text",
+            "<math><mtext><cite>A—B</cite></mtext></math>",
+            0,
+        ),
+        (
+            "math-element",
+            "<math><mrow><cite>A—B</cite></mrow></math>",
+            1,
+        ),
+        (
+            "same-title",
+            "<svg><g><cite>A—B</cite></g></svg><p><cite>A—B</cite></p>",
+            1,
+        ),
+        ("html-title", "<p><cite>A—B</cite></p>", 0),
+        ("plain", "<p>A—B</p>", 1),
+        (
+            "around-select",
+            "<svg></svg><p><cite>A—B</cite></p><select><style></style></select><p><cite>C—D</cite></p>",
+            0,
+        ),
+        (
+            "svg-in-comment",
+            "<!-- diagram: <svg> --><select><style></style></select><p><cite>A—B</cite></p>",
+            0,
+        ),
+        (
+            "mixed-script",
+            "<svg/><script type=\"text/plain\"><!--<script></script><cite>A—B</cite>--></script>",
+            1,
+        ),
+        (
+            "mixed-style",
+            "<svg/><style/><!--</style><p><cite>A—B</cite></p>",
+            0,
+        ),
+        (
+            "markup-in-attribute",
+            "<svg/><p title=\"<cite>A—B</cite>\"><cite>C—D</cite></p>",
+            1,
+        ),
+        (
+            "math-glyph",
+            "<math><mtext><mglyph><cite>A—B</cite></mglyph></mtext></math>",
+            1,
+        ),
+        (
+            "encoded-annotation",
+            "<math><annotation-xml encoding=\"text&#47;html\"><cite>A—B</cite></annotation-xml></math>",
+            0,
+        ),
+        (
+            "implicitly-closed",
+            "<svg/><p><cite>A—B</p><p>C—D</cite></p>",
+            2,
+        ),
+        (
+            "unfinished-tag",
+            "<svg></svg><p>A—B</p><cite title='unfinished'",
+            1,
+        ),
+    ];
+    let dir = tempfile::tempdir().unwrap();
+    Harness::new(vec![]).with(dir.path().to_path_buf(), |checker| {
+        for (name, html, expected_dashes) in cases {
+            let file = format!("{name}.html");
+            let path = dir.path().join(&file);
+            std::fs::write(&path, html).unwrap();
+            assert_eq!(
+                site_tools::check_links::uncited(html).matches('—').count(),
+                expected_dashes,
+                "{name}"
+            );
+            let expected = if expected_dashes == 0 {
+                vec![]
+            } else {
+                vec![format!("{file}: em dash present")]
+            };
+            assert_eq!(checker.check_file(&path, true).unwrap(), expected, "{name}");
+        }
+    });
+    let prefix = "é📚\r\n<svg><style/><g><cite>S—T</cite></g></svg>\n<cite title=\"x > A—B\">";
+    let suffix = "</cite><!-- C—D -->";
+    assert_eq!(
+        site_tools::check_links::uncited(&format!("{prefix}G—H{suffix}")),
+        format!("{prefix}{suffix}")
+    );
+}
+
+#[test]
 fn own_repositories_are_named_once_in_first_use_order() {
     let targets = strings(&[
         "https://github.com/ryanduguid/Ozzit/blob/v1/a.txt",
