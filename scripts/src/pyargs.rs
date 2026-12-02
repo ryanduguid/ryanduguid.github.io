@@ -118,3 +118,29 @@ impl Parser {
         Parsed::Flags(seen)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Parsed, Parser};
+
+    #[test]
+    fn an_undeclared_short_option_is_rejected() {
+        let parser = Parser {
+            prog: "check",
+            usage: "usage: check [--offline]\n",
+            help: "usage: check [--offline]\n",
+            flags: &["--offline"],
+            exclusive: &[],
+            required: false,
+        };
+
+        assert!(matches!(
+            parser.parse(&["-x".to_owned(), "--offline".to_owned()]),
+            Parsed::Exit(2)
+        ));
+        assert!(matches!(
+            parser.parse(&["--offline".to_owned()]),
+            Parsed::Flags(flags) if flags == ["--offline"]
+        ));
+    }
+}

@@ -58,6 +58,14 @@ export const minorsFormTests = (page) => {
   });
 };
 
+test('apportioned and remaining amounts round half a cent up independently', () => {
+  const result = minorsIncome(call({ taxable_income: '1', other_assessable_income: '0.13',
+    excepted_income: [{ ground: 'employment', amount: '0.91' }], apportionable_deductions: '0.04' }));
+  assert.equal(result.apportioned, 1);
+  assert.equal(result.eligible, 13);
+  assert.equal(result.otherIncome, 88);
+});
+
 test('the minors’ income calculation refuses what the command refuses', () => {
   for (const [extra, code] of [[{ year: '2023-24' }, 'period.unsupported'], [{ taxable_income: '999.50' }, 'input.amount_not_whole_dollars'],
     [{ residency: 'working_holiday' }, 'minors_income.residency_invalid'], [{ excepted_person: 'student' }, 'minors_income.excepted_person_invalid'],
