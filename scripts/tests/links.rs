@@ -2117,6 +2117,144 @@ fn malformed_and_self_closing_phrasing_cite_tags_keep_em_dashes() {
 }
 
 #[test]
+fn html5_raw_text_boundaries_hold_across_comments_attributes_and_all_tags() {
+    use site_tools::check_links::uncited;
+
+    // B2: --!> does not close a script escaped comment; <script> enters double-escaped state.
+    for s in [
+        "<script/><!--x--!><script></script><cite>A\u{2014}B</cite></script>",
+        "<script><!--x--!><script></script><cite>A\u{2014}B</cite></script>",
+        "<script><!--<script/>x</script><cite>A\u{2014}B</cite></script>",
+        "<script><!--<script></script><cite>A\u{2014}B</cite>",
+        "<script><!--<script><x>--y</script><cite>A\u{2014}B</cite></script>",
+        "<script><!--</script a=\"x><cite>A\u{2014}B</cite>",
+        "<script><!--x--><cite>A\u{2014}B</cite></script>",
+        "<script><!--",
+        "<script><!--<script>",
+        "<script><!--x--><a/>",
+    ] {
+        assert_eq!(uncited(s), s, "unexempted script boundary failed: {s}");
+    }
+
+    // Script comments closed by -->, <!--> or <!---> return to normal script state.
+    for s in [
+        "<script><!--><script></script><cite>A\u{2014}B</cite></script>",
+        "<script><!---><script></script><cite>A\u{2014}B</cite></script>",
+        "<script><!--<script>--></script><cite>A\u{2014}B</cite>",
+        "<script><!--<script</script><cite>A\u{2014}B</cite>",
+        "<script><!--<x>--y</script><cite>A\u{2014}B</cite>",
+        "<script><!--<script><x>--y</script></script><cite>A\u{2014}B</cite>",
+        "<script><!--x--><script></script><cite>A\u{2014}B</cite></script>",
+        "<script><!--</script><cite>A\u{2014}B</cite>",
+    ] {
+        assert!(
+            !uncited(s).contains('\u{2014}'),
+            "expected cite dash to be stripped after script exit: {s}"
+        );
+    }
+
+    // B3: non-script RAW_TEXT_TAGS ignore <!-- and close on the first matching end tag.
+    for s in [
+        "<style/><!--</style>--><cite>A\u{2014}B</cite>",
+        "<style/><!--</style><cite>A\u{2014}B</cite>-->",
+        "<style></style =x><cite>A\u{2014}B</cite>",
+        "<style></style =\"a>\"><cite>A\u{2014}B</cite>",
+        "<style></style a=\">\"><cite>A\u{2014}B</cite>",
+        "<style></style a='>'/><cite>A\u{2014}B</cite>",
+        "<style></style a=1/2><cite>A\u{2014}B</cite>",
+        "<style></style a = \"x\" / b><cite>A\u{2014}B</cite>",
+        "<style></style/x><cite>A\u{2014}B</cite>",
+        "<style></style/><cite>A\u{2014}B</cite>",
+        "<style></style a=><cite>A\u{2014}B</cite>",
+        "<style></style a=unclosed><cite>A\u{2014}B</cite>",
+        "<style></style a><cite>A\u{2014}B</cite>",
+        "<style></style a =1 b><cite>A\u{2014}B</cite>",
+        "<style></style a/x><cite>A\u{2014}B</cite>",
+        "<style></style a b><cite>A\u{2014}B</cite>",
+        "<style></style</style><cite>A\u{2014}B</cite>",
+    ] {
+        assert!(
+            !uncited(s).contains('\u{2014}'),
+            "expected cite dash stripped after </style>: {s}"
+        );
+    }
+
+    for s in [
+        "<style></style a=\"unclosed><cite>A\u{2014}B</cite>",
+        "<style></style a='unclosed><cite>A\u{2014}B</cite>",
+        "<style></style a=\"unclosed><cite>A\u{2014}B</cite></style>",
+        "<style></style a",
+        "<style></style a=",
+        "<style></style a=unclosed",
+        "<style></style =",
+        "<style></style /",
+        "<style></style ",
+        "<style><cite>A\u{2014}B</cite>",
+    ] {
+        assert_eq!(uncited(s), s, "unclosed end tag must eat to EOF: {s}");
+    }
+    assert_eq!(uncited(""), "");
+
+    for tag in [
+        "script",
+        "style",
+        "xmp",
+        "iframe",
+        "noembed",
+        "noframes",
+        "textarea",
+        "title",
+        "plaintext",
+    ] {
+        for open in [format!("<{tag}>"), format!("<{tag}/>")] {
+            let html =
+                format!("{open}<cite>A\u{2014}B</cite></{tag}><p><cite>C\u{2013}D</cite></p>");
+            let got = uncited(&html);
+            if tag == "plaintext" {
+                assert_eq!(got, html, "{open}");
+            } else {
+                assert!(got.contains("A\u{2014}B"), "{open}: {got}");
+                assert!(!got.contains("C\u{2013}D"), "{open}: {got}");
+            }
+        }
+    }
+}
+
+#[test]
+fn raw_text_harness_matches_reproduced_script_and_style_cases() {
+    let dir = tempfile::tempdir().unwrap();
+    let write_page = |name: &str, body: &str| {
+        let path = dir.path().join(name);
+        std::fs::write(&path, body).unwrap();
+        path
+    };
+    let script_double_escape = write_page(
+        "script-double-escape.html",
+        "<script type=\"text/plain\"><!--<script></script><cite>A\u{2014}B</cite>--></script>",
+    );
+    let after_style = write_page(
+        "after-style.html",
+        "<style/><!--</style><p><cite>C\u{2014}D</cite></p>",
+    );
+    let plain_control = write_page("plain-control.html", "<p>E\u{2014}F</p>");
+    let citation_control = write_page("citation-control.html", "<p><cite>G\u{2014}H</cite></p>");
+
+    let harness = Harness::new(vec![]);
+    let results = harness.with(dir.path().to_path_buf(), |c| {
+        [
+            c.check_file(&script_double_escape, true).unwrap(),
+            c.check_file(&after_style, true).unwrap(),
+            c.check_file(&plain_control, true).unwrap(),
+            c.check_file(&citation_control, true).unwrap(),
+        ]
+    });
+    assert_eq!(results[0], ["script-double-escape.html: em dash present"]);
+    assert!(results[1].is_empty(), "{:?}", results[1]);
+    assert_eq!(results[2], ["plain-control.html: em dash present"]);
+    assert!(results[3].is_empty(), "{:?}", results[3]);
+}
+
+#[test]
 fn own_repositories_are_named_once_in_first_use_order() {
     let targets = strings(&[
         "https://github.com/ryanduguid/Ozzit/blob/v1/a.txt",

@@ -35,6 +35,17 @@ pub struct Positioned {
 const CDATA_CONTENT_ELEMENTS: [&str; 6] =
     ["script", "style", "xmp", "iframe", "noembed", "noframes"];
 const RCDATA_CONTENT_ELEMENTS: [&str; 2] = ["textarea", "title"];
+const RAW_TEXT_TAGS: [&str; 9] = [
+    "script",
+    "style",
+    "xmp",
+    "iframe",
+    "noembed",
+    "noframes",
+    "textarea",
+    "title",
+    "plaintext",
+];
 
 const TAGFIND_TOLERANT: &str = r"([a-zA-Z][^\t\n\r\f />]*)(?:[\t\n\r\f ]|/(?!>))*";
 const ATTRFIND_TOLERANT: &str = concat!(
@@ -67,6 +78,7 @@ fn unescape_attrvalue(value: &str) -> String {
 struct Parser {
     rawdata: String,
     convert_charrefs: bool,
+    html5_raw: bool,
     cdata_elem: Option<String>,
     escapable: bool,
     line: usize,
@@ -408,14 +420,19 @@ impl Parser {
             return endpos as isize;
         }
         if end.ends_with("/>") {
-            self.emit(Event::StartEndTag(tag, attrs));
+            self.emit(Event::StartEndTag(tag.clone(), attrs));
         } else {
             self.emit(Event::StartTag(tag.clone(), attrs));
-            if CDATA_CONTENT_ELEMENTS.contains(&tag.as_str()) || tag == "plaintext" {
-                self.set_cdata_mode(&tag, false);
-            } else if RCDATA_CONTENT_ELEMENTS.contains(&tag.as_str()) {
-                self.set_cdata_mode(&tag, true);
+            if !self.html5_raw {
+                if CDATA_CONTENT_ELEMENTS.contains(&tag.as_str()) || tag == "plaintext" {
+                    self.set_cdata_mode(&tag, false);
+                } else if RCDATA_CONTENT_ELEMENTS.contains(&tag.as_str()) {
+                    self.set_cdata_mode(&tag, true);
+                }
             }
+        }
+        if self.html5_raw && RAW_TEXT_TAGS.contains(&tag.as_str()) {
+            return find_html5_raw_end(&rawdata, endpos, &tag) as isize;
         }
         endpos as isize
     }
@@ -484,11 +501,199 @@ fn prefix_lower_is(text: &str, prefix: &str) -> bool {
     text[..byte_after_chars(text, prefix.chars().count())].to_lowercase() == prefix
 }
 
-/// `parser.feed(text); parser.close()`, returning the handler calls in order.
-pub fn parse(text: &str, convert_charrefs: bool) -> Vec<Positioned> {
+fn is_tag_delim(b: u8) -> bool {
+    matches!(b, b'\t' | b'\n' | b'\r' | 0x0c | b' ' | b'/' | b'>')
+}
+
+fn matches_tag_at(bytes: &[u8], pos: usize, tag: &str) -> Option<usize> {
+    let end = pos + tag.len();
+    let head = bytes.get(pos..end)?;
+    (head.eq_ignore_ascii_case(tag.as_bytes()) && bytes.get(end).copied().is_some_and(is_tag_delim))
+        .then_some(end)
+}
+
+fn skip_ws(bytes: &[u8], mut i: usize) -> usize {
+    while bytes.get(i).is_some_and(u8::is_ascii_whitespace) {
+        i += 1;
+    }
+    i
+}
+
+fn scan_quoted(bytes: &[u8], mut i: usize, quote: u8) -> Option<usize> {
+    while i < bytes.len() {
+        if bytes[i] == quote {
+            return Some(i + 1);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn scan_unquoted(bytes: &[u8], mut i: usize) -> Option<(usize, bool)> {
+    while i < bytes.len() {
+        if bytes[i] == b'>' {
+            return Some((i + 1, true));
+        }
+        if bytes[i].is_ascii_whitespace() {
+            return Some((i + 1, false));
+        }
+        i += 1;
+    }
+    None
+}
+
+fn consume_end_tag_attr(bytes: &[u8], mut i: usize) -> Option<(usize, bool)> {
+    i += 1;
+    while i < bytes.len()
+        && !matches!(bytes[i], b'=' | b'/' | b'>')
+        && !bytes[i].is_ascii_whitespace()
+    {
+        i += 1;
+    }
+    i = skip_ws(bytes, i);
+    match bytes.get(i).copied()? {
+        b'>' => Some((i + 1, true)),
+        b'/' => Some((i + 1, false)),
+        b'=' => {
+            i = skip_ws(bytes, i + 1);
+            match bytes.get(i).copied()? {
+                b'>' => Some((i + 1, true)),
+                q @ (b'"' | b'\'') => scan_quoted(bytes, i + 1, q).map(|next| (next, false)),
+                _ => scan_unquoted(bytes, i),
+            }
+        }
+        _ => Some((i, false)),
+    }
+}
+
+fn consume_html5_end_tag(bytes: &[u8], mut i: usize) -> Option<usize> {
+    loop {
+        i = skip_ws(bytes, i);
+        match bytes.get(i).copied()? {
+            b'>' => return Some(i + 1),
+            b'/' => i += 1,
+            _ => {
+                let (next, closed) = consume_end_tag_attr(bytes, i)?;
+                if closed {
+                    return Some(next);
+                }
+                i = next;
+            }
+        }
+    }
+}
+
+fn find_rawtext_end(text: &str, from: usize, tag: &str) -> usize {
+    let bytes = text.as_bytes();
+    let mut i = from;
+    while i < bytes.len() {
+        if bytes[i..].starts_with(b"</")
+            && let Some(after) = matches_tag_at(bytes, i + 2, tag)
+        {
+            return consume_html5_end_tag(bytes, after).unwrap_or(bytes.len());
+        }
+        i += 1;
+    }
+    bytes.len()
+}
+
+#[derive(Clone, Copy)]
+enum ScriptRaw {
+    Plain,
+    Comment { double: bool, dashes: u8 },
+}
+
+enum ScriptStep {
+    Advance(ScriptRaw, usize),
+    Exit(usize),
+}
+
+fn step_script_comment(bytes: &[u8], i: usize, double: bool, dashes: u8) -> ScriptStep {
+    let stay = |d| ScriptRaw::Comment { double, dashes: d };
+    if bytes[i] == b'>' && dashes >= 2 {
+        return ScriptStep::Advance(ScriptRaw::Plain, i + 1);
+    }
+    if bytes[i] == b'-' {
+        return ScriptStep::Advance(stay((dashes + 1).min(2)), i + 1);
+    }
+    if bytes[i] == b'<' {
+        if bytes[i..].starts_with(b"</")
+            && let Some(after) = matches_tag_at(bytes, i + 2, "script")
+        {
+            if !double {
+                return ScriptStep::Exit(
+                    consume_html5_end_tag(bytes, after).unwrap_or(bytes.len()),
+                );
+            }
+            return ScriptStep::Advance(
+                ScriptRaw::Comment {
+                    double: false,
+                    dashes: 0,
+                },
+                after + 1,
+            );
+        }
+        if !double && let Some(after) = matches_tag_at(bytes, i + 1, "script") {
+            return ScriptStep::Advance(
+                ScriptRaw::Comment {
+                    double: true,
+                    dashes: 0,
+                },
+                after + 1,
+            );
+        }
+    }
+    ScriptStep::Advance(stay(0), i + 1)
+}
+
+fn find_script_end(text: &str, from: usize) -> usize {
+    let bytes = text.as_bytes();
+    let mut state = ScriptRaw::Plain;
+    let mut i = from;
+    while i < bytes.len() {
+        match state {
+            ScriptRaw::Plain if bytes[i..].starts_with(b"<!--") => {
+                state = ScriptRaw::Comment {
+                    double: false,
+                    dashes: 2,
+                };
+                i += 4;
+            }
+            ScriptRaw::Plain => {
+                if bytes[i..].starts_with(b"</")
+                    && let Some(after) = matches_tag_at(bytes, i + 2, "script")
+                {
+                    return consume_html5_end_tag(bytes, after).unwrap_or(bytes.len());
+                }
+                i += 1;
+            }
+            ScriptRaw::Comment { double, dashes } => {
+                match step_script_comment(bytes, i, double, dashes) {
+                    ScriptStep::Advance(next, next_i) => {
+                        state = next;
+                        i = next_i;
+                    }
+                    ScriptStep::Exit(end) => return end,
+                }
+            }
+        }
+    }
+    bytes.len()
+}
+
+fn find_html5_raw_end(text: &str, from: usize, tag: &str) -> usize {
+    match tag {
+        "plaintext" => text.len(),
+        "script" => find_script_end(text, from),
+        _ => find_rawtext_end(text, from, tag),
+    }
+}
+
+fn run_parser(text: &str, convert_charrefs: bool, html5_raw: bool) -> Vec<Positioned> {
     let mut parser = Parser {
         rawdata: String::new(),
         convert_charrefs,
+        html5_raw,
         cdata_elem: None,
         escapable: true,
         line: 1,
@@ -501,6 +706,17 @@ pub fn parse(text: &str, convert_charrefs: bool) -> Vec<Positioned> {
     }
     parser.goahead(true);
     parser.events
+}
+
+/// `parser.feed(text); parser.close()`, returning the handler calls in order.
+pub fn parse(text: &str, convert_charrefs: bool) -> Vec<Positioned> {
+    run_parser(text, convert_charrefs, false)
+}
+
+/// Like [`parse`], but closes raw-text and script elements by WHATWG HTML5 rules even when
+/// written with a trailing slash.
+pub fn parse_html5_raw(text: &str) -> Vec<Positioned> {
+    run_parser(text, false, true)
 }
 
 #[cfg(test)]
@@ -610,6 +826,14 @@ mod tests {
             ]
         );
         assert_eq!(events("<!--c-->"), vec![Event::Comment("c".into())]);
+        assert_eq!(
+            events("<title>a &amp; b</title>"),
+            vec![
+                Event::StartTag("title".into(), vec![]),
+                Event::Data("a & b".into()),
+                Event::EndTag("title".into()),
+            ]
+        );
     }
 
     #[test]

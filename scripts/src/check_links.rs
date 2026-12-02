@@ -986,17 +986,6 @@ const CITE_PHRASING: [&str; 29] = [
     "q", "rp", "rt", "ruby", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u",
     "var", "wbr",
 ];
-const RAW_TEXT_TAGS: [&str; 9] = [
-    "script",
-    "style",
-    "xmp",
-    "iframe",
-    "noembed",
-    "noframes",
-    "textarea",
-    "title",
-    "plaintext",
-];
 
 fn line_starts(text: &str) -> Vec<usize> {
     std::iter::once(0)
@@ -1044,22 +1033,11 @@ fn open_in_cite(frames: &mut Vec<CiteFrame>, tag: &str) {
     }
 }
 
-fn is_raw_close(event: &Event, end: &str) -> bool {
-    matches!(event, Event::EndTag(tag) if tag == end && end != "plaintext")
-}
-
 fn cite_spans(html: &str) -> Vec<(usize, usize)> {
     let starts = line_starts(html);
     let mut frames: Vec<CiteFrame> = Vec::new();
     let mut spans: Vec<(usize, usize)> = Vec::new();
-    let mut raw_end: Option<String> = None;
-    for positioned in htmlparser::parse(html, false) {
-        if let Some(end) = raw_end.as_deref() {
-            if is_raw_close(&positioned.event, end) {
-                raw_end = None;
-            }
-            continue;
-        }
+    for positioned in htmlparser::parse_html5_raw(html) {
         match positioned.event {
             Event::StartTag(ref tag, _) if tag == "cite" => frames.push(CiteFrame::default()),
             Event::EndTag(ref tag) if tag == "cite" => match frames.pop() {
@@ -1067,12 +1045,7 @@ fn cite_spans(html: &str) -> Vec<(usize, usize)> {
                 _ => frames.clear(),
             },
             Event::StartTag(ref tag, _) => open_in_cite(&mut frames, tag),
-            Event::StartEndTag(ref tag, _) if tag != "br" && tag != "wbr" => {
-                frames.clear();
-                if RAW_TEXT_TAGS.contains(&tag.as_str()) {
-                    raw_end = Some(tag.clone());
-                }
-            }
+            Event::StartEndTag(ref tag, _) if tag != "br" && tag != "wbr" => frames.clear(),
             Event::EndTag(ref tag) if !frames.is_empty() => close_phrasing(&mut frames, tag),
             Event::Data(ref text) if text.starts_with('<') && text.len() > 1 => frames.clear(),
             Event::Data(ref text) => {
