@@ -61,7 +61,7 @@ function ChartIsland({
   }, [target, slot, children]);
 
   return (
-    <ChartErrorBoundary onError={() => target.removeAttribute("data-bklit-mounted")}>
+    <ChartErrorBoundary onError={() => { target.removeAttribute("data-bklit-mounted"); }}>
       {children}
     </ChartErrorBoundary>
   );
