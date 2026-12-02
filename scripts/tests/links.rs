@@ -1941,20 +1941,27 @@ fn retired_names_fail_and_depreciation_pages_keep_their_dashes() {
 fn a_dash_passes_only_inside_a_cited_title() {
     use site_tools::check_links::uncited;
     let title = "<cite>Treasury Laws Amendment (Making Multinationals Pay Their Fair Share\u{2014}Integrity and Transparency) Act 2024</cite>";
-    assert_eq!(uncited(&format!("<p>See {title}.</p>")), "<p>See .</p>");
+    assert_eq!(
+        uncited(&format!("<p>See {title}.</p>")),
+        "<p>See <cite></cite>.</p>"
+    );
     assert_eq!(
         uncited(
             "<cite class=\"act\">A\u{2013}B</cite> and <CITE><a href=\"/act\">C\u{2014}D</a></CITE>"
         ),
-        " and "
+        "<cite class=\"act\"></cite> and <CITE><a href=\"/act\"></a></CITE>"
     );
     assert_eq!(
         uncited("ATO\u{2019}s <cite>A\u{2014}B</cite>\r\n<cite>C\u{2013}D</cite>."),
-        "ATO\u{2019}s \r\n."
+        "ATO\u{2019}s <cite></cite>\r\n<cite></cite>."
     );
     assert_eq!(
         uncited("<cite>Outer \u{2014} <cite>Inner \u{2013} 1</cite> \u{2014} 2</cite>"),
-        ""
+        "<cite><cite></cite></cite>"
+    );
+    assert_eq!(
+        uncited("<cite><em>Part\u{2014}A</em><br>Section\u{2013}1<br/><wbr>end</cite>"),
+        "<cite><em></em><br><br/><wbr></cite>"
     );
 
     let unclosed = "<cite>A \u{2014} b";
@@ -1962,10 +1969,20 @@ fn a_dash_passes_only_inside_a_cited_title() {
     let unclosed_before_cited = format!("<p><cite>unclosed \u{2014} prose</p><p>{title}</p>");
     assert_eq!(
         uncited(&unclosed_before_cited),
-        "<p><cite>unclosed \u{2014} prose</p><p></p>"
+        "<p><cite>unclosed \u{2014} prose</p><p><cite></cite></p>"
     );
     let crossed_block = "<p><cite>A \u{2014} B</p><p>C \u{2013} D</cite></p>";
     assert_eq!(uncited(crossed_block), crossed_block);
+    let crossed_start_block = "<cite>A\u{2014}B<div>C</div>D\u{2013}E</cite>";
+    assert_eq!(uncited(crossed_start_block), crossed_start_block);
+    let crossed_void = "<cite>A\u{2014}B<hr/>C\u{2013}D</cite>";
+    assert_eq!(uncited(crossed_void), crossed_void);
+    let mismatched_cite = "<cite><em>A\u{2014}B</cite></em>";
+    assert_eq!(uncited(mismatched_cite), mismatched_cite);
+    let misnested_phrasing = "<cite><em>A\u{2014}B<span>C</em></span></cite>";
+    assert_eq!(uncited(misnested_phrasing), misnested_phrasing);
+    let stray_phrasing_close = "<cite>A\u{2014}B</em></cite>";
+    assert_eq!(uncited(stray_phrasing_close), stray_phrasing_close);
     let stray_close = "<p>A \u{2014} B</cite></p>";
     assert_eq!(uncited(stray_close), stray_close);
 
@@ -1977,7 +1994,9 @@ fn a_dash_passes_only_inside_a_cited_title() {
     };
     let cited = write_page(
         "cited.html",
-        &format!("<p>Under {title} and <cite>Determination \u{2013} 2017</cite>.</p>"),
+        &format!(
+            "<p>Under {title} and <cite><em>Determination</em><br>Part\u{2013}2017</cite>.</p>"
+        ),
     );
     let unquoted = write_page("unquoted.html", "<p>Body prose \u{2014} not cited</p>");
     let outside = write_page("outside.html", &format!("<p>{title} \u{2013} in force</p>"));
@@ -1986,9 +2005,23 @@ fn a_dash_passes_only_inside_a_cited_title() {
         &format!("<p><cite>Unclosed \u{2014} prose</p><p>{title}</p>"),
     );
     let crossed = write_page("crossed.html", crossed_block);
+    let crossed_hr = write_page("crossed-hr.html", crossed_void);
+    let mismatched = write_page("mismatched.html", mismatched_cite);
+    let in_attr = write_page(
+        "attr.html",
+        "<cite title=\"Title\u{2014}Note\">Official Title</cite>",
+    );
+    let in_cite_comment = write_page(
+        "cite-comment.html",
+        "<cite>Official Title<!-- Draft\u{2014}Note --></cite>",
+    );
     let in_script = write_page(
         "script.html",
         "<script type=\"application/ld+json\">{\"name\":\"<cite>Fake \u{2014} Act</cite>\"}</script>",
+    );
+    let in_style = write_page(
+        "style.html",
+        "<style>/* <cite>Fake \u{2014} Act</cite> */</style>",
     );
     let in_meta = write_page(
         "meta.html",
@@ -2007,7 +2040,12 @@ fn a_dash_passes_only_inside_a_cited_title() {
             c.check_file(&outside, true).unwrap(),
             c.check_file(&unmatched, true).unwrap(),
             c.check_file(&crossed, true).unwrap(),
+            c.check_file(&crossed_hr, true).unwrap(),
+            c.check_file(&mismatched, true).unwrap(),
+            c.check_file(&in_attr, true).unwrap(),
+            c.check_file(&in_cite_comment, true).unwrap(),
             c.check_file(&in_script, true).unwrap(),
+            c.check_file(&in_style, true).unwrap(),
             c.check_file(&in_meta, true).unwrap(),
             c.check_file(&in_comment, true).unwrap(),
         ]
@@ -2023,9 +2061,20 @@ fn a_dash_passes_only_inside_a_cited_title() {
             "crossed.html: en dash present"
         ]
     );
-    assert_eq!(results[5], ["script.html: em dash present"]);
-    assert_eq!(results[6], ["meta.html: em dash present"]);
-    assert_eq!(results[7], ["comment.html: em dash present"]);
+    assert_eq!(
+        results[5],
+        [
+            "crossed-hr.html: em dash present",
+            "crossed-hr.html: en dash present"
+        ]
+    );
+    assert_eq!(results[6], ["mismatched.html: em dash present"]);
+    assert_eq!(results[7], ["attr.html: em dash present"]);
+    assert_eq!(results[8], ["cite-comment.html: em dash present"]);
+    assert_eq!(results[9], ["script.html: em dash present"]);
+    assert_eq!(results[10], ["style.html: em dash present"]);
+    assert_eq!(results[11], ["meta.html: em dash present"]);
+    assert_eq!(results[12], ["comment.html: em dash present"]);
 }
 
 #[test]
