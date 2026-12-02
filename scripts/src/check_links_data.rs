@@ -14,7 +14,7 @@ pub const RETIRED_NAMES: [&str; 11] = [
     "LouisGoldberg",
 ];
 
-pub const CI_MANUAL_URLS: [&str; 21] = [
+pub const CI_MANUAL_URLS: [&str; 22] = [
     // Still timed out 4 times on hosted CI in run 44173032679 (18 November 2026).
     "https://softwaredevelopers.ato.gov.au/GDPupliftfactor",
     "https://softwaredevelopers.ato.gov.au/SuperStreamStandard",
@@ -32,6 +32,7 @@ pub const CI_MANUAL_URLS: [&str; 21] = [
     "https://www.sro.tas.gov.au/land-tax/exemptions-and-rebates",
     "https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge",
     "https://www.sro.tas.gov.au/land-tax/rates-of-land-tax",
+    "https://www.sro.tas.gov.au/payroll-tax/rates-thresholds",
     "https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief",
     "https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/definition-of-foreign",
     "https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge",

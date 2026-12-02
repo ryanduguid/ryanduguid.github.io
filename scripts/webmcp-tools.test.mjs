@@ -91,7 +91,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_gst_margin_scheme', 'calculate_hourly_rate', 'calculate_luxury_car_tax', 'calculate_margin_and_markup',
     'calculate_objection_deadline', 'calculate_budget_variance', 'classify_vehicle', 'calculate_wine_equalisation_tax',
     'calculate_cash_forecast', 'calculate_depreciation_pool', 'calculate_div7a_schedule',
-    'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax',
+    'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax', 'calculate_payroll_tax_group',
     'calculate_salary_vs_dividend', 'calculate_sgc_payday', 'calculate_staff_cost',
     'calculate_capital_gains_tax', 'check_small_business_cgt_concessions', 'score_pcg_2021_4_risk',
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
@@ -99,10 +99,12 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
+    'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
-    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise',
+    'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
+    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -358,6 +360,8 @@ test('company tax tool returns the page worked example and passes the form’s s
 // The foreign surcharge page's example: Revenue NSW's 9% of $1,000,000 and 5% of $1,200,000.
 test('foreign surcharge tool returns the page worked example and refuses what the page refuses', async () => {
   const tool = tools['foreign-surcharge'];
+  // The page lists the NSW transitional trust rules as not covered; the tool says so too.
+  assert.match(tool.description, /Duties Act 1997 Sch 1 cl 139\(3\) and \(4\); Land Tax Management Act 1956 Sch 2 cl 66\(3\) and \(4\)/);
   const r = await tool.execute({ place: 'AU-NSW', buyer: 'individual', status: 'other', use: 'residential', value: 1000000,
     share: 1000000, landValue: 1200000 });
   assert.deepEqual([r.dutySurchargeRatePercent, r.dutySurcharge, r.landTaxSurcharge, r.currency], [9, '90000.00', '60000.00', 'AUD']);
@@ -1284,6 +1288,7 @@ test('first home owner grant tool returns the page worked example, matches form 
   const tool = tools['first-home-owner-grant'];
   const facts = { person: true, citizen: true, first: true, residence: true };
   const r = await tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts });
+  assert.equal(r.capTested, 'the price alone: no grant if the unencumbered value is outside the cap');
   assert.deepEqual([r.grant, r.valueCap, r.transferDuty.computed, r.transferDuty.firstHomeBuyerDuty, r.transferDuty.generalDuty, r.currency, r.source],
     ['10000.00', 'up to $600,000', true, '0.00', '21187.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/first-home-owner-grant/']);
   assert.doesNotThrow(() => JSON.stringify(r));
@@ -1304,6 +1309,26 @@ test('first home owner grant tool returns the page worked example, matches form 
     /northOf26thParallel applies only to Western Australia/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts: { ...facts, person: false } }),
     /Not computed/);
+  // NSW s 13B(1)(a): the cap tests the greater of the price and the unencumbered value.
+  const nsw = (capValue) => tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue, facts });
+  assert.equal((await nsw(600000)).grant, '10000.00');
+  assert.deepEqual([(await nsw(600001)).grant, (await nsw(600001)).reason], ['0.00', 'the value is over the New South Wales cap']);
+  assert.equal((await nsw(600000)).capTested, 'the greater of the total value and the value the cap tests');
+  // s 13B(1)(a) with s 13A(2)(b): without the unencumbered value of $600,001 the tool pays on the price, and says so.
+  const priceOnly = await tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 590000, facts });
+  assert.deepEqual([priceOnly.grant, priceOnly.valueCap], ['10000.00', 'up to $600,000']);
+  assert.match(priceOnly.capTested, /^the price alone: no grant if the unencumbered value is outside the cap$/);
+  // s 13B(1)(b) and (2): land bought for $400,000, worth $380,000, under a $360,000 contract is over $750,000.
+  const built = (value, capValue) => tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'built', value, capValue,
+    facts: { ...facts, contract: true } });
+  assert.deepEqual([(await built(760000, 740000)).grant, (await built(760000, 740000)).reason], ['0.00', 'the value is over the New South Wales cap']);
+  assert.equal((await built(740000, 750000)).grant, '10000.00');
+  assert.equal((await built(740000, 750001)).grant, '0.00');
+  assert.match(tool.inputSchema.properties.capValue.description, /greater of its price and its unencumbered value \(section 13B\(2\)\)/);
+  assert.match(tool.description, /capTested: relay it with the grant/);
+  assert.equal((await tool.execute({ place: 'AU-SA', contractDate: '2026-08-01', home: 'bought', value: 600000, facts })).capTested, 'none');
+  await assert.rejects(tool.execute({ place: 'AU-VIC', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue: 600000, facts }),
+    /taken only in New South Wales, Queensland and Western Australia/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts, extra: 1 }),
     /extra is not an input of this tool/);
 });
@@ -1778,7 +1803,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 92);
+  assert.equal(registered.length + 2, 103);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -1787,13 +1812,17 @@ test('llms.txt and the calculator pages state the counts the calculator list giv
   const total = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).length + 2;
   const business = Object.keys(JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))).length;
   const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
-  const llms = readFileSync('llms.txt', 'utf8');
-  for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
-    `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`,
-    `/tools/individual-tax/): ${individualCount} free browser calculators`]) {
-    assert.ok(llms.includes(words), words);
+  for (const file of ['llms.txt', '.well-known/llms.txt']) {
+    const llms = readFileSync(file, 'utf8');
+    for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
+      `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`,
+      `/tools/individual-tax/): ${individualCount} free browser calculators`]) {
+      assert.ok(llms.includes(words), `${file}: ${words}`);
+    }
   }
-  assert.ok(readFileSync('tools/business-calculators/tourist-refund/index.txt', 'utf8').includes(`One of the ${business} business calculators`));
+  for (const page of ['tourist-refund', 'consolidation-eliminations']) {
+    assert.ok(readFileSync(`tools/business-calculators/${page}/index.txt`, 'utf8').includes(`One of the ${business} business calculators`), page);
+  }
   assert.ok(readFileSync('tools/individual-tax/fhss/index.txt', 'utf8').includes(`One of the ${individualCount} individual tax calculators`));
   assert.doesNotMatch(readFileSync('_layouts/calculator.html', 'utf8'), /hub_count/);
 });
@@ -2525,6 +2554,133 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.match(groups.steps[3].finding, /^rebate income \$40000 against less than \$34919: does not apply$/);
 });
 
+// A boundary case's call in the tool's camelCase names: the year as incomeYear, every other key camelCased.
+const cryptoToolInput = (value) => (Array.isArray(value) ? value.map(cryptoToolInput) : value !== null && typeof value === 'object'
+  ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key === 'year' ? 'incomeYear'
+    : key.replace(/_(\w)/g, (_, c) => c.toUpperCase()), cryptoToolInput(item)])) : value);
+
+test('crypto CGT tool returns the engine’s figures for every boundary case and refuses the one it refuses', async () => {
+  const cases = JSON.parse(readFileSync(new URL('../_data/calculator_cases.json', import.meta.url), 'utf8'))['crypto-cgt'].rows;
+  for (const row of cases) {
+    const call = row.call[0];
+    let expected;
+    try { expected = calculate.cryptoCgt(call); } catch (error) {
+      await assert.rejects(tools['crypto-cgt'].execute(cryptoToolInput(call)), { message: error.message }, row.case);
+      continue;
+    }
+    const got = await tools['crypto-cgt'].execute(cryptoToolInput(call));
+    assert.deepEqual([got.amounts, got.matches, got.holdings], [expected.amounts, expected.matches, expected.holdings], row.case);
+  }
+  // The ATO's swap example: 20 of 100 Coin A bought for $15,000 swapped for Coin B worth $6,000, under 12 months.
+  const swap = await tools['crypto-cgt'].execute(cryptoToolInput(cases[0].call[0]));
+  assert.deepEqual([swap.incomeYear, swap.totalCapitalGains, swap.discount, swap.netCapitalGain, swap.holdings[1].cost_base, swap.currency, swap.source],
+    ['2025-26', '3000.00', '0.00', '3000.00', '6000.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/crypto-cgt/']);
+});
+
+test('crypto CGT tool fills each fact it may leave out and passes each optional one', async () => {
+  const base = { incomeYear: '2025-26', entity: 'individual' };
+  // A purchase's incidental costs and a disposal's default to 0; held from 1 July 2024, a sale on 2 July 2025 is discounted.
+  const held = await tools['crypto-cgt'].execute({ ...base, parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2024-07-01', units: '2',
+    how: 'purchase', acquisitionCost: '1000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-07-02', units: '1', capitalProceeds: '900' }] });
+  assert.deepEqual([held.totalCapitalGains, held.discount, held.netCapitalGain, held.holdings[0].cost_base], ['400.00', '200.00', '200.00', '500.00']);
+  // Staking rewards are income at market value, with no incidental costs unless stated; a chain split's new asset has a nil cost base.
+  const income = await tools['crypto-cgt'].execute({ ...base, identification: 'selected', otherCapitalGains: '10', otherCapitalLosses: '5',
+    priorNetCapitalLosses: '1', otherDiscountCapitalGains: '0', scopeConfirmed: true,
+    parcels: [{ parcel: 'R', asset: 'Coin S', acquired: '2025-08-01', units: '1.5', how: 'income', marketValue: '30', incidentalCosts: '1' },
+      { parcel: 'C', asset: 'Coin T', acquired: '2025-08-01', units: '3', how: 'chain_split', personalUse: false }],
+    disposals: [{ event: 'sale', asset: 'Coin T', date: '2025-09-01', units: '3', capitalProceeds: '60', incidentalCosts: '2',
+      parcels: [{ parcel: 'C', units: '3' }] }] });
+  assert.deepEqual([income.ordinaryIncome, income.matches[0].capital_gain, income.netCapitalGain, income.holdings[0].cost_base],
+    ['30.00', '58.00', '62.00', '31.00']);
+  // A swap's received parcel takes the market value given, with its incidental costs 0 unless stated, and may be personal use.
+  const swapped = await tools['crypto-cgt'].execute({ ...base, parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '10',
+    how: 'airdrop', marketValue: '100' }], disposals: [{ event: 'swap', asset: 'Coin A', date: '2025-08-01', units: '10', capitalProceeds: '150',
+    received: { parcel: 'B', asset: 'Coin B', units: '5', acquisitionCost: '150', incidentalCosts: '3', personalUse: true } }] });
+  assert.deepEqual([swapped.netCapitalGain, swapped.holdings[0].cost_base], ['50.00', '153.00']);
+});
+
+test('crypto CGT tool states its scope, what scopeConfirmed confirms and that an earlier-year disposal is not counted', () => {
+  const t = tools['crypto-cgt'];
+  for (const text of ['A disposal dated before the income year is matched to parcels but not counted', 'Australian resident throughout',
+    'held on capital account', 'trading stock and crypto held in a business, decentralised finance, wrapping, lending, gifts, fees paid in crypto']) {
+    assert.ok(t.description.includes(text), text);
+  }
+  assert.match(t.inputSchema.properties.scopeConfirmed.description, /confirms the scope in the description: an Australian resident, crypto held on capital account/);
+});
+
+test('crypto CGT tool refuses malformed, missing, null, wrong-typed, negative and nil input with a plain error', async () => {
+  const parcel = { parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' };
+  const sale = { event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' };
+  const valid = { incomeYear: '2025-26', entity: 'individual', parcels: [parcel], disposals: [sale] };
+  const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([k]) => k !== key));
+  const withParcel = (fields) => ({ ...valid, parcels: [{ ...parcel, ...fields }] });
+  const withSale = (fields) => ({ ...valid, disposals: [{ ...sale, ...fields }] });
+  const selected = (fields) => ({ ...withSale(fields), identification: 'selected' });
+  const received = { parcel: 'B', asset: 'Coin B', units: '100', acquisitionCost: '6000' };
+  const rows = [
+    [undefined, /incomeYear is required/], [null, /input must be an object/], [[], /input must be an object/],
+    ['2025-26', /input must be an object/], [42, /input must be an object/],
+    [without(valid, 'incomeYear'), /incomeYear is required/], [without(valid, 'entity'), /entity is required/],
+    [without(valid, 'parcels'), /parcels is required/], [without(valid, 'disposals'), /disposals is required/],
+    [{ ...valid, wallet: 'x' }, /wallet is not an input of this tool/],
+    [{ ...valid, incomeYear: '2024-25' }, /incomeYear does not match/], [{ ...valid, incomeYear: null }, /incomeYear does not match/],
+    [{ ...valid, incomeYear: 2025 }, /incomeYear does not match/], [{ ...valid, entity: 'partnership' }, /entity does not match/],
+    [{ ...valid, identification: 'last_in_first_out' }, /identification does not match/],
+    [{ ...valid, parcels: null }, /parcels must be a list/], [{ ...valid, parcels: {} }, /parcels must be a list/],
+    [{ ...valid, parcels: [] }, /parcels must be a list of 1 to 1000 objects/],
+    [{ ...valid, parcels: Array(1001).fill(parcel) }, /parcels must be a list of at most 1000 items/],
+    [{ ...valid, parcels: [null] }, /parcels must be an object/], [{ ...valid, parcels: ['P1'] }, /parcels must be an object/],
+    [{ ...valid, disposals: [] }, /disposals must be a list of 1 to 1000 objects/], [{ ...valid, disposals: [7] }, /disposals must be an object/],
+    [withParcel({ units: 100 }), /units does not match/], [withParcel({ units: null }), /units does not match/],
+    [withParcel({ units: '-1' }), /units does not match/], [withParcel({ units: '0' }), /units must be a decimal string above 0/],
+    [withParcel({ units: '0.0000001' }), /units does not match/], [withParcel({ units: '10000000000000' }), /units does not match/],
+    [withParcel({ units: '1000000000001' }), /units must be a decimal string above 0, at most 6dp and 1e12/],
+    [withParcel({ acquired: '2025-02-30' }), /acquired must be a YYYY-MM-DD date/], [withParcel({ acquired: '5 July 2025' }), /acquired does not match/],
+    [withParcel({ acquired: '1999-09-21' }), /at or before 21 September 1999/],
+    [withParcel({ acquired: '2026-07-01' }), /acquired after the 2025-26 income year ended/],
+    [{ ...valid, parcels: [without(parcel, 'how')] }, /how is required/],
+    [withParcel({ how: 'gift' }), /how does not match/], [withParcel({ wallet: 'cold' }), /wallet is not an input of this tool/],
+    [withParcel({ parcel: '  ' }), /parcel must be a non-empty string/], [withParcel({ asset: 7 }), /asset does not match/],
+    [withParcel({ acquisitionCost: '-5' }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: null }), /acquisitionCost does not match/],
+    [withParcel({ acquisitionCost: 15000 }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: '0.001' }), /acquisitionCost does not match/],
+    [withParcel({ acquisitionCost: '9999999999999' }), /acquisition_cost must be a finite non-negative decimal string, at most 2dp and 1e12/],
+    [{ ...valid, parcels: [without(parcel, 'acquisitionCost')] }, /acquisition_cost is required/],
+    [withParcel({ how: 'income' }), /market_value is required/], [withParcel({ marketValue: '1' }), /market_value is not a fact/],
+    [withParcel({ how: 'chain_split' }), /acquisition_cost is not a fact/],
+    [withParcel({ personalUse: 'yes' }), /personalUse must be true or false/], [withParcel({ personalUse: null }), /personalUse must be true or false/],
+    [{ ...valid, disposals: [without(sale, 'capitalProceeds')] }, /capitalProceeds is required/],
+    [withSale({ capitalProceeds: '-1' }), /capitalProceeds does not match/],
+    [withSale({ incidentalCosts: null }), /incidentalCosts does not match/], [withSale({ event: 'gift' }), /event does not match/],
+    [withSale({ units: '0' }), /units must be a decimal string above 0/], [withSale({ units: '101' }), /more than the parcels acquired by then still hold/],
+    [withSale({ asset: 'Coin Z' }), /more than the parcels acquired by then still hold/], [withSale({ date: '2026-07-01' }), /after the 2025-26 income year ended/],
+    [withSale({ event: 'swap' }), /received is required/], [withSale({ received }), /received is not a fact/],
+    [withSale({ event: 'swap', received: null }), /received must be an object/],
+    [withSale({ event: 'swap', received: { ...received, units: '0' } }), /received: units must be a decimal string above 0/],
+    [withSale({ event: 'swap', received: without(received, 'acquisitionCost') }), /acquisitionCost is required/],
+    [withSale({ event: 'swap', received: { ...received, acquired: '2025-11-15' } }), /acquired is not an input of this tool/],
+    [withSale({ event: 'swap', received: { ...received, parcel: 'P1' } }), /the name P1 is used twice/],
+    [withSale({ parcels: [{ parcel: 'P1', units: '20' }] }), /parcels is not a fact/],
+    [{ ...valid, identification: 'selected' }, /parcels is required/],
+    [selected({ parcels: [] }), /parcels must be a non-empty list/],
+    [selected({ parcels: [{ parcel: 'P9', units: '20' }] }), /no parcel is named P9/],
+    [selected({ parcels: [{ parcel: 'P1', units: '10' }] }), /add up to 10, not the 20 disposed of/],
+    [selected({ parcels: [{ parcel: 'P1' }] }), /units is required/], [selected({ parcels: [null] }), /parcels must be an object/],
+    [{ ...valid, otherCapitalLosses: 5 }, /otherCapitalLosses does not match/],
+    [{ ...valid, priorNetCapitalLosses: '-0.01' }, /priorNetCapitalLosses does not match/],
+    [{ ...valid, entity: 'company', otherDiscountCapitalGains: '1' }, /must be 0.00 for a company/],
+    [{ ...valid, scopeConfirmed: false }, /Establish all stated scope conditions/],
+    [{ ...valid, scopeConfirmed: 'true' }, /scopeConfirmed must be true or false/],
+  ];
+  for (const [input, message] of rows) {
+    await assert.rejects(tools['crypto-cgt'].execute(input), (error) => {
+      assert.equal(error.constructor, Error, `${message}: ${error.constructor.name}`);
+      assert.match(error.message, message);
+      return true;
+    }, String(message));
+  }
+  assert.equal((await tools['crypto-cgt'].execute(valid)).netCapitalGain, '3000.00');
+});
+
 test('the GST corrections tool works both worksheets with and without their optional facts', async () => {
   const tool = tools['gst-corrections'];
   const debit = await tool.execute({ worksheet: 'error-correction', year: '2025-26', errorKind: 'debit', earlierPeriodStart: '2024-10-01',
@@ -2664,6 +2820,838 @@ test('the tourist refund tool refuses every malformed argument with a plain mess
     [withItem({ ...general, date: '2026-03-21' }), /after departure_date/],
     [{ ...trsCall, departureDate: '2025-10-31' }, /before 1 November 2025/], [{ ...trsCall, departureDate: '2026-07-01' }, /must fall in 2025-26/],
     [{ ...trsCall, items: [{ ...general, date: '2026-01-18' }] }, /not settled/], [{ ...trsCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// AASB 15 paras 39, 105 to 108 and B18 and AASB 136 paras 18, 104 and 105, read 30 November 2026: each tool runs the page's
+// engine, and every input it declares changes the answer or is refused.
+const revenueCall = { year: '2025-26', contractAmount: '12000.00', start: '2025-07-01', end: '2026-06-30', pattern: 'daily',
+  periodEnds: ['2025-09-30', '2025-12-31', '2026-03-31'], billed: [{ date: '2025-07-01', amount: '12000.00' }],
+  received: [{ date: '2025-07-01', amount: '12000.00' }], variableConsideration: false, significantFinancingComponent: false, estimateChanged: false };
+const impairmentCall = { year: '2025-26', cashFlows: ['100'], discountRate: '0.1', fairValueLessCostsOfDisposal: '700',
+  assets: [{ label: 'Goodwill', carryingAmount: '200', goodwill: true }, { label: 'Plant', carryingAmount: '600', goodwill: false, floor: '550' },
+    { label: 'Building', carryingAmount: '400', goodwill: false }], revalued: false, nonControllingInterest: false };
+const outcome = (tool, input) => tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused ${e.code}`);
+
+test('the deferred revenue tool works the page example, and every input changes the answer or is refused', async () => {
+  const tool = tools['deferred-revenue'];
+  const r = await tool.execute(revenueCall);
+  assert.deepEqual([r.amounts.revenue_recognised, r.amounts.contract_liability, r.periods.length, r.currency, r.source],
+    ['9008.22', '2991.78', 3, 'AUD', 'https://duguid.com.au/tools/business-calculators/deferred-revenue/']);
+  const unpaid = { ...revenueCall, billed: [], received: [] };
+  const milestones = [{ label: 'Design', date: '2025-09-15', amount: '4000.00' }, { label: 'Handover', date: '2026-06-30', amount: '8000.00' }];
+  for (const [from, change, want] of [
+    [revenueCall, { year: '2024-25' }, 'refused deferred_revenue.dates_invalid'],
+    [revenueCall, { contractAmount: '24000.00' }], [revenueCall, { start: '2025-07-02' }], [revenueCall, { end: '2026-12-31' }],
+    [revenueCall, { pattern: 'monthly' }], [revenueCall, { milestones }, 'refused deferred_revenue.pattern_invalid'],
+    [revenueCall, { pattern: 'milestones', milestones }], [revenueCall, { periodEnds: ['2025-09-30'] }],
+    [unpaid, { billed: revenueCall.billed }], [unpaid, { received: revenueCall.received }],
+    [revenueCall, { variableConsideration: true }, 'refused deferred_revenue.variable_consideration'],
+    [revenueCall, { significantFinancingComponent: true }, 'refused deferred_revenue.financing_component'],
+    [revenueCall, { estimateChanged: true }, 'refused deferred_revenue.estimate_changed'],
+    [revenueCall, { scopeConfirmed: false }, 'refused scope.not_confirmed'],
+  ]) {
+    const [before, after] = [await outcome(tool, from), await outcome(tool, { ...from, ...change })];
+    if (want) assert.equal(after, want, JSON.stringify(change));
+    else assert.ok(!after.startsWith('refused') && after !== before, JSON.stringify(change));
+  }
+  assert.equal(await outcome(tool, { ...revenueCall, scopeConfirmed: true }), await outcome(tool, revenueCall));
+});
+
+test('the impairment test tool works the page example, and every input changes the answer or is refused', async () => {
+  const tool = tools['impairment-test'];
+  const r = await tool.execute(impairmentCall);
+  assert.deepEqual([r.amounts.impairment_loss, r.assets.map((a) => a.impairment_loss), r.currency, r.source],
+    ['500.00', ['200.00', '50.00', '250.00'], 'AUD', 'https://duguid.com.au/tools/business-calculators/impairment-test/']);
+  const [goodwill, plant, building] = impairmentCall.assets;
+  for (const [change, want] of [
+    [{ year: '2026-27' }], [{ cashFlows: ['900'] }], [{ terminalValue: '1000' }], [{ discountRate: '0.05' }],
+    [{ fairValueLessCostsOfDisposal: '800' }], [{ assets: [goodwill, { ...plant, label: 'Machinery' }, building] }],
+    [{ assets: [goodwill, { ...plant, carryingAmount: '650' }, building] }], [{ assets: [{ ...goodwill, goodwill: false }, plant, building] }],
+    [{ assets: [goodwill, { ...plant, floor: '500' }, building] }],
+    [{ revalued: true }, 'refused impairment_test.revalued'], [{ nonControllingInterest: true }, 'refused impairment_test.non_controlling_interest'],
+    [{ scopeConfirmed: false }, 'refused scope.not_confirmed'],
+  ]) {
+    const after = await outcome(tool, { ...impairmentCall, ...change });
+    if (want) assert.equal(after, want, JSON.stringify(change));
+    else assert.ok(!after.startsWith('refused') && after !== JSON.stringify(r), JSON.stringify(change));
+  }
+});
+
+// A value outside a schema is refused with a plain Error naming the input; the engine's own refusals keep their code.
+test('the deferred revenue and impairment test tools refuse what their schemas or the Standards exclude', async () => {
+  const rows = [
+    [tools['deferred-revenue'], { ...revenueCall, extra: true }, /extra is not an input/],
+    ...['contractAmount', 'periodEnds', 'billed', 'variableConsideration'].map((key) => {
+      const { [key]: _gone, ...rest } = revenueCall;
+      return [tools['deferred-revenue'], rest, new RegExp(`${key} is required`)];
+    }),
+    ...[null, 12000, '-1', '1.001', '1e3'].map((value) => [tools['deferred-revenue'], { ...revenueCall, contractAmount: value }, /contractAmount does not match/]),
+    [tools['deferred-revenue'], { ...revenueCall, pattern: 'weekly' }, /pattern does not match/],
+    [tools['deferred-revenue'], { ...revenueCall, periodEnds: Array(121).fill('2025-09-30') }, /periodEnds must be a list of at most 120/],
+    [tools['deferred-revenue'], { ...revenueCall, periodEnds: [] }, /period_ends must be a list of 1 to 120 entries/],
+    [tools['deferred-revenue'], { ...revenueCall, billed: [{ date: '2025-07-01' }] }, /amount is required/],
+    [tools['deferred-revenue'], { ...revenueCall, received: [{ date: '2025-07-01', amount: '12000.01' }] }, /refund liability/],
+    [tools['deferred-revenue'], { ...revenueCall, start: '2025-02-30' }, /start/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Goodwill', carryingAmount: '200', goodwill: true }] }, /para 81/],
+    [tools['impairment-test'], { ...impairmentCall, discountRate: '0' }, /discount_rate must be a decimal fraction above 0/],
+    [tools['impairment-test'], { ...impairmentCall, discountRate: '0.1234567' }, /at most 6 places/],
+    ...['1.5', '10', '-0.1', 0.1].map((value) => [tools['impairment-test'], { ...impairmentCall, discountRate: value }, /discountRate does not match/]),
+    [tools['impairment-test'], { ...impairmentCall, cashFlows: [] }, /cash_flows must be a list of 1 to 50/],
+    [tools['impairment-test'], { ...impairmentCall, cashFlows: Array(51).fill('1') }, /cashFlows must be a list of at most 50/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Plant', carryingAmount: '600' }] }, /goodwill is required/],
+    [tools['impairment-test'], { ...impairmentCall, assets: [{ ...impairmentCall.assets[0], floor: '10' }, impairmentCall.assets[1]] }, /asset 1/],
+  ];
+  for (const [tool, input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input).slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input).slice(0, 200));
+  }
+});
+
+// AA's C1 (P Ltd owns 80% of S Ltd), the case the page opens on, as the tool's arguments.
+const consolCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['consolidation-eliminations'].rows[0].call[0];
+const consolArgs = (() => {
+  const [s] = consolCase.subsidiaries;
+  const [u] = consolCase.unrealised_profits;
+  return { year: consolCase.year, parent: consolCase.parent, subsidiaries: [{ name: s.name, lines: s.lines, ownership: s.ownership,
+    investmentAccount: s.investment_account, consideration: s.consideration, nciAtAcquisition: s.nci_at_acquisition,
+    equityAtAcquisition: s.equity_at_acquisition }], intraGroupBalances: consolCase.intra_group_balances,
+  intraGroupTransactions: consolCase.intra_group_transactions, unrealisedProfits: [{ seller: u.seller, buyer: u.buyer,
+    inventoryAccount: u.inventory_account, costOfSalesAccount: u.cost_of_sales_account, profit: u.profit,
+    incomeTaxAccount: u.income_tax_account, deferredTaxAccount: u.deferred_tax_account }], taxRate: consolCase.tax_rate,
+  acquiredInPeriod: false, fairValueAdjustments: false, previouslyHeldInterest: false, ownershipChanged: false, intraGroupDividends: false };
+})();
+const consolSub = (change) => ({ ...consolArgs, subsidiaries: [{ ...consolArgs.subsidiaries[0], ...change }] });
+const consolUnrealised = (change) => ({ ...consolArgs, unrealisedProfits: [{ ...consolArgs.unrealisedProfits[0], ...change }] });
+
+test('the consolidation eliminations tool returns the page function\'s result for AA\'s C1', async () => {
+  const r = await tools['consolidation-eliminations'].execute(consolArgs);
+  assert.deepEqual(r, { ...calculate.consolidationEliminations(consolCase), currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/consolidation-eliminations/' });
+  assert.deepEqual([r.amounts.goodwill, r.amounts.profit_attributable_to_non_controlling_interests, r.amounts.non_controlling_interests,
+    r.journals.length], ['20000.00', '4900.00', '26900.00', 5]);
+});
+
+// Every declared input is read: a change to it moves the result or is refused.
+test('every consolidation eliminations tool input changes the result or is refused', async () => {
+  const tool = tools['consolidation-eliminations'];
+  const base = JSON.stringify(await tool.execute(consolArgs));
+  const p = consolArgs.parent;
+  const s = consolArgs.subsidiaries[0];
+  const changed = {
+    year: { ...consolArgs, year: '2024-25' },
+    parent: { ...consolArgs, parent: { ...p, name: 'Q Ltd' } },
+    subsidiaries: { ...consolArgs, subsidiaries: [consolArgs.subsidiaries[0], { ...consolArgs.subsidiaries[0], name: 'T Ltd' }] },
+    'subsidiaries.name': consolSub({ name: 'T Ltd' }),
+    'subsidiaries.lines': consolSub({ lines: s.lines.map((l) => (l.account === 'Cash' ? { ...l, account: 'Bank' } : l)) }),
+    'subsidiaries.ownership': consolSub({ ownership: '0.75' }),
+    'subsidiaries.investmentAccount': consolSub({ investmentAccount: 'Cash' }),
+    'subsidiaries.consideration': consolSub({ consideration: '79999.99' }),
+    'subsidiaries.nciAtAcquisition': consolSub({ nciAtAcquisition: '20000.01' }),
+    'subsidiaries.equityAtAcquisition': consolSub({ equityAtAcquisition: s.equityAtAcquisition.map((e, i) => (i ? e : { ...e, amount: '59999.99' })) }),
+    intraGroupBalances: { ...consolArgs, intraGroupBalances: [] },
+    intraGroupTransactions: { ...consolArgs, intraGroupTransactions: [] },
+    unrealisedProfits: { ...consolArgs, unrealisedProfits: [] },
+    'unrealisedProfits.seller': consolUnrealised({ seller: 'P Ltd' }),
+    'unrealisedProfits.buyer': consolUnrealised({ buyer: 'S Ltd' }),
+    'unrealisedProfits.inventoryAccount': consolUnrealised({ inventoryAccount: 'Cash' }),
+    'unrealisedProfits.costOfSalesAccount': consolUnrealised({ costOfSalesAccount: 'Sales' }),
+    'unrealisedProfits.profit': consolUnrealised({ profit: '5000.01' }),
+    'unrealisedProfits.incomeTaxAccount': consolUnrealised({ incomeTaxAccount: 'Tax on profit' }),
+    'unrealisedProfits.deferredTaxAccount': consolUnrealised({ deferredTaxAccount: 'DTA' }),
+    taxRate: { ...consolArgs, taxRate: '0.25' },
+    acquiredInPeriod: { ...consolArgs, acquiredInPeriod: true },
+    fairValueAdjustments: { ...consolArgs, fairValueAdjustments: true },
+    previouslyHeldInterest: { ...consolArgs, previouslyHeldInterest: true },
+    ownershipChanged: { ...consolArgs, ownershipChanged: true },
+    intraGroupDividends: { ...consolArgs, intraGroupDividends: true },
+    scopeConfirmed: { ...consolArgs, scopeConfirmed: false },
+  };
+  const schema = tool.inputSchema.properties;
+  const declared = [...Object.keys(schema), ...['subsidiaries', 'unrealisedProfits'].flatMap((list) =>
+    Object.keys(schema[list].items.properties).map((key) => `${list}.${key}`))];
+  assert.deepEqual(Object.keys(changed).sort(), declared.sort());
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, base, key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, out-of-range or unknown one is
+// refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
+test('the consolidation eliminations tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['consolidation-eliminations'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const [s] = consolArgs.subsidiaries;
+  const [line] = consolArgs.parent.lines;
+  const parentLine = (change) => ({ ...consolArgs, parent: { ...consolArgs.parent, lines: [{ ...line, ...change }, ...consolArgs.parent.lines.slice(1)] } });
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['consol', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...consolArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(consolArgs).slice(1)}`), /__proto__ is not an input/],
+    ...Object.keys(consolArgs).map((key) => [without(consolArgs, key), new RegExp(`${key} is required`)]),
+    ...[null, 7, '2019-20', '2027-28', '', true, []].map((value) => [{ ...consolArgs, year: value }, /year does not match/]),
+    ...[null, 'P Ltd', [], 7].map((value) => [{ ...consolArgs, parent: value }, /parent must be an object/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, extra: 1 } }, /extra is not an input/],
+    ...['', '   ', 'x'.repeat(201)].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, name: value } }, /parent name: must be text of 1 to 200/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, name: 7 } }, /name does not match/],
+    ...[null, {}, 'lines', Array.from({ length: 501 }, () => line)].map((value) =>
+      [{ ...consolArgs, parent: { ...consolArgs.parent, lines: value } }, /lines must be a list of at most 500/]),
+    [{ ...consolArgs, parent: { ...consolArgs.parent, lines: [] } }, /P Ltd: lines must be a list of 1 to 500 lines/],
+    ...[null, [], 'line', 7].map((value) => [{ ...consolArgs, parent: { ...consolArgs.parent, lines: [value] } }, /lines must be an object/]),
+    ...['account', 'class', 'amount'].map((key) => [parentLine({ [key]: undefined }), new RegExp(`${key} (is required|does not match)`)]),
+    ...[null, 'cash', ''].map((value) => [parentLine({ class: value }), /class does not match/]),
+    ...[null, 46000, 'NaN', 'Infinity', '1e3', '46000.001', '99999999999999', ' 46000', '--1'].map((value) =>
+      [parentLine({ amount: value }), /amount does not match/]),
+    [parentLine({ amount: '46000.01' }), /assets and expenses must equal liabilities, equity and income/],
+    ...[null, {}, 'S Ltd', Array.from({ length: 21 }, (_, i) => ({ ...s, name: `S${i}` }))].map((value) =>
+      [{ ...consolArgs, subsidiaries: value }, /subsidiaries must be a list of at most 20/]),
+    [{ ...consolArgs, subsidiaries: [] }, /subsidiaries must be a list of 1 to 20 entries/],
+    ...Object.keys(s).map((key) => [{ ...consolArgs, subsidiaries: [without(s, key)] }, new RegExp(`${key} is required`)]),
+    ...[null, 0.8, '-0.8', '1.5', '0.8.0', ''].map((value) => [consolSub({ ownership: value }), /ownership does not match/]),
+    ...['0', '0.0', '0.8000001'].map((value) => [consolSub({ ownership: value }), /ownership must be a decimal fraction above 0 and at most 1, at most 6 places/]),
+    [consolSub({ ownership: '1' }), /nci_at_acquisition must be nil for a wholly owned subsidiary/],
+    ...['consideration', 'nciAtAcquisition'].flatMap((key) => [null, 1, '-1', '1.001', 'NaN']
+      .map((value) => [consolSub({ [key]: value }), new RegExp(`${key} does not match`)])),
+    [consolSub({ equityAtAcquisition: [] }), /equity_at_acquisition must be a list of 1 to 500 entries/],
+    [consolSub({ investmentAccount: 'Nope' }), /P Ltd has no asset line Nope/],
+    [consolSub({ consideration: '59999.99' }), /bargain purchase/],
+    [consolSub({ name: 'P Ltd' }), /P Ltd names 2 entities/],
+    ...['intraGroupBalances', 'intraGroupTransactions', 'unrealisedProfits'].flatMap((key) => [null, {}, 'none', 7]
+      .map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be a list of at most 500`)])),
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], receivable: { entity: 'Q', account: 'x' } }] },
+      /Q is not the parent or a subsidiary given/],
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], amount: '0' }] }, /needs 2 different entities and an amount above nil/],
+    [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], receivable: null }] }, /receivable must be an object/],
+    ...Object.keys(consolArgs.unrealisedProfits[0]).map((key) =>
+      [{ ...consolArgs, unrealisedProfits: [without(consolArgs.unrealisedProfits[0], key)] }, new RegExp(`${key} is required`)]),
+    ...[null, 0.3, '1', '1.5', '-0.3', ''].map((value) => [{ ...consolArgs, taxRate: value }, /taxRate does not match|tax_rate must be a decimal fraction/]),
+    [{ ...consolArgs, taxRate: '0.3000001' }, /tax_rate must be a decimal fraction from 0 up to but not including 1, at most 6 places/],
+    ...['acquiredInPeriod', 'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends', 'scopeConfirmed']
+      .flatMap((key) => [null, 'false', 0, 1].map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...consolArgs, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 ss 820-35, 820-50 to 820-56 and 820-427A (compilation 268, C2026C00471), read 30 November 2026.
+const tcCall = { year: '2025-26', test: 'fixed_ratio', entityClass: 'general_class_investor', specialPurposeEntity: false,
+  outwardInvestorOnly: false, associateInclusiveDebtDeductions: '5000000.00', debtDeductions: [{ label: 'Interest', amount: '5000000.00' }],
+  interestAndEquivalentIncome: '1000000.00', taxableIncome: '0.00', division4043Deductions: '2000000.00', excessTaxEbitdaAmount: '4000000.00' };
+const tcDefined = (input) => JSON.parse(JSON.stringify(input));
+const tcGroup = tcDefined({ ...tcCall, test: 'group_ratio', excessTaxEbitdaAmount: undefined, grGroupNetThirdPartyInterestExpense: '30000000.00',
+  grGroupNetProfit: '80000000.00', grGroupAdjustedNetThirdPartyInterestExpense: '20000000.00', grGroupDepreciationAndAmortisation: '5000000.00' });
+const tcThird = { year: '2025-26', test: 'third_party_debt', entityClass: 'general_class_investor', specialPurposeEntity: false,
+  outwardInvestorOnly: false, associateInclusiveDebtDeductions: '4500000.00', debtDeductions: [{ label: 'Bank', amount: '3500000.00', thirdParty: true },
+    { label: 'Related', amount: '1000000.00', thirdParty: false }] };
+
+test('the thin capitalisation tool works the page example and the other 2 tests', async () => {
+  const tool = tools['thin-capitalisation'];
+  const r = await tool.execute(tcCall);
+  assert.deepEqual([r.amounts.total_disallowed_amount, r.amounts.tax_ebitda, r.exemption, r.currency, r.source],
+    ['1000000.00', '10000000.00', null, 'AUD', 'https://duguid.com.au/tools/business-calculators/thin-capitalisation/']);
+  const group = await tool.execute(tcGroup);
+  assert.deepEqual([group.rates.group_ratio.slice(0, 12), group.amounts.group_ratio_earnings_limit], ['0.2857142857', '1714285.71']);
+  const third = await tool.execute(tcThird);
+  assert.deepEqual(third.debt_deductions.map((d) => d.disallowed), ['777777.78', '222222.22']);
+});
+
+// Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
+// the result or is refused, never silently dropped.
+test('each thin capitalisation tool input changes the result or is refused', async () => {
+  const tool = tools['thin-capitalisation'];
+  const run = (input) => tool.execute(tcDefined(input)).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const changes = {
+    year: [tcCall, '2026-27'], test: [tcCall, 'third_party_debt'], entityClass: [tcCall, 'not_covered'], specialPurposeEntity: [tcCall, true],
+    outwardInvestorOnly: [tcCall, true], associateInclusiveDebtDeductions: [tcCall, '2000000.00'],
+    debtDeductions: [tcCall, [{ label: 'Loan', amount: '5000000.00' }]], interestAndEquivalentIncome: [tcCall, '0.00'], taxableIncome: [tcCall, '-1.00'],
+    division4043Deductions: [tcCall, '0.00'], frankingCredits: [tcCall, '1.00'], associateDividends: [tcCall, '1.00'], rdNotionalDeductions: [tcCall, '1.00'],
+    forestryDeductions: [tcCall, '1.00'], section70120Deductions: [tcCall, '1.00'], excessTaxEbitdaAmount: [tcCall, '0.00'],
+    frtDisallowedAmounts: [{ ...tcCall, taxableIncome: '10000000.00' }, [{ year: '2024-25', amount: '1.00', available: true }]],
+    averageAustralianAssets: [tcCall, '1.00'], averageTotalAssets: [tcCall, '1.00'],
+    grGroupNetThirdPartyInterestExpense: [tcGroup, '1.00'], grGroupNetProfit: [tcGroup, '1.00'], grGroupAdjustedNetThirdPartyInterestExpense: [tcGroup, '1.00'],
+    grGroupDepreciationAndAmortisation: [tcGroup, '1.00'], grGroupNegativeMemberEbitda: [tcGroup, ['-1.00']], scopeConfirmed: [tcCall, false],
+  };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) {
+    assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  }
+  assert.match(await run({ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '5000000.00' }] }), /"label":"Loan"/);
+  assert.match(await run({ ...tcThird, debtDeductions: [{ ...tcThird.debtDeductions[0], thirdParty: false }, tcThird.debtDeductions[1]] }),
+    /"total_disallowed_amount":"4500000.00"/);
+});
+
+// s 820-37(1): an outward investor only whose average Australian assets, associates' included, are at least 90% of its
+// average total assets is exempt; ss 820-52, 820-56 and 820-60 qualify the inputs the descriptions name.
+test('the thin capitalisation tool works s 820-37 and describes each input as the Act and the engine do', async () => {
+  const tool = tools['thin-capitalisation'];
+  const exempt = await tool.execute(tcDefined({ ...tcCall, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00',
+    averageTotalAssets: '100000000.00' }));
+  assert.match(exempt.exemption, /^s 820-37\(1\)/);
+  assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+  assert.equal(tool.description.split('General information only, not advice.').length, 2);
+  const said = (key) => tool.inputSchema.properties[key].description;
+  assert.match(said('taxableIncome'), /disregarding Division 820 other than Subdivision 820-EAA \(s 820-52\(1\)\(a\)\) and, for a corporate tax entity, with every earlier year's tax loss deducted \(s 820-52\(1A\)\)/);
+  assert.match(said('division4043Deductions'), /other than deductions for the entire amount of an expense/);
+  assert.match(said('forestryDeductions'), /forestry establishment and preparation costs, other than for clearing native forests/);
+  assert.match(said('excessTaxEbitdaAmount'), /from controlled entities in each of which the entity holds a TC direct control interest of 50% or more/);
+  assert.match(said('frtDisallowedAmounts'), /not yet applied under s 820-56/);
+  assert.doesNotMatch(JSON.stringify(tool.inputSchema), /from associates/);
+  for (const key of ['grGroupNetThirdPartyInterestExpense', 'grGroupDepreciationAndAmortisation']) {
+    assert.doesNotMatch(said(key), /negative allowed/, key);
+    await assert.rejects(tool.execute(tcDefined({ ...tcGroup, [key]: '-1.00' })), new RegExp(key), key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one, and each input the chosen
+// test does not use, is refused with a plain Error naming what is wrong.
+test('the thin capitalisation tool refuses every malformed or unused argument with a plain message', async () => {
+  const tool = tools['thin-capitalisation'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
+    [{ ...tcCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tcCall).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions']
+      .map((key) => [without(tcCall, key), new RegExp(`${key} is required`)]),
+    ...['year', 'test', 'entityClass'].flatMap((key) => [null, 7, 'other', ''].map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    [{ ...tcCall, test: 'maximum_allowable_debt' }, /test does not match/],
+    [{ ...tcCall, entityClass: 'authorised_deposit_taking_institution' }, /entityClass does not match/],
+    ...['specialPurposeEntity', 'outwardInvestorOnly', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    ...['associateInclusiveDebtDeductions', 'interestAndEquivalentIncome'].flatMap((key) => [null, 5, '-1.00', 'NaN', '1e3', '1.001', '99999999999999']
+      .map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...[null, 0, 'NaN', '1.001', '--1'].map((value) => [{ ...tcCall, taxableIncome: value }, /taxableIncome does not match/]),
+    [{ ...tcCall, debtDeductions: [] }, /debt_deductions must be a list of 1 to 200/],
+    [{ ...tcCall, debtDeductions: [{ amount: '1.00' }] }, /label is required/],
+    [{ ...tcCall, debtDeductions: [{ label: ' ', amount: '1.00' }] }, /needs a label/],
+    [{ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '1.00', thirdParty: true }] }, /third_party is not used here/],
+    [{ ...tcThird, debtDeductions: [{ label: 'Loan', amount: '4500000.00' }] }, /every debt deduction needs third_party/],
+    [{ ...tcThird, taxableIncome: '0.00' }, /taxable_income is not used here/],
+    [{ ...tcCall, grGroupNetProfit: '1.00' }, /gr_group_net_profit is not used here/],
+    [{ ...tcGroup, excessTaxEbitdaAmount: '1.00' }, /excess_tax_ebitda_amount is not used here/],
+    [{ ...tcCall, averageTotalAssets: '1.00' }, /average_australian_assets and average_total_assets is not used here/],
+    [{ ...tcCall, outwardInvestorOnly: true }, /average_australian_assets and average_total_assets are needed/],
+    [without(tcCall, 'interestAndEquivalentIncome'), /interest_and_equivalent_income is needed/],
+    [{ ...tcGroup, grGroupNetProfit: '-30000000.00' }, /GR group EBITDA is nil or less/],
+    [{ ...tcGroup, grGroupNetThirdPartyInterestExpense: '-1.00' }, /grGroupNetThirdPartyInterestExpense does not match its description/],
+    [{ ...tcCall, frtDisallowedAmounts: [{ year: '2025-26', amount: '1.00', available: true }] }, /is not one of the 15 income years/],
+    [{ ...tcCall, associateInclusiveDebtDeductions: '50.00', debtDeductions: [{ label: 'Loan', amount: '50.00' }],
+      frtDisallowedAmounts: [{ year: '2024-25', amount: '1.00', available: true }] }, /not settled/],
+    [{ ...tcCall, associateInclusiveDebtDeductions: '1.00' }, /cannot be less than their total/],
+    [{ ...tcCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// F2017L01274 ss 4 to 7, F2025L01055 s 7 and F2026L01275 s 7, read 30 November 2026; the ATO's worked examples (Carlo, Valda, Anil), with Anil's 2015 facts moved to 2026.
+const samCall = { method: 'business_norms', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30', tradingStockPurchases: '95000.00',
+  totalSales: '120000.00', retailerType: 'hot_bread_shop', eligibility: { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00',
+    adequatePointOfSaleEquipment: false, retailerTypeDefinitionMet: true } };
+const restaurantFacts = { registeredThroughout: true, restaurantCafeOrCatering: true, gstTurnover: '900000.00' };
+const snapshotFacts = { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00', adequatePointOfSaleEquipment: false };
+
+test('the food retailer tool works the page example and reads every input it is given', async () => {
+  const tool = tools['gst-food-retailer'];
+  // Each input taken on the consideration basis says so, as the page's labels do.
+  const props = tool.inputSchema.properties;
+  assert.match(props.tradingStockPurchases.description, /, GST included \(total consideration, F2025L01055 s 7\(1\) and F2026L01275 s 7 step 1\)/);
+  assert.match(props.totalSales.description, /GST included for supermarket_sales_percentage \(F2025L01055 s 7\(1\) step 3\)/);
+  for (const name of ['purchasesSample', 'firstTaxPeriodSample']) {
+    assert.equal(props[name].properties.total.description, 'All trading stock purchases in the sample, GST included, more than nil in AUD.');
+  }
+  assert.doesNotMatch(props.salesSample.properties.total.description, /GST included/);
+  const carlo = await tool.execute(samCall);
+  assert.deepEqual([carlo.amounts, carlo.currency, carlo.source], [{ gst_free_sales: '60000.00', other_sales: '60000.00', gst_free_purchases: '71250.00',
+    other_purchases: '23750.00' }, 'AUD', 'https://duguid.com.au/tools/business-calculators/gst-food-retailer/']);
+  const valda = await tool.execute({ method: 'stock_purchases_five_percent', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30',
+    tradingStockPurchases: '24000.00', totalSales: '40000.00', stockRole: 'reseller', gstFreePurchases: '750.00', scopeConfirmed: true,
+    eligibility: { ...snapshotFacts, projectedGstFreeAtMost5Percent: true },
+    productLines: [{ gstFreePurchases: '300.00', markupPercent: '40' }, { gstFreePurchases: '450.00', markupPercent: '30' }] });
+  assert.equal(valda.amounts.gst_free_sales, '1005.00');
+  // A later monthly period in the half takes the first tax period's sample: 3 to 30 July 2026, $10,500 of $15,000.
+  const anil = await tool.execute({ method: 'restaurant_purchases_snapshot', year: '2026-27', taxPeriodStart: '2026-11-01', taxPeriodEnd: '2026-11-30',
+    tradingStockPurchases: '65000.00', eligibility: restaurantFacts,
+    firstTaxPeriodSample: { start: '2026-07-03', end: '2026-07-30', gstFree: '10500.00', total: '15000.00' } });
+  assert.deepEqual(anil.amounts, { gst_free_purchases: '45500.00', other_purchases: '19500.00', trading_stock_input_tax_credits: '1772.73' });
+  // Trading from 1 July 2025: both samples in its first 2 months; 20,000/50,000 of $80,000 and 3,000/12,000 of $100,000.
+  const opened = await tool.execute({ method: 'snapshot_two_samples', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30',
+    tradingStockPurchases: '80000.00', totalSales: '100000.00', eligibility: snapshotFacts, tradingStarted: '2025-07-01',
+    purchasesSample: { start: '2025-07-01', end: '2025-07-28', gstFree: '20000.00', total: '50000.00' },
+    salesSample: { start: '2025-07-01', end: '2025-07-14', gstFree: '3000.00', total: '12000.00' } });
+  assert.deepEqual([opened.amounts.gst_free_purchases, opened.amounts.gst_free_sales], ['32000.00', '25000.00']);
+  // F2017L01274 s 5(3): PBS $40,000 + 98% of non-PBS $10,000 + 47.5% of OTC $50,000; purchases 0% and 2%.
+  const pharmacy = await tool.execute({ ...samCall, retailerType: 'pharmacy', totalSales: '100000.00', tradingStockPurchases: '60000.00',
+    pbsSales: '40000.00', nonPbsSales: '10000.00', otcSales: '50000.00', nonPbsPurchases: '10000.00', otcPurchases: '50000.00' });
+  assert.deepEqual([pharmacy.amounts.gst_free_sales, pharmacy.amounts.gst_free_purchases], ['73550.00', '1000.00']);
+  // F2017L01274 s 5(2): a converter's 22.5% and 30% of what is left after $20,000 and $18,000 of fuel and Australia Post agency.
+  const rural = await tool.execute({ ...samCall, retailerType: 'rural_convenience_store', stockRole: 'converter', totalSales: '50000.00',
+    tradingStockPurchases: '40000.00', fuelAndPostSales: '20000.00', fuelAndPostPurchases: '18000.00' });
+  assert.deepEqual([rural.amounts.gst_free_sales, rural.amounts.gst_free_purchases], ['6750.00', '6600.00']);
+  // F2025L01055 ss 6 and 7 (Anita): each supermarket fact reaches the command under its own name, as its refusal shows.
+  const supermarketFacts = { registeredThroughout: true, mainlySupermarketOrConvenienceRange: true, convertedTaxableSalesUnder5Percent: true,
+    gstTurnover: '1800000.00', adequatePointOfSaleEquipment: true, mainlySellsFuel: false, section7_3GoodsLeftOut: true };
+  const anita = { method: 'supermarket_sales_percentage', year: '2025-26', taxPeriodStart: '2025-10-01', taxPeriodEnd: '2025-12-31',
+    tradingStockPurchases: '100000.00', totalSales: '200000.00', gstFreeSales: '60000.00', eligibility: supermarketFacts };
+  assert.deepEqual((await tool.execute(anita)).amounts, { gst_free_sales: '60000.00', other_sales: '140000.00', gst_free_purchases: '30000.00',
+    other_purchases: '70000.00', trading_stock_input_tax_credits: '6363.64' });
+  for (const [name, key] of [['mainlySupermarketOrConvenienceRange', 'mainly_supermarket_or_convenience_range'],
+    ['convertedTaxableSalesUnder5Percent', 'converted_taxable_sales_under_5_percent'], ['mainlySellsFuel', 'mainly_sells_fuel'],
+    ['section7_3GoodsLeftOut', 'section_7_3_goods_left_out']]) {
+    const flipped = { ...anita, eligibility: { ...supermarketFacts, [name]: !supermarketFacts[name] } };
+    await assert.rejects(tool.execute(flipped), new RegExp(`not met: ${key} `), name);
+  }
+  // F2026L01275 s 7(d): a retailer that starts using the method on 1 October 2026 and cannot use a June to July sample takes
+  // 4 weeks within the tax period. Anil's July sample is refused once methodStarted says so, and worked without it.
+  const anilOctober = { method: 'restaurant_purchases_snapshot', year: '2026-27', taxPeriodStart: '2026-10-01', taxPeriodEnd: '2026-12-31',
+    tradingStockPurchases: '65000.00', eligibility: restaurantFacts };
+  const inPeriod = await tool.execute({ ...anilOctober, methodStarted: '2026-10-01',
+    purchasesSample: { start: '2026-10-01', end: '2026-10-28', gstFree: '10500.00', total: '15000.00' } });
+  assert.equal(inPeriod.amounts.trading_stock_input_tax_credits, '1772.73');
+  const july = { start: '2026-07-03', end: '2026-07-30', gstFree: '10500.00', total: '15000.00' };
+  assert.equal((await tool.execute({ ...anilOctober, purchasesSample: july })).amounts.trading_stock_input_tax_credits, '1772.73');
+  await assert.rejects(tool.execute({ ...anilOctober, methodStarted: '2026-10-01', purchasesSample: july }),
+    /must fall within 2026-10-01 to 2026-12-31/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed, NaN, huge or unknown one is refused with a
+// plain Error naming what is wrong, and an input the chosen method does not read is refused, not ignored.
+test('the food retailer tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['gst-food-retailer'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const sample = { start: '2025-07-04', end: '2025-07-31', gstFree: '29400.00', total: '60000.00' };
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['sam', /input must be an object/],
+    [{ ...samCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(samCall).slice(1)}`), /__proto__ is not an input/],
+    ...['method', 'year', 'taxPeriodStart', 'taxPeriodEnd', 'tradingStockPurchases', 'eligibility']
+      .map((key) => [without(samCall, key), new RegExp(`${key} is required`)]),
+    ...['method', 'year', 'retailerType', 'stockRole'].flatMap((key) => [null, 7, 'other', '']
+      .map((value) => [{ ...samCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['tradingStockPurchases', 'totalSales', 'gstFreeSales', 'pbsSales'].flatMap((key) => [null, 120000, '-1.00', 'NaN', 'Infinity', '1e3',
+      '1.001', '99999999999999', ' 1'].map((value) => [{ ...samCall, [key]: value }, new RegExp(`${key} does not match`)])),
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: 'NaN' } }, /samTurnover does not match/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, other: true } }, /other is not an input/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samePremisesTaxableAndGstFreeFood: 'yes' } }, /must be true or false/],
+    [{ ...samCall, eligibility: without(samCall.eligibility, 'samTurnover') }, /sam_turnover is required/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: '2000000.01' } }, /not met: sam_turnover/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, gstTurnover: '1.00' } }, /gst_turnover is not an input/],
+    [{ ...samCall, taxPeriodStart: '2025-02-30' }, /tax_period_start/], [{ ...samCall, taxPeriodEnd: '2026-07-01' }, /within 2025-26/],
+    [{ ...samCall, gstFreeSales: '1.00' }, /gst_free_sales is not an input of method business_norms/],
+    [{ ...samCall, purchasesSample: sample }, /purchases_sample is not an input of method business_norms/],
+    [{ ...samCall, productLines: [] }, /product_lines is not an input of method business_norms/],
+    ...[null, [], 'sample'].map((value) => [{ ...samCall, purchasesSample: value }, /purchasesSample/]),
+    [{ ...samCall, purchasesSample: {} }, /start is required/],
+    [{ ...samCall, salesSample: without(sample, 'total') }, /total is required/],
+    [{ ...samCall, productLines: Array.from({ length: 51 }, () => ({ gstFreePurchases: '1.00', markupPercent: '1' })) }, /productLines must be a list of at most 50/],
+    [{ ...samCall, productLines: [{ gstFreePurchases: '1.00' }] }, /markupPercent is required/],
+    [{ ...samCall, tradingStarted: '1 July 2025' }, /tradingStarted does not match/],
+    [{ ...samCall, scopeConfirmed: 'true' }, /scopeConfirmed must be true or false/], [{ ...samCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+test('the age pension tool works the rate from every argument it takes', async () => {
+  const tool = tools['age-pension'];
+  const base = { date: '2026-10-01', relationship: 'single', homeowner: true, ordinaryIncome: '300', financialAssets: '100000', assets: '400000',
+    inAustralia: true, notBlind: true, notTransitional: true, noRentAssistance: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rate, r.period, r.source], ['1036.70', '2026-27', 'https://duguid.com.au/tools/business-calculators/age-pension/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-06-30' })).period, '2025-26');
+  assert.equal((await tool.execute({ ...base, homeowner: false })).assets_reduction, '0.00');
+  assert.equal((await tool.execute({ ...base, relationship: 'couple', partnerPensioner: true })).max_rate, '933.00');
+  await assert.rejects(tool.execute({ ...base, relationship: 'couple' }), /not stated: the partner also receives age pension/);
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', remoteArea: true })).rate, '1255.90');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', quarterlyEnergySupplement: true })).rate, '1223.60');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', pensionSupplementElection: true })).rate, '1190.20');
+  assert.equal((await tool.execute({ ...base, ordinaryIncome: '0', financialAssets: '0', assets: '0', armedServicesPayment: true })).rate, '124.90');
+  await assert.rejects(tool.execute({ ...base, armedServicesPayment: true, rateBeforeNovember1986: true }), /s 1064\(5\)\(c\) limits the rate/);
+  await assert.rejects(tool.execute({ ...base, remoteArea: true, remoteAreaChild: true }), /additional remote area allowance/);
+  await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remote_area_child is an input only where remote_area is true/);
+  await assert.rejects(tool.execute({ ...base, underageDeFacto: true }), /s 1064\(4\)/);
+  await assert.rejects(tool.execute({ ...base, advanceDeduction: true }), /advance deductions/);
+  await assert.rejects(tool.execute({ ...base, date: '2027-03-20' }), /from 20 September 2025 to 19 March 2027/);
+  await assert.rejects(tool.execute({ ...base, financialAssets: '400000.01' }), /Financial assets cannot be more than assets/);
+  await assert.rejects(tool.execute({ ...base, notBlind: false }), /not stated: the person is not permanently blind/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+});
+
+test('the age pension tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['age-pension'];
+  const good = { date: '2026-10-01', relationship: 'single', homeowner: true, ordinaryIncome: '300', financialAssets: '100000', assets: '400000',
+    inAustralia: true, notBlind: true, notTransitional: true, noRentAssistance: true };
+  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [{}, /date is required/], [{ ...good, extra: 1 }, /extra is not an input/],
+    [{ ...good, facts: {} }, /facts is not an input/],
+    ...['date', 'relationship', 'homeowner', 'ordinaryIncome', 'financialAssets', 'assets'].map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...[null, 7, 'other', ''].map((value) => [{ ...good, relationship: value }, /relationship does not match/]),
+    ...['date', 'ordinaryIncome', 'financialAssets', 'assets'].flatMap((key) => [null, 300, '-1', 'abc', [], '1e3']
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['homeowner', 'inAustralia', 'remoteArea', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...good, date: '2026-02-30' }, /from 20 September 2025 to 19 March 2027/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+test('the Help to Buy tool works the contribution with the facts given or refused when one is omitted', async () => {
+  const tool = tools['help-to-buy'];
+  const facts = { citizen: true, financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true,
+    costsCovered: true, soleOwners: true, participatingJurisdiction: true };
+  const base = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '500000',
+    lenderValuation: '475000', deposit: '10000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', ...facts };
+  const r = await tool.execute({ ...base, scopeConfirmed: true });
+  assert.deepEqual([r.contribution, r.share_percentage_if_increased, r.eligible, r.source],
+    ['150000.00', '31.58', true, 'https://duguid.com.au/tools/business-calculators/help-to-buy/']);
+  assert.equal((await tool.execute(base)).eligible, true);
+  const { soleOwners, ...withoutOne } = base;
+  assert.equal(soleOwners, true);
+  await assert.rejects(tool.execute(withoutOne), /not stated: the applicants will be the only registered owners/);
+  // Act s 10(1)(a): entry only in a participating State or a Territory; Program Directions s 17(e) and s 18.
+  assert.equal(tool.inputSchema.properties.participatingJurisdiction.description,
+    'Established that the property is in a participating State or a Territory (Act s 10); false when omitted.');
+  await assert.rejects(tool.execute({ ...base, noPropertyInterest: false }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  assert.equal((await tool.execute({ ...base, applicants: 'single_parent', taxableIncome: '165000' })).eligible, true);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, negative or unknown one is refused
+// with a plain Error naming what is wrong, never a TypeError or RangeError from inside the calculator.
+test('the Help to Buy tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['help-to-buy'];
+  const good = { year: '2026-27', applicationDate: '2026-08-03', area: 'vic_capital_regional', property: 'existing', purchasePrice: '700000',
+    lenderValuation: '700000', deposit: '14000', agreedPercentage: '30', applicants: 'single', taxableIncome: '95000', citizen: true,
+    financialCapacity: true, principalResidence: true, noOtherAssistance: true, noPropertyInterest: true, costsCovered: true,
+    soleOwners: true, participatingJurisdiction: true };
+  const without = (key) => Object.fromEntries(Object.entries(good).filter(([k]) => k !== key));
+  assert.equal((await tool.execute(good)).contribution, '210000.00');
+  const required = ['year', 'applicationDate', 'area', 'property', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage',
+    'applicants', 'taxableIncome'];
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['help', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...good, extra: 1 }, /extra is not an input/], [{ ...good, facts: {} }, /facts is not an input/],
+    ...required.map((key) => [without(key), new RegExp(`${key} is required`)]),
+    ...['year', 'area', 'property', 'applicants'].flatMap((key) => [null, 7, 'other', '', true]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['applicationDate', 'purchasePrice', 'lenderValuation', 'deposit', 'agreedPercentage', 'taxableIncome'].flatMap((key) =>
+      [null, 700000, '-1', '-', 'abc', [], {}, '1e3'].map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...['citizen', 'soleOwners', 'participatingJurisdiction', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
+      .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    [{ ...good, applicationDate: '2026-02-30' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, applicationDate: '2027-07-01' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, purchasePrice: '0' }, /purchase_price must be whole dollars from 1/],
+    [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchase_price/],
+    [{ ...good, agreedPercentage: '0' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, agreedPercentage: '100.01' }, /agreed_percentage must be a percentage above 0/],
+    [{ ...good, deposit: '600000' }, /cannot be more than purchase_price/],
+    [{ ...good, citizen: false }, /not stated: every applicant is an Australian citizen/],
+    [{ ...good, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+// The payroll tax grouping page's worked example and the command's own vectors (tests/payroll_tax_group.rs at 709311b).
+const ptgCall = { year: '2026-27', jurisdiction: 'nsw', employer: 'A', employedAllYear: true,
+  persons: [{ id: 'A', taxableWages: '2000000', interstateWages: '0' }, { id: 'B', taxableWages: '1000000', interstateWages: '1000000' }],
+  relatedBodiesCorporate: [['A', 'B']], designatedGroupEmployers: ['A'] };
+
+test('the payroll tax grouping tool works the page example, and every argument it takes changes the answer', async () => {
+  const tool = tools['payroll-tax-group'];
+  const run = (/** @type {Record<string, unknown>} */ more) => tool.execute({ ...ptgCall, ...more });
+  const codeOf = (/** @type {Record<string, unknown>} */ more) => run(more).then(() => 'none', (e) => e.code);
+  const r = await run({});
+  assert.deepEqual([r.amounts.group_deduction, r.group, r.designated_group_employer, r.members_liable, r.currency, r.source],
+    ['900000.00', ['A', 'B'], 'A', true, 'AUD', 'https://duguid.com.au/tools/business-calculators/payroll-tax-group/']);
+  const c = { id: 'C', taxableWages: '1', interstateWages: '0' };
+  // Each argument, given, moves the answer away from the example's.
+  assert.equal((await run({ jurisdiction: 'vic' })).amounts.group_deduction, '375000.00');
+  assert.equal(await codeOf({ employer: 'C', persons: [...ptgCall.persons, c] }), 'payroll_tax_group.not_grouped');
+  assert.equal(await codeOf({ employedAllYear: false }), 'payroll_tax_group.part_year');
+  assert.equal((await run({ persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000', interstateWages: '0' }] })).amounts.group_deduction, '1200000.00');
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], commonEmployees: [['A', 'C']] })).group, ['A', 'B', 'C']);
+  assert.deepEqual((await run({ persons: [{ ...ptgCall.persons[0], carriesOnBusiness: true }, ptgCall.persons[1], { ...c, carriesOnBusiness: true }],
+    controllingInterests: [{ holders: ['A'], business: 'C', test: 'voting_shares', percent: '51' }] })).group, ['A', 'B', 'C']);
+  assert.equal(await codeOf({ persons: [...ptgCall.persons, c], controllingInterests: [{ holders: ['A'], business: 'C', test: 'sole_owner' }] }),
+    'payroll_tax_group.business_unstated');
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], votingInterests: [{ holders: ['A'], corporation: 'C', percent: '51' }] })).group,
+    ['A', 'B', 'C']);
+  assert.deepEqual((await run({ persons: [...ptgCall.persons, c], commonEmployees: [['A', 'C']], exclusions: ['C'] })).excluded, ['C']);
+  assert.equal((await run({ designatedGroupEmployers: [] })).amounts.group_deduction, '0.00');
+  assert.equal(await codeOf({ excessDeductionOrder: ['B'] }), 'payroll_tax_group.excess_order_invalid');
+  assert.equal(await codeOf({ annualCalculationAllowed: true }), 'payroll_tax_group.fact_invalid');
+  assert.equal(await codeOf({ scopeConfirmed: false }), 'scope.not_confirmed');
+  // Omitted taxable wages are nil: C without them answers as C with '0'.
+  const withC = (/** @type {Record<string, string>} */ wages) => run({ persons: [...ptgCall.persons, { id: 'C', interstateWages: '0', ...wages }],
+    commonEmployees: [['A', 'C']] });
+  const omitted = await withC({});
+  assert.deepEqual([omitted.group, omitted.amounts], [['A', 'B', 'C'], (await withC({ taxableWages: '0' })).amounts]);
+  const qld = await run({ jurisdiction: 'qld', persons: [{ id: 'A', taxableWages: '1000000', interstateWages: '0' }, { id: 'B', taxableWages: '400000', interstateWages: '0' }],
+    excessDeductionOrder: ['B'] });
+  assert.deepEqual([qld.amounts.group_deduction, qld.excess_shares], ['1285714.29', [{ person: 'B', share: '285714.29' }]]);
+  assert.equal((await run({ jurisdiction: 'nt', annualCalculationAllowed: true })).period, '2026-27');
+  assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
+  // A member's interstate wages are required in every place, Victoria included, where the command takes a blank as nil.
+  await assert.rejects(run({ jurisdiction: 'vic', persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000' }] }),
+    { code: 'payroll_tax_group.fact_invalid', message: /^B's taxable wages in other states and territories are not stated: Payroll Tax Act 2007 \(Vic\)/ });
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain
+// Error naming what is wrong, never a TypeError from inside the calculator.
+test('the payroll tax grouping tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['payroll-tax-group'];
+  const without = (/** @type {Record<string, unknown>} */ base, /** @type {string} */ key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  /** @type {[unknown, RegExp][]} */
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['x', /input must be an object/],
+    [{ ...ptgCall, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(ptgCall).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'jurisdiction', 'employer', 'employedAllYear', 'persons'].map((key) => /** @type {[unknown, RegExp]} */ ([without(ptgCall, key), new RegExp(`${key} is required`)])),
+    ...['year', 'jurisdiction'].flatMap((key) => [null, 7, 'NSW', ''].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: value }, new RegExp(`${key} does not match`)]))),
+    ...[null, 7, []].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, employer: value }, /employer does not match/])),
+    ...['employedAllYear', 'annualCalculationAllowed', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1]
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: value }, new RegExp(`${key} must be true or false`)]))),
+    ...[null, {}, 'A', Array.from({ length: 51 }, (_, i) => ({ id: String(i) }))]
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: value }, /persons must be a list of at most 50/])),
+    ...[null, 'A', 7].map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: [value] }, /persons must be an object/])),
+    [{ ...ptgCall, persons: [{ taxableWages: '1' }] }, /id is required/], [{ ...ptgCall, persons: [{ id: 'A', wages: '1' }] }, /wages is not an input/],
+    ...['taxableWages', 'interstateWages'].flatMap((key) => [null, 1, '-1', '1e3', '1.001', 'NaN', '99999999999999']
+      .map((value) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, persons: [{ id: 'A', [key]: value }] }, new RegExp(`${key} does not match`)]))),
+    ...['relatedBodiesCorporate', 'commonEmployees'].flatMap((key) => /** @type {[unknown, RegExp][]} */ ([
+      [{ ...ptgCall, [key]: null }, new RegExp(`${key} must be a list`)], [{ ...ptgCall, [key]: [['A', 'B', 'C']] }, /must be a list of at most 2/],
+      [{ ...ptgCall, [key]: [[7, 'B']] }, /does not match/]])),
+    [{ ...ptgCall, controllingInterests: [{ holders: ['A'], business: 'B' }] }, /test is required/],
+    [{ ...ptgCall, controllingInterests: [{ holders: ['A'], business: 'B', test: 'guess' }] }, /test does not match/],
+    [{ ...ptgCall, controllingInterests: [{ holders: 'A', business: 'B', test: 'sole_owner' }] }, /holders must be a list/],
+    [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B' }] }, /percent is required/],
+    ...[60, '-1', '1000', '50.00001', 'NaN'].map((value) => /** @type {[unknown, RegExp]} */ (
+      [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B', percent: value }] }, /percent does not match/])),
+    ...['exclusions', 'designatedGroupEmployers', 'excessDeductionOrder'].map((key) => /** @type {[unknown, RegExp]} */ ([{ ...ptgCall, [key]: 'A' }, new RegExp(`${key} must be a list`)])),
+    [{ ...ptgCall, employer: 'Z' }, /"Z" is not a person/], [{ ...ptgCall, designatedGroupEmployers: ['A', 'B'] }, /designated group employer/],
+    [{ ...ptgCall, votingInterests: [{ holders: ['A'], corporation: 'B', percent: '0' }] }, /percent must be/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 Division 245 (compilation 268, C2026C00471), read 30 November 2026.
+const dfCall = { year: '2025-26', debts: [{ label: 'Loan', commercialDebt: true, excluded: false, value: '100.00', amountOffset: '60.00' }],
+  taxLosses: [{ label: '2023-24 tax loss', amount: '25.00' }], netCapitalLosses: [{ label: '2022-23 net capital loss', amount: '10.00' }],
+  expenditures: [{ label: 'Plant', item: 1, amount: '3.00' }], costBases: [{ label: 'Shares', amount: '50.00' }] };
+
+test('the debt forgiveness tool works the page example', async () => {
+  const r = await tools['debt-forgiveness'].execute(dfCall);
+  assert.deepEqual([r.amounts.total_net_forgiven_amount, r.amounts.cost_bases_reduced, r.cost_bases[0].remaining, r.currency, r.source],
+    ['40.00', '2.00', '48.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/debt-forgiveness/']);
+});
+
+// A debt commercial only under s 245-10(c), the choice of amounts within a class and the s 245-90 cap, each stated to the caller.
+test('the debt forgiveness tool states s 245-10(c), the choice of amounts and the refused forgone amount', async () => {
+  const tool = tools['debt-forgiveness'];
+  const debt = tool.inputSchema.properties.debts.items.properties;
+  assert.match(debt.commercialDebt.description, /\(s 245-10\(a\) to \(c\)\).* or could have been but for a provision that prevents the deduction, other than s 8-1\(2\)\(a\) to \(c\)\./);
+  assert.match(tool.description, /245-180\(1\)\(b\) also let the taxpayer choose the amount applied to each/);
+  assert.match(debt.forgoneByCreditor.description, /at most the provisional net forgiven amount.*more is refused, s 245-90\(2\)\(a\) and \(3\)\(a\)/);
+  assert.match(tool.description, /a forgoneByCreditor above nil without section24590Agreement or above the provisional net forgiven amount/);
+  const forgo = (amount) => tool.execute({ ...dfCall, debts: [{ ...dfCall.debts[0], forgoneByCreditor: amount, section24590Agreement: true }] });
+  assert.equal((await forgo('40.00')).amounts.total_net_forgiven_amount, '0.00');
+  await assert.rejects(forgo('40.01'), /forgone_by_creditor 40\.01 is more than the provisional net/);
+});
+
+// Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
+// the result or is refused, never silently dropped.
+test('each debt forgiveness tool input changes the result or is refused', async () => {
+  const tool = tools['debt-forgiveness'];
+  const run = (input) => tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const debt = (more) => ({ ...dfCall, debts: [{ ...dfCall.debts[0], ...more }] });
+  const changes = { year: [dfCall, '2026-27'], debts: [dfCall, [{ ...dfCall.debts[0], value: '200.00' }]],
+    taxLosses: [dfCall, [{ label: 'A', amount: '1.00' }]], netCapitalLosses: [dfCall, []], expenditures: [dfCall, []],
+    costBases: [dfCall, [{ label: 'Shares', amount: '1.00', associate: true }]], partnership: [dfCall, true], attributableIncome: [dfCall, true],
+    scopeConfirmed: [dfCall, false] };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  const r = await tool.execute({ year: dfCall.year, debts: dfCall.debts });
+  assert.deepEqual([r.amounts.tax_losses_reduced, r.amounts.cost_bases_reduced, r.amounts.unapplied_net_forgiven_amount, r.tax_losses],
+    ['0.00', '0.00', '40.00', []]);
+  const debtKeys = { label: 'Other', commercialDebt: false, excluded: true, value: '90.00', amountOffset: '0.00', debtors: 2, assessableIncome: '1.00',
+    deductionsReduced: '1.00', costBasesReduced: '1.00', forgoneByCreditor: '1.00' };
+  assert.deepEqual([...Object.keys(debtKeys), 'section24590Agreement'].sort(),
+    Object.keys(tool.inputSchema.properties.debts.items.properties).sort());
+  for (const [key, value] of Object.entries(debtKeys)) assert.notEqual(await run(debt({ [key]: value })), await run(dfCall), key);
+  assert.notEqual(await run(debt({ forgoneByCreditor: '1.00', section24590Agreement: true })), await run(debt({ forgoneByCreditor: '1.00' })));
+  assert.notEqual(await run({ ...dfCall, expenditures: [{ label: 'Plant', item: 8, amount: '3.00' }] }), await run(dfCall));
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain Error.
+test('the debt forgiveness tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['debt-forgiveness'];
+  const debt = (more) => ({ ...dfCall, debts: [{ ...dfCall.debts[0], ...more }] });
+  const rows = [
+    [null, /input must be an object/], [7, /input must be an object/], [{ ...dfCall, extra: 1 }, /extra is not an input/],
+    [{ ...dfCall, year: undefined }, /year is required/], [{ ...dfCall, debts: undefined }, /debts is required/],
+    ...[null, 7, '2019-20', ''].map((value) => [{ ...dfCall, year: value }, /year does not match/]),
+    [{ ...dfCall, debts: [] }, /debts must be a list of 1 to 200/],
+    [debt({ value: '-1.00' }), /value does not match/], [debt({ value: 'NaN' }), /value does not match/], [debt({ value: 5 }), /value does not match/],
+    [debt({ debtors: 0 }), /debtors must be a whole number from 1 to 100/], [debt({ debtors: 101 }), /debtors must be a whole number from 1 to 100/],
+    [debt({ label: '' }), /label/], [debt({ commercialDebt: 'yes' }), /commercialDebt must be true or false/],
+    [debt({ forgoneByCreditor: '1.00' }), /section_245_90_agreement true/],
+    [debt({ forgoneByCreditor: '41.00', section24590Agreement: true }), /provisional net forgiven amount 40\.00/],
+    [{ ...dfCall, expenditures: [{ label: 'A', item: 9, amount: '1.00' }] }, /item must be a whole number from 1 to 8/],
+    [{ ...dfCall, costBases: [{ label: 'A', amount: '1.00', associate: 'no' }] }, /associate must be true or false/],
+    [{ ...dfCall, partnership: true }, /Subdivision 245-F/], [{ ...dfCall, attributableIncome: true }, /s 245-100/],
+    [{ ...dfCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input === null || typeof input !== 'object' ? input : JSON.parse(JSON.stringify(input))).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+  }
+});
+
+// AA's Chris Co loan, the case the TOFA accruals page opens on, as the tool's arguments.
+const tofaCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['tofa-accruals'].rows[0].call[0];
+const tofaArgs = { year: tofaCase.year, start: tofaCase.start, end: tofaCase.end, intervalMonths: tofaCase.interval_months,
+  financialBenefits: tofaCase.financial_benefits, method: tofaCase.method, approximationConfirmed: false, accrualsChosen: true,
+  entityType: tofaCase.entity_type, aggregatedTurnover: tofaCase.aggregated_turnover, assets: tofaCase.assets,
+  financialAssets: tofaCase.financial_assets, qualifyingSecurity: true, thresholdFailedEarlier: false, division230Election: false, elections: [] };
+
+test('the TOFA accruals tool returns the page function\'s result for the Chris Co loan', async () => {
+  const r = await tools['tofa-accruals'].execute(tofaArgs);
+  assert.deepEqual(r, { ...calculate.tofaAccruals(tofaCase), currency: 'AUD', source: 'https://duguid.com.au/tools/business-calculators/tofa-accruals/' });
+  assert.deepEqual([r.amounts.overall_gain_or_loss, r.rates.rate_of_return_per_interval, r.intervals.length], ['10736.00', '0.200000000000', 4]);
+  // An individual omits the s 230-455 figures: a qualifying security over 12 months is inside Division 230.
+  const { aggregatedTurnover: _t, assets: _a, financialAssets: _f, ...person } = tofaArgs;
+  const own = await tools['tofa-accruals'].execute({ ...person, entityType: 'individual', accrualsChosen: false, scopeConfirmed: true });
+  assert.deepEqual([own.division_230_applies, own.amounts.first_income_year_amount], [true, '2000.00']);
+});
+
+// Every declared input is read: a change to it moves the result or is refused.
+test('every TOFA accruals tool input changes the result or is refused', async () => {
+  const tool = tools['tofa-accruals'];
+  const base = JSON.stringify(await tool.execute(tofaArgs));
+  const small = { aggregatedTurnover: '1000000', assets: '2000000', financialAssets: '500000', qualifyingSecurity: false };
+  const changed = {
+    year: { ...tofaArgs, year: '2022-23' },
+    start: { ...tofaArgs, start: '2021-07-02' },
+    end: { ...tofaArgs, end: '2026-06-30' },
+    intervalMonths: { ...tofaArgs, intervalMonths: 6 },
+    financialBenefits: { ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], { date: '2025-06-30', amount: '20000.00' }] },
+    'financialBenefits.date': { ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], { date: '2024-06-30', amount: '20736.00' }] },
+    'financialBenefits.amount': { ...tofaArgs, financialBenefits: [{ date: '2021-07-01', amount: '-10000.01' }, tofaArgs.financialBenefits[1]] },
+    method: { ...tofaArgs, method: 'straight_line' },
+    approximationConfirmed: { ...tofaArgs, method: 'straight_line', approximationConfirmed: true },
+    accrualsChosen: { ...tofaArgs, accrualsChosen: false },
+    entityType: { ...tofaArgs, entityType: 'individual' },
+    aggregatedTurnover: { ...tofaArgs, ...small, aggregatedTurnover: '100000000' },
+    assets: { ...tofaArgs, ...small, assets: '300000000' },
+    financialAssets: { ...tofaArgs, ...small, financialAssets: '100000000' },
+    qualifyingSecurity: { ...tofaArgs, ...small, qualifyingSecurity: true },
+    thresholdFailedEarlier: { ...tofaArgs, ...small, thresholdFailedEarlier: true },
+    division230Election: { ...tofaArgs, ...small, division230Election: true },
+    elections: { ...tofaArgs, elections: ['fair_value'] },
+    scopeConfirmed: { ...tofaArgs, scopeConfirmed: false },
+  };
+  const schema = tool.inputSchema.properties;
+  const declared = [...Object.keys(schema), ...Object.keys(schema.financialBenefits.items.properties).map((key) => `financialBenefits.${key}`)];
+  assert.deepEqual(Object.keys(changed).sort(), declared.sort());
+  const smallBase = JSON.stringify(await tool.execute({ ...tofaArgs, ...small }));
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    // The s 230-455 facts are read against a smaller entity's arrangement, which Division 230 leaves out.
+    assert.notEqual(out, ['aggregatedTurnover', 'assets', 'financialAssets', 'qualifyingSecurity', 'thresholdFailedEarlier',
+      'division230Election'].includes(key) ? smallBase : base, key);
+  }
+});
+
+// An agent's arguments are arbitrary JSON: each malformed, missing, null, wrong-typed, out-of-range or unknown one is
+// refused with a plain Error naming what is wrong, never a TypeError from inside the calculator.
+test('the TOFA accruals tool refuses every malformed argument with a plain message', async () => {
+  const tool = tools['tofa-accruals'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const withFlow = (item) => ({ ...tofaArgs, financialBenefits: [tofaArgs.financialBenefits[0], item] });
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['tofa', /input must be an object/], [7, /input must be an object/],
+    [{}, /year is required/], [{ ...tofaArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tofaArgs).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'start', 'end', 'intervalMonths', 'financialBenefits', 'method', 'approximationConfirmed', 'accrualsChosen', 'entityType',
+      'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'elections'].map((key) => [without(tofaArgs, key), new RegExp(`${key} is required`)]),
+    ...['year', 'start', 'end', 'method', 'entityType', 'aggregatedTurnover', 'assets', 'financialAssets'].flatMap((key) =>
+      [null, 7, 'company', '', true, [], '-1', '1e3'].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} does not match`)])),
+    ...[null, '12', 0, 13, 1.5, -1, Number.NaN, true].map((value) =>
+      [{ ...tofaArgs, intervalMonths: value }, /intervalMonths must be a whole number from 1 to 12/]),
+    ...['approximationConfirmed', 'accrualsChosen', 'qualifyingSecurity', 'thresholdFailedEarlier', 'division230Election', 'scopeConfirmed']
+      .flatMap((key) => [null, 'true', 1, 0].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
+    ...[null, 'x', {}, Array.from({ length: 362 }, () => tofaArgs.financialBenefits[0])].map((value) =>
+      [{ ...tofaArgs, financialBenefits: value }, /financialBenefits must be a list of at most 361/]),
+    [{ ...tofaArgs, financialBenefits: [] }, /financial_benefits must be a list of 2 to 361 objects/],
+    ...[null, [], 'flow', 7].map((value) => [withFlow(value), /financialBenefits must be an object/]),
+    [withFlow({ date: '2025-06-30', amount: '1.00', note: 'x' }), /note is not an input/],
+    ...['date', 'amount'].map((key) => [withFlow(without(tofaArgs.financialBenefits[1], key)), new RegExp(`${key} is required`)]),
+    ...[null, 20736, '1e3', '20736.001', ' 20736', '+20736', '99999999999999'].map((value) =>
+      [withFlow({ date: '2025-06-30', amount: value }), /amount does not match/]),
+    [withFlow({ date: '2025-06-30', amount: '0.00' }), /financial benefit 2: needs a YYYY-MM-DD date and a non-zero amount/],
+    [withFlow({ date: '2025-02-30', amount: '1.00' }), /financial benefit 2: needs a YYYY-MM-DD date/],
+    ...[null, 'x', {}, ['other'], Array.from({ length: 6 }, () => 'hedging')].map((value) =>
+      [{ ...tofaArgs, elections: value }, /elections (must be a list of at most 5|does not match)/]),
+    [{ ...tofaArgs, elections: ['hedging'] }, /A hedging election displaces or changes the accruals method/],
+    [{ ...tofaArgs, entityType: 'individual' }, /An individual's turnover and assets are not tested/],
+    [without(tofaArgs, 'assets'), /assets is required for an entity other than an individual/],
+    [{ ...tofaArgs, start: '2021-06-30' }, /start must fall in 2021-22/], [{ ...tofaArgs, end: '2025-06-29' }, /start must fall in 2021-22/],
+    [{ ...tofaArgs, start: '2021-02-30' }, /start must be a YYYY-MM-DD date/],
+    [{ ...tofaArgs, method: 'effective_interest' }, /s 230-140\(3\)/], [{ ...tofaArgs, method: 'straight_line' }, /approximation_confirmed/],
+    [{ ...tofaArgs, accrualsChosen: false }, /only if chosen or if s 230-100\(4\) applies/],
+    [withFlow({ date: '2025-06-30', amount: '10000.00' }), /net to nil/], [withFlow({ date: '2025-06-30', amount: '2560000.00' }), /-75% to 300%/],
+    [withFlow({ date: '2023-01-01', amount: '1.00' }), /falls inside an interval/], [{ ...tofaArgs, scopeConfirmed: false }, /scope/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);

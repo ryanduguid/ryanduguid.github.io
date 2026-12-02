@@ -281,6 +281,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             csvDownload.disabled = false;
             break;
           }
+          case 'consolidation-eliminations':
+            result = calculate.consolidationResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'borrowing-expenses':
             result = calculate.borrowingResult(value, aud);
             showTables(result.tables);
@@ -629,8 +633,20 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'super-benefit-tax':
             result = calculate.superBenefitTaxResult(value, aud);
             break;
+          case 'gst-food-retailer':
+            result = calculate.gstFoodResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'luxury-car-tax':
             result = calculate.luxuryCarTaxResult(value, aud);
+            break;
+          case 'thin-capitalisation':
+            result = calculate.thinCapitalisationResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'debt-forgiveness':
+            result = calculate.debtForgivenessResult(value, aud);
+            showTables(result.tables);
             break;
           case 'tourist-refund':
             result = calculate.touristRefundResult(value, aud);
@@ -713,6 +729,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             }
             break;
           }
+          case 'age-pension':
+            result = calculate.agePensionResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'help-to-buy':
+            result = calculate.helpToBuyResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
@@ -724,14 +748,32 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;
+          case 'payroll-tax-group':
+            result = calculate.payrollGroupResult(value, aud);
+            break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
+            break;
+          case 'crypto-cgt':
+            result = calculate.cryptoCgtResult(value, aud);
+            break;
+          case 'tofa-accruals':
+            result = calculate.tofaResult(value, aud);
+            showTables(result.tables);
             break;
           case 'prepayments':
             result = calculate.prepaymentsResult(value, aud);
             break;
           case 'alcohol-excise':
             result = calculate.alcoholExciseResult(value, aud);
+            break;
+          case 'deferred-revenue':
+            result = calculate.deferredRevenueResult(value, aud);
+            showTables(result.tables);
+            break;
+          case 'impairment-test':
+            result = calculate.impairmentTestResult(value, aud);
+            showTables(result.tables);
             break;
           case 'deferred-tax':
             result = calculate.deferredTaxResult(value, aud);

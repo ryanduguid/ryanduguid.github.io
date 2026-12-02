@@ -230,6 +230,40 @@ fn reads_each_row_shape_the_instrument_uses() {
 }
 
 #[test]
+fn reads_two_thirds_and_refuses_a_widthless_spacer_and_an_overlong_life() {
+    let two_thirds = "<span>8</span><span style=\"vertical-align:super\">2</span><span>/</span>\
+        <span style=\"vertical-align:sub\">3</span>";
+    let table = format!(
+        "<table>{}{HEADER}{}</table>",
+        heading("Coal mining", "(06000)"),
+        row(0, "Pumps", two_thirds, "*", "1 Jul 2008")
+    );
+    let read = parse(
+        &tables(&table, &letter(&row(0, "Signs", "10", "*", "1 Jul 2005"))),
+        &[],
+    )
+    .expect("the fixture parses");
+    let pumps = read
+        .table_a
+        .iter()
+        .flat_map(|division| &division.sections)
+        .flat_map(|section| &section.rows)
+        .find(|row| row.asset == "Pumps")
+        .expect("the row is read");
+    assert_eq!(pumps.life, life("8 2/3", 104));
+    assert_refused(&[
+        (
+            "<tr><td><p><span style=\"display:inline-block\">&#xa0;</span><span>Pumps</span></p></td><td><p>10</p></td><td><p>*</p></td><td><p>1 Jul 2008</p></td></tr>".to_owned(),
+            "a spacer's width is not in points: display:inline-block",
+        ),
+        (
+            row(0, "Pumps", "99999999999", "*", "1 Jul 2008"),
+            "life 99999999999 is too long",
+        ),
+    ]);
+}
+
+#[test]
 fn refuses_rows_it_cannot_read() {
     let cases = [
         (

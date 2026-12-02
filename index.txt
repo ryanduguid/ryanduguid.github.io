@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/
 
-> Ryan Duguid’s 92 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.
+> Ryan Duguid’s 103 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.
 
 # Tools for Australian accountants
 
@@ -12,7 +12,7 @@ Explore the cash flow example
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 28 November 2026.
+Last reviewed 1 December 2026.
 
 ## Compare profit with cash flow
 
@@ -40,7 +40,7 @@ Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumb
 
 Each tool runs on a fictional example first and keeps its working visible.
 
-- 71 business calculators (GST, FBT, CGT, duty, payroll tax)
+- 82 business calculators (GST, FBT, CGT, duty, payroll tax)
 - 19 individual tax, pay and super calculators
 - Depreciation rates (7,430 ATO effective lives)
 - Use accounting functions in Excel
@@ -77,15 +77,15 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.8.2 30 November 2026
 - Aus Accounting MCP v0.14.0 30 November 2026
 - Workpaper Review Gate v1.1.0 25 November 2026
-- Trust distribution worksheets for professional review v1.0.0 25 November 2026
 
 ## Links
 
 - Explore the cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
-- 71 business calculators (GST, FBT, CGT, duty, payroll tax): https://duguid.com.au/tools/business-calculators/
+- 82 business calculators (GST, FBT, CGT, duty, payroll tax): https://duguid.com.au/tools/business-calculators/
 - 19 individual tax, pay and super calculators: https://duguid.com.au/tools/individual-tax/
 - Depreciation rates (7,430 ATO effective lives): https://duguid.com.au/tools/depreciation-rates/
 - Use accounting functions in Excel: https://duguid.com.au/tools/ozzit/
@@ -104,5 +104,5 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- Subcontractor ledger skills for construction and mining v0.8.2: https://duguid.com.au/tools/subcontractor-ledgers/
 - Aus Accounting MCP v0.14.0: https://duguid.com.au/tools/australian-tax-ai-agents/
-- Trust distribution worksheets for professional review v1.0.0: https://duguid.com.au/tools/trust-distributions/

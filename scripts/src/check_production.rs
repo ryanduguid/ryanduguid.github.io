@@ -285,7 +285,7 @@ impl Delivered {
             .with_config()
             .limit(u64::MAX)
             .read_to_vec()
-            .map_err(|e| node::fetch_failure(&e).0.to_owned())?;
+            .map_err(|e| node::fetch_failure(&e).0.to_owned())?; // LCOV_EXCL_LINE: needs the network: a live response body that fails mid-read
         let text = String::from_utf8_lossy(&bytes);
         Ok(text.strip_prefix('\u{FEFF}').unwrap_or(&text).to_owned())
     }

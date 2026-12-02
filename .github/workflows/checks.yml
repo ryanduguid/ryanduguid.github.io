@@ -20,7 +20,21 @@ concurrency:
 # the compiler that RUST_TOOLCHAIN installs.
 env:
   CARGO_TERM_COLOR: never
-  RUST_TOOLCHAIN: "1.99"
+  RUST_TOOLCHAIN: "1.100"
+  # Stable Rust has no coverage(off), so both Rust coverage steps drop from their
+  # LCOV report each source line marked "// LCOV_EXCL_LINE: <reason>": lines that
+  # cannot run in a passing suite, need the network or need a full stderr. Run it
+  # from scripts/ as: awk "$LCOV_EXCL_LINE" in.lcov > out.lcov
+  LCOV_EXCL_LINE: |
+    /^SF:/ {
+      split("", skip); file = "../" substr($0, 4); n = 0
+      while ((getline text < file) > 0) { n++; if (index(text, "LCOV_EXCL_LINE")) skip[n] = 1 }
+      close(file)
+    }
+    /^DA:/ { split(substr($0, 4), da, ","); if ((da[1] + 0) in skip) { lf++; if (da[2] + 0 > 0) lh++; next } }
+    /^LF:/ { $0 = "LF:" (substr($0, 4) - lf); lf = 0 }
+    /^LH:/ { $0 = "LH:" (substr($0, 4) - lh); lh = 0 }
+    { print }
 
 jobs:
   coal-lsl-service:
@@ -248,7 +262,7 @@ jobs:
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools
       - name: Install the pinned cargo-llvm-cov
-        uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.90.7
+        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-llvm-cov@0.9.1
           fallback: none
@@ -270,6 +284,8 @@ jobs:
             echo "::error::Coverage source is outside the repository"
             exit 1
           fi
+          awk "$LCOV_EXCL_LINE" "$report" > "$report.kept"
+          mv "$report.kept" "$report"
       - name: Keep the Windows coverage report for the Codecov upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -378,7 +394,7 @@ jobs:
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools
       - name: Install the pinned cargo-llvm-cov
-        uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.90.7
+        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-llvm-cov@0.9.1
           fallback: none
@@ -400,6 +416,8 @@ jobs:
             echo "::error::Coverage source is outside the repository"
             exit 1
           fi
+          awk "$LCOV_EXCL_LINE" "$GITHUB_WORKSPACE/coverage-rust.lcov" > coverage-rust.kept
+          mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
       # The calculator engines' Node suites, as check_site runs them, plus
       # super-lump-sum-options, which only mutation-check runs. Page modules that
       # only the browser tests load are not measured here. c8 merges the test

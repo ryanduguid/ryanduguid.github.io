@@ -46,6 +46,10 @@ The exceptions are a working holiday maker with no other assessable income and t
 
 The calculator covers one individual’s own return for 2020-21 to 2025-26. It does not cover a return as a trustee, partner, agent or ship’s master, a company or other full self-assessment taxpayer, or a substituted accounting period. No instrument for 2026-27 had been made when the calculator was built, so that year is refused. It does not decide your residency or test the conditions it takes as your answers, and it does not apply the separate instrument for parents liable for or entitled to child support: a parent the main instrument does not require to lodge is told to check that one. It does not say whether lodging would be worthwhile: you may still lodge, for example to get a refund of tax withheld, and the ATO may ask you to lodge. A registered tax agent’s lodgment program may allow a later date than 31 October.
 
+## Worked example
+
+An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

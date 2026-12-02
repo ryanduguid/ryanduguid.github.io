@@ -74,7 +74,8 @@ export function fieldErrorMessage(control) {
   if (validity.valueMissing) {
     const calendar = calendarType(control);
     if (calendar) return `Enter a ${calendar}.`;
-    return control.type === 'number' ? 'Enter an amount.' : 'Enter a value.';
+    if (control.type === 'number') return 'Enter an amount.';
+    return control.type.startsWith('select') ? 'Choose an option.' : 'Enter a value.';
   }
   if (validity.badInput) return 'Enter a number using digits only.';
   const dateRange = dateOutOfRange(control);

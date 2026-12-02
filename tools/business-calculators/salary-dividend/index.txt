@@ -34,6 +34,10 @@ The calculator assumes the whole profit is paid out in the year. Profit kept in 
 
 It does not cover salary sacrifice, other concessional contributions, work-related deductions, reportable fringe benefits, net investment losses, family trust distribution tax income, a released first home super saver amount, a super lump sum taxed at 0%, the low income super tax offset, the Medicare levy surcharge, study loan repayments, a spouse or dependants, a non-resident owner, more than one owner, or income years before 2021-22. Super counts at its value after tax, though it stays in the fund until retirement. Have a registered tax agent review the arrangement before relying on a result.
 
+## Worked example
+
+For 2026-27, a company with $200,000.00 of profit, a base rate entity this year and on last year's figures, pays its owner a $100,000.00 salary and $12,000.00 of super guarantee, pays $22,000.00 of company tax and pays out $66,000.00 as a fully franked dividend. The owner, an Australian resident with private patient hospital cover, no other income and no work-related deductions, takes the standard deduction under section 25-130 and adds the $22,000.00 franking credit under section 207-20, for a taxable income of $187,000.00. Income tax at the resident rates and the Medicare levy on that, less the franking credit as a tax offset, come to $32,000.00, so the owner keeps $134,000.00 in cash, and the super keeps $10,200.00 after the fund's contributions tax of $1,800.00: $144,200.00 in all. All salary would keep $146,463.02 and all dividends $140,130.00; a salary of $178,571.43 keeps the most, $146,463.02. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -41,7 +45,7 @@ Each row is a test: scripts/business-calculators.test.mjs runs this calculator o
 Boundary cases: Salary against dividends calculator
 
 Case | Inputs | Result
-The page’s example: a $200,000 profit, half as salary | 2026-27, profit $200,000.00, 25% company, salary $100,000.00, other income $0.00 | Super guarantee $12,000.00, company tax $22,000.00, dividend $66,000.00, franking credit $22,000.00, owner’s tax $32,000.00, super tax $1,800.00, cash kept $134,000.00, super kept $10,200.00, kept in all $144,200.00, all salary keeps $146,463.02, all dividends keep $140,130.00, best salary $178,571.43, best keeps $146,463.02
+The page’s example: a $200,000 profit, half as salary | 2026-27, profit $200,000.00, 25% company, salary $100,000.00, other income $0.00 | Super guarantee $12,000.00, company tax $22,000.00, dividend $66,000.00, franking credit $22,000.00, taxable income $187,000.00, owner’s tax $32,000.00, super tax $1,800.00, cash kept $134,000.00, super kept $10,200.00, kept in all $144,200.00, all salary keeps $146,463.02, all dividends keep $140,130.00, best salary $178,571.43, best keeps $146,463.02
 All dividends: the franking credit hands back the company tax | 2026-27, profit $200,000.00, 25% company, salary $0.00, other income $0.00 | Super guarantee $0.00, company tax $50,000.00, dividend $150,000.00, franking credit $50,000.00, owner’s tax $9,870.00, super tax $0.00, cash kept $140,130.00, super kept $0.00, kept in all $140,130.00, all salary keeps $146,463.02, all dividends keep $140,130.00, best salary $178,571.43, best keeps $146,463.02
 Salary at the 2026-27 super guarantee base, with Division 293 tax | 2026-27, profit $600,000.00, 25% company, salary $270,830.00, other income $0.00 | Super guarantee $32,499.60, company tax $74,167.60, dividend $222,502.80, franking credit $74,167.60, owner’s tax $157,957.40, super tax $9,749.88, cash kept $335,375.40, super kept $22,749.72, kept in all $358,125.12, all salary keeps $358,125.12, all dividends keep $352,130.00, best salary $270,830.00, best keeps $358,125.12
 Past the super guarantee base, more salary keeps no more: the best is the base | 2025-26, profit $400,000.00, 25% company, salary $0.00, other income $0.00 | Super guarantee $0.00, company tax $100,000.00, dividend $300,000.00, franking credit $100,000.00, owner’s tax $54,138.00, super tax $0.00, cash kept $245,862.00, super kept $0.00, kept in all $245,862.00, all salary keeps $250,962.00, all dividends keep $245,862.00, best salary $250,000.00, best keeps $250,962.00
@@ -52,7 +56,7 @@ Under the tax-free threshold all dividends keep the most, as the credit is refun
 A company at 30% in 2021-22, with the low and middle income tax offset | 2021-22, profit $41,000.00, 30% company, salary $20,000.00, other income $0.00 | Super guarantee $2,000.00, company tax $5,700.00, dividend $13,300.00, franking credit $5,700.00, owner’s refund $2,418.00, super tax $300.00, cash kept $35,718.00, super kept $1,700.00, kept in all $37,418.00, all salary keeps $37,467.19, all dividends keep $37,348.00, best salary $35,000.00, best keeps $37,470.50
 A salary whose super guarantee the profit cannot pay is refused | 2026-27, profit $100,000.00, 25% company, salary $95,000.00, other income $0.00 | Refused: enter a salary of no more than $89,285.71: the profit also pays its super guarantee
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -69,6 +73,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/

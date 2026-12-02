@@ -52,7 +52,7 @@ test('current tool routes lead to maintained component source and support', asyn
 });
 
 test('adoption routes survive sharing, reload and browser history', async ({ page }) => {
-  for (const route of ['none', 'claude', 'codex', 'skills', 'github']) {
+  for (const route of ['none', 'claude', 'codex', 'skills']) {
     await page.goto(`/?source=shared#adopt-${route}`);
     await expect(page).toHaveURL(new RegExp(`/tools/australian-tax-ai-agents/\\?source=shared#adopt-${route}$`));
     await expect(page.locator(`#adopt-${route}`)).toBeChecked();
@@ -67,6 +67,9 @@ test('adoption routes survive sharing, reload and browser history', async ({ pag
     expect(bounds.copyButtonRight, `${route} copy button`).toBeLessThanOrEqual(bounds.viewportWidth);
   }
   await page.goto('/tools/australian-tax-ai-agents/#install');
+  await expect(page.locator('.adopt-input')).toHaveCount(4);
+  expect(await page.locator('.adopt-input').evaluateAll((inputs) => inputs.map((el) => el.id)))
+    .toEqual(['adopt-none', 'adopt-claude', 'adopt-codex', 'adopt-skills']);
   await expect(page.locator('#adopt-none')).toBeChecked();
   // Position each label before clicking so WebKit cannot scroll it between pointer events.
   await page.locator('label[for="adopt-codex"]').evaluate((label) => label.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -101,7 +104,7 @@ test('task shortcuts expose Excel compatibility and both browser calculator rout
     .toHaveAttribute('href', '/examples/profit-vs-cash-flow/');
   const excel = page.locator('.task-routes a[href="/tools/ozzit/"]');
   await expect(excel).toContainText('Microsoft 365 or Excel 2024 or later');
-  await expect(page.getByRole('link', { name: '71 business planning calculators', exact: true }))
+  await expect(page.getByRole('link', { name: '82 business planning calculators', exact: true }))
     .toHaveAttribute('href', '/tools/business-calculators/');
   await excel.click();
   await expect(page).toHaveURL(/\/tools\/ozzit\/$/);

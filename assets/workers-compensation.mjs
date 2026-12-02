@@ -274,7 +274,8 @@ export function workersCompensation(x) {
     throw new Error(`There is no apprentice deduction for ${WC_SCHEMES[x.place].name} here: enter 0 apprentice wages${x.place === 'AU-VIC' ? ', and leave exempt apprentice and trainee pay out of the remuneration' : ''}.`);
   }
   // icare takes the incentive off 'after premium payable is calculated' without saying whether before
-  // or after GST, and SIRA's Guidelines, which would settle it, were not readable on 24 November 2026.
+  // or after GST, and SIRA's Guidelines cl 6.10 (read 30 November 2026) set the rebate at no less than
+  // apprentice wages times the employer premium rate without mentioning GST.
   if (x.place === 'AU-NSW' && apprentice > 0n) {
     throw new Error('icare discounts the apprentice incentive ‘after premium payable is calculated’ and does not say whether before or after GST: use the renewal notice.');
   }

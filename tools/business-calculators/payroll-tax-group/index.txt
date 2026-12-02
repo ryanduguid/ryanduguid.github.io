@@ -1,0 +1,112 @@
+# Payroll tax grouping calculator: the group deduction
+
+Source: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+
+> Find the payroll tax group an employer belongs to in any state or territory for 2026-27, and the single threshold deduction the designated group employer claims.
+
+# Payroll tax grouping calculator
+
+Which businesses form a payroll tax group, and the single deduction the group shares.
+
+Published 30 November 2026. Last checked 30 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A payroll tax group for 2026-27, wages paid all year Person A Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person B Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person C (optional) Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Person D (optional) Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
+
+Enter each business’s taxable wages in the state or territory and its wages in other states for 2026-27, entering 0 where it paid none there; leave a business blank to leave it out.
+
+## How the members are linked
+
+A percentage test passes above 50%; a votes link counts for tracing interests through chains of corporations. Each Act’s section for each kind of link is in the sources.
+
+Link 1 Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+Link 2 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+## Links 3 and 4 (optional)
+
+Leave the kind of link at No link to skip it.
+
+Link 3 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+Link 4 (optional) Kind of linkNo link Related bodies corporate Share employees From controls the business of to From holds votes in to, a corporation FromPerson A Person B Person C Person D ToPerson A Person B Person C Person D Control test, for a control linkVotes attached to voting shares, percent Voting power of the directors, percent Board members, percent Partnership capital, percent Partnership profits, percent Beneficial interests in a trust, percent Controls the board’s composition Directors act on its directions An object of a discretionary trust Sole owner of the business Percent, for a percentage test or votes
+
+## The state or territory and the group’s settings
+
+State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
+
+The employer asking Person A Person B Person C Person D
+
+Designated group employer None designated Person A Person B Person C Person D
+
+Excluded by the commissioner No one Person A Person B Person C Person D
+
+Queensland: excess deduction to No one nominated Person A Person B Person C Person D
+
+Northern Territory: annual calculation allowed in writing No Yes
+
+Calculate
+
+The group is worked from the links you enter, as the Act groups them; the commissioner can exclude a member but not one that is a related body corporate of another. The designated group employer alone claims the group’s deduction. With none designated, no member claims it, except in Western Australia, where the group does; a South Australian group with none is refused.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, 2026-27, wages all year; employer A; taxable wages A $2,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A. Group taxable wages in the jurisdiction (GTW) $3,000,000.00 Group interstate wages (GIW) $1,000,000.00 Group Australian wages (GTW + GIW) $4,000,000.00 Deduction on the group’s Australian wages $1,200,000.00 That deduction shared by GTW over the Australian wages $900,000.00 The group’s single deduction $900,000.00 The group is A, B: A, B by related bodies corporate (Payroll Tax Act 2007 (NSW) s 70). A is the designated group employer and alone deducts it.
+
+## How the payroll tax grouping calculator works
+
+The calculator finds the payroll tax group an employer belongs to in one state or territory for the whole of 2026-27, and the single deduction the group shares. Businesses are grouped when they are related bodies corporate, share employees, or one controls another (more than 50% of the votes, capital, profits or trust interests, or control of the board), with control passed along chains and interests traced through chains of corporations. Groups that share members merge, and a smaller group whose members together control a business takes that business in. The group’s deduction is worked on the group’s wages as if it were one employer: the jurisdiction’s deduction on the group’s Australian wages, shared by its taxable wages there over its Australian wages. The designated group employer alone claims it. Everywhere but Queensland, nothing is payable when the group’s wages in Australia are not more than the threshold: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil. In Queensland the designated group employer takes the deduction up to its own wages and the excess goes to the member you nominate. In Tasmania, above $2,000,000, the designated group employer also deducts the group’s share of the top bracket.
+
+The tests hold the worked figures of the payroll-tax-group command in the australian-accounting tax engine and agree with it on 762 of 771 cases. On the other 9, groups in Victoria, South Australia and the ACT at or under the threshold, the engine does not yet free the members and the page follows the Act. In Victoria, A with $1,400,000 and B with $600,000 share a $1,000,000 deduction. In Queensland, A ($1,000,000, designated) and B ($400,000) share $1,285,714.29: A takes $1,000,000.00 and B the $285,714.29 excess. In Western Australia, A with $800,000 and B with $700,000 that share employees get $923,076.92, designated or not. In New South Wales, A with $700,000 and B with $400,000 are under the threshold, so neither is liable; so too in Victoria, A with $500,000 (designated) and B with $400,000. This calculator opens on a New South Wales group with $1,000,000 of wages in other states.
+
+## What the payroll tax grouping calculator does not cover
+
+The calculator works the group and its deduction from the links you enter. It does not decide which payments are taxable wages, whether a link exists or whether the commissioner would exclude a member, and does not cover:
+
+- a member that paid wages for only part of 2026-27, or a group formed or ended during the year;
+- the payroll tax itself, Victoria’s regional rate, and exemptions, rebates and discounts: use the payroll tax calculator for one employer’s tax;
+- control held by 2 or more people together, which the page takes one holder at a time (its WebMCP tool takes several);
+- the Northern Territory’s Schedule 2 clause 14 and Tasmania’s top bracket tax under Schedule 1 clause 9B(2), beyond the deduction;
+- in New South Wales, the grouping of a successor with a former entity influenced by the same third party (illegal phoenix operators, section 74A), and its bar on excluding a member grouped that way (section 79(8));
+- whether the designated group employer you name was validly designated (in Victoria, for one, section 80 needs the commissioner’s approval and a qualified member);
+- a commissioner’s determination of a member’s share, any year other than 2026-27, and more than 4 businesses or links.
+
+Confirm the figure with the revenue office or a registered tax agent before relying on it.
+
+## Worked example
+
+Company A, with $2,000,000 of taxable wages in New South Wales and $0 in other states, and company B, with $1,000,000 there and $1,000,000 in other states, are related bodies corporate, each paying wages for the whole of 2026-27. A, the designated group employer, alone deducts the group’s $900,000: the $1,200,000 threshold on the group’s Australian wages, shared by its $3,000,000 of New South Wales wages over its $4,000,000 of Australian wages. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Payroll tax grouping calculator
+
+Case | Inputs | Result
+New South Wales: $1,200,000 shared by $3,000,000 of $4,000,000 | New South Wales, 2026-27, wages all year; employer A; taxable wages A $2,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group A, B, deduction on Australian wages $1,200,000.00, group deduction $900,000.00, taxable wages $3,000,000.00, Australian wages $4,000,000.00
+New South Wales: $1,200,000.00 of group Australian wages, no member liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $0.00
+New South Wales: $1,200,000.01 of group Australian wages, liable | New South Wales, 2026-27, wages all year; employer A; taxable wages A $1,100,000.00, B $0.00 (and $100,000.01 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,099,999.99
+Victoria: the $1,000,000 deduction, wages under $3,000,000 | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,400,000.00, B $600,000.00; A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00
+Victoria: half the wages above $3,000,000 phased out | Victoria, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Group deduction $500,000.00
+Queensland: the excess over A’s wages to B | Queensland, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $400,000.00; A and B related bodies corporate; designated group employer A; excess to B | Group deduction $1,285,714.29, designated group employer’s deduction $1,000,000.00, excess $285,714.29
+Western Australia: common employees, no designated group employer | Western Australia, 2026-27, wages all year; employer A; taxable wages A $800,000.00, B $700,000.00; A and B share employees; designated group employer none | Group deduction $923,076.92
+Tasmania: the top bracket share above $2,000,000 | Tasmania, 2026-27, wages all year; employer A; taxable wages A $3,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A | Group deduction $1,000,000.00, top bracket deduction $1,600,000.00
+Tracing: 40% direct and 15% through C (half of C’s 30%), grouped | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 40% of the votes in B; A holds 50% of the votes in C; C holds 30% of the votes in B; designated group employer A | Group A, B
+Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victoria, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00, C $1,000,000.00; A holds 35% of the votes in B; A holds 50% of the votes in C; C holds 15% of the votes in B; designated group employer A | Refused: a is not a member of a group on these facts: use payroll-tax
+South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
+The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
+
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

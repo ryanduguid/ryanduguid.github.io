@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 
 Foreign purchaser duty and land tax surcharges in each state and territory, with its own test of who is foreign.
 
-Published 18 November 2026. Last checked 19 November 2026.
+Published 18 November 2026. Last checked 30 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -50,17 +50,21 @@ A company is foreign when it is incorporated outside Australia, or foreign perso
 
 A discretionary trust is foreign in New South Wales if a foreign person could benefit, now or by amending the deed (section 104JA); in Victoria and Tasmania if foreign persons could be given more than 50%, or 50% or more, of the capital; in Queensland if foreign takers in default hold 50% or more; in Western Australia if a foreign person controls it, as a foreign trustee or appointor does, or foreign takers in default hold 50% or more; in South Australia if a trustee, appointor, named object or taker in default is foreign; and in the ACT only if a named foreign beneficiary could receive 50% or more. Victorian land tax looks only at named (specified) beneficiaries who are absentees.
 
+## New South Wales discretionary trusts under the transitional rules
+
+The foreign buyer surcharge calculator treats a New South Wales discretionary trust a foreign person could benefit from, now or by amending the deed, as foreign for both surcharges, and does not apply 2 transitional exemptions. The exemptions are in Schedule 1, clause 139(3) and (4), of the Duties Act 1997 for duty, and Schedule 2, clause 66(3) and (4), of the Land Tax Management Act 1956 for land tax, which apply section 5D of the Land Tax Act 1956. A trust that had no potential foreign beneficiary immediately before section 104JA or section 5D commenced is not foreign, even if its deed could be amended to admit one. Nor is the trustee of an Australian testamentary trust whose deceased was not a foreign person, even if a foreign person can benefit from it now, where the will or codicil was executed, or a court order varying it was made, on or before 31 December 2020, or the deceased died intestate before, or within 2 years after, that section commenced. For land tax, a testamentary trust is also not foreign where the land is assessed as if the deceased still lived in it as their principal place of residence. Where an exemption applies, the surcharge is nil, not the figure shown.
+
 ## What the foreign buyer surcharge calculator leaves to you
 
 The FIRB fee is the 2026-27 fee for one application to acquire residential land, which FIRB indexes each 1 July. The calculator does not decide whether the buyer is a foreign person under the Foreign Acquisitions and Takeovers Act 1975, whether an exception to the ban on established dwellings applies, or the lower fee rules, exemption certificates, fee waivers and the fees for agricultural and commercial land. The comparison leaves out land tax, since the land value entered is the buyer’s land in the chosen state or territory only.
 
 The calculator does not decide exemptions, refunds or ex gratia relief, which each Commissioner grants on application. Among them are Australian-based developers and build to rent in New South Wales and Victoria, exempt permanent residents who live in the home in New South Wales, significant contributors and large developers in Queensland, and refunds when a buyer stops being foreign within 12 months in South Australia. When one is sought, it refuses. It also refuses a partner (provisional) or retirement visa holder, whom the revenue offices treat differently, and does not trace interests through other companies and trusts or decide who is an associate.
 
-Not covered: landholder and corporate trustee acquisitions; concessions on general duty; Queensland’s absentee land tax rates, which replace the general rates; Victorian trust surcharge rates; control of a Western Australian discretionary trust by a foreign person other than its trustee or appointor, such as one whose consent a distribution needs; control of a Victorian company through its board or through influence the Commissioner finds, rather than through shares or votes; a Victorian beneficiary nomination for trust land bought before 2006, under which the surcharge starts at $50,000 rather than $25,000; joint land tax assessments; property converted to residential use later; and a surcharge charged again when a buyer becomes foreign within 3 years. The transfer duty calculator and the land tax calculator work the general duty with first home concessions and the general land tax. Confirm the result with the revenue office or a registered adviser before relying on it.
+Not covered: landholder and corporate trustee acquisitions; concessions on general duty; Queensland’s absentee land tax rates, which replace the general rates; the New South Wales transitional rules for discretionary trusts, set out above; Victorian trust surcharge rates; control of a Western Australian discretionary trust by a foreign person other than its trustee or appointor, such as one whose consent a distribution needs; control of a Victorian company through its board or through influence the Commissioner finds, rather than through shares or votes; a Victorian beneficiary nomination for trust land bought before 2006, under which the surcharge starts at $50,000 rather than $25,000; joint land tax assessments; property converted to residential use later; and a surcharge charged again when a buyer becomes foreign within 3 years. The transfer duty calculator and the land tax calculator work the general duty with first home concessions and the general land tax. Confirm the result with the revenue office or a registered adviser before relying on it.
 
 ## Worked example
 
-As at 19 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
+As at 30 November 2026, a foreign individual holding a temporary visa, or none, who buys $1,000,000 of residential property in New South Wales pays $90,000 of surcharge purchaser duty at 9%. Holding $1,200,000 of residential land, they pay $60,000 of surcharge land tax a year. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -93,7 +97,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the 71 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -109,4 +113,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- 71 business calculators: https://duguid.com.au/tools/business-calculators/
+- 82 business calculators: https://duguid.com.au/tools/business-calculators/

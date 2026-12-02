@@ -46,13 +46,6 @@ pub const AUTHORITY_URLS: [(&str, &str); 2] = [
 ];
 pub const CODEX_MCP_INSTALL_PATTERN: &str =
     r"\bcodex\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b";
-pub const GITHUB_AGENT_SKILLS_URL: &str = "https://github.com/yungSNAT/github-agent-skills";
-pub const GITHUB_AGENT_SKILLS_BOUNDARY: &str = "github-agent-skills gives Codex and Claude Code the GitHub maintenance workflows this portfolio uses, and keeps the fictional-data and human review boundaries.";
-pub const GITHUB_AGENT_SKILLS_INSTALL_PATTERN: &str = concat!(
-    r"\bgit\s+clone\s+https://github\.com/yungSNAT/github-agent-skills\.git\s+",
-    r"cd\s+github-agent-skills\s+rustup\s+toolchain\s+install\s+",
-    r"cargo\s+run\s+--manifest-path\s+tools/github-skills/Cargo\.toml\s+--locked\s+--\s+validate-skills\s+--strict\b"
-);
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\bgit\s+clone\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
     r"accounting-skills-release\s+git\s+-C\s+accounting-skills-release\s+checkout\s+",
@@ -61,12 +54,11 @@ pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\./accounting-skills-release\s+--agent\s+codex\s+claude-code\s+",
     r"--skill\s+'\*'\s+--yes\s+--copy\b"
 );
-pub const PRIMARY_INSTALL_PATTERNS: [&str; 5] = [
+pub const PRIMARY_INSTALL_PATTERNS: [&str; 4] = [
     r"\bclaude\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b",
     CODEX_MCP_INSTALL_PATTERN,
     STABLE_SKILLS_INSTALL_PATTERN,
     r"\bnpx\s+--yes\s+skills@1\.5\.22\s+add\s+ryanduguid/australian-accounting-skills\b",
-    GITHUB_AGENT_SKILLS_INSTALL_PATTERN,
 ];
 pub const RETIRED_GITHUB_SOURCE_INSTALL_PATTERN: &str = concat!(
     r"\bclaude\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+--from\s*",
@@ -734,7 +726,7 @@ pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     ("Review my work", &["/about/", "/evidence/"]),
 ];
 pub const HOMEPAGE_ANCHORS: [&str; 2] = ["adopt", "verify"];
-pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 92 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (165 Excel LAMBDA functions) and Aus Accounting MCP, with primary sources visible.";
+pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 103 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (165 Excel LAMBDA functions) and Aus Accounting MCP, with primary sources visible.";
 pub const EVIDENCE_HEADING: &str = "Evidence behind the tools";
 pub const EVIDENCE_OPENING: &str = "Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.";
 pub const HOMEPAGE_REQUIRED_TEXT: [&str; 3] = [
@@ -743,7 +735,7 @@ pub const HOMEPAGE_REQUIRED_TEXT: [&str; 3] = [
     "Try each tool with fictional data first",
 ];
 pub const HOMEPAGE_TITLE: &str = "Ryan Duguid: Tools for Australian accountants";
-pub const HOMEPAGE_DESCRIPTION: &str = "Ryan Duguid\u{2019}s 92 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.";
+pub const HOMEPAGE_DESCRIPTION: &str = "Ryan Duguid\u{2019}s 103 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.";
 pub const HOMEPAGE_REQUIRED_HREFS: [&str; 4] = [
     "/evidence/",
     "/examples/profit-vs-cash-flow/",

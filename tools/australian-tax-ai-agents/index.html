@@ -60,7 +60,7 @@ tool: australian-tax-ai-agents
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and 148 tax and super worksheet kinds with the calculators executable.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="30 November 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="1 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#install">Adopt Aus Accounting MCP</a>
@@ -196,7 +196,7 @@ tool: australian-tax-ai-agents
     <p>Release <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0">v0.9.0</a> requires Python 3.14 or later; v0.3.0 remains available for Python 3.11 to 3.13 and v0.2.12 for Python 3.10. Since v0.2.8 it has added contribution cap, account-based pension minimum, study and training support loan repayment, Schedule 8 study loan withholding, annual Medicare levy, low income tax offset and Division 293 worksheets, bringing the total to 14, and pins newer engine releases; v0.3.0 moves Division 7A review to 0.2.0, which finishes a review with an extremely large remaining term instead of hanging. It can also search and read ATO rulings from a point-in-time local copy you configure, and its benchmark comparison adds the labour, rent and motor vehicle ranges from the ATO’s industry pages, which never set the key ratio. Release v0.6.0 adds two GST review tools from the new gst-review engine: one gives each coded bank line a review state against the supplied GST registration dates, and the other compares lodged G1, G2, G3, G10, G11, 1A and 1B figures with the ledger for each period on the cash or accruals basis. Neither classifies a supply or prepares, revises or lodges a BAS. It also pins the Apache-2.0 releases of the Payday Super, benchmark and Division 7A engines, which change no check, comparison or review. The annual Medicare levy worksheet does not adjust payroll withholding. Release v0.7.0 adds lodgment due-date lookup and a bundled-data freshness report; missing facts or recorded periods remain UNKNOWN. Release v0.7.1 changes no tool output except <code>engine_version</code>. Release v0.8.0 moves to the Ryan Duguid Public Attribution Licence 1.0 and adds 3 tools, bringing the total to 25: a reviewed ATO rate or threshold for a date, quoted from its ATO page, and ABN and ACN check-digit tests that contact no register. Its searches now match whole words only, and the rate search leaves out superseded rows unless <code>in_force_only</code> is false. Its Payday Super tools refuse a contribution marked <code>returned_by_fund</code>, because the pinned checker cannot assess returns. They do not detect a return, so every <code>ON_TIME</code> verdict carries a caveat that returned contributions were not assessed. Those changes are outside this guide’s v0.2.8 worked example.</p>
     <p>Release v0.9.0 pins payday-super-checker 0.2.3, ato-benchmark-compare 0.2.2 and australian-tax-calculators 0.2.0. The pinned v0.2.8 example ranks local legislation search results best first and reads long provisions in parts.</p>
     <div class="install-band">
-      <h3>Five ways to try it</h3>
+      <h3>Four ways to try it</h3>
       <p>Start with the <a href="/examples/profit-vs-cash-flow/">Excel cash flow example</a> or <a href="/tools/coal-lsl-levy/">browser calculator</a>. Firms using Claude Code or Codex can use the commands below. An MCP server gives an AI assistant access to a defined set of tools.</p>
       <div class="adopt-chooser" role="group" aria-label="Adoption routes">
         <input class="adopt-input" type="radio" name="adopt-route" id="adopt-none" checked="checked" />
@@ -235,18 +235,6 @@ tool: australian-tax-ai-agents
             <pre tabindex="0" role="region" aria-label="Development skills install command"><code><span class="cmd">npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills</span></code></pre>
           </details>
         </div>
-        <input class="adopt-input" type="radio" name="adopt-route" id="adopt-github" />
-        <label class="adopt-tab" for="adopt-github">GitHub workflows</label>
-        <div class="adopt-panel">
-          <p>github-agent-skills gives Codex and Claude Code the GitHub maintenance workflows this portfolio uses, and keeps the fictional-data and human review boundaries.</p>
-          <p class="install-needs">Needs Git and rustup for validation. Development checkout: clones the default branch, not a tagged release.</p>
-          <pre tabindex="0" role="region" aria-label="GitHub maintenance workflows install commands"><code><span class="comment"># GitHub maintenance workflows for Codex and Claude Code: https://github.com/yungSNAT/github-agent-skills</span>
-<span class="cmd">git clone https://github.com/yungSNAT/github-agent-skills.git</span>
-<span class="cmd">cd github-agent-skills</span>
-<span class="cmd">rustup toolchain install</span>
-<span class="cmd">cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict</span></code></pre>
-          <p>A fresh clone includes both runtime copies and needs no synchronisation. For another project, copy <code>.claude/skills/</code> for Claude Code or <code>.agents/skills/</code> for Codex into that project’s matching directory.</p>
-        </div>
       </div>
     </div>
     <h3>Pinned and unpinned installs</h3>
@@ -259,7 +247,7 @@ tool: australian-tax-ai-agents
       reproduces release 0.2.8, and each <a href="/evaluate/">evaluation</a>
       keeps the release it was run against.
     </p>
-    <p>The Skills commands pin the installer to version 1.5.22. The primary Skills installation uses the Apache-licensed v0.4.0 tag. The current Skills release is <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1">v0.8.1</a>, published on 25 November 2026, with 112 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills and GitHub workflow commands install the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.</p>
+    <p>The Skills commands pin the installer to version 1.5.22. The primary Skills installation uses the Apache-licensed v0.4.0 tag. The current Skills release is <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2">v0.8.2</a>, published on 30 November 2026, with 113 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.</p>
     <p>
       aus-accounting-mcp is published on PyPI and from its source repository.
       <a href="https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp">Source on GitHub</a>,
@@ -341,7 +329,7 @@ tool: australian-tax-ai-agents
       "description": "Guide to Aus Accounting MCP v0.2.8 and published v0.14.0, with worksheet scope, GST review and installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -378,7 +366,7 @@ tool: australian-tax-ai-agents
       "description": "Guide to Aus Accounting MCP v0.2.8 and published v0.14.0, with worksheet scope, GST review and installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-01",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

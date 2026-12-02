@@ -1355,6 +1355,23 @@ test('trading stock page works its example and the small business choice offline
   await expect(form.locator('output .result-row--principal')).toHaveText('Assessable increase (section 70-35(2)): $0.00.');
 });
 
+// The crypto CGT example is the form's default, the ATO's swap; Coin A bought on 5 July 2025 is discounted from 6 July 2026.
+test('crypto CGT page works its swap example and the 12-month day count offline', async ({ page, context }) => {
+  await page.goto('/tools/business-calculators/crypto-cgt/');
+  const form = page.locator('#crypto-cgt form');
+  await waitForCalculator(form);
+  await context.setOffline(true);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $3,000.00.');
+  await form.locator('[name="year"]').selectOption('2026-27');
+  await form.locator('[name="date"]').fill('2026-07-05');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $3,000.00.');
+  await form.locator('[name="date"]').fill('2026-07-06');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $1,500.00.');
+});
+
 // The prepaid expenses example is the form's default; a small business entity takes the 12-month rule.
 test('prepaid expenses page apportions its example and applies the 12-month rule offline', async ({ page, context }) => {
   await page.goto('/tools/business-calculators/prepayments/');
@@ -1435,12 +1452,12 @@ test('Trust streaming page works its example, a third beneficiary and refuses en
   await waitForCalculator(form);
   await context.setOffline(true);
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $20,142.86.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $20,142.86.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(3);
   await form.locator('[name="b3-name"]').fill('Cy');
   await form.locator('[name="b3-entitlement"]').fill('50000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s tax after the offset: $0.00.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $0.00.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(4);
   await form.locator('[name="b3-entitlement"]').fill('50000.01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -2024,7 +2041,7 @@ test('first home owner grant page works its example, a northern WA home and a re
   await form.getByLabel('Total value of the home and land (whole dollars)').fill('950000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('First home owner grant: $10,000.00.');
-  await expect(form.locator('output')).toContainText('Value cap: up to $1,000,000.');
+  await expect(form.locator('output')).toContainText('Value cap: up to $1,000,000, tested on the price alone: no grant if the unencumbered value is outside the cap.');
   await form.locator('[name="fact-residence"]').uncheck();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText('Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: the residence requirement will be met.');
@@ -2033,11 +2050,11 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'transfer-duty', 'first-home-owner-grant', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
-  'div7a-schedule', 'division-296', 'payroll-tax', 'psi-determination', 'cgt-concessions',
+  'termination-payment', 'age-pension', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
-  'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
-  'gst-adjustments', 'gst-corrections', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise'];
+  'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
+  'gst-adjustments', 'gst-corrections', 'gst-food-retailer', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'deferred-revenue', 'impairment-test', 'crypto-cgt', 'tofa-accruals'];
 
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
@@ -2069,6 +2086,14 @@ for (const id of CALCULATORS) {
     // A page that asks the reader to confirm its scope is answered first, as a reader would.
     const scope = form.locator('select[name="scope"]');
     if (await scope.count()) await scope.selectOption('yes');
+    if (id === 'help-to-buy') {
+      const facts = form.locator('select[name^="fact-"]');
+      await expect(facts).toHaveCount(8);
+      for (const fact of await facts.all()) {
+        await expect(fact).toHaveValue('');
+        await fact.selectOption('yes');
+      }
+    }
     await form.getByRole('button', { name: 'Calculate', exact: true }).click();
     await expect(output.locator('.result-example')).toHaveCount(0);
     // The cash result also names week 1's first day, which the page sets to today.

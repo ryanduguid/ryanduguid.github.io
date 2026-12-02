@@ -1,14 +1,15 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (9 calculators):
+// WebMCP tool descriptors for Business Calculators Cohort B (10 calculators):
 // 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
-// first home owner grant, PAYG instalments, payroll tax, salary against dividends,
+// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping, salary against dividends,
 // SGC and Payday Super, and staff cost. Imported by assets/webmcp-tools.mjs.
 
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
 } from './webmcp-business-b-payroll.mjs';
+import { payrollTaxGroupTool } from './webmcp-payroll-tax-group.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {import('./webmcp-tools.mjs').Schema} Schema */
@@ -366,7 +367,9 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
     title: 'First home owner grant calculator',
     description: 'First home owner grant in AUD across all 8 Australian states and territories for a new home bought or '
       + `built under a contract from ${calculate.FHOG_FIRST} to ${calculate.FHOG_LAST}, returning the grant amount, value `
-      + 'cap, stated residence requirement and (for bought or established homes within supported duty rate dates) eligible '
+      + 'cap, the amounts the cap tested (capTested: relay it with the grant, as without capValue only the price or total value '
+      + 'was tested and no grant is payable if the value the Act tests is outside the cap), stated residence requirement and (for '
+      + 'bought or established homes within supported duty rate dates) eligible '
       + 'first home buyer transfer duty beside general transfer duty. Refuses unstated required eligibility facts, '
       + 'out-of-range dates, owner-builders and substantially renovated homes.',
     inputSchema: record({
@@ -374,10 +377,16 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       contractDate: text('date', `Contract date as YYYY-MM-DD, from ${calculate.FHOG_FIRST} to ${calculate.FHOG_LAST}.`),
       home: choice(calculate.FHOG_HOMES, '"bought" (new home bought), "built" (new home built under a comprehensive building contract) or "established".'),
       value: whole(1, 1000000000, 'Total value of the home and land in whole AUD, from 1 to 1,000,000,000.'),
+      capValue: whole(1, 1000000000, 'New South Wales, Queensland and Western Australia only: the value the cap tests where it differs '
+        + 'from value, in whole AUD. For a home bought, the unencumbered value at the contract date, and the cap tests the greater of it '
+        + 'and the price; for a home built, the contract plus the land’s value. In New South Wales the land is valued at the greater of '
+        + 'its price and its unencumbered value (section 13B(2)), so enter value as the contract plus the land’s price and capValue as '
+        + 'the contract plus its unencumbered value, and the cap tests the greater. Omitted, the cap tests value alone and capTested '
+        + 'says so. The grant is still no more than the consideration.'),
       northOf26thParallel: { type: 'boolean', description: 'Western Australia only: true when north of the 26th parallel, false when south; omit for other jurisdictions.' },
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
-    run({ place, contractDate, home, value, northOf26thParallel, facts }) {
+    run({ place, contractDate, home, value, northOf26thParallel, capValue, facts }) {
       const [y, m, d] = contractDate.split('-').map(Number);
       const parsed = new Date(Date.UTC(y, m - 1, d));
       if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() + 1 !== m || parsed.getUTCDate() !== d) {
@@ -389,6 +398,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       const r = calculate.firstHomeOwnerGrant({
         place, date: contractDate, home, value: String(value),
         ...(northOf26thParallel === undefined ? {} : { north: northOf26thParallel }),
+        ...(capValue === undefined ? {} : { capValue: String(capValue) }),
         facts,
       });
       return {
@@ -396,6 +406,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
         grant: dollars(r.grant),
         reason: r.reason || null,
         valueCap: r.cap,
+        capTested: r.capTested,
         residenceRequirement: r.residence,
         dutyFrom: r.dutyFrom,
         transferDuty: formatFhogTransferDuty(place, home, contractDate, value, r.dutyFrom, calculate.firstHomeDuty, dollars),
@@ -407,12 +418,12 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
 }
 
 /**
- * Business Calculators Cohort B (9 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort B (10 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool'
  *   | 'capitalWorks' | 'POOL_YEARS' | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG'
  *   | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES' | 'paygInstalment' | 'payrollTax' | 'salaryDividend'
- *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'>} calculate
+ *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS'>} calculate
  */
 export function businessCohortBTools(kit, calculate) {
   return {
@@ -422,6 +433,7 @@ export function businessCohortBTools(kit, calculate) {
     'first-home-owner-grant': firstHomeOwnerGrantTool(kit, calculate),
     'payg-instalments': paygInstalmentsTool(kit, calculate.paygInstalment),
     'payroll-tax': payrollTaxTool(kit, calculate.payrollTax),
+    'payroll-tax-group': payrollTaxGroupTool(kit, calculate),
     'salary-dividend': salaryDividendTool(kit, calculate.salaryDividend),
     'sgc-payday': sgcPaydayTool(kit, calculate),
     staff: staffCostTool(kit, calculate.staffCost),
