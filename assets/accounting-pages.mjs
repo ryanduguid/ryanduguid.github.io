@@ -56,6 +56,8 @@ function renderResult(output, result) {
   output.replaceChildren(...parts);
 }
 
+const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
+
 const forms = [...document.querySelectorAll('form[data-calculator]')];
 function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualResult, engines }, fhssMod, workExpensesMod, transferBalanceMod,
   pensionMinimumMod, governmentSuperMod, residencyDaysMod, lodgmentMod]) {
@@ -194,6 +196,53 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (cashDownload) cashDownload.disabled = true;
       if (csvDownload) csvDownload.disabled = true;
       for (const table of form.querySelectorAll('#cash-results, #div7a-schedule-results, table[data-results]')) table.parentElement.hidden = true;
+      if (event && CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
+        /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
+        form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
+      }
+    }
+    const emitChart = (type, detail) => {
+      const cachedForm = /** @type {HTMLFormElement & { __duguidLastChartDetail?: unknown, __duguidChartDirty?: boolean }} */ (form);
+      cachedForm.__duguidLastChartDetail = detail;
+      cachedForm.__duguidChartDirty = false;
+      form.dispatchEvent(new CustomEvent(type, { detail }));
+    };
+    const superProjectionInputs = () => ({ age: value('age'), retire: value('retire'), balance: value('balance'), salary: value('salary'),
+      employer: value('employer'), sacrifice: value('sacrifice'), afterTax: value('after-tax'), returnRate: value('return'),
+      percentFee: value('percent-fee'), adminFee: value('admin-fee'), insurance: value('insurance'), growth: value('growth'), discount: value('discount') });
+    const paydayCashflowInputs = () => ({ quarter: value('quarter'), cycle: value('cycle'), firstPayday: value('first-payday'), earnings: value('earnings') });
+    if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
+      try {
+        const calcName = form.dataset.calculator ?? '';
+        let previewResult;
+        let previewExtra;
+        if (calcName === 'cash') {
+          const weeks = Array.from({ length: 13 }, (_, i) => ({ receipts: value(`receipts-${i + 1}`), payments: value(`payments-${i + 1}`) }));
+          const dates = calculate.cashWeekDates(value('start-date'));
+          const r = calculate.cashForecast(value('opening'), weeks, value('buffer'), { week: value('week'), amount: value('amount'), delay: value('delay') });
+          previewExtra = { rows: r.rows, dates, buffer: Number(value('buffer')) };
+        } else if (calcName === 'payday-cashflow') {
+          previewExtra = calculate.paydayCashflow(paydayCashflowInputs());
+        } else if (calcName === 'super-projection' && engines?.superProjectionSchedule) {
+          previewExtra = engines.superProjectionSchedule(superProjectionInputs());
+        } else if (calcName === 'loan') {
+          previewResult = calculate.financeResult({ solve: value('solve'), amount: value('amount'), rate: value('rate'), payments: value('payments'),
+            payment: value('payment'), balloon: value('balloon'), balloonKind: value('balloon-kind'), frequency: value('frequency'),
+            timing: value('timing'), start: value('start') }, aud, null);
+        } else if (calcName === 'div7a-schedule') {
+          const yes = name => value(name) === 'yes';
+          previewResult = calculate.div7aScheduleResult({ made: value('made'), amount: value('amount'), term: value('term'),
+            assumedRate: value('assumed-rate'), repayments: value('repayments'), marginalRate: value('marginal-rate'),
+            franking: value('franking'), lodgment: yes('lodgment'), refinanced: yes('refinanced'), interposed: yes('interposed') }, aud);
+        } else if (calcName === 'tofa-accruals') {
+          previewResult = calculate.tofaResult(value, aud);
+        } else if (calcName === 'deferred-revenue') {
+          previewResult = calculate.deferredRevenueResult(value, aud);
+        }
+        if (previewResult || previewExtra) emitChart('duguid:calculator-preview', { calculator: calcName, result: previewResult, extra: previewExtra });
+      } catch {
+        // Default inputs may occasionally omit optional start states; chart stays cleanly ready for submit.
+      }
     }
     form.addEventListener('input', invalidate);
     form.addEventListener('change', invalidate);
@@ -224,6 +273,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (!fieldErrors.reportFirstInvalid(form)) return;
       try {
         let result;
+        let chartExtra;
         switch (form.dataset.calculator) {
           case 'gst': {
             const inclusive = form.elements.namedItem('inclusive').checked;
@@ -484,6 +534,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             const weeks = Array.from({ length: 13 }, (_, i) => ({ receipts: value(`receipts-${i + 1}`), payments: value(`payments-${i + 1}`) }));
             const dates = calculate.cashWeekDates(value('start-date'));
             const r = calculate.cashForecast(value('opening'), weeks, value('buffer'), { week: value('week'), amount: value('amount'), delay: value('delay') });
+            chartExtra = { rows: r.rows, dates, buffer: Number(value('buffer')) };
             result = { inputs: `week 1 from ${calendarDate(value('start-date'))}, opening cash ${money('opening')}, buffer ${money('buffer')}, receipt of ${money('amount')} in week ${value('week')} delayed ${count(value('delay'), 'week')}`,
               rows: [['Closing cash', aud(r.closing)], ['Lowest opening or weekly closing balance', aud(r.minimum)], ['Funding gap to the buffer', aud(r.funding)], ['Receipts deferred beyond week 13', aud(r.deferred)]] };
             const body = form.querySelector('#cash-results tbody');
@@ -588,6 +639,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             break;
           case 'payday-cashflow':
             result = calculate.paydayCashflowResult(value, aud);
+            chartExtra = calculate.paydayCashflow(paydayCashflowInputs());
             break;
           case 'cgt':
             result = calculate.cgtResult(value, (name) => form.elements.namedItem(name).checked, aud);
@@ -817,10 +869,17 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'lodgment-required':
             result = lodgmentRequiredResult(value, (name) => form.elements.namedItem(name).checked);
             break;
-          default: result = individualResult(form.dataset.calculator, value, aud) ?? fbtForms.fbtBenefitResult(form, calculate, { aud, value, money });
+          default:
+            result = individualResult(form.dataset.calculator, value, aud) ?? fbtForms.fbtBenefitResult(form, calculate, { aud, value, money });
+            if (form.dataset.calculator === 'super-projection' && engines?.superProjectionSchedule) {
+              chartExtra = engines.superProjectionSchedule(superProjectionInputs());
+            }
         }
         renderResult(output, result);
         form.dataset.calculated = 'true';
+        if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
+          emitChart('duguid:calculator-result', { calculator: form.dataset.calculator, result, extra: chartExtra });
+        }
         if (applied) {
           // The panel names the rule and the figures behind this result; a
           // branch-specific line shows only for the branch that ran.

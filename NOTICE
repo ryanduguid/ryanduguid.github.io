@@ -23,3 +23,8 @@ License, Version 2.0; see the LICENSE file beside it.
 scripts/ai-robots/robots.json is the agent list from
 https://github.com/ai-robots-txt/ai.robots.txt, unmodified, under the MIT
 License; see the LICENSE file beside it.
+
+charts-src/src/bklit/ contains UI chart components vendored from
+https://github.com/bklit/bklit-ui at commit 76299da6981e2494836be5ce842720a7fb057891
+under the MIT License (see charts-src/src/bklit/LICENSE and
+charts-src/src/bklit/UPSTREAM.md).

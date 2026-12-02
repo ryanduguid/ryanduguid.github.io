@@ -20,7 +20,7 @@ Lumbridge Services is fictional. Every business, customer, invoice, balance and 
 
 Published 18 September 2026. Last reviewed 1 December 2026.
 
-One receipt arrives 45 days late. Weekly closing cash falls to ($25,160) against a $15,000 buffer. Compare both cases. Exported from Excel on 4 November 2026; capture record.
+One receipt arrives 45 days late. Compare 0 to 60-day delays against the $15,000 buffer in weekly or daily steps. Compare both cases; source data (JSON).
 
 ## The business and the question
 
@@ -133,6 +133,8 @@ To reproduce the additional sensitivity rows, run the same command with --delay-
 - Native Excel record. The file distributed here is the exact workbook from the original native check, dated 11 September 2026, which exercised 116 cells and 13 chart values per case at 0, 45 and 100-day delays, plus invalid input bounds, formula errors and save-and-reopen behaviour. That record covers this artefact and that scenario control only.
 - Maintainer trial. On 14 September 2026 Ryan Duguid reported that the workbook worked in Microsoft 365 Excel, including the 0 to 45 to 0 sequence and saving and reopening. The exact Excel build and individual figures were not recorded in that report.
 
+Static Excel export chart (exported 4 November 2026). Select to inspect full size, or inspect the capture record.
+
 ## Limits
 
 The Lumbridge case is a fictional demonstration, not a client result. No forecast accuracy, client outcome or time saving has been measured.
@@ -180,8 +182,8 @@ Cite as Duguid, R. (2026). Lumbridge Services fictional cash flow case [Data set
 - Compare the two cases: https://duguid.com.au/examples/profit-vs-cash-flow/#results
 - Read the full steps: https://duguid.com.au/examples/profit-vs-cash-flow/#try
 - MIT License: https://github.com/ryanduguid/OzFPA/blob/386c7ff31f7989b86445ef37d83a912fcb02bb47/LICENSE
-- capture record: https://duguid.com.au/assets/examples/lumbridge/preview-record.txt
-- Read the results, definitions and source hashes (JSON): https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
+- source data (JSON): https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
+- Capture record: https://duguid.com.au/assets/examples/lumbridge/preview-record.txt
 - Download the sample pack: https://duguid.com.au/assets/examples/lumbridge/lumbridge-sample-pack.zip
 - Read the sample record: https://duguid.com.au/assets/examples/lumbridge/README.txt
 - Jeff Brines / Guiderail’s openfpa: https://github.com/JeffBrines/openfpa

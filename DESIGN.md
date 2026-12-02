@@ -803,3 +803,16 @@ Duplicate example destinations were removed from the register, source labels
 were shortened, and the mobile height ceiling allows the added introduction
 and example links with the existing approximate 234px margin. CSS and screenshot
 difference tolerances are unchanged.
+
+## Interactive chart islands, 2 December 2026
+
+Interactive charts on the homepage, case study, historical rate tables and
+time-series planning calculators mount vendored MIT `@bklitui/ui` components
+(`charts-src/src/bklit/`) into self-hosted `/assets/charts/bklit-charts.mjs` and
+`/assets/charts/bklit-charts.css` over SSR SVG fallbacks. Styling stays strictly
+scoped under `.bklit-chart-root` and maps all Bklit colour tokens onto the site's
+`assets/tokens.css` custom properties for OLED dark, light mode, high contrast
+and forced-colours parity, with reduced-motion and non-script fallbacks intact.
+Charts load via deferred `/assets/charts/loader.mjs` and strictly exclude runtime
+style injection (`@number-flow/react`) and `data:` SVG filters (`liquid-glass`) to
+preserve the strict `style-src 'self'; img-src 'self'` Content Security Policy.

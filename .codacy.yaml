@@ -20,6 +20,10 @@ engines:
       - "scripts/*.test.mjs"
       - "scripts/test_*.py"
       - "service/coal-lsl-levy/conformance/**"
+      - "assets/charts/bklit-charts.mjs"
+      - "assets/charts/bklit-charts.css"
+      - "charts-src/src/bklit/**"
+      - "charts-src/src/**/*.test.*"
   lizard:
     exclude_paths:
       - "tests/**"
@@ -31,6 +35,10 @@ engines:
       - "package-lock.json"
       - "**/package-lock.json"
       - "**/Cargo.lock"
+      - "assets/charts/bklit-charts.mjs"
+      - "assets/charts/bklit-charts.css"
+      - "charts-src/src/bklit/**"
+      - "charts-src/src/**/*.test.*"
   prospector:
     exclude_paths:
       - "scripts/test_*.py"

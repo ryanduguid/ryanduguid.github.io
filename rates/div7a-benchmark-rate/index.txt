@@ -16,6 +16,10 @@ Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 Novem
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
 
+Interactive chart loads from the published table below.
+
+Statutory Division 7A benchmark interest rate by income year, plotted from the table below.
+
 ## The rate, by income year
 
 Companies with a 30 June year end

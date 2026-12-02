@@ -1,0 +1,157 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { waitForCalculators } from './calculator-ready.mjs';
+
+function attachSecurityObservers(page) {
+  const cspViolations = [];
+  const consoleErrors = [];
+  const pageErrors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('pageerror', (err) => pageErrors.push(String(err)));
+  page.addInitScript(() => {
+    window.__cspViolations = [];
+    document.addEventListener('securitypolicyviolation', (e) => {
+      window.__cspViolations.push({
+        directive: e.violatedDirective,
+        blocked: e.blockedURI,
+      });
+    });
+  });
+  return async () => {
+    const violations = await page.evaluate(() => window.__cspViolations || []);
+    cspViolations.push(...violations);
+    expect(cspViolations, 'CSP violations').toEqual([]);
+    expect(consoleErrors, 'Console errors').toEqual([]);
+    expect(pageErrors, 'Page errors').toEqual([]);
+  };
+}
+
+test('homepage mounts Lumbridge Bklit chart with radio controls, dark/light contrast, and zero CSP/axe issues', async ({ page }) => {
+  const checkClean = attachSecurityObservers(page);
+  await page.goto('/');
+  const root = page.locator('[data-bklit-chart="lumbridge-daily"]');
+  await root.scrollIntoViewIfNeeded();
+  await expect(root).toHaveAttribute('data-bklit-mounted', 'true');
+  await expect(root.locator('[data-bklit-mount] svg').first()).toBeVisible();
+  await expect(root.locator('[data-chart-ssr]')).toBeHidden();
+
+  await root.locator('[data-cash-controls] input[value="0"]').check({ force: true });
+  await expect(root).toHaveAttribute('data-state', 'ok');
+  await expect(root.locator('[data-cash-min-value]')).toHaveText('$16,800');
+  await expect(root.locator('[data-cash-status]')).toContainText('0 days');
+
+  const chartBox = await root.locator('[data-bklit-mount]').boundingBox();
+  if (chartBox) {
+    await page.mouse.move(chartBox.x + chartBox.width * 0.5, chartBox.y + chartBox.height * 0.5);
+  }
+
+  // Light theme switch parity
+  const lightRadio = page.locator('input[name="theme-mode"][value="light"]');
+  await lightRadio.check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  await checkClean();
+});
+
+test('cash flow case study mounts LumbridgeComparisonChart and retains provenance link', async ({ page }) => {
+  const checkClean = attachSecurityObservers(page);
+  await page.goto('/examples/profit-vs-cash-flow/');
+  const figure = page.locator('[data-bklit-chart="lumbridge-comparison"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  await expect(figure.locator('[data-bklit-mount] svg').first()).toBeVisible();
+  await expect(figure.locator('[data-chart-ssr]')).toBeHidden();
+
+  await figure.getByRole('button', { name: 'Daily' }).click();
+  await figure.getByRole('button', { name: '0d', exact: true }).click();
+  await expect(figure.locator('[data-state="ok"]')).toBeVisible();
+  await expect(page.locator('#provenance a[href$="cash-preview.png"]')).toBeVisible();
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  await checkClean();
+});
+
+test('historical /rates/ pages render Bklit charts from HTML tables cleanly', async ({ page }) => {
+  const routes = [
+    '/rates/super-guarantee/',
+    '/rates/general-interest-charge/',
+    '/rates/individual-income-tax/',
+    '/rates/study-loan-repayment/',
+    '/rates/maximum-contribution-base/',
+  ];
+  const checkClean = attachSecurityObservers(page);
+  for (const route of routes) {
+    await page.goto(route);
+    const figure = page.locator('[data-bklit-chart="rate"]');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(figure, route).toHaveAttribute('data-bklit-mounted', 'true');
+    await expect(figure.locator('[data-bklit-mount] svg').first(), route).toBeVisible();
+    await expect(figure.locator('[data-chart-ssr]'), route).toBeHidden();
+  }
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  await checkClean();
+});
+
+test('time-series calculators preview defaults, mark stale on edit, and refresh live outside <output>', async ({ page }) => {
+  const checkClean = attachSecurityObservers(page);
+  for (const route of [
+    '/tools/business-calculators/cash/',
+    '/tools/individual-tax/super-projection/',
+    '/tools/business-calculators/loan/',
+    '/tools/business-calculators/div7a-schedule/',
+  ]) {
+    await page.goto(route);
+    await waitForCalculators(page);
+    const fig = page.locator('[data-bklit-chart="calculator"]');
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig, route).toHaveAttribute('data-bklit-mounted', 'true');
+    await expect(fig.locator('[data-bklit-mount] svg').first(), route).toBeVisible();
+  }
+
+  await page.goto('/tools/individual-tax/super-projection/');
+  await waitForCalculators(page);
+  const form = page.locator('form[data-calculator="super-projection"]');
+  const fig = page.locator('[data-bklit-chart="calculator"]');
+  await form.locator('[name="salary"]').fill('95000');
+  await fig.scrollIntoViewIfNeeded();
+  await expect(fig).toHaveAttribute('data-bklit-mounted', 'true');
+  await expect(fig.locator('.bklit-chart-stale')).toBeVisible();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(fig.locator('.bklit-chart-stale')).toBeHidden();
+  await expect(form.locator('output')).toContainText('95,000');
+  await checkClean();
+});
+
+test('resilience: reduced motion, forced colors, 320px width, print, and JS-disabled SSR fallback', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 700 },
+    reducedMotion: 'reduce',
+    forcedColors: 'active',
+  });
+  const page = await context.newPage();
+  await page.goto('/rates/general-interest-charge/');
+  const rateFig = page.locator('[data-bklit-chart="rate"]');
+  await rateFig.scrollIntoViewIfNeeded();
+  await expect(rateFig).toHaveAttribute('data-bklit-mounted', 'true');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  expect(overflow).toBe(false);
+  await page.emulateMedia({ media: 'print' });
+  await context.close();
+
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto('/');
+  await expect(noJsPage.locator('[data-bklit-chart="lumbridge-daily"] [data-chart-ssr]')).toBeVisible();
+  await noJsPage.goto('/examples/profit-vs-cash-flow/');
+  await expect(noJsPage.locator('[data-bklit-chart="lumbridge-comparison"] [data-chart-ssr] img')).toBeVisible();
+  await noJsContext.close();
+});

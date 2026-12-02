@@ -14,6 +14,10 @@ Published 24 August 2026. Last reviewed 23 November 2026. Source checked 13 Nove
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 
+Interactive chart loads from the published table below.
+
+General super guarantee rate by period, plotted from the published table.
+
 ## Current rate
 
 12% since 1 July 2025, with no later step scheduled. From 1 July 2026, Payday Super changed the timing: contributions are generally due within 7 business days of each payday rather than quarterly. The rate stayed at 12%, but timing was not the only change: contributions are now worked out on qualifying earnings rather than ordinary time earnings, and the maximum contributions base is an annual limit rather than a quarterly one.

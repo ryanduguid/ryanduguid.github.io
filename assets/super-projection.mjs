@@ -64,7 +64,9 @@ function projectYear(balance, y, rates) {
  * to the base. The present value divides the final balance by (1 + the discount rate) to the power of
  * the years projected, half up to the cent. Money is in dollars, rates in per cent.
  * @param {Projection} p */
-export function superProjection(p) {
+/** Internal shared runner returning both the summary object and yearly schedule.
+ * @param {Projection} p */
+function runProjection(p) {
   const age = number(p.age, { min: 15, max: LAST_AGE - 1, integer: true });
   // Instrument s 4: the assumed retirement age is the greater of the age entered and the preservation age.
   const retire = Math.max(number(p.retire, { min: 15, max: LAST_AGE, integer: true }), PRESERVATION_AGE);
@@ -87,7 +89,9 @@ export function superProjection(p) {
     throw new Error('Your after-tax contributions for 2026-27 are above the $130,000 cap; '
       + 'this projection does not compute excess contributions.');
   }
+  const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   const totals = { contributed: 0n, earnings: 0n, fees: 0n };
+  const schedule = [];
   for (let year = 0; year < retire - age; year += 1) {
     if (year) y = /** @type {Flows} */ (Object.fromEntries(Object.entries(y).map(([k, v]) => [k, share(v, 10000n + growth)])));
     const r = projectYear(balance, y, rates);
@@ -95,11 +99,34 @@ export function superProjection(p) {
     totals.contributed += r.contributed;
     totals.earnings += r.earnings;
     totals.fees += r.fees;
+    const elapsed = BigInt(year + 1);
+    const pv = ratioCents(balance * 10000n ** elapsed, (10000n + discount) ** elapsed);
+    schedule.push({
+      year: `${2026 + year}-${String((27 + year) % 100).padStart(2, '0')}`,
+      age: age + year + 1,
+      balance: dollars(balance),
+      present: dollars(pv),
+      contributed: dollars(totals.contributed),
+      earnings: dollars(totals.earnings),
+      fees: dollars(totals.fees),
+    });
   }
   const years = BigInt(retire - age);
   const present = ratioCents(balance * 10000n ** years, (10000n + discount) ** years);
-  const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
-  return { years: retire - age, retire, employer: dollars(first.employer), concessional: dollars(first.concessional),
-    balance: dollars(balance), present: dollars(present), contributed: dollars(totals.contributed),
-    earnings: dollars(totals.earnings), fees: dollars(totals.fees) };
+  return {
+    summary: { years: retire - age, retire, employer: dollars(first.employer), concessional: dollars(first.concessional),
+      balance: dollars(balance), present: dollars(present), contributed: dollars(totals.contributed),
+      earnings: dollars(totals.earnings), fees: dollars(totals.fees) },
+    schedule,
+  };
+}
+
+/** @param {Projection} p */
+export function superProjection(p) {
+  return runProjection(p).summary;
+}
+
+/** Year-by-year superannuation projection rows for charting. @param {Projection} p */
+export function superProjectionSchedule(p) {
+  return runProjection(p).schedule;
 }

@@ -240,7 +240,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   await expect(figure.locator('a[href="/assets/examples/lumbridge/sensitivity.json"]')).toHaveText('Source data');
   await expect(chart.locator('.cash-chart__kpi dt').first()).toHaveText('Quarterly profit before tax');
   await expect(chart).toContainText('$35,957.55');
-  await expect(chart.locator('svg')).toContainText('$67,320');
+  await expect(chart.locator('svg.cash-chart__svg')).toContainText('$67,320');
   await expect(group.getByRole('radio', { name: '45 days', exact: true })).toBeChecked();
   await expect(receiptSr).not.toHaveAttribute('hidden', '');
   await expect(receiptSr).toHaveText('OPEN-V receipt: 28 Nov.');
@@ -345,7 +345,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
       const box = await kpi.boundingBox();
       expect(box.height).toBeLessThanOrEqual(28);
     }
-    const svgCheck = await chart.locator('svg').evaluate((svg) => {
+    const svgCheck = await chart.locator('svg.cash-chart__svg').evaluate((svg) => {
       const s = svg.getBoundingClientRect();
       return [...svg.querySelectorAll('text')].map((node) => {
         const r = node.getBoundingClientRect();
