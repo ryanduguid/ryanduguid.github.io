@@ -1535,7 +1535,9 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
         core::html_files(root)
             .iter()
             .map(|path| core::rel(path, root))
-            .filter(|rel| crate::effective_life_pages::is_page(rel)),
+            .filter(|rel| {
+                crate::effective_life_pages::is_page(rel) || rel == crate::site_contracts::EMBED_REL
+            }),
     );
     styled.sort();
     styled.dedup();
@@ -1580,7 +1582,9 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
                 "{rel}: expected one versioned accounting stylesheet: {ACCOUNTING_LINK}"
             ));
         }
-        if count(&raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1 {
+        if rel != crate::site_contracts::EMBED_REL
+            && (count(&raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1)
+        {
             failures.push(format!(
                 "{rel}: expected one visible machine-readable index link"
             ));

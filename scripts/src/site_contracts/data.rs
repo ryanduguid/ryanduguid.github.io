@@ -5,7 +5,8 @@
 use std::sync::LazyLock;
 
 pub const SITE: &str = "https://duguid.com.au";
-pub const NOT_INDEXED: [&str; 1] = ["404.html"];
+pub const EMBED_REL: &str = "tools/individual-tax/income-tax/embed/index.html";
+pub const NOT_INDEXED: [&str; 2] = ["404.html", EMBED_REL];
 /// Pending schema.org terms the About page's credentials use. In schema.org 30.1 the
 /// range of the core `hasCredential` property is pending too, so no adopted term
 /// replaces them. Reviewed 27 October 2026.

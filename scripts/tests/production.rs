@@ -2,8 +2,8 @@
 //! against a loopback fixture server standing in for the public site.
 mod common;
 use site_tools::check_production::{
-    Findings, REDIRECTS, REQUIRED_HEADERS, header_notes, inspect_headers, inspect_html,
-    sitemap_paths,
+    EMBED_CSP, EMBED_PATH, Findings, REDIRECTS, REQUIRED_HEADERS, expected_headers_for,
+    header_notes, inspect_headers, inspect_html, sitemap_paths,
 };
 use std::process::{Command, Output};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -567,4 +567,178 @@ fn a_mailto_link_repeated_in_the_source_is_reported_once() {
         .filter(|f| f.contains("a mailto link is not delivered intact"))
         .count();
     assert_eq!(mailto, 1, "{findings:?}");
+}
+
+#[test]
+fn expected_headers_exempt_only_the_designated_embed_path() {
+    let embed_headers = expected_headers_for(EMBED_PATH);
+    assert_eq!(embed_headers[..4], REQUIRED_HEADERS[..4]);
+    assert_eq!(embed_headers[4], ("content-security-policy", EMBED_CSP));
+    assert_ne!(EMBED_CSP, "frame-ancestors *");
+
+    for other in [
+        "/",
+        "/tools/",
+        "/tools/individual-tax/",
+        "/tools/individual-tax/income-tax/",
+        "/tools/individual-tax/income-tax/embed",
+        "/tools/individual-tax/income-tax/embed-other/",
+        "/tools/individual-tax/income-tax/embed/extra/",
+        "/tools/depreciation-rates/",
+    ] {
+        assert_eq!(expected_headers_for(other), REQUIRED_HEADERS, "{other}");
+        let leaked = inspect_headers(other, &|name| {
+            if name == "content-security-policy" {
+                Some(EMBED_CSP.into())
+            } else {
+                REQUIRED_HEADERS
+                    .iter()
+                    .find(|(n, _)| *n == name)
+                    .map(|(_, v)| (*v).to_owned())
+            }
+        });
+        assert_eq!(
+            leaked,
+            [format!(
+                r#"{other}: header content-security-policy is "frame-ancestors https:", expected "frame-ancestors 'none'""#
+            )]
+        );
+    }
+
+    assert!(
+        inspect_headers(EMBED_PATH, &|name| {
+            embed_headers
+                .iter()
+                .find(|(n, _)| *n == name)
+                .map(|(_, v)| (*v).to_owned())
+        })
+        .is_empty()
+    );
+    for bad in ["frame-ancestors 'none'", "frame-ancestors *"] {
+        let failures = inspect_headers(EMBED_PATH, &|name| {
+            if name == "content-security-policy" {
+                Some(bad.into())
+            } else {
+                REQUIRED_HEADERS
+                    .iter()
+                    .find(|(n, _)| *n == name)
+                    .map(|(_, v)| (*v).to_owned())
+            }
+        });
+        assert_eq!(
+            failures,
+            [format!(
+                r#"{EMBED_PATH}: header content-security-policy is "{bad}", expected "frame-ancestors https:""#
+            )]
+        );
+    }
+}
+
+#[test]
+fn cli_check_embed_verifies_embed_route_only_when_requested() {
+    let (root, html) = source_tree();
+    let missing = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--source-only",
+        "--check-embed",
+    ]);
+    assert_eq!(missing.status.code(), Some(1), "{}", output(&missing));
+
+    let embed_dir = root.path().join("tools/individual-tax/income-tax/embed");
+    std::fs::create_dir_all(&embed_dir).unwrap();
+    std::fs::write(embed_dir.join("index.html"), &html).unwrap();
+
+    let source_ok = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--source-only",
+        "--check-embed",
+    ]);
+    assert_eq!(source_ok.status.code(), Some(0), "{}", output(&source_ok));
+
+    let embed_csp = Arc::new(Mutex::new(Some("frame-ancestors 'none'".to_owned())));
+    let embed_csp_srv = Arc::clone(&embed_csp);
+    let port = common::http::fixture(move |path, headers| {
+        if let Some((_, to)) = REDIRECTS.iter().find(|(from, _)| *from == path) {
+            let host = headers.iter().find(|(n, _)| n == "host").unwrap();
+            return (
+                301,
+                vec![("Location".into(), format!("http://{}{to}", host.1))],
+                Vec::new(),
+            );
+        }
+        if path == "/" || path == "/contact/" {
+            let headers: Vec<(String, String)> = REQUIRED_HEADERS
+                .iter()
+                .map(|(n, v)| ((*n).to_owned(), (*v).to_owned()))
+                .collect();
+            return (200, headers, html.as_bytes().to_vec());
+        }
+        if path == EMBED_PATH {
+            let Some(csp) = embed_csp_srv.lock().unwrap().clone() else {
+                return (404, Vec::new(), Vec::new());
+            };
+            let mut headers: Vec<(String, String)> = REQUIRED_HEADERS[..4]
+                .iter()
+                .map(|(n, v)| ((*n).to_owned(), (*v).to_owned()))
+                .collect();
+            headers.push(("content-security-policy".into(), csp));
+            return (200, headers, html.as_bytes().to_vec());
+        }
+        (404, Vec::new(), Vec::new())
+    });
+    let base = format!("http://127.0.0.1:{port}");
+
+    // Default deploy check ignores EMBED_PATH until Cloudflare rule is updated.
+    let without_flag = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--base",
+        &base,
+    ]);
+    assert_eq!(
+        without_flag.status.code(),
+        Some(0),
+        "{}",
+        output(&without_flag)
+    );
+
+    // With --check-embed, global 'none' is caught.
+    let blocked = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--base",
+        &base,
+        "--check-embed",
+    ]);
+    assert_eq!(blocked.status.code(), Some(1), "{}", output(&blocked));
+    assert!(output(&blocked).contains(EMBED_CSP), "{}", output(&blocked));
+
+    // Missing HTTP route on --check-embed fails clearly.
+    *embed_csp.lock().unwrap() = None;
+    let not_found = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--base",
+        &base,
+        "--check-embed",
+    ]);
+    assert_eq!(not_found.status.code(), Some(1), "{}", output(&not_found));
+    assert!(
+        output(&not_found).contains("HTTP 404"),
+        "{}",
+        output(&not_found)
+    );
+
+    // Once Cloudflare serves frame-ancestors https: ONLY on EMBED_PATH, --check-embed passes.
+    *embed_csp.lock().unwrap() = Some(EMBED_CSP.to_owned());
+    let passed = cli(&[
+        "--source-root",
+        root.path().to_str().unwrap(),
+        "--base",
+        &base,
+        "--check-embed",
+    ]);
+    assert_eq!(passed.status.code(), Some(0), "{}", output(&passed));
 }
