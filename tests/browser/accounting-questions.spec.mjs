@@ -2314,3 +2314,21 @@ test('South Australian land tax under $20 is nil under section 6', async ({ page
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row strong').first()).toHaveText('$100.02');
 });
+
+test('payroll tax reconciliation allows clearing periodic tax', async ({ page }) => {
+  await page.goto('/tools/business-calculators/payroll-tax-reconcile/');
+  const form = page.locator('#payroll-tax-reconcile form');
+  await waitForCalculator(form);
+  await form.locator('#ptr-periodic-tax').fill('');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('Total annual liability');
+  await expect(form.locator('output')).toContainText('$184,300.00');
+  await expect(form.locator('output')).not.toContainText('Adjustment payable');
+  await expect(form.locator('output')).not.toContainText('Enter an amount');
+  await form.locator('#ptr-jurisdiction').selectOption('qld');
+  await expect(form.locator('#ptr-periodic-levy')).toHaveValue('');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output')).toContainText('Total annual liability');
+  await expect(form.locator('output')).not.toContainText('Not computed');
+  await expect(form.locator('output')).not.toContainText('Adjustment payable');
+});

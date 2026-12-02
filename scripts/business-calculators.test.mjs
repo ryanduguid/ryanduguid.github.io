@@ -10672,6 +10672,9 @@ test('the annual payroll tax reconciliation page opens on Victoria and covers al
   const tasAnnual = page({ jurisdiction: 'tas', 'taxable-wages': '2400000.00', 'australian-wages': '2400000.00', 'periodic-tax': '' });
   assert.equal(tasAnnual.rows[tasAnnual.principal][0], 'Total annual liability');
   assert.equal(tasAnnual.rows.find(([k]) => k === 'Tax at lower rate (4%)')[1], '$30,000.00');
+  assert.doesNotMatch(html.match(/<input[^>]*id="ptr-periodic-tax"[^>]*>/)[0], /\brequired\b/);
+  const qldAnnual = page({ jurisdiction: 'qld', 'periodic-tax': '' });
+  assert.equal(qldAnnual.rows[qldAnnual.principal][0], 'Total annual liability');
   assert.throws(() => page({ jurisdiction: 'qld', 'periodic-tax': '', 'periodic-levy': '5.00' }), { code: 'input.field_unknown' });
   assert.throws(() => page({ 'group-member': 'yes' }), { code: 'payroll_tax.grouped' });
   assert.throws(() => page({ 'employed-all-year': 'no' }), { code: 'payroll_tax.part_year' });
