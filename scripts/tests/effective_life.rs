@@ -227,6 +227,27 @@ fn reads_each_row_shape_the_instrument_uses() {
             .and_then(Json::as_str),
         Some("2025-09-02")
     );
+
+    let manufacturing = format!(
+        "<table><tr><td><p>MANUFACTURING</p><p>(11000 to 25999)</p></td></tr></table>\
+         <table>{HEADER}{}</table>",
+        row(0, "Assembly fixtures", "5", "*", "1 Jul 2010")
+    );
+    let multiple = parse(
+        &tables(&format!("{general}{headed}{manufacturing}"), &b),
+        &[],
+    )
+    .expect("both divisions parse");
+    let document =
+        pyjson::loads(&render(&multiple, "00", &source)).expect("both divisions render as JSON");
+    let Some(Json::Array(divisions)) = document.get("table_a") else {
+        panic!("Table A must be an array of divisions");
+    };
+    let headings: Vec<_> = divisions
+        .iter()
+        .map(|division| division.get("heading").and_then(Json::as_str).unwrap())
+        .collect();
+    assert_eq!(headings, ["MINING", "MANUFACTURING"]);
 }
 
 #[test]
