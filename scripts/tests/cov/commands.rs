@@ -371,6 +371,11 @@ fn rates_json_refuses_empty_tables_and_undeclared_output() {
     assert_eq!(rates_json::build(root).unwrap_err(), "example: no rate CSV");
 
     std::fs::write(table.join("example.csv"), "year,rate\n2026-27,10%\n").unwrap();
+    std::fs::write(
+        root.join(rates_json::RATES_SCHEMA_REL),
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "object"}"#,
+    )
+    .unwrap();
     assert_eq!(rates_json::run(root, &s(&["--write"])).unwrap(), 0);
     std::fs::create_dir(root.join(".github")).unwrap();
     let declaration = root.join(".github/review-generated.json");
@@ -424,6 +429,11 @@ fn rates_json_ozzit_favicon_badge_webp_build_site_and_effective_life_pages_comma
     let sample_csv = rdir.path().join("rates/sample/sample.csv");
     std::fs::create_dir_all(sample_csv.parent().unwrap()).unwrap();
     std::fs::write(&sample_csv, "year,rate\n2026-27,10%\n").unwrap();
+    std::fs::write(
+        rdir.path().join(rates_json::RATES_SCHEMA_REL),
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "object"}"#,
+    )
+    .unwrap();
     assert_eq!(rates_json::run(rdir.path(), &s(&["--check"])).unwrap(), 1); // missing
     assert_eq!(rates_json::run(rdir.path(), &s(&["--write"])).unwrap(), 0);
     assert_eq!(rates_json::run(rdir.path(), &s(&["--check"])).unwrap(), 0);
