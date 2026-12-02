@@ -390,7 +390,7 @@ Before allocating fund income tax, the calculator reserves 15% of each account�
 
 ## What the SMSF member allocation calculator does not cover
 
-The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July who turn 65 mid-year under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
+The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
 
 ## Worked example
 
