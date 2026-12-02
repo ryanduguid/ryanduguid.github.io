@@ -305,6 +305,20 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
+  expect(await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.className = 'bklit-chart-root';
+    document.body.append(probe);
+    try {
+      const chartCs = getComputedStyle(probe);
+      return {
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim(),
+      };
+    } finally {
+      probe.remove();
+    }
+  })).toEqual({ chartSecondary: '', chart2: '' });
 
   await light.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -312,6 +326,37 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#fffff0');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
+  expect(await page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement);
+    const probe = document.createElement('div');
+    probe.className = 'bklit-chart-root';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    document.body.append(probe, checkbox);
+    try {
+      const chartCs = getComputedStyle(probe);
+      return {
+        stamp: cs.getPropertyValue('--colour-stamp').trim(),
+        stampStrong: cs.getPropertyValue('--colour-stamp-strong').trim(),
+        stroke: cs.getPropertyValue('--colour-stroke').trim(),
+        alert: cs.getPropertyValue('--colour-alert').trim(),
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim(),
+        checkboxAccent: getComputedStyle(checkbox).accentColor,
+      };
+    } finally {
+      probe.remove();
+      checkbox.remove();
+    }
+  })).toEqual({
+    stamp: '#0f4b32',
+    stampStrong: '#000000',
+    stroke: '#0f4b32',
+    alert: '#990024',
+    chartSecondary: '#000000',
+    chart2: '#000000',
+    checkboxAccent: 'rgb(15, 75, 50)',
+  });
 
   await page.reload();
   await expect(light).toBeChecked();
