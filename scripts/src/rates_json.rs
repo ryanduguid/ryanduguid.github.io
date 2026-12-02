@@ -10,8 +10,7 @@
 //! `checked_at`, newest date first. When `rates/announced-not-yet-law/announced-measures.csv`
 //! exists, `announced_measures` carries each tracked measure with its verified `status`
 //! (`"announced"` or `"legislated"`), its ATO summary text in `ato_status` and its primary
-//! `source_url`. When `rates/rates.schema.json` exists, `--check` validates the document
-//! against it.
+//! `source_url`. `--check` validates the document against `rates/rates.schema.json`.
 use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Dump, Json};
@@ -115,15 +114,54 @@ fn col_idx(header: &[String], column: &str) -> Result<usize> {
         .ok_or_else(|| format!("{ANNOUNCED_REL}: missing column {column}"))
 }
 
+fn is_iso_date(s: &str) -> bool {
+    let b = s.as_bytes();
+    b.len() == 10
+        && b[4] == b'-'
+        && b[7] == b'-'
+        && b[..4].iter().all(u8::is_ascii_digit)
+        && b[5..7].iter().all(u8::is_ascii_digit)
+        && b[8..].iter().all(u8::is_ascii_digit)
+}
+
+fn is_enacted_legislation_id(rest: &str) -> bool {
+    rest.split_once('/').is_some_and(|(id, _)| {
+        let b = id.as_bytes();
+        b.len() > 6
+            && matches!((b[0], b[5]), (b'C', b'A') | (b'F', b'L'))
+            && b[1..5].iter().all(u8::is_ascii_digit)
+            && b[6..].iter().all(u8::is_ascii_digit)
+    })
+}
+
+fn has_enactment_evidence(bill_stage: &str) -> bool {
+    bill_stage.contains("Royal Assent")
+        || bill_stage
+            .split("registered ")
+            .skip(1)
+            .any(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_digit))
+}
+
 fn classify_measure(
     ato_status: &str,
     stage_url: &str,
     bill_stage: &str,
+    stage_date: &str,
     at: &str,
 ) -> Result<&'static str> {
-    if stage_url.starts_with("https://www.legislation.gov.au/") {
-        if bill_stage.is_empty() {
-            return Err(format!("{at}: enacted row needs bill_stage"));
+    if let Some(rest) = stage_url.strip_prefix("https://www.legislation.gov.au/") {
+        if !is_enacted_legislation_id(rest) {
+            return Err(format!(
+                "{at}: enacted row needs Act or legislative instrument legislation.gov.au URL"
+            ));
+        }
+        if !has_enactment_evidence(bill_stage) {
+            return Err(format!(
+                "{at}: enacted row needs Royal Assent or registered enactment evidence in bill_stage"
+            ));
+        }
+        if !is_iso_date(stage_date) {
+            return Err(format!("{at}: enacted row needs YYYY-MM-DD stage_date"));
         }
         return Ok("legislated");
     }
@@ -164,6 +202,7 @@ fn announced_measures(csv: &str) -> Result<Json> {
     let status_col = col_idx(&header, "status")?;
     let checked_col = col_idx(&header, "checked_at")?;
     let bill_col = col_idx(&header, "bill_stage")?;
+    let stage_date_col = col_idx(&header, "stage_date")?;
     let stage_url_col = col_idx(&header, "stage_source_url")?;
 
     let mut checks: BTreeMap<Reverse<String>, u32> = BTreeMap::new();
@@ -171,7 +210,13 @@ fn announced_measures(csv: &str) -> Result<Json> {
     for (index, row) in records.into_iter().enumerate() {
         let at = format!("{ANNOUNCED_REL} row {}", index + 1);
         let stage_url = &row[stage_url_col];
-        let legal_status = classify_measure(&row[status_col], stage_url, &row[bill_col], &at)?;
+        let legal_status = classify_measure(
+            &row[status_col],
+            stage_url,
+            &row[bill_col],
+            &row[stage_date_col],
+            &at,
+        )?;
         *checks.entry(Reverse(row[checked_col].clone())).or_default() += 1;
         rows.push(measure_row(&header, &row, legal_status, stage_url));
     }
@@ -343,6 +388,37 @@ fn check_schema_object(
     Ok(())
 }
 
+const SUPPORTED_SCHEMA_KEYS: &[&str] = &[
+    "$schema",
+    "$id",
+    "title",
+    "description",
+    "type",
+    "const",
+    "enum",
+    "minLength",
+    "pattern",
+    "minimum",
+    "minItems",
+    "items",
+    "required",
+    "properties",
+    "additionalProperties",
+    "allOf",
+];
+
+fn check_supported_keywords(schema: &Json, allowed: &[&str], at: &str) -> Result<()> {
+    let Json::Object(pairs) = schema else {
+        return Err(format!("{at}: schema node must be an object"));
+    };
+    for (key, _) in pairs {
+        if !allowed.contains(&key.as_str()) {
+            return Err(format!("{at}: unsupported schema keyword {key}"));
+        }
+    }
+    Ok(())
+}
+
 fn check_schema_allof(
     value: &Json,
     schema: &Json,
@@ -354,12 +430,18 @@ fn check_schema_allof(
         return Ok(());
     };
     for rule in rules {
-        if let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) {
+        if rule.get("if").is_some() || rule.get("then").is_some() {
+            check_supported_keywords(rule, &["if", "then"], at)?;
+            let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) else {
+                return Err(format!("{at}: conditional allOf requires both if and then"));
+            };
             let mut condition = Vec::new();
             check_schema_node(value, if_schema, at, patterns, &mut condition)?;
             if condition.is_empty() {
                 check_schema_node(value, then_schema, at, patterns, out)?;
             }
+        } else {
+            check_schema_node(value, rule, at, patterns, out)?;
         }
     }
     Ok(())
@@ -372,6 +454,7 @@ fn check_schema_node(
     patterns: &mut HashMap<String, Regex>,
     out: &mut Vec<String>,
 ) -> Result<()> {
+    check_supported_keywords(schema, SUPPORTED_SCHEMA_KEYS, at)?;
     if !check_schema_meta(value, schema, at, out)? {
         return Ok(());
     }
@@ -473,13 +556,14 @@ pub fn build(root: &Path) -> Result<String> {
 pub fn check(root: &Path) -> Result<Vec<String>> {
     let (doc, expected) = build_document(root)?;
     let schema_path = py::resolve(root).join(RATES_SCHEMA_REL);
-    if schema_path.is_file() {
-        let schema = pyjson::loads(&crate::read(&schema_path)?).map_err(|e| e.to_string())?;
-        let mut failures = Vec::new();
-        validate_against_schema(&doc, &schema, &mut failures)?;
-        if !failures.is_empty() {
-            return Ok(failures);
-        }
+    if !schema_path.is_file() {
+        return Ok(vec![format!("{RATES_SCHEMA_REL} is missing")]);
+    }
+    let schema = pyjson::loads(&crate::read(&schema_path)?).map_err(|e| e.to_string())?;
+    let mut failures = Vec::new();
+    validate_against_schema(&doc, &schema, &mut failures)?;
+    if !failures.is_empty() {
+        return Ok(failures);
     }
     let committed = std::fs::read_to_string(path(root)).ok();
     Ok(match committed {

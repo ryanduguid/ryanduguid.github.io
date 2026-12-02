@@ -137,7 +137,11 @@
                 "if": { "properties": { "status": { "const": "legislated" } } },
                 "then": {
                   "properties": {
-                    "stage_source_url": { "pattern": "^https://www\\.legislation\\.gov\\.au/" }
+                    "stage_source_url": {
+                      "pattern": "^https://www\\.legislation\\.gov\\.au/(C[0-9]{4}A[0-9]+|F[0-9]{4}L[0-9]+)/"
+                    },
+                    "bill_stage": { "pattern": "(Royal Assent|registered [0-9])" },
+                    "stage_date": { "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
                   }
                 }
               },
