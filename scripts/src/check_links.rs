@@ -1043,10 +1043,11 @@ fn cite_spans(html: &str) -> Vec<(usize, usize)> {
                     }
                 }
             }
-            Event::StartEndTag(ref tag, _) if !CITE_PHRASING.contains(&tag.as_str()) => {
+            Event::StartEndTag(ref tag, _) if tag != "br" && tag != "wbr" => {
                 frames.clear();
             }
             Event::EndTag(ref tag) if !frames.is_empty() => close_phrasing(&mut frames, tag),
+            Event::Data(ref text) if text.starts_with('<') && text.len() > 1 => frames.clear(),
             Event::Data(ref text) => {
                 if let Some(frame) = frames.last_mut() {
                     let start = byte_at(html, &starts, positioned.line, positioned.offset);

@@ -2078,6 +2078,26 @@ fn a_dash_passes_only_inside_a_cited_title() {
 }
 
 #[test]
+fn malformed_and_self_closing_phrasing_cite_tags_keep_em_dashes() {
+    use site_tools::check_links::uncited;
+
+    let malformed_attr = "<p><cite><span title=\"A\u{2014}B></cite></p>";
+    assert_eq!(uncited(malformed_attr), malformed_attr);
+
+    let self_closing_em = "<p><cite><em/>A\u{2014}B</cite></p>";
+    assert_eq!(uncited(self_closing_em), self_closing_em);
+
+    let with_br = "<p><cite>A<br/>B\u{2014}C</cite></p>";
+    assert_eq!(uncited(with_br), "<p><cite><br/></cite></p>");
+
+    let with_wbr = "<p><cite>A<wbr/>B\u{2014}C</cite></p>";
+    assert_eq!(uncited(with_wbr), "<p><cite><wbr/></cite></p>");
+
+    let literal_lt = "<p><cite>1 < 2: A\u{2014}B</cite></p>";
+    assert_eq!(uncited(literal_lt), "<p><cite></cite></p>");
+}
+
+#[test]
 fn own_repositories_are_named_once_in_first_use_order() {
     let targets = strings(&[
         "https://github.com/ryanduguid/Ozzit/blob/v1/a.txt",
