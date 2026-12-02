@@ -39,7 +39,7 @@ export function parseNumericCell(raw: string): number | null {
     return 0;
   }
   const parenNeg = /^\(.*\)$/.test(trimmed);
-  const cleaned = trimmed.replace(/[$,%\s,]/g, "").replace(/[()]/g, "");
+  const cleaned = trimmed.replace(/\u2212/g, "-").replace(/[$,%\s,]/g, "").replace(/[()]/g, "");
   const match = cleaned.match(/-?\d+(?:\.\d+)?/);
   if (!match) {
     return null;

@@ -49,6 +49,7 @@ function useCalculatorChartState(figureEl: HTMLElement, calculator: string) {
     if (form.__duguidLastChartDetail) {
       setDetail(form.__duguidLastChartDetail);
     }
+    setStale(Boolean(form.__duguidChartDirty));
 
     const onPreviewOrResult = (event: Event) => {
       const custom = event as CustomEvent<CalculatorEventDetail>;

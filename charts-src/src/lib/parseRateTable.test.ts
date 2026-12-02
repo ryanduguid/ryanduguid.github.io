@@ -13,6 +13,7 @@ describe("parseRateTable", () => {
     expect(parseNumericCell("")).toBe(0);
     expect(parseNumericCell("$69,883")).toBe(69883);
     expect(parseNumericCell("($1,250)")).toBe(-1250);
+    expect(parseNumericCell("−$2,000.00")).toBe(-2000);
     expect(parseNumericCell("11.51%")).toBe(11.51);
     expect(parseNumericCell("No rate")).toBeNull();
   });

@@ -69,11 +69,17 @@ describe("calculatorSeries", () => {
         calculator: "tofa-accruals",
         result: {
           tables: {
-            intervals: [["1", "2026-07-01 to 2026-12-31", "$100", "$5", "$0", "$105"]],
+            intervals: [
+              ["1", "2026-07-01 to 2026-12-31", "$100", "$5", "$0", "$105"],
+              ["2", "2027-01-01 to 2027-06-30", "−$2,000.00", "−$10,000.00", "$0", "−$12,000.00"],
+            ],
           },
         },
-      })?.points[0]
-    ).toMatchObject({ label: "Int 1", closing: 105, accrual: 5 });
+      })?.points
+    ).toMatchObject([
+      { label: "Int 1", closing: 105, accrual: 5 },
+      { label: "Int 2", closing: -12000, accrual: -10000 },
+    ]);
 
     expect(buildCalculatorChartModel({ calculator: "payday-cashflow" })).toBeNull();
     expect(

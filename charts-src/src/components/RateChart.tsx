@@ -145,7 +145,7 @@ function RateTimeSeriesCanvas({
   );
   if (style === "line") {
     return (
-      <LineChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="" className="bklit-chart-surface" animationDuration={animationDuration}>
+      <LineChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
         {shared}
       </LineChart>
     );

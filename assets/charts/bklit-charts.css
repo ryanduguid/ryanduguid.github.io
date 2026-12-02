@@ -28,12 +28,12 @@
   --chart-marker-badge-foreground: var(--colour-canvas);
   --chart-segment-background: var(--colour-paper);
   --chart-segment-line: var(--colour-rule);
-  --chart-positive: var(--colour-pass);
+  --chart-positive: var(--colour-ink);
   --chart-negative: var(--colour-alert);
-  --chart-line-primary: var(--colour-pass);
-  --chart-line-secondary: var(--colour-stamp);
-  --chart-1: var(--colour-pass);
-  --chart-2: var(--colour-stamp);
+  --chart-line-primary: var(--colour-ink);
+  --chart-line-secondary: var(--colour-stroke);
+  --chart-1: var(--colour-ink);
+  --chart-2: var(--colour-stroke);
   --chart-3: var(--colour-alert);
   --chart-4: var(--colour-ink-mid);
   --chart-5: var(--colour-ink);
@@ -41,6 +41,16 @@
   position: relative;
   color: var(--colour-ink);
   font-family: var(--font-body);
+}
+
+@media screen {
+  :root[data-theme="light"] .bklit-chart-root {
+    --chart-positive: var(--colour-pass);
+    --chart-line-primary: var(--colour-pass);
+    --chart-line-secondary: var(--colour-ink);
+    --chart-1: var(--colour-pass);
+    --chart-2: var(--colour-ink);
+  }
 }
 
 .bklit-chart-host {
@@ -89,7 +99,7 @@
 }
 
 .rate-chart__fallback {
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   color: var(--colour-ink-soft);
   margin: 0 0 var(--space-2) 0;
 }
@@ -309,12 +319,12 @@
 }
 
 .bklit-chart-root .text-sm {
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
   line-height: 1.4;
 }
 
 .bklit-chart-root .text-xs {
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   line-height: 1.35;
 }
 
@@ -371,7 +381,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   color: var(--colour-ink-mid);
 }
 
@@ -388,7 +398,7 @@
 }
 
 .bklit-chart-root .bklit-chart-stale {
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   color: var(--colour-ink-soft);
 }
 
@@ -405,7 +415,7 @@
   background: var(--colour-paper);
   color: var(--colour-ink-mid);
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   line-height: 1.2;
   min-height: 2rem;
   padding: 0.25rem 0.625rem;
@@ -440,13 +450,13 @@
 }
 
 .bklit-chart-root .bklit-chart-summary dt {
-  font-size: var(--text-xs);
+  font-size: var(--text-caption);
   color: var(--colour-ink-soft);
   margin: 0;
 }
 
 .bklit-chart-root .bklit-chart-summary dd {
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
   font-weight: 600;
   margin: 0.125rem 0 0 0;
   color: var(--colour-ink);
@@ -457,7 +467,7 @@
   border: 1px dashed var(--colour-rule-strong);
   border-radius: var(--radius-control);
   color: var(--colour-ink-soft);
-  font-size: var(--text-sm);
+  font-size: var(--text-small);
 }
 
 @media (prefers-reduced-motion: reduce) {

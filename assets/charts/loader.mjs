@@ -10,7 +10,7 @@ export function createLoaderState(importer) {
   let loadedModule = null;
 
   return {
-    async loadAndMount(root) {
+    async loadAndMount(root, shouldMount = () => true) {
       if (!loadedModule) {
         if (!pending) {
           pending = Promise.resolve()
@@ -26,7 +26,7 @@ export function createLoaderState(importer) {
         }
         await pending;
       }
-      if (loadedModule && typeof loadedModule.mountBklitCharts === 'function') {
+      if (shouldMount() && loadedModule && typeof loadedModule.mountBklitCharts === 'function') {
         return loadedModule.mountBklitCharts(root);
       }
       return { mounted: 0 };
@@ -87,7 +87,7 @@ export function initBklitLoader(options = {}) {
       return Promise.resolve({ mounted: 0 });
     }
     return state
-      .loadAndMount(doc)
+      .loadAndMount(doc, () => !destroyed)
       .then((result) => {
         if (result && result.mounted > 0) {
           cleanup();
@@ -153,9 +153,17 @@ export function bootstrapBklitLoader(doc = typeof document === 'undefined' ? nul
     return () => {};
   }
   if (doc.readyState === 'loading') {
-    const onReady = () => initBklitLoader({ document: doc });
+    let stop = null;
+    const onReady = () => {
+      stop = initBklitLoader({ document: doc });
+    };
     doc.addEventListener('DOMContentLoaded', onReady, { once: true });
-    return () => doc.removeEventListener('DOMContentLoaded', onReady);
+    return () => {
+      doc.removeEventListener('DOMContentLoaded', onReady);
+      if (stop) {
+        stop();
+      }
+    };
   }
   return initBklitLoader({ document: doc });
 }

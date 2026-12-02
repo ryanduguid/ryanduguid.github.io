@@ -143,7 +143,9 @@ function createFakeEnv({ withObserver = true, withIdle = true, withTimer = true 
 }
 
 test('initBklitLoader handles missing document and empty chart targets', () => {
-  assert.equal(typeof initBklitLoader({ document: null }), 'function');
+  const stopMissing = initBklitLoader({ document: null });
+  assert.equal(typeof stopMissing, 'function');
+  stopMissing();
   const env = createFakeEnv();
   env.doc.setTargets([]);
   const stop = initBklitLoader({ document: env.doc, window: env.win });
@@ -260,38 +262,84 @@ test('initBklitLoader falls back to setTimeout and synchronous mount when idle/o
   stopSync();
 });
 
+test('initBklitLoader skips mounting if cleaned up while importer is in flight', async () => {
+  const env = createFakeEnv({ withObserver: false, withIdle: false, withTimer: false });
+  let resolveImport = null;
+  let mountCalled = 0;
+  let stopLoading = null;
+  // Delay importer until after synchronous cleanup runs.
+  const importerPromise = new Promise((resolve) => {
+    resolveImport = resolve;
+  });
+  stopLoading = initBklitLoader({
+    document: env.doc,
+    window: env.win,
+    importer: () => importerPromise,
+  });
+  assert.equal(typeof stopLoading, 'function');
+  stopLoading();
+  resolveImport({
+    mountBklitCharts() {
+      mountCalled += 1;
+      return { mounted: 1 };
+    },
+  });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(mountCalled, 0);
+});
+
 test('bootstrapBklitLoader handles null, loading DOMContentLoaded and complete documents', () => {
   const noop = bootstrapBklitLoader(null);
   assert.equal(typeof noop, 'function');
   noop();
 
-  let registered = null;
-  let removed = null;
-  let queries = 0;
-  const loadingDoc = {
-    readyState: 'loading',
-    addEventListener(type, fn, opts) {
-      assert.equal(type, 'DOMContentLoaded');
-      assert.deepEqual(opts, { once: true });
-      registered = fn;
-    },
-    removeEventListener(type, fn) {
-      if (type === 'DOMContentLoaded') {
-        removed = fn;
-      }
-    },
-    querySelectorAll() {
-      queries += 1;
-      return [];
-    },
+  const makeLoadingDoc = (targets) => {
+    const listeners = new Map();
+    const removed = [];
+    let queries = 0;
+    return {
+      listeners,
+      removed,
+      get queries() {
+        return queries;
+      },
+      doc: {
+        readyState: 'loading',
+        addEventListener(type, fn, opts) {
+          if (type === 'DOMContentLoaded') {
+            assert.deepEqual(opts, { once: true });
+          }
+          listeners.set(type, fn);
+        },
+        removeEventListener(type, fn) {
+          removed.push(type);
+          if (listeners.get(type) === fn) {
+            listeners.delete(type);
+          }
+        },
+        querySelectorAll() {
+          queries += 1;
+          return targets;
+        },
+      },
+    };
   };
-  const stopLoading = bootstrapBklitLoader(loadingDoc);
-  assert.equal(typeof registered, 'function');
-  assert.equal(queries, 0);
-  registered();
-  assert.equal(queries, 1);
-  stopLoading();
-  assert.equal(removed, registered);
+
+  const beforeReady = makeLoadingDoc([]);
+  const stopBefore = bootstrapBklitLoader(beforeReady.doc);
+  stopBefore();
+  assert.deepEqual(beforeReady.removed, ['DOMContentLoaded']);
+  assert.equal(beforeReady.queries, 0);
+
+  const afterReady = makeLoadingDoc([{ id: 'delayed-chart' }]);
+  const stopAfter = bootstrapBklitLoader(afterReady.doc);
+  const onReady = afterReady.listeners.get('DOMContentLoaded');
+  assert.equal(typeof onReady, 'function');
+  onReady();
+  assert.equal(afterReady.queries, 1);
+  assert.equal(afterReady.listeners.has('pointerdown'), true);
+  stopAfter();
+  assert.equal(afterReady.listeners.has('pointerdown'), false);
 
   let readyQueries = 0;
   const readyDoc = {
