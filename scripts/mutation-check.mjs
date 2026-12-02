@@ -475,7 +475,7 @@ const MUTATIONS = [
   { ...minors, name: 'minors ignores dependence on relatives', find: "holds: needsDependency ? !flag(dependent, 'dependent_on_relatives') : true", replace: 'holds: true' },
   { ...minors, name: 'minors full-time test ignores study', find: '&& occupationNext && !educationNext', replace: '&& occupationNext' },
   { ...minors, name: 'minors tests an adult’s ground', find: '  if (!under18) return null;\n', replace: '' },
-  { ...minors, name: 'minors truncates half cents', find: '((n < 0n ? -n : n) * 2n + d) / (2n * d)', replace: '(n < 0n ? -n : n) / d' },
+  { ...minors, name: 'minors truncates half cents', find: '(n * 2n + d) / (2n * d)', replace: 'n / d' },
   { ...minors, name: 'minors total of rounded parts', find: 'total: toCents(add(taxOther, taxEligible))', replace: 'total: toCents(taxOther) + toCents(taxEligible)' },
   { ...minors, name: 'minors taxable income above assessable income', find: 'if (taxableCents > eligibleAssessable + exceptedTotal)', replace: 'if (false)' },
   { ...minors, name: 'minors takes 51 items', find: 'given.length <= MAX_ITEMS', replace: 'given.length <= MAX_ITEMS + 1' },
