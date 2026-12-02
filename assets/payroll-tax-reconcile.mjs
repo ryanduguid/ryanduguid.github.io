@@ -34,10 +34,9 @@ const OPTIONAL = [
 const ZERO = /** @type {Q} */ ([0n, 1n]);
 /** @param {bigint} a @param {bigint} b */
 const gcd = (a, b) => {
-  let x = a < 0n ? -a : a;
-  let y = b < 0n ? -b : b;
+  let [x, y] = [a < 0n ? -a : a, b];
   while (y !== 0n) [x, y] = [y, x % y];
-  return x || 1n;
+  return x;
 };
 /** @param {bigint} p @param {bigint} q @returns {Q} */
 const qNorm = (p, q) => { const d = gcd(p, q); return [p / d, q / d]; };
