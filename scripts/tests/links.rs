@@ -2095,6 +2095,25 @@ fn malformed_and_self_closing_phrasing_cite_tags_keep_em_dashes() {
 
     let literal_lt = "<p><cite>1 < 2: A\u{2014}B</cite></p>";
     assert_eq!(uncited(literal_lt), "<p><cite></cite></p>");
+
+    let self_closing_script = "<script/><cite>A\u{2014}B</cite></script>";
+    assert_eq!(uncited(self_closing_script), self_closing_script);
+
+    let self_closing_style = "<style/><cite>A\u{2014}B</cite></style>";
+    assert_eq!(uncited(self_closing_style), self_closing_style);
+
+    let unclosed_script = "<script/><cite>A\u{2014}B</cite>";
+    assert_eq!(uncited(unclosed_script), unclosed_script);
+
+    let recovered_script =
+        "<script/><cite>A\u{2014}B</cite></script><p><cite>C\u{2014}D</cite></p>";
+    assert_eq!(
+        uncited(recovered_script),
+        "<script/><cite>A\u{2014}B</cite></script><p><cite></cite></p>"
+    );
+
+    let plaintext = "<plaintext/><cite>A\u{2014}B</cite></plaintext><p><cite>C\u{2014}D</cite></p>";
+    assert_eq!(uncited(plaintext), plaintext);
 }
 
 #[test]
