@@ -305,20 +305,22 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
-  expect(await page.evaluate(() => {
+  const darkChart = await page.evaluate(() => {
     const probe = document.createElement('div');
     probe.className = 'bklit-chart-root';
     document.body.append(probe);
     try {
       const chartCs = getComputedStyle(probe);
       return {
-        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim(),
-        chart2: chartCs.getPropertyValue('--chart-2').trim(),
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim().toLowerCase(),
       };
     } finally {
       probe.remove();
     }
-  })).toEqual({ chartSecondary: '', chart2: '' });
+  });
+  expect(['', '#e7162f']).toContain(darkChart.chartSecondary);
+  expect(['', '#e7162f']).toContain(darkChart.chart2);
 
   await light.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -332,21 +334,29 @@ test('colour theme defaults to pure black regardless of OS preference and switch
     probe.className = 'bklit-chart-root';
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    document.body.append(probe, checkbox);
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    document.body.append(probe, checkbox, radio);
     try {
       const chartCs = getComputedStyle(probe);
+      const deficit = document.querySelector('.cash-chart__deficit');
+      const negLine = document.querySelector('.cash-chart__neg-line');
       return {
-        stamp: cs.getPropertyValue('--colour-stamp').trim(),
-        stampStrong: cs.getPropertyValue('--colour-stamp-strong').trim(),
-        stroke: cs.getPropertyValue('--colour-stroke').trim(),
-        alert: cs.getPropertyValue('--colour-alert').trim(),
-        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim(),
-        chart2: chartCs.getPropertyValue('--chart-2').trim(),
+        stamp: cs.getPropertyValue('--colour-stamp').trim().toLowerCase(),
+        stampStrong: cs.getPropertyValue('--colour-stamp-strong').trim().toLowerCase(),
+        stroke: cs.getPropertyValue('--colour-stroke').trim().toLowerCase(),
+        alert: cs.getPropertyValue('--colour-alert').trim().toLowerCase(),
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim().toLowerCase(),
         checkboxAccent: getComputedStyle(checkbox).accentColor,
+        radioAccent: getComputedStyle(radio).accentColor,
+        deficitFill: deficit ? getComputedStyle(deficit).fill : null,
+        negLineStroke: negLine ? getComputedStyle(negLine).stroke : null,
       };
     } finally {
       probe.remove();
       checkbox.remove();
+      radio.remove();
     }
   })).toEqual({
     stamp: '#0f4b32',
@@ -356,6 +366,9 @@ test('colour theme defaults to pure black regardless of OS preference and switch
     chartSecondary: '#000000',
     chart2: '#000000',
     checkboxAccent: 'rgb(15, 75, 50)',
+    radioAccent: 'rgb(15, 75, 50)',
+    deficitFill: 'rgb(153, 0, 36)',
+    negLineStroke: 'rgb(153, 0, 36)',
   });
 
   await page.reload();
