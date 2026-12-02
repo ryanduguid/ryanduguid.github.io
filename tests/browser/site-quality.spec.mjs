@@ -827,12 +827,18 @@ test('home matches its viewport visual baseline', async ({ page, browserName }, 
   test.skip(browserName !== 'chromium', 'the committed baselines are Chromium renders');
   test.skip(process.platform !== 'win32', 'the committed home baselines are Windows renders');
   const health = observePageHealth(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await gotoForVisualSnapshot(page, '/');
-  await page.evaluate(() => scrollTo(0, 0));
 
   const viewport = projectKind(testInfo) === 'mobile'
     ? 'mobile'
     : 'desktop';
+  if (viewport === 'desktop') {
+    await expect(page.locator('[data-bklit-chart="lumbridge-daily"]')).toHaveAttribute('data-bklit-mounted', 'true');
+    await expect(page.locator('[data-bklit-chart="lumbridge-daily"] [data-bklit-mount] svg').first()).toBeVisible();
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  }
+  await page.evaluate(() => scrollTo(0, 0));
   await expect(page).toHaveScreenshot(`homepage-${viewport}.png`, {
     animations: 'disabled',
     caret: 'hide',

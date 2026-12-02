@@ -55,21 +55,45 @@ function formatRateAxisTick(value: number, unit: RateUnit): string {
   return formatPercent(value);
 }
 
+function parseRateMode(raw: string | undefined): RateChartMode {
+  return raw === "brackets" ? "brackets" : "time-series";
+}
+
+function parseRateUnit(raw: string | undefined): RateUnit {
+  return raw === "aud" || raw === "cents" ? raw : "percent";
+}
+
+function parseRateStyle(raw: string | undefined): RateChartStyle {
+  return raw === "bar" || raw === "line" ? raw : "area";
+}
+
+function buildRateTooltipRows(
+  point: Record<string, unknown>,
+  seriesLabel: string,
+  unit: RateUnit
+): TooltipRow[] {
+  return [{
+    color: "var(--chart-line-secondary)",
+    label: seriesLabel,
+    value: formatRateMetric(Number(point.value ?? 0), unit),
+  }];
+}
+
 interface RateCanvasProps {
   style: RateChartStyle;
+  mode: RateChartMode;
+  unit: RateUnit;
+  seriesLabel: string;
   points: RateChartPoint[];
   labels: string[];
-  curve: typeof curveStepAfter | typeof curveMonotoneX;
   animationDuration: number;
-  formatTick: (v: number) => string;
-  rowsRenderer: (point: Record<string, unknown>) => TooltipRow[];
 }
 
 function RateBarCanvas({
+  unit,
+  seriesLabel,
   points,
   animationDuration,
-  formatTick,
-  rowsRenderer,
 }: RateCanvasProps) {
   return (
     <BarChart
@@ -83,21 +107,29 @@ function RateBarCanvas({
       <Grid horizontal numTicksRows={4} />
       <Bar dataKey="value" fill="var(--chart-line-secondary)" lineCap="round" />
       <BarXAxis showAllLabels={points.length <= 8} />
-      <YAxis numTicks={4} formatValue={formatTick} />
-      <ChartTooltip showDatePill={false} showCrosshair={false} rows={rowsRenderer} />
+      <YAxis numTicks={4} formatValue={(val) => formatRateAxisTick(val, unit)} />
+      <ChartTooltip
+        showDatePill={false}
+        showCrosshair={false}
+        rows={(row) => buildRateTooltipRows(row, seriesLabel, unit)}
+      />
     </BarChart>
   );
 }
 
 function RateTimeSeriesCanvas({
   style,
+  mode,
+  unit,
+  seriesLabel,
   points,
   labels,
-  curve,
   animationDuration,
-  formatTick,
-  rowsRenderer,
 }: RateCanvasProps) {
+  const curve = mode === "brackets" ? curveStepAfter : curveMonotoneX;
+  const formatTick = (val: number) => formatRateAxisTick(val, unit);
+  const rowsRenderer = (row: Record<string, unknown>) =>
+    buildRateTooltipRows(row, seriesLabel, unit);
   const shared = (
     <>
       <Grid horizontal numTicksRows={4} />
@@ -129,9 +161,9 @@ export function RateChart({
   figureEl,
   animationDuration = 650,
 }: RateChartProps) {
-  const mode = (figureEl.dataset.rateMode as RateChartMode | undefined) ?? "time-series";
-  const unit = (figureEl.dataset.rateUnit as RateUnit | undefined) ?? "percent";
-  const style = (figureEl.dataset.rateStyle as RateChartStyle | undefined) ?? "area";
+  const mode = parseRateMode(figureEl.dataset.rateMode);
+  const unit = parseRateUnit(figureEl.dataset.rateUnit);
+  const style = parseRateStyle(figureEl.dataset.rateStyle);
   const tableIndex = Number(figureEl.dataset.rateTableIndex ?? "0");
   const valueColumn = Number(figureEl.dataset.rateValueCol ?? "1");
   const labelColumn = Number(figureEl.dataset.rateLabelCol ?? "0");
@@ -153,16 +185,12 @@ export function RateChart({
 
   const canvasProps: RateCanvasProps = {
     style,
+    mode,
+    unit,
+    seriesLabel,
     points,
     labels,
-    curve: mode === "brackets" ? curveStepAfter : curveMonotoneX,
     animationDuration,
-    formatTick: (v) => formatRateAxisTick(v, unit),
-    rowsRenderer: (point) => [{
-      color: "var(--chart-line-secondary)",
-      label: seriesLabel,
-      value: formatRateMetric(Number(point.value ?? 0), unit),
-    }],
   };
 
   return (

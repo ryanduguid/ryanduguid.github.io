@@ -1,6 +1,6 @@
 import { curveStepAfter } from "d3-shape";
 import { MotionConfig } from "motion/react";
-import { useMemo, useState } from "react";
+import { type Dispatch, type SetStateAction, useMemo, useState } from "react";
 import { ChartTooltip } from "@/bklit/tooltip";
 import { Grid } from "@/bklit/grid";
 import { Line, LineChart } from "@/bklit/line-chart";
@@ -14,6 +14,7 @@ import {
   type DelayKey,
   getLumbridgeScenario,
   LUMBRIDGE_BUFFER,
+  type LumbridgeComparisonPoint,
   LUMBRIDGE_PROFIT_BEFORE_TAX,
   type LumbridgeScenario,
 } from "@/lib/lumbridge";
@@ -24,8 +25,8 @@ interface ComparisonHeaderProps {
   delay: DelayKey;
   granularity: "weekly" | "daily";
   scenario: LumbridgeScenario;
-  onSelectDelay: (key: DelayKey) => void;
-  onSelectGranularity: (mode: "weekly" | "daily") => void;
+  onSelectDelay: Dispatch<SetStateAction<DelayKey>>;
+  onSelectGranularity: Dispatch<SetStateAction<"weekly" | "daily">>;
 }
 
 function ComparisonHeader({
@@ -112,6 +113,72 @@ function ComparisonHeader({
   );
 }
 
+function buildComparisonTooltipRows(
+  point: Record<string, unknown>,
+  scenarioLabel: string
+) {
+  const delayed = Number(point.delayed ?? 0);
+  const baseline = Number(point.baseline ?? 0);
+  return [
+    {
+      color: profitLossColor(delayed),
+      label: `${scenarioLabel} cash`,
+      value: formatAccountingAud(delayed),
+    },
+    {
+      color: "var(--colour-ink-soft)",
+      label: "0-day baseline",
+      value: formatAccountingAud(baseline),
+    },
+  ];
+}
+
+function ComparisonChartCanvas({
+  points,
+  labels,
+  scenario,
+  animationDuration,
+}: {
+  points: LumbridgeComparisonPoint[];
+  labels: string[];
+  scenario: LumbridgeScenario;
+  animationDuration: number;
+}) {
+  return (
+    <div
+      className="bklit-chart-host"
+      role="img"
+      aria-label={`Lumbridge closing cash comparison: 0 days baseline versus ${scenario.buttonLabel} delay (${scenario.lowDisplay} lowest cash)`}
+    >
+      <LineChart
+        data={points}
+        margin={{ top: 20, right: 32, bottom: 44, left: 66 }}
+        aspectRatio=""
+        className="bklit-chart-surface"
+        animationDuration={animationDuration}
+        revealSignature="lumbridge-comparison"
+      >
+        <Grid highlightRowValues={[0]} horizontal numTicksRows={4} />
+        <ReferenceArea
+          y1={0}
+          y2={LUMBRIDGE_BUFFER}
+          fill="var(--colour-paper-raised)"
+          fillOpacity={0.35}
+          stroke="var(--colour-ink-soft)"
+          strokeStyle="dashed"
+          fadeEdges={false}
+        />
+        <Line curve={curveStepAfter} dataKey="baseline" stroke="var(--colour-ink-soft)" strokeWidth={1.75} dashFromIndex={0} dashArray="4,4" fadeEdges={false} />
+        <Line curve={curveStepAfter} dataKey="delayed" fadeEdges={false} showHighlight={false} stroke="transparent" strokeWidth={0} />
+        <ProfitLossLine curve={curveStepAfter} dataKey="delayed" strokeWidth={2.5} positiveColor="var(--chart-positive)" negativeColor="var(--chart-negative)" />
+        <XAxis numTicks={4} tickMode="data" labels={labels} />
+        <YAxis numTicks={5} formatValue={formatAudCompact} />
+        <ChartTooltip showDatePill dateLabels={labels} rows={(row) => buildComparisonTooltipRows(row, scenario.buttonLabel)} />
+      </LineChart>
+    </div>
+  );
+}
+
 export interface LumbridgeComparisonChartProps {
   initialDelay?: DelayKey;
   animationDuration?: number;
@@ -144,78 +211,12 @@ export function LumbridgeComparisonChart({
           onSelectDelay={setDelay}
           onSelectGranularity={setGranularity}
         />
-
-        <div
-          className="bklit-chart-host"
-          role="img"
-          aria-label={`Lumbridge closing cash comparison: 0 days baseline versus ${scenario.buttonLabel} delay (${scenario.lowDisplay} lowest cash)`}
-        >
-          <LineChart
-            data={points}
-            margin={{ top: 20, right: 32, bottom: 44, left: 66 }}
-            aspectRatio=""
-            className="bklit-chart-surface"
-            animationDuration={animationDuration}
-            revealSignature="lumbridge-comparison"
-          >
-            <Grid highlightRowValues={[0]} horizontal numTicksRows={4} />
-            <ReferenceArea
-              y1={0}
-              y2={LUMBRIDGE_BUFFER}
-              fill="var(--colour-paper-raised)"
-              fillOpacity={0.35}
-              stroke="var(--colour-ink-soft)"
-              strokeStyle="dashed"
-              fadeEdges={false}
-            />
-            <Line
-              curve={curveStepAfter}
-              dataKey="baseline"
-              stroke="var(--colour-ink-soft)"
-              strokeWidth={1.75}
-              dashFromIndex={0}
-              dashArray="4,4"
-              fadeEdges={false}
-            />
-            <Line
-              curve={curveStepAfter}
-              dataKey="delayed"
-              fadeEdges={false}
-              showHighlight={false}
-              stroke="transparent"
-              strokeWidth={0}
-            />
-            <ProfitLossLine
-              curve={curveStepAfter}
-              dataKey="delayed"
-              strokeWidth={2.5}
-              positiveColor="var(--chart-positive)"
-              negativeColor="var(--chart-negative)"
-            />
-            <XAxis numTicks={4} tickMode="data" labels={labels} />
-            <YAxis numTicks={5} formatValue={formatAudCompact} />
-            <ChartTooltip
-              showDatePill
-              dateLabels={labels}
-              rows={(point) => {
-                const delayed = Number(point.delayed ?? 0);
-                const baseline = Number(point.baseline ?? 0);
-                return [
-                  {
-                    color: profitLossColor(delayed),
-                    label: `${scenario.buttonLabel} cash`,
-                    value: formatAccountingAud(delayed),
-                  },
-                  {
-                    color: "var(--colour-ink-soft)",
-                    label: "0-day baseline",
-                    value: formatAccountingAud(baseline),
-                  },
-                ];
-              }}
-            />
-          </LineChart>
-        </div>
+        <ComparisonChartCanvas
+          points={points}
+          labels={labels}
+          scenario={scenario}
+          animationDuration={animationDuration}
+        />
       </div>
     </MotionConfig>
   );
