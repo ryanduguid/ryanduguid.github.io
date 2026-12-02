@@ -319,7 +319,13 @@ impl Parser<'_> {
     fn parse_html_declaration(&mut self, i: usize) -> isize {
         // goahead sends "<!--" to parse_comment first.
         let rest = &self.rawdata[i..];
-        if rest.starts_with("<![CDATA[") {
+        let is_cdata = rest.starts_with("<![CDATA[")
+            && (!self.html5_raw
+                || self.citation_context.is_some_and(|ctx| {
+                    ctx.cdata_starts
+                        .contains(&(self.input_len - self.rawdata.len() + i))
+                }));
+        if is_cdata {
             match rest[9..].find("]]>") {
                 None => -1,
                 Some(j) => {

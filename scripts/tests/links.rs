@@ -2272,6 +2272,26 @@ fn only_html_citations_exempt_dashes_in_mixed_namespace_documents() {
             "<svg><g><![CDATA[<cite>A—B</cite>]]></g></svg>",
             1,
         ),
+        (
+            "svg-title-cdata",
+            "<svg><title><![CDATA[<cite>A—B</cite>]]></title></svg>",
+            1,
+        ),
+        (
+            "html-cdata-after-svg",
+            "<svg><style/></svg><p><![CDATA[</style><cite>A—B</cite></p>",
+            0,
+        ),
+        (
+            "html-cdata-plain",
+            "<p><![CDATA[</style><cite>A—B</cite></p>",
+            0,
+        ),
+        (
+            "foreign-object-html-cdata",
+            "<svg><foreignObject><p><![CDATA[</style><cite>A—B</cite></p></foreignObject></svg>",
+            0,
+        ),
         ("svg-element", "<svg><g><cite>A—B</cite></g></svg>", 1),
         (
             "foreign-object",
