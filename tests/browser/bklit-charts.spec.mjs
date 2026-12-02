@@ -46,6 +46,7 @@ async function measureChipFocusOutline(figure, page) {
       focusVisible: el.matches(':focus-visible'),
       outlineColor: cs.outlineColor,
       outlineStyle: cs.outlineStyle,
+      outlineWidth: cs.outlineWidth,
     };
   });
 }
@@ -119,6 +120,7 @@ test('cash flow case study mounts LumbridgeComparisonChart and retains provenanc
     focusVisible: true,
     outlineColor: 'rgb(255, 255, 240)',
     outlineStyle: 'solid',
+    outlineWidth: '3px',
   });
 
   await page.locator('input[name="theme-mode"][value="light"]').check();
@@ -130,6 +132,7 @@ test('cash flow case study mounts LumbridgeComparisonChart and retains provenanc
     focusVisible: true,
     outlineColor: 'rgb(0, 0, 0)',
     outlineStyle: 'solid',
+    outlineWidth: '3px',
   });
 
   await figure.getByRole('button', { name: 'Daily' }).click();
@@ -228,6 +231,15 @@ test('resilience: reduced motion, forced colors, 320px width, print, and JS-disa
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
   await page.emulateMedia({ media: 'print' });
+  await page.emulateMedia({ media: 'screen' });
+  await page.goto('/examples/profit-vs-cash-flow/');
+  const forcedFig = page.locator('[data-bklit-chart="lumbridge-comparison"]');
+  await forcedFig.scrollIntoViewIfNeeded();
+  await expect(forcedFig).toHaveAttribute('data-bklit-mounted', 'true');
+  const forcedFocus = await measureChipFocusOutline(forcedFig, page);
+  expect(forcedFocus.focusVisible).toBe(true);
+  expect(forcedFocus.outlineStyle).toBe('solid');
+  expect(forcedFocus.outlineWidth).toBe('3px');
   await context.close();
 
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });

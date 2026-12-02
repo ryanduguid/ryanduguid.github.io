@@ -4,6 +4,10 @@ import type { Plugin } from "vitest/config";
 export const BUNDLE_HEADER =
   "/* Bklit UI chart components: MIT (bklit/bklit-ui@76299da6981e); site integration: Apache-2.0 */\n";
 
+export function chartsBundleFileName(): string {
+  return "bklit-charts.mjs";
+}
+
 export function escapeNonAscii(code: string): string {
   let out = "";
   for (let i = 0; i < code.length; i += 1) {

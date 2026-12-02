@@ -1,8 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { BUNDLE_HEADER, asciiBundlePlugin, assertAsciiOnly, escapeNonAscii } from "./asciiBundle";
+import { BUNDLE_HEADER, asciiBundlePlugin, assertAsciiOnly, chartsBundleFileName, escapeNonAscii } from "./asciiBundle";
 
 describe("asciiBundle", () => {
+  it("returns the canonical ES module bundle filename", () => {
+    expect(chartsBundleFileName()).toBe("bklit-charts.mjs");
+  });
   it("escapes non-ASCII code points to \\uXXXX escapes", () => {
     expect(escapeNonAscii("const dash = '\u2014';")).toBe("const dash = '\\u2014';");
     expect(escapeNonAscii("ascii")).toBe("ascii");
