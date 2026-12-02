@@ -129,3 +129,31 @@ fn check_orphan_pages(
         .collect();
     Ok(failures)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn inbound_links_ignore_placeholders_and_normalise_local_pages() {
+        let mut inbound = HashSet::new();
+        collect_inbound_links(
+            "https://duguid.com.au/current/",
+            r##"<a>Placeholder</a><a href="#top">Top</a>
+               <a href="/current/index.html">Self</a>
+               <a href="/other/index.html#details">Other page</a>
+               <a href="/new">Page without slash</a>
+               <a href="/file.txt">File</a>
+               <a href="https://example.com/external/">External</a>"##,
+            &mut inbound,
+        );
+        assert_eq!(
+            inbound,
+            HashSet::from([
+                "https://duguid.com.au/other/".to_owned(),
+                "https://duguid.com.au/new/".to_owned(),
+                "https://duguid.com.au/file.txt".to_owned(),
+            ])
+        );
+    }
+}

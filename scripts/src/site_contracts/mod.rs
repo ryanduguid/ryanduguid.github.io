@@ -125,7 +125,11 @@ pub fn check_file_contracts(path: &Path, root: &Path) -> Result<Vec<String>, Str
     let html = crate::read(path)?;
     // The shell and breadcrumb checks read the same structure; parse the page once.
     let tree = crate::seo_core::parse_structure(&html);
-    pages::shared_shell(&tree, &rel, &mut failures);
+    if rel == EMBED_REL {
+        pages::check_embed_contract(&tree, &rel, &mut failures);
+    } else {
+        pages::shared_shell(&tree, &rel, &mut failures);
+    }
     check_form_submission(&tree, &rel, &mut failures);
     if rel == "index.html" {
         check_homepage_contract(&html, &mut failures);

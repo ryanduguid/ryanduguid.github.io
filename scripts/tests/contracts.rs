@@ -1687,6 +1687,7 @@ fn nested_collection_breadcrumbs_name_their_hub() {
         names("tools/individual-tax/income-tax/index.html"),
         ["Home", "Tools", "Individual tax calculators", "Leaf"]
     );
+    assert!(contracts::collection_breadcrumb_shape(contracts::EMBED_REL, "Leaf", "").is_none());
     assert_eq!(
         names("tools/accounting-questions/gst-bas/index.html"),
         ["Home", "Tools", "Accounting questions", "Leaf"]
@@ -2799,4 +2800,91 @@ fn a_json_ld_block_that_is_not_an_object_or_list_has_no_context() {
         &page_metadata_failures(tmp.path(), "index.html"),
         "index.html: JSON-LD @context is not https://schema.org",
     );
+}
+
+#[test]
+fn income_tax_embed_contract_and_index_exclusions() {
+    if !rendered() {
+        return;
+    }
+    let rel = contracts::EMBED_REL;
+    let embed_path = root().join(rel);
+    assert!(embed_path.is_file(), "missing rendered embed page {rel}");
+    assert!(contracts::NOT_INDEXED.contains(&rel));
+    assert_clean("embed metadata", &page_metadata_failures(root(), rel));
+    assert_clean(
+        "embed file contracts",
+        &contracts::check_file_contracts(&embed_path, root()).unwrap(),
+    );
+    let sitemap = read_text(root(), "sitemap.xml");
+    assert!(!sitemap.contains("/income-tax/embed/"));
+    for llms in ["llms.txt", "llms-full.txt", ".well-known/llms.txt"] {
+        assert!(
+            !read_text(root(), llms).contains("/income-tax/embed/"),
+            "{llms} must exclude embed path"
+        );
+    }
+    assert!(
+        !root()
+            .join("tools/individual-tax/income-tax/embed/index.txt")
+            .exists(),
+        "embed page must not publish index.txt"
+    );
+
+    let html = read_text(root(), rel);
+    for (label, old, new, expected) in [
+        (
+            "missing noindex",
+            r#"<meta name="robots" content="noindex, follow" />"#,
+            "",
+            "embed page must declare noindex, follow",
+        ),
+        (
+            "site header injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><header class="site-header"></header>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "primary nav injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><nav aria-label="Primary"></nav>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "breadcrumb injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><nav class="article-crumb"></nav>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "income-tax form removed",
+            r#"data-calculator="income-tax""#,
+            r#"data-calculator="other""#,
+            "embed page must carry the income-tax form",
+        ),
+        (
+            "disclaimer removed",
+            "Ryan Duguid is not a registered tax or BAS agent.",
+            "Disclaimer removed.",
+            "embed footer must keep the advice disclaimer",
+        ),
+        (
+            "canonical top link weakened",
+            r#"href="https://duguid.com.au/tools/individual-tax/income-tax/" target="_top" rel="noopener""#,
+            r#"href="https://duguid.com.au/tools/individual-tax/income-tax/" rel="noopener""#,
+            "embed footer must link to https://duguid.com.au/tools/individual-tax/income-tax/ with target=\"_top\" rel=\"noopener\"",
+        ),
+    ] {
+        contract_mutation(
+            label,
+            &html,
+            old,
+            new,
+            |mutated, failures| {
+                contracts::check_embed_contract(&core::parse_structure(mutated), rel, failures);
+            },
+            expected,
+        );
+    }
 }

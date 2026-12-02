@@ -63,3 +63,13 @@ pub fn unescape(text: &str) -> String {
         })
         .into_owned()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::unescape;
+
+    #[test]
+    fn numeric_references_drop_disallowed_code_points() {
+        assert_eq!(unescape("A&#31;B&#xFFFF;C"), "ABC");
+    }
+}

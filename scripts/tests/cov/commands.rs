@@ -363,6 +363,57 @@ fn agent_skills_covers_manifest_validation_failure_branches_and_happy_path() {
 }
 
 #[test]
+fn rates_json_refuses_empty_tables_and_undeclared_output() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let table = root.join("rates/example");
+    std::fs::create_dir_all(&table).unwrap();
+    assert_eq!(rates_json::build(root).unwrap_err(), "example: no rate CSV");
+
+    std::fs::write(table.join("example.csv"), "year,rate\n2026-27,10%\n").unwrap();
+    assert_eq!(rates_json::run(root, &s(&["--write"])).unwrap(), 0);
+    std::fs::create_dir(root.join(".github")).unwrap();
+    let declaration = root.join(".github/review-generated.json");
+    std::fs::write(&declaration, r#"{"paths":[]}"#).unwrap();
+    assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 1);
+    std::fs::write(declaration, r#"{"paths":["rates/rates.json"]}"#).unwrap();
+    assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 0);
+}
+
+#[cfg(unix)]
+#[test]
+fn build_site_passes_paths_to_bundler_and_returns_its_failure() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let bundle = root.join("bundle");
+    std::fs::write(
+        &bundle,
+        "#!/bin/sh\n[ \"$#\" = 8 ] && [ \"$1\" = exec ] && [ \"$2\" = \"--gemfile=$PWD/Gemfile\" ] && \
+         [ \"$3 $4 $5\" = 'jekyll build --source' ] && [ \"$6\" = \"$PWD\" ] && \
+         [ \"$7\" = --destination ] && [ \"$8\" = \"$PWD/_site\" ] || exit 3\nexit \"$BUNDLE_EXIT\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&bundle, std::fs::Permissions::from_mode(0o700)).unwrap();
+    let build = |exit: &str| {
+        Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .arg("build_site")
+            .env("SITE_ROOT", root)
+            .env("PATH", root)
+            .env("BUNDLE_EXIT", exit)
+            .output()
+            .unwrap()
+    };
+
+    let success = build("0");
+    assert!(success.status.success(), "{success:?}");
+    let failure = build("7");
+    assert_eq!(failure.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&failure.stderr).contains("returned non-zero exit status 7"));
+}
+
+#[test]
 fn rates_json_ozzit_favicon_badge_webp_build_site_and_effective_life_pages_commands() {
     let repo = common::repository();
 
