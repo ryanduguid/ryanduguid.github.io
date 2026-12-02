@@ -433,3 +433,18 @@ pub fn check_outcome(outcome: Result<String, String>) -> Result<(), String> {
             .map_err(|e| format!("built a malformed feed: {e}")),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::entries;
+
+    #[test]
+    fn changelog_refuses_a_row_with_extra_cells() {
+        let row = "<tr><td>2 December 2026</td><td>Summary</td>\
+                   <td>Unexpected</td><td>Extra</td></tr>";
+        assert_eq!(
+            entries(row).unwrap_err(),
+            "changelog: unexpected row with 4 cells"
+        );
+    }
+}
