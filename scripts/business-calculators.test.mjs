@@ -799,6 +799,11 @@ Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { helpToBuy: { contribution: (v) => `contribution ${dollars(Number(v))}`,
   eligible: (v) => (v ? 'eligible' : 'not eligible'), share_percentage_if_increased: (v) => `share at settlement ${v}%` } });
+Object.assign(INPUTS, { homeGuarantee: (x) => calculations.homeGuaranteeInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { homeGuarantee: { loan_to_value_ratio: (v) => `loan-to-value ratio ${v}%`,
+  eligible: (v) => (v ? 'eligible' : 'not eligible'), deposit: (v) => `deposit ${dollars(Number(v))}`,
+  price_cap: (v) => `price cap ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { gstCorrection: (worksheet, x) => calculations.gstCorrectionsInputsText(worksheet, x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 // The GST corrections rows write a date without its weekday, as the page does.
@@ -864,6 +869,20 @@ Object.assign(ENGINE_LABELS, { debtForgivenessAmounts: { gross_forgiven_amount: 
   forgone_by_creditors: 'forgone by creditors', total_net_forgiven_amount: 'total net forgiven amount', tax_losses_reduced: 'tax losses reduced',
   net_capital_losses_reduced: 'net capital losses reduced', expenditure_reduced: 'expenditure reduced', cost_bases_reduced: 'cost bases reduced',
   unapplied_net_forgiven_amount: 'left over' } });
+Object.assign(INPUTS, { bookToTaxAmounts: (x) => calculations.bookToTaxInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { bookToTaxAmounts: { permanent_additions: 'permanent additions',
+  permanent_subtractions: 'permanent subtractions',
+  temporary_additions: 'temporary additions',
+  temporary_subtractions: 'temporary subtractions',
+  net_income_before_tax_losses: 'net income before tax losses',
+  excess_deductions: 'excess deductions',
+  net_exempt_income_left: 'net exempt income left',
+  tax_losses_against_exempt_income: 'losses against net exempt income',
+  taxable_income: 'taxable income',
+  tax_loss_for_year: 'tax loss for the year',
+  closing_tax_losses: 'losses carried forward',
+  net_taxable_temporary_difference_change: 'temporary difference change' } });
 Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
@@ -892,10 +911,54 @@ Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`
   excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
   taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
 const tofaAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud) });
+Object.assign(INPUTS, { cgtRolloverAmounts: (x) => calculations.cgtRolloverInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { cgtRolloverAmounts: { cost_base: 'cost base', reduced_cost_base: 'reduced cost base',
+  disregarded_capital_gain: 'disregarded capital gain', disregarded_capital_loss: 'disregarded capital loss',
+  capital_gain: 'capital gain', remaining_capital_gain: 'remaining capital gain', amount_incurred: 'amount incurred',
+  capital_gain_at_period_end: 'capital gain at period end', shares_cost_base: 'shares cost base',
+  shares_reduced_cost_base: 'shares reduced cost base', cost_base_per_share: 'cost base per share',
+  reduced_cost_base_per_share: 'reduced cost base per share' } });
+Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud),
+  smsfMemberAllocationAmounts: (x) => calculations.smsfMemberAllocationInputsText(x, tofaAud) });
 Object.assign(ENGINE_LABELS, { tofaAmounts: { provided: 'provided', received: 'received', overall_gain_or_loss: 'overall gain or loss',
   first_income_year_amount: 'first income year', rate_of_return_per_interval: (v) => `rate of return ${v} per interval`,
-  division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') } });
+  division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') },
+smsfMemberAllocationAmounts: { net_earnings: 'net earnings', income_tax: 'income tax', contributions_tax: 'contributions tax',
+  earnings_tax: 'earnings tax', opening_balances: 'opening balances', closing_balances: 'closing balances' } });
+Object.assign(INPUTS, { payrollMonthlyAmounts: (x) => calculations.payrollMonthlyInputsText(x, tofaAud) });
+Object.assign(ENGINE_LABELS, { payrollMonthlyAmounts: {
+  annualised_wages: (v) => `annualised wages ${ptgAud(v)}`, clause_5_amount: (v) => `clause 5 cap ${ptgAud(v)}`,
+  primary_periodic_threshold: (v) => `primary levy threshold ${ptgAud(v)}`, additional_periodic_threshold: (v) => `additional levy threshold ${ptgAud(v)}`,
+  deduction: (v) => `deduction ${ptgAud(v)}`, taxable_amount: (v) => `taxable amount ${ptgAud(v)}`,
+  annual_payroll_tax: (v) => `annual payroll tax ${ptgAud(v)}`, tax_at_lower_rate: (v) => `lower-bracket tax ${ptgAud(v)}`,
+  tax_at_higher_rate: (v) => `higher-bracket tax ${ptgAud(v)}`, payroll_tax: (v) => `payroll tax ${ptgAud(v)}`,
+  mental_health_and_wellbeing_surcharge: (v) => `mental health surcharge ${ptgAud(v)}`,
+  covid_19_debt_temporary_surcharge: (v) => `COVID-19 debt surcharge ${ptgAud(v)}`,
+  mental_health_levy_primary: (v) => `primary mental health levy ${ptgAud(v)}`,
+  mental_health_levy_additional: (v) => `additional mental health levy ${ptgAud(v)}`,
+  total: (v) => `total payable ${ptgAud(v)}` } });
+Object.assign(INPUTS, { payrollReconcileAmounts: (x) => calculations.payrollReconcileInputsText(x, tofaAud) });
+Object.assign(ENGINE_LABELS, { payrollReconcileAmounts: {
+  australian_deduction: (v) => `deduction on Australian wages ${tofaAud(Number(v))}`,
+  deduction: (v) => `jurisdiction deduction ${tofaAud(Number(v))}`,
+  taxable_amount: (v) => `taxable amount ${tofaAud(Number(v))}`,
+  payroll_tax: (v) => `payroll tax ${tofaAud(Number(v))}`,
+  mental_health_and_wellbeing_surcharge: (v) => `mental health surcharge ${tofaAud(Number(v))}`,
+  covid_19_debt_temporary_surcharge: (v) => `COVID-19 debt surcharge ${tofaAud(Number(v))}`,
+  tax_at_lower_rate: (v) => `lower-rate tax ${tofaAud(Number(v))}`,
+  tax_at_higher_rate: (v) => `higher-rate tax ${tofaAud(Number(v))}`,
+  mental_health_levy_primary: (v) => `primary levy ${tofaAud(Number(v))}`,
+  mental_health_levy_additional: (v) => `additional levy ${tofaAud(Number(v))}`,
+  total: (v) => `annual liability ${tofaAud(Number(v))}`,
+  periodic_tax: (v) => `periodic tax ${tofaAud(Number(v))}`,
+  adjustment_payable: (v) => `adjustment payable ${tofaAud(Number(v))}`,
+  adjustment_refund: (v) => `adjustment refund ${tofaAud(Number(v))}`,
+  annual_levy_amount: (v) => `annual levy ${tofaAud(Number(v))}`,
+  periodic_levy: (v) => `periodic levy ${tofaAud(Number(v))}`,
+  levy_adjustment_payable: (v) => `levy payable ${tofaAud(Number(v))}`,
+  levy_adjustment_refund: (v) => `levy refund ${tofaAud(Number(v))}`,
+} });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1376,6 +1439,7 @@ Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   return [worksheet, input];
 } });
 Object.assign(FORM_CALLS, { helpToBuy: (f) => [calculations.helpToBuyFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { homeGuarantee: (f) => [calculations.homeGuaranteeFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstAdjustment: (f) => {
   const { worksheet, input } = calculations.gstFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -1393,21 +1457,32 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { thinCapitalisationAmounts: (f) => [calculations.thinCapitalisationFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cryptoCgt: (f) => [calculations.cryptoCgtFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { bookToTaxAmounts: (f) => [calculations.bookToTaxFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { debtForgivenessAmounts: (f) => [calculations.debtForgivenessFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferredRevenueFormInput((name) => f[name] ?? '')],
   impairmentTestAmounts: (f) => [calculations.impairmentTestFormInput((name) => f[name] ?? '')] });
 
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+const hgConfirmed = Object.fromEntries([...calculations.HOME_GUARANTEE_FIRST_FACTS, ...calculations.HOME_GUARANTEE_LOAN_FACTS]
+  .map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
+const hgFamilyConfirmed = Object.fromEntries([...calculations.HOME_GUARANTEE_FAMILY_FACTS, ...calculations.HOME_GUARANTEE_LOAN_FACTS]
+  .map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
-Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { cgtRolloverAmounts: (f) => [calculations.cgtRolloverFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { payrollMonthlyAmounts: (f) => [calculations.payrollMonthlyFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { payrollReconcileAmounts: (f) => [calculations.payrollReconcileFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')],
+  smsfMemberAllocationAmounts: (f) => [calculations.smsfMemberAllocationFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
     const html = calculatorInclude(page);
     assert.equal(first.refused, undefined);
     const fields = formDefaults(html);
-    assert.deepEqual(FORM_CALLS[name](name === 'helpToBuy' ? { ...fields, ...htbConfirmed } : fields), first.call);
+    const withFacts = name === 'helpToBuy' ? { ...fields, ...htbConfirmed }
+      : (name === 'homeGuarantee' ? { ...fields, ...hgConfirmed } : fields);
+    assert.deepEqual(FORM_CALLS[name](withFacts), first.call);
     assert.equal(html.match(/\{% include calculator-example\.html /g)?.length, 1);
   });
 }
@@ -10506,6 +10581,121 @@ test('every tofa-accruals refusal is a page refusal: one edit to the opening cas
     'tofa_accruals.method_not_built');
 });
 
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 1c62498:
+// Home Guarantee Scheme (First Home Guarantee and Family Home Guarantee), Housing Australia Investment Mandate
+// Direction 2018 s 4A and Part 5A ss 29C, 29D, 29F, 29I, 29IB, 44 and 46 (compilation 22 F2026C00787, read 2 December 2026).
+const hgFirstFacts = () => ({ no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true,
+  owner_occupied: true, principal_and_interest: true, term_30_years: true });
+const hgFamilyFacts = () => ({ single_with_dependant: true, property_interest_allowed: true, no_relevant_interest: true,
+  adult_citizen_or_resident: true, eligible_lender: true, owner_occupied: true, principal_and_interest: true, term_30_years: true });
+const hgBase = () => ({ stream: 'first_home', area: 'nsw_capital_regional', issue_date: '2026-08-03',
+  property_value: '1500000.00', loan_amount: '1425000.00', borrowers: 2, facts: hgFirstFacts(), year: '2026-27',
+  scope_confirmed: true });
+
+test('the Home Guarantee Scheme page reproduces the australian-accounting fixtures', () => {
+  const run = (changes) => calculations.homeGuarantee({ ...hgBase(), ...changes });
+  const out = run({});
+  assert.deepEqual([out.price_cap, out.deposit, out.loan_to_value_ratio, out.eligible], ['1500000.00', '75000.00', '95.00', true]);
+  const failed = (changes) => run(changes).conditions_not_met;
+  assert.deepEqual(failed({ property_value: '1500000.01', loan_amount: '1400000.00' }), ['price_within_cap']);
+  assert.deepEqual(failed({ loan_amount: '1200000.00' }), ['loan_to_value_ratio']);
+  assert.deepEqual(failed({ loan_amount: '1425000.01' }), ['loan_to_value_ratio']);
+  assert.deepEqual(failed({ borrowers: 3 }), ['borrowers']);
+  const family = { stream: 'family_home', facts: hgFamilyFacts(), borrowers: 1,
+    property_value: '500000.00', loan_amount: '490000.00', area: 'sa_other' };
+  assert.deepEqual(failed(family), []);
+  assert.deepEqual(failed({ ...family, borrowers: 2 }), ['borrowers']);
+  // NT split before vs from 1 July 2026 (s 29F(1) items 14 and 14A).
+  const before = run({ issue_date: '2026-06-30', area: 'nt', year: '2025-26', property_value: '700000.00', loan_amount: '630000.00' });
+  assert.deepEqual([before.price_cap, before.conditions_not_met], ['600000.00', ['price_within_cap']]);
+  const after = run({ issue_date: '2026-07-01', area: 'nt_capital', year: '2026-27', property_value: '700000.00', loan_amount: '630000.00' });
+  assert.deepEqual([after.price_cap, after.eligible], ['750000.00', true]);
+  const code = (changes) => { try { run(changes); } catch (e) { return e.code; } return 'none'; };
+  assert.deepEqual([
+    { issue_date: '2026-07-01', area: 'nt' },
+    { issue_date: '2026-06-30', area: 'nt_other', year: '2025-26' },
+    { issue_date: '2026-03-02', year: '2025-26' },
+    { issue_date: '2026-03-02', year: '2025-26', loan_amount: '1200000.00' },
+    { ...family, issue_date: '2026-03-02', year: '2025-26' },
+    { issue_date: '2025-09-30', year: '2025-26' },
+    { issue_date: '2025-12-01' },
+    { stream: 'new_home' },
+    { area: 'nowhere' },
+    { property_value: '0.00' },
+    { borrowers: 0 },
+    { facts: { eligible_lender: true } },
+    { facts: 'yes' },
+    { stream: 'family_home' },
+  ].map(code), [
+    'home_guarantee.area_invalid', 'home_guarantee.area_invalid', 'home_guarantee.ratio_boundary',
+    'home_guarantee.ratio_boundary', 'home_guarantee.ratio_boundary', 'home_guarantee.date_uncovered',
+    'home_guarantee.date_invalid', 'home_guarantee.stream_invalid', 'home_guarantee.area_invalid',
+    'home_guarantee.value_invalid', 'home_guarantee.borrowers_invalid', 'home_guarantee.facts_not_stated',
+    'home_guarantee.facts_invalid', 'input.field_unknown',
+  ]);
+});
+
+test('the Home Guarantee Scheme page agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./home-guarantee-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /command home-guarantee /);
+  let refused = 0;
+  let wider = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code === 'home_guarantee.date_uncovered' && typeof call?.issue_date === 'string' && call.issue_date > '2026-11-26') {
+      wider += 1;
+      const outcome = (given) => {
+        try {
+          const { issue_date: _day, ...rest } = calculations.homeGuarantee(given);
+          return rest;
+        } catch (e) { return e.code; }
+      };
+      assert.deepEqual(outcome(call), outcome({ ...call, issue_date: '2026-11-26' }), source);
+      continue;
+    }
+    if (code) {
+      refused += 1;
+      assert.throws(() => calculations.homeGuarantee(call), { code }, source);
+      continue;
+    }
+    let got;
+    assert.doesNotThrow(() => {
+      const { year: _year, ...rest } = calculations.homeGuarantee(call);
+      got = rest;
+    }, source);
+    assert.deepEqual({ period: call.year, ...got }, want, source);
+  }
+  assert.ok(cases.length >= 300 && refused >= 100 && cases.length - refused >= 100 && wider >= 1,
+    `${cases.length} cases, ${refused} refused, ${wider} wider`);
+});
+
+test('the worked Home Guarantee Scheme example is separate from the unanswered form and handles all UI branches', () => {
+  const html = calculatorInclude('home-guarantee');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(html);
+  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  for (const name of Object.keys(hgConfirmed)) assert.equal(fields[name], '', name);
+  assert.throws(() => calculations.homeGuaranteeResult((name) => fields[name] ?? '', aud), { code: 'home_guarantee.facts_not_stated' });
+  const answered = { ...fields, ...hgConfirmed };
+  const result = calculations.homeGuaranteeResult((name) => answered[name] ?? '', aud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  const familyOut = calculations.homeGuaranteeResult((name) => ({ ...fields, ...hgFamilyConfirmed, stream: 'family_home',
+    borrowers: '2', value: '500000', loan: '490000', area: 'sa_other' })[name] ?? '', aud);
+  assert.equal(familyOut.rows[1][1], 'No');
+  assert.equal(familyOut.rows.at(-1)[1], 'borrowers');
+  assert.equal(calculations.homeGuaranteeResult((name) => ({ ...answered, borrowers: '1' })[name] ?? '', aud).inputs
+    .includes('1 borrower,'), true);
+  assert.match(calculations.homeGuaranteeInputsText({ ...hgBase(), stream: 'custom', area: 'mars', borrowers: 2 }, aud),
+    /^2026-27 custom; mars,/);
+  // Pre-1 July 2026 boundary ratio refuses 80% and 95%/98%, whilst 1 July 2026+ admits >80% to <=top%.
+  assert.throws(() => calculations.homeGuarantee({ ...hgBase(), issue_date: '2026-06-30', year: '2025-26' }),
+    { code: 'home_guarantee.ratio_boundary' });
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2026-11-27' }).issue_date, '2026-11-27');
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), issue_date: '2027-06-30' }).issue_date, '2027-06-30');
+  assert.throws(() => calculations.homeGuarantee({ ...hgBase(), issue_date: '2025-09-30', year: '2025-26' }), (err) => err.code === 'home_guarantee.date_uncovered' && /to 30 June 2027\.$/.test(err.message) && !err.message.includes('26 November 2026'));
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '300000.00', loan_amount: '310000.00' }).deposit, '-10000.00');
+  assert.equal(calculations.homeGuarantee({ ...hgBase(), property_value: '500000.00', loan_amount: '450005.00' }).loan_to_value_ratio, '90.00');
+});
+
 test('TOFA accruals follow the ATO guide: 20% compounding on the Chris Co loan, 10% on the Iron Co bond', () => {
   const r = calculations.tofaAccruals(tofaCall());
   assert.deepEqual([r.rates.rate_of_return_per_interval, r.intervals.map((i) => i.accrual), r.amounts.overall_gain_or_loss],
@@ -10573,4 +10763,637 @@ test('the TOFA accruals page states the sections it applies and what it leaves o
     'section 230-455(5)', 'any of the limits of section 230-455(2) to (4)', 'Division 16E of Part III', 'section 230-450',
     'sections 230-465 to 230-481', 'running balancing adjustments (section 230-175)', 'section 230-100(4)(c)'])
     assert.ok(html.includes(words), words);
+});
+
+// ITAA 1997 Subdivisions 126-A, 152-E and 122-A (Compilation No. 268), read 1 December 2026.
+const ROLLOVER_CODES = ['not_available', 'pre_cgt', 'facts_invalid', 'rollover_invalid'];
+
+test('the CGT roll-overs engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./cgt-rollover-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at fb4f1cf/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 66);
+  assert.equal(cases.length, 506);
+  let refused = 0;
+  const seen = new Set();
+  for (const { source, call, refused: code, message, ...want } of cases) {
+    let got;
+    try {
+      const { warnings: _w, authority: _a, shares_authority: _sa, company_authority: _ca, ...rest } = calculations.cgtRollover(call);
+      got = rest;
+    } catch (e) {
+      got = { refused: e.code, message: e.message };
+    }
+    if (code) {
+      refused += 1;
+      seen.add(code);
+    }
+    const expected = code ? { refused: code, message: code.startsWith('cgt_') ? message : got.message } : want;
+    assert.deepStrictEqual(got, expected, source);
+  }
+  assert.equal(refused, 329);
+  for (const code of ROLLOVER_CODES) assert.ok(seen.has(`cgt_rollover.${code}`), code);
+});
+
+const mbCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'marriage_breakdown', year, scope_confirmed: true,
+  facts: { transferor: 'individual', event: 'A1', event_date: '2025-11-03', basis: 'court_order', trading_stock: false,
+    transferor_acquired: '2012-05-14', cost_base: '10000.00', reduced_cost_base: '10000.00', asset_class: 'ordinary', ...facts },
+});
+const sbCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'small_business', year, scope_confirmed: true,
+  facts: { basic_conditions_met: true, capital_gain: '25000.00', disregarded: '20000.00', last_cgt_event: '2025-09-30', ...facts },
+});
+const coCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'wholly_owned_company', year, scope_confirmed: true,
+  facts: { transferor: 'individual', case: 'asset', conditions_met: true, event_date: '2026-02-01', shares: 3,
+    assets: [{ label: 'Land', acquired: '2018-03-01', asset_class: 'ordinary', cost_base: '100.00', reduced_cost_base: '50.00',
+      market_value: '200.00', precluded: false }], ...facts },
+});
+
+test('CGT roll-overs checks warnings, authorities, signed nil, earnout bounds and half-cent share rounding', () => {
+  // Creation case: company transferor emits company/trustee warning; individual emits none.
+  const d1Ind = calculations.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+    facts: { transferor: 'individual', event: 'D1', event_date: '2025-11-03', basis: 'court_order', expenditure: '500.00' } });
+  assert.deepEqual([d1Ind.warnings, d1Ind.asset_class, d1Ind.amounts], [[], 'ordinary', { cost_base: '500.00', reduced_cost_base: '500.00' }]);
+  const f1Co = calculations.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+    facts: { transferor: 'company', event: 'F1', event_date: '2025-11-03', basis: 'court_order', expenditure: '-0.00' } });
+  assert.equal(f1Co.warnings.length, 1);
+  assert.match(f1Co.warnings[0], /s 126-15\(2\) to \(4\)/);
+  assert.equal(f1Co.amounts.cost_base, '-0.00');
+
+  // Disposal case with pre-1999-09-21 acquisition and trustee transferor carries all 3 marriage_breakdown warnings; loss disregarded.
+  const idx = calculations.cgtRollover(mbCall({ transferor: 'trustee', transferor_acquired: '1999-09-21', capital_proceeds: '8000.00',
+    reduced_cost_base: '9000.00' }));
+  assert.equal(idx.warnings.length, 3);
+  assert.deepEqual([idx.amounts.disregarded_capital_gain, idx.amounts.disregarded_capital_loss], ['0.00', '1000.00']);
+
+  // Small business: 29 Feb leap-day anniversary rolls to 1 March in non-leap years; earnout extension capped vs 2y.
+  const leap = calculations.cgtRollover(sbCall({ last_cgt_event: '2024-02-29' }, '2023-24'));
+  assert.deepEqual(leap.replacement_asset_period, { from: '2023-03-01', to: '2026-03-01' });
+  assert.equal(leap.warnings.length, 3);
+  const earnShort = calculations.cgtRollover(sbCall({ earnout_latest_due: '2026-06-30' }));
+  assert.equal(earnShort.replacement_asset_period.to, '2027-09-30');
+  const earnLong = calculations.cgtRollover(sbCall({ earnout_latest_due: '2028-06-30' }));
+  assert.equal(earnLong.replacement_asset_period.to, '2028-12-30');
+  const fullRep = calculations.cgtRollover(sbCall({ replacement_assets: [
+    { label: 'Shop', date: '2025-09-30', first_element_cost_base: '407', qualifies: true },
+    { label: 'Fitout', date: '2026-01-15', first_element_cost_base: '20000', fourth_element_expenditure: '500', qualifies: true },
+  ] }));
+  assert.deepEqual([fullRep.cgt_event, fullRep.amounts.capital_gain_at_period_end, fullRep.replacement_assets[0].amount_incurred,
+    fullRep.warnings.length], [null, '0.00', '407', 2]);
+  const j5 = calculations.cgtRollover(sbCall({ replacement_assets: [
+    { label: 'Other', date: '2026-01-15', first_element_cost_base: '30000.00', qualifies: false },
+  ] }));
+  assert.deepEqual([j5.cgt_event, j5.amounts.capital_gain_at_period_end, j5.warnings.length], ['J5', '20000.00', 3]);
+
+  // Wholly-owned company: half-cent per-share rounding ($1.00 / 3 = $0.33; $2.00 / 3 = $0.67), reduced floored at 0.00, 1999 indexation + precluded + proceeds warnings.
+  const coTie = calculations.cgtRollover(coCall({ liabilities: '-0.00', assets: [
+    { label: 'L1', acquired: '1999-09-21', asset_class: 'ordinary', cost_base: '1.00', reduced_cost_base: '2.00',
+      market_value: '5.00', precluded: false, capital_proceeds: '-0.00' },
+  ] }));
+  assert.deepEqual([coTie.amounts.cost_base_per_share, coTie.amounts.reduced_cost_base_per_share], ['0.33', '0.67']);
+  assert.equal(coTie.warnings.length, 3);
+  const coFloor = calculations.cgtRollover(coCall({ case: 'business', shares: 2, liabilities: '80.00', assets: [
+    { label: 'Stock', acquired: '2020-01-01', asset_class: 'ordinary', cost_base: '20.00', reduced_cost_base: '20.00',
+      market_value: '20.00', precluded: true },
+    { label: 'Land', acquired: '2020-01-01', asset_class: 'ordinary', cost_base: '80.00', reduced_cost_base: '10.00',
+      market_value: '100.00', precluded: false },
+  ] }));
+  assert.deepEqual([coFloor.amounts.shares_cost_base, coFloor.amounts.shares_reduced_cost_base, coFloor.warnings.length], ['20.00', '0.00', 2]);
+  assert.throws(() => calculations.cgtRollover(coCall({ liabilities: '100.01' })), { code: 'cgt_rollover.not_available' });
+  assert.throws(() => calculations.cgtRollover(coCall({ assets: [
+    { label: 'L1', acquired: '1985-09-19', asset_class: 'ordinary', cost_base: '100', reduced_cost_base: '100', market_value: '100', precluded: false },
+  ] })), { code: 'cgt_rollover.pre_cgt' });
+  assert.throws(() => calculations.cgtRollover(mbCall({ event: 'B1', title_passes: false })), { code: 'cgt_rollover.not_available' });
+});
+
+const cgtRoAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const cgtRoForm = () => formDefaults(calculatorInclude('cgt-rollover'));
+const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...cgtRoForm(), ...more })[name] ?? '', cgtRoAud);
+
+test('the CGT roll-overs page opens on its worked example and handles every branch and table', () => {
+  const html = calculatorInclude('cgt-rollover');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const result = cgtRoPage();
+  assert.deepEqual([result.inputs, result.rows.map((r) => r.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.match(html.match(/<input[^>]*/)[0], /name="rollover"/);
+
+  // Marriage breakdown: agreement basis, B1 event, creation event, and no proceeds.
+  const b1 = cgtRoPage({ 'mb-event': 'B1', 'mb-basis': 'financial_agreement', 'mb-proceeds': '', 'mb-cost-base': '-0.00',
+    'mb-reduced-cost-base': '0.00' });
+  assert.deepEqual([b1.rows.length, b1.rows[0][1]], [5, '$0.00']);
+  const d2 = cgtRoPage({ 'mb-event': 'D2', 'mb-basis': 'arbitral_award' });
+  assert.equal(d2.rows.length, 5);
+  assert.match(d2.inputs, /expenditure \$500\.00$/);
+
+  // Small business: default replacement assets (J6), with earnout + no replacement assets (nil tables).
+  const sb = cgtRoPage({ rollover: 'small_business' });
+  assert.equal(sb.tables.replacement.length, 2);
+  assert.equal(sb.rows[4][1], 'CGT event J6 on 2027-09-30');
+  const sbEmpty = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': '\n', 'sb-earnout-due': '2028-06-30' });
+  assert.deepEqual([sbEmpty.tables, sbEmpty.rows[4][1]], [undefined, 'Not worked: no replacement assets stated']);
+  assert.match(sbEmpty.inputs, /earnout due 2028-06-30; 0 replacement assets/);
+  const sbOne = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop | 2026-03-01 | 20000 | | | yes' });
+  assert.equal(sbOne.rows[4][1], 'No CGT event J5 or J6 (disregarded gain met)');
+  assert.match(sbOne.inputs, /; 1 replacement asset$/);
+
+  // Wholly-owned company: business (precluded + non-precluded) and single asset with proceeds.
+  const coBiz = cgtRoPage({ rollover: 'wholly_owned_company' });
+  assert.equal(coBiz.tables.company.length, 4);
+  assert.equal(coBiz.tables.company[0][1], 'Precluded');
+  const coAsset = cgtRoPage({ rollover: 'wholly_owned_company', 'co-case': 'asset', 'co-shares': '1', 'co-liabilities': '',
+    'co-assets': 'Land | 2018-03-01 | ordinary | 300000.00 | 300000.00 | 400000.00 | no | 400000.00' });
+  assert.deepEqual([coAsset.tables.company[0][5], coAsset.rows[5][1]], ['$100,000.00', '$100,000.00']);
+  assert.match(coAsset.inputs, /; 1 share; 1 asset$/);
+
+  // Out-of-scope note coverage on the HTML page and short line defaults.
+  assert.throws(() => cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop' }), { code: 'cgt_parcels.fact_invalid' });
+  assert.throws(() => cgtRoPage({ rollover: 'wholly_owned_company', 'co-assets': 'Land' }), { code: 'cgt_parcels.fact_invalid' });
+  for (const words of ['Compilation No. 268', 'read 1 December 2026', 'Subdivision 126-A', 'Subdivision 152-E', 'Subdivision 122-A',
+    'Subdivision 122-B', 'Subdivision 124-M scrip for scrip', 'Division 615 business restructures', 'CGT event J2']) {
+    assert.ok(html.includes(words), words);
+  }
+});
+
+// AASB 112 paras 5 and 17 (compilation 7, F2023C00930) and ITAA 1997 ss 4-15, 36-10 and 36-17, read 1 December 2026.
+test('the book-to-tax engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./book-to-tax-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at f8195c1 /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 35);
+  assert.equal(cases.length, 150);
+  let refused = 0;
+  for (const { source, call, refused: code, message, ...want } of cases) {
+    let got;
+    try {
+      got = calculations.bookToTax(call);
+    } catch (e) {
+      got = { refused: e.code, message: e.message };
+    }
+    if (code) refused += 1;
+    // The command's own refusals keep its message; the shared input refusals are compared by code.
+    const expected = code ? { refused: code, message: code.startsWith('book_to_tax.') ? message : got.message } : want;
+    assert.deepStrictEqual(got, expected, source);
+  }
+  assert.equal(refused, 70);
+});
+
+const b2tCall = (profit, adjustments, more = {}) => ({ accounting_profit: profit, adjustments, net_exempt_income: '0.00', opening_tax_losses: '0.00',
+  tax_losses_deducted: '0.00', loss_carry_back: false, excess_franking_offsets: false, subdivision_165_b: false, tax_consolidated_group: false,
+  year: '2025-26', scope_confirmed: true, ...more });
+const b2tLine = (difference, effect, amount, label = `${difference} ${effect}`) => ({ label, difference, effect, amount });
+
+test('book-to-tax works s 36-17(3) and (4) and keeps the command\'s exponents and signed nil', () => {
+  const a = (call) => calculations.bookToTax(call).amounts;
+  // Subsection (4): deductions exceed income by 3,000, net exempt income 5,000 falls to 2,000 and absorbs 2,000 of the losses.
+  const four = a(b2tCall('-3000.00', [], { net_exempt_income: '5000.00', opening_tax_losses: '9000.00' }));
+  assert.deepEqual([four.excess_deductions, four.net_exempt_income_left, four.tax_losses_against_exempt_income, four.tax_loss_for_year,
+    four.closing_tax_losses, four.taxable_income], ['3000.00', '2000.00', '2000.00', '0.00', '7000.00', '0.00']);
+  // Nil net income: neither subsection applies, so net exempt income absorbs nothing.
+  assert.equal(a(b2tCall('0.00', [], { net_exempt_income: '5000.00', opening_tax_losses: '9000.00' })).tax_losses_against_exempt_income, '0.00');
+  const r = calculations.bookToTax(b2tCall('-0.00', [b2tLine('temporary', 'add', '5')], { opening_tax_losses: '-0.00' }));
+  assert.deepEqual([r.adjustments[0].amount, r.deferred_tax.accounting_profit, r.deferred_tax.opening_unused_tax_losses], ['5', '-0.00', '-0.00']);
+  assert.equal(r.amounts.net_taxable_temporary_difference_change, '-5.00');
+  assert.throws(() => calculations.bookToTax(b2tCall('10', [], { opening_tax_losses: '50.0', tax_losses_deducted: '10.01' })),
+    { code: 'book_to_tax.losses_deducted_invalid', message: /^tax_losses_deducted, 10\.01, is more than the company can choose: 10, / });
+  for (const [key, code] of [['loss_carry_back', 'book_to_tax.loss_carry_back'], ['excess_franking_offsets', 'book_to_tax.excess_franking_offsets'],
+    ['subdivision_165_b', 'book_to_tax.subdivision_165_b'], ['tax_consolidated_group', 'book_to_tax.tax_consolidated_group'],
+    ['exempt_shipping_income', 'book_to_tax.exempt_shipping_income']]) {
+    assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { [key]: true })), { code });
+  }
+  assert.equal(a(b2tCall('1.00', [], { exempt_shipping_income: false })).taxable_income, '1.00');
+  assert.throws(() => calculations.bookToTax(b2tCall('-100.00', [], { net_exempt_income: '100.00', exempt_shipping_income: true })),
+    { code: 'book_to_tax.exempt_shipping_income', message: /s 36-10\(5\).*s 36-17\(4A\)/ });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { exempt_shipping_income: 'yes' })),
+    { code: 'input.flag_invalid', message: 'exempt_shipping_income must be a boolean.' });
+  const protoLine = { label: 'Inherited', difference: 'permanent', effect: 'add', amount: '1.00' };
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.create(protoLine)])), { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.assign(Object.create(protoLine), { label: 'Own' })])),
+    { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [{ ...b2tLine('permanent', 'add', '1.00'), note: 'x', aside: 'y' }])),
+    { message: 'adjustment 1: note is not taken; give label, difference, effect and amount.' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'x'.repeat(201))])),
+    { code: 'book_to_tax.adjustment_invalid' });
+  assert.equal(calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'é'.repeat(200))])).amounts.permanent_additions, '1.00');
+});
+
+const b2tAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const b2tBrowserAud = (value) => b2tAud(value).replace(/^-/, '−');
+const b2tForm = () => formDefaults(calculatorInclude('book-to-tax'));
+const b2tPage = (more = {}, aud = b2tAud) => calculations.bookToTaxResult((name) => ({ ...b2tForm(), ...more })[name] ?? '', aud);
+
+test('the book-to-tax page states the example its form works on arrival', () => {
+  const html = calculatorInclude('book-to-tax');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const result = b2tPage();
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
+});
+
+test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precision and minus sign conventions', () => {
+  for (const [name, code] of [['carry_back', 'loss_carry_back'], ['franking', 'excess_franking_offsets'], ['continuity', 'subdivision_165_b'],
+    ['consolidated', 'tax_consolidated_group'], ['shipping', 'exempt_shipping_income']]) {
+    assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
+  }
+  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
+  const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
+  assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
+  assert.deepEqual(nil.rows[0], ['Taxable income', '$0.00']);
+  // M2: 0.01 + 100 x 1000000000000 exceeds IEEE-754 safe integers; BigInt keeps $...01 instead of Number's $...02.
+  const large = b2tPage({
+    profit: '0.01',
+    adjustments: 'Trillion | permanent | add | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  });
+  assert.deepEqual(large.rows[0], ['Taxable income', '$100,000,000,000,000.01']);
+  assert.ok(large.inputs.includes('Trillion (permanent, add) $1,000,000,000,000.00;'));
+  const bigLoss = {
+    profit: '-0.01',
+    adjustments: 'Trillion loss | permanent | subtract | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  };
+  assert.deepEqual(b2tPage(bigLoss, b2tAud).rows[1], ['Net income before tax losses', '-$100,000,000,000,000.01']);
+  assert.deepEqual(b2tPage(bigLoss, b2tBrowserAud).rows[1], ['Net income before tax losses', '−$100,000,000,000,000.01']);
+  assert.equal(b2tPage({ profit: '-0.01', adjustments: '', opening: '0.00', deducted: '0.00' }, b2tBrowserAud).rows[1][1], '−$0.01');
+  assert.equal(calculations.bookToTaxInputsText({
+    year: '2025-26',
+    accounting_profit: '',
+    adjustments: [{ label: 'Short', difference: 'permanent', effect: 'add', amount: '5' }],
+    net_exempt_income: '5.5',
+    opening_tax_losses: '0',
+    tax_losses_deducted: '-0.00',
+    loss_carry_back: false,
+    excess_franking_offsets: false,
+    subdivision_165_b: false,
+    tax_consolidated_group: false,
+    exempt_shipping_income: false,
+    scope_confirmed: true,
+  }, undefined), '2025-26; accounting profit $0.00; Short (permanent, add) $5.00; net exempt income $5.50; earlier tax losses $0.00; tax losses chosen $0.00');
+  assert.match(calculations.bookToTaxInputsText({ year: '2025-26', accounting_profit: '1', adjustments: [],
+    opening_tax_losses: '0', tax_losses_deducted: '0' }, undefined), /; net exempt income \$0\.00;/);
+});
+
+test('the book-to-tax page cites its sources and says what it does not cover', () => {
+  const html = calculatorInclude('book-to-tax');
+  for (const words of ['sections 36-10 and 36-17(2) to (4)', 'sections 36-10(5) and 36-17(4A)', 'Subdivision 165-A',
+    'Eligible earlier tax losses not yet used (Subdivision 165-A) (AUD)', 'in this income year (Subdivision 165-B)',
+    'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7', 'worksheet 2: other reconciliation items',
+    'read 1 December 2026', 'It refuses a loss carried back under Division 160',
+    'net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A))',
+    'balance-sheet temporary differences outside profit or loss']) assert.ok(html.includes(words), words);
+});
+
+const ptmRefusal = (call) => { try { calculations.payrollTaxMonthly(call); return null; } catch (e) { return e.code; } };
+const PTM_CODES = ['jurisdiction_invalid', 'month_invalid', 'grouped', 'part_year', 'last_period', 'estimate_invalid',
+  'interstate_unworked', 'regional_discount', 'deduction_above_cap', 'surcharge_negative', 'nomination_above_wages',
+  'rate_unset', 'rate_unsettled'];
+
+test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 1c62498c/);
+  assert.deepEqual([cases.length, cases.filter((c) => c.refused).length], [588, 208]);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(ptmRefusal(call), refused, source);
+      if (refused.startsWith('payroll_tax_monthly.')) assert.throws(() => calculations.payrollTaxMonthly(call), { message }, source);
+      continue;
+    }
+    let got;
+    try { got = calculations.payrollTaxMonthly(call); } catch (e) { assert.fail(`${source}: refused with ${e.code ?? e}`); }
+    assert.deepEqual(got, want, source);
+  }
+  for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
+});
+
+const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });
+
+test('every monthly payroll tax refusal code is triggered explicitly with its statutory message', () => {
+  const edits = {
+    jurisdiction_invalid: { jurisdiction: 'au-nsw' },
+    month_invalid: { month: '2026-06' },
+    grouped: { group_member: true },
+    part_year: { employed_all_year: false },
+    last_period: { month: '2027-06' },
+    estimate_invalid: { estimated_taxable_wages: '0' },
+    interstate_unworked: { interstate_wages: '1' },
+    regional_discount: { jurisdiction: 'qld', regional_employer: true, previous_interstate_wage_payer: false },
+    deduction_above_cap: { jurisdiction: 'nt', stated_deduction: '208333.34' },
+    surcharge_negative: { jurisdiction: 'vic', regional_employer: false, taxable_wages: '100', interstate_wages: '100000',
+      estimated_taxable_wages: '10000000', estimated_interstate_wages: '5000000' },
+    nomination_above_wages: { jurisdiction: 'wa', taxable_wages: '50000', interstate_wages: '10000',
+      estimated_interstate_wages: '120000', stated_deduction: '50000.01' },
+    rate_unset: { jurisdiction: 'act', taxable_wages: '100000', interstate_wages: '40000',
+      estimated_taxable_wages: '600000', estimated_interstate_wages: '1200000', stated_deduction: '40000' },
+    rate_unsettled: { jurisdiction: 'nt', taxable_wages: '5000000', interstate_wages: '4000000',
+      estimated_taxable_wages: '60000000', estimated_interstate_wages: '40000000', stated_deduction: '100000' },
+  };
+  assert.deepEqual(Object.keys(edits).sort(), [...PTM_CODES].sort());
+  for (const [code, over] of Object.entries(edits)) assert.equal(ptmRefusal(ptmCall(over)), `payroll_tax_monthly.${code}`, code);
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'vic', regional_employer: false, taxable_wages: '150000',
+    interstate_wages: '0', stated_deduction: '10000' })), 'input.field_unknown');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'wa', interstate_wages: '1000' })), 'input.missing_field');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'qld', regional_employer: false, previous_interstate_wage_payer: false,
+    month: '2027-06' })), 'payroll_tax_monthly.last_period');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'tas', interstate_wages: '0', estimated_interstate_wages: '1' })),
+    'payroll_tax_monthly.interstate_unworked');
+});
+
+test('the monthly payroll tax form and result match the page example and cover all conditional branches', () => {
+  const html = calculatorInclude('payroll-tax-monthly');
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.payrollMonthlyAmounts(fields)[0], shownCases['payroll-tax-monthly'].rows[0].call[0]);
+  const form = (change) => calculations.payrollMonthlyFormInput((name) => ({ ...fields, ...change })[name] ?? '');
+  const qldInter = form({ jurisdiction: 'qld', interstate: '10000', 'estimated-interstate': '120000',
+    'stated-deduction': '50000', 'primary-threshold': '500000', 'additional-threshold': '5000000', 'previous-interstate': 'yes' });
+  assert.equal(Object.hasOwn(qldInter, 'previous_interstate_wage_payer'), false);
+  assert.deepEqual([qldInter.stated_deduction, qldInter.stated_primary_threshold, qldInter.stated_additional_threshold],
+    ['50000', '500000', '5000000']);
+  const qldLocal = form({ jurisdiction: 'qld', interstate: '0', 'previous-interstate': 'yes', 'primary-threshold': '', 'additional-threshold': '' });
+  assert.equal(qldLocal.previous_interstate_wage_payer, true);
+  assert.equal(Object.hasOwn(qldLocal, 'stated_primary_threshold'), false);
+  const waLocal = form({ jurisdiction: 'wa', interstate: '0', 'estimated-interstate': '0', 'stated-deduction': '10000' });
+  assert.equal(Object.hasOwn(waLocal, 'stated_deduction'), false);
+  const waInter = form({ jurisdiction: 'wa', interstate: '0', 'estimated-interstate': '1000', 'stated-deduction': '10000' });
+  assert.equal(waInter.stated_deduction, '10000');
+
+  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note];
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  assert.deepEqual(shown(calculations.payrollMonthlyResult((name) => fields[name] ?? '', tofaAud)), example);
+  const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
+    interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
+  assert.equal(qldRes.rows.at(-1)[1], '$50,611.11');
+  assert.equal(form({ jurisdiction: 'vic', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
+  assert.equal(form({ jurisdiction: 'act', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
+  assert.equal(calculations.payrollMonthlyAmounts(ptmCall()).total, '2620.48');
+  assert.match(calculations.payrollMonthlyInputsText(ptmCall({ jurisdiction: 'xx', month: '2026-00', regional_employer: true,
+    previous_interstate_wage_payer: true, stated_deduction: '50000', stated_primary_threshold: '500000',
+    stated_additional_threshold: '5000000' }), tofaAud), /^xx, 2026-00.*regional employer.*earlier in year.*stated deduction/);
+
+  const options = (name) => [...html.match(new RegExp(`<select name="${name}"[^>]*>(.*?)</select>`, 's'))[1]
+    .matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(options('jurisdiction'), calculations.PAYROLL_MONTHLY_PLACES);
+  assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
+  for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
+    'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
+    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    assert.ok(html.includes(words), words);
+  }
+});
+
+// The SMSF member allocation page: port of australian-accounting's `smsf-member-allocation` command (fb4f1cf),
+// checked against every test case from AA tests and 115 curated seeded cases (plus 598 full differential run on ll).
+const smsfAllocRefusal = (call) => { try { calculations.smsfMemberAllocation(call); return null; } catch (e) { return e.code; } };
+
+test('the SMSF member allocation engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./smsf-member-allocation-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at fb4f1cf/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 48);
+  const codes = new Set();
+  for (const { source, call, refused, pension_warnings, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(smsfAllocRefusal(call), refused, source);
+      continue;
+    }
+    const r = calculations.smsfMemberAllocation(call);
+    assert.deepEqual(r.warnings.slice(0, 3), [
+      'Operator-confirmed facts and scope; eligibility is not independently verified.',
+      'Worksheet only, not advice, an assessment or a lodgment. Obtain human review.',
+      "The allocation method is the trustee's, under the fund's deed and SISR reg 5.03(2); daily weighted balances are one fair and "
+        + "reasonable method, not the only one. Contributions tax and earnings tax are shared from the fund's stated tax, which the worksheet "
+        + 'does not check.',
+    ]);
+    const got = {
+      period: r.period,
+      amounts: r.amounts,
+      rates: r.rates,
+      accounts: r.accounts,
+      pension_warnings: r.warnings.slice(3).map((w) => w.split(' did not meet ')[0]),
+    };
+    assert.deepEqual(got, { ...want, pension_warnings }, source);
+  }
+  for (const code of ['method_unsupported', 'account_invalid', 'transition_reaches_65', 'transaction_invalid',
+    'pension_not_whole_year', 'transaction_not_allowed', 'balance_negative', 'no_balance', 'tax_unallocable',
+    'refund_with_retirement_phase']) assert.ok(codes.has(`smsf_member_allocation.${code}`), code);
+  for (const shared of ['input.not_object', 'input.field_unknown', 'input.missing_field', 'input.decimal_unreadable',
+    'input.signed_amount_invalid', 'scope.not_confirmed', 'period.unsupported']) assert.ok(codes.has(shared), shared);
+});
+
+test('SMSF member allocation checks limits, rounding ties, 15% tax and signed zeroes across every path', () => {
+  const base = shownCases['smsf-member-allocation'].rows[0].call[0];
+  const makeCall = (over = {}) => ({ ...structuredClone(base), ...over });
+  // 8193-byte decimal refused; 1001 transactions refused; 30 accounts accepted and 31 refused.
+  assert.equal(smsfAllocRefusal(makeCall({ net_earnings: '1'.repeat(8193) })), 'input.decimal_too_long');
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [{ label: 'A', kind: 'accumulation', opening_balance: '1000',
+    transactions: Array.from({ length: 1001 }, () => ({ date: '2025-07-01', type: 'concessional_contribution', amount: '1' })) }] })),
+  'smsf_member_allocation.transaction_invalid');
+  const thirty = Array.from({ length: 30 }, (_, i) => ({ label: `M${i + 1}`, kind: 'accumulation', opening_balance: '1000' }));
+  assert.equal(calculations.smsfMemberAllocation(makeCall({ accounts: thirty, income_tax: '1000' })).accounts.length, 30);
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [...thirty, { label: 'M31', kind: 'accumulation', opening_balance: '1000' }] })),
+    'smsf_member_allocation.account_invalid');
+  // NaN in amount_of is refused cleanly; -0.00 preserves signed zero weighted balance.
+  assert.equal(smsfAllocRefusal(makeCall({ accounts: [{ label: 'A', kind: 'accumulation', opening_balance: 'NaN' }] })),
+    'smsf_member_allocation.account_invalid');
+  const negNil = calculations.smsfMemberAllocation(makeCall({
+    accounts: [
+      { label: 'Nil', kind: 'accumulation', opening_balance: '-0.00' },
+      { label: 'Pen', kind: 'account_based_pension', opening_balance: '500000', age: 75,
+        transactions: [{ date: '2026-06-01', type: 'pension_payment', amount: '30000' }] },
+    ],
+    net_earnings: '1000',
+    income_tax: '0',
+  }));
+  assert.deepEqual([negNil.accounts[0].opening_balance, negNil.accounts[0].weighted_balance, negNil.accounts[1].pension.minimum_payment],
+    ['-0.00', '-0.00', '30000.00']);
+  // All 7 Schedule 7 age brackets and exact $5 half-up $10 rounding.
+  const brackets = [[64, '0.04', '4000.00'], [65, '0.05', '5000.00'], [75, '0.06', '6000.00'], [80, '0.07', '7000.00'],
+    [85, '0.09', '9000.00'], [90, '0.11', '11000.00'], [95, '0.14', '14000.00']];
+  for (const [age, factor, min] of brackets) {
+    const r = calculations.smsfMemberAllocation({
+      accounts: [{ label: 'P', kind: 'account_based_pension', opening_balance: '100000', age,
+        transactions: [{ date: '2026-06-01', type: 'pension_payment', amount: min }] }],
+      net_earnings: '5000', income_tax: '0', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+    });
+    assert.deepEqual([r.accounts[0].pension.percentage_factor, r.accounts[0].pension.minimum_payment, r.accounts[0].earnings_taxed],
+      [factor, min, false]);
+  }
+  // TTR over 10% cap loses pension standards and keeps taxed status.
+  const ttrOver = calculations.smsfMemberAllocation({
+    accounts: [{ label: 'T', kind: 'transition_to_retirement', opening_balance: '200000', age: 60,
+      transactions: [{ date: '2025-12-01', type: 'pension_payment', amount: '20000.01' }] }],
+    net_earnings: '10000', income_tax: '1500', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+  });
+  assert.deepEqual([ttrOver.accounts[0].pension.maximum_payment, ttrOver.accounts[0].pension.maximum_exceeded, ttrOver.accounts[0].earnings_taxed],
+    ['20000.00', true, true]);
+});
+
+test('the SMSF member allocation form maps text areas, rejects unknown tx accounts and formats every table row', () => {
+  const html = calculatorInclude('smsf-member-allocation');
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.smsfMemberAllocationAmounts(fields)[0], shownCases['smsf-member-allocation'].rows[0].call[0]);
+  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)];
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  assert.deepEqual(shown(calculations.smsfMemberAllocationResult((name) => fields[name] ?? '', tofaAud)), example);
+  const page = (change) => calculations.smsfMemberAllocationResult((name) => ({ ...fields, ...change })[name] ?? '', tofaAud);
+  // Extra columns and unknown account labels in transactions reach refusals cleanly.
+  const withAgeOnAcc = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    accounts: 'A | accumulation | 100000 | 55 | no | extra', transactions: '' })[name] ?? '');
+  assert.deepEqual(withAgeOnAcc.accounts[0], { label: 'A', kind: 'accumulation', opening_balance: '100000', transactions: [],
+    age: 55, minimum_exception: false, extra: 'extra' });
+  const cellBranches = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    accounts: 'A | account_based_pension | 100000 | bad | false\nB | account_based_pension | 100000 | 70 | maybe', transactions: '' })[name] ?? '');
+  assert.equal(cellBranches.accounts[0].age, 'bad');
+  assert.equal(cellBranches.accounts[0].minimum_exception, false);
+  assert.equal(cellBranches.accounts[1].minimum_exception, 'maybe');
+  const twoZeroNeg = calculations.smsfMemberAllocation({
+    accounts: [
+      { label: 'A', kind: 'accumulation', opening_balance: '0' },
+      { label: 'B', kind: 'accumulation', opening_balance: '0' },
+      { label: 'C', kind: 'accumulation', opening_balance: '100' },
+    ],
+    net_earnings: '-0.01', income_tax: '0', allocation_method: 'daily_weighted_balance', year: '2025-26', scope_confirmed: true,
+  });
+  assert.deepEqual(twoZeroNeg.accounts.map((a) => a.earnings), ['-0.00', '0.00', '-0.01']);
+  assert.throws(() => page({ transactions: 'Unknown | 2025-09-01 | lump_sum | 100' }), { code: 'smsf_member_allocation.transaction_invalid' });
+  const txExtra = calculations.smsfMemberAllocationFormInput((name) => ({ ...fields,
+    transactions: 'Member A | 2025-12-31 | pension_payment | 20000 | extra\nMember B | 2025-07-01 | concessional_contribution | 20000' })[name] ?? '');
+  assert.equal(txExtra.accounts[0].transactions[0].extra, 'extra');
+  assert.equal(smsfAllocRefusal(txExtra), 'smsf_member_allocation.transaction_invalid');
+  // Exercise shortfall, exception, TTR over-cap and inputsText edge branches on page result.
+  const shortfallRes = page({ transactions: 'Member A | 2025-12-31 | pension_payment | 19000\nMember B | 2025-07-01 | concessional_contribution | 20000' });
+  assert.equal(shortfallRes.tables.accounts[0][8], 'Shortfall $1,000.00');
+  assert.match(shortfallRes.note, /Member A did not meet the pension standards/);
+  const excRes = page({ accounts: 'Member A | account_based_pension | 400000 | 70 | yes\nMember B | accumulation | 200000',
+    transactions: 'Member A | 2025-12-31 | pension_payment | 19000\nMember B | 2025-07-01 | concessional_contribution | 20000' });
+  assert.equal(excRes.tables.accounts[0][8], 'Exception (min $20,000.00)');
+  const ttrRes = page({ accounts: 'T | transition_to_retirement | 200000 | 60',
+    transactions: 'T | 2025-12-01 | pension_payment | 20001', 'net-earnings': '10000', 'income-tax': '1500' });
+  assert.equal(ttrRes.tables.accounts[0][8], 'Over TTR max $20,000.00');
+  const nilTax = page({ 'net-earnings': '-0.00', 'income-tax': '3000', transactions: 'Member B | 2025-07-01 | concessional_contribution | 20000\nMember A | 2025-12-31 | pension_payment | 20000' });
+  assert.equal(nilTax.rows[1][1], '$0.00');
+  // Branch checks on inputsText (1 account singular, 0 transactions plural, unknown kind & unparseable opening fallback).
+  assert.match(calculations.smsfMemberAllocationInputsText({ year: '2025-26',
+    accounts: [{ label: 'One', kind: 'custom', opening_balance: 'bad', transactions: [] }], net_earnings: '', income_tax: '' }, tofaAud),
+  /1 account \(One \(custom, \$0\.00\)\); 0 transactions; net earnings \$0\.00, income tax \$0\.00/);
+  const options = [...html.match(/<select name="year"[^>]*>(.*?)<\/select>/s)[1].matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(options, [...calculations.SMSF_ALLOCATION_YEARS].reverse());
+});
+
+test('the SMSF member allocation page cites live legislation and states its bounds', () => {
+  const html = calculatorInclude('smsf-member-allocation');
+  for (const words of ['regulation 5.03(2), Schedule 7', 'regulation 6.01(2)', 'section 26(1)(a)', 'section 295-160',
+    '295-385', '295-390', '307-80', 'read 1 December 2026', 'exception-to-minimum-pension-payment-requirements',
+    'up to 30 member accounts', 'aged 64 or over on 1 July']) assert.ok(html.includes(words), words);
+});
+
+// Annual payroll tax reconciliation across all 8 Australian jurisdictions, ported from
+// ryanduguid/australian-accounting main (1c62498c) payroll-tax command.
+const prAud = (value) => Number(value).toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const prRefusal = (call) => { try { calculations.payrollTaxReconcile(call); return null; } catch (e) { return e.code; } };
+
+test('the annual payroll tax reconciliation engine agrees with australian-accounting on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-reconcile-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 1c62498c/);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length],
+    [728, 109, 63]);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(prRefusal(call), refused, source);
+      if (refused.startsWith('payroll_tax.')) assert.throws(() => calculations.payrollTaxReconcile(call), { message }, source);
+      continue;
+    }
+    assert.deepEqual(calculations.payrollTaxReconcile(call), want, source);
+  }
+  for (const code of ['jurisdiction_invalid', 'grouped', 'part_year', 'wages_conflict']) {
+    assert.ok(codes.has(`payroll_tax.${code}`), code);
+  }
+});
+
+test('SA phased rates and zero-wage reconciliations follow AA Decimal and s 83 rules', () => {
+  for (const [wages, rate] of [
+    ['1500000.04', '9.90E-9'],
+    ['1500000.40', '9.90E-8'],
+    ['1500004.04', '9.9990E-7'],
+    ['1500010.00', '0.000002475'],
+    ['1500010.10', '0.00000249975'],
+  ]) {
+    const r = calculations.payrollTaxReconcile({
+      jurisdiction: 'sa', taxable_wages: wages, australian_wages: wages,
+      group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true,
+    });
+    assert.equal(r.rates.rate, rate, wages);
+  }
+  const qldZero = calculations.payrollTaxReconcile({
+    jurisdiction: 'qld', taxable_wages: '0.00', australian_wages: '0.00',
+    group_member: false, employed_all_year: true, periodic_tax: '500.00', periodic_levy: '25.00',
+    year: '2026-27', scope_confirmed: true,
+  });
+  assert.deepEqual([qldZero.amounts.adjustment_refund, qldZero.amounts.levy_adjustment_refund], ['500.00', '25.00']);
+});
+
+test('the CGT roll-overs and SMSF allocation forms refuse unclear cells and duplicate account labels', () => {
+  const sb = (replacement) => calculations.cgtRolloverFormInput((name) => ({ rollover: 'small_business', year: '2026-27',
+    'sb-replacement-assets': replacement })[name] ?? '').facts.replacement_assets[0];
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yes').qualifies, true);
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00').qualifies, false);
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yess').qualifies, 'yess');
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yes | spare').extra, 'spare');
+  const co = calculations.cgtRolloverFormInput((name) => ({ rollover: 'company', year: '2026-27',
+    'co-assets': 'Stock | 2010-07-01 | ordinary | 1 | 1 | 1 | maybe | 5 | spare' })[name] ?? '').facts.assets[0];
+  assert.deepEqual([co.precluded, co.extra], ['maybe', 'spare']);
+  assert.throws(() => calculations.smsfMemberAllocationFormInput((name) => ({
+    accounts: 'A | accumulation | 100\nA | accumulation | 200', transactions: 'A | 2026-08-01 | lump_sum | 50' })[name] ?? ''),
+  { code: 'smsf_member_allocation.account_invalid' });
+});
+
+test('the annual payroll tax reconciliation page opens on Victoria and covers all 8 jurisdictions', () => {
+  const html = calculatorInclude('payroll-tax-reconcile');
+  assert.match(html.match(/<input[^>]*/)[0], /id="ptr-taxable-wages"/);
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.payrollReconcileAmounts(fields), shownCases['payroll-tax-reconcile'].rows[0].call);
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const open = calculations.payrollTaxReconcileResult((name) => fields[name] ?? '', prAud);
+  assert.deepEqual([open.inputs, open.rows.map((row) => row.join('|')).join(';'), String(open.principal), open.note], example);
+  const page = (more) => calculations.payrollTaxReconcileResult((name) => ({ ...fields, ...more })[name] ?? '', prAud);
+  const over = page({ 'periodic-tax': '190000.00', 'other-refunds': '5000.00' });
+  assert.equal(over.principal, over.rows.findIndex(([k]) => k === 'Adjustment refund'));
+  assert.equal(over.rows[over.principal][1], '$700.00');
+  const vicReg = page({ 'regional-employer': 'yes', 'periodic-tax': '45000.00' });
+  assert.match(vicReg.inputs, /regional employer/);
+  assert.equal(vicReg.rows[vicReg.principal][1], '$1,075.00');
+  const qld = page({ jurisdiction: 'qld', 'taxable-wages': '1356789.00', 'australian-wages': '1789776.00',
+    'periodic-tax': '20000.00', 'periodic-levy': '10.00' });
+  assert.equal(qld.rows.find(([k]) => k === 'Levy adjustment refund')[1], '$10.00');
+  assert.match(qld.note, /ss 30 and 31 and 43J to 43K/);
+  assert.equal(calculations.payrollReconcileFormInput((k) => ({ ...fields, jurisdiction: 'qld', 'periodic-levy': '' })[k] ?? '').periodic_levy, '0.00');
+  assert.equal(page({ jurisdiction: 'qld', 'periodic-levy': '' }).rows.find(([k]) => k === 'Periodic levy paid or payable')[1], '$0.00');
+  assert.equal(page({ jurisdiction: 'nsw', 'other-refunds': '' }).rows.find(([k]) => k === 'Adjustment refund')[1], '$16,500.00');
+  assert.match(page({ jurisdiction: 'wa', 'periodic-tax': '7000.00' }).note, /WA\) s 16/);
+  assert.match(page({ jurisdiction: 'act', 'taxable-wages': '3000000.00', 'australian-wages': '3000000.00',
+    'periodic-tax': '84355.01' }).note, /under \$20\.00/);
+  const tasAnnual = page({ jurisdiction: 'tas', 'taxable-wages': '2400000.00', 'australian-wages': '2400000.00', 'periodic-tax': '' });
+  assert.equal(tasAnnual.rows[tasAnnual.principal][0], 'Total annual liability');
+  assert.equal(tasAnnual.rows.find(([k]) => k === 'Tax at lower rate (4%)')[1], '$30,000.00');
+  assert.doesNotMatch(html.match(/<input[^>]*id="ptr-periodic-tax"[^>]*>/)[0], /\brequired\b/);
+  const qldAnnual = page({ jurisdiction: 'qld', 'periodic-tax': '' });
+  assert.equal(qldAnnual.rows[qldAnnual.principal][0], 'Total annual liability');
+  assert.throws(() => page({ jurisdiction: 'qld', 'periodic-tax': '', 'periodic-levy': '5.00' }), { code: 'input.field_unknown' });
+  assert.throws(() => page({ 'group-member': 'yes' }), { code: 'payroll_tax.grouped' });
+  assert.throws(() => page({ 'employed-all-year': 'no' }), { code: 'payroll_tax.part_year' });
+  assert.match(calculations.payrollReconcileInputsText(
+    { jurisdiction: 'nz', year: '2026-27', group_member: true, employed_all_year: false, taxable_wages: '1', australian_wages: '1' },
+    prAud), /^nz, 2026-27, group member, part-year wages/);
+});
+
+test('the annual payroll tax reconciliation page cites all 8 Acts and current review date', () => {
+  const html = calculatorInclude('payroll-tax-reconcile');
+  for (const words of ['read 2 December 2026', 'Payroll Tax Act 2007</em> (NSW)', 'Payroll Tax Act 2007</em> (Vic)',
+    'Payroll Tax Act 1971</em> (Qld)', 'Pay-roll Tax Assessment Act 2002</em> (WA)', 'Payroll Tax Act 2009</em> (SA)',
+    'Payroll Tax Act 2008</em> (Tas)', 'Payroll Tax Act 2011</em> (ACT)', 'DI2026-151', 'Payroll Tax Act 2009</em> (NT)']) {
+    assert.ok(html.includes(words), words);
+  }
 });

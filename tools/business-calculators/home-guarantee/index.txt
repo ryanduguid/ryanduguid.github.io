@@ -1,0 +1,94 @@
+# Home Guarantee Scheme calculator: price caps and LVR
+
+Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
+
+> Test a First Home Guarantee or Family Home Guarantee loan against the s 29F(1) price cap, loan-to-value ratio and borrower count rules.
+
+# Home Guarantee Scheme calculator
+
+Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
+
+Published 2 December 2026. Last checked 2 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The property, loan and borrowers
+
+Day Housing Australia approved the guarantee (s 44(2))
+
+Financial year 2026-27 2025-26
+
+Guarantee stream First Home Guarantee (s 29I) Family Home Guarantee (s 29IB)
+
+Price cap area New South Wales: capital city and regional centre New South Wales: other Victoria: capital city and regional centre Victoria: other Queensland: capital city and regional centre Queensland: other Western Australia: capital city Western Australia: other South Australia: capital city South Australia: other Tasmania: capital city Tasmania: other Australian Capital Territory Northern Territory (before 1 July 2026) Northern Territory: capital city (from 1 July 2026) Northern Territory: other (from 1 July 2026) Jervis Bay Territory and Norfolk Island Christmas Island and Cocos (Keeling) Islands
+
+Property value (AUD) Loan amount (AUD) Borrowers
+
+First Home Guarantee eligibility established
+
+No borrower held a freehold property or relevant land interest in Australia in the last 10 years (s 29D(1)(a)) Choose an answer Yes No
+
+Borrower and loan facts established
+
+Each borrower is at least 18 and an Australian citizen or permanent resident (s 29D(1)(b), (3)(b), (3A)(c)) Choose an answer Yes No
+
+The loan is made by an eligible lender (s 29C(2)(a)) Choose an answer Yes No
+
+The property is to be owner-occupied (s 29C(2)(h)) Choose an answer Yes No
+
+The loan requires scheduled repayments of principal for its full term, apart from interest-only during construction (s 29C(2)(j), (3)(a)) Choose an answer Yes No
+
+The loan term is no more than 30 years after any construction (s 29C(2)(k), (3)(b)) Choose an answer Yes No
+
+Calculate
+
+Enter each fact as established.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026. Loan-to-value ratio 95.00% Eligible on these figures Yes Deposit $75,000.00 Price cap for the area $1,500,000.00 Conditions not met None Housing Australia and the lender decide each guarantee; the price cap tests the property value, and Housing Australia also tests the purchase price.
+
+## How the Home Guarantee Scheme calculator works
+
+Under Part 5A of the Housing Australia Investment Mandate Direction 2018, Housing Australia may guarantee part of a low-deposit home loan so an eligible buyer pays no lenders mortgage insurance. The calculator applies sections 29C, 29D and 29F to a First Home Guarantee (section 29I) or Family Home Guarantee (section 29IB) issued from 1 October 2025. It tests the property value against the section 29F(1) price cap for the chosen area, splitting the Northern Territory into capital city ($750,000) and other ($600,000) from 1 July 2026 (section 46). It calculates the loan-to-value ratio without rounding, tests whether it exceeds 80% and stays at or below 95% (or 98% for a Family Home Guarantee), shows the deposit as property value less loan, and checks the borrower limit (up to 2 borrowers, or 1 for a Family Home Guarantee).
+
+## What the Home Guarantee Scheme calculator does not cover
+
+The calculator does not assess eligibility, reserve a guarantee place or replace a lender’s credit assessment. Housing Australia and a participating lender decide each guarantee (section 29C(1)(b)), and Housing Australia’s guidance says the purchase price must not exceed the cap either. The calculator excludes the New Home Guarantee (section 29IA), the closed Regional First Home Buyer Guarantee (section 29IBA(9)), construction-loan rules (sections 29CA and 29CB) and refinancing (section 29C(4)). For an issue date before 1 July 2026, subsections 29C(2)(i) and 29C(2B)(c) required a ratio ‘between’ 80 and 95 or 98 per cent, so the calculator refuses an exact 80%, 95% or 98% ratio in that period. Housing Australia now titles the scheme the Australian Government 5% Deposit Scheme with no income caps or place limits from 1 October 2025. General information only, not financial advice.
+
+## Worked example
+
+On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New South Wales capital city or regional centre for 2 borrowers on a $1,500,000 home gives a 95.00% loan-to-value ratio and $75,000 deposit. It sits within the $1,500,000 price cap, assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Home Guarantee Scheme calculator
+
+Case | Inputs | Result
+The opening example: a $1,500,000 NSW capital home with a $1,425,000 loan for 2 borrowers on 3 August 2026: eligible | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, eligible, deposit $75,000.00, price cap $1,500,000.00
+Property valued at $1,500,000.01 against the $1,500,000.00 cap: above price cap | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.01, loan $1,400,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 93.33%, not eligible, deposit $100,000.01, price cap $1,500,000.00
+An 80.00% ratio on 3 August 2026: not eligible because the ratio must exceed 80% | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,200,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 80.00%, not eligible, deposit $300,000.00, price cap $1,500,000.00
+A $1,425,000.01 loan on $1,500,000.00: unrounded ratio exceeds 95% even when rounded to 95.00% | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.01, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, not eligible, deposit $74,999.99, price cap $1,500,000.00
+Three borrowers on a First Home Guarantee: above the 2-borrower limit | 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 3 borrowers, issued 3 August 2026 | Loan-to-value ratio 95.00%, not eligible, deposit $75,000.00, price cap $1,500,000.00
+Family Home Guarantee for 1 borrower at 98.00% ratio in South Australia other areas: eligible | 2026-27 Family Home Guarantee; South Australia: other, property value $500,000.00, loan $490,000.00, 1 borrower, issued 3 August 2026 | Loan-to-value ratio 98.00%, eligible, deposit $10,000.00, price cap $500,000.00
+Two borrowers on a Family Home Guarantee: not eligible (single borrower only) | 2026-27 Family Home Guarantee; South Australia: other, property value $500,000.00, loan $490,000.00, 2 borrowers, issued 3 August 2026 | Loan-to-value ratio 98.00%, not eligible, deposit $10,000.00, price cap $500,000.00
+Northern Territory $700,000 home issued 30 June 2026: above the $600,000 single NT cap | 2025-26 First Home Guarantee; Northern Territory, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 30 June 2026 | Loan-to-value ratio 90.00%, not eligible, deposit $70,000.00, price cap $600,000.00
+Northern Territory capital city $700,000 home from 1 July 2026: within the $750,000 split cap | 2026-27 First Home Guarantee; Northern Territory: capital city, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 1 July 2026 | Loan-to-value ratio 90.00%, eligible, deposit $70,000.00, price cap $750,000.00
+Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ wording | 2025-26 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 2 March 2026 | Refused: not computed: before 1 July 2026 s 29C(2)(i) and (2B)(c) required a ratio 'between' 80 and 95 per cent, which does not settle a ratio of exactly 95
+
+One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- First home owner grant calculator
+- Help to Buy calculator
+- Transfer duty calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/

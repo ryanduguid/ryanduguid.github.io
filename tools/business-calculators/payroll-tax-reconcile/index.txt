@@ -1,0 +1,86 @@
+# Annual payroll tax reconciliation calculator: 2026-27
+
+Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
+
+> Work out 2026-27 annual payroll tax across all 8 Australian states and territories and reconcile it against periodic returns, surcharges, levies and refunds.
+
+# Annual payroll tax reconciliation calculator
+
+Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
+
+Published 2 December 2026. Last checked 2 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+Annual wages and periodic tax paid (2026-27)
+
+Taxable wages in the jurisdiction (AUD) Australian wages, taxable plus interstate (AUD) Payroll tax and surcharge on periodic returns (AUD)
+
+## Jurisdiction and scope conditions
+
+State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
+
+Victoria
+
+Regional employer (Payroll Tax Act 2007 (Vic) s 3A) No Yes
+
+Other refunds (s 83) Other payroll tax refunds made for the year (AUD)
+
+Member of a payroll tax group No Yes (refused; use grouping calculator)
+
+Paid or liable for wages on every day of the year Yes No (part-year; refused)
+
+Financial year 2026-27
+
+Calculate
+
+Enter established taxable and Australian wages for one non-grouped employer employing on every day of 2026-27. Clear the periodic tax box if you want only the annual liability. See also the annual payroll tax calculator and the payroll tax grouping calculator.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $180,000.00; other refunds $0.00. Australian deduction $400,000.00 Deduction for jurisdiction $400,000.00 Taxable amount $3,800,000.00 Payroll tax $184,300.00 Mental health and wellbeing surcharge $0.00 COVID-19 debt temporary surcharge $0.00 Total annual liability $184,300.00 Periodic tax paid or payable $180,000.00 Adjustment payable $4,300.00 Adjustment refund $0.00 Any refund under s 83 is reduced by other payroll tax refunds already made for the year.
+
+## How the annual payroll tax reconciliation calculator works
+
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding.
+
+Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
+
+## What the annual payroll tax reconciliation calculator does not cover
+
+The annual payroll tax reconciliation calculator does not work out payroll tax for members of a group or for part-year employers, both of which it refuses (use the payroll tax grouping calculator to determine group membership and the designated group employer’s deduction). It takes the employer’s established taxable wages, interstate wages, periodic return totals and prior refund amounts as given without assessing wage exemptions, contractor deeming rules, rebates or statutory concessions such as Queensland’s regional discount (s 10A) or the ACT’s 6.85% eligible university cap (DI2026-151 s 5(c)(i)).
+
+Nor does this page check lodgement due dates such as the 28 July annual return date, interest, penalties or each Act’s refund application time limit (for example Revenue NSW’s five-year limit). Obtain human review before lodging a return, paying an adjustment or applying for a refund.
+
+## Worked example
+
+In 2026-27, a non-regional Victorian employer (ungrouped, employing all year) with taxable wages of $4,200,000 in Victoria and $4,200,000 across Australia deducts $400,000 for $184,300 payroll tax; against $180,000 paid periodically and $0 earlier refunded, $4,300 remains payable. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Annual payroll tax reconciliation calculator
+
+Case | Inputs | Result
+Victoria: $4,200,000 wages against $180,000 paid periodically leaves $4,300 payable | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $180,000.00; other refunds $0.00 | Deduction on Australian wages $400,000.00, jurisdiction deduction $400,000.00, taxable amount $3,800,000.00, payroll tax $184,300.00, mental health surcharge $0.00, COVID-19 debt surcharge $0.00, annual liability $184,300.00, periodic tax $180,000.00, adjustment payable $4,300.00, adjustment refund $0.00
+Victoria s 83(4): $5,700 overpayment reduced by $5,000 prior refunds to $700 refund | Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $190,000.00; other refunds $5,000.00 | Annual liability $184,300.00, periodic tax $190,000.00, adjustment payable $0.00, adjustment refund $700.00
+ACT s 83(3): $19.99 shortfall under $20.00 determined to be $0.00 | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.01; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.01, adjustment payable $0.00, adjustment refund $0.00
+ACT s 83(3): $20.00 shortfall at the floor stays payable | the Australian Capital Territory, 2026-27, wages all year; taxable wages $3,000,000.00; Australian wages $3,000,000.00; periodic tax $84,355.00; other refunds $0.00 | Annual liability $84,375.00, periodic tax $84,355.00, adjustment payable $20.00, adjustment refund $0.00
+Queensland ss 30 to 31 and 43J to 43K: payroll tax and mental health levy settled apart | Queensland, 2026-27, wages all year; taxable wages $1,356,789.00; Australian wages $1,789,776.00; periodic tax $20,000.00; periodic levy $10.00 | Adjustment payable $155.64, adjustment refund $0.00, annual levy $0.00, levy payable $0.00, levy refund $10.00
+Group member: refused (must be calculated under grouping) | New South Wales, 2026-27, group member, wages all year; taxable wages $1,500,000.00; Australian wages $1,500,000.00; periodic tax $16,000.00; other refunds $0.00 | Refused: a member of a group is not worked: each jurisdiction tests its threshold, rate and any surcharge or levy on the group's Australian wages, and only one member claims the deduction (Revenue NSW: 'Only one group member can claim the payroll tax threshold in NSW'; the Queensland Revenue Office: 'only the designated group employer (DGE) can claim a deduction')
+
+One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- Payroll tax calculator
+- Payroll tax grouping calculator
+- Payroll and super questions
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/

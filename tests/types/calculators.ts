@@ -583,6 +583,18 @@ void businessSet['first-home-owner-grant'].execute({ place: 'AU-NSW', contractDa
   facts: { person: true, citizen: true, first: true, residence: true } });
 void businessSet['payg-instalments'].execute({ method: 'rate', instalmentIncome: '20100', instalmentRatePercent: '1.7' });
 void businessSet['payroll-tax'].execute({ place: 'AU-NSW', wages: '1500000' });
+void businessSet['payroll-tax-monthly'].execute({ year: '2026-27', jurisdiction: 'nsw', month: '2026-08', taxableWages: '150000',
+  interstateWages: '0', estimatedTaxableWages: '1800000', estimatedInterstateWages: '0', groupMember: false, employedAllYear: true });
+void businessSet['payroll-tax-reconcile'].execute({
+  jurisdiction: 'vic',
+  taxableWages: '4200000',
+  australianWages: '4200000',
+  groupMember: false,
+  employedAllYear: true,
+  regionalEmployer: false,
+  periodicTax: '180000',
+  otherRefunds: '0',
+});
 void businessSet['salary-dividend'].execute({ incomeYear: '2026-27', companyProfit: '200000', baseRateEntity: true, salary: '100000' });
 void businessSet['sole-trader-company'].execute({ incomeYear: '2026-27', businessProfit: '150000', amountTakenOut: '100000',
   salary: '60000', baseRateEntity: true, smallBusinessOffset: true });
@@ -622,6 +634,7 @@ void businessSet['rd-tax-offset'].execute({ incomeYear: '2025-26', notionalDeduc
 void businessSet['tax-invoice'].execute({ supplierName: 'Example Stationery Pty Ltd', supplierAbn: '51 824 753 556', issued: '2026-11-26', lines: [{ description: 'Pens', quantity: '20', unitPrice: '1.10', treatment: 'taxable' }] });
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
+void businessSet['smsf-member-allocation'].execute({ incomeYear: '2025-26', accounts: [{ label: 'Member A', kind: 'accumulation', openingBalance: '100000' }], netEarnings: '5000', incomeTax: '750' });
 void businessSet['trading-stock'].execute({ incomeYear: '2025-26', entity: 'other', openingValue: '0', items: [{ cost: '10', method: 'cost' }] });
 void businessSet['crypto-cgt'].execute({ incomeYear: '2025-26', entity: 'individual', parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' }] });
 const cryptoNet: number = calculate.cryptoCgt({}).netCapitalGain;
@@ -660,6 +673,32 @@ calculate.casualOvertime({ ...coInput, lines: [{ hours: '3', percent: '175', ove
 // @ts-expect-error Rates and hours are decimal text, not numbers.
 calculate.casualOvertime({ ...coInput, base_rate: 30 });
 void coSuper;
+const roOut = calculate.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+  facts: { transferor: 'individual', event: 'A1', event_date: '2025-11-03', basis: 'court_order', trading_stock: false,
+    transferor_acquired: '2012-05-14', cost_base: '10000.00', reduced_cost_base: '10000.00', asset_class: 'ordinary' } });
+const roCost: string = roOut.amounts.cost_base;
+// @ts-expect-error cgtRollover requires rollover, facts, year and scope_confirmed.
+calculate.cgtRollover({ rollover: 'marriage_breakdown' });
+void roCost;
+void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year: '2025-26',
+  facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
+    transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary' } });
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
+void businessSet['home-guarantee'].execute({
+  year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
+  propertyValue: '1500000', loanAmount: '1425000', borrowers: 2,
+  noProperty10Years: true, adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true,
+  principalAndInterest: true, term30Years: true,
+});
+const hgLvr: string = calculate.homeGuarantee({
+  stream: 'first_home', area: 'nsw_capital_regional', issue_date: '2026-08-03',
+  property_value: '1500000', loan_amount: '1425000', borrowers: 2,
+  facts: { no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true, owner_occupied: true, principal_and_interest: true, term_30_years: true },
+  year: '2026-27', scope_confirmed: true,
+}).loan_to_value_ratio;
+// @ts-expect-error loan_to_value_ratio is decimal text, not a number.
+const hgLvrNum: number = calculate.homeGuarantee({}).loan_to_value_ratio;
+void hgLvr;
+void hgLvrNum;

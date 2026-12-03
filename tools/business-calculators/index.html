@@ -52,13 +52,13 @@
       <header class="article-header site-shell">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Business calculators</li></ol></nav>
         <h1>Business calculators</h1>
-        <p class="lead-note">Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
+        <p class="lead-note">Eighty-eight free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
         <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search 82 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+          <label class="field" for="calc-search">Search 88 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
         <h2>Pricing, planning and loans</h2>
@@ -115,7 +115,9 @@
         <ul class="calculator-list">
           <li id="cgt"><a class="collection-entry__title" href="/tools/business-calculators/cgt/">Capital gains tax calculator</a> The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.</li>
           <li id="crypto-cgt"><a class="collection-entry__title" href="/tools/business-calculators/crypto-cgt/">Crypto CGT calculator</a> The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.</li>
+          <li id="cgt-rollover"><a class="collection-entry__title" href="/tools/business-calculators/cgt-rollover/">CGT roll-overs calculator</a> Marriage or relationship breakdown (Subdivision 126-A), small business roll-overs and CGT events J5 and J6 (Subdivision 152-E), and disposals to a wholly-owned company (Subdivision 122-A) for 2020-21 to 2026-27.</li>
           <li id="cgt-concessions"><a class="collection-entry__title" href="/tools/business-calculators/cgt-concessions/">Small business CGT concessions checker</a> Which of the 4 small business CGT concessions in Division 152 are open for one capital gain, each with the provision that decides it.</li>
+          <li id="book-to-tax"><a class="collection-entry__title" href="/tools/business-calculators/book-to-tax/">Book-to-tax calculator</a> A company’s accounting profit reconciled to taxable income through permanent and temporary differences, with earlier tax losses under section 36-17.</li>
           <li id="debt-forgiveness"><a class="collection-entry__title" href="/tools/business-calculators/debt-forgiveness/">Commercial debt forgiveness calculator</a> How a forgiven commercial debt reduces tax losses, capital losses, expenditure and cost bases under Division 245.</li>
           <li id="tofa-accruals"><a class="collection-entry__title" href="/tools/business-calculators/tofa-accruals/">TOFA accruals calculator</a> Whether Division 230 applies under section 230-455, and a sufficiently certain gain or loss spread by compounding accruals across income years.</li>
           <li id="instant-asset-write-off"><a class="collection-entry__title" href="/tools/business-calculators/instant-asset-write-off/">Instant asset write-off calculator</a> Whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full: the cost limit from the dates and the deduction.</li>
@@ -141,16 +143,20 @@
         <h2>Retirement income</h2>
         <ul class="calculator-list">
           <li id="age-pension"><a class="collection-entry__title" href="/tools/business-calculators/age-pension/">Age pension calculator</a> One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.</li>
+          <li id="smsf-member-allocation"><a class="collection-entry__title" href="/tools/business-calculators/smsf-member-allocation/">SMSF member allocation calculator</a> Fair and reasonable allocation of an SMSF’s net earnings and income tax across member accounts by daily weighted balance for 2024-25 to 2026-27 (SISR reg 5.03(2)), with Schedule 7 pension minimums, TRIS caps and retirement-phase ECPI checks.</li>
         </ul>
         <h2>State taxes, property and first home buyers</h2>
         <ul class="calculator-list">
           <li id="transfer-duty"><a class="collection-entry__title" href="/tools/business-calculators/transfer-duty/">Transfer duty calculator</a> General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.</li>
           <li id="first-home-owner-grant"><a class="collection-entry__title" href="/tools/business-calculators/first-home-owner-grant/">First home owner grant calculator</a> The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.</li>
           <li id="help-to-buy"><a class="collection-entry__title" href="/tools/business-calculators/help-to-buy/">Help to Buy calculator</a> The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.</li>
+          <li id="home-guarantee"><a class="collection-entry__title" href="/tools/business-calculators/home-guarantee/">Home Guarantee Scheme calculator</a> First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.</li>
           <li id="land-tax"><a class="collection-entry__title" href="/tools/business-calculators/land-tax/">Land tax calculator</a> Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.</li>
           <li id="foreign-surcharge"><a class="collection-entry__title" href="/tools/business-calculators/foreign-surcharge/">Foreign purchaser surcharge calculator</a> Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.</li>
           <li id="payroll-tax"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax/">Payroll tax calculator</a> One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.</li>
           <li id="payroll-tax-group"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-group/">Payroll tax grouping calculator</a> The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.</li>
+          <li id="payroll-tax-monthly"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-monthly/">Monthly payroll tax calculator</a> Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.</li>
+          <li id="payroll-tax-reconcile"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-reconcile/">Annual payroll tax reconciliation calculator</a> Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.</li>
         </ul>
         <h2>Indirect taxes, ATO deadlines and ASIC</h2>
         <ul class="calculator-list">
@@ -183,7 +189,7 @@
       "description": "Calculate GST, margins, loans, Division 7A, FBT, payroll tax, land tax, transfer duty, PAYG instalments, fixed fees and 13-week cash flow in your browser.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

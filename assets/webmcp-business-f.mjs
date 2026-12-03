@@ -3,11 +3,14 @@
 
 // WebMCP tool descriptors for Business Calculators Cohort F (the 4 calculators added on 26 November 2026):
 // SMSF tax, trading stock, prepayments and alcohol excise, with consolidation eliminations, thin capitalisation and
-// commercial debt forgiveness (30 November 2026). Imported by assets/webmcp-tools.mjs.
+// commercial debt forgiveness (30 November 2026), and CGT roll-overs and the book-to-tax reconciliation (1 December 2026). Imported by assets/webmcp-tools.mjs.
 
+import { cgtRolloverTool } from './webmcp-cgt-rollover.mjs';
+import { bookToTaxTool } from './webmcp-book-to-tax.mjs';
 import { consolidationEliminationsTool } from './webmcp-consolidation-eliminations.mjs';
 import { debtForgivenessTool } from './webmcp-debt-forgiveness.mjs';
 import { thinCapitalisationTool } from './webmcp-thin-capitalisation.mjs';
+import { smsfMemberAllocationTool } from './webmcp-smsf-member-allocation.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -203,7 +206,10 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'smsfTax' | 'SMSF_YEARS' | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS'
  *   | 'alcoholExcise' | 'ALCOHOL_YEARS' | 'consolidationEliminations' | 'CONSOLIDATION_YEARS'
- *   | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate
+ *   | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
+ *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS'
+ *   | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
+ *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate
  */
 export function businessCohortFTools(kit, calculate) {
   return {
@@ -214,5 +220,8 @@ export function businessCohortFTools(kit, calculate) {
     'thin-capitalisation': thinCapitalisationTool(kit, calculate),
     'consolidation-eliminations': consolidationEliminationsTool(kit, calculate),
     'debt-forgiveness': debtForgivenessTool(kit, calculate),
+    'cgt-rollover': cgtRolloverTool(kit, calculate),
+    'book-to-tax': bookToTaxTool(kit, calculate),
+    'smsf-member-allocation': smsfMemberAllocationTool(kit, calculate),
   };
 }
