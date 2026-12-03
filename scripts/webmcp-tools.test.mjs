@@ -1808,7 +1808,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 104);
+  assert.equal(registered.length + 2, 109);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the

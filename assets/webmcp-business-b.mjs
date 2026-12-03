@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (11 calculators):
+// WebMCP tool descriptors for Business Calculators Cohort B (12 calculators):
 // 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
 // first home owner grant, PAYG instalments, payroll tax, payroll tax grouping,
 // annual payroll tax reconciliation, monthly payroll tax,
@@ -422,7 +422,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
 }
 
 /**
- * Business Calculators Cohort B (11 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort B (12 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool'
  *   | 'capitalWorks' | 'POOL_YEARS' | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG'

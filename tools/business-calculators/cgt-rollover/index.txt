@@ -79,7 +79,7 @@ Subdivision 122-A business disposal to wholly-owned company (s 122-50(1) Nick ex
 Subdivision 122-A single asset over 3 shares with $50,000.00 liabilities: $83,333.33 per share | 2025-26; Subdivision 122-A wholly-owned company roll-over; trustee, asset case on 2026-02-01; 3 shares; liabilities undertaken $50,000.00; 1 asset | Shares cost base $250,000.00, shares reduced cost base $250,000.00, cost base per share $83,333.33, reduced cost base per share $83,333.33, disregarded capital gain $100,000.00, disregarded capital loss $0.00
 Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 1985-09-19; cost base $10,000.00, reduced cost base $10,000.00 | Refused: the transferor acquired the asset before 20 September 1985, so the transferee is taken to have acquired it before that day (ITAA 1997 s 126-5(6)) and no cost base carries; this worksheet has nothing to work out
 
-One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -93,7 +93,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
-- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+- 88 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/

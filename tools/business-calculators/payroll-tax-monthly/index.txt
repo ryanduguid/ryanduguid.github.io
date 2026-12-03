@@ -75,7 +75,7 @@ New South Wales with interstate wages in a monthly return is refused | New South
 Northern Territory estimate of $100,000,000 or more is refused | the Northern Territory, August 2026, taxable wages $5,000,000.00, interstate wages $4,000,000.00, estimated taxable wages $60,000,000.00, estimated interstate wages $40,000,000.00, stated deduction $100,000.00 | Refused: the year's estimated taxable and interstate wages reach $100,000,000, and Payroll Tax Act 2009 (NT) s 7A(2) sets 6.5% on the wages paid or payable for the year, not on an estimate, so the month's rate is not settled
 Employer that is a member of a group is refused | New South Wales, August 2026, taxable wages $150,000.00, interstate wages $0.00, estimated taxable wages $1,800,000.00, estimated interstate wages $0.00 | Refused: a member of a group is not worked: each Act sets a group's monthly deduction on the group's wages, and only the designated group employer claims it
 
-One of the 83 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -83,4 +83,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
-- 83 business calculators: https://duguid.com.au/tools/business-calculators/
+- 88 business calculators: https://duguid.com.au/tools/business-calculators/

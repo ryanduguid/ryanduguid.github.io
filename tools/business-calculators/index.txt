@@ -10,7 +10,7 @@ Eighty-three free calculators that run in your browser with the formula, assumpt
 
 Published 11 September 2026. Last checked 2 December 2026, the newest of the calculators’ source checks.
 
-Search 83 calculators
+Search 88 calculators
 
 ## Pricing, planning and loans
 
@@ -107,6 +107,7 @@ Search 83 calculators
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
 - Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
 - Monthly payroll tax calculator Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.
+- Annual payroll tax reconciliation calculator Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
@@ -204,6 +205,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Monthly payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
