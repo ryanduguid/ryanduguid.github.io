@@ -1102,6 +1102,8 @@ fn announced_measures_classification_and_errors_are_enforced() {
             "F2026L00831 not registered 26 June 2026",
             "\"Act No. 86 of 2026, Royal Assent not yet given\"",
             "\"Act No. 86 of 2026, Royal Assent 15 Septober 2026\"",
+            "\"Other;\u{85}Act No. 86 of 2026, Royal Assent 15 September 2026\"",
+            "\"Other;\u{feff}Act No. 86 of 2026, Royal Assent 15 September 2026\"",
         ]
         .map(|stage| {
             (
@@ -1429,6 +1431,8 @@ fn committed_schema_rejects_negated_enactment_and_impossible_dates() {
         "Awaiting Royal Assent",
         "unregistered 26 June 2026",
         "Act No. 86 of 2026, Royal Assent not yet given",
+        "Other;\u{85}Act No. 86 of 2026, Royal Assent 15 September 2026",
+        "Other;\u{feff}Act No. 86 of 2026, Royal Assent 15 September 2026",
     ] {
         assert!(any(&with("bill_stage", stage), "bill_stage"), "{stage}");
     }

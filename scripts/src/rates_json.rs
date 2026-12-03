@@ -126,7 +126,8 @@ fn is_enacted_legislation_id(rest: &str) -> bool {
 }
 
 /// One `;`-separated clause of `bill_stage` that records an Act's assent or an
-/// instrument's registration on a stated day; `rates.schema.json` holds the same rule.
+/// instrument's registration on a stated day, with only spaces around it;
+/// `rates.schema.json` holds the same rule.
 static ENACTMENT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
         r"^(?:Act No\. [0-9]+ of [0-9]{4}(?: and Act No\. [0-9]+ of [0-9]{4})*, Royal Assent|F[0-9]{4}L[0-9]+,? registered) [0-9]{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{4}$",
@@ -137,7 +138,7 @@ static ENACTMENT: LazyLock<Regex> = LazyLock::new(|| {
 fn has_enactment_evidence(bill_stage: &str) -> bool {
     bill_stage
         .split(';')
-        .any(|clause| ENACTMENT.is_match(clause.trim()))
+        .any(|clause| ENACTMENT.is_match(clause.trim_matches(' ')))
 }
 
 fn classify_measure(
