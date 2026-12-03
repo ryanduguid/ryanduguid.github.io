@@ -142,6 +142,12 @@ mod tests {
 
     #[test]
     fn reprs_follow_python() {
+        let from_bool: fn(bool) -> Val = std::hint::black_box(Val::from);
+        let from_usize: fn(usize) -> Val = std::hint::black_box(Val::from);
+        let from_i64: fn(i64) -> Val = std::hint::black_box(Val::from);
+        assert_eq!(from_bool(true).repr(), "True");
+        assert_eq!(from_usize(5).repr(), "5");
+        assert_eq!(from_i64(-3).repr(), "-3");
         assert_eq!(Val::from(("a", None::<&str>)).repr(), "('a', None)");
         assert_eq!(Val::Tuple(vec!["x".into()]).repr(), "('x',)");
         assert_eq!(repr_list([("/a", "It's")]), "[('/a', \"It's\")]");

@@ -75,7 +75,7 @@ fn place(group: &Group) -> String {
 /// Labels from plainest to most specific: then with the industry or 'Table B', then with
 /// every heading, then with the row's whole wording. The last is unique, as a row's
 /// table, group, headings and wording are.
-pub fn h1_candidates(group: &Group, entry: &Entry) -> Vec<String> {
+pub fn h1_candidates(group: &Group, entry: &Entry) -> [String; 4] {
     let plain = label(group, entry);
     let place = place(group);
     let all = headings(group, entry);
@@ -86,7 +86,7 @@ pub fn h1_candidates(group: &Group, entry: &Entry) -> Vec<String> {
             format!("{}: {text}", all.join(" / "))
         }
     };
-    vec![
+    [
         plain.clone(),
         format!("{plain} ({place})"),
         format!("{} ({place})", path(&name(entry))),
@@ -262,11 +262,10 @@ pub fn description_candidates(
             out.push(format!("{}{tail}", cut(label, room)));
         }
     }
-    if let Some(label) = labels.last() {
-        for tail in [&compact, &full] {
-            let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
-            out.push(format!("{}{tail}", fit_end(label, room)));
-        }
+    let [.., full_label] = &labels;
+    for tail in [&compact, &full] {
+        let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
+        out.push(format!("{}{tail}", fit_end(full_label, room)));
     }
     out.dedup();
     out.sort_by_key(|description| description.chars().count() < 120);
@@ -500,11 +499,11 @@ fn nearby(site: &Site, row: RowRef) -> String {
 /// Rows in other groups with matching core names. Their qualifiers can differ.
 fn elsewhere(site: &Site, row: RowRef) -> String {
     let entry = site.entry(row);
-    let Some(rows) = site.same_words.get(&key(entry.text())) else {
-        return String::new();
-    };
-    let others: Vec<RowRef> = rows
-        .iter()
+    let others: Vec<RowRef> = site
+        .same_words
+        .get(&key(entry.text()))
+        .into_iter()
+        .flatten()
         .copied()
         .filter(|other| other.0 != row.0)
         .collect();

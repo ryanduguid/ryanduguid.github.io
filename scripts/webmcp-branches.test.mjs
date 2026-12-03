@@ -18,6 +18,31 @@ import { aud, formReader } from './form-fields.mjs';
 
 const tools = calculatorTools(calculate);
 
+test('an object schema can omit its required list and accepts no keys without properties', async () => {
+  const { gst } = calculatorTools(calculate);
+  delete gst.inputSchema.required;
+  assert.equal((await gst.execute({ amount: '10' })).includingGst, '11.00');
+
+  delete gst.inputSchema.properties;
+  await assert.rejects(gst.execute({ amount: '10' }), /amount is not an input of this tool/);
+});
+
+test('omitting repayment limits keeps the default integer range and list capacity at zero', async () => {
+  const schedule = calculatorTools(calculate)['div7a-schedule'];
+  const repayments = schedule.inputSchema.properties.repayments;
+  const year = repayments.items.properties.yearNumber;
+  const loan = {
+    madeDate: '2022-10-01', amount: '100000', termYears: '7',
+    repayments: [{ yearNumber: 1, amount: '30000' }],
+  };
+  delete year.minimum;
+  delete year.maximum;
+  await assert.rejects(schedule.execute(loan), /yearNumber must be a whole number from 0 to 0/);
+
+  delete repayments.maxItems;
+  await assert.rejects(schedule.execute(loan), { message: 'repayments must be a list of at most 0 items.' });
+});
+
 test('the Division 7A schedule tool refuses an invalid year number, a repayment past the term or a duplicate', async () => {
   const loan = { madeDate: '2022-10-01', amount: '100000', termYears: '7', assumedBenchmarkRate: '8.77' };
   for (const yearNumber of [0, 1.5, 26]) {
