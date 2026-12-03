@@ -48,6 +48,10 @@ The calculator works out the duty on registering, or transferring the registrati
 
 The calculator covers passenger vehicles only: it refuses motorcycles, goods and commercial vehicles, buses, heavy vehicles, trailers and special or conditionally registered vehicles. It does not work out the dutiable value, decide whether an exemption or concession applies beyond the ones it asks about, or add registration, CTP insurance or other fees. It refuses a duty date outside 2026-27 and a value with cents. Results are planning estimates: check them against the registration office’s quote.
 
+## Worked example
+
+In New South Wales, a passenger vehicle with a dutiable value of $50,000 and duty arising on 1 September 2026 carries $1,600 of motor vehicle duty on the 2026-27 scale. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

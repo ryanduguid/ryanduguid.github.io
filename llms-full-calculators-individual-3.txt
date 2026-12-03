@@ -62,6 +62,10 @@ Tax is deferred (Subdivision 83A-C) where there is a real risk of forfeiture, wh
 
 The calculator does not take interests acquired before 1 July 2015, foreign employment or foreign or temporary residents, or the capital gains tax on a later disposal. It never values a share: enter market values from your employer’s statement or a valuation. The form takes one interest; the WebMCP tool takes up to 50, with forfeited interests and the regulations’ value at a taxing point. Confirm the amounts with your employee share scheme statement and a registered tax agent.
 
+## Worked example
+
+An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,500 discount, less a $1,000 reduction, so $1,500 is assessable in 2025-26. The share has no real risk of forfeiture, the scheme qualifies for the upfront reduction and the employee's income for the test is $90,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

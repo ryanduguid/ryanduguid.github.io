@@ -62,6 +62,10 @@ An investor in new shares of an early stage innovation company (ESIC) gets a non
 
 The calculator does not decide whether the principles-based test is met or which innovation items apply: you state them. It does not work out the offset for a trust’s or partnership’s members, whether the investor is a sophisticated investor, the offset carried forward to a later year, or the capital gain or loss when the shares are sold. Before 2018-19 it refuses a non-cash benefit, an ESVCLP investor and the 6-year incorporation route; for 2021-22 it refuses an R&D clawback amount. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+In 2025-26, an individual who pays $100,000 for new shares in a company incorporated in 2024-25 has an early stage investor tax offset of $20,000 on an offset base of $100,000. In the year before, the company had $300,000 of expenses and $20,000 of assessable income, and it scores 125 points on the innovation test. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

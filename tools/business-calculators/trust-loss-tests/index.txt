@@ -64,6 +64,10 @@ An excepted trust, such as a family trust, is outside the stake, pattern and con
 
 The checker does not decide the facts: whether a family trust election is in force, who held the stakes, or which distributions are test year distributions. Its WebMCP tool also works the pattern of distributions test from stated test year distribution percentages; the page takes the result. It refuses widely held trusts, bad debts and current-year losses, and it does not cover deducting part of a loss year, family trust distribution tax (Division 271) or sections 269-75 to 269-85. It covers 2024-25 to 2026-27. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+In the 2026 income year, a non-fixed trust that passes the pattern of distributions test can deduct a tax loss of the 2023 income year. No individuals hold more than half the stake, no group began to control it and no income injection scheme applies. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

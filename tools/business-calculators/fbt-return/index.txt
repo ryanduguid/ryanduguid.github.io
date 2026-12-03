@@ -162,6 +162,10 @@ Varying a later quarter: instalments for the year that fell due before this one 
 
 Calculate Enter the inputs and calculate.
 
+## Worked example
+
+In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 that carry a GST credit, type 1, and $6,000.00 and $3,000.00 that do not, type 2, gross up to a fringe benefits taxable amount of $39,863.00, so the FBT payable is $18,735.61. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

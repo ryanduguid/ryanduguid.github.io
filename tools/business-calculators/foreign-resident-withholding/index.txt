@@ -64,6 +64,10 @@ With several vendors, each vendor’s share of the base follows their interest. 
 
 The calculator does not decide whether a vendor is a foreign resident, whether a clearance certificate or variation is valid, or whether an exclusion applies: you enter those as given. It does not cover an indirect Australian real property interest other than a company title interest, an option or right to acquire one, look-through earnouts (section 14-205), contracts before 1 July 2017 or after 30 June 2027, or other withholding such as interest, dividends, royalties and managed investment trust payments. Where a notice’s maximum sale price falls between the base and the sale price, it refuses, as whether the notice applies turns on whether the maximum includes GST. The page takes 3 vendors; its WebMCP tool takes up to 50. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+When taxable Australian real property is bought on 15 March 2026 for $1,200,000, the purchaser pays the ATO $120,000 at settlement on a withholding base of $1,200,000. The vendors hold 50% and 50% interests, one with no clearance certificate or variation and the other with a variation to 5%. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

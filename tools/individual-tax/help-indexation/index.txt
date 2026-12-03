@@ -40,6 +40,10 @@ From 2023 the factor is the lower of the CPI and WPI factors, which reset the 20
 
 The calculator does not take a location-preferred HELP debtor’s reduced factor or debt, or VET Student Loan, SFSS or other loans indexed under other Acts. The form takes one debt in each half-year and one repayment; the WebMCP tool takes up to 100 of each, grouped by course, with amended assessments. It does not estimate your balance or work out a compulsory repayment: take both from your ATO account. It does not apply the 20% reduction to any year but 2025. Confirm your balance with the ATO or a registered tax agent.
 
+## Worked example
+
+A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

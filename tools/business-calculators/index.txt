@@ -58,11 +58,6 @@ Search 102 calculators
 - Company tax and franking calculator A company’s 25% or 30% rate from the base rate entity test, its rate for franking dividends, the maximum franking credit and a shareholder’s tax or refund.
 - Blackhole expenditure calculator Business capital expenditure under section 40-880 for 2020-21 to 2027-28: a fifth a year over 5 income years, start-up costs deducted at once, and the exclusions.
 - R&D tax offset calculator A company’s R&D tax incentive offset for 2021-22 to 2026-27, refundable or with the premium tiers, and the amount a grant or feedstock clawback includes in assessable income.
-- Foreign resident capital gains withholding calculator Foreign resident capital gains withholding at settlement for a contract from 1 July 2017 to 30 June 2027: 12.5% or 15% of the purchase price, each vendor’s share, clearance certificates and notices of variation.
-- Partnership net income calculator A partnership’s net income or loss under section 90 for 2024-25 to 2026-27 and each partner’s share of it and of exempt and non-assessable non-exempt income under section 92.
-- Trust loss tests checker Which Schedule 2F tests a trust deducting a prior-year tax loss must pass in 2024-25 to 2026-27, and whether each is passed on the facts: 50% stake, pattern of distributions, control and income injection.
-- Non-resident withholding calculator The amount withheld from a dividend, interest or royalty paid to a foreign resident in 2024-25 to 2026-27: 30%, 10% for interest or a treaty rate, in whole dollars, capped by section 12-300.
-- ESIC tax offset calculator The early stage investor tax offset on new shares in an early stage innovation company for 2016-17 to 2026-27: the company and investor tests, the 20% offset, the $200,000 cap and the modified CGT treatment.
 - Deferred tax calculator A company’s AASB 112 tax effect worksheet: deferred tax liability and asset, the movement, current tax and the reconciliation.
 - Thin capitalisation calculator How much of a general class investor’s debt deductions the fixed ratio, group ratio or third party debt test disallows, and each deduction’s share.
 - Consolidation eliminations calculator Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s trial balances (up to 20 subsidiaries through its WebMCP tool) consolidated with goodwill, the non-controlling interest, intra-group eliminations and unrealised profit, journal by journal.
@@ -70,7 +65,15 @@ Search 102 calculators
 - Prepaid expenses calculator When one prepaid amount incurred in 2020-21 to 2026-27 is deductible: in full under the 12-month rule or as excluded expenditure, or apportioned by days over the eligible service period.
 - Salary against dividends calculator A company owner’s salary and super guarantee against fully franked dividends for 2021-22 to 2026-27: the cash and super kept after tax, and the split that keeps the most.
 - Sole trader against company calculator One business profit taxed as a sole trader, with the small business income tax offset, and through a company paying a salary, super guarantee and fully franked dividends, for 2021-22 to 2026-27: each structure’s total tax.
+
+## Partnerships, trusts, investors and foreign residents
+
+- Partnership net income calculator A partnership’s net income or loss under section 90 for 2024-25 to 2026-27 and each partner’s share of it and of exempt and non-assessable non-exempt income under section 92.
 - Trust streaming calculator A discretionary trust’s net income shared by present entitlement, with capital gains and franked distributions streamed to the beneficiaries specifically entitled, and the trustee’s 45% tax under section 99A.
+- Trust loss tests checker Which Schedule 2F tests a trust deducting a prior-year tax loss must pass in 2024-25 to 2026-27, and whether each is passed on the facts: 50% stake, pattern of distributions, control and income injection.
+- ESIC tax offset calculator The early stage investor tax offset on new shares in an early stage innovation company for 2016-17 to 2026-27: the company and investor tests, the 20% offset, the $200,000 cap and the modified CGT treatment.
+- Foreign resident capital gains withholding calculator Foreign resident capital gains withholding at settlement for a contract from 1 July 2017 to 30 June 2027: 12.5% or 15% of the purchase price, each vendor’s share, clearance certificates and notices of variation.
+- Non-resident withholding calculator The amount withheld from a dividend, interest or royalty paid to a foreign resident in 2024-25 to 2026-27: 30%, 10% for interest or a treaty rate, in whole dollars, capped by section 12-300.
 
 ## Capital gains tax and capital assets
 
@@ -97,8 +100,6 @@ Search 102 calculators
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
 - Portable LSL levy calculator An employer’s or project owner’s portable long service leave levy in each state and territory: construction, community services, contract cleaning and security, with each board’s rate, threshold and rounding.
 - Workers compensation premium calculator A 2026-27 premium from the declared wages and the insurer’s rate under each state and territory’s scheme, with GST, duty and the actual wages adjustment, each step cited.
-- Super lump sum tax The components of a super lump sum and the most tax each part can bear, for members and death benefits, 2020-21 to 2026-27.
-- SMSF tax calculator A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.
 - Redundancy and ETP withholding The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.
 - Unused leave on termination Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.
 
@@ -106,6 +107,8 @@ Search 102 calculators
 
 - Age pension calculator One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.
 - SMSF member allocation calculator Fair and reasonable allocation of an SMSF’s net earnings and income tax across member accounts by daily weighted balance for 2024-25 to 2026-27 (SISR reg 5.03(2)), with Schedule 7 pension minimums, TRIS caps and retirement-phase ECPI checks.
+- Super lump sum tax The components of a super lump sum and the most tax each part can bear, for members and death benefits, 2020-21 to 2026-27.
+- SMSF tax calculator A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.
 
 ## State taxes, property and first home buyers
 
@@ -113,23 +116,31 @@ Search 102 calculators
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
 - Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
 - Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
-- Motor vehicle duty calculator One passenger vehicle’s registration duty in any state or territory for 2026-27, from each Act’s scale, with Victoria’s green and primary producer cars, Queensland’s engine rows, Tasmania’s fleet discount, the ACT’s emissions categories and the Northern Territory’s electric vehicle exemption.
-- Insurance duty calculator The duty on one general insurance premium for a contract effected or renewed in 2026-27, at each state’s rate for the class: New South Wales Types A to C, Victoria’s business insurance, Queensland CTP, and nil in the ACT.
-- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
+- Victorian property taxes calculator One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.
 - Residential vacancy fee calculator A foreign owner’s annual vacancy fee on a residential dwelling for vacancy years from 2020-21 to 2026-27: the 183-day test, exemptions, the application fee schedule, the doubling from 9 April 2024 and the return’s due date.
+
+## Payroll tax, motor vehicle duty and insurance duty
+
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
 - Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
 - Monthly payroll tax calculator Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.
 - Annual payroll tax reconciliation calculator Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.
+- Motor vehicle duty calculator One passenger vehicle’s registration duty in any state or territory for 2026-27, from each Act’s scale, with Victoria’s green and primary producer cars, Queensland’s engine rows, Tasmania’s fleet discount, the ACT’s emissions categories and the Northern Territory’s electric vehicle exemption.
+- Insurance duty calculator The duty on one general insurance premium for a contract effected or renewed in 2026-27, at each state’s rate for the class: New South Wales Types A to C, Victoria’s business insurance, Queensland CTP, and nil in the ACT.
+
+## ABNs, tax invoices and charity endorsement
+
+- ABN and ACN check digit checker Whether an ABN or ACN passes its published check digit test, as arithmetic on the page: nothing is looked up, and a pass does not show the number is registered.
+- Tax invoice generator A printable tax invoice or RCTI made in your browser and checked against section 29-70 of the GST Act: GST at one-eleventh with the rounding rules, the ABN check digit and the $1,000 recipient rule.
+- DGR and charity endorsement review The ATO’s endorsement review worksheets for a deductible gift recipient or an income tax exempt charity: still entitled, action needed or not entitled, with the notice the law requires.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
 - GST corrections calculator Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed.
 - PAYG instalments calculator The quarterly PAYG instalment from the notified amount, a varied amount, instalment income times the rate, or a varied rate with its credit.
 - Objection deadline checker The last day to object to an income tax or FBT assessment, an amended assessment or another ATO decision, with the weekend rule.
-- Tax invoice generator A printable tax invoice or RCTI made in your browser and checked against section 29-70 of the GST Act: GST at one-eleventh with the rounding rules, the ABN check digit and the $1,000 recipient rule.
 - Food retailer simplified accounting methods calculator GST-free sales and purchases for a small food retailer.
 - Fuel tax credit calculator A business’s fuel tax credits at the ATO’s rate for each day since 1 July 2022, by fuel and use, with label 7D and the small claimant methods.
 - Luxury car tax calculator Luxury car tax, its adjustments and refunds for 2019-20 to 2026-27.
@@ -138,8 +149,6 @@ Search 102 calculators
 - Alcohol excise calculator Excise duty on beer, spirits and other excisable beverages entered from 1 July 2022 to 31 January 2027, at the rate in force on the day, with the alcohol manufacturer remission under its yearly cap.
 - Business days calculator Business days between 2 dates, or the date a number of business days on or back, with each state’s public holidays for 2026 and 2027.
 - ASIC fees calculator ASIC’s 2026-27 fees and late fee tiers.
-- DGR and charity endorsement review The ATO’s endorsement review worksheets for a deductible gift recipient or an income tax exempt charity: still entitled, action needed or not entitled, with the notice the law requires.
-- ABN and ACN check digit checker Whether an ABN or ACN passes its published check digit test, as arithmetic on the page: nothing is looked up, and a pass does not show the number is registered.
 
 See also 25 individual tax calculators, depreciation rates and effective lives, 2026-27 BAS due dates and 100 accounting questions.
 
@@ -182,11 +191,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Blackhole expenditure calculator: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
-- Foreign resident capital gains withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
-- Partnership net income calculator: https://duguid.com.au/tools/business-calculators/partnership-net-income/
-- Trust loss tests checker: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
-- Non-resident withholding calculator: https://duguid.com.au/tools/business-calculators/non-resident-withholding/
-- ESIC tax offset calculator: https://duguid.com.au/tools/business-calculators/esic/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Consolidation eliminations calculator: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
@@ -194,7 +198,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Prepaid expenses calculator: https://duguid.com.au/tools/business-calculators/prepayments/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Sole trader against company calculator: https://duguid.com.au/tools/business-calculators/sole-trader-company/
+- Partnership net income calculator: https://duguid.com.au/tools/business-calculators/partnership-net-income/
 - Trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
+- Trust loss tests checker: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
+- ESIC tax offset calculator: https://duguid.com.au/tools/business-calculators/esic/
+- Foreign resident capital gains withholding calculator: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
+- Non-resident withholding calculator: https://duguid.com.au/tools/business-calculators/non-resident-withholding/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - CGT roll-overs calculator: https://duguid.com.au/tools/business-calculators/cgt-rollover/
@@ -215,30 +224,32 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - Portable LSL levy calculator: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
-- Super lump sum tax: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
-- SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - SMSF member allocation calculator: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
+- Super lump sum tax: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
+- SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
-- Motor vehicle duty calculator: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
-- Insurance duty calculator: https://duguid.com.au/tools/business-calculators/insurance-duty/
-- Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- Victorian property taxes calculator: https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - Residential vacancy fee calculator: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Monthly payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
+- Motor vehicle duty calculator: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
+- Insurance duty calculator: https://duguid.com.au/tools/business-calculators/insurance-duty/
+- ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
+- Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
+- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
-- Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - Food retailer simplified accounting methods calculator: https://duguid.com.au/tools/business-calculators/gst-food-retailer/
 - Fuel tax credit calculator: https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
@@ -247,8 +258,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Alcohol excise calculator: https://duguid.com.au/tools/business-calculators/alcohol-excise/
 - Business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - ASIC fees calculator: https://duguid.com.au/tools/business-calculators/asic-fees/
-- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/
-- ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

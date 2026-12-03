@@ -34,6 +34,10 @@ The check is arithmetic only. It does not show that a number was ever issued, th
 
 The page does not call ABN Lookup, ASIC or any other register, and sends nothing off the page. It does not check a tax file number, an ARBN, an ARSN or a withholding payer number, does not work out the ABN a company would have from its ACN, and does not decide whether to withhold from a payment to a supplier who quotes no ABN.
 
+## Worked example
+
+The ABN 51 824 753 556 passes its published check digit test; nothing is looked up, so the pass does not show the number is registered. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -38,6 +38,10 @@ Half of the tax free and taxed amounts over the cap is assessable income, with n
 
 The calculator does not decide which of your income is defined benefit income or whether it is concessionally treated; it takes the amounts as you enter them. It does not work the tax on the assessable amount, the withholding a fund applies under Schedule 13, capped defined benefit income streams for the transfer balance account, or the 2017 transitional rules for death benefit dependants. Confirm the amounts with your fund, the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements exceeds the $125,000 defined benefit income cap by $15,000, and half of that, $7,500, is assessable income. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -40,6 +40,10 @@ The review on this page is the entity’s own. A donor checking whether a recipi
 
 The review asks only what the worksheets ask. It does not test the special conditions of the DGR category’s table item, the trust fund or community charity guidelines, or for a charity that has not yet started its activities, the reasonable grounds test of section 50-110(5)(b): the result lists these as not asked. It does not decide whether the entity is a charity, which category it falls in or whether a gift to it is deductible. It does not look up the entity on any register, does not apply for, change or revoke an endorsement and does not lodge anything with the ATO or the ACNC. It does not cover a DGR named in the law rather than endorsed, an entity endorsed for other income tax exemptions, or fringe benefits tax concessions.
 
+## Worked example
+
+A deductible gift recipient endorsed as a whole whose ABN is current, which still falls within its DGR category, has a winding-up clause, is in Australia and issues correct receipts passes the ATO's review worksheet, so its endorsement continues. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

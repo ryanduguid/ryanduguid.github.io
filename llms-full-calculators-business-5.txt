@@ -168,6 +168,10 @@ The review on this page is the entity’s own. A donor checking whether a recipi
 
 The review asks only what the worksheets ask. It does not test the special conditions of the DGR category’s table item, the trust fund or community charity guidelines, or for a charity that has not yet started its activities, the reasonable grounds test of section 50-110(5)(b): the result lists these as not asked. It does not decide whether the entity is a charity, which category it falls in or whether a gift to it is deductible. It does not look up the entity on any register, does not apply for, change or revoke an endorsement and does not lodge anything with the ATO or the ACNC. It does not cover a DGR named in the law rather than endorsed, an entity endorsed for other income tax exemptions, or fringe benefits tax concessions.
 
+## Worked example
+
+A deductible gift recipient endorsed as a whole whose ABN is current, which still falls within its DGR category, has a winding-up clause, is in Australia and issues correct receipts passes the ATO's review worksheet, so its endorsement continues. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -230,6 +234,10 @@ The check is arithmetic only. It does not show that a number was ever issued, th
 ## What the ABN and ACN check does not cover
 
 The page does not call ABN Lookup, ASIC or any other register, and sends nothing off the page. It does not check a tax file number, an ARBN, an ARSN or a withholding payer number, does not work out the ABN a company would have from its ACN, and does not decide whether to withhold from a payment to a supplier who quotes no ABN.
+
+## Worked example
+
+The ABN 51 824 753 556 passes its published check digit test; nothing is looked up, so the pass does not show the number is registered. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -753,6 +761,10 @@ The calculator works out the duty on registering, or transferring the registrati
 
 The calculator covers passenger vehicles only: it refuses motorcycles, goods and commercial vehicles, buses, heavy vehicles, trailers and special or conditionally registered vehicles. It does not work out the dutiable value, decide whether an exemption or concession applies beyond the ones it asks about, or add registration, CTP insurance or other fees. It refuses a duty date outside 2026-27 and a value with cents. Results are planning estimates: check them against the registration office’s quote.
 
+## Worked example
+
+In New South Wales, a passenger vehicle with a dutiable value of $50,000 and duty arising on 1 September 2026 carries $1,600 of motor vehicle duty on the 2026-27 scale. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -813,6 +825,10 @@ The calculator works out the duty on one general insurance premium for a contrac
 ## What the insurance duty calculator does not cover
 
 The calculator does not decide which class a policy falls in, what the premium includes, or whether an exemption applies: you state those facts. It does not work life insurance, Queensland accident insurance or CTP insurance outside Queensland, and it refuses a Northern Territory policy for more than one year, whose charge on a whole-term premium the Act leaves unsettled. It does not add GST, the fire services levy or other charges. Results are planning estimates: check them against the insurer’s notice.
+
+## Worked example
+
+In Victoria, a general insurance premium of $1,000 on a contract effected on 1 September 2026 carries $100 of insurance duty in 2026-27. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -880,6 +896,10 @@ The calculator works out one of 3 Victorian taxes on land for the 2025 or 2026 t
 ## What the Victorian property taxes calculator does not cover
 
 The calculator does not decide whether land is vacant, residential, exempt or rezoned, or what its capital improved value is: you state those facts from the valuation and the land’s use. It does not work ordinary land tax, the vacant residential land tax exemptions, windfall gains tax deferral, exemptions or the Commissioner’s adjustments, or the tax’s due dates. It refuses an entry date on 31 December, where the Acts leave unsettled whether the land is still in its transition period at the moment that fixes liability. Results are planning estimates: check them against the State Revenue Office’s assessment.
+
+## Worked example
+
+For the 2026 tax year, vacant residential land tax on a vacant home with a capital improved value of $800,000, not liable in the previous tax year or the one before, is $8,000. The calculator above opens on this case.
 
 ## Boundary cases
 

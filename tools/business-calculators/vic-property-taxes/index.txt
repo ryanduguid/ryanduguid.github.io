@@ -44,6 +44,10 @@ The calculator works out one of 3 Victorian taxes on land for the 2025 or 2026 t
 
 The calculator does not decide whether land is vacant, residential, exempt or rezoned, or what its capital improved value is: you state those facts from the valuation and the land’s use. It does not work ordinary land tax, the vacant residential land tax exemptions, windfall gains tax deferral, exemptions or the Commissioner’s adjustments, or the tax’s due dates. It refuses an entry date on 31 December, where the Acts leave unsettled whether the land is still in its transition period at the moment that fixes liability. Results are planning estimates: check them against the State Revenue Office’s assessment.
 
+## Worked example
+
+For the 2026 tax year, vacant residential land tax on a vacant home with a capital improved value of $800,000, not liable in the previous tax year or the one before, is $8,000. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

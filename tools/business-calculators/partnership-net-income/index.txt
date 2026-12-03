@@ -56,6 +56,10 @@ Each partner includes their individual interest in the net income in their own a
 
 The calculator does not work out the partnership’s assessable income or deductions, or the partners’ interests: you enter them as established. It refuses a partner resident for part of the year, a foreign resident partner unless all the partnership’s income is from Australian sources, salary or interest allocated to partners, a corporate limited partnership, venture capital and foreign hybrid partnerships, a partner without real and effective control of their share (section 94) and a segregated exempt or pension asset interest. It covers 2024-25 to 2026-27. The page takes 4 partners; its WebMCP tool takes up to 50. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+A partnership with $250,000 of assessable income and $130,000 of deductions, $10,000 of them not counted under section 90, counts $120,000 of deductions and has a net income of $130,000, shared by partners with 50%, 30% and 20% interests. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

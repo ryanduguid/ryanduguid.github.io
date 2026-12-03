@@ -36,6 +36,10 @@ The pre-July 83 component is the value less the concessional, invalidity and CGT
 
 The calculator takes the non-qualifying and excessive components as nil and does not check the components your fund held. It refuses an interest from an untaxed source and one paying an income stream before 1 July 2007, which have their own rules. It does not work later contributions or the proportioning of a benefit paid now. Confirm the figures with your fund or a registered tax agent.
 
+## Worked example
+
+At the end of 2006-07, a super interest of $500,000.00 with eligible service from 1 March 1975 and $50,000.00 of undeducted contributions has a crystallised segment of $178,873.84: those contributions and a pre-July eighty-three component of $128,873.84, leaving a taxable component of $321,126.16. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -54,6 +54,10 @@ Under Part 6A of the Foreign Acquisitions and Takeovers Act 1975, a foreign owne
 
 The calculator does not decide whether you are a foreign person, when the vacancy year starts, which days count as occupied or whether an exemption applies: you enter those. It does not cover build-to-rent developments, partial fee waivers, a waiver or remission under section 115H, the fee schedule before 2021 (enter the application fee paid instead), a fee above the statutory cap floor, or state and territory vacancy taxes and surcharges. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+A new or near-new dwelling bought for $1,500,000 by a foreign person who applied on 1 May 2025, and occupied for 100 days in the vacancy year from 1 August 2025, owes a vacancy fee of $59,000, against an application fee base of $29,500. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

@@ -80,6 +80,10 @@ An item for another entity’s former or proposed business, or for winding up a 
 
 The calculator does not decide whether an outlay is capital, whether an exclusion applies, whether you are a small business entity or the business’s taxable purpose: you enter those as established. Expenditure that forms part of the cost of a depreciating asset (paragraph (5)(a)) belongs to Division 40, and expenditure that a capital gain or loss takes into account (paragraph (5)(f)) to the CGT provisions; the calculator refuses both. It does not cover expenditure incurred before 1 July 2020, when subsection (2A) had another form, or what happens to the fifths left when a business ceases or is sold within the 5 years. The page takes 2 items; its WebMCP tool takes any number. Have a registered tax agent confirm the figures and the result.
 
+## Worked example
+
+In 2025-26, a current business's $10,000 of capital expenditure from 2023-24, 80% for a taxable purpose, and $2,500 of start-up advice for a proposed business by a small business entity give a $4,100 deduction under section 40-880. That is a fifth of the taxable purpose share of the first and all of the second at once, out of $10,500 deductible in all, leaving $3,200 for later years. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

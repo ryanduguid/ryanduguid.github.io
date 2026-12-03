@@ -655,6 +655,10 @@ Half of the tax free and taxed amounts over the cap is assessable income, with n
 
 The calculator does not decide which of your income is defined benefit income or whether it is concessionally treated; it takes the amounts as you enter them. It does not work the tax on the assessable amount, the withholding a fund applies under Schedule 13, capped defined benefit income streams for the transfer balance account, or the 2017 transitional rules for death benefit dependants. Confirm the amounts with your fund, the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements exceeds the $125,000 defined benefit income cap by $15,000, and half of that, $7,500, is assessable income. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -729,6 +733,10 @@ For 2025-26 the ATO’s instructions also give 2 shortcuts: 8% of a UK State Pen
 
 The calculator does not work out the purchase price, residual value or life expectation factor, convert foreign currency, or apply a tax treaty. It refuses an annuity partly commuted, one not paid for the whole year, and one whose relevant number the Commissioner must set: for those, ask the ATO for a determination of the deductible amount. It does not cover Australian super income streams. Confirm the figures with the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, a foreign pension of $20,000.00 for the whole year has a deductible amount of $11,217.05 under section 27H(2), leaving $8,782.95 assessable. Its undeducted purchase price is $200,000.00, with no residual capital value, and its relevant number is 17.83 years from the life expectation factor. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -799,6 +807,10 @@ A scholarship, bursary, educational allowance or educational assistance paid to 
 
 The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, a scholarship paid to a full-time student, with no condition that they become or remain an employee or work under a contract and paid principally for education, is exempt income under section 51-10. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
@@ -859,6 +871,10 @@ The pre-July 83 component is the value less the concessional, invalidity and CGT
 ## What the super crystallisation calculator does not cover
 
 The calculator takes the non-qualifying and excessive components as nil and does not check the components your fund held. It refuses an interest from an untaxed source and one paying an income stream before 1 July 2007, which have their own rules. It does not work later contributions or the proportioning of a benefit paid now. Confirm the figures with your fund or a registered tax agent.
+
+## Worked example
+
+At the end of 2006-07, a super interest of $500,000.00 with eligible service from 1 March 1975 and $50,000.00 of undeducted contributions has a crystallised segment of $178,873.84: those contributions and a pre-July eighty-three component of $128,873.84, leaving a taxable component of $321,126.16. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -924,6 +940,10 @@ From 2023 the factor is the lower of the CPI and WPI factors, which reset the 20
 ## What the HELP indexation calculator does not cover
 
 The calculator does not take a location-preferred HELP debtor’s reduced factor or debt, or VET Student Loan, SFSS or other loans indexed under other Acts. The form takes one debt in each half-year and one repayment; the WebMCP tool takes up to 100 of each, grouped by course, with amended assessments. It does not estimate your balance or work out a compulsory repayment: take both from your ATO account. It does not apply the 20% reduction to any year but 2025. Confirm your balance with the ATO or a registered tax agent.
+
+## Worked example
+
+A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
 
 ## Boundary cases
 

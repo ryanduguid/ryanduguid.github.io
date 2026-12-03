@@ -42,6 +42,10 @@ A scholarship, bursary, educational allowance or educational assistance paid to 
 
 The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
 
+## Worked example
+
+In 2025-26, a scholarship paid to a full-time student, with no condition that they become or remain an employee or work under a contract and paid principally for education, is exempt income under section 51-10. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.

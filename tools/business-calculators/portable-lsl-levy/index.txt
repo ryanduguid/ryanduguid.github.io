@@ -40,6 +40,10 @@ Each state and territory runs portable long service leave schemes for some indus
 
 The calculator does not decide which workers or work a scheme covers, what counts as ordinary pay or as the cost of work, or apprentice and trainee exemptions: you state the figures. It refuses partial or special project exemptions, NT projects over $5 billion and the years a scheme’s rate was not read for. It leaves out the ACT services discounts for food and beverage businesses from 1 January 2027, late payment interest, penalties, instalments, refunds and lodgment. Coal LSL has its own Coal LSL levy calculator. Check the levy against the board’s return portal before paying.
 
+## Worked example
+
+In Victoria, an employer in the community services scheme paying $500,000 of ordinary wages in 2026-27 owes a portable long service leave levy of $8,250. The calculator above opens on this case.
+
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
