@@ -2050,7 +2050,7 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
@@ -2089,6 +2089,14 @@ for (const id of CALCULATORS) {
     if (id === 'help-to-buy') {
       const facts = form.locator('select[name^="fact-"]');
       await expect(facts).toHaveCount(8);
+      for (const fact of await facts.all()) {
+        await expect(fact).toHaveValue('');
+        await fact.selectOption('yes');
+      }
+    }
+    if (id === 'home-guarantee') {
+      const facts = form.locator('select[name^="fact-"]:enabled');
+      await expect(facts).toHaveCount(6);
       for (const fact of await facts.all()) {
         await expect(fact).toHaveValue('');
         await fact.selectOption('yes');

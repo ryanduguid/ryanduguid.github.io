@@ -676,3 +676,19 @@ void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year:
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
+void businessSet['home-guarantee'].execute({
+  year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
+  propertyValue: '1500000', loanAmount: '1425000', borrowers: 2,
+  noProperty10Years: true, adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true,
+  principalAndInterest: true, term30Years: true,
+});
+const hgLvr: string = calculate.homeGuarantee({
+  stream: 'first_home', area: 'nsw_capital_regional', issue_date: '2026-08-03',
+  property_value: '1500000', loan_amount: '1425000', borrowers: 2,
+  facts: { no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true, owner_occupied: true, principal_and_interest: true, term_30_years: true },
+  year: '2026-27', scope_confirmed: true,
+}).loan_to_value_ratio;
+// @ts-expect-error loan_to_value_ratio is decimal text, not a number.
+const hgLvrNum: number = calculate.homeGuarantee({}).loan_to_value_ratio;
+void hgLvr;
+void hgLvrNum;

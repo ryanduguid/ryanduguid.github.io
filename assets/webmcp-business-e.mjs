@@ -12,6 +12,7 @@ import { gstAdjustmentsTool } from './webmcp-gst-adjustments.mjs';
 import { gstCorrectionsTool } from './webmcp-gst-corrections.mjs';
 import { gstFoodRetailerTool } from './webmcp-gst-food-retailer.mjs';
 import { helpToBuyTool } from './webmcp-help-to-buy.mjs';
+import { homeGuaranteeTool } from './webmcp-home-guarantee.mjs';
 import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
 import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
@@ -217,6 +218,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS' | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
  *   | 'gstCorrection' | 'GST_CORRECTION_YEARS'
  *   | 'helpToBuy' | 'HELP_TO_BUY_YEARS' | 'HELP_TO_BUY_AREAS' | 'HELP_TO_BUY_FACTS'
+ *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
+ *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
  *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate
  */
@@ -226,6 +229,7 @@ export function businessCohortETools(kit, calculate) {
     'gst-adjustments': gstAdjustmentsTool(kit, calculate),
     'age-pension': agePensionTool(kit, calculate),
     'help-to-buy': helpToBuyTool(kit, calculate),
+    'home-guarantee': homeGuaranteeTool(kit, calculate),
     'gst-corrections': gstCorrectionsTool(kit, calculate),
     'deferred-tax': deferredTaxTool(kit, calculate.deferredTax, calculate.DEFERRED_TAX_YEARS),
     'sole-trader-company': soleTraderCompanyTool(kit, calculate.soleTraderCompany, calculate.SOLE_TRADER_COMPANY_YEARS),

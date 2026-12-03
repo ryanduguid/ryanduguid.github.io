@@ -20,7 +20,7 @@ Explore the cash flow example
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 1 December 2026.
+Last reviewed 2 December 2026.
 
 ## Compare profit with cash flow
 
@@ -133,7 +133,7 @@ To send feedback on a tool or example, use the Contact page.
 
 See my accounting work samples, including a cash forecast, month-end checks and Excel functions.
 
-Last reviewed 1 December 2026.
+Last reviewed 2 December 2026.
 
 ## The short facts
 
@@ -3200,7 +3200,7 @@ Source: https://duguid.com.au/tools/
 
 Choose a task below to find an example, browser calculator or accounting workflow. Each tool page links to the licence for the version it describes.
 
-Last reviewed 1 December 2026.
+Last reviewed 2 December 2026.
 
 ## Start with what you came to do
 
@@ -5712,6 +5712,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
 30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
 30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
 30 November 2026 | A new business calculator, Help to Buy, works the Commonwealth’s contribution at the agreed share of the purchase price for an application in 2025-26 or 2026-27 and tests each condition of the Help to Buy Program Directions 2025 with its section: the price cap, the share limits, the deposit, the income threshold and the share at settlement. It refuses an arrangement unless every eligibility fact is stated. Its WebMCP tool is calculate_help_to_buy.
@@ -5987,6 +5988,7 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - age pension: https://duguid.com.au/tools/business-calculators/age-pension/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
@@ -6688,6 +6690,7 @@ Search 83 calculators
 - Transfer duty calculator General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
 - Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
+- Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
@@ -6784,6 +6787,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/

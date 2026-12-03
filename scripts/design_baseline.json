@@ -257,6 +257,9 @@
     "tools/business-calculators/hire-purchase/index.html": [
       "7720b82998f9b38df278dba68cc0ef4ea831e426bdb1bfc7415c83818263e622"
     ],
+    "tools/business-calculators/home-guarantee/index.html": [
+      "57dc652b897f5ea1f734208caeb81433cbb990bdacc6b2f62b3e519870c752da"
+    ],
     "tools/business-calculators/hourly/index.html": [
       "1ee789e07f991caadaf17f3e165e8bc60550a06242fe627a485241855184f7b5"
     ],
@@ -396,7 +399,7 @@
       "0becea0f1514d119ba8ae21cfa2c8672cb308bc2807b954223c74c52957b8205"
     ],
     "tools/index.html": [
-      "05804feeaa78a3fea63a597a0f1c0498b2facf12e4db4aaacf76c3c9953183a6"
+      "cc9e61fe9980c966511c84a2c7ddb926df5db96916375849c173e1f73e45788a"
     ],
     "tools/individual-tax/bonus-withholding/index.html": [
       "b9df4db5301569a7670b2e05d60629d8d2f8f07a23cbe05a7052c3d5d40304a6"
@@ -420,7 +423,7 @@
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
     ],
     "tools/individual-tax/index.html": [
-      "f071ca4d0f5f1facebba1483d3ba63681eeef0845461fb8c4497263b10600b6a"
+      "bdd75779a1bf4f84e9bde55999e5bad2ad361f2e01576fd254d090ccaf1ee78d"
     ],
     "tools/individual-tax/lodgment-required/index.html": [
       "15b5c457fd293da62bf918cef7a29c9dae7b7bfe355ee3ee070401821ccfbbd7"

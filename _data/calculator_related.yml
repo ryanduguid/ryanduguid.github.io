@@ -372,6 +372,13 @@ first-home-owner-grant:
     url: /tools/individual-tax/fhss/
   - label: Transfer duty rates by state
     url: /rates/transfer-duty/
+home-guarantee:
+  - label: First home owner grant calculator
+    url: /tools/business-calculators/first-home-owner-grant/
+  - label: Help to Buy calculator
+    url: /tools/business-calculators/help-to-buy/
+  - label: Transfer duty calculator
+    url: /tools/business-calculators/transfer-duty/
 payroll-tax:
   - label: Staff cost calculator
     url: /tools/business-calculators/staff/

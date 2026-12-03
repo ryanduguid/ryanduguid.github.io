@@ -737,6 +737,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.helpToBuyResult(value, aud);
             showTables(result.tables);
             break;
+          case 'home-guarantee':
+            result = calculate.homeGuaranteeResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
