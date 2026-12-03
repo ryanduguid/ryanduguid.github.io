@@ -24,7 +24,7 @@ Type an asset to search both tables of the determination at once, or choose your
 
 General information, not tax advice. The search and the calculator run in your browser. The figures you enter stay there unless you open a link to the calculation. A search is kept in the page address so that it can be linked. An address holding a search or a calculation reaches this site’s host when it is opened.
 
-On this page: find an asset, browse the tables, work out a year’s deduction, which determination applies, how a life becomes a rate, capped lives, pools, write-offs and the car limit, capital works, common questions, source and licence, changes and corrections and limits.
+On this page: find an asset, browse the tables, work out a year’s deduction, worked example, which determination applies, how a life becomes a rate, capped lives, pools, write-offs and the car limit, capital works, common questions, source and licence, changes and corrections and limits.
 
 ## Browse the tables
 
@@ -413,6 +413,10 @@ Choose ‘Both, side by side’ to compare the 2 methods; you still choose one f
 
 An asset you started to hold before 10 May 2006 is not covered, because its diminishing value rate is 150% and not 200%. The calculator checks only the day of first use, so do not use it for an asset you held before 10 May 2006 and first used later.
 
+## Worked example
+
+For 2025-26, diminishing value under section 40-72 gives a $600 decline in value and deduction and a $900 closing value for a $1,500 photocopier with a 5-year effective life. It was first held and first used on 1 July 2025 (365 days at 40.00% and 100% taxable use) and held for the full year outside Subdivision 328-D simplified depreciation. There is no second element of cost and the deduction is not denied under section 40-27.
+
 ## Which determination applies to your asset
 
 The Commissioner’s life for an asset is the one in force when you entered a contract to acquire it, otherwise acquired it or started to construct it, where its start time falls within 5 years of then. Otherwise the life in force at the start time applies (subsection 40-95(2) of the Income Tax Assessment Act 1997). Plant acquired before 11.45 am on 21 September 1999, by legal time in the Australian Capital Territory, has its own rule in that subsection.
@@ -550,6 +554,7 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - find an asset: https://duguid.com.au/tools/depreciation-rates/#find
 - browse the tables: https://duguid.com.au/tools/depreciation-rates/#browse
 - work out a year’s deduction: https://duguid.com.au/tools/depreciation-rates/#deduction
+- worked example: https://duguid.com.au/tools/depreciation-rates/#worked-example
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - how a life becomes a rate: https://duguid.com.au/tools/depreciation-rates/#rates-from-life
 - capped lives: https://duguid.com.au/tools/depreciation-rates/#capped-lives
