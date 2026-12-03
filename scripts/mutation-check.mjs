@@ -127,6 +127,7 @@ const endorsement = { ...business, file: 'assets/endorsement-review.mjs' };
 const identifiers = { ...business, file: 'assets/abn-acn-check.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
 const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
+const ftbPartBEngine = { ...business, file: 'assets/ftb-part-b.mjs' };
 const rentAssistanceEngine = { ...business, file: 'assets/rent-assistance.mjs' };
 const jobseekerEngine = { ...business, file: 'assets/jobseeker-payment.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
@@ -1480,6 +1481,27 @@ const MUTATIONS = [
   { ...agePensionEngine, name: "Age pension minimum supplement read from 21 September 2026", find: "(['2026-09-20', ['1235.00', '930.80']])", replace: "(['2026-09-21', ['1235.00', '930.80']])" },
   { ...agePensionEngine, name: "Age pension partner fact not needed for a couple", find: "AGE_PENSION_FACTS.slice(0, couple ? 5 : 4)", replace: "AGE_PENSION_FACTS.slice(0, 4)" },
   { ...agePensionEngine, name: "Age pension financial year starting in June", find: "Number(day.slice(5, 7)) >= 7 ? y : y - 1", replace: "Number(day.slice(5, 7)) >= 6 ? y : y - 1" },
+  { ...ftbPartBEngine, name: "FTB Part B 2026-27 under-5 standard rate a dollar higher", find: "standard: ['5223.15', '3646.35']", replace: "standard: ['5224.15', '3646.35']" },
+  { ...ftbPartBEngine, name: "FTB Part B 2026-27 5-to-18 standard rate a dollar higher", find: "standard: ['5223.15', '3646.35']", replace: "standard: ['5223.15', '3647.35']" },
+  { ...ftbPartBEngine, name: "FTB Part B 2026-27 supplement a cent lower", find: "supplement: '478.15'", replace: "supplement: '478.14'" },
+  { ...ftbPartBEngine, name: "FTB Part B 2026-27 income limit a dollar higher", find: "limit: '124327'", replace: "limit: '124328'" },
+  { ...ftbPartBEngine, name: "FTB Part B 2026-27 free area a dollar higher", find: "freeArea: '7154'", replace: "freeArea: '7155'" },
+  { ...ftbPartBEngine, name: "FTB Part B 2025-26 under-5 standard rate a dollar higher", find: "standard: ['5040.65', '3518.60']", replace: "standard: ['5041.65', '3518.60']" },
+  { ...ftbPartBEngine, name: "FTB Part B 2025-26 supplement a cent lower", find: "supplement: '459.90'", replace: "supplement: '459.89'" },
+  { ...ftbPartBEngine, name: "FTB Part B 2025-26 income limit a dollar higher", find: "limit: '120007'", replace: "limit: '120008'" },
+  { ...ftbPartBEngine, name: "FTB Part B 2025-26 free area a dollar higher", find: "freeArea: '6935'", replace: "freeArea: '6936'" },
+  { ...ftbPartBEngine, name: "FTB Part B energy supplement dropped", find: "const energy = energySupplement ? FTB_PART_B_ENERGY[bracket] : '0';", replace: "const energy = '0';" },
+  { ...ftbPartBEngine, name: "FTB Part B age 5 receives under-5 bracket", find: "const bracket = age < 5 ? 0 : 1;", replace: "const bracket = age <= 5 ? 0 : 1;" },
+  { ...ftbPartBEngine, name: "FTB Part B couple limit moves to age 14 instead of 13", find: "if (relationship === 'couple' && age >= 13 && !grandparent)", replace: "if (relationship === 'couple' && age >= 14 && !grandparent)" },
+  { ...ftbPartBEngine, name: "FTB Part B grandparent also made nil at age 13", find: "if (relationship === 'couple' && age >= 13 && !grandparent)", replace: "if (relationship === 'couple' && age >= 13)" },
+  { ...ftbPartBEngine, name: "FTB Part B exact income limit refused instead of allowed", find: "} else if (!incomeSupport && higher > toCents(schedule.limit)) {", replace: "} else if (!incomeSupport && higher >= toCents(schedule.limit)) {" },
+  { ...ftbPartBEngine, name: "FTB Part B income support exemption disabled", find: "} else if (!incomeSupport && higher > toCents(schedule.limit)) {", replace: "} else if (higher > toCents(schedule.limit)) {" },
+  { ...ftbPartBEngine, name: "FTB Part B couple checks own income limit only, ignoring higher partner income", find: "const higher = own >= partner ? own : partner;", replace: "const higher = own;" },
+  { ...ftbPartBEngine, name: "FTB Part B couple taper uses higher income instead of lower", find: "const lower = own <= partner ? own : partner;", replace: "const lower = own >= partner ? own : partner;" },
+  { ...ftbPartBEngine, name: "FTB Part B taper at 25% instead of 20%", find: "const reduction = (excess + 2n) / 5n;", replace: "const reduction = (excess + 2n) / 4n;" },
+  { ...ftbPartBEngine, name: "FTB Part B rate allowed below nil", find: "const rateCents = maximumCents > reduction ? maximumCents - reduction : 0n;", replace: "const rateCents = maximumCents - reduction;" },
+  { ...ftbPartBEngine, name: "FTB Part B single allowed nonzero partner income", find: "if (relationship === 'single' && partner !== 0n)", replace: "if (false && relationship === 'single' && partner !== 0n)" },
+  { ...ftbPartBEngine, name: "FTB Part B age 16 without senior secondary allowed", find: "if ((!seniorOnly || age >= 16) && value !== true)", replace: "if ((!seniorOnly || age >= 17) && value !== true)" },
   { ...rentAssistanceEngine, name: 'Rent assistance July threshold shifted', find: "['2026-07-01', [['154.80', '250.80'], ['219.40', '206.80']]]", replace: "['2026-07-01', [['155.80', '250.80'], ['219.40', '206.80']]]" },
   { ...rentAssistanceEngine, name: 'Rent assistance September single max shifted', find: "['2026-09-20', [['157.80', '255.80'], ['223.80', '211.00']]]", replace: "['2026-09-20', [['157.80', '255.80'], ['224.80', '211.00']]]" },
   { ...rentAssistanceEngine, name: 'Rent assistance Rate A multiplier 70 cents', find: "dec('0.75')", replace: "dec('0.70')" },
@@ -2007,6 +2029,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/form-fields.mjs', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/age-pension-engine-differential.json',
+  'scripts/ftb-part-b-engine-differential.json',
   'scripts/rent-assistance-engine-differential.json',
   'scripts/fbt-return-engine-differential.json',
   'scripts/jobseeker-payment-engine-differential.json',

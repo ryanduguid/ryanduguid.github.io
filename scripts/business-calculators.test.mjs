@@ -812,6 +812,15 @@ Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
   income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
+Object.assign(INPUTS, { ftbPartBAmounts: (x) => calculations.ftbPartBInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { ftbPartBAmounts: {
+  part_b_rate: (v) => `part B rate ${dollars(Number(v))}`,
+  maximum_rate: (v) => `maximum ${dollars(Number(v))}`,
+  standard_rate: (v) => `standard rate ${dollars(Number(v))}`,
+  supplement: (v) => `supplement ${dollars(Number(v))}`,
+  lower_income: (v) => `lower income ${dollars(Number(v))}`,
+} });
 Object.assign(INPUTS, { rentAssistance: (x) => calculations.rentAssistanceInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { rentAssistance: { rent_assistance: (v) => `rent assistance ${dollars(Number(v))}`,
@@ -1500,6 +1509,7 @@ Object.assign(FORM_CALLS, { endorsementReview: (f) => calculations.endorsementFo
   identifierCheck: (f) => calculations.identifierFormInput((name) => f[name] ?? '').reverse() });
 
 Object.assign(FORM_CALLS, { agePension: (f) => [calculations.agePensionFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { ftbPartBAmounts: (f) => [calculations.ftbPartBFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { rentAssistance: (f) => [calculations.rentAssistanceFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { jobseekerPayment: (f) => [calculations.jobseekerFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstCorrection: (f) => {
@@ -12649,7 +12659,6 @@ test('the thin capitalisation financial and ADI page matches its served example 
 });
 
 
-
 const raHtml = readFileSync(new URL('../_includes/calculators/rent-assistance.html', import.meta.url), 'utf8');
 const raAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 const raBase = () => structuredClone(shownCases['rent-assistance'].rows[0].call[0]);
@@ -12725,4 +12734,84 @@ test('rent assistance refuses every malformed, uncovered or unstated input with 
   ]) {
     assert.equal(raCode(call), code, JSON.stringify(call));
   }
+});
+
+const ftbHtml = calculatorInclude('ftb-part-b');
+const ftbAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const ftbBase = () => structuredClone(shownCases['ftb-part-b'].rows[0].call[0]);
+
+test('ftb-part-b page opens on the first boundary case and cites its legislation and guides', () => {
+  const fields = formDefaults(ftbHtml);
+  const result = calculations.ftbPartBResult((name) => fields[name] ?? '', ftbAud);
+  assert.deepEqual([result.rows[0], result.principal], [['Annual FTB Part B rate', '$5,701.30'], 0]);
+  assert.equal(result.tables.working.length, 5);
+  for (const words of ['A New Tax System (Family Assistance) Act 1999', 'C2004A00490', 'C2026A00107', 'Schedule 1 Part 4',
+    '3.1.1.20', '3.1.1.25', '3.1.9.10', '3.1.9.20', '3.6.3', 'family-tax-benefit-part-b-payment-rates',
+    'income-test-for-family-tax-benefit-part-b', 'read 2 December 2026', '$5,223.15', '$124,327']) {
+    assert.ok(ftbHtml.includes(words), words);
+  }
+});
+
+test('ftbPartB agrees with australian-tax-calculators v2.0.0 across all 246 differential and refusal cases', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./ftb-part-b-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /^ryanduguid\/australian-accounting@v2\.0\.0/);
+  assert.equal(cases.length, 246);
+  for (const row of cases) {
+    if (row.refused) {
+      assert.throws(
+        () => calculations.ftbPartB(structuredClone(row.call)),
+        (err) => err.code === row.refused && (!row.refused.startsWith('ftb_part_b.') || err.message === row.message),
+        row.source,
+      );
+    } else {
+      assert.deepEqual(calculations.ftbPartB(structuredClone(row.call)), {
+        period: row.period,
+        relationship: row.relationship,
+        nil_because: row.nil_because,
+        amounts: row.amounts,
+        rates: row.rates,
+      }, row.source);
+    }
+  }
+});
+
+test('ftbPartB form helpers, branches, optional senior_secondary and extra fact errors hit 100% coverage', () => {
+  assert.throws(
+    () => calculations.ftbPartB({ ...ftbBase(), facts: { whole_year: true, no_parental_leave_pay: true, general_method: true, senior_secondary: 'yes' } }),
+    (err) => err.code === 'input.flag_invalid',
+  );
+  const badAgeForm = { age: 'abc', year: '2026-27', relationship: 'single', income: '0', 'income-support': 'no',
+    grandparent: 'no', 'energy-supplement': 'no', 'whole-year': 'yes', 'no-plp': 'yes', 'general-method': 'yes', 'senior-secondary': 'yes' };
+  assert.equal(calculations.ftbPartBFormInput((k) => badAgeForm[k] ?? '').youngest_child_age, 'abc');
+  assert.throws(() => calculations.ftbPartBResult((k) => badAgeForm[k] ?? '', ftbAud), (err) => err.code === 'ftb_part_b.age_invalid');
+
+  const coupleEligible = calculations.ftbPartBResult((k) => ({
+    ...badAgeForm,
+    age: '3',
+    relationship: 'couple',
+    income: '80000',
+    'partner-income': '20000',
+    'income-support': 'yes',
+    grandparent: 'yes',
+    'energy-supplement': 'yes',
+  }[k] ?? ''), ftbAud);
+  assert.ok(coupleEligible.inputs.includes('couple, adjusted taxable income $80,000.00 and partner $20,000.00; income support, grandparent, energy supplement'));
+  assert.ok(coupleEligible.rows.some(([label]) => label === 'Lower earner adjusted taxable income'));
+  assert.equal(coupleEligible.rows.find(([label]) => label === 'Income test reduction (20%)')[1], '$2,569.20');
+
+  const couple13Nil = calculations.ftbPartBResult((k) => ({
+    ...badAgeForm,
+    age: '16',
+    relationship: 'couple',
+    'partner-income': '0',
+    'senior-secondary': 'yes',
+  }[k] ?? ''), ftbAud);
+  assert.equal(couple13Nil.rows[0][1], '$0.00');
+  assert.equal(couple13Nil.rows.find(([label]) => label === 'Why the rate is nil')[1],
+    "a member of a couple whose youngest FTB child has turned 13, not that child's grandparent or great-grandparent (clause 28D)");
+  assert.throws(
+    () => calculations.ftbPartBResult((k) => ({ ...badAgeForm, age: '16', 'senior-secondary': 'no' }[k] ?? ''), ftbAud),
+    (err) => err.code === 'ftb_part_b.facts_not_stated',
+  );
+  assert.equal(calculations.ftbPartBAmounts(ftbBase()).part_b_rate, '5701.30');
 });

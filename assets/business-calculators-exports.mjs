@@ -84,6 +84,8 @@ export { jobseekerPayment, jobseekerResult, jobseekerFormInput, jobseekerInputsT
 export { rentAssistance, rentAssistanceResult, rentAssistanceFormInput, rentAssistanceInputsText, rentAssistanceDay,
   RENT_ASSISTANCE_YEARS, RENT_ASSISTANCE_FIRST, RENT_ASSISTANCE_LAST, RENT_ASSISTANCE_FACTS, RENT_ASSISTANCE_RATES,
   RENT_ASSISTANCE_SITUATIONS } from './rent-assistance.mjs';
+export { ftbPartB, ftbPartBAmounts, ftbPartBResult, ftbPartBFormInput, ftbPartBInputsText, FTB_PART_B_YEARS,
+  FTB_PART_B_RATES, FTB_PART_B_ENERGY, FTB_PART_B_FACTS, FTB_PART_B_SENIOR_SECONDARY } from './ftb-part-b.mjs';
 export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
   HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
 export { homeGuarantee, homeGuaranteeResult, homeGuaranteeFormInput, homeGuaranteeInputsText, HOME_GUARANTEE_YEARS,

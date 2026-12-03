@@ -128,7 +128,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
     'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
     'calculate_portable_lsl_levy',
-    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance',
+    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance', 'calculate_ftb_part_b',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1843,7 +1843,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 134);
+  assert.equal(registered.length + 2, 135);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -4737,4 +4737,67 @@ test('the rent assistance tool works all situations and refuses uncovered or mal
   ]) {
     await assert.rejects(tool.execute(bad), msg);
   }
+});
+
+
+test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and refuses invalid inputs cleanly', async () => {
+  const tool = tools['ftb-part-b'];
+  const base = {
+    year: '2026-27',
+    relationship: 'single',
+    youngestChildAge: 4,
+    adjustedTaxableIncome: '80000.00',
+    wholeYear: true,
+    noParentalLeavePay: true,
+    generalMethod: true,
+  };
+  const single = await tool.execute(base);
+  assert.deepEqual(
+    [single.period, single.relationship, single.nil_because, single.amounts.part_b_rate, single.source],
+    ['2026-27', 'single', null, '5701.30', 'https://duguid.com.au/tools/business-calculators/ftb-part-b/'],
+  );
+  const couple = await tool.execute({
+    ...base,
+    relationship: 'couple',
+    youngestChildAge: 16,
+    adjustedTaxableIncome: '50000.00',
+    partnerAdjustedTaxableIncome: '10000.00',
+    incomeSupport: true,
+    grandparent: true,
+    energySupplement: true,
+    seniorSecondary: true,
+  });
+  assert.equal(couple.amounts.lower_income, '10000.00');
+  assert.equal(couple.amounts.part_b_rate, '3606.40');
+  const nil13 = await tool.execute({ ...base, relationship: 'couple', youngestChildAge: 13 });
+  assert.equal(nil13.amounts.part_b_rate, '0.00');
+  assert.match(nil13.nil_because, /clause 28D/);
+  const scopeOff = await tool.execute({ ...base, scopeConfirmed: false }).then(() => null, (e) => e);
+  assert.match(scopeOff.message, /Establish all stated scope conditions/);
+
+  const drop = (k) => { const copy = { ...base }; delete copy[k]; return copy; };
+  const badInputs = [
+    [{ ...base, year: '2024-25' }, /year does not match/],
+    [{ ...base, relationship: 'married' }, /relationship does not match/],
+    [{ ...base, youngestChildAge: 19 }, /youngestChildAge/],
+    [{ ...base, youngestChildAge: 4.5 }, /youngestChildAge/],
+    [{ ...base, adjustedTaxableIncome: '-1' }, /adjustedTaxableIncome does not match/],
+    [{ ...base, partnerAdjustedTaxableIncome: '1.00' }, /partner_adjusted_taxable_income must be 0\.00/],
+    [{ ...base, wholeYear: false }, /every day/],
+    [{ ...base, noParentalLeavePay: false }, /clause 28C/],
+    [{ ...base, generalMethod: false }, /clause 29A/],
+    [drop('wholeYear'), /every day/],
+    [drop('noParentalLeavePay'), /clause 28C/],
+    [drop('generalMethod'), /clause 29A/],
+    [{ ...base, wholeYear: undefined }, /wholeYear must be true or false/],
+    [{ ...base, youngestChildAge: 16 }, /senior secondary school child/],
+    [{ ...base, youngestChildAge: 16, seniorSecondary: false }, /senior secondary school child/],
+    [{ ...base, extra: 1 }, /extra is not an input of this tool/],
+  ];
+  for (const [input, pattern] of badInputs) {
+    const err = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(err instanceof Error, JSON.stringify(input));
+    assert.match(err.message, pattern, JSON.stringify(input));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });

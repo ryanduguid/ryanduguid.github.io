@@ -591,6 +591,7 @@ const TABLE_VALUE_AUD = new Map([
   ['age-pension', (c, v, a) => c.agePensionResult(v, a)],
   ['jobseeker-payment', (c, v, a) => c.jobseekerResult(v, a)],
   ['rent-assistance', (c, v, a) => c.rentAssistanceResult(v, a)],
+  ['ftb-part-b', (c, v, a) => c.ftbPartBResult(v, a)],
   ['help-to-buy', (c, v, a) => c.helpToBuyResult(v, a)],
   ['home-guarantee', (c, v, a) => c.homeGuaranteeResult(v, a)],
   ['gst-corrections', (c, v, a) => c.gstCorrectionsResult(v, a)],
