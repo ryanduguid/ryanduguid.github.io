@@ -35,8 +35,8 @@ export function jobseekerPaymentTool(kit, calculate) {
       partnerIncome: text('cost', 'Partner\'s ordinary income a fortnight in AUD ("0.00" for single).'),
       ...Object.fromEntries(calculate.JOBSEEKER_FACTS.map(([key, words]) => [camel(key),
         boolean(`Established that ${words}; false when omitted.`)])),
-      scopeConfirmed: boolean('Optional scope confirmation; false refuses.'),
-    }, ['date', 'situation', 'pharmaceuticalAllowance', 'ordinaryIncome', 'partner', 'partnerIncome']),
+      scopeConfirmed: boolean('Confirmed: the stated scope holds; required true, false refuses.'),
+    }, ['date', 'situation', 'pharmaceuticalAllowance', 'ordinaryIncome', 'partner', 'partnerIncome', 'scopeConfirmed']),
     run(input) {
       const facts = Object.fromEntries(calculate.JOBSEEKER_FACTS.map(([key]) => [key, input[camel(key)] ?? false]));
       const r = calculate.jobseekerPayment({
@@ -48,7 +48,7 @@ export function jobseekerPaymentTool(kit, calculate) {
         partner_income: input.partnerIncome,
         facts,
         year: calculate.JOBSEEKER_YEARS[0],
-        scope_confirmed: input.scopeConfirmed ?? true,
+        scope_confirmed: input.scopeConfirmed,
       });
       return { ...r, source: `${CALCULATORS}jobseeker-payment/` };
     },

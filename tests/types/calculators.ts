@@ -784,6 +784,10 @@ void businessSet['ftb-part-b'].execute({
   relationship: 'single',
   youngestChildAge: 4,
   adjustedTaxableIncome: '80000',
+  incomeSupport: false,
+  grandparent: false,
+  energySupplement: false,
+  scopeConfirmed: true,
   wholeYear: true,
   noParentalLeavePay: true,
   generalMethod: true,
@@ -818,6 +822,7 @@ dbIncomeCapTools({ definedBenefitIncomeCap });
 // @ts-expect-error scholarshipTools requires the payment lists.
 scholarshipTools({ SCHOLARSHIP_YEARS, scholarshipExemption });
 void businessSet['thin-capitalisation-financial-adi'].execute({
+  scopeConfirmed: true,
   year: '2025-26',
   test: 'third_party_debt',
   entityClass: 'outward_investing_financial_entity',
@@ -833,7 +838,7 @@ const tcFinDisallowed: number = calculate.thinCapitalisationFinancialAdi({}).amo
 const tcFinExempt: string = calculate.thinCapitalisationFinancialAdiAmounts({}).exempt;
 void tcFinDisallowed;
 void tcFinExempt;
-void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0' });
+void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0', scopeConfirmed: true });
 const jsPaid: string = calculate.jobseekerPayment({ date: '2026-10-01', situation: 'single', pharmaceutical_allowance: false, ordinary_income: '400', partner: 'none', partner_income: '0', facts: { qualified: true }, year: '2026-27', scope_confirmed: true }).rate;
 void jsPaid;
 
@@ -846,4 +851,4 @@ const rentRate: string = calculate.rentAssistance({
 calculate.rentAssistance(null);
 void rentRate;
 void businessSet['rent-assistance'].execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
-  rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true });
+  rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true, scopeConfirmed: true });

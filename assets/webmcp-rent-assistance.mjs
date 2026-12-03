@@ -28,12 +28,12 @@ export function rentAssistanceTool(kit, calculate) {
       situation: choice([...calculate.RENT_ASSISTANCE_SITUATIONS.map(([key]) => key)], 'Family situation under s 1070L and s 1070Q.'),
       fortnightlyRent: text('trillionCost', 'Fortnightly rent paid or payable in AUD, a couple\'s combined, at most 2 decimal places.'),
       ...Object.fromEntries(calculate.RENT_ASSISTANCE_FACTS.map(([key, words]) => [camel(key), boolean(`Established that ${words}; false when omitted.`)])),
-      scopeConfirmed: boolean('Optional scope confirmation; false refuses.'),
-    }, ['date', 'situation', 'fortnightlyRent']),
+      scopeConfirmed: boolean('Confirmed: the stated scope holds; required true, false refuses.'),
+    }, ['date', 'situation', 'fortnightlyRent', 'scopeConfirmed']),
     run(input) {
       const facts = Object.fromEntries(calculate.RENT_ASSISTANCE_FACTS.map(([key]) => [key, input[camel(key)] ?? false]));
       const r = calculate.rentAssistance({ date: input.date, situation: input.situation, fortnightly_rent: input.fortnightlyRent,
-        facts, year: calculate.RENT_ASSISTANCE_YEARS[0], scope_confirmed: input.scopeConfirmed ?? true });
+        facts, year: calculate.RENT_ASSISTANCE_YEARS[0], scope_confirmed: input.scopeConfirmed });
       return { ...r, source: `${CALCULATORS}rent-assistance/` };
     },
   });

@@ -108,8 +108,8 @@ function inputSchema(kit, years) {
     groupAverageTier1Capital: amount(`${adiOnly}, outward non-foreign-controlled ADI optional: group average tier 1 capital`),
     groupAverageRiskWeightedAssets: amount(`${adiOnly}, outward non-foreign-controlled ADI optional: group average risk-weighted assets`),
     armLengthCapitalAmount: amount(`${adiOnly}, optional: stated arm's length capital amount (s 820-315 or s 820-410); omitted if equity meets other amounts, refused on shortfall`),
-    scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-  }, ['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions']);
+    scopeConfirmed: { type: 'boolean', description: 'Confirmed: the stated scope holds; required true, false refuses.' },
+  }, ['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions', 'scopeConfirmed']);
 }
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'>} calculate */
@@ -141,7 +141,7 @@ export function thinCapitalisationFinancialAdiTool(kit, calculate) {
           ...(d.thirdParty === undefined ? {} : { third_party: d.thirdParty }),
         })),
         year: input.year,
-        scope_confirmed: input.scopeConfirmed ?? true,
+        scope_confirmed: input.scopeConfirmed,
       };
       for (const [name, key] of FIELDS) if (input[name] !== undefined) call[key] = input[name];
       return {

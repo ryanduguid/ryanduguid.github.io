@@ -3545,7 +3545,7 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
 
 // ITAA 1997 Subdivisions 820-B to 820-E (compilation 268, C2026C00471, and C2026A00061), read 2 December 2026.
 const tcFinGlm = {
-  year: '2025-26', test: 'maximum_allowable_debt', entityClass: 'outward_investing_financial_entity',
+  scopeConfirmed: true, year: '2025-26', test: 'maximum_allowable_debt', entityClass: 'outward_investing_financial_entity',
   specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
   debtDeductions: [{ label: 'Bonds', amount: '8000000.00' }, { label: 'Loan', amount: '800000.00' }],
   wholeYear: true, inwardInvestmentVehicle: false, averageDebtCapital: '110000000.00',
@@ -3567,7 +3567,7 @@ const tcFinInward = tcDefined({ ...tcFinVehicle, entityClass: 'inward_investing_
   averageAssociateEntityEquity: '2000000.00', averageNonDebtLiabilities: '3000000.00',
   statementWorldwideAssets: '200000000.00', statementAverageAustralianAssets: '100000000.00', auditedConsolidatedStatements: false });
 const tcAdiOut = {
-  year: '2025-26', test: 'minimum_capital_amount', entityClass: 'outward_investing_adi',
+  scopeConfirmed: true, year: '2025-26', test: 'minimum_capital_amount', entityClass: 'outward_investing_adi',
   specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
   debtDeductions: [{ label: 'Deposits', amount: '10000000.00' }], wholeYear: true,
   foreignControlledAustralianEntity: false, averageDebtCapital: '200000000.00', averageAdiEquityCapital: '10000000.00',
@@ -3577,14 +3577,14 @@ const tcAdiOut = {
   groupAverageRiskWeightedAssets: '160000000.00', armLengthCapitalAmount: '12000000.00',
 };
 const tcAdiIn = {
-  year: '2025-26', test: 'minimum_capital_amount', entityClass: 'inward_investing_adi',
+  scopeConfirmed: true, year: '2025-26', test: 'minimum_capital_amount', entityClass: 'inward_investing_adi',
   specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
   debtDeductions: [{ label: 'Branch funding', amount: '5000000.00' }], wholeYear: true,
   averageDebtCapital: '100000000.00', averageAdiEquityCapital: '8000000.00',
   averageInterestFreePeLoans: '200000.00', averageRiskWeightedAssets: '140000000.00', armLengthCapitalAmount: '9000000.00',
 };
 const tcFinThird = {
-  year: '2025-26', test: 'third_party_debt', entityClass: 'outward_investing_financial_entity',
+  scopeConfirmed: true, year: '2025-26', test: 'third_party_debt', entityClass: 'outward_investing_financial_entity',
   specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '4000000.00',
   debtDeductions: [{ label: 'Bank', amount: '3000000.00', thirdParty: true }, { label: 'Associate', amount: '1000000.00', thirdParty: false }],
   wholeYear: true,
@@ -3673,7 +3673,7 @@ test('the thin capitalisation financial and ADI tool refuses malformed, wrong-cl
     [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
     [{ ...tcFinGlm, extra: 1 }, /extra is not an input/],
     [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tcFinGlm).slice(1)}`), /__proto__ is not an input/],
-    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions']
+    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions', 'scopeConfirmed']
       .map((key) => [without(tcFinGlm, key), new RegExp(`${key} is required`)]),
     [{ ...tcFinGlm, entityClass: 'general_class_investor' }, /entityClass does not match/],
     [{ ...tcFinGlm, test: 'fixed_ratio' }, /test does not match/],
@@ -3862,7 +3862,7 @@ test('the age pension tool refuses every malformed argument with a plain message
 test('the JobSeeker payment tool works the rate from every argument it takes and refuses malformed inputs', async () => {
   const tool = tools['jobseeker-payment'];
   const base = { date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400',
-    partner: 'none', partnerIncome: '0', qualified: true, noWorkingCredit: true, noRentAssistance: true,
+    partner: 'none', partnerIncome: '0', scopeConfirmed: true, qualified: true, noWorkingCredit: true, noRentAssistance: true,
     assetsWithinLimit: true, noAdjustments: true, energyFortnightly: true };
   const r = await tool.execute(base);
   assert.deepEqual([r.rate, r.period, r.source], ['694.30', '2026-27', 'https://duguid.com.au/tools/business-calculators/jobseeker-payment/']);
@@ -3872,6 +3872,7 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
   await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: undefined }), /scopeConfirmed is required/);
   const { energyFortnightly, ...withoutFact } = base;
   assert.equal(energyFortnightly, true);
   await assert.rejects(tool.execute(withoutFact), /not stated: the person resides and is in Australia/);
@@ -4716,7 +4717,7 @@ test('the annual payroll tax reconciliation tool refuses every malformed or out-
 
 test('the rent assistance tool works all situations and refuses uncovered or malformed inputs', async () => {
   const tool = tools['rent-assistance'];
-  const base = { date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
+  const base = { date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00', scopeConfirmed: true,
     rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true };
   const r = await tool.execute(base);
   assert.deepEqual([r.rent_assistance, r.rates.rent_threshold, r.period, r.source],
@@ -4726,6 +4727,7 @@ test('the rent assistance tool works all situations and refuses uncovered or mal
   await assert.rejects(tool.execute({ ...base, noDependentChildren: false }), /not stated: the person has no dependent child/);
   await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00' }), /not stated:/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: undefined }), /scopeConfirmed is required/);
   await assert.rejects(tool.execute({ ...base, date: '2026-06-30' }), /from 1 July 2026 to 19 March 2027/);
   for (const [bad, msg] of [
     [null, /input must be an object/],
@@ -4747,6 +4749,10 @@ test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and ref
     relationship: 'single',
     youngestChildAge: 4,
     adjustedTaxableIncome: '80000.00',
+    incomeSupport: false,
+    grandparent: false,
+    energySupplement: false,
+    scopeConfirmed: true,
     wholeYear: true,
     noParentalLeavePay: true,
     generalMethod: true,
@@ -4769,7 +4775,7 @@ test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and ref
   });
   assert.equal(couple.amounts.lower_income, '10000.00');
   assert.equal(couple.amounts.part_b_rate, '3606.40');
-  const nil13 = await tool.execute({ ...base, relationship: 'couple', youngestChildAge: 13 });
+  const nil13 = await tool.execute({ ...base, relationship: 'couple', partnerAdjustedTaxableIncome: '0.00', youngestChildAge: 13 });
   assert.equal(nil13.amounts.part_b_rate, '0.00');
   assert.match(nil13.nil_because, /clause 28D/);
   const scopeOff = await tool.execute({ ...base, scopeConfirmed: false }).then(() => null, (e) => e);
@@ -4793,6 +4799,12 @@ test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and ref
     [{ ...base, youngestChildAge: 16 }, /senior secondary school child/],
     [{ ...base, youngestChildAge: 16, seniorSecondary: false }, /senior secondary school child/],
     [{ ...base, extra: 1 }, /extra is not an input of this tool/],
+    // A fact that changes the rate is stated, never defaulted: a couple's partner income and each yes or no fact.
+    [{ ...base, relationship: 'couple' }, /partnerAdjustedTaxableIncome is required for a couple/],
+    [drop('incomeSupport'), /incomeSupport is required/],
+    [drop('grandparent'), /grandparent is required/],
+    [drop('energySupplement'), /energySupplement is required/],
+    [drop('scopeConfirmed'), /scopeConfirmed is required/],
   ];
   for (const [input, pattern] of badInputs) {
     const err = await tool.execute(input).then(() => null, (e) => e);

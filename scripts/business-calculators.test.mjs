@@ -12815,3 +12815,41 @@ test('ftbPartB form helpers, branches, optional senior_secondary and extra fact 
   );
   assert.equal(calculations.ftbPartBAmounts(ftbBase()).part_b_rate, '5701.30');
 });
+
+// A blank amount or date on these 4 pages is asked for, never read as nil: the sole row of a list is the only blank dropped.
+test('the thin capitalisation financial, JobSeeker, rent assistance and FTB Part B pages refuse a blank amount', () => {
+  const blankAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  const pageOf = (slug, result, more = {}) => {
+    const fields = { ...formDefaults(calculatorInclude(slug)), ...more };
+    return (over = {}) => result((name) => ({ ...fields, ...over })[name] ?? '', blankAud);
+  };
+  const refuses = (run, over, pattern) => {
+    assert.doesNotThrow(() => run(), 'the page opens on a worked case');
+    for (const blank of ['', ' ']) assert.throws(() => run({ ...over(blank) }), pattern, JSON.stringify(over(blank)));
+  };
+  const jobseeker = pageOf('jobseeker-payment', calculations.jobseekerResult, { qualified: 'yes' });
+  for (const name of ['date', 'ordinary-income']) assert.throws(() => jobseeker({ [name]: '' }), /./, name);
+  const partnered = pageOf('jobseeker-payment', calculations.jobseekerResult, { partner: 'pension', 'partner-income': '100' });
+  assert.throws(() => partnered({ 'partner-income': '' }), /Enter partner income in digits/);
+  const rent = pageOf('rent-assistance', calculations.rentAssistanceResult);
+  refuses(rent, (blank) => ({ 'fortnightly-rent': blank }), /Enter fortnightly rent in digits/);
+  refuses(rent, (blank) => ({ date: blank }), /date must be a YYYY-MM-DD day/);
+  const ftb = pageOf('ftb-part-b', calculations.ftbPartBResult);
+  refuses(ftb, (blank) => ({ income: blank }), /Enter adjusted taxable income in digits/);
+  refuses(ftb, (blank) => ({ age: blank }), /youngest_child_age must be a whole number/);
+  const couple = pageOf('ftb-part-b', calculations.ftbPartBResult, { relationship: 'couple', 'partner-income': '10000' });
+  refuses(couple, (blank) => ({ 'partner-income': blank }), /Enter partner adjusted taxable income in digits/);
+  const adi = pageOf('thin-capitalisation-financial-adi', calculations.thinCapitalisationFinancialAdiResult);
+  assert.doesNotThrow(() => adi());
+  for (const name of ['associates', 'fe-debt-capital', 'fe-assoc-debt', 'fe-borrowed', 'fe-cost-free', 'fe-assets', 'fe-excluded-equity',
+    'fe-assoc-equity', 'fe-cfe-debt', 'fe-cfe-equity', 'fe-ndl', 'fe-zero']) {
+    assert.throws(() => adi({ [name]: '' }), /Enter .* in digits/, name);
+  }
+  // With every deduction row blank the engine has no deduction to work, so the page refuses rather than assuming none.
+  assert.throws(() => adi({ 'amount-1': '', 'amount-2': '' }), /debt_deductions must be a list of 1 to/);
+  for (const cls of ['outward_investing_adi', 'inward_investing_adi']) {
+    for (const name of ['adi-debt-capital', 'adi-equity-capital', 'adi-rwa']) {
+      assert.throws(() => adi({ class: cls, [name]: '' }), /Enter .* in digits/, `${cls} ${name}`);
+    }
+  }
+});
