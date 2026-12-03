@@ -304,8 +304,8 @@ function formDeferral(value, share, acquired) {
 export function essDiscountFormInput(value) {
   const text = (/** @type {string} */ name) => value(name).trim();
   const share = value('kind') === 'share';
-  /** @type {Record<string, unknown>} */
   const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  /** @type {Record<string, unknown>} */
   const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: amount('consideration', 'the amount you paid') };
   if (!share) {
     Object.assign(item, { exercise_price: amount('exercise-price', 'the total exercise price'),
