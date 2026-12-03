@@ -411,7 +411,8 @@ const STEP_LABELS = new Map([
 /** @param {string} raw */
 const isZeroText = (raw) => {
   const s = raw.trim();
-  return s === '' || /^0+(?:\.0+)?$/.test(s); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
+  const parts = s.split('.');
+  return s === '' || (parts.length <= 2 && parts.every((p) => p !== '' && p === '0'.repeat(p.length)));
 };
 
 /** Build the command call from the browser form inputs. @param {(name: string) => string} value */
