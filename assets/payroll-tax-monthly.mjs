@@ -411,7 +411,7 @@ const STEP_LABELS = new Map([
 /** @param {string} raw */
 const isZeroText = (raw) => {
   const s = raw.trim();
-  return s === '' || /^0+(?:\.0+)?$/.test(s);
+  return s === '' || /^0+$|^0+\.0+$/.test(s);
 };
 
 /** Build the command call from the browser form inputs. @param {(name: string) => string} value */

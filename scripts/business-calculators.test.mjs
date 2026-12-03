@@ -11677,6 +11677,8 @@ test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precis
     exempt_shipping_income: false,
     scope_confirmed: true,
   }, undefined), '2025-26; accounting profit $0.00; Short (permanent, add) $5.00; net exempt income $5.50; earlier tax losses $0.00; tax losses chosen $0.00');
+  assert.match(calculations.bookToTaxInputsText({ year: '2025-26', accounting_profit: '1', adjustments: [],
+    opening_tax_losses: '0', tax_losses_deducted: '0' }, undefined), /; net exempt income \$0\.00;/);
 });
 
 test('the book-to-tax page cites its sources and says what it does not cover', () => {
