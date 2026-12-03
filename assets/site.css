@@ -341,7 +341,7 @@ button {
     border-color var(--motion-standard) var(--ease-standard);
 }
 
-/* The deeper hover fill keeps ivory text and a visible border. */
+/* The deeper hover fill keeps platinum text and a visible border. */
 @media (hover: hover) {
   .button:hover,
   .link-button:hover,
@@ -1061,7 +1061,7 @@ caption {
   width: 13rem;
 }
 
-/* A passed result fills its row label in Rhodesian green with ivory text, as
+/* A passed result fills its row label in Rhodesian green with platinum text, as
    a passed node does in the GitHub diagrams. The label text states the
    result, so the colour is never the only signal. */
 .is-pass > th:first-child {

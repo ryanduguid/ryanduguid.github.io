@@ -902,42 +902,42 @@ pub const SOCIAL_CARD_CONTEXTS: [SocialCard; 9] = [
         label: "Australian accounting",
         heading: &["Tools for", "Australian accountants"],
         host: "duguid.com.au",
-        output: "social-card-site-20261123.png",
+        output: "social-card-site-20261204.png",
     },
     SocialCard {
         id: "tools",
         label: "Accounting tools",
         heading: &["Accounting checks that", "show their working."],
         host: "duguid.com.au/tools/",
-        output: "social-card-tools-20261123.png",
+        output: "social-card-tools-20261204.png",
     },
     SocialCard {
         id: "evaluations",
         label: "Reproducible evaluations",
         heading: &["Fictional inputs.", "Expected results.", "Visible limits."],
         host: "duguid.com.au/evaluate/",
-        output: "social-card-evaluations-20261104b.png",
+        output: "social-card-evaluations-20261204.png",
     },
     SocialCard {
         id: "rates",
         label: "Maintained reference tables",
         heading: &["Australian rates,", "sources, and review dates."],
         host: "duguid.com.au/rates/",
-        output: "social-card-rates-20261104b.png",
+        output: "social-card-rates-20261204.png",
     },
     SocialCard {
         id: "evidence",
         label: "Evidence register",
         heading: &["Claims linked to sources,", "releases, and tests."],
         host: "duguid.com.au/evidence/",
-        output: "social-card-evidence-20261104b.png",
+        output: "social-card-evidence-20261204.png",
     },
     section_card(
         ("calculators", "Business calculators"),
         &["Australian business", "and tax calculators."],
         (
             "duguid.com.au/tools/business-calculators/",
-            "social-card-calculators-20261128.png",
+            "social-card-calculators-20261204.png",
         ),
     ),
     section_card(
@@ -945,7 +945,7 @@ pub const SOCIAL_CARD_CONTEXTS: [SocialCard; 9] = [
         &["Australian income tax,", "pay and super tools."],
         (
             "duguid.com.au/tools/individual-tax/",
-            "social-card-individual-tax-20261123.png",
+            "social-card-individual-tax-20261204.png",
         ),
     ),
     section_card(
@@ -953,7 +953,7 @@ pub const SOCIAL_CARD_CONTEXTS: [SocialCard; 9] = [
         &["7,430 ATO effective", "lives in LI 2025/20."],
         (
             "duguid.com.au/tools/depreciation-rates/",
-            "social-card-depreciation-20261123.png",
+            "social-card-depreciation-20261204.png",
         ),
     ),
     section_card(
@@ -961,7 +961,7 @@ pub const SOCIAL_CARD_CONTEXTS: [SocialCard; 9] = [
         &["100 Australian", "accounting questions."],
         (
             "duguid.com.au/tools/accounting-questions/",
-            "social-card-questions-20261123.png",
+            "social-card-questions-20261204.png",
         ),
     ),
 ];
@@ -981,8 +981,8 @@ const fn section_card(
 }
 pub const SOCIAL_CARD_DIMENSIONS: (u32, u32) = (1200, 630);
 pub const SOCIAL_CARD_MAX_BYTES: usize = 50_000;
-pub const SOCIAL_CARD_COLOURS: [&str; 7] = [
-    "#000000", "#ffd32a", "#9b7735", "#fffff0", "#e5e4e2", "#990024", "#dadada",
+pub const SOCIAL_CARD_COLOURS: [&str; 6] = [
+    "#000000", "#ffd32a", "#9b7735", "#e5e4e2", "#990024", "#dadada",
 ];
 pub const SOCIAL_CARD_TEMPLATE_PLACEHOLDERS: [&str; 8] = [
     "{{FONT_SERIF}}",

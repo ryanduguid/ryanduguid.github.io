@@ -74,12 +74,12 @@
 
   /* True-black OLED register: every surface is #000000 except the raised
      field and the emphasis wash, the greys carry no hue and the main ink is
-     ivory. Crimson and deep purple supply the accents; ivory keeps text and focus readable.
+     platinum. Crimson and deep purple supply the accents; platinum keeps text and focus readable.
      Red strokes only link underlines, accent rules and selection marks: 4.55:1 on black. */
   --colour-canvas: #000000;
   --colour-paper: #000000;
   --colour-paper-raised: #0a0a0a;
-  --colour-ink: #fffff0;
+  --colour-ink: #e5e4e2;
   --colour-ink-mid: #c8c8c8;
   --colour-ink-soft: #9a9a9a;
   --colour-rule: #262626;
@@ -90,10 +90,10 @@
   --colour-stamp-wash: #161616;
   --colour-pass: #0f4b32;
   --colour-alert: #ff9c91;
-  --colour-on-stamp: #fffff0;
-  --colour-masthead: #fffff0;
+  --colour-on-stamp: #e5e4e2;
+  --colour-masthead: #e5e4e2;
   --colour-code: #000000;
-  --colour-code-ink: #fffff0;
+  --colour-code-ink: #e5e4e2;
   --colour-code-comment: #9a9a9a;
   --colour-print-paper: #ffffff;
   --colour-print-ink: #000000;
@@ -157,33 +157,35 @@
 @media screen {
   :root[data-theme="light"] {
     color-scheme: light;
-    --colour-canvas: #fffff0;
-    --colour-paper: #fffff0;
-    --colour-paper-raised: #e5e4e2;
+    /* A platinum ground with black ink. Fields, code and selected controls lift
+       to white, so rules and one raised tone organise the page as they do on black. */
+    --colour-canvas: #e5e4e2;
+    --colour-paper: #e5e4e2;
+    --colour-paper-raised: #ffffff;
     --colour-ink: #000000;
     --colour-ink-mid: #262626;
     --colour-ink-soft: #606060;
-    --colour-rule: #dadada;
+    --colour-rule: #c8c8c8;
     --colour-rule-strong: #606060;
     --colour-stamp: #0f4b32;
     --colour-stamp-strong: #000000;
     --colour-stroke: #0f4b32;
-    --colour-stamp-wash: #e5e4e2;
+    --colour-stamp-wash: #ffffff;
     --colour-pass: #0f4b32;
     --colour-alert: #990024;
-    --colour-on-stamp: #fffff0;
+    --colour-on-stamp: #e5e4e2;
     --colour-masthead: #000000;
-    --colour-code: #e5e4e2;
+    --colour-code: #ffffff;
     --colour-code-ink: #000000;
     --colour-code-comment: #606060;
-    --colour-machine-canvas: #fffff0;
+    --colour-machine-canvas: #e5e4e2;
     --colour-machine-ink: #262626;
   }
 
   /* Keep the ASCII headshot positive on a dark plate in Light Mode so highlights do not invert into a negative. */
   :root[data-theme="light"] .about-portrait {
     --colour-paper: #000000;
-    --colour-ink: #fffff0;
+    --colour-ink: #e5e4e2;
     --colour-ink-mid: #c8c8c8;
     --colour-ink-soft: #9a9a9a;
     --colour-rule: #262626;
@@ -220,10 +222,10 @@
 @media screen and (prefers-contrast: more) {
   :root,
   .page-home {
-    --colour-ink-mid: #fffff0;
-    --colour-ink-soft: #fffff0;
+    --colour-ink-mid: #e5e4e2;
+    --colour-ink-soft: #e5e4e2;
     --colour-rule: #606060;
-    --colour-rule-strong: #fffff0;
+    --colour-rule-strong: #e5e4e2;
     --rule-thin: 0.125rem;
   }
 

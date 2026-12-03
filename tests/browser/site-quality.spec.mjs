@@ -264,7 +264,7 @@ test('a focused and hovered skip link keeps its contrast', async ({ page }, test
     const style = getComputedStyle(element);
     return { color: style.color, background: style.backgroundColor };
   });
-  expect(colours).toEqual({ color: 'rgb(0, 0, 0)', background: 'rgb(255, 255, 240)' });
+  expect(colours).toEqual({ color: 'rgb(0, 0, 0)', background: 'rgb(229, 228, 226)' });
   const scan = await new AxeBuilder({ page }).include('.skip-link').withRules(['color-contrast']).analyze();
   expect(scan.violations).toEqual([]);
 });
@@ -475,7 +475,8 @@ test('homepage supporting text respects contrast and print overrides while stayi
   // restyles the loaded page only on the next load, so each contrast step reloads.
   await page.emulateMedia({ contrast: 'more' });
   await page.reload();
-  await expect(note).toHaveCSS('color', 'rgb(255, 255, 240)');
+  // Homepage mid ink already equals the platinum main ink, so more contrast must not dim it.
+  await expect(note).toHaveCSS('color', 'rgb(229, 228, 226)');
   for (const contrast of ['no-preference', 'more']) {
     await page.emulateMedia({ contrast, media: 'print' });
     await page.reload();
