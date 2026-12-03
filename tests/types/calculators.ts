@@ -495,6 +495,12 @@ const rdInput = { notional_deductions: '100000.00', rsp_crc_expenditure: '0', ag
 const rdOffset: number = calculate.rdTaxOffset(rdInput).taxOffset;
 const blackhole: string = calculate.businessCapitalExpenditure({ items: [], year: '2025-26', scope_confirmed: true }).amounts.deduction;
 const statementS: string = calculate.companyTaxStatement({ financial_year: 2027 }).calculation_statement.S;
+const frcgwPayable: string = calculate.foreignResidentWithholding({}).amounts.amount_payable;
+const partnershipNet: string = calculate.partnershipNetIncome({}).net_income;
+const trustDeductible: boolean | null = calculate.trustLossTests({}).deductible;
+void frcgwPayable;
+void partnershipNet;
+void trustDeductible;
 // @ts-expect-error An answer is a boolean, not 'yes'.
 calculate.rdTaxOffset({ ...rdInput, base_rate_entity: 'yes' });
 // @ts-expect-error The command's amounts are decimal text, not numbers.
@@ -651,6 +657,15 @@ void businessSet['transfer-duty'].execute({ place: 'AU-NSW', dutiableValue: 1350
 void businessSet['contractor-employee'].execute({ incomeYear: '2026-27', hoursPerWeek: '38', salary: '100000', contractorHourlyRate: '70' });
 void businessSet['rd-tax-offset'].execute({ incomeYear: '2025-26', notionalDeductions: '100000', aggregatedTurnover: '10000000', totalExpenses: '100000' });
 void businessSet['tax-invoice'].execute({ supplierName: 'Example Stationery Pty Ltd', supplierAbn: '51 824 753 556', issued: '2026-11-26', lines: [{ description: 'Pens', quantity: '20', unitPrice: '1.10', treatment: 'taxable' }] });
+void businessSet['motor-vehicle-duty'].execute({ jurisdiction: 'nsw', dutiableValue: '50000', dutyDate: '2026-09-01' });
+void businessSet['insurance-duty'].execute({ jurisdiction: 'vic', class: 'general', premium: '1000', effectedDate: '2026-09-01' });
+void businessSet['vic-property-taxes'].execute({ tax: 'commercial_industrial', taxYear: '2026', entryDate: '2025-03-15' });
+const motorDuty: string = calculate.motorVehicleDuty({}).amounts.duty;
+const insuranceDutyShown: number = calculate.insuranceDuty({}).duty;
+const vicTotal: number = calculate.vicPropertyTaxes({}).total;
+void motorDuty;
+void insuranceDutyShown;
+void vicTotal;
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
 void businessSet['smsf-member-allocation'].execute({ incomeYear: '2025-26', accounts: [{ label: 'Member A', kind: 'accumulation', openingBalance: '100000' }], netEarnings: '5000', incomeTax: '750' });
@@ -702,6 +717,8 @@ void roCost;
 void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year: '2025-26',
   facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
     transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary' } });
+const nrwWithheld: string = calculate.nonResidentWithholding({}).amounts.withholding;
+void nrwWithheld;
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });

@@ -44,7 +44,10 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `calculate_casual_overtime_pay`, `calculate_contractor_employee`, `check_tax_invoice`,
 `calculate_instant_asset_write_off`, `calculate_leave_provisions`, `calculate_smsf_tax`, `calculate_trading_stock`,
 `calculate_prepayments`, `calculate_alcohol_excise`, `calculate_deferred_revenue`, `calculate_impairment_test`, `calculate_consolidation_eliminations`, `calculate_thin_capitalisation`, `calculate_crypto_cgt`, `calculate_debt_forgiveness`, `calculate_tofa_accruals`, `calculate_book_to_tax`, `calculate_cgt_rollover`, `calculate_smsf_member_allocation`,
-`calculate_fbt_return` and `calculate_fbt_instalment`
+`calculate_fbt_return`, `calculate_fbt_instalment`,
+`calculate_foreign_resident_withholding`, `calculate_partnership_net_income`, `check_trust_loss_tests`,
+`calculate_motor_vehicle_duty`, `calculate_insurance_duty`, `calculate_vic_property_taxes`
+and `calculate_non_resident_withholding`
 on the 88 business calculator pages,
 `estimate_income_tax`, `calculate_take_home_pay`, `calculate_study_loan_repayment`, `calculate_sole_trader_set_aside`,
 `calculate_lump_sum_arrears`, `calculate_division_293_tax`, `calculate_income_tests`, `calculate_concessional_catch_up`,

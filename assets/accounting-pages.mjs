@@ -549,6 +549,12 @@ const SIMPLE_VALUE_AUD = new Map([
   ['payroll-tax-reconcile', (c, v, a) => c.payrollTaxReconcileResult(v, a)],
   ['crypto-cgt', (c, v, a) => c.cryptoCgtResult(v, a)],
   ['book-to-tax', (c, v, a) => c.bookToTaxResult(v, a)],
+  ['foreign-resident-withholding', (c, v, a) => c.frcgwResult(v, a)],
+  ['partnership-net-income', (c, v, a) => c.partnershipResult(v, a)],
+  ['non-resident-withholding', (c, v, a) => c.nrwResult(v, a)],
+  ['motor-vehicle-duty', (c, v, a) => c.motorVehicleDutyResult(v, a)],
+  ['insurance-duty', (c, v, a) => c.insuranceDutyResult(v, a)],
+  ['vic-property-taxes', (c, v, a) => c.vicPropertyResult(v, a)],
 ]);
 
 const TABLE_VALUE_AUD = new Map([
@@ -745,6 +751,7 @@ const CUSTOM_HANDLERS = new Map([
   ['residency-days', ({ value, residencyDaysResult }) => ({ result: residencyDaysResult(value) })],
   ['lodgment-required', ({ form, value, lodgmentRequiredResult }) => ({ result: lodgmentRequiredResult(value, (name) => form.elements.namedItem(name).checked) })],
   ['cgt-rollover', ({ calculate, value, showTables }) => { const result = calculate.cgtRolloverResult(value, aud); if (result.tables) showTables(result.tables); return { result }; }],
+  ['trust-loss-tests', ({ calculate, value }) => ({ result: calculate.trustLossResult(value) })],
 ]);
 
 function runCalculator(kind, ctx) {

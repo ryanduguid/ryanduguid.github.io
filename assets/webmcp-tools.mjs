@@ -8,6 +8,8 @@ import { businessCohortCTools } from './webmcp-business-c.mjs';
 import { businessCohortDTools } from './webmcp-business-d.mjs';
 import { businessCohortETools } from './webmcp-business-e.mjs';
 import { businessS6Tools, statementSchema, statementCall } from './webmcp-business-s6.mjs';
+import { businessS8Tools } from './webmcp-business-s8.mjs';
+import { stateDutyTools } from './webmcp-state-duties.mjs';
 import { casualOvertimeTool } from './webmcp-casual-overtime.mjs';
 import { contractorEmployeeTool } from './webmcp-contractor-employee.mjs';
 import { paydayCashflowTool } from './webmcp-payday-cashflow.mjs';
@@ -15,6 +17,7 @@ import { taxInvoiceTools } from './webmcp-tax-invoice.mjs';
 import { businessS1Tools } from './webmcp-business-s1.mjs';
 import { businessCohortFTools } from './webmcp-business-f.mjs';
 import { cryptoCgtTool } from './webmcp-crypto-cgt.mjs';
+import { nonResidentWithholdingTool } from './webmcp-non-resident-withholding.mjs';
 import {
   concessionalCatchUpTool, fhssTool, governmentSuperTool, lumpSumArrearsTool, studyLoanTool, workExpensesTool,
 } from './webmcp-individual-more.mjs';
@@ -596,7 +599,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
  *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS' | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'
  *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
- *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'businessCapitalExpenditure' | 'BLACKHOLE_YEARS'
+ *   | 'businessCapitalExpenditure' | 'BLACKHOLE_YEARS'
  *   | 'companyTaxStatement' | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS'
  *   | 'fbtInstalment' | 'FBT_REASONS'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
@@ -605,7 +608,10 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS' | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
  *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
  *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS' | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
- *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate */
+ *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'
+ *   | 'foreignResidentWithholding' | 'FRCGW_YEARS' | 'partnershipNetIncome' | 'trustLossTests'
+ *   | 'motorVehicleDuty' | 'insuranceDuty' | 'INSURANCE_CLASSES' | 'vicPropertyTaxes'
+ *   | 'nonResidentWithholding' | 'NRW_YEARS'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),
@@ -625,6 +631,7 @@ export function calculatorTools(calculate) {
     ...businessCohortDTools(TOOL_KIT, calculate),
     ...businessCohortETools(TOOL_KIT, calculate),
     ...businessS6Tools(TOOL_KIT, calculate),
+    ...businessS8Tools(TOOL_KIT, calculate),
     'casual-overtime': casualOvertimeTool(TOOL_KIT, calculate.casualOvertime),
     'contractor-employee': contractorEmployeeTool(TOOL_KIT, calculate),
     'payday-cashflow': paydayCashflowTool(TOOL_KIT, calculate.paydayCashflow),
@@ -632,6 +639,8 @@ export function calculatorTools(calculate) {
     ...businessS1Tools(TOOL_KIT, calculate),
     ...businessCohortFTools(TOOL_KIT, calculate),
     'crypto-cgt': cryptoCgtTool(TOOL_KIT, calculate.cryptoCgt, calculate.CRYPTO_CGT_YEARS),
+    ...stateDutyTools(TOOL_KIT, calculate),
+    'non-resident-withholding': nonResidentWithholdingTool(TOOL_KIT, calculate),
   };
 }
 
