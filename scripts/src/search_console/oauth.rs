@@ -230,8 +230,7 @@ fn write_http_response(
     );
     let _ = stream.write_all(response.as_bytes());
     let _ = stream.flush();
-    time_left(deadline)?;
-    Ok(())
+    time_left(deadline).map(|_| ())
 }
 
 enum RequestOutcome {
@@ -271,11 +270,9 @@ const CALLBACK_TIMED_OUT: &str = "Timed out waiting for OAuth callback";
 const CALLBACK_SETUP_FAILED: &str = "failed to configure OAuth callback connection";
 
 fn time_left(deadline: Instant) -> Result<Duration, String> {
-    let left = deadline.saturating_duration_since(Instant::now());
-    if left.is_zero() {
-        return Err(CALLBACK_TIMED_OUT.into());
-    }
-    Ok(left)
+    Some(deadline.saturating_duration_since(Instant::now()))
+        .filter(|left| !left.is_zero())
+        .ok_or_else(|| CALLBACK_TIMED_OUT.into())
 }
 
 /// Read one complete request line before the sign-in deadline.
@@ -338,26 +335,19 @@ fn handle_callback_connection(
         )));
     }
     time_left(deadline)?;
-    match guard.validate_and_consume(&parsed) {
-        Ok(code) => {
-            write_http_response(
-                &mut stream,
-                deadline,
-                "200 OK",
-                "<!doctype html><html><body><p>Search Console authentication complete. You may close this window.</p></body></html>",
-            )?;
-            Ok(RequestOutcome::Done(Ok(code)))
-        }
-        Err(err) => {
-            write_http_response(
-                &mut stream,
-                deadline,
-                "400 Bad Request",
-                "<!doctype html><html><body><p>Authorisation failed. Return to your terminal.</p></body></html>",
-            )?;
-            Ok(RequestOutcome::Done(Err(err)))
-        }
-    }
+    let result = guard.validate_and_consume(&parsed);
+    let (status, body) = match &result {
+        Ok(_) => (
+            "200 OK",
+            "<!doctype html><html><body><p>Search Console authentication complete. You may close this window.</p></body></html>",
+        ),
+        Err(_) => (
+            "400 Bad Request",
+            "<!doctype html><html><body><p>Authorisation failed. Return to your terminal.</p></body></html>",
+        ),
+    };
+    write_http_response(&mut stream, deadline, status, body)?;
+    Ok(RequestOutcome::Done(result))
 }
 
 pub fn wait_for_oauth_callback(
