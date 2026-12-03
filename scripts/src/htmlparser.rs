@@ -424,12 +424,10 @@ impl Parser<'_> {
             attrs.push((name, value));
             k = m.get(0).expect("group 0").end();
         }
-        let end = crate::py::strip(&rawdata[k..endpos]);
-        if end != ">" && end != "/>" {
-            self.emit(Event::Data(rawdata[i..endpos].to_owned())); // LCOV_EXCL_LINE: cannot run in a passing suite: check_for_whole_start_tag leaves only > or />
-            return endpos as isize; // LCOV_EXCL_LINE: cannot run in a passing suite: check_for_whole_start_tag leaves only > or />
-        }
-        if end.ends_with("/>") {
+        // LOCATETAGEND and the two token patterns consume the same names,
+        // values and separators. Only the token patterns leave a final />
+        // intact. A slash in an unquoted value belongs to the value in both.
+        if &rawdata[k..endpos] == "/>" {
             self.emit(Event::StartEndTag(tag.clone(), attrs));
         } else {
             self.emit(Event::StartTag(tag.clone(), attrs));
@@ -803,6 +801,35 @@ mod tests {
                 Event::Data("a".into()),
                 Event::StartTag("b".into(), vec![]),
                 Event::Data("x &".into()),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_slash_in_an_unquoted_value_belongs_to_the_attribute() {
+        assert_eq!(
+            events("<a x=/><a x />"),
+            vec![
+                Event::StartTag("a".into(), vec![("x".into(), Some("/".into()))]),
+                Event::StartEndTag("a".into(), vec![("x".into(), None)]),
+            ]
+        );
+    }
+
+    #[test]
+    fn malformed_separators_keep_the_tag_boundary_and_following_text() {
+        assert_eq!(
+            events("<x//a='>'b=one//><y///>tail"),
+            vec![
+                Event::StartTag(
+                    "x".into(),
+                    vec![
+                        ("a".into(), Some(">".into())),
+                        ("b".into(), Some("one//".into())),
+                    ],
+                ),
+                Event::StartEndTag("y".into(), vec![]),
+                Event::Data("tail".into()),
             ]
         );
     }

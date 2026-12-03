@@ -352,14 +352,15 @@ fn source_entry(commit: &str) -> Json {
     ])
 }
 
-fn build(fetch: Fetch) -> Result<Json> {
+fn build(fetch: Fetch) -> Result<(Json, usize)> {
     let commit = release_commit(fetch)?;
     let mut skills = Vec::new();
     for name in released_skill_names(fetch, &commit)? {
         skills.push(skill_entry(fetch, &commit, &name)?);
     }
+    let count = skills.len();
     let s = Json::str_obj;
-    Ok(Json::Object(vec![
+    let manifest = Json::Object(vec![
         ("$schema".into(), s(DISCOVERY_SCHEMA)),
         ("format".into(), s(FORMAT)),
         ("generated".into(), Json::Str(py::Date::today().isoformat())),
@@ -388,7 +389,8 @@ fn build(fetch: Fetch) -> Result<Json> {
             )),
         ),
         ("skills".into(), Json::Array(skills)),
-    ]))
+    ]);
+    Ok((manifest, count))
 }
 
 fn say(text: &str) -> Result<()> {
@@ -405,11 +407,7 @@ fn run_with(root: &Path, args: &[String], fetch: Fetch) -> Result<u8> {
         Parsed::Exit(code) => return Ok(code),
     };
     if flags.contains(&"--write") {
-        let manifest = build(fetch)?;
-        let count = match manifest.get("skills") {
-            Some(Json::Array(skills)) => skills.len(),
-            _ => 0, // LCOV_EXCL_LINE: cannot run in a passing suite: build always emits skills as an array
-        };
+        let (manifest, count) = build(fetch)?;
         let path = manifest_path(root);
         let parent = path.parent().expect("a parent");
         std::fs::create_dir_all(parent)

@@ -7,7 +7,7 @@ use site_tools::check_site::{Git, GitError, SystemGit, ci_offline};
 use site_tools::effective_life::{
     self, Counts, Determination, Division, Life, Row, Section, Source,
 };
-use site_tools::effective_life_pages::load::{Table, load};
+use site_tools::effective_life_pages::load::load;
 use site_tools::effective_life_pages::map::{AddressMap, Record};
 use site_tools::effective_life_pages::{files, plan_with};
 use site_tools::pyargs::{Parsed, Parser};
@@ -303,11 +303,18 @@ fn check_site_covers_offline_pr_mode_change_and_timeout() {
     ]);
     assert!(ci_offline(Some("pull_request"), &mut prose_git));
 
-    let mut mode_git = ScriptedGit(vec![
-        Ok("index.html\0".to_owned()),
-        Ok("new mode 100755\n+<a href=\"/x/\">x</a>".to_owned()),
-    ]);
-    assert!(!ci_offline(Some("pull_request"), &mut mode_git));
+    // The unchanged link sends both diffs through the HTML comparison.
+    // Only the mode change should require live checks.
+    let link = r#"<a href="/x/">x</a>"#;
+    for (headers, offline) in [("", true), ("old mode 100644\nnew mode 100755\n", false)] {
+        let mut git = ScriptedGit(vec![
+            Ok("index.html\0".to_owned()),
+            Ok(format!("{headers} {link}\n-<p>old</p>\n+<p>new</p>")),
+            Ok(format!("{link}\n<p>old</p>")),
+            Ok(format!("{link}\n<p>new</p>")),
+        ]);
+        assert_eq!(ci_offline(Some("pull_request"), &mut git), offline);
+    }
 
     let fake_bin = tempfile::tempdir().unwrap();
     #[cfg(unix)]
@@ -466,7 +473,6 @@ fn effective_life_pages_covers_duplicate_url_missing_date_unknown_xref_and_bad_t
             .unwrap()
             .contains("would hold 2 pages")
     );
-    assert_eq!(Table::A, Table::A);
 
     let bad_year = data_json.replace("Test Determination 2025", "Test Determination");
     assert!(
@@ -571,9 +577,16 @@ fn release_record_unions_documented_engine_pin_from_lagging_release() {
     write(
         site.path(),
         &doc_page,
-        "<!doctype html><html><body><main><p>Release 9.9.9 is published; this page documents 0.9.0. extra-engine 1.0.0.</p></main></body></html>",
+        "<!doctype html><html><body><main><p>extra-engine 2.0.0</p></main></body></html>",
     );
-    let _ = check_record(site.path(), &record).unwrap();
+    let failures = check_record(site.path(), &record).unwrap();
+    assert!(
+        failures.iter().any(|failure| {
+            failure.starts_with(&format!("{doc_page}: names extra-engine ['2.0.0'] but "))
+                && failure.ends_with(" pins 1.0.0")
+        }),
+        "{failures:?}"
+    );
 }
 
 #[test]
@@ -589,16 +602,27 @@ fn seo_core_skips_software_only_sitemap_node_and_faq_without_main_entity() {
     write(
         root,
         "sitemap.xml",
-        "<urlset><url><loc>https://duguid.com.au/tool/</loc></url></urlset>",
+        "<urlset><url><loc>https://duguid.com.au/tool/</loc><lastmod>2026-11-01</lastmod></url></urlset>",
     );
-    write(root, "llms.txt", "# Site\n");
+    write(
+        root,
+        "llms.txt",
+        "https://duguid.com.au/tool/\nhttps://duguid.com.au/llms.txt\n",
+    );
     write(
         root,
         "robots.txt",
         "Sitemap: https://duguid.com.au/sitemap.xml\n",
     );
-    let _ =
+    let (failures, listed) =
         seo_core::check_sitemap(&[page], "https://duguid.com.au", &HashSet::new(), root).unwrap();
+    assert_eq!(listed, 1);
+    assert_eq!(
+        failures,
+        [
+            "sitemap.xml: https://duguid.com.au/tool/ lastmod ['2026-11-01'] does not match its dateModified []"
+        ]
+    );
 
     let faq = Json::Object(vec![("@type".to_owned(), Json::Str("FAQPage".to_owned()))]);
     let mut failures = Vec::new();
