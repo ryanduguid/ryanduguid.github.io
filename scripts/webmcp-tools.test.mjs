@@ -3725,8 +3725,13 @@ function assertWorkedExampleFigures(sentence, slug, calc) {
 }
 
 test('every live calculator has an answer-first worked example pinned to its fixture', () => {
+  const includes = readdirSync('_includes/calculators').filter((n) => n.endsWith('.html')).map((n) => n.slice(0, -5));
+  // A partial another calculator includes (income-tax-form) is not a calculator itself.
+  const partials = new Set(includes.flatMap((n) => [
+    ...readFileSync(`_includes/calculators/${n}.html`, 'utf8').matchAll(/\{% include calculators\/([\w-]+)\.html/g),
+  ].map((m) => m[1])));
   const expectedSlugs = [
-    ...readdirSync('_includes/calculators').filter((n) => n.endsWith('.html')).map((n) => n.slice(0, -5)),
+    ...includes.filter((n) => !partials.has(n)),
     'coal-lsl-levy',
     'depreciation-rates',
   ].sort();
