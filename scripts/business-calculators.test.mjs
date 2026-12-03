@@ -879,6 +879,19 @@ Object.assign(ENGINE_LABELS, { thinCapitalisationAmounts: { exempt: (v) => (v ? 
   net_debt_deductions: 'net debt deductions', tax_ebitda: 'tax EBITDA', fixed_ratio_earnings_limit: 'fixed ratio earnings limit',
   gr_group_ebitda: 'GR group EBITDA', group_ratio_earnings_limit: 'group ratio earnings limit', third_party_earnings_limit: 'third party earnings limit',
   total_disallowed_amount: 'disallowed', allowed_debt_deductions: 'allowed', special_deduction: 'special deduction' } });
+Object.assign(INPUTS, { thinCapitalisationFinancialAdiAmounts: (x) => calculations.thinCapitalisationFinancialAdiInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { thinCapitalisationFinancialAdiAmounts: { exempt: (v) => (v ? 'exempt' : 'not exempt'),
+  debt_deductions: 'debt deductions', adjusted_average_debt: 'adjusted average debt', total_debt_base: 'total debt base',
+  total_debt_amount: 'total debt amount', on_lent_base: 'on-lent base', adjusted_on_lent_amount: 'adjusted on-lent amount',
+  safe_harbour_debt_amount: 'safe harbour debt amount', worldwide_gearing_debt_amount: 'worldwide gearing debt amount',
+  maximum_allowable_debt: 'maximum allowable debt', excess_debt: 'excess debt',
+  adjusted_average_equity_capital: 'adjusted average equity capital', average_equity_capital: 'average equity capital',
+  safe_harbour_capital_amount: 'safe harbour capital amount', worldwide_capital_amount: 'worldwide capital amount',
+  minimum_capital_amount: 'minimum capital amount', capital_shortfall: 'capital shortfall', average_debt: 'average debt',
+  third_party_earnings_limit: 'third party earnings limit', total_disallowed_amount: 'disallowed', allowed_debt_deductions: 'allowed',
+  australian_assets_share: (v) => `Australian assets share ${v}`, worldwide_gearing_ratio: (v) => `worldwide gearing ratio ${v}`,
+  worldwide_group_capital_ratio: (v) => `worldwide group capital ratio ${v}` } });
 // The crypto CGT page's rows (its tests are at the end of this file).
 Object.assign(INPUTS, { cryptoCgt: (x) => calculations.cryptoCgtInputsText(x, (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { cryptoCgt: { totalCapitalGains: 'total capital gains', capitalLosses: 'capital losses', discount: 'discount',
@@ -1522,6 +1535,7 @@ Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((nam
 Object.assign(FORM_CALLS, { motorVehicleDuty: (f) => [calculations.motorVehicleDutyFormInput((name) => f[name] ?? '')],
   insuranceDuty: (f) => [calculations.insuranceDutyFormInput((name) => f[name] ?? '')],
   vicPropertyTaxes: (f) => [calculations.vicPropertyFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { thinCapitalisationFinancialAdiAmounts: (f) => [calculations.thinCapitalisationFinancialAdiFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the fictional example`, () => {
@@ -12291,4 +12305,217 @@ test('the portable LSL levy page builds its call from the form and words its ref
   assert.throws(() => page({ amount: 'abc' }), /digits only/);
   assert.throws(() => page({ year: '2025-26' }), { code: 'portable_lsl_levy.scheme_year_unsupported' });
   assert.deepEqual(calculations.plslFigures(call({})), { levy: 8250 });
+});
+
+// Thin capitalisation (Subdivisions 820-B to 820-E, ITAA 1997 compilation 268 C2026C00471 and C2026A00061, read 2 December 2026).
+const tcBBase = (cls, test, deductions, more = {}) => ({
+  test, entity_class: cls, plantation_forestry_entity: false, special_purpose_entity: false,
+  outward_investor_only: false, associate_inclusive_debt_deductions: '50000000.00',
+  debt_deductions: deductions, year: '2025-26', scope_confirmed: true, whole_year: true, ...more,
+});
+const tcBGlm = (more = {}) => tcBBase('outward_investing_financial_entity', 'maximum_allowable_debt',
+  [{ label: 'Bonds', amount: '8000000.00' }, { label: 'Loan', amount: '800000.00' }], {
+    inward_investment_vehicle: false, average_debt_capital: '110000000.00', average_associate_entity_debt: '5000000.00',
+    average_controlled_foreign_entity_debt: '9000000.00', average_borrowed_securities_amount: '0.00',
+    average_cost_free_debt_capital: '0.00', average_assets: '160000000.00',
+    average_excluded_equity_interests: '5000000.00', average_associate_entity_equity: '5000000.00',
+    average_controlled_foreign_entity_equity: '6000000.00', average_non_debt_liabilities: '5000000.00',
+    average_zero_capital_amount: '4000000.00', average_associate_entity_excess_amount: '0.00',
+    average_on_lent_amount: '35000000.00', average_worldwide_debt: '120000000.00',
+    average_worldwide_equity: '40000000.00', ...more,
+  });
+const tcBTrr = (more = {}) => {
+  const i = tcBGlm({ inward_investment_vehicle: true, average_assets: '140000000.00', average_zero_capital_amount: '5000000.00',
+    statement_worldwide_debt: '90000000.00', statement_worldwide_equity: '30000000.00',
+    statement_worldwide_assets: '120000000.00', statement_average_australian_assets: '60000000.00',
+    audited_consolidated_statements: true, ...more });
+  delete i.average_worldwide_debt; delete i.average_worldwide_equity;
+  return i;
+};
+const tcBInvestor = (more = {}) => tcBBase('inward_investing_financial_entity', 'maximum_allowable_debt',
+  [{ label: 'Loan', amount: '6000000.00' }], {
+    inward_investment_vehicle: false, average_debt_capital: '90000000.00', average_associate_entity_debt: '5000000.00',
+    average_pe_associate_entity_debt: '10000000.00', average_borrowed_securities_amount: '0.00',
+    average_cost_free_debt_capital: '0.00', average_assets: '120000000.00',
+    average_excluded_equity_interests: '5000000.00', average_associate_entity_equity: '2000000.00',
+    average_non_debt_liabilities: '3000000.00', average_zero_capital_amount: '5000000.00',
+    average_associate_entity_excess_amount: '0.00', average_on_lent_amount: '35000000.00',
+    statement_worldwide_debt: '90000000.00', statement_worldwide_equity: '30000000.00',
+    statement_worldwide_assets: '200000000.00', statement_average_australian_assets: '100000000.00',
+    audited_consolidated_statements: false, ...more,
+  });
+const tcBAdiOut = (more = {}) => tcBBase('outward_investing_adi', 'minimum_capital_amount',
+  [{ label: 'Deposits', amount: '10000000.00' }], {
+    foreign_controlled_australian_entity: false, average_debt_capital: '200000000.00',
+    average_adi_equity_capital: '10000000.00', average_controlled_foreign_entity_equity: '0.00',
+    average_risk_weighted_assets: '150000000.00', average_tier_1_prudential_capital_deductions: '2000000.00',
+    worldwide_capital_risk_weighted_assets: '150000000.00',
+    worldwide_capital_tier_1_prudential_capital_deductions: '2000000.00',
+    group_average_tier_1_capital: '14000000.00', group_average_risk_weighted_assets: '160000000.00',
+    arm_length_capital_amount: '12000000.00', ...more,
+  });
+const tcBAdiIn = (more = {}) => tcBBase('inward_investing_adi', 'minimum_capital_amount',
+  [{ label: 'Branch funding', amount: '5000000.00' }], {
+    average_debt_capital: '100000000.00', average_adi_equity_capital: '8000000.00',
+    average_interest_free_pe_loans: '200000.00', average_risk_weighted_assets: '140000000.00',
+    arm_length_capital_amount: '9000000.00', ...more,
+  });
+const tcBRefusal = (call) => { try { calculations.thinCapitalisationFinancialAdi(call); return null; } catch (e) { return e.code; } };
+
+test('the thin capitalisation financial and ADI engine agrees with the australian-accounting command on all 128 cases', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./thin-capitalisation-financial-adi-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 1c62498 /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 79);
+  assert.equal(cases.length, 128);
+  let refused = 0;
+  for (const { source, call, refused: code, command: _command, ...want } of cases) {
+    let got;
+    try {
+      const { year, ...rest } = calculations.thinCapitalisationFinancialAdi(call);
+      got = { period: year, ...rest };
+    } catch (e) {
+      got = { refused: e.code };
+    }
+    if (code) refused += 1;
+    assert.deepEqual(got, code ? { refused: code } : want, source);
+  }
+  assert.equal(refused, 67);
+});
+
+test('thin capitalisation financial and ADI works all 4 classes, edge cases and caps', () => {
+  const glm = calculations.thinCapitalisationFinancialAdi(tcBGlm());
+  assert.deepEqual([glm.amounts.adjusted_average_debt, glm.amounts.total_debt_amount, glm.amounts.safe_harbour_debt_amount,
+    glm.amounts.worldwide_gearing_debt_amount, glm.amounts.maximum_allowable_debt, glm.amounts.total_disallowed_amount],
+    ['96000000.00', '117437500.00', '87000000.00', '94750000.00', '94750000.00', '100000.00']);
+  assert.deepEqual(glm.debt_deductions.map((d) => d.disallowed), ['90909.09', '9090.91']);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_worldwide_equity: '0.00' })).amounts.worldwide_gearing_debt_amount, undefined);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_on_lent_amount: '150000000.00' })).amounts.safe_harbour_debt_amount, '117437500.00');
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_debt_capital: '1000000.00' })).amounts.excess_debt, '0.00');
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBGlm({ average_borrowed_securities_amount: '1000000000.00' })).amounts.total_disallowed_amount, '8800000.00');
+
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr()).amounts.worldwide_gearing_debt_amount, '80000000.00');
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ statement_average_australian_assets: '60000000.01' })).amounts.worldwide_gearing_debt_amount, undefined);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ audited_consolidated_statements: false })).amounts.worldwide_gearing_debt_amount, undefined);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ statement_worldwide_equity: '-1.00' })).amounts.worldwide_gearing_debt_amount, undefined);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBTrr({ statement_worldwide_assets: '0.00' })).amounts.worldwide_gearing_debt_amount, undefined);
+
+  const invFloor = calculations.thinCapitalisationFinancialAdi(tcBInvestor({ average_associate_entity_debt: '90000000.00', average_associate_entity_excess_amount: '1000000.00' }));
+  assert.equal(invFloor.amounts.adjusted_on_lent_amount, '1000000.00');
+  const vehNeg = tcBInvestor({ inward_investment_vehicle: true, average_associate_entity_debt: '90000000.00' });
+  delete vehNeg.average_pe_associate_entity_debt;
+  const vehOut = calculations.thinCapitalisationFinancialAdi(vehNeg);
+  assert.deepEqual([vehOut.amounts.adjusted_average_debt, vehOut.amounts.adjusted_on_lent_amount, vehOut.amounts.excess_debt], ['0.00', '-10000000.00', '0.00']);
+
+  const tp = calculations.thinCapitalisationFinancialAdi(tcBBase('inward_investing_financial_entity', 'third_party_debt',
+    [{ label: 'A', amount: '3000000.00', third_party: true }, { label: 'B', amount: '1000000.00', third_party: false }]));
+  assert.deepEqual([tp.amounts.third_party_earnings_limit, tp.amounts.total_disallowed_amount], ['3000000.00', '1000000.00']);
+
+  const scHalf = calculations.thinCapitalisationFinancialAdi(tcBAdiOut({ worldwide_capital_risk_weighted_assets: '20900.11',
+    worldwide_capital_tier_1_prudential_capital_deductions: '0.00', group_average_tier_1_capital: '1000000.00', group_average_risk_weighted_assets: '22000000.00' }));
+  assert.equal(scHalf.amounts.worldwide_capital_amount, '950.01');
+  const scLowerArm = calculations.thinCapitalisationFinancialAdi(tcBAdiOut({ arm_length_capital_amount: '9000000.00' }));
+  assert.equal(scLowerArm.amounts.total_disallowed_amount, '0.00');
+  const fcAdi = tcBAdiOut({ foreign_controlled_australian_entity: true });
+  for (const k of ['worldwide_capital_risk_weighted_assets', 'worldwide_capital_tier_1_prudential_capital_deductions',
+    'group_average_tier_1_capital', 'group_average_risk_weighted_assets']) delete fcAdi[k];
+  assert.equal(calculations.thinCapitalisationFinancialAdi(fcAdi).amounts.worldwide_capital_amount, undefined);
+  assert.equal(calculations.thinCapitalisationFinancialAdi(tcBAdiIn()).amounts.total_disallowed_amount, '10000.00');
+
+  assert.match(calculations.thinCapitalisationFinancialAdi(tcBAdiIn({ special_purpose_entity: true })).exemption, /^s 820-39\(1\)/);
+  assert.match(calculations.thinCapitalisationFinancialAdi(tcBBase('outward_investing_adi', 'minimum_capital_amount',
+    [{ label: 'Deposits', amount: '2000000.00' }], { associate_inclusive_debt_deductions: '2000000.00' })).exemption, /^s 820-35/);
+  const s37 = calculations.thinCapitalisationFinancialAdi(tcBGlm({ outward_investor_only: true, average_australian_assets: '90.00', average_total_assets: '100.00' }));
+  assert.match(s37.exemption, /^s 820-37\(1\)/);
+  assert.equal(s37.australian_assets_ratio, '0.9');
+});
+
+test('thin capitalisation financial and ADI refuses every out-of-scope, missing and unused case', () => {
+  const drop = (obj, ...keys) => { const c = structuredClone(obj); for (const k of keys) delete c[k]; return c; };
+  const dropWorld = drop(tcBGlm(), 'average_worldwide_debt', 'average_worldwide_equity');
+  const trrNoStmt = drop(tcBTrr(), 'statement_worldwide_debt', 'statement_worldwide_equity', 'statement_worldwide_assets',
+    'statement_average_australian_assets', 'audited_consolidated_statements');
+  for (const [call, code] of [
+    [tcBGlm({ scope_confirmed: false }), 'scope.not_confirmed'],
+    [tcBGlm({ year: '2022-23' }), 'period.unsupported'],
+    [tcBGlm({ entity_class: 'general_class_investor', test: 'fixed_ratio' }), 'thin_capitalisation.general_class_not_on_page'],
+    [tcBGlm({ plantation_forestry_entity: true }), 'thin_capitalisation.plantation_forestry'],
+    [tcBGlm({ whole_year: false }), 'thin_capitalisation.part_year_not_built'],
+    [drop(tcBGlm(), 'whole_year'), 'thin_capitalisation.input_missing'],
+    [dropWorld, 'thin_capitalisation.amount_not_worked_out'],
+    [drop(tcBGlm(), 'average_worldwide_debt'), 'thin_capitalisation.input_missing'],
+    [tcBGlm({ taxable_income: '1.00' }), 'thin_capitalisation.input_not_used'],
+    [tcBGlm({ average_risk_weighted_assets: '1.00' }), 'thin_capitalisation.input_not_used'],
+    [tcBGlm({ average_debt_capital: '0.00', average_associate_entity_debt: '0.00', average_controlled_foreign_entity_debt: '0.00',
+      average_borrowed_securities_amount: '200000000.00' }), 'thin_capitalisation.fact_invalid'],
+    [{ ...trrNoStmt, audited_consolidated_statements: true }, 'thin_capitalisation.input_not_used'],
+    [drop(tcBTrr(), 'audited_consolidated_statements'), 'thin_capitalisation.input_missing'],
+    [tcBInvestor({ outward_investor_only: true }), 'thin_capitalisation.fact_invalid'],
+    [tcBAdiOut({ foreign_controlled_australian_entity: true }), 'thin_capitalisation.input_not_used'],
+    [tcBAdiOut({ group_average_risk_weighted_assets: '0.00' }), 'thin_capitalisation.fact_invalid'],
+    [drop(tcBAdiOut(), 'arm_length_capital_amount'), 'thin_capitalisation.amount_not_worked_out'],
+    [tcBAdiOut({ average_debt_capital: '0.00' }), 'thin_capitalisation.fact_invalid'],
+    [drop(tcBAdiIn(), 'arm_length_capital_amount'), 'thin_capitalisation.amount_not_worked_out'],
+    [tcBAdiIn({ outward_investor_only: true }), 'thin_capitalisation.fact_invalid'],
+    [tcBAdiIn({ average_tier_1_prudential_capital_deductions: '1.00' }), 'thin_capitalisation.input_not_used'],
+  ]) assert.equal(tcBRefusal(call), code, `${code}`);
+  assert.throws(() => calculations.thinCapitalisationFinancialAdi(drop(tcBAdiOut(), 'arm_length_capital_amount',
+    'worldwide_capital_risk_weighted_assets', 'worldwide_capital_tier_1_prudential_capital_deductions',
+    'group_average_tier_1_capital', 'group_average_risk_weighted_assets')), /s 820-320\) and the arm's length capital amount \(s 820-315\)/);
+  assert.throws(() => calculations.thinCapitalisationFinancialAdi(drop(tcBAdiIn(), 'arm_length_capital_amount')), /s 820-410/);
+});
+
+test('the thin capitalisation financial and ADI page matches its served example and exercises all 4 classes from its form', () => {
+  const html = calculatorInclude('thin-capitalisation-financial-adi');
+  const fields = formDefaults(html);
+  const page = (more = {}) => calculations.thinCapitalisationFinancialAdiResult((name) => ({ ...fields, ...more })[name] ?? '', tcAud);
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const landed = page();
+  assert.deepEqual([landed.inputs, landed.rows.map((row) => row.join('|')).join(';'), String(landed.principal)], example.slice(1));
+  assert.deepEqual(landed.tables, {
+    deductions: [['Bonds', '$8,000,000.00', '$90,909.09', '$7,909,090.91'], ['Loan', '$800,000.00', '$9,090.91', '$790,909.09']],
+  });
+
+  const trrPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '',
+    'ov-stmt-debt': '90000000.00', 'ov-stmt-equity': '30000000.00', 'ov-stmt-assets': '120000000.00', 'ov-stmt-aus': '60000000.00',
+    'ov-audited': 'yes' });
+  assert.ok(trrPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.50'));
+  assert.match(trrPage.inputs, /an inward investment vehicle.*audited consolidated statements$/);
+  const vehNoStmt = page({ vehicle: 'yes', 'fe-debt-capital': '80000000.00', 'ww-debt': '', 'ww-equity': '' });
+  assert.equal(vehNoStmt.inputs.includes('audited'), false);
+
+  const invPage = page({ class: 'inward_investing_financial_entity', 'fe-debt-capital': '90000000.00', 'fe-pe-assoc-debt': '10000000.00',
+    'fe-assets': '120000000.00', 'fe-assoc-equity': '2000000.00', 'fe-ndl': '3000000.00', 'fe-zero': '5000000.00',
+    'label-2': '', 'amount-2': '', 'amount-1': '6000000.00', 'stmt-debt': '90000000.00', 'stmt-equity': '30000000.00',
+    'stmt-assets': '200000000.00', 'stmt-aus': '100000000.00', audited: 'no' });
+  assert.match(invPage.inputs, /not audited consolidated statements$/);
+  assert.equal(invPage.rows[0][1], '$333,333.33');
+  const invVehNoStmt = page({ class: 'inward_investing_financial_entity', vehicle: 'yes', 'fe-debt-capital': '10000000.00', 'amount-2': '' });
+  assert.equal(invVehNoStmt.inputs.includes('PE associate'), false);
+
+  const thirdPage = page({ test: 'third_party_debt', 'third-1': 'yes', 'label-2': '', 'third-2': 'no', 'amount-1': '3000000.00', 'amount-2': '1000000.00' });
+  assert.match(thirdPage.inputs, /Bonds \$3,000,000\.00 \(third party debt\), Debt deduction 2 \$1,000,000\.00 \(not third party debt\)/);
+  assert.equal(thirdPage.rows[0][1], '$1,000,000.00');
+
+  const adiOutPage = page({ class: 'outward_investing_adi', 'amount-1': '10000000.00', 'amount-2': '',
+    'adi-debt-capital': '200000000.00', 'adi-equity-capital': '10000000.00', 'adi-rwa': '150000000.00',
+    'adi-cfe-equity': '0.00', 'adi-t1-deductions': '2000000.00', 'foreign-controlled': 'no',
+    'wc-rwa': '150000000.00', 'wc-t1-deductions': '2000000.00', 'group-t1-capital': '14000000.00',
+    'group-rwa': '160000000.00', 'adi-arm-length': '12000000.00' });
+  assert.ok(adiOutPage.rows.some(([k, v]) => k === 'Worldwide group capital ratio' && v === '0.09'));
+  assert.match(adiOutPage.inputs, /not foreign controlled/);
+  const adiFcNoArm = page({ class: 'outward_investing_adi', 'amount-1': '10000000.00', 'amount-2': '',
+    'adi-debt-capital': '200000000.00', 'adi-equity-capital': '12000000.00', 'adi-rwa': '150000000.00',
+    'adi-cfe-equity': '0.00', 'adi-t1-deductions': '2000000.00', 'foreign-controlled': 'yes' });
+  assert.match(adiFcNoArm.inputs, /foreign controlled Australian entity/);
+  assert.equal(adiFcNoArm.rows[0][1], '$0.00');
+
+  const adiInPage = page({ class: 'inward_investing_adi', 'amount-1': '5000000.00', 'amount-2': '',
+    'adi-debt-capital': '100000000.00', 'adi-equity-capital': '8000000.00', 'adi-rwa': '140000000.00',
+    'adi-pe-loans': '200000.00', 'adi-arm-length': '9000000.00', outward: 'yes', 'australian-assets': '100.00', 'total-assets': '100.00' });
+  assert.equal(adiInPage.rows[0][1], '$10,000.00');
+  const exemptOut = page({ outward: 'yes', 'australian-assets': '90.00', 'total-assets': '100.00', special: 'yes' });
+  assert.match(exemptOut.inputs, /outward investor only, average Australian assets \$90\.00 of \$100\.00/);
+  assert.throws(() => page({ 'whole-year': 'no' }), /ss 820-120, 820-225, 820-330 or 820-420/);
+  assert.ok(calculatorInclude('thin-capitalisation').includes('/tools/business-calculators/thin-capitalisation-financial-adi/'));
+  assert.ok(html.includes('/tools/business-calculators/thin-capitalisation/'));
 });

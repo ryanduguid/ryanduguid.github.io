@@ -128,6 +128,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
     'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
     'calculate_portable_lsl_levy',
+    'calculate_thin_capitalisation_financial_adi',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1842,7 +1843,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 131);
+  assert.equal(registered.length + 2, 132);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3531,6 +3532,158 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
       frtDisallowedAmounts: [{ year: '2024-25', amount: '1.00', available: true }] }, /not settled/],
     [{ ...tcCall, associateInclusiveDebtDeductions: '1.00' }, /cannot be less than their total/],
     [{ ...tcCall, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// ITAA 1997 Subdivisions 820-B to 820-E (compilation 268, C2026C00471, and C2026A00061), read 2 December 2026.
+const tcFinGlm = {
+  year: '2025-26', test: 'maximum_allowable_debt', entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Bonds', amount: '8000000.00' }, { label: 'Loan', amount: '800000.00' }],
+  wholeYear: true, inwardInvestmentVehicle: false, averageDebtCapital: '110000000.00',
+  averageAssociateEntityDebt: '5000000.00', averageControlledForeignEntityDebt: '9000000.00',
+  averageBorrowedSecuritiesAmount: '0.00', averageCostFreeDebtCapital: '0.00', averageAssets: '160000000.00',
+  averageExcludedEquityInterests: '5000000.00', averageAssociateEntityEquity: '5000000.00',
+  averageControlledForeignEntityEquity: '6000000.00', averageNonDebtLiabilities: '5000000.00',
+  averageZeroCapitalAmount: '4000000.00', averageAssociateEntityExcessAmount: '0.00',
+  averageOnLentAmount: '35000000.00', averageWorldwideDebt: '120000000.00', averageWorldwideEquity: '40000000.00',
+};
+const tcFinVehicle = tcDefined({ ...tcFinGlm, inwardInvestmentVehicle: true, averageWorldwideDebt: undefined, averageWorldwideEquity: undefined,
+  averageAssets: '140000000.00', averageZeroCapitalAmount: '5000000.00',
+  statementWorldwideDebt: '90000000.00', statementWorldwideEquity: '30000000.00',
+  statementWorldwideAssets: '120000000.00', statementAverageAustralianAssets: '60000000.00', auditedConsolidatedStatements: true });
+const tcFinInward = tcDefined({ ...tcFinVehicle, entityClass: 'inward_investing_financial_entity', inwardInvestmentVehicle: false,
+  debtDeductions: [{ label: 'Loan', amount: '6000000.00' }],
+  averageControlledForeignEntityDebt: undefined, averageControlledForeignEntityEquity: undefined,
+  averageAssets: '120000000.00', averageDebtCapital: '90000000.00', averagePeAssociateEntityDebt: '10000000.00',
+  averageAssociateEntityEquity: '2000000.00', averageNonDebtLiabilities: '3000000.00',
+  statementWorldwideAssets: '200000000.00', statementAverageAustralianAssets: '100000000.00', auditedConsolidatedStatements: false });
+const tcAdiOut = {
+  year: '2025-26', test: 'minimum_capital_amount', entityClass: 'outward_investing_adi',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Deposits', amount: '10000000.00' }], wholeYear: true,
+  foreignControlledAustralianEntity: false, averageDebtCapital: '200000000.00', averageAdiEquityCapital: '10000000.00',
+  averageControlledForeignEntityEquity: '0.00', averageRiskWeightedAssets: '150000000.00',
+  averageTier1PrudentialCapitalDeductions: '2000000.00', worldwideCapitalRiskWeightedAssets: '150000000.00',
+  worldwideCapitalTier1PrudentialCapitalDeductions: '2000000.00', groupAverageTier1Capital: '14000000.00',
+  groupAverageRiskWeightedAssets: '160000000.00', armLengthCapitalAmount: '12000000.00',
+};
+const tcAdiIn = {
+  year: '2025-26', test: 'minimum_capital_amount', entityClass: 'inward_investing_adi',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Branch funding', amount: '5000000.00' }], wholeYear: true,
+  averageDebtCapital: '100000000.00', averageAdiEquityCapital: '8000000.00',
+  averageInterestFreePeLoans: '200000.00', averageRiskWeightedAssets: '140000000.00', armLengthCapitalAmount: '9000000.00',
+};
+const tcFinThird = {
+  year: '2025-26', test: 'third_party_debt', entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '4000000.00',
+  debtDeductions: [{ label: 'Bank', amount: '3000000.00', thirdParty: true }, { label: 'Associate', amount: '1000000.00', thirdParty: false }],
+  wholeYear: true,
+};
+
+test('the thin capitalisation financial and ADI tool works all 4 classes, third party debt and exemptions', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const glm = await tool.execute(tcFinGlm);
+  assert.deepEqual([glm.amounts.total_disallowed_amount, glm.amounts.maximum_allowable_debt, glm.exemption, glm.currency, glm.source],
+    ['100000.00', '94750000.00', null, 'AUD', 'https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/']);
+  const veh = await tool.execute(tcFinVehicle);
+  assert.deepEqual([veh.amounts.worldwide_gearing_debt_amount, veh.amounts.australian_assets_share], ['80000000.00', '0.50']);
+  const inv = await tool.execute(tcFinInward);
+  assert.deepEqual([inv.amounts.total_disallowed_amount, inv.amounts.safe_harbour_debt_amount], ['333333.33', '75000000.00']);
+  const third = await tool.execute(tcFinThird);
+  assert.deepEqual([third.amounts.third_party_earnings_limit, third.amounts.total_disallowed_amount], ['3000000.00', '1000000.00']);
+  const adiOut = await tool.execute(tcAdiOut);
+  assert.deepEqual([adiOut.amounts.safe_harbour_capital_amount, adiOut.amounts.total_disallowed_amount], ['11000000.00', '50000.00']);
+  const adiIn = await tool.execute(tcAdiIn);
+  assert.deepEqual([adiIn.amounts.average_equity_capital, adiIn.amounts.total_disallowed_amount], ['8200000.00', '10000.00']);
+  const exempt = await tool.execute({ ...tcAdiOut, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00', averageTotalAssets: '100000000.00' });
+  assert.match(exempt.exemption, /^s 820-37\(1\)/);
+  assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+});
+
+test('each thin capitalisation financial and ADI tool input changes the result or is refused', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const run = (input) => tool.execute(tcDefined(input)).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const changes = {
+    year: [tcFinGlm, '2026-27'],
+    test: [tcFinGlm, 'third_party_debt'],
+    entityClass: [tcFinGlm, 'inward_investing_financial_entity'],
+    specialPurposeEntity: [tcFinGlm, true],
+    outwardInvestorOnly: [tcFinGlm, true],
+    averageAustralianAssets: [tcFinGlm, '1.00'],
+    averageTotalAssets: [tcFinGlm, '1.00'],
+    associateInclusiveDebtDeductions: [tcFinGlm, '2000000.00'],
+    debtDeductions: [tcFinGlm, [{ label: 'Bonds', amount: '8000000.00' }]],
+    wholeYear: [tcFinGlm, false],
+    inwardInvestmentVehicle: [tcFinGlm, true],
+    foreignControlledAustralianEntity: [tcAdiOut, true],
+    averageDebtCapital: [tcFinGlm, '108750000.00'],
+    averageAssociateEntityDebt: [tcFinGlm, '1.00'],
+    averagePeAssociateEntityDebt: [tcFinInward, '1.00'],
+    averageControlledForeignEntityDebt: [tcFinGlm, '1.00'],
+    averageBorrowedSecuritiesAmount: [tcFinGlm, '1.00'],
+    averageCostFreeDebtCapital: [tcFinGlm, '1.00'],
+    averageAssets: [tcFinGlm, '159000000.00'],
+    averageExcludedEquityInterests: [tcFinGlm, '1.00'],
+    averageAssociateEntityEquity: [tcFinGlm, '1.00'],
+    averageControlledForeignEntityEquity: [tcFinGlm, '1.00'],
+    averageNonDebtLiabilities: [tcFinGlm, '1.00'],
+    averageZeroCapitalAmount: [tcFinGlm, '1.00'],
+    averageAssociateEntityExcessAmount: [tcFinGlm, '1.00'],
+    averageOnLentAmount: [tcFinGlm, '1.00'],
+    averageWorldwideDebt: [tcFinGlm, '1.00'],
+    averageWorldwideEquity: [tcFinGlm, '0.00'],
+    statementWorldwideDebt: [tcFinVehicle, '1.00'],
+    statementWorldwideEquity: [tcFinVehicle, '-1.00'],
+    statementWorldwideAssets: [tcFinVehicle, '0.00'],
+    statementAverageAustralianAssets: [tcFinVehicle, '60000000.01'],
+    auditedConsolidatedStatements: [tcFinVehicle, false],
+    averageAdiEquityCapital: [tcAdiOut, '11000000.00'],
+    averageInterestFreePeLoans: [tcAdiIn, '1.00'],
+    averageRiskWeightedAssets: [tcAdiOut, '1.00'],
+    averageTier1PrudentialCapitalDeductions: [tcAdiOut, '1.00'],
+    worldwideCapitalRiskWeightedAssets: [tcAdiOut, '1.00'],
+    worldwideCapitalTier1PrudentialCapitalDeductions: [tcAdiOut, '1.00'],
+    groupAverageTier1Capital: [tcAdiOut, '1.00'],
+    groupAverageRiskWeightedAssets: [tcAdiOut, '1.00'],
+    armLengthCapitalAmount: [tcAdiOut, '9000000.00'],
+    scopeConfirmed: [tcFinGlm, false],
+  };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) {
+    assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  }
+  assert.match(await run({ ...tcFinThird, debtDeductions: [{ label: 'Bank', amount: '3000000.00', thirdParty: false }, tcFinThird.debtDeductions[1]] }),
+    /"total_disallowed_amount":"4000000.00"/);
+});
+
+test('the thin capitalisation financial and ADI tool refuses malformed, wrong-class or unused arguments', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
+    [{ ...tcFinGlm, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tcFinGlm).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions']
+      .map((key) => [without(tcFinGlm, key), new RegExp(`${key} is required`)]),
+    [{ ...tcFinGlm, entityClass: 'general_class_investor' }, /entityClass does not match/],
+    [{ ...tcFinGlm, test: 'fixed_ratio' }, /test does not match/],
+    [{ ...tcAdiOut, test: 'third_party_debt' }, /An ADI is tested by its minimum capital amount/],
+    [{ ...tcFinGlm, wholeYear: false }, /ss 820-120, 820-225, 820-330 or 820-420/],
+    [{ ...tcFinGlm, scopeConfirmed: false }, /scope/],
+    [without(tcFinGlm, 'averageWorldwideDebt'), /average_worldwide_debt is needed/],
+    [{ ...tcAdiOut, armLengthCapitalAmount: undefined }, /s 820-315/],
+    [{ ...tcAdiIn, outwardInvestorOnly: true }, /cannot be true for an inward investing entity/],
+    [{ ...tcFinThird, averageAssets: '1.00' }, /average_assets is not used here/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);

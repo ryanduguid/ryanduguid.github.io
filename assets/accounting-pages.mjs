@@ -585,6 +585,7 @@ const TABLE_VALUE_AUD = new Map([
   ['consolidation-eliminations', (c, v, a) => c.consolidationResult(v, a)],
   ['gst-food-retailer', (c, v, a) => c.gstFoodResult(v, a)],
   ['thin-capitalisation', (c, v, a) => c.thinCapitalisationResult(v, a)],
+  ['thin-capitalisation-financial-adi', (c, v, a) => c.thinCapitalisationFinancialAdiResult(v, a)],
   ['debt-forgiveness', (c, v, a) => c.debtForgivenessResult(v, a)],
   ['tourist-refund', (c, v, a) => c.touristRefundResult(v, a)],
   ['age-pension', (c, v, a) => c.agePensionResult(v, a)],

@@ -52,13 +52,13 @@
       <header class="article-header site-shell">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Business calculators</li></ol></nav>
         <h1>Business calculators</h1>
-        <p class="lead-note">One hundred and two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
+        <p class="lead-note">One hundred and three free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
         <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search 102 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+          <label class="field" for="calc-search">Search 103 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
         <h2>Pricing, planning and loans</h2>
@@ -109,6 +109,7 @@
           <li id="rd-tax-offset"><a class="collection-entry__title" href="/tools/business-calculators/rd-tax-offset/">R&amp;D tax offset calculator</a> A company’s R&amp;D tax incentive offset for 2021-22 to 2026-27, refundable or with the premium tiers, and the amount a grant or feedstock clawback includes in assessable income.</li>
           <li id="deferred-tax"><a class="collection-entry__title" href="/tools/business-calculators/deferred-tax/">Deferred tax calculator</a> A company’s AASB 112 tax effect worksheet: deferred tax liability and asset, the movement, current tax and the reconciliation.</li>
           <li id="thin-capitalisation"><a class="collection-entry__title" href="/tools/business-calculators/thin-capitalisation/">Thin capitalisation calculator</a> How much of a general class investor’s debt deductions the fixed ratio, group ratio or third party debt test disallows, and each deduction’s share.</li>
+          <li id="thin-capitalisation-financial-adi"><a class="collection-entry__title" href="/tools/business-calculators/thin-capitalisation-financial-adi/">Thin capitalisation calculator for financial entities and ADIs</a> How much of a financial entity’s or ADI’s debt deductions Subdivisions 820-B to 820-E disallow.</li>
           <li id="consolidation-eliminations"><a class="collection-entry__title" href="/tools/business-calculators/consolidation-eliminations/">Consolidation eliminations calculator</a> Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s trial balances (up to 20 subsidiaries through its WebMCP tool) consolidated with goodwill, the non-controlling interest, intra-group eliminations and unrealised profit, journal by journal.</li>
           <li id="trading-stock"><a class="collection-entry__title" href="/tools/business-calculators/trading-stock/">Trading stock calculator</a> The change in value of trading stock for 2020-21 to 2026-27: each item at its elected value, the assessable increase or deduction, and the small business choice not to account for a change of $5,000 or less.</li>
           <li id="prepayments"><a class="collection-entry__title" href="/tools/business-calculators/prepayments/">Prepaid expenses calculator</a> When one prepaid amount incurred in 2020-21 to 2026-27 is deductible: in full under the 12-month rule or as excluded expenditure, or apportioned by days over the eligible service period.</li>

@@ -618,6 +618,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'smsfTax' | 'SMSF_YEARS'
  *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
  *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS' | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
+ *   | 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'
  *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
  *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS' | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
  *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'

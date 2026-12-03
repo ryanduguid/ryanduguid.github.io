@@ -785,3 +785,19 @@ void s10['super-crystallisation'].execute({ eligibleServiceStart: '1980-01-01', 
 dbIncomeCapTools({ definedBenefitIncomeCap });
 // @ts-expect-error scholarshipTools requires the payment lists.
 scholarshipTools({ SCHOLARSHIP_YEARS, scholarshipExemption });
+void businessSet['thin-capitalisation-financial-adi'].execute({
+  year: '2025-26',
+  test: 'third_party_debt',
+  entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false,
+  outwardInvestorOnly: false,
+  associateInclusiveDebtDeductions: '4000000.00',
+  debtDeductions: [{ label: 'Loan', amount: '4000000.00', thirdParty: true }],
+  wholeYear: true,
+});
+// @ts-expect-error A disallowed deduction amount is decimal text, not a number.
+const tcFinDisallowed: number = calculate.thinCapitalisationFinancialAdi({}).amounts.total_disallowed_amount;
+// @ts-expect-error A boundary exemption indicator is a boolean flag, not text.
+const tcFinExempt: string = calculate.thinCapitalisationFinancialAdiAmounts({}).exempt;
+void tcFinDisallowed;
+void tcFinExempt;

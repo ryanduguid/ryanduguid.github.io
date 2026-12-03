@@ -100,6 +100,9 @@ export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputs
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
 export { thinCapitalisation, thinCapitalisationAmounts, thinCapitalisationFormInput, thinCapitalisationInputsText, thinCapitalisationResult,
   THIN_CAPITALISATION_YEARS } from './thin-capitalisation.mjs';
+export { thinCapitalisationFinancialAdi, thinCapitalisationFinancialAdiAmounts, thinCapitalisationFinancialAdiFormInput,
+  thinCapitalisationFinancialAdiInputsText, thinCapitalisationFinancialAdiResult, THIN_CAPITALISATION_FINANCIAL_ADI_YEARS }
+  from './thin-capitalisation-financial-adi.mjs';
 export { bookToTax, bookToTaxAmounts, bookToTaxFormInput, bookToTaxInputsText, bookToTaxResult, BOOK_TO_TAX_YEARS }
   from './book-to-tax.mjs';
 export { debtForgiveness, debtForgivenessAmounts, debtForgivenessFormInput, debtForgivenessInputsText, debtForgivenessResult,

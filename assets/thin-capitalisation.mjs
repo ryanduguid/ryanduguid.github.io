@@ -439,6 +439,11 @@ function ratioTest(fields, t, year, dd, steps) {
   return { rates, disallowed, carriedRows: applied.rows };
 }
 
+export {
+  ZERO, lit, add, sub, mul, div, cmp, max0, shown, total, money, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
+  deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass, DEDUCTION_ROWS,
+};
+
 /**
  * The thin capitalisation command for one entity and one income year, as the command returns it: the amounts by step,
  * the rates, the test, the exemption and each debt deduction's share.

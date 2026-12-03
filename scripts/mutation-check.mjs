@@ -114,6 +114,7 @@ const bookToTax = { ...business, file: 'assets/book-to-tax.mjs' };
 const smsfAlloc = { ...business, file: 'assets/smsf-member-allocation.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
+const thinCapOlder = { ...business, file: 'assets/thin-capitalisation-financial-adi.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
 const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
 const payrollMonthly = { ...business, file: 'assets/payroll-tax-monthly.mjs' };
@@ -1802,6 +1803,15 @@ const MUTATIONS = [
   { ...thinCap, name: 'Thin capitalisation interest income not netted', find: 'const ndd = sub(dd, interest);', replace: 'const ndd = dd;' },
   { ...thinCap, name: 'Thin capitalisation unavailable amounts applied', find: '!c.available ? ZERO', replace: 'false ? ZERO' },
   { ...thinCap, name: 'Thin capitalisation group ratio limit divided first', find: 'limit = div(mul(group.expense, ebitda), group.ebitda);', replace: 'limit = mul(groupRatio, ebitda);' },
+  { ...thinCapOlder, name: 'Thin capitalisation financial 15/16 total debt fraction', find: "div(mul(totalDebtBase, lit('15')), lit('16'))", replace: "div(mul(totalDebtBase, lit('14')), lit('16'))" },
+  { ...thinCapOlder, name: 'Thin capitalisation financial 3/5 on-lent fraction', find: "div(mul(onLentBase, lit('3')), lit('5'))", replace: "div(mul(onLentBase, lit('4')), lit('5'))" },
+  { ...thinCapOlder, name: 'Thin capitalisation financial 0.5 Australian assets share cutoff', find: "available = cmp(share, lit('0.5')) <= 0;", replace: "available = cmp(share, lit('0.5')) < 0;" },
+  { ...thinCapOlder, name: 'Thin capitalisation financial inward investor step 7 floor removed', find: 'if (investor) after = max0(after);', replace: 'if (false && investor) after = max0(after);' },
+  { ...thinCapOlder, name: 'Thin capitalisation financial excess nil when adjusted average debt nil', find: 'const ex = cmp(aad, ZERO) > 0 ? max0(sub(aad, mad)) : ZERO;', replace: 'const ex = max0(sub(aad, mad));' },
+  { ...thinCapOlder, name: 'Thin capitalisation financial gearing denominator plus one', find: "mul(div(ratio, add(ratio, lit('1'))), totalDebtBase)", replace: 'mul(div(ratio, ratio), totalDebtBase)' },
+  { ...thinCapOlder, name: 'Thin capitalisation financial proportionate capped at deductions', find: 'disallowed = cmp(raw, dd) > 0 ? dd : raw;', replace: 'disallowed = raw;' },
+  { ...thinCapOlder, name: 'Thin capitalisation ADI 6% safe harbour capital rate', find: "mul(lit('0.06'), rwa)", replace: "mul(lit('0.05'), rwa)" },
+  { ...thinCapOlder, name: 'Thin capitalisation ADI worldwide capital divide first', find: 'const wc = add(div(mul(w[0], w[2]), w[3]), w[1]);', replace: 'const wc = add(mul(w[0], ratio), w[1]);' },
   { ...consolidation, name: 'Consolidation NCI at acquisition for a wholly owned subsidiary', find: '(cmp(own, ONE) === 0) !== (nci.c === 0n)', replace: 'false' },
   { ...ws, name: 'Schedule 10 instalment rate of 20% ignored', find: "cmp(cir.value, dec('0.20')) >= 0", replace: "cmp(cir.value, dec('0.20')) > 0" },
   { ...ws, name: 'Schedule 9 scales transposed', find: 'exemption * 3 + status + 1', replace: 'status * 3 + exemption + 1' },
@@ -1975,6 +1985,7 @@ const SHARED = [
   'scripts/smsf-member-allocation-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
+  'scripts/thin-capitalisation-financial-adi-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',
   'scripts/income-tests-engine-differential.json',
   'scripts/income-tax-offsets-engine-differential.json',
