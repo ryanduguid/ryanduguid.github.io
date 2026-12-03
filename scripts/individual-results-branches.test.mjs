@@ -9,14 +9,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
 import { zoneOffset } from '../assets/individual-offsets.mjs';
-import { aud, formReader, openingFields } from './form-fields.mjs';
+import { aud, formReader, openingFields, readCalculatorInclude } from './form-fields.mjs';
 
 const FORMS = new Map([
   ['take-home-pay', readFileSync('_includes/calculators/take-home-pay.html', 'utf8')],
   ['bonus-withholding', readFileSync('_includes/calculators/bonus-withholding.html', 'utf8')],
   ['division-293', readFileSync('_includes/calculators/division-293.html', 'utf8')],
   ['concessional-catch-up', readFileSync('_includes/calculators/concessional-catch-up.html', 'utf8')],
-  ['income-tax', readFileSync('_includes/calculators/income-tax.html', 'utf8')],
+  ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
   ['study-loan', readFileSync('_includes/calculators/study-loan.html', 'utf8')],
   ['sole-trader', readFileSync('_includes/calculators/sole-trader.html', 'utf8')],
   ['salary-packaging', readFileSync('_includes/calculators/salary-packaging.html', 'utf8')],

@@ -3,6 +3,7 @@
 
 import { test, expect } from '@playwright/test';
 import { waitForCalculator } from './calculator-ready.mjs';
+import { observePageHealth } from './health.mjs';
 
 // Each individual tax calculator opens on the ATO's worked example, its first boundary case, already worked.
 const CALCULATORS = { 'income-tax': '$510.00', 'take-home-pay': '$60,212.00', 'study-loan': '$2,527.80',
@@ -740,4 +741,42 @@ test('government super shows the spouse inputs on request and refuses a temporar
   await form.locator('input[name=visa][value=yes]').check();
   await calculate.click();
   await expect(output).toContainText('New Zealand citizens');
+});
+
+test('the income tax embed route computes the same tax, stays unindexed, omits site nav and links to the full calculator', async ({ page }) => {
+  const health = observePageHealth(page);
+  await page.goto('/tools/individual-tax/income-tax/embed/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('.site-header')).toHaveCount(0);
+  await expect(page.locator('nav[aria-label="Primary"]')).toHaveCount(0);
+  await expect(page.locator('.article-crumb')).toHaveCount(0);
+  await expect(page.locator('section.business-calculator')).toHaveCount(1);
+
+  const form = page.locator('#income-tax form');
+  const output = form.locator('output');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(output.locator('.result-row--principal strong')).toHaveText('$510.00');
+
+  await form.locator('#income-tax-income').fill('120000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(output.locator('.result-row--principal strong')).not.toHaveText('$510.00');
+
+  const footer = page.locator('footer.site-footer');
+  await expect(footer).toContainText('Ryan Duguid is not a registered tax or BAS agent.');
+  const canonicalLink = footer.locator('a[href="https://duguid.com.au/tools/individual-tax/income-tax/"]');
+  await expect(canonicalLink).toHaveAttribute('target', '_top');
+  await expect(canonicalLink).toHaveAttribute('rel', /\bnoopener\b/);
+
+  // Frame parity: load inside an iframe element on a framing host page without frame-src 'none'.
+  await page.route('**/embed-host.html', (route) => route.fulfill({
+    contentType: 'text/html',
+    body: '<!doctype html><html><body><iframe title="Income tax embed" src="/tools/individual-tax/income-tax/embed/"></iframe></body></html>',
+  }));
+  await page.goto('/embed-host.html');
+  const frame = page.frameLocator('iframe[title="Income tax embed"]');
+  await expect(frame.locator('#income-tax input').first()).toBeEnabled();
+  await frame.locator('#income-tax form').getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(frame.locator('#income-tax output .result-row--principal strong')).toHaveText('$510.00');
+  health.assertHealthy();
 });

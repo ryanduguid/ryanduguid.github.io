@@ -18,10 +18,10 @@ import { rentalPropertyResult } from '../assets/rental-property-result.mjs';
 import { deferredTax } from '../assets/deferred-tax.mjs';
 import { foreignTaxOffset, parseDate } from '../assets/foreign-income-tax-offset.mjs';
 import { minorsIncome } from '../assets/minors-income.mjs';
-import { aud, formReader } from './form-fields.mjs';
+import { aud, formReader, readCalculatorInclude } from './form-fields.mjs';
 
 const FORMS = new Map([
-  ['income-tax', readFileSync('_includes/calculators/income-tax.html', 'utf8')],
+  ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
   ['residency-days', readFileSync('_includes/calculators/residency-days.html', 'utf8')],
   ['pension-minimum', readFileSync('_includes/calculators/pension-minimum.html', 'utf8')],
   ['rental-property', readFileSync('_includes/calculators/rental-property.html', 'utf8')],
