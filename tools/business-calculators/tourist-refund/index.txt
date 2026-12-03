@@ -74,10 +74,10 @@ Verified 30 minutes before a flight: in time | 2025-26; leaving by aircraft on 2
 Verified 29 minutes before a flight: too late | 2025-26; leaving by aircraft on 20 March 2026, at the TRS facility 29 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
 Verified 59 minutes before a ship sails: too late | 2025-26; leaving by ship on 20 March 2026, at the TRS facility 59 minutes before departure; item 1 general bought 10 March 2026, $330.00 with $30.00 GST; item 2 wine bought 10 March 2026, $100.00 with $9.09 GST | Not eligible, total refund $0.00
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

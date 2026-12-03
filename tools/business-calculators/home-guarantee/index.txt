@@ -76,7 +76,7 @@ Northern Territory $700,000 home issued 30 June 2026: above the $600,000 single 
 Northern Territory capital city $700,000 home from 1 July 2026: within the $750,000 split cap | 2026-27 First Home Guarantee; Northern Territory: capital city, property value $700,000.00, loan $630,000.00, 2 borrowers, issued 1 July 2026 | Loan-to-value ratio 90.00%, eligible, deposit $70,000.00, price cap $750,000.00
 Exact 95% ratio before 1 July 2026: refused under the earlier ‘between’ wording | 2025-26 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 2 March 2026 | Refused: not computed: before 1 July 2026 s 29C(2)(i) and (2B)(c) required a ratio 'between' 80 and 95 per cent, which does not settle a ratio of exactly 95
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -88,7 +88,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/

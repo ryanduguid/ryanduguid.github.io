@@ -48,11 +48,24 @@ const tba = { file: 'assets/transfer-balance.mjs', test: 'scripts/transfer-balan
 const excess = { ...tba, file: 'assets/excess-contributions.mjs' };
 const tbaPage = { ...tba, file: 'assets/transfer-balance-result.mjs' };
 const pm = { file: 'assets/pension-minimum.mjs', test: 'scripts/pension-minimum.test.mjs' };
+const dz = { file: 'assets/downsizer.mjs', test: 'scripts/downsizer.test.mjs' };
 const rd = { file: 'assets/residency-days.mjs', test: 'scripts/residency-days.test.mjs' };
 const lr = { file: 'assets/lodgment-required.mjs', test: 'scripts/lodgment-required.test.mjs' };
 const wsDecimal = { file: 'assets/withholding-decimal.mjs', test: individualTest };
 const ws1 = { file: 'assets/withholding-schedule-1.mjs', test: individualTest };
 const ws = { file: 'assets/withholding-schedules.mjs', test: individualTest };
+const dbCap = { file: 'assets/defined-benefit-income-cap.mjs', test: 'scripts/defined-benefit-income-cap.test.mjs' };
+const fpUpp = { file: 'assets/foreign-pension-upp.mjs', test: 'scripts/foreign-pension-upp.test.mjs' };
+const schol = { file: 'assets/scholarship-exemption.mjs', test: 'scripts/scholarship-exemption.test.mjs' };
+const cryst = { file: 'assets/super-crystallisation.mjs', test: 'scripts/super-crystallisation.test.mjs' };
+const args = { file: 'assets/command-args.mjs', test: 'scripts/command-args.test.mjs' };
+const hi = { file: 'assets/help-indexation.mjs', test: 'scripts/help-indexation.test.mjs' };
+const cp = { file: 'assets/cgt-parcels.mjs', test: 'scripts/cgt-parcels.test.mjs' };
+const essMain = { file: 'assets/ess-discount.mjs', test: 'scripts/ess-discount.test.mjs' };
+const essCore = { ...essMain, file: 'assets/ess-core.mjs' };
+const essInput = { ...essMain, file: 'assets/ess-input.mjs' };
+const essDeferral = { ...essMain, file: 'assets/ess-deferral.mjs' };
+const essValuation = { ...essMain, file: 'assets/ess-valuation.mjs' };
 const money = { ...business, file: 'assets/money.mjs' };
 const division296 = { ...business, file: 'assets/division-296.mjs' };
 const div7a = { ...business, file: 'assets/div7a.mjs' };
@@ -75,12 +88,23 @@ const cgt = { ...business, file: 'assets/cgt.mjs' };
 const lsl = { ...business, file: 'assets/long-service-leave.mjs' };
 const salaryDividend = { ...business, file: 'assets/salary-dividend.mjs' };
 const soleTraderCompanyEngine = { ...business, file: 'assets/sole-trader-company.mjs' };
+const fbtReturnEngine = { ...business, file: 'assets/fbt-return.mjs' };
+const fbtInstalmentEngine = { ...business, file: 'assets/fbt-instalment.mjs' };
 const leaseEngine = { ...business, file: 'assets/lease.mjs' };
 const ftc = { ...business, file: 'assets/fuel-tax-credits.mjs' };
 const pools = { ...business, file: 'assets/depreciation-pools.mjs' };
 const rdOffset = { ...business, file: 'assets/rd-tax-offset.mjs' };
+const blackhole = { ...business, file: 'assets/blackhole-expenditure.mjs' };
+const statement = { ...business, file: 'assets/company-tax-statement.mjs' };
+const frcgw = { ...business, file: 'assets/foreign-resident-withholding.mjs' };
+const partnershipEngine = { ...business, file: 'assets/partnership-net-income.mjs' };
+const trustLosses = { ...business, file: 'assets/trust-loss-tests.mjs' };
 const casualOt = { ...business, file: 'assets/casual-overtime.mjs' };
 const contractor = { ...business, file: 'assets/contractor-employee.mjs' };
+const esicEngine = { ...business, file: 'assets/esic.mjs' };
+const rvfEngine = { ...business, file: 'assets/residential-vacancy-fee.mjs' };
+const aaPort = { ...business, file: 'assets/aa-port.mjs' };
+const plsl = { ...business, file: 'assets/portable-lsl-levy.mjs' };
 const invoice = { ...business, file: 'assets/tax-invoice.mjs' };
 const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
@@ -97,6 +121,9 @@ const payrollReconcile = { ...business, file: 'assets/payroll-tax-reconcile.mjs'
 const payrollReconcilePage = { ...business, file: 'assets/payroll-tax-reconcile-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
+const nrw = { ...business, file: 'assets/non-resident-withholding.mjs' };
+const endorsement = { ...business, file: 'assets/endorsement-review.mjs' };
+const identifiers = { ...business, file: 'assets/abn-acn-check.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
 const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
@@ -112,6 +139,9 @@ const prepaidEngine = { ...business, file: 'assets/prepayments.mjs' };
 const exciseEngine = { ...business, file: 'assets/alcohol-excise.mjs' };
 const deferredRev = { ...business, file: 'assets/deferred-revenue.mjs' };
 const impairment = { ...business, file: 'assets/impairment-test.mjs' };
+const motorDutyEngine = { ...business, file: 'assets/motor-vehicle-duty.mjs' };
+const insuranceDutyEngine = { ...business, file: 'assets/insurance-duty.mjs' };
+const vicPropertyEngine = { ...business, file: 'assets/vic-property-taxes.mjs' };
 const lct = { ...business, file: 'assets/luxury-car-tax.mjs' };
 const fhog = { ...business, file: 'assets/first-home-owner-grant.mjs' };
 const sbt = { ...business, file: 'assets/super-benefit-tax.mjs' };
@@ -129,6 +159,14 @@ const borrow = { ...business, file: 'assets/borrowing-expenses.mjs' };
 const wc = { ...business, file: 'assets/workers-compensation.mjs' };
 
 const MUTATIONS = [
+  { ...motorDutyEngine, name: 'Motor vehicle duty: a used ACT vehicle keeps its category', find: 'if (!isNew && index !== 0) index = 4;', replace: 'if (!isNew && index === 5) index = 4;' },
+  { ...motorDutyEngine, name: 'Motor vehicle duty: a part of $100 not charged', find: 'const lots = cmp(down, share) < 0 ? add(down, int(1)) : down;', replace: 'const lots = down;' },
+  { ...motorDutyEngine, name: 'Motor vehicle duty: WA 6.5% above $50,000 dropped', find: "percent = cmp(value, int(50000)) > 0 ? lit('6.5') : lit('2.75');", replace: "percent = lit('2.75');" },
+  { ...insuranceDutyEngine, name: 'Insurance duty: NSW Type C exemption reversed', find: "(parseDate(a)) ? /** @type {string} */ (b) : '0'", replace: "(parseDate(a)) ? '0' : /** @type {string} */ (b)" },
+  { ...insuranceDutyEngine, name: 'Insurance duty: cents rounded down', find: "return quantize(exact, -2, 'half_up');", replace: "return quantize(exact, -2, 'down');" },
+  { ...vicPropertyEngine, name: 'VRLT: 3% year charged at 2%', find: 'const index = !previous ? 0 : before ? 2 : 1;', replace: 'const index = !previous ? 0 : 1;' },
+  { ...vicPropertyEngine, name: 'WGT: negative uplifts counted', find: 'if (cmp(uplift, dec(0n)) > 0) taxable = add(taxable, uplift);', replace: 'taxable = add(taxable, uplift);' },
+  { ...vicPropertyEngine, name: 'WGT: 50% band above $500,000 dropped', find: 'cmp(taxable, dec(500000n)) < 0 ?', replace: 'true ?' },
   { ...levy, name: 'levy rate is 2.6%', find: 'LEVY_RATE_NUMERATOR = 27;', replace: 'LEVY_RATE_NUMERATOR = 26;' },
   { ...levy, name: 'formula B takes all of the aggregate', find: '(aggregate * 3) / 4', replace: '(aggregate * 4) / 4' },
   { ...levy, name: 'eligible wages take the lesser formula', find: 'Math.max(formulaA, formulaB)', replace: 'Math.min(formulaA, formulaB)' },
@@ -198,7 +236,9 @@ const MUTATIONS = [
   { ...business, name: 'FBT car operating cost stands when the statutory value is lower', find: 'Math.min(statutory, operating ?? statutory)', replace: '(operating ?? statutory)' },
   { ...business, name: 'FBT car contributions take the value below nil', find: 'Math.max(0, Number(ratioCents(numerator, denominator)) - payment)', replace: 'Number(ratioCents(numerator, denominator)) - payment' },
   { ...business, name: 'FBT car business use counts as private use', find: '(10000n - BigInt(', replace: '(0n + BigInt(' },
-  { ...business, name: 'FBT is worked on the taxable value, not the grossed-up value', find: 'ratioCents(grossedUp * BigInt', replace: 'ratioCents(BigInt(taxable) * BigInt' },
+  { ...business, name: 'FBT is worked on the taxable value, not the grossed-up value', find: 'ratioCents(exact * b, den * 10000n)', replace: 'ratioCents(BigInt(taxable) * b, 10000n)' },
+  { ...business, name: 'FBT car grosses Type 2 up at the 4-place rate 1.8868', find: ': [10000n, 10000n - b]', replace: ': [18868n, 10000n]' },
+  { ...business, name: 'FBT car grosses Type 1 up at the 4-place rate 2.0802', find: '[100000n * (b + 1000n), 11n * b * (10000n - b)]', replace: '[20802n, 10000n]' },
   { ...business, name: 'FBT car accepts nil operating costs', find: 'cents(car.costs) === 0', replace: 'cents(car.costs) < 0' },
   { ...business, name: 'FBT car accepts more days than the year has', find: 'max: yearDays, integer: true', replace: 'max: yearDays + 1, integer: true' },
   { ...fbt, name: 'FBT loan ignores the interest accrued', find: 'notional - least(accrued, notional)', replace: 'notional' },
@@ -920,6 +960,22 @@ const MUTATIONS = [
   { ...soleTraderCompanyEngine, name: 'sole trader against company lets the dividend exceed the profit after tax', find: 'if (takenOut - salary > afterTax) {', replace: 'if (takenOut - salary > taxable) {' },
   { ...soleTraderCompanyEngine, name: 'sole trader against company always applies the small business offset', find: 'offset: s.offset, studyLoan', replace: 'offset: true, studyLoan' },
   { ...soleTraderCompanyEngine, name: 'sole trader against company leaves out the super tax', find: 'const total = companyTaxed + salaryTax + topUp + superTax;', replace: 'const total = companyTaxed + salaryTax + topUp;' },
+  { ...fbtReturnEngine, name: 'FBT type 1 gross-up rate off by one in its divisor', find: 'const ONE = [57000n, 27401n];', replace: 'const ONE = [57000n, 27400n];' },
+  { ...fbtReturnEngine, name: 'FBT type 2 gross-up taken at 1 / 0.52', find: 'const TWO = [100n, 53n];', replace: 'const TWO = [100n, 52n];' },
+  { ...fbtReturnEngine, name: 'FBT payable at 45%', find: 'const item16 = round((item14a + item14b) * 47n, 100n);', replace: 'const item16 = round((item14a + item14b) * 45n, 100n);' },
+  { ...fbtReturnEngine, name: 'FBT item 14A not rounded to the dollar', find: 'const item14a = grossDollars(typeOneValue, ONE);', replace: 'const item14a = grossCents(typeOneValue, ONE);' },
+  { ...fbtReturnEngine, name: 'FBT rebate at 50%', find: 'round((item16 - item17) * 47n * rebatable, 100n * employer)', replace: 'round((item16 - item17) * 50n * rebatable, 100n * employer)' },
+  { ...fbtReturnEngine, name: 'FBT rebate not apportioned by rebatable days', find: 'round((item16 - item17) * 47n * rebatable, 100n * employer)', replace: 'round((item16 - item17) * 47n, 100n)' },
+  { ...fbtReturnEngine, name: 'FBT item 17 leaves out the amount over the cap', find: 'const item17 = round(caps.total * 47n, 100n);', replace: 'const item17 = 0n;' },
+  { ...fbtReturnEngine, name: 'FBT s 57A item 14C not rounded to the dollar', find: 'const item14c = round(caps.total, 100n) * 100n;', replace: 'const item14c = caps.total;' },
+  { ...fbtReturnEngine, name: 'FBT $5,000 entertainment cap ignored', find: 'if (over > 0n) over = max0(over - (packaged < ENTERTAINMENT_CAP ? packaged : ENTERTAINMENT_CAP));', replace: '' },
+  { ...fbtReturnEngine, name: 'FBT cap counts car parking and meal entertainment', find: 'const disregarded = (b) => b.excluded && (b.label === \'23N\' || b.label === \'23P\' || b.entertainment === \'not_salary_packaged\');', replace: 'const disregarded = (b) => false;' },
+  { ...fbtReturnEngine, name: 'FBT reportable amount from $1,000', find: 'const THRESHOLD = 200000n;', replace: 'const THRESHOLD = 100000n;' },
+  { ...fbtReturnEngine, name: 'FBT reportable amount counts excluded benefits', find: 'const individual = sum(own.filter((b) => !b.excluded).map((b) => b.reportable));', replace: 'const individual = sum(own.map((b) => b.reportable));' },
+  { ...fbtReturnEngine, name: 'FBT item 22 credit not given', find: 'if (item19 < instalments) labels[22] = fbtMoney(instalments - item19);', replace: '' },
+  { ...fbtInstalmentEngine, name: 'FBT instalment share truncated', find: 'const share = (2n * estimate * FRACTIONS[quarter - 1] + 4n) / 8n;', replace: 'const share = (2n * estimate * FRACTIONS[quarter - 1]) / 8n;' },
+  { ...fbtInstalmentEngine, name: 'FBT instalment earlier credits not netted', find: 'const formula = share - (paid - credits);', replace: 'const formula = share - paid;' },
+  { ...fbtInstalmentEngine, name: 'FBT instalment excess not credited at 6B', find: 'const credit = formula < 0n ? -formula : 0n;', replace: 'const credit = 0n;' },
 
   { ...surcharges, name: 'the FIRB lower fee applies at $75,000', find: 'value < 75000 ?', replace: 'value <= 75000 ?' },
   { ...surcharges, name: 'an exact million pays the next FIRB step', find: 'Math.floor((value - 1) / f.constant)', replace: 'Math.floor(value / f.constant)' },
@@ -1250,6 +1306,67 @@ const MUTATIONS = [
   { ...rdOffset, name: 'R&D deduction amount not subtracted', find: 'const income = offset - adjusted[6] - deduction;', replace: 'const income = offset - adjusted[6];' },
   { ...rdOffset, name: 'R&D clawback income over the offset year rate', find: 'ratioCents(income, presentRate * 1000n)', replace: 'ratioCents(income, e.rate * 1000n)' },
   { ...rdOffset, name: 'R&D clawback below the threshold allowed', find: 'if (clawback !== 0n && e.notional - clawback < THRESHOLD) {', replace: 'if (false) {' },
+  { ...blackhole, name: 'Blackhole spread over 4 years', find: 'const FIVE = d(\'5\');', replace: 'const FIVE = d(\'4\');' },
+  { ...blackhole, name: 'Blackhole taxable purpose ignored', find: 'const deductible = excluded ? ZERO : mul(it.amount, it.share);', replace: 'const deductible = excluded ? ZERO : it.amount;' },
+  { ...blackhole, name: 'Blackhole fifth year dropped', find: 'if (later >= 0) deduction = fifth;', replace: 'if (later > 0) deduction = fifth;' },
+  { ...blackhole, name: 'Blackhole start-up cost deducted in later years too', find: 'deduction = it.incurred === year ? deductible : ZERO;', replace: 'deduction = deductible;' },
+  { ...blackhole, name: 'Blackhole s 40-880(4)(b) ignored', find: 'item.excludedBy.push(NOT_CONNECTED);', replace: 'void NOT_CONNECTED;' },
+  { ...blackhole, name: 'Blackhole s 40-880(7) ignored', find: 'if (!f.flag(\'within_reasonable_time\', \'s 40-880(7) limits expenditure on a proposed business\')) item.excludedBy.push(NOT_REASONABLE_TIME);', replace: 'f.flag(\'within_reasonable_time\', \'s 40-880(7) limits expenditure on a proposed business\');' },
+  { ...blackhole, name: 'Blackhole goodwill lifts no exclusion', find: 'if (labels.includes(label) && !(goodwill && (label === \'5(d)\' || label === \'5(f)\'))) item.excludedBy.push(citation);', replace: 'if (labels.includes(label)) item.excludedBy.push(citation);' },
+  { ...blackhole, name: 'Blackhole 2019-20 expenditure allowed', find: 'const FIRST_INCURRED = 2020;', replace: 'const FIRST_INCURRED = 2019;' },
+  { ...statement, name: 'Statement losses not limited by the excess', find: 'const cap = least(floor(available - fromNei), floor(excess));', replace: 'const cap = floor(available - fromNei);' },
+  { ...statement, name: 'Statement net exempt income absorbs no losses', find: 'const neiLeft = excess === 0n ? 0n : floor(nei - floor(-excess));', replace: 'const neiLeft = 0n;' },
+  { ...statement, name: 'Statement failed loss test deducted', find: 'else if (test === \'failed\') found = [false, \'s 165-10 ITAA 1997: not deductible\'];', replace: 'else if (test === \'failed\') found = [true, \'s 165-10 ITAA 1997: not deductible\'];' },
+  { ...statement, name: 'Statement losses deducted newest first', find: '.sort((a, b) => a.year - b.year);', replace: '.sort((a, b) => b.year - a.year);' },
+  { ...statement, name: 'Statement excess refundable offsets not refunded', find: 'const i = floor(e - t3);', replace: 'const i = 0n;' },
+  { ...statement, name: 'Statement PAYG instalments not credited', find: 'const s = t5 + g - h - i - k;', replace: 'const s = t5 + g - h - i;' },
+  { ...statement, name: 'Statement carry back not capped at the franking balance', find: 'const offset = least(total, balance);', replace: 'const offset = total;' },
+  { ...statement, name: 'Statement carry back not capped at the unused liability', find: 'const component = least(sum, cap);', replace: 'const component = sum;' },
+  { ...statement, name: 'Statement carry back for 2025-26', find: 'else if (fy === 2027) permanent = true;', replace: 'else if (fy >= 2026) permanent = true;' },
+  { ...statement, name: 'Statement carry back ignores net exempt income', find: 'const reduced = floor(p.amount - nei);', replace: 'const reduced = p.amount;' },
+  { ...statement, name: 'Statement 2020-21 at 25%', find: 'const rateText = bre ? (fy <= 2020 ? \'0.275\' : fy === 2021 ? \'0.260\' : \'0.250\') : \'0.300\';', replace: 'const rateText = bre ? (fy <= 2020 ? \'0.275\' : \'0.250\') : \'0.300\';' },
+  { ...frcgw, name: "FRCGW 15% from 2025", find: "const FIFTEEN_FROM = '2025-01-01';", replace: "const FIFTEEN_FROM = '2026-01-01';" },
+  { ...frcgw, name: "FRCGW option fee not taken off the base", find: "const base = sub(costBase, option);", replace: "const base = costBase;" },
+  { ...frcgw, name: "FRCGW $750,000 threshold inclusive", find: "cmp(marketValue, d(threshold)) < 0", replace: "cmp(marketValue, d(threshold)) <= 0" },
+  { ...frcgw, name: "FRCGW clearance certificate withholds", find: "x.kind === 'clearance_certificate' ? [d('0'), 'clearance certificate: nil']", replace: "x.kind === 'clearance_certificate' ? [full, 'clearance certificate: nil']" },
+  { ...frcgw, name: "FRCGW variation applies above its maximum", find: "cmp(salePrice, /** @type {any} */ (x.maximum)) > 0 ? [full,", replace: "false ? [full," },
+  { ...frcgw, name: "FRCGW rounding cent not shared", find: "if (cmp(left, d('0')) <= 0) break;", replace: "break;" },
+  { ...partnershipEngine, name: "Partnership excluded deductions counted", find: "const counted = sub(deductions, excluded);", replace: "const counted = deductions;" },
+  { ...partnershipEngine, name: "Partnership left-over cent dropped", find: "    if (isZero(left)) break;\n    parts[i] = add(parts[i], cent);", replace: "    break;\n    parts[i] = add(parts[i], cent);" },
+  { ...partnershipEngine, name: "Partnership non-resident allowed without Australian income", find: "if (residency === 'non_resident' && australian !== true) {", replace: "if (false) {" },
+  { ...trustLosses, name: "Trust pattern test at 50% passes", find: "results.push(cmp(total, d('50')) > 0);", replace: "results.push(cmp(total, d('50')) >= 0);" },
+  { ...trustLosses, name: "Trust income injection applies to a super fund", find: "const exempt = para === 's 272-100(b)' ||", replace: "const exempt = false &&" },
+  { ...trustLosses, name: "Trust absent individual not counted at nil", find: "const p = other.get(name) ?? d('0');", replace: "const p = other.get(name) ?? d('100');" },
+  { ...nrw, name: "NRW interest at the treaty rate", find: "const regRate = type === 'interest' ? /** @type {Dec} */ (parseDec(DOMESTIC.interest)) : applied;", replace: "const regRate = applied;" },
+  { ...nrw, name: "NRW cents kept in the payment", find: "const used = wholeDollars(base);", replace: "const used = base;" },
+  { ...nrw, name: "NRW franked part not taken off", find: "  return sub(payment, exemptParts);", replace: "  return payment;" },
+  { ...nrw, name: "NRW section 12-300 cap ignored", find: "withholding: cmp(cap, reg) < 0 ? cap : reg", replace: "withholding: reg" },
+  { ...nrw, name: "NRW already withheld not taken off the cap", find: "const left = sub(mul(applied, base), already);", replace: "const left = mul(applied, base);" },
+  { ...nrw, name: "NRW treaty rate above the domestic rate accepted", find: "cmp(parsed, max) <= 0", replace: "true" },
+  { ...esicEngine, name: "ESIC offset at 25%", find: "c: 20n, e: -2", replace: "c: 25n, e: -2" },
+  { ...esicEngine, name: "ESIC $200,000 cap ignored", find: "value: cmp(room, gross.value) < 0 ? room : gross.value }", replace: "value: gross.value }" },
+  { ...esicEngine, name: "ESIC income limit of $200,000 exceeded", find: "cmp(income, int(200_000)) <= 0", replace: "cmp(income, int(200_000)) < 0" },
+  { ...esicEngine, name: "ESIC item 7 counted with item 6", find: "if (seen[5]) seen[6] = false;", replace: "if (false) seen[6] = false;" },
+  { ...esicEngine, name: "ESIC 6-year route expenses of $1 million refused", find: "cmp(money(v.expenses_three_prior_years), int(1_000_000)) <= 0", replace: "cmp(money(v.expenses_three_prior_years), int(1_000_000)) < 0" },
+  { ...esicEngine, name: "ESIC money receivable left out of the retail limit", find: "retailLimit(w, paid, add(add(paid, receivable), nonCash));", replace: "retailLimit(w, paid, add(paid, nonCash));" },
+  { ...rvfEngine, name: "Vacancy fee not doubled from 9 April 2024", find: "const multiplier = p.start >= APRIL_2024 ? 2 : 1;", replace: "const multiplier = 1;" },
+  { ...rvfEngine, name: "Vacancy fee due at exactly 183 days", find: "else if (occupied >= 183)", replace: "else if (occupied > 183)" },
+  { ...rvfEngine, name: "Vacancy fee established dwelling not tripled", find: "const whole = wholeFee(p.basis, consideration, schedule, triple);", replace: "const whole = wholeFee(p.basis, consideration, schedule, 1);" },
+  { ...rvfEngine, name: "Vacancy fee exact million multiple not reduced", find: "=== 0 ? floored - 1n : floored", replace: "=== 0 ? floored : floored" },
+  { ...rvfEngine, name: "Vacancy fee residential cap ignored", find: "const capped = single > BigInt(s.cap) ? BigInt(s.cap) : single;", replace: "const capped = single;" },
+  { ...rvfEngine, name: "Vacancy fee share rounded down", find: "quantize(mul(whole.value, share), -2, 'half-up')", replace: "quantize(mul(whole.value, share), -2, 'down')" },
+  { ...rvfEngine, name: "Vacancy fee late return not deemed liable", find: "else if (!lodged) status = 'deemed_liable_late_return';", replace: "else if (false) status = 'deemed_liable_late_return';" },
+  { ...aaPort, name: "AA port nil sum loses its sign", find: "s: x === 0n ? a.s && b.s : x < 0n", replace: "s: x < 0n" },
+  { ...aaPort, name: "AA port amounts at 3 decimal places", find: "v.e < -2)", replace: "v.e < -3)" },
+  { ...plsl, name: "Portable LSL NSW construction rate of 0.3%", find: "[d('250000'), d('0.0025')]", replace: "[d('250000'), d('0.003')]" },
+  { ...plsl, name: "Portable LSL NSW construction rounded half up", find: "quantize(mul(cost, applied), 0, 'down')", replace: "quantize(mul(cost, applied), 0, 'half-up')" },
+  { ...plsl, name: "Portable LSL 50 cents rounded up", find: "d('0.5')) > 0 ?", replace: "d('0.5')) >= 0 ?" },
+  { ...plsl, name: "Portable LSL Queensland levy due below $150,000", find: "cmp(cost, threshold) < 0 ? nil(id, below)", replace: "cmp(cost, threshold) <= 0 ? nil(id, below)" },
+  { ...plsl, name: "Portable LSL NT projects over $5 billion calculated", find: "if (cmp(cost, upper) > 0) {", replace: "if (cmp(cost, upper) > 1) {" },
+  { ...plsl, name: "Portable LSL Tasmania on-time rate of 2.5%", find: "? ['0.018', '1.8% discounted", replace: "? ['0.025', '1.8% discounted" },
+  { ...plsl, name: "Portable LSL wage levy rounded down", find: "value: quantize(mul(wages, applied), -2, 'half-up')", replace: "value: quantize(mul(wages, applied), -2, 'down')" },
+  { ...plsl, name: "Portable LSL Coal LSL fields accepted", find: "rejectPresent(v, COAL_FIELDS, context);", replace: "void COAL_FIELDS;" },
+  { ...plsl, name: "Portable LSL NSW community services 1.7% in 2025-26", find: "? ['0.013', '1.3% transitional", replace: "? ['0.017', '1.3% transitional" },
   { ...contractor, name: 'Contractor labour of exactly half counted as principally', find: 'const principally = 2 * labour > fee;', replace: 'const principally = 2 * labour >= fee;' },
   { ...contractor, name: 'Contractor right to delegate ignored', find: 'personal: !e.delegate,', replace: 'personal: true,' },
   { ...contractor, name: 'Contractor result contract ignored', find: 'notResult: !e.result,', replace: 'notResult: true,' },
@@ -1316,6 +1433,14 @@ const MUTATIONS = [
   { ...exciseEngine, name: 'Excise draught from 48 litres exclusive', find: 'const middle = container >= 8000n && container <= 48000n;', replace: 'const middle = container >= 8000n && container < 48000n;' },
   { ...exciseEngine, name: 'Excise remission cap $350,000 in 2026-27', find: "year >= '2026-27' ? 40000000n : 35000000n", replace: '35000000n' },
   { ...exciseEngine, name: 'Excise litres not truncated to 0.1', find: 'const amount = (tenths * rateCents(rate)) / 10n;', replace: 'const amount = (g.lal * rateCents(rate)) / 1000000000n;' },
+  { ...endorsement, name: 'Endorsement review never needs action', find: 'else if (failed.length) status = ACTION_NEEDED;', replace: 'else if (false) status = ACTION_NEEDED;' },
+  { ...endorsement, name: 'Endorsement review lets a no to a condition continue', find: 'if (failed.some((q) => q.outcome === NOT_ENTITLED)) status = NOT_ENTITLED;', replace: 'if (false) status = NOT_ENTITLED;' },
+  { ...endorsement, name: 'Endorsement review accepts an extra answer', find: 'if (given.size !== questions.length) throw bad;', replace: 'if (given.size < questions.length) throw bad;' },
+  { ...endorsement, name: 'Endorsement review ends entitlement for wrong receipts', find: '\'a receipt for\', ACTION_NEEDED, RECEIPTS)', replace: '\'a receipt for\', NOT_ENTITLED, RECEIPTS)' },
+  { ...identifiers, name: 'ABN with a first digit of 0 passes', find: 'd[0] !== 0\n      && ', replace: '' },
+  { ...identifiers, name: 'ABN passes on a remainder of 1', find: '% 89 === 0', replace: '% 89 === 1' },
+  { ...identifiers, name: 'ACN check digit of 10 not set to 0', find: '% 10)) % 10 === d[8]', replace: '% 10)) === d[8]' },
+  { ...identifiers, name: 'ABN or ACN with hyphens removed', find: 'if (c !== \' \' && (c < \'0\' || c > \'9\')) return null;', replace: 'if (c !== \' \' && c !== \'-\' && (c < \'0\' || c > \'9\')) return null;' },
   { ...gstAdjustments, name: 'GST creditable purpose threshold counted as over it', find: 'cmp(value, d(finance ? \'10000\' : \'1000\')) <= 0', replace: 'cmp(value, d(finance ? \'10000\' : \'1000\')) < 0' },
   { ...gstAdjustments, name: 'GST 5 adjustment periods at $5,000 or less', find: 'const [low, lowCount] = finance ? [\'50000\', 1] : [\'5000\', 2];', replace: 'const [low, lowCount] = finance ? [\'50000\', 1] : [\'5000\', 5];' },
   { ...gstAdjustments, name: 'GST $500,000 given 5 adjustment periods', find: 'cmp(value, d(\'500000\')) < 0 ? 5 : 10', replace: 'cmp(value, d(\'500000\')) <= 0 ? 5 : 10' },
@@ -1580,6 +1705,23 @@ const MUTATIONS = [
   { ...pm, name: 'pension age to 149', find: "whole(input.get('age'), 150)", replace: "whole(input.get('age'), 149)" },
   { ...pm, name: 'pension form counts to 29 June', find: 'Date.UTC(second, 5, 30)', replace: 'Date.UTC(second, 5, 29)' },
   { ...pm, name: 'pension page principal is the balance', find: 'rows, principal: 4, note', replace: 'rows, principal: 0, note' },
+  { ...pm, name: 'pension TTR maximum rounded half up', find: 'String(balance / 10n % 100n)', replace: 'String((balance + 5n) / 10n % 100n)' },
+  { ...pm, name: 'pension TTR flag not checked', find: "if (typeof ttr !== 'boolean') refuse", replace: 'if (false) refuse' },
+  { ...pm, name: 'pension TTR maximum always shown', find: '...(ttr ? { maximum_payment', replace: '...(true ? { maximum_payment' },
+  { ...dz, name: 'downsizer at 54', find: 'met: age >= 55', replace: 'met: age >= 54' },
+  { ...dz, name: 'downsizer 91 days', find: 'days <= 90 || longer', replace: 'days <= 91 || longer' },
+  { ...dz, name: 'downsizer longer period ignored', find: 'days <= 90 || longer', replace: 'days <= 90' },
+  { ...dz, name: 'downsizer contract before 1 July 2018', find: "contract >= '2018-07-01'", replace: "contract >= '2018-06-30'" },
+  { ...dz, name: 'downsizer $300,001 limit', find: 'PERSON_LIMIT = 30000000n', replace: 'PERSON_LIMIT = 30000100n' },
+  { ...dz, name: 'downsizer covers when ineligible', find: 'const covered = eligible ?', replace: 'const covered = true ?' },
+  { ...dz, name: 'downsizer proceeds limit ignored', find: 'least(least(made, ownRoom), proceedsRoom)', replace: 'least(made, ownRoom)' },
+  { ...dz, name: 'downsizer settlement after contribution taken', find: 'if (made < settled) {', replace: 'if (false) {' },
+  { ...cp, name: 'CGT parcels 12 months counting the day bought', find: 'const start = acquired + 1;', replace: 'const start = acquired;' },
+  { ...cp, name: 'CGT parcels share rounding down', find: '(2n * amount * part + whole) / (2n * whole)', replace: '(amount * part) / whole' },
+  { ...cp, name: 'CGT parcels last first out', find: 'nth(parcels, a).acquired - nth(parcels, b).acquired || a - b', replace: 'nth(parcels, b).acquired - nth(parcels, a).acquired || a - b' },
+  { ...cp, name: 'CGT parcels losses against discount gains first', find: 'const lo = min(og, cl);', replace: 'const lo = min(og, 0n);' },
+  { ...cp, name: 'CGT parcels indexation date open', find: 'parcel.acquired <= INDEXATION_LAST_DAY', replace: 'parcel.acquired < INDEXATION_LAST_DAY' },
+  { ...cp, name: 'CGT parcels company discount', find: 'discount: !s.company &&', replace: 'discount: true &&' },
   { ...rd, name: 'residency one-half enough', find: 'Math.floor(yearDays / 2) + 1', replace: 'Math.floor(yearDays / 2)' },
   { ...rd, name: 'residency exception on the abode alone', find: 'usualOutside && !intends', replace: 'usualOutside' },
   { ...rd, name: 'residency departure day not counted', find: 'Math.min(to, last) - first + 1', replace: 'Math.min(to, last) - first' },
@@ -1588,6 +1730,16 @@ const MUTATIONS = [
   { ...rd, name: 'residency treaty refusal dropped', find: 'metBy.length > 0 && elsewhere', replace: 'false' },
   { ...rd, name: 'residency scope not needed', find: "if (input.get('scope_confirmed') !== true) refuse", replace: 'if (false) refuse' },
   { ...rd, name: 'residency form blank departure is 29 June', find: '`${start + 1}-06-30`', replace: '`${start + 1}-06-29`' },
+  { ...hi, name: 'HELP 2025 reduction not applied', find: 'const base = reduce ? (before * 8n) / 10n : before;', replace: 'const base = before;' },
+  { ...hi, name: 'HELP group total not cut to dollars', find: 'total += (sum / 1000000n) * 1000000n;', replace: 'total += sum;' },
+  { ...hi, name: 'HELP cents kept on the debt', find: 'const accumulated = ((former + current) / 1000000n) * 1000000n;', replace: 'const accumulated = former + current;' },
+  { ...hi, name: 'HELP current debts indexed', find: 'const former = (base * factor) / 1000n;', replace: 'const former = ((base + current) * factor) / 1000n;' },
+  { ...hi, name: 'HELP 1 June 2025 debt not reduced', find: 'if (on >= from && on <= to) {', replace: 'if (on >= from && on < to) {' },
+  { ...hi, name: 'HELP repayment of 31 May refused', find: "[date('06-01', y - 1), date('05-31', y)]", replace: "[date('06-01', y - 1), date('05-30', y)]" },
+  { ...hi, name: 'HELP repayments allowed to exceed the debt', find: 'if (before < 0n || currentNet < 0n) {', replace: 'if (false) {' },
+  { ...hi, name: "HELP early payment goes to the year's own debts first", find: 'const toIndexed = proposed < w.before ? proposed : w.before;', replace: 'const toIndexed = 0n;' },
+  { ...hi, name: 'HELP 3 decimal places taken', find: 'if (fraction.length > 2) return null;', replace: 'if (fraction.length > 3) return null;' },
+  { ...hi, name: 'HELP location-preferred taken', find: 'if (input.location_preferred) refuse(', replace: 'if (false) refuse(' },
   { ...rd, name: 'residency page principal is the count', find: 'rows: table, principal: 3, note', replace: 'rows: table, principal: 0, note' },
   { ...lr, name: 'lodgment threshold inclusive', find: "taxable.cents > centsOf(18200), `taxable income", replace: "taxable.cents >= centsOf(18200), `taxable income" },
   { ...lr, name: 'lodgment part-year $395 a month', find: 'const sum = 13464 + 395 * resident.months', replace: 'const sum = 13464 + 394 * resident.months' },
@@ -1762,6 +1914,43 @@ const MUTATIONS = [
   { ...payrollReconcile, name: 'Payroll tax reconcile Vic drops COVID surcharge', find: 'const totalCents = taxCents + scCents + scCents;', replace: 'const totalCents = taxCents + scCents;' },
   { ...payrollReconcile, name: 'Payroll tax reconcile WA deducts prior refunds field', find: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'sa', 'tas', 'act', 'nt'];", replace: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];" },
   { ...payrollReconcilePage, name: 'Payroll tax reconcile page skips periodic levy in Qld', find: "if (place === 'qld') call.periodic_levy = value('periodic-levy').trim() || '0.00';", replace: "if (place === 'qld' && value('periodic-levy').trim()) call.periodic_levy = value('periodic-levy').trim();" },
+  { ...dbCap, name: 'DB cap not rounded up', find: 'days)))), true)', replace: 'days)))), false)' },
+  { ...dbCap, name: 'DB cap pro-rating drops the first day', find: 'add(exact(1n), exact(BigInt(after)))', replace: 'exact(BigInt(after))' },
+  { ...dbCap, name: 'DB cap not reduced by other income', find: 'max(exact(0n), sub(unreduced, other))', replace: 'unreduced' },
+  { ...dbCap, name: 'DB assessable at the whole excess', find: "['assessable_income', mul(excess, exact(1n, 2n))]", replace: "['assessable_income', excess]" },
+  { ...dbCap, name: 'DB offset reduction leaves out untaxed elements', find: 'sub(add(taxed, untaxed), cap)', replace: 'sub(taxed, cap)' },
+  { ...dbCap, name: 'DB 2025-26 cap from $1.9 million', find: "['2025-26', 2000000n]", replace: "['2025-26', 1900000n]" },
+  { ...fpUpp, name: 'UPP residual value ignored', find: 'div(mul(share, sub(price, residual)), years)', replace: 'div(mul(share, price), years)' },
+  { ...fpUpp, name: 'UPP excluded amount not capped at the pension', find: 'const excluded = min(first.value, annuity);', replace: 'const excluded = first.value;' },
+  { ...fpUpp, name: 'UPP share ignored', find: "if (total === undefined) return exact(1n);", replace: 'return exact(1n);' },
+  { ...fpUpp, name: 'UPP UK rate 10%', find: 'exact(8n, 100n)', replace: 'exact(10n, 100n)' },
+  { ...fpUpp, name: 'UPP Dutch rate 20%', find: 'mul(annuity, exact(1n, 4n))', replace: 'mul(annuity, exact(1n, 5n))' },
+  { ...fpUpp, name: 'UPP commuted allowed', find: "if (flag(input.get('commuted'), 'commuted')) refuse", replace: "if (false) refuse" },
+  { ...schol, name: 'Scholarship employment condition ignored', find: 'const met = [facts[0], !facts[1], !facts[2], facts[3]];', replace: 'const met = [facts[0], true, !facts[2], facts[3]];' },
+  { ...schol, name: 'Scholarship full-time test ignored', find: 'const met = [facts[0], !facts[1], !facts[2], facts[3]];', replace: 'const met = [true, !facts[1], !facts[2], facts[3]];' },
+  { ...schol, name: 'Scholarship Commonwealth payment allowed', find: "if (commonwealth !== 'none') refuse", replace: 'if (false) refuse' },
+  { ...cryst, name: 'Crystallisation 30 June 1983 left out', find: 'Math.max(0, BEFORE - start + 1)', replace: 'Math.max(0, BEFORE - start)' },
+  { ...cryst, name: 'Crystallisation lesser test dropped', find: 'const chosen = min(byDays, sub(base, undeducted));', replace: 'const chosen = byDays;' },
+  { ...cryst, name: 'Crystallisation CGT exempt left in the base', find: 'const base = sub(sub(sub(value, concessional), invalidity), cgt);', replace: 'const base = sub(sub(value, concessional), invalidity);' },
+  { ...cryst, name: 'Crystallisation undeducted left out of the segment', find: 'add(add(add(add(concessional, invalidity), undeducted), cgt), pre)', replace: 'add(add(add(concessional, invalidity), cgt), pre)' },
+  { ...args, name: 'Decimal steps keep 41 digits', find: 'if (top / bottom >= ten(40))', replace: 'if (top / bottom >= ten(41))' },
+  { ...essMain, name: 'ESS reduction not capped at $1,000', find: '? ZERO : (cmp(cap, eligible) < 0 ? cap : eligible);', replace: '? ZERO : eligible;' },
+  { ...essMain, name: 'ESS income test limit exclusive', find: 'cmp(adjusted, lit(RATES.income_test_limit)) > 0', replace: 'cmp(adjusted, lit(RATES.income_test_limit)) >= 0' },
+  { ...essMain, name: 'ESS start-up 15% discount test dropped', find: 'const market = held.right === null ? cmp(discount, mul(lit(RATES.start_up_discount_limit), held.value)) <= 0', replace: 'const market = held.right === null ? true' },
+  { ...essMain, name: 'ESS salary sacrifice $5,000 exclusive', find: 'cmp(total, lit(RATES.salary_sacrifice_limit)) <= 0]', replace: 'cmp(total, lit(RATES.salary_sacrifice_limit)) < 0]' },
+  { ...essMain, name: 'ESS real risk still eligible for the reduction', find: 'const eligible = c.nonDiscriminatory && !c.realRisk && further(c);', replace: 'const eligible = c.nonDiscriminatory && further(c);' },
+  { ...essMain, name: 'ESS forfeiture excluded despite a protecting condition', find: 'notAChoice && !f.protectsAgainstFall && ', replace: 'notAChoice && ' },
+  { ...essDeferral, name: 'ESS 30-day rule takes 31 days', find: 'f.disposed - base <= 30', replace: 'f.disposed - base <= 31' },
+  { ...essDeferral, name: 'ESS cessation point kept from 1 July 2022', find: 'return point[0] < on(CESSATION_ENDS) ? point :', replace: 'return true ? point :' },
+  { ...essDeferral, name: 'ESS 15-year point a day late', find: '[[addMonths(acquired, 180) - 1,', replace: '[[addMonths(acquired, 180),' },
+  { ...essDeferral, name: 'ESS deferred amount below nil', find: 'amount = cmp(int(0), gain) > 0 ? int(0) : gain;', replace: 'amount = gain;' },
+  { ...essValuation, name: 'ESS period on a row bound takes the higher row', find: 'last <= addMonths(day, months)', replace: 'last < addMonths(day, months)' },
+  { ...essValuation, name: 'ESS excess over 110% rounded half up', find: "quantize(sub(calculation, int(110)), 0, 'down')", replace: "quantize(sub(calculation, int(110)), 0, 'half_up')" },
+  { ...essValuation, name: 'ESS table value not compared with intrinsic', find: 'cmp(tabled, intrinsic) > 0 ? tabled : intrinsic', replace: 'tabled' },
+  { ...essCore, name: 'ESS cents rounded half down', find: "rounding === 'half_up' && (v.c % p) * 2n >= p", replace: "rounding === 'half_up' && (v.c % p) * 2n > p" },
+  { ...essCore, name: 'ESS division tie rounded to odd', find: 'q % 2n === 1n', replace: 'q % 2n === 0n' },
+  { ...essInput, name: 'ESS 3 decimal places taken', find: 'v.e < -2 ||', replace: 'v.e < -3 ||' },
+  { ...essInput, name: 'ESS acquisitions before 1 July 2015 taken', find: "if (acquired < on('2015-07-01')) {", replace: 'if (false) {' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1779,6 +1968,7 @@ const SHARED = [
   '.well-known/llms.txt', '_layouts/calculator.html', 'scripts/form-fields.mjs', 'scripts/fbt-engine-differential.json',
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/age-pension-engine-differential.json',
+  'scripts/fbt-return-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
   'scripts/book-to-tax-engine-differential.json',
@@ -1796,8 +1986,17 @@ const SHARED = [
   'scripts/government-super-engine-differential.json',
   'scripts/transfer-balance-engine-differential.json',
   'scripts/pension-minimum-engine-differential.json',
+  'scripts/downsizer-engine-differential.json',
   'scripts/residency-days-engine-differential.json',
   'scripts/lodgment-required-engine-differential.json',
+  'scripts/defined-benefit-income-cap-engine-differential.json',
+  'scripts/foreign-pension-upp-engine-differential.json',
+  'scripts/scholarship-exemption-engine-differential.json',
+  'scripts/super-crystallisation-engine-differential.json',
+  'scripts/super-income-cases.mjs',
+  'scripts/help-indexation-engine-differential.json',
+  'scripts/cgt-parcels-engine-differential.json',
+  'scripts/ess-discount-engine-differential.json',
   'scripts/concessional-catch-up-engine-differential.json',
   'scripts/unused-leave-engine-differential.json',
   'scripts/franking-account-engine-differential.json',
@@ -1805,8 +2004,15 @@ const SHARED = [
   'scripts/luxury-car-tax-engine-differential.json',
   'scripts/depreciation-pools-engine-differential.json',
   'scripts/rd-tax-offset-engine-differential.json',
+  'scripts/blackhole-expenditure-engine-differential.json',
+  'scripts/company-tax-statement-engine-differential.json',
+  'scripts/s40-880-company-statement-edge-cases.json',
   'scripts/instant-asset-write-off-engine-differential.json',
   'scripts/leave-provisions-engine-differential.json',
+  'scripts/foreign-resident-withholding-engine-differential.json',
+  'scripts/foreign-resident-withholding-authorities.json',
+  'scripts/partnership-net-income-engine-differential.json',
+  'scripts/trust-loss-tests-engine-differential.json',
   'scripts/gst-adjustments-engine-differential.json',
   'scripts/help-to-buy-engine-differential.json',
   'scripts/home-guarantee-engine-differential.json',
@@ -1824,12 +2030,19 @@ const SHARED = [
   'scripts/deferred-revenue-engine-differential.json',
   'scripts/impairment-test-engine-differential.json',
   'scripts/consolidation-eliminations-engine-differential.json',
+  'scripts/motor-vehicle-duty-engine-differential.json',
+  'scripts/insurance-duty-engine-differential.json',
+  'scripts/vic-property-taxes-engine-differential.json',
+  'scripts/non-resident-withholding-engine-differential.json',
+  'scripts/esic-engine-differential.json',
+  'scripts/residential-vacancy-fee-engine-differential.json',
+  'scripts/portable-lsl-levy-engine-differential.json',
   'scripts/ato-penalties-interest-engine-differential.json',
   'scripts/borrowing-expenses-engine-differential.json',
   'scripts/wine-equalisation-tax-engine-differential.json',
   'scripts/rental-property-engine-differential.json',
   'scripts/psi-test-engine-differential.json',
-  '_includes/duty-jurisdictions.html', '_includes/finance-fields.html',
+  '_includes/cgt-parcels.html', '_includes/duty-jurisdictions.html', '_includes/finance-fields.html',
   '_data/payday_super_business_days.json', 'scripts/payg-withholding-sample.json',
   'scripts/payg-withholding-sample-2020.json', 'scripts/payg-withholding-sample-2024.json',
   'scripts/super-benefit-tax-engine-differential.json',
@@ -1841,7 +2054,8 @@ const SHARED = [
 
 const TEST_FILES = [
   levy.test, business.test, individualTest,
-  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, rd.test, lr.test,
+  'scripts/aa-ports.test.mjs',
+  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, dz.test, rd.test, essMain.test, cp.test, lr.test, dbCap.test, fpUpp.test, schol.test, cryst.test, args.test, hi.test,
   'scripts/net-medical-expenses.test.mjs',
   'scripts/foreign-income.test.mjs',
   'scripts/part-year-resident.test.mjs',

@@ -17,6 +17,7 @@ import { impairmentTestTool } from './webmcp-impairment-test.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
 import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
+import { fbtInstalmentTool, fbtReturnTool } from './webmcp-fbt-return.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -221,7 +222,8 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
  *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
- *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate
+ *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
+ *   | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS' | 'fbtInstalment' | 'FBT_REASONS'>} calculate
  */
 export function businessCohortETools(kit, calculate) {
   return {
@@ -239,5 +241,7 @@ export function businessCohortETools(kit, calculate) {
     'deferred-revenue': deferredRevenueTool(kit, calculate),
     'impairment-test': impairmentTestTool(kit, calculate),
     'tofa-accruals': tofaAccrualsTool(kit, calculate),
+    'fbt-return': fbtReturnTool(kit, calculate.fbtReturn, calculate.ITEM_23, calculate.FBT_EMPLOYER_KINDS),
+    'fbt-instalment': fbtInstalmentTool(kit, calculate.fbtInstalment, calculate.FBT_REASONS),
   };
 }

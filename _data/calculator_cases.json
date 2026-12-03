@@ -156,14 +156,14 @@
   "fbt-car": {
     "checked": "2026-11-19",
     "function": "fbtCar",
-    "example": "A {call.0.cost} car, not an exempt electric car, {call.0.reduced=false:with its base value not yet reduced by a third for age}, available for private use on {call.0.days|n} of {call.1.days|n} days, with {call.0.contribution} of employee contributions{call.0.accessories=0: and no accessories}, has a {result.taxableValue} statutory formula taxable value. At the {call.1.grossUp|n} {call.1.grossUp=2.0802:type 1} gross-up rate and {call.1.fbtRate|n}% FBT rate as at {checked}, it carries {result.fbt} of FBT.",
+    "example": "A {call.0.cost} car, not an exempt electric car, {call.0.reduced=false:with its base value not yet reduced by a third for age}, available for private use on {call.0.days|n} of {call.1.days|n} days, with {call.0.contribution} of employee contributions{call.0.accessories=0: and no accessories}, has a {result.taxableValue} statutory formula taxable value. At the {call.1.type=1:type 1} gross-up rate and {call.1.fbtRate|n}% FBT rate as at {checked}, it carries {result.fbt} of FBT.",
     "rows": [
-      {"case": "The ATO’s statutory formula example 28, to the cent", "input": "Statutory formula; cost price $60,000.00, 182 of 365 days, contributions $1,000.00, gross-up 2.0802", "call": [{"method": "statutory", "cost": "60000", "accessories": "0", "reduced": false, "days": "182", "costs": "0", "businessUse": "0", "contribution": "1000"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"statutory": 4983.56, "taxableValue": 4983.56, "grossedUp": 10366.8, "fbt": 4872.4}, "output": "Statutory formula value $4,983.56, taxable value $4,983.56, grossed-up value $10,366.80, FBT $4,872.40"},
-      {"case": "The ATO’s operating cost example 31, beside a fictional $50,000 cost price", "input": "Operating cost $19,580.00 at 75% business use; cost price $50,000.00, 365 of 365 days, contributions $2,000.00, gross-up 2.0802", "call": [{"method": "operating", "cost": "50000", "accessories": "0", "reduced": false, "days": "365", "costs": "19580", "businessUse": "75", "contribution": "2000"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"operating": 2895, "statutory": 8000, "taxableValue": 2895}, "output": "Operating cost value $2,895.00, statutory formula value $8,000.00, taxable value $2,895.00"},
-      {"case": "A lower statutory value replaces the operating cost value", "input": "Operating cost $30,000.00 at 0% business use; cost price $20,000.00, 365 of 365 days, contributions $0.00, gross-up 2.0802", "call": [{"method": "operating", "cost": "20000", "accessories": "0", "reduced": false, "days": "365", "costs": "30000", "businessUse": "0", "contribution": "0"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"operating": 30000, "statutory": 4000, "taxableValue": 4000}, "output": "Operating cost value $30,000.00, statutory formula value $4,000.00, taxable value $4,000.00"},
-      {"case": "The ATO’s example 23: a third off the cost price, none off later accessories", "input": "Statutory formula; cost price $39,000.00 plus $4,000.00 accessories, held 4 years, 365 of 365 days, contributions $0.00, gross-up 1.8868", "call": [{"method": "statutory", "cost": "39000", "accessories": "4000", "reduced": true, "days": "365", "costs": "0", "businessUse": "0", "contribution": "0"}, {"days": "365", "grossUp": "1.8868", "fbtRate": "47"}], "result": {"baseValue": 30000, "statutory": 6000, "grossedUp": 11320.8, "fbt": 5320.78}, "output": "Base value $30,000.00, statutory formula value $6,000.00, grossed-up value $11,320.80, FBT $5,320.78"},
-      {"case": "Contributions above the value leave nil", "input": "Statutory formula; cost price $10,000.00, 365 of 365 days, contributions $3,000.00, gross-up 2.0802", "call": [{"method": "statutory", "cost": "10000", "accessories": "0", "reduced": false, "days": "365", "costs": "0", "businessUse": "0", "contribution": "3000"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "result": {"statutory": 0, "taxableValue": 0, "fbt": 0}, "output": "Statutory formula value $0.00, taxable value $0.00, FBT $0.00"},
-      {"case": "More days than the FBT year are refused", "input": "Statutory formula; cost price $10,000.00, 366 of 365 days, contributions $0.00, gross-up 2.0802", "call": [{"method": "statutory", "cost": "10000", "accessories": "0", "reduced": false, "days": "366", "costs": "0", "businessUse": "0", "contribution": "0"}, {"days": "365", "grossUp": "2.0802", "fbtRate": "47"}], "refused": "Enter a whole number between 0 and 365.", "output": "Refused: enter a whole number between 0 and 365"},
+      {"case": "The ATO’s statutory formula example 28, to the cent", "input": "Statutory formula; cost price $60,000.00, 182 of 365 days, contributions $1,000.00, Type 1 gross-up", "call": [{"method": "statutory", "cost": "60000", "accessories": "0", "reduced": false, "days": "182", "costs": "0", "businessUse": "0", "contribution": "1000"}, {"days": "365", "type": "1", "fbtRate": "47"}], "result": {"statutory": 4983.56, "taxableValue": 4983.56, "grossedUp": 10366.88, "fbt": 4872.43}, "output": "Statutory formula value $4,983.56, taxable value $4,983.56, grossed-up value $10,366.88, FBT $4,872.43"},
+      {"case": "The ATO’s operating cost example 31, beside a fictional $50,000 cost price", "input": "Operating cost $19,580.00 at 75% business use; cost price $50,000.00, 365 of 365 days, contributions $2,000.00, Type 1 gross-up", "call": [{"method": "operating", "cost": "50000", "accessories": "0", "reduced": false, "days": "365", "costs": "19580", "businessUse": "75", "contribution": "2000"}, {"days": "365", "type": "1", "fbtRate": "47"}], "result": {"operating": 2895, "statutory": 8000, "taxableValue": 2895}, "output": "Operating cost value $2,895.00, statutory formula value $8,000.00, taxable value $2,895.00"},
+      {"case": "A lower statutory value replaces the operating cost value", "input": "Operating cost $30,000.00 at 0% business use; cost price $20,000.00, 365 of 365 days, contributions $0.00, Type 1 gross-up", "call": [{"method": "operating", "cost": "20000", "accessories": "0", "reduced": false, "days": "365", "costs": "30000", "businessUse": "0", "contribution": "0"}, {"days": "365", "type": "1", "fbtRate": "47"}], "result": {"operating": 30000, "statutory": 4000, "taxableValue": 4000}, "output": "Operating cost value $30,000.00, statutory formula value $4,000.00, taxable value $4,000.00"},
+      {"case": "The ATO’s example 23: a third off the cost price, none off later accessories", "input": "Statutory formula; cost price $39,000.00 plus $4,000.00 accessories, held 4 years, 365 of 365 days, contributions $0.00, Type 2 gross-up", "call": [{"method": "statutory", "cost": "39000", "accessories": "4000", "reduced": true, "days": "365", "costs": "0", "businessUse": "0", "contribution": "0"}, {"days": "365", "type": "2", "fbtRate": "47"}], "result": {"baseValue": 30000, "statutory": 6000, "grossedUp": 11320.75, "fbt": 5320.75}, "output": "Base value $30,000.00, statutory formula value $6,000.00, grossed-up value $11,320.75, FBT $5,320.75"},
+      {"case": "Contributions above the value leave nil", "input": "Statutory formula; cost price $10,000.00, 365 of 365 days, contributions $3,000.00, Type 1 gross-up", "call": [{"method": "statutory", "cost": "10000", "accessories": "0", "reduced": false, "days": "365", "costs": "0", "businessUse": "0", "contribution": "3000"}, {"days": "365", "type": "1", "fbtRate": "47"}], "result": {"statutory": 0, "taxableValue": 0, "fbt": 0}, "output": "Statutory formula value $0.00, taxable value $0.00, FBT $0.00"},
+      {"case": "More days than the FBT year are refused", "input": "Statutory formula; cost price $10,000.00, 366 of 365 days, contributions $0.00, Type 1 gross-up", "call": [{"method": "statutory", "cost": "10000", "accessories": "0", "reduced": false, "days": "366", "costs": "0", "businessUse": "0", "contribution": "0"}, {"days": "365", "type": "1", "fbtRate": "47"}], "refused": "Enter a whole number between 0 and 365.", "output": "Refused: enter a whole number between 0 and 365"},
       {"case": "A published worked example: Cleancut’s electric car, $72,000 before GST, first held and used on 1 July 2025, is exempt", "function": "fbtEvExemption", "input": "Battery electric, current employee, first held and used 2025-07-01, first retail sale 2025-07-01 at $79,200.00; FBT year ending 31 March 2027", "call": [{"vehicle": "battery", "currentEmployee": true, "firstUsed": "2025-07-01", "firstSale": "2025-07-01", "lctValue": "79200", "otherSupply": false}, {"ended": "2027"}], "result": {"exempt": true, "saleYear": "2025-26", "threshold": 91387}, "output": "Exempt, sale in 2025-26, threshold $91,387.00"},
       {"case": "The ATO’s example: John’s car, held from 15 June 2022 but first used on 5 July 2022, is exempt", "function": "fbtEvExemption", "input": "Battery electric, current employee, first held and used 2022-07-05, first retail sale 2022-06-15 at $60,000.00; FBT year ending 31 March 2027", "call": [{"vehicle": "battery", "currentEmployee": true, "firstUsed": "2022-07-05", "firstSale": "2022-06-15", "lctValue": "60000", "otherSupply": false}, {"ended": "2027"}], "result": {"exempt": true, "saleYear": "2021-22", "threshold": 79659}, "output": "Exempt, sale in 2021-22, threshold $79,659.00"},
       {"case": "The ATO’s example: Shelly’s car, first used on 1 April 2022, is not exempt for its later owner", "function": "fbtEvExemption", "input": "Battery electric, current employee, first held and used 2022-04-01, first retail sale 2022-04-01 at $60,000.00; FBT year ending 31 March 2027", "call": [{"vehicle": "battery", "currentEmployee": true, "firstUsed": "2022-04-01", "firstSale": "2022-04-01", "lctValue": "60000", "otherSupply": false}, {"ended": "2027"}], "result": {"exempt": false, "saleYear": "2021-22", "threshold": 79659}, "output": "Not exempt, sale in 2021-22, threshold $79,659.00"},
@@ -708,7 +708,7 @@
     ]
   },
   "company-tax": {
-    "checked": "2026-11-18",
+    "checked": "2026-11-26",
     "function": "companyTax",
     "example": "As at {checked}, a company with {call.0.turnover} of aggregated turnover and {call.0.passive} of passive income in {call.0.assessable} of assessable income is a base rate entity, so pays {result.tax} of tax at {result.rate|n}% on {call.0.taxable} of taxable income.",
     "rows": [
@@ -1078,7 +1078,7 @@
     ]
   },
   "cgt": {
-    "checked": "2026-11-19",
+    "checked": "2026-12-04",
     "function": "capitalGain",
     "example": "A {call.0.kind=investment:rental property} bought on {call.0.acquired} and sold on {call.0.event} for {call.0.proceeds}, with a {result.costBase} cost base, gives a {call.0.resident=yes:resident} {call.0.entity=individual:individual} a {result.gain} capital gain and, after the discount, a {result.net} net capital gain. The individual {call.0.currentLosses=0:has no capital losses in the year}{call.0.priorLosses=0: or carried forward}.",
     "rows": [
@@ -1405,6 +1405,200 @@
       {"case":"One cent more than the inventory: refused","input":"2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3","call":[{"parent":{"name":"P Ltd","lines":[{"account":"Cash","class":"asset","amount":"46000.00"},{"account":"Investment in S Ltd","class":"asset","amount":"80000.00"},{"account":"Receivable from S Ltd","class":"asset","amount":"10000.00"},{"account":"Inventory","class":"asset","amount":"30000.00"},{"account":"Share capital","class":"equity","amount":"100000.00"},{"account":"Retained earnings","class":"equity","amount":"50000.00"},{"account":"Sales","class":"income","amount":"160000.00"},{"account":"Cost of sales","class":"expense","amount":"120000.00"},{"account":"Income tax expense","class":"expense","amount":"24000.00"}]},"subsidiaries":[{"name":"S Ltd","lines":[{"account":"Cash","class":"asset","amount":"33000.00"},{"account":"Inventory","class":"asset","amount":"15000.00"},{"account":"Plant","class":"asset","amount":"80000.00"},{"account":"Payable to P Ltd","class":"liability","amount":"10000.00"},{"account":"Share capital","class":"equity","amount":"60000.00"},{"account":"Retained earnings","class":"equity","amount":"30000.00"},{"account":"Sales","class":"income","amount":"100000.00"},{"account":"Cost of sales","class":"expense","amount":"60000.00"},{"account":"Income tax expense","class":"expense","amount":"12000.00"}],"ownership":"0.8","investment_account":"Investment in S Ltd","consideration":"80000.00","nci_at_acquisition":"20000.00","equity_at_acquisition":[{"account":"Share capital","amount":"60000.00"},{"account":"Retained earnings","amount":"20000.00"}]}],"intra_group_balances":[{"receivable":{"entity":"P Ltd","account":"Receivable from S Ltd"},"payable":{"entity":"S Ltd","account":"Payable to P Ltd"},"amount":"10000.00"}],"intra_group_transactions":[{"income":{"entity":"S Ltd","account":"Sales"},"expense":{"entity":"P Ltd","account":"Cost of sales"},"amount":"40000.00"}],"unrealised_profits":[{"seller":"S Ltd","buyer":"P Ltd","inventory_account":"Inventory","cost_of_sales_account":"Cost of sales","profit":"30000.01","income_tax_account":"Income tax expense","deferred_tax_account":"Deferred tax asset"}],"tax_rate":"0.3","acquired_in_period":false,"fair_value_adjustments":false,"previously_held_interest":false,"ownership_changed":false,"intra_group_dividends":false,"year":"2025-26","scope_confirmed":true}],"refused":"P Ltd's Inventory holds 30000.00 left to eliminate, less than 30000.01.","output":"Refused: P Ltd's Inventory holds 30000.00 left to eliminate, less than 30000.01"}
     ]
   },
+  "blackhole-expenditure": {
+    "checked": "2026-11-26",
+    "function": "businessCapitalExpenditure",
+    "example": "In {call.0.year}, a {call.0.items.0.business=current:current} business's {call.0.items.0.amount} of capital expenditure from {call.0.items.0.incurred_in}, {call.0.items.0.taxable_purpose|%} for a taxable purpose, and {call.0.items.1.amount} of start-up {call.0.items.1.start_up_expense=advice_or_services:advice} for a {call.0.items.1.business=proposed:proposed} business{call.0.items.1.entity_test=small_business_entity: by a small business entity} give a {result.totalDeduction} deduction under section 40-880. That is a fifth of the taxable purpose share of the first and all of the second at once, out of {result.deductibleExpenditure} deductible in all, leaving {result.remaining} for later years.",
+    "rows": [
+      {
+        "case": "The page’s example: $10,000 at 80% spread from 2023-24 and a $2,500 start-up cost deducted at once",
+        "input": "2025-26; item 1: $10,000.00 incurred in 2023-24 for your business, 80% taxable purpose; item 2: $2,500.00 incurred in 2025-26 for a proposed business, 100% taxable purpose, a start-up cost",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "10000",
+                "incurred_in": "2023-24",
+                "capital": true,
+                "business": "current",
+                "taxable_purpose": "0.8",
+                "exclusions": []
+              },
+              {
+                "amount": "2500",
+                "incurred_in": "2025-26",
+                "capital": true,
+                "business": "proposed",
+                "carried_on_by": "you",
+                "within_reasonable_time": true,
+                "start_up_expense": "advice_or_services",
+                "entity_test": "small_business_entity",
+                "taxable_purpose": "1",
+                "exclusions": []
+              }
+            ],
+            "year": "2025-26",
+            "scope_confirmed": true
+          }
+        ],
+        "result": {
+          "totalDeduction": 4100,
+          "deductibleExpenditure": 10500,
+          "remaining": 3200
+        },
+        "output": "Deduction $4,100.00, deductible expenditure $10,500.00, left for later years $3,200.00"
+      },
+      {
+        "case": "Another entity’s former business, not in connection with your assessable income: nothing to deduct (s 40-880(4)(b))",
+        "input": "2025-26; item 1: $8,000.00 incurred in 2025-26 for a former business of another entity, 100% taxable purpose",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "8000",
+                "incurred_in": "2025-26",
+                "capital": true,
+                "business": "former",
+                "carried_on_by": "another_entity",
+                "assessable_income_connection": false,
+                "taxable_purpose": "1",
+                "exclusions": []
+              }
+            ],
+            "year": "2025-26",
+            "scope_confirmed": true
+          }
+        ],
+        "result": {
+          "totalDeduction": 0,
+          "deductibleExpenditure": 0,
+          "remaining": 0
+        },
+        "output": "Deduction $0.00, deductible expenditure $0.00, left for later years $0.00"
+      },
+      {
+        "case": "A start-up cost by an entity that meets none of the s 40-880(2A)(c) tests is spread over 5 years",
+        "input": "2025-26; item 1: $5,000.00 incurred in 2024-25 for a proposed business, 100% taxable purpose, a start-up cost",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "5000",
+                "incurred_in": "2024-25",
+                "capital": true,
+                "business": "proposed",
+                "carried_on_by": "you",
+                "within_reasonable_time": true,
+                "start_up_expense": "government_fees",
+                "entity_test": "none",
+                "taxable_purpose": "1",
+                "exclusions": []
+              }
+            ],
+            "year": "2025-26",
+            "scope_confirmed": true
+          }
+        ],
+        "result": {
+          "totalDeduction": 1000,
+          "deductibleExpenditure": 5000,
+          "remaining": 3000
+        },
+        "output": "Deduction $1,000.00, deductible expenditure $5,000.00, left for later years $3,000.00"
+      },
+      {
+        "case": "Expenditure preserving goodwill: s 40-880(6) lifts the s 40-880(5)(d) exclusion",
+        "input": "2026-27; item 1: $3,000.00 incurred in 2026-27 for your business, 100% taxable purpose, excluded by section 40-880(5)(d)",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "3000",
+                "incurred_in": "2026-27",
+                "capital": true,
+                "business": "current",
+                "taxable_purpose": "1",
+                "exclusions": [
+                  "5(d)"
+                ],
+                "goodwill_right": true
+              }
+            ],
+            "year": "2026-27",
+            "scope_confirmed": true
+          }
+        ],
+        "result": {
+          "totalDeduction": 600,
+          "deductibleExpenditure": 3000,
+          "remaining": 2400
+        },
+        "output": "Deduction $600.00, deductible expenditure $3,000.00, left for later years $2,400.00"
+      },
+      {
+        "case": "The fifth year: $20,000 incurred in 2021-22 leaves nothing after 2025-26",
+        "input": "2025-26; item 1: $20,000.00 incurred in 2021-22 for your business, 50% taxable purpose",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "20000",
+                "incurred_in": "2021-22",
+                "capital": true,
+                "business": "current",
+                "taxable_purpose": "0.5",
+                "exclusions": []
+              }
+            ],
+            "year": "2025-26",
+            "scope_confirmed": true
+          }
+        ],
+        "result": {
+          "totalDeduction": 2000,
+          "deductibleExpenditure": 10000,
+          "remaining": 0
+        },
+        "output": "Deduction $2,000.00, deductible expenditure $10,000.00, left for later years $0.00"
+      },
+      {
+        "case": "Part of a depreciating asset’s cost is refused: Division 40 deducts it (s 40-880(5)(a))",
+        "input": "2025-26; item 1: $1,000.00 incurred in 2025-26 for your business, 100% taxable purpose, excluded by section 40-880(5)(a)",
+        "call": [
+          {
+            "items": [
+              {
+                "amount": "1000",
+                "incurred_in": "2025-26",
+                "capital": true,
+                "business": "current",
+                "taxable_purpose": "1",
+                "exclusions": [
+                  "5(a)"
+                ]
+              }
+            ],
+            "year": "2025-26",
+            "scope_confirmed": true
+          }
+        ],
+        "refused": "item 1: s 40-880(5)(a) excludes expenditure that forms part of the cost of a depreciating asset; it is deducted as the asset's decline in value under Division 40 (s 40-25, with its cost under Subdivision 40-C), which this worksheet does not work out.",
+        "output": "Refused: item 1: s 40-880(5)(a) excludes expenditure that forms part of the cost of a depreciating asset; it is deducted as the asset's decline in value under Division 40 (s 40-25, with its cost under Subdivision 40-C), which this worksheet does not work out"
+      }
+    ]
+  },
+  "fbt-return": {
+    "checked": "2026-11-27",
+    "function": "fbtReturnTotals",
+    "example": "In the {call.0.year_ended|n} FBT year, benefits with taxable values of {call.0.benefits.0.taxable_value} and {call.0.benefits.1.taxable_value} {call.0.benefits.0.gst_type=type_1:that carry a GST credit, type 1,} and {call.0.benefits.2.taxable_value} and {call.0.benefits.3.taxable_value} {call.0.benefits.2.gst_type=type_2:that do not, type 2,} gross up to a fringe benefits taxable amount of {result.taxableAmount}, so the FBT payable is {result.payable}.",
+    "rows": [
+      {"case":"The ATO’s examples 2 and 4: a car and school fees reported, meal entertainment and remote area rent excluded","input":"FBT year ended 31 March 2026, a taxable employer; A 23A type 1 $10,000.00; staff 23P type 1 $1,000.00 excluded; B 23E type 2 $6,000.00; C 23E type 2 $3,000.00 excluded","call":[{"year_ended":2026,"benefits":[{"employee":"A","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"10000","employee_contribution":"0","taxable_value":"10000"},{"employee":"staff","label":"23P","gst_type":"type_1","excluded":true,"gross_taxable_value":"1000","employee_contribution":"0","taxable_value":"1000"},{"employee":"B","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000","employee_contribution":"0","taxable_value":"6000"},{"employee":"C","label":"23E","gst_type":"type_2","excluded":true,"gross_taxable_value":"3000","employee_contribution":"0","taxable_value":"3000"}]}],"result":{"taxableAmount":39863,"payable":18735.61},"output":"fringe benefits taxable amount $39,863.00, tax payable $18,735.61"},
+      {"case":"The ATO’s NFP worked example 1: a rebatable employer’s rebate after the $30,000 caps","input":"FBT year ended 31 March 2026, a rebatable employer, rebatable on 365 of 365 days, instalments reported $16,000.00; Mark 23A type 1 $14,000.00; Sam 23A type 1 $15,000.00; Mark 23L type 2 $5,500.00 salary packaged entertainment; Sam 23L type 2 $2,295.00 salary packaged entertainment; Mark 23E type 2 $6,000.00; Sam 23E type 2 $6,000.00; Employee 3 23E type 2 $6,000.00; Employee 4 23E type 2 $6,000.00; Employee 5 23E type 2 $6,000.00; Employee 6 23E type 2 $6,000.00; Employee 7 23E type 2 $6,000.00; Employee 8 23E type 2 $6,000.00; Employee 9 23E type 2 $6,000.00; Employee 10 23E type 2 $6,000.00","call":[{"year_ended":2026,"employer_kind":"rebatable","rebatable_days":365,"employer_days":365,"instalments_reported":"16000.00","benefits":[{"employee":"Mark","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"14000.00","employee_contribution":"0.00","taxable_value":"14000.00"},{"employee":"Sam","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"15000.00","employee_contribution":"0.00","taxable_value":"15000.00"},{"employee":"Mark","label":"23L","gst_type":"type_2","excluded":false,"gross_taxable_value":"5500.00","employee_contribution":"0.00","taxable_value":"5500.00","entertainment":"salary_packaged"},{"employee":"Sam","label":"23L","gst_type":"type_2","excluded":false,"gross_taxable_value":"2295.00","employee_contribution":"0.00","taxable_value":"2295.00","entertainment":"salary_packaged"},{"employee":"Mark","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Sam","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 3","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 4","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 5","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 6","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 7","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 8","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 9","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"},{"employee":"Employee 10","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"6000.00","employee_contribution":"0.00","taxable_value":"6000.00"}]}],"result":{"taxableAmount":188241,"payable":53152.27,"due":37152.27},"output":"fringe benefits taxable amount $188,241.00, tax payable $53,152.27, payment due $37,152.27"},
+      {"case":"The ATO’s NFP worked example 2: a public benevolent institution pays FBT only over the $30,000 cap","input":"FBT year ended 31 March 2026, a public benevolent institution, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded","call":[{"year_ended":2026,"employer_kind":"public_benevolent_institution","instalments_reported":"16000.00","benefits":[{"employee":"Louise","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"2000.00","employee_contribution":"0.00","taxable_value":"2000.00"},{"employee":"Louise","label":"23L","gst_type":"type_2","excluded":false,"gross_taxable_value":"5000.00","employee_contribution":"0.00","taxable_value":"5000.00","entertainment":"salary_packaged"},{"employee":"Wendy","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"25000.00","employee_contribution":"0.00","taxable_value":"25000.00"},{"employee":"Wendy","label":"23E","gst_type":"type_2","excluded":true,"gross_taxable_value":"15000.00","employee_contribution":"0.00","taxable_value":"15000.00","entertainment":"not_salary_packaged"}]}],"result":{"taxableAmount":22005,"payable":10342.35,"credit":5657.65},"output":"fringe benefits taxable amount $22,005.00, tax payable $10,342.35, credit due $5,657.65"},
+      {"case":"The ATO’s NFP worked example 3: a public hospital and the $17,000 cap","input":"FBT year ended 31 March 2026, a public hospital, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded","call":[{"year_ended":2026,"employer_kind":"public_hospital","instalments_reported":"16000.00","benefits":[{"employee":"Louise","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"2000.00","employee_contribution":"0.00","taxable_value":"2000.00"},{"employee":"Louise","label":"23L","gst_type":"type_2","excluded":false,"gross_taxable_value":"5000.00","employee_contribution":"0.00","taxable_value":"5000.00","entertainment":"salary_packaged"},{"employee":"Wendy","label":"23A","gst_type":"type_1","excluded":false,"gross_taxable_value":"25000.00","employee_contribution":"0.00","taxable_value":"25000.00"},{"employee":"Wendy","label":"23E","gst_type":"type_2","excluded":true,"gross_taxable_value":"15000.00","employee_contribution":"0.00","taxable_value":"15000.00","entertainment":"not_salary_packaged"}]}],"result":{"taxableAmount":35005,"payable":16452.35,"due":452.35},"output":"fringe benefits taxable amount $35,005.00, tax payable $16,452.35, payment due $452.35"},
+      {"case":"Instalments above the year’s FBT: a credit at item 22","input":"FBT year ended 31 March 2026, a taxable employer, instalments reported $59,736.75; A 23D type 1 $40,779.82; C 23E type 2 $19,244.81","call":[{"year_ended":2026,"instalments_reported":"59736.75","benefits":[{"employee":"A","label":"23D","gst_type":"type_1","excluded":false,"gross_taxable_value":"40779.82","employee_contribution":"0.00","taxable_value":"40779.82"},{"employee":"C","label":"23E","gst_type":"type_2","excluded":false,"gross_taxable_value":"19244.81","employee_contribution":"0.00","taxable_value":"19244.81"}]}],"result":{"taxableAmount":121142,"payable":56936.74,"credit":2800.01},"output":"fringe benefits taxable amount $121,142.00, tax payable $56,936.74, credit due $2,800.01"}
+    ]
+  },
   "contractor-employee": {
     "checked": "2026-11-26",
     "function": "contractorEmployee",
@@ -1654,6 +1848,147 @@
       {"case":"Pension $1,000 short of its 5% minimum without a stated exception loses ECPI exemption","input":"2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00","call":[{"accounts":[{"label":"Member A","kind":"account_based_pension","opening_balance":"400000","age":70,"transactions":[{"date":"2025-12-31","type":"pension_payment","amount":"19000"}]},{"label":"Member B","kind":"accumulation","opening_balance":"200000","transactions":[{"date":"2025-07-01","type":"concessional_contribution","amount":"20000"}]}],"net_earnings":"30000","income_tax":"4500","allocation_method":"daily_weighted_balance","year":"2025-26","scope_confirmed":true}],"result":{"net_earnings":"30000.00","income_tax":"4500.00","contributions_tax":"3000.00","earnings_tax":"1500.00","opening_balances":"600000.00","closing_balances":"626500.00"},"output":"net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00"},
       {"case":"Stated minimum pension payment exception preserves retirement-phase exemption on shortfall","input":"2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00","call":[{"accounts":[{"label":"Member A","kind":"account_based_pension","opening_balance":"400000","age":70,"minimum_exception":true,"transactions":[{"date":"2025-12-31","type":"pension_payment","amount":"19000"}]},{"label":"Member B","kind":"accumulation","opening_balance":"200000","transactions":[{"date":"2025-07-01","type":"concessional_contribution","amount":"20000"}]}],"net_earnings":"30000","income_tax":"4500","allocation_method":"daily_weighted_balance","year":"2025-26","scope_confirmed":true}],"result":{"net_earnings":"30000.00","income_tax":"4500.00","contributions_tax":"3000.00","earnings_tax":"1500.00","opening_balances":"600000.00","closing_balances":"626500.00"},"output":"net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00"},
       {"case":"TRIS member aged 64 on 1 July reaches 65 mid-year: refused","input":"2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00","call":[{"accounts":[{"label":"Member C","kind":"transition_to_retirement","opening_balance":"300000","age":64,"transactions":[{"date":"2025-12-31","type":"pension_payment","amount":"12000"}]}],"net_earnings":"15000","income_tax":"2250","allocation_method":"daily_weighted_balance","year":"2025-26","scope_confirmed":true}],"refused":"account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet.","output":"Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet"}
+    ]
+  },
+  "foreign-resident-withholding": {
+    "checked": "2026-11-27",
+    "function": "frcgwFigures",
+    "example": "When {call.0.asset=taxable_australian_real_property:taxable Australian real property} is bought on {call.0.acquisition_date} for {call.0.sale_price}, the purchaser pays the ATO {result.amountPayable} at settlement on a withholding base of {result.withholdingBase}. The vendors hold {call.0.vendors.0.interest|n}% and {call.0.vendors.1.interest|n}% interests, {call.0.vendors.0.document=none:one with no clearance certificate or variation} and {call.0.vendors.1.document=variation:the other with a variation to} {call.0.vendors.1.rate|%}.",
+    "rows": [
+      {"case":"The page’s example: 2 vendors, one with a notice of variation at 5%","input":"Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00","call":[{"payment":"capital_gains","acquisition_date":"2026-03-15","asset":"taxable_australian_real_property","market_value":"1200000","cost_base_first_element":"1200000","option_payments":"0","sale_price":"1200000","vendors":[{"interest":"50","document":"none"},{"interest":"50","document":"variation","rate":"0.05","maximum_price":"1250000"}],"exclusion":null,"class_variation_to_nil":false,"year":"2025-26","scope_confirmed":true}],"result":{"withholdingBase":1200000,"amountPayable":120000,"nilReason":null},"output":"Withholding base $1,200,000.00, amount to pay the ATO $120,000.00, withholding applies"},
+      {"case":"A contract in June 2024: 12.5% of the price","input":"Contract 2024-06-01; taxable Australian real property, market value $900,000.00, purchase price $900,000.00; vendor 1: interest 1, no clearance certificate or variation","call":[{"payment":"capital_gains","acquisition_date":"2024-06-01","asset":"taxable_australian_real_property","market_value":"900000","cost_base_first_element":"900000","option_payments":"0","sale_price":"900000","vendors":[{"interest":"1","document":"none"}],"exclusion":null,"class_variation_to_nil":false,"year":"2023-24","scope_confirmed":true}],"result":{"withholdingBase":900000,"amountPayable":112500,"nilReason":null},"output":"Withholding base $900,000.00, amount to pay the ATO $112,500.00, withholding applies"},
+      {"case":"A contract in October 2024 with a market value under $750,000 is excluded","input":"Contract 2024-10-01; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation","call":[{"payment":"capital_gains","acquisition_date":"2024-10-01","asset":"taxable_australian_real_property","market_value":"700000","cost_base_first_element":"700000","option_payments":"0","sale_price":"700000","vendors":[{"interest":"1","document":"none"}],"exclusion":null,"class_variation_to_nil":false,"year":"2024-25","scope_confirmed":true}],"result":{"withholdingBase":700000,"amountPayable":0,"nilReason":"excluded transaction: market value under $750,000 (s 14-215(1)(a), acquisitions before 1 January 2025)"},"output":"Withholding base $700,000.00, amount to pay the ATO $0.00, nothing to withhold: excluded transaction: market value under $750,000 (s 14-215(1)(a), acquisitions before 1 January 2025)"},
+      {"case":"From 1 January 2025 there is no threshold: 15% of $700,000","input":"Contract 2025-01-01; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation","call":[{"payment":"capital_gains","acquisition_date":"2025-01-01","asset":"taxable_australian_real_property","market_value":"700000","cost_base_first_element":"700000","option_payments":"0","sale_price":"700000","vendors":[{"interest":"1","document":"none"}],"exclusion":null,"class_variation_to_nil":false,"year":"2024-25","scope_confirmed":true}],"result":{"withholdingBase":700000,"amountPayable":105000,"nilReason":null},"output":"Withholding base $700,000.00, amount to pay the ATO $105,000.00, withholding applies"},
+      {"case":"An exercised option: the option fee comes off the base","input":"Contract 2026-01-10; taxable Australian real property, market value $800,000.00, purchase price $800,000.00, option fee $20,000.00; vendor 1: interest 1, no clearance certificate or variation","call":[{"payment":"capital_gains","acquisition_date":"2026-01-10","asset":"taxable_australian_real_property","market_value":"800000","cost_base_first_element":"800000","option_payments":"20000","sale_price":"800000","vendors":[{"interest":"1","document":"none"}],"exclusion":null,"class_variation_to_nil":false,"year":"2025-26","scope_confirmed":true}],"result":{"withholdingBase":780000,"amountPayable":117000,"nilReason":null},"output":"Withholding base $780,000.00, amount to pay the ATO $117,000.00, withholding applies"},
+      {"case":"Every vendor gave a clearance certificate","input":"Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, a clearance certificate; vendor 2: interest 50, a clearance certificate","call":[{"payment":"capital_gains","acquisition_date":"2026-03-15","asset":"taxable_australian_real_property","market_value":"1200000","cost_base_first_element":"1200000","option_payments":"0","sale_price":"1200000","vendors":[{"interest":"50","document":"clearance_certificate"},{"interest":"50","document":"clearance_certificate"}],"exclusion":null,"class_variation_to_nil":false,"year":"2025-26","scope_confirmed":true}],"result":{"withholdingBase":1200000,"amountPayable":0,"nilReason":"every vendor gave a clearance certificate: s 14-210(1) applies to none (s 14-210(2))"},"output":"Withholding base $1,200,000.00, amount to pay the ATO $0.00, nothing to withhold: every vendor gave a clearance certificate: s 14-210(1) applies to none (s 14-210(2))"},
+      {"case":"A variation whose maximum sale price is below the sale price gives the full rate","input":"Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 1, a notice of variation at 5% up to $1,000,000.00","call":[{"payment":"capital_gains","acquisition_date":"2026-03-15","asset":"taxable_australian_real_property","market_value":"1200000","cost_base_first_element":"1200000","option_payments":"0","sale_price":"1200000","vendors":[{"interest":"1","document":"variation","rate":"0.05","maximum_price":"1000000"}],"exclusion":null,"class_variation_to_nil":false,"year":"2025-26","scope_confirmed":true}],"result":{"withholdingBase":1200000,"amountPayable":180000,"nilReason":null},"output":"Withholding base $1,200,000.00, amount to pay the ATO $180,000.00, withholding applies"}
+    ]
+  },
+  "partnership-net-income": {
+    "checked": "2026-11-27",
+    "function": "partnershipNetIncome",
+    "example": "A partnership with {call.0.assessable_income} of assessable income and {call.0.deductions} of deductions, {call.0.excluded_deductions} of them not counted under section 90, counts {result.deductions_counted} of deductions and has a net income of {result.net_income}, shared by partners with {call.0.partners.0.interest_percentage|n}%, {call.0.partners.1.interest_percentage|n}% and {call.0.partners.2.interest_percentage|n}% interests.",
+    "rows": [
+      {"case":"The page’s example: $10,000 of the deductions under section 290-150 or Division 36 left out","input":"2025-26; assessable income $250,000.00, deductions $130,000.00 ($10,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20%","call":[{"financial_year":2026,"assessable_income":"250000","deductions":"130000","excluded_deductions":"10000","exempt_income":"0","non_assessable_non_exempt_income":"0","all_income_from_australian_sources":true,"partners":[{"name":"Alex","residency":"resident","interest_percentage":"50"},{"name":"Sam","residency":"resident","interest_percentage":"30"},{"name":"Jo","residency":"resident","interest_percentage":"20"}]}],"result":{"deductions_counted":"120000.00","net_income":"130000.00","partnership_loss":"0.00"},"output":"Deductions counted $120,000.00, net income $130,000.00, partnership loss $0.00"},
+      {"case":"Deductions above the assessable income: a partnership loss","input":"2025-26; assessable income $80,000.00, deductions $95,000.00; partners: Alex 50%, Sam 30%, Jo 20%","call":[{"financial_year":2026,"assessable_income":"80000","deductions":"95000","excluded_deductions":"0","exempt_income":"0","non_assessable_non_exempt_income":"0","all_income_from_australian_sources":true,"partners":[{"name":"Alex","residency":"resident","interest_percentage":"50"},{"name":"Sam","residency":"resident","interest_percentage":"30"},{"name":"Jo","residency":"resident","interest_percentage":"20"}]}],"result":{"deductions_counted":"95000.00","net_income":"0.00","partnership_loss":"15000.00"},"output":"Deductions counted $95,000.00, net income $0.00, partnership loss $15,000.00"},
+      {"case":"Excluded deductions turn a loss into net income","input":"2025-26; assessable income $100,000.00, deductions $110,000.00 ($15,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20%","call":[{"financial_year":2026,"assessable_income":"100000","deductions":"110000","excluded_deductions":"15000","exempt_income":"0","non_assessable_non_exempt_income":"0","all_income_from_australian_sources":true,"partners":[{"name":"Alex","residency":"resident","interest_percentage":"50"},{"name":"Sam","residency":"resident","interest_percentage":"30"},{"name":"Jo","residency":"resident","interest_percentage":"20"}]}],"result":{"deductions_counted":"95000.00","net_income":"5000.00","partnership_loss":"0.00"},"output":"Deductions counted $95,000.00, net income $5,000.00, partnership loss $0.00"}
+    ]
+  },
+  "trust-loss-tests": {
+    "checked": "2026-11-27",
+    "function": "trustLossTests",
+    "example": "In the {call.0.financial_year|n} income year, {call.0.trust_kind=non_fixed:a non-fixed trust} that {call.0.pattern_of_distributions_test_passed=true:passes the pattern of distributions test} {result.deductible=true:can deduct} a tax loss of the {call.0.loss_year|n} income year. {call.0.individuals_had_over_50_percent_stake=false:No individuals hold more than half the stake}{call.0.group_began_to_control=false:, no group began to control it}{call.0.income_injection_scheme=false: and no income injection scheme applies}.",
+    "rows": [
+      {"case":"The page’s example: a non-fixed trust that passes each test that applies","input":"2025-26; a non-fixed trust deducting a tax loss from 2022-23","call":[{"financial_year":2026,"loss_year":2023,"deduction":"prior_year_tax_loss","trust_kind":"non_fixed","fifty_percent_stake_test_passed":null,"alternative_stake_test_passed":null,"income_distributed_in_income_year_or_2_months_after":true,"income_distributed_in_6_earlier_years":true,"capital_distributed_in_income_year_or_2_months_after":false,"capital_distributed_in_6_earlier_years":false,"pattern_of_distributions_test_passed":true,"previously_failed_pattern_test":false,"individuals_had_over_50_percent_stake":false,"stake_maintained":null,"group_began_to_control":false,"income_injection_scheme":false}],"result":{"deductible":true},"output":"Prior-year loss deductible"},
+      {"case":"A group began to control the trust: the control test fails","input":"2025-26; a non-fixed trust deducting a tax loss from 2022-23","call":[{"financial_year":2026,"loss_year":2023,"deduction":"prior_year_tax_loss","trust_kind":"non_fixed","fifty_percent_stake_test_passed":null,"alternative_stake_test_passed":null,"income_distributed_in_income_year_or_2_months_after":true,"income_distributed_in_6_earlier_years":true,"capital_distributed_in_income_year_or_2_months_after":false,"capital_distributed_in_6_earlier_years":false,"pattern_of_distributions_test_passed":true,"previously_failed_pattern_test":false,"individuals_had_over_50_percent_stake":false,"stake_maintained":null,"group_began_to_control":true,"income_injection_scheme":false}],"result":{"deductible":false},"output":"Prior-year loss not deductible"},
+      {"case":"A fixed trust that passed the 50% stake test","input":"2025-26; a fixed trust deducting a tax loss from 2022-23","call":[{"financial_year":2026,"loss_year":2023,"deduction":"prior_year_tax_loss","trust_kind":"fixed","fifty_percent_stake_test_passed":true,"alternative_stake_test_passed":null,"income_distributed_in_income_year_or_2_months_after":true,"income_distributed_in_6_earlier_years":true,"capital_distributed_in_income_year_or_2_months_after":false,"capital_distributed_in_6_earlier_years":false,"pattern_of_distributions_test_passed":true,"previously_failed_pattern_test":false,"individuals_had_over_50_percent_stake":false,"stake_maintained":null,"group_began_to_control":false,"income_injection_scheme":false}],"result":{"deductible":true},"output":"Prior-year loss deductible"},
+      {"case":"A family trust with the income injection question unanswered","input":"2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: family trust","call":[{"financial_year":2026,"loss_year":2023,"deduction":"prior_year_tax_loss","trust_kind":"non_fixed","fifty_percent_stake_test_passed":null,"alternative_stake_test_passed":null,"income_distributed_in_income_year_or_2_months_after":true,"income_distributed_in_6_earlier_years":true,"capital_distributed_in_income_year_or_2_months_after":false,"capital_distributed_in_6_earlier_years":false,"pattern_of_distributions_test_passed":true,"previously_failed_pattern_test":false,"individuals_had_over_50_percent_stake":false,"stake_maintained":null,"group_began_to_control":false,"income_injection_scheme":null,"excepted_trust":"family_trust"}],"result":{"deductible":null},"output":"Deductibility not established"},
+      {"case":"A deceased estate: outside every test, including income injection","input":"2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: deceased estate","call":[{"financial_year":2026,"loss_year":2023,"deduction":"prior_year_tax_loss","trust_kind":"non_fixed","fifty_percent_stake_test_passed":null,"alternative_stake_test_passed":null,"income_distributed_in_income_year_or_2_months_after":true,"income_distributed_in_6_earlier_years":true,"capital_distributed_in_income_year_or_2_months_after":false,"capital_distributed_in_6_earlier_years":false,"pattern_of_distributions_test_passed":true,"previously_failed_pattern_test":false,"individuals_had_over_50_percent_stake":false,"stake_maintained":null,"group_began_to_control":false,"income_injection_scheme":null,"excepted_trust":"deceased_estate"}],"result":{"deductible":true},"output":"Prior-year loss deductible"}
+    ]
+  },
+  "motor-vehicle-duty": {
+    "checked": "2026-11-24",
+    "function": "motorVehicleDuty",
+    "example": "{call.0.jurisdiction=nsw:In New South Wales}, a {call.0.vehicle_class=passenger:passenger vehicle} with a dutiable value of {call.0.dutiable_value} and duty arising on {call.0.duty_date} carries {result.duty} of motor vehicle duty on the {call.0.year} scale.",
+    "rows": [
+      {"case":"New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000","input":"NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01","call":[{"jurisdiction":"nsw","vehicle_class":"passenger","dutiable_value":"50000","duty_date":"2026-09-01","year":"2026-27","scope_confirmed":true}],"result":{"duty":1600},"output":"Duty $1,600.00"},
+      {"case":"Victoria, $85,000 above the luxury car threshold: $10.40 for every $200","input":"VIC; passenger vehicle; dutiable value $85,000.00; duty date 2026-09-01","call":[{"jurisdiction":"vic","vehicle_class":"passenger","dutiable_value":"85000","duty_date":"2026-09-01","year":"2026-27","scope_confirmed":true,"green_car":false,"primary_producer":false}],"result":{"duty":4420},"output":"Duty $4,420.00"},
+      {"case":"Western Australia, $40,000: the sliding rate of 5%","input":"WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01","call":[{"jurisdiction":"wa","vehicle_class":"passenger","dutiable_value":"40000","duty_date":"2026-09-01","year":"2026-27","scope_confirmed":true}],"result":{"duty":2000},"output":"Duty $2,000.00"}
+    ]
+  },
+  "insurance-duty": {
+    "checked": "2026-11-24",
+    "function": "insuranceDuty",
+    "example": "{call.0.jurisdiction=vic:In Victoria}, a {call.0.class=general:general insurance} premium of {call.0.premium} on a contract effected on {call.0.effected_date} carries {result.duty} of insurance duty in {call.0.year}.",
+    "rows": [
+      {"case":"Victoria, general insurance: 10% of the premium","input":"VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01","call":[{"jurisdiction":"vic","class":"general","premium":"1000","effected_date":"2026-09-01","year":"2026-27","scope_confirmed":true}],"result":{"duty":100},"output":"Duty $100.00"},
+      {"case":"South Australia: 11%, rounded to the cent","input":"SA Insurance other than life insurance; premium $1,234.56; effected 2026-09-01","call":[{"jurisdiction":"sa","class":"general","premium":"1234.56","effected_date":"2026-09-01","year":"2026-27","scope_confirmed":true}],"result":{"duty":135.8},"output":"Duty $135.80"},
+      {"case":"New South Wales Type C taken out before 2018: 2.5%","input":"NSW Type C; premium $2,000.00; effected 2026-09-01; policy taken out 2017-06-30","call":[{"jurisdiction":"nsw","class":"type_c","premium":"2000","effected_date":"2026-09-01","year":"2026-27","scope_confirmed":true,"policy_taken_out":"2017-06-30"}],"result":{"duty":50},"output":"Duty $50.00"}
+    ]
+  },
+  "vic-property-taxes": {
+    "checked": "2026-11-24",
+    "function": "vicPropertyTaxes",
+    "example": "For the {call.0.year|n} tax year, {call.0.tax=vacant_residential_land:vacant residential land tax} on {call.0.residential_land=vacant_home:a vacant home} with a capital improved value of {call.0.capital_improved_value}, {call.0.liable_previous_tax_year=false:not liable in the previous tax year}{call.0.liable_tax_year_before=false: or the one before}, is {result.total}.",
+    "rows": [
+      {"case":"Vacant residential land tax in the first liable year: 1%","input":"2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no","call":[{"tax":"vacant_residential_land","year":"2026","scope_confirmed":true,"capital_improved_value":"800000","residential_land":"vacant_home","new_residential_concession":false,"liable_previous_tax_year":false,"liable_tax_year_before":false}],"result":{"total":8000},"output":"Total $8,000.00"},
+      {"case":"Vacant residential land tax, liable in both earlier years: 3%","input":"2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes","call":[{"tax":"vacant_residential_land","year":"2026","scope_confirmed":true,"capital_improved_value":"800000","residential_land":"vacant_home","new_residential_concession":false,"liable_previous_tax_year":true,"liable_tax_year_before":true}],"result":{"total":24000},"output":"Total $24,000.00"},
+      {"case":"Windfall gains tax on a $400,000 uplift: 62.5% over $100,000","input":"2026 windfall gains tax; $1,000,000.00 to $1,400,000.00","call":[{"tax":"windfall_gains","year":"2026","scope_confirmed":true,"parcels":[{"civ_before":"1000000","civ_after":"1400000"}]}],"result":{"total":187500},"output":"Total $187,500.00"}
+    ]
+  },
+  "non-resident-withholding": {
+    "checked": "2026-11-27",
+    "function": "nrwFigures",
+    "example": "A {call.0.payment_type=dividend:dividend} of {call.0.payment} paid to a foreign resident in {call.0.year}, {call.0.franked_amount} of it franked{call.0.conduit_foreign_income=0: and none of it conduit foreign income}, has {result.withholdingBase} subject to withholding; at a {call.0.treaty_rate|%} treaty rate, {result.withholding} is withheld and {result.netPayment} paid.",
+    "rows": [
+      {"case":"The page’s example: a half-franked dividend at a 15% treaty rate","input":"2025-26; dividend of $10,000.00; franked $5,000.00, conduit foreign income $0.00; treaty rate 15%","call":[{"payment_type":"dividend","payment":"10000","year":"2025-26","scope_confirmed":true,"treaty_rate":"0.15","exempt":false,"already_withheld":"0","franked_amount":"5000","conduit_foreign_income":"0"}],"result":{"withholdingBase":5000,"withholding":750,"netPayment":9250},"output":"Withholding base $5,000.00, amount to withhold $750.00, net payment $9,250.00"},
+      {"case":"Interest: cents dropped from the payment, then 10%","input":"2026-27; interest of $1,234.56; no treaty rate","call":[{"payment_type":"interest","payment":"1234.56","year":"2026-27","scope_confirmed":true,"treaty_rate":null,"exempt":false,"already_withheld":"0"}],"result":{"withholdingBase":1234.56,"withholding":123,"netPayment":1111.56},"output":"Withholding base $1,234.56, amount to withhold $123.00, net payment $1,111.56"},
+      {"case":"A royalty under $1 is disregarded","input":"2024-25; royalty of $0.99; no treaty rate","call":[{"payment_type":"royalty","payment":"0.99","year":"2024-25","scope_confirmed":true,"treaty_rate":null,"exempt":false,"already_withheld":"0"}],"result":{"withholdingBase":0.99,"withholding":0,"netPayment":0.99},"output":"Withholding base $0.99, amount to withhold $0.00, net payment $0.99"},
+      {"case":"Section 12-300 caps interest at a 5% treaty rate less $40 already withheld","input":"2026-27; interest of $1,000.00; treaty rate 5%; already withheld $40.00","call":[{"payment_type":"interest","payment":"1000","year":"2026-27","scope_confirmed":true,"treaty_rate":"0.05","exempt":false,"already_withheld":"40"}],"result":{"withholdingBase":1000,"withholding":10,"netPayment":950},"output":"Withholding base $1,000.00, amount to withhold $10.00, net payment $950.00"}
+    ]
+  },
+  "endorsement-review": {
+    "checked": "2026-11-27",
+    "function": "endorsementReview",
+    "example": "{call.0=dgr_whole:A deductible gift recipient endorsed as a whole}{call.1.abn_current=true: whose ABN is current}{call.1.within_category=true:, which still falls within its DGR category}{call.1.winding_up_clause=true:, has a winding-up clause}{call.1.in_australia=true:, is in Australia}{call.1.receipts_correct=true: and issues correct receipts} passes the ATO's review worksheet, so its endorsement {result.status}.",
+    "rows": [
+      {"case":"Worksheet 1, every answer yes: the DGR continues to be entitled","input":"Worksheet 1, a DGR endorsed as a whole (NAT 11685); 5 questions, no to none","call":["dgr_whole",{"abn_current":true,"within_category":true,"winding_up_clause":true,"in_australia":true,"receipts_correct":true}],"result":{"status":"continues"},"output":"status continues"},
+      {"case":"Worksheet 1, receipts missing a required detail: action needed, not loss of entitlement (s 426-55(1)(c))","input":"Worksheet 1, a DGR endorsed as a whole (NAT 11685); 5 questions, no to receipts correct","call":["dgr_whole",{"abn_current":true,"within_category":true,"winding_up_clause":true,"in_australia":true,"receipts_correct":false}],"result":{"status":"action_needed"},"output":"status action needed"},
+      {"case":"Worksheet 1, receipts wrong and not in Australia: the more serious outcome wins","input":"Worksheet 1, a DGR endorsed as a whole (NAT 11685); 5 questions, no to in Australia, receipts correct","call":["dgr_whole",{"abn_current":true,"within_category":true,"winding_up_clause":true,"in_australia":false,"receipts_correct":false}],"result":{"status":"not_entitled"},"output":"status not entitled"},
+      {"case":"Worksheet 1, no winding up clause: s 30-125(1)(c) makes it a condition, so not entitled","input":"Worksheet 1, a DGR endorsed as a whole (NAT 11685); 5 questions, no to winding up clause","call":["dgr_whole",{"abn_current":true,"within_category":true,"winding_up_clause":false,"in_australia":true,"receipts_correct":true}],"result":{"status":"not_entitled"},"output":"status not entitled"},
+      {"case":"Worksheet 2, gift fund not maintained (s 30-130): not entitled for that period","input":"Worksheet 2, a DGR endorsed for a fund, authority or institution (NAT 11686); 5 questions, no to gift fund maintained","call":["dgr_fund",{"abn_current":true,"within_category":true,"gift_fund_maintained":false,"in_australia":true,"receipts_correct":true}],"result":{"status":"not_entitled"},"output":"status not entitled"},
+      {"case":"Income tax exempt charity, every answer yes: continues","input":"Income tax exempt charity (NAT 74110); 4 questions, no to none","call":["income_tax_exempt_charity",{"abn_current":true,"registered_charity":true,"meets_a_test":true,"meets_both_conditions":true}],"result":{"status":"continues"},"output":"status continues"},
+      {"case":"Income tax exempt charity, ABN cancelled: entitlement ended without notice from the entity (s 426-45(3))","input":"Income tax exempt charity (NAT 74110); 4 questions, no to ABN current","call":["income_tax_exempt_charity",{"abn_current":false,"registered_charity":true,"meets_a_test":true,"meets_both_conditions":true}],"result":{"status":"not_entitled"},"output":"status not entitled"},
+      {"case":"Worksheet 2 answered with Worksheet 1’s winding up question in place of the gift fund: refused","input":"Worksheet 2, a DGR endorsed for a fund, authority or institution (NAT 11686); 5 questions, no to none","call":["dgr_fund",{"abn_current":true,"within_category":true,"in_australia":true,"receipts_correct":true,"winding_up_clause":true}],"refused":"Answer each question on the worksheet yes or no.","output":"Refused: answer each question on the worksheet yes or no"}
+    ]
+  },
+  "abn-acn-check": {
+    "checked": "2026-11-27",
+    "function": "identifierCheck",
+    "example": "The number {result.formatted}, checked {call.1=abn:as an ABN}, {result.result=CHECK_DIGIT_VALID:passes its published check digit test}; nothing is looked up, so the pass does not show the number is registered.",
+    "rows": [
+      {"case":"ABN Lookup’s own example: 51 824 753 556 passes","input":"ABN (11 digits) ‘51 824 753 556’","call":["51 824 753 556","abn"],"result":{"result":"CHECK_DIGIT_VALID","formatted":"51 824 753 556"},"output":"CHECK DIGIT VALID, formatted 51 824 753 556"},
+      {"case":"The same ABN with its last digit one higher fails","input":"ABN (11 digits) ‘51 824 753 557’","call":["51 824 753 557","abn"],"result":{"result":"CHECK_DIGIT_INVALID","formatted":"51 824 753 557"},"output":"CHECK DIGIT INVALID, formatted 51 824 753 557"},
+      {"case":"A first digit of 0 fails though the digits divide by 89: 1 cannot be taken from 0","input":"ABN (11 digits) ‘00000090000’","call":["00000090000","abn"],"result":{"result":"CHECK_DIGIT_INVALID","formatted":"00 000 090 000"},"output":"CHECK DIGIT INVALID, formatted 00 000 090 000"},
+      {"case":"Hyphens are not removed, so the ABN is not in the format","input":"ABN (11 digits) ‘51-824-753-556’","call":["51-824-753-556","abn"],"result":{"result":"MALFORMED","formatted":null},"output":"MALFORMED, not formatted"},
+      {"case":"Ten digits are not an ABN","input":"ABN (11 digits) ‘5182475355’","call":["5182475355","abn"],"result":{"result":"MALFORMED","formatted":null},"output":"MALFORMED, not formatted"},
+      {"case":"ASIC’s own example: ACN 004 085 616 passes","input":"ACN (9 digits) ‘004 085 616’","call":["004 085 616","acn"],"result":{"result":"CHECK_DIGIT_VALID","formatted":"004 085 616"},"output":"CHECK DIGIT VALID, formatted 004 085 616"},
+      {"case":"A remainder of 0 complements to 10, so the check digit is 0","input":"ACN (9 digits) ‘000250000’","call":["000250000","acn"],"result":{"result":"CHECK_DIGIT_VALID","formatted":"000 250 000"},"output":"CHECK DIGIT VALID, formatted 000 250 000"},
+      {"case":"The same ACN with its last digit one higher fails","input":"ACN (9 digits) ‘004 085 617’","call":["004 085 617","acn"],"result":{"result":"CHECK_DIGIT_INVALID","formatted":"004 085 617"},"output":"CHECK DIGIT INVALID, formatted 004 085 617"},
+      {"case":"Eight digits are not an ACN","input":"ACN (9 digits) ‘00408561’","call":["00408561","acn"],"result":{"result":"MALFORMED","formatted":null},"output":"MALFORMED, not formatted"}
+    ]
+  },
+  "esic": {
+    "checked": "2026-11-24",
+    "function": "esicFigures",
+    "example": "In {call.0.year}, {call.0.investor=individual:an individual} who pays {call.0.amount_paid} for new shares in a company incorporated in {call.0.incorporated_year} has an early stage investor tax offset of {result.taxOffset} on an offset base of {result.offsetBase}. In the year before, the company had {call.0.total_expenses_previous_year} of expenses and {call.0.assessable_income_previous_year} of assessable income, and it scores {result.points|n} points on the innovation test.",
+    "rows": [
+      {"case":"The page’s example: an individual’s $100,000 in a company incorporated last year","input":"2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 6","call":[{"investor":"individual","affiliate_of_company":false,"ess_interests":false,"more_than_30_percent":false,"amount_paid":"100000","non_cash_benefit":"0","disclosure_exemption":true,"incorporated_year":"2024-25","abr_registered_year":"none","expenses_three_prior_years":"0","total_expenses_previous_year":"300000","assessable_income_previous_year":"20000","accelerating_commercialisation_grant":"0","rd_clawback_income":"0","listed":false,"foreign_company":false,"innovation_items":[1,6],"principles_test":false,"other_offsets":"0","carried_forward_offsets":"0","year":"2025-26","scope_confirmed":true}],"result":{"offsetBase":100000,"taxOffset":20000,"points":125},"output":"Amount for the issue $100,000.00, tax offset $20,000.00, 125 innovation points"},
+      {"case":"The $200,000 cap leaves $10,000 of room","input":"2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 6","call":[{"investor":"individual","affiliate_of_company":false,"ess_interests":false,"more_than_30_percent":false,"amount_paid":"100000","non_cash_benefit":"0","disclosure_exemption":true,"incorporated_year":"2024-25","abr_registered_year":"none","expenses_three_prior_years":"0","total_expenses_previous_year":"300000","assessable_income_previous_year":"20000","accelerating_commercialisation_grant":"0","rd_clawback_income":"0","listed":false,"foreign_company":false,"innovation_items":[1,6],"principles_test":false,"other_offsets":"190000","carried_forward_offsets":"0","year":"2025-26","scope_confirmed":true}],"result":{"offsetBase":100000,"taxOffset":10000,"points":125},"output":"Amount for the issue $100,000.00, tax offset $10,000.00, 125 innovation points"},
+      {"case":"Expenses of $1,000,000.01 in the previous year: not an ESIC, no offset","input":"2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $1,000,000.01, income $20,000.00; items 1, 6","call":[{"investor":"individual","affiliate_of_company":false,"ess_interests":false,"more_than_30_percent":false,"amount_paid":"100000","non_cash_benefit":"0","disclosure_exemption":true,"incorporated_year":"2024-25","abr_registered_year":"none","expenses_three_prior_years":"0","total_expenses_previous_year":"1000000.01","assessable_income_previous_year":"20000","accelerating_commercialisation_grant":"0","rd_clawback_income":"0","listed":false,"foreign_company":false,"innovation_items":[1,6],"principles_test":false,"other_offsets":"0","carried_forward_offsets":"0","year":"2025-26","scope_confirmed":true}],"result":{"offsetBase":100000,"taxOffset":0,"points":125},"output":"Amount for the issue $100,000.00, tax offset $0.00, 125 innovation points"},
+      {"case":"Items 1 and 3 together: refused","input":"2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 3","call":[{"investor":"individual","affiliate_of_company":false,"ess_interests":false,"more_than_30_percent":false,"amount_paid":"100000","non_cash_benefit":"0","disclosure_exemption":true,"incorporated_year":"2024-25","abr_registered_year":"none","expenses_three_prior_years":"0","total_expenses_previous_year":"300000","assessable_income_previous_year":"20000","accelerating_commercialisation_grant":"0","rd_clawback_income":"0","listed":false,"foreign_company":false,"innovation_items":[1,3],"principles_test":false,"other_offsets":"0","carried_forward_offsets":"0","year":"2025-26","scope_confirmed":true}],"refused":"Items 1 (at least 50% of total expenses) and 3 (at least 15% but less than 50%) cannot both apply.","output":"Refused: items 1 (at least 50% of total expenses) and 3 (at least 15% but less than 50%) cannot both apply"}
+    ]
+  },
+  "residential-vacancy-fee": {
+    "checked": "2026-11-24",
+    "function": "rvfFigures",
+    "example": "{call.0.dwelling_kind=new_or_near_new:A new or near-new dwelling} bought for {call.0.consideration} by a foreign person who applied on {call.0.application_date}, and occupied for {call.0.residentially_occupied_days|n} days in the vacancy year from {call.0.vacancy_year_start}, owes a vacancy fee of {result.vacancyFee}, against an application fee base of {result.applicationFeeBase}.",
+    "rows": [
+      {"case":"The page’s example: $1.5 million consideration, occupied 100 days, doubled","input":"2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01","call":[{"vacancy_year_start":"2025-08-01","held_full_vacancy_year":true,"residentially_occupied_days":100,"return_lodged_on_time":true,"exemption":null,"acquisition_basis":"notifiable_action","ownership":"sole","application_fee_waiver":"none","vacancy_fee_waiver_or_remission":false,"year":"2025-26","scope_confirmed":true,"consideration":"1500000","dwelling_kind":"new_or_near_new","application_date":"2025-05-01"}],"result":{"applicationFeeBase":29500,"vacancyFee":59000},"output":"Application fee basis $29,500.00, vacancy fee payable $59,000.00"},
+      {"case":"Occupied 183 days: no fee","input":"2025-26; vacancy year from 2025-08-01; 183 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01","call":[{"vacancy_year_start":"2025-08-01","held_full_vacancy_year":true,"residentially_occupied_days":183,"return_lodged_on_time":true,"exemption":null,"acquisition_basis":"notifiable_action","ownership":"sole","application_fee_waiver":"none","vacancy_fee_waiver_or_remission":false,"year":"2025-26","scope_confirmed":true,"consideration":"1500000","dwelling_kind":"new_or_near_new","application_date":"2025-05-01"}],"result":{"applicationFeeBase":29500,"vacancyFee":0},"output":"Application fee basis $29,500.00, vacancy fee payable $0.00"},
+      {"case":"A vacancy year before 9 April 2024 with a stated fee: not doubled","input":"2023-24; vacancy year from 2023-08-01; 100 days occupied; notified, sole; application fee $13,200.00","call":[{"vacancy_year_start":"2023-08-01","held_full_vacancy_year":true,"residentially_occupied_days":100,"return_lodged_on_time":true,"exemption":null,"acquisition_basis":"notifiable_action","ownership":"sole","application_fee_waiver":"none","vacancy_fee_waiver_or_remission":false,"year":"2023-24","scope_confirmed":true,"application_fee_payable":"13200"}],"result":{"applicationFeeBase":13200,"vacancyFee":13200},"output":"Application fee basis $13,200.00, vacancy fee payable $13,200.00"},
+      {"case":"An established dwelling notified from 9 April 2024: the fee tripled, then doubled","input":"2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; established dwelling notified 2025-05-01","call":[{"vacancy_year_start":"2025-08-01","held_full_vacancy_year":true,"residentially_occupied_days":100,"return_lodged_on_time":true,"exemption":null,"acquisition_basis":"notifiable_action","ownership":"sole","application_fee_waiver":"none","vacancy_fee_waiver_or_remission":false,"year":"2025-26","scope_confirmed":true,"consideration":"1500000","dwelling_kind":"established","application_date":"2025-05-01"}],"result":{"applicationFeeBase":88500,"vacancyFee":177000},"output":"Application fee basis $88,500.00, vacancy fee payable $177,000.00"}
+    ]
+  },
+  "portable-lsl-levy": {
+    "checked": "2026-11-24",
+    "function": "plslFigures",
+    "example": "{call.0.jurisdiction=vic:In Victoria}, an employer in the {call.0.scheme=community_services:community services} scheme paying {call.0.ordinary_wages} of ordinary wages in {call.0.year} owes a portable long service leave levy of {result.levy}.",
+    "rows": [
+      {"case":"The page’s example: Victorian community services on $500,000 of ordinary wages","input":"2026-27; Victoria community services; ordinary wages $500,000.00","call":[{"jurisdiction":"vic","scheme":"community_services","year":"2026-27","scope_confirmed":true,"ordinary_wages":"500000"}],"result":{"levy":8250},"output":"Levy payable $8,250.00"},
+      {"case":"Queensland construction at $150,000 excluding GST: all 3 parts apply","input":"2026-27; Queensland construction; project cost $150,000.00","call":[{"jurisdiction":"qld","scheme":"construction","year":"2026-27","scope_confirmed":true,"project_cost":"150000","partial_exemption":false}],"result":{"levy":862},"output":"Levy payable $862.00"},
+      {"case":"NSW construction at $249,999.99: under the $250,000 threshold, no levy","input":"2026-27; New South Wales construction; project cost $249,999.99","call":[{"jurisdiction":"nsw","scheme":"construction","year":"2026-27","scope_confirmed":true,"project_cost":"249999.99","partial_exemption":false}],"result":{"levy":0},"output":"Levy payable $0.00"},
+      {"case":"NSW construction with a partial exemption: refused, as exemptions are outside the calculator","input":"2026-27; New South Wales construction; project cost $500,000.00; partial exemption","call":[{"jurisdiction":"nsw","scheme":"construction","year":"2026-27","scope_confirmed":true,"project_cost":"500000","partial_exemption":true}],"refused":"Partial or special exemptions (owner-builder, non-profit, church, Crown or local government reductions) are outside NSW building and construction levy.","output":"Refused: partial or special exemptions (owner-builder, non-profit, church, Crown or local government reductions) are outside NSW building and construction levy"}
     ]
   }
 }

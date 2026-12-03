@@ -70,7 +70,7 @@ Child support paid can take adjusted taxable income below nil | Resident all yea
 Pensions and target foreign income count in adjusted taxable income only | Resident all year, taxable $20,000, pensions $5,000, target foreign $3,000, child support $8,000, assessable $20,000 | Surcharge $20,000, Division 293 $20,000, rebate $20,000, repayment $20,000, adjusted taxable $20,000, co-contribution $20,000
 Business deductions come off co-contribution total income only | Resident all year, taxable $35,000, other fringe $2,000, employer super $1,000, assessable $40,000, business deductions $5,000 | Surcharge $38,000, Division 293 $37,000, rebate $38,000, repayment $38,000, adjusted taxable $38,000, co-contribution $38,000
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -84,7 +84,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - When you must repay your loan: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/when-must-you-repay-your-loan
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - Study and training loan calculator: https://duguid.com.au/tools/individual-tax/study-loan/
 
@@ -166,7 +166,7 @@ The present value at 2.5%, as the Instrument allows you to change it | Age 30 to
 A higher-fee fund: $150 and 0.85% | Age 30 to 67, balance $50,000.00, salary $80,000 at 12%, return 6.1%, fees $150.00 and 0.85%, premiums $599.00, growth 3.7%, present value at 3.7% | 37 years: $1,778,785.44, present value $463,777.40
 No insurance | Age 30 to 67, balance $50,000.00, salary $80,000 at 12%, return 6.1%, fees $59.00 and 0.11%, premiums $0.00, growth 3.7%, present value at 3.7% | 37 years: $2,178,481.86, present value $567,989.05
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -178,7 +178,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
@@ -273,7 +273,7 @@ LISTO on $50: the $10 minimum (s 12E(2)(c)) | 2025-26, assessable income $20,000
 LISTO at adjusted taxable income $37,001: nil (s 12C(1)(b)) | 2025-26, assessable income $37,001, eligible income $37,001.00, personal contributions $0.00, concessional contributions $4,000.00 | Co-contribution $0.00, LISTO $0.00
 Spouse income $39,999: 18% of $1 (s 290-235(1)) | 2025-26, assessable income $90,000, eligible income $90,000.00, personal contributions $0.00, concessional contributions $0.00, spouse income $39,999.00, spouse contributions $3,000.00 | Co-contribution $0.00, LISTO $0.00, spouse offset $0.18
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -286,7 +286,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 
@@ -384,13 +384,13 @@ The charge on $2,500.50 for 2013-14, the first year, tax due 21 November 2014 | 
 Releasing a $100,000 excess for 2024-25, determined 15 September 2025 | 2024-25 release of $100,000.00, determination 2025-09-15 | Earnings $14,663.00, release $112,463.55, offset $2,199.45
 Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 release of $50,000.00, determination 2021-11-30 | Earnings $5,251.00, release $54,463.35, offset $787.65
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
 
@@ -412,7 +412,7 @@ An account-based pension for one income year
 
 Income year 2027-28 2026-27 2025-26 2024-25
 
-Account balance on 1 July, or on the start day in the first year Age in whole years on the same day Start day, if the pension started during the year
+Account balance on 1 July, or on the start day in the first year Age in whole years on the same day Start day, if the pension started during the year Is it a transition to retirement income stream? No Yes
 
 Leave the start day blank for a pension running on 1 July. A start day must fall in the income year; the first year counts the days from the start day to 30 June.
 
@@ -426,9 +426,11 @@ The minimum annual payment from an account-based pension is the account balance 
 
 In the year a pension starts, the balance and age are taken on the start day, and the minimum is the same percentage of the balance times the days from the start day to 30 June over the days in the year, 366 when the year includes 29 February. A pension starting on or after 1 June, in the year’s last 30 days, needs no payment that year.
 
+A transition to retirement income stream also has a maximum: no more than 10% of the same balance each year, not reduced for a part year. The calculator shows it down to the cent, so a payment of that amount stays within the limit. The maximum excludes commutations and ends once you satisfy a condition of release with a nil cashing restriction.
+
 ## What the pension minimum calculator does not cover
 
-The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, transition to retirement maximums, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
+The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
 ## Worked example
 
@@ -450,13 +452,13 @@ At 65 the factor rises from 4% to 5% | 2025-26, balance $100,000.00, age 65, 365
 At 95 or more, 14% | 2026-27, balance $500,000.00, age 95, 365 days | Before rounding $70,000.00, minimum $70,000.00
 2027-28 has 366 days, with 29 February 2028 | 2027-28, balance $300,000.00, age 80, 366 days | Before rounding $21,000.00, minimum $21,000.00
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
 
@@ -528,14 +530,14 @@ Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2
 2025-26: the listed payment limit is at most $22,575, so exactly $22,575 is still relieved | 2025-26, resident all year, taxable income $22,575.00, listed payment and other income | Not required: subsection 7(2) applies
 2024-25 single senior with rebate income of $34,918.99, under $34,919: subsection 7(3) relieves subsection 6(3) | 2024-25, resident all year, taxable income $30,000.00, SAPTO single rebate income $34,918.99 | Not required: subsection 7(3) applies
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
 
@@ -602,224 +604,365 @@ Abode outside Australia but intending to take up residence: the exception needs 
 183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 2023-07-01 to 2023-12-30 | 183 days, 184 needed: not met
 A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 2024-01-01 to 2024-07-31, 2024-07-15 to 2024-07-20 | 31 days, 183 needed: not met
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimate. Confirm residency and the dates you count separately.
 
 ## Links
 
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
 
-# First home super saver (FHSS) calculator
+# Defined benefit income cap calculator (s 303-4)
 
-Source: https://duguid.com.au/tools/individual-tax/fhss/
+Source: https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
 
-> Calculate your first home super saver release and tax offset from an ATO determination, or estimate your release from voluntary super contributions.
+> Work out the defined benefit income cap, the 50% of the excess that is assessable and the reduced untaxed element offset for a super pension from 2017-18.
 
-# First home super saver calculator
+# Defined benefit income cap calculator
 
-Use your ATO determination or contribution history to work out the release, withholding and tax offset.
+Work the defined benefit income cap for 2017-18 to 2026-27 and what is assessable over it.
 
-Published 22 November 2026. Last checked 22 November 2026.
+Published 27 November 2026. Last checked 27 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
-First home super saver release Calculation basis ATO determination Contribution ledger estimate
+Defined benefit income for one income year
 
-This calculator covers an Australian tax resident who meets the scheme’s eligibility rules, uses eligible accumulation funds and has a single release. If the ATO changed a determination or release authority, use the confirmed amounts and the effective release request date. For the contribution estimate, include only eligible voluntary contributions. Exclude compulsory, excess, transferred and KiwiSaver amounts.
+Tax free and taxed amounts Untaxed elements Other defined benefit income
 
-Do these conditions apply?
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018-19 2017-18
 
-Choose Yes, I have checked the conditions No or unsure
+First day, if it fell in this year
 
-Determination date
+Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap.
 
-Amounts on the ATO determination
-
-Concessional component, already reduced to 85%
-
-Non-concessional component
-
-Associated earnings
-
-Actual gross release before withholding and debt offsets (optional)
-
-Amount requested (defaults to the maximum)
-
-Release request date (if known)
-
-PAYG withholding basis Estimate using marginal rate and ordinary 2% Medicare levy ATO cannot estimate the rate (17%) Use a supplied estimate Use actual PAYG withheld I don’t know the withholding
-
-Commonwealth debt offset (leave blank if unknown)
-
-Treatment for determinations before 15 September 2024
-
-Unknown Ordinary purchase, recontribution and FHSS tax rules apply Release after transitional action under item 30
+Leave the first day blank if the concessional treatment already applied before the year began; otherwise the cap is pro-rated from that day to 30 June.
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Amounts from the ATO determination, determination 2025-06-20 (2024-25), 17% because the Commissioner cannot estimate the rate. Concessional component (85%) $8,500.00 Non-concessional component (100%) $5,000.00 Associated earnings on the determination $850.00 Maximum release amount $14,350.00 Amount assumed requested $14,350.00 Assumed gross release $14,350.00 Assessable FHSS released amount $9,350.00 Income year of the release request Release request date needed Estimated PAYG withholding $1,589.00 Release after withholding $12,761.00 Commonwealth debt offset $0.00 Estimated amount paid to you $12,761.00 Non-refundable FHSS tax offset (30%) $2,805.00 FHSS tax if no qualifying contract or recontribution $1,870.00 Minimum recontribution if that option is used $7,761.00 The assessable amount uses the assumed gross release. Recalculate when the actual gross release is available. PAYG withholding is an estimate.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; tax free and taxed $140,000.00; untaxed $0.00; other defined benefit income $0.00. Defined benefit income cap $125,000.00 Tax free and taxed amounts over the cap $15,000.00 Assessable income: 50% of the excess $7,500.00 Untaxed element offset after the reduction $0.00 Cap: the general transfer balance cap of $2,000,000.00 / 16; offset of $0.00 reduced by $1,500.00.
 
-## Use your ATO determination
+## How the defined benefit income cap calculator works
 
-In ATO online services through myGov, go to Super, then Manage, then First home saver. Follow the ATO’s steps to check your contributions and request a determination. Enter the 3 amounts from the determination. Enter the release request date for the correct income year. For a completed release, enter the gross actually released and confirm the withholding and any debt offset against your ATO records.
+The defined benefit income cap is the general transfer balance cap for the year divided by 16, rounded up to the dollar: $125,000 for 2025-26 and $131,250 for 2026-27. If the concessional treatment first applied to you during the year, the cap is pro-rated by the days from that day to 30 June. Defined benefit income that is not concessionally treated reduces the cap, but not below nil.
 
-## Estimate the maximum from contributions
+Half of the tax free and taxed amounts over the cap is assessable income, with no tax offset for it. The untaxed element offset of 10% of the untaxed elements is reduced by 10% of the amount by which all the concessional income, untaxed elements included, exceeds the cap.
 
-The calculator counts up to $15,000 of eligible contributions a year and $50,000 in total ($30,000 for determinations requested before 1 July 2022). It counts contributions earliest first, using non-concessional contributions first in a year that contains both kinds of personal contribution. It treats contributions on the same day as made at the same time and counts the non-concessional ones first. It adds 100% of the non-concessional part and 85% of the concessional part. It compounds daily at the ATO’s published shortfall interest charge rates, from the first day of the contribution month (1 July 2017 for 2017-18 contributions) through the determination date. Earnings round down to whole dollars per original contribution.
+## What the defined benefit income cap calculator does not cover
 
-The verified rates support contribution ledger estimates for determinations through 31 December 2026.
-
-In the ATO’s Jill example, this ledger method estimates $7,859 in earnings. The ATO gives $5,190 in GN 2024/1, example 6. The difference remains unresolved. Use the associated earnings on your determination for the actual release.
-
-## How the release is taxed
-
-The assessable amount is the gross released less the non-concessional component, floored at zero. It counts in the income year you requested the release. The 30% tax offset is non-refundable. The ATO can withhold at the estimated marginal rate including Medicare levy less 30 percentage points, or 17% where the Commissioner cannot estimate that rate. The marginal rate option here assumes the ordinary 2% Medicare levy and rounds withholding down to whole dollars. Any Commonwealth debt offset comes out after withholding.
-
-If you do not know the withholding, calculate the assessable amount and offset first. The net release and minimum recontribution need the withholding amount.
-
-The 20% FHSS tax and minimum recontribution figures apply conditionally under the First Home Super Saver Tax Act 2017 and Division 313. Check the contract, notification and recontribution deadlines with the ATO. For determinations made before 15 September 2024, see Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30. For an item 30 release, enter the original determination date and the amounts the ATO confirmed.
-
-Confirm eligibility, contribution classification, any transitional treatment and the amount to report with the ATO or a registered tax agent. This calculator works the release figures you enter.
+The calculator does not decide which of your income is defined benefit income or whether it is concessionally treated; it takes the amounts as you enter them. It does not work the tax on the assessable amount, the withholding a fund applies under Schedule 13, capped defined benefit income streams for the transfer balance account, or the 2017 transitional rules for death benefit dependants. Confirm the amounts with your fund, the ATO or a registered tax agent.
 
 ## Worked example
 
-A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
+In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements exceeds the $125,000 defined benefit income cap by $15,000, and half of that, $7,500, is assessable income. The calculator above opens on this case.
 
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
-Boundary cases: First home super saver calculator
+Boundary cases: Defined benefit income cap calculator
 
 Case | Inputs | Result
-Sue: ATO GN 2024/1 example 11, with a fictional determination date | ATO determination: concessional $8,500.00, non-concessional $5,000.00, earnings $850.00 | Maximum release $14,350.00, assessable $9,350.00, PAYG $1,589.00, after withholding $12,761.00, offset $2,805.00
-Partial release in the income year after determination | ATO determination: concessional $8,500.00, non-concessional $10,000.00, earnings $1,500.00, requested $15,000.00 on 2025-07-01, gross released $12,000.00 | Maximum release $20,000.00, assessable $2,000.00, PAYG $340.00, after withholding $11,660.00, offset $600.00
+The form’s example | 2025-26, tax free and taxed $140,000.00, untaxed $0.00, other $0.00 | Cap $125,000.00, assessable $7,500.00, offset $0.00
+A full year at the 2026-27 cap of $131,250 exactly: nothing over it | 2026-27, tax free and taxed $131,250.00, untaxed $0.00, other $0.00 | Cap $131,250.00, assessable $0.00, offset $0.00
+A dollar over the 2017-18 cap of $100,000: 50 cents assessable | 2017-18, tax free and taxed $100,001.00, untaxed $0.00, other $0.00 | Cap $100,000.00, assessable $0.50, offset $0.00
+Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 2024-01-01 | Cap $59,051.00, assessable $20,474.50, offset $0.00
+Untaxed elements of $50,000 under the cap keep the full $5,000 offset | 2025-26, tax free and taxed $50,000.00, untaxed $50,000.00, other $0.00 | Cap $125,000.00, assessable $0.00, offset $5,000.00
+Other defined benefit income above the cap reduces it to nil | 2025-26, tax free and taxed $10,000.00, untaxed $10,000.00, other $200,000.00 | Cap $0.00, assessable $5,000.00, offset $0.00
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- First home owner grant calculator
-- Transfer duty calculator
-- Concessional catch-up calculator
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- Follow the ATO’s steps to check your contributions and request a determination: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-1-request-a-fhss-determination
-- ATO’s published shortfall interest charge rates: https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
-- GN 2024/1, example 6: https://www.ato.gov.au/law/view/print?DocID=GDN%2FGDN20241%2FNAT%2FATO%2F00001
-- First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
-- Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
-- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
-- Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
 
-# Work from home, car and self-education expenses calculator
+# Foreign pension undeducted purchase price calculator
 
-Source: https://duguid.com.au/tools/individual-tax/work-expenses/
+Source: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 
-> Compare the working from home fixed rate with actual cost, and work out car and self-education expenses, for 2020-21 to 2026-27.
+> Work out the deductible amount of a foreign pension’s undeducted purchase price under s 27H, or the ATO’s UK and Dutch pension rates for 2025-26.
 
-# Work expenses calculator
+# Foreign pension deductible amount
 
-Work out working from home, car or self-education expenses for 2020-21 to 2026-27.
+The undeducted purchase price of a foreign pension or annuity, excluded each year.
 
-Published 22 November 2026. Last checked 22 November 2026.
+Published 27 November 2026. Last checked 27 November 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
-Work expenses for one income year
+A foreign pension or annuity for one income year
 
-Method Working from home Car, cents per kilometre Car, log book Self-education
+Pension received in the year, in Australian dollars
 
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+Method The s 27H formula UK State Pension (2025-26) Dutch SVB pension, amount unknown (2025-26)
 
-Working from home Hours worked from home, as recorded Additional running expenses, such as energy or phone, incurred from working from home Yes No
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018-19 2017-18 2016-17 2015-16 2014-15 2013-14 2012-13 2011-12 2010-11 2009-10 2008-09 2007-08
 
-Enter work-related amounts in dollars and cents, or 0 for an expense you did not have. Other assets can include a computer or phone.
+Undeducted purchase price Residual capital value
 
-Electricity and gas Mobile and home phone costs (AUD) Internet Stationery and computer consumables Cleaning Decline in value of home office furniture and furnishings Decline in value of other assets (AUD) Repairs to those assets
+Relevant number is A life expectation factor A term of years certain
 
-Reimbursed or paid by your employer or anyone else No Yes
+Relevant number, in years Whole annuity, if shared
 
-An allowance received for these expenses No Yes
+Paid for the whole income year? Yes No
 
-The hours, kilometres and amounts are your records’ work-related figures
+Any part commuted? No Yes
 
-Choose Yes, I have checked them No or unsure
+UK State Pension category Category A Category B (widow’s) Category C Category D
+
+The formula uses the purchase price, residual value, relevant number, whole annuity, whole year and commuted fields; the UK method uses only the category; the Dutch method uses neither. The relevant number is the term in years for an annuity for a term certain, or the life expectation factor from the Life Tables for a life annuity. Enter the whole annuity only if you share it with others.
 
 Calculate
 
-The calculator applies the rates, caps and reductions to the figures you enter. It does not check your records, apportion an expense, work out decline in value or decide whether your home is a place of business.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; s 27H formula; received $20,000.00. Deductible amount $11,217.05 Excluded from assessable income $11,217.05 Assessable foreign pension or annuity $8,782.95 Relevant share 1 × (price less residual value) ÷ relevant number 17.83.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Working from home, 2025-26, 843 hours, other expenses $0.00. Fixed rate, 843 hours at 70c $590.10 Expenses claimed beside the fixed rate $0.00 Fixed rate method $590.10 Actual cost method $0.00 Higher method Fixed rate Higher method, cents disregarded $590.00 The higher method is named for comparison only: each method needs its own records, and you choose one for the year.
+## How the foreign pension undeducted purchase price calculator works
 
-## How the work expenses calculator works
+A foreign pension or annuity that you or someone else bought with money that was never deducted has an undeducted purchase price. Section 27H excludes a deductible amount from the pension each year: your share of the annuity, times the purchase price less any residual capital value, divided by the relevant number. The amount excluded cannot be more than the pension, and the rest is assessable income.
 
-For working from home, the calculator shows each method open to you beside the actual cost and names the higher. From 2022-23 the fixed rate is your recorded hours times 67c (2022-23 and 2023-24) or 70c (from 1 July 2024). It covers energy, phone, internet, stationery and computer consumables, so only cleaning, decline in value and repairs are added beside it (PCG 2023/1). For 2020-21 and 2021-22, the 52c rate needed a dedicated home office and covered energy, cleaning and the decline in value of home office furniture; phone, internet, stationery, other assets’ decline in value and repairs went beside it. The 80c shortcut covered every working from home expense. Every hourly rate needs at least one additional running expense incurred from working from home. The actual cost is the total of the work-related amounts you enter.
+For 2025-26 the ATO’s instructions also give 2 shortcuts: 8% of a UK State Pension in category A or a category B widow’s pension, nil for category C or D, and 25% of a Dutch SVB pension whose deductible amount cannot be worked out.
 
-For a car you owned or leased, the cents per kilometre method counts only the first 5,000 business kilometres, at 72c for 2020-21 and 2021-22, 78c for 2022-23, 85c for 2023-24, 88c for 2024-25 and 2025-26, and 91c for 2026-27 (section 28-25). The log book method takes the car expenses times the business use percentage, business kilometres over total kilometres (section 28-90). A log book serves the year it was kept and the next 4 years (section 28-115) and must cover at least 12 continuous weeks (section 28-120).
+## What the foreign pension undeducted purchase price calculator does not cover
 
-For self-education, expenses count only when, at the time you incurred them, you were employed and the study kept up or improved the skills or knowledge for your current work, or was likely to increase your income from it. For 2021-22 and earlier, a prescribed course of education reduces category A by $250, less any category C, D and E expenses (section 82A). From 2022-23 there is no reduction. Each deduction is shown to the cent and again with the cents disregarded, as the ATO’s examples show the figure for the return.
-
-## What the work expenses calculator does not cover
-
-The calculator refuses an expense reimbursed or paid by an employer or anyone else, or covered by an allowance. It also refuses a car you did not own or lease, a log book kept more than 4 years before the claim year, one covering under 12 weeks and one that no longer represents the car’s use. It also refuses cents per kilometre expenses in category D beside log book car expenses in category A. It does not cover occupancy expenses such as rent, mortgage interest, rates and house insurance, or decide whether your home is a place of business. It also leaves out the substantiation rules and their exceptions, occupation-specific guidance, cars taken on hire or jointly owned, a new log book after an ATO notice or an added car, and the electric vehicle home charging rate. It does not work out decline in value, apportion an expense or work out the tax saved. Years before 2020-21 and after 2026-27 are not covered: no cents per kilometre rate had been determined for 2027-28 when the calculator was checked.
+The calculator does not work out the purchase price, residual value or life expectation factor, convert foreign currency, or apply a tax treaty. It refuses an annuity partly commuted, one not paid for the whole year, and one whose relevant number the Commissioner must set: for those, ask the ATO for a determination of the deductible amount. It does not cover Australian super income streams. Confirm the figures with the ATO or a registered tax agent.
 
 ## Worked example
 
-In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
+In 2025-26, a foreign pension of $20,000.00 for the whole year has a deductible amount of $11,217.05 under section 27H(2), leaving $8,782.95 assessable. Its undeducted purchase price is $200,000.00, with no residual capital value, and its relevant number is 17.83 years from the life expectation factor. The calculator above opens on this case.
 
 ## Boundary cases
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
-Boundary cases: Work expenses calculator
+Boundary cases: Foreign pension deductible amount
 
 Case | Inputs | Result
-Keisha: 843 hours at 70c, $590 (ATO fixed rate method page) | 2025-26, working from home, 843 hours | Fixed rate $590.10, actual cost $0.00; higher fixed rate, $590.00 with cents disregarded
-Yang: 567 hours plus a $299 chair and a $250 desk, $945 (ATO fixed rate method page) | 2025-26, working from home, 567 hours, furniture decline $549.00 | Fixed rate $945.90, actual cost $549.00; higher fixed rate, $945.00 with cents disregarded
-Wanda: only the 136 recorded hours count, $95 (ATO fixed rate method page) | 2025-26, working from home, 136 hours | Fixed rate $95.20, actual cost $0.00; higher fixed rate, $95.00 with cents disregarded
-Gerry: 768 hours in 2024-25, $537 (PCG 2023/1 example 1) | 2024-25, working from home, 768 hours | Fixed rate $537.60, actual cost $0.00; higher fixed rate, $537.00 with cents disregarded
-Piruntha: 560 hours plus decline in value, $1,527 (PCG 2023/1 example 8) | 2024-25, working from home, 560 hours, furniture decline $439.20, other assets’ decline $696.52 | Fixed rate $1,527.72, actual cost $1,135.72; higher fixed rate, $1,527.00 with cents disregarded
-67c in 2023-24, the last year before 70c (PCG 2023/1 Table 1) | 2023-24, working from home, 100 hours | Fixed rate $67.00, actual cost $0.00; higher fixed rate, $67.00 with cents disregarded
-2021-22: the 52c rate with a dedicated home office, phone beside it, and the 80c shortcut | 2021-22, working from home, 1,000 hours, phone $120.00 | Fixed rate $640.00, shortcut $800.00, actual cost $120.00; higher shortcut, $800.00 with cents disregarded
-2021-22 without a dedicated home office: the shortcut and actual cost only | 2021-22, working from home, 1,000 hours, energy $900.00, no dedicated home office | Shortcut $800.00, actual cost $900.00; higher actual cost, $900.00 with cents disregarded
-Sergei: no additional running expenses, so actual cost only (PCG 2023/1 example 6) | 2025-26, working from home, 500 hours, other assets’ decline $50.00, no additional running expenses | Actual cost $50.00; higher actual cost, $50.00 with cents disregarded
-Johan: 2,514 km at 88c, $2,212 (ATO cents per kilometre page) | 2025-26, cents per kilometre, 2,514 business km | 2,514 km counted, deduction $2,212.32, $2,212.00 with cents disregarded
-Only the first 5,000 business kilometres count (s 28-25(2)), at 91c for 2026-27 | 2026-27, cents per kilometre, 5,085 business km | 5,000 km counted, deduction $4,550.00, $4,550.00 with cents disregarded
-72c for 2021-22, the rate continued from 2020-21 | 2021-22, cents per kilometre, 1,000 business km | 1,000 km counted, deduction $720.00, $720.00 with cents disregarded
-Lana: 69% business use of $17,275.33 decline in value, $11,919.98 (ATO logbook method page) | 2025-26, log book kept 2025-26 for 12 weeks, 6,900 of 10,000 km, car expenses $17,275.33 | Business use 69.00%, deduction $11,919.98, $11,919.00 with cents disregarded
-A log book kept in 2021-22 still serves 2025-26, its fifth year (s 28-115(2)) | 2025-26, log book kept 2021-22 for 12 weeks, 6,900 of 10,000 km, car expenses $17,275.33 | Business use 69.00%, deduction $11,919.98, $11,919.00 with cents disregarded
-Maureen: category A of $290 alone, $40 after the $250 reduction (ATO reduction page) | 2021-22, self-education, skills for current work, A $290.00, B $0.00, C $0.00, D $0.00, prescribed course, E $0.00 | Reduction $250.00, deduction $40.00
-Con: categories C, D and E above $250 leave no reduction, $750 (TR 98/9 paras 145 to 150) | 2020-21, self-education, skills for current work, A $350.00, B $200.00, C $100.00, D $100.00, prescribed course, E $500.00 | Reduction $0.00, deduction $750.00
-Con’s second year: category E alone above $250 leaves no reduction, $900 (TR 98/9 paras 151 to 155) | 2020-21, self-education, skills for current work, A $500.00, B $400.00, C $0.00, D $0.00, prescribed course, E $2,200.00 | Reduction $0.00, deduction $900.00
-A seminar is not a prescribed course, so no reduction in 2021-22 (TR 98/9 para 129) | 2021-22, self-education, skills for current work, A $290.00, B $0.00, C $0.00, D $0.00, not a prescribed course | Deduction $290.00
-From 2022-23 there is no $250 reduction (Act No. 84, 2022) | 2022-23, self-education, skills for current work, A $290.00, B $0.00, C $0.00, D $0.00 | Deduction $290.00
-Wendy: study for new employment is not deductible (ATO self-education page) | 2025-26, self-education, new employment, A $290.00, B $0.00, C $0.00, D $0.00 | Deduction $0.00, not deductible
+The form’s example | 2025-26, formula, received $20,000.00, price $200,000.00, residual $0.00, relevant number 17.83 | Deductible $11,217.05, assessable $8,782.95
+A term of 10 years certain: one-tenth of the price is deductible | 2025-26, formula, received $15,000.00, price $100,000.00, residual $0.00, relevant number 10 | Deductible $10,000.00, assessable $5,000.00
+A residual capital value is taken off the price first | 2019-20, formula, received $15,000.00, price $100,000.00, residual $20,000.00, relevant number 10 | Deductible $8,000.00, assessable $7,000.00
+A deductible amount above the pension excludes only the pension | 2025-26, formula, received $5,000.00, price $100,000.00, residual $0.00, relevant number 10 | Deductible $10,000.00, assessable $0.00
+A shared annuity: your $10,000 of $40,000 is one-quarter | 2025-26, formula, received $10,000.00, price $200,000.00, residual $0.00, relevant number 10, whole annuity $40,000.00 | Deductible $5,000.00, assessable $5,000.00
+UK State Pension category A: 8% | 2025-26, uk state pension, received $12,000.00, category a | Deductible $960.00, assessable $11,040.00
+UK State Pension category C: nil | 2025-26, uk state pension, received $12,000.00, category c | Deductible $0.00, assessable $12,000.00
+Dutch SVB pension with no deductible amount worked out: 25% | 2025-26, dutch svb fallback, received $8,000.00 | Deductible $2,000.00, assessable $6,000.00
 
-One of the 19 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Cents per kilometre rate
-- Deductions questions
-- Depreciation rates and effective lives
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 19 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- Cents per kilometre rate: https://duguid.com.au/rates/cents-per-kilometre/
-- Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
-- Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+
+---
+
+# Is my scholarship taxable? Exemption check (s 51-10)
+
+Source: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
+
+> Check whether a scholarship, bursary or educational allowance paid to a full-time student is exempt income under item 2.1A and the s 51-35 exceptions.
+
+# Scholarship exemption check
+
+Check whether a scholarship or bursary is exempt income, 2017-18 to 2026-27.
+
+Published 27 November 2026. Last checked 27 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One scholarship or educational payment Are you a full-time student at a school, college or university? Yes No
+
+Payment Scholarship Bursary Educational allowance Educational assistance
+
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018-19 2017-18
+
+Paid on condition you work for the payer? No Yes
+
+Paid on condition of a contract for your labour? No Yes
+
+Provided principally for education? Yes No
+
+From a friendly society scholarship plan? No Yes
+
+A Commonwealth payment? None of these Austudy, ABSTUDY, Youth Allowance or another education or training payment Assistance for secondary education or isolated children Education entry payment
+
+A condition counts if you must, or must if asked, become or stay the payer’s employee, or enter into or keep a contract wholly or principally for your labour, such as a cadetship bonded to work.
+
+Check
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; scholarship. Paid to a full-time student at a school, college or university (s 51-10 item 2.1A) Met Not paid on condition that the student becomes or stays the payer’s employee (s 51-35(c)) Met Not paid on condition of a contract wholly or principally for the student’s labour (s 51-35(d)) Met Provided principally for educational purposes (s 51-35(e)) Met Exempt under item 2.1A Yes Exempt income: tell the provider it is exempt and leave it out of your tax return.
+
+## How the scholarship exemption check works
+
+A scholarship, bursary, educational allowance or educational assistance paid to a full-time student at a school, college or university is exempt income under item 2.1A of the table in s 51-10, unless s 51-35 takes it out. The check asks the 3 exceptions that turn on the payment’s terms: a condition that you become or stay the payer’s employee, a condition that you enter into or keep a contract wholly or principally for your labour, and a scholarship not provided principally for educational purposes. If every answer allows it, the payment is exempt and you leave it out of your tax return.
+
+## What the scholarship exemption check does not cover
+
+The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
+
+## Worked example
+
+In 2025-26, a scholarship paid to a full-time student, with no condition that they become or remain an employee or work under a contract and paid principally for education, is exempt income under section 51-10. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Scholarship exemption check
+
+Case | Inputs | Result
+The form’s example | 2025-26, scholarship | Exempt
+A part-time student: not exempt | 2025-26, scholarship, not full-time | Not exempt: full time student
+A cadetship bonded to employment: not exempt (s 51-35(c)) | 2025-26, scholarship, employment condition | Not exempt: no employment condition
+A scholarship on condition of a labour contract: not exempt (s 51-35(d)) | 2025-26, scholarship, labour contract condition | Not exempt: no labour contract condition
+Not provided principally for education: not exempt (s 51-35(e)) | 2025-26, bursary, not principally educational | Not exempt: principally educational
+
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+
+---
+
+# Super crystallised segment calculator (30 June 2007)
+
+Source: https://duguid.com.au/tools/individual-tax/super-crystallisation/
+
+> Work out the crystallised segment and pre-July 83 component of a super interest at 30 June 2007, the tax free amount it keeps, from its components.
+
+# Super crystallisation calculator
+
+The crystallised segment of a super interest at 30 June 2007.
+
+Published 27 November 2026. Last checked 27 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+A super interest just before 1 July 2007
+
+Eligible service start Value of the interest at 30 June 2007 Undeducted contributions Concessional component Post-June 1994 invalidity component CGT exempt component
+
+From an untaxed source? No Yes
+
+Paying an income stream before 1 July 2007? No Yes
+
+Enter the components as your fund held them just before 1 July 2007. The eligible service start is usually the day you joined the fund or started the employment it covers; both it and 30 June 2007 count.
+
+Calculate
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Service from 1975-03-01; interest $500,000.00 at 30 June 2007. Pre-July 83 component $128,873.84 Crystallised segment (tax free component) $178,873.84 Taxable component left $321,126.16 3044 of 11810 days of eligible service fall before 1 July 1983.
+
+## How the super crystallisation calculator works
+
+On 1 July 2007 the old components of a super interest were crystallised into a tax free amount. The law treats a payment of the whole interest as made just before that day. The crystallised segment is the concessional, post-June 1994 invalidity and CGT exempt components, the undeducted contributions and the pre-July 83 component. It stays in the tax free component, and the rest of the value is the taxable component.
+
+The pre-July 83 component is the value less the concessional, invalidity and CGT exempt components, times the days of eligible service before 1 July 1983 over all the days to 30 June 2007. It cannot exceed that base less the undeducted contributions, and it rounds to the cent.
+
+## What the super crystallisation calculator does not cover
+
+The calculator takes the non-qualifying and excessive components as nil and does not check the components your fund held. It refuses an interest from an untaxed source and one paying an income stream before 1 July 2007, which have their own rules. It does not work later contributions or the proportioning of a benefit paid now. Confirm the figures with your fund or a registered tax agent.
+
+## Worked example
+
+At the end of 2006-07, a super interest of $500,000.00 with eligible service from 1 March 1975 and $50,000.00 of undeducted contributions has a crystallised segment of $178,873.84: those contributions and a pre-July eighty-three component of $128,873.84, leaving a taxable component of $321,126.16. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Super crystallisation calculator
+
+Case | Inputs | Result
+The form’s example | service from 1975-03-01, value $500,000.00, undeducted $50,000.00 | Pre-July 83 $128,873.84, segment $178,873.84
+Service starting on 1 July 1983: no pre-July 83 component | service from 1983-07-01, value $300,000.00, undeducted $20,000.00 | Pre-July 83 $0.00, segment $20,000.00
+Service from 30 June 1983: 1 day before 1 July 1983 counts | service from 1983-06-30, value $876,800.00, undeducted $0.00 | Pre-July 83 $100.01, segment $100.01
+The day count would give more than the base less undeducted contributions: the lesser is used | service from 1960-07-01, value $400,000.00, undeducted $300,000.00 | Pre-July 83 $100,000.00, segment $400,000.00
+A CGT exempt component comes off the base and adds to the segment | service from 1990-01-01, value $250,000.00, undeducted $0.00, CGT exempt $50,000.00 | Pre-July 83 $0.00, segment $50,000.00
+
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
+
+---
+
+# HELP debt indexation calculator, 1 June 2020 to 2026
+
+Source: https://duguid.com.au/tools/individual-tax/help-indexation/
+
+> Work out your HELP debt after indexation on 1 June from 2020 to 2026, with the 20% cut of 2025, and see what paying before 1 June saves.
+
+# HELP indexation calculator
+
+Your HELP debt after indexation on 1 June, 2020 to 2026.
+
+Published 27 November 2026. Last checked 27 November 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+Your HELP debt for one indexation day
+
+Indexed on 1 June 2026 2025 2024 2023 2022 2021 2020
+
+Accumulated HELP debt on the 1 June a year earlier
+
+Take the balance from your ATO account as it stood on the earlier 1 June, or enter 0 for none. For 1 June 2025, enter it before the 20% reduction: the calculator applies it.
+
+Debts and repayments
+
+Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
+
+Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
+
+Calculate
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt on 1 June 2025 $30,000.00. Accumulated HELP debt on 1 June 2025 $30,000.00 Plus debts incurred 1 January to 30 June 2025 $0.00 Less voluntary and compulsory repayments $0.00 Amount indexed $30,000.00 Indexation at 2.8% $840.00 Plus debts incurred 1 July to 31 December 2025 $0.00 Accumulated HELP debt on 1 June 2026 $30,840.00 Cents are dropped from the debt on 1 June 2026.
+
+## How the HELP indexation calculator works
+
+Each 1 June your HELP debt is indexed. The calculator follows the method statement in s 140-5 of the Higher Education Support Act 2003. It takes your accumulated HELP debt from the 1 June a year earlier, adds debts incurred from 1 January to 30 June before that day (each course’s total cut to whole dollars), and subtracts voluntary repayments made from that earlier 1 June to 31 May and compulsory repayments assessed in the same period. It multiplies the result by the indexation factor for the year, then adds debts incurred from 1 July to 31 December, which are not indexed until the next year. Cents are dropped.
+
+From 2023 the factor is the lower of the CPI and WPI factors, which reset the 2023 and 2024 rates to 3.2% and 4%. For 1 June 2025, s 140-26 cuts the amount by 20% before indexation, and s 137-19A cuts a debt incurred from 1 January to 1 June 2025 by 20% too. A voluntary repayment made before 1 June is taken off before indexation; one made on or after 1 June comes off the already indexed debt.
+
+## What the HELP indexation calculator does not cover
+
+The calculator does not take a location-preferred HELP debtor’s reduced factor or debt, or VET Student Loan, SFSS or other loans indexed under other Acts. The form takes one debt in each half-year and one repayment; the WebMCP tool takes up to 100 of each, grouped by course, with amended assessments. It does not estimate your balance or work out a compulsory repayment: take both from your ATO account. It does not apply the 20% reduction to any year but 2025. Confirm your balance with the ATO or a registered tax agent.
+
+## Worked example
+
+A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: HELP indexation calculator
+
+Case | Inputs | Result
+$30,000 on 1 June 2025 indexed by 2.8% on 1 June 2026 (the form’s example) | 2025-26, debt $30,000.00 | Indexation $840.00, debt on 1 June $30,840.00
+1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 2024-08-31 | Indexation $768.00, debt on 1 June $25,568.00
+A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 2025-06-01, earlier debt $1,000.00 on 2025-06-02 | Indexation $50.40, debt on 1 June $1,850.00
+$2,000 repaid before 1 June 2026 avoids $56 of indexation on a $10,000 debt | 2025-26, debt $10,000.00, proposed $2,000.00 | Indexation $280.00, debt on 1 June $10,280.00; paid before 1 June $8,224.00, after $8,280.00
+A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 2026-05-31 | Indexation $112.03, debt on 1 June $4,113.00
+2023 used the lower of CPI and WPI: 3.2%, not the 7.1% first published | 2022-23, debt $20,000.00 | Indexation $640.00, debt on 1 June $20,640.00
+
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

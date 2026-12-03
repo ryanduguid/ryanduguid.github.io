@@ -72,10 +72,10 @@ A restaurant’s purchases snapshot from a 4-week July sample | 2026-27; purchas
 A 4-week purchases sample ending 31 July qualifies | 2025-26; stock purchases, 2 samples a year, 1 July 2025 to 30 September 2025; trading stock purchases $203,000.00; total sales $219,000.00; reseller; purchases sample 4 July 2025 to 31 July 2025, $29,400.00 GST-free of $60,000.00; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no | GST-free sales $107,310.00, other sales $111,690.00, GST-free purchases $99,470.00, other purchases $103,530.00
 A 4-week purchases sample ending 1 August is refused | 2025-26; stock purchases, 2 samples a year, 1 July 2025 to 30 September 2025; trading stock purchases $203,000.00; total sales $219,000.00; reseller; purchases sample 5 July 2025 to 1 August 2025, $29,400.00 GST-free of $60,000.00; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no | Refused: purchases_sample: the sample must fall within 2025-06-01 to 2025-07-31
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

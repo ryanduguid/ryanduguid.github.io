@@ -62,10 +62,10 @@ A $20,000 accounting loss with $5,000 of exempt income leaves a $20,000 tax loss
 Net exempt income of $8,000 absorbs $8,000 of the earlier losses before any choice | 2025-26; accounting profit $50,000.00; net exempt income $8,000.00; earlier tax losses $12,000.00; tax losses chosen $4,000.00 | Permanent additions $0.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $50,000.00, excess deductions $0.00, net exempt income left $8,000.00, losses against net exempt income $8,000.00, taxable income $46,000.00, tax loss for the year $0.00, losses carried forward $0.00, temporary difference change $0.00
 Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; accounting profit $40,000.00; Fines (permanent, add) $1,500.00; net exempt income $0.00; earlier tax losses $25,000.00; tax losses chosen $0.00 | Permanent additions $1,500.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $41,500.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $41,500.00, tax loss for the year $0.00, losses carried forward $25,000.00, temporary difference change $0.00
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

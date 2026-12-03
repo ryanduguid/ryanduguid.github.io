@@ -8,7 +8,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import {
   calculatorTools, depreciationTools, fhssTools, governmentSuperTools, individualTaxTools, levyTools, ozzitTools,
   lodgmentRequiredTools, pensionMinimumTools, residencyDaysTools, transferBalanceTools, workExpensesTools,
+  crystallisationTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, helpIndexationTools, essDiscountTools,
 } from '../assets/webmcp-tools.mjs';
+import { DB_INCOME_CAP_YEARS, definedBenefitIncomeCap } from '../assets/defined-benefit-income-cap.mjs';
+import { FOREIGN_PENSION_YEARS, foreignPensionUpp } from '../assets/foreign-pension-upp.mjs';
+import { COMMONWEALTH_PAYMENTS, PAYMENT_TYPES, SCHOLARSHIP_YEARS, scholarshipExemption } from '../assets/scholarship-exemption.mjs';
+import { superCrystallisation } from '../assets/super-crystallisation.mjs';
 import { engines as individualEngines } from '../assets/individual-tax-results.mjs';
 import { fhss } from '../assets/fhss-result.mjs';
 import { workExpenses, workExpensesYears } from '../assets/work-expenses-result.mjs';
@@ -16,6 +21,8 @@ import { governmentSuperAmounts, governmentSuperYears } from '../assets/governme
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../assets/pension-minimum.mjs';
 import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../assets/residency-days.mjs';
 import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../assets/lodgment-required.mjs';
+import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../assets/help-indexation.mjs';
+import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../assets/ess-discount.mjs';
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
 import { TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from '../assets/transfer-balance.mjs';
 import * as depreciation from '../assets/depreciation-rates.mjs';
@@ -75,9 +82,14 @@ const tools = calculatorTools(calculate);
 const declineInValue = depreciationTools(depreciation).declineInValue;
 const levy = levyTools({ computeEntry, levyCents }).levy;
 
+// A tool whose form sits in another page's include, keyed to that include: the FBT instalment form is on the FBT return page.
+const HOSTED_FORMS = new Map([['fbt-instalment', 'fbt-return']]);
+
 test('each business calculator tool is keyed by the form that registers it', () => {
   for (const key of Object.keys(tools)) {
-    const form = readFileSync(new URL(`../_includes/calculators/${key}.html`, import.meta.url), 'utf8');
+    // The share parcels form sits on the CGT page, so its markup is a part, not a calculator page of its own.
+    const folder = key === 'cgt-parcels' ? '' : 'calculators/';
+    const form = readFileSync(new URL(`../_includes/${folder}${HOSTED_FORMS.get(key) ?? key}.html`, import.meta.url), 'utf8');
     assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`)
       || form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}" `)
       || form.includes(`<form method="dialog" data-calculator="${key}">`), key);
@@ -106,10 +118,16 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
     'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
-    'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
+    'calculate_fbt_return', 'calculate_fbt_instalment', 'calculate_blackhole_expenditure',
+    'calculate_foreign_resident_withholding', 'calculate_partnership_net_income', 'check_trust_loss_tests',
+    'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_cgt_share_parcels', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
     'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_smsf_member_allocation', 'calculate_crypto_cgt',
+    'calculate_motor_vehicle_duty', 'calculate_insurance_duty', 'calculate_vic_property_taxes',
+    'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
+    'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
+    'calculate_portable_lsl_levy',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -481,6 +499,12 @@ const individual = {
   ...transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf }),
   ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays }),
   ...lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired }),
+  ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }),
+  ...foreignPensionTools({ FOREIGN_PENSION_YEARS, foreignPensionUpp }),
+  ...scholarshipTools({ SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONWEALTH_PAYMENTS, scholarshipExemption }),
+  ...crystallisationTools({ superCrystallisation }),
+  ...helpIndexationTools({ HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation }),
+  ...essDiscountTools({ CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount }),
 };
 
 test('each individual tax tool is keyed by the form that registers it and is read-only', () => {
@@ -490,7 +514,8 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     'calculate_concessional_catch_up', 'calculate_bonus_withholding', 'calculate_salary_packaging',
     'calculate_novated_lease', 'calculate_fhss_release', 'calculate_work_expenses',
     'calculate_government_super_amounts', 'calculate_pension_minimum', 'calculate_transfer_balance',
-    'calculate_residency_days', 'check_lodgment_required']);
+    'calculate_residency_days', 'check_lodgment_required', 'calculate_defined_benefit_income_cap', 'calculate_foreign_pension_upp',
+    'check_scholarship_exemption', 'calculate_super_crystallisation', 'calculate_help_indexation', 'calculate_ess_discount']);
   for (const [key, t] of Object.entries(individual)) {
     const form = readInclude(key);
     assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`), key);
@@ -498,7 +523,7 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
     for (const name of t.inputSchema.required) assert.ok(name in t.inputSchema.properties, `${t.name} ${name}`);
     // A day count has no money in it.
-    if (t.name !== 'calculate_residency_days') assert.match(t.description, /\bAUD\b/, t.name);
+    if (!['calculate_residency_days', 'check_scholarship_exemption'].includes(t.name)) assert.match(t.description, /\bAUD\b/, t.name);
     assert.match(t.description, / General information only, not advice\.$/, t.name);
   }
 });
@@ -798,6 +823,15 @@ test('concessional catch-up tool returns Sam’s example, enforces the $500k cap
     proposedContribution: '5000', earlierYears });
   assert.deepEqual([over.carriesForward, over.availableCap, over.excessConcessionalContributions, over.withProposal, over.excessWithProposal],
     [false, '30000.00', '10000.00', '45000.00', '15000.00']);
+  assert.equal(sam.downsizer, null);
+  const downsizer = { contribution: '300000', contributionDate: '2025-01-15', age: 67, contractDate: '2024-10-01', settlementDate: '2024-12-01',
+    longerPeriodAllowed: false, capitalProceeds: '250000', earlierOwn: '0', earlierFromProceeds: '0', conditionsMet: true };
+  const sold = await tool.execute({ incomeYear: '2024-25', totalSuperBalance: '450000', concessionalContributions: '97500', earlierYears, downsizer });
+  assert.deepEqual({ ...sold.downsizer, tests: sold.downsizer.tests.map((t) => [t.test, t.met]) }, { eligible: true, covered: '250000.00',
+    notCovered: '50000.00', capRemaining: '300000.00', proceedsRemaining: '250000.00',
+    tests: [['age', true], ['contract_date', true], ['within_90_days', true], ['stated_conditions', true]] });
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', totalSuperBalance: '450000', concessionalContributions: '97500', earlierYears,
+    downsizer: { ...downsizer, contributionDate: '2025-07-01' } }), /not in the 2024-25 income year/);
   await assert.rejects(tool.execute({ incomeYear: '2024-25', totalSuperBalance: '450000', concessionalContributions: '30000',
     definedBenefit: true, earlierYears }), /Subdivision 291-C/);
   await assert.rejects(tool.execute({ incomeYear: '2024-25', totalSuperBalance: 450000, concessionalContributions: '30000', earlierYears }),
@@ -1807,8 +1841,8 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .map((name) => name.slice(0, -5))
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
-  assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 109);
+  assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
+  assert.equal(registered.length + 2, 131);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -1819,7 +1853,7 @@ test('llms.txt and the calculator pages state the counts the calculator list giv
   const individualCount = Object.keys(JSON.parse(readFileSync('_data/individual_tax_cases.json', 'utf8'))).length;
   for (const file of ['llms.txt', '.well-known/llms.txt']) {
     const llms = readFileSync(file, 'utf8');
-    for (const words of [`including ${total} browser tax and business calculators`, `${total} read-only calculator tools`,
+    for (const words of [`including ${total} browser tax and business calculators`, `${total + 2} read-only calculator tools`,
       `on the ${business} business calculator pages`, `/tools/business-calculators/): ${business} free browser calculators`,
       `/tools/individual-tax/): ${individualCount} free browser calculators`]) {
       assert.ok(llms.includes(words), `${file}: ${words}`);
@@ -1830,6 +1864,98 @@ test('llms.txt and the calculator pages state the counts the calculator list giv
   }
   assert.ok(readFileSync('tools/individual-tax/fhss/index.txt', 'utf8').includes(`One of the ${individualCount} individual tax calculators`));
   assert.doesNotMatch(readFileSync('_layouts/calculator.html', 'utf8'), /hub_count/);
+});
+
+test('blackhole expenditure tool returns the page example and refuses what the page refuses', async () => {
+  const tool = tools['blackhole-expenditure'];
+  const example = { incomeYear: '2025-26', items: [{ amount: '10000', incurredIn: '2023-24', business: 'current', taxablePurpose: '0.8', exclusions: [], capital: true },
+    { amount: '2500', incurredIn: '2025-26', business: 'proposed', carriedOnBy: 'you', withinReasonableTime: true,
+      startUpExpense: 'advice_or_services', entityTest: 'small_business_entity', taxablePurpose: '1', exclusions: [], capital: true }] };
+  const r = await tool.execute(example);
+  assert.deepEqual([r.deduction, r.remainingAfterYear, r.deductibleExpenditure, r.items[1].schedule, r.currency, r.source],
+    ['4100.00', '3200.00', '10500.00', [{ income_year: '2025-26', deduction: '2500.00' }], 'AUD',
+      'https://duguid.com.au/tools/business-calculators/blackhole-expenditure/']);
+  assert.doesNotThrow(() => JSON.stringify(r));
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], exclusions: ['5(a)'] }] }), /Division 40/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], incurredIn: '2019-20' }] }), /incurredIn does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], capital: false }] }), /capital expenditure only/);
+  for (const fact of ['exclusions', 'capital']) {
+    const { [fact]: _omitted, ...without } = example.items[0];
+    await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [without] }), new RegExp(`${fact} is required`));
+  }
+  await assert.rejects(tool.execute({ ...example, extra: 1 }), /extra is not an input of this tool/);
+  // s 40-880(6): a right valued only for its effect on goodwill keeps s 40-880(5)(d) from excluding the item.
+  const goodwill = await tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], exclusions: ['5(d)'], goodwillRight: true }] });
+  assert.deepEqual([goodwill.deduction, goodwill.items[0].excluded_by, goodwill.items[0].notes.length], ['1600.00', [], 1]);
+});
+
+test('company tax tool sends a chosen prior-year loss deduction to the statement', async () => {
+  const company = { turnover: '60000000', assessableIncome: '100000', passiveIncome: '0', taxableIncome: '59000', existedLastYear: true,
+    dividend: '0', frankingPercent: '0', marginalRate: '0' };
+  // s 36-17: $60,000 of income over deductions, of which the company chooses to deduct $1,000 of its $30,000 loss.
+  const r = await tools['company-tax'].execute({ ...company, returnStatement: { incomeYear: '2026-27', deductions: '40000',
+    priorYearLosses: [{ lossYear: 2024, amount: '30000', test: 'same_business' }], lossDeductionChosen: '1000' } });
+  assert.deepEqual([r.returnStatement.taxable_income.losses_deducted, r.returnStatement.calculation_statement.A], ['1000.00', '59000.00']);
+});
+
+test('FBT car tool grosses up at the type 2 rate when no GST credit was claimable', async () => {
+  const r = await tools['fbt-car'].execute({ method: 'statutory', costPrice: '60000', laterAccessories: '0', heldBefore1April2022: false,
+    daysAvailable: 182, employeeContribution: '1000', gstCreditEntitled: false });
+  assert.deepEqual([r.grossUpType, r.taxableValue], [2, '4983.56']);
+});
+
+test('FBT return and instalment tools send the engines each stated input and return their labels', async () => {
+  const ret = tools['fbt-return'];
+  const benefits = [{ employee: 'A', label: '23E', gstType: 'type_1', excluded: false, grossTaxableValue: '20000', taxableValue: '20000',
+    entertainment: 'salary_packaged' },
+  { employee: 'C', label: '23A', gstType: 'type_1', excluded: false, grossTaxableValue: '0', employeeContribution: '0', taxableValue: '0',
+    electricCarExempt: true, reportableTaxableValue: '5000' }];
+  const r = await ret.execute({ yearEnded: '2027', employerKind: 'rebatable', rebatableDays: 200, employerDays: 365, instalmentsReported: '1000', benefits });
+  const call = { year_ended: 2027, employer_kind: 'rebatable', rebatable_days: 200, employer_days: 365, instalments_reported: '1000', benefits: [
+    { employee: 'A', label: '23E', gst_type: 'type_1', excluded: false, gross_taxable_value: '20000', employee_contribution: '0', taxable_value: '20000',
+      entertainment: 'salary_packaged' },
+    { employee: 'C', label: '23A', gst_type: 'type_1', excluded: false, gross_taxable_value: '0', employee_contribution: '0', taxable_value: '0',
+      electric_car_exempt: true, reportable_taxable_value: '5000' }] };
+  const direct = calculate.fbtReturn(call);
+  assert.deepEqual([r.yearEnded, r.employerKind, r.returnLabels, r.employees, r.capping, r.currency, r.source],
+    [direct.year, direct.kind, direct.labels, direct.employees, direct.capping, 'AUD', 'https://duguid.com.au/tools/business-calculators/fbt-return/']);
+  assert.equal(r.returnLabels[20], '1000.00');
+  const { entertainment: _, ...taxableBenefit } = benefits[0];
+  const plain = await ret.execute({ yearEnded: '2026', benefits: [taxableBenefit] });
+  assert.equal(plain.employerKind, 'taxable');
+  const inst = tools['fbt-instalment'];
+  // The command's own case (tests/fbt_instalment.rs): a $8,000 estimate at quarter 2 is $4,000 due, less $5,000 already paid,
+  // so nil at 6A and $1,000 at 6B.
+  const varied = await inst.execute({ yearEnded: '2027', quarter: 2, estimatedTax: '8000.00', previousInstalments: '5000.00', previousCredits: '0', reasonCode: '31' });
+  assert.deepEqual([varied.varied, varied.activityStatementLabels], [true, { F2: '8000.00', F3: '0.00', F4: 31, '6A': '0.00', '6B': '1000.00' }]);
+  const ato = await inst.execute({ yearEnded: '2026', quarter: 1, atoInstalment: '2500' });
+  assert.deepEqual([ato.varied, ato.activityStatementLabels['6A'], ato.source], [false, '2500.00', 'https://duguid.com.au/tools/business-calculators/fbt-return/']);
+});
+
+test('company tax tool works the return statement and the 2026-27 loss carry back when asked, and checks label A', async () => {
+  const tool = tools['company-tax'];
+  const company = { turnover: '60000000', assessableIncome: '100000', passiveIncome: '0', taxableIncome: '0', existedLastYear: true,
+    dividend: '0', frankingPercent: '0', marginalRate: '0' };
+  const back = { frankingAccountBalance: '500000', conditionsMet: true,
+    carryBacks: [{ lossYear: 2027, earlierYear: 2025, amount: '405000' }, { lossYear: 2027, earlierYear: 2026, amount: '495000' }],
+    earlierYears: [{ year: 2025, incomeTaxLiability: '120000', liabilityPreviouslyUsed: '0', netExemptIncome: '5000' },
+      { year: 2026, incomeTaxLiability: '210000', liabilityPreviouslyUsed: '0' }] };
+  const r = await tool.execute({ ...company, returnStatement: { incomeYear: '2026-27', deductions: '1000000', lossCarryBack: back } });
+  assert.deepEqual([r.returnStatement.loss_carry_back.offset, r.returnStatement.calculation_statement.S, r.returnStatement.taxable_income.tax_loss],
+    ['268500.00', '-268500.00', '900000.00']);
+  assert.equal((await tool.execute(company)).returnStatement, undefined);
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2025-26', deductions: '1000000', lossCarryBack: back } }),
+    /no loss carry back tax offset for the claim year ending in 2026/);
+  await assert.rejects(tool.execute({ ...company, taxableIncome: '1', returnStatement: { incomeYear: '2026-27', deductions: '100000' } }),
+    /taxableIncome must equal the statement's taxable income \(label A\), 0\.00/);
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2026-27' } }), /deductions/);
+  // 2020-21 is refused: its 26% base rate would disagree with the tool's own 25% tax figures.
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2020-21', deductions: '100000' } }), /incomeYear does not match/);
+  // A loss year and earlier year pair split into 2 entries would round step 3 twice.
+  const split = { ...back, carryBacks: [{ lossYear: 2027, earlierYear: 2026, amount: '247500' }, { lossYear: 2027, earlierYear: 2026, amount: '247500' }],
+    earlierYears: [back.earlierYears[1]] };
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2026-27', deductions: '1000000', lossCarryBack: split } }),
+    /carry_backs lists a loss year and earlier year pair twice/);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -1918,7 +2044,7 @@ test('FBT car tool returns worked example, checks EV exemption, matches form att
     daysAvailable: 182, employeeContribution: '1000', gstCreditEntitled: true,
   });
   assert.deepEqual([r.baseValue, r.statutoryTaxableValue, r.operatingTaxableValue, r.taxableValue, r.grossedUpTaxableValue, r.fbt, r.currency, r.source],
-    ['60000.00', '4983.56', null, '4983.56', '10366.80', '4872.40', 'AUD', 'https://duguid.com.au/tools/business-calculators/fbt-car/']);
+    ['60000.00', '4983.56', null, '4983.56', '10366.88', '4872.43', 'AUD', 'https://duguid.com.au/tools/business-calculators/fbt-car/']);
   assert.doesNotThrow(() => JSON.stringify(r));
   const ev = await tool.execute({
     method: 'statutory', costPrice: '60000', daysAvailable: 182, employeeContribution: '1000', gstCreditEntitled: true,
@@ -2288,11 +2414,16 @@ test('deferred tax tool returns AASB 112 example, supports losses and negative p
 });
 
 test('pension minimum tool covers full years, pro-rating, 1 June nil and leap years and refuses invalid dates', async () => {
-  const tool = individual['pension-minimum'];
+  const confirmed = individual['pension-minimum'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67 }), /scopeConfirmed is required/);
   const full = await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67 });
   assert.deepEqual([full.percentageFactorPercent, full.daysCounted, full.daysInYear, full.clause, full.minimumBeforeRounding,
     full.minimumPayment, full.currency, full.source],
   [5, 365, 365, 'cl 1(1)', '30000.00', '30000.00', 'AUD', 'https://duguid.com.au/tools/individual-tax/pension-minimum/']);
+  assert.equal(full.maximumPayment, null);
+  const ttr = await tool.execute({ incomeYear: '2025-26', accountBalance: '400000', age: 62, startDate: '2026-01-01', transitionToRetirement: true });
+  assert.deepEqual([ttr.minimumPayment, ttr.maximumPayment], ['7930.00', '40000.00']);
   assert.doesNotThrow(() => JSON.stringify(full));
   const thavi = await tool.execute({ incomeYear: '2024-25', accountBalance: '250000', age: 66, startDate: '2025-01-01' });
   assert.deepEqual([thavi.daysCounted, thavi.clause, thavi.minimumBeforeRounding, thavi.minimumPayment], [181, 'cl 3', '6198.63', '6200.00']);
@@ -2305,6 +2436,64 @@ test('pension minimum tool covers full years, pro-rating, 1 June nil and leap ye
   await assert.rejects(tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 151 }), /age must be a whole number from 0 to 150/);
   await assert.rejects(tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67, scopeConfirmed: false }), /Confirm the facts/);
   await assert.rejects(tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67, extra: 1 }), /extra is not an input of this tool/);
+});
+
+test('HELP indexation tool returns the page example, the 2025 reduction and the timing of a repayment, and refuses what the command refuses', async () => {
+  const confirmed = individual['help-indexation'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000' }), /scopeConfirmed is required/);
+  const page = await tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000' });
+  assert.deepEqual([page.amounts.accumulated_debt, page.rates.indexation_factor, page.indexationDate, page.source],
+    ['30840.00', '1.028', '2026-06-01', 'https://duguid.com.au/tools/individual-tax/help-indexation/']);
+  const cut = await tool.execute({ incomeYear: '2024-25', previousAccumulatedDebt: '30000', proposedRepayment: '1000',
+    currentDebts: [{ incurred: '2024-08-31', amount: '1000' }], voluntaryRepayments: [{ date: '2025-05-01', amount: '500' }] });
+  assert.deepEqual([cut.amounts.reduction, cut.amounts.accumulated_debt, cut.rates.reduction_rate], ['5900.00', '25155.00', '0.20']);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1', voluntaryRepayments: [{ date: '2026-06-01', amount: '1' }] }),
+    { code: 'help_indexation.date_outside_period' });
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1', scopeConfirmed: false }), { code: 'scope.not_confirmed' });
+  await assert.rejects(tool.execute({ incomeYear: '2026-27', previousAccumulatedDebt: '1' }), /incomeYear does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1.001' }), /previousAccumulatedDebt does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1', locationPreferred: true }), /locationPreferred is not an input/);
+});
+
+test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {
+  const confirmed = individual['ess-discount'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2025-26', interests: [] }), /scopeConfirmed is required/);
+  const conditions = { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true, minimumHoldingPeriod: true,
+    tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false };
+  const incomeTest = { taxableIncome: '90000', reportableFringeBenefitsTotal: '0', reportableSuperContributions: '0', totalNetInvestmentLoss: '0' };
+  const shares = { kind: 'share', acquired: '2025-09-01', consideration: '0', marketValue: '2500', conditions: { ...conditions, broadAvailability: true } };
+  const page = await tool.execute({ incomeYear: '2025-26', interests: [shares], incomeTest });
+  assert.deepEqual([page.amounts.reduction, page.amounts.assessable_discount, page.currency, page.source],
+    ['1000.00', '1500.00', 'AUD', 'https://duguid.com.au/tools/individual-tax/ess-discount/']);
+  const rights = { kind: 'right', acquired: '2021-09-01', consideration: '0', exercisePrice: '1000', shareMarketValue: '1200',
+    lastExerciseDay: '2025-09-01', valuation: 'market_value', marketValue: '300',
+    conditions: { ...conditions, realRiskOfForfeiture: true, deferralStated: false },
+    startUp: { unlisted: true, incorporatedUnder10Years: true, aggregatedTurnover: '1000000', employerAustralianResident: false },
+    deferral: { exercised: '2025-08-01', shareRestrictionsLifted: '2025-08-01', costBase: '1300', taxingPointValue: { date: '2025-08-01', marketValue: '2000' } } };
+  const later = await tool.execute({ incomeYear: '2025-26', interests: [rights] });
+  assert.deepEqual([later.interests[0].taxing_point_rule, later.interests[0].employment_ended, later.amounts.deferred_amounts],
+    ['s 83A-120(7)', undefined, '700.00']);
+  const lost = await tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2023-09-01',
+    forfeiture: { cause: 'ceased_employment', protectsAgainstFall: false, considerationReceived: false, amountIncluded: '400', yearIncluded: '2023-24' } }] });
+  assert.deepEqual(lost.forfeitureExclusions, { '2023-24': '400.00' });
+  // Facts that do not belong beside a forfeiture are refused, not dropped.
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2023-09-01', conditions: shares.conditions,
+    forfeiture: { cause: 'ceased_employment', protectsAgainstFall: false, considerationReceived: false, amountIncluded: '400', yearIncluded: '2023-24' } }] }),
+  /conditions cannot be given with forfeiture/);
+  // Acquired after 30 June 2022 with no day passed: no cessation fact, no value asked for, the 15-year point.
+  const pending = await tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, acquired: '2023-09-01',
+    conditions: { ...shares.conditions, realRiskOfForfeiture: true }, deferral: { costBase: '0' } }] });
+  assert.deepEqual([pending.interests[0].deferred_taxing_point, pending.interests[0].value_at_taxing_point, pending.amounts.assessable_discount],
+    ['2038-08-31', null, '0.00']);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2025-09-01', consideration: '0',
+    marketValue: '2500' }] }), { code: 'input.missing_field', message: /conditions: employed is required/ });
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares], scopeConfirmed: false }), { code: 'scope.not_confirmed' });
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares] }), { code: 'input.missing_field' });
+  await assert.rejects(tool.execute({ incomeYear: '2019-20', interests: [shares] }), /incomeYear does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, marketValue: '1.001' }] }), /marketValue does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares], foreignEmployment: true }), /foreignEmployment is not an input/);
 });
 
 test('residency day count tool counts broken periods, leap years and the exception, and decides no residency', async () => {
@@ -2380,6 +2569,53 @@ test('transfer balance tool runs transfer, charge and release modes and refuses 
   }), /extra is not an input of this tool/);
 });
 
+test('S8 tools return their page examples and refuse what their pages refuse', async () => {
+  const frcgw = tools['foreign-resident-withholding'];
+  const sale = { acquisitionDate: '2026-03-15', asset: 'taxable_australian_real_property', marketValue: '1200000', costBaseFirstElement: '1200000',
+    optionPayments: '0', salePrice: '1200000', exclusion: 'none', classVariationToNil: false,
+    vendors: [{ interest: '50', document: 'none' }, { interest: '50', document: 'variation', rate: '0.05', maximumPrice: '1250000' }] };
+  const r = await frcgw.execute(sale);
+  assert.deepEqual([r.amountPayable, r.rate, r.incomeYear, r.source], ['120000.00', '0.15', '2025-26', 'https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/']);
+  for (const fact of ['optionPayments', 'salePrice', 'exclusion', 'classVariationToNil']) {
+    const { [fact]: _omitted, ...without } = sale;
+    await assert.rejects(frcgw.execute(without), new RegExp(`${fact} is required`));
+  }
+  assert.equal((await frcgw.execute({ ...sale, exclusion: 'approved_stock_exchange' })).amountPayable, '0.00');
+  assert.equal((await frcgw.execute({ ...sale, acquisitionDate: '2024-06-01', marketValue: '700000' })).nilReason.startsWith('excluded transaction: market value under $750,000'), true);
+  await assert.rejects(frcgw.execute({ ...sale, acquisitionDate: '2017-06-30' }), /Unsupported period/);
+  await assert.rejects(frcgw.execute({ ...sale, extra: 1 }), /extra is not an input of this tool/);
+  const partnership = tools['partnership-net-income'];
+  const p = await partnership.execute({ incomeYear: '2025-26', assessableIncome: '250000', deductions: '130000', excludedDeductions: '10000',
+    partners: [{ name: 'Alex', residency: 'resident', interestPercentage: '50' }, { name: 'Sam', residency: 'resident', interestPercentage: '30' },
+      { name: 'Jo', residency: 'resident', interestPercentage: '20' }] });
+  assert.deepEqual([p.netIncome, p.partners.map((x) => x.assessable_income)], ['130000.00', ['65000.00', '39000.00', '26000.00']]);
+  await assert.rejects(partnership.execute({ incomeYear: '2025-26', assessableIncome: '1', deductions: '0', partners: [{ name: 'A', residency: 'non_resident', interestPercentage: '100' }] }),
+    /non-resident partner/);
+  await assert.rejects(partnership.execute({ incomeYear: '2025-26', assessableIncome: '1', deductions: '0', outOfScope: 'foreign_hybrid',
+    partners: [{ name: 'A', residency: 'resident', interestPercentage: '100' }] }), /foreign hybrid limited partnership/);
+  const trust = tools['trust-loss-tests'];
+  const t = await trust.execute({ incomeYear: '2025-26', lossYear: 2023, trustKind: 'non_fixed', incomeDistributedInIncomeYearOr2MonthsAfter: 'yes',
+    incomeDistributedIn6EarlierYears: 'yes', previouslyFailedPatternTest: 'no', individualsHadOver50PercentStake: 'no', groupBeganToControl: 'no',
+    incomeInjectionScheme: 'no', capitalDistributedInIncomeYearOr2MonthsAfter: 'no',
+    testYearDistributions: { income: [[{ individual: 'Ann', percent: '60' }], [{ individual: 'Ann', percent: '55' }]], capital: [[{ individual: 'Ann', percent: '51' }]] } });
+  assert.deepEqual([t.deductible, t.patternOfDistributionsWorking.income.total], [true, '55']);
+  await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2023, trustKind: 'non_fixed',
+    testYearDistributions: { income: [[{ individual: 'A', percent: '30' }, { individual: 'A', percent: '40' }]] } }), /A appears more than once in one distribution/);
+  await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2026, trustKind: 'fixed' }), /must be earlier than financial_year/);
+});
+
+test('motor vehicle duty, insurance duty and Victorian property taxes tools return their pages’ examples and refuse bad input', async () => {
+  const car = await tools['motor-vehicle-duty'].execute({ jurisdiction: 'nsw', dutiableValue: '50000', dutyDate: '2026-09-01' });
+  assert.deepEqual([car.duty, car.rates.base, car.source], ['1600.00', '1350', 'https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/']);
+  await assert.rejects(tools['motor-vehicle-duty'].execute({ jurisdiction: 'qld', dutiableValue: '50000', dutyDate: '2026-09-01' }), /engine is required/);
+  const cover = await tools['insurance-duty'].execute({ jurisdiction: 'vic', class: 'general', premium: '1000', effectedDate: '2026-09-01' });
+  assert.deepEqual([cover.duty, cover.rates.exact_duty], ['100.00', '100']);
+  await assert.rejects(tools['insurance-duty'].execute({ jurisdiction: 'vic', class: 'ctp', premium: '1000', effectedDate: '2026-09-01' }), /class in vic/);
+  const land = await tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', parcels: [{ civBefore: '1000000', civAfter: '1400000' }] });
+  assert.deepEqual([land.total, land.amounts.taxable_value_uplift], ['187500.00', '400000.00']);
+  await assert.rejects(tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', entryDate: '2025-01-01' }), /entry_date is an input only/);
+});
+
 test('casual and overtime pay tool returns the page example, Payday Super and quarterly rules, leave loading and refusals', async () => {
   const tool = tools['casual-overtime'];
   const r = await tool.execute({ payday: '2026-07-10', baseRate: '30.00', casualLoadingPercent: '25', ordinaryHours: '30',
@@ -2413,6 +2649,37 @@ test('contractor against employee tool works the page default, section 12(3) and
   await assert.rejects(tool.execute({ ...base, incomeYear: '2020-21' }), /incomeYear/);
   await assert.rejects(tool.execute({ ...base, annualLeaveWeeks: '50', otherLeaveWeeks: '2' }), /fewer than 52 weeks/);
   await assert.rejects(tool.execute({ ...base, awardRate: '30' }), /awardRate is not an input of this tool/);
+});
+
+test('the ESIC and vacancy fee tools return their page examples and refuse what their pages refuse', async () => {
+  const esic = tools.esic;
+  const base = { incomeYear: '2025-26', investor: 'individual', amountPaid: '100000', disclosureExemption: true, incorporatedYear: '2024-25',
+    totalExpensesPreviousYear: '300000', assessableIncomePreviousYear: '20000', innovationItems: [1, 6], affiliateOfCompany: false, essInterests: false,
+    moreThan30Percent: false, abrRegisteredYear: 'none', expensesThreePriorYears: '0', listed: false, foreignCompany: false, principlesTest: false };
+  for (const fact of ['affiliateOfCompany', 'essInterests', 'moreThan30Percent', 'abrRegisteredYear', 'expensesThreePriorYears', 'listed', 'foreignCompany', 'principlesTest']) {
+    const { [fact]: _omitted, ...rest } = base;
+    await assert.rejects(esic.execute(rest), new RegExp(`^Error: ${fact} is required\\.$`), fact);
+  }
+  const r = await esic.execute(base);
+  assert.deepEqual([r.taxOffset, r.innovationPoints, r.entitled, r.modifiedCgtTreatment, r.source],
+    ['20000.00', 125, true, true, 'https://duguid.com.au/tools/business-calculators/esic/']);
+  const limited = await esic.execute({ ...base, disclosureExemption: false, otherCompaniesPaid: '0', otherCompaniesExempt: false, amountReceivable: '0' });
+  assert.deepEqual([limited.taxOffset, limited.tests.at(-1).met], ['0.00', false]);
+  await assert.rejects(esic.execute({ ...base, innovationItems: [9] }), /innovationItems/);
+  await assert.rejects(esic.execute({ ...base, extra: 1 }), /extra is not an input of this tool/);
+  const { innovationItems: _items, ...noItems } = base;
+  assert.equal((await esic.execute(noItems)).innovationPoints, 0);
+  const fee = tools['residential-vacancy-fee'];
+  const rvf = { incomeYear: '2025-26', vacancyYearStart: '2025-08-01', heldFullVacancyYear: true, residentiallyOccupiedDays: 100,
+    returnLodgedOnTime: true, acquisitionBasis: 'notifiable_action', ownership: 'sole', consideration: '1500000', dwellingKind: 'new_or_near_new',
+    applicationDate: '2025-05-01' };
+  const v = await fee.execute(rvf);
+  assert.deepEqual([v.vacancyFeePayable, v.liabilityStatus, v.returnDueDate, v.rates.vacancy_fee_multiplier, v.source],
+    ['59000.00', 'liable_vacant', '2026-08-30', '2', 'https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/']);
+  const exempt = await fee.execute({ ...rvf, exemption: 'substantial_repairs_or_renovations', ownership: 'tenants_in_common', ownershipShare: '0.5' });
+  assert.deepEqual([exempt.vacancyFeePayable, exempt.applicationFeeBase, exempt.liable], ['0.00', '14750.00', false]);
+  await assert.rejects(fee.execute({ ...rvf, applicationFeePayable: '13200' }), /not both/);
+  await assert.rejects(fee.execute({ ...rvf, residentiallyOccupiedDays: 400 }), /residentiallyOccupiedDays/);
 });
 
 // The tax invoice page's example (GSTR 2013/1 example 2), a mixed invoice by the taxable supply rule, an RCTI and refusals.
@@ -2519,6 +2786,108 @@ test('the S5 tools pass each optional input to their commands', async () => {
     recipient: 'death_benefits_dependant', benefit: '300000', interestValue: '300000', interestTaxFreeComponent: '30000', untaxedElement: '0',
     tfnProvided: true, foreignResident: false });
   assert.deepEqual([dependant.withholding, 'age' in dependant], ['0.00', false]);
+});
+
+test('the non-resident withholding tool returns its page example and refuses what its page refuses', async () => {
+  const nrw = tools['non-resident-withholding'];
+  const r = await nrw.execute({ incomeYear: '2025-26', paymentType: 'dividend', payment: '10000', frankedAmount: '5000', treatyRate: '0.15' });
+  assert.deepEqual([r.withholding, r.netPayment, r.rates.applied_rate, r.source],
+    ['750.00', '9250.00', '0.15', 'https://duguid.com.au/tools/business-calculators/non-resident-withholding/']);
+  const interest = await nrw.execute({ incomeYear: '2026-27', paymentType: 'interest', payment: '1234.56' });
+  assert.deepEqual([interest.paymentUsed, interest.withholding], ['1234.00', '123.00']);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'royalty', payment: '100', treatyRate: '0.31' }), /treaty_rate must be null/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '100', extra: 1 }), /extra is not an input of this tool/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', frankedAmount: '500' }), /franked_amount is not an input for this payment_type/);
+});
+
+test('defined benefit income cap tool works the cap, the excess and the reduced offset', async () => {
+  const r = await individual['defined-benefit-income-cap'].execute({ incomeYear: '2025-26', taxFreeAndTaxed: '140000', untaxed: '20000', otherDefinedBenefitIncome: '0' });
+  assert.deepEqual([r.cap, r.assessableIncome, r.untaxedOffsetBeforeReduction, r.offsetReduction, r.untaxedOffset], ['125000.00', '7500.00', '2000.00', '3500.00', '0.00']);
+  const late = await individual['defined-benefit-income-cap'].execute({ incomeYear: '2023-24', taxFreeAndTaxed: '0', untaxed: '0', otherDefinedBenefitIncome: '0', firstDay: '2024-01-01' });
+  assert.equal(late.cap, '59051.00');
+  await assert.rejects(individual['defined-benefit-income-cap'].execute({ incomeYear: '2025-26', taxFreeAndTaxed: '1', untaxed: '0', otherDefinedBenefitIncome: '0', firstDay: '2024-07-01' }), /first day in 2025-26/);
+});
+
+test('foreign pension tool works s 27H, the UK and Dutch rates and refuses a commuted annuity', async () => {
+  const tool = individual['foreign-pension-upp'];
+  const r = await tool.execute({ incomeYear: '2025-26', method: 'formula', annuityDerived: '15000', undeductedPurchasePrice: '100000', residualCapitalValue: '20000',
+    relevantNumberBasis: 'term_years', relevantNumber: '10', commuted: false, wholeYear: true });
+  assert.deepEqual([r.deductibleAmount, r.assessableAmount], ['8000.00', '7000.00']);
+  assert.equal((await tool.execute({ incomeYear: '2025-26', method: 'uk_state_pension', annuityDerived: '12000', ukCategory: 'b_widow' })).deductibleAmount, '960.00');
+  assert.equal((await tool.execute({ incomeYear: '2025-26', method: 'dutch_svb_fallback', annuityDerived: '8000' })).deductibleAmount, '2000.00');
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', method: 'formula', annuityDerived: '15000', undeductedPurchasePrice: '100000', residualCapitalValue: '0',
+    relevantNumberBasis: 'term_years', relevantNumber: '10', commuted: true, wholeYear: true }), /commuted/);
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', method: 'dutch_svb_fallback', annuityDerived: '8000' }), /2025-26 only/);
+});
+
+test('scholarship tool applies item 2.1A and the s 51-35 exceptions and refuses Commonwealth payments', async () => {
+  const tool = individual['scholarship-exemption'];
+  const facts = { incomeYear: '2025-26', paymentType: 'scholarship', fullTimeStudent: true, employmentCondition: false, labourContractCondition: false, principallyEducational: true,
+    commonwealthPayment: 'none', friendlySocietyPlan: false };
+  const { commonwealthPayment: _payment, ...noPayment } = facts;
+  await assert.rejects(tool.execute({ ...noPayment, paymentType: 'educational_allowance' }), /commonwealthPayment is required/);
+  const { friendlySocietyPlan: _plan, ...noPlan } = facts;
+  await assert.rejects(tool.execute(noPlan), /friendlySocietyPlan is required/);
+  assert.equal((await tool.execute(facts)).exempt, true);
+  assert.deepEqual((await tool.execute({ ...facts, employmentCondition: true })).conditionsNotMet, ['no_employment_condition']);
+  await assert.rejects(tool.execute({ ...facts, commonwealthPayment: 'education_or_training_payment' }), /Austudy/);
+});
+
+test('crystallisation tool works the pre-July 83 component and the crystallised segment', async () => {
+  const r = await individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '500000', concessionalComponent: '0',
+    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '50000', untaxedSource: false, incomeStreamBeforeJuly2007: false });
+  for (const fact of ['untaxedSource', 'incomeStreamBeforeJuly2007']) {
+    await assert.rejects(individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '1', concessionalComponent: '0',
+      postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0', [fact === 'untaxedSource' ? 'incomeStreamBeforeJuly2007' : 'untaxedSource']: false }),
+    new RegExp(`${fact} is required`), fact);
+  }
+  assert.deepEqual([r.preJuly83Component, r.crystallisedSegment, r.taxableComponent, r.serviceDays, r.preJuly1983Days], ['128873.84', '178873.84', '321126.16', 11810, 3044]);
+  await assert.rejects(individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '1', concessionalComponent: '0',
+    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0', untaxedSource: true, incomeStreamBeforeJuly2007: false }), /untaxed source/);
+});
+
+test('endorsement review tool gives the worksheet outcome and refuses another worksheet’s answers', async () => {
+  const tool = tools['endorsement-review'];
+  const answers = { abn_current: true, within_category: true, winding_up_clause: true, in_australia: true, receipts_correct: false };
+  const r = await tool.execute({ worksheet: 'dgr_whole', answers });
+  assert.deepEqual([r.worksheet, r.status, r.findings.length, r.findings[4].outcome, r.source],
+    ['NAT 11685-02.2021 (Worksheet 1)', 'action_needed', 5, 'action_needed', 'https://duguid.com.au/tools/business-calculators/endorsement-review/']);
+  const charity = await tool.execute({ worksheet: 'income_tax_exempt_charity',
+    answers: { abn_current: false, registered_charity: true, meets_a_test: true, meets_both_conditions: true } });
+  assert.equal(charity.status, 'not_entitled');
+  assert.doesNotThrow(() => JSON.stringify(r));
+  await assert.rejects(tool.execute({ worksheet: 'dgr_fund', answers }), /Answer each question on the worksheet/);
+  await assert.rejects(tool.execute({ worksheet: 'dgr', answers }), /worksheet does not match/);
+  await assert.rejects(tool.execute({ worksheet: 'dgr_whole', answers: { ...answers, extra: true } }), /extra is not an input/);
+  await assert.rejects(tool.execute({ worksheet: 'dgr_whole', answers: { ...answers, in_australia: 'yes' } }), /in_australia must be true or false/);
+});
+
+test('ABN and ACN tool checks the digits only and never establishes registration', async () => {
+  const tool = tools['abn-acn-check'];
+  const GOOD = '51 824 753 556';
+  const r = await tool.execute({ identifier: 'abn', number: GOOD });
+  assert.deepEqual([r.result, r.checkDigitValid, r.formatted, r.abrRegistrationEstablished, r.gstRegistrationEstablished, r.source],
+    ['CHECK_DIGIT_VALID', true, '51 824 753 556', false, false, 'https://duguid.com.au/tools/business-calculators/abn-acn-check/']);
+  assert.equal((await tool.execute({ identifier: 'acn', number: '004085617' })).result, 'CHECK_DIGIT_INVALID');
+  assert.equal((await tool.execute({ identifier: 'acn', number: '00408561' })).result, 'MALFORMED');
+  await assert.rejects(tool.execute({ identifier: 'abn', number: GOOD.replaceAll(' ', '-') }), /number does not match/);
+  await assert.rejects(tool.execute({ identifier: 'tfn', number: GOOD }), /identifier does not match/);
+  await assert.rejects(tool.execute({ identifier: 'abn', number: '1'.repeat(41) }), /number does not match/);
+});
+
+test('portable LSL levy tool returns the page example, the Queensland parts and refuses what the page refuses', async () => {
+  const tool = tools['portable-lsl-levy'];
+  const base = { incomeYear: '2026-27', jurisdiction: 'vic', scheme: 'community_services', ordinaryWages: '500000' };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.levy, r.board, r.basis, r.rates.rate, r.source],
+    ['8250.00', 'Portable Long Service Authority (Victoria)', 'ordinary_wages', '0.0165', 'https://duguid.com.au/tools/business-calculators/portable-lsl-levy/']);
+  const qld = await tool.execute({ incomeYear: '2026-27', jurisdiction: 'qld', scheme: 'construction', projectCost: '200400', partialExemption: false });
+  assert.deepEqual([qld.levy, qld.amounts.whs_levy, qld.steps.length], ['1151.00', '250.00', 4]);
+  const tas = await tool.execute({ incomeYear: '2026-27', jurisdiction: 'tas', scheme: 'construction', ordinaryWages: '1000', paidOnTime: false });
+  assert.equal(tas.levy, '25.00');
+  await assert.rejects(tool.execute({ ...base, scheme: 'security', jurisdiction: 'nsw' }), /No portable long service leave scheme/);
+  await assert.rejects(tool.execute({ ...base, projectCost: '1' }), /project_cost does not apply/);
+  await assert.rejects(tool.execute({ ...base, extra: 1 }), /extra is not an input of this tool/);
 });
 
 test('lodgment tool applies the threshold, the exceptions and the due date, and refuses 2026-27', async () => {
