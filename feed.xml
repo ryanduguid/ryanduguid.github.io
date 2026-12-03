@@ -50,6 +50,90 @@
     <summary>Australian Accounting &amp; Tax MCP server: release aus-accounting-mcp/v0.14.0.</summary>
   </entry>
   <entry>
+    <title>A new business calculator, the FBT return, composes an employer’s FBT return…</title>
+    <link href="https://duguid.com.au/changelog/#entry-1c18d5bee04cd822" />
+    <id>https://duguid.com.au/changelog/#entry-1c18d5bee04cd822</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, the FBT return, composes an employer’s FBT return from its benefits’ taxable values: the type 1 and type 2 gross-up at items 14 to 16, item 23, each employee’s reportable fringe benefits amount, a rebatable employer’s rebate under section 65J, the $30,000 and $17,000 caps of section 57A employers with the $5,000 entertainment cap, items 20 to 22 and a quarter’s FBT instalment, checked against the australian-accounting fbt-return and fbt-instalment commands on 775 cases.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, foreign resident capital gains withholding, works…</title>
+    <link href="https://duguid.com.au/changelog/#entry-121f2cb677d9d67f" />
+    <id>https://duguid.com.au/changelog/#entry-121f2cb677d9d67f</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, foreign resident capital gains withholding, works the amount a purchaser of Australian real property or a company title interest pays the ATO at settlement for a contract from 1 July 2017 to 30 June 2027: 12.5% with the $750,000 exclusion, or 15% with no threshold from 1 January 2025. Its WebMCP tool, calculate_foreign_resident_withholding, takes up to 50 vendors.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, partnership net income, works a partnership’s net…</title>
+    <link href="https://duguid.com.au/changelog/#entry-a9b66daa6cbbb368" />
+    <id>https://duguid.com.au/changelog/#entry-a9b66daa6cbbb368</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, partnership net income, works a partnership’s net income or partnership loss under section 90 of the Income Tax Assessment Act 1936 for 2024-25 to 2026-27 and each partner’s shares under section 92. Its WebMCP tool is calculate_partnership_net_income.</summary>
+  </entry>
+  <entry>
+    <title>A new business checker, trust loss tests, shows which Schedule 2F tests a fixed…</title>
+    <link href="https://duguid.com.au/changelog/#entry-d326436e7f19985c" />
+    <id>https://duguid.com.au/changelog/#entry-d326436e7f19985c</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business checker, trust loss tests, shows which Schedule 2F tests a fixed or non-fixed trust must pass to deduct a prior-year tax loss in 2024-25 to 2026-27: the 50% stake, pattern of distributions, control and income injection tests. Its WebMCP tool is check_trust_loss_tests.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, non-resident withholding, works the amount a payer…</title>
+    <link href="https://duguid.com.au/changelog/#entry-46bd1eed207d03be" />
+    <id>https://duguid.com.au/changelog/#entry-46bd1eed207d03be</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, non-resident withholding, works the amount a payer withholds from a dividend, interest or royalty paid to a foreign resident in 2024-25 to 2026-27 under Subdivision 12-F of Schedule 1 to the Taxation Administration Act 1953, with a treaty rate, franked dividends, conduit foreign income and the section 12-300 cap. Its WebMCP tool is calculate_non_resident_withholding.</summary>
+  </entry>
+  <entry>
+    <title>Added the HELP indexation calculator: the HELP debt after indexation on 1 June…</title>
+    <link href="https://duguid.com.au/changelog/#entry-46192f081579b43f" />
+    <id>https://duguid.com.au/changelog/#entry-46192f081579b43f</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Added the HELP indexation calculator: the HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves. It agrees with the australian-accounting help-indexation command on 671 test cases.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, the DGR and charity endorsement review, works…</title>
+    <link href="https://duguid.com.au/changelog/#entry-dce8435346d2696c" />
+    <id>https://duguid.com.au/changelog/#entry-dce8435346d2696c</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, the DGR and charity endorsement review, works through the ATO’s 3 endorsement review worksheets for a deductible gift recipient or an income tax exempt charity and says whether the entity is still entitled, needs to act or is no longer entitled, with the provision behind each answer and the notice the law requires. It checks nothing against a register, and agrees with the australian-accounting endorsement-review command on 107 cases.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, the ABN and ACN check digit checker, applies the…</title>
+    <link href="https://duguid.com.au/changelog/#entry-3d25a2007fa5c769" />
+    <id>https://duguid.com.au/changelog/#entry-3d25a2007fa5c769</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, the ABN and ACN check digit checker, applies the published check digit test of ABN Lookup or ASIC to the digits entered. It checks the format only: it calls no register, and a valid check digit does not show that the number was issued, is active or is registered for GST. It agrees with the australian-accounting identifier checks on 13,512 cases.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, residential vacancy fee, works a foreign owner’s…</title>
+    <link href="https://duguid.com.au/changelog/#entry-604af2fbd5b7b15b" />
+    <id>https://duguid.com.au/changelog/#entry-604af2fbd5b7b15b</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, residential vacancy fee, works a foreign owner’s annual vacancy fee on a dwelling for vacancy years from 2020-21 to 2026-27 under Part 6A of the Foreign Acquisitions and Takeovers Act 1975, with the application fee schedule, the doubling from 9 April 2024 and the return’s due date. Its WebMCP tool is calculate_residential_vacancy_fee.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, ESIC tax offset, works the early stage investor tax…</title>
+    <link href="https://duguid.com.au/changelog/#entry-4faa993702687a27" />
+    <id>https://duguid.com.au/changelog/#entry-4faa993702687a27</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, ESIC tax offset, works the early stage investor tax offset on new shares in an early stage innovation company for 2016-17 to 2026-27 under Subdivision 360-A of the Income Tax Assessment Act 1997: the company and investor tests, the 20% offset, the $200,000 cap and the modified CGT treatment. Its WebMCP tool is calculate_esic_tax_offset.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, portable LSL levy, works the portable long service…</title>
+    <link href="https://duguid.com.au/changelog/#entry-0ada7198bd29dd62" />
+    <id>https://duguid.com.au/changelog/#entry-0ada7198bd29dd62</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A new business calculator, portable LSL levy, works the portable long service leave levy in each state and territory for construction, community services, contract cleaning and security, with each board’s rate, threshold and rounding. Its WebMCP tool is calculate_portable_lsl_levy.</summary>
+  </entry>
+  <entry>
+    <title>Added the employee share scheme discount calculator: what Division 83A includes…</title>
+    <link href="https://duguid.com.au/changelog/#entry-9b66b70cb6072d4e" />
+    <id>https://duguid.com.au/changelog/#entry-9b66b70cb6072d4e</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Added the employee share scheme discount calculator: what Division 83A includes for employee shares and rights acquired from 1 July 2015, for 2020-21 to 2026-27, taxed upfront or at the deferred taxing point, with the $1,000 reduction, the start-up concession and the regulations’ value for unlisted rights. It agrees with the australian-accounting ess-discount command on 701 test cases.</summary>
+  </entry>
+  <entry>
     <title>The depreciation register distinguishes assets with the same name, shows the…</title>
     <link href="https://duguid.com.au/changelog/#entry-812e9c722d31e872" />
     <id>https://duguid.com.au/changelog/#entry-812e9c722d31e872</id>
@@ -69,6 +153,20 @@
     <id>https://duguid.com.au/changelog/#entry-00a6ae5bfd6d6b55</id>
     <updated>2026-11-27T00:00:00Z</updated>
     <summary>Reference tables now carry names for screen readers. Calculator fields and reference pages have more space between headings, instructions and tables. The depreciation register identifies the industry or asset group on links that share a name. Each indexed page also has a Markdown edition at index.md.</summary>
+  </entry>
+  <entry>
+    <title>The company tax and franking calculator now also works the company tax return’s…</title>
+    <link href="https://duguid.com.au/changelog/#entry-ce4bc4c452bf396d" />
+    <id>https://duguid.com.au/changelog/#entry-ce4bc4c452bf396d</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>The company tax and franking calculator now also works the company tax return’s calculation statement for 2021-22 to 2026-27: prior-year losses with the stated outcome of their loss test, net exempt income, the tax offsets at labels C to F, credits and PAYG instalments, and the amount due or refundable at label S. It works the Division 160 loss carry back tax offset only for the claim years the law gives one: 2021-22 and 2022-23 under the former Division 160, and 2026-27 under the Division 160 that Act No. 71 of 2026 substituted.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, blackhole expenditure, deducts business capital…</title>
+    <link href="https://duguid.com.au/changelog/#entry-f963dfebf680bc1c" />
+    <id>https://duguid.com.au/changelog/#entry-f963dfebf680bc1c</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>A new business calculator, blackhole expenditure, deducts business capital expenditure under section 40-880 for 2020-21 to 2027-28: each item to the extent of its taxable purpose, a fifth a year over 5 income years, or at once as a start-up cost of a proposed business, and nothing where an exclusion applies.</summary>
   </entry>
   <entry>
     <title>A new business calculator, leave provisions, measures annual and long service…</title>

@@ -54,10 +54,10 @@ Pension $1,000 short of its 5% minimum without a stated exception loses ECPI exe
 Stated minimum pension payment exception preserves retirement-phase exemption on shortfall | 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00 | net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00
 TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00 | Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

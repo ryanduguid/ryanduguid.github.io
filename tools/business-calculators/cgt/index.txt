@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/cgt/
 
 The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 
-Published 19 November 2026. Last checked 19 November 2026.
+Published 19 November 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -66,6 +66,24 @@ The calculator gives an estimate for one sale, and no advice. It does not cover:
 
 Confirm the figure with the ATO or a registered tax agent before relying on it.
 
+## Shares or units bought in parcels
+
+For shares or units bought at different times and sold in 2025-26 or 2026-27, the share parcels form matches each sale to its parcels, first in, first out or as you select, and works each gain or loss and the net capital gain.
+
+Parcels and sales in one income year
+
+Who made the sales An Australian resident individual A trust A complying super fund A company Which parcels each sale takes The earliest bought first The parcels I select Income year of the sales2025-26 2026-27
+
+One parcel a line: a name, the code, the purchase contract date, the units, the purchase cost and the buying costs, then optionally the costs of owning, capital improvements and title costs, separated by spaces, such as A ABC 2020-08-03 1000 5200 19.95. One sale a line: the code, the sale contract date, the units, the proceeds and the selling costs, then, for parcels you select, each as name:units, such as ABC 2026-02-02 1500 13500 29.95.
+
+Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
+
+Calculate
+
+## What the share parcels form does not cover
+
+The form leaves out parcels bought at or before 21 September 1999. It also leaves out returns of capital, demergers, scrip for scrip and other cost base adjustments, roll-overs, the small business concessions, crypto assets, trading stock and sales from 1 July 2027. It also leaves out sales by foreign residents and temporary residents, whose CGT discount is reduced or nil for assets acquired after 8 May 2012. Confirm the figure with the ATO or a registered tax agent before relying on it.
+
 ## Worked example
 
 A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
@@ -113,7 +131,7 @@ A room used to produce income from a day away, with the home chosen as the main 
 Shares an individual and associates own at least 10% of are refused, as section 115-45 can deny the discount | Individual, shares or units held at least 10%; bought 1 July 1997, sold 1 February 2026 for $496,000.00; price $144,000.00, buying $20,000.00 on 1 July 1997, cost $30,000.00 on 1 October 2025, selling $12,500.00, capital works $255.00; other income $90,000.00 | Refused: the gain on shares, or units or other fixed or voting interests in a trust, that you and your associates own at least 10% of is not a discount capital gain when most of the company’s or trust’s assets, by cost base and by net capital gain, were acquired in the 12 months before the sale (section 115-45): this page does not test that
 A home first rented on 21 September 1999 is refused, as section 118-192 moves its acquisition to that day | Individual, home; bought 1 March 1995, sold 14 April 2026 for $496,000.00; price $150,000.00; other income $90,000.00; settled 1 April 1995 and 14 April 2026, moved in 1 April 1995; away 21 September 1999 to 14 April 2026, rented; market value $200,000.00 | Refused: for an asset acquired on 21 September 1999, whether the cost base can be indexed turns on whether it was acquired by 11.45 am (sections 114-1 and 114-10): this page cannot tell
 
-One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Common questions
 
@@ -136,7 +154,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 88 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
