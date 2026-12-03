@@ -48,6 +48,8 @@ import { NET_MEDICAL_DEFAULTS, netMedicalFixture } from './net-medical-expenses.
 import { bonusWithholding } from '../assets/bonus-withholding.mjs';
 import { salaryPackaging } from '../assets/salary-packaging.mjs';
 import { FUEL_EFFICIENT_THRESHOLD, novatedLease } from '../assets/novated-lease.mjs';
+import { readCalculatorInclude } from './form-fields.mjs';
+const readInclude = (page) => readCalculatorInclude(page, (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const engines = { taxEstimate, takeHomePay, studyLoanRepayment, soleTraderSetAside, lumpSumArrears, division293Tax, incomeTests, concessionalCatchUp,
   bonusWithholding, salaryPackaging, novatedLease, superProjection, fhssAmounts: (facts) => fhss(facts).amounts,
   workExpenses, governmentSuperAmounts,
@@ -317,7 +319,7 @@ const FORM_CALLS = {
 };
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
   test(`${page} opens on its first boundary case as the worked example`, () => {
-    const html = readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8');
+    const html = readInclude(page);
     assert.deepEqual(FORM_CALLS[name](formDefaults(html)), first.call);
     assert.equal(html.match(/\{% include calculator-example\.html /g)?.length, 1);
   });
@@ -739,7 +741,7 @@ test('the take-home page says the amounts are not the PAYG withholding schedules
 
 for (const page of Object.keys(shownCases)) {
   test(`the ${page} page opens on the result its calculation gives for the form’s inputs`, () => {
-    const html = readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8');
+    const html = readInclude(page);
     const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
     const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
     const defaults = formDefaults(html);
@@ -766,7 +768,7 @@ for (const page of Object.keys(shownCases)) {
 test('the take-home and salary packaging results word a study loan, no cover and Type 1 benefits', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const reader = (page, changes) => {
-    const fields = { ...formDefaults(readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8')), ...changes };
+    const fields = { ...formDefaults(readInclude(page)), ...changes };
     return (name) => fields[name] ?? '';
   };
   const takeHome = individualResult('take-home-pay', reader('take-home-pay', { 'study-loan': 'yes', cover: 'no' }), aud);
@@ -1609,7 +1611,7 @@ test('catch-up agrees with the australian-accounting engine on every differentia
 // The income tax page's offsets: the private health insurance rebate (australian-accounting
 // private-health-insurance-rebate) and the beneficiary, invalid and invalid carer, and zone and
 // overseas forces tax offsets (beneficiary-tax-offset, invalid-carer-tax-offset, zone-tax-offset).
-const incomeTaxHtml = readFileSync(new URL('../_includes/calculators/income-tax.html', import.meta.url), 'utf8');
+const incomeTaxHtml = readInclude('income-tax');
 const incomeTaxPage = (fields) => {
   const form = { ...formDefaults(incomeTaxHtml), ...fields };
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });

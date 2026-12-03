@@ -5,7 +5,8 @@
 use std::sync::LazyLock;
 
 pub const SITE: &str = "https://duguid.com.au";
-pub const NOT_INDEXED: [&str; 1] = ["404.html"];
+pub const EMBED_REL: &str = "tools/individual-tax/income-tax/embed/index.html";
+pub const NOT_INDEXED: [&str; 2] = ["404.html", EMBED_REL];
 /// Pending schema.org terms the About page's credentials use. In schema.org 30.1 the
 /// range of the core `hasCredential` property is pending too, so no adopted term
 /// replaces them. Reviewed 27 October 2026.
@@ -46,13 +47,6 @@ pub const AUTHORITY_URLS: [(&str, &str); 2] = [
 ];
 pub const CODEX_MCP_INSTALL_PATTERN: &str =
     r"\bcodex\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b";
-pub const GITHUB_AGENT_SKILLS_URL: &str = "https://github.com/yungSNAT/github-agent-skills";
-pub const GITHUB_AGENT_SKILLS_BOUNDARY: &str = "github-agent-skills gives Codex and Claude Code the GitHub maintenance workflows this portfolio uses, and keeps the fictional-data and human review boundaries.";
-pub const GITHUB_AGENT_SKILLS_INSTALL_PATTERN: &str = concat!(
-    r"\bgit\s+clone\s+https://github\.com/yungSNAT/github-agent-skills\.git\s+",
-    r"cd\s+github-agent-skills\s+rustup\s+toolchain\s+install\s+",
-    r"cargo\s+run\s+--manifest-path\s+tools/github-skills/Cargo\.toml\s+--locked\s+--\s+validate-skills\s+--strict\b"
-);
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\bgit\s+clone\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
     r"accounting-skills-release\s+git\s+-C\s+accounting-skills-release\s+checkout\s+",
@@ -61,12 +55,11 @@ pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\./accounting-skills-release\s+--agent\s+codex\s+claude-code\s+",
     r"--skill\s+'\*'\s+--yes\s+--copy\b"
 );
-pub const PRIMARY_INSTALL_PATTERNS: [&str; 5] = [
+pub const PRIMARY_INSTALL_PATTERNS: [&str; 4] = [
     r"\bclaude\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b",
     CODEX_MCP_INSTALL_PATTERN,
     STABLE_SKILLS_INSTALL_PATTERN,
     r"\bnpx\s+--yes\s+skills@1\.5\.22\s+add\s+ryanduguid/australian-accounting-skills\b",
-    GITHUB_AGENT_SKILLS_INSTALL_PATTERN,
 ];
 pub const RETIRED_GITHUB_SOURCE_INSTALL_PATTERN: &str = concat!(
     r"\bclaude\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+--from\s*",
@@ -1039,4 +1032,23 @@ pub fn social_card(id: &str) -> &'static SocialCard {
         .iter()
         .find(|card| card.id == id)
         .expect("a configured card")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn section_card_builds_runtime_social_card() {
+        let card = section_card(
+            std::hint::black_box(("id", "Label")),
+            std::hint::black_box(&["Heading"]),
+            std::hint::black_box(("host", "out.png")),
+        );
+        assert_eq!(card.id, "id");
+        assert_eq!(card.label, "Label");
+        assert_eq!(card.heading, &["Heading"]);
+        assert_eq!(card.host, "host");
+        assert_eq!(card.output, "out.png");
+    }
 }

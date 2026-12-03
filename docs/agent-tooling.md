@@ -90,24 +90,6 @@ Cloudflare's WebMCP toggle is a separate edge-injected bridge and stays off:
 its packs cover image provenance and a same-origin `/mcp` endpoint, and this
 static site has neither.
 
-## Portable GitHub maintenance workflows
-
-github-agent-skills gives Codex and Claude Code the GitHub maintenance workflows this portfolio uses, and keeps the fictional-data and human review boundaries. Bootstrap <https://github.com/yungSNAT/github-agent-skills> locally with:
-
-```powershell
-git clone https://github.com/yungSNAT/github-agent-skills.git
-cd github-agent-skills
-rustup toolchain install
-cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --strict
-```
-
-Validation needs rustup, which installs the Rust release pinned in
-`rust-toolchain.toml`. A fresh clone includes both runtime copies and
-needs no synchronisation. For another project, copy `.claude/skills/` for
-Claude Code or `.agents/skills/` for Codex into that project's matching directory.
-After editing the canonical `.claude/skills/` source, run
-`cargo run --manifest-path tools/github-skills/Cargo.toml --locked -- validate-skills --sync` to regenerate the Codex copy.
-
 ## Search Console MCP and CLI
 
 The local Search Console reader is implemented in Rust (`site-tools search_console`)

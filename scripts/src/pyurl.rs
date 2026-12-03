@@ -100,35 +100,13 @@ const USES_RELATIVE: [&str; 20] = [
     "prospero", "rtsp", "rtsps", "rtspu", "sftp", "svn", "svn+ssh", "ws", "wss",
 ];
 
-const USES_NETLOC: [&str; 27] = [
-    "",
-    "ftp",
-    "http",
-    "gopher",
-    "nntp",
-    "telnet",
-    "imap",
-    "wais",
-    "file",
-    "mms",
-    "https",
-    "shttp",
-    "snews",
-    "prospero",
-    "rtsp",
-    "rtsps",
-    "rtspu",
-    "rsync",
-    "svn",
-    "svn+ssh",
-    "sftp",
-    "nfs",
-    "git",
-    "git+ssh",
-    "ws",
-    "wss",
-    "itms-services",
-];
+fn uses_netloc(scheme: &str) -> bool {
+    USES_RELATIVE.contains(&scheme)
+        || matches!(
+            scheme,
+            "telnet" | "snews" | "rsync" | "nfs" | "git" | "git+ssh" | "itms-services"
+        )
+}
 
 fn unsplit(
     scheme: Option<&str>,
@@ -163,7 +141,7 @@ fn unsplit(
 pub fn urlunsplit(parts: &Split) -> String {
     let some = |s: &str| (!s.is_empty()).then_some(s.to_owned());
     let netloc = if parts.netloc.is_empty() {
-        (USES_NETLOC.contains(&parts.scheme.as_str())
+        (uses_netloc(&parts.scheme)
             && !parts.scheme.is_empty()
             && (parts.path.is_empty() || parts.path.starts_with('/')))
         .then(String::new)
@@ -190,7 +168,7 @@ pub fn urljoin(base: &str, url: &str) -> Result<String, String> {
     let b = split_parts(base)?;
     let Parts {
         scheme,
-        mut netloc,
+        netloc,
         mut path,
         mut query,
         mut fragment,
@@ -200,18 +178,16 @@ pub fn urljoin(base: &str, url: &str) -> Result<String, String> {
     if scheme != b.scheme || named.is_some_and(|s| !USES_RELATIVE.contains(&s)) {
         return Ok(url.to_owned());
     }
-    if named.is_none_or(|s| USES_NETLOC.contains(&s)) {
-        if netloc.as_deref().is_some_and(|n| !n.is_empty()) {
-            return Ok(unsplit(
-                scheme.as_deref(),
-                netloc.as_deref(),
-                &path,
-                query.as_deref(),
-                fragment.as_deref(),
-            ));
-        }
-        netloc = b.netloc.clone();
+    if netloc.as_deref().is_some_and(|n| !n.is_empty()) {
+        return Ok(unsplit(
+            scheme.as_deref(),
+            netloc.as_deref(),
+            &path,
+            query.as_deref(),
+            fragment.as_deref(),
+        ));
     }
+    let netloc = b.netloc;
     if path.is_empty() {
         path = b.path.clone();
         if query.is_none() {

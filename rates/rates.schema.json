@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://duguid.com.au/rates/rates.schema.json",
+  "title": "Maintained Australian accounting rates",
+  "description": "Every row of the 11 rate CSVs and the tracked announced and enacted tax measures under https://duguid.com.au/rates/, each with an explicit status ('announced' or 'legislated').",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "description",
+    "licence",
+    "licence_url",
+    "advice_status",
+    "checks",
+    "tables",
+    "announced_measures"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "licence": { "type": "string", "minLength": 1 },
+    "licence_url": { "type": "string", "pattern": "^https://" },
+    "advice_status": {
+      "type": "string",
+      "const": "Not advice. Verify each figure against its primary source at the time of use."
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["checked_at", "table", "row_count"],
+        "additionalProperties": false,
+        "properties": {
+          "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" },
+          "table": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "row_count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["table", "page", "csv", "rows"],
+        "additionalProperties": false,
+        "properties": {
+          "table": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "page": { "type": "string", "pattern": "^https://duguid\\.com\\.au/rates/[a-z0-9-]+/$" },
+          "csv": { "type": "string", "pattern": "^https://duguid\\.com\\.au/rates/[a-z0-9-]+/[^/]+\\.csv$" },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["status", "source_url", "checked_at"],
+              "additionalProperties": { "type": "string" },
+              "properties": {
+                "status": { "type": "string", "enum": ["announced", "legislated"] },
+                "source_url": { "type": "string", "pattern": "^https://" },
+                "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "announced_measures": {
+      "type": "object",
+      "required": ["table", "page", "csv", "checks", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "table": { "type": "string", "const": "announced-not-yet-law" },
+        "page": { "type": "string", "const": "https://duguid.com.au/rates/announced-not-yet-law/" },
+        "csv": {
+          "type": "string",
+          "const": "https://duguid.com.au/rates/announced-not-yet-law/announced-measures.csv"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["checked_at", "row_count"],
+            "additionalProperties": false,
+            "properties": {
+              "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" },
+              "row_count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "measure",
+              "announced_in",
+              "start",
+              "status",
+              "ato_status",
+              "legislation",
+              "royal_assent",
+              "ato_measure_url",
+              "source_url",
+              "checked_at",
+              "status_source_url",
+              "review_scope",
+              "application_note",
+              "bill_stage",
+              "stage_date",
+              "stage_source_url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "measure": { "type": "string", "minLength": 1 },
+              "announced_in": { "type": "string", "minLength": 1 },
+              "start": { "type": "string", "minLength": 1 },
+              "status": { "type": "string", "enum": ["announced", "legislated"] },
+              "ato_status": { "type": "string", "minLength": 1 },
+              "legislation": { "type": "string" },
+              "royal_assent": { "type": "string" },
+              "ato_measure_url": { "type": "string" },
+              "source_url": { "type": "string", "pattern": "^https://" },
+              "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" },
+              "status_source_url": { "type": "string", "pattern": "^https://" },
+              "review_scope": { "type": "string", "minLength": 1 },
+              "application_note": { "type": "string", "minLength": 1 },
+              "bill_stage": { "type": "string", "minLength": 1 },
+              "stage_date": { "type": "string", "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+              "stage_source_url": { "type": "string", "pattern": "^https://" }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "status": { "const": "legislated" } } },
+                "then": {
+                  "properties": {
+                    "stage_source_url": {
+                      "pattern": "^https://www\\.legislation\\.gov\\.au/(C[0-9]{4}A[0-9]+|F[0-9]{4}L[0-9]+)/"
+                    },
+                    "bill_stage": {
+                      "pattern": "(^|;) *(Act No\\. [0-9]+ of [0-9]{4}( and Act No\\. [0-9]+ of [0-9]{4})*, Royal Assent|F[0-9]{4}L[0-9]+,? registered) [0-9]{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{4} *(;|$)"
+                    },
+                    "stage_date": { "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" }
+                  }
+                }
+              },
+              {
+                "if": { "properties": { "status": { "const": "announced" } } },
+                "then": {
+                  "properties": {
+                    "stage_source_url": {
+                      "pattern": "^https://(www\\.aph\\.gov\\.au|consult\\.treasury\\.gov\\.au)/"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

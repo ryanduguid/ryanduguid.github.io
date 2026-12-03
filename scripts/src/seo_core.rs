@@ -1275,3 +1275,32 @@ fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path
         walk(&directory, paths, listed);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{check_faq_visible, page_date_modified, pyjson};
+
+    #[test]
+    fn sitemap_fallback_ignores_software_release_dates() {
+        let html = r#"<script type="application/ld+json">{"@graph":[
+          {"@type":"SoftwareApplication","dateModified":"2026-11-30"},
+          {"@type":"SoftwareSourceCode","dateModified":"2026-11-25"},
+          {"@type":"Dataset","dateModified":"2026-10-21"}
+        ]}</script>"#;
+        assert_eq!(page_date_modified(html, "index.html"), ["2026-10-21"]);
+    }
+
+    #[test]
+    fn visible_faq_without_structured_items_reports_the_count() {
+        let node = pyjson::loads(r#"{"@type":"FAQPage"}"#).unwrap();
+        let html = r#"<div class="faq"><h3>What is included?</h3><p>The guide.</p></div>"#;
+        let mut failures = Vec::new();
+
+        check_faq_visible(&node, html, "guide/index.html", &mut failures);
+
+        assert_eq!(
+            failures,
+            ["guide/index.html: FAQPage has 0 structured items but 1 visible items"]
+        );
+    }
+}

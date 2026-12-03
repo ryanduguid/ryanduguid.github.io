@@ -226,6 +226,16 @@ test('every payday and peak in each quarter, cycle and first payday is more than
   assert.ok(least > 1, `least ${least}`);
 });
 
+test('payday cashflow propagates an unsupported deadline calendar', (t) => {
+  const original = CASHFLOW_QUARTERS[4];
+  CASHFLOW_QUARTERS[4] = { ...original, from: '2027-07-01', to: '2027-07-31' };
+  t.after(() => { CASHFLOW_QUARTERS[4] = original; });
+  assert.throws(
+    () => paydayCashflow({ quarter: '4', cycle: 'weekly', firstPayday: '2027-07-01', earnings: '1000' }),
+    /Enter a payday from/,
+  );
+});
+
 const PENSION_FORM = readFileSync('_includes/calculators/pension-minimum.html', 'utf8');
 const pension = (changes) => pensionMinimumResult(formReader(PENSION_FORM, changes), aud);
 // SIS Regulations Schedule 7: 5% under 75; a pension starting on or after 1 June needs nothing (cl 4);
