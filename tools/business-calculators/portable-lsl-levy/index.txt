@@ -52,11 +52,11 @@ Queensland construction at $150,000 excluding GST: all 3 parts apply | 2026-27; 
 NSW construction at $249,999.99: under the $250,000 threshold, no levy | 2026-27; New South Wales construction; project cost $249,999.99 | Levy payable $0.00
 NSW construction with a partial exemption: refused, as exemptions are outside the calculator | 2026-27; New South Wales construction; project cost $500,000.00; partial exemption | Refused: partial or special exemptions (owner-builder, non-profit, church, Crown or local government reductions) are outside NSW building and construction levy
 
-One of the sixty-three business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
-- sixty-three business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

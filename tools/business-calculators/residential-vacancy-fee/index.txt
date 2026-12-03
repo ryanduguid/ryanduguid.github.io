@@ -66,10 +66,10 @@ Occupied 183 days: no fee | 2025-26; vacancy year from 2025-08-01; 183 days occu
 A vacancy year before 9 April 2024 with a stated fee: not doubled | 2023-24; vacancy year from 2023-08-01; 100 days occupied; notified, sole; application fee $13,200.00 | Application fee basis $13,200.00, vacancy fee payable $13,200.00
 An established dwelling notified from 9 April 2024: the fee tripled, then doubled | 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; established dwelling notified 2025-05-01 | Application fee basis $88,500.00, vacancy fee payable $177,000.00
 
-One of the sixty-three business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- sixty-three business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

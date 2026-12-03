@@ -64,10 +64,10 @@ UK State Pension category A: 8% | 2025-26, uk state pension, received $12,000.00
 UK State Pension category C: nil | 2025-26, uk state pension, received $12,000.00, category c | Deductible $0.00, assessable $12,000.00
 Dutch SVB pension with no deductible amount worked out: 25% | 2025-26, dutch svb fallback, received $8,000.00 | Deductible $2,000.00, assessable $6,000.00
 
-One of the twenty-two individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- twenty-two individual tax calculators: https://duguid.com.au/tools/individual-tax/
+- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
