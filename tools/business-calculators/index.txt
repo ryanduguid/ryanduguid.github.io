@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-Eighty-two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+Eighty-eight free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 1 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 2 December 2026, the newest of the calculators’ source checks.
 
-Search 82 calculators
+Search 88 calculators
 
 ## Pricing, planning and loans
 
@@ -66,7 +66,9 @@ Search 82 calculators
 
 - Capital gains tax calculator The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 - Crypto CGT calculator The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.
+- CGT roll-overs calculator Marriage or relationship breakdown (Subdivision 126-A), small business roll-overs and CGT events J5 and J6 (Subdivision 152-E), and disposals to a wholly-owned company (Subdivision 122-A) for 2020-21 to 2026-27.
 - Small business CGT concessions checker Which of the 4 small business CGT concessions in Division 152 are open for one capital gain, each with the provision that decides it.
+- Book-to-tax calculator A company’s accounting profit reconciled to taxable income through permanent and temporary differences, with earlier tax losses under section 36-17.
 - Commercial debt forgiveness calculator How a forgiven commercial debt reduces tax losses, capital losses, expenditure and cost bases under Division 245.
 - TOFA accruals calculator Whether Division 230 applies under section 230-455, and a sufficiently certain gain or loss spread by compounding accruals across income years.
 - Instant asset write-off calculator Whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full: the cost limit from the dates and the deduction.
@@ -92,16 +94,20 @@ Search 82 calculators
 ## Retirement income
 
 - Age pension calculator One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.
+- SMSF member allocation calculator Fair and reasonable allocation of an SMSF’s net earnings and income tax across member accounts by daily weighted balance for 2024-25 to 2026-27 (SISR reg 5.03(2)), with Schedule 7 pension minimums, TRIS caps and retirement-phase ECPI checks.
 
 ## State taxes, property and first home buyers
 
 - Transfer duty calculator General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.
 - First home owner grant calculator The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.
 - Help to Buy calculator The Commonwealth’s Help to Buy contribution and each entry condition: the price cap, the share limits, the deposit tests and the income threshold.
+- Home Guarantee Scheme calculator First Home Guarantee and Family Home Guarantee price caps (including the 1 July 2026 Northern Territory split), loan-to-value ratio band, deposit and borrower count limits under Part 5A.
 - Land tax calculator Land tax for a full year in each of the 7 states and territories that levy it, at the general or trust rates, with a foreign or absentee owner surcharge and WA’s metropolitan region improvement tax where chosen, before any exemption.
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
 - Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
+- Monthly payroll tax calculator Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.
+- Annual payroll tax reconciliation calculator Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
@@ -167,7 +173,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
+- CGT roll-overs calculator: https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- Book-to-tax calculator: https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Commercial debt forgiveness calculator: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - TOFA accruals calculator: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
@@ -187,13 +195,17 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
+- SMSF member allocation calculator: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- Home Guarantee Scheme calculator: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Monthly payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
+- Annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/

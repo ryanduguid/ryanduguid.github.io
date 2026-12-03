@@ -1,1 +1,1 @@
-usage: site-tools search_console [-h] <subcommand> [arguments]
+usage: site-tools search_console [-h] [subcommand] [arguments]

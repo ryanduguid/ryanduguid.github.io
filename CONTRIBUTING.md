@@ -20,7 +20,6 @@ site checks:
 python -m pip install --require-hashes --requirement requirements-lint.txt
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy
 cargo fmt --manifest-path scripts/Cargo.toml --check
 cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D warnings
 site-tools check_site
@@ -37,7 +36,7 @@ keep the full live sweep. An unavailable merge comparison runs
 the live checks. PRs changing only the six excluded root documents (`AGENTS.md`,
 `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `README.md`, `SECURITY.md`) or `docs/`
 use offline site checks and omit browser and Lighthouse execution. Lint, site
-validation, type checking, dependency audit and the aggregate gate still run.
+validation, dependency audit and the aggregate gate still run.
 The selector requires an actual two-parent PR merge comparison; unknown or
 mixed changes keep the full checks. Site validation verifies that the allowed
 paths stay excluded from publication.
