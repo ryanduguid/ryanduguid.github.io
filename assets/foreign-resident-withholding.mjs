@@ -10,6 +10,7 @@
 // read in the AustLII consolidation of Schedule 1 on 27 November 2026. Shares are worked in the command's 40-digit context.
 
 import { add, cents, cmp, d, div, isFiniteDec, isPlainDecimal, isZero, mul, parse, quantize, str, sub } from './exact-decimal.mjs';
+import { formAmount } from './form-amount.mjs';
 
 export const FRCGW_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const FRCGW_PAGE_VENDORS = 3;
@@ -281,9 +282,9 @@ export function frcgwFormInput(value) {
     vendors.push(row);
   }
   const exclusion = value('exclusion');
-  const amount = (/** @type {string} */ name) => value(name).trim() || '0';
-  return { payment: 'capital_gains', acquisition_date: date, asset: value('asset'), market_value: amount('market-value'),
-    cost_base_first_element: amount('price'), option_payments: amount('option'), sale_price: amount('sale-price') === '0' ? amount('price') : amount('sale-price'),
+  return { payment: 'capital_gains', acquisition_date: date, asset: value('asset'), market_value: formAmount(value('market-value'), 'the market value'),
+    cost_base_first_element: formAmount(value('price'), 'the purchase price'), option_payments: formAmount(value('option'), 'the option fee'),
+    sale_price: formAmount(value('sale-price'), 'the sale price'),
     vendors, exclusion: exclusion === 'none' ? null : exclusion, class_variation_to_nil: value('class-nil') === 'yes',
     year: /^\d{4}-\d{2}-\d{2}$/.test(date) ? frcgwYearOf(date) : '', scope_confirmed: true };
 }

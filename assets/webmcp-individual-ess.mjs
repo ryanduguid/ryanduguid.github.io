@@ -97,9 +97,9 @@ export function essDiscountTool(kit, { ESS_YEARS, MAX_INTERESTS, CAUSES, essDisc
       incomeYear: choice(ESS_YEARS, 'Income year, such as 2025-26.'),
       interests: { type: 'array', maxItems: MAX_INTERESTS, items: interest, description: 'The interests, one parcel each.' },
       incomeTest: record(Object.fromEntries(INCOME.map(([name]) => [name, money(`s 83A-35(2)(b): ${name}`)])), INCOME.map(([name]) => name)),
-      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['incomeYear', 'interests']),
-    run({ incomeYear, interests, incomeTest, scopeConfirmed = true }) {
+      scopeConfirmed: { type: 'boolean', description: 'true to confirm the interests and answers are established for the year; false refuses.' },
+    }, ['incomeYear', 'interests', 'scopeConfirmed']),
+    run({ incomeYear, interests, incomeTest, scopeConfirmed }) {
       const r = essDiscount({ interests: interests.map(commandInterest), income_test: incomeTest ? renamed(incomeTest, INCOME) : null,
         foreign_employment: false, year: incomeYear, scope_confirmed: scopeConfirmed });
       return { incomeYear: r.year, amounts: r.amounts, rates: r.rates, interests: r.interests, forfeitureExclusions: r.forfeiture_exclusions,

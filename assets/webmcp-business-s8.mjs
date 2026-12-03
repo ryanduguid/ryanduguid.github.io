@@ -32,22 +32,22 @@ export function frcgwTool(kit, run) {
       asset: choice(['taxable_australian_real_property', 'company_title_interest'], 'The asset acquired.'),
       marketValue: text('trillionCost', 'Market value of the asset in AUD.'),
       costBaseFirstElement: text('trillionCost', 'The first element of the cost base: what you paid or must pay for the asset, in AUD.'),
-      optionPayments: text('trillionCost', 'Any amount paid for an option exercised to acquire it, in AUD; "0" when omitted.'),
-      salePrice: text('trillionCost', 'The sale price in AUD, compared with a notice of variation\'s maximum; the cost base first element when omitted.'),
+      optionPayments: text('trillionCost', 'Any amount paid for an option exercised to acquire it, in AUD; "0" when none.'),
+      salePrice: text('trillionCost', 'The sale price in AUD, compared with a notice of variation\'s maximum.'),
       vendors: { type: 'array', maxItems: 50, items: vendor, description: 'Each vendor, 1 to 50.' },
-      exclusion: choice(['approved_stock_exchange', 'crossing_system', 'already_withheld', 'securities_lending', 'insolvent_company', 'bankruptcy'],
-        'A s 14-215 exclusion that applies, if any.'),
-      classVariationToNil: { type: 'boolean', description: 'true when a class variation to nil applies (s 14-235(5), (6)); false when omitted.' },
-    }, ['acquisitionDate', 'asset', 'marketValue', 'costBaseFirstElement', 'vendors']),
+      exclusion: choice(['none', 'approved_stock_exchange', 'crossing_system', 'already_withheld', 'securities_lending', 'insolvent_company', 'bankruptcy'],
+        'The s 14-215 exclusion that applies, or none.'),
+      classVariationToNil: { type: 'boolean', description: 'true when a class variation to nil applies (s 14-235(5), (6)), false when none does.' },
+    }, ['acquisitionDate', 'asset', 'marketValue', 'costBaseFirstElement', 'optionPayments', 'salePrice', 'vendors', 'exclusion', 'classVariationToNil']),
     run(input) {
       const date = input.acquisitionDate;
       const [y, m] = date.split('-').map(Number);
       const first = m >= 7 ? y : y - 1;
       const r = run({ payment: 'capital_gains', acquisition_date: date, asset: input.asset, market_value: input.marketValue,
-        cost_base_first_element: input.costBaseFirstElement, option_payments: input.optionPayments ?? '0', sale_price: input.salePrice ?? input.costBaseFirstElement,
+        cost_base_first_element: input.costBaseFirstElement, option_payments: input.optionPayments, sale_price: input.salePrice,
         vendors: input.vendors.map((/** @type {Record<string, any>} */ v) => (v.document === 'variation'
           ? { interest: v.interest, document: v.document, rate: v.rate ?? '', maximum_price: v.maximumPrice ?? '' } : { interest: v.interest, document: v.document })),
-        exclusion: input.exclusion ?? null, class_variation_to_nil: input.classVariationToNil ?? false,
+        exclusion: input.exclusion === 'none' ? null : input.exclusion, class_variation_to_nil: input.classVariationToNil,
         year: `${first}-${String((first + 1) % 100).padStart(2, '0')}`, scope_confirmed: true });
       return { incomeYear: r.period, amountPayable: r.amounts.amount_payable, withholdingBase: r.amounts.withholding_base,
         amountAtFullRate: r.amounts.amount_at_full_rate, rate: r.rates.rate, nilReason: r.nil_reason, vendors: r.vendors,

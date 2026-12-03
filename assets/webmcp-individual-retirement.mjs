@@ -64,9 +64,9 @@ export function pensionMinimumTool(kit, { pensionMinimum, PENSION_MINIMUM_YEARS 
       age: whole(0, 150, 'Age in whole years on that day (0 to 150).'),
       startDate: text('date', 'Optional start day as YYYY-MM-DD inside the income year; omit when running on 1 July.'),
       transitionToRetirement: { type: 'boolean', description: 'true for a transition to retirement income stream; false when omitted.' },
-      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['incomeYear', 'accountBalance', 'age']),
-    run({ incomeYear, accountBalance, age, startDate, transitionToRetirement = false, scopeConfirmed = true }) {
+      scopeConfirmed: { type: 'boolean', description: 'true to confirm the balance, age and start day are established; false refuses.' },
+    }, ['incomeYear', 'accountBalance', 'age', 'scopeConfirmed']),
+    run({ incomeYear, accountBalance, age, startDate, transitionToRetirement = false, scopeConfirmed }) {
       const first = Number(incomeYear.slice(0, 4));
       const daysInYear = yearDays(first);
       const days = startDate === undefined ? daysInYear : pensionStartDays(startDate, first, daysInYear);

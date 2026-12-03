@@ -222,7 +222,7 @@ test('foreign resident capital gains withholding refuses what the command refuse
 
 test('the foreign resident capital gains withholding page words the year, the documents and a refusal it has no words for', () => {
   assert.deepEqual([calculations.frcgwYearOf('2026-08-01'), calculations.frcgwYearOf('2026-06-30')], ['2026-27', '2025-26']);
-  const sale = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '700000', price: '700000', exclusion: 'none', 'class-nil': 'no',
+  const sale = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '700000', price: '700000', option: '0', 'sale-price': '700000', exclusion: 'none', 'class-nil': 'no',
     'vendor-1-interest': '1', 'vendor-1-document': 'none' };
   assert.equal(calculations.frcgwFormInput(form({ ...sale, date: '15/03/2026' })).year, '');
   const nil = calculations.frcgwResult(form({ ...sale, exclusion: 'approved_stock_exchange' }), aud);
@@ -305,6 +305,7 @@ test('the train 7 tools pass their optional inputs to the commands and refuse a 
   const tools = calculatorTools(calculations);
   const frcgw = tools['foreign-resident-withholding'];
   const sale = { acquisitionDate: '2026-08-01', asset: 'taxable_australian_real_property', marketValue: '1200000', costBaseFirstElement: '1200000',
+    optionPayments: '0', salePrice: '1200000', exclusion: 'none', classVariationToNil: false,
     vendors: [{ interest: '1', document: 'variation' }] };
   await assert.rejects(frcgw.execute(sale), /rate must be a decimal string from 0 to 1/);
   const july = await frcgw.execute({ ...sale, vendors: [{ interest: '1', document: 'none' }] });

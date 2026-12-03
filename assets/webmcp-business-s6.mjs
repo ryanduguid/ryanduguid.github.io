@@ -93,11 +93,11 @@ export function blackholeTool(kit, run, years) {
     startUpExpense: choice(['advice_or_services', 'government_fees', 'neither'], 'Proposed business only: the s 40-880(2A)(b) kind.'),
     entityTest: choice(['small_business_entity', 'covered_by_2b', 'not_in_business_and_unconnected', 'none'], 'Start-up cost only: the s 40-880(2A)(c) entity.'),
     taxablePurpose: text('share', 'Taxable purpose of the business from 0 to 1, for example "0.8".'),
-    exclusions: { type: 'array', maxItems: 13, description: 'Paragraphs of s 40-880 that exclude it: "5(a)" to "5(j)", "8", "9(a)", "9(b)"; [] when omitted.',
+    exclusions: { type: 'array', maxItems: 13, description: 'Paragraphs of s 40-880 that exclude it: "5(a)" to "5(j)", "8", "9(a)", "9(b)"; [] for none.',
       items: choice(['5(a)', '5(b)', '5(c)', '5(d)', '5(e)', '5(f)', '5(g)', '5(h)', '5(i)', '5(j)', '8', '9(a)', '9(b)'], 'A paragraph of s 40-880.') },
     goodwillRight: { type: 'boolean', description: 'With 5(d) or 5(f) only: s 40-880(6) applies (it preserves goodwill through a right valued only for that).' },
-    capital: { type: 'boolean', description: 'true (the default) when the outlay is capital; false refuses.' },
-  }, ['amount', 'incurredIn', 'business', 'taxablePurpose']);
+    capital: { type: 'boolean', description: 'true when the outlay is capital; false refuses.' },
+  }, ['amount', 'incurredIn', 'business', 'taxablePurpose', 'exclusions', 'capital']);
   return tool({
     name: 'calculate_blackhole_expenditure',
     title: 'Blackhole expenditure calculator',
@@ -112,13 +112,13 @@ export function blackholeTool(kit, run, years) {
     run(input) {
       const items = input.items.map((/** @type {Record<string, any>} */ it) => {
         /** @type {Record<string, unknown>} */
-        const call = { amount: it.amount, incurred_in: it.incurredIn, capital: it.capital ?? true, business: it.business };
+        const call = { amount: it.amount, incurred_in: it.incurredIn, capital: it.capital, business: it.business };
         for (const [from, to] of [['carriedOnBy', 'carried_on_by'], ['assessableIncomeConnection', 'assessable_income_connection'],
           ['withinReasonableTime', 'within_reasonable_time'], ['startUpExpense', 'start_up_expense'], ['entityTest', 'entity_test']]) {
           if (it[from] !== undefined) call[to] = it[from]; // eslint-disable-line security/detect-object-injection -- keys are this module's own constants
         }
         call.taxable_purpose = it.taxablePurpose;
-        call.exclusions = it.exclusions ?? [];
+        call.exclusions = it.exclusions;
         if (it.goodwillRight !== undefined) call.goodwill_right = it.goodwillRight;
         return call;
       });

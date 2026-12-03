@@ -1868,9 +1868,9 @@ test('llms.txt and the calculator pages state the counts the calculator list giv
 
 test('blackhole expenditure tool returns the page example and refuses what the page refuses', async () => {
   const tool = tools['blackhole-expenditure'];
-  const example = { incomeYear: '2025-26', items: [{ amount: '10000', incurredIn: '2023-24', business: 'current', taxablePurpose: '0.8' },
+  const example = { incomeYear: '2025-26', items: [{ amount: '10000', incurredIn: '2023-24', business: 'current', taxablePurpose: '0.8', exclusions: [], capital: true },
     { amount: '2500', incurredIn: '2025-26', business: 'proposed', carriedOnBy: 'you', withinReasonableTime: true,
-      startUpExpense: 'advice_or_services', entityTest: 'small_business_entity', taxablePurpose: '1' }] };
+      startUpExpense: 'advice_or_services', entityTest: 'small_business_entity', taxablePurpose: '1', exclusions: [], capital: true }] };
   const r = await tool.execute(example);
   assert.deepEqual([r.deduction, r.remainingAfterYear, r.deductibleExpenditure, r.items[1].schedule, r.currency, r.source],
     ['4100.00', '3200.00', '10500.00', [{ income_year: '2025-26', deduction: '2500.00' }], 'AUD',
@@ -1879,6 +1879,10 @@ test('blackhole expenditure tool returns the page example and refuses what the p
   await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], exclusions: ['5(a)'] }] }), /Division 40/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], incurredIn: '2019-20' }] }), /incurredIn does not match/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], capital: false }] }), /capital expenditure only/);
+  for (const fact of ['exclusions', 'capital']) {
+    const { [fact]: _omitted, ...without } = example.items[0];
+    await assert.rejects(tool.execute({ incomeYear: '2025-26', items: [without] }), new RegExp(`${fact} is required`));
+  }
   await assert.rejects(tool.execute({ ...example, extra: 1 }), /extra is not an input of this tool/);
   // s 40-880(6): a right valued only for its effect on goodwill keeps s 40-880(5)(d) from excluding the item.
   const goodwill = await tool.execute({ incomeYear: '2025-26', items: [{ ...example.items[0], exclusions: ['5(d)'], goodwillRight: true }] });
@@ -2403,7 +2407,9 @@ test('deferred tax tool returns AASB 112 example, supports losses and negative p
 });
 
 test('pension minimum tool covers full years, pro-rating, 1 June nil and leap years and refuses invalid dates', async () => {
-  const tool = individual['pension-minimum'];
+  const confirmed = individual['pension-minimum'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67 }), /scopeConfirmed is required/);
   const full = await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67 });
   assert.deepEqual([full.percentageFactorPercent, full.daysCounted, full.daysInYear, full.clause, full.minimumBeforeRounding,
     full.minimumPayment, full.currency, full.source],
@@ -2426,7 +2432,9 @@ test('pension minimum tool covers full years, pro-rating, 1 June nil and leap ye
 });
 
 test('HELP indexation tool returns the page example, the 2025 reduction and the timing of a repayment, and refuses what the command refuses', async () => {
-  const tool = individual['help-indexation'];
+  const confirmed = individual['help-indexation'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000' }), /scopeConfirmed is required/);
   const page = await tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000' });
   assert.deepEqual([page.amounts.accumulated_debt, page.rates.indexation_factor, page.indexationDate, page.source],
     ['30840.00', '1.028', '2026-06-01', 'https://duguid.com.au/tools/individual-tax/help-indexation/']);
@@ -2442,7 +2450,9 @@ test('HELP indexation tool returns the page example, the 2025 reduction and the 
 });
 
 test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {
-  const tool = individual['ess-discount'];
+  const confirmed = individual['ess-discount'];
+  const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
+  await assert.rejects(confirmed.execute({ incomeYear: '2025-26', interests: [] }), /scopeConfirmed is required/);
   const conditions = { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true, minimumHoldingPeriod: true,
     tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false };
   const incomeTest = { taxableIncome: '90000', reportableFringeBenefitsTotal: '0', reportableSuperContributions: '0', totalNetInvestmentLoss: '0' };
@@ -2551,9 +2561,15 @@ test('transfer balance tool runs transfer, charge and release modes and refuses 
 test('S8 tools return their page examples and refuse what their pages refuse', async () => {
   const frcgw = tools['foreign-resident-withholding'];
   const sale = { acquisitionDate: '2026-03-15', asset: 'taxable_australian_real_property', marketValue: '1200000', costBaseFirstElement: '1200000',
+    optionPayments: '0', salePrice: '1200000', exclusion: 'none', classVariationToNil: false,
     vendors: [{ interest: '50', document: 'none' }, { interest: '50', document: 'variation', rate: '0.05', maximumPrice: '1250000' }] };
   const r = await frcgw.execute(sale);
   assert.deepEqual([r.amountPayable, r.rate, r.incomeYear, r.source], ['120000.00', '0.15', '2025-26', 'https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/']);
+  for (const fact of ['optionPayments', 'salePrice', 'exclusion', 'classVariationToNil']) {
+    const { [fact]: _omitted, ...without } = sale;
+    await assert.rejects(frcgw.execute(without), new RegExp(`${fact} is required`));
+  }
+  assert.equal((await frcgw.execute({ ...sale, exclusion: 'approved_stock_exchange' })).amountPayable, '0.00');
   assert.equal((await frcgw.execute({ ...sale, acquisitionDate: '2024-06-01', marketValue: '700000' })).nilReason.startsWith('excluded transaction: market value under $750,000'), true);
   await assert.rejects(frcgw.execute({ ...sale, acquisitionDate: '2017-06-30' }), /Unsupported period/);
   await assert.rejects(frcgw.execute({ ...sale, extra: 1 }), /extra is not an input of this tool/);

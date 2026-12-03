@@ -7,6 +7,8 @@
 // thresholds and each scheme's rounding. The command read every rate and rule from the boards' pages and the
 // legislation on 24 November 2026. Coal LSL (jurisdiction cth, scheme coal) is the Coal LSL levy calculator's.
 
+import { formAmount } from './form-amount.mjs';
+
 const KIND = 'portable_lsl_levy';
 export const PLSL_YEARS = ['2026-27', '2025-26', '2024-25', '2023-24'];
 const JURISDICTIONS = ['cth', 'nsw', 'vic', 'qld', 'sa', 'wa', 'act', 'tas', 'nt'];
@@ -326,10 +328,10 @@ export function plslFormInput(value) {
   const [jurisdiction, scheme] = [value('jurisdiction'), value('scheme')];
   /** @type {Record<string, unknown>} */
   const call = { jurisdiction, scheme, year: value('year'), scope_confirmed: true };
-  const amount = value('amount').trim() || '0';
   const construction = scheme === 'construction';
-  if (construction && ['nsw', 'qld', 'nt'].includes(jurisdiction)) Object.assign(call, { project_cost: amount, partial_exemption: yes(value('exemption')) });
-  else call.ordinary_wages = amount;
+  if (construction && ['nsw', 'qld', 'nt'].includes(jurisdiction)) {
+    Object.assign(call, { project_cost: formAmount(value('amount'), 'the project cost'), partial_exemption: yes(value('exemption')) });
+  } else call.ordinary_wages = formAmount(value('amount'), 'the ordinary wages');
   if (construction && jurisdiction === 'tas') call.paid_on_time = yes(value('onTime'));
   return call;
 }

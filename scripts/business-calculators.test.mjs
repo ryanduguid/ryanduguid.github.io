@@ -8214,7 +8214,7 @@ Object.assign(FORM_CALLS, { frcgwFigures: (f) => [calculations.frcgwFormInput((n
   partnershipNetIncome: (f) => [calculations.partnershipFormInput((name) => f[name] ?? '')], trustLossTests: (f) => [calculations.trustLossFormInput((name) => f[name] ?? '')] });
 
 test('the S8 pages put their refusals in the page’s words', () => {
-  const frcgwForm = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '800000', price: '800000', option: '800001', exclusion: 'none',
+  const frcgwForm = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '800000', price: '800000', option: '800001', 'sale-price': '800000', exclusion: 'none',
     'class-nil': 'no', 'vendor-1-interest': '1', 'vendor-1-document': 'none' };
   assert.throws(() => calculations.frcgwResult((name) => frcgwForm[name] ?? '', s8Aud), { message: 'Enter an option fee no more than the purchase price.' });
   assert.throws(() => calculations.frcgwResult((name) => ({ ...frcgwForm, option: '0', 'sale-price': '880000', 'vendor-1-document': 'variation', 'vendor-1-rate': '0.05',
@@ -8232,11 +8232,15 @@ test('the S8 pages put their refusals in the page’s words', () => {
 
 test('the S8 pages work their own examples from the form', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-  const frcgw = calculations.frcgwResult((name) => ({ date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '1200000', price: '1200000',
-    option: '0', 'sale-price': '', exclusion: 'none', 'class-nil': 'no', 'vendor-1-interest': '50', 'vendor-1-document': 'none',
-    'vendor-2-interest': '50', 'vendor-2-document': 'variation', 'vendor-2-rate': '0.05', 'vendor-2-maximum': '1250000' })[name] ?? '', aud);
+  const frcgwPage = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '1200000', price: '1200000',
+    option: '0', 'sale-price': '1200000', exclusion: 'none', 'class-nil': 'no', 'vendor-1-interest': '50', 'vendor-1-document': 'none',
+    'vendor-2-interest': '50', 'vendor-2-document': 'variation', 'vendor-2-rate': '0.05', 'vendor-2-maximum': '1250000' };
+  const frcgw = calculations.frcgwResult((name) => frcgwPage[name] ?? '', aud);
   assert.deepEqual(frcgw.rows[frcgw.principal], ['Amount to pay the ATO at settlement', '$120,000.00']);
-  assert.throws(() => calculations.frcgwResult((name) => ({ date: '2026-03-15', 'vendor-1-interest': '' })[name] ?? '', aud), /at least one vendor/);
+  for (const [field, label] of [['market-value', 'the market value'], ['price', 'the purchase price'], ['option', 'the option fee'], ['sale-price', 'the sale price']]) {
+    assert.throws(() => calculations.frcgwResult((name) => ({ ...frcgwPage, [field]: ' ' })[name] ?? '', aud), { message: `Enter ${label}, or 0.`, code: 'input.missing_field' });
+  }
+  assert.throws(() => calculations.frcgwResult((name) => ({ ...frcgwPage, 'vendor-1-interest': '', 'vendor-2-interest': '' })[name] ?? '', aud), /at least one vendor/);
   const partnership = calculations.partnershipResult((name) => ({ year: '2026', 'assessable-income': '1000', deductions: '1500', scope: 'none', australian: 'yes',
     'partner-1-name': 'A', 'partner-1-interest': '50', 'partner-1-residency': 'resident', 'partner-2-name': 'B', 'partner-2-interest': '50',
     'partner-2-residency': 'resident' })[name] ?? '', aud);
@@ -12272,15 +12276,17 @@ test('the portable LSL levy page builds its call from the form and words its ref
   const qld = page({ jurisdiction: 'qld', scheme: 'construction', amount: '150000' });
   assert.deepEqual(qld.rows.slice(1, 4), [['Levied on', 'The cost of the building or construction work'], ['Rate', '0.575% in 3 parts'], ['No levy below', '$150,000.00']]);
   assert.deepEqual(qld.rows[qld.principal], ['Levy payable', '$862.00']);
-  assert.deepEqual(call({ jurisdiction: 'nt', scheme: 'construction', exemption: 'yes', amount: ' ' }),
+  assert.deepEqual(call({ jurisdiction: 'nt', scheme: 'construction', exemption: 'yes', amount: '0' }),
     { jurisdiction: 'nt', scheme: 'construction', year: '2026-27', scope_confirmed: true, project_cost: '0', partial_exemption: true });
+  assert.throws(() => call({ jurisdiction: 'nt', scheme: 'construction', amount: ' ' }), { code: 'input.missing_field', message: 'Enter the project cost, or 0.' });
+  assert.throws(() => call({ amount: '' }), { code: 'input.missing_field', message: 'Enter the ordinary wages, or 0.' });
   const text = (change) => calculations.plslInputsText(call(change), dollars);
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; paid on time');
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction', onTime: 'no' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; not paid on time');
   assert.equal(text({ jurisdiction: 'nsw', scheme: 'construction', exemption: 'yes' }), '2026-27; New South Wales construction; project cost $500,000.00; partial exemption');
   assert.throws(() => page({ jurisdiction: 'nsw', scheme: 'security' }), /no portable long service leave scheme for that industry/);
-  assert.throws(() => page({ amount: '1.005' }), /from \$0 to \$1,000,000,000,000/);
-  assert.throws(() => page({ amount: 'abc' }), /as a number/);
+  assert.throws(() => page({ amount: '1.005' }), /no more than 2 decimal places/);
+  assert.throws(() => page({ amount: 'abc' }), /digits only/);
   assert.throws(() => page({ year: '2025-26' }), { code: 'portable_lsl_levy.scheme_year_unsupported' });
   assert.deepEqual(calculations.plslFigures(call({})), { levy: 8250 });
 });

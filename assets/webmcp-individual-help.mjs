@@ -44,9 +44,9 @@ export function helpIndexationTool(kit, { HELP_INDEXATION_YEARS, MAX_ENTRIES, he
       currentDebts: list(debt, 'Debts incurred 1 July to 31 December of the income year.'),
       voluntaryRepayments: list(repayment, 'Voluntary repayments made from the previous 1 June to 31 May.'),
       ...amounts,
-      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-    }, ['incomeYear', 'previousAccumulatedDebt']),
-    run({ incomeYear, previousAccumulatedDebt, earlierDebts, currentDebts, voluntaryRepayments, scopeConfirmed = true, ...rest }) {
+      scopeConfirmed: { type: 'boolean', description: 'true to confirm the debts and repayments are established for the year; false refuses.' },
+    }, ['incomeYear', 'previousAccumulatedDebt', 'scopeConfirmed']),
+    run({ incomeYear, previousAccumulatedDebt, earlierDebts, currentDebts, voluntaryRepayments, scopeConfirmed, ...rest }) {
       const given = new Map(Object.entries(rest));
       /** @type {Record<string, unknown>} */
       const input = { location_preferred: false, year: incomeYear, scope_confirmed: scopeConfirmed, previous_accumulated_debt: previousAccumulatedDebt };
