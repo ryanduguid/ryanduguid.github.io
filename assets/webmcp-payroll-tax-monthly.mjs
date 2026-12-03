@@ -65,9 +65,9 @@ export function payrollTaxMonthlyTool(kit, calculate) {
         year: input.year,
         scope_confirmed: input.scopeConfirmed ?? true,
       };
-      const optional = /** @type {Map<string, string>} */ (new Map(OPTIONAL_FIELDS));
-      Object.assign(call, Object.fromEntries(Object.entries(input)
-        .filter(([from, v]) => v !== undefined && optional.has(from)).map(([from, v]) => [optional.get(from), v])));
+      for (const [from, to] of OPTIONAL_FIELDS) {
+        if (input[from] !== undefined) call[to] = input[from]; // eslint-disable-line security/detect-object-injection -- keys come from this module's own field lists
+      }
       return { ...calculate.payrollTaxMonthly(call), currency: 'AUD', source: `${CALCULATORS}payroll-tax-monthly/` };
     },
   });
