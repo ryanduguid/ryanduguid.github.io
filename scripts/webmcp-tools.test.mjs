@@ -3872,7 +3872,7 @@ test('the JobSeeker payment tool works the rate from every argument it takes and
   assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
   await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
-  await assert.rejects(tool.execute({ ...base, scopeConfirmed: undefined }), /scopeConfirmed is required/);
+  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
   const { energyFortnightly, ...withoutFact } = base;
   assert.equal(energyFortnightly, true);
   await assert.rejects(tool.execute(withoutFact), /not stated: the person resides and is in Australia/);
@@ -4725,9 +4725,9 @@ test('the rent assistance tool works all situations and refuses uncovered or mal
   assert.equal((await tool.execute({ ...base, date: '2026-07-01', situation: 'single_sharer', fortnightlyRent: '349.83' })).rent_assistance, '146.27');
   assert.equal((await tool.execute({ ...base, situation: 'couple_both_receive', fortnightlyRent: '400.00' })).rent_assistance, '54.08');
   await assert.rejects(tool.execute({ ...base, noDependentChildren: false }), /not stated: the person has no dependent child/);
-  await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00' }), /not stated:/);
+  await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00', scopeConfirmed: true }), /not stated:/);
   await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
-  await assert.rejects(tool.execute({ ...base, scopeConfirmed: undefined }), /scopeConfirmed is required/);
+  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
   await assert.rejects(tool.execute({ ...base, date: '2026-06-30' }), /from 1 July 2026 to 19 March 2027/);
   for (const [bad, msg] of [
     [null, /input must be an object/],

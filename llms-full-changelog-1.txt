@@ -22,6 +22,10 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 
 Date | Change
 2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
+2 December 2026 | A new business calculator, thin capitalisation for financial entities and ADIs, works Subdivisions 820-B to 820-E of ITAA 1997 for outward and inward financial entities (non-ADI) and authorised deposit-taking institutions across 2023-24 to 2026-27: the maximum allowable debt test (total debt, adjusted on-lent and worldwide gearing amounts), the third party debt test choice, the minimum capital amount test (safe harbour, worldwide capital and arm’s length capital) and the $2 million, 90% assets and special purpose entity exemptions. Its WebMCP tool is calculate_thin_capitalisation_financial_adi.
+2 December 2026 | A new business calculator, JobSeeker payment, works one fortnight’s JobSeeker payment under Benefit Rate Calculator B (Social Security Act 1991 section 1068, compilation 234) on a day from 1 July 2026 to 19 March 2027: the maximum basic rate, the energy supplement, pharmaceutical allowance where eligible, the $150 personal income free area, the 50% and 60% or 40% principal carer tapers, and the partner income test for a pensioner partner or a partner aged 22 or over receiving no payment, with each rate’s date and source cited. It refuses out-of-scope circumstances, naming the statutory area. Its WebMCP tool is calculate_jobseeker_payment.
+2 December 2026 | A new business calculator, rent assistance, works one fortnight’s rent assistance for a person without dependent children on a day from 1 July 2026 to 19 March 2027 under Part 3.7 of the Social Security Act 1991: 75 cents per dollar above the threshold up to Rate B, two-thirds rounded half up to the cent for a single sharer, or half each where both members of a couple receive it, with each source cited. Its WebMCP tool is calculate_rent_assistance.
+2 December 2026 | A new business calculator, Family Tax Benefit Part B, works annual Family Tax Benefit Part B for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999 from the youngest FTB child’s age, relationship status, adjusted taxable incomes, income support, grandparent carer status and grandfathered energy supplement, with each source cited. It refuses out-of-scope circumstances, naming the provision. Its WebMCP tool is calculate_ftb_part_b.
 30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
 30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
 30 November 2026 | A new business calculator, Help to Buy, works the Commonwealth’s contribution at the agreed share of the purchase price for an application in 2025-26 or 2026-27 and tests each condition of the Help to Buy Program Directions 2025 with its section: the price cap, the share limits, the deposit, the income threshold and the share at settlement. It refuses an arrangement unless every eligibility fact is stated. Its WebMCP tool is calculate_help_to_buy.
@@ -306,33 +310,9 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 24 November 2026.
+Published 30 August 2026. Last reviewed 4 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
-- age pension: https://duguid.com.au/tools/business-calculators/age-pension/
-- crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
-- Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
-- FBT return: https://duguid.com.au/tools/business-calculators/fbt-return/
-- foreign resident capital gains withholding: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
-- partnership net income: https://duguid.com.au/tools/business-calculators/partnership-net-income/
-- trust loss tests: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
-- non-resident withholding: https://duguid.com.au/tools/business-calculators/non-resident-withholding/
-- HELP indexation calculator: https://duguid.com.au/tools/individual-tax/help-indexation/
-- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/
-- ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
-- residential vacancy fee: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
-- ESIC tax offset: https://duguid.com.au/tools/business-calculators/esic/
-- portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
-- employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
-- depreciation register: https://duguid.com.au/tools/depreciation-rates/
-- depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
-- company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
-- blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
-- instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
-- super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
-- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/

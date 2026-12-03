@@ -6,11 +6,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-One hundred and two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+One hundred and six free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
 Published 11 September 2026. Last checked 4 December 2026, the newest of the calculators’ source checks.
 
-Search 102 calculators
+Search 106 calculators
 
 ## Pricing, planning and loans
 
@@ -60,6 +60,7 @@ Search 102 calculators
 - R&D tax offset calculator A company’s R&D tax incentive offset for 2021-22 to 2026-27, refundable or with the premium tiers, and the amount a grant or feedstock clawback includes in assessable income.
 - Deferred tax calculator A company’s AASB 112 tax effect worksheet: deferred tax liability and asset, the movement, current tax and the reconciliation.
 - Thin capitalisation calculator How much of a general class investor’s debt deductions the fixed ratio, group ratio or third party debt test disallows, and each deduction’s share.
+- Thin capitalisation calculator for financial entities and ADIs How much of a financial entity’s or ADI’s debt deductions Subdivisions 820-B to 820-E disallow.
 - Consolidation eliminations calculator Accounting consolidation under AASB 10, not tax consolidation: a parent’s and a subsidiary’s trial balances (up to 20 subsidiaries through its WebMCP tool) consolidated with goodwill, the non-controlling interest, intra-group eliminations and unrealised profit, journal by journal.
 - Trading stock calculator The change in value of trading stock for 2020-21 to 2026-27: each item at its elected value, the assessable increase or deduction, and the small business choice not to account for a change of $5,000 or less.
 - Prepaid expenses calculator When one prepaid amount incurred in 2020-21 to 2026-27 is deductible: in full under the 12-month rule or as excluded expenditure, or apportioned by days over the eligible service period.
@@ -106,6 +107,9 @@ Search 102 calculators
 ## Retirement income
 
 - Age pension calculator One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.
+- JobSeeker payment calculator One fortnight’s JobSeeker payment from 1 July 2026 to 19 March 2027 under Benefit Rate Calculator B, with personal and partner income tests and each rate’s source.
+- Rent assistance calculator One fortnight’s rent assistance for a person without dependent children on a day from 1 July 2026 to 19 March 2027: 75 cents per dollar above the rent threshold up to the maximum rate, with each provision and rate source.
+- Family Tax Benefit Part B calculator Annual Family Tax Benefit Part B for 2025-26 or 2026-27 from the youngest child’s age, adjusted taxable incomes, couple taper, income support and grandfathered energy supplement under Schedule 1 Part 4, with each source cited.
 - SMSF member allocation calculator Fair and reasonable allocation of an SMSF’s net earnings and income tax across member accounts by daily weighted balance for 2024-25 to 2026-27 (SISR reg 5.03(2)), with Schedule 7 pension minimums, TRIS caps and retirement-phase ECPI checks.
 - Super lump sum tax The components of a super lump sum and the most tax each part can bear, for members and death benefits, 2020-21 to 2026-27.
 - SMSF tax calculator A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.
@@ -193,6 +197,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- Thin capitalisation calculator for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - Consolidation eliminations calculator: https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Trading stock calculator: https://duguid.com.au/tools/business-calculators/trading-stock/
 - Prepaid expenses calculator: https://duguid.com.au/tools/business-calculators/prepayments/
@@ -227,6 +232,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
+- JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
+- Rent assistance calculator: https://duguid.com.au/tools/business-calculators/rent-assistance/
+- Family Tax Benefit Part B calculator: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - SMSF member allocation calculator: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - Super lump sum tax: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
 - SMSF tax calculator: https://duguid.com.au/tools/business-calculators/smsf-tax/

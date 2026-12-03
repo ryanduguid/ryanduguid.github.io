@@ -74,10 +74,10 @@ One cent less: a bargain purchase, refused | 2025-26; P Ltd holds 80% of S Ltd, 
 Unrealised profit of all the buyer’s $30,000 inventory: eliminated | 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Goodwill $20,000.00, consolidated profit $23,000.00, owners’ share of profit $21,600.00, non-controlling interests’ share of profit $1,400.00, non-controlling interests $23,400.00, owners’ equity $179,600.00, total assets $203,000.00, total liabilities $0.00
 One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Refused: P Ltd's Inventory holds 30000.00 left to eliminate, less than 30000.01
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

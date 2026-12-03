@@ -1,0 +1,81 @@
+# Family Tax Benefit Part B calculator: rates and income test
+
+Source: https://duguid.com.au/tools/business-calculators/ftb-part-b/
+
+> Calculate annual Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
+
+# Family Tax Benefit Part B calculator
+
+Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
+
+Published 2 December 2026. Last checked 2 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+Family details
+
+Youngest FTB child’s age (years)
+
+Income year 2026-27 2025-26
+
+Single or a couple Single Couple
+
+Your adjusted taxable income (AUD)
+
+Receives an income support payment No Yes
+
+Grandparent or great-grandparent carer No Yes
+
+Energy supplement (kept since before 20 March 2017) No Yes
+
+Stated conditions
+
+Every FTB child was in full-time care all year (no shared care) Yes No
+
+No parental leave pay was payable for any day of the year Yes No
+
+Worked out under the general method (clause 29, not clause 29A) Yes No
+
+If youngest child is 16 to 18: senior secondary school child Yes No
+
+Calculate
+
+Annual figures in AUD. Partner income applies when relationship is couple.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent. Annual FTB Part B rate $5,701.30 Maximum rate (with supplement) $5,701.30 Standard rate $5,223.15 FTB Part B supplement $478.15 Energy supplement $0.00 Services Australia reconciles family tax benefit after the year on lodged incomes; the FTB Part B supplement is paid only after reconciliation.
+
+## How the Family Tax Benefit Part B calculator works
+
+The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999. For 2026-27 the maximum rate combines a standard rate of $5,223.15 when the youngest FTB child is under 5 or $3,646.35 when aged 5 to 18 (clause 30), the FTB Part B supplement of $478.15 (clause 31A) and, where kept since before 20 March 2017, energy supplement Part B of $73.00 under 5 or $51.10 from 5 (clause 31B); for 2025-26 the corresponding amounts are $5,040.65, $3,518.60 and $459.90 with the same energy supplement. Where neither member receives an income support payment and the higher adjusted taxable income exceeds $124,327 in 2026-27 or $120,007 in 2025-26, the rate is nil (clause 28B and Schedule 3 clause 3(2)(a)). For a couple whose youngest child is 13 or over and who is not the child’s grandparent or great-grandparent, the rate is also nil (clause 28D). Otherwise a single individual receives the maximum rate, and a couple’s maximum rate is reduced by 20 cents for each dollar of the lower earner’s adjusted taxable income over $7,154 in 2026-27 or $6,935 in 2025-26 (clauses 29(2), 32 and 33), rounded to the nearest cent with half cents up and floored at nil.
+
+## What the Family Tax Benefit Part B calculator does not cover
+
+The calculator does not work shared care percentages, days overlapping parental leave pay (clause 28C), the secondary earner return-to-work method (clause 29A), part-year claims, changes in relationship status or child age mid-year, Family Tax Benefit Part A or maintenance income rules. Services Australia reconciles FTB after the income year from lodged tax returns and pays the FTB Part B supplement only after reconciliation. This is general information, not advice.
+
+## Worked example
+
+For a single individual in 2026-27 whose youngest FTB child is 4, with an adjusted taxable income of $80,000.00, no income support, not a grandparent and no energy supplement, the annual FTB Part B rate is $5,701.30 (maximum $5,701.30: standard rate $5,223.15 plus $478.15 supplement), assuming full-time care all year with no shared care, no parental leave pay and the general method. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Family Tax Benefit Part B calculator
+
+Case | Inputs | Result
+The opening example: a single parent with a child under 5 in 2026-27 on $80,000.00 | 2026-27; youngest FTB child age 4; single, adjusted taxable income $80,000.00; no income support, not grandparent | Part B rate $5,701.30, maximum $5,701.30, standard rate $5,223.15, supplement $478.15
+Single on the exact 2026-27 primary income limit ($124,327.00): full rate | 2026-27; youngest FTB child age 4; single, adjusted taxable income $124,327.00; no income support, not grandparent | Part B rate $5,701.30, maximum $5,701.30
+Single $1 over the 2026-27 primary limit ($124,328.00) without income support: nil | 2026-27; youngest FTB child age 4; single, adjusted taxable income $124,328.00; no income support, not grandparent | Part B rate $0.00, maximum $5,701.30
+Couple with youngest under 5 and secondary earner at $20,000.00: 20% taper over $7,154.00 | 2026-27; youngest FTB child age 3; couple, adjusted taxable income $80,000.00 and partner $20,000.00; no income support, not grandparent | Part B rate $3,132.10, maximum $5,701.30, lower income $20,000.00
+Couple with youngest aged 13, non-grandparent: nil under clause 28D | 2026-27; youngest FTB child age 13; couple, adjusted taxable income $50,000.00 and partner $0.00; no income support, not grandparent | Part B rate $0.00, maximum $4,124.50
+Couple grandparent with youngest aged 16 (senior secondary) and energy supplement | 2026-27; youngest FTB child age 16; couple, adjusted taxable income $50,000.00 and partner $0.00; no income support, grandparent, energy supplement | Part B rate $4,175.60, maximum $4,175.60, lower income $0.00
+2025-26 rates on exact limit ($120,007.00), age 5 with energy supplement | 2025-26; youngest FTB child age 5; single, adjusted taxable income $120,007.00; no income support, not grandparent, energy supplement | Part B rate $4,029.60, maximum $4,029.60
+Aged 16 without senior secondary school confirmation: refused | 2026-27; youngest FTB child age 16; single, adjusted taxable income $0.00; no income support, not grandparent | Refused: not computed: the worksheet covers only the stated case; not stated: the youngest FTB child, aged 16 or over, is a senior secondary school child (clause 29(3))
+
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
