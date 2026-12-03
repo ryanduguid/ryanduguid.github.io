@@ -251,6 +251,15 @@ cgt-concessions:
     url: /tools/accounting-questions/company-compliance/
   - label: Investments and NSW questions
     url: /tools/accounting-questions/investments-local/
+cgt-rollover:
+  - label: Small business CGT concessions checker
+    url: /tools/business-calculators/cgt-concessions/
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+  - label: Companies and trusts questions
+    url: /tools/accounting-questions/company-compliance/
+  - label: Investments and NSW questions
+    url: /tools/accounting-questions/investments-local/
 staff:
   - label: Super guarantee rate history
     url: /rates/super-guarantee/
@@ -363,11 +372,25 @@ first-home-owner-grant:
     url: /tools/individual-tax/fhss/
   - label: Transfer duty rates by state
     url: /rates/transfer-duty/
+home-guarantee:
+  - label: First home owner grant calculator
+    url: /tools/business-calculators/first-home-owner-grant/
+  - label: Help to Buy calculator
+    url: /tools/business-calculators/help-to-buy/
+  - label: Transfer duty calculator
+    url: /tools/business-calculators/transfer-duty/
 payroll-tax:
   - label: Staff cost calculator
     url: /tools/business-calculators/staff/
   - label: Workers compensation premium calculator
     url: /tools/business-calculators/workers-compensation/
+  - label: Payroll and super questions
+    url: /tools/accounting-questions/payroll-super/
+payroll-tax-reconcile:
+  - label: Payroll tax calculator
+    url: /tools/business-calculators/payroll-tax/
+  - label: Payroll tax grouping calculator
+    url: /tools/business-calculators/payroll-tax-group/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
 foreign-surcharge:
