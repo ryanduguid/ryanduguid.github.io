@@ -11983,6 +11983,21 @@ test('SA phased rates and zero-wage reconciliations follow AA Decimal and s 83 r
   assert.deepEqual([qldZero.amounts.adjustment_refund, qldZero.amounts.levy_adjustment_refund], ['500.00', '25.00']);
 });
 
+test('the CGT roll-overs and SMSF allocation forms refuse unclear cells and duplicate account labels', () => {
+  const sb = (replacement) => calculations.cgtRolloverFormInput((name) => ({ rollover: 'small_business', year: '2026-27',
+    'sb-replacement-assets': replacement })[name] ?? '').facts.replacement_assets[0];
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yes').qualifies, true);
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00').qualifies, false);
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yess').qualifies, 'yess');
+  assert.equal(sb('Shop | 2026-03-01 | 15000.00 | | | yes | spare').extra, 'spare');
+  const co = calculations.cgtRolloverFormInput((name) => ({ rollover: 'company', year: '2026-27',
+    'co-assets': 'Stock | 2010-07-01 | ordinary | 1 | 1 | 1 | maybe | 5 | spare' })[name] ?? '').facts.assets[0];
+  assert.deepEqual([co.precluded, co.extra], ['maybe', 'spare']);
+  assert.throws(() => calculations.smsfMemberAllocationFormInput((name) => ({
+    accounts: 'A | accumulation | 100\nA | accumulation | 200', transactions: 'A | 2026-08-01 | lump_sum | 50' })[name] ?? ''),
+  { code: 'smsf_member_allocation.account_invalid' });
+});
+
 test('the annual payroll tax reconciliation page opens on Victoria and covers all 8 jurisdictions', () => {
   const html = calculatorInclude('payroll-tax-reconcile');
   assert.match(html.match(/<input[^>]*/)[0], /id="ptr-taxable-wages"/);
