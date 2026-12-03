@@ -594,9 +594,15 @@ fn site_root() -> PathBuf {
 fn committed_rates_json_equals_the_rate_csvs() {
     let root = site_root();
     assert_eq!(rates_json::check(&root).unwrap(), Vec::<String>::new());
-    // Read back without the builder: each committed row is its CSV row, cell for cell.
+    // Read back without the builder: each committed row is its CSV row plus status.
     let text = std::fs::read_to_string(root.join(rates_json::RATES_JSON_REL)).unwrap();
     let document = pyjson::loads(&text).unwrap();
+    let schema =
+        pyjson::loads(&std::fs::read_to_string(root.join(rates_json::RATES_SCHEMA_REL)).unwrap())
+            .unwrap();
+    let mut schema_failures = Vec::new();
+    rates_json::validate_against_schema(&document, &schema, &mut schema_failures).unwrap();
+    assert_eq!(schema_failures, Vec::<String>::new());
     assert_eq!(
         document.get("licence").and_then(Json::as_str),
         Some(rates_json::LICENCE)
@@ -620,8 +626,10 @@ fn committed_rates_json_equals_the_rate_csvs() {
             let Json::Object(cells) = row else {
                 panic!("{name}: a row is not an object");
             };
+            assert_eq!(row.get("status").and_then(Json::as_str), Some("legislated"));
             let got: Vec<(String, Option<String>)> = cells
                 .iter()
+                .filter(|(k, _)| k.as_str() != "status")
                 .map(|(k, v)| (k.clone(), v.as_str().map(str::to_owned)))
                 .collect();
             assert_eq!(&got, want, "{name}");
@@ -651,6 +659,116 @@ fn committed_rates_json_equals_the_rate_csvs() {
             "super-guarantee",
             "transfer-duty",
         ]
+    );
+
+    let announced = document.get("announced_measures").unwrap();
+    assert_eq!(
+        announced.get("table").and_then(Json::as_str),
+        Some("announced-not-yet-law")
+    );
+    assert_eq!(
+        announced.get("page").and_then(Json::as_str),
+        Some("https://duguid.com.au/rates/announced-not-yet-law/")
+    );
+    let expected_announced = site_tools::pycsv::dict_reader(
+        &std::fs::read_to_string(root.join("rates/announced-not-yet-law/announced-measures.csv"))
+            .unwrap(),
+    )
+    .unwrap();
+    let Some(Json::Array(announced_rows)) = announced.get("rows") else {
+        panic!("no announced_measures rows");
+    };
+    assert_eq!(announced_rows.len(), expected_announced.len());
+    let Some(Json::Array(ann_checks)) = announced.get("checks") else {
+        panic!("no announced_measures checks");
+    };
+    let mut expected_counts: std::collections::BTreeMap<std::cmp::Reverse<String>, usize> =
+        std::collections::BTreeMap::new();
+    for row in &expected_announced {
+        let date = row
+            .iter()
+            .find(|(k, _)| k == "checked_at")
+            .and_then(|(_, v)| v.as_deref())
+            .unwrap()
+            .to_owned();
+        *expected_counts.entry(std::cmp::Reverse(date)).or_default() += 1;
+    }
+    let expected_ann_checks: Vec<(String, usize)> = expected_counts
+        .into_iter()
+        .map(|(std::cmp::Reverse(date), count)| (date, count))
+        .collect();
+    let got_ann_checks: Vec<(String, usize)> = ann_checks
+        .iter()
+        .map(|c| {
+            let Json::Int(n) = c.get("row_count").unwrap() else {
+                panic!("row_count");
+            };
+            (
+                c.get("checked_at")
+                    .and_then(Json::as_str)
+                    .unwrap()
+                    .to_owned(),
+                n.to_string().parse::<usize>().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(got_ann_checks, expected_ann_checks);
+    let mut status_by_measure = std::collections::HashMap::new();
+    for (row, want) in announced_rows.iter().zip(&expected_announced) {
+        let status = row.get("status").and_then(Json::as_str).unwrap();
+        assert!(matches!(status, "announced" | "legislated"));
+        let want_val = |key: &str| {
+            want.iter()
+                .find(|(k, _)| k == key)
+                .and_then(|(_, v)| v.as_deref())
+                .unwrap()
+        };
+        assert_eq!(
+            row.get("ato_status").and_then(Json::as_str),
+            Some(want_val("status"))
+        );
+        assert_eq!(
+            row.get("source_url").and_then(Json::as_str),
+            Some(want_val("stage_source_url"))
+        );
+        status_by_measure.insert(want_val("measure"), status);
+    }
+    assert_eq!(
+        status_by_measure
+            .values()
+            .filter(|s| **s == "legislated")
+            .count(),
+        13
+    );
+    assert_eq!(
+        status_by_measure
+            .values()
+            .filter(|s| **s == "announced")
+            .count(),
+        14
+    );
+    // Act No. 86 of 2026 (C2026A00086) is enacted law despite the ATO summary showing TBD.
+    assert_eq!(
+        status_by_measure.get("Foreign resident CGT regime: transitional arrangements"),
+        Some(&"legislated")
+    );
+    // Passed both Houses on 25-26 Nov 2026, awaiting Royal Assent as at 2 Dec 2026.
+    assert_eq!(
+        status_by_measure.get("Minimum tax on discretionary trusts"),
+        Some(&"announced")
+    );
+    assert_eq!(
+        status_by_measure.get("Modernising private health"),
+        Some(&"announced")
+    );
+    assert_eq!(
+        status_by_measure
+            .get("Electric car discount: changes to the FBT treatment of electric cars"),
+        Some(&"announced")
+    );
+    assert_eq!(
+        status_by_measure.get("$1,000 instant tax deduction for work-related expenses"),
+        Some(&"legislated")
     );
 }
 
@@ -740,6 +858,15 @@ fn a_csv_edit_a_missing_file_or_a_ragged_row_fails_the_rates_json_check() {
     std::fs::write(table.join("car-limit.csv"), csv).unwrap();
     assert!(any(
         &rates_json::check(site.path()).unwrap(),
+        "rates/rates.schema.json is missing"
+    ));
+    std::fs::write(
+        site.path().join(rates_json::RATES_SCHEMA_REL),
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "object"}"#,
+    )
+    .unwrap();
+    assert!(any(
+        &rates_json::check(site.path()).unwrap(),
         "rates/rates.json is missing"
     ));
     let built = rates_json::build(site.path()).unwrap();
@@ -819,4 +946,497 @@ fn a_repeated_superseded_row_is_not_an_orphan() {
     register.rewrite(&register.series(), &payload);
     let failures = register.check();
     assert!(!any(&failures, "no row names it"), "{failures:?}");
+}
+
+#[test]
+fn rate_tables_accept_explicit_status_and_refuse_invalid_or_empty_csvs() {
+    let site = tempfile::tempdir().unwrap();
+    let table = site.path().join("rates/car-limit");
+    std::fs::create_dir_all(&table).unwrap();
+    std::fs::write(
+        table.join("car-limit.csv"),
+        "income_year,car_limit,status,source_url,checked_at\n\
+         2027-28,71000,announced,https://www.ato.gov.au/x,2026-12-01\n\
+         2026-27,69883,legislated,https://www.ato.gov.au/x,2026-11-13\n",
+    )
+    .unwrap();
+    let doc = pyjson::loads(&rates_json::build(site.path()).unwrap()).unwrap();
+    let rows = doc
+        .get("tables")
+        .and_then(|t| match t {
+            Json::Array(a) => a[0].get("rows"),
+            _ => None,
+        })
+        .unwrap();
+    let Json::Array(rows) = rows else {
+        panic!("expected rows array");
+    };
+    assert_eq!(
+        rows[0].get("status").and_then(Json::as_str),
+        Some("announced")
+    );
+    assert_eq!(
+        rows[1].get("status").and_then(Json::as_str),
+        Some("legislated")
+    );
+
+    std::fs::write(
+        table.join("car-limit.csv"),
+        "income_year,car_limit,status,source_url,checked_at\n\
+         2026-27,69883,TBD,https://www.ato.gov.au/x,2026-11-13\n",
+    )
+    .unwrap();
+    let err = rates_json::build(site.path()).unwrap_err();
+    assert!(err.contains("must be 'announced' or 'legislated'"), "{err}");
+
+    std::fs::write(table.join("car-limit.csv"), "").unwrap();
+    let err = rates_json::build(site.path()).unwrap_err();
+    assert!(err.contains("no header"), "{err}");
+
+    std::fs::remove_file(table.join("car-limit.csv")).unwrap();
+    let err = rates_json::build(site.path()).unwrap_err();
+    assert!(err.contains("car-limit: no rate CSV"), "{err}");
+}
+
+#[test]
+fn announced_measures_classification_and_errors_are_enforced() {
+    let site = tempfile::tempdir().unwrap();
+    let rate_dir = site.path().join("rates/car-limit");
+    let ann_dir = site.path().join("rates/announced-not-yet-law");
+    std::fs::create_dir_all(&rate_dir).unwrap();
+    std::fs::create_dir_all(&ann_dir).unwrap();
+    std::fs::write(
+        rate_dir.join("car-limit.csv"),
+        "income_year,car_limit,source_url,checked_at\n2026-27,69883,https://www.ato.gov.au/x,2026-11-13\n",
+    )
+    .unwrap();
+    let csv_path = ann_dir.join("announced-measures.csv");
+
+    let header = "measure,announced_in,start,status,legislation,royal_assent,ato_measure_url,checked_at,status_source_url,review_scope,application_note,bill_stage,stage_date,stage_source_url";
+    // Both APH and Treasury consultation produce "announced"; Act or registered instrument on legislation.gov.au produces "legislated".
+    std::fs::write(
+        &csv_path,
+        format!(
+            "{header}\n\
+             Measure A,Budget 2026-27,1 July 2027,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,Consult,2026-10-15,https://consult.treasury.gov.au/c2026-1\n\
+             Measure B,Budget 2026-27,1 July 2027,ATO-reported bill,Bill 2026,,,2026-11-20,https://www.ato.gov.au/a,scope,note,Before Senate,2026-11-16,https://www.aph.gov.au/b1\n\
+             Measure C,Budget 2026-27,1 July 2026,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",2026-09-15,https://www.legislation.gov.au/C2026A00086/latest/text\n\
+             Measure D,MYEFO 2025-26,1 July 2025,ATO-reported legislation: earlier application,Instrument,,,2026-11-13,https://www.ato.gov.au/a,scope,note,\"Other;  F2026L00831, registered 26 June 2026 \",2026-06-26,https://www.legislation.gov.au/F2026L00831/latest/\n"
+        ),
+    )
+    .unwrap();
+    let doc = pyjson::loads(&rates_json::build(site.path()).unwrap()).unwrap();
+    let Some(Json::Array(rows)) = doc.get("announced_measures").and_then(|m| m.get("rows")) else {
+        panic!("expected announced_measures.rows");
+    };
+    assert_eq!(
+        rows[0].get("status").and_then(Json::as_str),
+        Some("announced")
+    );
+    assert_eq!(
+        rows[1].get("status").and_then(Json::as_str),
+        Some("announced")
+    );
+    assert_eq!(
+        rows[2].get("status").and_then(Json::as_str),
+        Some("legislated")
+    );
+    assert_eq!(
+        rows[3].get("status").and_then(Json::as_str),
+        Some("legislated")
+    );
+    assert_eq!(
+        rows[2].get("ato_status").and_then(Json::as_str),
+        Some("TBD")
+    );
+
+    for (bad_csv, expected) in [
+        (format!("{header}\n"), "no rows"),
+        (
+            "measure,announced_in\nM,B\n".to_owned(),
+            "missing column status",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86, Royal Assent\",2026-09-15,https://www.legislation.gov.au/Details/other\n"
+            ),
+            "needs Act or legislative instrument",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,Consultation open,2026-09-15,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+            ),
+            "needs Royal Assent or registered enactment evidence",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+            ),
+            "needs YYYY-MM-DD stage_date",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",2026-02-29,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+            ),
+            "needs YYYY-MM-DD stage_date",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,ATO-reported legislation: earlier,Act,,,2026-11-13,https://www.ato.gov.au/a,scope,note,Stage,2026-11-13,https://www.aph.gov.au/x\n"
+            ),
+            "ATO-reported legislation requires legislation.gov.au",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,No bill,,https://example.com/x\n"
+            ),
+            "unsupported stage_source_url",
+        ),
+    ]
+    .into_iter()
+    .chain(
+        [
+            "Awaiting Royal Assent",
+            "Passed both Houses; awaiting Royal Assent",
+            "unregistered 26 June 2026",
+            "F2026L00831 not registered 26 June 2026",
+            "\"Act No. 86 of 2026, Royal Assent not yet given\"",
+            "\"Act No. 86 of 2026, Royal Assent 15 Septober 2026\"",
+            "\"Other;\u{85}Act No. 86 of 2026, Royal Assent 15 September 2026\"",
+            "\"Other;\u{feff}Act No. 86 of 2026, Royal Assent 15 September 2026\"",
+        ]
+        .map(|stage| {
+            (
+                format!(
+                    "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,{stage},2026-09-15,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+                ),
+                "needs Royal Assent or registered enactment evidence",
+            )
+        }),
+    ) {
+        std::fs::write(&csv_path, &bad_csv).unwrap();
+        let err = rates_json::build(site.path()).unwrap_err();
+        assert!(err.contains(expected), "{expected}: {err}");
+    }
+}
+
+#[test]
+fn rates_json_schema_validator_catches_rule_and_status_violations() {
+    let root = site_root();
+    let schema_text = std::fs::read_to_string(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    let schema = pyjson::loads(&schema_text).unwrap();
+    let valid_doc =
+        pyjson::loads(&std::fs::read_to_string(root.join(rates_json::RATES_JSON_REL)).unwrap())
+            .unwrap();
+
+    let mut failures = Vec::new();
+    rates_json::validate_against_schema(&valid_doc, &schema, &mut failures).unwrap();
+    assert_eq!(failures, Vec::<String>::new());
+
+    // Invalid schema $id + type/const/enum/length/pattern/minimum/minItems/required/additionalProperties/allOf checks.
+    let mut bad_id_schema = schema.clone();
+    *member(&mut bad_id_schema, "$id") = s("https://example.invalid/bad.json");
+    let mut f = Vec::new();
+    rates_json::validate_against_schema(&valid_doc, &bad_id_schema, &mut f).unwrap();
+    assert!(any(&f, "$id must be"), "{f:?}");
+
+    let check = |doc: &Json, expected: &str| {
+        let mut f = Vec::new();
+        rates_json::validate_against_schema(doc, &schema, &mut f).unwrap();
+        assert!(any(&f, expected), "{expected}: {f:?}");
+    };
+
+    // Wrong schema_version (const), type mismatch (Bool instead of Int, String instead of Array).
+    let mut d = valid_doc.clone();
+    *member(&mut d, "schema_version") = Json::Int(2.into());
+    check(&d, "expected 1, got 2");
+    *member(&mut d, "schema_version") = Json::Bool(true);
+    check(&d, "expected integer, got True");
+    *member(&mut d, "tables") = s("not-an-array");
+    check(&d, "expected array");
+    *member(&mut d, "announced_measures") = s("not-an-object");
+    check(&d, "expected object");
+
+    // Empty rows (minItems), integer below minimum, bad date pattern, invalid status enum, missing required, unexpected field.
+    let mut d = valid_doc.clone();
+    *member(&mut d, "tables") = Json::Array(Vec::new());
+    check(&d, "has 0 items, minimum 1");
+
+    let mut d = valid_doc.clone();
+    if let Some(Json::Array(checks)) = d.get("checks").cloned() {
+        let mut c0 = checks[0].clone();
+        *member(&mut c0, "row_count") = Json::Int(0.into());
+        *member(&mut d, "checks") = Json::Array(vec![c0]);
+    }
+    check(&d, "0 is below minimum 1");
+
+    let mut d = valid_doc.clone();
+    if let Json::Object(pairs) = &mut d {
+        pairs.retain(|(k, _)| k != "announced_measures");
+        pairs.push(("extra_root".into(), s("x")));
+    }
+    check(&d, "missing required field announced_measures");
+    check(&d, "unexpected field extra_root");
+
+    // Rate row additionalProperties (must be string) + invalid enum + missing status.
+    let mut d = valid_doc.clone();
+    if let Some(Json::Array(tables)) = d.get("tables").cloned() {
+        let mut t0 = tables[0].clone();
+        if let Some(Json::Array(rows)) = t0.get("rows").cloned() {
+            let mut r0 = rows[0].clone();
+            *member(&mut r0, "status") = s("TBD");
+            if let Json::Object(pairs) = &mut r0 {
+                pairs.push(("numeric_extra".into(), Json::Int(9.into())));
+            }
+            *member(&mut t0, "rows") = Json::Array(vec![r0]);
+        }
+        *member(&mut d, "tables") = Json::Array(vec![t0]);
+    }
+    check(&d, "not in allowed enum");
+    check(&d, "expected string, got 9");
+
+    // announced_measures: minLength, pattern, and allOf status<->stage_source_url rules in both directions.
+    let mut d = valid_doc.clone();
+    if let Some(ann) = d.get("announced_measures").cloned() {
+        let mut ann = ann;
+        if let Some(Json::Array(rows)) = ann.get("rows").cloned() {
+            let mut r_leg = rows
+                .iter()
+                .find(|r| r.get("status").and_then(Json::as_str) == Some("legislated"))
+                .unwrap()
+                .clone();
+            *member(&mut r_leg, "measure") = s("");
+            *member(&mut r_leg, "checked_at") = s("bad-date");
+            *member(&mut r_leg, "stage_source_url") = s("https://www.aph.gov.au/x");
+
+            let mut r_ann = rows
+                .iter()
+                .find(|r| r.get("status").and_then(Json::as_str) == Some("announced"))
+                .unwrap()
+                .clone();
+            *member(&mut r_ann, "stage_source_url") =
+                s("https://www.legislation.gov.au/C2026A00086/latest/text");
+
+            *member(&mut ann, "rows") = Json::Array(vec![r_leg, r_ann]);
+        }
+        *member(&mut d, "announced_measures") = ann;
+    }
+    check(&d, "shorter than minLength 1");
+    check(&d, "does not match");
+
+    // Unsupported schema type and invalid schema regex return Err; non-object/non-array scalars,
+    // arrays without `items` and `allOf` entries without `if`/`then` pass without error.
+    let no_items_array_schema = pyjson::loads(
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "array"}"#,
+    )
+    .unwrap();
+    let mut f = Vec::new();
+    rates_json::validate_against_schema(&Json::Array(Vec::new()), &no_items_array_schema, &mut f)
+        .unwrap();
+    let scalar_allof_schema = pyjson::loads(
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "const": true, "allOf": [{}]}"#,
+    )
+    .unwrap();
+    rates_json::validate_against_schema(&Json::Bool(true), &scalar_allof_schema, &mut f).unwrap();
+    assert!(f.is_empty(), "{f:?}");
+
+    let bad_type_schema = pyjson::loads(
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "number"}"#,
+    )
+    .unwrap();
+    assert!(rates_json::validate_against_schema(&valid_doc, &bad_type_schema, &mut f).is_err());
+
+    let bad_regex_schema = pyjson::loads(r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "string", "pattern": "["}"#).unwrap();
+    assert!(rates_json::validate_against_schema(&s("abc"), &bad_regex_schema, &mut f).is_err());
+
+    // rates_json::check stops with schema failures when committed schema rejects the built file.
+    let site = tempfile::tempdir().unwrap();
+    let rate_dir = site.path().join("rates/car-limit");
+    std::fs::create_dir_all(&rate_dir).unwrap();
+    std::fs::write(
+        rate_dir.join("car-limit.csv"),
+        "income_year,car_limit,source_url,checked_at\n2026-27,69883,https://www.ato.gov.au/x,2026-11-13\n",
+    )
+    .unwrap();
+    std::fs::write(site.path().join(rates_json::RATES_SCHEMA_REL), &schema_text).unwrap();
+    let failures = rates_json::check(site.path()).unwrap();
+    assert!(
+        any(&failures, "missing required field announced_measures"),
+        "{failures:?}"
+    );
+    std::fs::write(site.path().join(rates_json::RATES_SCHEMA_REL), "{bad json").unwrap();
+    assert!(rates_json::check(site.path()).is_err());
+}
+
+#[test]
+fn schema_validator_enforces_enactment_ordinary_allof_and_rejects_unsupported_keywords() {
+    let root = site_root();
+    let schema_text = std::fs::read_to_string(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    let schema = pyjson::loads(&schema_text).unwrap();
+    let mut doc =
+        pyjson::loads(&std::fs::read_to_string(root.join(rates_json::RATES_JSON_REL)).unwrap())
+            .unwrap();
+
+    // Schema rejects a "legislated" row that lacks an Act/instrument URL, enactment evidence or stage_date.
+    if let Some(ann) = doc.get("announced_measures").cloned() {
+        let mut ann = ann;
+        if let Some(Json::Array(rows)) = ann.get("rows").cloned() {
+            let mut bad = rows
+                .iter()
+                .find(|r| r.get("status").and_then(Json::as_str) == Some("legislated"))
+                .unwrap()
+                .clone();
+            *member(&mut bad, "bill_stage") = s("Consultation open");
+            *member(&mut bad, "stage_date") = s("");
+            *member(&mut bad, "stage_source_url") = s("https://www.legislation.gov.au/other");
+            *member(&mut ann, "rows") = Json::Array(vec![bad]);
+        }
+        *member(&mut doc, "announced_measures") = ann;
+    }
+    let mut f = Vec::new();
+    rates_json::validate_against_schema(&doc, &schema, &mut f).unwrap();
+    assert!(
+        any(&f, "$.announced_measures.rows[0].stage_source_url"),
+        "{f:?}"
+    );
+    assert!(any(&f, "$.announced_measures.rows[0].bill_stage"), "{f:?}");
+    assert!(any(&f, "$.announced_measures.rows[0].stage_date"), "{f:?}");
+
+    // Ordinary allOf subschemas are enforced.
+    let ordinary_allof = pyjson::loads(
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "string", "allOf": [{"minLength": 5}]}"#,
+    )
+    .unwrap();
+    let mut f = Vec::new();
+    rates_json::validate_against_schema(&s("abc"), &ordinary_allof, &mut f).unwrap();
+    assert!(any(&f, "shorter than minLength 5"), "{f:?}");
+
+    // Unsupported keywords, non-object schema nodes, orphan `if`, and conditional `else` fail closed.
+    for bad_schema in [
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "string", "maxLength": 5}"#,
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "items": true}"#,
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "allOf": [{"if": {"type": "string"}}]}"#,
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "allOf": [{"if": {"type": "string"}, "then": {}, "else": {}}]}"#,
+    ] {
+        let parsed = pyjson::loads(bad_schema).unwrap();
+        let mut f = Vec::new();
+        let input = if bad_schema.contains("\"items\"") {
+            Json::Array(vec![Json::Null])
+        } else {
+            s("abc")
+        };
+        assert!(
+            rates_json::validate_against_schema(&input, &parsed, &mut f).is_err(),
+            "{bad_schema}"
+        );
+    }
+}
+
+#[test]
+fn schema_preflight_rejects_unenforced_keywords_and_values_in_unvisited_branches() {
+    let id = r#""$id": "https://duguid.com.au/rates/rates.schema.json""#;
+    for (body, input) in [
+        // Unsupported keywords where the document never reaches them.
+        (
+            r#""type": "object", "properties": {"absent": {"maxLength": 1}}"#,
+            Json::Object(Vec::new()),
+        ),
+        (
+            r#""type": "array", "items": {"maxLength": 1}"#,
+            Json::Array(Vec::new()),
+        ),
+        (
+            r#""allOf": [{"if": {"const": "x"}, "then": {"maxLength": 1}}]"#,
+            s("abc"),
+        ),
+        (
+            r#""additionalProperties": {"maxLength": 1}"#,
+            Json::Object(Vec::new()),
+        ),
+        // Supported keywords with values the validator does not enforce.
+        (r#""type": ["string", "integer"]"#, s("abc")),
+        (r#""allOf": {}"#, s("abc")),
+        (r#""required": "measure""#, Json::Object(Vec::new())),
+        (r#""required": [1]"#, Json::Object(Vec::new())),
+        (r#""minLength": "5""#, s("abc")),
+        (r#""format": "date-time""#, s("abc")),
+        (r#""properties": []"#, Json::Object(Vec::new())),
+        (r#""enum": "abc""#, s("abc")),
+        (r#""title": 1"#, s("abc")),
+        (r#""minLength": -1"#, s("abc")),
+        (
+            r#""type": "array", "minItems": -1"#,
+            Json::Array(Vec::new()),
+        ),
+        (r#""allOf": []"#, s("abc")),
+        (r#""pattern": "[""#, s("abc")),
+        (r#""allOf": [{"then": {}}]"#, s("abc")),
+    ] {
+        let schema = pyjson::loads(&format!("{{{id}, {body}}}")).unwrap();
+        let mut f = Vec::new();
+        let err = rates_json::validate_against_schema(&input, &schema, &mut f).unwrap_err();
+        assert!(err.starts_with('$'), "{body}: {err}");
+    }
+
+    // A calendar date passes `format: date`; an impossible one is reported.
+    let schema =
+        pyjson::loads(&format!(r#"{{{id}, "type": "string", "format": "date"}}"#)).unwrap();
+    for (date, failures) in [
+        ("2028-02-29", 0),
+        ("2026-02-29", 1),
+        ("2026-04-31", 1),
+        ("2026-99-99", 1),
+    ] {
+        let mut f = Vec::new();
+        rates_json::validate_against_schema(&s(date), &schema, &mut f).unwrap();
+        assert_eq!(f.len(), failures, "{date}: {f:?}");
+    }
+}
+
+#[test]
+fn committed_schema_rejects_negated_enactment_and_impossible_dates() {
+    let root = site_root();
+    let schema_text = std::fs::read_to_string(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    let schema = pyjson::loads(&schema_text).unwrap();
+    let doc =
+        pyjson::loads(&std::fs::read_to_string(root.join(rates_json::RATES_JSON_REL)).unwrap())
+            .unwrap();
+    let Some(Json::Array(rows)) = doc.get("announced_measures").and_then(|a| a.get("rows")) else {
+        panic!("announced_measures.rows");
+    };
+    let legislated = rows
+        .iter()
+        .find(|r| r.get("status").and_then(Json::as_str) == Some("legislated"))
+        .unwrap()
+        .clone();
+    let with = |field: &str, value: &str| {
+        let mut row = legislated.clone();
+        *member(&mut row, field) = s(value);
+        let mut d = doc.clone();
+        let mut ann = d.get("announced_measures").cloned().unwrap();
+        *member(&mut ann, "rows") = Json::Array(vec![row]);
+        *member(&mut d, "announced_measures") = ann;
+        let mut f = Vec::new();
+        rates_json::validate_against_schema(&d, &schema, &mut f).unwrap();
+        f
+    };
+    for stage in [
+        "Act No. 59 of 2026, Royal Assent 30 June 2026; F2026L00789 registered 25 June 2026",
+        "F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026",
+        "Other;  Act No. 86 of 2026, Royal Assent 15 September 2026 ",
+    ] {
+        assert_eq!(with("bill_stage", stage), Vec::<String>::new(), "{stage}");
+    }
+    for stage in [
+        "Awaiting Royal Assent",
+        "unregistered 26 June 2026",
+        "Act No. 86 of 2026, Royal Assent not yet given",
+        "Other;\u{85}Act No. 86 of 2026, Royal Assent 15 September 2026",
+        "Other;\u{feff}Act No. 86 of 2026, Royal Assent 15 September 2026",
+    ] {
+        assert!(any(&with("bill_stage", stage), "bill_stage"), "{stage}");
+    }
+    for (field, date) in [("stage_date", "2026-02-29"), ("checked_at", "2026-04-31")] {
+        assert!(any(&with(field, date), "is not a calendar date"), "{field}");
+    }
 }
