@@ -14,6 +14,10 @@ const BASIS_WORDS = new Map([['court_order', 'court order'], ['maintenance_agree
 /** Parse pipe-delimited table lines from a form textarea. @param {string} text @param {(cells: string[]) => Record<string, unknown>} map */
 const parseLines = (text, map) => text.split('\n').map((s) => s.trim()).filter(Boolean).map((line) => map(line.split('|').map((c) => c.trim())));
 const opt = (/** @type {string} */ key, /** @type {string} */ val) => (val.trim() ? { [key]: val.trim() } : {});
+/** Yes or no as a boolean; any other text passes through for the engine to refuse. @param {string} text */
+const boolCell = (text) => (text === 'yes' || text === 'true' ? true : text === 'no' || text === 'false' || text === '' ? false : text);
+/** Surplus cells pass through as an unknown fact for the engine to refuse. @param {string[]} extra */
+const extraCells = (extra) => (extra.length ? { extra: extra.join(' | ') } : {});
 
 /** @param {(name: string) => string} value @param {(k: string) => boolean} yes */
 function mbFormFacts(value, yes) {
@@ -38,9 +42,9 @@ export function cgtRolloverFormInput(value) {
   const yes = (/** @type {string} */ k) => value(k) === 'yes';
   if (rollover === 'marriage_breakdown') return { rollover, facts: mbFormFacts(value, yes), year, scope_confirmed: true };
   if (rollover === 'small_business') {
-    const rep = parseLines(value('sb-replacement-assets'), ([label = '', date = '', first = '', inc = '', fourth = '', qualifies = '']) => ({
+    const rep = parseLines(value('sb-replacement-assets'), ([label = '', date = '', first = '', inc = '', fourth = '', qualifies = 'no', ...extra]) => ({
       label, date, first_element_cost_base: first, ...opt('incidental_costs', inc), ...opt('fourth_element_expenditure', fourth),
-      qualifies: qualifies === 'yes' || qualifies === 'true',
+      qualifies: boolCell(qualifies), ...extraCells(extra),
     }));
     const facts = {
       basic_conditions_met: yes('sb-basic'), capital_gain: value('sb-capital-gain'), disregarded: value('sb-disregarded'),
@@ -50,9 +54,9 @@ export function cgtRolloverFormInput(value) {
     return { rollover, facts, year, scope_confirmed: true };
   }
   const assets = parseLines(value('co-assets'), ([label = '', acquired = '', assetClass = 'ordinary', cost = '', reduced = '', mv = '',
-    precluded = 'no', proceeds = '']) => ({
+    precluded = 'no', proceeds = '', ...extra]) => ({
     label, acquired, asset_class: assetClass, cost_base: cost, reduced_cost_base: reduced, market_value: mv,
-    precluded: precluded === 'yes' || precluded === 'true', ...opt('capital_proceeds', proceeds),
+    precluded: boolCell(precluded), ...opt('capital_proceeds', proceeds), ...extraCells(extra),
   }));
   const facts = {
     transferor: value('co-transferor'), case: value('co-case'), conditions_met: yes('co-conditions'),

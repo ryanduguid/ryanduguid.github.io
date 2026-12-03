@@ -375,13 +375,16 @@ const parseBoolCell = (text) => (text === 'yes' || text === 'true' ? true : text
 /** The form's input as the command's call. @param {(name: string) => string} value */
 export function smsfMemberAllocationFormInput(value) {
   const byLabel = new Map();
-  const accounts = splitRows(value('accounts')).map((cells) => {
+  const accounts = splitRows(value('accounts')).map((cells, idx) => {
     const [label, kind, opening_balance, ageCell = '', excCell = '', ...extra] = cells;
     /** @type {Record<string, unknown>} */
     const account = { label, kind, opening_balance, transactions: [] };
     if (ageCell !== '') account.age = parseAgeCell(ageCell);
     if (excCell !== '') account.minimum_exception = parseBoolCell(excCell);
     if (extra.length) account.extra = extra.join(' | ');
+    if (byLabel.has(label)) {
+      refuse('smsf_member_allocation.account_invalid', `account ${idx + 1}: label '${label}' is already used by another account, so its transactions could not be routed.`);
+    }
     byLabel.set(label, account);
     return account;
   });
