@@ -13,9 +13,10 @@ use serde_json::{Map, Value};
 use std::path::Path;
 
 /// Each boundary case file and the section its pages sit under.
-const SECTIONS: [(&str, &str); 2] = [
+const SECTIONS: [(&str, &str); 3] = [
     ("_data/calculator_cases.json", "business-calculators"),
     ("_data/individual_tax_cases.json", "individual-tax"),
+    ("_data/tool_calculator_cases.json", ""),
 ];
 const OUTPUT: &str = "_data/calculator_examples.json";
 const LLMS: &str = "llms.txt";
@@ -363,40 +364,62 @@ struct Example {
     sentence: Option<String>,
 }
 
+/// One calculator's worked example rendered from its first boundary case.
+fn collect_example(
+    rel: &str,
+    url: String,
+    key: String,
+    calculator: &Value,
+) -> std::result::Result<Example, String> {
+    let Some(example) = calculator.get("example") else {
+        return Ok(Example {
+            key,
+            url,
+            sentence: None,
+        });
+    };
+    let mut case = calculator["rows"][0].clone();
+    if let Some(row) = case.as_object_mut() {
+        row.remove("checked");
+        if let Some(checked) = calculator.get("checked") {
+            row.insert("checked".to_owned(), checked.clone());
+        }
+    }
+    let rendered = match example.as_str() {
+        Some(text) => render(text, &case),
+        None => Err("is not a template string".to_owned()),
+    };
+    match rendered {
+        Ok(sentence) => Ok(Example {
+            key,
+            url,
+            sentence: Some(sentence),
+        }),
+        Err(error) => Err(format!("{rel}: {key}: worked example {error}")),
+    }
+}
+
 /// Every calculator in the case files, and a failure for each example that cannot render.
 fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
-    let (mut examples, mut failures) = (Vec::new(), Vec::new());
+    let (mut examples, mut failures, mut seen) =
+        (Vec::new(), Vec::new(), std::collections::HashSet::new());
     for (rel, section) in SECTIONS {
+        let section = section.trim_matches('/');
         let cases: Map<String, Value> = serde_json::from_str(&crate::read(&root.join(rel))?)
             .map_err(|e| format!("{rel}: {e}"))?;
         for (key, calculator) in cases {
-            let url = format!("{SITE}{section}/{key}/");
-            let Some(example) = calculator.get("example") else {
-                examples.push(Example {
-                    key,
-                    url,
-                    sentence: None,
-                });
+            if !seen.insert(key.clone()) {
+                failures.push(format!("{rel}: {key}: duplicate calculator key"));
                 continue;
-            };
-            let mut case = calculator["rows"][0].clone();
-            if let Some(row) = case.as_object_mut() {
-                row.remove("checked");
-                if let Some(checked) = calculator.get("checked") {
-                    row.insert("checked".to_owned(), checked.clone());
-                }
             }
-            let rendered = match example.as_str() {
-                Some(text) => render(text, &case),
-                None => Err("is not a template string".to_owned()),
+            let url = if section.is_empty() {
+                format!("{SITE}{key}/")
+            } else {
+                format!("{SITE}{section}/{key}/")
             };
-            match rendered {
-                Ok(sentence) => examples.push(Example {
-                    key,
-                    url,
-                    sentence: Some(sentence),
-                }),
-                Err(error) => failures.push(format!("{rel}: {key}: worked example {error}")),
+            match collect_example(rel, url, key, &calculator) {
+                Ok(entry) => examples.push(entry),
+                Err(failure) => failures.push(failure),
             }
         }
     }
@@ -406,11 +429,25 @@ fn collect(root: &Path) -> Result<(Vec<Example>, Vec<String>)> {
 /// Replace the worked example that ends the one `llms.txt` entry for `url`: `old`, or
 /// `new` itself, is removed before `new` is added. False when no entry links to `url`;
 /// an error when 2 entries do, or when text follows the example in its entry.
+fn directory_start(llms: &str) -> usize {
+    let routes = if llms.starts_with("## Choose a route\n") {
+        0
+    } else if let Some(at) = llms.find("\n## Choose a route\n") {
+        at + 1
+    } else {
+        return 0;
+    };
+    let rest = &llms[routes..];
+    rest.find("\n## ").map_or(llms.len(), |next| routes + next)
+}
+
 fn set_note(llms: &mut String, url: &str, old: Option<&str>, new: Option<&str>) -> Result<bool> {
     let link = format!("]({url}): ");
-    let Some(at) = llms.find(&link) else {
+    let base = directory_start(llms);
+    let Some(offset) = llms[base..].find(&link) else {
         return Ok(false);
     };
+    let at = base + offset;
     if llms[at + link.len()..].contains(&link) {
         return Err(format!("more than one entry links to {url}"));
     }
