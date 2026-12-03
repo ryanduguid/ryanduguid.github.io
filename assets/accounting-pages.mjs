@@ -566,6 +566,9 @@ const SIMPLE_VALUE_AUD = new Map([
   ['motor-vehicle-duty', (c, v, a) => c.motorVehicleDutyResult(v, a)],
   ['insurance-duty', (c, v, a) => c.insuranceDutyResult(v, a)],
   ['vic-property-taxes', (c, v, a) => c.vicPropertyResult(v, a)],
+  ['portable-lsl-levy', (c, v, a) => c.plslResult(v, a)],
+  ['esic', (c, v, a) => c.esicResult(v, a)],
+  ['residential-vacancy-fee', (c, v, a) => c.rvfResult(v, a)],
 ]);
 
 const TABLE_VALUE_AUD = new Map([

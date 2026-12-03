@@ -751,3 +751,6 @@ export { smsfMemberAllocation, smsfMemberAllocationAmounts, smsfMemberAllocation
   smsfMemberAllocationResult, SMSF_ALLOCATION_YEARS, SMSF_ALLOCATION_METHODS, SMSF_ACCOUNT_KINDS,
   SMSF_TRANSACTION_TYPES } from './smsf-member-allocation.mjs';
 export { nonResidentWithholding, nrwFigures, nrwResult, nrwFormInput, nrwInputsText, NRW_YEARS } from './non-resident-withholding.mjs';
+export { esic, esicResult, esicFormInput, esicInputsText, esicFigures, ESIC_YEARS } from './esic.mjs';
+export { residentialVacancyFee, rvfResult, rvfFormInput, rvfInputsText, rvfFigures, RVF_YEARS } from './residential-vacancy-fee.mjs';
+export { portableLslLevy, plslResult, plslFormInput, plslInputsText, plslFigures, PLSL_YEARS } from './portable-lsl-levy.mjs';

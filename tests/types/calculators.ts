@@ -742,6 +742,14 @@ void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year:
     transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary' } });
 const nrwWithheld: string = calculate.nonResidentWithholding({}).amounts.withholding;
 void nrwWithheld;
+const esicOffset: string = calculate.esic({}).amounts.tax_offset;
+const esicMet: boolean | null = calculate.esic({}).tests[0].met;
+const rvfFee: string = calculate.residentialVacancyFee({}).amounts.vacancy_fee_payable;
+void esicOffset;
+void esicMet;
+void rvfFee;
+const plslLevy: string = calculate.portableLslLevy({}).amounts.levy;
+void plslLevy;
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });

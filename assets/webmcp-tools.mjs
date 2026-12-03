@@ -12,7 +12,9 @@ import { businessS8Tools } from './webmcp-business-s8.mjs';
 import { stateDutyTools } from './webmcp-state-duties.mjs';
 import { casualOvertimeTool } from './webmcp-casual-overtime.mjs';
 import { contractorEmployeeTool } from './webmcp-contractor-employee.mjs';
+import { esicTool, vacancyFeeTool } from './webmcp-esic-vacancy.mjs';
 import { paydayCashflowTool } from './webmcp-payday-cashflow.mjs';
+import { portableLslLevyTool } from './webmcp-portable-lsl-levy.mjs';
 import { taxInvoiceTools } from './webmcp-tax-invoice.mjs';
 import { businessS1Tools } from './webmcp-business-s1.mjs';
 import { businessCohortFTools } from './webmcp-business-f.mjs';
@@ -620,7 +622,8 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'foreignResidentWithholding' | 'FRCGW_YEARS' | 'partnershipNetIncome' | 'trustLossTests'
  *   | 'motorVehicleDuty' | 'insuranceDuty' | 'INSURANCE_CLASSES' | 'vicPropertyTaxes'
  *   | 'nonResidentWithholding' | 'NRW_YEARS'
- *   | 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS' | 'identifierCheck' | 'IDENTIFIER_KINDS'>} calculate */
+ *   | 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS' | 'identifierCheck' | 'IDENTIFIER_KINDS'
+ *   | 'esic' | 'ESIC_YEARS' | 'residentialVacancyFee' | 'RVF_YEARS' | 'portableLslLevy' | 'PLSL_YEARS'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),
@@ -652,6 +655,9 @@ export function calculatorTools(calculate) {
     'non-resident-withholding': nonResidentWithholdingTool(TOOL_KIT, calculate),
     'endorsement-review': endorsementReviewTool(TOOL_KIT, calculate),
     'abn-acn-check': identifierCheckTool(TOOL_KIT, calculate),
+    esic: esicTool(TOOL_KIT, calculate),
+    'residential-vacancy-fee': vacancyFeeTool(TOOL_KIT, calculate),
+    'portable-lsl-levy': portableLslLevyTool(TOOL_KIT, calculate),
   };
 }
 
@@ -1057,6 +1063,7 @@ const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, cent
  *   division293Tax: typeof import('./division-293.mjs').division293Tax,
  *   incomeTests: typeof import('./income-tests.mjs').incomeTests,
  *   concessionalCatchUp: typeof import('./concessional-catch-up.mjs').concessionalCatchUp, catchUpYears: string[],
+ *   downsizer: typeof import('./downsizer.mjs').downsizer,
  *   incomeYears: string[], payYears: string[], soleTraderYears: string[], division293Years: string[],
  *   bonusWithholding: typeof import('./bonus-withholding.mjs').bonusWithholding,
  *   salaryPackaging: typeof import('./salary-packaging.mjs').salaryPackaging,
@@ -1065,7 +1072,7 @@ const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, cent
  *   withholdingSchedule: typeof import('./withholding-schedules.mjs').withholdingSchedule, withholdingCommands: string[]}} engines
  */
 export function individualTaxTools({ taxEstimate, takeHomePay, studyLoanRepayment, studyLoanYears, soleTraderSetAside,
-  lumpSumArrears, receiptYears, division293Tax, incomeTests, concessionalCatchUp, catchUpYears, incomeYears,
+  lumpSumArrears, receiptYears, division293Tax, incomeTests, concessionalCatchUp, catchUpYears, downsizer, incomeYears,
   payYears, soleTraderYears, division293Years, bonusWithholding, salaryPackaging, novatedLease, packagingYears,
   novatedYears, superProjection, withholdingSchedule, withholdingCommands }) {
   return {
@@ -1077,7 +1084,7 @@ export function individualTaxTools({ taxEstimate, takeHomePay, studyLoanRepaymen
     'sole-trader': soleTraderTool(soleTraderSetAside, soleTraderYears),
     'lump-sum-arrears': lumpSumArrearsTool(TOOL_KIT, lumpSumArrears, receiptYears),
     'division-293': division293Tool({ division293Tax, division293Years }),
-    'concessional-catch-up': concessionalCatchUpTool(TOOL_KIT, concessionalCatchUp, catchUpYears),
+    'concessional-catch-up': concessionalCatchUpTool(TOOL_KIT, concessionalCatchUp, catchUpYears, downsizer),
     'bonus-withholding': bonusWithholdingTool(bonusWithholding),
     'salary-packaging': salaryPackagingTool(salaryPackaging, packagingYears),
     'novated-lease': novatedLeaseTool(novatedLease, novatedYears),
