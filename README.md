@@ -276,8 +276,9 @@ The published files include the Search Console verification file, `LICENSE`,
 
 ## Social-card provenance
 
-The homepage cash-flow chart is a native Excel export of the supplied fictional
-workbook. Its [capture record](assets/examples/lumbridge/preview-record.txt)
+The cash-flow chart on the homepage and the worked example is an inline SVG
+drawn from the supplied fictional workbook's daily balances. Until 4 December
+2026 the worked example showed a native Excel export instead; its [capture record](assets/examples/lumbridge/preview-record.txt)
 records the scenario, source and image hashes, renderer, and refresh procedure.
 
 The 9 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation and questions. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.

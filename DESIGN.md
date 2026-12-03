@@ -81,14 +81,17 @@ where something needs action. Its rules:
 - Every page title is the page's own name, with no site suffix.
 - The About lead states 'Provisional CA ANZ Member', 'Xero Certified
   Specialist, Level 3' and the LinkedIn profile within the first screen at 1440 by 900.
-- The homepage cash chart (`assets/cash-chart.mjs`, 27 November 2026) is an
+- The cash chart (`_includes/cash-chart.html`, `assets/cash-chart.mjs`,
+  27 November 2026) is an
   interactive, theme-aware inline SVG daily closing cash step chart reconciled
   across all 5 receipt delays (`0, 15, 30, 45, 60` days) from
   `assets/examples/lumbridge/sensitivity.json` and `lumbridge.xlsx`. It consumes
   the semantic tokens on both the pure-black OLED default and Light Mode without
-  an external image preload. `/examples/profit-vs-cash-flow/` keeps the native
-  Excel 16.0 13-week export PNG/WebP (`cash-preview.png`) in platinum (`#E5E4E2`,
-  16.53:1 against black; the green line it replaced measured 2.07:1).
+  an external image preload. Since 4 December 2026 the homepage and
+  `/examples/profit-vs-cash-flow/` share it, with the receipt paid on time
+  drawn behind the chosen delay as a thin `--colour-rule-strong` line. The
+  worked example showed a native Excel 16.0 13-week export
+  (`cash-preview.png`) until then; the files stay published for existing links.
 - Red `#E7162F` is no longer reserved for diagrams. Ryan decided on
   4 November 2026 that the site may use it, limited to link and rule
   strokes: `--colour-stroke` draws link underlines and the accent rules

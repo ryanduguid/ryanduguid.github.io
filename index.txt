@@ -32,7 +32,7 @@ Lowest daily cash
 
 Receipt delay (days) 45 days (28 Nov receipt)
 
-Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.
+Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.
 
 ## Choose a route
 
