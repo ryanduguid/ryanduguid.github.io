@@ -1842,7 +1842,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 109);
+  assert.equal(registered.length + 2, 129);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
