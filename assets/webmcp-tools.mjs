@@ -605,6 +605,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
  *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'jobseekerPayment' | 'JOBSEEKER_YEARS' | 'JOBSEEKER_FACTS' | 'JOBSEEKER_SITUATIONS' | 'JOBSEEKER_PARTNERS'
  *   | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany' | 'SOLE_TRADER_COMPANY_YEARS' | 'casualOvertime'
  *   | 'contractorEmployee' | 'CONTRACTOR_YEARS' | 'paydayCashflow' | 'taxInvoice' | 'TREATMENTS' | 'MAX_LINES'
  *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'

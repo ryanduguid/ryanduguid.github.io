@@ -79,6 +79,8 @@ export { gstCreditablePurposeChange, gstAnnualApportionment, gstFinancialAcquisi
   GST_ADJUSTMENT_YEARS } from './gst-adjustments.mjs';
 export { agePension, agePensionResult, agePensionFormInput, agePensionInputsText, agePensionYear, AGE_PENSION_YEARS, AGE_PENSION_FACTS,
   AGE_PENSION_CIRCUMSTANCES, AGE_PENSION_RATES, AGE_PENSION_YEARLY } from './age-pension.mjs';
+export { jobseekerPayment, jobseekerResult, jobseekerFormInput, jobseekerInputsText, jobseekerDay, JOBSEEKER_YEARS,
+  JOBSEEKER_FACTS, JOBSEEKER_SITUATIONS, JOBSEEKER_PARTNERS, JOBSEEKER_RATES } from './jobseeker-payment.mjs';
 export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
   HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
 export { homeGuarantee, homeGuaranteeResult, homeGuaranteeFormInput, homeGuaranteeInputsText, HOME_GUARANTEE_YEARS,

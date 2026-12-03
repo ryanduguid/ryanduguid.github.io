@@ -14,6 +14,7 @@ import { gstFoodRetailerTool } from './webmcp-gst-food-retailer.mjs';
 import { helpToBuyTool } from './webmcp-help-to-buy.mjs';
 import { homeGuaranteeTool } from './webmcp-home-guarantee.mjs';
 import { impairmentTestTool } from './webmcp-impairment-test.mjs';
+import { jobseekerPaymentTool } from './webmcp-jobseeker-payment.mjs';
 import { soleTraderCompanyTool } from './webmcp-sole-trader-company.mjs';
 import { tofaAccrualsTool } from './webmcp-tofa-accruals.mjs';
 import { touristRefundTool } from './webmcp-tourist-refund.mjs';
@@ -222,6 +223,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
  *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
  *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'jobseekerPayment' | 'JOBSEEKER_YEARS' | 'JOBSEEKER_FACTS' | 'JOBSEEKER_SITUATIONS' | 'JOBSEEKER_PARTNERS'
  *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
  *   | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS' | 'fbtInstalment' | 'FBT_REASONS'>} calculate
  */
@@ -230,6 +232,7 @@ export function businessCohortETools(kit, calculate) {
     'rd-tax-offset': rdTaxOffsetTool(kit, calculate.rdTaxOffset, calculate.RD_YEARS),
     'gst-adjustments': gstAdjustmentsTool(kit, calculate),
     'age-pension': agePensionTool(kit, calculate),
+    'jobseeker-payment': jobseekerPaymentTool(kit, calculate),
     'help-to-buy': helpToBuyTool(kit, calculate),
     'home-guarantee': homeGuaranteeTool(kit, calculate),
     'gst-corrections': gstCorrectionsTool(kit, calculate),

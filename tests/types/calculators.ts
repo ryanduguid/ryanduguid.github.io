@@ -801,3 +801,6 @@ const tcFinDisallowed: number = calculate.thinCapitalisationFinancialAdi({}).amo
 const tcFinExempt: string = calculate.thinCapitalisationFinancialAdiAmounts({}).exempt;
 void tcFinDisallowed;
 void tcFinExempt;
+void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0' });
+const jsPaid: string = calculate.jobseekerPayment({ date: '2026-10-01', situation: 'single', pharmaceutical_allowance: false, ordinary_income: '400', partner: 'none', partner_income: '0', facts: { qualified: true }, year: '2026-27', scope_confirmed: true }).rate;
+void jsPaid;

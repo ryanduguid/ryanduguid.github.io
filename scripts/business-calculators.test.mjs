@@ -812,6 +812,11 @@ Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
   income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
+Object.assign(INPUTS, { jobseekerPayment: (x) => calculations.jobseekerInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { jobseekerPayment: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
+  ordinary_income: (v) => `halved combined income ${dollars(Number(v))}`, partner_income_free_area: (v) => `partner free area ${dollars(Number(v))}`,
+  partner_income_reduction: (v) => `partner reduction ${dollars(Number(v))}`, ordinary_income_reduction: (v) => `ordinary income reduction ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { helpToBuy: (x) => calculations.helpToBuyInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { helpToBuy: { contribution: (v) => `contribution ${dollars(Number(v))}`,
@@ -1491,6 +1496,7 @@ Object.assign(FORM_CALLS, { endorsementReview: (f) => calculations.endorsementFo
   identifierCheck: (f) => calculations.identifierFormInput((name) => f[name] ?? '').reverse() });
 
 Object.assign(FORM_CALLS, { agePension: (f) => [calculations.agePensionFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { jobseekerPayment: (f) => [calculations.jobseekerFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
   return [worksheet, input];
@@ -10664,6 +10670,123 @@ test('the age pension form derives the year from the day and states only the cir
   assert.equal(elected.tables.working[3][0], 'Minimum pension supplement taken out a year');
   assert.equal(elected.inputs.endsWith('; with the minimum pension supplement election'), true);
   assert.throws(() => result({ 'advance-deduction': 'yes' }), { code: 'age_pension.case_not_built' });
+});
+
+// ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at d6c0f7b, DSS Social Security Guide
+// and Services Australia JobSeeker payment pages, read 2 December 2026.
+const jsHtml = readFileSync(new URL('../_includes/calculators/jobseeker-payment.html', import.meta.url), 'utf8');
+const jsAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const jsBase = () => structuredClone(shownCases['jobseeker-payment'].rows[0].call[0]);
+const jsCode = (call) => {
+  try {
+    calculations.jobseekerPayment(call);
+  } catch (error) {
+    return error.code;
+  }
+  return 'computed';
+};
+
+test('the JobSeeker payment page opens on its example and dates its rates and sources', () => {
+  const example = jsHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(jsHtml);
+  const result = calculations.jobseekerResult((name) => fields[name] ?? '', jsAud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.equal(result.rows[0][1], '$694.30');
+  for (const cited of ['C2004A04121/2026-09-20/text', 'compilation 234, in force from 20 September 2026',
+    'social-security-guide/5/1/8/20', 'social-security-guide/5/1/10/20', 'how-much-jobseeker-payment-you-can-get',
+    'income-and-assets-tests-for-jobseeker-payment', 'guide-to-australian-government-payments', 'read 2 December 2026',
+    '$824.90 basic or $833.70 typical']) {
+    assert.ok(jsHtml.includes(cited), cited);
+  }
+});
+
+test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./jobseeker-payment-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /australian-accounting at d6c0f7b/);
+  assert.equal(cases.length, 514);
+  let refused = 0;
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code) {
+      refused += 1;
+      assert.equal(jsCode(call), code, source);
+      continue;
+    }
+    const { date: _date, situation: _situation, partner: _partner, rates_from: _from, rates: _rates, ...got } = calculations.jobseekerPayment(call);
+    assert.deepEqual(got, want, source);
+  }
+  assert.equal(refused, 38);
+});
+
+test('the JobSeeker payment reproduces every published limit, taper and partner income rule', () => {
+  const paid = (changes) => calculations.jobseekerPayment({ ...jsBase(), ...changes }).rate;
+  for (const [situation, pha, extra, total, below, left, limit] of [
+    ['single', false, {}, '833.70', '1557.00', '0.10', '1557.17'],
+    ['single_with_child', false, {}, '892.80', '1655.50', '0.10', '1655.67'],
+    ['single_principal_carer', true, {}, '899.80', '2399.00', '0.20', '2399.50'],
+    ['single_55_after_9_months', true, {}, '899.80', '1667.00', '0.20', '1667.34'],
+    ['single_partial_capacity', true, {}, '899.80', '1667.00', '0.20', '1667.34'],
+    ['partnered', false, { partner: 'not_receiving', partner_income: '0.00' }, '763.00', '1439.00', '0.20', '1439.34'],
+  ]) {
+    assert.equal(paid({ situation, pharmaceutical_allowance: pha, ordinary_income: '150.00', ...extra }), total, situation);
+    assert.equal(paid({ situation, pharmaceutical_allowance: pha, ordinary_income: below, ...extra }), left, situation);
+    assert.equal(paid({ situation, pharmaceutical_allowance: pha, ordinary_income: limit, ...extra }), '0.00', situation);
+  }
+  assert.equal(paid({ date: '2026-09-19', ordinary_income: '0.00' }), '817.50');
+  assert.equal(paid({ ordinary_income: '200.00' }), '808.70');
+  assert.equal(paid({ situation: 'single_principal_carer', ordinary_income: '400.00' }), '792.80');
+  assert.equal(paid({ situation: 'partnered', partner: 'not_receiving', ordinary_income: '0.00', partner_income: '1440.00' }), '763.00');
+  const aug = calculations.jobseekerPayment({ ...jsBase(), date: '2026-08-01', situation: 'partnered', partner: 'not_receiving',
+    ordinary_income: '0.00', partner_income: '0.00' });
+  assert.deepEqual([aug.partner_income_free_area, aug.rate], ['1415.00', '748.20']);
+  assert.equal(paid({ situation: 'partnered', partner: 'pension', pharmaceutical_allowance: true, ordinary_income: '0.00', partner_income: '0.00' }), '766.50');
+  assert.equal(paid({ date: '2026-12-31', pharmaceutical_allowance: true, ordinary_income: '0.00' }), '840.70');
+  assert.equal(paid({ date: '2027-03-19', ordinary_income: '0.00' }), '833.70');
+});
+
+test('the JobSeeker payment refuses each case the command refuses and builds each form row', () => {
+  const c = jsBase;
+  const facts = (more) => { const x = jsBase(); Object.assign(x.facts, more); return x; };
+  const without = (key) => { const x = jsBase(); delete x.facts[key]; return x; };
+  for (const [call, code] of [
+    [{ ...c(), scope_confirmed: false }, 'scope.not_confirmed'],
+    [{ ...c(), year: '2025-26' }, 'period.unsupported'],
+    [{ ...c(), date: '2026-06-30' }, 'jobseeker_payment.date_uncovered'],
+    [{ ...c(), date: '2027-03-20' }, 'jobseeker_payment.date_uncovered'],
+    [{ ...c(), date: '2026-13-01' }, 'jobseeker_payment.date_uncovered'],
+    [{ ...c(), date: 20261001 }, 'jobseeker_payment.date_uncovered'],
+    [{ ...c(), situation: 'single_exempt_principal_carer' }, 'jobseeker_payment.situation_invalid'],
+    [{ ...c(), pharmaceutical_allowance: 'yes' }, 'input.flag_invalid'],
+    [{ ...c(), date: '2027-01-01', pharmaceutical_allowance: true }, 'jobseeker_payment.pharmaceutical_uncovered'],
+    [{ ...c(), situation: 'partnered', partner: 'benefit' }, 'jobseeker_payment.partner_invalid'],
+    [{ ...c(), situation: 'partnered', partner: 7 }, 'jobseeker_payment.partner_invalid'],
+    [{ ...c(), partner: 'not_receiving' }, 'jobseeker_payment.partner_inconsistent'],
+    [{ ...c(), partner_income: '5.00' }, 'jobseeker_payment.partner_inconsistent'],
+    [{ ...c(), situation: 'partnered', partner: 'none' }, 'jobseeker_payment.partner_inconsistent'],
+    [{ ...c(), facts: null }, 'jobseeker_payment.facts_invalid'],
+    [{ ...c(), facts: [] }, 'jobseeker_payment.facts_invalid'],
+    [{ ...c(), facts: 'yes' }, 'jobseeker_payment.facts_invalid'],
+    [facts({ extra: true }), 'input.field_unknown'],
+    [facts({ no_working_credit: false }), 'jobseeker_payment.facts_not_stated'],
+    [without('energy_fortnightly'), 'jobseeker_payment.facts_not_stated'],
+    [facts({ qualified: 'yes' }), 'input.flag_invalid'],
+    [{ ...c(), ordinary_income: '-1' }, 'input.amount_invalid'],
+    [{ ...c(), ordinary_income: '1.001' }, 'input.amount_invalid'],
+    [{ ...c(), extra: true }, 'input.field_unknown'],
+    [(() => { const x = c(); delete x.partner_income; return x; })(), 'input.missing_field'],
+    [{ ...c(), ordinary_income: 'lots' }, 'input.decimal_unreadable'],
+  ]) {
+    assert.equal(jsCode(call), code, JSON.stringify(call));
+  }
+  const form = formDefaults(jsHtml);
+  const result = (more) => calculations.jobseekerResult((name) => ({ ...form, ...more })[name] ?? '', jsAud);
+  const pensioner = result({ situation: 'partnered', 'pharmaceutical-allowance': 'yes', partner: 'pension', 'ordinary-income': '300', 'partner-income': '500' });
+  assert.equal(pensioner.inputs, 'Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight');
+  assert.deepEqual(pensioner.rows.map(([label]) => label), ['JobSeeker payment a fortnight', 'Maximum rate a fortnight',
+    'Halved combined ordinary income a fortnight', 'Ordinary income reduction', 'Rates applied']);
+  const partnerTest = result({ situation: 'partnered', partner: 'not_receiving', 'ordinary-income': '0', 'partner-income': '1540' });
+  assert.deepEqual(partnerTest.rows.map(([label]) => label), ['JobSeeker payment a fortnight', 'Maximum rate a fortnight',
+    'Partner income free area a fortnight', 'Partner income reduction', 'Ordinary income reduction', 'Rates applied']);
+  assert.equal(partnerTest.tables.working.at(-1)[0], 'Partner income free area a fortnight');
 });
 
 // ryanduguid/australian-accounting packages/australian-tax-calculators/tests/gov_schemes.rs at 35e295c: every Help to

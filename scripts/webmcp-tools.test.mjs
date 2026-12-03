@@ -116,7 +116,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
     'calculate_fbt_return', 'calculate_fbt_instalment', 'calculate_blackhole_expenditure',
     'calculate_foreign_resident_withholding', 'calculate_partnership_net_income', 'check_trust_loss_tests',
@@ -1843,7 +1843,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 132);
+  assert.equal(registered.length + 2, 133);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3856,6 +3856,37 @@ test('the age pension tool refuses every malformed argument with a plain message
     assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
     assert.match(error.message, message, JSON.stringify(input));
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+test('the JobSeeker payment tool works the rate from every argument it takes and refuses malformed inputs', async () => {
+  const tool = tools['jobseeker-payment'];
+  const base = { date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400',
+    partner: 'none', partnerIncome: '0', qualified: true, noWorkingCredit: true, noRentAssistance: true,
+    assetsWithinLimit: true, noAdjustments: true, energyFortnightly: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rate, r.period, r.source], ['694.30', '2026-27', 'https://duguid.com.au/tools/business-calculators/jobseeker-payment/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-09-19', ordinaryIncome: '0' })).max_rate, '817.50');
+  assert.equal((await tool.execute({ ...base, situation: 'single_principal_carer', pharmaceuticalAllowance: true })).rate, '799.80');
+  assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'not_receiving', ordinaryIncome: '0', partnerIncome: '1540' })).rate, '703.00');
+  assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
+  await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  const { energyFortnightly, ...withoutFact } = base;
+  assert.equal(energyFortnightly, true);
+  await assert.rejects(tool.execute(withoutFact), /not stated: the person resides and is in Australia/);
+  for (const [input, message] of [
+    [null, /input must be an object/],
+    [{}, /date is required/],
+    [{ ...base, extra: 1 }, /extra is not an input/],
+    [{ ...base, situation: 'other' }, /situation does not match/],
+    [{ ...base, partner: 'benefit' }, /partner does not match/],
+    [{ ...base, pharmaceuticalAllowance: 'yes' }, /pharmaceuticalAllowance must be true or false/],
+    [{ ...base, ordinaryIncome: '-1' }, /ordinaryIncome does not match/],
+    [{ ...base, partnerIncome: 10 }, /partnerIncome does not match/],
+    [{ ...base, date: '2026-06-30' }, /from 1 July 2026 to 19 March 2027/],
+  ]) {
+    await assert.rejects(tool.execute(input), message);
   }
 });
 

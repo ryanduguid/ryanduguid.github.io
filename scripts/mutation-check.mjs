@@ -127,6 +127,7 @@ const endorsement = { ...business, file: 'assets/endorsement-review.mjs' };
 const identifiers = { ...business, file: 'assets/abn-acn-check.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
 const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
+const jobseekerEngine = { ...business, file: 'assets/jobseeker-payment.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
 const homeGuaranteeEngine = { ...business, file: 'assets/home-guarantee.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
@@ -1478,6 +1479,22 @@ const MUTATIONS = [
   { ...agePensionEngine, name: "Age pension minimum supplement read from 21 September 2026", find: "(['2026-09-20', ['1235.00', '930.80']])", replace: "(['2026-09-21', ['1235.00', '930.80']])" },
   { ...agePensionEngine, name: "Age pension partner fact not needed for a couple", find: "AGE_PENSION_FACTS.slice(0, couple ? 5 : 4)", replace: "AGE_PENSION_FACTS.slice(0, 4)" },
   { ...agePensionEngine, name: "Age pension financial year starting in June", find: "Number(day.slice(5, 7)) >= 7 ? y : y - 1", replace: "Number(day.slice(5, 7)) >= 6 ? y : y - 1" },
+  { ...jobseekerEngine, name: "JobSeeker single MBR from 20 September 2026 a dollar higher", find: "['2026-09-20', ['824.90', '883.30', '755.10']]", replace: "['2026-09-20', ['825.90', '883.30', '755.10']]" },
+  { ...jobseekerEngine, name: "JobSeeker July MBR used from 20 September too", find: "['2026-09-20', ['824.90', '883.30', '755.10']]", replace: "['2026-09-21', ['824.90', '883.30', '755.10']]" },
+  { ...jobseekerEngine, name: "JobSeeker energy supplement left out", find: "const energyFortnight = div(energyAnnual, FORTNIGHTS);", replace: "const energyFortnight = NIL;" },
+  { ...jobseekerEngine, name: "JobSeeker pharmaceutical allowance swapped with partnered amount", find: "['7.00', '3.50']", replace: "['3.50', '7.00']" },
+  { ...jobseekerEngine, name: "JobSeeker pharmaceutical allowance allowed on 1 January 2027", find: "if (pharmaceutical && day > PHARMACEUTICAL_UNTIL)", replace: "if (pharmaceutical && day > '2027-01-01')" },
+  { ...jobseekerEngine, name: "JobSeeker ordinary income free area at $151", find: "const FREE_AREA = int(150);", replace: "const FREE_AREA = int(151);" },
+  { ...jobseekerEngine, name: "JobSeeker first band width at $107", find: "const BAND_WIDTH = int(106);", replace: "const BAND_WIDTH = int(107);" },
+  { ...jobseekerEngine, name: "JobSeeker 50% taper changed to 40%", find: "dec('0.5')", replace: "dec('0.4')" },
+  { ...jobseekerEngine, name: "JobSeeker 60% personal taper changed to 50%", find: "mul(max(sub(income, UPPER_THRESHOLD), NIL), dec('0.6'))", replace: "mul(max(sub(income, UPPER_THRESHOLD), NIL), dec('0.5'))" },
+  { ...jobseekerEngine, name: "JobSeeker principal carer 40% taper replaced by 50%", find: "mul(max(sub(income, FREE_AREA), NIL), dec('0.4'))", replace: "mul(max(sub(income, FREE_AREA), NIL), dec('0.5'))" },
+  { ...jobseekerEngine, name: "JobSeeker pensioner partner income not halved", find: "income = div(add(own, partnerIncome), int(2));", replace: "income = add(own, partnerIncome);" },
+  { ...jobseekerEngine, name: "JobSeeker partner income reduction at 50% instead of 60%", find: "mul(max(sub(partnerIncome, freeArea), NIL), dec('0.6'))", replace: "mul(max(sub(partnerIncome, freeArea), NIL), dec('0.5'))" },
+  { ...jobseekerEngine, name: "JobSeeker partner free area floored instead of rounded up", find: "(cutOut.p + cutOut.q - 1n) / cutOut.q", replace: "cutOut.p / cutOut.q" },
+  { ...jobseekerEngine, name: "JobSeeker rate allowed below nil", find: "const paid = max(sub(maxRate, add(ordinaryReduction, partnerReduction)), NIL);", replace: "const paid = sub(maxRate, add(ordinaryReduction, partnerReduction));" },
+  { ...jobseekerEngine, name: "JobSeeker last covered day extended to 20 March 2027", find: "export const JOBSEEKER_LAST = '2027-03-19';", replace: "export const JOBSEEKER_LAST = '2027-03-20';" },
+  { ...jobseekerEngine, name: "JobSeeker single non-zero partner income accepted", find: "if (partnered === single || (single && income !== 0n))", replace: "if (partnered === single)" },
   { ...helpToBuyEngine, name: "Help to Buy price on the cap counted as above it", find: "met: price <= area[2] * 100n", replace: "met: price < area[2] * 100n" },
   { ...helpToBuyEngine, name: "Help to Buy Victorian capital cap at $950,001", find: "950000n]", replace: "950001n]" },
   { ...helpToBuyEngine, name: "Help to Buy 5% share counted as below the floor", find: "agreed >= 500n", replace: "agreed > 500n" },
@@ -1979,6 +1996,7 @@ const SHARED = [
   'scripts/fbt-property-expense-engine-differential.json',
   'scripts/age-pension-engine-differential.json',
   'scripts/fbt-return-engine-differential.json',
+  'scripts/jobseeker-payment-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
   'scripts/book-to-tax-engine-differential.json',
