@@ -214,13 +214,24 @@ impl CallbackGuard {
     }
 }
 
-fn write_http_response(stream: &mut TcpStream, status_line: &str, body: &str) {
+/// Write within the time left before `deadline`; the timeout error if it passes meanwhile.
+fn write_http_response(
+    stream: &mut TcpStream,
+    deadline: Instant,
+    status_line: &str,
+    body: &str,
+) -> Result<(), String> {
+    stream
+        .set_write_timeout(Some(time_left(deadline)?))
+        .map_err(|_| CALLBACK_SETUP_FAILED.to_owned())?; // LCOV_EXCL_LINE: cannot run in a passing suite: socket option failure on an accepted loopback stream
     let response = format!(
         "HTTP/1.1 {status_line}\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
     let _ = stream.write_all(response.as_bytes());
     let _ = stream.flush();
+    time_left(deadline)?;
+    Ok(())
 }
 
 enum RequestOutcome {
@@ -267,7 +278,7 @@ fn time_left(deadline: Instant) -> Result<Duration, String> {
     Ok(left)
 }
 
-/// Read one complete request line before the sign-in deadline, then bound writes by the time left.
+/// Read one complete request line before the sign-in deadline.
 /// `None` when the peer stops, the buffer fills or 5 s pass before a line ends.
 fn read_request_line(stream: &mut TcpStream, deadline: Instant) -> Result<Option<String>, String> {
     let setup_failed = |_| CALLBACK_SETUP_FAILED.to_owned(); // LCOV_EXCL_LINE: cannot run in a passing suite: socket option failure on an accepted loopback stream
@@ -279,7 +290,6 @@ fn read_request_line(stream: &mut TcpStream, deadline: Instant) -> Result<Option
     loop {
         let left = time_left(deadline)?;
         if let Some(end) = buf[..n].iter().position(|&b| b == b'\n') {
-            stream.set_write_timeout(Some(left)).map_err(setup_failed)?;
             return Ok(Some(String::from_utf8_lossy(&buf[..=end]).into_owned()));
         }
         // A zero timeout is an error, so stop before setting one.
@@ -299,45 +309,53 @@ fn handle_callback_connection(
     mut stream: TcpStream,
     guard: &mut CallbackGuard,
     deadline: Instant,
-) -> RequestOutcome {
+) -> Result<RequestOutcome, String> {
     // A browser's speculative preconnect sends nothing, and an incomplete line is never acted on;
     // neither ends the sign-in.
-    let head = match read_request_line(&mut stream, deadline) {
-        Ok(Some(head)) => head,
-        Ok(None) => return RequestOutcome::Ignore,
-        Err(err) => return RequestOutcome::Done(Err(err)),
+    let Some(head) = read_request_line(&mut stream, deadline)? else {
+        return Ok(RequestOutcome::Ignore);
     };
     let parsed = match parse_callback_target(&head) {
         Ok(url) => url,
         Err((status, body, msg)) => {
-            write_http_response(&mut stream, status, body);
-            return RequestOutcome::Done(Err(msg.into()));
+            write_http_response(&mut stream, deadline, status, body)?;
+            return Ok(RequestOutcome::Done(Err(msg.into())));
         }
     };
     if parsed.path() == "/favicon.ico" {
-        write_http_response(&mut stream, "404 Not Found", "");
-        return RequestOutcome::Ignore;
+        write_http_response(&mut stream, deadline, "404 Not Found", "")?;
+        return Ok(RequestOutcome::Ignore);
     }
     if parsed.path() != "/" {
-        write_http_response(&mut stream, "404 Not Found", "Unexpected callback path.");
-        return RequestOutcome::Done(Err("OAuth callback requested an unexpected path".into()));
+        write_http_response(
+            &mut stream,
+            deadline,
+            "404 Not Found",
+            "Unexpected callback path.",
+        )?;
+        return Ok(RequestOutcome::Done(Err(
+            "OAuth callback requested an unexpected path".into(),
+        )));
     }
+    time_left(deadline)?;
     match guard.validate_and_consume(&parsed) {
         Ok(code) => {
             write_http_response(
                 &mut stream,
+                deadline,
                 "200 OK",
                 "<!doctype html><html><body><p>Search Console authentication complete. You may close this window.</p></body></html>",
-            );
-            RequestOutcome::Done(Ok(code))
+            )?;
+            Ok(RequestOutcome::Done(Ok(code)))
         }
         Err(err) => {
             write_http_response(
                 &mut stream,
+                deadline,
                 "400 Bad Request",
                 "<!doctype html><html><body><p>Authorisation failed. Return to your terminal.</p></body></html>",
-            );
-            RequestOutcome::Done(Err(err))
+            )?;
+            Ok(RequestOutcome::Done(Err(err)))
         }
     }
 }
@@ -358,7 +376,7 @@ pub fn wait_for_oauth_callback(
             Ok((stream, _)) => {
                 attempts += 1;
                 if let RequestOutcome::Done(result) =
-                    handle_callback_connection(stream, &mut guard, deadline)
+                    handle_callback_connection(stream, &mut guard, deadline)?
                 {
                     return result;
                 }
