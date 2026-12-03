@@ -34,7 +34,11 @@ export function fbtFormInput(value) {
   const benefits = [];
   for (let n = 1; n <= FBT_RETURN_ROWS; n += 1) {
     const field = (/** @type {string} */ name) => value(`b${n}-${name}`).trim();
-    if (!field('employee')) continue;
+    if (!field('employee')) {
+      // Benefit 1 is not optional: a blank employee there would drop its amounts from the return.
+      if (n === 1) throw Object.assign(new Error('Enter the employee for benefit 1.'), { code: 'input.missing_field' });
+      continue;
+    }
     /** @type {Record<string, unknown>} */
     const b = { employee: field('employee'), label: field('label'), gst_type: field('type'), excluded: field('excluded') === 'yes',
       gross_taxable_value: field('gross'), taxable_value: field('taxable') };

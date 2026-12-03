@@ -44,7 +44,12 @@ function deferralFacts(d, kind, acquired) {
 /** One interest in the command's form. @param {Record<string, any>} i */
 function commandInterest(i) {
   const head = { kind: i.kind, acquired: i.acquired };
-  if (i.forfeiture) return { ...head, ...renamed(i, FACTS), forfeiture: renamed(i.forfeiture, FORFEITURE) };
+  if (i.forfeiture) {
+    // The command refuses these beside a forfeiture, so they are refused here rather than dropped.
+    const extra = [['conditions', i.conditions], ['startUp', i.startUp], ['deferral', i.deferral]].filter(([, v]) => v !== undefined);
+    if (extra.length) throw new Error(`${extra.map(([name]) => name).join(', ')} cannot be given with forfeiture.`);
+    return { ...head, ...renamed(i, FACTS), forfeiture: renamed(i.forfeiture, FORFEITURE) };
+  }
   return { ...head, ...renamed(i, FACTS), conditions: renamed(i.conditions ?? {}, CONDITIONS),
     start_up: i.startUp ? renamed(i.startUp, START_UP) : null, ...(i.deferral ? deferralFacts(i.deferral, i.kind, i.acquired) : {}) };
 }

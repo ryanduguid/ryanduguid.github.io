@@ -275,6 +275,8 @@ function carryBack(v, fy, rate, taxLoss) {
     }
     return p;
   });
+  // One entry a pair: step 3 multiplies the whole amount carried from a loss year to an earlier year, so a split pair would round twice.
+  if (new Set(pairs.map((p) => `${p.loss}:${p.earlier}`)).size < pairs.length) fail('carry_backs lists a loss year and earlier year pair twice');
   if (permanent && taxLoss <= 0n) throw refuse('the claim year is not a loss year', 's 160-5(1)(c) ITAA 1997');
   const unknown = pairs.find((p) => !losses.has(p.loss));
   if (unknown) fail(`loss_years has no entry for the loss year ending in ${unknown.loss}`);

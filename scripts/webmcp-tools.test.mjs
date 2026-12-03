@@ -1949,6 +1949,13 @@ test('company tax tool works the return statement and the 2026-27 loss carry bac
   await assert.rejects(tool.execute({ ...company, taxableIncome: '1', returnStatement: { incomeYear: '2026-27', deductions: '100000' } }),
     /taxableIncome must equal the statement's taxable income \(label A\), 0\.00/);
   await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2026-27' } }), /deductions/);
+  // 2020-21 is refused: its 26% base rate would disagree with the tool's own 25% tax figures.
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2020-21', deductions: '100000' } }), /incomeYear does not match/);
+  // A loss year and earlier year pair split into 2 entries would round step 3 twice.
+  const split = { ...back, carryBacks: [{ lossYear: 2027, earlierYear: 2026, amount: '247500' }, { lossYear: 2027, earlierYear: 2026, amount: '247500' }],
+    earlierYears: [back.earlierYears[1]] };
+  await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2026-27', deductions: '1000000', lossCarryBack: split } }),
+    /carry_backs lists a loss year and earlier year pair twice/);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2471,6 +2478,10 @@ test('employee share scheme tool returns the page example, a deferred right and 
   const lost = await tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2023-09-01',
     forfeiture: { cause: 'ceased_employment', protectsAgainstFall: false, considerationReceived: false, amountIncluded: '400', yearIncluded: '2023-24' } }] });
   assert.deepEqual(lost.forfeitureExclusions, { '2023-24': '400.00' });
+  // Facts that do not belong beside a forfeiture are refused, not dropped.
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2023-09-01', conditions: shares.conditions,
+    forfeiture: { cause: 'ceased_employment', protectsAgainstFall: false, considerationReceived: false, amountIncluded: '400', yearIncluded: '2023-24' } }] }),
+  /conditions cannot be given with forfeiture/);
   // Acquired after 30 June 2022 with no day passed: no cessation fact, no value asked for, the 15-year point.
   const pending = await tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, acquired: '2023-09-01',
     conditions: { ...shares.conditions, realRiskOfForfeiture: true }, deferral: { costBase: '0' } }] });

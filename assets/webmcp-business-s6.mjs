@@ -6,7 +6,8 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-const STATEMENT_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
+// From 2021-22, as on the page: the tool's own tax figures use the 25% base rate entity rate, which 2020-21 (26%) does not.
+const STATEMENT_YEARS = ['2021-22','2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 
 /** The company tax tool's `returnStatement` input. @param {ToolKit} kit */
 export function statementSchema(kit) {
@@ -35,7 +36,7 @@ export function statementSchema(kit) {
       ['year', 'taxLoss', 'aggregatedTurnover', 'assessableIncome', 'passiveIncome']) },
   }, ['frankingAccountBalance', 'conditionsMet', 'carryBacks', 'earlierYears']);
   return record({
-    incomeYear: choice(STATEMENT_YEARS, 'Income year of the return, 2020-21 to 2026-27.'),
+    incomeYear: choice(STATEMENT_YEARS, 'Income year of the return, 2021-22 to 2026-27.'),
     deductions: text('trillionCost', 'Deductions for the year, prior-year losses not included, in AUD.'),
     netExemptIncome: aud('Net exempt income'),
     priorYearLosses: { type: 'array', maxItems: 30, items: loss, description: 'Prior-year tax losses, each loss year once.' },

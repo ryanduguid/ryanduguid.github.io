@@ -316,9 +316,9 @@ const companyTaxTool = (companyTax, companyTaxStatement) => tool({
     + 'previous year\'s figures (25% for a company new this year), the maximum franking credit on a dividend, the credit at the '
     + 'franking percentage, rounded down to the cent, and an Australian resident individual shareholder\'s tax on the grossed-up '
     + 'dividend less the franking tax offset: positive is tax to pay, negative a refund. It does not work out turnover or passive income. '
-    + 'With returnStatement it also works the company tax return calculation statement for 2020-21 to 2026-27 (ITAA 1997 ss 36-10 and 36-17, '
+    + 'With returnStatement it also works the company tax return calculation statement for 2021-22 to 2026-27 (ITAA 1997 ss 36-10 and 36-17, '
     + 'stated loss test outcomes under ss 165-10 to 165-15, labels A to S) and the Division 160 loss carry back tax offset for claim years '
-    + '2020-21 to 2022-23 and 2026-27 only; its label A must equal taxableIncome.',
+    + '2021-22, 2022-23 and 2026-27 only; its label A must equal taxableIncome.',
   inputSchema: record({
     turnover: text('cost', 'Aggregated turnover for the year, connected entities and affiliates included, in AUD with at most 2 decimal places.'),
     assessableIncome: text('cost', 'Assessable income for the year in AUD with at most 2 decimal places.'),

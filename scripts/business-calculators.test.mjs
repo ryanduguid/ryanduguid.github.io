@@ -8112,6 +8112,8 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
         taxable_value: '300', entertainment: 'not_salary_packaged' },
       { employee: 'C', label: '23A', gst_type: 'type_1', excluded: false, gross_taxable_value: '0', employee_contribution: '0',
         taxable_value: '0', electric_car_exempt: true, reportable_taxable_value: '5000' }] });
+  // Benefit 1 is not optional: a blank employee is refused rather than dropping its amounts.
+  assert.throws(() => calculations.fbtFormInput((name) => (name === 'b1-employee' ? ' ' : value(name))), /Enter the employee for benefit 1\./);
   const result = calculations.fbtReturnResult(value, shown);
   const r = calculations.fbtReturn(input);
   assert.match(result.inputs, /rebatable on 200 of 365 days, instalments reported \$1000\.00; A 23E type 1 \$20000\.00 salary packaged entertainment; B 23E type 2 \$300\.00 excluded; C 23A type 1 \$0\.00 exempt electric car, \$5000\.00 reportable$/);
