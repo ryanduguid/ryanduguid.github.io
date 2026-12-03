@@ -155,7 +155,7 @@ impl<A: WinCredApi> WinVaultStore<A> {
 impl<A: WinCredApi> CredentialStore for WinVaultStore<A> {
     fn get(&self, service: &str, account: &str) -> Result<Option<String>, String> {
         if let Some((user, blob)) = self.api.read_target(service)?
-            && (user.is_empty() || user == account)
+            && user == account
         {
             return decode_credential_blob(&blob).map(Some);
         }
@@ -168,10 +168,8 @@ impl<A: WinCredApi> CredentialStore for WinVaultStore<A> {
 
     fn set(&self, service: &str, account: &str, secret: &str) -> Result<(), String> {
         let blob = encode_utf16_le(secret);
-        if let Some((existing_user, existing_blob)) = self.api.read_target(service)?
-            && !existing_user.is_empty()
-            && existing_user != account
-        {
+        // Like keyring, keep whatever the primary target held under its compound name.
+        if let Some((existing_user, existing_blob)) = self.api.read_target(service)? {
             let compound = format!("{existing_user}@{service}");
             self.api
                 .write_target(&compound, &existing_user, &existing_blob)?;
@@ -430,6 +428,29 @@ mod tests {
             Some("other-secret".into())
         );
         assert!(store.delete(KEYRING_SERVICE, "other-account").unwrap());
+    }
+
+    #[test]
+    fn winvault_store_skips_and_preserves_an_empty_username_primary() {
+        let mut records = HashMap::new();
+        records.insert(
+            "svc".to_owned(),
+            (String::new(), encode_utf16_le("foreign")),
+        );
+        records.insert(
+            "acct@svc".to_owned(),
+            ("acct".to_owned(), encode_utf16_le("ours")),
+        );
+        let store = WinVaultStore::new(FakeWinCred {
+            records: RefCell::new(records),
+            ..Default::default()
+        });
+        assert_eq!(store.get("svc", "acct").unwrap(), Some("ours".into()));
+        store.set("svc", "acct", "new").unwrap();
+        assert_eq!(store.get("svc", "").unwrap(), Some("foreign".into()));
+        assert_eq!(store.get("svc", "acct").unwrap(), Some("new".into()));
+        assert!(store.delete("svc", "acct").unwrap());
+        assert_eq!(store.get("svc", "acct").unwrap(), None);
     }
 
     #[test]

@@ -256,17 +256,39 @@ fn parse_callback_target(
     })
 }
 
-fn handle_callback_connection(mut stream: TcpStream, guard: &mut CallbackGuard) -> RequestOutcome {
-    // Windows sockets inherit the listener's non-blocking mode; the read below must block.
+/// Read until the request line is complete, the buffer is full, the peer stops or `until` passes.
+fn read_request_line(stream: &mut TcpStream, until: Instant) -> String {
+    // Windows sockets inherit the listener's non-blocking mode; these reads must block.
     let _ = stream.set_nonblocking(false);
-    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(5)));
     let mut buf = [0u8; 8192];
+    let mut n = 0;
+    while n < buf.len() && !buf[..n].contains(&b'\n') {
+        // A zero timeout is an error, so a passed deadline ends the read too.
+        let left = until.saturating_duration_since(Instant::now());
+        match stream
+            .set_read_timeout(Some(left))
+            .and_then(|()| stream.read(&mut buf[n..]))
+        {
+            Ok(read) if read > 0 => n += read,
+            _ => break,
+        }
+    }
+    String::from_utf8_lossy(&buf[..n]).into_owned()
+}
+
+fn handle_callback_connection(
+    mut stream: TcpStream,
+    guard: &mut CallbackGuard,
+    deadline: Instant,
+) -> RequestOutcome {
+    let until = deadline.min(Instant::now() + Duration::from_secs(5));
+    let head = read_request_line(&mut stream, until);
     // A browser's speculative preconnect sends nothing; it must not end the sign-in.
-    let n = match stream.read(&mut buf) {
-        Ok(n) if n > 0 => n,
-        _ => return RequestOutcome::Ignore,
-    };
-    let parsed = match parse_callback_target(&String::from_utf8_lossy(&buf[..n])) {
+    if head.is_empty() {
+        return RequestOutcome::Ignore;
+    }
+    let parsed = match parse_callback_target(&head) {
         Ok(url) => url,
         Err((status, body, msg)) => {
             write_http_response(&mut stream, status, body);
@@ -316,7 +338,8 @@ pub fn wait_for_oauth_callback(
         match listener.accept() {
             Ok((stream, _)) => {
                 attempts += 1;
-                if let RequestOutcome::Done(result) = handle_callback_connection(stream, &mut guard)
+                if let RequestOutcome::Done(result) =
+                    handle_callback_connection(stream, &mut guard, deadline)
                 {
                     return result;
                 }

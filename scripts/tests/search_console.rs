@@ -2149,7 +2149,13 @@ fn spawn_test_http_server() -> (std::net::SocketAddr, std::thread::JoinHandle<()
         for _ in 0..5 {
             let (mut stream, _) = listener.accept().unwrap();
             let mut buf = [0u8; 2048];
-            let n = stream.read(&mut buf).unwrap_or(0);
+            let mut n = 0;
+            while !buf[..n].windows(4).any(|w| w == b"\r\n\r\n") {
+                match stream.read(&mut buf[n..]) {
+                    Ok(read) if read > 0 => n += read,
+                    _ => break,
+                }
+            }
             let req = String::from_utf8_lossy(&buf[..n]);
             let resp: &[u8] = if req.starts_with("POST /token ") {
                 b"HTTP/1.1 200 OK\r\nContent-Length: 13\r\nConnection: close\r\n\r\n{\"ok\":\"form\"}"
@@ -2348,6 +2354,42 @@ fn oauth_callback_ignores_favicon_before_valid_code() {
         wait_for_oauth_callback(&listener, "good-state", Duration::from_secs(2)).unwrap(),
         "auth-code-123"
     );
+    sender.join().unwrap();
+}
+
+#[test]
+fn oauth_callback_joins_a_request_line_split_across_writes() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let sender = std::thread::spawn(move || {
+        let mut s = TcpStream::connect(addr).unwrap();
+        s.write_all(b"GET /?code=split-code&st").unwrap();
+        s.flush().unwrap();
+        std::thread::sleep(Duration::from_millis(150));
+        s.write_all(b"ate=good-state HTTP/1.1\r\n\r\n").unwrap();
+        let mut reply = String::new();
+        let _ = s.read_to_string(&mut reply);
+        assert!(reply.contains("200 OK"), "{reply}");
+    });
+    assert_eq!(
+        wait_for_oauth_callback(&listener, "good-state", Duration::from_secs(5)).unwrap(),
+        "split-code"
+    );
+    sender.join().unwrap();
+}
+
+#[test]
+fn oauth_callback_deadline_bounds_an_accepted_idle_connection() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let sender = std::thread::spawn(move || {
+        let mut s = TcpStream::connect(addr).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        let _ = s.write_all(b"GET /?code=late&state=good-state HTTP/1.1\r\n\r\n");
+    });
+    let err =
+        wait_for_oauth_callback(&listener, "good-state", Duration::from_millis(100)).unwrap_err();
+    assert!(err.contains("Timed out"), "{err}");
     sender.join().unwrap();
 }
 
