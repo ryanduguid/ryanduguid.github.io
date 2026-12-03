@@ -91,6 +91,7 @@ const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
 const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
+const payrollMonthly = { ...business, file: 'assets/payroll-tax-monthly.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
@@ -1714,6 +1715,20 @@ const MUTATIONS = [
   { ...bookToTax, name: 'Book-to-tax deferred tax profit not to the cent', find: 'deferred_tax: { accounting_profit: cents(profit)', replace: 'deferred_tax: { accounting_profit: show(profit)' },
   { ...bookToTax, name: 'Book-to-tax exempt shipping income not refused', find: "if (fields.has('exempt_shipping_income') && flag(field(fields, 'exempt_shipping_income').value, 'exempt_shipping_income')) {", replace: 'if (false) {' },
   { ...bookToTax, name: 'Book-to-tax adjustment prototype keys read', find: 'Object.hasOwn(o, k) ? o[k] : undefined', replace: 'k in o ? o[k] : undefined' },
+  { ...payrollMonthly, name: 'Monthly payroll tax 366-day year in NSW and TAS', find: 'const YEAR_DAYS = int(365);', replace: 'const YEAR_DAYS = int(366);' },
+  { ...payrollMonthly, name: 'Monthly payroll tax NSW rate 5.5%', find: "dec('0.0545')", replace: "dec('0.055')" },
+  { ...payrollMonthly, name: 'Monthly payroll tax TAS top threshold 2.1M', find: 'sub(min(annualised, int(2000000)), int(1250000))', replace: 'sub(min(annualised, int(2100000)), int(1250000))' },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC clause 5 base 83334', find: 'const clause5 = min(int(83333),', replace: 'const clause5 = min(int(83334),' },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC regional rate 1.25%', find: "'0.012125'", replace: "'0.0125'" },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC second surcharge constant 45834', find: 'int(45833)', replace: 'int(45834)' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD rate step inclusive at 541666', find: 'cmp(add(m.tw, m.iw), int(541666)) > 0', replace: 'cmp(add(m.tw, m.iw), int(541666)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD taper divisor 6', find: 'div(sub(m.tw, int(108333)), int(7))', replace: 'div(sub(m.tw, int(108333)), int(6))' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD primary levy 0.3%', find: "dec('0.0025')", replace: "dec('0.003')" },
+  { ...payrollMonthly, name: 'Monthly payroll tax WA upper cap 624999', find: 'cmp(m.tw, int(625000)) >= 0', replace: 'cmp(m.tw, int(624999)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax SA phased at 1.5M inclusive', find: 'cmp(tarw, int(1500000)) > 0', replace: 'cmp(tarw, int(1500000)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax ACT Table 2 first band 6.8%', find: "['1666666.66', '0.0675']", replace: "['1666666.66', '0.068']" },
+  { ...payrollMonthly, name: 'Monthly payroll tax NT 6.5% boundary strict', find: 'cmp(add(m.etw, m.eiw), int(100000000)) >= 0', replace: 'cmp(add(m.etw, m.eiw), int(100000000)) > 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax totalled sums unrounded charges', find: 'add(acc, halfUp(v, 2))', replace: 'add(acc, v)' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1766,6 +1781,7 @@ const SHARED = [
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
   'scripts/payroll-tax-group-engine-differential.json',
+  'scripts/payroll-tax-monthly-engine-differential.json',
   'scripts/debt-forgiveness-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',

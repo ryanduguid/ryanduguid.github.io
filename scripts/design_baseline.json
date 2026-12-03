@@ -264,7 +264,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "e7b0647e8cf539a26bb011462907cfb4ccdda4e73cbf1e7e16c06df05e09efd1"
+      "a98401517723daf5f0acdf1b2c70fd6e0ab9dd509a9eb4d208e6867c133fcdbb"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -301,6 +301,9 @@
     ],
     "tools/business-calculators/payroll-tax-group/index.html": [
       "49c9e58ca40e38b32f8e353fd652de5a35cbd8aeeb77e5a2d316039005f2f52c"
+    ],
+    "tools/business-calculators/payroll-tax-monthly/index.html": [
+      "6d7056bead6ed341d4709e2c260c7a9b06bd5d3a4a7e2851159af0a46c831330"
     ],
     "tools/business-calculators/payroll-tax/index.html": [
       "f2c1856b60bd6e38f8eb41495565689aa01bffd50980935a3fcd160577608c37"

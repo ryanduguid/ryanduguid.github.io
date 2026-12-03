@@ -918,6 +918,18 @@ Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaA
 Object.assign(ENGINE_LABELS, { tofaAmounts: { provided: 'provided', received: 'received', overall_gain_or_loss: 'overall gain or loss',
   first_income_year_amount: 'first income year', rate_of_return_per_interval: (v) => `rate of return ${v} per interval`,
   division_230_applies: (v) => (v ? 'Division 230 applies' : 'Division 230 does not apply') } });
+Object.assign(INPUTS, { payrollMonthlyAmounts: (x) => calculations.payrollMonthlyInputsText(x, tofaAud) });
+Object.assign(ENGINE_LABELS, { payrollMonthlyAmounts: {
+  annualised_wages: (v) => `annualised wages ${ptgAud(v)}`, clause_5_amount: (v) => `clause 5 cap ${ptgAud(v)}`,
+  primary_periodic_threshold: (v) => `primary levy threshold ${ptgAud(v)}`, additional_periodic_threshold: (v) => `additional levy threshold ${ptgAud(v)}`,
+  deduction: (v) => `deduction ${ptgAud(v)}`, taxable_amount: (v) => `taxable amount ${ptgAud(v)}`,
+  annual_payroll_tax: (v) => `annual payroll tax ${ptgAud(v)}`, tax_at_lower_rate: (v) => `lower-bracket tax ${ptgAud(v)}`,
+  tax_at_higher_rate: (v) => `higher-bracket tax ${ptgAud(v)}`, payroll_tax: (v) => `payroll tax ${ptgAud(v)}`,
+  mental_health_and_wellbeing_surcharge: (v) => `mental health surcharge ${ptgAud(v)}`,
+  covid_19_debt_temporary_surcharge: (v) => `COVID-19 debt surcharge ${ptgAud(v)}`,
+  mental_health_levy_primary: (v) => `primary mental health levy ${ptgAud(v)}`,
+  mental_health_levy_additional: (v) => `additional mental health levy ${ptgAud(v)}`,
+  total: (v) => `total payable ${ptgAud(v)}` } });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1424,6 +1436,7 @@ Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferre
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cgtRolloverAmounts: (f) => [calculations.cgtRolloverFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { payrollMonthlyAmounts: (f) => [calculations.payrollMonthlyFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
@@ -10873,4 +10886,103 @@ test('the book-to-tax page cites its sources and says what it does not cover', (
     'read 1 December 2026', 'It refuses a loss carried back under Division 160',
     'net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A))',
     'balance-sheet temporary differences outside profit or loss']) assert.ok(html.includes(words), words);
+});
+
+const ptmRefusal = (call) => { try { calculations.payrollTaxMonthly(call); return null; } catch (e) { return e.code; } };
+const PTM_CODES = ['jurisdiction_invalid', 'month_invalid', 'grouped', 'part_year', 'last_period', 'estimate_invalid',
+  'interstate_unworked', 'regional_discount', 'deduction_above_cap', 'surcharge_negative', 'nomination_above_wages',
+  'rate_unset', 'rate_unsettled'];
+
+test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 1c62498c/);
+  assert.deepEqual([cases.length, cases.filter((c) => c.refused).length], [588, 208]);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(ptmRefusal(call), refused, source);
+      if (refused.startsWith('payroll_tax_monthly.')) assert.throws(() => calculations.payrollTaxMonthly(call), { message }, source);
+      continue;
+    }
+    let got;
+    try { got = calculations.payrollTaxMonthly(call); } catch (e) { assert.fail(`${source}: refused with ${e.code ?? e}`); }
+    assert.deepEqual(got, want, source);
+  }
+  for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
+});
+
+const ptmCall = (over = {}) => ({ ...structuredClone(shownCases['payroll-tax-monthly'].rows[0].call[0]), ...over });
+
+test('every monthly payroll tax refusal code is triggered explicitly with its statutory message', () => {
+  const edits = {
+    jurisdiction_invalid: { jurisdiction: 'au-nsw' },
+    month_invalid: { month: '2026-06' },
+    grouped: { group_member: true },
+    part_year: { employed_all_year: false },
+    last_period: { month: '2027-06' },
+    estimate_invalid: { estimated_taxable_wages: '0' },
+    interstate_unworked: { interstate_wages: '1' },
+    regional_discount: { jurisdiction: 'qld', regional_employer: true, previous_interstate_wage_payer: false },
+    deduction_above_cap: { jurisdiction: 'nt', stated_deduction: '208333.34' },
+    surcharge_negative: { jurisdiction: 'vic', regional_employer: false, taxable_wages: '100', interstate_wages: '100000',
+      estimated_taxable_wages: '10000000', estimated_interstate_wages: '5000000' },
+    nomination_above_wages: { jurisdiction: 'wa', taxable_wages: '50000', interstate_wages: '10000',
+      estimated_interstate_wages: '120000', stated_deduction: '50000.01' },
+    rate_unset: { jurisdiction: 'act', taxable_wages: '100000', interstate_wages: '40000',
+      estimated_taxable_wages: '600000', estimated_interstate_wages: '1200000', stated_deduction: '40000' },
+    rate_unsettled: { jurisdiction: 'nt', taxable_wages: '5000000', interstate_wages: '4000000',
+      estimated_taxable_wages: '60000000', estimated_interstate_wages: '40000000', stated_deduction: '100000' },
+  };
+  assert.deepEqual(Object.keys(edits).sort(), [...PTM_CODES].sort());
+  for (const [code, over] of Object.entries(edits)) assert.equal(ptmRefusal(ptmCall(over)), `payroll_tax_monthly.${code}`, code);
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'vic', regional_employer: false, taxable_wages: '150000',
+    interstate_wages: '0', stated_deduction: '10000' })), 'input.field_unknown');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'wa', interstate_wages: '1000' })), 'input.missing_field');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'qld', regional_employer: false, previous_interstate_wage_payer: false,
+    month: '2027-06' })), 'payroll_tax_monthly.last_period');
+  assert.equal(ptmRefusal(ptmCall({ jurisdiction: 'tas', interstate_wages: '0', estimated_interstate_wages: '1' })),
+    'payroll_tax_monthly.interstate_unworked');
+});
+
+test('the monthly payroll tax form and result match the page example and cover all conditional branches', () => {
+  const html = calculatorInclude('payroll-tax-monthly');
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.payrollMonthlyAmounts(fields)[0], shownCases['payroll-tax-monthly'].rows[0].call[0]);
+  const form = (change) => calculations.payrollMonthlyFormInput((name) => ({ ...fields, ...change })[name] ?? '');
+  const qldInter = form({ jurisdiction: 'qld', interstate: '10000', 'estimated-interstate': '120000',
+    'stated-deduction': '50000', 'primary-threshold': '500000', 'additional-threshold': '5000000', 'previous-interstate': 'yes' });
+  assert.equal(Object.hasOwn(qldInter, 'previous_interstate_wage_payer'), false);
+  assert.deepEqual([qldInter.stated_deduction, qldInter.stated_primary_threshold, qldInter.stated_additional_threshold],
+    ['50000', '500000', '5000000']);
+  const qldLocal = form({ jurisdiction: 'qld', interstate: '0', 'previous-interstate': 'yes', 'primary-threshold': '', 'additional-threshold': '' });
+  assert.equal(qldLocal.previous_interstate_wage_payer, true);
+  assert.equal(Object.hasOwn(qldLocal, 'stated_primary_threshold'), false);
+  const waLocal = form({ jurisdiction: 'wa', interstate: '0', 'estimated-interstate': '0', 'stated-deduction': '10000' });
+  assert.equal(Object.hasOwn(waLocal, 'stated_deduction'), false);
+  const waInter = form({ jurisdiction: 'wa', interstate: '0', 'estimated-interstate': '1000', 'stated-deduction': '10000' });
+  assert.equal(waInter.stated_deduction, '10000');
+
+  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note];
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  assert.deepEqual(shown(calculations.payrollMonthlyResult((name) => fields[name] ?? '', tofaAud)), example);
+  const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
+    interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
+  assert.equal(qldRes.rows.at(-1)[1], '$50,611.11');
+  assert.equal(form({ jurisdiction: 'vic', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
+  assert.equal(form({ jurisdiction: 'act', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
+  assert.equal(calculations.payrollMonthlyAmounts(ptmCall()).total, '2620.48');
+  assert.match(calculations.payrollMonthlyInputsText(ptmCall({ jurisdiction: 'xx', month: '2026-00', regional_employer: true,
+    previous_interstate_wage_payer: true, stated_deduction: '50000', stated_primary_threshold: '500000',
+    stated_additional_threshold: '5000000' }), tofaAud), /^xx, 2026-00.*regional employer.*earlier in year.*stated deduction/);
+
+  const options = (name) => [...html.match(new RegExp(`<select name="${name}"[^>]*>(.*?)</select>`, 's'))[1]
+    .matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(options('jurisdiction'), calculations.PAYROLL_MONTHLY_PLACES);
+  assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
+  for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
+    'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
+    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    assert.ok(html.includes(words), words);
+  }
 });

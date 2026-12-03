@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 Eighty-three free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 1 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 2 December 2026, the newest of the calculators’ source checks.
 
 Search 83 calculators
 
@@ -112,6 +112,7 @@ Search 83 calculators
 - Foreign purchaser surcharge calculator Foreign purchaser duty and the foreign owner land tax surcharge in each state and territory, with each one’s own test of who is foreign, the 2026-27 FIRB fee and the upfront total in all 8 side by side.
 - Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
 - Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
+- Monthly payroll tax calculator Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.
 
 ## Indirect taxes, ATO deadlines and ASIC
 
@@ -206,6 +207,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Monthly payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - GST corrections calculator: https://duguid.com.au/tools/business-calculators/gst-corrections/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
