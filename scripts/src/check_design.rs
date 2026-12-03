@@ -615,7 +615,7 @@ fn check_light_code_and_home(
         let home_props = css_block_properties(&groups[0]);
         for token in ["--colour-ink-mid", "--colour-ink-soft"] {
             if token_get(&home_props, token).is_some() {
-                check_contrast_tokens(&home_props, "#fffff0", &[token], 4.5, failures);
+                check_contrast_tokens(&home_props, "#e5e4e2", &[token], 4.5, failures);
             }
         }
     }
@@ -632,19 +632,19 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     if !re(r"\bcolor-scheme\s*:\s*light\s*;", I).is_match(light_block) {
         failures.push("light theme colour scheme must be light".into());
     }
-    if token_get(&properties, "--colour-canvas") != Some("#fffff0") {
-        failures.push("light canvas must be #fffff0".into());
+    if token_get(&properties, "--colour-canvas") != Some("#e5e4e2") {
+        failures.push("light canvas must be #e5e4e2".into());
         return failures;
     }
-    if token_get(&properties, "--colour-paper") != Some("#fffff0") {
-        failures.push("light paper must be #fffff0".into());
+    if token_get(&properties, "--colour-paper") != Some("#e5e4e2") {
+        failures.push("light paper must be #e5e4e2".into());
     }
-    if token_get(&properties, "--colour-machine-canvas") != Some("#fffff0") {
-        failures.push("light machine canvas must be #fffff0".into());
+    if token_get(&properties, "--colour-machine-canvas") != Some("#e5e4e2") {
+        failures.push("light machine canvas must be #e5e4e2".into());
     }
     check_contrast_tokens(
         &properties,
-        "#fffff0",
+        "#e5e4e2",
         &[
             "--colour-ink",
             "--colour-ink-mid",
@@ -658,7 +658,7 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     );
     check_contrast_tokens(
         &properties,
-        "#fffff0",
+        "#e5e4e2",
         &["--colour-rule-strong"],
         3.0,
         &mut failures,
@@ -2047,7 +2047,7 @@ mod tests {
         --colour-stamp-strong: #66023c;
         --colour-stroke: #e7162f;
         --colour-pass: #0f4b32;
-        --colour-on-stamp: #fffff0;
+        --colour-on-stamp: #e5e4e2;
         --text-display: clamp(2rem, 5vw, 4rem);
     }";
 

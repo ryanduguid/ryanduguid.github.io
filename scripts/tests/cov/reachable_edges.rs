@@ -205,7 +205,7 @@ fn a_light_home_block_may_set_one_ink_token() {
     };
     assert!(with("#262626").is_empty(), "{:?}", with("#262626"));
     assert_eq!(
-        with("#fffff0"),
+        with("#c8c8c8"),
         ["--colour-ink-soft contrast on canvas must be at least 4.5:1"]
     );
 }

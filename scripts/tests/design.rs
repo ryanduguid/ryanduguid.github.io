@@ -532,7 +532,7 @@ fn design_contracts_text_mutations() {
         (
             "low contrast accent text",
             "assets/tokens.css",
-            "--colour-ink: #fffff0;",
+            "--colour-ink: #e5e4e2;",
             "--colour-ink: #606060;",
             "ink contrast on filled accent must be at least 4.5:1",
         ),
@@ -1166,21 +1166,21 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
         design::check_light_tokens(r#":root[data-theme="light"] { --colour-canvas: #f5f5f5; }"#),
         [
             "light theme colour scheme must be light",
-            "light canvas must be #fffff0",
+            "light canvas must be #e5e4e2",
         ]
     );
 
     let low_contrast = r#"
       :root[data-theme="light"] {
         color-scheme: light;
-        --colour-canvas: #fffff0;
-        --colour-paper: #e5e4e2;
+        --colour-canvas: #e5e4e2;
+        --colour-paper: #ffffff;
         --colour-ink: #999999;
         --colour-ink-mid: #262626;
         --colour-ink-soft: not-hex;
         --colour-alert: #990024;
         --colour-masthead: #000000;
-        --colour-machine-canvas: #fffff0;
+        --colour-machine-canvas: #e5e4e2;
         --colour-machine-ink: #262626;
         --colour-code: #f5f5f5;
         --colour-code-ink: #000000;
@@ -1194,7 +1194,7 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
       }
     "#;
     let failures = design::check_light_tokens(low_contrast);
-    assert!(failures.contains(&"light paper must be #fffff0".into()));
+    assert!(failures.contains(&"light paper must be #e5e4e2".into()));
     assert!(failures.contains(&"--colour-ink contrast on canvas must be at least 4.5:1".into()));
     assert!(failures.contains(&"--colour-ink-soft must be a six-digit colour".into()));
     assert!(
@@ -1224,13 +1224,13 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
 
     let bad_code_and_machine = low_contrast
         .replace(
-            "--colour-machine-canvas: #fffff0;",
+            "--colour-machine-canvas: #e5e4e2;",
             "--colour-machine-canvas: #eeeeee;",
         )
         .replace("--colour-code: #f5f5f5;", "--colour-code: not-hex;")
         .replace("--colour-stamp: #990024;", "--colour-stamp: #111111;");
     let more_failures = design::check_light_tokens(&bad_code_and_machine);
-    assert!(more_failures.contains(&"light machine canvas must be #fffff0".into()));
+    assert!(more_failures.contains(&"light machine canvas must be #e5e4e2".into()));
     assert!(more_failures.contains(&"--colour-code must be a six-digit colour".into()));
     assert!(more_failures.contains(&"--colour-stamp must be #990024".into()));
 
@@ -1244,7 +1244,7 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
         --colour-stamp-strong: #66023c;
         --colour-stroke: #e7162f;
         --colour-pass: #0f4b32;
-        --colour-on-stamp: #fffff0;
+        --colour-on-stamp: #e5e4e2;
         --text-display: clamp(2.25rem, 1.45rem + 5.2vw, 5.5rem);
       }
     "#;

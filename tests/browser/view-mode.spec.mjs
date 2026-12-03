@@ -308,14 +308,14 @@ test('colour theme defaults to pure black regardless of OS preference and switch
 
   await light.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#fffff0');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#e5e4e2');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
 
   await page.reload();
   await expect(light).toBeChecked();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.goto('/about/');
   await expect(light).toBeChecked();
   await expect(page.locator('.about-portrait')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
@@ -343,7 +343,7 @@ test('a stored Light Mode choice paints before the view script runs and the swit
   try {
     await expect(page.getByRole('heading', { name: 'Privacy and site use', exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
     await expect(page.getByRole('radiogroup', { name: 'Colour theme' })).toBeVisible();
     before = await tools.boundingBox();
   } finally {
@@ -413,16 +413,16 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   }
 
   await page.goto('/');
-  await expect(page.locator('.home-hero__actions a.button')).toHaveCSS('color', 'rgb(255, 255, 240)');
+  await expect(page.locator('.home-hero__actions a.button')).toHaveCSS('color', 'rgb(229, 228, 226)');
   if (projectKind(testInfo) === 'desktop') {
     await page.locator('.site-nav a').first().hover();
-    await expect(page.locator('.site-nav a').first()).toHaveCSS('color', 'rgb(255, 255, 240)');
+    await expect(page.locator('.site-nav a').first()).toHaveCSS('color', 'rgb(229, 228, 226)');
   }
   await page.goto('/evaluate/manager-review-gate/');
-  await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(255, 255, 240)');
+  await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(229, 228, 226)');
 
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
-  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
 
   await page.emulateMedia({ media: 'print' });
@@ -436,7 +436,7 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   });
   await page.goto('/');
   await page.getByRole('radio', { name: 'Light', exact: true }).check();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
 
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const noJsPage = await context.newPage();
