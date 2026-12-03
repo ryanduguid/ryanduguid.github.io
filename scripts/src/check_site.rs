@@ -4,9 +4,8 @@
 //! scripts/check_site.py: run every repository-defined site check through one command.
 //!
 //! The Python checks it ran are now `site-tools` commands and the Rust suites in
-//! `scripts/tests`, run with `cargo test`; the search-console tool and the Node tests
-//! keep their own runtimes. Suites that read the rendered site get the checked tree
-//! through `SITE_CHECKED`.
+//! `scripts/tests`, run with `cargo test`; the Node tests keep their own runtime.
+//! Suites that read the rendered site get the checked tree through `SITE_CHECKED`.
 use crate::htmlparser::{self, Event};
 use crate::pyre::{I, M, re};
 use crate::seo_core::VOID_ELEMENTS;
@@ -31,7 +30,7 @@ pub enum Check {
     Tool(&'static [&'static str]),
     /// `cargo test` for these suites in `scripts/tests`.
     Tests(&'static [&'static str]),
-    /// A command with its own runtime; `python` is the platform's interpreter.
+    /// A command with its own runtime. A leading `python` selects the platform interpreter.
     External(&'static [&'static str]),
 }
 
@@ -50,15 +49,8 @@ pub const CHECKS: &[Check] = &[
     Check::Tool(&["check_design"]),
     Check::Tests(&["links"]),
     Check::Tests(&["ci_metadata_selection"]),
-    Check::External(&["python", "scripts/test_search_console.py"]),
-    Check::External(&[
-        "uv",
-        "run",
-        "--locked",
-        "--script",
-        ".agents/tools/search-console/server.py",
-        "self-test",
-    ]),
+    Check::Tests(&["search_console"]),
+    Check::Tool(&["search_console", "self-test"]),
     Check::Tool(&["check_rates_register"]),
     Check::Tool(&["build_rates_json", "--check"]),
     Check::Tests(&["rates"]),
@@ -149,9 +141,10 @@ impl Check {
                 .collect(),
             Check::External(args) => args
                 .iter()
-                .map(|a| match *a {
-                    "python" if !cfg!(windows) => "python3".to_owned(),
-                    other => other.to_owned(),
+                .enumerate()
+                .map(|(index, &arg)| match (index, arg) {
+                    (0, "python") if !cfg!(windows) => "python3".to_owned(),
+                    _ => arg.to_owned(),
                 })
                 .collect(),
         }
@@ -756,7 +749,17 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::paragraph_spans;
+    use super::{Check, paragraph_spans};
+
+    #[test]
+    fn only_the_executable_selects_the_python_interpreter() {
+        let check = Check::External(&["python", "check.py", "python"]);
+        let interpreter = if cfg!(windows) { "python" } else { "python3" };
+        assert_eq!(
+            check.argv("site-tools"),
+            [interpreter, "check.py", "python"]
+        );
+    }
 
     #[test]
     fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
