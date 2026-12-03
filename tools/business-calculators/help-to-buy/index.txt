@@ -84,10 +84,10 @@ Joint applicants with $165,001 in 2026-27: not eligible | 2026-27 joint applican
 One applicant with $100,001 in 2025-26, at the unindexed $100,000: not eligible | 2025-26 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $100,001.00, applied 30 June 2026 | Contribution $210,000.00, not eligible
 An application on 30 June 2027, the last day of 2026-27, at the 2026-27 caps and thresholds: eligible | 2026-27 single applicant; existing home in Victoria: capital city and regional centre, price $700,000.00, lender’s valuation $700,000.00, deposit $14,000.00, agreed share 30%, taxable income $95,000.00, applied 30 June 2027 | Contribution $210,000.00, eligible
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 88 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 88 business calculators: https://duguid.com.au/tools/business-calculators/

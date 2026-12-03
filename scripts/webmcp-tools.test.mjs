@@ -95,6 +95,8 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_objection_deadline', 'calculate_budget_variance', 'classify_vehicle', 'calculate_wine_equalisation_tax',
     'calculate_cash_forecast', 'calculate_depreciation_pool', 'calculate_div7a_schedule',
     'calculate_first_home_owner_grant', 'calculate_payg_instalment', 'calculate_payroll_tax', 'calculate_payroll_tax_group',
+    'calculate_payroll_tax_monthly',
+    'calculate_payroll_tax_reconcile',
     'calculate_salary_vs_dividend', 'calculate_sgc_payday', 'calculate_staff_cost',
     'calculate_capital_gains_tax', 'check_small_business_cgt_concessions', 'score_pcg_2021_4_risk',
     'calculate_pcg_2021_4_allocation', 'check_psi_rules', 'calculate_rental_property',
@@ -102,12 +104,12 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
-    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_crypto_cgt',
+    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_smsf_member_allocation', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1806,7 +1808,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered, slugs);
-  assert.equal(registered.length + 2, 103);
+  assert.equal(registered.length + 2, 109);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3808,4 +3810,351 @@ test('standalone tool calculator fixtures match live levy and depreciation engin
     { method: depOut.method, rate: depOut.rate, years: depOut.years },
     toolCases['depreciation-rates'].rows[0].result,
   );
+});
+
+// ITAA 1997 Subdivisions 126-A, 152-E and 122-A (Compilation No. 268), read 1 December 2026.
+const cgtRolloverMarriageArgs = {
+  rollover: 'marriage_breakdown', year: '2025-26', scopeConfirmed: true,
+  facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
+    transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary', capitalProceeds: '25000.00' },
+};
+
+test('the CGT roll-overs tool works Subdivisions 126-A, 152-E and 122-A', async () => {
+  const tool = tools['cgt-rollover'];
+  const mb = await tool.execute(cgtRolloverMarriageArgs);
+  assert.deepEqual([mb.amounts.cost_base, mb.amounts.disregarded_capital_gain, mb.acquired_for_discount, mb.currency, mb.source],
+    ['10000.00', '15000.00', '2012-05-14', 'AUD', 'https://duguid.com.au/tools/business-calculators/cgt-rollover/']);
+
+  const sb = await tool.execute({
+    rollover: 'small_business', year: '2025-26',
+    facts: { basicConditionsMet: true, capitalGain: '25000.00', disregarded: '20000.00', lastCgtEvent: '2025-09-30',
+      replacementAssets: [{ label: 'Shop', date: '2026-03-01', firstElementCostBase: '15000.00', incidentalCosts: '1000.00', qualifies: true }] },
+  });
+  assert.deepEqual([sb.cgt_event, sb.amounts.capital_gain_at_period_end], ['J6', '4000.00']);
+
+  const co = await tool.execute({
+    rollover: 'wholly_owned_company', year: '2025-26',
+    facts: { transferor: 'trustee', case: 'asset', conditionsMet: true, eventDate: '2026-02-01', shares: 3, liabilities: '50000.00',
+      assets: [{ label: 'Land', acquired: '2018-03-01', assetClass: 'ordinary', costBase: '300000.00', reducedCostBase: '300000.00',
+        marketValue: '400000.00', precluded: false, capitalProceeds: '400000.00' }] },
+  });
+  assert.deepEqual([co.amounts.cost_base_per_share, co.amounts.disregarded_capital_gain], ['83333.33', '100000.00']);
+});
+
+test('the CGT roll-overs tool refuses malformed inputs and out-of-scope roll-overs', async () => {
+  const tool = tools['cgt-rollover'];
+  for (const [args, pattern] of [
+    [{}, /rollover is required/],
+    [{ ...cgtRolloverMarriageArgs, extra: 1 }, /extra is not an input/],
+    [{ ...cgtRolloverMarriageArgs, rollover: 'scrip_for_scrip' }, /rollover does not match/],
+    [{ ...cgtRolloverMarriageArgs, scopeConfirmed: false }, /scope/],
+    [{ ...cgtRolloverMarriageArgs, facts: { ...cgtRolloverMarriageArgs.facts, transferorAcquired: '1985-09-19' } }, /20 September 1985/],
+    [{ rollover: 'small_business', year: '2025-26',
+      facts: { basicConditionsMet: true, capitalGain: '100.00', disregarded: '100.01', lastCgtEvent: '2025-09-30' } }, /at most capital_gain/],
+    [{ rollover: 'wholly_owned_company', year: '2025-26',
+      facts: { transferor: 'company', case: 'asset', conditionsMet: true, eventDate: '2026-02-01', shares: 1,
+        assets: [{ label: 'A', acquired: '2020-01-01', assetClass: 'ordinary', costBase: '1', reducedCostBase: '1', marketValue: '1', precluded: false }] } },
+    /one of individual, trustee/],
+  ]) await assert.rejects(async () => tool.execute(args), pattern);
+});
+
+// AASB 112 paras 5 and 17 and ITAA 1997 ss 4-15, 36-10 and 36-17, read 1 December 2026.
+const b2tArgs = { year: '2025-26', accountingProfit: '100000.00', adjustments: [
+  { label: 'Entertainment', difference: 'permanent', effect: 'add', amount: '4000.00' },
+  { label: 'Depreciation above the accounts', difference: 'temporary', effect: 'subtract', amount: '5000.00' },
+  { label: 'Increase in leave provision', difference: 'temporary', effect: 'add', amount: '2000.00' },
+  { label: 'Prepayment deducted', difference: 'temporary', effect: 'subtract', amount: '1000.00' }],
+netExemptIncome: '0.00', openingTaxLosses: '30000.00', taxLossesDeducted: '30000.00', lossCarryBack: false, excessFrankingOffsets: false,
+subdivision165B: false, taxConsolidatedGroup: false, exemptShippingIncome: false };
+
+test('the book-to-tax tool works the page example and hands on the deferred tax inputs', async () => {
+  const r = await tools['book-to-tax'].execute(b2tArgs);
+  assert.deepEqual([r.amounts.taxable_income, r.amounts.net_taxable_temporary_difference_change, r.deferred_tax.non_deductible_expenses,
+    r.deferred_tax.unused_tax_losses, r.currency, r.source],
+  ['70000.00', '4000.00', '4000.00', '0.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/book-to-tax/']);
+  assert.equal((await tools['book-to-tax'].execute({ ...b2tArgs, scopeConfirmed: true })).amounts.taxable_income, '70000.00');
+  const tool = tools['book-to-tax'];
+  for (const words of ['Subdivision 165-A', 'in this income year (Subdivision 165-B)', 'ss 36-10(5) and 36-17(4A)', 'outside profit or loss']) {
+    assert.ok(tool.description.includes(words), words);
+  }
+  assert.ok(tool.inputSchema.properties.openingTaxLosses.description.includes('Subdivision 165-A'));
+  assert.ok(tool.inputSchema.properties.subdivision165B.description.includes('in this income year'));
+  for (const nil of ['-0.00', '-0', '-0.0']) {
+    const res = await tool.execute({
+      ...b2tArgs,
+      accountingProfit: nil,
+      adjustments: [{ label: 'Nil', difference: 'temporary', effect: 'add', amount: nil }],
+      netExemptIncome: nil,
+      openingTaxLosses: nil,
+      taxLossesDeducted: nil,
+    });
+    assert.deepEqual([res.amounts.taxable_income, res.deferred_tax.accounting_profit, res.deferred_tax.opening_unused_tax_losses],
+      ['0.00', '-0.00', '-0.00']);
+  }
+});
+
+test('the book-to-tax tool refuses malformed arguments, negative non-nil amounts and each fact outside the worksheet', async () => {
+  const tool = tools['book-to-tax'];
+  for (const [args, pattern] of [
+    [{}, /year is required/], [{ ...b2tArgs, extra: 1 }, /extra is not an input/],
+    [{ ...b2tArgs, exemptShippingIncome: undefined }, /exemptShippingIncome does not match|must be true or false/],
+    [{ ...b2tArgs, accountingProfit: '1.001' }, /accountingProfit does not match/],
+    [{ ...b2tArgs, adjustments: [{ ...b2tArgs.adjustments[0], difference: 'timing' }] }, /difference/],
+    [{ ...b2tArgs, lossCarryBack: true }, /Division 160/], [{ ...b2tArgs, excessFrankingOffsets: true }, /s 36-17\(5\)/],
+    [{ ...b2tArgs, subdivision165B: true }, /Subdivision 165-B/], [{ ...b2tArgs, taxConsolidatedGroup: true }, /Part 3-90/],
+    [{ ...b2tArgs, exemptShippingIncome: true }, /s 36-10\(5\).*s 36-17\(4A\)/],
+    [{ ...b2tArgs, taxLossesDeducted: '30000.01' }, /more than the company can choose: 30000\.00/],
+    [{ ...b2tArgs, scopeConfirmed: false }, /scope/],
+  ]) await assert.rejects(async () => tool.execute(args), pattern);
+  const { exemptShippingIncome: _, ...withoutShipping } = b2tArgs;
+  await assert.rejects(async () => tool.execute(withoutShipping), /exemptShippingIncome is required/);
+  for (const neg of ['-0.01', '-1', '-0.1']) {
+    await assert.rejects(async () => tool.execute({ ...b2tArgs, adjustments: [{ ...b2tArgs.adjustments[0], amount: neg }] }),
+      /amount does not match/);
+    for (const field of ['netExemptIncome', 'openingTaxLosses', 'taxLossesDeducted']) {
+      await assert.rejects(async () => tool.execute({ ...b2tArgs, [field]: neg }), new RegExp(`${field} does not match`));
+    }
+  }
+});
+
+const ptmCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['payroll-tax-monthly'].rows[0].call[0];
+const ptmArgs = { year: ptmCase.year, jurisdiction: ptmCase.jurisdiction, month: ptmCase.month, taxableWages: ptmCase.taxable_wages,
+  interstateWages: ptmCase.interstate_wages, estimatedTaxableWages: ptmCase.estimated_taxable_wages,
+  estimatedInterstateWages: ptmCase.estimated_interstate_wages, groupMember: false, employedAllYear: true };
+
+test('the monthly payroll tax tool matches payrollTaxMonthly across jurisdictions', async () => {
+  const r = await tools['payroll-tax-monthly'].execute(ptmArgs);
+  assert.deepEqual(r, { ...calculate.payrollTaxMonthly(ptmCase), currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/' });
+  const qld = await tools['payroll-tax-monthly'].execute({ ...ptmArgs, jurisdiction: 'qld', taxableWages: '2000000', interstateWages: '0',
+    estimatedTaxableWages: '24000000', estimatedInterstateWages: '0', regionalEmployer: false, previousInterstateWagePayer: false,
+    statedDeduction: '50000', statedPrimaryThreshold: '700000', statedAdditionalThreshold: '6000000', scopeConfirmed: true });
+  assert.deepEqual([qld.amounts.deduction, qld.amounts.mental_health_levy_primary, qld.amounts.total],
+    ['50000.00', '3250.00', '99775.00']);
+});
+
+test('every monthly payroll tax tool input moves the result or refuses', async () => {
+  const tool = tools['payroll-tax-monthly'];
+  const qldBase = { ...ptmArgs, jurisdiction: 'qld', taxableWages: '900000', interstateWages: '0', estimatedTaxableWages: '2400000',
+    estimatedInterstateWages: '600000', regionalEmployer: false, previousInterstateWagePayer: false };
+  const baseOut = JSON.stringify(await tool.execute(qldBase));
+  const changed = {
+    year: { ...qldBase, year: '2025-26' },
+    jurisdiction: { ...qldBase, jurisdiction: 'sa' },
+    month: { ...qldBase, month: '2027-06' },
+    taxableWages: { ...qldBase, taxableWages: '900001' },
+    interstateWages: { ...qldBase, interstateWages: '100' },
+    estimatedTaxableWages: { ...qldBase, estimatedTaxableWages: '3600000' },
+    estimatedInterstateWages: { ...qldBase, estimatedInterstateWages: '1200000' },
+    regionalEmployer: { ...qldBase, regionalEmployer: true },
+    previousInterstateWagePayer: { ...qldBase, previousInterstateWagePayer: true },
+    statedDeduction: { ...qldBase, statedDeduction: '50000' },
+    statedPrimaryThreshold: { ...qldBase, statedPrimaryThreshold: '500000' },
+    statedAdditionalThreshold: { ...qldBase, statedAdditionalThreshold: '500000' },
+    groupMember: { ...qldBase, groupMember: true },
+    employedAllYear: { ...qldBase, employedAllYear: false },
+    scopeConfirmed: { ...qldBase, scopeConfirmed: false },
+  };
+  assert.deepEqual(Object.keys(changed).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, input] of Object.entries(changed)) {
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, baseOut, key);
+  }
+});
+
+test('the monthly payroll tax tool refuses invalid or unknown arguments cleanly', async () => {
+  const tool = tools['payroll-tax-monthly'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['nsw', /input must be an object/],
+    [{}, /year is required/], [{ ...ptmArgs, extra: 1 }, /extra is not an input/],
+    ...['year', 'jurisdiction', 'month', 'taxableWages', 'interstateWages', 'estimatedTaxableWages',
+      'estimatedInterstateWages', 'groupMember', 'employedAllYear'].map((k) => [without(ptmArgs, k), new RegExp(`${k} is required`)]),
+    ...['year', 'jurisdiction', 'month', 'taxableWages', 'interstateWages', 'estimatedTaxableWages',
+      'estimatedInterstateWages', 'statedDeduction', 'statedPrimaryThreshold', 'statedAdditionalThreshold'].map((k) =>
+      [{ ...ptmArgs, [k]: 'bad' }, new RegExp(`${k} does not match`)]),
+    ...['regionalEmployer', 'previousInterstateWagePayer', 'groupMember', 'employedAllYear', 'scopeConfirmed'].map((k) =>
+      [{ ...ptmArgs, [k]: 'yes' }, new RegExp(`${k} must be true or false`)]),
+    [{ ...ptmArgs, month: '2027-06' }, /June is not worked in New South Wales/],
+    [{ ...ptmArgs, scopeConfirmed: false }, /Establish all stated scope conditions/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, JSON.stringify(input));
+    assert.equal(error.constructor, Error);
+    assert.match(error.message, message);
+  }
+});
+
+const smsfAllocArgs = {
+  incomeYear: '2025-26',
+  accounts: [
+    { label: 'Member A', kind: 'account_based_pension', openingBalance: '400000', age: 70,
+      transactions: [{ date: '2025-12-31', type: 'pension_payment', amount: '20000' }] },
+    { label: 'Member B', kind: 'accumulation', openingBalance: '200000',
+      transactions: [{ date: '2025-07-01', type: 'concessional_contribution', amount: '20000' }] },
+  ],
+  netEarnings: '30000',
+  incomeTax: '4500',
+};
+
+test('the SMSF member allocation tool returns member rows, checks pensions and refuses bad input', async () => {
+  const tool = tools['smsf-member-allocation'];
+  const r = await tool.execute(smsfAllocArgs);
+  assert.deepEqual([r.period, r.amounts.contributions_tax, r.amounts.earnings_tax, r.amounts.closing_balances, r.currency, r.source],
+    ['2025-26', '3000.00', '1500.00', '625500.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/smsf-member-allocation/']);
+  assert.deepEqual([r.accounts[0].earnings_taxed, r.accounts[0].pension.minimum_met, r.accounts[1].closing_balance],
+    [false, true, '226319.19']);
+  const withOptionals = await tool.execute({
+    ...smsfAllocArgs,
+    allocationMethod: 'daily_weighted_balance',
+    scopeConfirmed: true,
+    accounts: [
+      { label: 'Member A', kind: 'account_based_pension', openingBalance: '400000', age: 70, minimumException: true,
+        transactions: [{ date: '2025-12-31', type: 'pension_payment', amount: '19000' }] },
+      { label: 'Member B', kind: 'accumulation', openingBalance: '200000' },
+    ],
+    incomeTax: '1500',
+  });
+  assert.deepEqual([withOptionals.accounts[0].earnings_taxed, withOptionals.accounts[0].pension.shortfall, withOptionals.accounts[1].earnings_tax],
+    [false, '1000.00', '1500.00']);
+  for (const [bad, pattern] of [
+    [null, /input must be an object/],
+    [{}, /incomeYear is required/],
+    [{ ...smsfAllocArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(smsfAllocArgs).slice(1)}`), /__proto__ is not an input/],
+    [{ ...smsfAllocArgs, accounts: [] }, /1 to 30 member accounts/],
+    [{ ...smsfAllocArgs, allocationMethod: 'pro_rata' }, /allocationMethod does not match/],
+    [{ ...smsfAllocArgs, accounts: [{ label: 'TTR', kind: 'transition_to_retirement', openingBalance: '200000', age: 64 }] }, /reaches 65/],
+    [{ ...smsfAllocArgs, accounts: [{ label: 'Acc', kind: 'accumulation', openingBalance: '100000', age: 60 }] }, /neither age nor minimum_exception/],
+    [{ ...smsfAllocArgs, netEarnings: 'NaN' }, /netEarnings does not match/],
+    [{ ...smsfAllocArgs, scopeConfirmed: false }, /Establish all stated scope conditions/],
+  ]) {
+    await assert.rejects(tool.execute(bad), pattern);
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+test('the Home Guarantee Scheme tool tests First Home and Family Home loans and refuses omitted or cross-stream facts', async () => {
+  const tool = tools['home-guarantee'];
+  const baseFirst = {
+    year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
+    propertyValue: '1500000.00', loanAmount: '1425000.00', borrowers: 2,
+    noProperty10Years: true, adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true,
+    principalAndInterest: true, term30Years: true,
+  };
+  const firstOut = await tool.execute({ ...baseFirst, scopeConfirmed: true });
+  assert.deepEqual([firstOut.eligible, firstOut.price_cap, firstOut.deposit, firstOut.loan_to_value_ratio, firstOut.currency, firstOut.source],
+    [true, '1500000.00', '75000.00', '95.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/home-guarantee/']);
+  const baseFamily = {
+    year: '2026-27', stream: 'family_home', issueDate: '2026-08-03', area: 'sa_other',
+    propertyValue: '500000', loanAmount: '490000', borrowers: 1,
+    singleWithDependant: true, propertyInterestAllowed: true, noRelevantInterest: true,
+    adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true, principalAndInterest: true, term30Years: true,
+  };
+  const famOut = await tool.execute(baseFamily);
+  assert.deepEqual([famOut.stream, famOut.eligible, famOut.loan_to_value_ratio], ['family_home', true, '98.00']);
+  const { noProperty10Years: _, ...withoutFact } = baseFirst;
+  await assert.rejects(tool.execute(withoutFact), /not stated: no borrower has held a freehold interest/);
+  await assert.rejects(tool.execute({ ...baseFirst, singleWithDependant: true }), /single_with_dependant is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFamily, noProperty10Years: true }), /no_property_10_years is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFirst, scopeConfirmed: false }), /scope/);
+  for (const [bad, msg] of [
+    [null, /input must be an object/],
+    [{}, /year is required/],
+    [{ ...baseFirst, extra: 1 }, /extra is not an input/],
+    [{ ...baseFirst, borrowers: 0 }, /borrowers must be a whole number/],
+    [{ ...baseFirst, stream: 'new_home' }, /stream does not match/],
+    [{ ...baseFirst, issueDate: '2026-02-30' }, /issue_date must be a YYYY-MM-DD date/],
+    [{ ...baseFirst, area: 'nt' }, /Northern Territory is one item/],
+  ]) {
+    await assert.rejects(tool.execute(bad), msg);
+  }
+});
+
+const prCase = JSON.parse(readFileSync('_data/calculator_cases.json', 'utf8'))['payroll-tax-reconcile'].rows[0].call[0];
+const prArgs = {
+  jurisdiction: prCase.jurisdiction,
+  taxableWages: prCase.taxable_wages,
+  australianWages: prCase.australian_wages,
+  groupMember: prCase.group_member,
+  employedAllYear: prCase.employed_all_year,
+  year: prCase.year,
+  scopeConfirmed: true,
+  regionalEmployer: prCase.regional_employer,
+  periodicTax: prCase.periodic_tax,
+  otherRefunds: prCase.other_refunds,
+};
+
+test('the annual payroll tax reconciliation WebMCP tool matches the engine and enforces its schema', async () => {
+  const tool = tools['payroll-tax-reconcile'];
+  const got = await tool.execute(prArgs);
+  assert.deepEqual(got, {
+    ...calculate.payrollTaxReconcile(prCase),
+    currency: 'AUD',
+    source: 'https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/',
+  });
+  const base = JSON.stringify(got);
+  const changed = {
+    jurisdiction: { jurisdiction: 'wa', taxableWages: '1104000.00', australianWages: '1104000.00', groupMember: false,
+      employedAllYear: true, periodicTax: '7000.00' },
+    taxableWages: { ...prArgs, taxableWages: '4100000.00' },
+    australianWages: { ...prArgs, australianWages: '4500000.00' },
+    groupMember: { ...prArgs, groupMember: true },
+    employedAllYear: { ...prArgs, employedAllYear: false },
+    year: { ...prArgs, year: '2026-27' },
+    scopeConfirmed: { ...prArgs, scopeConfirmed: false },
+    regionalEmployer: { ...prArgs, regionalEmployer: true },
+    periodicTax: { ...prArgs, periodicTax: '175000.00' },
+    periodicLevy: { jurisdiction: 'qld', taxableWages: '1356789.00', australianWages: '1789776.00', groupMember: false,
+      employedAllYear: true, periodicTax: '20000.00', periodicLevy: '10.00' },
+    otherRefunds: { ...prArgs, periodicTax: '190000.00', otherRefunds: '5000.00' },
+  };
+  assert.deepEqual(Object.keys(changed).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, input] of Object.entries(changed)) {
+    if (key === 'year') {
+      assert.equal((await tool.execute(input)).period, '2026-27');
+      continue;
+    }
+    const out = await tool.execute(input).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+    assert.notEqual(out, base, key);
+  }
+  const annual = await tool.execute({ jurisdiction: 'nsw', taxableWages: '1500000.00', australianWages: '1500000.00',
+    groupMember: false, employedAllYear: true });
+  assert.equal(annual.amounts.payroll_tax, '16350.00');
+  assert.equal(annual.amounts.periodic_tax, undefined);
+});
+
+test('the annual payroll tax reconciliation tool refuses every malformed or out-of-scope input', async () => {
+  const tool = tools['payroll-tax-reconcile'];
+  const without = (k) => Object.fromEntries(Object.entries(prArgs).filter(([name]) => name !== k));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], ['vic', /input must be an object/],
+    [{}, /jurisdiction is required/], [{ ...prArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(prArgs).slice(1)}`), /__proto__ is not an input/],
+    ...['jurisdiction', 'taxableWages', 'australianWages', 'groupMember', 'employedAllYear'].map((k) => [without(k), new RegExp(`${k} is required`)]),
+    ...['taxableWages', 'australianWages', 'periodicTax', 'otherRefunds'].flatMap((k) =>
+      [null, 100, '-1', '1.001', '1e3', '99999999999999'].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} does not match`)])),
+    [{ ...prArgs, jurisdiction: 'nz' }, /jurisdiction does not match/],
+    [{ ...prArgs, year: '2025-26' }, /year does not match/],
+    ...['groupMember', 'employedAllYear', 'scopeConfirmed', 'regionalEmployer'].flatMap((k) =>
+      [null, 'yes', 1].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} must be true or false`)])),
+    [without('regionalEmployer'), /regional_employer is required for Victoria/],
+    [{ ...prArgs, jurisdiction: 'nsw' }, /regional_employer is an input only for Victoria/],
+    [{ jurisdiction: 'qld', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
+      periodicTax: '1000' }, /periodic_levy is required for Queensland/],
+    [{ ...prArgs, periodicLevy: '0' }, /periodic_levy is an input only for Queensland/],
+    [{ jurisdiction: 'wa', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
+      periodicTax: '1000', otherRefunds: '0' }, /other_refunds is an input only/],
+    [{ ...prArgs, australianWages: '4199999.99' }, /cannot be less than taxable_wages/],
+    [{ ...prArgs, groupMember: true }, /member of a group is not worked/],
+    [{ ...prArgs, employedAllYear: false }, /part of the year is not worked/],
+    [{ ...prArgs, scopeConfirmed: false }, /scope/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)} was not refused`);
+    assert.match(error.message, message, JSON.stringify(input));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });

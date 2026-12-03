@@ -737,6 +737,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.helpToBuyResult(value, aud);
             showTables(result.tables);
             break;
+          case 'home-guarantee':
+            result = calculate.homeGuaranteeResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'gst-adjustments':
             result = calculate.gstAdjustmentsResult(value, aud);
             showTables(result.tables);
@@ -748,14 +752,31 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'smsf-tax':
             result = calculate.smsfTaxResult(value, aud);
             break;
+          case 'smsf-member-allocation':
+            result = calculate.smsfMemberAllocationResult(value, aud);
+            showTables(result.tables);
+            break;
           case 'payroll-tax-group':
             result = calculate.payrollGroupResult(value, aud);
+            break;
+          case 'payroll-tax-monthly':
+            result = calculate.payrollMonthlyResult(value, aud);
+            break;
+          case 'payroll-tax-reconcile':
+            result = calculate.payrollTaxReconcileResult(value, aud);
             break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
           case 'crypto-cgt':
             result = calculate.cryptoCgtResult(value, aud);
+            break;
+          case 'cgt-rollover':
+            result = calculate.cgtRolloverResult(value, aud);
+            if (result.tables) showTables(result.tables);
+            break;
+          case 'book-to-tax':
+            result = calculate.bookToTaxResult(value, aud);
             break;
           case 'tofa-accruals':
             result = calculate.tofaResult(value, aud);

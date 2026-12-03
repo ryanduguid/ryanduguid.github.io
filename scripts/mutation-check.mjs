@@ -86,18 +86,25 @@ const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const tofa = { ...business, file: 'assets/tofa-accruals.mjs' };
+const bookToTax = { ...business, file: 'assets/book-to-tax.mjs' };
+const smsfAlloc = { ...business, file: 'assets/smsf-member-allocation.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
 const payrollGroupPage = { ...business, file: 'assets/payroll-tax-group-page.mjs' };
+const payrollMonthly = { ...business, file: 'assets/payroll-tax-monthly.mjs' };
+const payrollReconcile = { ...business, file: 'assets/payroll-tax-reconcile.mjs' };
+const payrollReconcilePage = { ...business, file: 'assets/payroll-tax-reconcile-page.mjs' };
 const iawoCheck = { ...business, file: 'assets/instant-asset-write-off.mjs' };
 const leaveCheck = { ...business, file: 'assets/leave-provisions.mjs' };
 const gstAdjustments = { ...business, file: 'assets/gst-adjustments.mjs' };
 const agePensionEngine = { ...business, file: 'assets/age-pension.mjs' };
 const helpToBuyEngine = { ...business, file: 'assets/help-to-buy.mjs' };
+const homeGuaranteeEngine = { ...business, file: 'assets/home-guarantee.mjs' };
 const gstCorrections = { ...business, file: 'assets/gst-corrections.mjs' };
 const deferredTaxEngine = { ...business, file: 'assets/deferred-tax.mjs' };
 const debtForgivenessEngine = { ...business, file: 'assets/debt-forgiveness.mjs' };
+const cgtRolloverEngine = { ...business, file: 'assets/cgt-rollover.mjs' };
 const smsfEngine = { ...business, file: 'assets/smsf-tax.mjs' };
 const stockEngine = { ...business, file: 'assets/trading-stock.mjs' };
 const cryptoEngine = { ...business, file: 'assets/crypto-cgt.mjs' };
@@ -1364,6 +1371,20 @@ const MUTATIONS = [
   { ...helpToBuyEngine, name: "Help to Buy share at settlement rounded down", find: "(2n * contribution * 10000n + valuation) / (2n * valuation)", replace: "(2n * contribution * 10000n) / (2n * valuation)" },
   { ...helpToBuyEngine, name: "Help to Buy deposit and contribution equal to the price refused", find: "deposit + contribution > price", replace: "deposit + contribution >= price" },
   { ...helpToBuyEngine, name: "Help to Buy $1,000,000,000 amount refused", find: "cents > 100000000000n", replace: "cents >= 100000000000n" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee property value on cap counted as above it", find: "met: value <= limit * 100n", replace: "met: value < limit * 100n" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NSW capital cap at $1,500,001", find: "1500000n, 1500000n]", replace: "1500001n, 1500001n]" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NT capital cap at $750,001", find: "0n, 750000n]", replace: "0n, 750001n]" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee NT split delayed to 2 July 2026", find: "const SPLIT = '2026-07-01';", replace: "const SPLIT = '2026-07-02';" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee earliest date moved to 2 October 2025", find: "const FIRST = '2025-10-01';", replace: "const FIRST = '2025-10-02';" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee ratio at 80% counted inside band", find: "scaled > 80n * value", replace: "scaled >= 80n * value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee ratio on upper cap excluded", find: "scaled <= top * value", replace: "scaled < top * value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee First Home top ratio raised to 96%", find: "const top = family ? 98n : 95n;", replace: "const top = family ? 98n : 96n;" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee Family Home top ratio raised to 99%", find: "const top = family ? 98n : 95n;", replace: "const top = family ? 99n : 95n;" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee LVR rounded down instead of half up", find: "(2n * loan * 10000n + value) / (2n * value)", replace: "(loan * 10000n) / value" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee First Home allows 3 borrowers", find: "borrowers <= (family ? 1 : 2)", replace: "borrowers <= (family ? 1 : 3)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee Family Home allows 2 borrowers", find: "borrowers <= (family ? 1 : 2)", replace: "borrowers <= (family ? 2 : 2)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee pre-July 2026 exact 80% boundary allowed", find: "if ((at80 || atTop) && !later)", replace: "if (atTop && !later)" },
+  { ...homeGuaranteeEngine, name: "Home Guarantee exact upper boundary refused from 1 July 2026 too", find: "if ((at80 || atTop) && !later)", replace: "if (at80 || atTop)" },
   { ...gstCorrections, name: 'GST correction debit time limit at 19 months', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 19, \'12500\']' },
   { ...gstCorrections, name: 'GST correction $12,501 value limit', find: '[[2000000000n, 18, \'12500\']', replace: '[[2000000000n, 18, \'12501\']' },
   { ...gstCorrections, name: 'GST correction $20 million turnover counted as under it', find: 'if (turnover < below) return [months, limit];', replace: 'if (turnover <= below) return [months, limit];' },
@@ -1680,6 +1701,67 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
   { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
   { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over agreement ground does not check s 126-25', find: 'if (AGREEMENT_BASES.includes(basis) && !f.yes(\'separated_and_breakdown_connected\')) {', replace: 'if (false && AGREEMENT_BASES.includes(basis) && !f.yes(\'separated_and_breakdown_connected\')) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over pre-CGT asset accepted under s 126-5(6)', find: 'if (transferorAcquired < PRE_CGT) {', replace: 'if (false) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over 1999 indexation warning dropped on disposal', find: 'if (transferorAcquired <= INDEXATION_LAST_DAY) warnings.push(WARN_INDEXED);', replace: 'if (false) warnings.push(WARN_INDEXED);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over disregarded gain shifts by 1 cent', find: 'gain: proceeds.c > cost.c ? proceeds.c - cost.c : 0n,', replace: 'gain: proceeds.c > cost.c ? proceeds.c - cost.c + 1n : 0n,' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over disregarded loss dropped', find: 'loss: reduced.c > proceeds.c ? reduced.c - proceeds.c : 0n,', replace: 'loss: 0n,' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over s 152-415 permits disregarding above capital_gain', find: 'if (disregarded.c === 0n || disregarded.c > capitalGain.c) {', replace: 'if (disregarded.c === 0n || disregarded.c > capitalGain.c + 1n) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset period drops earnout 6-month extension', find: 'const to = earnout === null ? twoYears : Math.max(twoYears, addMonths(earnout, 6));', replace: 'const to = twoYears;' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset period starts 2 years early', find: 'const from = anniversary(lastEvent, -1);', replace: 'const from = anniversary(lastEvent, -2);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over replacement asset counts non-qualifying expenditure', find: 'if (qualifies) {\n      qualCount += 1;', replace: 'if (true) {\n      qualCount += 1;' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over skips CGT event J5 when no asset qualifies', find: 'if (qualCount === 0) {\n    cgtEvent = \'J5\';', replace: 'if (false) {\n    cgtEvent = \'J5\';' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over skips CGT event J6 when qualifying cost falls short', find: '} else if (totalIncurred < disregarded.c) {\n    cgtEvent = \'J6\';', replace: '} else if (false && totalIncurred < disregarded.c) {\n    cgtEvent = \'J6\';' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over single precluded asset allowed under s 122-25(2)', find: 'if (caseKind === \'asset\' && parsed[0].precluded) {', replace: 'if (false && caseKind === \'asset\' && parsed[0].precluded) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over s 122-35 allows 1 cent extra liability', find: 'if (liabilities.c > costLimit.c) {', replace: 'if (liabilities.c > costLimit.c + 1n) {' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over precluded business asset counts cost base instead of market value', find: 'costLimit = decAdd(costLimit, a.marketValue);', replace: 'costLimit = decAdd(costLimit, a.costBase);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over per-share cost base truncates instead of rounding half up', find: 'const perCost = (2n * sharesCost + count) / (2n * count);', replace: 'const perCost = (2n * sharesCost) / (2n * count);' },
+  { ...cgtRolloverEngine, name: 'CGT roll-over shares reduced cost base goes negative instead of nil floor', find: 'const sharesReduced = reducedSum > liabilities.c ? reducedSum - liabilities.c : 0n;', replace: 'const sharesReduced = reducedSum - liabilities.c;' },
+  { ...bookToTax, name: 'Book-to-tax nil net income still absorbs exempt income', find: 'const left = net.i === 0n ? ZERO :', replace: 'const left = false ? ZERO :' },
+  { ...bookToTax, name: 'Book-to-tax choice not capped by the excess', find: 'const room = lesser(max0(net), sub(opening, absorbed));', replace: 'const room = sub(opening, absorbed);' },
+  { ...bookToTax, name: 'Book-to-tax choice above the cap accepted', find: 'if (lt(room, chosen)) {', replace: 'if (false) {' },
+  { ...bookToTax, name: 'Book-to-tax tax loss not reduced by net exempt income', find: 'const loss = max0(sub(excess, exempt));', replace: 'const loss = max0(excess);' },
+  { ...bookToTax, name: 'Book-to-tax temporary change reversed', find: '[\'net_taxable_temporary_difference_change\', sub(ts, ta)]', replace: '[\'net_taxable_temporary_difference_change\', sub(ta, ts)]' },
+  { ...bookToTax, name: 'Book-to-tax losses not first against exempt income', find: 'const absorbed = lesser(left, opening);', replace: 'const absorbed = ZERO;' },
+  { ...bookToTax, name: 'Book-to-tax taxable income below nil', find: '[\'taxable_income\', sub(max0(net), chosen)]', replace: '[\'taxable_income\', sub(net, chosen)]' },
+  { ...bookToTax, name: 'Book-to-tax year loss not carried forward', find: 'add(sub(sub(opening, absorbed), chosen), loss)', replace: 'sub(sub(opening, absorbed), chosen)' },
+  { ...bookToTax, name: 'Book-to-tax refusals not read', find: 'of EXCLUDED) if (flag(', replace: 'of EXCLUDED) if (false && flag(' },
+  { ...bookToTax, name: 'Book-to-tax form drops the carry back', find: 'loss_carry_back: yes(\'carry_back\')', replace: 'loss_carry_back: false' },
+  { ...bookToTax, name: 'Book-to-tax permanent additions taken as subtractions', find: '[[false, true], [false, false], [true, true], [true, false]]', replace: '[[false, false], [false, true], [true, true], [true, false]]' },
+  { ...bookToTax, name: 'Book-to-tax signed nil lost in a sum', find: '(i === 0n && a.i === 0n && b.i === 0n && a.neg && b.neg)', replace: '(i === 0n && a.neg)' },
+  { ...bookToTax, name: 'Book-to-tax label of 201 characters taken', find: '[...label].length > 200', replace: '[...label].length > 201' },
+  { ...bookToTax, name: 'Book-to-tax deferred tax profit not to the cent', find: 'deferred_tax: { accounting_profit: cents(profit)', replace: 'deferred_tax: { accounting_profit: show(profit)' },
+  { ...bookToTax, name: 'Book-to-tax exempt shipping income not refused', find: "if (fields.has('exempt_shipping_income') && flag(field(fields, 'exempt_shipping_income').value, 'exempt_shipping_income')) {", replace: 'if (false) {' },
+  { ...bookToTax, name: 'Book-to-tax adjustment prototype keys read', find: 'Object.hasOwn(o, k) ? o[k] : undefined', replace: 'k in o ? o[k] : undefined' },
+  { ...payrollMonthly, name: 'Monthly payroll tax 366-day year in NSW and TAS', find: 'const YEAR_DAYS = int(365);', replace: 'const YEAR_DAYS = int(366);' },
+  { ...payrollMonthly, name: 'Monthly payroll tax NSW rate 5.5%', find: "dec('0.0545')", replace: "dec('0.055')" },
+  { ...payrollMonthly, name: 'Monthly payroll tax TAS top threshold 2.1M', find: 'sub(min(annualised, int(2000000)), int(1250000))', replace: 'sub(min(annualised, int(2100000)), int(1250000))' },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC clause 5 base 83334', find: 'const clause5 = min(int(83333),', replace: 'const clause5 = min(int(83334),' },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC regional rate 1.25%', find: "'0.012125'", replace: "'0.0125'" },
+  { ...payrollMonthly, name: 'Monthly payroll tax VIC second surcharge constant 45834', find: 'int(45833)', replace: 'int(45834)' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD rate step inclusive at 541666', find: 'cmp(add(m.tw, m.iw), int(541666)) > 0', replace: 'cmp(add(m.tw, m.iw), int(541666)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD taper divisor 6', find: 'div(sub(m.tw, int(108333)), int(7))', replace: 'div(sub(m.tw, int(108333)), int(6))' },
+  { ...payrollMonthly, name: 'Monthly payroll tax QLD primary levy 0.3%', find: "dec('0.0025')", replace: "dec('0.003')" },
+  { ...payrollMonthly, name: 'Monthly payroll tax WA upper cap 624999', find: 'cmp(m.tw, int(625000)) >= 0', replace: 'cmp(m.tw, int(624999)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax SA phased at 1.5M inclusive', find: 'cmp(tarw, int(1500000)) > 0', replace: 'cmp(tarw, int(1500000)) >= 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax ACT Table 2 first band 6.8%', find: "['1666666.66', '0.0675']", replace: "['1666666.66', '0.068']" },
+  { ...payrollMonthly, name: 'Monthly payroll tax NT 6.5% boundary strict', find: 'cmp(add(m.etw, m.eiw), int(100000000)) >= 0', replace: 'cmp(add(m.etw, m.eiw), int(100000000)) > 0' },
+  { ...payrollMonthly, name: 'Monthly payroll tax totalled sums unrounded charges', find: 'add(acc, halfUp(v, 2))', replace: 'add(acc, v)' },
+  { ...smsfAlloc, name: 'SMSF allocation age 75 pension factor dropped', find: "if (age >= 75) return '0.06';", replace: "if (age >= 75) return '0.05';" },
+  { ...smsfAlloc, name: 'SMSF allocation pension minimum not rounded to $10', find: 'const minimum = mul(halfUp(div(mul(a.opening, dec(factorText)), TEN), 0), TEN);', replace: 'const minimum = halfUp(mul(a.opening, dec(factorText)), 2);' },
+  { ...smsfAlloc, name: 'SMSF allocation TRIS turning 65 check skipped', find: "if (kind === 'transition_to_retirement' && age >= 64)", replace: "if (kind === 'transition_to_retirement' && age >= 65)" },
+  { ...smsfAlloc, name: 'SMSF allocation TRIS treated as tax exempt', find: "exempt: a.kind === 'account_based_pension' && (met || a.minimumException),", replace: 'exempt: met || a.minimumException,' },
+  { ...smsfAlloc, name: 'SMSF allocation shares not rounded cumulatively', find: 'const upto = halfUp(div(mul(total, running), whole), 2);\n    const part = sub(upto, before);', replace: 'const upto = before;\n    const part = halfUp(div(mul(total, w), whole), 2);' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile ACT shortfall floor inclusive of $20', find: 'smallThreshold !== null && payable < smallThreshold', replace: 'smallThreshold !== null && payable <= smallThreshold' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile skips prior refund deduction', find: 'const refund = excess > otherRefunds ? excess - otherRefunds : 0n;', replace: 'const refund = excess;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile SA phased check includes threshold', find: 'else if (qCmp(w.aus, thr) > 0)', replace: 'else if (qCmp(w.aus, thr) >= 0)' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile NT cliff exclusive of $100M', find: "qCmp(w.aus, qDec(cfg.rates[1][0])) > 0 ? cfg.rates[1][1] : cfg.rates[0][1];\n  const worked = oneRate(w, baseQ, qPct(rateRaw));", replace: "qCmp(w.aus, qDec(cfg.rates[1][0])) >= 0 ? cfg.rates[1][1] : cfg.rates[0][1];\n  const worked = oneRate(w, baseQ, qPct(rateRaw));" },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Tas adds unrounded bands', find: 'const taxCents = firstCents + secondCents;', replace: 'const taxCents = firstCents + secondCents + 1n;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Qld adds levy to periodic tax', find: 'const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.levy, null, 0n);', replace: 'const levySettle = settlePair(/** @type {bigint} */ (worked.levyCents), periodic.tax + periodic.levy, null, 0n);' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile half cent rounded down', find: 'const roundCents = ([p, q]) => (2n * p * 100n + q) / (2n * q);', replace: 'const roundCents = ([p, q]) => (2n * p * 100n) / (2n * q);' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile Vic drops COVID surcharge', find: 'const totalCents = taxCents + scCents + scCents;', replace: 'const totalCents = taxCents + scCents;' },
+  { ...payrollReconcile, name: 'Payroll tax reconcile WA deducts prior refunds field', find: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'sa', 'tas', 'act', 'nt'];", replace: "PAYROLL_RECONCILE_REDUCED = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];" },
+  { ...payrollReconcilePage, name: 'Payroll tax reconcile page skips periodic levy in Qld', find: "if (place === 'qld') call.periodic_levy = value('periodic-levy').trim() || '0.00';", replace: "if (place === 'qld' && value('periodic-levy').trim()) call.periodic_levy = value('periodic-levy').trim();" },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1699,6 +1781,8 @@ const SHARED = [
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
+  'scripts/book-to-tax-engine-differential.json',
+  'scripts/smsf-member-allocation-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',
@@ -1725,12 +1809,15 @@ const SHARED = [
   'scripts/leave-provisions-engine-differential.json',
   'scripts/gst-adjustments-engine-differential.json',
   'scripts/help-to-buy-engine-differential.json',
+  'scripts/home-guarantee-engine-differential.json',
   'scripts/gst-corrections-engine-differential.json',
   'scripts/deferred-tax-engine-differential.json',
   'scripts/smsf-tax-engine-differential.json',
   'scripts/trading-stock-engine-differential.json',
   'scripts/crypto-cgt-engine-differential.json',
   'scripts/payroll-tax-group-engine-differential.json',
+  'scripts/payroll-tax-monthly-engine-differential.json',
+'scripts/payroll-tax-reconcile-engine-differential.json',
   'scripts/debt-forgiveness-engine-differential.json',
   'scripts/prepayments-engine-differential.json',
   'scripts/alcohol-excise-engine-differential.json',
@@ -1749,6 +1836,7 @@ const SHARED = [
   'scripts/super-lump-sum-options-engine-differential.json',
   'scripts/super-income-stream-engine-differential.json',
   'scripts/withholding-schedules-engine-differential.json',
+  'scripts/cgt-rollover-engine-differential.json',
 ];
 
 const TEST_FILES = [
