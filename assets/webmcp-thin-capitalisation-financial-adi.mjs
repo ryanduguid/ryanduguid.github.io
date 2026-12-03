@@ -46,15 +46,23 @@ const FIELDS = /** @type {const} */ ([
   ['armLengthCapitalAmount', 'arm_length_capital_amount'],
 ]);
 
-/** The tool's input schema. @param {ToolKit} kit @param {readonly string[]} years */
-function inputSchema(kit, years) {
-  const { text, choice, record } = kit;
-  const amount = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
-  const signed = (/** @type {string} */ what) => text('signedTrillionCost', `${what} in AUD, negative allowed.`);
-  const flag = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
-  const financialMad = 'Financial entities under maximum_allowable_debt only';
-  const adiOnly = 'ADIs under minimum_capital_amount only';
-  return record({
+/** Property builders and phrases the schema parts share. @param {ToolKit} kit */
+function schemaWords(kit) {
+  const { text } = kit;
+  return {
+    amount: (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`),
+    signed: (/** @type {string} */ what) => text('signedTrillionCost', `${what} in AUD, negative allowed.`),
+    flag: (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what }),
+    financialMad: 'Financial entities under maximum_allowable_debt only',
+    adiOnly: 'ADIs under minimum_capital_amount only',
+  };
+}
+
+/** The properties every class takes. @param {ToolKit} kit @param {readonly string[]} years @param {ReturnType<typeof schemaWords>} w */
+function commonProperties(kit, years, w) {
+  const { choice, record } = kit;
+  const { amount, flag } = w;
+  return {
     year: choice([...years], `Income year, ${years[0]} to ${years.at(-1)}.`),
     test: choice(['maximum_allowable_debt', 'third_party_debt', 'minimum_capital_amount'],
       'maximum_allowable_debt or third_party_debt (ss 820-85(2C), 820-185(2C)) for a financial entity; minimum_capital_amount for an ADI.'),
@@ -76,6 +84,13 @@ function inputSchema(kit, years) {
       }, ['label', 'amount']),
     },
     wholeYear: flag('Non-exempt entities: true when in the class for all of the income year; false refuses part-year rules (ss 820-120, 820-225, 820-330, 820-420).'),
+  };
+}
+
+/** The amounts and flags each class or test uses. @param {ReturnType<typeof schemaWords>} w */
+function classProperties(w) {
+  const { amount, signed, flag, financialMad, adiOnly } = w;
+  return {
     inwardInvestmentVehicle: flag(`${financialMad}: true if an inward investment vehicle (ss 820-90, 820-190).`),
     foreignControlledAustralianEntity: flag(`${adiOnly}, outward ADI: true if a foreign controlled Australian entity (s 820-320(1)).`),
     averageDebtCapital: amount(`${financialMad} and ${adiOnly}: average debt capital`),
@@ -109,7 +124,13 @@ function inputSchema(kit, years) {
     groupAverageRiskWeightedAssets: amount(`${adiOnly}, outward non-foreign-controlled ADI optional: group average risk-weighted assets`),
     armLengthCapitalAmount: amount(`${adiOnly}, optional: stated arm's length capital amount (s 820-315 or s 820-410); omitted if equity meets other amounts, refused on shortfall`),
     scopeConfirmed: { type: 'boolean', description: 'Confirmed: the stated scope holds; required true, false refuses.' },
-  }, ['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions', 'scopeConfirmed']);
+  };
+}
+
+/** The tool's input schema. @param {ToolKit} kit @param {readonly string[]} years */
+function inputSchema(kit, years) {
+  const w = schemaWords(kit);
+  return kit.record({ ...commonProperties(kit, years, w), ...classProperties(w) }, ['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions', 'scopeConfirmed']);
 }
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'>} calculate */
@@ -143,7 +164,7 @@ export function thinCapitalisationFinancialAdiTool(kit, calculate) {
         year: input.year,
         scope_confirmed: input.scopeConfirmed,
       };
-      for (const [name, key] of FIELDS) if (input[name] !== undefined) call[key] = input[name];
+      for (const [name, key] of FIELDS) if (input[name] !== undefined) call[key] = input[name]; // eslint-disable-line security/detect-object-injection -- name and key come from this tool's own field list
       return {
         ...calculate.thinCapitalisationFinancialAdi(call),
         currency: 'AUD',

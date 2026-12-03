@@ -114,8 +114,8 @@ export function rentAssistance(call) {
   const rent = q(money(field(fields, 'fortnightly_rent').dec), 100n);
   readFacts(field(fields, 'facts').value);
   const [name, at, top, share, item] = situationRow;
-  const threshold = dec(indexed[1][0][at]);
-  const rateB = dec(indexed[1][1][top]);
+  const threshold = dec(indexed[1][0][at]); // eslint-disable-line security/detect-object-injection -- at is a column from this module's own situation list
+  const rateB = dec(indexed[1][1][top]); // eslint-disable-line security/detect-object-injection -- top is a column from this module's own situation list
   const { rateA, maximum, paid } = working(share, rent, threshold, rateB);
   return { period: year, date: day, situation: name, table_item: item, rates_from: indexed[0],
     rates: { rent_threshold: cents(threshold), rate_b: cents(rateB) }, rate_a: cents(rateA),

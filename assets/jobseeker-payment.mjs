@@ -111,9 +111,9 @@ function partnerFreeAreaAmount(partnerMbr, partnerEnergy) {
  *   partner_income_reduction?: string, ordinary_income_reduction: string, rate: string}} JobseekerResult
  */
 
-/** Benefit Rate Calculator B for JobSeeker Payment, from the command's call.
- * @param {Record<string, unknown>} call @returns {JobseekerResult} */
-export function jobseekerPayment(call) {
+/** Reads and checks one JobSeeker Payment call.
+ * @param {Record<string, unknown>} call */
+function jobseekerCase(call) {
   const fields = readFields(call, 'jobseeker-payment', [
     ['date', 'raw'], ['situation', 'raw'], ['pharmaceutical_allowance', 'raw'],
     ['ordinary_income', 'dec'], ['partner', 'raw'], ['partner_income', 'dec'],
@@ -134,36 +134,45 @@ export function jobseekerPayment(call) {
   const partnerIncomeCents = money(field(fields, 'partner_income').dec);
   const status = partnerStatus(field(fields, 'partner').value, column === 2, partnerIncomeCents);
   facts(field(fields, 'facts').value);
+  return { year, day, indexed, situation, column, carer, pharmaceutical, ownCents, partnerIncomeCents, status };
+}
 
-  const own = q(ownCents, 100n);
-  const partnerIncome = q(partnerIncomeCents, 100n);
-  const mbr = dec(indexed[1][column]);
-  const energyAnnual = dec(ENERGY[column]);
+/** The income the ordinary test uses and the partner income reduction, by partner status.
+ * @param {'none' | 'not_receiving' | 'pension'} status
+ * @param {import('./withholding-decimal.mjs').Q} own @param {import('./withholding-decimal.mjs').Q} partnerIncome
+ * @param {import('./withholding-decimal.mjs').Q} partnerMbr @param {import('./withholding-decimal.mjs').Q} partnerEnergy */
+function partnerAdjustment(status, own, partnerIncome, partnerMbr, partnerEnergy) {
+  if (status === 'pension') {
+    const income = div(add(own, partnerIncome), int(2));
+    return { income, halvedIncome: income, reduction: NIL };
+  }
+  if (status === 'not_receiving') {
+    const freeArea = partnerFreeAreaAmount(partnerMbr, partnerEnergy);
+    const reduction = mul(max(sub(partnerIncome, freeArea), NIL), dec('0.6'));
+    return { income: own, freeArea, reduction };
+  }
+  return { income: own, reduction: NIL };
+}
+
+/** Benefit Rate Calculator B for JobSeeker Payment, from the command's call.
+ * @param {Record<string, unknown>} call @returns {JobseekerResult} */
+export function jobseekerPayment(call) {
+  const c = jobseekerCase(call);
+  const { column, status, indexed } = c;
+  const own = q(c.ownCents, 100n);
+  const partnerIncome = q(c.partnerIncomeCents, 100n);
+  const mbr = dec(indexed[1][column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
+  const energyAnnual = dec(ENERGY[column]); // eslint-disable-line security/detect-object-injection -- column is 0, 1 or 2 from this module's own list
   const energyFortnight = div(energyAnnual, FORTNIGHTS);
-  const pharma = pharmaceutical ? dec(PHARMACEUTICAL[column === 2 ? 1 : 0]) : NIL;
+  const pharma = c.pharmaceutical ? dec(PHARMACEUTICAL[column === 2 ? 1 : 0]) : NIL; // eslint-disable-line security/detect-object-injection -- the index is 0 or 1
   const partnerMbr = dec(indexed[1][2]);
   const partnerEnergy = dec(ENERGY[2]);
 
   const maxRate = add(add(mbr, energyFortnight), pharma);
-  let income = own;
-  /** @type {import('./withholding-decimal.mjs').Q | undefined} */
-  let halvedIncome;
-  /** @type {import('./withholding-decimal.mjs').Q | undefined} */
-  let freeArea;
-  let partnerReduction = NIL;
-  /** @type {import('./withholding-decimal.mjs').Q | undefined} */
-  let partnerReductionStep;
-
-  if (status === 'pension') {
-    income = div(add(own, partnerIncome), int(2));
-    halvedIncome = income;
-  } else if (status === 'not_receiving') {
-    freeArea = partnerFreeAreaAmount(partnerMbr, partnerEnergy);
-    partnerReduction = mul(max(sub(partnerIncome, freeArea), NIL), dec('0.6'));
-    partnerReductionStep = partnerReduction;
-  }
-
-  const ordinaryReduction = carer
+  const { income, halvedIncome, freeArea, reduction: partnerReduction } = partnerAdjustment(
+    status, own, partnerIncome, partnerMbr, partnerEnergy,
+  );
+  const ordinaryReduction = c.carer
     ? mul(max(sub(income, FREE_AREA), NIL), dec('0.4'))
     : add(
       mul(min(max(sub(income, FREE_AREA), NIL), BAND_WIDTH), dec('0.5')),
@@ -172,9 +181,9 @@ export function jobseekerPayment(call) {
   const paid = max(sub(maxRate, add(ordinaryReduction, partnerReduction)), NIL);
 
   return {
-    period: year,
-    date: day,
-    situation,
+    period: c.year,
+    date: c.day,
+    situation: c.situation,
     partner: status,
     rates_from: indexed[0],
     rates: {
@@ -188,8 +197,8 @@ export function jobseekerPayment(call) {
     },
     max_rate: cents(maxRate),
     ...(halvedIncome !== undefined ? { ordinary_income: cents(halvedIncome) } : {}),
-    ...(freeArea !== undefined && partnerReductionStep !== undefined
-      ? { partner_income_free_area: cents(freeArea), partner_income_reduction: cents(partnerReductionStep) }
+    ...(freeArea !== undefined
+      ? { partner_income_free_area: cents(freeArea), partner_income_reduction: cents(partnerReduction) }
       : {}),
     ordinary_income_reduction: cents(ordinaryReduction),
     rate: cents(paid),

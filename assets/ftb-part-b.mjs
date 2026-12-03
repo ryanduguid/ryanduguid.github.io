@@ -69,10 +69,10 @@ function requireFacts(given, age) {
 }
 
 /**
- * Computes annual Family Tax Benefit Part B matching `ftb-part-b`.
+ * Reads and checks one Part B call.
  * @param {Record<string, unknown> | null} call
  */
-export function ftbPartB(call) {
+function ftbCase(call) {
   const fields = readFields(call, 'ftb-part-b', [
     ['relationship', 'raw'], ['youngest_child_age', 'raw'], ['adjusted_taxable_income', 'dec'],
     ['partner_adjusted_taxable_income', 'dec'], ['income_support', 'raw'], ['grandparent', 'raw'],
@@ -99,21 +99,45 @@ export function ftbPartB(call) {
   if (relationship === 'single' && partner !== 0n) {
     refuse('ftb_part_b.partner_income_single', 'partner_adjusted_taxable_income must be 0.00 for a single individual.');
   }
-  const schedule = FTB_PART_B_RATES[year];
+  return { year, relationship, age, incomeSupport, grandparent, energySupplement, own, partner };
+}
+
+/** The reason Part B is nil, or null when it is payable.
+ * @param {ReturnType<typeof ftbCase>} c @param {bigint} higher @param {string} limit */
+function nilReason(c, higher, limit) {
+  if (c.relationship === 'couple' && c.age >= 13 && !c.grandparent) {
+    return "a member of a couple whose youngest FTB child has turned 13, not that child's grandparent or great-grandparent (clause 28D)";
+  }
+  if (!c.incomeSupport && higher > toCents(limit)) {
+    return 'the higher adjusted taxable income is more than the income limit and neither member receives an income support payment (clause 28B; Schedule 3 clause 3(2)(a))';
+  }
+  return null;
+}
+
+/** A couple's rate: the maximum less 1 cent in 5 of the lower income above the free area.
+ * @param {bigint} maximumCents @param {bigint} lower @param {string} freeArea */
+function coupleRate(maximumCents, lower, freeArea) {
+  const freeAreaCents = toCents(freeArea);
+  const excess = lower > freeAreaCents ? lower - freeAreaCents : 0n;
+  const reduction = (excess + 2n) / 5n;
+  return maximumCents > reduction ? maximumCents - reduction : 0n;
+}
+
+/**
+ * Computes annual Family Tax Benefit Part B matching `ftb-part-b`.
+ * @param {Record<string, unknown> | null} call
+ */
+export function ftbPartB(call) {
+  const c = ftbCase(call);
+  const { year, relationship, age, own, partner } = c;
+  const schedule = FTB_PART_B_RATES[year]; // eslint-disable-line security/detect-object-injection -- year is checked against this module's own list
   const bracket = age < 5 ? 0 : 1;
-  const standardRate = schedule.standard[bracket];
-  const energy = energySupplement ? FTB_PART_B_ENERGY[bracket] : '0';
+  const standardRate = schedule.standard[bracket]; // eslint-disable-line security/detect-object-injection -- bracket is 0 or 1
+  const energy = c.energySupplement ? FTB_PART_B_ENERGY[bracket] : '0'; // eslint-disable-line security/detect-object-injection -- bracket is 0 or 1
   const maximumCents = toCents(standardRate) + toCents(schedule.supplement) + toCents(energy);
   const higher = own >= partner ? own : partner;
   const lower = own <= partner ? own : partner;
-
-  /** @type {string | null} */
-  let nilBecause = null;
-  if (relationship === 'couple' && age >= 13 && !grandparent) {
-    nilBecause = "a member of a couple whose youngest FTB child has turned 13, not that child's grandparent or great-grandparent (clause 28D)";
-  } else if (!incomeSupport && higher > toCents(schedule.limit)) {
-    nilBecause = 'the higher adjusted taxable income is more than the income limit and neither member receives an income support payment (clause 28B; Schedule 3 clause 3(2)(a))';
-  }
+  const nilBecause = nilReason(c, higher, schedule.limit);
 
   /** @type {{ maximum_rate: string, lower_income?: string, part_b_rate: string }} */
   const amounts = { maximum_rate: shownCents(maximumCents), part_b_rate: '0.00' };
@@ -121,12 +145,8 @@ export function ftbPartB(call) {
     if (relationship === 'single') {
       amounts.part_b_rate = shownCents(maximumCents);
     } else {
-      const freeAreaCents = toCents(schedule.freeArea);
-      const excess = lower > freeAreaCents ? lower - freeAreaCents : 0n;
-      const reduction = (excess + 2n) / 5n;
-      const rateCents = maximumCents > reduction ? maximumCents - reduction : 0n;
       amounts.lower_income = shownCents(lower);
-      amounts.part_b_rate = shownCents(rateCents);
+      amounts.part_b_rate = shownCents(coupleRate(maximumCents, lower, schedule.freeArea));
     }
   }
   return {
@@ -160,7 +180,7 @@ export function ftbPartBAmounts(call) {
 export function ftbPartBFormInput(value) {
   const relationship = value('relationship');
   const rawAge = value('age').trim();
-  const age = /^-?\d+(\.\d+)?$/.test(rawAge) ? Number(rawAge) : rawAge;
+  const age = /^-?\d+(\.\d+)?$/.test(rawAge) ? Number(rawAge) : rawAge; // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
   const ageNum = typeof age === 'number' && Number.isSafeInteger(age) ? age : 0;
   return {
     relationship,

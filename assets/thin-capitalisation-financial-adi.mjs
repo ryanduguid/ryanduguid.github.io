@@ -81,9 +81,9 @@ function proportionate(steps, excessId, authority, dd, excess, avg) {
   steps.push(['total_disallowed_amount', disallowed], ['allowed_debt_deductions', sub(dd, disallowed)]);
 }
 
-/** Subdivisions 820-B and 820-C: financial entity (non-ADI) maximum allowable debt test.
- * @param {Map<string, Field>} fields @param {string} c @param {D} dd @param {Array<[string, D]>} steps */
-function financialWork(fields, c, dd, steps) {
+/** The method statements the class and vehicle status select, and the fields they use.
+ * @param {Map<string, Field>} fields @param {string} c */
+function financialCase(fields, c) {
   const vehicle = statedFlag(fields, 'inward_investment_vehicle',
     'it settles which method statements apply (ss 820-90, 820-185(2) and 820-190)');
   const outwardClass = c === 'outward_investing_financial_entity';
@@ -96,28 +96,15 @@ function financialWork(fields, c, dd, steps) {
   else uses.push(...STATEMENT, 'audited_consolidated_statements');
   only(fields, uses, "it is not in the method statements for the entity's case (ss 820-85 to 820-111 or 820-185 to 820-219)");
   wholeYear(fields);
+  return { vehicle, outwardClass, outwardOnly, investor };
+}
 
-  const need = (/** @type {string} */ k) => required(fields, k, 'the method statement uses it; state 0.00 if none');
-  const debtCapital = need('average_debt_capital');
-  const assocDebt = need('average_associate_entity_debt');
-  const peAssocDebt = investor ? need('average_pe_associate_entity_debt') : null;
-  const borrowed = need('average_borrowed_securities_amount');
-  const costFree = need('average_cost_free_debt_capital');
-  const assets = need('average_assets');
-  const excluded = need('average_excluded_equity_interests');
-  const assocEquity = need('average_associate_entity_equity');
-  const ndl = need('average_non_debt_liabilities');
-  const zero = need('average_zero_capital_amount');
-  const excessAmount = need('average_associate_entity_excess_amount');
-  const onLent = need('average_on_lent_amount');
-  const cfeDebt = outwardClass ? need('average_controlled_foreign_entity_debt') : ZERO;
-  const cfeEquity = outwardClass ? need('average_controlled_foreign_entity_equity') : ZERO;
-
-  const gearingWhy = 'the worldwide gearing debt amount uses all of them';
-  const w = allOrNone(fields, outwardOnly ? AVERAGE_WORLDWIDE : STATEMENT, gearingWhy);
+/** Whether audited consolidated statements exist, which the statement worldwide figures need.
+ * @param {Map<string, Field>} fields @param {boolean} outwardOnly @param {boolean} haveWorldwide */
+function auditedStatements(fields, outwardOnly, haveWorldwide) {
   let audited = true;
   if (!outwardOnly) {
-    if (w !== null) {
+    if (haveWorldwide) {
       audited = statedFlag(fields, 'audited_consolidated_statements',
         'without audited consolidated financial statements the worldwide gearing debt amount is not available (ss 820-90(3)(b) and 820-190(2)(b))');
     } else if (fields.has('audited_consolidated_statements')) {
@@ -125,24 +112,13 @@ function financialWork(fields, c, dd, steps) {
         'it matters only with the statement worldwide figures (ss 820-90(3) and 820-190(2))');
     }
   }
+  return audited;
+}
 
-  const aad = add(add(sub(sub(debtCapital, peAssocDebt ?? assocDebt), cfeDebt), borrowed), costFree);
-  const totalDebtBase = max0(sub(sub(sub(sub(sub(sub(sub(assets, excluded), assocDebt), assocEquity), cfeDebt), cfeEquity), ndl), zero));
-  const tda = add(add(div(mul(totalDebtBase, lit('15')), lit('16')), zero), excessAmount);
-  const onLentBase = max0(sub(sub(sub(sub(sub(sub(assets, excluded), assocEquity), cfeDebt), cfeEquity), ndl), onLent));
-  let after = sub(add(div(mul(onLentBase, lit('3')), lit('5')), onLent), assocDebt);
-  if (investor) after = max0(after);
-  const ola = add(after, excessAmount);
-  const sh = cmp(ola, tda) < 0 ? ola : tda;
-  steps.push(
-    ['adjusted_average_debt', aad],
-    ['total_debt_base', totalDebtBase],
-    ['total_debt_amount', tda],
-    ['on_lent_base', onLentBase],
-    ['adjusted_on_lent_amount', ola],
-    ['safe_harbour_debt_amount', sh],
-  );
-
+/** The worldwide gearing debt amount, or null when it is unavailable.
+ * @param {D[] | null} w @param {boolean} outwardOnly @param {boolean} audited @param {D} totalDebtBase
+ * @param {D} excessAmount @param {Array<[string, D]>} steps @returns {D | null} */
+function worldwideGearing(w, outwardOnly, audited, totalDebtBase, excessAmount, steps) {
   /** @type {D | null} */
   let g = null;
   if (w !== null && cmp(w[1], ZERO) > 0) {
@@ -162,6 +138,52 @@ function financialWork(fields, c, dd, steps) {
       steps.push(['worldwide_gearing_ratio', ratio], ['worldwide_gearing_debt_amount', g]);
     }
   }
+  return g;
+}
+
+/** Subdivisions 820-B and 820-C: financial entity (non-ADI) maximum allowable debt test.
+ * @param {Map<string, Field>} fields @param {string} c @param {D} dd @param {Array<[string, D]>} steps */
+function financialWork(fields, c, dd, steps) {
+  const { vehicle, outwardClass, outwardOnly, investor } = financialCase(fields, c);
+
+  const need = (/** @type {string} */ k) => required(fields, k, 'the method statement uses it; state 0.00 if none');
+  const debtCapital = need('average_debt_capital');
+  const assocDebt = need('average_associate_entity_debt');
+  const peAssocDebt = investor ? need('average_pe_associate_entity_debt') : null;
+  const borrowed = need('average_borrowed_securities_amount');
+  const costFree = need('average_cost_free_debt_capital');
+  const assets = need('average_assets');
+  const excluded = need('average_excluded_equity_interests');
+  const assocEquity = need('average_associate_entity_equity');
+  const ndl = need('average_non_debt_liabilities');
+  const zero = need('average_zero_capital_amount');
+  const excessAmount = need('average_associate_entity_excess_amount');
+  const onLent = need('average_on_lent_amount');
+  const cfeDebt = outwardClass ? need('average_controlled_foreign_entity_debt') : ZERO;
+  const cfeEquity = outwardClass ? need('average_controlled_foreign_entity_equity') : ZERO;
+
+  const gearingWhy = 'the worldwide gearing debt amount uses all of them';
+  const w = allOrNone(fields, outwardOnly ? AVERAGE_WORLDWIDE : STATEMENT, gearingWhy);
+  const audited = auditedStatements(fields, outwardOnly, w !== null);
+
+  const aad = add(add(sub(sub(debtCapital, peAssocDebt ?? assocDebt), cfeDebt), borrowed), costFree);
+  const totalDebtBase = max0(sub(sub(sub(sub(sub(sub(sub(assets, excluded), assocDebt), assocEquity), cfeDebt), cfeEquity), ndl), zero));
+  const tda = add(add(div(mul(totalDebtBase, lit('15')), lit('16')), zero), excessAmount);
+  const onLentBase = max0(sub(sub(sub(sub(sub(sub(assets, excluded), assocEquity), cfeDebt), cfeEquity), ndl), onLent));
+  let after = sub(add(div(mul(onLentBase, lit('3')), lit('5')), onLent), assocDebt);
+  if (investor) after = max0(after);
+  const ola = add(after, excessAmount);
+  const sh = cmp(ola, tda) < 0 ? ola : tda;
+  steps.push(
+    ['adjusted_average_debt', aad],
+    ['total_debt_base', totalDebtBase],
+    ['total_debt_amount', tda],
+    ['on_lent_base', onLentBase],
+    ['adjusted_on_lent_amount', ola],
+    ['safe_harbour_debt_amount', sh],
+  );
+
+  const g = worldwideGearing(w, outwardOnly, audited, totalDebtBase, excessAmount, steps);
 
   const mad = g !== null && cmp(g, sh) > 0 ? g : sh;
   steps.push(['maximum_allowable_debt', mad]);
@@ -176,6 +198,53 @@ function financialWork(fields, c, dd, steps) {
     : 's 820-220(3): each debt deduction x excess debt / average debt';
   proportionate(steps, 'excess_debt', disAuth, dd, ex, avg);
   return { total_debt_fraction: '15/16', on_lent_fraction: '3/5' };
+}
+
+/** The worldwide capital amount's inputs for an outward ADI.
+ * @param {Map<string, Field>} fields @param {boolean} outward */
+function adiWorldwide(fields, outward) {
+  let controlled = false;
+  /** @type {D[] | null} */
+  let w = null;
+  if (outward) {
+    controlled = statedFlag(fields, 'foreign_controlled_australian_entity',
+      'the worldwide capital amount is not available to a foreign controlled Australian entity (s 820-320(1))');
+    w = allOrNone(fields, ADI_WORLD, 'the worldwide capital amount uses all of them');
+    if (controlled && w !== null) {
+      notUsed('worldwide_capital_risk_weighted_assets',
+        'the worldwide capital amount does not apply to a foreign controlled Australian entity (s 820-320(1))');
+    }
+    if (w !== null && cmp(w[3], ZERO) <= 0) {
+      fact('group_average_risk_weighted_assets must be above nil (s 820-320(3)).');
+    }
+  }
+  return { controlled, w };
+}
+
+/** The capital amounts the minimum capital amount is the least of, and those that were not stated.
+ * @param {D} sh @param {D[] | null} w @param {boolean} controlled @param {boolean} outward
+ * @param {D | null} arm @param {Array<[string, D]>} steps */
+function adiCandidates(sh, w, controlled, outward, arm, steps) {
+  const candidates = [sh];
+  /** @type {string[]} */
+  const missingList = [];
+  if (outward) {
+    if (w !== null) {
+      const ratio = div(w[2], w[3]);
+      const wc = add(div(mul(w[0], w[2]), w[3]), w[1]);
+      steps.push(['worldwide_group_capital_ratio', ratio], ['worldwide_capital_amount', wc]);
+      candidates.push(wc);
+    } else if (!controlled) {
+      missingList.push('the worldwide capital amount (s 820-320)');
+    }
+  }
+  if (arm !== null) {
+    candidates.push(arm);
+  } else {
+    missingList.push(outward ? "the arm's length capital amount (s 820-315)" : "the arm's length capital amount (s 820-410)");
+  }
+
+  return { candidates, missingList };
 }
 
 /** Subdivisions 820-D and 820-E: ADI minimum capital amount test.
@@ -199,46 +268,14 @@ function adiWork(fields, c, dd, steps) {
   const second = need(outward ? 'average_controlled_foreign_entity_equity' : 'average_interest_free_pe_loans');
   const t1 = outward ? need('average_tier_1_prudential_capital_deductions') : null;
 
-  let controlled = false;
-  /** @type {D[] | null} */
-  let w = null;
-  if (outward) {
-    controlled = statedFlag(fields, 'foreign_controlled_australian_entity',
-      'the worldwide capital amount is not available to a foreign controlled Australian entity (s 820-320(1))');
-    w = allOrNone(fields, ADI_WORLD, 'the worldwide capital amount uses all of them');
-    if (controlled && w !== null) {
-      notUsed('worldwide_capital_risk_weighted_assets',
-        'the worldwide capital amount does not apply to a foreign controlled Australian entity (s 820-320(1))');
-    }
-    if (w !== null && cmp(w[3], ZERO) <= 0) {
-      fact('group_average_risk_weighted_assets must be above nil (s 820-320(3)).');
-    }
-  }
+  const { controlled, w } = adiWorldwide(fields, outward);
 
   const eq = outward ? sub(equity, second) : add(equity, second);
   const sh = t1 !== null ? add(mul(lit('0.06'), rwa), t1) : mul(lit('0.06'), rwa);
   steps.push([outward ? 'adjusted_average_equity_capital' : 'average_equity_capital', eq], ['safe_harbour_capital_amount', sh]);
 
-  const candidates = [sh];
-  /** @type {string[]} */
-  const missingList = [];
-  if (outward) {
-    if (w !== null) {
-      const ratio = div(w[2], w[3]);
-      const wc = add(div(mul(w[0], w[2]), w[3]), w[1]);
-      steps.push(['worldwide_group_capital_ratio', ratio], ['worldwide_capital_amount', wc]);
-      candidates.push(wc);
-    } else if (!controlled) {
-      missingList.push('the worldwide capital amount (s 820-320)');
-    }
-  }
-  if (arm !== null) {
-    candidates.push(arm);
-  } else {
-    missingList.push(outward ? "the arm's length capital amount (s 820-315)" : "the arm's length capital amount (s 820-410)");
-  }
-
-  const least = candidates.reduce((best, v) => (cmp(v, best) < 0 ? v : best));
+  const { candidates, missingList } = adiCandidates(sh, w, controlled, outward, arm, steps);
+  const least = candidates.reduce((best, v) => (cmp(v, best) < 0 ? v : best), sh);
   steps.push(['minimum_capital_amount', least]);
   const shortfall = max0(sub(least, eq));
   if (cmp(shortfall, ZERO) !== 0 && missingList.length > 0) {
@@ -412,6 +449,27 @@ const RATIO_WORDS = /** @type {const} */ ([
   ['worldwide_group_capital_ratio', 'Worldwide group capital ratio'],
 ]);
 
+/** The ADI fields of the page's call.
+ * @param {(name: string) => string} value @param {Record<string, unknown>} call @param {boolean} isOutwardClass */
+function adiFormCall(value, call, isOutwardClass) {
+  Object.assign(call, {
+    average_debt_capital: value('adi-debt-capital'),
+    average_adi_equity_capital: value('adi-equity-capital'),
+    average_risk_weighted_assets: value('adi-rwa'),
+  });
+  if (value('adi-arm-length') !== '') call.arm_length_capital_amount = value('adi-arm-length');
+  if (isOutwardClass) {
+    const controlled = value('foreign-controlled') === 'yes';
+    call.average_controlled_foreign_entity_equity = value('adi-cfe-equity');
+    call.average_tier_1_prudential_capital_deductions = value('adi-t1-deductions');
+    call.foreign_controlled_australian_entity = controlled;
+    if (!controlled) for (const [key, name] of ADI_WORLD_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
+  } else {
+    call.average_interest_free_pe_loans = value('adi-pe-loans');
+  }
+  return call;
+}
+
 /** The command's call from the page's form: the selected class and test inputs, leaving inactive or blank optional fields out.
  * @param {(name: string) => string} value */
 export function thinCapitalisationFinancialAdiFormInput(value) {
@@ -439,43 +497,26 @@ export function thinCapitalisationFinancialAdiFormInput(value) {
   };
   if (outwardOnly) Object.assign(call, { average_australian_assets: value('australian-assets'), average_total_assets: value('total-assets') });
   if (t === 'third_party_debt') return call;
-  if (adi) {
-    Object.assign(call, {
-      average_debt_capital: value('adi-debt-capital'),
-      average_adi_equity_capital: value('adi-equity-capital'),
-      average_risk_weighted_assets: value('adi-rwa'),
-    });
-    if (value('adi-arm-length') !== '') call.arm_length_capital_amount = value('adi-arm-length');
-    if (isOutwardClass) {
-      const controlled = value('foreign-controlled') === 'yes';
-      call.average_controlled_foreign_entity_equity = value('adi-cfe-equity');
-      call.average_tier_1_prudential_capital_deductions = value('adi-t1-deductions');
-      call.foreign_controlled_australian_entity = controlled;
-      if (!controlled) for (const [key, name] of ADI_WORLD_FORM) if (value(name) !== '') call[key] = value(name);
-    } else {
-      call.average_interest_free_pe_loans = value('adi-pe-loans');
-    }
-    return call;
-  }
+  if (adi) return adiFormCall(value, call, isOutwardClass);
   const vehicle = value('vehicle') === 'yes';
   call.inward_investment_vehicle = vehicle;
-  for (const [key, name] of FE_FORM) call[key] = value(name);
+  for (const [key, name] of FE_FORM) call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   if (isOutwardClass) {
     call.average_controlled_foreign_entity_debt = value('fe-cfe-debt');
     call.average_controlled_foreign_entity_equity = value('fe-cfe-equity');
     if (!vehicle) {
       for (const [key, name] of [['average_worldwide_debt', 'ww-debt'], ['average_worldwide_equity', 'ww-equity']]) {
-        if (value(name) !== '') call[key] = value(name);
+        if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
       }
     } else {
       const hasStmt = OV_STMT_FORM.some(([, name]) => value(name) !== '');
-      for (const [key, name] of OV_STMT_FORM) if (value(name) !== '') call[key] = value(name);
+      for (const [key, name] of OV_STMT_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
       if (hasStmt) call.audited_consolidated_statements = value('ov-audited') === 'yes';
     }
   } else {
     if (!vehicle) call.average_pe_associate_entity_debt = value('fe-pe-assoc-debt');
     const hasStmt = INWARD_STMT_FORM.some(([, name]) => value(name) !== '');
-    for (const [key, name] of INWARD_STMT_FORM) if (value(name) !== '') call[key] = value(name);
+    for (const [key, name] of INWARD_STMT_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
     if (hasStmt) call.audited_consolidated_statements = value('audited') === 'yes';
   }
   return call;
@@ -483,7 +524,7 @@ export function thinCapitalisationFinancialAdiFormInput(value) {
 
 /** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function thinCapitalisationFinancialAdiInputsText(x, aud) {
-  const money = (/** @type {string} */ key) => aud(Number(x[key]));
+  const money = (/** @type {string} */ key) => aud(Number(x[key])); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   const items = x.debt_deductions.map((/** @type {Record<string, any>} */ d) => `${d.label} ${aud(Number(d.amount))}`
     + `${d.third_party === undefined ? '' : d.third_party ? ' (third party debt)' : ' (not third party debt)'}`);
   const parts = [
@@ -499,7 +540,7 @@ export function thinCapitalisationFinancialAdiInputsText(x, aud) {
   ];
   if (x.inward_investment_vehicle !== undefined) parts.push(x.inward_investment_vehicle ? 'an inward investment vehicle' : 'not an inward investment vehicle');
   if (x.foreign_controlled_australian_entity !== undefined) parts.push(x.foreign_controlled_australian_entity ? 'foreign controlled Australian entity' : 'not foreign controlled');
-  for (const [key, words] of INPUT_WORDS) if (x[key] !== undefined) parts.push(`${words} ${money(key)}`);
+  for (const [key, words] of INPUT_WORDS) if (x[key] !== undefined) parts.push(`${words} ${money(key)}`); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   if (x.audited_consolidated_statements !== undefined) parts.push(x.audited_consolidated_statements ? 'audited consolidated statements' : 'not audited consolidated statements');
   return parts.join('; ');
 }
