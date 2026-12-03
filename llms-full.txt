@@ -6625,7 +6625,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 One hundred and two free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 2 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 4 December 2026, the newest of the calculators’ source checks.
 
 Search 102 calculators
 
@@ -21857,7 +21857,7 @@ Source: https://duguid.com.au/tools/business-calculators/cgt/
 
 The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 
-Published 19 November 2026. Last checked 27 November 2026.
+Published 19 November 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 

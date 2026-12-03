@@ -100,7 +100,7 @@ test('the page reads its lines and shows the result in its own words', () => {
   fields.set('parcel-lines', 'A ABC 2020-08-03 1000 5200 1.999');
   assert.throws(() => cgtParcelsResult((name) => fields.get(name) ?? '', String), /the buying or selling costs must be/);
   assert.ok(page.includes('data-calculator="cgt-parcels"') && sources.includes('TD33'));
-  assert.ok(page.includes('value="individual" checked /> An Australian resident individual</label>'));
+  assert.match(page, /value="individual" checked \/> An Australian resident individual</);
   assert.ok(page.includes('It also leaves out sales by foreign residents and temporary residents'));
   assert.ok(sources.includes('cgt-discount-for-foreign-residents'));
   for (const name of ['other-discount-gains', 'other-gains', 'other-losses', 'prior-losses']) {

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/cgt/
 
 The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 
-Published 19 November 2026. Last checked 27 November 2026.
+Published 19 November 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
