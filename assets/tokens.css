@@ -167,9 +167,9 @@
     --colour-ink-soft: #606060;
     --colour-rule: #c8c8c8;
     --colour-rule-strong: #606060;
-    --colour-stamp: #990024;
-    --colour-stamp-strong: #66023c;
-    --colour-stroke: #e7162f;
+    --colour-stamp: #0f4b32;
+    --colour-stamp-strong: #000000;
+    --colour-stroke: #0f4b32;
     --colour-stamp-wash: #ffffff;
     --colour-pass: #0f4b32;
     --colour-alert: #990024;
@@ -190,6 +190,12 @@
     --colour-ink-soft: #9a9a9a;
     --colour-rule: #262626;
     --colour-rule-strong: #606060;
+  }
+
+  /* Keep secondary Bklit chart series distinct from Rhodesian green primary in Light Mode. */
+  :root[data-theme="light"] .bklit-chart-root {
+    --chart-line-secondary: var(--colour-ink);
+    --chart-2: var(--colour-ink);
   }
 }
 

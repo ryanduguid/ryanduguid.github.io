@@ -203,24 +203,23 @@ Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabl
 | Code ink | `#E5E4E2` (platinum) | Code text | n/a |
 | Code comment | `#9A9A9A` | Secondary annotation inside code blocks | n/a |
 
-### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026, platinum ground 3 December 2026)
+### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026, Rhodesian green highlights 2 December 2026, platinum ground 3 December 2026)
 
-Every Light Mode value is a palette colour or a hue-free grey. The ground is platinum, the palette's light colour, with black ink. Fields, code blocks and selected controls lift to white (`#FFFFFF`, the print paper value), the one raised tone, so a field reads as a place to type and the page keeps the default mode's order of rules first and one quiet change of surface. The hairline is `#C8C8C8`, which draws at 1.32:1 on platinum, close to the default mode's 1.39:1 hairline on black.
+Every Light Mode value is a palette colour or a hue-free grey. The ground is platinum, the palette's light colour, with black ink. Rhodesian green (`#0F4B32`) replaces the crimson, Tyrian purple and red highlights, whilst alerts remain crimson (`#990024`). Fields, code blocks and selected controls lift to white (`#FFFFFF`, the print paper value), the one raised tone, so a field reads as a place to type and the page keeps the default mode's order of rules first and one quiet change of surface. The hairline is `#C8C8C8`, which draws at 1.32:1 on platinum, close to the default mode's 1.39:1 hairline on black.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
 | Canvas / Paper / Machine canvas | `#E5E4E2` (platinum) | Page ground and grouped surfaces | n/a |
 | Paper raised / Code / Stamp wash | `#FFFFFF` | Fields, proof panel, code blocks, selected toggles, tabs and target rows | 1.27:1 |
-| Ink / Masthead / Code ink | `#000000` | Main reading text and code | 16.53:1 (21.00:1 on raised) |
+| Ink / Masthead / Code ink / Stamp strong | `#000000` | Main reading text, code and button hover fills with platinum text | 16.53:1 (21.00:1 on raised) |
 | Ink mid / Machine ink | `#262626` | Lead paragraphs and Machine view text | 11.91:1 |
 | Ink soft / Code comment | `#606060` | Supporting copy, metadata and code comments | 4.95:1 (6.29:1 on raised) |
 | Rule | `#C8C8C8` | Hairlines and table rows | 1.32:1 |
 | Rule strong | `#606060` | Structural boundaries and field borders | 4.95:1 |
-| Stamp / Alert | `#990024` | Fills, link hover fills and refusal/warning semantics | 6.94:1 (8.82:1 on raised) |
-| Stamp strong | `#66023C` | Button hover fills with platinum text | 10.08:1 (on-stamp on stamp strong) |
-| Stroke | `#E7162F` (red) | Link underlines, accent rules and selection marks | 3.63:1 (4.61:1 on raised); strokes need 3:1 |
-| Pass | `#0F4B32` (Rhodesian green) | Passed-result labels with platinum text | 7.97:1 (on-stamp on pass) |
-| On stamp | `#E5E4E2` (platinum) | Text on filled brand, hover and pass surfaces | 6.94:1 on stamp |
+| Stamp / Stroke / Pass | `#0F4B32` (Rhodesian green) | Fills, link hover fills, link underlines, accent rules, selection marks, native radio/checkbox accents and passed-result labels with platinum text | 7.97:1 (10.13:1 on raised) |
+| Alert | `#990024` (crimson) | Refusal, deficit and warning semantics | 6.94:1 (8.82:1 on raised) |
+| On stamp | `#E5E4E2` (platinum) | Text on filled brand, hover and pass surfaces | 7.97:1 on stamp |
+| Chart line secondary / Chart 2 (`.bklit-chart-root`) | `#000000` (`--colour-ink`) | Secondary chart series in Light Mode (distinct from primary `#0F4B32`) | 16.53:1 |
 
 In Light Mode, `.about-portrait` retains a dark `#000000` plate with light glyph tokens so the ASCII headshot stays positive rather than inverting into a negative. On `.page-home` in Light Mode, `--colour-ink-mid` is `#161616` and `--colour-ink-soft` is `#262626`; `prefers-contrast: more` forces `#000000` inks and borders.
 
