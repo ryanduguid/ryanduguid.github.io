@@ -236,6 +236,26 @@ export const CARRY_BACK_CONDITIONS = { temporary: TEMPORARY.map(([key]) => key),
 /** Claim years with a loss carry back tax offset, as income years ending 30 June. */
 export const CARRY_BACK_YEARS = [2021, 2022, 2023, 2027];
 
+/** The loss carried from each loss year to each earlier year, inside the years the claim year's rules allow.
+ * @param {Record<string, unknown>} lcb @param {number} fy @param {boolean} permanent */
+function carryBackPairs(lcb, fy, permanent) {
+  const pairs = array(lcb, 'carry_backs').map((raw3) => {
+    const e = object(raw3);
+    const p = { loss: number(e, 'loss_year'), earlier: number(e, 'earlier_year'), amount: money(e, 'amount') };
+    const ok = permanent ? p.loss === fy && p.earlier >= fy - 2 && p.earlier < fy
+      : p.loss >= 2020 && p.loss <= fy && p.earlier >= 2019 && p.earlier < p.loss;
+    if (!ok) {
+      throw refuse(`carrying the loss year ending in ${p.loss} back to the year ending in ${p.earlier} is outside ${permanent
+        ? 'the claim year\'s loss and the 2 income years before it' : 'a loss year from 2019-20 to the claim year and an earlier year from 2018-19'}`,
+      permanent ? 'ss 160-5(2)(a), 160-15(1) ITAA 1997 as substituted from 1 July 2026' : 'ss 160-5(c) and (d), 160-15(1) ITAA 1997 as in force to 30 June 2026');
+    }
+    return p;
+  });
+  // One entry a pair: step 3 multiplies the whole amount carried from a loss year to an earlier year, so a split pair would round twice.
+  if (new Set(pairs.map((p) => `${p.loss}:${p.earlier}`)).size < pairs.length) fail('carry_backs lists a loss year and earlier year pair twice');
+  return pairs;
+}
+
 /** Division 160's loss carry back tax offset, or null when none is claimed.
  * @param {Record<string, unknown>} v @param {number} fy @param {Rate} rate @param {bigint} taxLoss */
 function carryBack(v, fy, rate, taxLoss) {
@@ -263,20 +283,7 @@ function carryBack(v, fy, rate, taxLoss) {
     if (year >= fy || losses.has(year)) fail('loss_years lists the claim year, a later year or a year twice');
     losses.set(year, { taxLoss: money(e, 'tax_loss'), rate: r.rate, rateText: r.rateText, turnover: r.turnover });
   }
-  const pairs = array(lcb, 'carry_backs').map((raw3) => {
-    const e = object(raw3);
-    const p = { loss: number(e, 'loss_year'), earlier: number(e, 'earlier_year'), amount: money(e, 'amount') };
-    const ok = permanent ? p.loss === fy && p.earlier >= fy - 2 && p.earlier < fy
-      : p.loss >= 2020 && p.loss <= fy && p.earlier >= 2019 && p.earlier < p.loss;
-    if (!ok) {
-      throw refuse(`carrying the loss year ending in ${p.loss} back to the year ending in ${p.earlier} is outside ${permanent
-        ? 'the claim year\'s loss and the 2 income years before it' : 'a loss year from 2019-20 to the claim year and an earlier year from 2018-19'}`,
-      permanent ? 'ss 160-5(2)(a), 160-15(1) ITAA 1997 as substituted from 1 July 2026' : 'ss 160-5(c) and (d), 160-15(1) ITAA 1997 as in force to 30 June 2026');
-    }
-    return p;
-  });
-  // One entry a pair: step 3 multiplies the whole amount carried from a loss year to an earlier year, so a split pair would round twice.
-  if (new Set(pairs.map((p) => `${p.loss}:${p.earlier}`)).size < pairs.length) fail('carry_backs lists a loss year and earlier year pair twice');
+  const pairs = carryBackPairs(lcb, fy, permanent);
   if (permanent && taxLoss <= 0n) throw refuse('the claim year is not a loss year', 's 160-5(1)(c) ITAA 1997');
   const unknown = pairs.find((p) => !losses.has(p.loss));
   if (unknown) fail(`loss_years has no entry for the loss year ending in ${unknown.loss}`);
