@@ -1862,7 +1862,12 @@ caption {
 
 @media screen {
   :root[data-theme="light"] .cash-chart__deficit {
+    fill: var(--colour-alert);
     fill-opacity: 0.18;
+  }
+
+  :root[data-theme="light"] .cash-chart__neg-line {
+    stroke: var(--colour-alert);
   }
 }
 
@@ -2549,6 +2554,13 @@ input[type="checkbox"] {
   margin-top: 0.2em;
   accent-color: var(--colour-stamp-strong);
   outline: var(--rule-thin) solid var(--colour-ink);
+}
+
+@media screen {
+  :root[data-theme="light"] input[type="radio"],
+  :root[data-theme="light"] input[type="checkbox"] {
+    accent-color: var(--colour-stamp);
+  }
 }
 
 /* The rule above is as specific as the global focus ring and comes later, so

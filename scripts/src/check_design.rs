@@ -521,14 +521,27 @@ fn check_contrast_tokens(
     }
 }
 
-fn check_brand_accents(properties: &[(String, String)], failures: &mut Vec<String>) {
-    for (token, colour) in [
-        ("--colour-stamp", "#990024"),
-        ("--colour-stamp-strong", "#66023c"),
-        // Link underlines and accent rules only: 4.55:1 on black, 4.61:1 on white.
-        ("--colour-stroke", "#e7162f"),
-        ("--colour-pass", "#0f4b32"),
-    ] {
+const OLED_BRAND_ACCENTS: [(&str, &str); 4] = [
+    ("--colour-stamp", "#990024"),
+    ("--colour-stamp-strong", "#66023c"),
+    // Link underlines and accent rules only: 4.55:1 on black, 4.61:1 on white.
+    ("--colour-stroke", "#e7162f"),
+    ("--colour-pass", "#0f4b32"),
+];
+
+const LIGHT_BRAND_ACCENTS: [(&str, &str); 4] = [
+    ("--colour-stamp", "#0f4b32"),
+    ("--colour-stamp-strong", "#000000"),
+    ("--colour-stroke", "#0f4b32"),
+    ("--colour-pass", "#0f4b32"),
+];
+
+fn check_brand_accents(
+    properties: &[(String, String)],
+    expected: &[(&str, &str)],
+    failures: &mut Vec<String>,
+) {
+    for &(token, colour) in expected {
         if token_get(properties, token) != Some(colour) {
             failures.push(format!("{token} must be {colour}"));
         }
@@ -574,7 +587,7 @@ pub fn check_oled_tokens(tokens_css: &str) -> Vec<String> {
         4.5,
         &mut failures,
     );
-    check_brand_accents(&properties, &mut failures);
+    check_brand_accents(&properties, &OLED_BRAND_ACCENTS, &mut failures);
     let ink = token_get(&properties, "--colour-ink");
     for token in ["--colour-stamp", "--colour-stamp-strong"] {
         if let (Some(stamp), Some(ink)) = (token_get(&properties, token), ink)
@@ -663,7 +676,7 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
         3.0,
         &mut failures,
     );
-    check_brand_accents(&properties, &mut failures);
+    check_brand_accents(&properties, &LIGHT_BRAND_ACCENTS, &mut failures);
     check_on_stamp_contrast(&properties, &mut failures);
     check_light_code_and_home(&properties, tokens_css, &mut failures);
     failures
