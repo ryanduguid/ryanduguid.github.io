@@ -13,7 +13,7 @@ const CALCULATORS = { 'income-tax': '$510.00', 'take-home-pay': '$60,212.00', 's
   'super-projection': '$539,266.80', fhss: '$14,350.00', 'work-expenses': '$590.00',
   'government-super': '$500.00', 'transfer-balance': '$26.80', 'pension-minimum': '$30,000.00',
   'residency-days': 'Met', 'lodgment-required': 'Yes', 'defined-benefit-income-cap': '$7,500.00',
-  'foreign-pension-upp': '$11,217.05', 'scholarship-exemption': 'Yes', 'super-crystallisation': '$178,873.84', 'help-indexation': '$30,840.00' };
+  'foreign-pension-upp': '$11,217.05', 'scholarship-exemption': 'Yes', 'super-crystallisation': '$178,873.84', 'help-indexation': '$30,840.00', 'ess-discount': '$1,500.00' };
 
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
@@ -607,6 +607,11 @@ for (const [id, name, input, expected] of [
       { arrival: '2025-11-15', departure: '2026-03-31' }] }, { daysInAustralia: 229, test183Met: true }],
   ['help-indexation', 'calculate_help_indexation', { incomeYear: '2025-26', previousAccumulatedDebt: '30000' },
     { indexationDate: '2026-06-01' }],
+  ['ess-discount', 'calculate_ess_discount', { incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2025-09-01',
+    consideration: '0', marketValue: '2500', conditions: { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true,
+      minimumHoldingPeriod: true, tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false,
+      broadAvailability: true } }], incomeTest: { taxableIncome: '90000', reportableFringeBenefitsTotal: '0',
+    reportableSuperContributions: '0', totalNetInvestmentLoss: '0' } }, { incomeYear: '2025-26' }],
 ]) {
   test(`${id} registers ${name} where the browser offers modelContext`, async ({ page }) => {
     await page.addInitScript(() => {

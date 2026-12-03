@@ -53,7 +53,7 @@ on the 88 business calculator pages,
 `calculate_lump_sum_arrears`, `calculate_division_293_tax`, `calculate_income_tests`, `calculate_concessional_catch_up`,
 `calculate_bonus_withholding`, `calculate_salary_packaging`, `calculate_novated_lease`, `project_super_balance`,
 `calculate_fhss_release`, `calculate_work_expenses`, `calculate_government_super_amounts`,
-`calculate_pension_minimum`, `calculate_transfer_balance`, `calculate_residency_days`,
+`calculate_pension_minimum`, `calculate_transfer_balance`, `calculate_residency_days`, `calculate_ess_discount`,
 `check_lodgment_required`, `calculate_defined_benefit_income_cap`, `calculate_foreign_pension_upp`,
 `check_scholarship_exemption`, `calculate_super_crystallisation` and `calculate_help_indexation` on the 19
 individual tax calculator pages, `calculate_decline_in_value` on the depreciation rates page and

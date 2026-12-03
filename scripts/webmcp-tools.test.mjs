@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import {
   calculatorTools, depreciationTools, fhssTools, governmentSuperTools, individualTaxTools, levyTools, ozzitTools,
   lodgmentRequiredTools, pensionMinimumTools, residencyDaysTools, transferBalanceTools, workExpensesTools,
-  crystallisationTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, helpIndexationTools,
+  crystallisationTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, helpIndexationTools, essDiscountTools,
 } from '../assets/webmcp-tools.mjs';
 import { DB_INCOME_CAP_YEARS, definedBenefitIncomeCap } from '../assets/defined-benefit-income-cap.mjs';
 import { FOREIGN_PENSION_YEARS, foreignPensionUpp } from '../assets/foreign-pension-upp.mjs';
@@ -22,6 +22,7 @@ import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../assets/pension-minimum
 import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../assets/residency-days.mjs';
 import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../assets/lodgment-required.mjs';
 import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../assets/help-indexation.mjs';
+import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../assets/ess-discount.mjs';
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
 import { TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from '../assets/transfer-balance.mjs';
 import * as depreciation from '../assets/depreciation-rates.mjs';
@@ -503,6 +504,7 @@ const individual = {
   ...scholarshipTools({ SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONWEALTH_PAYMENTS, scholarshipExemption }),
   ...crystallisationTools({ superCrystallisation }),
   ...helpIndexationTools({ HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation }),
+  ...essDiscountTools({ CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount }),
 };
 
 test('each individual tax tool is keyed by the form that registers it and is read-only', () => {
@@ -513,7 +515,7 @@ test('each individual tax tool is keyed by the form that registers it and is rea
     'calculate_novated_lease', 'calculate_fhss_release', 'calculate_work_expenses',
     'calculate_government_super_amounts', 'calculate_pension_minimum', 'calculate_transfer_balance',
     'calculate_residency_days', 'check_lodgment_required', 'calculate_defined_benefit_income_cap', 'calculate_foreign_pension_upp',
-    'check_scholarship_exemption', 'calculate_super_crystallisation', 'calculate_help_indexation']);
+    'check_scholarship_exemption', 'calculate_super_crystallisation', 'calculate_help_indexation', 'calculate_ess_discount']);
   for (const [key, t] of Object.entries(individual)) {
     const form = readInclude(key);
     assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`), key);
@@ -2437,6 +2439,40 @@ test('HELP indexation tool returns the page example, the 2025 reduction and the 
   await assert.rejects(tool.execute({ incomeYear: '2026-27', previousAccumulatedDebt: '1' }), /incomeYear does not match/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1.001' }), /previousAccumulatedDebt does not match/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1', locationPreferred: true }), /locationPreferred is not an input/);
+});
+
+test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {
+  const tool = individual['ess-discount'];
+  const conditions = { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true, minimumHoldingPeriod: true,
+    tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false };
+  const incomeTest = { taxableIncome: '90000', reportableFringeBenefitsTotal: '0', reportableSuperContributions: '0', totalNetInvestmentLoss: '0' };
+  const shares = { kind: 'share', acquired: '2025-09-01', consideration: '0', marketValue: '2500', conditions: { ...conditions, broadAvailability: true } };
+  const page = await tool.execute({ incomeYear: '2025-26', interests: [shares], incomeTest });
+  assert.deepEqual([page.amounts.reduction, page.amounts.assessable_discount, page.currency, page.source],
+    ['1000.00', '1500.00', 'AUD', 'https://duguid.com.au/tools/individual-tax/ess-discount/']);
+  const rights = { kind: 'right', acquired: '2021-09-01', consideration: '0', exercisePrice: '1000', shareMarketValue: '1200',
+    lastExerciseDay: '2025-09-01', valuation: 'market_value', marketValue: '300',
+    conditions: { ...conditions, realRiskOfForfeiture: true, deferralStated: false },
+    startUp: { unlisted: true, incorporatedUnder10Years: true, aggregatedTurnover: '1000000', employerAustralianResident: false },
+    deferral: { exercised: '2025-08-01', shareRestrictionsLifted: '2025-08-01', costBase: '1300', taxingPointValue: { date: '2025-08-01', marketValue: '2000' } } };
+  const later = await tool.execute({ incomeYear: '2025-26', interests: [rights] });
+  assert.deepEqual([later.interests[0].taxing_point_rule, later.interests[0].employment_ended, later.amounts.deferred_amounts],
+    ['s 83A-120(7)', undefined, '700.00']);
+  const lost = await tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2023-09-01',
+    forfeiture: { cause: 'ceased_employment', protectsAgainstFall: false, considerationReceived: false, amountIncluded: '400', yearIncluded: '2023-24' } }] });
+  assert.deepEqual(lost.forfeitureExclusions, { '2023-24': '400.00' });
+  // Acquired after 30 June 2022 with no day passed: no cessation fact, no value asked for, the 15-year point.
+  const pending = await tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, acquired: '2023-09-01',
+    conditions: { ...shares.conditions, realRiskOfForfeiture: true }, deferral: { costBase: '0' } }] });
+  assert.deepEqual([pending.interests[0].deferred_taxing_point, pending.interests[0].value_at_taxing_point, pending.amounts.assessable_discount],
+    ['2038-08-31', null, '0.00']);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ kind: 'share', acquired: '2025-09-01', consideration: '0',
+    marketValue: '2500' }] }), { code: 'input.missing_field', message: /conditions: employed is required/ });
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares], scopeConfirmed: false }), { code: 'scope.not_confirmed' });
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares] }), { code: 'input.missing_field' });
+  await assert.rejects(tool.execute({ incomeYear: '2019-20', interests: [shares] }), /incomeYear does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, marketValue: '1.001' }] }), /marketValue does not match/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', interests: [shares], foreignEmployment: true }), /foreignEmployment is not an input/);
 });
 
 test('residency day count tool counts broken periods, leap years and the exception, and decides no residency', async () => {

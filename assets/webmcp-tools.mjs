@@ -34,6 +34,7 @@ import { foreignPensionTool } from './webmcp-individual-foreign-pension.mjs';
 import { scholarshipTool } from './webmcp-individual-scholarship.mjs';
 import { crystallisationTool } from './webmcp-individual-crystallisation.mjs';
 import { helpIndexationTool } from './webmcp-individual-help.mjs';
+import { essDiscountTool } from './webmcp-individual-ess.mjs';
 
 // WebMCP tool descriptors for the site's calculators. Each tool calls the same module
 // function as its page's form, reads nothing from the form and sends nothing anywhere.
@@ -1188,6 +1189,14 @@ export function helpIndexationTools(engine) {
  */
 export function lodgmentRequiredTools(engine) {
   return { 'lodgment-required': lodgmentRequiredTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for the employee share scheme discount calculator.
+ * @param {import('./webmcp-individual-ess.mjs').EssDiscountEngine} engine
+ */
+export function essDiscountTools(engine) {
+  return { 'ess-discount': essDiscountTool(TOOL_KIT, engine) };
 }
 
 /** The WebMCP descriptor for the income tax estimate.

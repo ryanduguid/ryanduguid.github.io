@@ -58,7 +58,7 @@ function renderResult(output, result) {
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
 function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualResult, engines }, fhssMod, workExpensesMod, transferBalanceMod,
-  pensionMinimumMod, governmentSuperMod, residencyDaysMod, lodgmentMod, dbIncomeCapMod, foreignPensionMod, scholarshipMod, crystallisationMod, helpIndexationMod]) {
+  pensionMinimumMod, governmentSuperMod, residencyDaysMod, lodgmentMod, dbIncomeCapMod, foreignPensionMod, scholarshipMod, crystallisationMod, helpIndexationMod, essDiscountMod]) {
   const { fhssResult } = fhssMod;
   const { workExpensesResult } = workExpensesMod;
   const { transferBalanceResult } = transferBalanceMod;
@@ -71,6 +71,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
   const { scholarshipResult } = scholarshipMod;
   const { crystallisationResult } = crystallisationMod;
   const { helpIndexationResult } = helpIndexationMod;
+  const { essDiscountResult } = essDiscountMod;
   for (const form of forms) {
     const output = form.querySelector('output');
     if (output.textContent.startsWith('Calculators could not load')) output.textContent = 'Enter the inputs and calculate.';
@@ -81,7 +82,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
   // A failed import or registration leaves the form itself untouched; the warning keeps the cause.
   if (modelContext?.registerTool) import('./webmcp-tools.mjs').then(async ({
     calculatorTools, individualTaxTools, fhssTools, workExpensesTools, governmentSuperTools, pensionMinimumTools,
-    transferBalanceTools, residencyDaysTools, lodgmentRequiredTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, crystallisationTools, helpIndexationTools,
+    transferBalanceTools, residencyDaysTools, lodgmentRequiredTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, crystallisationTools, helpIndexationTools, essDiscountTools,
   }) => {
     const tools = {
       ...calculatorTools(calculate),
@@ -98,6 +99,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       ...(scholarshipMod.scholarshipExemption ? scholarshipTools(scholarshipMod) : {}),
       ...(crystallisationMod.superCrystallisation ? crystallisationTools(crystallisationMod) : {}),
       ...(helpIndexationMod.helpIndexation ? helpIndexationTools(helpIndexationMod) : {}),
+      ...(essDiscountMod.essDiscount ? essDiscountTools(essDiscountMod) : {}),
     };
     for (const form of forms) {
       const tool = tools[form.dataset.calculator];
@@ -237,7 +239,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           form, calculate, fbtForms, individualResult, value, money, showTables,
           fhssResult, workExpensesResult, transferBalanceResult, pensionMinimumResult,
           governmentSuperResult, residencyDaysResult, lodgmentRequiredResult,
-          dbIncomeCapResult, foreignPensionResult, scholarshipResult, crystallisationResult, helpIndexationResult,
+          dbIncomeCapResult, foreignPensionResult, scholarshipResult, crystallisationResult, helpIndexationResult, essDiscountResult,
         });
         if (out.csv !== undefined) {
           csv = out.csv;
@@ -770,6 +772,7 @@ const CUSTOM_HANDLERS = new Map([
   ['scholarship-exemption', ({ value, scholarshipResult }) => ({ result: scholarshipResult(value) })],
   ['super-crystallisation', ({ value, crystallisationResult }) => ({ result: crystallisationResult(value) })],
   ['help-indexation', ({ value, helpIndexationResult }) => ({ result: helpIndexationResult(value, aud) })],
+  ['ess-discount', ({ value, essDiscountResult }) => ({ result: essDiscountResult(value, aud) })],
   ['cgt-rollover', ({ calculate, value, showTables }) => { const result = calculate.cgtRolloverResult(value, aud); if (result.tables) showTables(result.tables); return { result }; }],
   ['trust-loss-tests', ({ calculate, value }) => ({ result: calculate.trustLossResult(value) })],
   ['endorsement-review', ({ calculate, value }) => ({ result: calculate.endorsementReviewResult(value) })],
@@ -809,7 +812,8 @@ function loadCalculators(retryForm) {
     forms.some((f) => f.dataset.calculator === 'foreign-pension-upp') ? import(`./foreign-pension-upp.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'scholarship-exemption') ? import(`./scholarship-exemption.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'super-crystallisation') ? import(`./super-crystallisation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'help-indexation') ? import(`./help-indexation.mjs${suffix}`) : {}]).then(initialiseCalculators) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    forms.some((f) => f.dataset.calculator === 'help-indexation') ? import(`./help-indexation.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    forms.some((f) => f.dataset.calculator === 'ess-discount') ? import(`./ess-discount.mjs${suffix}`) : {}]).then(initialiseCalculators) // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     .then(() => { if (retryForm) retryForm.querySelector('input, select').focus(); })
     .catch(() => {
       for (const form of forms) {

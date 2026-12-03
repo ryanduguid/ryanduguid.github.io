@@ -61,6 +61,11 @@ const cryst = { file: 'assets/super-crystallisation.mjs', test: 'scripts/super-c
 const args = { file: 'assets/command-args.mjs', test: 'scripts/command-args.test.mjs' };
 const hi = { file: 'assets/help-indexation.mjs', test: 'scripts/help-indexation.test.mjs' };
 const cp = { file: 'assets/cgt-parcels.mjs', test: 'scripts/cgt-parcels.test.mjs' };
+const essMain = { file: 'assets/ess-discount.mjs', test: 'scripts/ess-discount.test.mjs' };
+const essCore = { ...essMain, file: 'assets/ess-core.mjs' };
+const essInput = { ...essMain, file: 'assets/ess-input.mjs' };
+const essDeferral = { ...essMain, file: 'assets/ess-deferral.mjs' };
+const essValuation = { ...essMain, file: 'assets/ess-valuation.mjs' };
 const money = { ...business, file: 'assets/money.mjs' };
 const division296 = { ...business, file: 'assets/division-296.mjs' };
 const div7a = { ...business, file: 'assets/div7a.mjs' };
@@ -1929,6 +1934,23 @@ const MUTATIONS = [
   { ...cryst, name: 'Crystallisation CGT exempt left in the base', find: 'const base = sub(sub(sub(value, concessional), invalidity), cgt);', replace: 'const base = sub(sub(value, concessional), invalidity);' },
   { ...cryst, name: 'Crystallisation undeducted left out of the segment', find: 'add(add(add(add(concessional, invalidity), undeducted), cgt), pre)', replace: 'add(add(add(concessional, invalidity), cgt), pre)' },
   { ...args, name: 'Decimal steps keep 41 digits', find: 'if (top / bottom >= ten(40))', replace: 'if (top / bottom >= ten(41))' },
+  { ...essMain, name: 'ESS reduction not capped at $1,000', find: '? ZERO : (cmp(cap, eligible) < 0 ? cap : eligible);', replace: '? ZERO : eligible;' },
+  { ...essMain, name: 'ESS income test limit exclusive', find: 'cmp(adjusted, lit(RATES.income_test_limit)) > 0', replace: 'cmp(adjusted, lit(RATES.income_test_limit)) >= 0' },
+  { ...essMain, name: 'ESS start-up 15% discount test dropped', find: 'const market = held.right === null ? cmp(discount, mul(lit(RATES.start_up_discount_limit), held.value)) <= 0', replace: 'const market = held.right === null ? true' },
+  { ...essMain, name: 'ESS salary sacrifice $5,000 exclusive', find: 'cmp(total, lit(RATES.salary_sacrifice_limit)) <= 0]', replace: 'cmp(total, lit(RATES.salary_sacrifice_limit)) < 0]' },
+  { ...essMain, name: 'ESS real risk still eligible for the reduction', find: 'const eligible = c.nonDiscriminatory && !c.realRisk && further(c);', replace: 'const eligible = c.nonDiscriminatory && further(c);' },
+  { ...essMain, name: 'ESS forfeiture excluded despite a protecting condition', find: 'notAChoice && !f.protectsAgainstFall && ', replace: 'notAChoice && ' },
+  { ...essDeferral, name: 'ESS 30-day rule takes 31 days', find: 'f.disposed - base <= 30', replace: 'f.disposed - base <= 31' },
+  { ...essDeferral, name: 'ESS cessation point kept from 1 July 2022', find: 'return point[0] < on(CESSATION_ENDS) ? point :', replace: 'return true ? point :' },
+  { ...essDeferral, name: 'ESS 15-year point a day late', find: '[[addMonths(acquired, 180) - 1,', replace: '[[addMonths(acquired, 180),' },
+  { ...essDeferral, name: 'ESS deferred amount below nil', find: 'amount = cmp(int(0), gain) > 0 ? int(0) : gain;', replace: 'amount = gain;' },
+  { ...essValuation, name: 'ESS period on a row bound takes the higher row', find: 'last <= addMonths(day, months)', replace: 'last < addMonths(day, months)' },
+  { ...essValuation, name: 'ESS excess over 110% rounded half up', find: "quantize(sub(calculation, int(110)), 0, 'down')", replace: "quantize(sub(calculation, int(110)), 0, 'half_up')" },
+  { ...essValuation, name: 'ESS table value not compared with intrinsic', find: 'cmp(tabled, intrinsic) > 0 ? tabled : intrinsic', replace: 'tabled' },
+  { ...essCore, name: 'ESS cents rounded half down', find: "rounding === 'half_up' && (v.c % p) * 2n >= p", replace: "rounding === 'half_up' && (v.c % p) * 2n > p" },
+  { ...essCore, name: 'ESS division tie rounded to odd', find: 'q % 2n === 1n', replace: 'q % 2n === 0n' },
+  { ...essInput, name: 'ESS 3 decimal places taken', find: 'v.e < -2 ||', replace: 'v.e < -3 ||' },
+  { ...essInput, name: 'ESS acquisitions before 1 July 2015 taken', find: "if (acquired < on('2015-07-01')) {", replace: 'if (false) {' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1974,6 +1996,7 @@ const SHARED = [
   'scripts/super-income-cases.mjs',
   'scripts/help-indexation-engine-differential.json',
   'scripts/cgt-parcels-engine-differential.json',
+  'scripts/ess-discount-engine-differential.json',
   'scripts/concessional-catch-up-engine-differential.json',
   'scripts/unused-leave-engine-differential.json',
   'scripts/franking-account-engine-differential.json',
@@ -2032,7 +2055,7 @@ const SHARED = [
 const TEST_FILES = [
   levy.test, business.test, individualTest,
   'scripts/aa-ports.test.mjs',
-  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, dz.test, rd.test, cp.test, lr.test, dbCap.test, fpUpp.test, schol.test, cryst.test, args.test, hi.test,
+  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, dz.test, rd.test, essMain.test, cp.test, lr.test, dbCap.test, fpUpp.test, schol.test, cryst.test, args.test, hi.test,
   'scripts/net-medical-expenses.test.mjs',
   'scripts/foreign-income.test.mjs',
   'scripts/part-year-resident.test.mjs',
