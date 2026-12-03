@@ -15,7 +15,7 @@ use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Dump, Json};
 use crate::rates_register::{posix_rel, rate_tables};
-use num_bigint::BigInt;
+use num_bigint::{BigInt, Sign};
 use regex::Regex;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashMap};
@@ -401,8 +401,10 @@ fn keyword_value_ok(key: &str, value: &Json) -> Option<bool> {
             Some("object" | "array" | "string" | "integer")
         ),
         "format" => value.as_str() == Some("date"),
-        "enum" | "allOf" => matches!(value, Json::Array(_)),
-        "minLength" | "minimum" | "minItems" => matches!(value, Json::Int(_)),
+        "enum" => matches!(value, Json::Array(_)),
+        "allOf" => matches!(value, Json::Array(rules) if !rules.is_empty()),
+        "minimum" => matches!(value, Json::Int(_)),
+        "minLength" | "minItems" => matches!(value, Json::Int(n) if n.sign() != Sign::Minus),
         "required" => {
             matches!(value, Json::Array(keys) if keys.iter().all(|k| k.as_str().is_some()))
         }

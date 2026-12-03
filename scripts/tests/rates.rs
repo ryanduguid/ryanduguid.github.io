@@ -1021,7 +1021,7 @@ fn announced_measures_classification_and_errors_are_enforced() {
              Measure A,Budget 2026-27,1 July 2027,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,Consult,2026-10-15,https://consult.treasury.gov.au/c2026-1\n\
              Measure B,Budget 2026-27,1 July 2027,ATO-reported bill,Bill 2026,,,2026-11-20,https://www.ato.gov.au/a,scope,note,Before Senate,2026-11-16,https://www.aph.gov.au/b1\n\
              Measure C,Budget 2026-27,1 July 2026,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",2026-09-15,https://www.legislation.gov.au/C2026A00086/latest/text\n\
-             Measure D,MYEFO 2025-26,1 July 2025,ATO-reported legislation: earlier application,Instrument,,,2026-11-13,https://www.ato.gov.au/a,scope,note,\"F2026L00831, registered 26 June 2026\",2026-06-26,https://www.legislation.gov.au/F2026L00831/latest/\n"
+             Measure D,MYEFO 2025-26,1 July 2025,ATO-reported legislation: earlier application,Instrument,,,2026-11-13,https://www.ato.gov.au/a,scope,note,\"Other;  F2026L00831, registered 26 June 2026 \",2026-06-26,https://www.legislation.gov.au/F2026L00831/latest/\n"
         ),
     )
     .unwrap();
@@ -1361,6 +1361,12 @@ fn schema_preflight_rejects_unenforced_keywords_and_values_in_unvisited_branches
         (r#""properties": []"#, Json::Object(Vec::new())),
         (r#""enum": "abc""#, s("abc")),
         (r#""title": 1"#, s("abc")),
+        (r#""minLength": -1"#, s("abc")),
+        (
+            r#""type": "array", "minItems": -1"#,
+            Json::Array(Vec::new()),
+        ),
+        (r#""allOf": []"#, s("abc")),
         (r#""pattern": "[""#, s("abc")),
         (r#""allOf": [{"then": {}}]"#, s("abc")),
     ] {
@@ -1415,6 +1421,7 @@ fn committed_schema_rejects_negated_enactment_and_impossible_dates() {
     for stage in [
         "Act No. 59 of 2026, Royal Assent 30 June 2026; F2026L00789 registered 25 June 2026",
         "F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026",
+        "Other;  Act No. 86 of 2026, Royal Assent 15 September 2026 ",
     ] {
         assert_eq!(with("bill_stage", stage), Vec::<String>::new(), "{stage}");
     }
