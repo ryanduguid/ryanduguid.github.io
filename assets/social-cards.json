@@ -6,7 +6,7 @@
       "Australian accountants"
     ],
     "host": "duguid.com.au",
-    "output": "social-card-site-20261123.png",
+    "output": "social-card-site-20261204.png",
     "alt": "OLED register card: Tools for Australian accountants"
   },
   "tools": {
@@ -16,7 +16,7 @@
       "show their working."
     ],
     "host": "duguid.com.au/tools/",
-    "output": "social-card-tools-20261123.png",
+    "output": "social-card-tools-20261204.png",
     "alt": "OLED register card: Accounting checks that show their working."
   },
   "evaluations": {
@@ -27,7 +27,7 @@
       "Visible limits."
     ],
     "host": "duguid.com.au/evaluate/",
-    "output": "social-card-evaluations-20261104b.png",
+    "output": "social-card-evaluations-20261204.png",
     "alt": "OLED register card: Fictional inputs. Expected results. Visible limits."
   },
   "rates": {
@@ -37,7 +37,7 @@
       "sources, and review dates."
     ],
     "host": "duguid.com.au/rates/",
-    "output": "social-card-rates-20261104b.png",
+    "output": "social-card-rates-20261204.png",
     "alt": "OLED register card: Australian rates, sources, and review dates."
   },
   "evidence": {
@@ -47,7 +47,7 @@
       "releases, and tests."
     ],
     "host": "duguid.com.au/evidence/",
-    "output": "social-card-evidence-20261104b.png",
+    "output": "social-card-evidence-20261204.png",
     "alt": "OLED register card: Claims linked to sources, releases, and tests."
   },
   "calculators": {
@@ -57,7 +57,7 @@
       "and tax calculators."
     ],
     "host": "duguid.com.au/tools/business-calculators/",
-    "output": "social-card-calculators-20261128.png",
+    "output": "social-card-calculators-20261204.png",
     "alt": "OLED register card: Australian business and tax calculators."
   },
   "individual-tax": {
@@ -67,7 +67,7 @@
       "pay and super tools."
     ],
     "host": "duguid.com.au/tools/individual-tax/",
-    "output": "social-card-individual-tax-20261123.png",
+    "output": "social-card-individual-tax-20261204.png",
     "alt": "OLED register card: Australian income tax, pay and super tools."
   },
   "depreciation": {
@@ -77,7 +77,7 @@
       "lives in LI 2025/20."
     ],
     "host": "duguid.com.au/tools/depreciation-rates/",
-    "output": "social-card-depreciation-20261123.png",
+    "output": "social-card-depreciation-20261204.png",
     "alt": "OLED register card: 7,430 ATO effective lives in LI 2025/20."
   },
   "questions": {
@@ -87,7 +87,7 @@
       "accounting questions."
     ],
     "host": "duguid.com.au/tools/accounting-questions/",
-    "output": "social-card-questions-20261123.png",
+    "output": "social-card-questions-20261204.png",
     "alt": "OLED register card: 100 Australian accounting questions."
   }
 }

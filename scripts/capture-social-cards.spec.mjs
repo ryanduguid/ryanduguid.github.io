@@ -10,15 +10,15 @@ import { expect, test } from '@playwright/test';
 import { renderSocialCards } from './render-social-cards.mjs';
 
 const OUTPUTS = [
-  'social-card-site-20261123.png',
-  'social-card-tools-20261123.png',
-  'social-card-evaluations-20261104b.png',
-  'social-card-rates-20261104b.png',
-  'social-card-evidence-20261104b.png',
-  'social-card-calculators-20261128.png',
-  'social-card-individual-tax-20261123.png',
-  'social-card-depreciation-20261123.png',
-  'social-card-questions-20261123.png',
+  'social-card-site-20261204.png',
+  'social-card-tools-20261204.png',
+  'social-card-evaluations-20261204.png',
+  'social-card-rates-20261204.png',
+  'social-card-evidence-20261204.png',
+  'social-card-calculators-20261204.png',
+  'social-card-individual-tax-20261204.png',
+  'social-card-depreciation-20261204.png',
+  'social-card-questions-20261204.png',
 ];
 
 test('renders all contextual social cards reproducibly without touching assets', async ({ browser }) => {
