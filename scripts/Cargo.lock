@@ -330,8 +330,10 @@ name = "duguid-site-tools"
 version = "1.0.0"
 dependencies = [
  "ab_glyph_rasterizer",
+ "base64",
  "fancy-regex",
  "flate2",
+ "getrandom 0.4.3",
  "htmd",
  "html5ever",
  "jiff",
@@ -356,6 +358,7 @@ dependencies = [
  "unicode-normalization",
  "ureq",
  "url",
+ "windows-sys",
  "wuff",
 ]
 

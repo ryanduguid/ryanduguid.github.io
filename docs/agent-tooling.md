@@ -92,13 +92,14 @@ static site has neither.
 
 ## Search Console MCP and CLI
 
-The local Search Console reader is documented in
-`.agents/tools/search-console/README.md`. It is locked to
+The local Search Console reader is implemented in Rust (`site-tools search_console`)
+and documented in `.agents/tools/search-console/README.md`. It is locked to
 `sc-domain:duguid.com.au`, exposes only 3 read methods through shared MCP
-and CLI handlers, and validates request bounds before loading a credential or
-contacting Google. A committed uv script lock fixes direct and transitive
-dependency versions and hashes. Authentication and logout are explicit CLI
-actions, never MCP tools.
+and CLI handlers (with zero-argument `site-tools search_console` starting the
+stdio JSON-RPC 2.0 MCP server), and validates request bounds before loading a
+credential or contacting Google. `scripts/Cargo.lock` locks direct and
+transitive dependency versions and checksums. Authentication (`auth`) and
+`logout` are explicit CLI actions, never MCP tools.
 
 Do not inspect, display, commit or upload OAuth material or stored credentials.
 Search Console read results may appear only in the current MCP conversation or
