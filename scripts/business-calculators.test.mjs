@@ -892,6 +892,14 @@ Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`
   excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
   taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
 const tofaAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+Object.assign(INPUTS, { cgtRolloverAmounts: (x) => calculations.cgtRolloverInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { cgtRolloverAmounts: { cost_base: 'cost base', reduced_cost_base: 'reduced cost base',
+  disregarded_capital_gain: 'disregarded capital gain', disregarded_capital_loss: 'disregarded capital loss',
+  capital_gain: 'capital gain', remaining_capital_gain: 'remaining capital gain', amount_incurred: 'amount incurred',
+  capital_gain_at_period_end: 'capital gain at period end', shares_cost_base: 'shares cost base',
+  shares_reduced_cost_base: 'shares reduced cost base', cost_base_per_share: 'cost base per share',
+  reduced_cost_base_per_share: 'reduced cost base per share' } });
 Object.assign(INPUTS, { tofaAmounts: (x) => calculations.tofaInputsText(x, tofaAud) });
 Object.assign(ENGINE_LABELS, { tofaAmounts: { provided: 'provided', received: 'received', overall_gain_or_loss: 'overall gain or loss',
   first_income_year_amount: 'first income year', rate_of_return_per_interval: (v) => `rate of return ${v} per interval`,
@@ -1400,6 +1408,7 @@ Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferre
 
 const htbConfirmed = Object.fromEntries(calculations.HELP_TO_BUY_FACTS.map(([key]) => [`fact-${key.replaceAll('_', '-')}`, 'yes']));
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { cgtRolloverAmounts: (f) => [calculations.cgtRolloverFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')] });
 
 for (const [page, { function: name, rows: [first] }] of Object.entries(shownCases)) {
@@ -10573,4 +10582,154 @@ test('the TOFA accruals page states the sections it applies and what it leaves o
     'section 230-455(5)', 'any of the limits of section 230-455(2) to (4)', 'Division 16E of Part III', 'section 230-450',
     'sections 230-465 to 230-481', 'running balancing adjustments (section 230-175)', 'section 230-100(4)(c)'])
     assert.ok(html.includes(words), words);
+});
+
+// ITAA 1997 Subdivisions 126-A, 152-E and 122-A (Compilation No. 268), read 1 December 2026.
+const ROLLOVER_CODES = ['not_available', 'pre_cgt', 'facts_invalid', 'rollover_invalid'];
+
+test('the CGT roll-overs engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./cgt-rollover-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at fb4f1cf/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 66);
+  assert.equal(cases.length, 506);
+  let refused = 0;
+  const seen = new Set();
+  for (const { source, call, refused: code, message, ...want } of cases) {
+    let got;
+    try {
+      const { warnings: _w, authority: _a, shares_authority: _sa, company_authority: _ca, ...rest } = calculations.cgtRollover(call);
+      got = rest;
+    } catch (e) {
+      got = { refused: e.code, message: e.message };
+    }
+    if (code) {
+      refused += 1;
+      seen.add(code);
+    }
+    const expected = code ? { refused: code, message: code.startsWith('cgt_') ? message : got.message } : want;
+    assert.deepStrictEqual(got, expected, source);
+  }
+  assert.equal(refused, 329);
+  for (const code of ROLLOVER_CODES) assert.ok(seen.has(`cgt_rollover.${code}`), code);
+});
+
+const mbCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'marriage_breakdown', year, scope_confirmed: true,
+  facts: { transferor: 'individual', event: 'A1', event_date: '2025-11-03', basis: 'court_order', trading_stock: false,
+    transferor_acquired: '2012-05-14', cost_base: '10000.00', reduced_cost_base: '10000.00', asset_class: 'ordinary', ...facts },
+});
+const sbCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'small_business', year, scope_confirmed: true,
+  facts: { basic_conditions_met: true, capital_gain: '25000.00', disregarded: '20000.00', last_cgt_event: '2025-09-30', ...facts },
+});
+const coCall = (facts = {}, year = '2025-26') => ({
+  rollover: 'wholly_owned_company', year, scope_confirmed: true,
+  facts: { transferor: 'individual', case: 'asset', conditions_met: true, event_date: '2026-02-01', shares: 3,
+    assets: [{ label: 'Land', acquired: '2018-03-01', asset_class: 'ordinary', cost_base: '100.00', reduced_cost_base: '50.00',
+      market_value: '200.00', precluded: false }], ...facts },
+});
+
+test('CGT roll-overs checks warnings, authorities, signed nil, earnout bounds and half-cent share rounding', () => {
+  // Creation case: company transferor emits company/trustee warning; individual emits none.
+  const d1Ind = calculations.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+    facts: { transferor: 'individual', event: 'D1', event_date: '2025-11-03', basis: 'court_order', expenditure: '500.00' } });
+  assert.deepEqual([d1Ind.warnings, d1Ind.asset_class, d1Ind.amounts], [[], 'ordinary', { cost_base: '500.00', reduced_cost_base: '500.00' }]);
+  const f1Co = calculations.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+    facts: { transferor: 'company', event: 'F1', event_date: '2025-11-03', basis: 'court_order', expenditure: '-0.00' } });
+  assert.equal(f1Co.warnings.length, 1);
+  assert.match(f1Co.warnings[0], /s 126-15\(2\) to \(4\)/);
+  assert.equal(f1Co.amounts.cost_base, '-0.00');
+
+  // Disposal case with pre-1999-09-21 acquisition and trustee transferor carries all 3 marriage_breakdown warnings; loss disregarded.
+  const idx = calculations.cgtRollover(mbCall({ transferor: 'trustee', transferor_acquired: '1999-09-21', capital_proceeds: '8000.00',
+    reduced_cost_base: '9000.00' }));
+  assert.equal(idx.warnings.length, 3);
+  assert.deepEqual([idx.amounts.disregarded_capital_gain, idx.amounts.disregarded_capital_loss], ['0.00', '1000.00']);
+
+  // Small business: 29 Feb leap-day anniversary rolls to 1 March in non-leap years; earnout extension capped vs 2y.
+  const leap = calculations.cgtRollover(sbCall({ last_cgt_event: '2024-02-29' }, '2023-24'));
+  assert.deepEqual(leap.replacement_asset_period, { from: '2023-03-01', to: '2026-03-01' });
+  assert.equal(leap.warnings.length, 3);
+  const earnShort = calculations.cgtRollover(sbCall({ earnout_latest_due: '2026-06-30' }));
+  assert.equal(earnShort.replacement_asset_period.to, '2027-09-30');
+  const earnLong = calculations.cgtRollover(sbCall({ earnout_latest_due: '2028-06-30' }));
+  assert.equal(earnLong.replacement_asset_period.to, '2028-12-30');
+  const fullRep = calculations.cgtRollover(sbCall({ replacement_assets: [
+    { label: 'Shop', date: '2025-09-30', first_element_cost_base: '407', qualifies: true },
+    { label: 'Fitout', date: '2026-01-15', first_element_cost_base: '20000', fourth_element_expenditure: '500', qualifies: true },
+  ] }));
+  assert.deepEqual([fullRep.cgt_event, fullRep.amounts.capital_gain_at_period_end, fullRep.replacement_assets[0].amount_incurred,
+    fullRep.warnings.length], [null, '0.00', '407', 2]);
+  const j5 = calculations.cgtRollover(sbCall({ replacement_assets: [
+    { label: 'Other', date: '2026-01-15', first_element_cost_base: '30000.00', qualifies: false },
+  ] }));
+  assert.deepEqual([j5.cgt_event, j5.amounts.capital_gain_at_period_end, j5.warnings.length], ['J5', '20000.00', 3]);
+
+  // Wholly-owned company: half-cent per-share rounding ($1.00 / 3 = $0.33; $2.00 / 3 = $0.67), reduced floored at 0.00, 1999 indexation + precluded + proceeds warnings.
+  const coTie = calculations.cgtRollover(coCall({ liabilities: '-0.00', assets: [
+    { label: 'L1', acquired: '1999-09-21', asset_class: 'ordinary', cost_base: '1.00', reduced_cost_base: '2.00',
+      market_value: '5.00', precluded: false, capital_proceeds: '-0.00' },
+  ] }));
+  assert.deepEqual([coTie.amounts.cost_base_per_share, coTie.amounts.reduced_cost_base_per_share], ['0.33', '0.67']);
+  assert.equal(coTie.warnings.length, 3);
+  const coFloor = calculations.cgtRollover(coCall({ case: 'business', shares: 2, liabilities: '80.00', assets: [
+    { label: 'Stock', acquired: '2020-01-01', asset_class: 'ordinary', cost_base: '20.00', reduced_cost_base: '20.00',
+      market_value: '20.00', precluded: true },
+    { label: 'Land', acquired: '2020-01-01', asset_class: 'ordinary', cost_base: '80.00', reduced_cost_base: '10.00',
+      market_value: '100.00', precluded: false },
+  ] }));
+  assert.deepEqual([coFloor.amounts.shares_cost_base, coFloor.amounts.shares_reduced_cost_base, coFloor.warnings.length], ['20.00', '0.00', 2]);
+  assert.throws(() => calculations.cgtRollover(coCall({ liabilities: '100.01' })), { code: 'cgt_rollover.not_available' });
+  assert.throws(() => calculations.cgtRollover(coCall({ assets: [
+    { label: 'L1', acquired: '1985-09-19', asset_class: 'ordinary', cost_base: '100', reduced_cost_base: '100', market_value: '100', precluded: false },
+  ] })), { code: 'cgt_rollover.pre_cgt' });
+  assert.throws(() => calculations.cgtRollover(mbCall({ event: 'B1', title_passes: false })), { code: 'cgt_rollover.not_available' });
+});
+
+const cgtRoAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const cgtRoForm = () => formDefaults(calculatorInclude('cgt-rollover'));
+const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...cgtRoForm(), ...more })[name] ?? '', cgtRoAud);
+
+test('the CGT roll-overs page opens on its worked example and handles every branch and table', () => {
+  const html = calculatorInclude('cgt-rollover');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const result = cgtRoPage();
+  assert.deepEqual([result.inputs, result.rows.map((r) => r.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.match(html.match(/<input[^>]*/)[0], /name="rollover"/);
+
+  // Marriage breakdown: agreement basis, B1 event, creation event, and no proceeds.
+  const b1 = cgtRoPage({ 'mb-event': 'B1', 'mb-basis': 'financial_agreement', 'mb-proceeds': '', 'mb-cost-base': '-0.00',
+    'mb-reduced-cost-base': '0.00' });
+  assert.deepEqual([b1.rows.length, b1.rows[0][1]], [5, '$0.00']);
+  const d2 = cgtRoPage({ 'mb-event': 'D2', 'mb-basis': 'arbitral_award' });
+  assert.equal(d2.rows.length, 5);
+  assert.match(d2.inputs, /expenditure \$500\.00$/);
+
+  // Small business: default replacement assets (J6), with earnout + no replacement assets (nil tables).
+  const sb = cgtRoPage({ rollover: 'small_business' });
+  assert.equal(sb.tables.replacement.length, 2);
+  assert.equal(sb.rows[4][1], 'CGT event J6 on 2027-09-30');
+  const sbEmpty = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': '\n', 'sb-earnout-due': '2028-06-30' });
+  assert.deepEqual([sbEmpty.tables, sbEmpty.rows[4][1]], [undefined, 'Not worked: no replacement assets stated']);
+  assert.match(sbEmpty.inputs, /earnout due 2028-06-30; 0 replacement assets/);
+  const sbOne = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop | 2026-03-01 | 20000 | | | yes' });
+  assert.equal(sbOne.rows[4][1], 'No CGT event J5 or J6 (disregarded gain met)');
+  assert.match(sbOne.inputs, /; 1 replacement asset$/);
+
+  // Wholly-owned company: business (precluded + non-precluded) and single asset with proceeds.
+  const coBiz = cgtRoPage({ rollover: 'wholly_owned_company' });
+  assert.equal(coBiz.tables.company.length, 4);
+  assert.equal(coBiz.tables.company[0][1], 'Precluded');
+  const coAsset = cgtRoPage({ rollover: 'wholly_owned_company', 'co-case': 'asset', 'co-shares': '1', 'co-liabilities': '',
+    'co-assets': 'Land | 2018-03-01 | ordinary | 300000.00 | 300000.00 | 400000.00 | no | 400000.00' });
+  assert.deepEqual([coAsset.tables.company[0][5], coAsset.rows[5][1]], ['$100,000.00', '$100,000.00']);
+  assert.match(coAsset.inputs, /; 1 share; 1 asset$/);
+
+  // Out-of-scope note coverage on the HTML page and short line defaults.
+  assert.throws(() => cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop' }), { code: 'cgt_parcels.fact_invalid' });
+  assert.throws(() => cgtRoPage({ rollover: 'wholly_owned_company', 'co-assets': 'Land' }), { code: 'cgt_parcels.fact_invalid' });
+  for (const words of ['Compilation No. 268', 'read 1 December 2026', 'Subdivision 126-A', 'Subdivision 152-E', 'Subdivision 122-A',
+    'Subdivision 122-B', 'Subdivision 124-M scrip for scrip', 'Division 615 business restructures', 'CGT event J2']) {
+    assert.ok(html.includes(words), words);
+  }
 });

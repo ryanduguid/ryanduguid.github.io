@@ -251,6 +251,15 @@ cgt-concessions:
     url: /tools/accounting-questions/company-compliance/
   - label: Investments and NSW questions
     url: /tools/accounting-questions/investments-local/
+cgt-rollover:
+  - label: Small business CGT concessions checker
+    url: /tools/business-calculators/cgt-concessions/
+  - label: Capital gains tax calculator
+    url: /tools/business-calculators/cgt/
+  - label: Companies and trusts questions
+    url: /tools/accounting-questions/company-compliance/
+  - label: Investments and NSW questions
+    url: /tools/accounting-questions/investments-local/
 staff:
   - label: Super guarantee rate history
     url: /rates/super-guarantee/

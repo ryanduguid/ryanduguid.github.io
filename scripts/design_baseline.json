@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "198ae9c88dec381926177c1543237689653c48c6e2dbb9cbbd9f064ddd0d854e"
+      "9178dd054b447b3cda30ea09c9a2cca010ae085a1b5b19111cb23d0662a69f7c"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -39,7 +39,7 @@
       "58a9145793be4bf0f6a0a14bac408aedc6a3e079412c23da21984fe38042c532"
     ],
     "index.html": [
-      "f3f00592fc31c30ab81c85a060b865bd40f30b4ce80b6c1536b70b3c38077933"
+      "fd0e7cb4ce5592f1a01c19b44d170aa1445e62b0dde367818317cf05dd4dd075"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -157,6 +157,9 @@
     ],
     "tools/business-calculators/cgt-concessions/index.html": [
       "ec639067667e6f56119264fb033dc4c9e15683696d89f7adc715d1778f250773"
+    ],
+    "tools/business-calculators/cgt-rollover/index.html": [
+      "a65ca23e5e2d8376de8fd0f4d3d13ebfd540a8c4432902c903a93eb9336251b8"
     ],
     "tools/business-calculators/cgt/index.html": [
       "a934b17de422b0e83b4539fa4da83a7efe5059f75a6b9f0c9a003150a5b3c70e"
@@ -509,7 +512,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "79146fe7732e3423c556b61df67739d845d4d2c10f4044650652cc29fff4d599"
+    "sitemap.xml": "010a9f5ca600f12d2899dfa79dcc17a58c096f97e00e3ab9b25ae52a97e8bf83"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
