@@ -1033,3 +1033,22 @@ pub fn social_card(id: &str) -> &'static SocialCard {
         .find(|card| card.id == id)
         .expect("a configured card")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn section_card_builds_runtime_social_card() {
+        let card = section_card(
+            std::hint::black_box(("id", "Label")),
+            std::hint::black_box(&["Heading"]),
+            std::hint::black_box(("host", "out.png")),
+        );
+        assert_eq!(card.id, "id");
+        assert_eq!(card.label, "Label");
+        assert_eq!(card.heading, &["Heading"]);
+        assert_eq!(card.host, "host");
+        assert_eq!(card.output, "out.png");
+    }
+}

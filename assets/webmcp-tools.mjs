@@ -84,8 +84,9 @@ function checked(value, schema, name) {
     }
     for (const [key, item] of Object.entries(value)) checked(item, properties[key], key);
   } else if (schema.type === 'array') {
-    if (!Array.isArray(value) || value.length > (schema.maxItems ?? 0)) {
-      throw new Error(`${name} must be a list of at most ${schema.maxItems} items.`);
+    const limit = schema.maxItems ?? 0;
+    if (!Array.isArray(value) || value.length > limit) {
+      throw new Error(`${name} must be a list of at most ${limit} items.`);
     }
     for (const item of value) checked(item, /** @type {Schema} */ (schema.items), name);
   } else if (schema.type === 'boolean') {

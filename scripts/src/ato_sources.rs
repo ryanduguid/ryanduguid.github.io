@@ -1618,6 +1618,17 @@ pub fn save_results(
     Ok(())
 }
 
+fn reset_baseline_mtime(file: &Path) -> Result<(), String> {
+    if !file.exists() {
+        return Ok(());
+    }
+    std::fs::File::options()
+        .write(true)
+        .open(file)
+        .and_then(|f| f.set_modified(SystemTime::UNIX_EPOCH))
+        .map_err(|e| node::fs_error(&e, "utime", file))
+}
+
 /// 1 when a page could not be read; 2 when every other page the run took was read and a
 /// page changed substantively, is a dead link (HTTP 404 or 410), needs answers or rate rows
 /// rechecked or a cited URL moved permanently, so the scheduled task raises the issue
@@ -1910,13 +1921,7 @@ pub fn sweep_with(
     // epoch puts it first in the next run's turn after the watched and new pages.
     for url in standing_findings(&findings) {
         let file = Path::new(&baseline).join(baseline_file(url));
-        if file.exists() {
-            std::fs::File::options()
-                .write(true)
-                .open(&file)
-                .and_then(|f| f.set_modified(SystemTime::UNIX_EPOCH))
-                .map_err(|e| node::fs_error(&e, "utime", &file))?; // LCOV_EXCL_LINE: cannot run in a passing suite: the file was rewritten earlier in this run
-        }
+        reset_baseline_mtime(&file)?;
     }
     for Move { url, target, .. } in &findings.moves {
         node::log(&format!("moved: {url} -> {target}"), false);
@@ -1950,4 +1955,17 @@ pub fn run(args: &[String]) -> Result<u8, String> {
         node::log(&message, true);
         1
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn baseline_timestamp_skips_missing_files_and_reports_unwritable_paths() {
+        let directory = tempfile::tempdir().unwrap();
+        reset_baseline_mtime(&directory.path().join("absent.txt")).unwrap();
+        let error = reset_baseline_mtime(directory.path()).unwrap_err();
+        assert!(error.contains("utime"), "{error}");
+    }
 }

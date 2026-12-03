@@ -695,12 +695,9 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     let event = host.event();
     if flags.contains(&"--ci-metadata-only") {
         if offline || ci {
-            let crate::pyargs::Parsed::Exit(code) =
-                PARSER.error("--ci-metadata-only cannot be combined with site-check modes")
-            else {
-                unreachable!()
-            };
-            return Ok(code);
+            return Ok(
+                PARSER.usage_error("--ci-metadata-only cannot be combined with site-check modes")
+            );
         }
         let selected = ci_metadata_only(event.as_deref(), host.git());
         host.say(if selected { "true\n" } else { "false\n" });
@@ -755,4 +752,16 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
 
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     main_with(root, args, &mut System::new(root))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::paragraph_spans;
+
+    #[test]
+    fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
+        let source: Vec<char> = "<p>cost</p>".chars().collect();
+        assert_eq!(paragraph_spans(&source, "<p>cost</p>"), Some(vec![(3, 7)]));
+        assert_eq!(paragraph_spans(&source, "<p>date</p>"), None);
+    }
 }
