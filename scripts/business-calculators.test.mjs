@@ -938,6 +938,27 @@ Object.assign(ENGINE_LABELS, { payrollMonthlyAmounts: {
   mental_health_levy_primary: (v) => `primary mental health levy ${ptgAud(v)}`,
   mental_health_levy_additional: (v) => `additional mental health levy ${ptgAud(v)}`,
   total: (v) => `total payable ${ptgAud(v)}` } });
+Object.assign(INPUTS, { payrollReconcileAmounts: (x) => calculations.payrollReconcileInputsText(x, tofaAud) });
+Object.assign(ENGINE_LABELS, { payrollReconcileAmounts: {
+  australian_deduction: (v) => `deduction on Australian wages ${tofaAud(Number(v))}`,
+  deduction: (v) => `jurisdiction deduction ${tofaAud(Number(v))}`,
+  taxable_amount: (v) => `taxable amount ${tofaAud(Number(v))}`,
+  payroll_tax: (v) => `payroll tax ${tofaAud(Number(v))}`,
+  mental_health_and_wellbeing_surcharge: (v) => `mental health surcharge ${tofaAud(Number(v))}`,
+  covid_19_debt_temporary_surcharge: (v) => `COVID-19 debt surcharge ${tofaAud(Number(v))}`,
+  tax_at_lower_rate: (v) => `lower-rate tax ${tofaAud(Number(v))}`,
+  tax_at_higher_rate: (v) => `higher-rate tax ${tofaAud(Number(v))}`,
+  mental_health_levy_primary: (v) => `primary levy ${tofaAud(Number(v))}`,
+  mental_health_levy_additional: (v) => `additional levy ${tofaAud(Number(v))}`,
+  total: (v) => `annual liability ${tofaAud(Number(v))}`,
+  periodic_tax: (v) => `periodic tax ${tofaAud(Number(v))}`,
+  adjustment_payable: (v) => `adjustment payable ${tofaAud(Number(v))}`,
+  adjustment_refund: (v) => `adjustment refund ${tofaAud(Number(v))}`,
+  annual_levy_amount: (v) => `annual levy ${tofaAud(Number(v))}`,
+  periodic_levy: (v) => `periodic levy ${tofaAud(Number(v))}`,
+  levy_adjustment_payable: (v) => `levy payable ${tofaAud(Number(v))}`,
+  levy_adjustment_refund: (v) => `levy refund ${tofaAud(Number(v))}`,
+} });
 
 for (const [page, { function: name, peer, rows }] of Object.entries(shownCases)) {
   if (peer) {
@@ -1450,6 +1471,7 @@ const hgFamilyConfirmed = Object.fromEntries([...calculations.HOME_GUARANTEE_FAM
 Object.assign(FORM_CALLS, { payrollGroupAmounts: (f) => [calculations.payrollGroupFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cgtRolloverAmounts: (f) => [calculations.cgtRolloverFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { payrollMonthlyAmounts: (f) => [calculations.payrollMonthlyFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { payrollReconcileAmounts: (f) => [calculations.payrollReconcileFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { tofaAmounts: (f) => [calculations.tofaFormInput((name) => f[name] ?? '')],
   smsfMemberAllocationAmounts: (f) => [calculations.smsfMemberAllocationFormInput((name) => f[name] ?? '')] });
 
@@ -11262,4 +11284,99 @@ test('the SMSF member allocation page cites live legislation and states its boun
   for (const words of ['regulation 5.03(2), Schedule 7', 'regulation 6.01(2)', 'section 26(1)(a)', 'section 295-160',
     '295-385', '295-390', '307-80', 'read 1 December 2026', 'exception-to-minimum-pension-payment-requirements',
     'up to 30 member accounts', 'aged 64 or over on 1 July']) assert.ok(html.includes(words), words);
+});
+
+// Annual payroll tax reconciliation across all 8 Australian jurisdictions, ported from
+// ryanduguid/australian-accounting main (1c62498c) payroll-tax command.
+const prAud = (value) => Number(value).toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const prRefusal = (call) => { try { calculations.payrollTaxReconcile(call); return null; } catch (e) { return e.code; } };
+
+test('the annual payroll tax reconciliation engine agrees with australian-accounting on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-reconcile-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 1c62498c/);
+  assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length],
+    [728, 109, 63]);
+  const codes = new Set();
+  for (const { source, call, refused, message, command: _command, ...want } of cases) {
+    if (refused) {
+      codes.add(refused);
+      assert.equal(prRefusal(call), refused, source);
+      if (refused.startsWith('payroll_tax.')) assert.throws(() => calculations.payrollTaxReconcile(call), { message }, source);
+      continue;
+    }
+    assert.deepEqual(calculations.payrollTaxReconcile(call), want, source);
+  }
+  for (const code of ['jurisdiction_invalid', 'grouped', 'part_year', 'wages_conflict']) {
+    assert.ok(codes.has(`payroll_tax.${code}`), code);
+  }
+});
+
+test('SA phased rates and zero-wage reconciliations follow AA Decimal and s 83 rules', () => {
+  for (const [wages, rate] of [
+    ['1500000.04', '9.90E-9'],
+    ['1500000.40', '9.90E-8'],
+    ['1500004.04', '9.9990E-7'],
+    ['1500010.00', '0.000002475'],
+    ['1500010.10', '0.00000249975'],
+  ]) {
+    const r = calculations.payrollTaxReconcile({
+      jurisdiction: 'sa', taxable_wages: wages, australian_wages: wages,
+      group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true,
+    });
+    assert.equal(r.rates.rate, rate, wages);
+  }
+  const qldZero = calculations.payrollTaxReconcile({
+    jurisdiction: 'qld', taxable_wages: '0.00', australian_wages: '0.00',
+    group_member: false, employed_all_year: true, periodic_tax: '500.00', periodic_levy: '25.00',
+    year: '2026-27', scope_confirmed: true,
+  });
+  assert.deepEqual([qldZero.amounts.adjustment_refund, qldZero.amounts.levy_adjustment_refund], ['500.00', '25.00']);
+});
+
+test('the annual payroll tax reconciliation page opens on Victoria and covers all 8 jurisdictions', () => {
+  const html = calculatorInclude('payroll-tax-reconcile');
+  assert.match(html.match(/<input[^>]*/)[0], /id="ptr-taxable-wages"/);
+  const fields = formDefaults(html);
+  assert.deepEqual(FORM_CALLS.payrollReconcileAmounts(fields), shownCases['payroll-tax-reconcile'].rows[0].call);
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const open = calculations.payrollTaxReconcileResult((name) => fields[name] ?? '', prAud);
+  assert.deepEqual([open.inputs, open.rows.map((row) => row.join('|')).join(';'), String(open.principal), open.note], example);
+  const page = (more) => calculations.payrollTaxReconcileResult((name) => ({ ...fields, ...more })[name] ?? '', prAud);
+  const over = page({ 'periodic-tax': '190000.00', 'other-refunds': '5000.00' });
+  assert.equal(over.principal, over.rows.findIndex(([k]) => k === 'Adjustment refund'));
+  assert.equal(over.rows[over.principal][1], '$700.00');
+  const vicReg = page({ 'regional-employer': 'yes', 'periodic-tax': '45000.00' });
+  assert.match(vicReg.inputs, /regional employer/);
+  assert.equal(vicReg.rows[vicReg.principal][1], '$1,075.00');
+  const qld = page({ jurisdiction: 'qld', 'taxable-wages': '1356789.00', 'australian-wages': '1789776.00',
+    'periodic-tax': '20000.00', 'periodic-levy': '10.00' });
+  assert.equal(qld.rows.find(([k]) => k === 'Levy adjustment refund')[1], '$10.00');
+  assert.match(qld.note, /ss 30 and 31 and 43J to 43K/);
+  assert.equal(calculations.payrollReconcileFormInput((k) => ({ ...fields, jurisdiction: 'qld', 'periodic-levy': '' })[k] ?? '').periodic_levy, '0.00');
+  assert.equal(page({ jurisdiction: 'qld', 'periodic-levy': '' }).rows.find(([k]) => k === 'Periodic levy paid or payable')[1], '$0.00');
+  assert.equal(page({ jurisdiction: 'nsw', 'other-refunds': '' }).rows.find(([k]) => k === 'Adjustment refund')[1], '$16,500.00');
+  assert.match(page({ jurisdiction: 'wa', 'periodic-tax': '7000.00' }).note, /WA\) s 16/);
+  assert.match(page({ jurisdiction: 'act', 'taxable-wages': '3000000.00', 'australian-wages': '3000000.00',
+    'periodic-tax': '84355.01' }).note, /under \$20\.00/);
+  const tasAnnual = page({ jurisdiction: 'tas', 'taxable-wages': '2400000.00', 'australian-wages': '2400000.00', 'periodic-tax': '' });
+  assert.equal(tasAnnual.rows[tasAnnual.principal][0], 'Total annual liability');
+  assert.equal(tasAnnual.rows.find(([k]) => k === 'Tax at lower rate (4%)')[1], '$30,000.00');
+  assert.doesNotMatch(html.match(/<input[^>]*id="ptr-periodic-tax"[^>]*>/)[0], /\brequired\b/);
+  const qldAnnual = page({ jurisdiction: 'qld', 'periodic-tax': '' });
+  assert.equal(qldAnnual.rows[qldAnnual.principal][0], 'Total annual liability');
+  assert.throws(() => page({ jurisdiction: 'qld', 'periodic-tax': '', 'periodic-levy': '5.00' }), { code: 'input.field_unknown' });
+  assert.throws(() => page({ 'group-member': 'yes' }), { code: 'payroll_tax.grouped' });
+  assert.throws(() => page({ 'employed-all-year': 'no' }), { code: 'payroll_tax.part_year' });
+  assert.match(calculations.payrollReconcileInputsText(
+    { jurisdiction: 'nz', year: '2026-27', group_member: true, employed_all_year: false, taxable_wages: '1', australian_wages: '1' },
+    prAud), /^nz, 2026-27, group member, part-year wages/);
+});
+
+test('the annual payroll tax reconciliation page cites all 8 Acts and current review date', () => {
+  const html = calculatorInclude('payroll-tax-reconcile');
+  for (const words of ['read 2 December 2026', 'Payroll Tax Act 2007</em> (NSW)', 'Payroll Tax Act 2007</em> (Vic)',
+    'Payroll Tax Act 1971</em> (Qld)', 'Pay-roll Tax Assessment Act 2002</em> (WA)', 'Payroll Tax Act 2009</em> (SA)',
+    'Payroll Tax Act 2008</em> (Tas)', 'Payroll Tax Act 2011</em> (ACT)', 'DI2026-151', 'Payroll Tax Act 2009</em> (NT)']) {
+    assert.ok(html.includes(words), words);
+  }
 });

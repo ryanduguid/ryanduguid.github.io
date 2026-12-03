@@ -762,6 +762,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           case 'payroll-tax-monthly':
             result = calculate.payrollMonthlyResult(value, aud);
             break;
+          case 'payroll-tax-reconcile':
+            result = calculate.payrollTaxReconcileResult(value, aud);
+            break;
           case 'trading-stock':
             result = calculate.tradingStockResult(value, aud);
             break;
