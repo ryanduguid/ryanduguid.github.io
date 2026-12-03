@@ -28,9 +28,9 @@ export function crystallisationTool(kit, { superCrystallisation }) {
       untaxedSource: { type: 'boolean', description: 'The interest is from an untaxed source (refused).' },
       incomeStreamBeforeJuly2007: { type: 'boolean', description: 'The interest supports an income stream first paid before 1 July 2007 (refused).' },
     }, ['eligibleServiceStart', 'interestValue', 'concessionalComponent', 'postJune1994InvalidityComponent', 'cgtExemptComponent',
-      'undeductedContributions']),
+      'undeductedContributions', 'untaxedSource', 'incomeStreamBeforeJuly2007']),
     run({ eligibleServiceStart, interestValue, concessionalComponent, postJune1994InvalidityComponent, cgtExemptComponent,
-      undeductedContributions, untaxedSource = false, incomeStreamBeforeJuly2007 = false }) {
+      undeductedContributions, untaxedSource, incomeStreamBeforeJuly2007 }) {
       const r = superCrystallisation({ year: '2006-07', scope_confirmed: true, eligible_service_start: eligibleServiceStart,
         interest_value: interestValue, concessional_component: concessionalComponent,
         post_june_1994_invalidity_component: postJune1994InvalidityComponent, cgt_exempt_component: cgtExemptComponent,

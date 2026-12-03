@@ -111,7 +111,7 @@ export function identifierCheckResult(value) {
   const [kind, number] = identifierFormInput(value);
   const r = identifierCheck(kind, number);
   const rows = [['Result', `${RESULT_TEXT.get(r.result)}. ${r.reason}`]];
-  if (r.formatted) rows.push([`In the register’s format`, r.formatted]);
+  if (r.checkDigitValid) rows.push([`In the register’s format`, r.formatted]);
   rows.push(['What this does not establish', r.notEstablished], ['Source', r.sourceProvision]);
   return { inputs: identifierInputsText(kind, number), rows, principal: 0 };
 }

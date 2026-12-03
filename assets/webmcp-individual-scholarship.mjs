@@ -30,9 +30,10 @@ export function scholarshipTool(kit, { SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONW
       principallyEducational: yes('Provided principally for educational purposes.'),
       commonwealthPayment: choice(COMMONWEALTH_PAYMENTS, 'none, or the Commonwealth payment it is (refused).'),
       friendlySocietyPlan: yes('Paid under a friendly society scholarship plan (refused).'),
-    }, ['incomeYear', 'paymentType', 'fullTimeStudent', 'employmentCondition', 'labourContractCondition', 'principallyEducational']),
+    }, ['incomeYear', 'paymentType', 'fullTimeStudent', 'employmentCondition', 'labourContractCondition', 'principallyEducational',
+      'commonwealthPayment', 'friendlySocietyPlan']),
     run({ incomeYear, paymentType, fullTimeStudent, employmentCondition, labourContractCondition, principallyEducational,
-      commonwealthPayment = 'none', friendlySocietyPlan = false }) {
+      commonwealthPayment, friendlySocietyPlan }) {
       const r = scholarshipExemption({ year: incomeYear, scope_confirmed: true, payment_type: paymentType, full_time_student: fullTimeStudent,
         employment_condition: employmentCondition, labour_contract_condition: labourContractCondition,
         principally_educational: principallyEducational, commonwealth_payment: commonwealthPayment, friendly_society_plan: friendlySocietyPlan });

@@ -10,6 +10,7 @@
 // Act No. 8 of 2020 Sch 2 for income years from 2018-19 and Act No. 92 of 2020 Sch 5 item 37 from 2021-22.
 
 import { add, cmp, decText, flag, int, isZero, money, mul, readCall, refuse, rendered, scopeYear, sub, yearFirst } from './aa-port.mjs';
+import { formAmount } from './form-amount.mjs';
 
 export const ESIC_YEARS = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19',
   '2017-18', '2016-17'];
@@ -225,19 +226,23 @@ const yes = (/** @type {string} */ value) => value === 'yes';
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function esicFormInput(value) {
-  const amount = (/** @type {string} */ name) => value(name).trim() || '0';
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
   const items = value('items').split(',').map((s) => s.trim()).filter(Boolean).map(Number);
   /** @type {Record<string, unknown>} */
   const call = { investor: value('investor'), affiliate_of_company: yes(value('affiliate')), ess_interests: yes(value('ess')),
-    more_than_30_percent: yes(value('thirty')), amount_paid: amount('paid'), non_cash_benefit: amount('noncash'),
+    more_than_30_percent: yes(value('thirty')), amount_paid: amount('paid', 'the money paid for the shares'),
+    non_cash_benefit: amount('noncash', 'the non-cash benefit'),
     disclosure_exemption: yes(value('disclosure')), incorporated_year: value('incorporated'), abr_registered_year: value('registered'),
-    expenses_three_prior_years: amount('expenses3'), total_expenses_previous_year: amount('expenses'),
-    assessable_income_previous_year: amount('income'), accelerating_commercialisation_grant: amount('grant'),
-    rd_clawback_income: amount('clawback'), listed: yes(value('listed')), foreign_company: yes(value('foreign')), innovation_items: items,
-    principles_test: yes(value('principles')), other_offsets: amount('others'), carried_forward_offsets: amount('carried'),
+    expenses_three_prior_years: amount('expenses3', 'the expenses in the 3 years before'),
+    total_expenses_previous_year: amount('expenses', 'the expenses of the previous year'),
+    assessable_income_previous_year: amount('income', 'the assessable income of the previous year'),
+    accelerating_commercialisation_grant: amount('grant', 'the Accelerating Commercialisation Grant'),
+    rd_clawback_income: amount('clawback', 'the R&D clawback'), listed: yes(value('listed')), foreign_company: yes(value('foreign')), innovation_items: items,
+    principles_test: yes(value('principles')), other_offsets: amount('others', 'the other early stage investor offsets'),
+    carried_forward_offsets: amount('carried', 'the offsets carried forward'),
     year: value('year'), scope_confirmed: true };
   if (value('receivable').trim()) call.amount_receivable = value('receivable').trim();
-  if (!call.disclosure_exemption) Object.assign(call, { other_companies_paid: amount('elsewhere'), other_companies_exempt: yes(value('elsewhereExempt')) });
+  if (!call.disclosure_exemption) Object.assign(call, { other_companies_paid: amount('elsewhere', 'the amount paid for other ESICs’ shares'), other_companies_exempt: yes(value('elsewhereExempt')) });
   return call;
 }
 

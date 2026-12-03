@@ -2572,6 +2572,8 @@ test('S8 tools return their page examples and refuse what their pages refuse', a
     incomeInjectionScheme: 'no', capitalDistributedInIncomeYearOr2MonthsAfter: 'no',
     testYearDistributions: { income: [[{ individual: 'Ann', percent: '60' }], [{ individual: 'Ann', percent: '55' }]], capital: [[{ individual: 'Ann', percent: '51' }]] } });
   assert.deepEqual([t.deductible, t.patternOfDistributionsWorking.income.total], [true, '55']);
+  await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2023, trustKind: 'non_fixed',
+    testYearDistributions: { income: [[{ individual: 'A', percent: '30' }, { individual: 'A', percent: '40' }]] } }), /A appears more than once in one distribution/);
   await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2026, trustKind: 'fixed' }), /must be earlier than financial_year/);
 });
 
@@ -2625,7 +2627,12 @@ test('contractor against employee tool works the page default, section 12(3) and
 test('the ESIC and vacancy fee tools return their page examples and refuse what their pages refuse', async () => {
   const esic = tools.esic;
   const base = { incomeYear: '2025-26', investor: 'individual', amountPaid: '100000', disclosureExemption: true, incorporatedYear: '2024-25',
-    totalExpensesPreviousYear: '300000', assessableIncomePreviousYear: '20000', innovationItems: [1, 6] };
+    totalExpensesPreviousYear: '300000', assessableIncomePreviousYear: '20000', innovationItems: [1, 6], affiliateOfCompany: false, essInterests: false,
+    moreThan30Percent: false, abrRegisteredYear: 'none', expensesThreePriorYears: '0', listed: false, foreignCompany: false, principlesTest: false };
+  for (const fact of ['affiliateOfCompany', 'essInterests', 'moreThan30Percent', 'abrRegisteredYear', 'expensesThreePriorYears', 'listed', 'foreignCompany', 'principlesTest']) {
+    const { [fact]: _omitted, ...rest } = base;
+    await assert.rejects(esic.execute(rest), new RegExp(`^Error: ${fact} is required\\.$`), fact);
+  }
   const r = await esic.execute(base);
   assert.deepEqual([r.taxOffset, r.innovationPoints, r.entitled, r.modifiedCgtTreatment, r.source],
     ['20000.00', 125, true, true, 'https://duguid.com.au/tools/business-calculators/esic/']);
@@ -2788,7 +2795,12 @@ test('foreign pension tool works s 27H, the UK and Dutch rates and refuses a com
 
 test('scholarship tool applies item 2.1A and the s 51-35 exceptions and refuses Commonwealth payments', async () => {
   const tool = individual['scholarship-exemption'];
-  const facts = { incomeYear: '2025-26', paymentType: 'scholarship', fullTimeStudent: true, employmentCondition: false, labourContractCondition: false, principallyEducational: true };
+  const facts = { incomeYear: '2025-26', paymentType: 'scholarship', fullTimeStudent: true, employmentCondition: false, labourContractCondition: false, principallyEducational: true,
+    commonwealthPayment: 'none', friendlySocietyPlan: false };
+  const { commonwealthPayment: _payment, ...noPayment } = facts;
+  await assert.rejects(tool.execute({ ...noPayment, paymentType: 'educational_allowance' }), /commonwealthPayment is required/);
+  const { friendlySocietyPlan: _plan, ...noPlan } = facts;
+  await assert.rejects(tool.execute(noPlan), /friendlySocietyPlan is required/);
   assert.equal((await tool.execute(facts)).exempt, true);
   assert.deepEqual((await tool.execute({ ...facts, employmentCondition: true })).conditionsNotMet, ['no_employment_condition']);
   await assert.rejects(tool.execute({ ...facts, commonwealthPayment: 'education_or_training_payment' }), /Austudy/);
@@ -2796,10 +2808,15 @@ test('scholarship tool applies item 2.1A and the s 51-35 exceptions and refuses 
 
 test('crystallisation tool works the pre-July 83 component and the crystallised segment', async () => {
   const r = await individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '500000', concessionalComponent: '0',
-    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '50000' });
+    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '50000', untaxedSource: false, incomeStreamBeforeJuly2007: false });
+  for (const fact of ['untaxedSource', 'incomeStreamBeforeJuly2007']) {
+    await assert.rejects(individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '1', concessionalComponent: '0',
+      postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0', [fact === 'untaxedSource' ? 'incomeStreamBeforeJuly2007' : 'untaxedSource']: false }),
+    new RegExp(`${fact} is required`), fact);
+  }
   assert.deepEqual([r.preJuly83Component, r.crystallisedSegment, r.taxableComponent, r.serviceDays, r.preJuly1983Days], ['128873.84', '178873.84', '321126.16', 11810, 3044]);
   await assert.rejects(individual['super-crystallisation'].execute({ eligibleServiceStart: '1975-03-01', interestValue: '1', concessionalComponent: '0',
-    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0', untaxedSource: true }), /untaxed source/);
+    postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0', untaxedSource: true, incomeStreamBeforeJuly2007: false }), /untaxed source/);
 });
 
 test('endorsement review tool gives the worksheet outcome and refuses another worksheet’s answers', async () => {

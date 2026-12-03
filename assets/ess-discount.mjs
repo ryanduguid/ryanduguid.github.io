@@ -13,6 +13,7 @@
 import { add, cmp, dateText, incomeYear, int, lit, mul, refuse, shown, sub } from './ess-core.mjs';
 import { amountOf, interests as readInterests } from './ess-input.mjs';
 import { deferred } from './ess-deferral.mjs';
+import { formAmount } from './form-amount.mjs';
 
 /** @typedef {import('./ess-core.mjs').Dec} Dec */
 /** @typedef {import('./ess-input.mjs').Interest} Interest */
@@ -281,8 +282,8 @@ const FORM_CONDITIONS = [['employed', 'employed'], ['ordinary-shares-only', 'ord
 /** The form's deferral facts: with any of them entered the interest states them all. */
 const FORM_DEFERRAL = ['restrictions-lifted', 'exercised', 'share-lifted', 'employment-ended', 'disposed', 'cost-base', 'tp-date',
   'tp-value'];
-const FORM_INCOME = [['taxable-income', 'taxable_income'], ['fringe-benefits', 'reportable_fringe_benefits_total'],
-  ['super-contributions', 'reportable_super_contributions'], ['investment-loss', 'total_net_investment_loss']];
+const FORM_INCOME = [['taxable-income', 'taxable_income', 'your taxable income'], ['fringe-benefits', 'reportable_fringe_benefits_total', 'your reportable fringe benefits'],
+  ['super-contributions', 'reportable_super_contributions', 'your reportable super contributions'], ['investment-loss', 'total_net_investment_loss', 'your total net investment loss']];
 
 /** The interest's deferral facts from the form, or none when none is entered; a blank day is one that has not
  * happened, and a blank day employment ended (asked only before 1 July 2022) means still employed.
@@ -295,7 +296,7 @@ function formDeferral(value, share, acquired) {
   const facts = { restrictions_lifted: dayOrNull('restrictions-lifted') };
   if (!share) Object.assign(facts, { exercised: dayOrNull('exercised'), share_restrictions_lifted: dayOrNull('share-lifted') });
   if (acquired < '2022-07-01') facts.employment_ended = dayOrNull('employment-ended');
-  return { ...facts, disposed: dayOrNull('disposed'), cost_base: text('cost-base') || '0',
+  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base'),
     taxing_point_value: text('tp-value') ? { date: text('tp-date'), market_value: text('tp-value') } : null };
 }
 
@@ -304,21 +305,23 @@ export function essDiscountFormInput(value) {
   const text = (/** @type {string} */ name) => value(name).trim();
   const share = value('kind') === 'share';
   /** @type {Record<string, unknown>} */
-  const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: text('consideration') || '0' };
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: amount('consideration', 'the amount you paid') };
   if (!share) {
-    Object.assign(item, { exercise_price: text('exercise-price') || '0', share_market_value: text('share-market-value') || '0',
+    Object.assign(item, { exercise_price: amount('exercise-price', 'the total exercise price'),
+      share_market_value: amount('share-market-value', 'the market value of the shares the rights may acquire'),
       last_exercise_day: text('last-exercise-day'), valuation: value('valuation') });
   }
-  if (share || value('valuation') !== 'regulations') item.market_value = text('market-value') || '0';
+  if (share || value('valuation') !== 'regulations') item.market_value = amount('market-value', 'the market value when acquired');
   const own = share ? 'broad-availability' : 'deferral-stated';
   item.conditions = Object.fromEntries(FORM_CONDITIONS.slice(0, 8).concat(FORM_CONDITIONS.filter(([name]) => name === own))
     .map(([name, key]) => [key, value(name) === 'yes']));
   item.start_up = value('start-up') === 'yes' ? { unlisted: value('unlisted') === 'yes',
-    incorporated_under_10_years: value('under-ten-years') === 'yes', aggregated_turnover: text('turnover') || '0',
+    incorporated_under_10_years: value('under-ten-years') === 'yes', aggregated_turnover: amount('turnover', 'the aggregated turnover'),
     employer_australian_resident: value('employer-resident') === 'yes' } : null;
   Object.assign(item, formDeferral(value, share, /** @type {string} */ (item.acquired)));
   const income = FORM_INCOME.some(([name]) => text(name) !== '')
-    ? Object.fromEntries(FORM_INCOME.map(([name, key]) => [key, text(name) || '0'])) : null;
+    ? Object.fromEntries(FORM_INCOME.map(([name, key, label]) => [key, amount(name, label)])) : null;
   return { interests: [item], income_test: income, foreign_employment: false, year: value('year'), scope_confirmed: true };
 }
 

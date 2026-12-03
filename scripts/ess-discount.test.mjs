@@ -39,7 +39,8 @@ const run = (interests, more) => essDiscount(call(interests, more));
 const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 const YES = ['employed', 'ordinary-shares-only', 'not-share-trading-company', 'minimum-holding-period', 'ten-percent-limit',
   'non-discriminatory', 'broad-availability'].map((name) => [name, 'yes']);
-const ask = (fields) => (name) => new Map([...YES, ...Object.entries({ year: '2025-26', kind: 'share', acquired: '2025-09-01', ...fields })])
+const ask = (fields) => (name) => new Map([...YES, ...Object.entries({ year: '2025-26', kind: 'share', acquired: '2025-09-01', consideration: '0',
+  'taxable-income': '90000', 'fringe-benefits': '0', 'super-contributions': '0', 'investment-loss': '0', ...fields })])
   .get(name) ?? '';
 
 test('the page agrees with the australian-accounting command on every differential case', () => {
@@ -152,18 +153,32 @@ test('the command refuses in its order', () => {
 });
 
 test('the form sends one interest, its deferral facts only once one is entered, and the income test when given', () => {
-  const plain = essDiscountFormInput(ask({ 'market-value': '2500', 'taxable-income': '' }));
+  const plain = essDiscountFormInput(ask({ 'market-value': '2500', 'taxable-income': '', 'fringe-benefits': '', 'super-contributions': '', 'investment-loss': '' }));
   assert.equal(plain.income_test, null);
   assert.deepEqual(Object.keys(plain.interests[0]), ['kind', 'acquired', 'consideration', 'market_value', 'conditions', 'start_up']);
   const rights = essDiscountFormInput(ask({ kind: 'right', acquired: '2021-09-01', valuation: 'regulations', 'cost-base': '5',
-    'start-up': 'yes', unlisted: 'yes', 'under-ten-years': 'yes', 'employer-resident': 'yes', 'tp-value': '9', 'tp-date': '2026-01-01' }));
+    'exercise-price': '1000', 'share-market-value': '1200', turnover: '1000000', 'start-up': 'yes', unlisted: 'yes', 'under-ten-years': 'yes', 'employer-resident': 'yes', 'tp-value': '9', 'tp-date': '2026-01-01' }));
   const [item] = rights.interests;
   assert.deepEqual([item.market_value, item.employment_ended, item.exercised, item.cost_base, item.taxing_point_value, item.start_up],
     [undefined, null, null, '5', { date: '2026-01-01', market_value: '9' }, { unlisted: true, incorporated_under_10_years: true,
-      aggregated_turnover: '0', employer_australian_resident: true }]);
+      aggregated_turnover: '1000000', employer_australian_resident: true }]);
   assert.equal(item.conditions.deferral_stated, false);
-  assert.equal(essDiscountFormInput(ask({ 'cost-base': '1' })).interests[0].taxing_point_value, null);
-  assert.equal(essDiscountFormInput(ask({ disposed: '2026-01-01' })).interests[0].cost_base, '0');
+  assert.equal(essDiscountFormInput(ask({ 'market-value': '1', 'cost-base': '1' })).interests[0].taxing_point_value, null);
+  assert.equal(essDiscountFormInput(ask({ 'market-value': '1', disposed: '2026-01-01', 'cost-base': '0' })).interests[0].cost_base, '0');
+});
+
+test('the form refuses a blank amount it would need rather than reading it as 0', () => {
+  const right = { kind: 'right', valuation: 'market', 'exercise-price': '1', 'share-market-value': '5000', 'market-value': '3000' };
+  const blanks = [[{ 'market-value': '' }, 'the market value when acquired'], [{ 'market-value': '2500', consideration: ' ' }, 'the amount you paid'],
+    [{ 'market-value': '2500', 'start-up': 'yes', turnover: '' }, 'the aggregated turnover'],
+    [{ ...right, 'exercise-price': '' }, 'the total exercise price'],
+    [{ ...right, 'share-market-value': '' }, 'the market value of the shares the rights may acquire'],
+    [{ ...right, valuation: 'regulations', 'exercise-price': '' }, 'the total exercise price'],
+    [{ 'market-value': '4000', consideration: '1000', 'real-risk': 'yes', disposed: '2026-01-01' }, 'the cost base'],
+    [{ 'market-value': '2500', 'taxable-income': '90000', 'fringe-benefits': '' }, 'your reportable fringe benefits']];
+  for (const [fields, label] of blanks) {
+    assert.throws(() => essDiscountFormInput(ask(fields)), { code: 'input.missing_field', message: `Enter ${label}, or 0.` }, label);
+  }
 });
 
 test('the result shows each label, the taxing point when deferred and where another year takes the amount', () => {

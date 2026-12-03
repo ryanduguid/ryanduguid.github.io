@@ -92,13 +92,22 @@ test('the page reads its lines and shows the result in its own words', () => {
   assert.deepEqual(saleLines('ABC 2026-02-02 10 100 0 A:4 B:6', true)[0].parcels, [{ parcel: 'A', units: '4' }, { parcel: 'B', units: '6' }]);
   assert.throws(() => saleLines('ABC 2026-02-02 10 100 0 A:4', false), /Sale line 1/);
   const fields = new Map([['entity', 'individual'], ['identification', 'first_in_first_out'], ['year', '2025-26'],
-    ['parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95\nB ABC 2025-09-15 1000 8000 19.95'], ['sale-lines', 'ABC 2026-02-02 1500 13500 29.95']]);
+    ['parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95\nB ABC 2025-09-15 1000 8000 19.95'], ['sale-lines', 'ABC 2026-02-02 1500 13500 29.95'],
+    ['other-discount-gains', '0'], ['other-gains', '0'], ['other-losses', '0'], ['prior-losses', '0']]);
   const r = cgtParcelsResult((name) => fields.get(name) ?? '', (n) => `$${n.toFixed(2)}`);
   assert.deepEqual(r.rows[r.principal], ['Net capital gain', '$2360.08']);
   assert.equal(r.rows.at(-1)[0], 'Still held: parcel B, 500 ABC');
   fields.set('parcel-lines', 'A ABC 2020-08-03 1000 5200 1.999');
   assert.throws(() => cgtParcelsResult((name) => fields.get(name) ?? '', String), /the buying or selling costs must be/);
   assert.ok(page.includes('data-calculator="cgt-parcels"') && sources.includes('TD33'));
+  assert.ok(page.includes('value="individual" checked /> An Australian resident individual</label>'));
+  assert.ok(page.includes('It also leaves out sales by foreign residents and temporary residents'));
+  assert.ok(sources.includes('cgt-discount-for-foreign-residents'));
+  for (const name of ['other-discount-gains', 'other-gains', 'other-losses', 'prior-losses']) {
+    const blank = new Map([...fields, [name, ' ']]);
+    blank.set('parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95');
+    assert.throws(() => cgtParcelsResult((n) => blank.get(n) ?? '', String), { code: 'input.missing_field' }, name);
+  }
 });
 
 test('refusals keep the command\'s words, and the page names its own lines and inputs', () => {
@@ -114,7 +123,8 @@ test('refusals keep the command\'s words, and the page names its own lines and i
   assert.equal(inPageWords('disposal 1, selected parcel 2: units is required.'), 'Sale line 1, selected parcel 2: the number of units is required.');
   assert.throws(() => parcelLines('A ABC 2020-08-03 1000 5200'), { message: /^Parcel line 1: enter a name, the code, the purchase date, the units,/ });
   const fields = new Map([['entity', 'company'], ['identification', 'first_in_first_out'], ['year', '2025-26'],
-    ['parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95'], ['sale-lines', 'ABC 2026-02-02 900 13500 29.95']]);
+    ['parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95'], ['sale-lines', 'ABC 2026-02-02 900 13500 29.95'],
+    ['other-discount-gains', '0'], ['other-gains', '0'], ['other-losses', '0'], ['prior-losses', '0']]);
   const rows = cgtParcelsResult((name) => fields.get(name) ?? '', (n) => `$${n.toFixed(2)}`).rows;
   assert.deepEqual(rows.find(([label]) => label.startsWith('CGT discount')), ['CGT discount: none for a company', '$0.00']);
   fields.set('entity', 'complying_superannuation_entity');
@@ -179,6 +189,7 @@ test('the page shows losses, sales outside the year, the optional costs and what
   assert.throws(() => saleLines('ABC 2026-02-02 10 100', false), /Sale line 1/);
   assert.throws(() => saleLines('ABC 2026-02-02 10 100 0 :4', true), /such as A:100/);
   const fields = new Map([['entity', 'individual'], ['identification', 'selected'], ['year', '2025-26'], ['prior-losses', '700'],
+    ['other-discount-gains', '0'], ['other-gains', '0'], ['other-losses', '0'],
     ['parcel-lines', 'A ABC 2020-08-03 10 1000 0\nB ABC 2025-01-15 10 100 0'],
     ['sale-lines', 'ABC 2025-06-30 5 50 0 A:5\nABC 2026-01-10 5 300 0 B:5\nABC 2026-01-11 5 100 0 A:5']]);
   const value = (/** @type {string} */ name) => fields.get(name) ?? '';

@@ -4,6 +4,7 @@
 // The CGT page's share parcels form: reading its lines into the `cgt-parcels` input, and the rows
 // its result shows. cgt-parcels.mjs works the result out.
 import { cgtParcels, PARCEL_YEARS } from './cgt-parcels.mjs';
+import { formAmount } from './form-amount.mjs';
 
 export { PARCEL_YEARS };
 
@@ -65,9 +66,11 @@ export function saleLines(text, selected) {
 export function parcelsInput(value) {
   const selected = value('identification') === 'selected';
   return { entity: value('entity'), identification: value('identification'), parcels: parcelLines(value('parcel-lines')),
-    disposals: saleLines(value('sale-lines'), selected), other_discount_capital_gains: value('other-discount-gains') || '0',
-    other_capital_gains: value('other-gains') || '0', other_capital_losses: value('other-losses') || '0',
-    prior_net_capital_losses: value('prior-losses') || '0', year: value('year'), scope_confirmed: true };
+    disposals: saleLines(value('sale-lines'), selected),
+    other_discount_capital_gains: formAmount(value('other-discount-gains'), 'the other discount capital gains this year'),
+    other_capital_gains: formAmount(value('other-gains'), 'the other capital gains this year'),
+    other_capital_losses: formAmount(value('other-losses'), 'the other capital losses this year'),
+    prior_net_capital_losses: formAmount(value('prior-losses'), 'the net capital losses from earlier years'), year: value('year'), scope_confirmed: true };
 }
 
 /** @param {string} text */

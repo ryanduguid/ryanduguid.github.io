@@ -310,7 +310,9 @@ function formEntry(value, amountName, dateName, dateKey) {
 /** The command's inputs from the page's form. @param {(name: string) => string} value */
 export function helpIndexationFormInput(value) {
   /** @type {Record<string, unknown>} */
-  const input = { location_preferred: false, year: value('year'), scope_confirmed: true, previous_accumulated_debt: value('previous').trim() || '0' };
+  const input = { location_preferred: false, year: value('year'), scope_confirmed: true };
+  const previous = value('previous').trim();
+  if (previous !== '') input.previous_accumulated_debt = previous;
   const lists = [['earlier_debts', 'earlier', 'incurred'], ['current_debts', 'current', 'incurred'], ['voluntary_repayments', 'repaid', 'date']];
   for (const [key, name, dateKey] of lists) {
     const entries = formEntry(value, `${name}-amount`, `${name}-date`, dateKey);

@@ -8106,7 +8106,7 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
   const input = calculations.fbtFormInput(value);
   assert.deepEqual(input, { year_ended: Number(fields.year), employer_kind: 'rebatable', rebatable_days: 200, employer_days: 365,
     instalments_reported: '1000', benefits: [
-      { employee: 'A', label: '23E', gst_type: 'type_1', excluded: false, gross_taxable_value: '20000', employee_contribution: '0',
+      { employee: 'A', label: '23E', gst_type: 'type_1', excluded: false, gross_taxable_value: '20000',
         taxable_value: '20000', entertainment: 'salary_packaged' },
       { employee: 'B', label: '23E', gst_type: 'type_2', excluded: true, gross_taxable_value: '300', employee_contribution: '0',
         taxable_value: '300', entertainment: 'not_salary_packaged' },
@@ -8131,7 +8131,23 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
   assert.match(first.note, /^Estimate times 1 quarter of the year/);
   assert.doesNotMatch(first.inputs, /earlier instalments/);
   const third = calculations.fbtInstalmentFormInput((name) => ({ ...fields, quarter: '3', vary: 'yes', previous: '', credits: '' })[name] ?? '');
-  assert.deepEqual([third.previous_instalments, third.previous_credits], ['0', '0']);
+  assert.deepEqual([third.previous_instalments, third.previous_credits], [undefined, undefined]);
+  assert.throws(() => instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: ' ', credits: '' }),
+    { message: /^previous_instalments is required to vary the second, third or fourth instalment/ });
+  assert.ok(instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: '14000', credits: '' }).inputs
+    .endsWith('earlier instalments $14000.00 less credits $0.00'));
+  const rebatable = (more) => calculations.fbtReturnResult((name) => ({ ...fields, kind: 'rebatable', ...more })[name] ?? '', shown);
+  for (const blank of ['rebatable-days', 'employer-days']) {
+    assert.throws(() => rebatable({ [blank]: '' }), { code: 'fbt_return.rebatable_days_invalid' }, blank);
+  }
+  // $10,000 of type 2 benefits: 10,000 / 0.53 with the cents dropped is $18,867; the ATO's 1.8868 gives $18,868, as the page says.
+  const one = { ...fields, kind: 'taxable', 'b1-employee': 'A', 'b1-label': '23E', 'b1-type': 'type_2', 'b1-excluded': 'no', 'b1-gross': '10000',
+    'b1-contribution': '0', 'b1-taxable': '10000', 'b1-extra': '' };
+  for (let n = 2; n <= FBT_RETURN_ROWS; n += 1) one[`b${n}-employee`] = '';
+  const ten = calculations.fbtReturnResult((name) => one[name] ?? '', shown);
+  assert.deepEqual(ten.rows.find(([label]) => label.endsWith('reportable fringe benefits amount')), ['A: reportable fringe benefits amount', '$18867.00']);
+  assert.match(ten.note, /^Type 1 benefits are grossed up by the exact s 5B formulas, about 2\.0802/);
+  assert.ok(calculatorInclude('fbt-return').includes('on $10,000, $18,868 rather than the calculator’s $18,867.'));
 });
 
 test('FBT return page reads its forms and writes items 14A to 19, reportable amounts and the instalment', () => {
@@ -8325,6 +8341,10 @@ test('the Victorian property taxes page applies the year rules, the CIPT transit
   assert.deepEqual([uplift('100000'), uplift('499999'), uplift('500000')], ['0.00', '249999.38', '250000.00']);
   // A parcel's value, unlike a top-level field, has no 8,192-byte limit in the command.
   assert.equal(run(wgt, { parcels: [{ civ_before: `${'0'.repeat(9000)}100000`, civ_after: '700000' }] }).amounts.wgt, '300000.00');
+  // Titles 1 and 3 filled, title 2 blank: each row keeps the form's title number.
+  const form = { tax: 'windfall_gains', year: wgt.year, 'before-1': '100000', 'after-1': '500000', 'before-3': '200000', 'after-3': '500000' };
+  const rows = calculations.vicPropertyResult((name) => form[name] ?? '', dollars).rows.map(([label]) => label);
+  assert.deepEqual(rows.filter((label) => label.startsWith('Value uplift')), ['Value uplift, title 1', 'Value uplift, title 3']);
 });
 
 // The casual and overtime pay page: its example and sources, then the rules it applies. Hand-worked figures; the rules
@@ -8502,7 +8522,12 @@ test('the ESIC page keeps the sign of a nil amount and words its refusals', () =
   const elsewhere = calculations.esicFormInput((name) => ({ ...form, disclosure: 'no', receivable: '500' })[name] ?? '');
   assert.deepEqual([elsewhere.other_companies_paid, elsewhere.other_companies_exempt, elsewhere.amount_receivable], ['0', false, '500']);
   assert.throws(() => page({ items: '1, x' }), /innovation test items as distinct numbers/);
-  assert.throws(() => page({ paid: '1.005' }), /from \$0 to \$1,000,000,000,000/);
+  assert.throws(() => page({ paid: '1.005' }), { code: 'input.amount_invalid', message: /^For the money paid for the shares: / });
+  for (const name of ['expenses3', 'expenses', 'income', 'noncash', 'grant', 'clawback', 'others', 'carried']) {
+    assert.throws(() => page({ [name]: ' ' }), { code: 'input.missing_field' }, name);
+  }
+  assert.throws(() => page({ incorporated: '2021-22', expenses3: '' }), { code: 'input.missing_field', message: 'Enter the expenses in the 3 years before, or 0.' });
+  assert.throws(() => page({ disclosure: 'no', elsewhere: '' }), { code: 'input.missing_field' });
   assert.throws(() => page({ incorporated: '2030-31' }), { code: 'esic.incorporation_after_year' });
   const periods = [[null, 'None'], [true, 'True'], [false, 'False'], [2025, '2025'], ['2015-16', "'2015-16'"]].map(([year, shown]) => [
     () => calculations.esic({ ...calculations.esicFormInput((name) => form[name] ?? ''), year }), `Unsupported period ${shown}; supported: 2016-17,`]);
@@ -8514,7 +8539,6 @@ test('the ESIC page keeps the sign of a nil amount and words its refusals', () =
   assert.equal(calculations.esic({ ...call, assessable_income_previous_year: '200000' }).tests[2].met, true);
   assert.throws(() => calculations.esic({ ...call, amount_paid: '50000', amount_receivable: '1', disclosure_exemption: false, other_companies_paid: '0',
     other_companies_exempt: true }), { code: 'esic.retail_limit_unsettled' });
-  assert.equal(calculations.esicFormInput((name) => ({ ...form, others: '' })[name] ?? '').other_offsets, '0');
   assert.match(calculations.esicInputsText({ ...call, innovation_items: [] }, dollars), /; no innovation items$/);
   assert.throws(() => calculations.esic({ ...call, amount_paid: '1'.repeat(8193) }), { code: 'input.decimal_too_long', message: 'amount_paid: decimal input exceeds 8192 bytes' });
 });
@@ -12176,6 +12200,9 @@ test('ABN and ACN page says it looks nothing up and never that a number is regis
   const view = calculations.identifierCheckResult((name) => ({ kind: 'acn', number: '004 085 617' })[name]);
   assert.match(view.rows[0][1], /^Check digit invalid\. /);
   assert.equal(view.rows.at(-2)[0], 'What this does not establish');
+  assert.equal(view.rows.some(([label]) => label === 'In the register’s format'), false);
+  const valid = calculations.identifierCheckResult((name) => ({ kind: 'acn', number: '004085616' })[name]);
+  assert.deepEqual(valid.rows[1], ['In the register’s format', '004 085 616']);
 });
 
 // The portable LSL levy page ports the states part of the portable-lsl-levy command of australian-accounting; every

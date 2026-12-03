@@ -141,7 +141,12 @@ export function trustLossTool(kit, run) {
       if (input.exceptedTrust !== undefined) call.excepted_trust = input.exceptedTrust;
       for (const [from, to] of keys) call[to] = tri(input[from]); // eslint-disable-line security/detect-object-injection -- keys are this module's own constants
       const asObject = (/** @type {{individual: string, percent: string}[][] | undefined} */ list) => (list ?? [])
-        .map((dist) => Object.fromEntries(dist.map((x) => [x.individual, x.percent])));
+        .map((dist) => {
+          const names = dist.map((x) => x.individual);
+          const repeated = names.find((name, i) => names.indexOf(name) !== i);
+          if (repeated !== undefined) throw new Error(`${repeated} appears more than once in one distribution: give each individual's share once.`);
+          return Object.fromEntries(dist.map((x) => [x.individual, x.percent]));
+        });
       if (input.testYearDistributions) {
         call.test_year_distributions = { income: asObject(input.testYearDistributions.income), capital: asObject(input.testYearDistributions.capital) };
       }

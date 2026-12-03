@@ -27,7 +27,7 @@ function schema(kit) {
     parcels: { type: 'array', maxItems: 1000, items: pick, description: 'With selected identification only: the parcels and units sold.' },
   }, ['security', 'date', 'units', 'capital_proceeds', 'incidental_costs']);
   return record({
-    entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'], 'Who made the sales.'),
+    entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'], 'Who made the sales; individual means an Australian resident individual.'),
     identification: choice(['first_in_first_out', 'selected'], 'Earliest parcels first, or the parcels the taxpayer selects.'),
     parcels: { type: 'array', maxItems: 1000, items: parcel, description: 'Each parcel acquired, 1 to 1000.' },
     disposals: { type: 'array', maxItems: 1000, items: disposal, description: 'Each sale, 1 to 1000.' },
@@ -49,7 +49,8 @@ export function cgtParcelsTool(kit, cgtParcels) {
       + '(CGT event A1, ITAA 1997 s 104-10), matched first in, first out or as selected (TD 33), with each parcel\'s cost base '
       + 'and reduced cost base, the 12-month discount test, the year\'s net capital gain (label A) and net capital losses carried '
       + 'forward under s 102-5, and the parcels still held, for 2025-26 and 2026-27. Refuses parcels bought at or before 21 '
-      + 'September 1999 (indexation or pre-CGT), and does not apply Division 152 concessions, roll-overs or cost base adjustments.',
+      + 'September 1999 (indexation or pre-CGT), and does not apply Division 152 concessions, roll-overs or cost base adjustments. '
+      + 'An individual is an Australian resident: it does not cover foreign or temporary residents, whose discount is reduced or nil for assets acquired after 8 May 2012.',
     inputSchema: schema(kit),
     run: (input) => ({ ...cgtParcels({ ...input, scope_confirmed: true }), currency: 'AUD',
       source: `${kit.CALCULATORS}cgt/#cgt-parcels` }),

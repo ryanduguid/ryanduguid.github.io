@@ -17,6 +17,9 @@ const ITEM_TEXT = [['14A', 'Item 14A, type 1 aggregate grossed up, to the dollar
   ['17', 'Item 17, aggregate non-rebatable amount'], ['18', 'Item 18, rebate'], ['19', 'Item 19, amount of tax payable'], ['20', 'Item 20, instalments reported'],
   ['21', 'Item 21, payment due'], ['22', 'Item 22, credit due to you']];
 
+/** A whole number of days from the form, or undefined when blank so the engine refuses it. @param {string} text */
+const days = (text) => (text.trim() === '' ? undefined : Number(text));
+
 /** @param {(name: string) => string} value */
 export function fbtFormInput(value) {
   /** @type {Record<string, unknown>} */
@@ -24,8 +27,8 @@ export function fbtFormInput(value) {
   const kind = value('kind');
   if (kind !== 'taxable') input.employer_kind = kind;
   if (kind === 'rebatable') {
-    input.rebatable_days = Number(value('rebatable-days'));
-    input.employer_days = Number(value('employer-days'));
+    input.rebatable_days = days(value('rebatable-days'));
+    input.employer_days = days(value('employer-days'));
   }
   if (value('instalments').trim()) input.instalments_reported = value('instalments').trim();
   const benefits = [];
@@ -34,7 +37,8 @@ export function fbtFormInput(value) {
     if (!field('employee')) continue;
     /** @type {Record<string, unknown>} */
     const b = { employee: field('employee'), label: field('label'), gst_type: field('type'), excluded: field('excluded') === 'yes',
-      gross_taxable_value: field('gross'), employee_contribution: field('contribution') || '0', taxable_value: field('taxable') };
+      gross_taxable_value: field('gross'), taxable_value: field('taxable') };
+    if (field('contribution') !== '') b.employee_contribution = field('contribution');
     const extra = field('extra');
     if (extra === 'packaged') b.entertainment = 'salary_packaged';
     if (extra === 'not-packaged') b.entertainment = 'not_salary_packaged';
@@ -71,7 +75,7 @@ export function fbtReturnResult(value, aud) {
   const caps = r.capping;
   if (caps) for (const e of caps.employees) rows.push([`${e.employee}: grossed-up amount over the ${a(caps.cap)} cap`, a(e.over)]);
   const note = r.warnings[0] ?? (r.capping ? 'Benefits each employee receives are capped as FBTAA s 5B(1E) or s 65J(2B) applies; excluded meal entertainment and car parking are disregarded'
-    : 'Type 1 benefits are grossed up at 2.0802 and type 2 at 1.8868; a reportable amount appears only above $2,000 of an employee’s benefits that are not excluded');
+    : 'Type 1 benefits are grossed up by the exact s 5B formulas, about 2.0802, and type 2 about 1.8868, so items 14A and 14B can be a few dollars above a figure worked at those rounded rates; a reportable amount appears only above $2,000 of an employee’s benefits that are not excluded');
   return { inputs: fbtInputsText(input, aud), rows, principal, note };
 }
 
@@ -84,7 +88,10 @@ export function fbtInstalmentFormInput(value) {
     return input;
   }
   Object.assign(input, { estimated_tax: value('estimate'), reason_code: Number(value('reason')) });
-  if (input.quarter !== 1) Object.assign(input, { previous_instalments: value('previous') || '0', previous_credits: value('credits') || '0' });
+  if (input.quarter !== 1) {
+    if (value('previous').trim() !== '') input.previous_instalments = value('previous').trim();
+    if (value('credits').trim() !== '') input.previous_credits = value('credits').trim();
+  }
   return input;
 }
 
@@ -95,7 +102,7 @@ export function fbtInstalmentResult(value, aud) {
   const a = (/** @type {unknown} */ text) => aud(Number(text));
   const inputs = `quarter ${r.quarter} of the FBT year ended 31 March ${r.year}, `
     + (r.varied ? `estimate ${a(input.estimated_tax)}, reason code ${input.reason_code}${input.previous_instalments === undefined ? ''
-      : `, earlier instalments ${a(input.previous_instalments)} less credits ${a(input.previous_credits)}`}` : `ATO instalment ${a(input.ato_instalment)}`);
+      : `, earlier instalments ${a(input.previous_instalments)} less credits ${a(input.previous_credits ?? '0')}`}` : `ATO instalment ${a(input.ato_instalment)}`);
   const rows = r.varied
     ? [['Label F2, estimated FBT for the year', a(r.labels.F2)], ['Label F3, varied instalment', a(r.labels.F3)], ['Label 6A, FBT instalment', a(r.labels['6A'])],
       ['Label 6B, credit from varying', a(r.labels['6B'])]]

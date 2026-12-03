@@ -189,11 +189,13 @@ export function vicPropertyFormInput(value) {
     }
   } else if (tax === 'commercial_industrial') call.entry_date = value('entry');
   else {
-    call.parcels = [1, 2, 3].map((n) => ({ civ_before: value(`before-${n}`), civ_after: value(`after-${n}`) }))
-      .filter((p, i) => i === 0 || p.civ_before !== '' || p.civ_after !== '');
+    call.parcels = titlesGiven(value).map((n) => ({ civ_before: value(`before-${n}`), civ_after: value(`after-${n}`) }));
   }
   return call;
 }
+
+/** The form's title numbers sent: title 1 always, and title 2 or 3 when either of its values is given. @param {(name: string) => string} value */
+const titlesGiven = (value) => [1, 2, 3].filter((n) => n === 1 || value(`before-${n}`) !== '' || value(`after-${n}`) !== '');
 
 const TAX_NAMES = { vacant_residential_land: 'vacant residential land tax', commercial_industrial: 'commercial and industrial property tax',
   windfall_gains: 'windfall gains tax' };
@@ -222,8 +224,9 @@ export function vicPropertyResult(value, aud) {
     rows.push(['Transition period ends', r.rates.transition_period_ends], ['Earliest tax year the land can be liable', r.rates.earliest_possible_tax_year]);
   }
   if (r.tax === 'windfall_gains') {
+    const titles = titlesGiven(value);
     for (const [key, amount] of Object.entries(r.amounts)) {
-      if (key.startsWith('value_uplift_')) rows.push([`Value uplift, title ${key.slice(13)}`, aud(Number(amount))]);
+      if (key.startsWith('value_uplift_')) rows.push([`Value uplift, title ${titles[Number(key.slice(13)) - 1]}`, aud(Number(amount))]);
     }
     rows.push(['Taxable value uplift', aud(Number(r.amounts.taxable_value_uplift))]);
   }

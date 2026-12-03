@@ -107,7 +107,8 @@ test('the command’s refusals come in its order', () => {
 });
 
 test('the form sends one debt in each half-year and one repayment, and skips blank rows', () => {
-  assert.deepEqual(helpIndexationFormInput(ask({ previous: '' })), { ...base, year: '2025-26', previous_accumulated_debt: '0' });
+  assert.deepEqual(helpIndexationFormInput(ask({ previous: ' ' })), { ...base, year: '2025-26' });
+  assert.equal(code(() => helpIndexationResult(ask({ previous: '', 'earlier-amount': '5000', 'earlier-date': '2025-03-31' }), String)), 'help_indexation.debt_missing');
   const input = helpIndexationFormInput(ask({ previous: '5000', 'earlier-amount': '900', 'earlier-date': '2025-03-31', 'current-amount': '0',
     'repaid-amount': '100', 'repaid-date': '2026-05-01', compulsory: '250', proposed: '300' }));
   assert.deepEqual(input, { ...base, year: '2025-26', previous_accumulated_debt: '5000', earlier_debts: [{ incurred: '2025-03-31', amount: '900' }],
