@@ -383,6 +383,8 @@ fn rates_json_refuses_empty_tables_and_undeclared_output() {
     assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 1);
     std::fs::write(declaration, r#"{"paths":["rates/rates.json"]}"#).unwrap();
     assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 0);
+    std::fs::remove_file(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 1);
 }
 
 #[cfg(unix)]

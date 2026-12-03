@@ -1070,7 +1070,13 @@ fn announced_measures_classification_and_errors_are_enforced() {
         ),
         (
             format!(
-                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86, Royal Assent\",,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+            ),
+            "needs YYYY-MM-DD stage_date",
+        ),
+        (
+            format!(
+                "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,\"Act No. 86 of 2026, Royal Assent 15 September 2026\",2026-02-29,https://www.legislation.gov.au/C2026A00086/latest/text\n"
             ),
             "needs YYYY-MM-DD stage_date",
         ),
@@ -1086,7 +1092,26 @@ fn announced_measures_classification_and_errors_are_enforced() {
             ),
             "unsupported stage_source_url",
         ),
-    ] {
+    ]
+    .into_iter()
+    .chain(
+        [
+            "Awaiting Royal Assent",
+            "Passed both Houses; awaiting Royal Assent",
+            "unregistered 26 June 2026",
+            "F2026L00831 not registered 26 June 2026",
+            "\"Act No. 86 of 2026, Royal Assent not yet given\"",
+            "\"Act No. 86 of 2026, Royal Assent 15 Septober 2026\"",
+        ]
+        .map(|stage| {
+            (
+                format!(
+                    "{header}\nM,B,S,TBD,,,,2026-11-20,https://www.ato.gov.au/a,scope,note,{stage},2026-09-15,https://www.legislation.gov.au/C2026A00086/latest/text\n"
+                ),
+                "needs Royal Assent or registered enactment evidence",
+            )
+        }),
+    ) {
         std::fs::write(&csv_path, &bad_csv).unwrap();
         let err = rates_json::build(site.path()).unwrap_err();
         assert!(err.contains(expected), "{expected}: {err}");
@@ -1302,5 +1327,105 @@ fn schema_validator_enforces_enactment_ordinary_allof_and_rejects_unsupported_ke
             rates_json::validate_against_schema(&input, &parsed, &mut f).is_err(),
             "{bad_schema}"
         );
+    }
+}
+
+#[test]
+fn schema_preflight_rejects_unenforced_keywords_and_values_in_unvisited_branches() {
+    let id = r#""$id": "https://duguid.com.au/rates/rates.schema.json""#;
+    for (body, input) in [
+        // Unsupported keywords where the document never reaches them.
+        (
+            r#""type": "object", "properties": {"absent": {"maxLength": 1}}"#,
+            Json::Object(Vec::new()),
+        ),
+        (
+            r#""type": "array", "items": {"maxLength": 1}"#,
+            Json::Array(Vec::new()),
+        ),
+        (
+            r#""allOf": [{"if": {"const": "x"}, "then": {"maxLength": 1}}]"#,
+            s("abc"),
+        ),
+        (
+            r#""additionalProperties": {"maxLength": 1}"#,
+            Json::Object(Vec::new()),
+        ),
+        // Supported keywords with values the validator does not enforce.
+        (r#""type": ["string", "integer"]"#, s("abc")),
+        (r#""allOf": {}"#, s("abc")),
+        (r#""required": "measure""#, Json::Object(Vec::new())),
+        (r#""required": [1]"#, Json::Object(Vec::new())),
+        (r#""minLength": "5""#, s("abc")),
+        (r#""format": "date-time""#, s("abc")),
+        (r#""properties": []"#, Json::Object(Vec::new())),
+        (r#""enum": "abc""#, s("abc")),
+        (r#""title": 1"#, s("abc")),
+        (r#""pattern": "[""#, s("abc")),
+        (r#""allOf": [{"then": {}}]"#, s("abc")),
+    ] {
+        let schema = pyjson::loads(&format!("{{{id}, {body}}}")).unwrap();
+        let mut f = Vec::new();
+        let err = rates_json::validate_against_schema(&input, &schema, &mut f).unwrap_err();
+        assert!(err.starts_with('$'), "{body}: {err}");
+    }
+
+    // A calendar date passes `format: date`; an impossible one is reported.
+    let schema =
+        pyjson::loads(&format!(r#"{{{id}, "type": "string", "format": "date"}}"#)).unwrap();
+    for (date, failures) in [
+        ("2028-02-29", 0),
+        ("2026-02-29", 1),
+        ("2026-04-31", 1),
+        ("2026-99-99", 1),
+    ] {
+        let mut f = Vec::new();
+        rates_json::validate_against_schema(&s(date), &schema, &mut f).unwrap();
+        assert_eq!(f.len(), failures, "{date}: {f:?}");
+    }
+}
+
+#[test]
+fn committed_schema_rejects_negated_enactment_and_impossible_dates() {
+    let root = site_root();
+    let schema_text = std::fs::read_to_string(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    let schema = pyjson::loads(&schema_text).unwrap();
+    let doc =
+        pyjson::loads(&std::fs::read_to_string(root.join(rates_json::RATES_JSON_REL)).unwrap())
+            .unwrap();
+    let Some(Json::Array(rows)) = doc.get("announced_measures").and_then(|a| a.get("rows")) else {
+        panic!("announced_measures.rows");
+    };
+    let legislated = rows
+        .iter()
+        .find(|r| r.get("status").and_then(Json::as_str) == Some("legislated"))
+        .unwrap()
+        .clone();
+    let with = |field: &str, value: &str| {
+        let mut row = legislated.clone();
+        *member(&mut row, field) = s(value);
+        let mut d = doc.clone();
+        let mut ann = d.get("announced_measures").cloned().unwrap();
+        *member(&mut ann, "rows") = Json::Array(vec![row]);
+        *member(&mut d, "announced_measures") = ann;
+        let mut f = Vec::new();
+        rates_json::validate_against_schema(&d, &schema, &mut f).unwrap();
+        f
+    };
+    for stage in [
+        "Act No. 59 of 2026, Royal Assent 30 June 2026; F2026L00789 registered 25 June 2026",
+        "F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026",
+    ] {
+        assert_eq!(with("bill_stage", stage), Vec::<String>::new(), "{stage}");
+    }
+    for stage in [
+        "Awaiting Royal Assent",
+        "unregistered 26 June 2026",
+        "Act No. 86 of 2026, Royal Assent not yet given",
+    ] {
+        assert!(any(&with("bill_stage", stage), "bill_stage"), "{stage}");
+    }
+    for (field, date) in [("stage_date", "2026-02-29"), ("checked_at", "2026-04-31")] {
+        assert!(any(&with(field, date), "is not a calendar date"), "{field}");
     }
 }

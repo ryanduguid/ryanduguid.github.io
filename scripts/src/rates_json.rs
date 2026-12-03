@@ -20,6 +20,7 @@ use regex::Regex;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
 
 pub const RATES_JSON_REL: &str = "rates/rates.json";
 pub const RATES_SCHEMA_REL: &str = "rates/rates.schema.json";
@@ -114,16 +115,6 @@ fn col_idx(header: &[String], column: &str) -> Result<usize> {
         .ok_or_else(|| format!("{ANNOUNCED_REL}: missing column {column}"))
 }
 
-fn is_iso_date(s: &str) -> bool {
-    let b = s.as_bytes();
-    b.len() == 10
-        && b[4] == b'-'
-        && b[7] == b'-'
-        && b[..4].iter().all(u8::is_ascii_digit)
-        && b[5..7].iter().all(u8::is_ascii_digit)
-        && b[8..].iter().all(u8::is_ascii_digit)
-}
-
 fn is_enacted_legislation_id(rest: &str) -> bool {
     rest.split_once('/').is_some_and(|(id, _)| {
         let b = id.as_bytes();
@@ -134,12 +125,19 @@ fn is_enacted_legislation_id(rest: &str) -> bool {
     })
 }
 
+/// One `;`-separated clause of `bill_stage` that records an Act's assent or an
+/// instrument's registration on a stated day; `rates.schema.json` holds the same rule.
+static ENACTMENT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"^(?:Act No\. [0-9]+ of [0-9]{4}(?: and Act No\. [0-9]+ of [0-9]{4})*, Royal Assent|F[0-9]{4}L[0-9]+,? registered) [0-9]{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) [0-9]{4}$",
+    )
+    .expect("enactment pattern compiles")
+});
+
 fn has_enactment_evidence(bill_stage: &str) -> bool {
-    bill_stage.contains("Royal Assent")
-        || bill_stage
-            .split("registered ")
-            .skip(1)
-            .any(|tail| tail.as_bytes().first().is_some_and(u8::is_ascii_digit))
+    bill_stage
+        .split(';')
+        .any(|clause| ENACTMENT.is_match(clause.trim()))
 }
 
 fn classify_measure(
@@ -160,7 +158,7 @@ fn classify_measure(
                 "{at}: enacted row needs Royal Assent or registered enactment evidence in bill_stage"
             ));
         }
-        if !is_iso_date(stage_date) {
+        if crate::iso_day(stage_date).is_none() {
             return Err(format!("{at}: enacted row needs YYYY-MM-DD stage_date"));
         }
         return Ok("legislated");
@@ -304,12 +302,12 @@ fn check_schema_meta(value: &Json, schema: &Json, at: &str, out: &mut Vec<String
     let Some(Json::Str(kind)) = schema.get("type") else {
         return Ok(true);
     };
+    // `preflight` admits only these 4 types.
     let matches_type = match kind.as_str() {
         "object" => matches!(value, Json::Object(_)),
         "array" => matches!(value, Json::Array(_)),
         "string" => matches!(value, Json::Str(_)),
-        "integer" => matches!(value, Json::Int(_)),
-        other => return Err(format!("{at}: unsupported schema type {other}")),
+        _ => matches!(value, Json::Int(_)),
     };
     if !matches_type {
         out.push(format!("{at}: expected {kind}, got {}", value.repr()));
@@ -334,6 +332,9 @@ fn check_schema_string(
         && !compile_regex(patterns, pat, at)?.is_match(s)
     {
         out.push(format!("{at}: {} does not match /{pat}/", py::repr_str(s)));
+    }
+    if schema.get("format").is_some() && crate::iso_day(s).is_none() {
+        out.push(format!("{at}: {} is not a calendar date", py::repr_str(s)));
     }
     Ok(())
 }
@@ -388,35 +389,74 @@ fn check_schema_object(
     Ok(())
 }
 
-const SUPPORTED_SCHEMA_KEYS: &[&str] = &[
-    "$schema",
-    "$id",
-    "title",
-    "description",
-    "type",
-    "const",
-    "enum",
-    "minLength",
-    "pattern",
-    "minimum",
-    "minItems",
-    "items",
-    "required",
-    "properties",
-    "additionalProperties",
-    "allOf",
-];
+/// Whether `value` suits schema keyword `key`; `None` when the validator does not enforce
+/// `key`. `preflight` checks the subschemas under `items`, `properties`,
+/// `additionalProperties` and `allOf`.
+fn keyword_value_ok(key: &str, value: &Json) -> Option<bool> {
+    Some(match key {
+        "$schema" | "$id" | "title" | "description" => matches!(value, Json::Str(_)),
+        "pattern" => value.as_str().is_some_and(|p| Regex::new(p).is_ok()),
+        "type" => matches!(
+            value.as_str(),
+            Some("object" | "array" | "string" | "integer")
+        ),
+        "format" => value.as_str() == Some("date"),
+        "enum" | "allOf" => matches!(value, Json::Array(_)),
+        "minLength" | "minimum" | "minItems" => matches!(value, Json::Int(_)),
+        "required" => {
+            matches!(value, Json::Array(keys) if keys.iter().all(|k| k.as_str().is_some()))
+        }
+        "properties" => matches!(value, Json::Object(_)),
+        "const" | "items" | "additionalProperties" => true,
+        _ => return None,
+    })
+}
 
-fn check_supported_keywords(schema: &Json, allowed: &[&str], at: &str) -> Result<()> {
+/// Reject a schema with a keyword or keyword value the validator does not enforce,
+/// wherever it sits, so a branch the document never reaches cannot hide one.
+fn preflight(schema: &Json, at: &str) -> Result<()> {
     let Json::Object(pairs) = schema else {
         return Err(format!("{at}: schema node must be an object"));
     };
-    for (key, _) in pairs {
-        if !allowed.contains(&key.as_str()) {
-            return Err(format!("{at}: unsupported schema keyword {key}"));
+    for (key, value) in pairs {
+        let here = format!("{at}/{key}");
+        match keyword_value_ok(key, value) {
+            None => return Err(format!("{at}: unsupported schema keyword {key}")),
+            Some(false) => return Err(format!("{here}: unsupported value {}", value.repr())),
+            Some(true) => {}
+        }
+        match (key.as_str(), value) {
+            ("additionalProperties", Json::Bool(_)) => {}
+            ("items" | "additionalProperties", sub) => preflight(sub, &here)?,
+            ("properties", Json::Object(props)) => {
+                for (name, sub) in props {
+                    preflight(sub, &format!("{here}/{name}"))?;
+                }
+            }
+            ("allOf", Json::Array(rules)) => {
+                for (index, rule) in rules.iter().enumerate() {
+                    preflight_rule(rule, &format!("{here}/{index}"))?;
+                }
+            }
+            _ => {}
         }
     }
     Ok(())
+}
+
+/// An `allOf` entry is a subschema, or a conditional with exactly `if` and `then`.
+fn preflight_rule(rule: &Json, at: &str) -> Result<()> {
+    let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) else {
+        if rule.get("if").is_some() || rule.get("then").is_some() {
+            return Err(format!("{at}: conditional allOf requires both if and then"));
+        }
+        return preflight(rule, at);
+    };
+    if matches!(rule, Json::Object(pairs) if pairs.len() != 2) {
+        return Err(format!("{at}: conditional allOf allows only if and then"));
+    }
+    preflight(if_schema, &format!("{at}/if"))?;
+    preflight(then_schema, &format!("{at}/then"))
 }
 
 fn check_schema_allof(
@@ -430,11 +470,7 @@ fn check_schema_allof(
         return Ok(());
     };
     for rule in rules {
-        if rule.get("if").is_some() || rule.get("then").is_some() {
-            check_supported_keywords(rule, &["if", "then"], at)?;
-            let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) else {
-                return Err(format!("{at}: conditional allOf requires both if and then"));
-            };
+        if let (Some(if_schema), Some(then_schema)) = (rule.get("if"), rule.get("then")) {
             let mut condition = Vec::new();
             check_schema_node(value, if_schema, at, patterns, &mut condition)?;
             if condition.is_empty() {
@@ -454,7 +490,6 @@ fn check_schema_node(
     patterns: &mut HashMap<String, Regex>,
     out: &mut Vec<String>,
 ) -> Result<()> {
-    check_supported_keywords(schema, SUPPORTED_SCHEMA_KEYS, at)?;
     if !check_schema_meta(value, schema, at, out)? {
         return Ok(());
     }
@@ -483,6 +518,7 @@ pub fn validate_against_schema(
     if schema.get("$id").and_then(Json::as_str) != Some(RATES_SCHEMA_ID) {
         failures.push(format!("{RATES_SCHEMA_REL}: $id must be {RATES_SCHEMA_ID}"));
     }
+    preflight(schema, "$")?;
     let mut patterns = HashMap::new();
     check_schema_node(document, schema, "$", &mut patterns, failures)
 }
