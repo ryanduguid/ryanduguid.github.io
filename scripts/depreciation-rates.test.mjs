@@ -471,3 +471,25 @@ test('the page offers its data as a Dataset, a correction route and the feed', (
   assert.ok(page.includes('href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml"'));
   assert.ok(page.includes('href="/feed.xml"'));
 });
+
+test('the depreciation worked example and case file match the engine and ATO photocopier fixture', async () => {
+  const { parseCents, parseUse, rates } = await import('../assets/depreciation-rates.mjs');
+  const { depreciationTools } = await import('../assets/webmcp-tools.mjs');
+  const cases = JSON.parse(readFileSync(new URL('../_data/tool_calculator_cases.json', import.meta.url), 'utf8'));
+  const call = cases['depreciation-rates'].rows[0].call[0];
+  const output = await depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }).declineInValue.execute(call);
+  assert.deepEqual(
+    { method: output.method, rate: output.rate, years: output.years },
+    cases['depreciation-rates'].rows[0].result,
+  );
+  const examples = JSON.parse(readFileSync(new URL('../_data/calculator_examples.json', import.meta.url), 'utf8'));
+  const sentence = examples['depreciation-rates'];
+  for (const figure of [
+    output.years[0].incomeYear, output.rate, `${call.effectiveLife}-year`, `${call.taxableUse}%`,
+    `$${Number(output.years[0].declineInValue).toLocaleString('en-AU')}`,
+    `$${Number(output.years[0].closingValue).toLocaleString('en-AU')}`,
+    `$${Number(call.cost).toLocaleString('en-AU')}`,
+  ]) {
+    assert.ok(sentence.includes(figure), figure);
+  }
+});

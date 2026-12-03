@@ -5,7 +5,8 @@
 use std::sync::LazyLock;
 
 pub const SITE: &str = "https://duguid.com.au";
-pub const NOT_INDEXED: [&str; 1] = ["404.html"];
+pub const EMBED_REL: &str = "tools/individual-tax/income-tax/embed/index.html";
+pub const NOT_INDEXED: [&str; 2] = ["404.html", EMBED_REL];
 /// Pending schema.org terms the About page's credentials use. In schema.org 30.1 the
 /// range of the core `hasCredential` property is pending too, so no adopted term
 /// replaces them. Reviewed 27 October 2026.
@@ -1031,4 +1032,23 @@ pub fn social_card(id: &str) -> &'static SocialCard {
         .iter()
         .find(|card| card.id == id)
         .expect("a configured card")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn section_card_builds_runtime_social_card() {
+        let card = section_card(
+            std::hint::black_box(("id", "Label")),
+            std::hint::black_box(&["Heading"]),
+            std::hint::black_box(("host", "out.png")),
+        );
+        assert_eq!(card.id, "id");
+        assert_eq!(card.label, "Label");
+        assert_eq!(card.heading, &["Heading"]);
+        assert_eq!(card.host, "host");
+        assert_eq!(card.output, "out.png");
+    }
 }

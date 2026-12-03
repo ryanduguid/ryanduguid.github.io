@@ -156,10 +156,11 @@ calcForm.querySelectorAll('input[name="branch"]').forEach((r) =>
 );
 showBranch(calcForm.elements.branch.value);
 
-// Fills the form with the fictional figures of the published Coal LSL proof
-// (scripts/coal-lsl-proof-fixture.mjs), so a visitor sees a full result
-// before typing anything.
+// Fills the form with the fictional figures and September 2026 reporting month of
+// the published Coal LSL proof (scripts/coal-lsl-proof-fixture.mjs), so a visitor
+// sees a full result before typing anything.
 document.getElementById('load-example').addEventListener('click', () => {
+  if (monthInput) monthInput.value = '2026-09';
   calcForm.elements.branch.value = 'baseRate';
   showBranch('baseRate');
   bonusRows.innerHTML = '';

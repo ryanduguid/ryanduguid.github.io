@@ -346,3 +346,16 @@ pub fn symbols(html: &str) -> String {
     out.push_str(&html[end..]);
     out
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn titled_drops_tiny_extra_and_symbols_keeps_incomplete_html() {
+        let tail = "x".repeat(TITLE_MAX - 6);
+        let titles = titled("abcdefghij", &tail, ", extra", false);
+        assert_eq!(titles, vec![format!("abcd \u{2026}{tail}")]);
+        assert_eq!(symbols("<html></html>"), "<html></html>");
+    }
+}

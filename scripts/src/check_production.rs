@@ -18,7 +18,7 @@
 //! without front matter into themed pages the repository's own build never makes, with a
 //! theme stylesheet; _config.yml now switches that off.
 //!
-//! Run with: site-tools check_production [--base https://duguid.com.au] [--source-root _site] [--source-only]
+//! Run with: site-tools check_production [--base https://duguid.com.au] [--source-root _site] [--source-only] [--check-embed]
 use crate::check_links::MAX_FETCH_ATTEMPTS;
 use crate::node;
 use regex::Regex;
@@ -26,6 +26,9 @@ use std::path::Path;
 use std::sync::LazyLock;
 use std::time::Duration;
 use url::Url;
+
+pub const EMBED_PATH: &str = "/tools/individual-tax/income-tax/embed/";
+pub const EMBED_CSP: &str = "frame-ancestors https:";
 
 // A browser user agent, because Cloudflare adds its analytics tag only for
 // browser-like requests and the check should see what a visitor sees.
@@ -46,6 +49,16 @@ pub const REQUIRED_HEADERS: [(&str, &str); 5] = [
     ),
     ("content-security-policy", "frame-ancestors 'none'"),
 ];
+
+/// Expected security headers for `path`: only [`EMBED_PATH`] allows HTTPS framing;
+/// every other route keeps `frame-ancestors 'none'`.
+pub fn expected_headers_for(path: &str) -> [(&'static str, &'static str); 5] {
+    let mut headers = REQUIRED_HEADERS;
+    if path == EMBED_PATH {
+        headers[4].1 = EMBED_CSP;
+    }
+    headers
+}
 
 pub const REDIRECTS: [(&str, &str); 4] = [
     ("/engage/", "/"),
@@ -222,7 +235,7 @@ pub fn header_notes(path: &str, report_only: Option<&str>) -> Vec<String> {
 /// The required headers a response lacks or misstates; `get` reads one by name.
 pub fn inspect_headers(path: &str, get: &dyn Fn(&str) -> Option<String>) -> Vec<String> {
     let quote = |text: &str| serde_json::Value::from(text).to_string();
-    REQUIRED_HEADERS
+    expected_headers_for(path)
         .iter()
         .filter_map(|(name, expected)| {
             let actual = get(name);
@@ -235,6 +248,17 @@ pub fn inspect_headers(path: &str, get: &dyn Fn(&str) -> Option<String>) -> Vec<
             })
         })
         .collect()
+}
+
+fn read_source_page(source_root: &Path, path: &str, base: Option<&str>) -> Result<String, String> {
+    let mut file = source_root.to_path_buf();
+    file.extend(path.split('/').filter(|part| !part.is_empty()));
+    let html = node::read(&file.join("index.html"))?;
+    let findings = inspect_html(path, &html, &html, source_root, base)?;
+    if !findings.failures.is_empty() {
+        return Err(findings.failures.join("\n"));
+    }
+    Ok(html)
 }
 
 /// Every sitemap page and its source HTML, each held to the delivery rules against
@@ -252,13 +276,7 @@ pub fn validate_source(
         if !path.starts_with('/') || !path.ends_with('/') || path.contains("..") {
             return Err("Source sitemap has an invalid page path".into());
         }
-        let mut file = source_root.to_path_buf();
-        file.extend(path.split('/').filter(|part| !part.is_empty()));
-        let html = node::read(&file.join("index.html"))?;
-        let findings = inspect_html(&path, &html, &html, source_root, base)?;
-        if !findings.failures.is_empty() {
-            return Err(findings.failures.join("\n"));
-        }
+        let html = read_source_page(source_root, &path, base)?;
         match pages.iter_mut().find(|(p, _)| *p == path) {
             Some(page) => page.1 = html,
             None => pages.push((path, html)),
@@ -313,9 +331,114 @@ fn fetch(agent: &ureq::Agent, url: &str) -> Result<Delivered, String> {
     }
 }
 
-fn check(source_root: &Path, base: Option<&str>, source_only: bool) -> Result<u8, String> {
+#[expect(clippy::too_many_arguments)]
+fn inspect_live_page(
+    agent: &ureq::Agent,
+    base_text: &str,
+    path: &str,
+    source: &str,
+    source_root: &Path,
+    base: Option<&str>,
+    failures: &mut Vec<String>,
+    notes: &mut Vec<String>,
+) -> Result<(), String> {
+    let response = fetch(agent, &format!("{base_text}{path}"))?;
+    if response.status != 200 {
+        failures.push(format!("{path}: HTTP {}", response.status));
+        return Ok(());
+    }
+    failures.extend(inspect_headers(path, &|name| response.header(name)));
+    notes.extend(header_notes(
+        path,
+        response
+            .header("content-security-policy-report-only")
+            .as_deref(),
+    ));
+    let delivered = response.text()?;
+    let findings = inspect_html(path, source, &delivered, source_root, base)?;
+    failures.extend(findings.failures);
+    notes.extend(findings.notes);
+    Ok(())
+}
+
+fn inspect_pages(
+    agent: &ureq::Agent,
+    source_root: &Path,
+    base: Option<&str>,
+    pages: &[(String, String)],
+    check_embed: bool,
+    failures: &mut Vec<String>,
+    notes: &mut Vec<String>,
+) -> Result<(), String> {
+    let base_text = base.unwrap_or("undefined");
+    for (path, source) in pages {
+        inspect_live_page(
+            agent,
+            base_text,
+            path,
+            source,
+            source_root,
+            base,
+            failures,
+            notes,
+        )?;
+    }
+    if check_embed {
+        let embed_source = read_source_page(source_root, EMBED_PATH, base)?;
+        inspect_live_page(
+            agent,
+            base_text,
+            EMBED_PATH,
+            &embed_source,
+            source_root,
+            base,
+            failures,
+            notes,
+        )?;
+    }
+    Ok(())
+}
+
+fn inspect_redirects_and_absent(
+    agent: &ureq::Agent,
+    base_text: &str,
+    failures: &mut Vec<String>,
+) -> Result<(), String> {
+    for (from, to) in REDIRECTS {
+        let response = fetch(agent, &format!("{base_text}{from}"))?;
+        let location = response.header("location");
+        if response.status != 301 || location.as_deref() != Some(&format!("{base_text}{to}")) {
+            let line = format!(
+                "{from}: expected 301 to {to}, got HTTP {} {}",
+                response.status,
+                location.unwrap_or_default()
+            );
+            failures.push(node::trim(&line).to_owned());
+        }
+    }
+    for path in EXPECTED_ABSENT {
+        let response = fetch(agent, &format!("{base_text}{path}"))?;
+        if response.status != 404 {
+            failures.push(format!(
+                "{path}: expected HTTP 404, got {}; the Pages build published a page the site never made",
+                response.status
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn check(
+    source_root: &Path,
+    base: Option<&str>,
+    source_only: bool,
+    check_embed: bool,
+) -> Result<u8, String> {
     let pages = validate_source(source_root, base)?;
     if source_only {
+        if check_embed {
+            read_source_page(source_root, EMBED_PATH, base)?;
+        }
         node::log(
             &format!("source delivery tree verified ({} pages)", pages.len()),
             false,
@@ -328,45 +451,16 @@ fn check(source_root: &Path, base: Option<&str>, source_only: bool) -> Result<u8
     let agent = node::fetch_agent(TIMEOUT, false, USER_AGENT, ACCEPT);
     let mut failures = Vec::new();
     let mut notes = Vec::new();
-    for (path, source) in &pages {
-        let response = fetch(&agent, &format!("{base_text}{path}"))?;
-        if response.status != 200 {
-            failures.push(format!("{path}: HTTP {}", response.status));
-            continue;
-        }
-        failures.extend(inspect_headers(path, &|name| response.header(name)));
-        notes.extend(header_notes(
-            path,
-            response
-                .header("content-security-policy-report-only")
-                .as_deref(),
-        ));
-        let delivered = response.text()?;
-        let findings = inspect_html(path, source, &delivered, source_root, base)?;
-        failures.extend(findings.failures);
-        notes.extend(findings.notes);
-    }
-    for (from, to) in REDIRECTS {
-        let response = fetch(&agent, &format!("{base_text}{from}"))?;
-        let location = response.header("location");
-        if response.status != 301 || location.as_deref() != Some(&format!("{base_text}{to}")) {
-            let line = format!(
-                "{from}: expected 301 to {to}, got HTTP {} {}",
-                response.status,
-                location.unwrap_or_default()
-            );
-            failures.push(node::trim(&line).to_owned());
-        }
-    }
-    for path in EXPECTED_ABSENT {
-        let response = fetch(&agent, &format!("{base_text}{path}"))?;
-        if response.status != 404 {
-            failures.push(format!(
-                "{path}: expected HTTP 404, got {}; the Pages build published a page the site never made",
-                response.status
-            ));
-        }
-    }
+    inspect_pages(
+        &agent,
+        source_root,
+        base,
+        &pages,
+        check_embed,
+        &mut failures,
+        &mut notes,
+    )?;
+    inspect_redirects_and_absent(&agent, base_text, &mut failures)?;
     for note in &notes {
         node::log(&format!("note: {note}"), false);
     }
@@ -403,7 +497,8 @@ pub fn run(args: &[String]) -> Result<u8, String> {
     };
     let base = flag(args, "--base").unwrap_or(Some("https://duguid.com.au"));
     let source_only = args.iter().any(|a| a == "--source-only");
-    match check(&source_root, base, source_only) {
+    let check_embed = args.iter().any(|a| a == "--check-embed");
+    match check(&source_root, base, source_only, check_embed) {
         Ok(code) => Ok(code),
         Err(message) => {
             node::log(&message, true);

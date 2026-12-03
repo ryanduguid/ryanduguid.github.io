@@ -25,11 +25,15 @@ pub enum Parsed {
 
 impl Parser {
     pub fn error(&self, message: &str) -> Parsed {
+        Parsed::Exit(self.usage_error(message))
+    }
+
+    pub(crate) fn usage_error(&self, message: &str) -> u8 {
         let _ = crate::print_text(
             &format!("{}{}: error: {message}\n", self.usage, self.prog),
             true,
         );
-        Parsed::Exit(2)
+        2
     }
 
     pub fn parse(&self, args: &[String]) -> Parsed {

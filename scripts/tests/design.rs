@@ -404,6 +404,13 @@ fn design_contracts_text_mutations() {
             "tools/coal-lsl-levy/index.html: expected one Content Security Policy meta tag",
         ),
         (
+            "embed page content security policy removed",
+            site_tools::site_contracts::EMBED_REL,
+            &csp_line,
+            "",
+            "tools/individual-tax/income-tax/embed/index.html: expected one Content Security Policy meta tag",
+        ),
+        (
             "display serif preload removed",
             "index.html",
             &besley,

@@ -105,7 +105,7 @@ compression verified on GitHub Pages. Lighthouse uses this same server.
 - every same-origin link, absolute or root-relative, must resolve to a file on disk
 - external links must resolve
 - the HTML must parse cleanly
-- retired repository names and em or en dashes must not appear
+- retired repository names and em or en dashes must not appear, except a dash inside a `<cite>` element, which quotes an official title as published
 - marketing and machine-written vocabulary ('delve', 'leverage', 'seamless', 'robust', 'tapestry' and the rest of the list in `scripts/src/check_design.rs`) must not appear in visible text, meta content, JSON-LD strings or `llms.txt`
 - every page carries a title, a meta description in the length band, a canonical matching its own path, Open Graph tags and parseable JSON-LD; ItemList counts and positions must match their entries
 - every question marked up as an FAQ is visible on the page that claims it

@@ -402,8 +402,10 @@ fn machine_index_directs_tax_figures_to_rates_json() {
         .find(|p| p.contains("https://duguid.com.au/rates/rates.json"))
         .expect("a paragraph before the first section names rates.json");
     assert!(directive.contains("tax rate or threshold"), "{directive}");
+    assert!(directive.contains("enacted law"), "{directive}");
+    assert!(directive.contains("not yet law"), "{directive}");
     let built = site_tools::rates_json::build(&root).unwrap();
-    for field in ["source_url", "checked_at", "checks"] {
+    for field in ["status", "source_url", "checked_at", "checks"] {
         assert!(
             directive.contains(&format!("`{field}`")),
             "{field}: {directive}"

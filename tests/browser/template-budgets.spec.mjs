@@ -14,7 +14,7 @@ const paths = [...readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/d
 const calculators = paths.filter((path) => /^\/tools\/(business-calculators|individual-tax)\/[a-z0-9-]+\/$/.test(path));
 // Each calculator page renders its own include, so the sitemap must list one page per include.
 const calculatorIncludes = readdirSync('_includes/calculators')
-  .filter((name) => name.endsWith('.html'))
+  .filter((name) => name.endsWith('.html') && !name.endsWith('-form.html'))
   .map((name) => name.slice(0, -'.html'.length))
   .sort();
 // A fixed 60 seconds for a walk of every page timed out on slow runners once the sitemap passed 150
