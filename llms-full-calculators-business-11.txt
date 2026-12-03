@@ -754,7 +754,7 @@ Contract date
 
 Asset acquired Taxable Australian real property A company title interest
 
-Market value (AUD) Purchase price, the first element of the cost base (AUD) Option fee paid for an option you exercised (AUD) Sale price for a variation’s maximum (AUD; blank for the price)
+Market value (AUD) Purchase price, the first element of the cost base (AUD) Option fee paid for an option you exercised (AUD) Sale price, compared with a variation’s maximum (AUD)
 
 Excluded transaction (section 14-215) None On an approved stock exchange Through a crossing system Already subject to other withholding A securities lending arrangement An insolvent vendor company A bankruptcy or personal insolvency arrangement
 
