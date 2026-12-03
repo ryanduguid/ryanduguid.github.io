@@ -13409,7 +13409,7 @@ The page does not call ABN Lookup, ASIC or any other register, and sends nothing
 
 ## Worked example
 
-The ABN 51 824 753 556 passes its published check digit test; nothing is looked up, so the pass does not show the number is registered. The calculator above opens on this case.
+The number 51 824 753 556, checked as an ABN, passes its published check digit test; nothing is looked up, so the pass does not show the number is registered. The calculator above opens on this case.
 
 ## Boundary cases
 

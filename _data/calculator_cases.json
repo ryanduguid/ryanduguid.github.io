@@ -1945,7 +1945,7 @@
   "abn-acn-check": {
     "checked": "2026-11-27",
     "function": "identifierCheck",
-    "example": "{call.1=abn:The ABN} {result.formatted} {result.result=CHECK_DIGIT_VALID:passes its published check digit test}; nothing is looked up, so the pass does not show the number is registered.",
+    "example": "The number {result.formatted}, checked {call.1=abn:as an ABN}, {result.result=CHECK_DIGIT_VALID:passes its published check digit test}; nothing is looked up, so the pass does not show the number is registered.",
     "rows": [
       {"case":"ABN Lookup’s own example: 51 824 753 556 passes","input":"ABN (11 digits) ‘51 824 753 556’","call":["51 824 753 556","abn"],"result":{"result":"CHECK_DIGIT_VALID","formatted":"51 824 753 556"},"output":"CHECK DIGIT VALID, formatted 51 824 753 556"},
       {"case":"The same ABN with its last digit one higher fails","input":"ABN (11 digits) ‘51 824 753 557’","call":["51 824 753 557","abn"],"result":{"result":"CHECK_DIGIT_INVALID","formatted":"51 824 753 557"},"output":"CHECK DIGIT INVALID, formatted 51 824 753 557"},
