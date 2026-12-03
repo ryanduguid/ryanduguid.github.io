@@ -86,6 +86,7 @@ const trustStream = { ...business, file: 'assets/trust-streaming.mjs' };
 const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const tofa = { ...business, file: 'assets/tofa-accruals.mjs' };
+const bookToTax = { ...business, file: 'assets/book-to-tax.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
@@ -1680,6 +1681,22 @@ const MUTATIONS = [
   { ...tofa, name: 'TOFA s 230-100(4)(b) qualifying security dropped', find: 'th.s4) && flag(value(\'qualifying_security\'), \'qualifying_security\')', replace: 'th.s4)' },
   { ...tofa, name: 'TOFA s 230-100(4)(a)(ii) read per entity kind', find: '(individual || th.s2 || th.s3 || th.s4)', replace: '(individual || (entity === \'other\' ? th.s4 : entity === \'super_or_scheme\' ? th.s2 : th.s3))' },
   { ...tofa, name: 'TOFA half cent rounded down', find: 'halfUp(v, 2); return', replace: 'halfUp(sub(v, div(int(1), int(10 ** 9))), 2); return' },
+  { ...bookToTax, name: 'Book-to-tax nil net income still absorbs exempt income', find: 'const left = net.i === 0n ? ZERO :', replace: 'const left = false ? ZERO :' },
+  { ...bookToTax, name: 'Book-to-tax choice not capped by the excess', find: 'const room = lesser(max0(net), sub(opening, absorbed));', replace: 'const room = sub(opening, absorbed);' },
+  { ...bookToTax, name: 'Book-to-tax choice above the cap accepted', find: 'if (lt(room, chosen)) {', replace: 'if (false) {' },
+  { ...bookToTax, name: 'Book-to-tax tax loss not reduced by net exempt income', find: 'const loss = max0(sub(excess, exempt));', replace: 'const loss = max0(excess);' },
+  { ...bookToTax, name: 'Book-to-tax temporary change reversed', find: '[\'net_taxable_temporary_difference_change\', sub(ts, ta)]', replace: '[\'net_taxable_temporary_difference_change\', sub(ta, ts)]' },
+  { ...bookToTax, name: 'Book-to-tax losses not first against exempt income', find: 'const absorbed = lesser(left, opening);', replace: 'const absorbed = ZERO;' },
+  { ...bookToTax, name: 'Book-to-tax taxable income below nil', find: '[\'taxable_income\', sub(max0(net), chosen)]', replace: '[\'taxable_income\', sub(net, chosen)]' },
+  { ...bookToTax, name: 'Book-to-tax year loss not carried forward', find: 'add(sub(sub(opening, absorbed), chosen), loss)', replace: 'sub(sub(opening, absorbed), chosen)' },
+  { ...bookToTax, name: 'Book-to-tax refusals not read', find: 'of EXCLUDED) if (flag(', replace: 'of EXCLUDED) if (false && flag(' },
+  { ...bookToTax, name: 'Book-to-tax form drops the carry back', find: 'loss_carry_back: yes(\'carry_back\')', replace: 'loss_carry_back: false' },
+  { ...bookToTax, name: 'Book-to-tax permanent additions taken as subtractions', find: '[[false, true], [false, false], [true, true], [true, false]]', replace: '[[false, false], [false, true], [true, true], [true, false]]' },
+  { ...bookToTax, name: 'Book-to-tax signed nil lost in a sum', find: '(i === 0n && a.i === 0n && b.i === 0n && a.neg && b.neg)', replace: '(i === 0n && a.neg)' },
+  { ...bookToTax, name: 'Book-to-tax label of 201 characters taken', find: '[...label].length > 200', replace: '[...label].length > 201' },
+  { ...bookToTax, name: 'Book-to-tax deferred tax profit not to the cent', find: 'deferred_tax: { accounting_profit: cents(profit)', replace: 'deferred_tax: { accounting_profit: show(profit)' },
+  { ...bookToTax, name: 'Book-to-tax exempt shipping income not refused', find: "if (fields.has('exempt_shipping_income') && flag(field(fields, 'exempt_shipping_income').value, 'exempt_shipping_income')) {", replace: 'if (false) {' },
+  { ...bookToTax, name: 'Book-to-tax adjustment prototype keys read', find: 'Object.hasOwn(o, k) ? o[k] : undefined', replace: 'k in o ? o[k] : undefined' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1699,6 +1716,7 @@ const SHARED = [
   'scripts/age-pension-engine-differential.json',
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
+  'scripts/book-to-tax-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',

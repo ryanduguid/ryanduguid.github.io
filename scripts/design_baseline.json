@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "198ae9c88dec381926177c1543237689653c48c6e2dbb9cbbd9f064ddd0d854e"
+      "9178dd054b447b3cda30ea09c9a2cca010ae085a1b5b19111cb23d0662a69f7c"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -39,7 +39,7 @@
       "58a9145793be4bf0f6a0a14bac408aedc6a3e079412c23da21984fe38042c532"
     ],
     "index.html": [
-      "f3f00592fc31c30ab81c85a060b865bd40f30b4ce80b6c1536b70b3c38077933"
+      "fd0e7cb4ce5592f1a01c19b44d170aa1445e62b0dde367818317cf05dd4dd075"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -136,6 +136,9 @@
     ],
     "tools/business-calculators/ato-penalties-interest/index.html": [
       "892efdd5ea320226486c58b8aed143dc2499974c64df11e0337d52ec327cc8c3"
+    ],
+    "tools/business-calculators/book-to-tax/index.html": [
+      "3e41f6e6ae9277c556fb5dd30c772963964dabe93ff18629d98d790b6baea66d"
     ],
     "tools/business-calculators/borrowing-expenses/index.html": [
       "6f8f8003512eb912605cb8e0644a74b9a2716e82770a6faec7695fa7caa25a65"
@@ -509,7 +512,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "79146fe7732e3423c556b61df67739d845d4d2c10f4044650652cc29fff4d599"
+    "sitemap.xml": "032de32980a05108e7b9e4b59516a93da8b63e9649d1dba789b34f090eb8dd81"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
