@@ -283,10 +283,9 @@ records the scenario, source and image hashes, renderer, and refresh procedure.
 The 9 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation and questions. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.
 
 The current cards use dated filenames so preview crawlers receive a fresh image
-URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104` and `-20261123` calculators sets)
-remain available for existing links. The site, tool guide, individual tax, depreciation and question
-cards use `-20261123`, and the business calculator card uses `-20261128`. The effective life tables keep their archived tool card.
-The evaluation, rate and evidence cards use `-20261104b`. Rebuild the cards
+URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104`, `-20261104b`, `-20261123` and `-20261128` sets)
+remain available for existing links. All 9 cards use `-20261204`, the set that moved card text from ivory to platinum. The effective life tables keep their archived tool card.
+Rebuild the cards
 with `node scripts/render-social-cards.mjs`, inspect all 9 outputs and update
 the hashes below. Advance the filename version in the context data, renderer,
 page metadata and contracts when changing published artwork. Messaging apps
@@ -296,15 +295,15 @@ Every card below shares one provenance record. Sources: `assets/social-card-temp
 
 | Asset | SHA-256 |
 | --- | --- |
-| `assets/social-card-site-20261123.png` | `5255646eb9216af0aa10ef323ab9e3f3405ef03da5d60a8100ae14db6a060a34` |
-| `assets/social-card-tools-20261123.png` | `bbd2bc9b244d9a53b0922634cb7c4eb7c1f944325eaa5fdc44ee8782e956121f` |
-| `assets/social-card-evaluations-20261104b.png` | `ddd78ec99d8694f70ce2397c79d11518e2bbb5b846e3ef90e0ce706c926cfaef` |
-| `assets/social-card-rates-20261104b.png` | `9ebf0ab19a41e4e0791a9ba56f5624532fab2b3bf4c5ac21dd3673a9f297518c` |
-| `assets/social-card-evidence-20261104b.png` | `21396f12f3a7856fc440f432807fad03ef31e33c01ffb2fdf370436bbb4ac67c` |
-| `assets/social-card-calculators-20261128.png` | `e0a9e1c6bfe7ad144462e6c3957fd9e992eec1b089e1c4b084acdbf9a2915a39` |
-| `assets/social-card-individual-tax-20261123.png` | `c542d842571113969696e61bed6acad5e5abc8f102ae43c658dd14a1d816b78a` |
-| `assets/social-card-depreciation-20261123.png` | `98331e3226d7361f7663768d18e00858d03db38dc43ad7b9ead4fbf40e32bb46` |
-| `assets/social-card-questions-20261123.png` | `687d0087eb413a443a7d927cd1da623349d452c5fe8b0e3e55f8074369ba81fe` |
+| `assets/social-card-site-20261204.png` | `4ca51b5414bf700cae596dc7f1162c5de48c8e6e42f82f4f4f79767f93597b5c` |
+| `assets/social-card-tools-20261204.png` | `e8b5e647bd92bc64aa27894037c13a13a01a36406ba8a870a601d7a372f90988` |
+| `assets/social-card-evaluations-20261204.png` | `3c903eaee33fbcbbfb8b856e74336caacf3e44713da764b461b6b6f47537699c` |
+| `assets/social-card-rates-20261204.png` | `baff17dcbdd68ae57e11764ab5b5ba5dc759b88cc7bc1a2a3e2e82519d90e176` |
+| `assets/social-card-evidence-20261204.png` | `40e1fa7c3cf2b0eec8938e1c1b319de995b916d7c619a7693f3c89e5b9f8f699` |
+| `assets/social-card-calculators-20261204.png` | `d62de9b90267856cbfdc2f474645ee927504b6dc56d51aaf68e41161a739ee32` |
+| `assets/social-card-individual-tax-20261204.png` | `864f6e38555b293dfdca63d369d64ccd76aa98f91d438321be576062b0ae5610` |
+| `assets/social-card-depreciation-20261204.png` | `e29a776cb2bbc535873b3ff77eacc147ee51f3ecbeb87bcc063346a8447d5d6d` |
+| `assets/social-card-questions-20261204.png` | `29c86a9a7bea5e73a8bd4382fa686883c7f590ee846e7c9582646f4b913f4eb3` |
 
 ## Favicon provenance
 

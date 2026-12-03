@@ -29,8 +29,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $layout = @{
-  wide   = @{ Width = 957; Height = 479.5; Text = 22; Title = 21; DateStep = 14; File = 'cash-preview.png' }
-  narrow = @{ Width = 640; Height = 533.5; Text = 24; Title = 24; DateStep = 28; File = 'cash-preview-narrow.png' }
+  wide   = @{ Width = 957; Height = 479.5; Text = 22; Title = 21; DateStep = 14; Pad = 21; File = 'cash-preview.png' }
+  narrow = @{ Width = 640; Height = 533.5; Text = 24; Title = 24; DateStep = 28; Pad = 35; File = 'cash-preview-narrow.png' }
 }[$Variant]
 
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
@@ -53,19 +53,19 @@ function Rgb([string]$hex) {
 
 $tokens = @{}
 foreach ($line in Get-Content $tokensPath) {
-  if ($line -match '^\s*--colour-([a-z-]+):\s*(#[0-9a-fA-F]{6});') {
+  # The first definition is the pure-black default; Light Mode and the contrast
+  # blocks restate tokens further down.
+  if ($line -match '^\s*--colour-([a-z-]+):\s*(#[0-9a-fA-F]{6});' -and -not $tokens.ContainsKey($Matches[1])) {
     $tokens[$Matches[1]] = $Matches[2]
   }
 }
-foreach ($name in 'canvas', 'rule', 'rule-strong', 'ink', 'ink-soft', 'machine-ink', 'alert') {
+foreach ($name in 'canvas', 'rule-strong', 'ink', 'machine-ink', 'alert') {
   if (-not $tokens.ContainsKey($name)) { throw "tokens.css has no --colour-$name" }
 }
 
 $paper = Rgb $tokens['canvas']
-$rule = Rgb $tokens['rule']
 $ruleStrong = Rgb $tokens['rule-strong']
 $ink = Rgb $tokens['ink']
-$inkSoft = Rgb $tokens['ink-soft']
 # The closing-cash line takes platinum, the Machine view's ink, at 16.53:1 on black.
 $platinum = Rgb $tokens['machine-ink']
 $alert = Rgb $tokens['alert']
@@ -110,14 +110,14 @@ try {
 
   $ch.HasLegend = $false
   $ch.ChartArea.Format.Fill.ForeColor.RGB = $paper
-  $ch.ChartArea.Format.Line.ForeColor.RGB = $rule
+  $ch.ChartArea.Format.Line.ForeColor.RGB = $ruleStrong
   $ch.PlotArea.Format.Fill.Visible = 0
   $ch.PlotArea.Format.Line.Visible = 0
 
   $font = $ch.ChartArea.Format.TextFrame2.TextRange.Font
   $font.Name = $fontName
   $font.Size = $layout.Text
-  $font.Fill.ForeColor.RGB = $inkSoft
+  $font.Fill.ForeColor.RGB = $ink
 
   $ch.HasTitle = $true
   $ch.ChartTitle.Text = 'Lumbridge Services: weekly closing cash after a 45-day receipt delay (AUD)'
@@ -129,7 +129,7 @@ try {
 
   $vax = $ch.Axes(2)
   $vax.HasMajorGridlines = $true
-  $vax.MajorGridlines.Format.Line.ForeColor.RGB = $rule
+  $vax.MajorGridlines.Format.Line.ForeColor.RGB = $ruleStrong
   $vax.Format.Line.Visible = 0
   # Negative amounts in parentheses, as the site writes them.
   $vax.TickLabels.NumberFormat = '$#,##0;($#,##0)'
@@ -145,10 +145,10 @@ try {
   $cax.BaseUnit = 0
   $cax.MajorUnit = $layout.DateStep
   $cax.MajorUnitScale = 0
-  $cax.MaximumScale = $lastDate + 21
+  $cax.MaximumScale = $lastDate + $layout.Pad
   $cax.TickLabelPosition = -4134
   $cax.TickLabels.NumberFormat = "[<=$lastDate]d mmm;"
-  $cax.Format.Line.ForeColor.RGB = $ruleStrong
+  $cax.Format.Line.ForeColor.RGB = $ink
   $cax.HasMajorGridlines = $false
 
   $s1.Format.Line.ForeColor.RGB = $platinum
@@ -189,6 +189,9 @@ try {
   $bf.Name = $fontName
   $bf.Size = $layout.Text
   $bf.Fill.ForeColor.RGB = $alert
+
+  # Each label breaks only where its text does; Excel would otherwise wrap Public Sans to 3 lines.
+  foreach ($point in $lowPoint, $endPoint, $bufPoint) { $point.DataLabel.Format.TextFrame2.WordWrap = 0 }
 
   if (Test-Path $out) { Remove-Item $out }
   $null = $ch.Export($out, 'PNG')
