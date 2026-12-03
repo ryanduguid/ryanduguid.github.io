@@ -705,6 +705,8 @@ export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputs
   DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
 export { thinCapitalisation, thinCapitalisationAmounts, thinCapitalisationFormInput, thinCapitalisationInputsText, thinCapitalisationResult,
   THIN_CAPITALISATION_YEARS } from './thin-capitalisation.mjs';
+export { bookToTax, bookToTaxAmounts, bookToTaxFormInput, bookToTaxInputsText, bookToTaxResult, BOOK_TO_TAX_YEARS }
+  from './book-to-tax.mjs';
 export { debtForgiveness, debtForgivenessAmounts, debtForgivenessFormInput, debtForgivenessInputsText, debtForgivenessResult,
   DEBT_FORGIVENESS_ROWS, DEBT_FORGIVENESS_YEARS } from './debt-forgiveness.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';

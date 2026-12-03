@@ -761,6 +761,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
             result = calculate.cgtRolloverResult(value, aud);
             if (result.tables) showTables(result.tables);
             break;
+          case 'book-to-tax':
+            result = calculate.bookToTaxResult(value, aud);
+            break;
           case 'tofa-accruals':
             result = calculate.tofaResult(value, aud);
             showTables(result.tables);

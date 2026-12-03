@@ -864,6 +864,20 @@ Object.assign(ENGINE_LABELS, { debtForgivenessAmounts: { gross_forgiven_amount: 
   forgone_by_creditors: 'forgone by creditors', total_net_forgiven_amount: 'total net forgiven amount', tax_losses_reduced: 'tax losses reduced',
   net_capital_losses_reduced: 'net capital losses reduced', expenditure_reduced: 'expenditure reduced', cost_bases_reduced: 'cost bases reduced',
   unapplied_net_forgiven_amount: 'left over' } });
+Object.assign(INPUTS, { bookToTaxAmounts: (x) => calculations.bookToTaxInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { bookToTaxAmounts: { permanent_additions: 'permanent additions',
+  permanent_subtractions: 'permanent subtractions',
+  temporary_additions: 'temporary additions',
+  temporary_subtractions: 'temporary subtractions',
+  net_income_before_tax_losses: 'net income before tax losses',
+  excess_deductions: 'excess deductions',
+  net_exempt_income_left: 'net exempt income left',
+  tax_losses_against_exempt_income: 'losses against net exempt income',
+  taxable_income: 'taxable income',
+  tax_loss_for_year: 'tax loss for the year',
+  closing_tax_losses: 'losses carried forward',
+  net_taxable_temporary_difference_change: 'temporary difference change' } });
 Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
@@ -1401,6 +1415,7 @@ Object.assign(FORM_CALLS, { smsfTax: (f) => [calculations.smsfFormInput((name) =
   alcoholExcise: (f) => [calculations.alcoholFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { thinCapitalisationAmounts: (f) => [calculations.thinCapitalisationFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { cryptoCgt: (f) => [calculations.cryptoCgtFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { bookToTaxAmounts: (f) => [calculations.bookToTaxFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { debtForgivenessAmounts: (f) => [calculations.debtForgivenessFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { touristRefundAmounts: (f) => [calculations.touristRefundFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { deferredRevenueAmounts: (f) => [calculations.deferredRevenueFormInput((name) => f[name] ?? '')],
@@ -10732,4 +10747,130 @@ test('the CGT roll-overs page opens on its worked example and handles every bran
     'Subdivision 122-B', 'Subdivision 124-M scrip for scrip', 'Division 615 business restructures', 'CGT event J2']) {
     assert.ok(html.includes(words), words);
   }
+});
+
+// AASB 112 paras 5 and 17 (compilation 7, F2023C00930) and ITAA 1997 ss 4-15, 36-10 and 36-17, read 1 December 2026.
+test('the book-to-tax engine agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./book-to-tax-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at f8195c1 /);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 35);
+  assert.equal(cases.length, 150);
+  let refused = 0;
+  for (const { source, call, refused: code, message, ...want } of cases) {
+    let got;
+    try {
+      got = calculations.bookToTax(call);
+    } catch (e) {
+      got = { refused: e.code, message: e.message };
+    }
+    if (code) refused += 1;
+    // The command's own refusals keep its message; the shared input refusals are compared by code.
+    const expected = code ? { refused: code, message: code.startsWith('book_to_tax.') ? message : got.message } : want;
+    assert.deepStrictEqual(got, expected, source);
+  }
+  assert.equal(refused, 70);
+});
+
+const b2tCall = (profit, adjustments, more = {}) => ({ accounting_profit: profit, adjustments, net_exempt_income: '0.00', opening_tax_losses: '0.00',
+  tax_losses_deducted: '0.00', loss_carry_back: false, excess_franking_offsets: false, subdivision_165_b: false, tax_consolidated_group: false,
+  year: '2025-26', scope_confirmed: true, ...more });
+const b2tLine = (difference, effect, amount, label = `${difference} ${effect}`) => ({ label, difference, effect, amount });
+
+test('book-to-tax works s 36-17(3) and (4) and keeps the command\'s exponents and signed nil', () => {
+  const a = (call) => calculations.bookToTax(call).amounts;
+  // Subsection (4): deductions exceed income by 3,000, net exempt income 5,000 falls to 2,000 and absorbs 2,000 of the losses.
+  const four = a(b2tCall('-3000.00', [], { net_exempt_income: '5000.00', opening_tax_losses: '9000.00' }));
+  assert.deepEqual([four.excess_deductions, four.net_exempt_income_left, four.tax_losses_against_exempt_income, four.tax_loss_for_year,
+    four.closing_tax_losses, four.taxable_income], ['3000.00', '2000.00', '2000.00', '0.00', '7000.00', '0.00']);
+  // Nil net income: neither subsection applies, so net exempt income absorbs nothing.
+  assert.equal(a(b2tCall('0.00', [], { net_exempt_income: '5000.00', opening_tax_losses: '9000.00' })).tax_losses_against_exempt_income, '0.00');
+  const r = calculations.bookToTax(b2tCall('-0.00', [b2tLine('temporary', 'add', '5')], { opening_tax_losses: '-0.00' }));
+  assert.deepEqual([r.adjustments[0].amount, r.deferred_tax.accounting_profit, r.deferred_tax.opening_unused_tax_losses], ['5', '-0.00', '-0.00']);
+  assert.equal(r.amounts.net_taxable_temporary_difference_change, '-5.00');
+  assert.throws(() => calculations.bookToTax(b2tCall('10', [], { opening_tax_losses: '50.0', tax_losses_deducted: '10.01' })),
+    { code: 'book_to_tax.losses_deducted_invalid', message: /^tax_losses_deducted, 10\.01, is more than the company can choose: 10, / });
+  for (const [key, code] of [['loss_carry_back', 'book_to_tax.loss_carry_back'], ['excess_franking_offsets', 'book_to_tax.excess_franking_offsets'],
+    ['subdivision_165_b', 'book_to_tax.subdivision_165_b'], ['tax_consolidated_group', 'book_to_tax.tax_consolidated_group'],
+    ['exempt_shipping_income', 'book_to_tax.exempt_shipping_income']]) {
+    assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { [key]: true })), { code });
+  }
+  assert.equal(a(b2tCall('1.00', [], { exempt_shipping_income: false })).taxable_income, '1.00');
+  assert.throws(() => calculations.bookToTax(b2tCall('-100.00', [], { net_exempt_income: '100.00', exempt_shipping_income: true })),
+    { code: 'book_to_tax.exempt_shipping_income', message: /s 36-10\(5\).*s 36-17\(4A\)/ });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [], { exempt_shipping_income: 'yes' })),
+    { code: 'input.flag_invalid', message: 'exempt_shipping_income must be a boolean.' });
+  const protoLine = { label: 'Inherited', difference: 'permanent', effect: 'add', amount: '1.00' };
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.create(protoLine)])), { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [Object.assign(Object.create(protoLine), { label: 'Own' })])),
+    { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [{ ...b2tLine('permanent', 'add', '1.00'), note: 'x', aside: 'y' }])),
+    { message: 'adjustment 1: note is not taken; give label, difference, effect and amount.' });
+  assert.throws(() => calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'x'.repeat(201))])),
+    { code: 'book_to_tax.adjustment_invalid' });
+  assert.equal(calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'é'.repeat(200))])).amounts.permanent_additions, '1.00');
+});
+
+const b2tAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const b2tBrowserAud = (value) => b2tAud(value).replace(/^-/, '−');
+const b2tForm = () => formDefaults(calculatorInclude('book-to-tax'));
+const b2tPage = (more = {}, aud = b2tAud) => calculations.bookToTaxResult((name) => ({ ...b2tForm(), ...more })[name] ?? '', aud);
+
+test('the book-to-tax page states the example its form works on arrival', () => {
+  const html = calculatorInclude('book-to-tax');
+  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const result = b2tPage();
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
+});
+
+test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precision and minus sign conventions', () => {
+  for (const [name, code] of [['carry_back', 'loss_carry_back'], ['franking', 'excess_franking_offsets'], ['continuity', 'subdivision_165_b'],
+    ['consolidated', 'tax_consolidated_group'], ['shipping', 'exempt_shipping_income']]) {
+    assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
+  }
+  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
+  const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
+  assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
+  assert.deepEqual(nil.rows[0], ['Taxable income', '$0.00']);
+  // M2: 0.01 + 100 x 1000000000000 exceeds IEEE-754 safe integers; BigInt keeps $...01 instead of Number's $...02.
+  const large = b2tPage({
+    profit: '0.01',
+    adjustments: 'Trillion | permanent | add | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  });
+  assert.deepEqual(large.rows[0], ['Taxable income', '$100,000,000,000,000.01']);
+  assert.ok(large.inputs.includes('Trillion (permanent, add) $1,000,000,000,000.00;'));
+  const bigLoss = {
+    profit: '-0.01',
+    adjustments: 'Trillion loss | permanent | subtract | 1000000000000\n'.repeat(100),
+    opening: '0.00',
+    deducted: '0.00',
+  };
+  assert.deepEqual(b2tPage(bigLoss, b2tAud).rows[1], ['Net income before tax losses', '-$100,000,000,000,000.01']);
+  assert.deepEqual(b2tPage(bigLoss, b2tBrowserAud).rows[1], ['Net income before tax losses', '−$100,000,000,000,000.01']);
+  assert.equal(b2tPage({ profit: '-0.01', adjustments: '', opening: '0.00', deducted: '0.00' }, b2tBrowserAud).rows[1][1], '−$0.01');
+  assert.equal(calculations.bookToTaxInputsText({
+    year: '2025-26',
+    accounting_profit: '',
+    adjustments: [{ label: 'Short', difference: 'permanent', effect: 'add', amount: '5' }],
+    net_exempt_income: '5.5',
+    opening_tax_losses: '0',
+    tax_losses_deducted: '-0.00',
+    loss_carry_back: false,
+    excess_franking_offsets: false,
+    subdivision_165_b: false,
+    tax_consolidated_group: false,
+    exempt_shipping_income: false,
+    scope_confirmed: true,
+  }, undefined), '2025-26; accounting profit $0.00; Short (permanent, add) $5.00; net exempt income $5.50; earlier tax losses $0.00; tax losses chosen $0.00');
+});
+
+test('the book-to-tax page cites its sources and says what it does not cover', () => {
+  const html = calculatorInclude('book-to-tax');
+  for (const words of ['sections 36-10 and 36-17(2) to (4)', 'sections 36-10(5) and 36-17(4A)', 'Subdivision 165-A',
+    'Eligible earlier tax losses not yet used (Subdivision 165-A) (AUD)', 'in this income year (Subdivision 165-B)',
+    'AASB 112 <em>Income Taxes</em> paragraphs 5 and 17, compilation 7', 'worksheet 2: other reconciliation items',
+    'read 1 December 2026', 'It refuses a loss carried back under Division 160',
+    'net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A))',
+    'balance-sheet temporary differences outside profit or loss']) assert.ok(html.includes(words), words);
 });
