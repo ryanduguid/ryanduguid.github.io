@@ -35,7 +35,7 @@
   "depreciation-rates": {
     "checked": "2026-11-23",
     "function": "calculate_decline_in_value",
-    "example": "For {result.years.0.incomeYear}, {result.method=diminishing-value:diminishing value} under section 40-72 gives a {result.years.0.declineInValue} decline in value and deduction and a {result.years.0.closingValue} closing value for a {call.0.cost} photocopier with a {call.0.effectiveLife|n}-year effective life first held and first used on {call.0.startDate} ({result.years.0.daysHeld|n} days at {result.rate} and {call.0.taxableUse|n}% taxable use), held for the full year outside Subdivision 328-D simplified depreciation, with no second element of cost and not denied under section 40-27.",
+    "example": "For {result.years.0.incomeYear}, {result.method=diminishing-value:diminishing value} under section 40-72 gives a {result.years.0.declineInValue} decline in value and deduction and a {result.years.0.closingValue} closing value for a {call.0.cost} photocopier with a {call.0.effectiveLife|n}-year effective life. It was first held and first used on {call.0.startDate} ({result.years.0.daysHeld|n} days at {result.rate} and {call.0.taxableUse|n}% taxable use) and held for the full year outside Subdivision 328-D simplified depreciation. There is no second element of cost and the deduction is not denied under section 40-27.",
     "rows": [
       {
         "case": "ATO Guide to depreciating assets 2026 photocopier: $1,500 over 5 years, $600 decline, $900 closing value",

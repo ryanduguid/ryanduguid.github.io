@@ -415,7 +415,7 @@ An asset you started to hold before 10 May 2006 is not covered, because its dimi
 
 ## Worked example
 
-For 2025-26, diminishing value under section 40-72 gives a $600 decline in value and deduction and a $900 closing value for a $1,500 photocopier with a 5-year effective life first held and first used on 1 July 2025 (365 days at 40.00% and 100% taxable use), held for the full year outside Subdivision 328-D simplified depreciation, with no second element of cost and not denied under section 40-27.
+For 2025-26, diminishing value under section 40-72 gives a $600 decline in value and deduction and a $900 closing value for a $1,500 photocopier with a 5-year effective life. It was first held and first used on 1 July 2025 (365 days at 40.00% and 100% taxable use) and held for the full year outside Subdivision 328-D simplified depreciation. There is no second element of cost and the deduction is not denied under section 40-27.
 
 ## Which determination applies to your asset
 

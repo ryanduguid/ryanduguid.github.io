@@ -755,6 +755,10 @@ fn skips_choose_a_route_and_collects_root_tool_calculators() {
     assert!(updated.contains(
         "- [Coal LSL levy calculator](https://duguid.com.au/tools/coal-lsl-levy/): Details. A 2.7% levy is $192.38.\n"
     ));
+}
+
+#[test]
+fn a_route_summary_does_not_count_as_a_directory_entry() {
     let mut only_routes = String::from(
         "# site\n\n## Choose a route\n\n- [Route](https://duguid.com.au/tools/coal-lsl-levy/): Route summary.\n",
     );
@@ -767,12 +771,14 @@ fn skips_choose_a_route_and_collects_root_tool_calculators() {
         directory_start("## Choose a route\n- [R](u): S.\n## List\n"),
         "## Choose a route\n- [R](u): S.".len()
     );
-    std::fs::write(
-        dir.path().join(SECTIONS[0].0),
-        json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 1}}]}})
-            .to_string(),
-    )
-    .unwrap();
+}
+
+#[test]
+fn a_duplicate_calculator_key_names_the_second_source_file() {
+    let dir = site(
+        &json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 1}}]}}),
+        "",
+    );
     std::fs::write(
         dir.path().join(SECTIONS[2].0),
         json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 2}}]}})
