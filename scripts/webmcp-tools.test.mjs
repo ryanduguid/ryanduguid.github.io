@@ -123,12 +123,12 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_cgt_share_parcels', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
+    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance', 'calculate_ftb_part_b',
     'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_smsf_member_allocation', 'calculate_crypto_cgt',
     'calculate_motor_vehicle_duty', 'calculate_insurance_duty', 'calculate_vic_property_taxes',
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
     'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
     'calculate_portable_lsl_levy',
-    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance', 'calculate_ftb_part_b',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
