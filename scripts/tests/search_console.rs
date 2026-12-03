@@ -2394,6 +2394,32 @@ fn oauth_callback_deadline_bounds_an_accepted_idle_connection() {
 }
 
 #[test]
+fn oauth_callback_never_returns_a_code_after_the_deadline() {
+    // Each request is queued before the wait starts and held open past the deadline.
+    for (request, budget) in [
+        // A valid code and state with no line end.
+        (
+            b"GET /?code=early&state=good-state".to_vec(),
+            Duration::from_millis(100),
+        ),
+        // A full buffer with no line end.
+        (vec![b'A'; 8192], Duration::from_millis(100)),
+        // A complete request that is only read once the deadline has passed.
+        (
+            b"GET /?code=late&state=good-state HTTP/1.1\r\n\r\n".to_vec(),
+            Duration::ZERO,
+        ),
+    ] {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut held = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        held.write_all(&request).unwrap();
+        let err = wait_for_oauth_callback(&listener, "good-state", budget).unwrap_err();
+        assert!(err.contains("Timed out"), "{err}");
+        drop(held);
+    }
+}
+
+#[test]
 fn oauth_callback_survives_empty_preconnect_and_late_request_bytes() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();

@@ -256,25 +256,43 @@ fn parse_callback_target(
     })
 }
 
-/// Read until the request line is complete, the buffer is full, the peer stops or `until` passes.
-fn read_request_line(stream: &mut TcpStream, until: Instant) -> String {
+const CALLBACK_TIMED_OUT: &str = "Timed out waiting for OAuth callback";
+const CALLBACK_SETUP_FAILED: &str = "failed to configure OAuth callback connection";
+
+fn time_left(deadline: Instant) -> Result<Duration, String> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err(CALLBACK_TIMED_OUT.into());
+    }
+    Ok(left)
+}
+
+/// Read one complete request line before the sign-in deadline, then bound writes by the time left.
+/// `None` when the peer stops, the buffer fills or 5 s pass before a line ends.
+fn read_request_line(stream: &mut TcpStream, deadline: Instant) -> Result<Option<String>, String> {
+    let setup_failed = |_| CALLBACK_SETUP_FAILED.to_owned(); // LCOV_EXCL_LINE: cannot run in a passing suite: socket option failure on an accepted loopback stream
     // Windows sockets inherit the listener's non-blocking mode; these reads must block.
-    let _ = stream.set_nonblocking(false);
-    let _ = stream.set_write_timeout(Some(Duration::from_secs(5)));
+    stream.set_nonblocking(false).map_err(setup_failed)?;
+    let until = Instant::now() + Duration::from_secs(5);
     let mut buf = [0u8; 8192];
     let mut n = 0;
-    while n < buf.len() && !buf[..n].contains(&b'\n') {
-        // A zero timeout is an error, so a passed deadline ends the read too.
-        let left = until.saturating_duration_since(Instant::now());
-        match stream
-            .set_read_timeout(Some(left))
-            .and_then(|()| stream.read(&mut buf[n..]))
-        {
+    loop {
+        let left = time_left(deadline)?;
+        if let Some(end) = buf[..n].iter().position(|&b| b == b'\n') {
+            stream.set_write_timeout(Some(left)).map_err(setup_failed)?;
+            return Ok(Some(String::from_utf8_lossy(&buf[..=end]).into_owned()));
+        }
+        // A zero timeout is an error, so stop before setting one.
+        let wait = left.min(until.saturating_duration_since(Instant::now()));
+        if wait.is_zero() || n == buf.len() {
+            return Ok(None);
+        }
+        stream.set_read_timeout(Some(wait)).map_err(setup_failed)?;
+        match stream.read(&mut buf[n..]) {
             Ok(read) if read > 0 => n += read,
-            _ => break,
+            _ => return Ok(None),
         }
     }
-    String::from_utf8_lossy(&buf[..n]).into_owned()
 }
 
 fn handle_callback_connection(
@@ -282,12 +300,13 @@ fn handle_callback_connection(
     guard: &mut CallbackGuard,
     deadline: Instant,
 ) -> RequestOutcome {
-    let until = deadline.min(Instant::now() + Duration::from_secs(5));
-    let head = read_request_line(&mut stream, until);
-    // A browser's speculative preconnect sends nothing; it must not end the sign-in.
-    if head.is_empty() {
-        return RequestOutcome::Ignore;
-    }
+    // A browser's speculative preconnect sends nothing, and an incomplete line is never acted on;
+    // neither ends the sign-in.
+    let head = match read_request_line(&mut stream, deadline) {
+        Ok(Some(head)) => head,
+        Ok(None) => return RequestOutcome::Ignore,
+        Err(err) => return RequestOutcome::Done(Err(err)),
+    };
     let parsed = match parse_callback_target(&head) {
         Ok(url) => url,
         Err((status, body, msg)) => {
@@ -348,9 +367,7 @@ pub fn wait_for_oauth_callback(
                 }
             }
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                if Instant::now() >= deadline {
-                    return Err("Timed out waiting for OAuth callback".into());
-                }
+                time_left(deadline)?;
                 std::thread::sleep(Duration::from_millis(10));
             }
             Err(_) => return Err("OAuth loopback listener failed".into()), // LCOV_EXCL_LINE: cannot run in a passing suite: kernel accept failure on bound listener
