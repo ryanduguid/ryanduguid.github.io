@@ -1186,9 +1186,9 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
         --colour-code-ink: #000000;
         --colour-code-comment: #bbbbbb;
         --colour-rule-strong: #cccccc;
-        --colour-stamp: #990024;
-        --colour-stamp-strong: #66023c;
-        --colour-stroke: #e7162f;
+        --colour-stamp: #0f4b32;
+        --colour-stamp-strong: #000000;
+        --colour-stroke: #0f4b32;
         --colour-pass: #0f4b32;
         --colour-on-stamp: #606060;
       }
@@ -1228,11 +1228,11 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
             "--colour-machine-canvas: #eeeeee;",
         )
         .replace("--colour-code: #f5f5f5;", "--colour-code: not-hex;")
-        .replace("--colour-stamp: #990024;", "--colour-stamp: #111111;");
+        .replace("--colour-stamp: #0f4b32;", "--colour-stamp: #111111;");
     let more_failures = design::check_light_tokens(&bad_code_and_machine);
     assert!(more_failures.contains(&"light machine canvas must be #fffff0".into()));
     assert!(more_failures.contains(&"--colour-code must be a six-digit colour".into()));
-    assert!(more_failures.contains(&"--colour-stamp must be #990024".into()));
+    assert!(more_failures.contains(&"--colour-stamp must be #0f4b32".into()));
 
     let bad_oled = r#"
       :root {
