@@ -229,20 +229,8 @@ enum RequestOutcome {
 }
 
 fn parse_callback_target(
-    stream: &mut TcpStream,
+    head: &str,
 ) -> Result<url::Url, (&'static str, &'static str, &'static str)> {
-    let mut buf = [0u8; 8192];
-    let n = match stream.read(&mut buf) {
-        Ok(n) if n > 0 => n,
-        _ => {
-            return Err((
-                "400 Bad Request",
-                "Bad request.",
-                "OAuth callback request was unreadable",
-            ));
-        }
-    };
-    let head = String::from_utf8_lossy(&buf[..n]);
     let request_line = head.lines().next().unwrap_or("");
     let mut parts = request_line.split_whitespace();
     let (Some(method), Some(target)) = (parts.next(), parts.next()) else {
@@ -269,8 +257,16 @@ fn parse_callback_target(
 }
 
 fn handle_callback_connection(mut stream: TcpStream, guard: &mut CallbackGuard) -> RequestOutcome {
+    // Windows sockets inherit the listener's non-blocking mode; the read below must block.
+    let _ = stream.set_nonblocking(false);
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
-    let parsed = match parse_callback_target(&mut stream) {
+    let mut buf = [0u8; 8192];
+    // A browser's speculative preconnect sends nothing; it must not end the sign-in.
+    let n = match stream.read(&mut buf) {
+        Ok(n) if n > 0 => n,
+        _ => return RequestOutcome::Ignore,
+    };
+    let parsed = match parse_callback_target(&String::from_utf8_lossy(&buf[..n])) {
         Ok(url) => url,
         Err((status, body, msg)) => {
             write_http_response(&mut stream, status, body);

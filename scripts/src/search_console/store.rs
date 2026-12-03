@@ -212,6 +212,7 @@ mod win_cred {
     impl Drop for CredGuard {
         fn drop(&mut self) {
             // SAFETY: `self.0` was allocated by `CredReadW` and has not been freed.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited Win32 Credential Manager FFI; see SAFETY above
             unsafe { CredFree(self.0.cast()) };
         }
     }
@@ -233,6 +234,7 @@ mod win_cred {
             let target_w = to_wide(target, "target")?;
             // SAFETY: `target_w` is NUL-terminated UTF-16; `guard` frees any non-null record,
             // and `UserName` / `CredentialBlob` slices are copied before `guard` drops.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited Win32 Credential Manager FFI; see SAFETY above
             let (user_units, blob) = unsafe {
                 let mut raw: *mut CREDENTIALW = ptr::null_mut();
                 if CredReadW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0, &mut raw) == 0 {
@@ -299,6 +301,7 @@ mod win_cred {
                 UserName: user_w.as_mut_ptr(),
             };
             // SAFETY: all pointers inside `cred` live across `CredWriteW` and `GetLastError` reads its thread error.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited Win32 Credential Manager FFI; see SAFETY above
             let err = unsafe {
                 if CredWriteW(&cred, 0) == 0 {
                     Some(GetLastError())
@@ -317,6 +320,7 @@ mod win_cred {
         fn delete_target(&self, target: &str) -> Result<bool, String> {
             let target_w = to_wide(target, "target")?;
             // SAFETY: `target_w` is NUL-terminated UTF-16 and `GetLastError` reads `CredDeleteW`'s result.
+            // nosemgrep: rust.lang.security.unsafe-usage.unsafe-usage -- audited Win32 Credential Manager FFI; see SAFETY above
             let err = unsafe {
                 if CredDeleteW(target_w.as_ptr(), CRED_TYPE_GENERIC, 0) == 0 {
                     Some(GetLastError())

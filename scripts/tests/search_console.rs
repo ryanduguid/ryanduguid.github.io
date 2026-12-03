@@ -2346,6 +2346,27 @@ fn oauth_callback_ignores_favicon_before_valid_code() {
     sender.join().unwrap();
 }
 
+#[test]
+fn oauth_callback_survives_empty_preconnect_and_late_request_bytes() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let sender = std::thread::spawn(move || {
+        drop(TcpStream::connect(addr).unwrap());
+        let mut late = TcpStream::connect(addr).unwrap();
+        std::thread::sleep(Duration::from_millis(200));
+        late.write_all(b"GET /?code=late-code&state=good-state HTTP/1.1\r\n\r\n")
+            .unwrap();
+        let mut reply = String::new();
+        let _ = late.read_to_string(&mut reply);
+        assert!(reply.contains("200 OK"), "{reply}");
+    });
+    assert_eq!(
+        wait_for_oauth_callback(&listener, "good-state", Duration::from_secs(5)).unwrap(),
+        "late-code"
+    );
+    sender.join().unwrap();
+}
+
 struct TestCallbackBrowser;
 
 impl BrowserOpener for TestCallbackBrowser {
