@@ -2119,6 +2119,8 @@ const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'f
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
   'gst-adjustments', 'gst-corrections', 'gst-food-retailer', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'deferred-revenue', 'impairment-test', 'crypto-cgt', 'tofa-accruals', 'cgt-rollover', 'smsf-member-allocation', 'fbt-return', 'motor-vehicle-duty', 'insurance-duty', 'vic-property-taxes', 'endorsement-review', 'abn-acn-check'];
 
+const VERDICT_PAGES = new Set(['endorsement-review', 'abn-acn-check']);
+
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
   test('every calculator page arrives with a worked example result', async ({ page }) => {
