@@ -2163,6 +2163,11 @@ fn spawn_test_http_server() -> (std::net::SocketAddr, std::thread::JoinHandle<()
                 b"HTTP/1.1 401 Unauthorized\r\nContent-Length: 4\r\nConnection: close\r\n\r\nauth"
             };
             let _ = stream.write_all(resp);
+            // Drain unread request bytes before closing: on Windows a close with unread
+            // input sends a reset, which the client can see before the response.
+            let _ = stream.shutdown(std::net::Shutdown::Write);
+            let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
+            while stream.read(&mut buf).is_ok_and(|n| n > 0) {}
         }
     });
     (addr, server)
