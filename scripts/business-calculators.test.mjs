@@ -812,6 +812,10 @@ Object.assign(INPUTS, { agePension: (x) => calculations.agePensionInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { agePension: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
   income_reduction: (v) => `income test reduction ${dollars(Number(v))}`, assets_reduction: (v) => `assets test reduction ${dollars(Number(v))}` } });
+Object.assign(INPUTS, { rentAssistance: (x) => calculations.rentAssistanceInputsText(x,
+  (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
+Object.assign(ENGINE_LABELS, { rentAssistance: { rent_assistance: (v) => `rent assistance ${dollars(Number(v))}`,
+  rate_a: (v) => `Rate A ${dollars(Number(v))}`, maximum_rate: (v) => `maximum ${dollars(Number(v))}` } });
 Object.assign(INPUTS, { jobseekerPayment: (x) => calculations.jobseekerInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { jobseekerPayment: { rate: (v) => `rate ${dollars(Number(v))}`, max_rate: (v) => `maximum ${dollars(Number(v))}`,
@@ -1496,6 +1500,7 @@ Object.assign(FORM_CALLS, { endorsementReview: (f) => calculations.endorsementFo
   identifierCheck: (f) => calculations.identifierFormInput((name) => f[name] ?? '').reverse() });
 
 Object.assign(FORM_CALLS, { agePension: (f) => [calculations.agePensionFormInput((name) => f[name] ?? '')] });
+Object.assign(FORM_CALLS, { rentAssistance: (f) => [calculations.rentAssistanceFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { jobseekerPayment: (f) => [calculations.jobseekerFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { gstCorrection: (f) => {
   const { worksheet, input } = calculations.gstCorrectionsFormInput((name) => f[name] ?? '');
@@ -12641,4 +12646,83 @@ test('the thin capitalisation financial and ADI page matches its served example 
   assert.throws(() => page({ 'whole-year': 'no' }), /ss 820-120, 820-225, 820-330 or 820-420/);
   assert.ok(calculatorInclude('thin-capitalisation').includes('/tools/business-calculators/thin-capitalisation-financial-adi/'));
   assert.ok(html.includes('/tools/business-calculators/thin-capitalisation/'));
+});
+
+
+
+const raHtml = readFileSync(new URL('../_includes/calculators/rent-assistance.html', import.meta.url), 'utf8');
+const raAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const raBase = () => structuredClone(shownCases['rent-assistance'].rows[0].call[0]);
+const raCode = (call) => {
+  try {
+    calculations.rentAssistance(call);
+  } catch (error) {
+    return error.code;
+  }
+  return 'computed';
+};
+
+test('the rent assistance page opens on its example, covers all 8 situations and cites its live sources', () => {
+  const example = raHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const fields = formDefaults(raHtml);
+  const result = calculations.rentAssistanceResult((name) => fields[name] ?? '', raAud);
+  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.equal(result.rows[0][1], '$181.65');
+  assert.equal(result.tables.working[3][2], '$4,722.90 a year (26 fortnights)');
+  const both = calculations.rentAssistanceResult((name) => ({ ...fields, situation: 'couple_both_receive' })[name] ?? '', raAud);
+  assert.equal(both.rows[0][0], 'Rent assistance a fortnight, each member');
+  assert.equal(both.tables.working[2][2], '37.5 cents per dollar (half of 75%)');
+  assert.match(calculations.rentAssistanceInputsText({ date: '2026-10-01', situation: 'custom_unknown', fortnightly_rent: '400.00' }, raAud), /^custom_unknown,/);
+  for (const cited of ['C2004A04121/2026-09-20/text', 'C2004A00490/2026-07-01/text', 'compilation 234, in force from 20 September 2026',
+    'social-security-guide/5/1/7/10', 'social-security-guide/5/2/6/10', 'how-much-rent-assistance-you-can-get',
+    'co029-2609.pdf', 'read 2 December 2026', '$154.80 and $219.40', '$157.80 and $223.80']) {
+    assert.ok(raHtml.includes(cited), cited);
+  }
+});
+
+test('rent assistance agrees with the australian-accounting command on every differential case', () => {
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./rent-assistance-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /australian-accounting at d6c0f7b8/);
+  assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 40);
+  assert.ok(cases.length >= 500, `expected >= 500 cases, got ${cases.length}`);
+  for (const { source, call, refused: code, ...want } of cases) {
+    if (code) {
+      assert.equal(raCode(call), code, source);
+      continue;
+    }
+    const got = calculations.rentAssistance(call);
+    assert.deepEqual({
+      period: got.period,
+      date: got.date,
+      situation: got.situation,
+      table_item: got.table_item,
+      rates: got.rates,
+      amounts: { rate_a: got.rate_a, maximum_rate: got.maximum_rate, rent_assistance: got.rent_assistance },
+    }, want, source);
+  }
+});
+
+test('rent assistance refuses every malformed, uncovered or unstated input with its command code', () => {
+  const c = raBase;
+  const facts = (more) => { const x = raBase(); Object.assign(x.facts, more); return x; };
+  const withoutFact = (key) => { const x = raBase(); delete x.facts[key]; return x; };
+  for (const [call, code] of [
+    [null, 'input.not_object'],
+    [{ ...c(), scope_confirmed: false }, 'scope.not_confirmed'],
+    [{ ...c(), year: '2025-26' }, 'period.unsupported'],
+    [{ ...c(), date: '2026-06-30' }, 'rent_assistance.date_uncovered'],
+    [{ ...c(), date: '2027-03-20' }, 'rent_assistance.date_uncovered'],
+    [{ ...c(), date: 20261001 }, 'rent_assistance.date_uncovered'],
+    [{ ...c(), situation: 'single_with_children' }, 'rent_assistance.situation_invalid'],
+    [{ ...c(), fortnightly_rent: '-0.01' }, 'input.amount_invalid'],
+    [{ ...c(), fortnightly_rent: '400.001' }, 'input.amount_invalid'],
+    [{ ...c(), facts: null }, 'rent_assistance.facts_invalid'],
+    [{ ...c(), facts: [] }, 'rent_assistance.facts_invalid'],
+    [facts({ extra: true }), 'input.field_unknown'],
+    [facts({ no_dependent_children: 'true' }), 'input.flag_invalid'],
+    [facts({ pays_private_rent: false }), 'rent_assistance.facts_not_stated'],
+    [withoutFact('rate_calculator'), 'rent_assistance.facts_not_stated'],
+  ]) {
+    assert.equal(raCode(call), code, JSON.stringify(call));
+  }
 });

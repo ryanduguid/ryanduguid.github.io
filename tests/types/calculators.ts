@@ -804,3 +804,15 @@ void tcFinExempt;
 void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0' });
 const jsPaid: string = calculate.jobseekerPayment({ date: '2026-10-01', situation: 'single', pharmaceutical_allowance: false, ordinary_income: '400', partner: 'none', partner_income: '0', facts: { qualified: true }, year: '2026-27', scope_confirmed: true }).rate;
 void jsPaid;
+
+
+const rentRate: string = calculate.rentAssistance({
+  date: '2026-10-01', situation: 'single', fortnightly_rent: '400.00',
+  facts: { rate_calculator: true, pays_private_rent: true, no_dependent_children: true, partner_not_veteran: true },
+  year: '2026-27', scope_confirmed: true,
+}).rent_assistance;
+// @ts-expect-error Fortnightly rent must be passed to calculate.rentAssistance as a call object.
+calculate.rentAssistance(null);
+void rentRate;
+void businessSet['rent-assistance'].execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
+  rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true });

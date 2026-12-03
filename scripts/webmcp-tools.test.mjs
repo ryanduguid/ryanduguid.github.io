@@ -128,7 +128,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
     'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
     'calculate_portable_lsl_levy',
-    'calculate_thin_capitalisation_financial_adi',
+    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1843,7 +1843,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 133);
+  assert.equal(registered.length + 2, 134);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -4710,4 +4710,31 @@ test('the annual payroll tax reconciliation tool refuses every malformed or out-
     assert.match(error.message, message, JSON.stringify(input));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+
+
+test('the rent assistance tool works all situations and refuses uncovered or malformed inputs', async () => {
+  const tool = tools['rent-assistance'];
+  const base = { date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
+    rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rent_assistance, r.rates.rent_threshold, r.period, r.source],
+    ['181.65', '157.80', '2026-27', 'https://duguid.com.au/tools/business-calculators/rent-assistance/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-07-01', situation: 'single_sharer', fortnightlyRent: '349.83' })).rent_assistance, '146.27');
+  assert.equal((await tool.execute({ ...base, situation: 'couple_both_receive', fortnightlyRent: '400.00' })).rent_assistance, '54.08');
+  await assert.rejects(tool.execute({ ...base, noDependentChildren: false }), /not stated: the person has no dependent child/);
+  await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00' }), /not stated:/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  await assert.rejects(tool.execute({ ...base, date: '2026-06-30' }), /from 1 July 2026 to 19 March 2027/);
+  for (const [bad, msg] of [
+    [null, /input must be an object/],
+    [{}, /date is required/],
+    [{ ...base, extra: 1 }, /extra is not an input/],
+    [{ ...base, situation: 'other' }, /situation does not match/],
+    [{ ...base, fortnightlyRent: '-1' }, /fortnightlyRent does not match/],
+    [{ ...base, paysPrivateRent: 'yes' }, /paysPrivateRent must be true or false/],
+  ]) {
+    await assert.rejects(tool.execute(bad), msg);
+  }
 });

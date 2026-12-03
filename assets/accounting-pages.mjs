@@ -590,6 +590,7 @@ const TABLE_VALUE_AUD = new Map([
   ['tourist-refund', (c, v, a) => c.touristRefundResult(v, a)],
   ['age-pension', (c, v, a) => c.agePensionResult(v, a)],
   ['jobseeker-payment', (c, v, a) => c.jobseekerResult(v, a)],
+  ['rent-assistance', (c, v, a) => c.rentAssistanceResult(v, a)],
   ['help-to-buy', (c, v, a) => c.helpToBuyResult(v, a)],
   ['home-guarantee', (c, v, a) => c.homeGuaranteeResult(v, a)],
   ['gst-corrections', (c, v, a) => c.gstCorrectionsResult(v, a)],

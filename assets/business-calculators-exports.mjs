@@ -81,6 +81,9 @@ export { agePension, agePensionResult, agePensionFormInput, agePensionInputsText
   AGE_PENSION_CIRCUMSTANCES, AGE_PENSION_RATES, AGE_PENSION_YEARLY } from './age-pension.mjs';
 export { jobseekerPayment, jobseekerResult, jobseekerFormInput, jobseekerInputsText, jobseekerDay, JOBSEEKER_YEARS,
   JOBSEEKER_FACTS, JOBSEEKER_SITUATIONS, JOBSEEKER_PARTNERS, JOBSEEKER_RATES } from './jobseeker-payment.mjs';
+export { rentAssistance, rentAssistanceResult, rentAssistanceFormInput, rentAssistanceInputsText, rentAssistanceDay,
+  RENT_ASSISTANCE_YEARS, RENT_ASSISTANCE_FIRST, RENT_ASSISTANCE_LAST, RENT_ASSISTANCE_FACTS, RENT_ASSISTANCE_RATES,
+  RENT_ASSISTANCE_SITUATIONS } from './rent-assistance.mjs';
 export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
   HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
 export { homeGuarantee, homeGuaranteeResult, homeGuaranteeFormInput, homeGuaranteeInputsText, HOME_GUARANTEE_YEARS,
