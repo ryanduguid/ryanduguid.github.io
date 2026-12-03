@@ -256,6 +256,26 @@ function carryBackPairs(lcb, fy, permanent) {
   return pairs;
 }
 
+/** Each earlier year's income tax liability, the part earlier claims used and its net exempt income.
+ * @param {Record<string, unknown>} lcb */
+function earlierYears(lcb) {
+  /** @type {Map<number, {liability: bigint, nei: bigint, used: bigint}>} */
+  const earlier = new Map();
+  for (const raw4 of array(lcb, 'earlier_years')) {
+    const e = object(raw4);
+    // Stated even when nil: a missing amount must not reuse liability an earlier claim already took.
+    for (const key of ['income_tax_liability', 'liability_previously_used']) {
+      if (isNull(e[key])) fail(`earlier_years.${key} is required, even when nil`); // eslint-disable-line security/detect-object-injection -- keys are this module's own constants
+    }
+    const row = { liability: money(e, 'income_tax_liability'), nei: money(e, 'net_exempt_income'), used: money(e, 'liability_previously_used') };
+    if (row.used > row.liability) fail('earlier_years.liability_previously_used exceeds income_tax_liability');
+    const year = number(e, 'year');
+    if (earlier.has(year)) fail('earlier_years lists a year twice');
+    earlier.set(year, row);
+  }
+  return earlier;
+}
+
 /** Division 160's loss carry back tax offset, or null when none is claimed.
  * @param {Record<string, unknown>} v @param {number} fy @param {Rate} rate @param {bigint} taxLoss */
 function carryBack(v, fy, rate, taxLoss) {
@@ -294,20 +314,7 @@ function carryBack(v, fy, rate, taxLoss) {
       throw refuse(`aggregated turnover for the loss year ending in ${year} is not under $5 billion`, 's 160-20 ITAA 1997 as in force to 30 June 2026');
     }
   }
-  /** @type {Map<number, {liability: bigint, nei: bigint, used: bigint}>} */
-  const earlier = new Map();
-  for (const raw4 of array(lcb, 'earlier_years')) {
-    const e = object(raw4);
-    // Stated even when nil: a missing amount must not reuse liability an earlier claim already took.
-    for (const key of ['income_tax_liability', 'liability_previously_used']) {
-      if (isNull(e[key])) fail(`earlier_years.${key} is required, even when nil`); // eslint-disable-line security/detect-object-injection -- keys are this module's own constants
-    }
-    const row = { liability: money(e, 'income_tax_liability'), nei: money(e, 'net_exempt_income'), used: money(e, 'liability_previously_used') };
-    if (row.used > row.liability) fail('earlier_years.liability_previously_used exceeds income_tax_liability');
-    const year = number(e, 'year');
-    if (earlier.has(year)) fail('earlier_years lists a year twice');
-    earlier.set(year, row);
-  }
+  const earlier = earlierYears(lcb);
   let total = 0n;
   const components = [...new Set(pairs.map((p) => p.earlier))].sort((a, b) => a - b).map((year) => {
     const e = earlier.get(year);
