@@ -108,7 +108,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
-    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_crypto_cgt',
+    'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_smsf_member_allocation', 'calculate_crypto_cgt',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -3983,4 +3983,53 @@ test('the monthly payroll tax tool refuses invalid or unknown arguments cleanly'
     assert.equal(error.constructor, Error);
     assert.match(error.message, message);
   }
+});
+
+const smsfAllocArgs = {
+  incomeYear: '2025-26',
+  accounts: [
+    { label: 'Member A', kind: 'account_based_pension', openingBalance: '400000', age: 70,
+      transactions: [{ date: '2025-12-31', type: 'pension_payment', amount: '20000' }] },
+    { label: 'Member B', kind: 'accumulation', openingBalance: '200000',
+      transactions: [{ date: '2025-07-01', type: 'concessional_contribution', amount: '20000' }] },
+  ],
+  netEarnings: '30000',
+  incomeTax: '4500',
+};
+
+test('the SMSF member allocation tool returns member rows, checks pensions and refuses bad input', async () => {
+  const tool = tools['smsf-member-allocation'];
+  const r = await tool.execute(smsfAllocArgs);
+  assert.deepEqual([r.period, r.amounts.contributions_tax, r.amounts.earnings_tax, r.amounts.closing_balances, r.currency, r.source],
+    ['2025-26', '3000.00', '1500.00', '625500.00', 'AUD', 'https://duguid.com.au/tools/business-calculators/smsf-member-allocation/']);
+  assert.deepEqual([r.accounts[0].earnings_taxed, r.accounts[0].pension.minimum_met, r.accounts[1].closing_balance],
+    [false, true, '226319.19']);
+  const withOptionals = await tool.execute({
+    ...smsfAllocArgs,
+    allocationMethod: 'daily_weighted_balance',
+    scopeConfirmed: true,
+    accounts: [
+      { label: 'Member A', kind: 'account_based_pension', openingBalance: '400000', age: 70, minimumException: true,
+        transactions: [{ date: '2025-12-31', type: 'pension_payment', amount: '19000' }] },
+      { label: 'Member B', kind: 'accumulation', openingBalance: '200000' },
+    ],
+    incomeTax: '1500',
+  });
+  assert.deepEqual([withOptionals.accounts[0].earnings_taxed, withOptionals.accounts[0].pension.shortfall, withOptionals.accounts[1].earnings_tax],
+    [false, '1000.00', '1500.00']);
+  for (const [bad, pattern] of [
+    [null, /input must be an object/],
+    [{}, /incomeYear is required/],
+    [{ ...smsfAllocArgs, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(smsfAllocArgs).slice(1)}`), /__proto__ is not an input/],
+    [{ ...smsfAllocArgs, accounts: [] }, /1 to 30 member accounts/],
+    [{ ...smsfAllocArgs, allocationMethod: 'pro_rata' }, /allocationMethod does not match/],
+    [{ ...smsfAllocArgs, accounts: [{ label: 'TTR', kind: 'transition_to_retirement', openingBalance: '200000', age: 64 }] }, /reaches 65/],
+    [{ ...smsfAllocArgs, accounts: [{ label: 'Acc', kind: 'accumulation', openingBalance: '100000', age: 60 }] }, /neither age nor minimum_exception/],
+    [{ ...smsfAllocArgs, netEarnings: 'NaN' }, /netEarnings does not match/],
+    [{ ...smsfAllocArgs, scopeConfirmed: false }, /Establish all stated scope conditions/],
+  ]) {
+    await assert.rejects(tool.execute(bad), pattern);
+  }
+  assert.equal(Object.prototype.polluted, undefined);
 });

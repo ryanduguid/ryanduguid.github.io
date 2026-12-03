@@ -624,6 +624,7 @@ void businessSet['rd-tax-offset'].execute({ incomeYear: '2025-26', notionalDeduc
 void businessSet['tax-invoice'].execute({ supplierName: 'Example Stationery Pty Ltd', supplierAbn: '51 824 753 556', issued: '2026-11-26', lines: [{ description: 'Pens', quantity: '20', unitPrice: '1.10', treatment: 'taxable' }] });
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
+void businessSet['smsf-member-allocation'].execute({ incomeYear: '2025-26', accounts: [{ label: 'Member A', kind: 'accumulation', openingBalance: '100000' }], netEarnings: '5000', incomeTax: '750' });
 void businessSet['trading-stock'].execute({ incomeYear: '2025-26', entity: 'other', openingValue: '0', items: [{ cost: '10', method: 'cost' }] });
 void businessSet['crypto-cgt'].execute({ incomeYear: '2025-26', entity: 'individual', parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' }] });
 const cryptoNet: number = calculate.cryptoCgt({}).netCapitalGain;

@@ -6681,6 +6681,7 @@ Search 83 calculators
 ## Retirement income
 
 - Age pension calculator One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.
+- SMSF member allocation calculator Fair and reasonable allocation of an SMSF’s net earnings and income tax across member accounts by daily weighted balance for 2024-25 to 2026-27 (SISR reg 5.03(2)), with Schedule 7 pension minimums, TRIS caps and retirement-phase ECPI checks.
 
 ## State taxes, property and first home buyers
 
@@ -6779,6 +6780,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
+- SMSF member allocation calculator: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/

@@ -87,6 +87,7 @@ const foodRetail = { ...business, file: 'assets/gst-food-retailer.mjs' };
 const consolidation = { ...business, file: 'assets/consolidation-eliminations.mjs' };
 const tofa = { ...business, file: 'assets/tofa-accruals.mjs' };
 const bookToTax = { ...business, file: 'assets/book-to-tax.mjs' };
+const smsfAlloc = { ...business, file: 'assets/smsf-member-allocation.mjs' };
 const touristRefund = { ...business, file: 'assets/tourist-refund.mjs' };
 const thinCap = { ...business, file: 'assets/thin-capitalisation.mjs' };
 const payrollGroup = { ...business, file: 'assets/payroll-tax-group.mjs' };
@@ -1729,6 +1730,11 @@ const MUTATIONS = [
   { ...payrollMonthly, name: 'Monthly payroll tax ACT Table 2 first band 6.8%', find: "['1666666.66', '0.0675']", replace: "['1666666.66', '0.068']" },
   { ...payrollMonthly, name: 'Monthly payroll tax NT 6.5% boundary strict', find: 'cmp(add(m.etw, m.eiw), int(100000000)) >= 0', replace: 'cmp(add(m.etw, m.eiw), int(100000000)) > 0' },
   { ...payrollMonthly, name: 'Monthly payroll tax totalled sums unrounded charges', find: 'add(acc, halfUp(v, 2))', replace: 'add(acc, v)' },
+  { ...smsfAlloc, name: 'SMSF allocation age 75 pension factor dropped', find: "if (age >= 75) return '0.06';", replace: "if (age >= 75) return '0.05';" },
+  { ...smsfAlloc, name: 'SMSF allocation pension minimum not rounded to $10', find: 'const minimum = mul(halfUp(div(mul(a.opening, dec(factorText)), TEN), 0), TEN);', replace: 'const minimum = halfUp(mul(a.opening, dec(factorText)), 2);' },
+  { ...smsfAlloc, name: 'SMSF allocation TRIS turning 65 check skipped', find: "if (kind === 'transition_to_retirement' && age >= 64)", replace: "if (kind === 'transition_to_retirement' && age >= 65)" },
+  { ...smsfAlloc, name: 'SMSF allocation TRIS treated as tax exempt', find: "exempt: a.kind === 'account_based_pension' && (met || a.minimumException),", replace: 'exempt: met || a.minimumException,' },
+  { ...smsfAlloc, name: 'SMSF allocation shares not rounded cumulatively', find: 'const upto = halfUp(div(mul(total, running), whole), 2);\n    const part = sub(upto, before);', replace: 'const upto = before;\n    const part = halfUp(div(mul(total, w), whole), 2);' },
 ];
 
 // Runs that must read as invalid, not as caught.
@@ -1749,6 +1755,7 @@ const SHARED = [
   'scripts/lump-sum-arrears-engine-differential.json',
   'scripts/tofa-accruals-engine-differential.json',
   'scripts/book-to-tax-engine-differential.json',
+  'scripts/smsf-member-allocation-engine-differential.json',
   'scripts/tourist-refund-engine-differential.json',
   'scripts/thin-capitalisation-engine-differential.json',
   'scripts/gst-food-retailer-engine-differential.json',

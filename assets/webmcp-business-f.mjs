@@ -10,6 +10,7 @@ import { bookToTaxTool } from './webmcp-book-to-tax.mjs';
 import { consolidationEliminationsTool } from './webmcp-consolidation-eliminations.mjs';
 import { debtForgivenessTool } from './webmcp-debt-forgiveness.mjs';
 import { thinCapitalisationTool } from './webmcp-thin-capitalisation.mjs';
+import { smsfMemberAllocationTool } from './webmcp-smsf-member-allocation.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -207,7 +208,8 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
  *   | 'alcoholExcise' | 'ALCOHOL_YEARS' | 'consolidationEliminations' | 'CONSOLIDATION_YEARS'
  *   | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
  *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS'
- *   | 'bookToTax' | 'BOOK_TO_TAX_YEARS'>} calculate
+ *   | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
+ *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate
  */
 export function businessCohortFTools(kit, calculate) {
   return {
@@ -220,5 +222,6 @@ export function businessCohortFTools(kit, calculate) {
     'debt-forgiveness': debtForgivenessTool(kit, calculate),
     'cgt-rollover': cgtRolloverTool(kit, calculate),
     'book-to-tax': bookToTaxTool(kit, calculate),
+    'smsf-member-allocation': smsfMemberAllocationTool(kit, calculate),
   };
 }
