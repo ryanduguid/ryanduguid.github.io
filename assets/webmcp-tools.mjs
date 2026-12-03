@@ -13,6 +13,7 @@ import { stateDutyTools } from './webmcp-state-duties.mjs';
 import { casualOvertimeTool } from './webmcp-casual-overtime.mjs';
 import { contractorEmployeeTool } from './webmcp-contractor-employee.mjs';
 import { esicTool, vacancyFeeTool } from './webmcp-esic-vacancy.mjs';
+import { cgtParcelsTool } from './webmcp-cgt-parcels.mjs';
 import { paydayCashflowTool } from './webmcp-payday-cashflow.mjs';
 import { portableLslLevyTool } from './webmcp-portable-lsl-levy.mjs';
 import { taxInvoiceTools } from './webmcp-tax-invoice.mjs';
@@ -623,7 +624,8 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'motorVehicleDuty' | 'insuranceDuty' | 'INSURANCE_CLASSES' | 'vicPropertyTaxes'
  *   | 'nonResidentWithholding' | 'NRW_YEARS'
  *   | 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS' | 'identifierCheck' | 'IDENTIFIER_KINDS'
- *   | 'esic' | 'ESIC_YEARS' | 'residentialVacancyFee' | 'RVF_YEARS' | 'portableLslLevy' | 'PLSL_YEARS'>} calculate */
+ *   | 'esic' | 'ESIC_YEARS' | 'residentialVacancyFee' | 'RVF_YEARS' | 'portableLslLevy' | 'PLSL_YEARS'
+ *   | 'cgtParcels'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),
@@ -646,6 +648,7 @@ export function calculatorTools(calculate) {
     ...businessS8Tools(TOOL_KIT, calculate),
     'casual-overtime': casualOvertimeTool(TOOL_KIT, calculate.casualOvertime),
     'contractor-employee': contractorEmployeeTool(TOOL_KIT, calculate),
+    'cgt-parcels': cgtParcelsTool(TOOL_KIT, calculate.cgtParcels),
     'payday-cashflow': paydayCashflowTool(TOOL_KIT, calculate.paydayCashflow),
     ...taxInvoiceTools(TOOL_KIT, calculate),
     ...businessS1Tools(TOOL_KIT, calculate),

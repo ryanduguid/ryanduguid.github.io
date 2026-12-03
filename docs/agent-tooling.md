@@ -41,7 +41,7 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `calculate_fbt_meal_entertainment`, `calculate_fbt_property`, `calculate_land_tax`,
 `calculate_termination_payment`, `calculate_transfer_duty`,
 `calculate_rd_tax_offset`, `calculate_gst_adjustments`, `calculate_age_pension`, `calculate_help_to_buy`, `calculate_home_guarantee`, `calculate_gst_corrections`, `calculate_gst_food_retailer_sam`, `calculate_deferred_tax`, `calculate_sole_trader_vs_company`, `calculate_trust_streaming`, `calculate_blackhole_expenditure`,
-`calculate_casual_overtime_pay`, `calculate_contractor_employee`, `check_tax_invoice`, `calculate_esic_tax_offset`, `calculate_residential_vacancy_fee`, `calculate_portable_lsl_levy`, `review_dgr_charity_endorsement`, `check_abn_acn_check_digit`,
+`calculate_casual_overtime_pay`, `calculate_contractor_employee`, `calculate_cgt_share_parcels`, `check_tax_invoice`, `calculate_esic_tax_offset`, `calculate_residential_vacancy_fee`, `calculate_portable_lsl_levy`, `review_dgr_charity_endorsement`, `check_abn_acn_check_digit`,
 `calculate_instant_asset_write_off`, `calculate_leave_provisions`, `calculate_smsf_tax`, `calculate_trading_stock`,
 `calculate_prepayments`, `calculate_alcohol_excise`, `calculate_deferred_revenue`, `calculate_impairment_test`, `calculate_consolidation_eliminations`, `calculate_thin_capitalisation`, `calculate_crypto_cgt`, `calculate_debt_forgiveness`, `calculate_tofa_accruals`, `calculate_book_to_tax`, `calculate_cgt_rollover`, `calculate_smsf_member_allocation`,
 `calculate_fbt_return`, `calculate_fbt_instalment`,

@@ -86,7 +86,9 @@ const HOSTED_FORMS = new Map([['fbt-instalment', 'fbt-return']]);
 
 test('each business calculator tool is keyed by the form that registers it', () => {
   for (const key of Object.keys(tools)) {
-    const form = readFileSync(new URL(`../_includes/calculators/${HOSTED_FORMS.get(key) ?? key}.html`, import.meta.url), 'utf8');
+    // The share parcels form sits on the CGT page, so its markup is a part, not a calculator page of its own.
+    const folder = key === 'cgt-parcels' ? '' : 'calculators/';
+    const form = readFileSync(new URL(`../_includes/${folder}${HOSTED_FORMS.get(key) ?? key}.html`, import.meta.url), 'utf8');
     assert.ok(form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}">`)
       || form.includes(`<form method="dialog" class="calculator-split" data-calculator="${key}" `)
       || form.includes(`<form method="dialog" data-calculator="${key}">`), key);
@@ -124,7 +126,7 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_motor_vehicle_duty', 'calculate_insurance_duty', 'calculate_vic_property_taxes',
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
     'calculate_esic_tax_offset', 'calculate_residential_vacancy_fee',
-    'calculate_portable_lsl_levy',
+    'calculate_portable_lsl_levy', 'calculate_cgt_share_parcels',
     'calculate_decline_in_value', 'calculate_coal_lsl_levy']);
   for (const t of all) {
     assert.equal(t.annotations.readOnlyHint, true, t.name);
@@ -1837,7 +1839,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .map((name) => name.slice(0, -5))
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
-  assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key)), slugs);
+  assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
   assert.equal(registered.length + 2, 109);
 });
 

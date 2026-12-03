@@ -60,6 +60,7 @@ const schol = { file: 'assets/scholarship-exemption.mjs', test: 'scripts/scholar
 const cryst = { file: 'assets/super-crystallisation.mjs', test: 'scripts/super-crystallisation.test.mjs' };
 const args = { file: 'assets/command-args.mjs', test: 'scripts/command-args.test.mjs' };
 const hi = { file: 'assets/help-indexation.mjs', test: 'scripts/help-indexation.test.mjs' };
+const cp = { file: 'assets/cgt-parcels.mjs', test: 'scripts/cgt-parcels.test.mjs' };
 const money = { ...business, file: 'assets/money.mjs' };
 const division296 = { ...business, file: 'assets/division-296.mjs' };
 const div7a = { ...business, file: 'assets/div7a.mjs' };
@@ -1710,6 +1711,12 @@ const MUTATIONS = [
   { ...dz, name: 'downsizer covers when ineligible', find: 'const covered = eligible ?', replace: 'const covered = true ?' },
   { ...dz, name: 'downsizer proceeds limit ignored', find: 'least(least(made, ownRoom), proceedsRoom)', replace: 'least(made, ownRoom)' },
   { ...dz, name: 'downsizer settlement after contribution taken', find: 'if (made < settled) {', replace: 'if (false) {' },
+  { ...cp, name: 'CGT parcels 12 months counting the day bought', find: 'const start = acquired + 1;', replace: 'const start = acquired;' },
+  { ...cp, name: 'CGT parcels share rounding down', find: '(2n * amount * part + whole) / (2n * whole)', replace: '(amount * part) / whole' },
+  { ...cp, name: 'CGT parcels last first out', find: 'nth(parcels, a).acquired - nth(parcels, b).acquired || a - b', replace: 'nth(parcels, b).acquired - nth(parcels, a).acquired || a - b' },
+  { ...cp, name: 'CGT parcels losses against discount gains first', find: 'const lo = min(og, cl);', replace: 'const lo = min(og, 0n);' },
+  { ...cp, name: 'CGT parcels indexation date open', find: 'parcel.acquired <= INDEXATION_LAST_DAY', replace: 'parcel.acquired < INDEXATION_LAST_DAY' },
+  { ...cp, name: 'CGT parcels company discount', find: 'discount: !s.company &&', replace: 'discount: true &&' },
   { ...rd, name: 'residency one-half enough', find: 'Math.floor(yearDays / 2) + 1', replace: 'Math.floor(yearDays / 2)' },
   { ...rd, name: 'residency exception on the abode alone', find: 'usualOutside && !intends', replace: 'usualOutside' },
   { ...rd, name: 'residency departure day not counted', find: 'Math.min(to, last) - first + 1', replace: 'Math.min(to, last) - first' },
@@ -1966,6 +1973,7 @@ const SHARED = [
   'scripts/super-crystallisation-engine-differential.json',
   'scripts/super-income-cases.mjs',
   'scripts/help-indexation-engine-differential.json',
+  'scripts/cgt-parcels-engine-differential.json',
   'scripts/concessional-catch-up-engine-differential.json',
   'scripts/unused-leave-engine-differential.json',
   'scripts/franking-account-engine-differential.json',
@@ -2011,7 +2019,7 @@ const SHARED = [
   'scripts/wine-equalisation-tax-engine-differential.json',
   'scripts/rental-property-engine-differential.json',
   'scripts/psi-test-engine-differential.json',
-  '_includes/duty-jurisdictions.html', '_includes/finance-fields.html',
+  '_includes/cgt-parcels.html', '_includes/duty-jurisdictions.html', '_includes/finance-fields.html',
   '_data/payday_super_business_days.json', 'scripts/payg-withholding-sample.json',
   'scripts/payg-withholding-sample-2020.json', 'scripts/payg-withholding-sample-2024.json',
   'scripts/super-benefit-tax-engine-differential.json',
@@ -2024,7 +2032,7 @@ const SHARED = [
 const TEST_FILES = [
   levy.test, business.test, individualTest,
   'scripts/aa-ports.test.mjs',
-  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, dz.test, rd.test, lr.test, dbCap.test, fpUpp.test, schol.test, cryst.test, args.test, hi.test,
+  'scripts/fhss.test.mjs', 'scripts/work-expenses.test.mjs', 'scripts/government-super-amounts.test.mjs', swh.test, tba.test, pm.test, dz.test, rd.test, cp.test, lr.test, dbCap.test, fpUpp.test, schol.test, cryst.test, args.test, hi.test,
   'scripts/net-medical-expenses.test.mjs',
   'scripts/foreign-income.test.mjs',
   'scripts/part-year-resident.test.mjs',

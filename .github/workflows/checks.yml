@@ -419,7 +419,7 @@ jobs:
           awk "$LCOV_EXCL_LINE" "$GITHUB_WORKSPACE/coverage-rust.lcov" > coverage-rust.kept
           mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
       # The calculator engines' Node suites, as check_site runs them, plus
-      # super-lump-sum-options, which only mutation-check runs. Page modules that
+      # super-lump-sum-options and cgt-parcels, which only mutation-check runs. Page modules that
       # only the browser tests load are not measured here. c8 merges the test
       # processes' coverage: the test runner's own merge can count a line no
       # process ran (nodejs/node#66860).
@@ -433,7 +433,7 @@ jobs:
           scripts/first-home-grant.test.mjs scripts/individual-tax.test.mjs \
           scripts/field-errors.test.mjs scripts/webmcp-tools.test.mjs \
           scripts/rate-tables.test.mjs scripts/depreciation-rates.test.mjs \
-          scripts/super-lump-sum-options.test.mjs \
+          scripts/super-lump-sum-options.test.mjs scripts/cgt-parcels.test.mjs \
           scripts/individual-results-branches.test.mjs scripts/fhss-work-pcg-branches.test.mjs \
           scripts/page-dom.test.mjs scripts/cash-chart.test.mjs scripts/theme-boot.test.mjs \
           scripts/webmcp-branches.test.mjs \

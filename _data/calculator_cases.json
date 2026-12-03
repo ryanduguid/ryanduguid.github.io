@@ -1078,7 +1078,7 @@
     ]
   },
   "cgt": {
-    "checked": "2026-11-19",
+    "checked": "2026-11-27",
     "function": "capitalGain",
     "example": "A {call.0.kind=investment:rental property} bought on {call.0.acquired} and sold on {call.0.event} for {call.0.proceeds}, with a {result.costBase} cost base, gives a {call.0.resident=yes:resident} {call.0.entity=individual:individual} a {result.gain} capital gain and, after the discount, a {result.net} net capital gain. The individual {call.0.currentLosses=0:has no capital losses in the year}{call.0.priorLosses=0: or carried forward}.",
     "rows": [

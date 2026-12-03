@@ -569,6 +569,7 @@ const SIMPLE_VALUE_AUD = new Map([
   ['portable-lsl-levy', (c, v, a) => c.plslResult(v, a)],
   ['esic', (c, v, a) => c.esicResult(v, a)],
   ['residential-vacancy-fee', (c, v, a) => c.rvfResult(v, a)],
+  ['cgt-parcels', (c, v, a) => c.cgtParcelsResult(v, a)],
 ]);
 
 const TABLE_VALUE_AUD = new Map([
