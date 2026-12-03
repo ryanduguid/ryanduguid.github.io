@@ -404,6 +404,9 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   await page.keyboard.press('ArrowLeft');
   await expect(light).toBeChecked();
 
+  // A calculator's submit button fades from its disabled colours as the form enables;
+  // without motion the scan cannot sample a blend of the two.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['/', '/tools/', '/rates/super-guarantee/', '/tools/coal-lsl-levy/', '/tools/business-calculators/margin/', '/about/', '/evidence/', '/privacy/', '/examples/profit-vs-cash-flow/']) {
     await page.goto(route);
     await waitForCalculators(page);
