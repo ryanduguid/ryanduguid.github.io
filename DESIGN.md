@@ -90,8 +90,7 @@ where something needs action. Its rules:
   an external image preload. Since 4 December 2026 the homepage and
   `/examples/profit-vs-cash-flow/` share it, with the receipt paid on time
   drawn behind the chosen delay as a thin `--colour-rule-strong` line. The
-  worked example showed a native Excel 16.0 13-week export
-  (`cash-preview.png`) until then; the files stay published for existing links.
+  worked example showed a native Excel 16.0 13-week export until then.
 - Red `#E7162F` is no longer reserved for diagrams. Ryan decided on
   4 November 2026 that the site may use it, limited to link and rule
   strokes: `--colour-stroke` draws link underlines and the accent rules
@@ -289,9 +288,7 @@ reading hierarchy without synthesised weight.
 
 Besley sets about 8 per cent wider than Plex Serif. The homepage H1 keeps two
 lines at 1280 pixels but wraps to three at 390, and some long page titles gain
-a line on phones. The homepage cash chart was re-exported from Excel in
-Public Sans on 28 September 2026; the wide variant's title drops to 21 points
-so it stays on one line.
+a line on phones.
 
 Font rules:
 

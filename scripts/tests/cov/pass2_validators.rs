@@ -1231,7 +1231,7 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path();
 
-    // 1. check_design: check_favicon, check_favicon_assets, check_cash_chart_copies, baseline_items/keys errors
+    // 1. check_design: check_favicon, check_favicon_assets, baseline_items/keys errors
     std::fs::create_dir(root.join("assets")).unwrap();
     std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
     assert!(check_design::check_favicon_assets(root).is_err());
@@ -1296,23 +1296,6 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let fav_a = check_design::check_favicon_assets(root).unwrap();
     assert!(fav_a.iter().any(|m| m.contains("raster missing")));
     assert!(fav_a.iter().any(|m| m.contains("raster out of date")));
-
-    // Corrupt cash chart PNG/WebP pair
-    write(
-        root,
-        "assets/examples/quarter-close-to-forecast/cash-forecast.png",
-        "bad",
-    );
-    write(
-        root,
-        "assets/examples/quarter-close-to-forecast/cash-forecast.webp",
-        "bad",
-    );
-    assert!(
-        !check_design::check_cash_chart_copies(root)
-            .unwrap()
-            .is_empty()
-    );
 
     // baseline_items error + protected_asset_digest .txt branch
     write(root, "assets/fonts/note.txt", "hello\r\n");

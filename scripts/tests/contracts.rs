@@ -1455,6 +1455,12 @@ fn public_contracts_homepage_and_metadata_mutations() {
         "<meta property=\"og:description\" content=\"{}\" />",
         contracts::HOMEPAGE_DESCRIPTION
     );
+    let [site_card, tools_card] = ["site", "tools"].map(|id| {
+        format!(
+            "https://duguid.com.au/assets/{}",
+            contracts::social_card(id, "output")
+        )
+    });
     for (label, old, new, expected) in [
         (
             "Open Graph field",
@@ -1476,9 +1482,9 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "social-card context",
-            "<meta property=\"og:image\" content=\"https://duguid.com.au/assets/social-card-site-20261204.png\" />",
-            "<meta property=\"og:image\" content=\"https://duguid.com.au/assets/social-card-tools-20261204.png\" />",
-            "og:image is 'https://duguid.com.au/assets/social-card-tools-20261204.png'",
+            &format!("<meta property=\"og:image\" content=\"{site_card}\" />"),
+            &format!("<meta property=\"og:image\" content=\"{tools_card}\" />"),
+            &format!("og:image is '{tools_card}'"),
         ),
         (
             "referrer policy",
@@ -1769,7 +1775,7 @@ fn public_contracts_structure_and_assets() {
         "tools/index.html: ItemList count does not match visible entries",
     );
 
-    let card = "assets/social-card-site-20261204.png";
+    let card = &format!("assets/{}", contracts::social_card("site", "output"));
     let site = copied_site();
     let path = site.path().join(card);
     let mut bytes = std::fs::read(&path).unwrap();
@@ -1793,14 +1799,14 @@ fn public_contracts_structure_and_assets() {
     let site = copied_site();
     replace_file(
         site.path(),
-        "assets/social-cards.json",
+        "_data/social_cards.json",
         "Australian accountants",
         "Australia accountants",
     );
     expect_failure(
         "social card context copy",
         &contracts::check_social_cards(site.path()).unwrap(),
-        "social-card context copy or mapping is stale",
+        "social-card data differs from the copy site-tools was built with",
     );
     let site = copied_site();
     let digest = site_tools::sha256(std::fs::read(site.path().join(card)).unwrap());

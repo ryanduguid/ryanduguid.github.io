@@ -50,17 +50,13 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
     } else {
         return (None, None);
     };
-    let card = social_card(context);
     // Published effective life records retain the card in their generated document head.
     let image = if crate::effective_life_pages::is_page(rel) {
         crate::effective_life_pages::SOCIAL_CARD.to_owned()
     } else {
-        format!("{SITE}/assets/{}", card.output)
+        format!("{SITE}/assets/{}", social_card(context, "output"))
     };
-    (
-        Some(image),
-        Some(format!("OLED register card: {}", card.heading.join(" "))),
-    )
+    (Some(image), Some(social_card(context, "alt").to_owned()))
 }
 
 /// A JSON string value.
