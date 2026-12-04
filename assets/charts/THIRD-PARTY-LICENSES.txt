@@ -204,7 +204,7 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ========================================================================
-framer-motion 12.43.0
+framer-motion 14.14.0
 ========================================================================
 
 The MIT License (MIT)
@@ -230,7 +230,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-motion 12.43.0
+motion 14.14.0
 ========================================================================
 
 The MIT License (MIT)
@@ -256,7 +256,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-motion-dom 12.43.0
+motion-dom 14.14.0
 ========================================================================
 
 The MIT License (MIT)
@@ -282,7 +282,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-motion-utils 12.39.0
+motion-utils 14.7.0
 ========================================================================
 
 The MIT License (MIT)
