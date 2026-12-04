@@ -55,14 +55,21 @@ class MockText extends MockNode {}
 async function withDom(run) {
   const keys = ['document', 'HTMLElement', 'HTMLInputElement', 'SVGPathElement', 'SVGLineElement', 'SVGCircleElement', 'SVGTextElement'];
   const saved = Object.fromEntries(keys.map((key) => [key, globalThis[key]]));
-  try {
-    return await run();
-  } finally {
+  const restore = () => {
     for (const key of keys) {
       if (saved[key] === undefined) delete globalThis[key];
       else globalThis[key] = saved[key];
     }
+  };
+  let result;
+  try {
+    result = await run();
+  } catch (error) {
+    restore();
+    throw error;
   }
+  restore();
+  return result;
 }
 
 function buildChartRoot(initialDelay, { includeOptional = true } = {}) {
