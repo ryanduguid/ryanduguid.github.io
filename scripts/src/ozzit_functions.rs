@@ -24,6 +24,9 @@ type Result<T> = std::result::Result<T, String>;
 
 const FORMAT: &str = "ozzit-function-reference/1";
 const PUBLISHED: (&str, &str) = ("2026-10-20", "20 October 2026");
+/// A note longer than this is left out with a link to the released source, so a function's
+/// section stays inside the site's 400 word passage limit.
+const NOTE_WORDS: usize = 300;
 const SITE: &str = "https://duguid.com.au";
 
 pub struct Module {
@@ -225,9 +228,12 @@ fn check_function(
 }
 
 fn entry_text(function: &Value, parts: &mut Vec<String>, omitted: &mut bool) {
-    let mut paragraph = |value: &str, class: &str| {
+    let mut paragraph = |value: &str, class: &str, too_long: bool| {
         let (kept, dropped) = publishable(value);
-        *omitted |= dropped;
+        *omitted |= dropped || too_long;
+        if too_long {
+            return;
+        }
         if !kept.is_empty() {
             parts.push(format!(
                 "    <p{class}>{}</p>",
@@ -236,9 +242,9 @@ fn entry_text(function: &Value, parts: &mut Vec<String>, omitted: &mut bool) {
         }
     };
     let summary = text(&function["summary"]).unwrap_or("");
-    paragraph(summary, "");
+    paragraph(summary, "", false);
     if let Some(description) = text(&function["description"]).filter(|d| *d != summary) {
-        paragraph(description, "");
+        paragraph(description, "", false);
     }
     for note in function["notes"]
         .as_array()
@@ -246,10 +252,11 @@ fn entry_text(function: &Value, parts: &mut Vec<String>, omitted: &mut bool) {
         .flatten()
         .filter_map(text)
     {
-        paragraph(&format!("Note: {note}"), " class=\"field-note\"");
+        let too_long = note.split_whitespace().count() > NOTE_WORDS;
+        paragraph(&format!("Note: {note}"), " class=\"field-note\"", too_long);
     }
     if let Some(see) = text(&function["see_also"]) {
-        paragraph(&format!("See also: {see}"), " class=\"field-note\"");
+        paragraph(&format!("See also: {see}"), " class=\"field-note\"", false);
     }
 }
 

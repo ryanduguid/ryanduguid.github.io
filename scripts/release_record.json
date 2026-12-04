@@ -83,27 +83,27 @@
       "distribution": "ozzit.xlsx",
       "repository": "https://github.com/ryanduguid/Ozzit",
       "published": {
-        "version": "3.9.0",
-        "released_utc": "2026-12-01T05:48:54Z",
-        "verified": "2026-12-02",
-        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0",
-        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx",
-        "asset_sha256": "be222526c8896058fd0ab8bbe7b7e4f69b3cd0d24c15a101937c5289c9e1a439",
-        "asset_bytes": 617709
+        "version": "3.11.0",
+        "released_utc": "2026-12-04T15:08:54Z",
+        "verified": "2026-12-05",
+        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0",
+        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/ozzit.xlsx",
+        "asset_sha256": "2c50fd3412f6a5ec6c49f47499d0602e9d39156c09ab7877b2c61157af7a4f02",
+        "asset_bytes": 643096
       },
       "documented": {
         "page": "tools/ozzit/index.html",
-        "version": "3.9.0",
-        "visible_label": "Current release Ozzit v3.9.0",
-        "software_version": "3.9.0",
-        "tag": "v3.9.0",
+        "version": "3.11.0",
+        "visible_label": "Current release Ozzit v3.11.0",
+        "software_version": "3.11.0",
+        "tag": "v3.11.0",
         "supporting_files": [
           "CITATION.cff",
           "functions.csv",
           "docs/workbook-use.md"
         ],
-        "asset_sha256": "be222526c8896058fd0ab8bbe7b7e4f69b3cd0d24c15a101937c5289c9e1a439",
-        "asset_bytes": 617709
+        "asset_sha256": "2c50fd3412f6a5ec6c49f47499d0602e9d39156c09ab7877b2c61157af7a4f02",
+        "asset_bytes": 643096
       }
     },
     "au-fpa-pack": {
