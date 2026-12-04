@@ -888,96 +888,26 @@ pub const CALCULATOR_NUMBER_INPUT_IDS: [&str; 8] = [
     "ordinaryPay",
 ];
 
-pub struct SocialCard {
-    pub id: &'static str,
-    pub label: &'static str,
-    pub heading: &'static [&'static str],
-    pub host: &'static str,
-    pub output: &'static str,
+/// `_data/social_cards.json`, the one file the layouts, pages, renderer and these
+/// contracts read. A re-rendered card advances its dated name there and in the
+/// README hash table.
+pub static SOCIAL_CARDS: LazyLock<serde_json::Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../_data/social_cards.json"))
+        .expect("valid social-card data")
+});
+
+/// A configured card's `output` filename or `alt` text.
+pub fn social_card(id: &str, field: &str) -> &'static str {
+    SOCIAL_CARDS[id][field].as_str().expect("a configured card")
 }
 
-pub const SOCIAL_CARD_CONTEXTS: [SocialCard; 9] = [
-    SocialCard {
-        id: "site",
-        label: "Australian accounting",
-        heading: &["Tools for", "Australian accountants"],
-        host: "duguid.com.au",
-        output: "social-card-site-20261204.png",
-    },
-    SocialCard {
-        id: "tools",
-        label: "Accounting tools",
-        heading: &["Accounting checks that", "show their working."],
-        host: "duguid.com.au/tools/",
-        output: "social-card-tools-20261204.png",
-    },
-    SocialCard {
-        id: "evaluations",
-        label: "Reproducible evaluations",
-        heading: &["Fictional inputs.", "Expected results.", "Visible limits."],
-        host: "duguid.com.au/evaluate/",
-        output: "social-card-evaluations-20261204.png",
-    },
-    SocialCard {
-        id: "rates",
-        label: "Maintained reference tables",
-        heading: &["Australian rates,", "sources, and review dates."],
-        host: "duguid.com.au/rates/",
-        output: "social-card-rates-20261204.png",
-    },
-    SocialCard {
-        id: "evidence",
-        label: "Evidence register",
-        heading: &["Claims linked to sources,", "releases, and tests."],
-        host: "duguid.com.au/evidence/",
-        output: "social-card-evidence-20261204.png",
-    },
-    section_card(
-        ("calculators", "Business calculators"),
-        &["Australian business", "and tax calculators."],
-        (
-            "duguid.com.au/tools/business-calculators/",
-            "social-card-calculators-20261204.png",
-        ),
-    ),
-    section_card(
-        ("individual-tax", "Individual tax"),
-        &["Australian income tax,", "pay and super tools."],
-        (
-            "duguid.com.au/tools/individual-tax/",
-            "social-card-individual-tax-20261204.png",
-        ),
-    ),
-    section_card(
-        ("depreciation", "Depreciation rates"),
-        &["7,430 ATO effective", "lives in LI 2025/20."],
-        (
-            "duguid.com.au/tools/depreciation-rates/",
-            "social-card-depreciation-20261204.png",
-        ),
-    ),
-    section_card(
-        ("questions", "Accounting questions"),
-        &["100 Australian", "accounting questions."],
-        (
-            "duguid.com.au/tools/accounting-questions/",
-            "social-card-questions-20261204.png",
-        ),
-    ),
-];
-
-const fn section_card(
-    meta: (&'static str, &'static str),
-    heading: &'static [&'static str],
-    target: (&'static str, &'static str),
-) -> SocialCard {
-    SocialCard {
-        id: meta.0,
-        label: meta.1,
-        heading,
-        host: target.0,
-        output: target.1,
-    }
+/// Each configured card's `output` filename, in file order.
+pub fn social_card_outputs() -> impl Iterator<Item = &'static str> {
+    SOCIAL_CARDS
+        .as_object()
+        .into_iter()
+        .flat_map(|cards| cards.values())
+        .map(|card| card["output"].as_str().expect("a configured card"))
 }
 pub const SOCIAL_CARD_DIMENSIONS: (u32, u32) = (1200, 630);
 pub const SOCIAL_CARD_MAX_BYTES: usize = 50_000;
@@ -1025,30 +955,4 @@ pub fn regulatory_question_page(rel: &str) -> bool {
     REGULATORY_QUESTION_TOPICS
         .iter()
         .any(|topic| rel == format!("tools/accounting-questions/{topic}/index.html"))
-}
-
-pub fn social_card(id: &str) -> &'static SocialCard {
-    SOCIAL_CARD_CONTEXTS
-        .iter()
-        .find(|card| card.id == id)
-        .expect("a configured card")
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn section_card_builds_runtime_social_card() {
-        let card = section_card(
-            std::hint::black_box(("id", "Label")),
-            std::hint::black_box(&["Heading"]),
-            std::hint::black_box(("host", "out.png")),
-        );
-        assert_eq!(card.id, "id");
-        assert_eq!(card.label, "Label");
-        assert_eq!(card.heading, &["Heading"]);
-        assert_eq!(card.host, "host");
-        assert_eq!(card.output, "out.png");
-    }
 }

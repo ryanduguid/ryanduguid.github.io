@@ -82,17 +82,61 @@ impl Grey {
 /// 8192 by 8192) whilst admitting a 50-megapixel camera frame.
 const MAX_SIDE: u32 = 8192;
 
-/// CIE lightness (0 to 1) and alpha of each pixel of an sRGB PNG.
-fn lightness_and_alpha(png: &[u8]) -> Result<(Grey, Grey), String> {
-    let mut decoder = png::Decoder::new(std::io::Cursor::new(png));
-    let header = decoder.read_header_info().map_err(|e| e.to_string())?;
-    if header.width > MAX_SIDE || header.height > MAX_SIDE {
+/// An 8-bit RGBA raster.
+#[derive(Debug, PartialEq)]
+pub struct Rgba {
+    pub width: u32,
+    pub height: u32,
+    pub pixels: Vec<u8>,
+}
+
+/// Decode a PNG to 8-bit RGBA: palettes and tRNS expand to alpha, missing alpha
+/// is opaque; 16-bit and animated PNGs are refused.
+pub fn decode_png(bytes: &[u8]) -> Result<Rgba, String> {
+    let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
+    decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::ALPHA);
+    let mut reader = decoder.read_info().map_err(|e| e.to_string())?;
+    let source = reader.info();
+    if source.width > MAX_SIDE || source.height > MAX_SIDE {
         return Err(format!(
             "the photo is {} by {} pixels; the limit is {MAX_SIDE} on a side",
-            header.width, header.height
+            source.width, source.height
         ));
     }
-    let image = crate::cash_chart_webp::decode_png(png)?;
+    if source.bit_depth == png::BitDepth::Sixteen {
+        return Err("16-bit PNGs are not supported".into());
+    }
+    // One raw frame is not the composited image.
+    if source.animation_control.is_some() {
+        return Err("animated PNGs are not supported".into());
+    }
+    let size = reader
+        .output_buffer_size()
+        .ok_or("PNG is too large to decode")?;
+    let mut buffer = vec![0; size];
+    let frame = reader.next_frame(&mut buffer).map_err(|e| e.to_string())?;
+    buffer.truncate(frame.buffer_size());
+    // EXPAND | ALPHA at 8 bits leaves only RGBA or grey with alpha.
+    let pixels = if frame.color_type == png::ColorType::GrayscaleAlpha {
+        buffer
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .flat_map(|&[grey, alpha]| [grey, grey, grey, alpha])
+            .collect()
+    } else {
+        buffer
+    };
+    Ok(Rgba {
+        width: frame.width,
+        height: frame.height,
+        pixels,
+    })
+}
+
+/// CIE lightness (0 to 1) and alpha of each pixel of an sRGB PNG.
+fn lightness_and_alpha(png: &[u8]) -> Result<(Grey, Grey), String> {
+    let image = decode_png(png)?;
     let (width, height) = (image.width as usize, image.height as usize);
     let mut lightness = Grey::new(width, height);
     let mut alpha = Grey::new(width, height);
