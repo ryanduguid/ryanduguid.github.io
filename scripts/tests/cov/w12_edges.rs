@@ -206,10 +206,14 @@ fn check_design_covers_corrupt_chart_missing_head_invalid_json_ld_and_clean_run(
 
     // 404.html with no <head> hits active_markup fallback in check_document_delivery.
     let delivery_root = tempfile::tempdir().unwrap();
+    for rel in check_design::VERSIONED_ASSETS {
+        write(delivery_root.path(), rel, "a{}");
+    }
+    let version = check_design::asset_version(delivery_root.path()).unwrap();
     write(
         delivery_root.path(),
         "_config.yml",
-        "asset_version: \"20261101\"\n",
+        &format!("asset_version: \"{version}\"\n"),
     );
     write(delivery_root.path(), "404.html", "<body>No head</body>");
     let baseline = pyjson::loads(r#"{"json_ld": {}}"#).unwrap();
