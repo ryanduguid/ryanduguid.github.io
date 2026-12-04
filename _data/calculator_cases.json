@@ -1337,7 +1337,7 @@
     ]
   },
   "unused-leave": {
-    "checked": "2026-11-19",
+    "checked": "2026-12-04",
     "function": "unusedLeave",
     "example": "{call.0.reason=normal:On a normal termination}, {call.0.longService} of unused long service leave accrued from {call.0.accrualStart}{call.0.annual=0:, with no unused annual leave}, is {call.0.lslBefore1978} for the period before the first cut-off date in section 83-80, {call.0.lsl1978To1993} for the period up to the second and {result.unusedLeave} after it. That section makes only a twentieth of the first part assessable and all of the others, {result.assessable} in all, and section 83-85 caps the tax rate on the middle part.",
     "rows": [
