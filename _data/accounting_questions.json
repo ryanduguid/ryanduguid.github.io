@@ -250,6 +250,10 @@
       "label": "How to pay",
       "url": "https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay"
     },
+    "other-payment-options": {
+      "label": "Other payment options",
+      "url": "https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options"
+    },
     "income-declare": {
       "label": "Income you must declare",
       "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare"
@@ -705,9 +709,10 @@
       "tool": "",
       "fact": "You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in person at Australia Post or through an international money remitter. Credit card payments are accepted until 30 June 2027.",
       "fact_sources": [
-        "how-to-pay"
+        "how-to-pay",
+        "other-payment-options"
       ],
-      "fact_checked": "2026-11-23"
+      "fact_checked": "2026-12-05"
     },
     {
       "id": 7,
