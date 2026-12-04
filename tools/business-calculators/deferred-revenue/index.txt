@@ -76,10 +76,10 @@ Nothing billed: the contract asset equals the revenue | 2025-26; $1,000.00 from 
 Billed above the price: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.01 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: billed above contract_amount needs a refund liability (AASB 15 para 55), which this worksheet does not measure
 Variable consideration: refused | 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025 | Refused: variable consideration is estimated and constrained under AASB 15 paras 50 to 59, which this worksheet does not apply
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

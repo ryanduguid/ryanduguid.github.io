@@ -2113,11 +2113,11 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
-  'gst-adjustments', 'gst-corrections', 'gst-food-retailer', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'deferred-revenue', 'impairment-test', 'crypto-cgt', 'tofa-accruals', 'cgt-rollover', 'smsf-member-allocation', 'fbt-return', 'motor-vehicle-duty', 'insurance-duty', 'vic-property-taxes', 'endorsement-review', 'abn-acn-check'];
+  'gst-adjustments', 'gst-corrections', 'gst-food-retailer', 'deferred-tax', 'sole-trader-company', 'payday-cashflow', 'tax-invoice', 'trust-streaming', 'instant-asset-write-off', 'leave-provisions', 'smsf-tax', 'trading-stock', 'prepayments', 'alcohol-excise', 'deferred-revenue', 'impairment-test', 'crypto-cgt', 'tofa-accruals', 'thin-capitalisation-financial-adi', 'rent-assistance', 'cgt-rollover', 'smsf-member-allocation', 'fbt-return', 'motor-vehicle-duty', 'insurance-duty', 'vic-property-taxes', 'endorsement-review', 'abn-acn-check'];
 
 const VERDICT_PAGES = new Set(['endorsement-review', 'abn-acn-check']);
 
@@ -2408,4 +2408,52 @@ test('payroll tax reconciliation allows clearing periodic tax', async ({ page })
   await expect(form.locator('output')).toContainText('Total annual liability');
   await expect(form.locator('output')).not.toContainText('Not computed');
   await expect(form.locator('output')).not.toContainText('Adjustment payable');
+});
+
+test('thin capitalisation financial and ADI exercises nested fieldsets across classes and tests offline', async ({ page, context }) => {
+  await page.goto('/tools/business-calculators/thin-capitalisation-financial-adi/');
+  const form = page.locator('#thin-capitalisation-financial-adi form');
+  await waitForCalculator(form);
+  await context.setOffline(true);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Debt deductions disallowed: $100,000.00.');
+
+  // Nested outward/inward and vehicle fieldsets hide and disable inputs outside the active branch.
+  await form.locator('[name="class"]').selectOption('inward_investing_financial_entity');
+  await expect(form.locator('[name="fe-pe-assoc-debt"]')).toBeVisible();
+  await expect(form.locator('[name="fe-cfe-debt"]')).toBeHidden();
+  await expect(form.locator('[name="outward"]')).toBeHidden();
+  await form.locator('[name="vehicle"]').selectOption('yes');
+  await expect(form.locator('[name="fe-pe-assoc-debt"]')).toBeHidden();
+  await expect(form.locator('[name="fe-pe-assoc-debt"]')).toBeDisabled();
+
+  // Switching to third_party_debt hides maximum_allowable_debt and shows per-deduction third-party flags.
+  await form.locator('[name="vehicle"]').selectOption('no');
+  await form.locator('[name="class"]').selectOption('outward_investing_financial_entity');
+  await form.locator('[name="test"]').selectOption('third_party_debt');
+  await expect(form.locator('[name="third-1"]')).toBeVisible();
+  await expect(form.locator('[name="fe-debt-capital"]')).toBeHidden();
+  await expect(form.locator('[name="vehicle"]')).toBeHidden();
+  await form.locator('[name="amount-1"]').fill('3000000.00');
+  await form.locator('[name="amount-2"]').fill('1000000.00');
+  await form.locator('[name="third-1"]').selectOption('yes');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Debt deductions disallowed: $1,000,000.00.');
+
+  // Switching to outward_investing_adi hides test/third-party fieldsets and nests foreign-controlled worldwide fields.
+  await form.locator('[name="class"]').selectOption('outward_investing_adi');
+  await expect(form.locator('[name="third-1"]')).toBeHidden();
+  await expect(form.locator('[name="wc-rwa"]')).toBeVisible();
+  await form.locator('[name="foreign-controlled"]').selectOption('yes');
+  await expect(form.locator('[name="wc-rwa"]')).toBeHidden();
+  await expect(form.locator('[name="wc-rwa"]')).toBeDisabled();
+  await form.locator('[name="amount-1"]').fill('10000000.00');
+  await form.locator('[name="amount-2"]').fill('');
+  await form.locator('[name="adi-debt-capital"]').fill('200000000.00');
+  await form.locator('[name="adi-equity-capital"]').fill('12000000.00');
+  await form.locator('[name="adi-rwa"]').fill('150000000.00');
+  await form.locator('[name="adi-cfe-equity"]').fill('0.00');
+  await form.locator('[name="adi-t1-deductions"]').fill('2000000.00');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Debt deductions disallowed: $0.00.');
 });
