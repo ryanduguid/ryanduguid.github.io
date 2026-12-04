@@ -1571,11 +1571,13 @@ fn relative_links_resolve_against_their_page_on_disk() {
     ];
     for (href, error) in cases {
         let harness = Harness::new(vec![]);
-        let failures = harness.with(dir.path().to_path_buf(), |c| {
+        let (failures, tally) = harness.with(dir.path().to_path_buf(), |c| {
             c.fetch_hook = Some(Box::new(|_| panic!("no fetch offline")));
             c.lookup_hook = Some(Box::new(|_| panic!("no lookup offline")));
-            c.check_hrefs("tools/index.html", &strings(&[href]), true)
-                .unwrap()
+            let failures = c
+                .check_hrefs("tools/index.html", &strings(&[href]), true)
+                .unwrap();
+            (failures, c.tally())
         });
         match error {
             Some(error) => {
@@ -1584,8 +1586,12 @@ fn relative_links_resolve_against_their_page_on_disk() {
             }
             None => assert!(failures.is_empty(), "{href}: {failures:?}"),
         }
-        let printed = harness.printed.borrow().join("\n");
-        assert!(printed.contains("1 links scanned"), "{href}: {printed}");
+        // A link that passes prints nothing; the run prints one tally line instead.
+        assert!(harness.printed.borrow().is_empty(), "{href}");
+        assert_eq!(
+            tally, "1 files checked, 1 links scanned, 0 external links skipped in offline mode",
+            "{href}"
+        );
     }
     for (hrefs, scanned) in [
         (vec!["sibling.html#ok", "./sibling.html#ok"], 1),
@@ -1599,16 +1605,14 @@ fn relative_links_resolve_against_their_page_on_disk() {
         ),
     ] {
         let harness = Harness::new(vec![]);
-        let failures = harness.with(dir.path().to_path_buf(), |c| {
-            c.check_hrefs("tools/index.html", &strings(&hrefs), true)
-                .unwrap()
+        let (failures, links) = harness.with(dir.path().to_path_buf(), |c| {
+            let failures = c
+                .check_hrefs("tools/index.html", &strings(&hrefs), true)
+                .unwrap();
+            (failures, c.links)
         });
         assert!(failures.is_empty(), "{hrefs:?}: {failures:?}");
-        let printed = harness.printed.borrow().join("\n");
-        assert!(
-            printed.contains(&format!("{scanned} links scanned")),
-            "{printed}"
-        );
+        assert_eq!(links, scanned, "{hrefs:?}");
     }
 }
 
@@ -1627,14 +1631,15 @@ fn scheme_relative_links_use_their_origin() {
     for (offline, status) in [(false, 200), (false, 404), (true, 200)] {
         let harness = Harness::new(vec![]);
         let fetched = Rc::new(RefCell::new(Vec::new()));
-        let failures = harness.with(dir.path().to_path_buf(), |c| {
+        let (failures, links, skipped) = harness.with(dir.path().to_path_buf(), |c| {
             let log = fetched.clone();
             c.fetch_hook = Some(Box::new(move |url| {
                 log.borrow_mut().push(url.to_owned());
                 Ok((status, "https://example.org/index.html".into()))
             }));
             c.lookup_hook = Some(Box::new(|_| panic!("no own repository here")));
-            c.check_hrefs("index.html", &hrefs, offline).unwrap()
+            let failures = c.check_hrefs("index.html", &hrefs, offline).unwrap();
+            (failures, c.links, c.skipped)
         });
         let expected: Vec<String> = if offline {
             vec![]
@@ -1665,12 +1670,7 @@ fn scheme_relative_links_use_their_origin() {
                     .any(|f| f.contains("https://example.org/index.html -> HTTP 404"))
             );
         }
-        let printed = harness.printed.borrow().join("\n");
-        assert!(printed.contains("4 links scanned"), "{printed}");
-        assert!(
-            printed.contains(&format!("{} external links skipped", u8::from(offline))),
-            "{printed}"
-        );
+        assert_eq!((links, skipped), (4, usize::from(offline)));
     }
     assert_eq!(
         site_tools::check_links::fetch_targets(&hrefs, false),
