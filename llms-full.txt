@@ -2014,6 +2014,10 @@ Published 24 August 2026. Last reviewed 23 November 2026. Source checked 13 Nove
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 
+Interactive chart loads from the published table below.
+
+General super guarantee rate by period, plotted from the published table.
+
 ## Current rate
 
 12% since 1 July 2025, with no later step scheduled. From 1 July 2026, Payday Super changed the timing: contributions are generally due within 7 business days of each payday rather than quarterly. The rate stayed at 12%, but timing was not the only change: contributions are now worked out on qualifying earnings rather than ordinary time earnings, and the maximum contributions base is an annual limit rather than a quarterly one.
@@ -2102,6 +2106,10 @@ Section 109N(2) of the Income Tax Assessment Act 1936 does not name a figure: it
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
+
+Interactive chart loads from the published table below.
+
+Statutory Division 7A benchmark interest rate by income year, plotted from the table below.
 
 ## The rate, by income year
 
@@ -2199,6 +2207,10 @@ Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 Novem
 
 Each rate below is taken from the determination that sets it, last checked on 13 November 2026: the 2026 determination (F2026L00785) and the 2024 determination (F2024L00697), both made under section 28-25 of the Income Tax Assessment Act 1997.
 
+Interactive chart loads from the published table below.
+
+ATO cents per kilometre car expense deduction rate by income year, plotted from the table below.
+
 ## The rate, by income year
 
 Income year | Rate (cents per km) | Set by
@@ -2293,6 +2305,10 @@ Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 N
 
 Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
 
+Interactive chart loads from the published table below.
+
+Quarterly maximum super contribution base from 2021-22 to 2025-26; 2026-27 moved to an annual $270,830 cap.
+
 ## Current base
 
 $270,830 for 2026-27. Payday Super made the base an annual limit on the qualifying earnings each employer pays from 1 July 2026; an employee with two employers has a separate base with each. The ATO derives it as the concessional contributions cap multiplied by 100, divided by the charge percentage, rounded down to the nearest $10. At 12% that caps compulsory super guarantee for one employee at $32,499.60 for the year.
@@ -2376,6 +2392,10 @@ The limit caps the cost you can depreciate for a passenger car designed to carry
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
 
 Each figure below was last checked on 13 November 2026 against its ATO page: the 2026-27 car thresholds notice, the car limit list for 2021-22 to 2025-26 and the accelerated depreciation page for 2019-20 and 2020-21. The limit itself is section 40-230 of the Income Tax Assessment Act 1997.
+
+Interactive chart loads from the published table below.
+
+ATO depreciation car limit by income year, plotted from the table below.
 
 ## The limit, by income year
 
@@ -2547,6 +2567,10 @@ Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 No
 
 Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026.
 
+Interactive chart loads from the published table below.
+
+2026-27 resident marginal income tax rate steps across taxable income brackets.
+
 ## Rates for 2026-27
 
 15% on taxable income from $18,201 to $45,000. Each rate applies only to the income inside its band, so the base amount is the tax on all the income below the band.
@@ -2660,6 +2684,10 @@ From 2025-26 the rates apply only to repayment income above each threshold, unti
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
 
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
+
+Interactive chart loads from the published table below.
+
+2026-27 study and training loan repayment rates by bracket (marginal up to $186,050; 10% of whole income from $186,051).
 
 ## 2025-26 and 2026-27
 
@@ -2860,6 +2888,10 @@ The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
 
 Read on 15 November 2026 from the ATO’s General interest charge (GIC) rates page (last updated 4 September 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read the same day.
+
+Interactive chart loads from the published table below.
+
+Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
 
 ## The rate, by quarter
 
@@ -10701,6 +10733,10 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 Download schedule CSV
 
+## Loan balance chart
+
+Closing loan balance after each payment across the term (AUD).
+
 ## How the loan repayment schedule calculator works
 
 The calculator sets out a loan payment by payment, weekly, fortnightly, monthly, quarterly or yearly. Give any 3 of the regular payment, the amount financed, the number of payments and the annual nominal interest rate, with the balloon, and it works out the fourth. Each row shows the date, the balance before the payment, the payment, the interest since the last payment, the principal repaid and the balance after it.
@@ -12578,6 +12614,10 @@ Rates to 2026-27 are the ATO’s, also in the Division 7A benchmark rate table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: loan made 1 October 2022, in 2022-23, $100,000.00 not repaid at 30 June 2023, 7-year unsecured term, benchmark rate after 2026-27 assumed at 8.77%, repayments: the minimum each year, no funding dividend worked. Minimum yearly repayment for 2023-24 $19,384.96 Repaid from 2023-24 to 2029-30 $137,086.99 Interest at the benchmark rates $37,086.99 Not repaid at 30 June 2030 $0.00 Shortfall taken to be a dividend $0.00 Figures from 2027-28 on are a projection on your assumed benchmark rate of 8.77%, as the ATO has published rates only to 2026-27.
 
+## Loan balance and interest chart
+
+Closing unpaid Division 7A loan balance and yearly interest (AUD).
+
 ## How the Division 7A loan schedule calculator works
 
 The Division 7A loan schedule calculator sets out a complying loan from a private company year by year, from the first income year after the year it was made to the end of its term. Each year it works the minimum yearly repayment under subsection 109E(6) at that year’s benchmark rate, the interest at that rate, how much of the repayment reduces the loan and the balance left at 30 June. Leave the repayments blank to pay the minimum each year; enter more in any year to see the later minimums fall and the loan end sooner.
@@ -13496,6 +13536,10 @@ Download forecast CSV Save or load inputs
 Save inputs to a file on this device and load it later to continue. The file is read in your browser, and an invalid file changes nothing.
 
 Save inputs Load inputs (replaces the current forecast)
+
+## Cash forecast chart
+
+Weekly closing cash forecast (AUD) against the target buffer.
 
 ## How the 13-week cash forecast works
 
@@ -15688,6 +15732,10 @@ Your super fund’s statement gives your balance, fees and premiums. Every figur
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Age 30, retiring at 67, super balance $50,000.00, salary $80,000.00, employer contributions 12% of salary, salary sacrifice $0.00 and after-tax contributions $0.00 a year, return 6.1% after investment fees and tax, administration fees $59.00 and 0.11% of the balance, insurance premiums $599.00 a year, wages growing 3.7% a year. Years projected, from age 30 to 67 37 Employer contributions in 2026-27 $9,600.00 Concessional contributions in 2026-27, within the $32,500 cap $9,600.00 Contributions paid in, less the 15% contributions tax $625,327.13 Investment earnings, after investment fees and tax $1,458,202.27 Administration fees and insurance premiums, less the fund’s tax deduction $65,209.71 Balance at 67 in future dollars $2,068,319.69 Balance at 67 at its present value, discounted at 3.7% a year to today’s dollars $539,266.80 A model on the assumptions shown, not a prediction. It is not intended to be relied on for a decision about a financial product: consider getting advice from an Australian financial services licensee before making any financial decision.
 
+## Projected balance chart
+
+Projected superannuation balance by age in future dollars and today’s dollars.
+
 ## How the super projection calculator works
 
 The super projection calculator projects one accumulation super account from 2026-27 to the age you retire, a year at a time, and gives the balance then in future dollars and at its present value, in the dollars of today’s wages. Each year your employer contributes its rate of your salary, up to the maximum contribution base, and your own contributions are added. The fund takes 15% contributions tax from the employer and salary sacrifice contributions, takes out the dollar fee, the percentage fee and the premiums, and claims them as a deduction, which saves 15% of them. The return and the percentage fee are worked on the balance at the start of the year and on half the year’s contributions less the dollar fee and premiums, as they come in through the year. After the first year, your salary, contributions, fees and premiums grow at the wage growth rate.
@@ -17673,6 +17721,10 @@ Due dates are from the Payday Super calendar, as the SGC and Payday Super calcul
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026, 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 to 27 October 2026, 21 days Peak extra working capital $8,400.00
 
+## Cumulative super guarantee chart
+
+Cumulative super guarantee paid earlier than the quarterly date (AUD).
+
 ## How the Payday Super cashflow calculator works
 
 Until 30 June 2026 an employer could hold a quarter’s super guarantee until 28 days after the quarter ended. From 1 July 2026, under Payday Super, the employee’s fund must receive 12% of each payday’s qualifying earnings within 7 business days of that payday. The calculator lists the paydays in the chosen quarter of 2026-27, each payday’s super guarantee and the date the fund must receive it, and how many days earlier that is than the quarterly date would have been. The extra working capital is what has already gone to funds but would still be in the business under the quarterly rule. It builds with each payday and peaks at the whole quarter’s super guarantee from the last payday’s due date until the day before the quarterly date. The average days earlier weighs each payday’s amount by how much sooner it leaves. Both dates are when the fund must receive the money, so allow for a clearing house’s processing time before each. In the first quarter, July to September 2026, the April to June 2026 contributions, still due by 28 July 2026, also fall due alongside the first paydays under the new rule.
@@ -19262,6 +19314,10 @@ Enter only benefits that are sufficiently certain when you start to have the arr
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding. Overall gain or loss $10,736.00 Rate of return per interval 20.0000000000% Gain or loss for 2021-22 $2,000.00 Gain or loss for 2022-23 $2,400.00 Gain or loss for 2023-24 $2,880.00 Gain or loss for 2024-25 $3,456.00
 
+## Tax value and accrual chart
+
+Closing TOFA tax value and interval accrual across intervals (AUD).
+
 ## How the TOFA accruals calculator works
 
 The calculator first tests whether Division 230 applies. Section 230-455(1) keeps it off an individual’s arrangement, and off a smaller entity’s (under the asset or turnover limits of subsections (2) to (4) for its kind), when the arrangement ends within 12 months or is not a qualifying security, unless a subsection (7) election covers it or the entity failed its test in an earlier year (subsection (9)). Where it applies, the accruals method spreads the overall gain or loss, the benefits received less those provided, from the start to the end of the arrangement’s life. It finds the one rate of return per interval at which the benefits balance, applies it to each interval’s opening balance and gives the last interval what remains, then rounds each interval to the cent on the running total so the parts add to the whole. An interval that straddles 30 June is split between the 2 income years by days.
@@ -20373,6 +20429,10 @@ Calculate
 Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025. Revenue recognised to date $9,008.22 Contract liability $2,991.78 Contract asset $0.00 Receivable $0.00 Revenue not yet recognised $2,991.78
+
+## Revenue and liability chart
+
+Cumulative revenue recognised against remaining contract liability (AUD).
 
 ## How the deferred revenue calculator works
 
