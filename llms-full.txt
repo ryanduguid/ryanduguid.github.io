@@ -85,8 +85,8 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Ozzit v3.10.0 4 December 2026
 - Subcontractor ledger skills for construction and mining v0.9.0 3 December 2026
-- Ozzit v3.9.0 1 December 2026
 - Aus Accounting MCP v0.14.0 30 November 2026
 
 ## Links
@@ -22702,7 +22702,7 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 179 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Current release Ozzit v3.9.0, 1 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
+Current release Ozzit v3.10.0, 4 December 2026, from the Ozzit repository. Release licence: Licence for this version. Published 18 September 2026. Last reviewed 2 December 2026.
 
 Delivery
 
@@ -23220,12 +23220,13 @@ Download Ozzit v3.9.0 from the GitHub release page or the Homebrew tap (publishe
 
 ## Links
 
-- v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
+- v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE
+- Licence for this version: https://github.com/ryanduguid/Ozzit/blob/v3.10.0/LICENSE
 - Download Ozzit v3.9.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx
 - Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE
 - Read the inputs and raw results: https://duguid.com.au/assets/ozzit-reference-v3.6.0.json
@@ -23442,6 +23443,7 @@ Download Ozzit v3.9.0 from the GitHub release page or the Homebrew tap (publishe
 - v3.9.0 README: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/README.md
 - v3.1.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md
 - v3.2.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md
+- release page: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
 - Read the source, guides and changelog: https://github.com/ryanduguid/Ozzit
 - guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/docs/workbook-use.md
