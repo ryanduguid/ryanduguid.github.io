@@ -183,6 +183,17 @@ test('rate charts plot the figures their own table prints, on an axis that fits 
     const label = (await figure.locator('[role="img"]').getAttribute('aria-label')) ?? '';
     expect(texts.join(' | '), route).not.toContain('In force today');
 
+    // No two x labels overlap: they are the leaf texts in the band under the plot.
+    const xLabels = await figure.evaluate((el) => {
+      const host = el.querySelector('[role="img"]').getBoundingClientRect();
+      return [...el.querySelectorAll('*')]
+        .filter((n) => !n.children.length && n.textContent.trim() && n.getBoundingClientRect().top > host.bottom - 44 && n.getBoundingClientRect().bottom <= host.bottom + 1)
+        .map((n) => ({ text: n.textContent.trim(), left: n.getBoundingClientRect().left, right: n.getBoundingClientRect().right }))
+        .sort((a, b) => a.left - b.left);
+    });
+    expect(xLabels.length, route).toBeGreaterThan(1);
+    xLabels.slice(1).forEach((box, i) => expect(box.left, `${route} x labels ${JSON.stringify(xLabels)}`).toBeGreaterThanOrEqual(xLabels[i].right - 0.5));
+
     // The row marked in force today is plotted last, at its own period.
     const current = table.rows.find((row) => row.current);
     if (current && /^\d{4}-\d{2}$/.test(current.label)) expect(label, route).toMatch(new RegExp(`to ${current.label}$`));

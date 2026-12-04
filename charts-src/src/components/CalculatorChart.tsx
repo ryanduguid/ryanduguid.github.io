@@ -1,6 +1,6 @@
 import { curveMonotoneX, curveStepAfter } from "d3-shape";
 import { MotionConfig } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import { Area, AreaChart } from "@/bklit/area-chart";
 import { ChartTooltip } from "@/bklit/tooltip";
 import { Grid } from "@/bklit/grid";
@@ -161,7 +161,7 @@ export function CalculatorChart({
                 {/* Later series are dashed on the chart and in the legend, so colour is not the only cue. */}
                 <span
                   className={index ? "bklit-chart-legend-swatch bklit-chart-legend-swatch--dashed" : "bklit-chart-legend-swatch"}
-                  style={index ? { borderTopColor: s.color } : { backgroundColor: s.color }}
+                  style={index ? ({ "--swatch": s.color } as CSSProperties) : { backgroundColor: s.color }}
                 />
                 {s.label}
               </span>

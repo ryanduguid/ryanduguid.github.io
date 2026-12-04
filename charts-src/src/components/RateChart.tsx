@@ -106,7 +106,7 @@ function RateBarCanvas({
     >
       <Grid horizontal numTicksRows={4} />
       <Bar dataKey="value" fill="var(--chart-line-secondary)" lineCap="round" />
-      <BarXAxis showAllLabels={points.length <= 8} />
+      <BarXAxis maxLabels={{ base: 3, sm: 5, lg: 8 }} />
       <YAxis numTicks={4} formatValue={(val) => formatRateAxisTick(val, unit)} />
       <ChartTooltip
         showDatePill={false}
