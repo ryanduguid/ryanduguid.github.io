@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 25 November 2026. Other guidance reviewed 11 September 2026. Page updated 25 November 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 5 December 2026.
 
 Search or build a checklist
 
@@ -120,9 +120,9 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-Paying the ATO · How to pay
+Paying the ATO · How to pay · Other payment options
 
-The bold answer was checked on 23 November 2026.
+The bold answer was checked on 5 December 2026.
 
 Link to question 6
 
@@ -233,6 +233,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
+- Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
 - Link to question 6: https://duguid.com.au/tools/accounting-questions/general-tax/#q6
 - ATO income, deductions and records: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records
 - Income you must declare: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare

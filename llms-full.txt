@@ -5748,6 +5748,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
 4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
 2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
 2 December 2026 | A new business calculator, thin capitalisation for financial entities and ADIs, works Subdivisions 820-B to 820-E of ITAA 1997 for outward and inward financial entities (non-ADI) and authorised deposit-taking institutions across 2023-24 to 2026-27: the maximum allowable debt test (total debt, adjusted on-lent and worldwide gearing amounts), the third party debt test choice, the minimum capital amount test (safe harbour, worldwide capital and arm’s length capital) and the $2 million, 90% assets and special purpose entity exemptions. Its WebMCP tool is calculate_thin_capitalisation_financial_adi.
@@ -6045,6 +6046,7 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - JobSeeker payment: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
@@ -6083,7 +6085,6 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
-- general tax question 8: https://duguid.com.au/tools/accounting-questions/general-tax/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
@@ -7773,7 +7774,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 25 November 2026. Other guidance reviewed 11 September 2026. Page updated 25 November 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 5 December 2026.
 
 Search or build a checklist
 
@@ -7885,9 +7886,9 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-Paying the ATO · How to pay
+Paying the ATO · How to pay · Other payment options
 
-The bold answer was checked on 23 November 2026.
+The bold answer was checked on 5 December 2026.
 
 Link to question 6
 
@@ -7998,6 +7999,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
+- Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
 - Link to question 6: https://duguid.com.au/tools/accounting-questions/general-tax/#q6
 - ATO income, deductions and records: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records
 - Income you must declare: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare
