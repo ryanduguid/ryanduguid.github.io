@@ -1,5 +1,9 @@
 # Claim maintenance
 
+## Review on 4 December 2026
+
+- About page: a closing paragraph in 'What I build' says that Ryan's personal projects are on a separate GitHub account, [yungSNAT](https://github.com/yungSNAT), and that they include [Reformed Agent](https://github.com/yungSNAT/reformed-agent), a Rust port of Hermes Agent that runs without Python or Node.js. The description is the repository's own, read through the GitHub API on 4 December 2026 (the repository is public). The page makes no other claim about the project.
+
 ## Review on 27 September 2026
 
 - Engine pin: solomons-sword 0.1.9 was published on 27 September 2026. It adds the deed
