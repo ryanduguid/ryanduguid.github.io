@@ -47,6 +47,24 @@ const firstNumber = (text) => {
   return match ? Number(match[0].replaceAll(',', '')) : Number.NaN;
 };
 
+/** The last body row's cell under a header, in the first table that has that header. */
+const lastRowCell = (page, header) =>
+  page.evaluate((name) => {
+    for (const table of document.querySelectorAll('main table')) {
+      const col = [...table.tHead.rows[0].cells].findIndex((th) => th.textContent.trim() === name);
+      if (col >= 0) return table.tBodies[0].rows.item(table.tBodies[0].rows.length - 1).cells[col].textContent.trim();
+    }
+    return null;
+  }, header);
+
+/** For each calculator whose series are table columns, the table header each series label plots. */
+const plottedColumns = {
+  '/tools/business-calculators/loan/': { 'Closing balance': 'Closing balance' },
+  '/tools/business-calculators/div7a-schedule/': { 'Closing balance': 'Closing balance', 'Yearly interest': 'Interest' },
+  '/tools/business-calculators/tofa-accruals/': { 'Closing tax value': 'Closing balance', 'Interval accrual': 'Accrual' },
+  '/tools/business-calculators/deferred-revenue/': { 'Revenue to date': 'Revenue to date', 'Contract liability': 'Contract liability' },
+};
+
 /** The y-axis tick values, in the unit each tick prints: '$60k' is 60000, '12%' is 12, '90c' is 90. */
 const tickValues = (texts) =>
   texts.flatMap((text) => {
@@ -162,6 +180,7 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
 });
 
 test('rate charts plot the figures their own table prints, on an axis that fits them', async ({ page }, testInfo) => {
+  const checkClean = attachSecurityObservers(page);
   const routes = [
     '/rates/super-guarantee/',
     '/rates/general-interest-charge/',
@@ -194,6 +213,9 @@ test('rate charts plot the figures their own table prints, on an axis that fits 
     expect(xLabels.length, route).toBeGreaterThan(1);
     xLabels.slice(1).forEach((box, i) => expect(box.left, `${route} x labels ${JSON.stringify(xLabels)}`).toBeGreaterThanOrEqual(xLabels[i].right - 0.5));
 
+    // The newest bar keeps its label on a phone, where the axis shows fewer labels.
+    if (route === '/rates/super-guarantee/') expect(xLabels.at(-1).text, route).toBe('2025+');
+
     // The row marked in force today is plotted last, at its own period.
     const current = table.rows.find((row) => row.current);
     if (current && /^\d{4}-\d{2}$/.test(current.label)) expect(label, route).toMatch(new RegExp(`to ${current.label}$`));
@@ -203,6 +225,7 @@ test('rate charts plot the figures their own table prints, on an axis that fits 
       const printed = new Set(table.text.match(/\d[\d,]*/g).map((n) => n.replaceAll(',', '')));
       const thresholds = texts.filter((text) => /^\$[\d,]+\+?$/.test(text));
       expect(thresholds.length, route).toBeGreaterThan(1);
+      expect(new Set(thresholds.map((text) => text.replace('+', ''))).size, `${route} a threshold printed twice: ${thresholds}`).toBe(thresholds.length);
       for (const threshold of thresholds) expect(printed.has(threshold.replace(/[$,+]/g, '')), `${route} ${threshold}`).toBe(true);
     } else {
       // The top y tick is close to the largest figure printed: not far below it (the domain may end between ticks) and not far above.
@@ -223,6 +246,7 @@ test('rate charts plot the figures their own table prints, on an axis that fits 
       }, route).toBe('printed');
     }
   }
+  await checkClean();
 });
 
 test('cash calculator chart is marked stale after saved inputs load', async ({ page }) => {
@@ -244,6 +268,7 @@ test('cash calculator chart is marked stale after saved inputs load', async ({ p
 });
 
 test('calculator charts plot figures the page prints once calculated', async ({ page }) => {
+  const checkClean = attachSecurityObservers(page);
   for (const route of [
     '/tools/business-calculators/cash/',
     '/tools/individual-tax/super-projection/',
@@ -273,8 +298,18 @@ test('calculator charts plot figures the page prints once calculated', async ({ 
         const value = firstNumber(text);
         expect(printed.some((n) => Math.abs(n - value) < (text.includes('.') ? 0.005 : 0.5)), `${route} ${side} ${text}`).toBe(true);
       }
+      if (side === 'last') {
+        // The last point plots the last row's cell under the series' own header, not a neighbouring column.
+        const leaves = await leafTexts(figure);
+        for (const [series, header] of Object.entries(plottedColumns[route] ?? {})) {
+          const plotted = leaves.slice(leaves.indexOf(series) + 1).find((t) => /^[−(-]?\$[\d,]+(?:\.\d+)?\)?$/.test(t));
+          const cell = await lastRowCell(page, header);
+          expect(Math.abs(firstNumber(plotted)), `${route} ${series} plots the '${header}' column (${cell})`).toBeCloseTo(Math.abs(firstNumber(cell)), 2);
+        }
+      }
     }
   }
+  await checkClean();
 });
 
 test('a second series is dashed as well as coloured, and a chart does not block vertical scrolling', async ({ page }) => {
@@ -286,7 +321,7 @@ test('a second series is dashed as well as coloured, and a chart does not block 
   await expect.poll(() => figure.locator('[data-bklit-mount] svg path[stroke-dasharray]').count()).toBeGreaterThan(0);
   await expect(figure.locator('.bklit-chart-legend-swatch--dashed')).toHaveCount(1);
   const touch = await figure.locator('.bklit-chart-surface').evaluate((el) => getComputedStyle(el).touchAction);
-  expect(touch).toBe('pan-y');
+  expect(touch).toBe('pan-y pinch-zoom');
 });
 
 test('super projection prints the yearly balances its chart plots', async ({ page }) => {
@@ -296,6 +331,7 @@ test('super projection prints the yearly balances its chart plots', async ({ pag
   const table = form.locator('table[data-results="schedule"]');
   await expect(table).toBeHidden();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(table).toBeVisible();
   await expect(table.locator('tbody tr').first().locator('th')).toHaveText('Age 31');
   await expect(table.locator('tbody tr').last().locator('th')).toHaveText('Age 67');
   const last = await table.locator('tbody tr').last().locator('td').allTextContents();

@@ -5,7 +5,6 @@ import {
   formatAudPrecise,
   formatDayShort,
   formatPercent,
-  formatTickerDate,
 } from "./formatters";
 
 describe("formatters", () => {
@@ -38,9 +37,8 @@ describe("formatters", () => {
     expect(formatPercent(8.774)).toBe("8.77%");
   });
 
-  it("formats UTC short dates and month-day ticker labels", () => {
+  it("formats UTC short dates", () => {
     const oct14 = new Date(Date.UTC(2026, 9, 14));
     expect(formatDayShort(oct14)).toBe("14 Oct");
-    expect(formatTickerDate(oct14)).toBe("Oct 14");
   });
 });

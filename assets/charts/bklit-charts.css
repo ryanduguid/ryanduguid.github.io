@@ -82,7 +82,7 @@
    the tooltip. */
 .bklit-chart-root .bklit-chart-surface,
 .bklit-chart-root .bklit-chart-surface * {
-  touch-action: pan-y !important;
+  touch-action: pan-y pinch-zoom !important;
 }
 
 .rate-chart,

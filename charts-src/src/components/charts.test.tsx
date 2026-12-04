@@ -351,6 +351,7 @@ describe("Bklit chart components", () => {
 
     const steps = draw({ rateMode: "brackets", rateStyle: "line", rateTableIndex: "1" });
     expect(steps.textContent).toContain("$190,001+");
+    expect(leaves(steps)).not.toContain("$190,001");
     expect(steps.textContent).not.toContain("256,501");
 
     const quarters = draw({ rateStyle: "area", rateTableIndex: "2" });

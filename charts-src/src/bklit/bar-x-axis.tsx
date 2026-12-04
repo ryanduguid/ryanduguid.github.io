@@ -129,9 +129,9 @@ const BarXAxisInner = memo(function BarXAxisInner({
       return allLabels;
     }
 
-    // Otherwise, skip some labels to avoid crowding
+    // Otherwise skip some labels to avoid crowding, counting back from the newest bar so it keeps its label
     const step = Math.ceil(allLabels.length / Math.max(1, resolvedMaxLabels));
-    return allLabels.filter((_, i) => i % step === 0);
+    return allLabels.filter((_, i) => (allLabels.length - 1 - i) % step === 0);
   }, [
     barScale,
     bandWidth,

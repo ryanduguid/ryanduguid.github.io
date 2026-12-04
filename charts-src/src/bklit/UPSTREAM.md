@@ -8,3 +8,4 @@
   2. `chart-crosshair.tsx`: removed `@number-flow/react` and `./chart-stat-flow` imports so the crosshair value pill renders via the built-in `<span ref={labelRef} />` path without Shadow DOM `<style>` tags under `style-src 'self'`.
   3. `chart-loading-label.tsx`: replaced `../shimmering-text` import with a plain `<span>` element.
   4. Unused upstream chart modules outside the site's chart primitives (`candlestick*`, `choropleth*`, `sankey*`, `scatter*`, `sunburst*`, `composed-chart`, `chart-legend`, `profit-loss-legend`, `chart-stat-flow`, loading skeletons, bands, pattern helpers, trend lines) were excluded.
+  5. `bar-x-axis.tsx`: when labels are skipped, the skipping counts back from the newest bar, so the newest bar always keeps its label.

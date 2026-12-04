@@ -138,6 +138,5 @@ export {
   formatAudPrecise,
   formatDayShort,
   formatPercent,
-  formatTickerDate,
 } from "@/lib/formatters";
 export { parseNumericCell, parsePeriodDate, parseRateTable } from "@/lib/parseRateTable";

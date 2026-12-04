@@ -86,7 +86,8 @@ pages in step.
 
 Stylesheet links carry a `v` query value because Cloudflare caches CSS for four
 hours. The quoted `asset_version` in `_config.yml` is the first 12 hex digits
-of a SHA-256 over `assets/tokens.css` then `assets/site.css`. When either file
+of a SHA-256 over `assets/tokens.css`, `assets/site.css` and the chart loader,
+stylesheet and bundle in `assets/charts/`, in that order. When any of them
 changes, the design checks fail and print the new value to set, so the new
 HTML requests fresh CSS. Page and layout sources use that setting, and the
 design checks also validate the rendered URLs and stylesheet order. When

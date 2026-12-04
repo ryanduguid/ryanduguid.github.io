@@ -64,9 +64,3 @@ export function formatDayShort(date: Date): string {
   const month = MONTH_SHORT[date.getUTCMonth()];
   return `${day} ${month}`;
 }
-
-export function formatTickerDate(date: Date): string {
-  const month = MONTH_SHORT[date.getUTCMonth()];
-  const day = date.getUTCDate();
-  return `${month} ${day}`;
-}

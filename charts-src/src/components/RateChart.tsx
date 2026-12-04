@@ -131,12 +131,14 @@ function RateTimeSeriesCanvas({
 }: RateCanvasProps) {
   const curve = mode === "brackets" ? curveStepAfter : curveMonotoneX;
   const formatTick = (val: number) => formatRateAxisTick(val, unit);
+  // A bracket chart ends on the last threshold's "+" point, so the step before it carries no axis label of its own; the tooltip still names it.
+  const axisLabels = mode === "brackets" ? labels.map((label, i) => (i === labels.length - 2 ? "" : label)) : labels;
   const rowsRenderer = (row: Record<string, unknown>) =>
     buildRateTooltipRows(row, seriesLabel, unit);
   const grid = <Grid horizontal numTicksRows={4} />;
   const axes = (
     <>
-      <XAxis numTicks={{ base: Math.min(3, points.length), sm: Math.min(5, points.length) }} tickMode="data" labels={labels} />
+      <XAxis numTicks={{ base: Math.min(3, points.length), sm: Math.min(5, points.length) }} tickMode="data" labels={axisLabels} />
       <YAxis numTicks={4} formatValue={formatTick} />
       <ChartTooltip showDatePill dateLabels={labels} rows={rowsRenderer} />
     </>
