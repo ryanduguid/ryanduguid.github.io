@@ -436,8 +436,6 @@ mod decode_png {
 
     #[test]
     fn animated_pngs_are_refused() {
-        // Pillow composites APNG frames onto a canvas, so a first raw frame is not
-        // what `convert("RGBA")` would give.
         let mut data = Vec::new();
         {
             let mut encoder = png::Encoder::new(&mut data, 1, 1);

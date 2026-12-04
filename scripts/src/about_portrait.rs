@@ -90,8 +90,8 @@ pub struct Rgba {
     pub pixels: Vec<u8>,
 }
 
-/// Decode a PNG to 8-bit RGBA as Pillow's `convert("RGBA")` does: palettes and
-/// tRNS expand to alpha, missing alpha is opaque.
+/// Decode a PNG to 8-bit RGBA: palettes and tRNS expand to alpha, missing alpha
+/// is opaque; 16-bit and animated PNGs are refused.
 pub fn decode_png(bytes: &[u8]) -> Result<Rgba, String> {
     let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
     decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::ALPHA);
@@ -103,12 +103,10 @@ pub fn decode_png(bytes: &[u8]) -> Result<Rgba, String> {
             source.width, source.height
         ));
     }
-    // Pillow opens 16-bit greyscale as I;16 and clips it on conversion; refuse it
-    // rather than convert differently.
     if source.bit_depth == png::BitDepth::Sixteen {
         return Err("16-bit PNGs are not supported".into());
     }
-    // Pillow composites APNG frames onto a canvas; one raw frame would differ.
+    // One raw frame is not the composited image.
     if source.animation_control.is_some() {
         return Err("animated PNGs are not supported".into());
     }

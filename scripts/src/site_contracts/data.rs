@@ -907,7 +907,7 @@ pub fn social_card_outputs() -> impl Iterator<Item = &'static str> {
         .as_object()
         .into_iter()
         .flat_map(|cards| cards.values())
-        .filter_map(|card| card["output"].as_str())
+        .map(|card| card["output"].as_str().expect("a configured card"))
 }
 pub const SOCIAL_CARD_DIMENSIONS: (u32, u32) = (1200, 630);
 pub const SOCIAL_CARD_MAX_BYTES: usize = 50_000;

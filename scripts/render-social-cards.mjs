@@ -71,7 +71,7 @@ function validateCards(value) {
       throw new TypeError(`Social-card ${id} heading must contain two or three fitted lines`);
     }
     // The dated name lives in the data file; a re-render advances it there.
-    if (!new RegExp(`^social-card-${id}-\\d{8}[a-z]?\\.png$`, 'u').test(card.output)) {
+    if (/^social-card-(.+)-\d{8}[a-z]?\.png$/u.exec(card.output)?.[1] !== id) {
       throw new Error(`Social-card ${id} output must be social-card-${id}-<date>.png`);
     }
     if (!card.host.startsWith('duguid.com.au')) {
