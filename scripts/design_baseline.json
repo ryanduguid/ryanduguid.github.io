@@ -33,13 +33,13 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "8b5104f2c0a77182024b321eae9c99b8a312cf0c4a811ba395466482a52f5dac"
+      "a59ca3541e706b19617a6e959fc38cfc5f580668f77ece1528fd96bbf6bb73dd"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "a4db45398791d45c7a8662fa6ed93347d5e5bef76c58f11176acb9222e5c2897"
     ],
     "index.html": [
-      "51c4727e6282adc982971f35db21e5e74944cb77227d6956ce8bc716d08945da"
+      "e171704995adc6afd27c65a0daddf89ded3453049c8b15918de3b5a6767f0440"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "76ce7b8f5a187b27f5c3d867a0f7a0e1bf5131933e9644b0c4f388e4cf0b31f7"
+      "9e6ceb22ff0167525d6cdd56d2879ce2ecb82ae7e3214894a29288ff6db43c7b"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -534,22 +534,22 @@
       "5537d607cb25ce9b8bcfcf42f4ce0bdd7d0eb96f7ad50b8b211243e3b4b59069"
     ],
     "tools/ozzit/functions/debt/index.html": [
-      "9822bf56e160bd08436b5dca2e1f2d30e92506c945a6f6804b041a0ef80e3d9b"
+      "470e2321131fbcc444d81cfbd4e1be891b5c2fbbcd1dff81c45b8336fe70485f"
     ],
     "tools/ozzit/functions/essentials/index.html": [
-      "9cd741a630df3ac5fcc71d643e55f6418720c0d0ac0cefcd78707e06b88095c1"
+      "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "49c8e7b79dc182c09ab2496c403ceee5f652ddfac612ba8f194090afc65df413"
+      "a11107a1e4547c34aa1b35647292d3096b7e907d849336657925c52f5ba88a45"
     ],
     "tools/ozzit/functions/ratios/index.html": [
       "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
     ],
     "tools/ozzit/functions/utilities/index.html": [
-      "d62c41aed258e3b2a2a0a2fe97a1c7776cef80a51344a53554876d5f664276c8"
+      "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
     ],
     "tools/ozzit/index.html": [
-      "a46b8281220358fb05c336f375b6fe6d95d20639ca293e5843c85f7ecb8c8ce4"
+      "5e1505e56c529f5960800cdfcc8d209fe024de082bed55229248ab81efb2377e"
     ],
     "tools/payday-super/business-days/index.html": [
       "6623ef0d7c96bd8b3d7e005b78c280616d8e0923434058067b53a0b8fa1b1df1"
@@ -561,7 +561,7 @@
       "ea39f4ba2c2513d647a0a93301edb13f57d2c31e761489202cd2b07478ea44c0"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "ab512a67b91f216b0c2fd791c5fa7d3ac71108b9a896333711e0baad987678ee"
+      "3ff6391957122d9f2f9388570d96896f68cb77df6fc6ae8e7d5c5429a86f5835"
     ],
     "tools/trust-distributions/index.html": [
       "ba0a863acb3e2e2dcfbf5f0362f62daf77e016bfed16f25fd2cba11ecd1c6138"
@@ -587,7 +587,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "465527604314d3d0e554adea5b3c4db8f2c503fc6b7f2fd424315dc586d86815"
+    "sitemap.xml": "c6b6f82f82ad1148fe056b1f4569b70c2d022254f318022d94d92a7b7408d217"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

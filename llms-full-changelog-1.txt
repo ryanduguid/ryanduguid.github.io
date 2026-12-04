@@ -219,6 +219,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+3 December 2026 | Subcontract ledger skills | v0.9.0
+1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
 25 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.13.0
