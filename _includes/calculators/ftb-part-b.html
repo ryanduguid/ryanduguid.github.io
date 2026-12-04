@@ -1,7 +1,7 @@
 <section class="business-calculator" id="ftb-part-b">
 <form method="dialog" class="calculator-split" data-calculator="ftb-part-b">
 <fieldset disabled><legend>Family details</legend><div class="form-grid">
-<label class="field" for="ftb-part-b-age">Youngest FTB child’s age on the last day of the income year (years; the age band must hold on every day of the income year)<input enterkeyhint="next" id="ftb-part-b-age" name="age" type="number" inputmode="numeric" min="0" max="18" step="1" value="4" required /></label>
+<label class="field" for="ftb-part-b-age">Youngest FTB child’s age on the last day of the income year (years)<input enterkeyhint="next" id="ftb-part-b-age" aria-describedby="ftb-part-b-age-note" name="age" type="number" inputmode="numeric" min="0" max="18" step="1" value="4" required /></label>
 <div class="field"><label for="ftb-part-b-year">Income year</label><select name="year" id="ftb-part-b-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option></select></div>
 <div class="field"><label for="ftb-part-b-relationship">Single or a couple</label><select name="relationship" id="ftb-part-b-relationship"><option value="single" selected>Single</option><option value="couple">Couple</option></select></div>
 <label class="field" for="ftb-part-b-income">Your adjusted taxable income (AUD)<input enterkeyhint="next" id="ftb-part-b-income" name="income" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="80000" required /></label>
@@ -9,6 +9,7 @@
 <div class="field"><label for="ftb-part-b-grandparent">Grandparent or great-grandparent carer</label><select name="grandparent" id="ftb-part-b-grandparent"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 <div class="field"><label for="ftb-part-b-energy-supplement">Energy supplement (entitled to FTB on 19 September 2016 and continuously since; clause 29AA)</label><select name="energy-supplement" id="ftb-part-b-energy-supplement"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
 </div>
+<p class="field-note" id="ftb-part-b-age-note">The age band must hold on every day of the income year.</p>
 <fieldset data-show-field="relationship" data-show-values="couple" hidden disabled><legend>Partner income</legend><div class="form-grid">
 <label class="field" for="ftb-part-b-partner-income">Partner’s adjusted taxable income (AUD)<input enterkeyhint="next" id="ftb-part-b-partner-income" name="partner-income" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="0" required /></label>
 </div></fieldset>

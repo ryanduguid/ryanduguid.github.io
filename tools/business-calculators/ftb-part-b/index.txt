@@ -14,7 +14,7 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 Family details
 
-Youngest FTB child’s age on the last day of the income year (years; the age band must hold on every day of the income year)
+Youngest FTB child’s age on the last day of the income year (years)
 
 Income year 2026-27 2025-26
 
@@ -27,6 +27,8 @@ You or your partner received an income support payment for every day of the year
 Grandparent or great-grandparent carer No Yes
 
 Energy supplement (entitled to FTB on 19 September 2016 and continuously since; clause 29AA) No Yes
+
+The age band must hold on every day of the income year.
 
 Stated conditions
 
