@@ -46,7 +46,7 @@ Search 25 calculators
 - Scholarship exemption check Whether a scholarship, bursary or educational allowance paid to a full-time student is exempt income, 2017-18 to 2026-27.
 - Super crystallisation calculator The crystallised segment and pre-July 83 component of a super interest at 30 June 2007.
 
-For a business, see the 102 business calculators, depreciation rates and individual income tax rate tables.
+For a business, see the 106 business calculators, depreciation rates and individual income tax rate tables.
 
 Estimates in AUD for one person’s full income year: income tax and study loans from 2020-21 to 2026-27, take-home pay, a sole trader’s set-aside and Division 293 tax from 2021-22, salary packaging from 2022-23, novated leases from 2023-24, the withholding from a 2026-27 pay with a bonus or back payment, super projected from 2026-27, a transfer balance account from 2017-18, the excess concessional contributions charge for 2013-14 to 2020-21, the account-based pension minimum for 2024-25 to 2027-28, the days in Australia for the 183-day residency test from 2020-21 to 2026-27, and whether you must lodge a return for 2020-21 to 2025-26. Each page says what it does not compute. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -77,6 +77,6 @@ Estimates in AUD for one person’s full income year: income tax and study loans
 - Foreign pension deductible amount: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
 - Scholarship exemption check: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
 - Super crystallisation calculator: https://duguid.com.au/tools/individual-tax/super-crystallisation/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - depreciation rates: https://duguid.com.au/tools/depreciation-rates/
 - individual income tax rate tables: https://duguid.com.au/rates/individual-income-tax/

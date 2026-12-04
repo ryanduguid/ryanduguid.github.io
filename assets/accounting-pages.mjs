@@ -184,7 +184,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         try {
           if (file.size > 65536) throw new Error('Choose a scenario file under 64 KB.');
           const data = calculate.parseCashScenario(await file.text());
-          for (const name of ['opening', 'buffer', 'week', 'amount', 'delay']) form.elements.namedItem(name).value = data[name];
+          for (const name of ['opening', 'buffer', 'week', 'amount', 'delay']) form.elements.namedItem(name).value = data[name]; // eslint-disable-line security/detect-object-injection -- name is one of the 5 field names in this loop
           start.value = data.startDate;
           data.weeks.forEach((row, i) => {
             form.elements.namedItem(`receipts-${i + 1}`).value = row.receipts;
@@ -197,7 +197,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       });
     }
 
-    function invalidate(event) {
+    function invalidate(event) { // eslint-disable-line no-inner-declarations -- a function declaration scoped to the cash download block, used only by its handlers
       if (event?.target.type === 'file') return;
       if (form.dataset.calculated) output.textContent = 'Inputs changed. Calculate again.';
       // The first edit replaces the fictional example the page opens with.
@@ -641,9 +641,13 @@ const TABLE_VALUE_AUD = new Map([
   ['consolidation-eliminations', (c, v, a) => c.consolidationResult(v, a)],
   ['gst-food-retailer', (c, v, a) => c.gstFoodResult(v, a)],
   ['thin-capitalisation', (c, v, a) => c.thinCapitalisationResult(v, a)],
+  ['thin-capitalisation-financial-adi', (c, v, a) => c.thinCapitalisationFinancialAdiResult(v, a)],
   ['debt-forgiveness', (c, v, a) => c.debtForgivenessResult(v, a)],
   ['tourist-refund', (c, v, a) => c.touristRefundResult(v, a)],
   ['age-pension', (c, v, a) => c.agePensionResult(v, a)],
+  ['jobseeker-payment', (c, v, a) => c.jobseekerResult(v, a)],
+  ['rent-assistance', (c, v, a) => c.rentAssistanceResult(v, a)],
+  ['ftb-part-b', (c, v, a) => c.ftbPartBResult(v, a)],
   ['help-to-buy', (c, v, a) => c.helpToBuyResult(v, a)],
   ['home-guarantee', (c, v, a) => c.homeGuaranteeResult(v, a)],
   ['gst-corrections', (c, v, a) => c.gstCorrectionsResult(v, a)],
@@ -855,10 +859,10 @@ function runCalculator(kind, ctx) {
 function loadCalculators(retryForm) {
   // A failed module import can remain cached, so a manual retry uses fresh URLs.
   const suffix = retryForm ? `?retry=${Date.now()}` : '';
-  Promise.all([import(`./business-calculators.mjs${suffix}`), import(`./field-errors.mjs${suffix}`), forms.some((f) => (f.dataset.calculator ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {},
+  Promise.all([import(`./business-calculators.mjs${suffix}`), import(`./field-errors.mjs${suffix}`), forms.some((f) => (f.dataset.calculator ?? '').startsWith('fbt-')) ? import(`./fbt-benefit-forms.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => ['income-tax', 'take-home-pay', 'study-loan', 'sole-trader', 'lump-sum-arrears', 'division-293', 'income-tests', 'concessional-catch-up', 'bonus-withholding', 'salary-packaging', 'novated-lease', 'super-projection'].includes(f.dataset.calculator ?? '')) ? import(`./individual-tax-results.mjs${suffix}`) : { individualResult: () => undefined }, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
-    forms.some((f) => f.dataset.calculator === 'fhss') ? import(`./fhss-result.mjs${suffix}`) : {},
-    forms.some((f) => f.dataset.calculator === 'work-expenses') ? import(`./work-expenses-result.mjs${suffix}`) : {},
+    forms.some((f) => f.dataset.calculator === 'fhss') ? import(`./fhss-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
+    forms.some((f) => f.dataset.calculator === 'work-expenses') ? import(`./work-expenses-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'transfer-balance') ? import(`./transfer-balance-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'pension-minimum') ? import(`./pension-minimum.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix
     forms.some((f) => f.dataset.calculator === 'government-super') ? import(`./government-super-result.mjs${suffix}`) : {}, // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this page's cache suffix

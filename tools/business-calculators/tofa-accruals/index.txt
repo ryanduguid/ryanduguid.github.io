@@ -81,10 +81,10 @@ Assets of exactly $300 million: outside section 230-455(4), so Division 230 appl
 A benefit dated inside an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: financial benefit 2: falls inside an interval; the amount the rate applies to must then have regard to its timing (s 230-135(6)), which this worksheet does not apply. Date each benefit on start or an interval's last day
 A rate of return of exactly 300% an interval: refused | 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding | Refused: the rate of return per interval falls outside -75% to 300%, the bounds of this worksheet
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

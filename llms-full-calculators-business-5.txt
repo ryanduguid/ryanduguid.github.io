@@ -112,7 +112,7 @@ The small business income tax offset and own super of $10,000 | 2026-27; 38 hour
 Own super above the concessional cap with the super guarantee: refused | 2026-27; 38 hours a week; salary $100,000.00, 4 weeks annual leave, 0% loading, 0 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $20,000.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan | Refused: enter the contractor’s own super so that it and any super guarantee total no more than the 2026-27 concessional contributions cap of $32,500: excess contributions are not worked here
 Leave of 52 weeks: refused | 2026-27; 38 hours a week; salary $100,000.00, 50 weeks annual leave, 0% loading, 2 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $0.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan | Refused: enter leave of fewer than 52 weeks in all
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -122,7 +122,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - workers compensation calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -188,14 +188,14 @@ Income tax exempt charity, every answer yes: continues | Income tax exempt chari
 Income tax exempt charity, ABN cancelled: entitlement ended without notice from the entity (s 426-45(3)) | Income tax exempt charity (NAT 74110); 4 questions, no to ABN current | status not entitled
 Worksheet 2 answered with Worksheet 1’s winding up question in place of the gift fund: refused | Worksheet 2, a DGR endorsed for a fund, authority or institution (NAT 11686); 5 questions, no to none | Refused: answer each question on the worksheet yes or no
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup deductible gift recipient listing: https://abr.business.gov.au/Tools/DgrListing
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -256,14 +256,14 @@ A remainder of 0 complements to 10, so the check digit is 0 | ACN (9 digits) ‘
 The same ACN with its last digit one higher fails | ACN (9 digits) ‘004 085 617’ | CHECK DIGIT INVALID, formatted 004 085 617
 Eight digits are not an ACN | ACN (9 digits) ‘00408561’ | MALFORMED, not formatted
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup: https://abr.business.gov.au
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -346,7 +346,7 @@ Case | Inputs | Result
 A receipt delayed past week 13 stays visible as deferred | Opening -$50.00, buffer $100.00, $1,000.00 received in week 13, $600.00 of it delayed 1 week | Closing $350.00, minimum -$50.00, funding $150.00, deferred $600.00
 A receipt delayed into week 13 is not deferred | Opening -$50.00, buffer $100.00, $1,000.00 received in week 12, $600.00 of it delayed 1 week | Closing $950.00, minimum -$50.00, funding $150.00, deferred $0.00
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate. Use Save inputs to download a local scenario file, then Load inputs to resume it.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate. Use Save inputs to download a local scenario file, then Load inputs to resume it.
 
 ## Related
 
@@ -360,7 +360,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - business.gov.au: cash flow: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Lumbridge cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Cash flow questions: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 
@@ -422,7 +422,7 @@ A first notice after the notice of the assessment amended is refused | Amended F
 A second amendment counts subsection (1BA) from the assessment amended | Amended income tax assessment, 2 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1BA), 60 days after the amended notice Monday 31 July 2028, original period ends Thursday 10 January 2030, period ends Thursday 10 January 2030, last day Thursday 10 January 2030
 Subsection (1C) counts subsection (1B) from the first assessment | Amended income tax assessment, 4 years, notice 1 June 2028, notice of the assessment amended 10 January 2028, first notice 1 March 2024 | Subsection 14ZW(1B), 60 days after the amended notice Monday 31 July 2028, original period ends Wednesday 1 March 2028, period ends Monday 31 July 2028, last day Monday 31 July 2028
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -434,7 +434,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
@@ -501,7 +501,7 @@ A new rate at T2 does not decide the credit | Varied rate from estimated tax $80
 A first instalment with earlier instalments is refused | Varied amount, instalment 1; estimated tax $8,000.00, earlier instalments $1,000.00, credits $0.00 | Refused: the first instalment of the year has no earlier instalments
 A credit for the second instalment is refused | Varied amount, instalment 2; estimated tax $8,000.00, earlier instalments $2,000.00, credits $500.00 | Refused: the first and second instalments of the year add back no credits
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -513,7 +513,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
@@ -620,7 +620,7 @@ A death benefit to a death benefits dependant is tax free (section 302-60) | 202
 Other lump sums in the same year share the low rate cap, which the page does not take | 2021-22; member; paid 1 October 2021; lump sum $1,500.00 from an interest of $1,500.00 with $0.00 tax free; untaxed element $500.00; born 1 January 1963; no service before 1 July 1983; low rate cap used $224,999.99; other lump sums this year; untaxed plan cap used $0.00 | Refused: other lump sums received in the same income year at or above preservation age and under 60 share the year’s low rate cap left, the taxed element first whatever the order of payment (ITAA 1997 ss 301-20(3) and 301-105(5) and (6)), which this calculator does not take; with none of the cap left they do not change the result
 2027-28’s untaxed plan cap is not yet published | 2027-28; member; paid 1 October 2027; lump sum $300,000.00 from an interest of $300,000.00 with $30,000.00 tax free; untaxed element $80,000.00; born 1 May 1964; no service before 1 July 1983; untaxed plan cap used $0.00 | Refused: choose an income year from 2020-21 to 2026-27; the untaxed plan cap for 2027-28 is not yet published
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -634,7 +634,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/
 - Division 296 tax calculator: https://duguid.com.au/tools/business-calculators/division-296/
 
@@ -695,7 +695,7 @@ Born a day later, still under preservation age | Redundancy payment $0.00 after 
 Withholding of exactly $8.50 rounds up to the next dollar | Redundancy payment $0.00 after 0 years, other code R $0.00, code O $50.00, other payments $0.00, born 30 June 1960 | Withheld from code O $9.00, total withheld $9.00
 Part years of service are refused | Redundancy payment $48,000.00 after 5.5 years, other code R $0.00, code O $0.00, other payments $0.00, born 1 August 1996 | Refused: enter a whole number between 0 and 150
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -708,7 +708,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Schedule 11: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Bonus withholding calculator: https://duguid.com.au/tools/individual-tax/bonus-withholding/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
@@ -780,13 +780,13 @@ New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; pass
 Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 2026-09-01 | Duty $4,420.00
 Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01 | Duty $2,000.00
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -845,13 +845,13 @@ Victoria, general insurance: 10% of the premium | VIC General insurance other th
 South Australia: 11%, rounded to the cent | SA Insurance other than life insurance; premium $1,234.56; effected 2026-09-01 | Duty $135.80
 New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.00; effected 2026-09-01; policy taken out 2017-06-30 | Duty $50.00
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -916,10 +916,10 @@ Vacant residential land tax in the first liable year: 1% | 2026 vacant residenti
 Vacant residential land tax, liable in both earlier years: 3% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
 Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gains tax; $1,000,000.00 to $1,400,000.00 | Total $187,500.00
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

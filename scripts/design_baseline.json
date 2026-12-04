@@ -12,10 +12,10 @@
   },
   "json_ld": {
     "about/index.html": [
-      "1e97868a47eff766d05387514fd7561965ef40a11b47929a0beee3e3cc24977e"
+      "186ccd33c1d289261c3c40d2154a75a89a6eed785a5c3fc7b85e1a7a775e26e2"
     ],
     "changelog/index.html": [
-      "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
+      "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
     ],
     "contact/index.html": [
       "3416fc8fdbc480008ad7489b8d62879e0a6fb5e51be6237d0d3fc8205b8b0c25"
@@ -39,7 +39,7 @@
       "a4db45398791d45c7a8662fa6ed93347d5e5bef76c58f11176acb9222e5c2897"
     ],
     "index.html": [
-      "e171704995adc6afd27c65a0daddf89ded3453049c8b15918de3b5a6767f0440"
+      "ac56791c3dbe4f1fa11b078f05fd656270228699379f49601932405d913995b2"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -248,6 +248,9 @@
     "tools/business-calculators/franking-account/index.html": [
       "e3972170c071272ba1384a38cf13db424ce6659aa9f71735f7a6d445fe8c4198"
     ],
+    "tools/business-calculators/ftb-part-b/index.html": [
+      "bd80c05ad0216fe8fba442ccfc43ad69d57539ec741f96a323a10e82dee46b4b"
+    ],
     "tools/business-calculators/fuel-tax-credits/index.html": [
       "b4257e7a89847ff25b96ec5560a0f833658d95c1f7cc446d99893c943d709e25"
     ],
@@ -292,6 +295,9 @@
     ],
     "tools/business-calculators/insurance-duty/index.html": [
       "d99174b6126771198fe0117e3e68b21cca32999f7742b69a092eb7c903c0ab20"
+    ],
+    "tools/business-calculators/jobseeker-payment/index.html": [
+      "96aba6e74c62dda2391e08dab74754f76a2f71fbab70da466ee5f2a63c423491"
     ],
     "tools/business-calculators/land-tax/index.html": [
       "90b1d2897a81b87c05cb1a74bb0937f468ac5e1806fa0b19603b5fff589b9e09"
@@ -362,6 +368,9 @@
     "tools/business-calculators/rd-tax-offset/index.html": [
       "ba20c885e6f2d379bdf64d82496107f93de2f704ac8a217638441754cfe65dac"
     ],
+    "tools/business-calculators/rent-assistance/index.html": [
+      "aad726e497ede34aa27a4b896f8f5e753ec7e00191773f3ae7f995774e49fbd6"
+    ],
     "tools/business-calculators/rental-property/index.html": [
       "c32598b6cff21efad5a091d1d915e4eb9090035c530ae74a8dd000783c43c7cc"
     ],
@@ -394,6 +403,9 @@
     ],
     "tools/business-calculators/termination-payment/index.html": [
       "b055a3fecec1e12e11404b465cc1031bccc9254058bbd4566e22509430287508"
+    ],
+    "tools/business-calculators/thin-capitalisation-financial-adi/index.html": [
+      "52ec888a1ed23528e260f2130f15a69fb7d94f63afa189681604158eb2a7679a"
     ],
     "tools/business-calculators/thin-capitalisation/index.html": [
       "5707cd39363de253ee842b0d7d78815bb08b9007fb802f91274b8b299e078184"
@@ -587,7 +599,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "a1c8174272dcc8ae32ae11a661ff387385d12c1e5c4052c9f0d30053eb6c5ef0"
+    "sitemap.xml": "e716b8b812f62f4f151f821fb09dd3ba3ea16e7008ca09c0d2986918e09933ff"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -647,7 +659,7 @@
     "rates/super-guarantee/index.html": "c64d706b0349e927ad99a7a94ab4d2bc81be420a654e2cacfe859f1fa88f3fc2"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7865,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7869,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

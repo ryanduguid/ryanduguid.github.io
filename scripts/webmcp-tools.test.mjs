@@ -116,13 +116,14 @@ test('every calculator tool is read-only, refuses unknown inputs and has its own
     'calculate_business_days', 'calculate_division_296_tax', 'calculate_fbt_car', 'calculate_fbt_car_parking',
     'calculate_fbt_expense_payment', 'calculate_fbt_loan', 'calculate_fbt_meal_entertainment', 'calculate_fbt_property',
     'calculate_land_tax', 'calculate_termination_payment', 'calculate_transfer_duty',
-    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
+    'calculate_rd_tax_offset', 'calculate_gst_adjustments', 'calculate_age_pension', 'calculate_jobseeker_payment', 'calculate_help_to_buy', 'calculate_home_guarantee', 'calculate_gst_corrections', 'calculate_deferred_tax', 'calculate_sole_trader_vs_company', 'calculate_trust_streaming', 'calculate_gst_food_retailer_sam', 'calculate_tourist_refund',
     'calculate_deferred_revenue', 'calculate_impairment_test', 'calculate_tofa_accruals',
     'calculate_fbt_return', 'calculate_fbt_instalment', 'calculate_blackhole_expenditure',
     'calculate_foreign_resident_withholding', 'calculate_partnership_net_income', 'check_trust_loss_tests',
     'calculate_casual_overtime_pay', 'calculate_contractor_employee', 'calculate_cgt_share_parcels', 'calculate_payday_super_cashflow', 'check_tax_invoice',
     'calculate_instant_asset_write_off', 'calculate_leave_provisions',
     'calculate_smsf_tax', 'calculate_trading_stock', 'calculate_prepayments', 'calculate_alcohol_excise', 'calculate_thin_capitalisation',
+    'calculate_thin_capitalisation_financial_adi', 'calculate_rent_assistance', 'calculate_ftb_part_b',
     'calculate_consolidation_eliminations', 'calculate_debt_forgiveness', 'calculate_cgt_rollover', 'calculate_book_to_tax', 'calculate_smsf_member_allocation', 'calculate_crypto_cgt',
     'calculate_motor_vehicle_duty', 'calculate_insurance_duty', 'calculate_vic_property_taxes',
     'calculate_non_resident_withholding', 'review_dgr_charity_endorsement', 'check_abn_acn_check_digit',
@@ -1842,7 +1843,7 @@ test('every calculator include in _includes/calculators has a registered WebMCP 
     .sort();
   const registered = [...Object.keys(tools), ...Object.keys(individual)].sort();
   assert.deepEqual(registered.filter((key) => !HOSTED_FORMS.has(key) && key !== 'cgt-parcels'), slugs);
-  assert.equal(registered.length + 2, 131);
+  assert.equal(registered.length + 2, 135);
 });
 
 // The counts written in prose follow the calculator list: llms.txt states them, and the calculator layout counts the
@@ -3542,6 +3543,165 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
   assert.equal(Object.prototype.polluted, undefined);
 });
 
+// ITAA 1997 Subdivisions 820-B to 820-E (compilation 268, C2026C00471, and C2026A00061), read 2 December 2026.
+const tcFinGlm = {
+  scopeConfirmed: true, year: '2025-26', test: 'maximum_allowable_debt', entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Bonds', amount: '8000000.00' }, { label: 'Loan', amount: '800000.00' }],
+  wholeYear: true, inwardInvestmentVehicle: false, averageDebtCapital: '110000000.00',
+  averageAssociateEntityDebt: '5000000.00', averageControlledForeignEntityDebt: '9000000.00',
+  averageBorrowedSecuritiesAmount: '0.00', averageCostFreeDebtCapital: '0.00', averageAssets: '160000000.00',
+  averageExcludedEquityInterests: '5000000.00', averageAssociateEntityEquity: '5000000.00',
+  averageControlledForeignEntityEquity: '6000000.00', averageNonDebtLiabilities: '5000000.00',
+  averageZeroCapitalAmount: '4000000.00', averageAssociateEntityExcessAmount: '0.00',
+  averageOnLentAmount: '35000000.00', averageWorldwideDebt: '120000000.00', averageWorldwideEquity: '40000000.00',
+};
+const tcFinVehicle = tcDefined({ ...tcFinGlm, inwardInvestmentVehicle: true, averageWorldwideDebt: undefined, averageWorldwideEquity: undefined,
+  averageAssets: '140000000.00', averageZeroCapitalAmount: '5000000.00',
+  statementWorldwideDebt: '90000000.00', statementWorldwideEquity: '30000000.00',
+  statementWorldwideAssets: '120000000.00', statementAverageAustralianAssets: '60000000.00', auditedConsolidatedStatements: true });
+const tcFinInward = tcDefined({ ...tcFinVehicle, entityClass: 'inward_investing_financial_entity', inwardInvestmentVehicle: false,
+  debtDeductions: [{ label: 'Loan', amount: '6000000.00' }],
+  averageControlledForeignEntityDebt: undefined, averageControlledForeignEntityEquity: undefined,
+  averageAssets: '120000000.00', averageDebtCapital: '90000000.00', averagePeAssociateEntityDebt: '10000000.00',
+  averageAssociateEntityEquity: '2000000.00', averageNonDebtLiabilities: '3000000.00',
+  statementWorldwideAssets: '200000000.00', statementAverageAustralianAssets: '100000000.00', auditedConsolidatedStatements: false });
+const tcAdiOut = {
+  scopeConfirmed: true, year: '2025-26', test: 'minimum_capital_amount', entityClass: 'outward_investing_adi',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Deposits', amount: '10000000.00' }], wholeYear: true,
+  foreignControlledAustralianEntity: false, averageDebtCapital: '200000000.00', averageAdiEquityCapital: '10000000.00',
+  averageControlledForeignEntityEquity: '0.00', averageRiskWeightedAssets: '150000000.00',
+  averageTier1PrudentialCapitalDeductions: '2000000.00', worldwideCapitalRiskWeightedAssets: '150000000.00',
+  worldwideCapitalTier1PrudentialCapitalDeductions: '2000000.00', groupAverageTier1Capital: '14000000.00',
+  groupAverageRiskWeightedAssets: '160000000.00', armLengthCapitalAmount: '12000000.00',
+};
+const tcAdiIn = {
+  scopeConfirmed: true, year: '2025-26', test: 'minimum_capital_amount', entityClass: 'inward_investing_adi',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '50000000.00',
+  debtDeductions: [{ label: 'Branch funding', amount: '5000000.00' }], wholeYear: true,
+  averageDebtCapital: '100000000.00', averageAdiEquityCapital: '8000000.00',
+  averageInterestFreePeLoans: '200000.00', averageRiskWeightedAssets: '140000000.00', armLengthCapitalAmount: '9000000.00',
+};
+const tcFinThird = {
+  scopeConfirmed: true, year: '2025-26', test: 'third_party_debt', entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false, outwardInvestorOnly: false, associateInclusiveDebtDeductions: '4000000.00',
+  debtDeductions: [{ label: 'Bank', amount: '3000000.00', thirdParty: true }, { label: 'Associate', amount: '1000000.00', thirdParty: false }],
+  wholeYear: true,
+};
+
+test('the thin capitalisation financial and ADI tool works all 4 classes, third party debt and exemptions', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const glm = await tool.execute(tcFinGlm);
+  assert.deepEqual([glm.amounts.total_disallowed_amount, glm.amounts.maximum_allowable_debt, glm.exemption, glm.currency, glm.source],
+    ['100000.00', '94750000.00', null, 'AUD', 'https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/']);
+  const veh = await tool.execute(tcFinVehicle);
+  assert.deepEqual([veh.amounts.worldwide_gearing_debt_amount, veh.rates.australian_assets_share], ['80000000.00', '0.5']);
+  const inv = await tool.execute(tcFinInward);
+  assert.deepEqual([inv.amounts.total_disallowed_amount, inv.amounts.safe_harbour_debt_amount], ['333333.33', '75000000.00']);
+  const third = await tool.execute(tcFinThird);
+  assert.deepEqual([third.amounts.third_party_earnings_limit, third.amounts.total_disallowed_amount], ['3000000.00', '1000000.00']);
+  const adiOut = await tool.execute(tcAdiOut);
+  assert.deepEqual([adiOut.amounts.safe_harbour_capital_amount, adiOut.amounts.total_disallowed_amount], ['11000000.00', '50000.00']);
+  const adiIn = await tool.execute(tcAdiIn);
+  assert.deepEqual([adiIn.amounts.average_equity_capital, adiIn.amounts.total_disallowed_amount], ['8200000.00', '10000.00']);
+  const exempt = await tool.execute({ ...tcAdiOut, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00', averageTotalAssets: '100000000.00' });
+  assert.match(exempt.exemption, /^s 820-37\(1\)/);
+  assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+  assert.equal(adiOut.rates.worldwide_group_capital_ratio, '0.0875');
+  const unaudited = { ...tcFinInward, auditedConsolidatedStatements: false };
+  for (const k of ['statementWorldwideDebt', 'statementWorldwideEquity', 'statementWorldwideAssets', 'statementAverageAustralianAssets']) delete unaudited[k];
+  const bare = await tool.execute(unaudited);
+  assert.deepEqual([bare.amounts.total_disallowed_amount, bare.amounts.worldwide_gearing_debt_amount], ['333333.33', undefined]);
+  await assert.rejects(tool.execute({ ...tcFinGlm, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00', averageTotalAssets: '100000000.00',
+    inwardInvestmentVehicle: true }), /820-37\(1\)\(b\) and 820-185\(2\)/);
+});
+
+test('each thin capitalisation financial and ADI tool input changes the result or is refused', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const run = (input) => tool.execute(tcDefined(input)).then((r) => JSON.stringify(r), (e) => `refused: ${e.message}`);
+  const changes = {
+    year: [tcFinGlm, '2026-27'],
+    test: [tcFinGlm, 'third_party_debt'],
+    entityClass: [tcFinGlm, 'inward_investing_financial_entity'],
+    specialPurposeEntity: [tcFinGlm, true],
+    outwardInvestorOnly: [tcFinGlm, true],
+    averageAustralianAssets: [tcFinGlm, '1.00'],
+    averageTotalAssets: [tcFinGlm, '1.00'],
+    associateInclusiveDebtDeductions: [tcFinGlm, '2000000.00'],
+    debtDeductions: [tcFinGlm, [{ label: 'Bonds', amount: '8000000.00' }]],
+    wholeYear: [tcFinGlm, false],
+    inwardInvestmentVehicle: [tcFinGlm, true],
+    foreignControlledAustralianEntity: [tcAdiOut, true],
+    averageDebtCapital: [tcFinGlm, '108750000.00'],
+    averageAssociateEntityDebt: [tcFinGlm, '1.00'],
+    averagePeAssociateEntityDebt: [tcFinInward, '1.00'],
+    averageControlledForeignEntityDebt: [tcFinGlm, '1.00'],
+    averageBorrowedSecuritiesAmount: [tcFinGlm, '1.00'],
+    averageCostFreeDebtCapital: [tcFinGlm, '1.00'],
+    averageAssets: [tcFinGlm, '159000000.00'],
+    averageExcludedEquityInterests: [tcFinGlm, '1.00'],
+    averageAssociateEntityEquity: [tcFinGlm, '1.00'],
+    averageControlledForeignEntityEquity: [tcFinGlm, '1.00'],
+    averageNonDebtLiabilities: [tcFinGlm, '1.00'],
+    averageZeroCapitalAmount: [tcFinGlm, '1.00'],
+    averageAssociateEntityExcessAmount: [tcFinGlm, '1.00'],
+    averageOnLentAmount: [tcFinGlm, '1.00'],
+    averageWorldwideDebt: [tcFinGlm, '1.00'],
+    averageWorldwideEquity: [tcFinGlm, '0.00'],
+    statementWorldwideDebt: [tcFinVehicle, '1.00'],
+    statementWorldwideEquity: [tcFinVehicle, '-1.00'],
+    statementWorldwideAssets: [tcFinVehicle, '0.00'],
+    statementAverageAustralianAssets: [tcFinVehicle, '60000000.01'],
+    auditedConsolidatedStatements: [tcFinVehicle, false],
+    averageAdiEquityCapital: [tcAdiOut, '11000000.00'],
+    averageInterestFreePeLoans: [tcAdiIn, '1.00'],
+    averageRiskWeightedAssets: [tcAdiOut, '1.00'],
+    averageTier1PrudentialCapitalDeductions: [tcAdiOut, '1.00'],
+    worldwideCapitalRiskWeightedAssets: [tcAdiOut, '1.00'],
+    worldwideCapitalTier1PrudentialCapitalDeductions: [tcAdiOut, '1.00'],
+    groupAverageTier1Capital: [tcAdiOut, '1.00'],
+    groupAverageRiskWeightedAssets: [tcAdiOut, '1.00'],
+    armLengthCapitalAmount: [tcAdiOut, '9000000.00'],
+    scopeConfirmed: [tcFinGlm, false],
+  };
+  assert.deepEqual(Object.keys(changes).sort(), Object.keys(tool.inputSchema.properties).sort());
+  for (const [key, [base, value]] of Object.entries(changes)) {
+    assert.notEqual(await run({ ...base, [key]: value }), await run(base), key);
+  }
+  assert.match(await run({ ...tcFinThird, debtDeductions: [{ label: 'Bank', amount: '3000000.00', thirdParty: false }, tcFinThird.debtDeductions[1]] }),
+    /"total_disallowed_amount":"4000000.00"/);
+});
+
+test('the thin capitalisation financial and ADI tool refuses malformed, wrong-class or unused arguments', async () => {
+  const tool = tools['thin-capitalisation-financial-adi'];
+  const without = (base, key) => Object.fromEntries(Object.entries(base).filter(([k]) => k !== key));
+  const rows = [
+    [null, /input must be an object/], [[], /input must be an object/], [7, /input must be an object/],
+    [{ ...tcFinGlm, extra: 1 }, /extra is not an input/],
+    [JSON.parse(`{"__proto__": {"polluted": true}, ${JSON.stringify(tcFinGlm).slice(1)}`), /__proto__ is not an input/],
+    ...['year', 'test', 'entityClass', 'specialPurposeEntity', 'outwardInvestorOnly', 'associateInclusiveDebtDeductions', 'debtDeductions', 'scopeConfirmed']
+      .map((key) => [without(tcFinGlm, key), new RegExp(`${key} is required`)]),
+    [{ ...tcFinGlm, entityClass: 'general_class_investor' }, /entityClass does not match/],
+    [{ ...tcFinGlm, test: 'fixed_ratio' }, /test does not match/],
+    [{ ...tcAdiOut, test: 'third_party_debt' }, /An ADI is tested by its minimum capital amount/],
+    [{ ...tcFinGlm, wholeYear: false }, /ss 820-120, 820-225, 820-330 or 820-420/],
+    [{ ...tcFinGlm, scopeConfirmed: false }, /scope/],
+    [without(tcFinGlm, 'averageWorldwideDebt'), /average_worldwide_debt is needed/],
+    [{ ...tcAdiOut, armLengthCapitalAmount: undefined }, /s 820-315/],
+    [{ ...tcAdiIn, outwardInvestorOnly: true }, /cannot be true for an inward investing entity/],
+    [{ ...tcFinThird, averageAssets: '1.00' }, /average_assets is not used here/],
+  ];
+  for (const [input, message] of rows) {
+    const error = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(error instanceof Error, `${JSON.stringify(input)?.slice(0, 200)} was not refused`);
+    assert.equal(error.constructor, Error, `${error.constructor.name} ${error.message}`);
+    assert.match(error.message, message, JSON.stringify(input)?.slice(0, 200));
+    assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input)?.slice(0, 200));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
 // F2017L01274 ss 4 to 7, F2025L01055 s 7 and F2026L01275 s 7, read 30 November 2026; the ATO's worked examples (Carlo, Valda, Anil), with Anil's 2015 facts moved to 2026.
 const samCall = { method: 'business_norms', year: '2025-26', taxPeriodStart: '2025-07-01', taxPeriodEnd: '2025-09-30', tradingStockPurchases: '95000.00',
   totalSales: '120000.00', retailerType: 'hot_bread_shop', eligibility: { samePremisesTaxableAndGstFreeFood: true, samTurnover: '600000.00',
@@ -3703,6 +3863,38 @@ test('the age pension tool refuses every malformed argument with a plain message
     assert.equal(error.constructor, Error, `${JSON.stringify(input)}: ${error.constructor.name} ${error.message}`);
     assert.match(error.message, message, JSON.stringify(input));
     assert.doesNotMatch(error.message, /undefined|null|NaN|\[object/, JSON.stringify(input));
+  }
+});
+
+test('the JobSeeker payment tool works the rate from every argument it takes and refuses malformed inputs', async () => {
+  const tool = tools['jobseeker-payment'];
+  const base = { date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400',
+    partner: 'none', partnerIncome: '0', scopeConfirmed: true, qualified: true, noWorkingCredit: true, noRentAssistance: true,
+    assetsWithinLimit: true, noAdjustments: true, energyFortnightly: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rate, r.period, r.source], ['694.30', '2026-27', 'https://duguid.com.au/tools/business-calculators/jobseeker-payment/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-09-19', ordinaryIncome: '0' })).max_rate, '817.50');
+  assert.equal((await tool.execute({ ...base, situation: 'single_principal_carer', pharmaceuticalAllowance: true })).rate, '799.80');
+  assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'not_receiving', ordinaryIncome: '0', partnerIncome: '1540' })).rate, '703.00');
+  assert.equal((await tool.execute({ ...base, situation: 'partnered', partner: 'pension', ordinaryIncome: '300', partnerIncome: '500' })).rate, '623.60');
+  await assert.rejects(tool.execute({ ...base, date: '2027-01-01', pharmaceuticalAllowance: true }), /pharmaceutical allowance is indexed on 1 January/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
+  const { energyFortnightly, ...withoutFact } = base;
+  assert.equal(energyFortnightly, true);
+  await assert.rejects(tool.execute(withoutFact), /not stated: the person resides and is in Australia/);
+  for (const [input, message] of [
+    [null, /input must be an object/],
+    [{}, /date is required/],
+    [{ ...base, extra: 1 }, /extra is not an input/],
+    [{ ...base, situation: 'other' }, /situation does not match/],
+    [{ ...base, partner: 'benefit' }, /partner does not match/],
+    [{ ...base, pharmaceuticalAllowance: 'yes' }, /pharmaceuticalAllowance must be true or false/],
+    [{ ...base, ordinaryIncome: '-1' }, /ordinaryIncome does not match/],
+    [{ ...base, partnerIncome: 10 }, /partnerIncome does not match/],
+    [{ ...base, date: '2026-06-30' }, /from 1 July 2026 to 19 March 2027/],
+  ]) {
+    await assert.rejects(tool.execute(input), message);
   }
 });
 
@@ -4526,4 +4718,119 @@ test('the annual payroll tax reconciliation tool refuses every malformed or out-
     assert.match(error.message, message, JSON.stringify(input));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+
+
+test('the rent assistance tool works all situations and refuses uncovered or malformed inputs', async () => {
+  const tool = tools['rent-assistance'];
+  const base = { date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00', scopeConfirmed: true,
+    rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true };
+  const r = await tool.execute(base);
+  assert.deepEqual([r.rent_assistance, r.rates.rent_threshold, r.period, r.source],
+    ['181.65', '157.80', '2026-27', 'https://duguid.com.au/tools/business-calculators/rent-assistance/']);
+  assert.equal((await tool.execute({ ...base, date: '2026-07-01', situation: 'single_sharer', fortnightlyRent: '349.83' })).rent_assistance, '146.27');
+  assert.equal((await tool.execute({ ...base, situation: 'couple_both_receive', fortnightlyRent: '400.00' })).rent_assistance, '54.08');
+  await assert.rejects(tool.execute({ ...base, noDependentChildren: false }), /not stated: the person has no dependent child/);
+  await assert.rejects(tool.execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00', scopeConfirmed: true }), /not stated:/);
+  await assert.rejects(tool.execute({ ...base, scopeConfirmed: false }), /scope/);
+  await assert.rejects(tool.execute(Object.fromEntries(Object.entries(base).filter(([k]) => k !== 'scopeConfirmed'))), /scopeConfirmed is required/);
+  await assert.rejects(tool.execute({ ...base, date: '2026-06-30' }), /from 1 July 2026 to 19 March 2027/);
+  for (const [bad, msg] of [
+    [null, /input must be an object/],
+    [{}, /date is required/],
+    [{ ...base, extra: 1 }, /extra is not an input/],
+    [{ ...base, situation: 'other' }, /situation does not match/],
+    [{ ...base, fortnightlyRent: '-1' }, /fortnightlyRent does not match/],
+    [{ ...base, paysPrivateRent: 'yes' }, /paysPrivateRent must be true or false/],
+  ]) {
+    await assert.rejects(tool.execute(bad), msg);
+  }
+});
+
+
+test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and refuses invalid inputs cleanly', async () => {
+  const tool = tools['ftb-part-b'];
+  const base = {
+    year: '2026-27',
+    relationship: 'single',
+    youngestChildAge: 4,
+    adjustedTaxableIncome: '80000.00',
+    incomeSupport: false,
+    grandparent: false,
+    energySupplement: false,
+    scopeConfirmed: true,
+    wholeYear: true,
+    noParentalLeavePay: true,
+    generalMethod: true,
+  };
+  const single = await tool.execute(base);
+  assert.deepEqual(
+    [single.period, single.relationship, single.nil_because, single.amounts.part_b_rate, single.source],
+    ['2026-27', 'single', null, '5701.30', 'https://duguid.com.au/tools/business-calculators/ftb-part-b/'],
+  );
+  const couple = await tool.execute({
+    ...base,
+    relationship: 'couple',
+    youngestChildAge: 16,
+    adjustedTaxableIncome: '50000.00',
+    partnerAdjustedTaxableIncome: '10000.00',
+    incomeSupport: true,
+    grandparent: true,
+    energySupplement: true,
+    seniorSecondary: true,
+  });
+  assert.equal(couple.amounts.lower_income, '10000.00');
+  assert.equal(couple.amounts.part_b_rate, '3606.40');
+  const nil13 = await tool.execute({ ...base, relationship: 'couple', partnerAdjustedTaxableIncome: '0.00', youngestChildAge: 13 });
+  assert.equal(nil13.amounts.part_b_rate, '0.00');
+  assert.match(nil13.nil_because, /clause 28D/);
+  const scopeOff = await tool.execute({ ...base, scopeConfirmed: false }).then(() => null, (e) => e);
+  assert.match(scopeOff.message, /Establish all stated scope conditions/);
+
+  const drop = (k) => { const copy = { ...base }; delete copy[k]; return copy; };
+  const badInputs = [
+    [{ ...base, year: '2024-25' }, /year does not match/],
+    [{ ...base, relationship: 'married' }, /relationship does not match/],
+    [{ ...base, youngestChildAge: 19 }, /youngestChildAge/],
+    [{ ...base, youngestChildAge: 4.5 }, /youngestChildAge/],
+    [{ ...base, adjustedTaxableIncome: '-1' }, /adjustedTaxableIncome does not match/],
+    [{ ...base, partnerAdjustedTaxableIncome: '1.00' }, /partner_adjusted_taxable_income must be 0\.00/],
+    [{ ...base, wholeYear: false }, /every day/],
+    [{ ...base, noParentalLeavePay: false }, /clause 28C/],
+    [{ ...base, generalMethod: false }, /clause 29A/],
+    [drop('wholeYear'), /every day/],
+    [drop('noParentalLeavePay'), /clause 28C/],
+    [drop('generalMethod'), /clause 29A/],
+    [{ ...base, wholeYear: undefined }, /wholeYear must be true or false/],
+    [{ ...base, youngestChildAge: 16 }, /senior secondary school child/],
+    [{ ...base, youngestChildAge: 16, seniorSecondary: false }, /senior secondary school child/],
+    [{ ...base, extra: 1 }, /extra is not an input of this tool/],
+    // A fact that changes the rate is stated, never defaulted: a couple's partner income and each yes or no fact.
+    [{ ...base, relationship: 'couple' }, /partnerAdjustedTaxableIncome is required for a couple/],
+    [drop('incomeSupport'), /incomeSupport is required/],
+    [drop('grandparent'), /grandparent is required/],
+    [drop('energySupplement'), /energySupplement is required/],
+    [drop('scopeConfirmed'), /scopeConfirmed is required/],
+  ];
+  for (const [input, pattern] of badInputs) {
+    const err = await tool.execute(input).then(() => null, (e) => e);
+    assert.ok(err instanceof Error, JSON.stringify(input));
+    assert.match(err.message, pattern, JSON.stringify(input));
+  }
+  assert.equal(Object.prototype.polluted, undefined);
+});
+
+// Fresh-context review findings: each tool says what its page says it does not cover (read 4 December 2026).
+test('the JobSeeker, rent assistance and FTB Part B tools state their legal limits', () => {
+  assert.match(tools['jobseeker-payment'].inputSchema.properties.partner.description, /under Age Pension age.*not worked/);
+  assert.match(tools['rent-assistance'].description, /does not apply to a person who pays board and lodging.*disability support pension or carer payment \(s 5A\(2\)\)/);
+  assert.match(tools['rent-assistance'].inputSchema.properties.situation.description, /single_sharer is not for a recipient of disability support pension/);
+  const ftb = tools['ftb-part-b'];
+  assert.match(ftb.description, /entitled to FTB on 19 September 2016 and continuously since \(clause 29AA\)/);
+  assert.match(ftb.description, /does not establish eligibility \(residence, FTB child status or care\), which Services Australia decides/);
+  assert.match(ftb.description, /Part-year income support, a youngest child turning 5 or 13 in the year/);
+  assert.match(ftb.inputSchema.properties.incomeSupport.description, /every day of the year \(clause 28B\(2\)/);
+  assert.match(ftb.inputSchema.properties.youngestChildAge.description, /last day of the income year.*s 22B\(1\)\(a\)\(i\)/);
+  assert.match(ftb.inputSchema.properties.energySupplement.description, /19 September 2016 and continuously since/);
 });
