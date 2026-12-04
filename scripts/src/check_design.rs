@@ -1413,7 +1413,20 @@ pub fn check_homepage_refinement(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The quoted release-date version shared by the rendered CSS links.
+/// The stylesheets whose links carry `asset_version`, in digest order.
+pub const VERSIONED_ASSETS: [&str; 2] = ["assets/tokens.css", "assets/site.css"];
+
+/// The first 12 hex digits of a SHA-256 over the versioned stylesheets, so an
+/// edited stylesheet always needs a new `asset_version`.
+pub fn asset_version(root: &Path) -> Result<String, String> {
+    let mut bytes = Vec::new();
+    for rel in VERSIONED_ASSETS {
+        bytes.extend(read_bytes(&root.join(rel))?);
+    }
+    Ok(crate::sha256(bytes)[..12].to_owned())
+}
+
+/// The quoted stylesheet digest shared by the rendered CSS links.
 pub fn stylesheet_links(root: &Path) -> Result<Result<(String, String), String>, String> {
     let config = root.join(JEKYLL_CONFIG);
     if !config.is_file() {
@@ -1424,19 +1437,21 @@ pub fn stylesheet_links(root: &Path) -> Result<Result<(String, String), String>,
     let lines = re(r"^asset_version:.*$", M).findall(&crate::read(&config)?);
     let found = (lines.len() == 1)
         .then(|| {
-            re(r#"\A(?:asset_version: (["'])([0-9]{8}[a-z]*)\1)\Z"#, 0)
+            re(r#"\A(?:asset_version: (["'])([^"']*)\1)\Z"#, 0)
                 .search(&lines[0])
                 .map(|m| m[2].to_owned())
         })
         .flatten();
     let Some(version) = found else {
         return Ok(Err(format!(
-            "{JEKYLL_CONFIG}: expected one quoted asset_version as YYYYMMDD with an optional lowercase suffix"
+            "{JEKYLL_CONFIG}: expected one quoted asset_version"
         )));
     };
-    if pytime::strptime_compact(&version[..8]).is_none() {
+    let expected = asset_version(root)?;
+    if version != expected {
         return Ok(Err(format!(
-            "{JEKYLL_CONFIG}: asset_version must start with a valid date"
+            "{JEKYLL_CONFIG}: asset_version \"{version}\" does not match {}; set it to \"{expected}\"",
+            VERSIONED_ASSETS.join(" and ")
         )));
     }
     Ok(Ok((
@@ -2095,11 +2110,13 @@ mod tests {
         let root =
             Path::new(env!("OUT_DIR")).join(format!("site-tools-design-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        std::fs::create_dir_all(&root).unwrap();
+        std::fs::create_dir_all(root.join("assets")).unwrap();
+        for rel in VERSIONED_ASSETS {
+            std::fs::write(root.join(rel), "a{}").unwrap();
+        }
         std::fs::write(
             root.join(JEKYLL_CONFIG),
-            "asset_version: \"20261127a\"
-",
+            format!("asset_version: \"{}\"\n", asset_version(&root).unwrap()),
         )
         .unwrap();
         let baseline = pyjson::loads(r#"{"json_ld": [["index.html"]]}"#).unwrap();
