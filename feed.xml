@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>General tax question 6 now also cites the ATO’s Other payment options page…</title>
+    <link href="https://duguid.com.au/changelog/#entry-3bcc50cd47f3c261" />
+    <id>https://duguid.com.au/changelog/#entry-3bcc50cd47f3c261</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.</summary>
+  </entry>
   <entry>
     <title>The About page now says that my personal projects, including Reformed Agent, a…</title>
     <link href="https://duguid.com.au/changelog/#entry-3681aa1f9fbf9a1b" />
