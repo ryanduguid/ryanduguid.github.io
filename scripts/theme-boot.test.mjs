@@ -12,14 +12,19 @@ async function boot(storage) {
   const root = { dataset: {} };
   globalThis.document = { documentElement: root };
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => storage() });
-  try {
-    run += 1;
-    await import(`../assets/theme-boot.mjs?run=${run}`);
-    return root.dataset.theme;
-  } finally {
+  const restore = () => {
     globalThis.document = saved.document;
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: saved.localStorage });
+  };
+  try {
+    run += 1;
+    await import(`../assets/theme-boot.mjs?run=${run}`); // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
+  } catch (error) {
+    restore();
+    throw error;
   }
+  restore();
+  return root.dataset.theme;
 }
 
 const stored = (value) => () => ({ getItem: (key) => (key === 'duguid-theme' ? value : null) });

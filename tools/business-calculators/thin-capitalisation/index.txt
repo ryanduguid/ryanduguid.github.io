@@ -81,10 +81,11 @@ The group ratio test: the GR group’s ratio times tax EBITDA | 2025-26; group r
 The third party debt test: deductions on other debt are disallowed | 2025-26; third party debt test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Bank loan interest $3,500,000.00 (third party debt), Related party interest $1,000,000.00 (not third party debt); debt deductions with associates $4,500,000.00 | Third party earnings limit $3,500,000.00, disallowed $1,000,000.00, allowed $3,500,000.00
 A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit -$25,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Refused: the GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b))
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
