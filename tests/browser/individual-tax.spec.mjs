@@ -3,6 +3,7 @@
 
 import { test, expect } from '@playwright/test';
 import { waitForCalculator } from './calculator-ready.mjs';
+import { observePageHealth } from './health.mjs';
 
 // Each individual tax calculator opens on the ATO's worked example, its first boundary case, already worked.
 const CALCULATORS = { 'income-tax': '$510.00', 'take-home-pay': '$60,212.00', 'study-loan': '$2,527.80',
@@ -11,7 +12,8 @@ const CALCULATORS = { 'income-tax': '$510.00', 'take-home-pay': '$60,212.00', 's
   'salary-packaging': '$5,291.50', 'novated-lease': '$6,047.48',
   'super-projection': '$539,266.80', fhss: '$14,350.00', 'work-expenses': '$590.00',
   'government-super': '$500.00', 'transfer-balance': '$26.80', 'pension-minimum': '$30,000.00',
-  'residency-days': 'Met', 'lodgment-required': 'Yes' };
+  'residency-days': 'Met', 'lodgment-required': 'Yes', 'defined-benefit-income-cap': '$7,500.00',
+  'foreign-pension-upp': '$11,217.05', 'scholarship-exemption': 'Yes', 'super-crystallisation': '$178,873.84', 'help-indexation': '$30,840.00', 'ess-discount': '$1,500.00' };
 
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
@@ -46,13 +48,14 @@ for (const id of Object.keys(CALCULATORS)) {
       await form.locator('#fhss-debt-offset').fill('0');
     }
     if (id === 'work-expenses') await form.locator('#work-expenses-scope').selectOption('yes');
-    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await form.getByRole('button', { name: id === 'scholarship-exemption' ? 'Check' : 'Calculate', exact: true }).click();
     await expect(output.locator('.result-example')).toHaveCount(0);
     expect(await output.evaluate((element) => element.textContent)).toBe(example);
     await page.reload();
     await waitForCalculator(form);
     if (id === 'residency-days') await form.locator('input[type=date]').first().fill('2025-07-02');
-    else await form.locator('input[type=number]').first().fill('1');
+    else if (id === 'scholarship-exemption') await form.locator('input[name=full-time][value=no]').check();
+    else await form.locator('input[type=number], input[inputmode=decimal]').first().fill('1');
     await expect(output).toHaveText('Enter the inputs and calculate.');
   });
 }
@@ -595,13 +598,20 @@ for (const [id, name, input, expected] of [
     totalSuperBalanceBelowCap: 'yes' }, { amounts: { co_contribution_paid: '500.00' } }],
   ['lodgment-required', 'check_lodgment_required', { incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '18200.01',
     dividendsAndFrankingCredits: '0' }, { lodgmentRequired: true, dueDate: '2026-10-31' }],
-  ['pension-minimum', 'calculate_pension_minimum', { incomeYear: '2026-27', accountBalance: '600000', age: 67 },
+  ['pension-minimum', 'calculate_pension_minimum', { incomeYear: '2026-27', accountBalance: '600000', age: 67, scopeConfirmed: true },
     { minimumPayment: '30000.00' }],
   ['transfer-balance', 'calculate_transfer_balance', { calculation: 'concessional_charge', incomeYear: '2020-21',
     additionalTax: '1000', taxDueDate: '2021-12-01' }, { excessConcessionalContributionsCharge: '44.17' }],
   ['residency-days', 'calculate_residency_days', { incomeYear: '2025-26', usualPlaceOfAbodeOutsideAustralia: false,
     intendsToTakeUpResidence: false, periods: [{ arrival: '2025-07-01', departure: '2025-09-30' },
       { arrival: '2025-11-15', departure: '2026-03-31' }] }, { daysInAustralia: 229, test183Met: true }],
+  ['help-indexation', 'calculate_help_indexation', { incomeYear: '2025-26', previousAccumulatedDebt: '30000', scopeConfirmed: true },
+    { indexationDate: '2026-06-01' }],
+  ['ess-discount', 'calculate_ess_discount', { incomeYear: '2025-26', scopeConfirmed: true, interests: [{ kind: 'share', acquired: '2025-09-01',
+    consideration: '0', marketValue: '2500', conditions: { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true,
+      minimumHoldingPeriod: true, tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false,
+      broadAvailability: true } }], incomeTest: { taxableIncome: '90000', reportableFringeBenefitsTotal: '0',
+    reportableSuperContributions: '0', totalNetInvestmentLoss: '0' } }, { incomeYear: '2025-26' }],
 ]) {
   test(`${id} registers ${name} where the browser offers modelContext`, async ({ page }) => {
     await page.addInitScript(() => {
@@ -740,4 +750,42 @@ test('government super shows the spouse inputs on request and refuses a temporar
   await form.locator('input[name=visa][value=yes]').check();
   await calculate.click();
   await expect(output).toContainText('New Zealand citizens');
+});
+
+test('the income tax embed route computes the same tax, stays unindexed, omits site nav and links to the full calculator', async ({ page }) => {
+  const health = observePageHealth(page);
+  await page.goto('/tools/individual-tax/income-tax/embed/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('.site-header')).toHaveCount(0);
+  await expect(page.locator('nav[aria-label="Primary"]')).toHaveCount(0);
+  await expect(page.locator('.article-crumb')).toHaveCount(0);
+  await expect(page.locator('section.business-calculator')).toHaveCount(1);
+
+  const form = page.locator('#income-tax form');
+  const output = form.locator('output');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(output.locator('.result-row--principal strong')).toHaveText('$510.00');
+
+  await form.locator('#income-tax-income').fill('120000');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(output.locator('.result-row--principal strong')).not.toHaveText('$510.00');
+
+  const footer = page.locator('footer.site-footer');
+  await expect(footer).toContainText('Ryan Duguid is not a registered tax or BAS agent.');
+  const canonicalLink = footer.locator('a[href="https://duguid.com.au/tools/individual-tax/income-tax/"]');
+  await expect(canonicalLink).toHaveAttribute('target', '_top');
+  await expect(canonicalLink).toHaveAttribute('rel', /\bnoopener\b/);
+
+  // Frame parity: load inside an iframe element on a framing host page without frame-src 'none'.
+  await page.route('**/embed-host.html', (route) => route.fulfill({
+    contentType: 'text/html',
+    body: '<!doctype html><html><body><iframe title="Income tax embed" src="/tools/individual-tax/income-tax/embed/"></iframe></body></html>',
+  }));
+  await page.goto('/embed-host.html');
+  const frame = page.frameLocator('iframe[title="Income tax embed"]');
+  await expect(frame.locator('#income-tax input').first()).toBeEnabled();
+  await frame.locator('#income-tax form').getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(frame.locator('#income-tax output .result-row--principal strong')).toHaveText('$510.00');
+  health.assertHealthy();
 });

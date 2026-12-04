@@ -17,16 +17,16 @@
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content="https://duguid.com.au/tools/depreciation-rates/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/social-card-depreciation-20261123.png" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.depreciation.output }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="OLED register card: 7,430 ATO effective lives in LI 2025/20." />
+  <meta property="og:image:alt" content="{{ site.data.social_cards.depreciation.alt }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Depreciation rates: ATO effective lives in LI 2025/20" />
   <meta name="twitter:description" content="Every effective life in LI 2025/20 (F2025L01097), the Commissioner’s current determination, with both rates and a year’s deduction worked out." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/social-card-depreciation-20261123.png" />
-  <meta name="twitter:image:alt" content="OLED register card: 7,430 ATO effective lives in LI 2025/20." />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.depreciation.output }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards.depreciation.alt }}" />
   <link rel="canonical" href="https://duguid.com.au/tools/depreciation-rates/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -78,7 +78,7 @@
         <p class="field-note">General information, not tax advice. The search and the calculator run in your browser. The figures you enter stay there unless you open a link to the calculation. A search is kept in the page address so that it can be linked. An address holding a search or a calculation reaches this site’s host when it is opened.</p>
         </section>
         <nav class="page-jumps" aria-label="On this page">
-          <p>On this page: <a href="#find">find an asset</a>, <a href="#browse">browse the tables</a>, <a href="#deduction">work out a year’s deduction</a>, <a href="#which-determination">which determination applies</a>, <a href="#rates-from-life">how a life becomes a rate</a>, <a href="#capped-lives">capped lives</a>, <a href="#pools-and-write-offs">pools, write-offs and the car limit</a>, <a href="#capital-works">capital works</a>, <a href="#common-questions">common questions</a>, <a href="#source">source and licence</a>, <a href="#changes">changes and corrections</a> and <a href="#limits">limits</a>.</p>
+          <p>On this page: <a href="#find">find an asset</a>, <a href="#browse">browse the tables</a>, <a href="#deduction">work out a year’s deduction</a>, <a href="#worked-example">worked example</a>, <a href="#which-determination">which determination applies</a>, <a href="#rates-from-life">how a life becomes a rate</a>, <a href="#capped-lives">capped lives</a>, <a href="#pools-and-write-offs">pools, write-offs and the car limit</a>, <a href="#capital-works">capital works</a>, <a href="#common-questions">common questions</a>, <a href="#source">source and licence</a>, <a href="#changes">changes and corrections</a> and <a href="#limits">limits</a>.</p>
         </nav>
 
         <section id="browse">
@@ -114,6 +114,11 @@
         <p class="print-keep">The decline in value is worked out in full, and the deduction is reduced by the part of it attributable to use for a purpose other than a taxable purpose (subsection 40-25(2)). The ATO’s <cite>Guide to depreciating assets 2026</cite> works a $6,000 computer used 50% for a taxable purpose: it declines by $1,500, the deduction is $750 and its value at the year’s end is $4,500.</p>
         <p>Choose ‘Both, side by side’ to compare the 2 methods; you still choose one for each asset (section 40-65). Once the schedule is drawn you can copy a citation line for a working paper or a link that restores the calculation, download the schedule as CSV or print it.</p>
         <p class="print-keep">An asset you started to hold before 10 May 2006 is not covered, because its diminishing value rate is 150% and not 200%. The calculator checks only the day of first use, so do not use it for an asset you held before 10 May 2006 and first used later.</p>
+        </section>
+
+        <section aria-labelledby="worked-example">
+        <h2 id="worked-example">Worked example</h2>
+        <p>{{ site.data.calculator_examples['depreciation-rates'] | escape }}</p>
         </section>
 
         <section id="which-determination">

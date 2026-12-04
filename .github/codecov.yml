@@ -6,6 +6,10 @@
 # (97.46% on 27 November 2026, at the merge of #818). Raise it with the tests
 # until it reaches 100%, never lower it to pass. Every change must test each
 # line it adds or changes. Codecov posts no comments.
+ignore:
+  - "assets/charts/bklit-charts.mjs"
+  - "charts-src/src/bklit/**"
+
 coverage:
   round: down
   status:

@@ -2,32 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { number, cents, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
-export { fbtCarParking, fbtExpensePayment, fbtLoan, fbtMealEntertainment, fbtProperty } from './fbt-benefits.mjs';
-export { fbtEvExemption } from './fbt-ev-exemption.mjs';
-export { landTaxYear } from './land-tax.mjs';
-export { vehicleClass } from './vehicle-class.mjs';
-export { pcgRisk, pcgAllocation, pcgAllocationResult } from './pcg-2021-4.mjs';
-export { cgtConcessions, cgtConcessionsAnswersOf, cgtConcessionsResult } from './cgt-concessions.mjs';
-export { psiDetermination, psiDeterminationResult } from './psi-determination.mjs';
-export { CPI, capitalGain, cgtEventOf, cgtResult, indexationFactor } from './cgt.mjs';
-export { CALENDAR_END, NON_BUSINESS_WEEKDAYS, compoundedEarnings, paydaySuperDue, paydaySuperCharge, quarterlySgCharge, sgcPaydayResult }
-  from './sgc-payday.mjs';
-export { CASHFLOW_QUARTERS, cashflowInputsText, paydayCashflow, paydayCashflowResult } from './payday-cashflow.mjs';
-export { LSL_ACTS, LSL_REASONS, longServiceLeave, longServiceLeaveResult, lslReasonText } from './long-service-leave.mjs';
-export { FTC_FUELS, FTC_PERIODS, FTC_USES, fuelFormInput, fuelInputsText, fuelTaxCredits, fuelTaxCreditsResult } from './fuel-tax-credits.mjs';
-export { DUTY_FROM, FHOG, FHOG_CASE_FACTS, FHOG_FACTS, FHOG_FIRST, FHOG_HOMES, FHOG_LAST, fhogFormInput, fhogInputsText, firstHomeOwnerGrant, firstHomeOwnerGrantResult } from './first-home-owner-grant.mjs';
-export { SBT_LOW_RATE_CAP, SBT_RECIPIENTS, SBT_UNTAXED_PLAN_CAP, SBT_YEARS, sbtFormInput, sbtInputsText, superBenefitTax }
-  from './super-benefit-tax.mjs';
-export { SWH_FIRST_DAY, superWithholding, swhFormInput } from './super-withholding.mjs';
-export { DASP_YEARS, daspFormInput, daspTax } from './dasp-tax.mjs';
-export { superBenefitTaxResult } from './super-lump-sum.mjs';
-export { LCT_CLAIMANTS, LCT_KINDS, LCT_THRESHOLDS, LCT_YEARS, lctFormInput, lctInputsText, luxuryCarTax, luxuryCarTaxResult } from './luxury-car-tax.mjs';
-export { unusedLeave, unusedLeaveResult } from './unused-leave.mjs';
-export { FRANKING_EVENTS, frankingAccount, frankingAccountResult, frankingInput } from './franking-account.mjs';
-export { BORROWING_YEARS, borrowingAccounting, borrowingFormInput, borrowingInputsText, borrowingResult, borrowingSchedule } from './borrowing-expenses.mjs';
-export { RENTAL_YEARS, rentalProperty } from './rental-property.mjs';
-export { rentalFormInput, rentalInputsText, rentalPropertyResult } from './rental-property-result.mjs';
-export { WC_SCHEMES, workersCompensation, workersCompensationResult } from './workers-compensation.mjs';
+export * from './business-calculators-exports.mjs';
 
 // Planning arithmetic. Rates, eligibility and classifications belong to the caller.
 // Money inputs are decimal strings in AUD; monetary results are numeric AUD.
@@ -123,9 +98,6 @@ export function variance(actual, budget, kind) {
     effect: difference === 0 ? 'On budget' : (difference * (kind === 'income' ? 1 : -1) > 0 ? 'Favourable' : 'Unfavourable') };
 }
 
-export { FREQUENCIES, financeSchedule, financeResult, interestByIncomeYear } from './finance-schedule.mjs';
-export { lease, leaseComparison, leaseResult } from './lease.mjs';
-export { div7aMinimumRepayment, div7aSchedule, div7aScheduleResult } from './div7a.mjs';
 
 const TRANSFER_DUTY_RULES = ['excess-rounded-up-to-100', 'excess', 'whole-value', 'nt-formula', 'excess-to-dollar',
   'whole-value-to-dollar'];
@@ -259,7 +231,7 @@ export function firstHomeDuty(value, scale, place, home) {
 /**
  * @typedef {{method: 'statutory' | 'operating', cost: string, accessories: string, reduced: boolean,
  *   days: string, costs: string, businessUse: string, contribution: string}} FbtCar
- * @typedef {{days: string, grossUp: string, fbtRate: string}} FbtYear
+ * @typedef {{days: string, type: string, fbtRate: string}} FbtYear
  */
 
 /** FBT on one car's fringe benefits for one FBT year. The statutory formula is s 9 of the
@@ -268,10 +240,12 @@ export function firstHomeDuty(value, scale, place, home) {
  * once the car has been held 4 years. The operating cost method is s 10(2), operating costs
  * × (100% − business use) less the recipient's payment, and s 10(5) keeps the statutory
  * value when it is lower. The Act prescribes no rounding: each value rounds half up to the
- * cent before the payment comes off, never below nil, and the grossed-up value and the FBT
- * round half up from the figure before them.
+ * cent before the payment comes off, never below nil. The gross-up is the formula of s 5B(1B)
+ * for Type 1 or s 5B(1C) for Type 2 at full precision, not the 4-place rates 2.0802 and
+ * 1.8868 the ATO publishes, as australian-accounting's fbt command works it; the grossed-up
+ * value and the FBT each round half up to the cent from the exact amount.
  * @param {FbtCar} car the car's figures as entered
- * @param {FbtYear} year the FBT year's days, gross-up rate and FBT rate, from the caller */
+ * @param {FbtYear} year the FBT year's days, gross-up type ('1' or '2') and FBT rate, from the caller */
 export function fbtCar(car, year) {
   if (!['statutory', 'operating'].includes(car.method)) throw new Error('Choose a valuation method.');
   if (typeof car.reduced !== 'boolean') throw new Error('Say whether the car was held for 4 years.');
@@ -290,8 +264,14 @@ export function fbtCar(car, year) {
   // charges, so nil means none were entered, not a car that cost nothing to run.
   if (operating !== null && cents(car.costs) === 0) throw new Error('Enter the car’s operating costs for the year to use the operating cost method.');
   const taxable = Math.min(statutory, operating ?? statutory);
-  const grossedUp = ratioCents(BigInt(taxable) * BigInt(Math.round(number(year.grossUp, { min: 1, max: 3, places: 4 }) * 10000)), 10000n);
-  const fbt = ratioCents(grossedUp * BigInt(Math.round(number(year.fbtRate, { min: 0.01, max: 100 }) * 100)), 10000n);
+  if (!['1', '2'].includes(year.type)) throw new Error('Choose a gross-up type.');
+  // The FBT rate in basis points, b. Type 1, (rate + 10%) / ((1 - rate) x 1.1 x rate), is
+  // 100,000 (b + 1,000) / (11 b (10,000 - b)); Type 2, 1 / (1 - rate), is 10,000 / (10,000 - b).
+  const b = BigInt(Math.round(number(year.fbtRate, { min: 0.01, max: 99.99 }) * 100));
+  const [num, den] = year.type === '1' ? [100000n * (b + 1000n), 11n * b * (10000n - b)] : [10000n, 10000n - b];
+  const exact = BigInt(taxable) * num;
+  const grossedUp = ratioCents(exact, den);
+  const fbt = ratioCents(exact * b, den * 10000n);
   return { baseValue: ratioMoney(base, 3n), statutory: statutory / 100, operating: operating === null ? null : operating / 100,
     taxableValue: taxable / 100, grossedUp: Number(grossedUp) / 100, fbt: Number(fbt) / 100 };
 }
@@ -662,52 +642,3 @@ export function gicPaymentPlan(plan) {
     gic: Number(totalPaid - debt) / 100, lastDate: isoDayNumber(last), assumedDays };
 }
 
-export { division296, division296Result } from './division-296.mjs';
-export { payrollTax, payrollTaxResult } from './payroll-tax.mjs';
-export { payrollTaxGroup, payrollGroupAmounts, saPhased, PAYROLL_GROUP_YEARS } from './payroll-tax-group.mjs';
-export { payrollGroupResult, payrollGroupFormInput, payrollGroupInputsText, payrollTaxGroupStated } from './payroll-tax-group-page.mjs';
-export { companyTax, companyTaxResult } from './company-tax.mjs';
-export { gstMarginScheme, gstMarginSchemeResult } from './gst-margin-scheme.mjs';
-export { lowValuePool, smallBusinessPool, capitalWorks, depreciationPoolsResult, poolFormInput, poolInputsText, POOL_YEARS } from './depreciation-pools.mjs';
-export { casualOvertime, casualOvertimeResult, casualOvertimeFormInput, casualOvertimeInputsText, CASUAL_OVERTIME_PAYDAYS } from './casual-overtime.mjs';
-export { leaveProvisions, leaveProvisionsResult, leaveFormInput, leaveInputsText, LEAVE_YEARS, LEAVE_ROWS } from './leave-provisions.mjs';
-export { instantAssetWriteOff, instantAssetWriteOffResult, iawoFormInput, iawoInputsText, IAWO_YEARS } from './instant-asset-write-off.mjs';
-export { rdTaxOffset, rdTaxOffsetResult, rdFormInput, rdInputsText, RD_YEARS } from './rd-tax-offset.mjs';
-export { contractorEmployee, contractorEmployeeResult, contractorFormInput, contractorInputsText, CONTRACTOR_YEARS } from './contractor-employee.mjs';
-export { abnCheck, taxInvoice, taxInvoiceResult, taxInvoiceFormInput, taxInvoiceInputsText, invoiceAsHtml, TREATMENTS, MAX_LINES } from './tax-invoice.mjs';
-export { trustStreaming, trustStreamingResult, trustStreamingFormInput, trustStreamingInputsText, TRUST_STREAMING_ROWS } from './trust-streaming.mjs';
-export { wineEqualisationTax, wineEqualisationTaxResult, wetFormInput, wetInputsText, WET_YEARS } from './wine-equalisation-tax.mjs';
-export { atoPenaltiesInterest, atoPenaltiesFormInput, atoPenaltiesInputsText, atoPenaltiesInterestResult, ATO_PENALTY_YEARS, PENALTY_UNITS } from './ato-penalties-interest.mjs';
-export { asicFee, asicFeesResult, asicFeeFormInput, asicFeeInputsText, firstMonthEnds, ASIC_FEES, ASIC_LATE_FEES } from './asic-fees.mjs';
-export { salaryDividend, salaryDividendResult } from './salary-dividend.mjs';
-export { soleTraderCompany, soleTraderCompanyResult, SOLE_TRADER_COMPANY_YEARS } from './sole-trader-company.mjs';
-export { firbApplicationFee, firbFee, foreignSurcharge, foreignSurchargeResult } from './foreign-surcharge.mjs';
-export { businessDays, businessDaysResult, parseHolidays } from './business-days.mjs';
-export { gstCreditablePurposeChange, gstAnnualApportionment, gstFinancialAcquisitionsThreshold, gstGoingConcern, gstSecondHandGoods, gstBadDebt,
-  GST_ADJUSTMENT_YEARS } from './gst-adjustments.mjs';
-export { agePension, agePensionResult, agePensionFormInput, agePensionInputsText, agePensionYear, AGE_PENSION_YEARS, AGE_PENSION_FACTS,
-  AGE_PENSION_CIRCUMSTANCES, AGE_PENSION_RATES, AGE_PENSION_YEARLY } from './age-pension.mjs';
-export { helpToBuy, helpToBuyResult, helpToBuyFormInput, helpToBuyInputsText, HELP_TO_BUY_YEARS, HELP_TO_BUY_AREAS,
-  HELP_TO_BUY_FACTS } from './help-to-buy.mjs';
-export { gstAdjustment, gstAdjustmentsResult, gstFormInput, gstInputsText, percentFraction, GST_WORKSHEETS } from './gst-adjustments-page.mjs';
-export { gstErrorCorrection, gstCreditTimeLimit, gstCorrection, gstCorrectionsResult, gstCorrectionsFormInput, gstCorrectionsInputsText,
-  GST_CORRECTION_YEARS, GST_CORRECTION_WORKSHEETS } from './gst-corrections.mjs';
-export { smsfTax, smsfTaxResult, smsfFormInput, smsfInputsText, SMSF_YEARS } from './smsf-tax.mjs';
-export { tradingStock, tradingStockResult, tradingStockFormInput, tradingStockInputsText, TRADING_STOCK_YEARS } from './trading-stock.mjs';
-export { cryptoCgt, cryptoCgtResult, cryptoCgtFormInput, cryptoCgtInputsText, CRYPTO_CGT_YEARS, discountFrom as cryptoCgtDiscountFrom } from './crypto-cgt.mjs';
-export { prepayments, prepaymentsResult, prepaymentsFormInput, prepaymentsInputsText, PREPAYMENT_YEARS } from './prepayments.mjs';
-export { alcoholExcise, alcoholExciseResult, alcoholFormInput, alcoholInputsText, ALCOHOL_YEARS } from './alcohol-excise.mjs';
-export { deferredRevenue, deferredRevenueAmounts, deferredRevenueFormInput, deferredRevenueInputsText, deferredRevenueResult, DEFERRED_REVENUE_YEARS } from './deferred-revenue.mjs';
-export { impairmentTest, impairmentTestAmounts, impairmentTestFormInput, impairmentTestInputsText, impairmentTestResult, IMPAIRMENT_TEST_YEARS } from './impairment-test.mjs';
-export { gstFoodRetailer, gstFoodAmounts, gstFoodConditions, GST_FOOD_METHODS, GST_FOOD_YEARS } from './gst-food-retailer.mjs';
-export { gstFoodFormInput, gstFoodInputsText, gstFoodResult } from './gst-food-retailer-page.mjs';
-export { deferredTax, deferredTaxResult, deferredTaxFormInput, deferredTaxInputsText, DEFERRED_TAX_YEARS, DEFERRED_TAX_ROWS,
-  DEFERRED_TAX_MISMATCH } from './deferred-tax.mjs';
-export { thinCapitalisation, thinCapitalisationAmounts, thinCapitalisationFormInput, thinCapitalisationInputsText, thinCapitalisationResult,
-  THIN_CAPITALISATION_YEARS } from './thin-capitalisation.mjs';
-export { debtForgiveness, debtForgivenessAmounts, debtForgivenessFormInput, debtForgivenessInputsText, debtForgivenessResult,
-  DEBT_FORGIVENESS_ROWS, DEBT_FORGIVENESS_YEARS } from './debt-forgiveness.mjs';
-export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
-export { consolidationAmounts, consolidationEliminations, consolidationFormInput, consolidationInputsText, consolidationResult, CONSOLIDATION_YEARS } from './consolidation-eliminations.mjs';
-export { tofaAccruals, tofaAmounts, tofaFormInput, tofaInputsText, tofaResult, TOFA_ELECTIONS, TOFA_ENTITIES, TOFA_YEARS }
-  from './tofa-accruals.mjs';

@@ -15,16 +15,16 @@
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content="https://duguid.com.au{{ page.url }}" />
-  <meta property="og:image" content="https://duguid.com.au/assets/social-card-rates-20261104b.png" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.rates.output }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="OLED register card: Australian rates, sources, and review dates." />
+  <meta property="og:image:alt" content="{{ site.data.social_cards.rates.alt }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ page.title }}" />
   <meta name="twitter:description" content="{{ page.description }}" />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/social-card-rates-20261104b.png" />
-  <meta name="twitter:image:alt" content="OLED register card: Australian rates, sources, and review dates." />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.rates.output }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards.rates.alt }}" />
   <link rel="canonical" href="https://duguid.com.au{{ page.url }}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -38,7 +38,9 @@
   <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
-</head>
+{% if page.rate_chart %}  <link rel="stylesheet" href="/assets/charts/bklit-charts.css?v={{ site.asset_version }}" />
+  <link rel="modulepreload" href="/assets/charts/loader.mjs?v={{ site.asset_version }}" />
+{% endif %}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 {% include site-header.html %}
@@ -61,10 +63,11 @@
         <p class="page-meta">Published <time datetime="{{ page.date_published | date: "%Y-%m-%d" }}">{{ page.date_published | date: "%-d %B %Y" }}</time>. Last reviewed <time datetime="{{ page.last_reviewed | date: "%Y-%m-%d" }}">{{ page.last_reviewed | date: "%-d %B %Y" }}</time>.{% for check in page.source_checked %} Source checked <time datetime="{{ check.date | date: "%Y-%m-%d" }}">{{ check.date | date: "%-d %B %Y" }}</time>{% if check.scope %} for {{ check.scope }}{% endif %}.{% endfor %}{% if page.dates_note %} {{ page.dates_note }}{% endif %}</p>
         <p class="byline">{{ page.byline }}</p>
       </div>
-{{ content }}    </article>
+{% include rate-chart.html %}{{ content }}    </article>
   </main>
 {% include site-footer.html %}
 {% if page.rate_figures %}  <script type="module" src="/assets/rate-tables.mjs"></script>
+{% endif %}{% if page.rate_chart %}  <script type="module" src="/assets/charts/loader.mjs?v={{ site.asset_version }}"></script>
 {% endif %}  <script type="application/ld+json">
   {
     "@context": "https://schema.org",

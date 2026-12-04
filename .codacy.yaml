@@ -1,8 +1,13 @@
 ---
+exclude_paths:
+  - "assets/charts/bklit-charts.mjs"
+  - "assets/charts/bklit-charts.css"
+  - "charts-src/src/bklit/**"
+  - "charts-src/src/**/*.test.*"
 # Opengrep's audit rules fire on the browser tests in tests/, the levy service
 # tests and the Node tests beside the scripts they cover, which build regular
-# expressions from fixed values and serve fake redirects on purpose; the Python
-# test and the Rust tests and fuzz harness under scripts/ are test code too.
+# expressions from fixed values and serve fake redirects on purpose; the Rust
+# tests and fuzz harness under scripts/ are test code too.
 # The levy conformance client fetches the base URL its operator names, which is
 # its purpose.
 #
@@ -18,7 +23,6 @@ engines:
       - "service/coal-lsl-levy/test/**"
       - "**/fuzz/**"
       - "scripts/*.test.mjs"
-      - "scripts/test_*.py"
       - "service/coal-lsl-levy/conformance/**"
   lizard:
     exclude_paths:
@@ -27,10 +31,6 @@ engines:
       - "service/coal-lsl-levy/test/**"
       - "**/fuzz/**"
       - "scripts/*.test.mjs"
-      - "scripts/test_*.py"
       - "package-lock.json"
       - "**/package-lock.json"
       - "**/Cargo.lock"
-  prospector:
-    exclude_paths:
-      - "scripts/test_*.py"

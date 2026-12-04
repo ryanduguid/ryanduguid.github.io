@@ -50,17 +50,13 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
     } else {
         return (None, None);
     };
-    let card = social_card(context);
     // Published effective life records retain the card in their generated document head.
     let image = if crate::effective_life_pages::is_page(rel) {
         crate::effective_life_pages::SOCIAL_CARD.to_owned()
     } else {
-        format!("{SITE}/assets/{}", card.output)
+        format!("{SITE}/assets/{}", social_card(context, "output"))
     };
-    (
-        Some(image),
-        Some(format!("OLED register card: {}", card.heading.join(" "))),
-    )
+    (Some(image), Some(social_card(context, "alt").to_owned()))
 }
 
 /// A JSON string value.
@@ -125,7 +121,11 @@ pub fn check_file_contracts(path: &Path, root: &Path) -> Result<Vec<String>, Str
     let html = crate::read(path)?;
     // The shell and breadcrumb checks read the same structure; parse the page once.
     let tree = crate::seo_core::parse_structure(&html);
-    pages::shared_shell(&tree, &rel, &mut failures);
+    if rel == EMBED_REL {
+        pages::check_embed_contract(&tree, &rel, &mut failures);
+    } else {
+        pages::shared_shell(&tree, &rel, &mut failures);
+    }
     check_form_submission(&tree, &rel, &mut failures);
     if rel == "index.html" {
         check_homepage_contract(&html, &mut failures);

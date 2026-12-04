@@ -266,8 +266,10 @@ fn site(business: &Value, llms: &str) -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
     std::fs::create_dir(dir.path().join("_data")).unwrap();
     std::fs::write(dir.path().join(SECTIONS[0].0), business.to_string()).unwrap();
-    let individual = json!({"spare": {"rows": []}}).to_string();
-    std::fs::write(dir.path().join(SECTIONS[1].0), individual).unwrap();
+    for (index, (rel, _)) in SECTIONS[1..].iter().enumerate() {
+        let extra = json!({format!("spare-{index}"): {"rows": []}}).to_string();
+        std::fs::write(dir.path().join(rel), &extra).unwrap();
+    }
     std::fs::write(dir.path().join(LLMS), llms).unwrap();
     dir
 }
@@ -473,7 +475,7 @@ franking-account|call.0.determination=false|the Commissioner has not allowed the
 lump-sum-arrears|result.offset=1688.25|against $1,611.75 of notional tax, so the offset is $1,688.25
 bonus-withholding|call.0.residency="resident"|resident employee claiming the tax-free threshold
 bonus-withholding|checked="2026-11-19"|As at 19 November 2026, under the withholding schedules for 2026-27,
-company-tax|checked="2026-11-18"|As at 18 November 2026, a company
+company-tax|checked="2026-11-26"|As at 26 November 2026, a company
 work-expenses|call.0.reimbursed=false|borne by the worker and not reimbursed
 concessional-catch-up|call.0.balance="450000"|was $450,000 at the end of the previous income year
 fbt-expense-payment|call.0.paid="250"|reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work
@@ -571,6 +573,12 @@ pension-minimum|call.0.days=365|for the whole year
 prepayments|call.0.taxpayer="other"|taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A)
 prepayments|call.0.business_expenditure=true|business
 prepayments|call.0.exclusion="none"|None of it is excluded expenditure
+coal-lsl-levy|call.0.branch="baseRate";call.0.sacrificed="0";call.0.bonuses=[]|non-casual employee paid a base rate
+coal-lsl-levy|call.0.bonuses=[]|no bonuses
+coal-lsl-levy|call.0.sacrificed="0"|no salary sacrifice
+depreciation-rates|result.method="diminishing-value"|diminishing value under section 40-72
+depreciation-rates|call.0.taxableUse="100"|100% taxable use
+depreciation-rates|call.0.startDate="2025-07-01"|first held and first used on 1 July 2025
 prepayments|call.0.tax_shelter=false|none is under a tax shelter arrangement
 rd-tax-offset|call.0.base_rate_entity=false|that is not a base rate entity
 residency-days|result.days_183=true|So they are a resident under that test
@@ -708,5 +716,120 @@ fn the_site_examples_state_the_conditions_their_figures_rest_on() {
             .and_then(|e| e.sentence.as_deref())
             .unwrap_or_default();
         assert!(sentence.contains(words), "{key}: {sentence}");
+    }
+}
+
+#[test]
+fn skips_choose_a_route_and_collects_root_tool_calculators() {
+    let cases = json!({
+        "coal-lsl-levy": {
+            "checked": "2026-11-23",
+            "example": "A {result.rate} levy is {result.levy}.",
+            "rows": [{"call": [{}], "result": {"rate": "2.7%", "levy": 192.38}}]
+        }
+    });
+    let llms = "\
+# site
+
+## Choose a route
+
+- [Route](https://duguid.com.au/tools/coal-lsl-levy/): Route summary.
+
+## Coal LSL levy
+
+- [Coal LSL levy calculator](https://duguid.com.au/tools/coal-lsl-levy/): Details.
+";
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir(dir.path().join("_data")).unwrap();
+    for (rel, _) in &SECTIONS[..2] {
+        std::fs::write(dir.path().join(rel), "{}").unwrap();
+    }
+    std::fs::write(dir.path().join(SECTIONS[2].0), cases.to_string()).unwrap();
+    std::fs::write(dir.path().join(LLMS), llms).unwrap();
+
+    assert_eq!(run_with(dir.path(), "--write"), 0);
+    let updated = read(dir.path(), LLMS);
+    assert!(
+        updated.contains("- [Route](https://duguid.com.au/tools/coal-lsl-levy/): Route summary.\n")
+    );
+    assert!(updated.contains(
+        "- [Coal LSL levy calculator](https://duguid.com.au/tools/coal-lsl-levy/): Details. A 2.7% levy is $192.38.\n"
+    ));
+}
+
+#[test]
+fn a_route_summary_does_not_count_as_a_directory_entry() {
+    let mut only_routes = String::from(
+        "# site\n\n## Choose a route\n\n- [Route](https://duguid.com.au/tools/coal-lsl-levy/): Route summary.\n",
+    );
+    let url = "https://duguid.com.au/tools/coal-lsl-levy/";
+    assert_eq!(
+        set_note(&mut only_routes, url, None, Some("A 2.7% levy is $192.38.")),
+        Ok(false)
+    );
+    assert_eq!(
+        directory_start("## Choose a route\n- [R](u): S.\n## List\n"),
+        "## Choose a route\n- [R](u): S.".len()
+    );
+}
+
+#[test]
+fn a_duplicate_calculator_key_names_the_second_source_file() {
+    let dir = site(
+        &json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 1}}]}}),
+        "",
+    );
+    std::fs::write(
+        dir.path().join(SECTIONS[2].0),
+        json!({"coal-lsl-levy": {"example": "{result.levy}", "rows": [{"result": {"levy": 2}}]}})
+            .to_string(),
+    )
+    .unwrap();
+    let (_, dup_failures) = collect(dir.path()).unwrap();
+    assert_eq!(
+        dup_failures,
+        ["_data/tool_calculator_cases.json: coal-lsl-levy: duplicate calculator key"]
+    );
+}
+
+#[test]
+fn every_calculator_on_the_site_has_one_clean_worked_example() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let (examples, failures) = collect(&root).unwrap();
+    assert_eq!(failures, Vec::<String>::new());
+    let committed: Map<String, Value> =
+        serde_json::from_str(&crate::read(&root.join(OUTPUT)).unwrap()).unwrap();
+    let llms = crate::read(&root.join(LLMS)).unwrap();
+    let directory = &llms[directory_start(&llms)..];
+    assert_eq!(examples.len(), committed.len());
+    for entry in &examples {
+        let sentence = entry.sentence.as_deref().expect("worked example sentence");
+        let got = committed.get(&entry.key).and_then(Value::as_str);
+        assert_eq!(got, Some(sentence));
+        let needle = format!("]({}): ", entry.url);
+        let at = directory.find(&needle).expect("llms.txt directory entry");
+        let end = directory[at..]
+            .find('\n')
+            .map_or(directory.len(), |n| at + n);
+        let line = &directory[at..end];
+        let suffix = format!(" {sentence}");
+        assert!(
+            line.ends_with(&suffix),
+            "{}: missing worked example",
+            entry.key
+        );
+        let description = &line[..line.len() - suffix.len()];
+        let opener: String = sentence.chars().take(25).collect();
+        assert!(
+            opener.len() < 25 || !description.contains(&opener),
+            "{}",
+            entry.key
+        );
+        let rel = entry.url.strip_prefix("https://duguid.com.au/").unwrap();
+        let index_txt = crate::read(&root.join(format!("{rel}index.txt"))).unwrap();
+        assert!(
+            index_txt.contains("## Worked example") && index_txt.contains(sentence),
+            "{rel}"
+        );
     }
 }

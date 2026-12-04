@@ -17,47 +17,13 @@ import {
 } from '../../assets/cash-chart.mjs';
 import { waitForVisualFonts } from './visual.mjs';
 
-test('chart dialogs keep interior clicks open and restore focus after dismissal', async ({ page }) => {
-  for (const route of ['/examples/profit-vs-cash-flow/']) {
-    await page.goto(route);
-    const chart = page.locator('.case-preview > a');
-    const dialog = page.getByRole('dialog', { name: 'Full-size chart' });
-    for (const dismissal of ['button', 'backdrop', 'Escape']) {
-      await chart.click();
-      await expect(dialog).toBeVisible();
-      const bounds = await dialog.boundingBox();
-      await page.mouse.click(bounds.x + 4, bounds.y + 4);
-      expect(await dialog.isVisible()).toBe(true);
-      await dialog.getByRole('img').click();
-      await expect(dialog).toBeVisible();
-      if (dismissal === 'button') {
-        await dialog.getByRole('button', { name: 'Close' }).click();
-      } else if (dismissal === 'backdrop') {
-        await page.mouse.click(1, 1);
-      } else {
-        await page.keyboard.press('Escape');
-      }
-      await expect(dialog).toBeHidden();
-      await expect(chart).toBeFocused();
-    }
-  }
-});
-
-test('printing hides an open chart viewer and restores it afterwards', async ({ page }) => {
-  for (const route of ['/examples/profit-vs-cash-flow/']) {
-    await page.goto(route);
-    await page.locator('.case-preview > a').click();
-    const dialog = page.locator('.chart-dialog');
-    await expect(dialog).toBeVisible();
-    await page.emulateMedia({ media: 'print' });
-    await expect(dialog).toBeHidden();
-    await expect(dialog).toHaveAttribute('open', '');
-    await page.emulateMedia({ media: null });
-    await expect(dialog).toBeVisible();
-    await dialog.getByRole('button', { name: 'Close' }).click();
-    await expect(dialog).toBeHidden();
-    await expect(page.locator('.case-preview > a')).toBeFocused();
-  }
+test('the worked example carries the cash chart with the on-time line', async ({ page }) => {
+  await page.goto('/examples/profit-vs-cash-flow/');
+  const chart = page.locator('.case-preview [data-cash-chart]');
+  await expect(chart.locator('.cash-chart__baseline')).toHaveAttribute('d', buildStepPath(SCENARIOS['0'].states));
+  await chart.getByRole('radio', { name: '0 days', exact: true }).check();
+  await expect(chart.locator('[data-cash-min-value]')).toHaveText('$16,800');
+  await expect(chart.locator('[data-cash-line]')).toHaveAttribute('d', buildStepPath(SCENARIOS['0'].states));
 });
 
 test('printing keeps the full tool register available without a duplicate task list', async ({ page }) => {
@@ -252,6 +218,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   const ssr = SCENARIOS['45'];
   const ssrMeta = expectedByDelay.get('45');
   await expect(line).toHaveAttribute('d', buildStepPath(ssr.states));
+  await expect(chart.locator('.cash-chart__baseline')).toHaveAttribute('d', buildStepPath(SCENARIOS['0'].states));
   await expect(deficit).toHaveAttribute('d', buildDeficitPath(ssr.states));
   await expect(negLine).toHaveAttribute('d', buildNegativeStrokePath(ssr.states));
   await expect(receiptLine).toHaveAttribute('x1', String(xPos(ssrMeta.receiptDay)));

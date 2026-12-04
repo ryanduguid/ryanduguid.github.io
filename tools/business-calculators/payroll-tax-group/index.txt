@@ -102,11 +102,11 @@ Tracing: 35% direct and 7.5% through C (half of C’s 15%), not over 50% | Victo
 South Australia with no designated group employer is refused | South Australia, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $800,000.00; A and B related bodies corporate; designated group employer none | Refused: a South Australian group with no designated group employer is not worked: Sch 1 of the Payroll Tax Act 2009 (SA) has no Part for one
 The ACT: a designated group employer with less than its deduction is refused | the Australian Capital Territory, 2026-27, wages all year; employer A; taxable wages A $1,000,000.00, B $1,000,000.00; A and B related bodies corporate; designated group employer A | Refused: the designated group employer's taxable wages are less than the deduction it takes: the Act's formula would go below nil, and the Act does not say where the rest goes
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

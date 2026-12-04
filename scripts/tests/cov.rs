@@ -47,6 +47,8 @@ mod site_contracts_edges;
 mod validators_a;
 #[path = "cov/validators_b.rs"]
 mod validators_b;
+#[path = "cov/w12_edges.rs"]
+mod w12_edges;
 
 const ISOLATED_CHILD_ENV: &str = "SITE_TOOLS_ISOLATED_TEST_CHILD";
 const PROXY_ENV_VARS: [&str; 8] = [

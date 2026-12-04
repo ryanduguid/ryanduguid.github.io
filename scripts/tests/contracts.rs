@@ -1455,6 +1455,12 @@ fn public_contracts_homepage_and_metadata_mutations() {
         "<meta property=\"og:description\" content=\"{}\" />",
         contracts::HOMEPAGE_DESCRIPTION
     );
+    let [site_card, tools_card] = ["site", "tools"].map(|id| {
+        format!(
+            "https://duguid.com.au/assets/{}",
+            contracts::social_card(id, "output")
+        )
+    });
     for (label, old, new, expected) in [
         (
             "Open Graph field",
@@ -1476,9 +1482,9 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "social-card context",
-            "<meta property=\"og:image\" content=\"https://duguid.com.au/assets/social-card-site-20261123.png\" />",
-            "<meta property=\"og:image\" content=\"https://duguid.com.au/assets/social-card-tools-20261123.png\" />",
-            "og:image is 'https://duguid.com.au/assets/social-card-tools-20261123.png'",
+            &format!("<meta property=\"og:image\" content=\"{site_card}\" />"),
+            &format!("<meta property=\"og:image\" content=\"{tools_card}\" />"),
+            &format!("og:image is '{tools_card}'"),
         ),
         (
             "referrer policy",
@@ -1687,6 +1693,7 @@ fn nested_collection_breadcrumbs_name_their_hub() {
         names("tools/individual-tax/income-tax/index.html"),
         ["Home", "Tools", "Individual tax calculators", "Leaf"]
     );
+    assert!(contracts::collection_breadcrumb_shape(contracts::EMBED_REL, "Leaf", "").is_none());
     assert_eq!(
         names("tools/accounting-questions/gst-bas/index.html"),
         ["Home", "Tools", "Accounting questions", "Leaf"]
@@ -1768,7 +1775,7 @@ fn public_contracts_structure_and_assets() {
         "tools/index.html: ItemList count does not match visible entries",
     );
 
-    let card = "assets/social-card-site-20261123.png";
+    let card = &format!("assets/{}", contracts::social_card("site", "output"));
     let site = copied_site();
     let path = site.path().join(card);
     let mut bytes = std::fs::read(&path).unwrap();
@@ -1792,14 +1799,14 @@ fn public_contracts_structure_and_assets() {
     let site = copied_site();
     replace_file(
         site.path(),
-        "assets/social-cards.json",
+        "_data/social_cards.json",
         "Australian accountants",
         "Australia accountants",
     );
     expect_failure(
         "social card context copy",
         &contracts::check_social_cards(site.path()).unwrap(),
-        "social-card context copy or mapping is stale",
+        "social-card data differs from the copy site-tools was built with",
     );
     let site = copied_site();
     let digest = site_tools::sha256(std::fs::read(site.path().join(card)).unwrap());
@@ -2799,4 +2806,91 @@ fn a_json_ld_block_that_is_not_an_object_or_list_has_no_context() {
         &page_metadata_failures(tmp.path(), "index.html"),
         "index.html: JSON-LD @context is not https://schema.org",
     );
+}
+
+#[test]
+fn income_tax_embed_contract_and_index_exclusions() {
+    if !rendered() {
+        return;
+    }
+    let rel = contracts::EMBED_REL;
+    let embed_path = root().join(rel);
+    assert!(embed_path.is_file(), "missing rendered embed page {rel}");
+    assert!(contracts::NOT_INDEXED.contains(&rel));
+    assert_clean("embed metadata", &page_metadata_failures(root(), rel));
+    assert_clean(
+        "embed file contracts",
+        &contracts::check_file_contracts(&embed_path, root()).unwrap(),
+    );
+    let sitemap = read_text(root(), "sitemap.xml");
+    assert!(!sitemap.contains("/income-tax/embed/"));
+    for llms in ["llms.txt", "llms-full.txt", ".well-known/llms.txt"] {
+        assert!(
+            !read_text(root(), llms).contains("/income-tax/embed/"),
+            "{llms} must exclude embed path"
+        );
+    }
+    assert!(
+        !root()
+            .join("tools/individual-tax/income-tax/embed/index.txt")
+            .exists(),
+        "embed page must not publish index.txt"
+    );
+
+    let html = read_text(root(), rel);
+    for (label, old, new, expected) in [
+        (
+            "missing noindex",
+            r#"<meta name="robots" content="noindex, follow" />"#,
+            "",
+            "embed page must declare noindex, follow",
+        ),
+        (
+            "site header injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><header class="site-header"></header>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "primary nav injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><nav aria-label="Primary"></nav>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "breadcrumb injected",
+            r##"<a class="skip-link" href="#main">Skip to content</a>"##,
+            r##"<a class="skip-link" href="#main">Skip to content</a><nav class="article-crumb"></nav>"##,
+            "embed page must omit site header, primary navigation and breadcrumb",
+        ),
+        (
+            "income-tax form removed",
+            r#"data-calculator="income-tax""#,
+            r#"data-calculator="other""#,
+            "embed page must carry the income-tax form",
+        ),
+        (
+            "disclaimer removed",
+            "Ryan Duguid is not a registered tax or BAS agent.",
+            "Disclaimer removed.",
+            "embed footer must keep the advice disclaimer",
+        ),
+        (
+            "canonical top link weakened",
+            r#"href="https://duguid.com.au/tools/individual-tax/income-tax/" target="_top" rel="noopener""#,
+            r#"href="https://duguid.com.au/tools/individual-tax/income-tax/" rel="noopener""#,
+            "embed footer must link to https://duguid.com.au/tools/individual-tax/income-tax/ with target=\"_top\" rel=\"noopener\"",
+        ),
+    ] {
+        contract_mutation(
+            label,
+            &html,
+            old,
+            new,
+            |mutated, failures| {
+                contracts::check_embed_contract(&core::parse_structure(mutated), rel, failures);
+            },
+            expected,
+        );
+    }
 }

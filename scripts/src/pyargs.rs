@@ -25,11 +25,15 @@ pub enum Parsed {
 
 impl Parser {
     pub fn error(&self, message: &str) -> Parsed {
+        Parsed::Exit(self.usage_error(message))
+    }
+
+    pub(crate) fn usage_error(&self, message: &str) -> u8 {
         let _ = crate::print_text(
             &format!("{}{}: error: {message}\n", self.usage, self.prog),
             true,
         );
-        Parsed::Exit(2)
+        2
     }
 
     pub fn parse(&self, args: &[String]) -> Parsed {
@@ -116,5 +120,31 @@ impl Parser {
             ));
         }
         Parsed::Flags(seen)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Parsed, Parser};
+
+    #[test]
+    fn an_undeclared_short_option_is_rejected() {
+        let parser = Parser {
+            prog: "check",
+            usage: "usage: check [--offline]\n",
+            help: "usage: check [--offline]\n",
+            flags: &["--offline"],
+            exclusive: &[],
+            required: false,
+        };
+
+        assert!(matches!(
+            parser.parse(&["-x".to_owned(), "--offline".to_owned()]),
+            Parsed::Exit(2)
+        ));
+        assert!(matches!(
+            parser.parse(&["--offline".to_owned()]),
+            Parsed::Flags(flags) if flags == ["--offline"]
+        ));
     }
 }

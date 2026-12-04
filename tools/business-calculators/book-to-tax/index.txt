@@ -1,0 +1,71 @@
+# Book-to-tax calculator: accounting profit to taxable income
+
+Source: https://duguid.com.au/tools/business-calculators/book-to-tax/
+
+> Reconcile a company's accounting profit to taxable income through permanent and temporary differences, then deduct earlier tax losses under section 36-17.
+
+# Book-to-tax calculator
+
+Reconcile a company’s accounting profit to taxable income.
+
+Published 1 December 2026. Last checked 1 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The company’s profit, differences and losses
+
+Accounting profit before tax (AUD)
+
+Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+Reconciling items: label | permanent or temporary | add or subtract | amountEntertainment | permanent | add | 4000.00 Depreciation above the accounts | temporary | subtract | 5000.00 Increase in leave provision | temporary | add | 2000.00 Prepayment deducted | temporary | subtract | 1000.00
+
+Enter a loss below nil. One reconciling item a line. A permanent difference never reverses, such as entertainment that is never deductible; a temporary difference reverses in a later year, such as a provision deducted when paid, and covers only profit-or-loss items entered here. Enter only earlier tax losses already eligible for deduction under Subdivision 165-A and other loss recoupment rules.
+
+Net exempt income (AUD) Eligible earlier tax losses not yet used (Subdivision 165-A) (AUD) Tax losses the company chooses to deduct (AUD)
+
+The company carries a loss back under Division 160 No Yes
+
+The company has excess franking offsets No Yes
+
+The company fails the continuity of ownership and business continuity tests in this income year (Subdivision 165-B) No Yes
+
+The company is a member of a consolidated group No Yes
+
+Net exempt income includes exempt shipping income (sections 36-10(5) and 36-17(4A)) No Yes
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; accounting profit $100,000.00; Entertainment (permanent, add) $4,000.00; Depreciation above the accounts (temporary, subtract) $5,000.00; Increase in leave provision (temporary, add) $2,000.00; Prepayment deducted (temporary, subtract) $1,000.00; net exempt income $0.00; earlier tax losses $30,000.00; tax losses chosen $30,000.00. Taxable income $70,000.00 Net income before tax losses $100,000.00 Permanent differences added $4,000.00 Permanent differences subtracted $0.00 Temporary differences added $2,000.00 Temporary differences subtracted $6,000.00 Tax losses deducted from net exempt income $0.00 Tax loss for the year $0.00 Tax losses carried forward $0.00 Change in net taxable temporary differences $4,000.00
+
+## How the book-to-tax calculator works
+
+The calculator starts from accounting profit, the profit before tax expense (AASB 112 paragraph 5), and adds or subtracts each reconciling item you enter. Permanent differences never reverse; temporary differences fall in accounting profit in one year and in taxable income in another (paragraph 17). The result is net income before tax losses: assessable income less deductions other than tax losses (section 4-15, steps 1 to 3).
+
+Earlier tax losses eligible for deduction under Subdivision 165-A and other loss recoupment rules then come off under section 36-17. Where income exceeds deductions, the losses come first off net exempt income (subsection (3)(a)), and the company then deducts as much of the rest as it chooses, a nil amount included, up to that excess (subsections (2) and (3)(b)). Where deductions exceed income, the excess first reduces net exempt income and the losses come off what remains (subsection (4)); any excess above net exempt income is the year’s tax loss (section 36-10). The losses carried forward are the earlier losses not used, with the year’s loss. The calculator also shows the change in net taxable temporary differences from the profit-or-loss items entered on this worksheet (not balance-sheet temporary differences outside profit or loss, such as other comprehensive income revaluations or business combinations), which the corresponding profit-or-loss items in the deferred tax calculator should match.
+
+## What the book-to-tax calculator does not cover
+
+The calculator does not decide whether an item is assessable, deductible or exempt, or whether a difference is permanent or temporary: you state each. Nor does it test whether earlier tax losses are eligible for deduction under Subdivision 165-A or other loss recoupment rules: enter only eligible earlier losses. Nor does it reconcile balance-sheet temporary differences outside profit or loss (such as other comprehensive income revaluations or business combinations). It refuses a loss carried back under Division 160, excess franking offsets (section 36-17(5) and section 36-55), a company that fails the continuity of ownership and business continuity tests in this income year (Subdivision 165-B), a member of a consolidated group (Part 3-90) and net exempt income that includes exempt shipping income (sections 36-10(5) and 36-17(4A)). It does not cover the order in which 2 or more earlier losses are used (section 36-17(7)), net capital losses or the tax payable on taxable income. It takes up to 500 reconciling items, for the 2020-21 to 2026-27 income years.
+
+## Worked example
+
+A company with an accounting profit of $100,000 for 2025-26 adds back Entertainment of $4,000, a permanent difference, and nets its temporary differences to reach net income of $100,000 before tax losses. It chooses to deduct $30,000 of earlier tax losses under section 36-17(2), so its taxable income is $70,000. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: Book-to-tax calculator
+
+Case | Inputs | Result
+A $100,000 profit with $30,000 of earlier losses chosen: taxable income $70,000 | 2025-26; accounting profit $100,000.00; Entertainment (permanent, add) $4,000.00; Depreciation above the accounts (temporary, subtract) $5,000.00; Increase in leave provision (temporary, add) $2,000.00; Prepayment deducted (temporary, subtract) $1,000.00; net exempt income $0.00; earlier tax losses $30,000.00; tax losses chosen $30,000.00 | Permanent additions $4,000.00, permanent subtractions $0.00, temporary additions $2,000.00, temporary subtractions $6,000.00, net income before tax losses $100,000.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $70,000.00, tax loss for the year $0.00, losses carried forward $0.00, temporary difference change $4,000.00
+A $20,000 accounting loss with $5,000 of exempt income leaves a $20,000 tax loss and $30,000 to carry forward | 2025-26; accounting profit -$20,000.00; Exempt dividend (permanent, subtract) $5,000.00; net exempt income $5,000.00; earlier tax losses $10,000.00; tax losses chosen $0.00 | Permanent additions $0.00, permanent subtractions $5,000.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses -$25,000.00, excess deductions $25,000.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $0.00, tax loss for the year $20,000.00, losses carried forward $30,000.00, temporary difference change $0.00
+Net exempt income of $8,000 absorbs $8,000 of the earlier losses before any choice | 2025-26; accounting profit $50,000.00; net exempt income $8,000.00; earlier tax losses $12,000.00; tax losses chosen $4,000.00 | Permanent additions $0.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $50,000.00, excess deductions $0.00, net exempt income left $8,000.00, losses against net exempt income $8,000.00, taxable income $46,000.00, tax loss for the year $0.00, losses carried forward $0.00, temporary difference change $0.00
+Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; accounting profit $40,000.00; Fines (permanent, add) $1,500.00; net exempt income $0.00; earlier tax losses $25,000.00; tax losses chosen $0.00 | Permanent additions $1,500.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $41,500.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $41,500.00, tax loss for the year $0.00, losses carried forward $25,000.00, temporary difference change $0.00
+
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

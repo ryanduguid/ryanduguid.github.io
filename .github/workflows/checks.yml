@@ -119,8 +119,6 @@ jobs:
         run: python -m ruff check .
       - name: Ruff format
         run: python -m ruff format --check .
-      - name: Mypy
-        run: python -m mypy
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy,rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -257,7 +255,9 @@ jobs:
           bundle exec jekyll build --destination "$checked"
           cp -r scripts .agents docs "$checked/"
           cp README.md _config.yml "$checked/"
-          cp assets/social-card-template.svg assets/social-cards.json "$checked/assets/"
+          mkdir -p "$checked/_data"
+          cp assets/social-card-template.svg "$checked/assets/"
+          cp _data/social_cards.json "$checked/_data/"
           printf 'SITE_CHECKED=%s\n' "$(cygpath -w "$checked")" >> "$GITHUB_ENV"
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools
@@ -314,11 +314,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
-      - name: Install locked-script runner
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          version: "0.13.5"
-          enable-cache: true
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -329,6 +324,14 @@ jobs:
       - name: Build site-tools
         working-directory: scripts
         run: cargo build --locked
+      - name: Verify charts bundle and tests
+        shell: bash
+        run: |
+          npm --prefix charts-src ci --ignore-scripts
+          npm --prefix charts-src run typecheck
+          npm --prefix charts-src run build
+          git diff --exit-code assets/charts
+          npm --prefix charts-src run test:coverage
       - name: Site checks
         env:
           CI_EVENT: ${{ github.event_name }}
@@ -419,7 +422,7 @@ jobs:
           awk "$LCOV_EXCL_LINE" "$GITHUB_WORKSPACE/coverage-rust.lcov" > coverage-rust.kept
           mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
       # The calculator engines' Node suites, as check_site runs them, plus
-      # super-lump-sum-options, which only mutation-check runs. Page modules that
+      # super-lump-sum-options and cgt-parcels, which only mutation-check runs. Page modules that
       # only the browser tests load are not measured here. c8 merges the test
       # processes' coverage: the test runner's own merge can count a line no
       # process ran (nodejs/node#66860).
@@ -427,15 +430,15 @@ jobs:
       - name: Calculator engine tests with line coverage
         shell: bash
         run: |
-          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' \
+          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --exclude='assets/charts/bklit-charts.mjs' \
           node --test --test-reporter=dot \
           scripts/levy.test.mjs scripts/business-calculators.test.mjs \
           scripts/first-home-grant.test.mjs scripts/individual-tax.test.mjs \
           scripts/field-errors.test.mjs scripts/webmcp-tools.test.mjs \
           scripts/rate-tables.test.mjs scripts/depreciation-rates.test.mjs \
-          scripts/super-lump-sum-options.test.mjs \
+          scripts/super-lump-sum-options.test.mjs scripts/cgt-parcels.test.mjs \
           scripts/individual-results-branches.test.mjs scripts/fhss-work-pcg-branches.test.mjs \
-          scripts/page-dom.test.mjs scripts/cash-chart.test.mjs scripts/theme-boot.test.mjs \
+          scripts/page-dom.test.mjs scripts/cash-chart.test.mjs scripts/bklit-loader.test.mjs scripts/theme-boot.test.mjs \
           scripts/webmcp-branches.test.mjs \
           scripts/borrowing-fuel-fbt-levy-branches.test.mjs scripts/engine-notes-refusals.test.mjs \
           scripts/engine-refusal-paths.test.mjs scripts/engine-edge-cases.test.mjs \
@@ -443,6 +446,12 @@ jobs:
           scripts/trust-streaming-branches.test.mjs scripts/gst-adjustments-page-branches.test.mjs \
           scripts/rental-property-branches.test.mjs scripts/foreign-surcharge-branches.test.mjs
           mv coverage-js/lcov.info coverage-js.lcov
+      - name: Charts unit tests with line coverage
+        shell: bash
+        run: |
+          npm --prefix charts-src ci --ignore-scripts
+          npm --prefix charts-src run test:coverage
+          sed 's|^SF:|SF:charts-src/|' charts-src/coverage/lcov.info > coverage-charts.lcov
       - name: Keep the coverage reports for the Codecov upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -450,6 +459,7 @@ jobs:
           path: |
             coverage-rust.lcov
             coverage-js.lcov
+            coverage-charts.lcov
           if-no-files-found: error
           retention-days: 1
 
@@ -488,6 +498,13 @@ jobs:
           use_oidc: true
           files: coverage-js.lcov
           flags: javascript
+          disable_search: true
+          fail_ci_if_error: true
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage-charts.lcov
+          flags: charts
           disable_search: true
           fail_ci_if_error: true
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -610,6 +627,9 @@ jobs:
         # this job, while keeping the audit mandatory.
         if: ${{ !cancelled() && matrix.shard == 1 }}
         run: npm audit --audit-level=high
+      - name: Audit charts dependencies
+        if: ${{ !cancelled() && matrix.shard == 1 }}
+        run: npm --prefix charts-src audit --audit-level=high
 
   lighthouse:
     needs: tools

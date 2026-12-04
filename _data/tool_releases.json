@@ -28,11 +28,11 @@
     "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.2.0"
   },
   "ozzit": {
-    "version": "3.8.0",
-    "tag": "v3.8.0",
-    "date": "2026-11-24",
-    "dateLabel": "24 November 2026",
-    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0"
+    "version": "3.9.0",
+    "tag": "v3.9.0",
+    "date": "2026-12-01",
+    "dateLabel": "1 December 2026",
+    "url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0"
   },
   "payday-super": {
     "version": "0.2.3",
@@ -42,11 +42,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3"
   },
   "subcontractor-ledgers": {
-    "version": "0.8.2",
-    "tag": "v0.8.2",
-    "date": "2026-11-30",
-    "dateLabel": "30 November 2026",
-    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2"
+    "version": "0.9.0",
+    "tag": "v0.9.0",
+    "date": "2026-12-03",
+    "dateLabel": "3 December 2026",
+    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0"
   },
   "trust-distributions": {
     "version": "1.0.0",
@@ -77,9 +77,9 @@
     "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.15"
   },
   "coal-lsl-levy": {
-    "version": "516b76a95e1e078a3c3429ebde3f1b9527989daa",
-    "date": "2026-11-30",
-    "dateLabel": "30 November 2026",
-    "url": "https://github.com/ryanduguid/ryanduguid.github.io/commit/516b76a95e1e078a3c3429ebde3f1b9527989daa"
+    "version": "46543b9f4fc764d35a5d0316ad56e3963bc24ead",
+    "date": "2026-12-03",
+    "dateLabel": "3 December 2026",
+    "url": "https://github.com/ryanduguid/ryanduguid.github.io/commit/46543b9f4fc764d35a5d0316ad56e3963bc24ead"
   }
 }

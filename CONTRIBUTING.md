@@ -20,7 +20,6 @@ site checks:
 python -m pip install --require-hashes --requirement requirements-lint.txt
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy
 cargo fmt --manifest-path scripts/Cargo.toml --check
 cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D warnings
 site-tools check_site
@@ -37,7 +36,7 @@ keep the full live sweep. An unavailable merge comparison runs
 the live checks. PRs changing only the six excluded root documents (`AGENTS.md`,
 `CLAUDE.md`, `CONTRIBUTING.md`, `DESIGN.md`, `README.md`, `SECURITY.md`) or `docs/`
 use offline site checks and omit browser and Lighthouse execution. Lint, site
-validation, type checking, dependency audit and the aggregate gate still run.
+validation, dependency audit and the aggregate gate still run.
 The selector requires an actual two-parent PR merge comparison; unknown or
 mixed changes keep the full checks. Site validation verifies that the allowed
 paths stay excluded from publication.
@@ -86,13 +85,14 @@ both rules in `assets/business-calculators.mjs` and the note on the calculator
 pages in step.
 
 Stylesheet links carry a `v` query value because Cloudflare caches CSS for four
-hours. When changing `assets/tokens.css` or `assets/site.css`, update the quoted
-`asset_version` in `_config.yml` so the new HTML requests fresh CSS. Page and
-layout sources use that setting, and the design checks validate the rendered
-URLs and stylesheet order. When changing `assets/accounting-pages.css`, update
-its value in the layouts and pages that link it and in `scripts/src/check_design.rs`.
-Use the release date as `YYYYMMDD`, adding a lowercase suffix for another
-release on the same day.
+hours. The quoted `asset_version` in `_config.yml` is the first 12 hex digits
+of a SHA-256 over `assets/tokens.css`, `assets/site.css` and the chart loader,
+stylesheet and bundle in `assets/charts/`, in that order. When any of them
+changes, the design checks fail and print the new value to set, so the new
+HTML requests fresh CSS. Page and layout sources use that setting, and the
+design checks also validate the rendered URLs and stylesheet order. When
+changing `assets/accounting-pages.css`, update its value in the layouts and
+pages that link it and in `scripts/src/check_design.rs`.
 
 The browser job also runs `npm audit --audit-level=high`, including development
 dependencies, and fails on high or critical advisories. Lighthouse reports are
@@ -449,6 +449,10 @@ cites; each returned HTTP 200 locally on 18 November 2026.
 In run 45010467606 on 22 November 2026 the connection ended the same way for the
 Tasmanian first home owner grant eligibility page the first home owner grant
 calculator cites, which returned HTTP 200 locally that day.
+In run 45947107085 on 27 November 2026 the runner rejected the certificate chain
+(unknown issuer) of the 2 South Australian portable long service leave pages the
+portable long service leave levy calculator cites; each returned HTTP 200 locally
+that day.
 The link checker
 reports every exact URL in `CI_MANUAL_URLS` as requiring manual verification in
 GitHub Actions. Run `site-tools check_links` locally before changing any

@@ -60,7 +60,8 @@
     "licences": {
       "0bd409dff58b08fca414d3aab027193c9385e501": "Ryan Duguid Public Attribution Licence 1.0",
       "be0f1542a47049ea0c833879eec1c48c2950bc5e": "Apache License 2.0",
-      "516b76a95e1e078a3c3429ebde3f1b9527989daa": "Apache License 2.0"
+      "516b76a95e1e078a3c3429ebde3f1b9527989daa": "Apache License 2.0",
+      "46543b9f4fc764d35a5d0316ad56e3963bc24ead": "Apache License 2.0"
     }
   },
   "company-tax-franking": {
@@ -123,7 +124,8 @@
     "needs": "Microsoft 365 or Excel 2024 or later",
     "boundary": "Calculates only. The reviewer decides the accounting treatment and the tax position.",
     "licences": {
-      "3.8.0": "Apache License 2.0"
+      "3.8.0": "Apache License 2.0",
+      "3.9.0": "Apache License 2.0"
     }
   },
   "payday-super": {
@@ -164,7 +166,7 @@
     "needs": "An AI coding agent such as Claude Code or Codex, and Node",
     "boundary": "Requires human review of contracts, classifications and source records.",
     "licences": {
-      "0.8.2": "Apache License 2.0"
+      "0.9.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {

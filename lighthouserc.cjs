@@ -13,6 +13,8 @@ const urls = [
   'http://127.0.0.1:4173/tools/coal-lsl-levy/',
   'http://127.0.0.1:4173/tools/accounting-questions/',
   'http://127.0.0.1:4173/tools/business-calculators/',
+  'http://127.0.0.1:4173/rates/general-interest-charge/',
+  'http://127.0.0.1:4173/tools/individual-tax/super-projection/',
 ];
 
 // CI runs the pages in parallel jobs. LHCI_SHARD selects one shard as

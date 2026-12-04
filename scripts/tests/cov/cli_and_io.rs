@@ -358,7 +358,6 @@ fn check_site_system_host_helpers() {
         "README.md",
         "_config.yml",
         "assets/social-card-template.svg",
-        "assets/social-cards.json",
     ] {
         std::fs::write(dir.path().join(f), "x").unwrap();
     }

@@ -24,7 +24,7 @@ fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {
     let missing_pdf = site.path().join("missing.pdf");
     let missing_pdf = missing_pdf.to_str().unwrap();
     // (arguments, exit code, whether the words are on stdout, words)
-    let cases: [(&[&str], i32, bool, &str); 15] = [
+    let cases: [(&[&str], i32, bool, &str); 14] = [
         (
             &["build_calculator_examples", "--zzz"],
             2,
@@ -70,7 +70,6 @@ fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {
             true,
             "design baseline missing: scripts/design_baseline.json",
         ),
-        (&["encode_cash_chart_webp"], 1, false, "cash-preview.png"),
         (
             &["favicon_render"],
             1,

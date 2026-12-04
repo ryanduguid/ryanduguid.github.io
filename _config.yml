@@ -11,10 +11,11 @@ require_front_matter: true
 readme_index:
   enabled: false
 theme: null
-asset_version: "20261127a"
+asset_version: "1a18f023e3d0"
 include:
   - .well-known
 exclude:
+  - charts-src
   - geo-out
   - requirements-lint.txt
   - AGENTS.md
@@ -46,5 +47,4 @@ exclude:
   - service
   - tests
   - assets/social-card-template.svg
-  - assets/social-cards.json
   - assets/fonts/SOURCES.md

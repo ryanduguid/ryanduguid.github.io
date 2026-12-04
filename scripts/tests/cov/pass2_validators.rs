@@ -399,15 +399,41 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     assert!(font_fail.iter().any(|m| m.contains("delivery budget")));
     assert!(font_fail.iter().any(|m| m.contains("declared fonts total")));
 
-    // stylesheet_links: bad format and invalid calendar date
+    // stylesheet_links: unquoted, missing stylesheet, stale and current digests
     write(root, "_config.yml", "asset_version: bad\n");
     assert!(check_design::stylesheet_links(root).unwrap().is_err());
-    write(root, "_config.yml", "asset_version: \"20269999\"\n");
-    assert!(check_design::stylesheet_links(root).unwrap().is_err());
+    let no_stylesheets = tempfile::tempdir().unwrap();
+    write(
+        no_stylesheets.path(),
+        "_config.yml",
+        "asset_version: \"1\"\n",
+    );
+    assert!(check_design::stylesheet_links(no_stylesheets.path()).is_err());
+    write(root, "assets/tokens.css", ":root{}");
+    write(root, "assets/site.css", "a{}");
+    for rel in &check_design::VERSIONED_ASSETS[2..] {
+        write(root, rel, "x");
+    }
+    let stale = check_design::asset_version(root).unwrap();
+    write(root, "assets/site.css", "a{color:red}");
+    let current = check_design::asset_version(root).unwrap();
+    assert_eq!(current.len(), 12);
     write(
         root,
         "_config.yml",
-        "asset_version: \"20261124a\"\ninclude:\n  - .well-known\n",
+        &format!("asset_version: \"{stale}\"\ninclude:\n  - .well-known\n"),
+    );
+    assert_eq!(
+        check_design::stylesheet_links(root).unwrap(),
+        Err(format!(
+            "_config.yml: asset_version \"{stale}\" does not match {}; set it to \"{current}\"",
+            check_design::VERSIONED_ASSETS.join(" and ")
+        ))
+    );
+    write(
+        root,
+        "_config.yml",
+        &format!("asset_version: \"{current}\"\ninclude:\n  - .well-known\n"),
     );
     assert!(check_design::stylesheet_links(root).unwrap().is_ok());
 
@@ -1209,7 +1235,7 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path();
 
-    // 1. check_design: check_favicon, check_favicon_assets, check_cash_chart_copies, baseline_items/keys errors
+    // 1. check_design: check_favicon, check_favicon_assets, baseline_items/keys errors
     std::fs::create_dir(root.join("assets")).unwrap();
     std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
     assert!(check_design::check_favicon_assets(root).is_err());
@@ -1274,23 +1300,6 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     let fav_a = check_design::check_favicon_assets(root).unwrap();
     assert!(fav_a.iter().any(|m| m.contains("raster missing")));
     assert!(fav_a.iter().any(|m| m.contains("raster out of date")));
-
-    // Corrupt cash chart PNG/WebP pair
-    write(
-        root,
-        "assets/examples/quarter-close-to-forecast/cash-forecast.png",
-        "bad",
-    );
-    write(
-        root,
-        "assets/examples/quarter-close-to-forecast/cash-forecast.webp",
-        "bad",
-    );
-    assert!(
-        !check_design::check_cash_chart_copies(root)
-            .unwrap()
-            .is_empty()
-    );
 
     // baseline_items error + protected_asset_digest .txt branch
     write(root, "assets/fonts/note.txt", "hello\r\n");

@@ -162,11 +162,6 @@ fn pytime_covers_strptime_and_iso_datetime_variants() {
     );
     assert_eq!(pytime::strptime_day_month_year("32 November 2026"), None);
     assert_eq!(pytime::strptime_day_month_year("24 Smarch 2026"), None);
-    assert_eq!(
-        pytime::strptime_compact("20261124"),
-        Some(Date::new(2026, 11, 24).unwrap())
-    );
-    assert_eq!(pytime::strptime_compact("20261399"), None);
 
     // datetime_fromisoformat variants
     let naive = pytime::datetime_fromisoformat("2026-11-24").unwrap();

@@ -41,7 +41,7 @@ fn candidates(data: &Data, plan: &Plan) -> [Vec<Vec<String>>; 3] {
                     .as_ref()
                     .expect("an asset page is for a row with a life");
                 [
-                    asset::h1_candidates(group, entry),
+                    asset::h1_candidates(group, entry).into(),
                     asset::title_candidates(group, entry, life),
                     asset::description_candidates(&data.source, group, entry, life),
                 ]

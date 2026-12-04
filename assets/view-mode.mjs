@@ -18,7 +18,7 @@
   function applyTheme(next) {
     theme = next === 'light' ? 'light' : 'dark';
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#fffff0' : '#000000');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#e5e4e2' : '#000000');
     if (schemeMeta) schemeMeta.setAttribute('content', theme);
   }
   applyTheme(theme);

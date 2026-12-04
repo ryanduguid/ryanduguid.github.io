@@ -38,7 +38,6 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_rates_register` | the rates register, and each rate CSV row's source and check date |
 | `check_seo` | metadata, structured data (against the pinned schema.org vocabulary in `schemaorg/`), sitemap and site contracts |
 | `check_site [--offline] [--ci] [--ci-metadata-only]` | every check, in order |
-| `encode_cash_chart_webp` | the lossless WebP copies of the cash chart PNGs |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |

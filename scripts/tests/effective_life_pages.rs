@@ -537,6 +537,43 @@ fn letter_a() -> Vec<Value> {
 }
 
 #[test]
+fn a_source_title_must_end_in_a_year() {
+    let mut document: Value = serde_json::from_str(&fixture(grain(), letter_a())).unwrap();
+    document["source"]["title"] = json!("Fixture determination 20x5");
+    let error = load(&document.to_string())
+        .err()
+        .expect("the malformed source year must be rejected");
+    assert_eq!(
+        error,
+        format!("{DATA_REL}: source title 'Fixture determination 20x5' does not end with its year")
+    );
+}
+
+#[test]
+fn undated_lives_and_unresolved_cross_references_render() {
+    let mut rows = letter_a();
+    let mut undated = row("Appliance brackets", 0, Some(6));
+    undated[5] = Value::Null;
+    rows.extend([
+        undated,
+        row("Accessories & parts – see Table C Missing", 0, None),
+    ]);
+    let build = files(&fixture(grain(), rows), None, Some(DAY)).unwrap();
+    let (_, index) = pages(&build)
+        .find(|(_, html)| html.contains("<td>Cross-reference</td>"))
+        .unwrap();
+    assert!(index.contains(
+        "<th scope=\"row\">Accessories &amp; parts – see Table C Missing</th><td>Cross-reference</td>"
+    ));
+
+    let (_, asset) = pages(&build)
+        .find(|(path, _)| path.ends_with("/asset/appliance-brackets/index.html"))
+        .unwrap();
+    let reading = between(asset, "<section id=\"reading\">", "</section>");
+    assert!(reading.contains("See <a href=\"/tools/depreciation-rates/#which-determination\">which determination applies</a> to your asset."));
+}
+
+#[test]
 fn repeated_asset_links_show_which_pump_the_rate_is_for() {
     let build = files(&fixture(grain(), letter_a()), None, Some(DAY)).unwrap();
     let (_, industry) = pages(&build)
@@ -1076,7 +1113,10 @@ fn the_delivery_check_reads_every_effective_life_page() {
         "_config.yml",
         site_tools::check_design::PROOF_ASSET,
         site_tools::check_design::PROOF_MOBILE_ASSET,
-    ] {
+    ]
+    .into_iter()
+    .chain(site_tools::check_design::VERSIONED_ASSETS)
+    {
         let target = site.join(rel);
         std::fs::create_dir_all(target.parent().unwrap()).unwrap();
         std::fs::copy(root().join(rel), target).unwrap();

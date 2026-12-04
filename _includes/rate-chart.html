@@ -1,0 +1,19 @@
+{% if page.rate_chart %}
+<div class="site-shell">
+  <figure
+    class="bklit-chart-root rate-chart"
+    data-bklit-chart="rate"
+    data-rate-mode="{{ page.rate_chart.mode | default: 'time-series' }}"
+    data-rate-unit="{{ page.rate_chart.unit | default: 'percent' }}"
+    data-rate-style="{{ page.rate_chart.style | default: 'area' }}"
+    data-rate-table-index="{{ page.rate_chart.table_index | default: 0 }}"
+    data-rate-value-col="{{ page.rate_chart.value_col | default: 1 }}"
+    data-rate-label-col="{{ page.rate_chart.label_col | default: 0 }}"
+    data-rate-series-label="{{ page.rate_chart.series_label | default: page.heading | escape }}"
+  >
+    <div class="bklit-chart-mount" data-bklit-mount></div>
+    <p class="rate-chart__fallback" data-chart-ssr>Interactive chart loads from the published table below.</p>
+    <figcaption>{{ page.rate_chart.caption | escape }}</figcaption>
+  </figure>
+</div>
+{% endif %}

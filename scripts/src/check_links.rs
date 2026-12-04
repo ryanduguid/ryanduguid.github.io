@@ -7,7 +7,7 @@
 //! redirect fails); same-origin links must resolve to a file on disk, fragments
 //! included; other http(s) links must resolve, with bounded retries for transport
 //! failures, HTTP 429 and 5xx; hrefs must not be empty; retired names and em or en dashes
-//! must not appear; and no own-repository link may point at an archived repository.
+//! must not appear, except a dash inside a `<cite>` official title; and no own-repository link may point at an archived repository.
 //! A source that refuses the checker (HTTP 403 from a `.gov.au` host or
 //! developer.xero.com, or LinkedIn's 999) is reported as refused the runner, not failed: government sites refuse
 //! automated requests, GitHub's runners most of all, and the answer says nothing about
@@ -291,6 +291,10 @@ pub struct Checker<'a> {
     pub warnings: Vec<String>,
     /// The links whose source refused the checker (see [`refused_the_runner`]).
     pub refusals: Vec<String>,
+    /// Files checked, links scanned and external links skipped offline, for [`Checker::tally`].
+    pub files: usize,
+    pub links: usize,
+    pub skipped: usize,
     /// Replace fetch_final_url, as the Python tests patch it.
     pub fetch_hook: Hook<'a, Fetched>,
     /// Replace repository_is_archived, as the Python tests patch it.
@@ -543,6 +547,9 @@ impl<'a> Checker<'a> {
             transient_warnings: false,
             warnings: Vec::new(),
             refusals: Vec::new(),
+            files: 0,
+            links: 0,
+            skipped: 0,
             fetch_hook: None,
             lookup_hook: None,
             archived_allowlist: ARCHIVED_TARGET_ALLOWLIST
@@ -578,6 +585,14 @@ impl<'a> Checker<'a> {
         Ok(self.fragments[target]
             .as_ref()
             .is_none_or(|ids| ids.contains(fragment) || ids.contains(&decoded)))
+    }
+
+    /// The run's one progress line: a line per link or file buried the failures.
+    pub fn tally(&self) -> String {
+        format!(
+            "{} files checked, {} links scanned, {} external links skipped in offline mode",
+            self.files, self.links, self.skipped
+        )
     }
 
     fn say(&mut self, line: &str) {
@@ -866,10 +881,6 @@ impl<'a> Checker<'a> {
                         "{rel}: {href} -> no element with id or name {} in {shown}",
                         py::repr_str(&parts.fragment)
                     ));
-                } else {
-                    self.say(&format!(
-                        "ok {rel}: {href} -> {shown} (same-origin, checked on disk)"
-                    ));
                 }
                 continue;
             }
@@ -930,13 +941,11 @@ impl<'a> Checker<'a> {
                 }
                 resolved_own.push(href.clone());
             }
-            self.say(&format!("ok {rel}: {href}"));
         }
         failures.extend(self.archived_target_failures(rel, &resolved_own));
-        self.say(&format!(
-            "{rel}: {} links scanned, {skipped} external links skipped in offline mode",
-            seen.len()
-        ));
+        self.files += 1;
+        self.links += seen.len();
+        self.skipped += skipped;
         Ok(failures)
     }
 
@@ -969,8 +978,9 @@ impl<'a> Checker<'a> {
         // The effective life pages quote the determination, whose dashes are its own; the
         // generator's tests hold the pages' own wording to this rule.
         if !crate::effective_life_pages::is_page(&rel) {
+            let own = uncited(&html);
             for (c, label) in [('\u{2014}', "em dash"), ('\u{2013}', "en dash")] {
-                if html.contains(c) {
+                if own.contains(c) {
                     failures.push(format!("{rel}: {label} present"));
                 }
             }
@@ -978,6 +988,120 @@ impl<'a> Checker<'a> {
         failures.extend(self.check_hrefs(&rel, &hrefs, offline)?);
         Ok(failures)
     }
+}
+
+const CITE_PHRASING: [&str; 29] = [
+    "a", "abbr", "b", "bdi", "bdo", "br", "cite", "code", "data", "dfn", "em", "i", "kbd", "mark",
+    "q", "rp", "rt", "ruby", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u",
+    "var", "wbr",
+];
+
+fn line_starts(text: &str) -> Vec<usize> {
+    std::iter::once(0)
+        .chain(
+            text.bytes()
+                .enumerate()
+                .filter_map(|(i, b)| (b == b'\n').then_some(i + 1)),
+        )
+        .collect()
+}
+
+fn byte_at(text: &str, starts: &[usize], line: usize, offset: usize) -> usize {
+    let base = starts[line - 1];
+    base + text[base..]
+        .char_indices()
+        .nth(offset)
+        .expect("tag starts within its line")
+        .0
+}
+
+#[derive(Default)]
+struct CiteFrame {
+    start: (usize, usize),
+    inner: Vec<String>,
+    texts: Vec<(usize, usize)>,
+}
+
+fn close_phrasing(frames: &mut Vec<CiteFrame>, tag: &str) {
+    if let Some(frame) = frames.last_mut()
+        && CITE_PHRASING.contains(&tag)
+        && frame.inner.last().is_some_and(|open| open == tag)
+    {
+        frame.inner.pop();
+    } else {
+        frames.clear();
+    }
+}
+
+fn open_in_cite(frames: &mut Vec<CiteFrame>, tag: &str) {
+    if let Some(frame) = frames.last_mut() {
+        if !CITE_PHRASING.contains(&tag) {
+            frames.clear();
+        } else if tag != "br" && tag != "wbr" {
+            frame.inner.push(tag.to_owned());
+        }
+    }
+}
+
+fn cite_spans(html: &str) -> Vec<(usize, usize)> {
+    let starts = line_starts(html);
+    let mut frames: Vec<CiteFrame> = Vec::new();
+    let mut spans: Vec<(usize, usize)> = Vec::new();
+    let (events, context) = htmlparser::citation_events(html);
+    for positioned in events {
+        match positioned.event {
+            Event::StartTag(ref tag, _) if tag == "cite" => frames.push(CiteFrame {
+                start: (positioned.line, positioned.offset),
+                ..Default::default()
+            }),
+            Event::EndTag(ref tag) if tag == "cite" => match frames.pop() {
+                Some(frame)
+                    if frame.inner.is_empty()
+                        && context.as_ref().is_none_or(|ctx| {
+                            ctx.pairs.contains(&(
+                                byte_at(html, &starts, frame.start.0, frame.start.1),
+                                byte_at(html, &starts, positioned.line, positioned.offset),
+                            ))
+                        }) =>
+                {
+                    spans.extend(frame.texts)
+                }
+                _ => frames.clear(),
+            },
+            Event::StartTag(ref tag, _) => open_in_cite(&mut frames, tag),
+            Event::StartEndTag(ref tag, _) if tag != "br" && tag != "wbr" => frames.clear(),
+            Event::EndTag(ref tag) if !frames.is_empty() => close_phrasing(&mut frames, tag),
+            Event::Data(ref text) if text.starts_with('<') && text.len() > 1 => frames.clear(),
+            Event::Data(ref text) => {
+                if let Some(frame) = frames.last_mut() {
+                    let start = byte_at(html, &starts, positioned.line, positioned.offset);
+                    frame.texts.push((start, start + text.len()));
+                }
+            }
+            _ => {}
+        }
+    }
+    spans
+}
+
+/// The page without the text of its paired `<cite>` elements, where an official title is
+/// quoted as published, dashes included. Unclosed `<cite>` tags, `<cite>` spans that
+/// cross non-phrasing tags or mismatched phrasing tags, attributes, comments, scripts and
+/// styles exempt nothing.
+pub fn uncited(html: &str) -> String {
+    let mut spans = cite_spans(html);
+    if spans.is_empty() {
+        return html.to_owned();
+    }
+    spans.sort_unstable();
+    let mut own = String::with_capacity(html.len());
+    let mut cursor = 0;
+    for (start, end) in spans {
+        own.push_str(&html[cursor..start]);
+        cursor = end;
+    }
+    own.push_str(&html[cursor..]);
+    own
 }
 
 /// Every non-empty href and src in a page, in order, and the count of empty ones.
@@ -1149,6 +1273,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     }
     let llms = llms_hrefs(&root)?;
     failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    let tally = checker.tally();
     let (text, code) = summary(
         &checker.refusals,
         &checker.warnings,
@@ -1156,7 +1281,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         &failures,
         offline,
     );
-    crate::print_text(&text, false).map_err(|e| e.to_string())?;
+    crate::print_text(&format!("{tally}\n{text}"), false).map_err(|e| e.to_string())?;
     Ok(code)
 }
 

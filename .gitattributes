@@ -11,6 +11,7 @@ feed.xml linguist-generated
 _includes/ozzit-reference.html linguist-generated
 scripts/design_baseline.json linguist-generated
 tests/browser/*-snapshots/** linguist-generated
+assets/charts/bklit-charts.* linguist-generated
 # site-tools build_effective_life_pages writes the effective life pages. Marking
 # them generated also keeps their HTML out of the repository's language counts,
 # where it outweighed the Rust that OpenSSF Scorecard reads for fuzz targets.

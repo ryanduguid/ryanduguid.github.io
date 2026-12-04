@@ -1100,3 +1100,17 @@ test('the Ozzit WebMCP lookup retries the reference after a failed load', async 
   });
   expect(result).toEqual({ first: 'Ozzit reference returned HTTP 503', second: 'oz.GSTExtractλ' });
 });
+
+test('Coal LSL levy renders the fixture-driven worked example section', async ({ page }) => {
+  await page.goto('/tools/coal-lsl-levy/');
+  const section = page.locator('section[aria-labelledby="worked-example"]');
+  await expect(section.locator('#worked-example')).toHaveText('Worked example');
+  await expect(section).toContainText(COAL_LSL_PROOF.expected.eligibleWages);
+  await expect(section).toContainText(COAL_LSL_PROOF.expected.levy);
+  await expect(section).toContainText(COAL_LSL_PROOF.expected.formulaA);
+  await page.locator('#reportingMonth').fill('2023-06');
+  await page.locator('#load-example').click();
+  await expect(page.locator('#reportingMonth')).toHaveValue('2026-09');
+  await expect(page.locator('#result')).toContainText('September 2026');
+  await expect(page.locator('[data-result-kind="levy"] strong')).toHaveText(COAL_LSL_PROOF.expected.levy);
+});

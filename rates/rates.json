@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Every row of the rate tables under https://duguid.com.au/rates/, built from their CSVs. Each value is the CSV cell's text; source_url and checked_at give each row's primary source and the date it was last checked against it. checks lists the dates the current rows were last checked, newest first, with the number of each table's rows last checked on each; it is not a history of changes.",
+  "description": "Every row of the 11 rate tables and the announced tax measures under https://duguid.com.au/rates/, built from their CSVs. Each row carries status ('announced' or 'legislated'), its source_url and checked_at. checks lists the dates each table's current rows were last checked, newest first; it is not a history of changes.",
   "licence": "Ryan Duguid’s data compilation retains the Ryan Duguid Public Attribution Licence 1.0. See LICENSE-DATA-AND-ARTWORK and NOTICE. Source material retains its own terms.",
   "licence_url": "https://duguid.com.au/LICENSE-DATA-AND-ARTWORK",
   "advice_status": "Not advice. Verify each figure against its primary source at the time of use.",
@@ -77,56 +77,64 @@
           "car_limit": "69883",
           "source": "ATO Car thresholds from 1 July (QC107449; 9 June 2026)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
           "car_limit": "69674",
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
           "car_limit": "69674",
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
           "car_limit": "68108",
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
           "car_limit": "64741",
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
           "car_limit": "60733",
           "source": "ATO Tradies car limit list (27 May 2026)",
           "source_url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
           "car_limit": "59136",
           "source": "ATO Backing business investment page (27 June 2025)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
           "car_limit": "57581",
           "source": "ATO Backing business investment page (27 June 2025)",
           "source_url": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -142,7 +150,8 @@
           "register_id": "F2024L00697",
           "scope": "income years commencing on or after 1 July 2024 until repealed",
           "source_url": "https://www.legislation.gov.au/F2024L00697/asmade",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -151,7 +160,8 @@
           "register_id": "F2024L00697",
           "scope": "carried through; nothing replaced the 2024 determination that year",
           "source_url": "https://www.legislation.gov.au/F2024L00697/asmade",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -160,7 +170,8 @@
           "register_id": "F2026L00785",
           "scope": "income year commencing 1 July 2026 only",
           "source_url": "https://www.legislation.gov.au/F2026L00785/asmade",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -175,7 +186,8 @@
           "rba_series_month": "2019-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -183,7 +195,8 @@
           "rba_series_month": "2020-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -191,7 +204,8 @@
           "rba_series_month": "2021-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -199,7 +213,8 @@
           "rba_series_month": "2022-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -207,7 +222,8 @@
           "rba_series_month": "2023-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -215,7 +231,8 @@
           "rba_series_month": "2024-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -223,7 +240,8 @@
           "rba_series_month": "2025-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July; June 2025 was 8.27 and does not apply",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -231,7 +249,8 @@
           "rba_series_month": "2026-05",
           "notes": "30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July; Section 109N(2) ITAA 1936",
           "source_url": "https://www.rba.gov.au/statistics/tables/csv/f5-data.csv",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -247,7 +266,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2026-03-31",
@@ -256,7 +276,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2025-03-31",
@@ -265,7 +286,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2024-03-31",
@@ -274,7 +296,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2023-03-31",
@@ -283,7 +306,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2022-03-31",
@@ -292,7 +316,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT historical rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2021-03-31",
@@ -301,7 +326,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT historical rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2020-03-31",
@@ -310,7 +336,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT historical rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2019-03-31",
@@ -319,7 +346,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT historical rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "fbt_year_ending": "2018-03-31",
@@ -328,7 +356,8 @@
           "type_2_gross_up": "1.8868",
           "source": "ATO FBT historical rates and thresholds",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -343,7 +372,8 @@
           "annual_rate_percent": "11.51",
           "daily_rate_percent": "0.03153425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2026-07-01",
@@ -351,7 +381,8 @@
           "annual_rate_percent": "11.43",
           "daily_rate_percent": "0.03131507",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2026-04-01",
@@ -359,7 +390,8 @@
           "annual_rate_percent": "10.96",
           "daily_rate_percent": "0.03002740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2026-01-01",
@@ -367,7 +399,8 @@
           "annual_rate_percent": "10.65",
           "daily_rate_percent": "0.02917808",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2025-10-01",
@@ -375,7 +408,8 @@
           "annual_rate_percent": "10.61",
           "daily_rate_percent": "0.02906849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2025-07-01",
@@ -383,7 +417,8 @@
           "annual_rate_percent": "10.78",
           "daily_rate_percent": "0.02953425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2025-04-01",
@@ -391,7 +426,8 @@
           "annual_rate_percent": "11.17",
           "daily_rate_percent": "0.03060274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2025-01-01",
@@ -399,7 +435,8 @@
           "annual_rate_percent": "11.42",
           "daily_rate_percent": "0.03128767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2024-10-01",
@@ -407,7 +444,8 @@
           "annual_rate_percent": "11.38",
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2024-07-01",
@@ -415,7 +453,8 @@
           "annual_rate_percent": "11.36",
           "daily_rate_percent": "0.03103825",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2024-04-01",
@@ -423,7 +462,8 @@
           "annual_rate_percent": "11.34",
           "daily_rate_percent": "0.03098361",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2024-01-01",
@@ -431,7 +471,8 @@
           "annual_rate_percent": "11.38",
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2023-10-01",
@@ -439,7 +480,8 @@
           "annual_rate_percent": "11.15",
           "daily_rate_percent": "0.03054794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2023-07-01",
@@ -447,7 +489,8 @@
           "annual_rate_percent": "10.90",
           "daily_rate_percent": "0.02986301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2023-04-01",
@@ -455,7 +498,8 @@
           "annual_rate_percent": "10.46",
           "daily_rate_percent": "0.02865753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2023-01-01",
@@ -463,7 +507,8 @@
           "annual_rate_percent": "10.06",
           "daily_rate_percent": "0.02756164",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2022-10-01",
@@ -471,7 +516,8 @@
           "annual_rate_percent": "9.31",
           "daily_rate_percent": "0.02550685",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2022-07-01",
@@ -479,7 +525,8 @@
           "annual_rate_percent": "8.00",
           "daily_rate_percent": "0.02191781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2022-04-01",
@@ -487,7 +534,8 @@
           "annual_rate_percent": "7.07",
           "daily_rate_percent": "0.01936986",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2022-01-01",
@@ -495,7 +543,8 @@
           "annual_rate_percent": "7.04",
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2021-10-01",
@@ -503,7 +552,8 @@
           "annual_rate_percent": "7.01",
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2021-07-01",
@@ -511,7 +561,8 @@
           "annual_rate_percent": "7.04",
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2021-04-01",
@@ -519,7 +570,8 @@
           "annual_rate_percent": "7.01",
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2021-01-01",
@@ -527,7 +579,8 @@
           "annual_rate_percent": "7.02",
           "daily_rate_percent": "0.01923288",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2020-10-01",
@@ -535,7 +588,8 @@
           "annual_rate_percent": "7.10",
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2020-07-01",
@@ -543,7 +597,8 @@
           "annual_rate_percent": "7.10",
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2020-04-01",
@@ -551,7 +606,8 @@
           "annual_rate_percent": "7.89",
           "daily_rate_percent": "0.02155738",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2020-01-01",
@@ -559,7 +615,8 @@
           "annual_rate_percent": "7.91",
           "daily_rate_percent": "0.02161202",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2019-10-01",
@@ -567,7 +624,8 @@
           "annual_rate_percent": "7.98",
           "daily_rate_percent": "0.02186301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2019-07-01",
@@ -575,7 +633,8 @@
           "annual_rate_percent": "8.54",
           "daily_rate_percent": "0.02339726",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2019-04-01",
@@ -583,7 +642,8 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2019-01-01",
@@ -591,7 +651,8 @@
           "annual_rate_percent": "8.94",
           "daily_rate_percent": "0.02449315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2018-10-01",
@@ -599,7 +660,8 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2018-07-01",
@@ -607,7 +669,8 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2018-04-01",
@@ -615,7 +678,8 @@
           "annual_rate_percent": "8.77",
           "daily_rate_percent": "0.02402740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2018-01-01",
@@ -623,7 +687,8 @@
           "annual_rate_percent": "8.72",
           "daily_rate_percent": "0.02389041",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2017-10-01",
@@ -631,7 +696,8 @@
           "annual_rate_percent": "8.70",
           "daily_rate_percent": "0.02383562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2017-07-01",
@@ -639,7 +705,8 @@
           "annual_rate_percent": "8.73",
           "daily_rate_percent": "0.02391781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2017-04-01",
@@ -647,7 +714,8 @@
           "annual_rate_percent": "8.78",
           "daily_rate_percent": "0.02405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2017-01-01",
@@ -655,7 +723,8 @@
           "annual_rate_percent": "8.76",
           "daily_rate_percent": "0.02400000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2016-10-01",
@@ -663,7 +732,8 @@
           "annual_rate_percent": "8.76",
           "daily_rate_percent": "0.02393443",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2016-07-01",
@@ -671,7 +741,8 @@
           "annual_rate_percent": "9.01",
           "daily_rate_percent": "0.02461749",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2016-04-01",
@@ -679,7 +750,8 @@
           "annual_rate_percent": "9.28",
           "daily_rate_percent": "0.02535519",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2016-01-01",
@@ -687,7 +759,8 @@
           "annual_rate_percent": "9.22",
           "daily_rate_percent": "0.02519126",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2015-10-01",
@@ -695,7 +768,8 @@
           "annual_rate_percent": "9.14",
           "daily_rate_percent": "0.02504109",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2015-07-01",
@@ -703,7 +777,8 @@
           "annual_rate_percent": "9.15",
           "daily_rate_percent": "0.02506849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2015-04-01",
@@ -711,7 +786,8 @@
           "annual_rate_percent": "9.36",
           "daily_rate_percent": "0.02564383",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2015-01-01",
@@ -719,7 +795,8 @@
           "annual_rate_percent": "9.75",
           "daily_rate_percent": "0.02671233",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2014-10-01",
@@ -727,7 +804,8 @@
           "annual_rate_percent": "9.63",
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2014-07-01",
@@ -735,7 +813,8 @@
           "annual_rate_percent": "9.69",
           "daily_rate_percent": "0.02654794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2014-04-01",
@@ -743,7 +822,8 @@
           "annual_rate_percent": "9.63",
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2014-01-01",
@@ -751,7 +831,8 @@
           "annual_rate_percent": "9.59",
           "daily_rate_percent": "0.02627397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2013-10-01",
@@ -759,7 +840,8 @@
           "annual_rate_percent": "9.60",
           "daily_rate_percent": "0.02630137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2013-07-01",
@@ -767,7 +849,8 @@
           "annual_rate_percent": "9.82",
           "daily_rate_percent": "0.02690411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2013-04-01",
@@ -775,7 +858,8 @@
           "annual_rate_percent": "9.95",
           "daily_rate_percent": "0.02726027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2013-01-01",
@@ -783,7 +867,8 @@
           "annual_rate_percent": "10.24",
           "daily_rate_percent": "0.02805479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2012-10-01",
@@ -791,7 +876,8 @@
           "annual_rate_percent": "10.62",
           "daily_rate_percent": "0.02901639",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2012-07-01",
@@ -799,7 +885,8 @@
           "annual_rate_percent": "10.66",
           "daily_rate_percent": "0.02912568",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2012-04-01",
@@ -807,7 +894,8 @@
           "annual_rate_percent": "11.37",
           "daily_rate_percent": "0.03106557",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2012-01-01",
@@ -815,7 +903,8 @@
           "annual_rate_percent": "11.62",
           "daily_rate_percent": "0.03174863",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2011-10-01",
@@ -823,7 +912,8 @@
           "annual_rate_percent": "11.86",
           "daily_rate_percent": "0.03249315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2011-07-01",
@@ -831,7 +921,8 @@
           "annual_rate_percent": "12.00",
           "daily_rate_percent": "0.03287671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2011-04-01",
@@ -839,7 +930,8 @@
           "annual_rate_percent": "11.92",
           "daily_rate_percent": "0.03265753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2011-01-01",
@@ -847,7 +939,8 @@
           "annual_rate_percent": "12.02",
           "daily_rate_percent": "0.03293151",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2010-10-01",
@@ -855,7 +948,8 @@
           "annual_rate_percent": "11.74",
           "daily_rate_percent": "0.03216438",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2010-07-01",
@@ -863,7 +957,8 @@
           "annual_rate_percent": "11.80",
           "daily_rate_percent": "0.03232877",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2010-04-01",
@@ -871,7 +966,8 @@
           "annual_rate_percent": "11.16",
           "daily_rate_percent": "0.03057534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2010-01-01",
@@ -879,7 +975,8 @@
           "annual_rate_percent": "10.95",
           "daily_rate_percent": "0.03000000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2009-10-01",
@@ -887,7 +984,8 @@
           "annual_rate_percent": "10.30",
           "daily_rate_percent": "0.02821918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2009-07-01",
@@ -895,7 +993,8 @@
           "annual_rate_percent": "10.13",
           "daily_rate_percent": "0.02775342",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2009-04-01",
@@ -903,7 +1002,8 @@
           "annual_rate_percent": "10.16",
           "daily_rate_percent": "0.02783562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2009-01-01",
@@ -911,7 +1011,8 @@
           "annual_rate_percent": "11.76",
           "daily_rate_percent": "0.03221918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2008-10-01",
@@ -919,7 +1020,8 @@
           "annual_rate_percent": "14.31",
           "daily_rate_percent": "0.03909836",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2008-07-01",
@@ -927,7 +1029,8 @@
           "annual_rate_percent": "14.75",
           "daily_rate_percent": "0.04030054",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2008-04-01",
@@ -935,7 +1038,8 @@
           "annual_rate_percent": "14.69",
           "daily_rate_percent": "0.04013661",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2008-01-01",
@@ -943,7 +1047,8 @@
           "annual_rate_percent": "14.15",
           "daily_rate_percent": "0.03866120",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2007-10-01",
@@ -951,7 +1056,8 @@
           "annual_rate_percent": "13.75",
           "daily_rate_percent": "0.03767123",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2007-07-01",
@@ -959,7 +1065,8 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2007-04-01",
@@ -967,7 +1074,8 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2007-01-01",
@@ -975,7 +1083,8 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2006-10-01",
@@ -983,7 +1092,8 @@
           "annual_rate_percent": "13.19",
           "daily_rate_percent": "0.03613699",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2006-07-01",
@@ -991,7 +1101,8 @@
           "annual_rate_percent": "12.87",
           "daily_rate_percent": "0.03526027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2006-04-01",
@@ -999,7 +1110,8 @@
           "annual_rate_percent": "12.61",
           "daily_rate_percent": "0.03454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2006-01-01",
@@ -1007,7 +1119,8 @@
           "annual_rate_percent": "12.63",
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2005-10-01",
@@ -1015,7 +1128,8 @@
           "annual_rate_percent": "12.62",
           "daily_rate_percent": "0.03457534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2005-07-01",
@@ -1023,7 +1137,8 @@
           "annual_rate_percent": "12.68",
           "daily_rate_percent": "0.03473973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2005-04-01",
@@ -1031,7 +1146,8 @@
           "annual_rate_percent": "12.63",
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2005-01-01",
@@ -1039,7 +1155,8 @@
           "annual_rate_percent": "12.43",
           "daily_rate_percent": "0.03405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2004-10-01",
@@ -1047,7 +1164,8 @@
           "annual_rate_percent": "12.44",
           "daily_rate_percent": "0.03398907",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2004-07-01",
@@ -1055,7 +1173,8 @@
           "annual_rate_percent": "12.51",
           "daily_rate_percent": "0.03418033",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2004-04-01",
@@ -1063,7 +1182,8 @@
           "annual_rate_percent": "12.57",
           "daily_rate_percent": "0.03434426",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2004-01-01",
@@ -1071,7 +1191,8 @@
           "annual_rate_percent": "12.31",
           "daily_rate_percent": "0.03363388",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2003-10-01",
@@ -1079,7 +1200,8 @@
           "annual_rate_percent": "11.82",
           "daily_rate_percent": "0.03238357",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2003-07-01",
@@ -1087,7 +1209,8 @@
           "annual_rate_percent": "11.78",
           "daily_rate_percent": "0.03227397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2003-04-01",
@@ -1095,7 +1218,8 @@
           "annual_rate_percent": "11.75",
           "daily_rate_percent": "0.03219178",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2003-01-01",
@@ -1103,7 +1227,8 @@
           "annual_rate_percent": "11.84",
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2002-10-01",
@@ -1111,7 +1236,8 @@
           "annual_rate_percent": "11.96",
           "daily_rate_percent": "0.03276712",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2002-07-01",
@@ -1119,7 +1245,8 @@
           "annual_rate_percent": "11.84",
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2002-04-01",
@@ -1127,7 +1254,8 @@
           "annual_rate_percent": "11.31",
           "daily_rate_percent": "0.03098630",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2002-01-01",
@@ -1135,7 +1263,8 @@
           "annual_rate_percent": "11.28",
           "daily_rate_percent": "0.03090411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2001-10-01",
@@ -1143,7 +1272,8 @@
           "annual_rate_percent": "11.95",
           "daily_rate_percent": "0.03273973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2001-07-01",
@@ -1151,7 +1281,8 @@
           "annual_rate_percent": "11.89",
           "daily_rate_percent": "0.03257534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2001-04-01",
@@ -1159,7 +1290,8 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2001-01-01",
@@ -1167,7 +1299,8 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2000-10-01",
@@ -1175,7 +1308,8 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03786885",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2000-07-01",
@@ -1183,7 +1317,8 @@
           "annual_rate_percent": "14.00",
           "daily_rate_percent": "0.03825137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2000-04-01",
@@ -1191,7 +1326,8 @@
           "annual_rate_percent": "13.65",
           "daily_rate_percent": "0.03729508",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "2000-01-01",
@@ -1199,7 +1335,8 @@
           "annual_rate_percent": "13.08",
           "daily_rate_percent": "0.03573770",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "1999-10-01",
@@ -1207,7 +1344,8 @@
           "annual_rate_percent": "12.73",
           "daily_rate_percent": "0.03487671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "quarter_start": "1999-07-01",
@@ -1215,7 +1353,8 @@
           "annual_rate_percent": "12.72",
           "daily_rate_percent": "0.03484931",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         }
       ]
     },
@@ -1233,7 +1372,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -1244,7 +1384,8 @@
           "rate_percent": "15",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -1255,7 +1396,8 @@
           "rate_percent": "30",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -1266,7 +1408,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -1277,7 +1420,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1288,7 +1432,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1299,7 +1444,8 @@
           "rate_percent": "16",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1310,7 +1456,8 @@
           "rate_percent": "30",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1321,7 +1468,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1332,7 +1480,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1343,7 +1492,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1354,7 +1504,8 @@
           "rate_percent": "16",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1365,7 +1516,8 @@
           "rate_percent": "30",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1376,7 +1528,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1387,7 +1540,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1398,7 +1552,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1409,7 +1564,8 @@
           "rate_percent": "19",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1420,7 +1576,8 @@
           "rate_percent": "32.5",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1431,7 +1588,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1442,7 +1600,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1453,7 +1612,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1464,7 +1624,8 @@
           "rate_percent": "19",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1475,7 +1636,8 @@
           "rate_percent": "32.5",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1486,7 +1648,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1497,7 +1660,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1508,7 +1672,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1519,7 +1684,8 @@
           "rate_percent": "19",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1530,7 +1696,8 @@
           "rate_percent": "32.5",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1541,7 +1708,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1552,7 +1720,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1563,7 +1732,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1574,7 +1744,8 @@
           "rate_percent": "19",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1585,7 +1756,8 @@
           "rate_percent": "32.5",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1596,7 +1768,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1607,7 +1780,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
@@ -1618,7 +1792,8 @@
           "rate_percent": "0",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
@@ -1629,7 +1804,8 @@
           "rate_percent": "19",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
@@ -1640,7 +1816,8 @@
           "rate_percent": "32.5",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
@@ -1651,7 +1828,8 @@
           "rate_percent": "37",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2019-20",
@@ -1662,7 +1840,8 @@
           "rate_percent": "45",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -1673,7 +1852,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers; Medicare Levy Act 1986 s 3(1), compilation 53, which Act No. 58 of 2026 applies to 2025-26 and later years",
           "source_url": "https://www.legislation.gov.au/C2004A03351/latest/text",
-          "checked_at": "2026-11-17"
+          "checked_at": "2026-11-17",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1684,7 +1864,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1695,7 +1876,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2025/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1706,7 +1888,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2024/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1717,7 +1900,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2023/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1728,7 +1912,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2022/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -1739,7 +1924,8 @@
           "rate_percent": "",
           "notes": "Single, all other taxpayers",
           "source_url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2021/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         }
       ]
     },
@@ -1755,7 +1941,8 @@
           "maximum_sg_per_period": "32499.60",
           "notes": "Payday Super; qualifying earnings; SG at 12% derived",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -1764,7 +1951,8 @@
           "maximum_sg_per_period": "7500.00",
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -1773,7 +1961,8 @@
           "maximum_sg_per_period": "7483.05",
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -1782,7 +1971,8 @@
           "maximum_sg_per_period": "6849.70",
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -1791,7 +1981,8 @@
           "maximum_sg_per_period": "6323.10",
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -1800,7 +1991,8 @@
           "maximum_sg_per_period": "5892.00",
           "notes": "ATO Table 24",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -1816,7 +2008,8 @@
           "coefficient_a": "0.1500",
           "coefficient_b": "0.1500",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1825,7 +2018,8 @@
           "coefficient_a": "0.2084",
           "coefficient_b": "11.0185",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1834,7 +2028,8 @@
           "coefficient_a": "0.1790",
           "coefficient_b": "0.1066",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1843,7 +2038,8 @@
           "coefficient_a": "0.3227",
           "coefficient_b": "74.1674",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1852,7 +2048,8 @@
           "coefficient_a": "0.3200",
           "coefficient_b": "71.6508",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1861,7 +2058,8 @@
           "coefficient_a": "0.3900",
           "coefficient_b": "228.8816",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1870,7 +2068,8 @@
           "coefficient_a": "0.4700",
           "coefficient_b": "493.1893",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1879,7 +2078,8 @@
           "coefficient_a": "",
           "coefficient_b": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1888,7 +2088,8 @@
           "coefficient_a": "0.1500",
           "coefficient_b": "54.3462",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1897,7 +2098,8 @@
           "coefficient_a": "0.2500",
           "coefficient_b": "108.2135",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1906,7 +2108,8 @@
           "coefficient_a": "0.1700",
           "coefficient_b": "54.3473",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1915,7 +2118,8 @@
           "coefficient_a": "0.1790",
           "coefficient_b": "60.8377",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1924,7 +2128,8 @@
           "coefficient_a": "0.3227",
           "coefficient_b": "185.1935",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1933,7 +2138,8 @@
           "coefficient_a": "0.3200",
           "coefficient_b": "181.7319",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1942,7 +2148,8 @@
           "coefficient_a": "0.3900",
           "coefficient_b": "363.4627",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1951,7 +2158,8 @@
           "coefficient_a": "0.4700",
           "coefficient_b": "655.7704",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1960,7 +2168,8 @@
           "coefficient_a": "0.3000",
           "coefficient_b": "0.3000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1969,7 +2178,8 @@
           "coefficient_a": "0.3700",
           "coefficient_b": "181.7308",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "applies_from": "2026-07-01",
@@ -1978,7 +2188,8 @@
           "coefficient_a": "0.4500",
           "coefficient_b": "474.0385",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         }
       ]
     },
@@ -1995,7 +2206,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -2005,7 +2217,8 @@
           "base_repayment": "0",
           "rate_percent": "15",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -2015,7 +2228,8 @@
           "base_repayment": "9028",
           "rate_percent": "17",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2026-27",
@@ -2025,7 +2239,8 @@
           "base_repayment": "",
           "rate_percent": "10",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -2035,7 +2250,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -2045,7 +2261,8 @@
           "base_repayment": "0",
           "rate_percent": "15",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -2055,7 +2272,8 @@
           "base_repayment": "8700",
           "rate_percent": "17",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2025-26",
@@ -2065,7 +2283,8 @@
           "base_repayment": "",
           "rate_percent": "10",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2075,7 +2294,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2085,7 +2305,8 @@
           "base_repayment": "",
           "rate_percent": "1.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2095,7 +2316,8 @@
           "base_repayment": "",
           "rate_percent": "2.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2105,7 +2327,8 @@
           "base_repayment": "",
           "rate_percent": "2.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2115,7 +2338,8 @@
           "base_repayment": "",
           "rate_percent": "3.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2125,7 +2349,8 @@
           "base_repayment": "",
           "rate_percent": "3.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2135,7 +2360,8 @@
           "base_repayment": "",
           "rate_percent": "4.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2145,7 +2371,8 @@
           "base_repayment": "",
           "rate_percent": "4.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2155,7 +2382,8 @@
           "base_repayment": "",
           "rate_percent": "5.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2165,7 +2393,8 @@
           "base_repayment": "",
           "rate_percent": "5.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2175,7 +2404,8 @@
           "base_repayment": "",
           "rate_percent": "6.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2185,7 +2415,8 @@
           "base_repayment": "",
           "rate_percent": "6.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2195,7 +2426,8 @@
           "base_repayment": "",
           "rate_percent": "7.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2205,7 +2437,8 @@
           "base_repayment": "",
           "rate_percent": "7.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2215,7 +2448,8 @@
           "base_repayment": "",
           "rate_percent": "8.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2225,7 +2459,8 @@
           "base_repayment": "",
           "rate_percent": "8.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2235,7 +2470,8 @@
           "base_repayment": "",
           "rate_percent": "9.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2245,7 +2481,8 @@
           "base_repayment": "",
           "rate_percent": "9.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2024-25",
@@ -2255,7 +2492,8 @@
           "base_repayment": "",
           "rate_percent": "10.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2265,7 +2503,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2275,7 +2514,8 @@
           "base_repayment": "",
           "rate_percent": "1.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2285,7 +2525,8 @@
           "base_repayment": "",
           "rate_percent": "2.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2295,7 +2536,8 @@
           "base_repayment": "",
           "rate_percent": "2.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2305,7 +2547,8 @@
           "base_repayment": "",
           "rate_percent": "3.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2315,7 +2558,8 @@
           "base_repayment": "",
           "rate_percent": "3.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2325,7 +2569,8 @@
           "base_repayment": "",
           "rate_percent": "4.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2335,7 +2580,8 @@
           "base_repayment": "",
           "rate_percent": "4.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2345,7 +2591,8 @@
           "base_repayment": "",
           "rate_percent": "5.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2355,7 +2602,8 @@
           "base_repayment": "",
           "rate_percent": "5.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2365,7 +2613,8 @@
           "base_repayment": "",
           "rate_percent": "6.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2375,7 +2624,8 @@
           "base_repayment": "",
           "rate_percent": "6.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2385,7 +2635,8 @@
           "base_repayment": "",
           "rate_percent": "7.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2395,7 +2646,8 @@
           "base_repayment": "",
           "rate_percent": "7.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2405,7 +2657,8 @@
           "base_repayment": "",
           "rate_percent": "8.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2415,7 +2668,8 @@
           "base_repayment": "",
           "rate_percent": "8.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2425,7 +2679,8 @@
           "base_repayment": "",
           "rate_percent": "9.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2435,7 +2690,8 @@
           "base_repayment": "",
           "rate_percent": "9.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2023-24",
@@ -2445,7 +2701,8 @@
           "base_repayment": "",
           "rate_percent": "10.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2455,7 +2712,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2465,7 +2723,8 @@
           "base_repayment": "",
           "rate_percent": "1.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2475,7 +2734,8 @@
           "base_repayment": "",
           "rate_percent": "2.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2485,7 +2745,8 @@
           "base_repayment": "",
           "rate_percent": "2.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2495,7 +2756,8 @@
           "base_repayment": "",
           "rate_percent": "3.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2505,7 +2767,8 @@
           "base_repayment": "",
           "rate_percent": "3.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2515,7 +2778,8 @@
           "base_repayment": "",
           "rate_percent": "4.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2525,7 +2789,8 @@
           "base_repayment": "",
           "rate_percent": "4.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2535,7 +2800,8 @@
           "base_repayment": "",
           "rate_percent": "5.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2545,7 +2811,8 @@
           "base_repayment": "",
           "rate_percent": "5.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2555,7 +2822,8 @@
           "base_repayment": "",
           "rate_percent": "6.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2565,7 +2833,8 @@
           "base_repayment": "",
           "rate_percent": "6.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2575,7 +2844,8 @@
           "base_repayment": "",
           "rate_percent": "7.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2585,7 +2855,8 @@
           "base_repayment": "",
           "rate_percent": "7.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2595,7 +2866,8 @@
           "base_repayment": "",
           "rate_percent": "8.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2605,7 +2877,8 @@
           "base_repayment": "",
           "rate_percent": "8.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2615,7 +2888,8 @@
           "base_repayment": "",
           "rate_percent": "9.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2625,7 +2899,8 @@
           "base_repayment": "",
           "rate_percent": "9.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2022-23",
@@ -2635,7 +2910,8 @@
           "base_repayment": "",
           "rate_percent": "10.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2645,7 +2921,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2655,7 +2932,8 @@
           "base_repayment": "",
           "rate_percent": "1.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2665,7 +2943,8 @@
           "base_repayment": "",
           "rate_percent": "2.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2675,7 +2954,8 @@
           "base_repayment": "",
           "rate_percent": "2.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2685,7 +2965,8 @@
           "base_repayment": "",
           "rate_percent": "3.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2695,7 +2976,8 @@
           "base_repayment": "",
           "rate_percent": "3.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2705,7 +2987,8 @@
           "base_repayment": "",
           "rate_percent": "4.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2715,7 +2998,8 @@
           "base_repayment": "",
           "rate_percent": "4.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2725,7 +3009,8 @@
           "base_repayment": "",
           "rate_percent": "5.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2735,7 +3020,8 @@
           "base_repayment": "",
           "rate_percent": "5.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2745,7 +3031,8 @@
           "base_repayment": "",
           "rate_percent": "6.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2755,7 +3042,8 @@
           "base_repayment": "",
           "rate_percent": "6.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2765,7 +3053,8 @@
           "base_repayment": "",
           "rate_percent": "7.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2775,7 +3064,8 @@
           "base_repayment": "",
           "rate_percent": "7.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2785,7 +3075,8 @@
           "base_repayment": "",
           "rate_percent": "8.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2795,7 +3086,8 @@
           "base_repayment": "",
           "rate_percent": "8.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2805,7 +3097,8 @@
           "base_repayment": "",
           "rate_percent": "9.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2815,7 +3108,8 @@
           "base_repayment": "",
           "rate_percent": "9.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2021-22",
@@ -2825,7 +3119,8 @@
           "base_repayment": "",
           "rate_percent": "10.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2835,7 +3130,8 @@
           "base_repayment": "",
           "rate_percent": "0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2845,7 +3141,8 @@
           "base_repayment": "",
           "rate_percent": "1.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2855,7 +3152,8 @@
           "base_repayment": "",
           "rate_percent": "2.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2865,7 +3163,8 @@
           "base_repayment": "",
           "rate_percent": "2.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2875,7 +3174,8 @@
           "base_repayment": "",
           "rate_percent": "3.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2885,7 +3185,8 @@
           "base_repayment": "",
           "rate_percent": "3.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2895,7 +3196,8 @@
           "base_repayment": "",
           "rate_percent": "4.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2905,7 +3207,8 @@
           "base_repayment": "",
           "rate_percent": "4.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2915,7 +3218,8 @@
           "base_repayment": "",
           "rate_percent": "5.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2925,7 +3229,8 @@
           "base_repayment": "",
           "rate_percent": "5.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2935,7 +3240,8 @@
           "base_repayment": "",
           "rate_percent": "6.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2945,7 +3251,8 @@
           "base_repayment": "",
           "rate_percent": "6.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2955,7 +3262,8 @@
           "base_repayment": "",
           "rate_percent": "7.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2965,7 +3273,8 @@
           "base_repayment": "",
           "rate_percent": "7.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2975,7 +3284,8 @@
           "base_repayment": "",
           "rate_percent": "8.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2985,7 +3295,8 @@
           "base_repayment": "",
           "rate_percent": "8.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -2995,7 +3306,8 @@
           "base_repayment": "",
           "rate_percent": "9.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -3005,7 +3317,8 @@
           "base_repayment": "",
           "rate_percent": "9.5",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         },
         {
           "income_year": "2020-21",
@@ -3015,7 +3328,8 @@
           "base_repayment": "",
           "rate_percent": "10.0",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates",
-          "checked_at": "2026-11-14"
+          "checked_at": "2026-11-14",
+          "status": "legislated"
         }
       ]
     },
@@ -3030,7 +3344,8 @@
           "general_sg_rate_percent": "9.00",
           "notes": "Former ss 20 and 21 SGAA 1992 cover earlier years",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2013-07-01",
@@ -3038,7 +3353,8 @@
           "general_sg_rate_percent": "9.25",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2014-07-01",
@@ -3046,7 +3362,8 @@
           "general_sg_rate_percent": "9.50",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2021-07-01",
@@ -3054,7 +3371,8 @@
           "general_sg_rate_percent": "10.00",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2022-07-01",
@@ -3062,7 +3380,8 @@
           "general_sg_rate_percent": "10.50",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2023-07-01",
@@ -3070,7 +3389,8 @@
           "general_sg_rate_percent": "11.00",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2024-07-01",
@@ -3078,7 +3398,8 @@
           "general_sg_rate_percent": "11.50",
           "notes": "",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         },
         {
           "period_start": "2025-07-01",
@@ -3086,7 +3407,8 @@
           "general_sg_rate_percent": "12.00",
           "notes": "Final scheduled step; payday super from 2026-07-01 changed timing not the rate",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
-          "checked_at": "2026-11-13"
+          "checked_at": "2026-11-13",
+          "status": "legislated"
         }
       ]
     },
@@ -3105,7 +3427,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "Revenue NSW: $1.25 for every $100 with a minimum of $20; to $1600 the minimum applies",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3117,7 +3440,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "Revenue NSW: $1.25 for every $100; restated from $1600 so the $20 minimum is the base",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3129,7 +3453,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3141,7 +3466,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3153,7 +3479,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3165,7 +3492,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3177,7 +3505,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NSW",
@@ -3189,7 +3518,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "Premium duty: residential land only",
           "source_url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-VIC",
@@ -3201,7 +3531,8 @@
           "rule": "excess-to-dollar",
           "notes": "General (non-principal place of residence) rates for contracts from 1 July 2021; duty to the nearest whole dollar with 50 cents down (Duties Act 2000 (Vic) s 28(1))",
           "source_url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-VIC",
@@ -3213,7 +3544,8 @@
           "rule": "excess-to-dollar",
           "notes": "",
           "source_url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-VIC",
@@ -3225,7 +3557,8 @@
           "rule": "excess-to-dollar",
           "notes": "",
           "source_url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-VIC",
@@ -3237,7 +3570,8 @@
           "rule": "whole-value-to-dollar",
           "notes": "5.5% of the whole dutiable value",
           "source_url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-VIC",
@@ -3249,7 +3583,8 @@
           "rule": "excess-to-dollar",
           "notes": "Premium rate over $2 million",
           "source_url": "https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-QLD",
@@ -3261,7 +3596,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "QRO: earlier rates apply to transactions dated before 21 September 2012",
           "source_url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-QLD",
@@ -3273,7 +3609,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-QLD",
@@ -3285,7 +3622,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-QLD",
@@ -3297,7 +3635,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-QLD",
@@ -3309,7 +3648,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-WA",
@@ -3321,7 +3661,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "General rate; WA gives earlier rates on request for transactions before 2 July 2014",
           "source_url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-WA",
@@ -3333,7 +3674,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-WA",
@@ -3345,7 +3687,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-WA",
@@ -3357,7 +3700,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-WA",
@@ -3369,7 +3713,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3381,7 +3726,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "RevenueSA conveyance rates; its rates chart runs from 5 September 2002",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3393,7 +3739,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3405,7 +3752,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3417,7 +3765,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3429,7 +3778,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3441,7 +3791,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3453,7 +3804,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3465,7 +3817,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-SA",
@@ -3477,7 +3830,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3489,7 +3843,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "$50 on a dutiable value up to $3000",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3501,7 +3856,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3513,7 +3869,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3525,7 +3882,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3537,7 +3895,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3549,7 +3908,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-TAS",
@@ -3561,7 +3921,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3573,7 +3934,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "DI2026-155 Table 2: a transaction that is not an eligible owner occupier transaction",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3585,7 +3947,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3597,7 +3960,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3609,7 +3973,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3621,7 +3986,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3633,7 +3999,8 @@
           "rule": "excess-rounded-up-to-100",
           "notes": "",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-ACT",
@@ -3645,7 +4012,8 @@
           "rule": "whole-value",
           "notes": "A flat $4.54 per $100 of the whole dutiable amount",
           "source_url": "https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NT",
@@ -3657,7 +4025,8 @@
           "rule": "nt-formula",
           "notes": "Schedule 1 clause 1(2)(a): D = (0.06571441 x V squared) + 15V where V is the dutiable value divided by 1000; in force at 1 July 2025",
           "source_url": "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NT",
@@ -3669,7 +4038,8 @@
           "rule": "whole-value",
           "notes": "Schedule 1 clause 1(2)(b): more than $525000 and less than $3 million",
           "source_url": "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NT",
@@ -3681,7 +4051,8 @@
           "rule": "whole-value",
           "notes": "Schedule 1 clause 1(2)(c): $3 million or more and less than $5 million",
           "source_url": "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         },
         {
           "jurisdiction": "AU-NT",
@@ -3693,9 +4064,513 @@
           "rule": "whole-value",
           "notes": "Schedule 1 clause 1(2)(d): $5 million or more",
           "source_url": "https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978",
-          "checked_at": "2026-11-15"
+          "checked_at": "2026-11-15",
+          "status": "legislated"
         }
       ]
     }
-  ]
+  ],
+  "announced_measures": {
+    "table": "announced-not-yet-law",
+    "page": "https://duguid.com.au/rates/announced-not-yet-law/",
+    "csv": "https://duguid.com.au/rates/announced-not-yet-law/announced-measures.csv",
+    "checks": [
+      {
+        "checked_at": "2026-11-20",
+        "row_count": 15
+      },
+      {
+        "checked_at": "2026-11-13",
+        "row_count": 12
+      }
+    ],
+    "rows": [
+      {
+        "measure": "Electric car discount: changes to the FBT treatment of electric cars",
+        "announced_in": "Budget 2026-27",
+        "start": "1 April 2027",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 4) Bill 2026",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/electric-car-discount-more-sustainable-fbt-treatment-of-electric-cars",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Schedule 5 of the Bill is headed 'Phased changes to the FBT electric car exemption'.",
+        "bill_stage": "Second reading moved in the Senate 16 November 2026",
+        "stage_date": "2026-11-16",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566"
+      },
+      {
+        "measure": "Global minimum tax (Pillar Two): side-by-side package",
+        "announced_in": "Budget 2026-27",
+        "start": "1 January 2026",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/international/implementation-of-a-global-minimum-tax-and-a-domestic-minimum-tax",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "No bill identified in the material checked",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Foreign resident CGT regime: transitional arrangements",
+        "announced_in": "Budget 2026-27",
+        "start": "First quarter after Royal Assent",
+        "status": "legislated",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/strengthening-the-foreign-resident-cgt-regime",
+        "source_url": "https://www.legislation.gov.au/C2026A00086/latest/text",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. The ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026; the Federal Register gives assent on 15 September 2026 (C2026A00086). The ATO summary, last updated 2 November 2026, still showed TBD on 4 November 2026.",
+        "bill_stage": "Act No. 86 of 2026, Royal Assent 15 September 2026",
+        "stage_date": "2026-09-15",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00086/latest/text"
+      },
+      {
+        "measure": "Foreign investment: extending the ban on foreign purchases of established dwellings",
+        "announced_in": "Budget 2026-27",
+        "start": "1 April 2027",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/international/banning-foreign-purchases-of-established-dwellings",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "No bill identified in the material checked",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Modernising private health",
+        "announced_in": "Budget 2026-27",
+        "start": "1 April 2027",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Bill 2026 [No. 2]",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7564",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Second reading moved in the House 15 October 2026",
+        "stage_date": "2026-10-15",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7564"
+      },
+      {
+        "measure": "Supporting philanthropy: deductible gift recipients",
+        "announced_in": "Budget 2026-27",
+        "start": "Various",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "No bill identified in the material checked",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Better targeting the R&D Tax Incentive",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2028",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 4) Bill 2026",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-better-targeting-the-research-and-development-tax-incentive",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Schedule 2 of the Bill is headed 'Better targeting the Research and Development Tax Incentive'.",
+        "bill_stage": "Second reading moved in the Senate 16 November 2026",
+        "stage_date": "2026-11-16",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566"
+      },
+      {
+        "measure": "Expanding venture capital incentives",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2027",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 4) Bill 2026",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-expanding-venture-capital-incentives",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Schedule 3 of the Bill is headed 'Venture capital tax incentives'.",
+        "bill_stage": "Second reading moved in the Senate 16 November 2026",
+        "stage_date": "2026-11-16",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566"
+      },
+      {
+        "measure": "Minimum tax on discretionary trusts",
+        "announced_in": "Budget 2026-27",
+        "start": "Various (minimum tax 1 July 2028; restructure roll-over 1 July 2027)",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 3) Bill 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7554",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Parliament's summaries of both bills give a 30 per cent minimum tax on the net income of discretionary trusts from 1 July 2028; the ATO measure page gives restructure roll-over relief from 1 July 2027. The explanatory memorandum applies the minimum tax to income years starting on or after 1 July 2028 (paragraph 1.98) and gives the roll-over for 3 years from 1 July 2027 (paragraph 2.1). The rates bill's page (bId r7555) shows the same stages.",
+        "bill_stage": "Second reading moved in the Senate 16 November 2026. The Senate Economics Legislation Committee reported 13 November 2026.",
+        "stage_date": "2026-11-16",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7554"
+      },
+      {
+        "measure": "Loss refundability for small start-up companies (beyond the carry-back)",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2028",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-loss-refundability-reforms-for-businesses-and-start-ups",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "No bill identified in the material checked",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Dynamic PAYG instalments",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2027",
+        "status": "announced",
+        "ato_status": "ATO-reported bill",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 4) Bill 2026",
+        "royal_assent": "",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/dynamic-pay-as-you-go-instalments-making-tax-simpler-for-businesses",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Schedule 4 of the Bill is headed 'PAYG monthly instalments'.",
+        "bill_stage": "Second reading moved in the Senate 16 November 2026",
+        "stage_date": "2026-11-16",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7566"
+      },
+      {
+        "measure": "Law reform to tackle fraud against the tax system",
+        "announced_in": "Budget 2026-27",
+        "start": "Royal Assent",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://consult.treasury.gov.au/c2026-812389",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. Treasury's consultation paper covers 2026-27 Budget measures to recover tax debts from tax intermediaries who commit fraud, pause and waive the debts of their victims and extend garnishee notices to jointly held assets; it does not use the ATO's measure title.",
+        "bill_stage": "Treasury consultation on the design of the law opened 14 October 2026 (closes 27 November 2026)",
+        "stage_date": "2026-10-14",
+        "stage_source_url": "https://consult.treasury.gov.au/c2026-812389"
+      },
+      {
+        "measure": "OECD Crypto Asset Reporting Framework and domestic reporting",
+        "announced_in": "MYEFO 2025-26",
+        "start": "1 January 2027",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://consult.treasury.gov.au/c2026-813391",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Exposure draft released for Treasury consultation 15 October 2026 (closed 28 October 2026)",
+        "stage_date": "2026-10-15",
+        "stage_source_url": "https://consult.treasury.gov.au/c2026-813391"
+      },
+      {
+        "measure": "Tax treaties with Ukraine and Croatia",
+        "announced_in": "MYEFO 2025-26",
+        "start": "To be determined",
+        "status": "announced",
+        "ato_status": "TBD",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "No bill identified in the material checked",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Supporting philanthropy",
+        "announced_in": "MYEFO 2025-26",
+        "start": "Various",
+        "status": "announced",
+        "ato_status": "Various",
+        "legislation": "",
+        "royal_assent": "",
+        "ato_measure_url": "",
+        "source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament",
+        "checked_at": "2026-11-20",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately. The package's components were not identified; one may already be law or in an instrument.",
+        "bill_stage": "Components not identified; legislative stage not established",
+        "stage_date": "",
+        "stage_source_url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_before_Parliament"
+      },
+      {
+        "measure": "Negative gearing and CGT discount reform",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2027",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: later application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026",
+        "royal_assent": "26 June 2026",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax",
+        "source_url": "https://www.legislation.gov.au/C2026A00049/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and C2026A00049 schedules 1 and 2",
+        "application_note": "Negative gearing: 2027-28 application; s 26-155(2)(a), (3) ownership-interest exception before 7:30 pm ACT legal time on 12 May 2026, using contract date. Other exceptions apply. CGT has separate transition rules. The ATO summary, last updated 9 November 2026, also lists the Treasury Laws Amendment (Tax Reform No. 3) Bill 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026 against this measure; Parliament's summary says the No. 3 Bill would amend the negative gearing provisions in relation to new residential dwellings and dwellings that support affordable housing. Not law; check its stage.",
+        "bill_stage": "Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026",
+        "stage_date": "2026-06-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00049/latest/"
+      },
+      {
+        "measure": "Working Australians Tax Offset",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2027",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: later application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026",
+        "royal_assent": "26 June 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00049/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026",
+        "stage_date": "2026-06-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00049/latest/"
+      },
+      {
+        "measure": "Boosting the Low Income Superannuation Tax Offset",
+        "announced_in": "MYEFO 2025-26",
+        "start": "1 July 2027",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: later application",
+        "legislation": "Treasury Laws Amendment (Building a Stronger and Fairer Super System) Act 2026 and Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026",
+        "royal_assent": "13 March 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00008/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 8 of 2026 and Act No. 9 of 2026, Royal Assent 13 March 2026",
+        "stage_date": "2026-03-13",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00008/latest/"
+      },
+      {
+        "measure": "$1,000 instant tax deduction for work-related expenses",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2026",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026",
+        "royal_assent": "26 June 2026",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/",
+        "source_url": "https://www.legislation.gov.au/C2026A00049/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and C2026A00049 schedule 4 Part 1 item 17; inserted s 25-130",
+        "application_note": "Resident individual with assessable labour income; lesser of $1,000 and that income, reduced by specified work-related deductions, not below zero. Section 25-130(3) exceptions apply.",
+        "bill_stage": "Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026",
+        "stage_date": "2026-06-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00049/latest/"
+      },
+      {
+        "measure": "Instant asset write-off",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2026",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 2) Act 2026",
+        "royal_assent": "26 August 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00071/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 71 of 2026, Royal Assent 26 August 2026",
+        "stage_date": "2026-08-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00071/latest/"
+      },
+      {
+        "measure": "Tax loss carry-back",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2026",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 2) Act 2026",
+        "royal_assent": "26 August 2026",
+        "ato_measure_url": "https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-tax-loss-carry-back",
+        "source_url": "https://www.legislation.gov.au/C2026A00071/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 71 of 2026, Royal Assent 26 August 2026",
+        "stage_date": "2026-08-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00071/latest/"
+      },
+      {
+        "measure": "Medicare levy low-income threshold increase",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2025",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Delivering an Efficient and Trusted Tax System) Act 2026",
+        "royal_assent": "30 June 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00058/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 58 of 2026, Royal Assent 30 June 2026",
+        "stage_date": "2026-06-30",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00058/latest/"
+      },
+      {
+        "measure": "Better Targeted Superannuation Concessions: practical changes",
+        "announced_in": "MYEFO 2025-26",
+        "start": "1 July 2026",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Building a Stronger and Fairer Super System) Act 2026 and Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026",
+        "royal_assent": "13 March 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00008/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 8 of 2026 and Act No. 9 of 2026, Royal Assent 13 March 2026",
+        "stage_date": "2026-03-13",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00008/latest/"
+      },
+      {
+        "measure": "Temporary reduction of fuel excise and the heavy vehicle road user charge",
+        "announced_in": "Budget 2026-27",
+        "start": "1 April 2026",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Fuel Excise Relief No. 2) Act 2026 and Fuel Tax (Road User Charge) Determination 2026",
+        "royal_assent": "30 June 2026 (Act); Determination registered 25 June 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00059/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 59 of 2026, Royal Assent 30 June 2026; F2026L00789 registered 25 June 2026",
+        "stage_date": "2026-06-30",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00059/latest/"
+      },
+      {
+        "measure": "Enhancing Pacific engagement",
+        "announced_in": "Budget 2026-27",
+        "start": "1 July 2025",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Treasury Laws Amendment (Tax Reform No. 2) Act 2026",
+        "royal_assent": "26 August 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00071/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 71 of 2026, Royal Assent 26 August 2026",
+        "stage_date": "2026-08-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00071/latest/"
+      },
+      {
+        "measure": "Combatting illicit tobacco",
+        "announced_in": "Budget 2026-27",
+        "start": "Royal Assent",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Combatting Illicit Tobacco Act 2026",
+        "royal_assent": "26 August 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/C2026A00082/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "Act No. 82 of 2026, Royal Assent 26 August 2026",
+        "stage_date": "2026-08-26",
+        "stage_source_url": "https://www.legislation.gov.au/C2026A00082/latest/"
+      },
+      {
+        "measure": "Income tax exemption for international sporting events",
+        "announced_in": "MYEFO 2025-26",
+        "start": "1 July 2025",
+        "status": "legislated",
+        "ato_status": "ATO-reported legislation: earlier application",
+        "legislation": "Income Tax Assessment (1997 Act) Amendment (Income Tax Exemption) Regulations 2026",
+        "royal_assent": "registered 26 June 2026",
+        "ato_measure_url": "",
+        "source_url": "https://www.legislation.gov.au/F2026L00831/latest/",
+        "checked_at": "2026-11-13",
+        "status_source_url": "https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy",
+        "review_scope": "ATO summary and the stage source in stage_source_url; not a search of every draft or instrument",
+        "application_note": "Check eligibility, commencement, application and transition provisions separately",
+        "bill_stage": "F2026L00831, registered 26 June 2026; automatically repealed 17 September 2026 under s 48A of the Legislation Act 2003",
+        "stage_date": "2026-06-26",
+        "stage_source_url": "https://www.legislation.gov.au/F2026L00831/latest/"
+      }
+    ]
+  }
 }

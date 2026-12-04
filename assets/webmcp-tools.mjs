@@ -7,19 +7,34 @@ import { businessCohortBTools } from './webmcp-business-b.mjs';
 import { businessCohortCTools } from './webmcp-business-c.mjs';
 import { businessCohortDTools } from './webmcp-business-d.mjs';
 import { businessCohortETools } from './webmcp-business-e.mjs';
+import { businessS6Tools, statementSchema, statementCall } from './webmcp-business-s6.mjs';
+import { businessS8Tools } from './webmcp-business-s8.mjs';
+import { stateDutyTools } from './webmcp-state-duties.mjs';
 import { casualOvertimeTool } from './webmcp-casual-overtime.mjs';
 import { contractorEmployeeTool } from './webmcp-contractor-employee.mjs';
+import { esicTool, vacancyFeeTool } from './webmcp-esic-vacancy.mjs';
+import { cgtParcelsTool } from './webmcp-cgt-parcels.mjs';
 import { paydayCashflowTool } from './webmcp-payday-cashflow.mjs';
+import { portableLslLevyTool } from './webmcp-portable-lsl-levy.mjs';
 import { taxInvoiceTools } from './webmcp-tax-invoice.mjs';
 import { businessS1Tools } from './webmcp-business-s1.mjs';
 import { businessCohortFTools } from './webmcp-business-f.mjs';
 import { cryptoCgtTool } from './webmcp-crypto-cgt.mjs';
+import { nonResidentWithholdingTool } from './webmcp-non-resident-withholding.mjs';
+import { endorsementReviewTool } from './webmcp-endorsement-review.mjs';
+import { identifierCheckTool } from './webmcp-abn-acn-check.mjs';
 import {
   concessionalCatchUpTool, fhssTool, governmentSuperTool, lumpSumArrearsTool, studyLoanTool, workExpensesTool,
 } from './webmcp-individual-more.mjs';
 import { pensionMinimumTool, transferBalanceTool } from './webmcp-individual-retirement.mjs';
 import { residencyDaysTool } from './webmcp-individual-residency.mjs';
 import { lodgmentRequiredTool } from './webmcp-individual-lodgment.mjs';
+import { dbIncomeCapTool } from './webmcp-individual-db-income-cap.mjs';
+import { foreignPensionTool } from './webmcp-individual-foreign-pension.mjs';
+import { scholarshipTool } from './webmcp-individual-scholarship.mjs';
+import { crystallisationTool } from './webmcp-individual-crystallisation.mjs';
+import { helpIndexationTool } from './webmcp-individual-help.mjs';
+import { essDiscountTool } from './webmcp-individual-ess.mjs';
 
 // WebMCP tool descriptors for the site's calculators. Each tool calls the same module
 // function as its page's form, reads nothing from the form and sends nothing anywhere.
@@ -32,21 +47,23 @@ import { lodgmentRequiredTool } from './webmcp-individual-lodgment.mjs';
 /** The patterns string inputs must match. A schema carries each one as its `source`. */
 const PATTERNS = {
   fraction: POSITIVE_FRACTION,
-  amount: /^\d{1,9}(?:\.\d{1,2})?$/,
-  percent: /^\d{1,3}(?:\.\d{1,2})?$/,
-  rate: /^\d{1,3}(?:\.\d{1,4})?$/,
-  cost: /^\d{1,10}(?:\.\d{1,2})?$/,
-  life: /^(?:\d{1,3}(?:\.\d{1,4})?|(?:\d{1,3} )?\d{1,2}\/\d{1,2})$/,
+  amount: /^\d{1,9}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  percent: /^\d{1,3}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  rate: /^\d{1,3}(?:\.\d{1,4})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  cost: /^\d{1,10}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  life: /^(?:\d{1,3}(?:\.\d{1,4})?|(?:\d{1,3} )?\d{1,2}\/\d{1,2})$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   date: /^\d{4}-\d{2}-\d{2}$/,
   month: /^\d{4}-(?:0[1-9]|1[0-2])$/,
-  share: /^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/,
-  quantity: /^\d{1,12}(?:\.\d{1,4})?$/,
-  units: /^\d{1,13}(?:\.\d{1,6})?$/,
-  consumption: /^\d{1,3}(?:\.\d{1,6})?$/,
+  share: /^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  quantity: /^\d{1,12}(?:\.\d{1,4})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  units: /^\d{1,13}(?:\.\d{1,6})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  consumption: /^\d{1,3}(?:\.\d{1,6})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   incomeYear: /^\d{4}-\d{2}$/,
   signedCost: /^-?\d{1,10}$|^-?\d{1,10}\.\d{1,2}$/,
   trillionCost: /^\d{1,13}$|^\d{1,13}\.\d{1,2}$/,
+  signedNilTrillionCost: /^(?:\d{1,13}(?:\.\d{1,2})?|-0{1,13}(?:\.0{1,2})?)$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   signedTrillionCost: /^-?\d{1,13}$|^-?\d{1,13}\.\d{1,2}$/,
+  identifier: /^[0-9 ]{1,40}$/,
 };
 
 /**
@@ -57,7 +74,7 @@ const PATTERNS = {
  */
 
 /** @param {keyof typeof PATTERNS} kind @param {string} description @returns {Schema} */
-const text = (kind, description) => ({ type: 'string', pattern: PATTERNS[kind].source, description });
+const text = (kind, description) => ({ type: 'string', pattern: PATTERNS[kind].source, description }); // eslint-disable-line security/detect-object-injection -- kind is one of the PATTERNS names
 
 /** @param {string[]} values @param {string} description @returns {Schema} */
 const choice = (values, description) => ({ type: 'string', enum: values, description });
@@ -82,10 +99,11 @@ function checked(value, schema, name) {
     for (const key of schema.required ?? []) {
       if (!Object.hasOwn(value, key)) throw new Error(`${key} is required.`);
     }
-    for (const [key, item] of Object.entries(value)) checked(item, properties[key], key);
+    for (const [key, item] of Object.entries(value)) checked(item, properties[key], key); // eslint-disable-line security/detect-object-injection -- key is an own key of the input being checked
   } else if (schema.type === 'array') {
-    if (!Array.isArray(value) || value.length > (schema.maxItems ?? 0)) {
-      throw new Error(`${name} must be a list of at most ${schema.maxItems} items.`);
+    const limit = schema.maxItems ?? 0;
+    if (!Array.isArray(value) || value.length > limit) {
+      throw new Error(`${name} must be a list of at most ${limit} items.`);
     }
     for (const item of value) checked(item, /** @type {Schema} */ (schema.items), name);
   } else if (schema.type === 'boolean') {
@@ -204,8 +222,8 @@ const financeTool = ({ financeSchedule, interestByIncomeYear }, hirePurchase) =>
   run({ solve, amount = '', annualRate = '', payments, payment = '', balloon = '0', balloonKind = 'amount', frequency = 'monthly',
     timing = 'arrears', startDate }) {
     const given = /** @type {Record<string, unknown>} */ ({ amount, annualRate, payments, payment });
-    for (const key of FINANCE_NEEDS[/** @type {keyof typeof FINANCE_NEEDS} */ (solve)]) {
-      if (given[key] === '' || given[key] === undefined) throw new Error(`${key} is required to work out the ${solve}.`);
+    for (const key of FINANCE_NEEDS[/** @type {keyof typeof FINANCE_NEEDS} */ (solve)]) { // eslint-disable-line security/detect-object-injection -- key is one of the names FINANCE_NEEDS lists for this solve
+      if (given[key] === '' || given[key] === undefined) throw new Error(`${key} is required to work out the ${solve}.`); // eslint-disable-line security/detect-object-injection -- key is one of the names FINANCE_NEEDS lists for this solve
     }
     const terms = { solve, amount, rate: annualRate, payments: payments === undefined ? '' : String(payments), payment, balloon,
       balloonKind, frequency, timing, start: startDate };
@@ -288,15 +306,19 @@ const breakEvenTool = (breakEven) => tool({
   },
 });
 
-/** @param {typeof import('./business-calculators.mjs').companyTax} companyTax */
-const companyTaxTool = (companyTax) => tool({
+/** @param {typeof import('./business-calculators.mjs').companyTax} companyTax
+ * @param {typeof import('./business-calculators.mjs').companyTaxStatement} companyTaxStatement */
+const companyTaxTool = (companyTax, companyTaxStatement) => tool({
   name: 'calculate_company_tax',
   title: 'Company tax and franking calculator',
   description: 'An Australian company\'s tax rate (25% for a base rate entity under section 23AA of the Income Tax Rates Act 1986, '
     + 'otherwise 30%) and tax in AUD for an income year from 2021-22, its corporate tax rate for imputation purposes from the '
     + 'previous year\'s figures (25% for a company new this year), the maximum franking credit on a dividend, the credit at the '
     + 'franking percentage, rounded down to the cent, and an Australian resident individual shareholder\'s tax on the grossed-up '
-    + 'dividend less the franking tax offset: positive is tax to pay, negative a refund. It does not work out turnover or passive income.',
+    + 'dividend less the franking tax offset: positive is tax to pay, negative a refund. It does not work out turnover or passive income. '
+    + 'With returnStatement it also works the company tax return calculation statement for 2021-22 to 2026-27 (ITAA 1997 ss 36-10 and 36-17, '
+    + 'stated loss test outcomes under ss 165-10 to 165-15, labels A to S) and the Division 160 loss carry back tax offset for claim years '
+    + '2021-22, 2022-23 and 2026-27 only; its label A must equal taxableIncome.',
   inputSchema: record({
     turnover: text('cost', 'Aggregated turnover for the year, connected entities and affiliates included, in AUD with at most 2 decimal places.'),
     assessableIncome: text('cost', 'Assessable income for the year in AUD with at most 2 decimal places.'),
@@ -309,6 +331,7 @@ const companyTaxTool = (companyTax) => tool({
     dividend: text('cost', 'Dividend paid in AUD with at most 2 decimal places.'),
     frankingPercent: text('percent', 'Franking percentage, 0 to 100, with at most 2 decimal places.'),
     marginalRate: text('percent', 'Shareholder\'s marginal tax rate with any Medicare levy, in per cent, 0 to 100.'),
+    returnStatement: statementSchema(TOOL_KIT),
   }, ['turnover', 'assessableIncome', 'passiveIncome', 'taxableIncome', 'existedLastYear', 'dividend', 'frankingPercent', 'marginalRate']),
   run(input) {
     const { previousTurnover = '0', previousAssessableIncome = '0', previousPassiveIncome = '0' } = input;
@@ -316,7 +339,13 @@ const companyTaxTool = (companyTax) => tool({
       taxable: input.taxableIncome, existed: input.existedLastYear,
       prior: { turnover: previousTurnover, assessable: previousAssessableIncome, passive: previousPassiveIncome },
       dividend: input.dividend, franking: input.frankingPercent, marginal: input.marginalRate });
+    const statement = input.returnStatement === undefined ? null
+      : companyTaxStatement(statementCall(input.returnStatement, input));
+    if (statement && Number(statement.calculation_statement.A) !== Number(input.taxableIncome)) {
+      throw new Error(`taxableIncome must equal the statement's taxable income (label A), ${statement.calculation_statement.A}.`);
+    }
     return {
+      ...(statement ? { returnStatement: statement } : {}),
       baseRateEntity: r.entity === 'base-rate', taxRatePercent: r.rate, tax: dollars(r.tax), imputationRatePercent: r.imputationRate,
       maximumFrankingCredit: dollars(r.maximum), frankingCredit: dollars(r.credit), grossedUpDividend: dollars(r.grossedUp),
       shareholderTax: dollars(r.shareholderTax), shareholderNet: dollars(r.net), currency: 'AUD',
@@ -539,7 +568,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
   }, ['year', 'lines']),
   run({ year, lines, smallClaimant, ratePeriod, returnDate }) {
     const r = fuelTaxCredits({ year, lines: lines.map((/** @type {Record<string, string>} */ line) => Object.fromEntries(Object.entries(line)
-      .map(([key, value]) => [FTC_FIELDS[/** @type {keyof typeof FTC_FIELDS} */ (key)] ?? key, value]))),
+      .map(([key, value]) => [FTC_FIELDS[/** @type {keyof typeof FTC_FIELDS} */ (key)] ?? key, value]))), // eslint-disable-line security/detect-object-injection -- key is looked up in a fixed field table
     ...(smallClaimant === undefined ? {} : { small_claimant: smallClaimant }), ...(ratePeriod ? { rate_at_period_end: ratePeriod } : {}),
     ...(returnDate ? { return_date: returnDate } : {}) });
     return {
@@ -564,7 +593,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'vehicleClass' | 'wineEqualisationTax' | 'WET_YEARS'
  *   | 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool' | 'capitalWorks' | 'POOL_YEARS'
  *   | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG' | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES'
- *   | 'paygInstalment' | 'payrollTax' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS' | 'salaryDividend' | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'
+ *   | 'paygInstalment' | 'payrollTax' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS' | 'payrollTaxMonthly' | 'PAYROLL_MONTHLY_YEARS' | 'PAYROLL_MONTHLY_PLACES' | 'PAYROLL_MONTHLY_MONTHS' | 'payrollTaxReconcile' | 'PAYROLL_RECONCILE_PLACES' | 'PAYROLL_RECONCILE_YEARS' | 'salaryDividend' | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost'
  *   | 'capitalGain' | 'cgtConcessions' | 'pcgRisk' | 'pcgAllocation' | 'psiDetermination' | 'RENTAL_YEARS'
  *   | 'rentalProperty' | 'SBT_YEARS' | 'superBenefitTax' | 'SWH_FIRST_DAY' | 'superWithholding' | 'DASP_YEARS'
  *   | 'daspTax' | 'unusedLeave' | 'WC_SCHEMES' | 'workersCompensation'
@@ -573,18 +602,35 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'rdTaxOffset' | 'RD_YEARS' | 'gstAdjustment' | 'percentFraction' | 'GST_WORKSHEETS' | 'GST_ADJUSTMENT_YEARS' | 'gstCorrection'
  *   | 'GST_CORRECTION_YEARS'
  *   | 'helpToBuy' | 'HELP_TO_BUY_YEARS' | 'HELP_TO_BUY_AREAS' | 'HELP_TO_BUY_FACTS'
+ *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
+ *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'jobseekerPayment' | 'JOBSEEKER_YEARS' | 'JOBSEEKER_FACTS' | 'JOBSEEKER_SITUATIONS' | 'JOBSEEKER_PARTNERS'
  *   | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany' | 'SOLE_TRADER_COMPANY_YEARS' | 'casualOvertime'
  *   | 'contractorEmployee' | 'CONTRACTOR_YEARS' | 'paydayCashflow' | 'taxInvoice' | 'TREATMENTS' | 'MAX_LINES'
  *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
  *   | 'gstFoodRetailer' | 'GST_FOOD_METHODS' | 'GST_FOOD_YEARS'
  *   | 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS' | 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'
  *   | 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'
+ *   | 'businessCapitalExpenditure' | 'BLACKHOLE_YEARS'
+ *   | 'companyTaxStatement' | 'fbtReturn' | 'ITEM_23' | 'FBT_EMPLOYER_KINDS'
+ *   | 'fbtInstalment' | 'FBT_REASONS'
  *   | 'instantAssetWriteOff' | 'IAWO_YEARS' | 'leaveProvisions' | 'LEAVE_YEARS'
  *   | 'smsfTax' | 'SMSF_YEARS'
  *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
  *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS' | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
- *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
+ *   | 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'
+ *   | 'rentAssistance' | 'RENT_ASSISTANCE_YEARS' | 'RENT_ASSISTANCE_SITUATIONS' | 'RENT_ASSISTANCE_FACTS'
+ *   | 'ftbPartB' | 'FTB_PART_B_YEARS'
+ *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
+ *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS' | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
+ *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'
+ *   | 'foreignResidentWithholding' | 'FRCGW_YEARS' | 'partnershipNetIncome' | 'trustLossTests'
+ *   | 'motorVehicleDuty' | 'insuranceDuty' | 'INSURANCE_CLASSES' | 'vicPropertyTaxes'
+ *   | 'nonResidentWithholding' | 'NRW_YEARS'
+ *   | 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS' | 'identifierCheck' | 'IDENTIFIER_KINDS'
+ *   | 'esic' | 'ESIC_YEARS' | 'residentialVacancyFee' | 'RVF_YEARS' | 'portableLslLevy' | 'PLSL_YEARS'
+ *   | 'cgtParcels'>} calculate */
 export function calculatorTools(calculate) {
   return {
     gst: gstTool(calculate.gst),
@@ -593,7 +639,7 @@ export function calculatorTools(calculate) {
     'hire-purchase': financeTool(calculate, true),
     lease: leaseTool(calculate.lease),
     'break-even': breakEvenTool(calculate.breakEven),
-    'company-tax': companyTaxTool(calculate.companyTax),
+    'company-tax': companyTaxTool(calculate.companyTax, calculate.companyTaxStatement),
     'foreign-surcharge': foreignSurchargeTool(calculate),
     'long-service-leave': longServiceLeaveTool(calculate.longServiceLeave),
     'fuel-tax-credits': fuelTaxCreditsTool(calculate.fuelTaxCredits),
@@ -603,13 +649,23 @@ export function calculatorTools(calculate) {
     ...businessCohortCTools(TOOL_KIT, calculate),
     ...businessCohortDTools(TOOL_KIT, calculate),
     ...businessCohortETools(TOOL_KIT, calculate),
+    ...businessS6Tools(TOOL_KIT, calculate),
+    ...businessS8Tools(TOOL_KIT, calculate),
     'casual-overtime': casualOvertimeTool(TOOL_KIT, calculate.casualOvertime),
     'contractor-employee': contractorEmployeeTool(TOOL_KIT, calculate),
+    'cgt-parcels': cgtParcelsTool(TOOL_KIT, calculate.cgtParcels),
     'payday-cashflow': paydayCashflowTool(TOOL_KIT, calculate.paydayCashflow),
     ...taxInvoiceTools(TOOL_KIT, calculate),
     ...businessS1Tools(TOOL_KIT, calculate),
     ...businessCohortFTools(TOOL_KIT, calculate),
     'crypto-cgt': cryptoCgtTool(TOOL_KIT, calculate.cryptoCgt, calculate.CRYPTO_CGT_YEARS),
+    ...stateDutyTools(TOOL_KIT, calculate),
+    'non-resident-withholding': nonResidentWithholdingTool(TOOL_KIT, calculate),
+    'endorsement-review': endorsementReviewTool(TOOL_KIT, calculate),
+    'abn-acn-check': identifierCheckTool(TOOL_KIT, calculate),
+    esic: esicTool(TOOL_KIT, calculate),
+    'residential-vacancy-fee': vacancyFeeTool(TOOL_KIT, calculate),
+    'portable-lsl-levy': portableLslLevyTool(TOOL_KIT, calculate),
   };
 }
 
@@ -700,7 +756,7 @@ export function levyTools({ computeEntry, levyCents }) {
         const result = computeEntry({
           ...fields, bonuses: bonuses.map((/** @type {{amount: string, frequency: string}} */ b) => ({ ...b, amount: Number(b.amount) })),
           ...Object.fromEntries(['baseRate', 'overtime', 'allowances', 'annualSalary', 'casualBasePay', 'casualLoading',
-            'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])),
+            'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])), // eslint-disable-line security/detect-object-injection -- name is one of the fixed field names listed here
         });
         // Formula B keeps quarter cents for the levy; shown, a figure is rounded half up to the cent as on the page.
         const cent = (/** @type {number} */ cents) => dollars(Math.round(cents) / 100);
@@ -1015,6 +1071,7 @@ const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, cent
  *   division293Tax: typeof import('./division-293.mjs').division293Tax,
  *   incomeTests: typeof import('./income-tests.mjs').incomeTests,
  *   concessionalCatchUp: typeof import('./concessional-catch-up.mjs').concessionalCatchUp, catchUpYears: string[],
+ *   downsizer: typeof import('./downsizer.mjs').downsizer,
  *   incomeYears: string[], payYears: string[], soleTraderYears: string[], division293Years: string[],
  *   bonusWithholding: typeof import('./bonus-withholding.mjs').bonusWithholding,
  *   salaryPackaging: typeof import('./salary-packaging.mjs').salaryPackaging,
@@ -1023,7 +1080,7 @@ const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, cent
  *   withholdingSchedule: typeof import('./withholding-schedules.mjs').withholdingSchedule, withholdingCommands: string[]}} engines
  */
 export function individualTaxTools({ taxEstimate, takeHomePay, studyLoanRepayment, studyLoanYears, soleTraderSetAside,
-  lumpSumArrears, receiptYears, division293Tax, incomeTests, concessionalCatchUp, catchUpYears, incomeYears,
+  lumpSumArrears, receiptYears, division293Tax, incomeTests, concessionalCatchUp, catchUpYears, downsizer, incomeYears,
   payYears, soleTraderYears, division293Years, bonusWithholding, salaryPackaging, novatedLease, packagingYears,
   novatedYears, superProjection, withholdingSchedule, withholdingCommands }) {
   return {
@@ -1035,7 +1092,7 @@ export function individualTaxTools({ taxEstimate, takeHomePay, studyLoanRepaymen
     'sole-trader': soleTraderTool(soleTraderSetAside, soleTraderYears),
     'lump-sum-arrears': lumpSumArrearsTool(TOOL_KIT, lumpSumArrears, receiptYears),
     'division-293': division293Tool({ division293Tax, division293Years }),
-    'concessional-catch-up': concessionalCatchUpTool(TOOL_KIT, concessionalCatchUp, catchUpYears),
+    'concessional-catch-up': concessionalCatchUpTool(TOOL_KIT, concessionalCatchUp, catchUpYears, downsizer),
     'bonus-withholding': bonusWithholdingTool(bonusWithholding),
     'salary-packaging': salaryPackagingTool(salaryPackaging, packagingYears),
     'novated-lease': novatedLeaseTool(novatedLease, novatedYears),
@@ -1091,11 +1148,59 @@ export function residencyDaysTools(engine) {
 }
 
 /**
+ * WebMCP descriptor for the defined benefit income cap.
+ * @param {import('./webmcp-individual-db-income-cap.mjs').DbIncomeCapEngine} engine
+ */
+export function dbIncomeCapTools(engine) {
+  return { 'defined-benefit-income-cap': dbIncomeCapTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for the foreign pension undeducted purchase price.
+ * @param {import('./webmcp-individual-foreign-pension.mjs').ForeignPensionEngine} engine
+ */
+export function foreignPensionTools(engine) {
+  return { 'foreign-pension-upp': foreignPensionTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for the scholarship exemption check.
+ * @param {import('./webmcp-individual-scholarship.mjs').ScholarshipEngine} engine
+ */
+export function scholarshipTools(engine) {
+  return { 'scholarship-exemption': scholarshipTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for super crystallisation at 30 June 2007.
+ * @param {import('./webmcp-individual-crystallisation.mjs').CrystallisationEngine} engine
+ */
+export function crystallisationTools(engine) {
+  return { 'super-crystallisation': crystallisationTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for the HELP indexation calculator.
+ * @param {import('./webmcp-individual-help.mjs').HelpIndexationEngine} engine
+ */
+export function helpIndexationTools(engine) {
+  return { 'help-indexation': helpIndexationTool(TOOL_KIT, engine) };
+}
+
+/**
  * WebMCP descriptor for the 'do I need to lodge' test.
  * @param {import('./webmcp-individual-lodgment.mjs').LodgmentEngine} engine
  */
 export function lodgmentRequiredTools(engine) {
   return { 'lodgment-required': lodgmentRequiredTool(TOOL_KIT, engine) };
+}
+
+/**
+ * WebMCP descriptor for the employee share scheme discount calculator.
+ * @param {import('./webmcp-individual-ess.mjs').EssDiscountEngine} engine
+ */
+export function essDiscountTools(engine) {
+  return { 'ess-discount': essDiscountTool(TOOL_KIT, engine) };
 }
 
 /** The WebMCP descriptor for the income tax estimate.
@@ -1208,7 +1313,7 @@ function incomeTestsTool(incomeTests) {
     inputSchema: record(Object.fromEntries(INCOME_TEST_INPUTS.map(([name, , description]) => [name, dollarsOnly(description)])),
       ['taxableIncome']),
     run(input) {
-      const parts = Object.fromEntries(INCOME_TEST_INPUTS.map(([name, key]) => [key, String(input[name] ?? 0)]));
+      const parts = Object.fromEntries(INCOME_TEST_INPUTS.map(([name, key]) => [key, String(input[name] ?? 0)])); // eslint-disable-line security/detect-object-injection -- name is a fixed input name from INCOME_TEST_INPUTS
       const r = incomeTests(/** @type {import('./income-tests.mjs').IncomeTestParts} */ ({ ...parts, resident: true }));
       return {
         incomeForSurchargePurposes: dollars(r.surchargeIncome), division293Income: dollars(r.division293Income),
@@ -1378,7 +1483,7 @@ function bonusWithholdingTool(bonusWithholding) {
     run({ payPeriod, residency, studyLoan = false, method, earnings, additionalPayment = '0', spreadOverPays, backPayPays = 0,
       backPayEach = '0', backPayPayEarnings = '0', backPayPayWithheld = '0', earningsToDate = '0', paysToDate = 1,
       earlierAdditionalPayments = '0', earlierAdditionalWithheld = '0' }) {
-      const spread = spreadOverPays ?? { week: 52, fortnight: 26, month: 12 }[/** @type {string} */ (payPeriod)];
+      const spread = spreadOverPays ?? { week: 52, fortnight: 26, month: 12 }[/** @type {string} */ (payPeriod)]; // eslint-disable-line security/detect-object-injection -- a lookup in a fixed table of 3 pay periods
       const r = bonusWithholding({ period: payPeriod, residency, studyLoan, method, earnings, additional: additionalPayment,
         spread: String(spread), backPays: String(backPayPays), backEarnings: backPayPayEarnings, backEach: backPayEach,
         backWithheld: backPayPayWithheld, yearToDate: earningsToDate, paysToDate: String(paysToDate),
