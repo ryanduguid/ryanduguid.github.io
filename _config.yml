@@ -11,10 +11,11 @@ require_front_matter: true
 readme_index:
   enabled: false
 theme: null
-asset_version: "a0426342330a"
+asset_version: "1a18f023e3d0"
 include:
   - .well-known
 exclude:
+  - charts-src
   - geo-out
   - requirements-lint.txt
   - AGENTS.md

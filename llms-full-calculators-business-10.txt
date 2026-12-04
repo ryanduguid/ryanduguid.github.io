@@ -335,6 +335,10 @@ Enter only benefits that are sufficiently certain when you start to have the arr
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding. Overall gain or loss $10,736.00 Rate of return per interval 20.0000000000% Gain or loss for 2021-22 $2,000.00 Gain or loss for 2022-23 $2,400.00 Gain or loss for 2023-24 $2,880.00 Gain or loss for 2024-25 $3,456.00
 
+## Tax value and accrual chart
+
+Closing TOFA tax value and interval accrual across intervals (AUD).
+
 ## How the TOFA accruals calculator works
 
 The calculator first tests whether Division 230 applies. Section 230-455(1) keeps it off an individual’s arrangement, and off a smaller entity’s (under the asset or turnover limits of subsections (2) to (4) for its kind), when the arrangement ends within 12 months or is not a qualifying security, unless a subsection (7) election covers it or the entity failed its test in an earlier year (subsection (9)). Where it applies, the accruals method spreads the overall gain or loss, the benefits received less those provided, from the start to the end of the arrangement’s life. It finds the one rate of return per interval at which the benefits balance, applies it to each interval’s opening balance and gives the last interval what remains, then rounds each interval to the cent on the running total so the parts add to the whole. An interval that straddles 30 June is split between the 2 income years by days.

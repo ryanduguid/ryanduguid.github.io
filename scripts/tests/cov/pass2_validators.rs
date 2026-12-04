@@ -411,6 +411,9 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     assert!(check_design::stylesheet_links(no_stylesheets.path()).is_err());
     write(root, "assets/tokens.css", ":root{}");
     write(root, "assets/site.css", "a{}");
+    for rel in &check_design::VERSIONED_ASSETS[2..] {
+        write(root, rel, "x");
+    }
     let stale = check_design::asset_version(root).unwrap();
     write(root, "assets/site.css", "a{color:red}");
     let current = check_design::asset_version(root).unwrap();
@@ -423,7 +426,8 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     assert_eq!(
         check_design::stylesheet_links(root).unwrap(),
         Err(format!(
-            "_config.yml: asset_version \"{stale}\" does not match assets/tokens.css and assets/site.css; set it to \"{current}\""
+            "_config.yml: asset_version \"{stale}\" does not match {}; set it to \"{current}\"",
+            check_design::VERSIONED_ASSETS.join(" and ")
         ))
     );
     write(

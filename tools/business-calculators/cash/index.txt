@@ -47,6 +47,10 @@ Save inputs to a file on this device and load it later to continue. The file is 
 
 Save inputs Load inputs (replaces the current forecast)
 
+## Cash forecast chart
+
+Weekly closing cash forecast (AUD) against the target buffer.
+
 ## How the 13-week cash forecast works
 
 The 13-week cash forecast works out closing cash for each week and the funding gap against a buffer you set. Weekly closing cash = opening cash + receipts − payments. Each closing balance opens the next week. Funding gap = minimum buffer − lowest opening or weekly closing cash, with a floor of zero.

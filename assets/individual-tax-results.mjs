@@ -22,7 +22,7 @@ import { SOLE_TRADER_YEARS, soleTraderSetAside } from './sole-trader.mjs';
 import { incomeTests } from './income-tests.mjs';
 import { CAP, CATCH_UP_YEARS, concessionalCatchUp } from './concessional-catch-up.mjs';
 import { downsizer, downsizerFormArgs, downsizerFormPart, readDownsizerForm } from './downsizer.mjs';
-import { superProjection } from './super-projection.mjs';
+import { superProjection, superProjectionSchedule } from './super-projection.mjs';
 import { scheduleResult } from './take-home-schedules.mjs';
 import { WITHHOLDING_COMMANDS, withholdingSchedule } from './withholding-schedules.mjs';
 
@@ -555,4 +555,6 @@ export const engines = { taxEstimate, takeHomePay, studyLoanRepayment, studyLoan
   concessionalCatchUp, catchUpYears: CATCH_UP_YEARS, downsizer, incomeYears: INCOME_TAX_YEARS,
   payYears: Object.keys(SUPER_GUARANTEE), soleTraderYears: SOLE_TRADER_YEARS, division293Years: DIVISION_293_YEARS,
   bonusWithholding, salaryPackaging, novatedLease, packagingYears: PACKAGING_YEARS, novatedYears: NOVATED_YEARS,
-  superProjection, withholdingSchedule, withholdingCommands: WITHHOLDING_COMMANDS };
+  superProjection, superProjectionSchedule, withholdingSchedule, withholdingCommands: WITHHOLDING_COMMANDS };
+
+export { superProjectionSchedule };

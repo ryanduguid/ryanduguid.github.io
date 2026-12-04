@@ -1413,11 +1413,18 @@ pub fn check_homepage_refinement(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The stylesheets whose links carry `asset_version`, in digest order.
-pub const VERSIONED_ASSETS: [&str; 2] = ["assets/tokens.css", "assets/site.css"];
+/// The assets whose URLs carry `asset_version`, in digest order: the 2 site
+/// stylesheets, then the chart loader, stylesheet and bundle.
+pub const VERSIONED_ASSETS: [&str; 5] = [
+    "assets/tokens.css",
+    "assets/site.css",
+    "assets/charts/loader.mjs",
+    "assets/charts/bklit-charts.css",
+    "assets/charts/bklit-charts.mjs",
+];
 
-/// The first 12 hex digits of a SHA-256 over the versioned stylesheets, so an
-/// edited stylesheet always needs a new `asset_version`.
+/// The first 12 hex digits of a SHA-256 over the versioned assets, so an
+/// edited asset always needs a new `asset_version`.
 pub fn asset_version(root: &Path) -> Result<String, String> {
     let mut bytes = Vec::new();
     for rel in VERSIONED_ASSETS {
@@ -2110,7 +2117,7 @@ mod tests {
         let root =
             Path::new(env!("OUT_DIR")).join(format!("site-tools-design-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        std::fs::create_dir_all(root.join("assets")).unwrap();
+        std::fs::create_dir_all(root.join("assets/charts")).unwrap();
         for rel in VERSIONED_ASSETS {
             std::fs::write(root.join(rel), "a{}").unwrap();
         }

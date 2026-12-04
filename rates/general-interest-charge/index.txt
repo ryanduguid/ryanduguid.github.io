@@ -16,6 +16,10 @@ Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 No
 
 Read on 15 November 2026 from the ATO’s General interest charge (GIC) rates page (last updated 4 September 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read the same day.
 
+Interactive chart loads from the published table below.
+
+Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
+
 ## The rate, by quarter
 
 Quarter | Annual rate | Daily rate

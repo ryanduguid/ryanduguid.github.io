@@ -721,6 +721,10 @@ Published 24 August 2026. Last reviewed 23 November 2026. Source checked 13 Nove
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 
+Interactive chart loads from the published table below.
+
+General super guarantee rate by period, plotted from the published table.
+
 ## Current rate
 
 12% since 1 July 2025, with no later step scheduled. From 1 July 2026, Payday Super changed the timing: contributions are generally due within 7 business days of each payday rather than quarterly. The rate stayed at 12%, but timing was not the only change: contributions are now worked out on qualifying earnings rather than ordinary time earnings, and the maximum contributions base is an annual limit rather than a quarterly one.
@@ -809,6 +813,10 @@ Section 109N(2) of the Income Tax Assessment Act 1936 does not name a figure: it
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
+
+Interactive chart loads from the published table below.
+
+Statutory Division 7A benchmark interest rate by income year, plotted from the table below.
 
 ## The rate, by income year
 
@@ -906,6 +914,10 @@ Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 Novem
 
 Each rate below is taken from the determination that sets it, last checked on 13 November 2026: the 2026 determination (F2026L00785) and the 2024 determination (F2024L00697), both made under section 28-25 of the Income Tax Assessment Act 1997.
 
+Interactive chart loads from the published table below.
+
+ATO cents per kilometre car expense deduction rate by income year, plotted from the table below.
+
 ## The rate, by income year
 
 Income year | Rate (cents per km) | Set by
@@ -1000,6 +1012,10 @@ Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 N
 
 Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
 
+Interactive chart loads from the published table below.
+
+Quarterly maximum super contribution base from 2021-22 to 2025-26; 2026-27 moved to an annual $270,830 cap.
+
 ## Current base
 
 $270,830 for 2026-27. Payday Super made the base an annual limit on the qualifying earnings each employer pays from 1 July 2026; an employee with two employers has a separate base with each. The ATO derives it as the concessional contributions cap multiplied by 100, divided by the charge percentage, rounded down to the nearest $10. At 12% that caps compulsory super guarantee for one employee at $32,499.60 for the year.
@@ -1083,6 +1099,10 @@ The limit caps the cost you can depreciate for a passenger car designed to carry
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
 
 Each figure below was last checked on 13 November 2026 against its ATO page: the 2026-27 car thresholds notice, the car limit list for 2021-22 to 2025-26 and the accelerated depreciation page for 2019-20 and 2020-21. The limit itself is section 40-230 of the Income Tax Assessment Act 1997.
+
+Interactive chart loads from the published table below.
+
+ATO depreciation car limit by income year, plotted from the table below.
 
 ## The limit, by income year
 
@@ -1254,6 +1274,10 @@ Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 No
 
 Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026.
 
+Interactive chart loads from the published table below.
+
+2026-27 resident marginal income tax rate steps across taxable income brackets.
+
 ## Rates for 2026-27
 
 15% on taxable income from $18,201 to $45,000. Each rate applies only to the income inside its band, so the base amount is the tax on all the income below the band.
@@ -1367,6 +1391,10 @@ From 2025-26 the rates apply only to repayment income above each threshold, unti
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
 
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
+
+Interactive chart loads from the published table below.
+
+2026-27 study and training loan repayment rates by bracket (marginal up to $186,050; 10% of whole income from $186,051).
 
 ## 2025-26 and 2026-27
 

@@ -10,3 +10,4 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+charts-src/coverage/

@@ -58,13 +58,9 @@ function projectYear(balance, y, rates) {
   return { closing: available - taken, employer, concessional, contributed, earnings, fees: taken };
 }
 
-/** The account at the retirement age, projected a whole year at a time from the current age. The
- * salary, the voluntary contributions, the dollar fee, the premiums and the maximum contribution base
- * all grow at the wage growth rate after the first year; the employer pays its rate on the salary up
- * to the base. The present value divides the final balance by (1 + the discount rate) to the power of
- * the years projected, half up to the cent. Money is in dollars, rates in per cent.
+/** Validate and parse projection inputs and check first-year contribution caps.
  * @param {Projection} p */
-export function superProjection(p) {
+function parseProjectionInputs(p) {
   const age = number(p.age, { min: 15, max: LAST_AGE - 1, integer: true });
   // Instrument s 4: the assumed retirement age is the greater of the age entered and the preservation age.
   const retire = Math.max(number(p.retire, { min: 15, max: LAST_AGE, integer: true }), PRESERVATION_AGE);
@@ -74,10 +70,10 @@ export function superProjection(p) {
   }
   const rates = { employer: percent(p.employer, 30), earn: percent(p.returnRate, 20), fee: percent(p.percentFee, 5) };
   const [growth, discount] = [percent(p.growth, 10), percent(p.discount, 10)];
-  let y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n,
+  const y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n, // eslint-disable-line security/detect-object-injection -- PROJECTION_YEAR is this module's own constant
     sacrifice: BigInt(cents(p.sacrifice)), afterTax: BigInt(cents(p.afterTax)), fee: BigInt(cents(p.adminFee)),
     insurance: BigInt(cents(p.insurance)) };
-  let balance = BigInt(cents(p.balance));
+  const balance = BigInt(cents(p.balance));
   const first = projectYear(balance, y, rates);
   if (first.concessional > BigInt(CONCESSIONAL_CAP[PROJECTION_YEAR]) * 100n) {
     throw new Error('Your concessional contributions for 2026-27 are above the $32,500 cap; '
@@ -87,7 +83,22 @@ export function superProjection(p) {
     throw new Error('Your after-tax contributions for 2026-27 are above the $130,000 cap; '
       + 'this projection does not compute excess contributions.');
   }
+  return { age, retire, rates, growth, discount, y, balance, first };
+}
+
+/** The account at the retirement age, projected a whole year at a time from the current age. The
+ * salary, the voluntary contributions, the dollar fee, the premiums and the maximum contribution base
+ * all grow at the wage growth rate after the first year; the employer pays its rate on the salary up
+ * to the base. The present value divides the final balance by (1 + the discount rate) to the power of
+ * the years projected, half up to the cent. Money is in dollars, rates in per cent.
+ * @param {Projection} p */
+function runProjection(p) {
+  const parsed = parseProjectionInputs(p);
+  const { age, retire, rates, growth, discount, first } = parsed;
+  let { y, balance } = parsed;
+  const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
   const totals = { contributed: 0n, earnings: 0n, fees: 0n };
+  const schedule = [];
   for (let year = 0; year < retire - age; year += 1) {
     if (year) y = /** @type {Flows} */ (Object.fromEntries(Object.entries(y).map(([k, v]) => [k, share(v, 10000n + growth)])));
     const r = projectYear(balance, y, rates);
@@ -95,11 +106,34 @@ export function superProjection(p) {
     totals.contributed += r.contributed;
     totals.earnings += r.earnings;
     totals.fees += r.fees;
+    const elapsed = BigInt(year + 1);
+    const pv = ratioCents(balance * 10000n ** elapsed, (10000n + discount) ** elapsed);
+    schedule.push({
+      year: `${2026 + year}-${String((27 + year) % 100).padStart(2, '0')}`,
+      age: age + year + 1,
+      balance: dollars(balance),
+      present: dollars(pv),
+      contributed: dollars(totals.contributed),
+      earnings: dollars(totals.earnings),
+      fees: dollars(totals.fees),
+    });
   }
   const years = BigInt(retire - age);
   const present = ratioCents(balance * 10000n ** years, (10000n + discount) ** years);
-  const dollars = (/** @type {bigint} */ value) => Number(value) / 100;
-  return { years: retire - age, retire, employer: dollars(first.employer), concessional: dollars(first.concessional),
-    balance: dollars(balance), present: dollars(present), contributed: dollars(totals.contributed),
-    earnings: dollars(totals.earnings), fees: dollars(totals.fees) };
+  return {
+    summary: { years: retire - age, retire, employer: dollars(first.employer), concessional: dollars(first.concessional),
+      balance: dollars(balance), present: dollars(present), contributed: dollars(totals.contributed),
+      earnings: dollars(totals.earnings), fees: dollars(totals.fees) },
+    schedule,
+  };
+}
+
+/** @param {Projection} p */
+export function superProjection(p) {
+  return runProjection(p).summary;
+}
+
+/** Year-by-year superannuation projection rows for charting. @param {Projection} p */
+export function superProjectionSchedule(p) {
+  return runProjection(p).schedule;
 }
