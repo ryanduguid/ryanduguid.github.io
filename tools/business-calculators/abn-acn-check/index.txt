@@ -55,11 +55,11 @@ A remainder of 0 complements to 10, so the check digit is 0 | ACN (9 digits) ‘
 The same ACN with its last digit one higher fails | ACN (9 digits) ‘004 085 617’ | CHECK DIGIT INVALID, formatted 004 085 617
 Eight digits are not an ACN | ACN (9 digits) ‘00408561’ | MALFORMED, not formatted
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup: https://abr.business.gov.au
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

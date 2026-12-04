@@ -9,6 +9,9 @@ import { cgtRolloverTool } from './webmcp-cgt-rollover.mjs';
 import { bookToTaxTool } from './webmcp-book-to-tax.mjs';
 import { consolidationEliminationsTool } from './webmcp-consolidation-eliminations.mjs';
 import { debtForgivenessTool } from './webmcp-debt-forgiveness.mjs';
+import { ftbPartBTool } from './webmcp-ftb-part-b.mjs';
+import { rentAssistanceTool } from './webmcp-rent-assistance.mjs';
+import { thinCapitalisationFinancialAdiTool } from './webmcp-thin-capitalisation-financial-adi.mjs';
 import { thinCapitalisationTool } from './webmcp-thin-capitalisation.mjs';
 import { smsfMemberAllocationTool } from './webmcp-smsf-member-allocation.mjs';
 
@@ -206,7 +209,10 @@ export function alcoholExciseTool(kit, alcoholExcise, years) {
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'smsfTax' | 'SMSF_YEARS' | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS'
  *   | 'alcoholExcise' | 'ALCOHOL_YEARS' | 'consolidationEliminations' | 'CONSOLIDATION_YEARS'
- *   | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
+ *   | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
+ *   | 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
+ *   | 'rentAssistance' | 'RENT_ASSISTANCE_YEARS' | 'RENT_ASSISTANCE_SITUATIONS' | 'RENT_ASSISTANCE_FACTS'
+ *   | 'ftbPartB' | 'FTB_PART_B_YEARS'
  *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS'
  *   | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
  *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate
@@ -218,6 +224,9 @@ export function businessCohortFTools(kit, calculate) {
     prepayments: prepaymentsTool(kit, calculate.prepayments, calculate.PREPAYMENT_YEARS),
     'alcohol-excise': alcoholExciseTool(kit, calculate.alcoholExcise, calculate.ALCOHOL_YEARS),
     'thin-capitalisation': thinCapitalisationTool(kit, calculate),
+    'thin-capitalisation-financial-adi': thinCapitalisationFinancialAdiTool(kit, calculate),
+    'rent-assistance': rentAssistanceTool(kit, calculate),
+    'ftb-part-b': ftbPartBTool(kit, calculate),
     'consolidation-eliminations': consolidationEliminationsTool(kit, calculate),
     'debt-forgiveness': debtForgivenessTool(kit, calculate),
     'cgt-rollover': cgtRolloverTool(kit, calculate),

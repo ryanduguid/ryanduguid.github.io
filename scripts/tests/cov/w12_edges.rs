@@ -14,8 +14,7 @@ use site_tools::pyargs::{Parsed, Parser};
 use site_tools::pyjson::{self, Json};
 use site_tools::release_record::{check_record, load as load_release_record};
 use site_tools::{
-    about_portrait, build_site, cash_chart_webp, check_design, check_seo, feed, html, rates_json,
-    seo_core,
+    about_portrait, build_site, check_design, check_seo, feed, html, rates_json, seo_core,
 };
 use std::collections::HashSet;
 use std::path::Path;
@@ -192,18 +191,7 @@ fn build_site_run_returns_zero_when_bundle_succeeds() {
 }
 
 #[test]
-fn check_design_covers_corrupt_chart_missing_head_invalid_json_ld_and_clean_run() {
-    // Corrupt cash chart PNG fails decode cleanly rather than panicking.
-    let charts_root = tempfile::tempdir().unwrap();
-    let charts = charts_root.path().join(cash_chart_webp::CHARTS);
-    std::fs::create_dir_all(&charts).unwrap();
-    for name in cash_chart_webp::NAMES {
-        std::fs::write(charts.join(format!("{name}.png")), b"not png").unwrap();
-        std::fs::write(charts.join(format!("{name}.webp")), b"not webp").unwrap();
-    }
-    let chart_failures = check_design::check_cash_chart_copies(charts_root.path()).unwrap();
-    assert_eq!(chart_failures.len(), 2);
-
+fn check_design_covers_missing_head_invalid_json_ld_and_clean_run() {
     // 404.html with no <head> hits active_markup fallback in check_document_delivery.
     let delivery_root = tempfile::tempdir().unwrap();
     write(

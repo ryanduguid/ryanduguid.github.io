@@ -60,11 +60,11 @@ Income tax exempt charity, every answer yes: continues | Income tax exempt chari
 Income tax exempt charity, ABN cancelled: entitlement ended without notice from the entity (s 426-45(3)) | Income tax exempt charity (NAT 74110); 4 questions, no to ABN current | status not entitled
 Worksheet 2 answered with Worksheet 1’s winding up question in place of the gift fund: refused | Worksheet 2, a DGR endorsed for a fund, authority or institution (NAT 11686); 5 questions, no to none | Refused: answer each question on the worksheet yes or no
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - ABN Lookup deductible gift recipient listing: https://abr.business.gov.au/Tools/DgrListing
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

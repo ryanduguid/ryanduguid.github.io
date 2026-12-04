@@ -1,0 +1,90 @@
+# JobSeeker payment calculator: rates and income test
+
+Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
+
+> Work one fortnight’s JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
+
+# JobSeeker payment calculator
+
+One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
+
+Published 2 December 2026. Last checked 4 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+The person, their income and their partner
+
+Day the rate is for
+
+Family situation Single, no dependent children Single, with dependent children Single principal carer (not exempt) Single, 55 or over after 9 months on payment Single, partial capacity to work under 15 hours a week Partnered
+
+Pharmaceutical allowance No Yes
+
+Own ordinary income a fortnight (AUD)
+
+Partner’s payment None (single) Aged 22 or over and under Age Pension age, not receiving a payment Receiving a pension
+
+Partner’s ordinary income a fortnight (AUD)
+
+Facts you have established
+
+Qualifies for JobSeeker, aged 22 or over and not on the exempt carer rate Yes No
+
+No working credit reduces employment income Yes No
+
+No rent assistance is added Yes No
+
+Assets within the limit, with no waiting period or compensation Yes No
+
+No pension supplement, advance deduction or remote area allowance applies Yes No
+
+Under pension age, in Australia, and energy supplement paid fortnightly Yes No
+
+Calculate
+
+Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.
+
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight. JobSeeker payment a fortnight $694.30 Maximum rate a fortnight $833.70 Ordinary income reduction $139.40 Rates applied indexed 20 September 2026, for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+
+## How the JobSeeker payment calculator works
+
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+
+## What the JobSeeker payment calculator does not cover
+
+The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit, aged under 22 or of Age Pension age and receiving no payment (the $1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age), a partner in gaol, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
+
+## Worked example
+
+On 1 October 2026, a single claimant with $400.00 of own ordinary income a fortnight and no pharmaceutical allowance can receive $694.30 of JobSeeker payment a fortnight. That is the maximum rate of $833.70 less the ordinary income reduction of $139.40. That assumes the claimant qualifies on the ordinary adult Benefit Rate Calculator B rate, reduces no employment income by a working credit, gets no rent assistance, holds assets within the limit with no waiting period or compensation, takes no pension supplement, advance deduction or remote area allowance and resides in Australia under pension age with energy supplement paid fortnightly, and has no partner. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: JobSeeker payment calculator
+
+Case | Inputs | Result
+The opening example: single with no dependent children and $400 ordinary income | Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight | Rate $694.30, maximum $833.70, ordinary income reduction $139.40
+Single principal carer with pharmaceutical allowance and $400 ordinary income (40% taper) | Single principal carer, pharmaceutical allowance, 1 October 2026; own ordinary income $400.00 a fortnight | Rate $799.80, maximum $899.80, ordinary income reduction $100.00
+Partnered with partner aged 22 or over not receiving a payment and $1,540 income | Partnered, 1 October 2026; own ordinary income $0.00 a fortnight, partner not receiving a payment with income $1,540.00 a fortnight | Rate $703.00, maximum $763.00, partner free area $1,440.00, partner reduction $60.00, ordinary income reduction $0.00
+Partnered with a pensioner partner: combined ordinary income is halved | Partnered, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight | Rate $623.60, maximum $763.00, halved combined income $400.00, ordinary income reduction $139.40
+On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
+Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
+
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- Age pension calculator
+- Income tests calculator
+- Income tax calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
+- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/

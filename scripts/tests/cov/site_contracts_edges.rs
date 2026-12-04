@@ -238,10 +238,10 @@ fn unreadable_social_card_is_an_error() {
     let card = tmp
         .path()
         .join("assets")
-        .join(contracts::SOCIAL_CARD_CONTEXTS[0].output);
+        .join(contracts::social_card("site", "output"));
     write(
         tmp.path(),
-        &format!("assets/{}", contracts::SOCIAL_CARD_CONTEXTS[0].output),
+        &format!("assets/{}", contracts::social_card("site", "output")),
         "x",
     );
     std::fs::set_permissions(&card, std::fs::Permissions::from_mode(0o000)).unwrap();
