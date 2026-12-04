@@ -239,9 +239,12 @@ jobs:
   # Holds the refresh to what wrote it before the publish job may push it. The
   # mirror check renders the site with Jekyll, whose gems stay out of the job that
   # holds a write token; the publish job pushes only the patch this job checked.
+  # The releases job fails on the very drift this refresh answers, and a job whose
+  # condition has no status function is skipped when any job before it failed, so
+  # both conditions start with !cancelled() and name the result they need.
   check-tool-releases:
     needs: [release-tools, tool-releases]
-    if: needs.tool-releases.outputs.changed == 'true'
+    if: ${{ !cancelled() && needs.tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}
     timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
@@ -284,7 +287,7 @@ jobs:
 
   publish-tool-releases:
     needs: [tool-releases, check-tool-releases]
-    if: needs.tool-releases.outputs.changed == 'true'
+    if: ${{ !cancelled() && needs.check-tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04
     permissions:
