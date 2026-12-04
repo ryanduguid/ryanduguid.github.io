@@ -225,6 +225,8 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 3 December 2026 | Subcontract ledger skills | v0.9.0
+4 December 2026 | Ozzit | v3.11.0
+4 December 2026 | Ozzit | v3.10.0
 1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
@@ -310,6 +312,4 @@ Date | Tool | Release
 20 September 2026 | Trust distribution checks | solomons-sword/v0.1.7
 13 September 2026 | Company tax and franking checks | the-exchequer-tally/v0.1.6
 7 September 2026 | Subcontract ledger skills | v0.2.1
-
-Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 

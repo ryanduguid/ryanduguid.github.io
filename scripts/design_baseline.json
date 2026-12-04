@@ -24,22 +24,22 @@
       "3881776ef6692ba2ff9e3dc2a1cee99844c7ed904f47d85f19c683182c6dc349"
     ],
     "evaluate/manager-review-gate/index.html": [
-      "8d3c79172ca14f5e2b104898a3cfecf470436330f19185cc592687904707bcfe"
+      "fb4458928e2d34e7c76167cd0a2ebcef712f6c2d6af637cb5320e9965bb552b4"
     ],
     "evaluate/payday-super-evidence/index.html": [
-      "bf3dddb0a849f4e7f6b06a7c98192f5fcc153569666388b61b3f76c3f319c302"
+      "11a24d8e50d9d9ba86b357a4b3b7c03f7a15ced4a7163564a4a1b43d2dd65a2f"
     ],
     "evaluate/xero-trial-balance-integrity/index.html": [
-      "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
+      "aa9cd966956d07d85489d4bc85d78e44fb83ca0f0ddea0560d601cc2bb2668e9"
     ],
     "evidence/index.html": [
-      "a59ca3541e706b19617a6e959fc38cfc5f580668f77ece1528fd96bbf6bb73dd"
+      "c5641651d0cb482a84cf0fd362fdf42d237d03c20af6661e29830aefa5feeb70"
     ],
     "examples/profit-vs-cash-flow/index.html": [
-      "a4db45398791d45c7a8662fa6ed93347d5e5bef76c58f11176acb9222e5c2897"
+      "0610da9749904a8bc2de9c9bedc592b123932692346ba86e3aeaaefe809b08e8"
     ],
     "index.html": [
-      "ac56791c3dbe4f1fa11b078f05fd656270228699379f49601932405d913995b2"
+      "f7acd5247694ee9e490b927b630f84d0e62173e970232f7472b61fb5179f1738"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "9e6ceb22ff0167525d6cdd56d2879ce2ecb82ae7e3214894a29288ff6db43c7b"
+      "add758fd9a51824e4aba0805e95c70f4723d66cbedfe08b94d3bdfe28b175754"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -537,31 +537,31 @@
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
     ],
     "tools/limitations/index.html": [
-      "b6f5b8477f8716d98f7dab7a6aeaba9185748879bba54b654fb35efe13600fb8"
+      "19a4d5b67235d9c163a908ff885b1db0fd6fc7d244d8e5e3a07ee7e9435b0e34"
     ],
     "tools/monthly-close-controls/index.html": [
       "e414af7f8877b29c1dadeae6bfa2324f4fde68b1b57d35031390518b330feec7"
     ],
     "tools/ozzit/functions/dates/index.html": [
-      "5537d607cb25ce9b8bcfcf42f4ce0bdd7d0eb96f7ad50b8b211243e3b4b59069"
+      "60fe8a3c6021f534c9bb49c940083b0d6f1384f23ba77bc6bd119ce6aaf240b5"
     ],
     "tools/ozzit/functions/debt/index.html": [
-      "470e2321131fbcc444d81cfbd4e1be891b5c2fbbcd1dff81c45b8336fe70485f"
+      "22fe588cfae6a26be0e81804b8f4d69538efc3e34e569e30012ec30283b75c8f"
     ],
     "tools/ozzit/functions/essentials/index.html": [
-      "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
+      "de91b6dade301f6a08371534e8b39f8475c6977da2fbd47b0d6b27eb7a4c90a4"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "a11107a1e4547c34aa1b35647292d3096b7e907d849336657925c52f5ba88a45"
+      "e6cf6fb1eaca37007e5a20c044821947decc2fe810651e54b9531e9d23dfd2c5"
     ],
     "tools/ozzit/functions/ratios/index.html": [
-      "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
+      "8bbd26bdcc6e30219ce99a1b8749045610b8ecf25d8831bc8c78222aa2d0ad91"
     ],
     "tools/ozzit/functions/utilities/index.html": [
-      "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
+      "4e0c71450616203b7a0bda1ee542cea9bc6cc4617c16ca435d83526933dd4b20"
     ],
     "tools/ozzit/index.html": [
-      "5e1505e56c529f5960800cdfcc8d209fe024de082bed55229248ab81efb2377e"
+      "60a3d09b036711388b1dfcb65b773cb761a11985a1cbbe7615b17679d4e3fbd7"
     ],
     "tools/payday-super/business-days/index.html": [
       "6623ef0d7c96bd8b3d7e005b78c280616d8e0923434058067b53a0b8fa1b1df1"
@@ -570,7 +570,7 @@
       "249f650c2ab6ef18db7fa797a3f8b91cee4f0abd4c7da79933a2b70f92097ec1"
     ],
     "tools/refusals/index.html": [
-      "ea39f4ba2c2513d647a0a93301edb13f57d2c31e761489202cd2b07478ea44c0"
+      "1b53d0664ed0bc7f830153f965f9f4b05c06bf6ab9633a1901c83cdbe1c161d1"
     ],
     "tools/subcontractor-ledgers/index.html": [
       "3ff6391957122d9f2f9388570d96896f68cb77df6fc6ae8e7d5c5429a86f5835"

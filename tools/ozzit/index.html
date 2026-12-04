@@ -12,10 +12,10 @@ tool: ozzit
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <title>Ozzit: Excel LAMBDA functions for Australian modelling</title>
-  <meta name="description" content="A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
+  <meta name="description" content="A free Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:title" content="Ozzit: Excel LAMBDA functions for Australian modelling" />
-  <meta property="og:description" content="A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
+  <meta property="og:description" content="A free Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
@@ -27,7 +27,7 @@ tool: ozzit
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ozzit: Excel LAMBDA functions for Australian modelling" />
-  <meta name="twitter:description" content="A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
+  <meta name="twitter:description" content="A free Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation." />
   <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
   <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
   <link rel="canonical" href="https://duguid.com.au/tools/ozzit/" />
@@ -59,14 +59,14 @@ tool: ozzit
         </nav>
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
-          <p class="lead-note">The Ozzit workbook holds 179 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.</p>
+          <p class="lead-note">The Ozzit workbook holds 183 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.</p>
     {% include tool-meta.html published="18 September 2026" reviewed="2 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
-            <a class="button" href="https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx">Download Ozzit v3.9.0</a>
+            <a class="button" href="https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/ozzit.xlsx">Download Ozzit v3.11.0</a>
             <a href="#functions">Browse worked formulas</a>
           </div>
-          <p class="field-note">XLSX, 617,709 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.</p>
+          <p class="field-note">XLSX, 643,096 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.</p>
         </div>
         <section class="article-preview" aria-labelledby="gst-preview-title">
           <h2 id="gst-preview-title">Extract GST from $1,100</h2>
@@ -81,7 +81,7 @@ tool: ozzit
           <a href="#what-it-is">What Ozzit is</a>
           <a href="#compatibility">Who it is for and what it needs</a>
           <a href="#functions">Ten worked formulas</a>
-          <a href="#function-index">All 185 named formulas</a>
+          <a href="#function-index">All 189 named formulas</a>
           <a href="#worked-example">One worked example</a>
           <a href="#download">Download and use it</a>
           <a href="#verification">Release verification</a>
@@ -94,9 +94,9 @@ tool: ozzit
           <section id="what-it-is">
             <h2>What Ozzit is</h2>
             <p>An Excel workbook, not a program. Open it, copy a function into your own model, and the formula travels with the file. Every definition is a native <code>LAMBDA</code> stored as a defined name, so the arithmetic stays inside the workbook where a reviewer can read it.</p>
-            <p>The v3.9.0 workbook carries 185 named formulas: 179 LAMBDA functions and 6 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s <code>src/</code> folder and indexed in <code>functions.csv</code>.</p>
+            <p>The v3.11.0 workbook carries 189 named formulas: 183 LAMBDA functions and 6 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s <code>src/</code> folder and indexed in <code>functions.csv</code>.</p>
             <p>The Australian helpers cover GST addition and extraction with a 10% default rate, 1 July financial year labels, 5 ATO small business benchmark ratio helpers, modelling depreciation schedules and pools, AASB 16 lessee schedules and journals, PAYG withholding, hire purchase, CGT parcels, general income tax rates, Division 7A minimum repayments, margin scheme GST and FBT gross-up. The rest of the library is general financial modelling.</p>
-            <p>Release v3.9.0 adds 14 functions, including a Division 7A loan schedule, income test measures, discounted cash flow valuation and model checks. The Debt module now has its own help table, <code>oz.AboutDebt<span class="function-symbol">λ</span></code>.</p>
+            <p>Release v3.11.0 adds 2 functions: <code>oz.RedundancyTaxFree<span class="function-symbol">λ</span></code> for the tax-free part of a genuine redundancy or early retirement payment, and <code>oz.ETPTax<span class="function-symbol">λ</span></code> for the tax on the taxable component of an employment termination payment. Release v3.10.0 added 2 functions for the taxable value of a car fringe benefit.</p>
           </section>
 
           <section id="compatibility">
@@ -109,7 +109,7 @@ tool: ozzit
                   <tr><th scope="row">Requires</th><td>Microsoft 365 or Excel 2024 or later, with <code>LAMBDA</code> and dynamic arrays</td></tr>
                   <tr><th scope="row">Does not run in</th><td>LibreOffice and Excel versions before 2024, which cannot evaluate the functions</td></tr>
                   <tr><th scope="row">Contains</th><td>No VBA, no macros, no add-in and no external link</td></tr>
-                  <tr><th scope="row">Licence</th><td><a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE">Apache License 2.0</a> for v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE">Ryan Duguid Public Attribution Licence 1.0</a>. The workbooks in v3.2.0 to v3.4.2 use the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE">MIT License</a>.</td></tr>
+                  <tr><th scope="row">Licence</th><td><a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/LICENSE">Apache License 2.0</a> for v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE">Ryan Duguid Public Attribution Licence 1.0</a>. The workbooks in v3.2.0 to v3.4.2 use the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE">MIT License</a>.</td></tr>
                   <tr><th scope="row">Author</th><td>Ryan Duguid. Built from scratch, with provenance recorded in the repository</td></tr>
                 </tbody>
               </table>
@@ -124,9 +124,9 @@ tool: ozzit
           </section>
 
           <section id="function-index">
-            <h2>All 185 named formulas</h2>
-            <p>Each module below lists the names its source file defines in the v3.9.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: <a href="/tools/ozzit/functions/dates/">Dates</a>, <a href="/tools/ozzit/functions/essentials/">Essentials</a>, <a href="/tools/ozzit/functions/financial/">Financial</a>, <a href="/tools/ozzit/functions/ratios/">Ratios</a>, <a href="/tools/ozzit/functions/utilities/">Utilities</a> and <a href="/tools/ozzit/functions/debt/">Debt</a>.</p>
-            <p><a href="/assets/ozzit-functions-v3.9.0.csv" download>Download the full v3.9.0 function index (CSV)</a> for a one-line description of each, or <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/functions.csv">read it on GitHub</a>.</p>
+            <h2>All 189 named formulas</h2>
+            <p>Each module below lists the names its source file defines in the v3.11.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: <a href="/tools/ozzit/functions/dates/">Dates</a>, <a href="/tools/ozzit/functions/essentials/">Essentials</a>, <a href="/tools/ozzit/functions/financial/">Financial</a>, <a href="/tools/ozzit/functions/ratios/">Ratios</a>, <a href="/tools/ozzit/functions/utilities/">Utilities</a> and <a href="/tools/ozzit/functions/debt/">Debt</a>.</p>
+            <p><a href="/assets/ozzit-functions-v3.11.0.csv" download>Download the full v3.11.0 function index (CSV)</a> for a one-line description of each, or <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/functions.csv">read it on GitHub</a>.</p>
 {% include ozzit-function-index.html %}
           </section>
 
@@ -142,26 +142,26 @@ tool: ozzit
 
           <section id="download">
             <h2>Download and use it</h2>
-            <p>For an older workbook, check the licence at its tag. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/README.md">v3.9.0 README</a> describes releases through v3.4.2 as MIT. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md">v3.1.0 grant</a> covers the tooling and documentation and excludes the workbook and formula sources. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md">v3.2.0 grant</a> explicitly includes them.</p>
+            <p>For an older workbook, check the licence at its tag. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/README.md">v3.11.0 README</a> describes releases through v3.4.2 as MIT. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md">v3.1.0 grant</a> covers the tooling and documentation and excludes the workbook and formula sources. The <a href="https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md">v3.2.0 grant</a> explicitly includes them.</p>
             <p class="install-needs">Needs Microsoft 365 or Excel 2024 or later. Nothing is installed for the workbook alone, or install the workbook and CLI via Homebrew.</p>
             <ul>
-              <li><a href="https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx">Download the v3.9.0 workbook</a> under the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE">Apache License 2.0</a>. The <a href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0">release page</a> also publishes <code>SHA256SUMS</code>, a provenance record and a Sigstore attestation bundle.</li>
+              <li><a href="https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/ozzit.xlsx">Download the v3.11.0 workbook</a> under the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/LICENSE">Apache License 2.0</a>. The <a href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0">release page</a> also publishes <code>SHA256SUMS</code>, a provenance record and a Sigstore attestation bundle.</li>
               <li>Or install via the <a href="https://github.com/ryanduguid/homebrew-tap">Homebrew tap</a>: <code>brew tap ryanduguid/tap &amp;&amp; brew install ozzit</code> (installs the <code>ozzit</code> CLI and places <code>ozzit.xlsx</code>, <code>oz.txt</code> and <code>functions.csv</code> under <code>$(brew --prefix)/share/ozzit</code>).</li>
-              <li>Check the file before you trust it: the v3.9.0 asset is 617,709 bytes with SHA-256 <code>be222526c8896058fd0ab8bbe7b7e4f69b3cd0d24c15a101937c5289c9e1a439</code>.</li>
-              <li><a href="https://github.com/ryanduguid/Ozzit">Read the source, guides and changelog</a>, or start with the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/docs/workbook-use.md">guide to opening the workbook and copying functions</a>.</li>
+              <li>Check the file before you trust it: the v3.11.0 asset is 643,096 bytes with SHA-256 <code>2c50fd3412f6a5ec6c49f47499d0602e9d39156c09ab7877b2c61157af7a4f02</code>.</li>
+              <li><a href="https://github.com/ryanduguid/Ozzit">Read the source, guides and changelog</a>, or start with the <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/docs/workbook-use.md">guide to opening the workbook and copying functions</a>.</li>
             </ul>
-            <p>To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/CITATION.cff">the v3.9.0 CITATION.cff</a>, which names the release this page documents. The default branch may already carry a later version.</p>
+            <p>To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/CITATION.cff">the v3.11.0 CITATION.cff</a>, which names the release this page documents. The default branch may already carry a later version.</p>
           </section>
 
           <section id="verification">
             <h2>Release verification</h2>
-            <p>Release v3.9.0 was built from a signed tag. Its <a href="https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/provenance.json">provenance record</a> lists the static gates it passed:</p>
+            <p>Release v3.11.0 was built from a signed tag. Its <a href="https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/provenance.json">provenance record</a> lists the static gates it passed:</p>
             <ul>
-              <li>The published formula source reproduced all 185 named formulas in the workbook.</li>
-              <li>All 185 rows of the function index matched the workbook and the source modules.</li>
-              <li>All 176 signatures, parameter tables and example blocks described their own function.</li>
+              <li>The published formula source reproduced all 189 named formulas in the workbook.</li>
+              <li>All 189 rows of the function index matched the workbook and the source modules.</li>
+              <li>All 180 signatures, parameter tables and example blocks described their own function.</li>
             </ul>
-            <p>The repository’s <a href="https://github.com/ryanduguid/Ozzit/blob/v3.9.0/RELEASING.md">release process</a> requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0.</p>
+            <p>The repository’s <a href="https://github.com/ryanduguid/Ozzit/blob/v3.11.0/RELEASING.md">release process</a> requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0.</p>
             <p>Those checks establish that the workbook calculates what its definitions say. They do not establish that a given accounting treatment is correct.</p>
           </section>
 
@@ -185,13 +185,13 @@ tool: ozzit
             <h2>Common questions</h2>
             <div class="faq">
               <h3>What is Ozzit?</h3>
-              <p>An Excel workbook containing 179 native LAMBDA functions and 6 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency.</p>
+              <p>An Excel workbook containing 183 native LAMBDA functions and 6 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency.</p>
               <h3>Which Excel versions can run it?</h3>
               <p>Microsoft 365 or Excel 2024 or later, which support LAMBDA and dynamic arrays. LibreOffice and earlier Excel versions cannot evaluate the functions.</p>
               <h3>Does Ozzit calculate Australian tax?</h3>
               <p>Ozzit includes GST, PAYG withholding, general-rate income tax, Division 7A loan schedules, CGT parcels, margin scheme GST, FBT gross-up and depreciation pools. Each function’s help states its inputs and limits.</p>
               <h3>Where do I get the current release?</h3>
-              <p>Download Ozzit v3.9.0 from the <a href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0">GitHub release page</a> or the <a href="https://github.com/ryanduguid/homebrew-tap">Homebrew tap</a> (published 1 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.</p>
+              <p>Download Ozzit v3.11.0 from the <a href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0">GitHub release page</a> or the <a href="https://github.com/ryanduguid/homebrew-tap">Homebrew tap</a> (published 4 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.</p>
             </div>
           </section>
 
@@ -222,7 +222,7 @@ tool: ozzit
       "image": "https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}",
       "headline": "Ozzit: Excel LAMBDA functions for Australian modelling",
       "name": "Ozzit: Excel LAMBDA functions for Australian modelling",
-      "description": "A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian financial modelling, with GST, financial year, depreciation and AASB 16 lessee helpers.",
+      "description": "A free Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian financial modelling, with GST, financial year, depreciation and AASB 16 lessee helpers.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-18",
       "dateModified": "2026-12-02",
@@ -259,7 +259,7 @@ tool: ozzit
       "@id": "https://duguid.com.au/tools/ozzit/#webpage",
       "url": "https://duguid.com.au/tools/ozzit/",
       "name": "Ozzit: Excel LAMBDA functions for Australian modelling",
-      "description": "A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian financial modelling, with GST, financial year, depreciation and AASB 16 lessee helpers.",
+      "description": "A free Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian financial modelling, with GST, financial year, depreciation and AASB 16 lessee helpers.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-18",
       "dateModified": "2026-12-02",
@@ -316,17 +316,17 @@ tool: ozzit
         "ozzit.xlsx",
         "Ozzit"
       ],
-      "description": "An Excel workbook of 179 native LAMBDA functions and 6 help tables for dynamic-array financial modelling under Australian conventions. No VBA, add-in or external dependency.",
+      "description": "An Excel workbook of 183 native LAMBDA functions and 6 help tables for dynamic-array financial modelling under Australian conventions. No VBA, add-in or external dependency.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Windows, macOS",
       "softwareRequirements": "Microsoft 365 or Excel 2024 or later, with LAMBDA and dynamic arrays",
       "url": "https://duguid.com.au/tools/ozzit/",
-      "downloadUrl": "https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx",
+      "downloadUrl": "https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/ozzit.xlsx",
       "codeRepository": "https://github.com/ryanduguid/Ozzit/tree/main",
-      "softwareVersion": "3.10.0",
+      "softwareVersion": "3.11.0",
       "datePublished": "2026-10-19",
       "dateModified": "2026-12-04",
-      "license": "https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE",
+      "license": "https://github.com/ryanduguid/Ozzit/blob/v3.11.0/LICENSE",
       "author": {
         "@id": "https://duguid.com.au/about/#person"
       },
@@ -350,7 +350,7 @@ tool: ozzit
           "name": "What is Ozzit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An Excel workbook containing 179 native LAMBDA functions and 6 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency."
+            "text": "An Excel workbook containing 183 native LAMBDA functions and 6 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency."
           }
         },
         {
@@ -374,7 +374,7 @@ tool: ozzit
           "name": "Where do I get the current release?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Download Ozzit v3.9.0 from the GitHub release page or the Homebrew tap (published 1 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use."
+            "text": "Download Ozzit v3.11.0 from the GitHub release page or the Homebrew tap (published 4 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use."
           }
         }
       ]

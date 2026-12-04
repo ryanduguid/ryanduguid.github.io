@@ -1,6 +1,6 @@
 # duguid.com.au
 
-> duguid.com.au is the site of Ryan Duguid, a Senior Accountant in Newcastle, NSW, Australia, a Provisional CA ANZ Member, a Bachelor of Commerce (Accounting) graduate of the University of Newcastle, SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO) and a Xero Certified Specialist, Level 3. He publishes open source Australian computational accounting software at github.com/ryanduguid, including 133 browser tax and business calculators, 12 maintained rate tables, 7,430 ATO depreciation effective lives (LI 2025/20), Ozzit (179 native Excel LAMBDA functions) and Aus Accounting MCP.
+> duguid.com.au is the site of Ryan Duguid, a Senior Accountant in Newcastle, NSW, Australia, a Provisional CA ANZ Member, a Bachelor of Commerce (Accounting) graduate of the University of Newcastle, SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO) and a Xero Certified Specialist, Level 3. He publishes open source Australian computational accounting software at github.com/ryanduguid, including 133 browser tax and business calculators, 12 maintained rate tables, 7,430 ATO depreciation effective lives (LI 2025/20), Ozzit (183 native Excel LAMBDA functions) and Aus Accounting MCP.
 
 Canonical machine index: https://duguid.com.au/llms.txt
 
@@ -50,7 +50,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 
 ## Person
 
-- [About Ryan Duguid](https://duguid.com.au/about/): Senior Accountant in Newcastle, NSW, Australia; Provisional CA ANZ Member; Bachelor of Commerce (Accounting), University of Newcastle; SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO); Xero Certified Specialist, Level 3; creator of open source Australian tax and business calculators, Ozzit (179 Excel LAMBDA functions) and Aus Accounting MCP. Machine-readable Person and ProfilePage JSON-LD is on that page.
+- [About Ryan Duguid](https://duguid.com.au/about/): Senior Accountant in Newcastle, NSW, Australia; Provisional CA ANZ Member; Bachelor of Commerce (Accounting), University of Newcastle; SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO); Xero Certified Specialist, Level 3; creator of open source Australian tax and business calculators, Ozzit (183 Excel LAMBDA functions) and Aus Accounting MCP. Machine-readable Person and ProfilePage JSON-LD is on that page.
 
 ## Evaluation packs
 
@@ -249,14 +249,14 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 
 ## Tool guides and local installation
 
-- [Ozzit](https://duguid.com.au/tools/ozzit/): an Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian financial modelling, covering GST at 10%, 1 July financial year labels and periods, budget variance, modelling depreciation schedules and pools, amortisation, ratios, AASB 16 lessee schedules and journals, hire purchase, CGT parcels, general income tax rates, Division 7A loan schedules, margin scheme GST, FBT gross-up and PAYG withholding. Current release v3.9.0, published 1 December 2026 (also installable via Homebrew: `brew tap ryanduguid/tap && brew install ozzit`). Needs Microsoft 365 or Excel 2024 or later; LibreOffice and older Excel cannot evaluate the functions. Apache License 2.0 for v3.9.0, v3.8.0 and v3.5.0; Ryan Duguid Public Attribution Licence 1.0 for v3.6.0 and v3.7.0. The workbook is covered by MIT in the v3.2.0 to v3.4.2 tags. Earlier tags differ in what their grants cover. It calculates only: the reviewer decides the accounting and tax treatment.
-- [Ozzit Dates functions](https://duguid.com.au/tools/ozzit/functions/dates/): signatures, parameters, notes and worked examples, taken from each function's help in the released source. The 6 module pages cover all 185 v3.9.0 named formulas (179 LAMBDA functions and 6 help tables).
+- [Ozzit](https://duguid.com.au/tools/ozzit/): an Excel workbook of 183 native LAMBDA functions and 6 help tables for Australian financial modelling, covering GST at 10%, 1 July financial year labels and periods, budget variance, modelling depreciation schedules and pools, amortisation, ratios, AASB 16 lessee schedules and journals, hire purchase, CGT parcels, general income tax rates, Division 7A loan schedules, margin scheme GST, FBT gross-up and PAYG withholding. Current release v3.11.0, published 4 December 2026 (also installable via Homebrew: `brew tap ryanduguid/tap && brew install ozzit`). Needs Microsoft 365 or Excel 2024 or later; LibreOffice and older Excel cannot evaluate the functions. Apache License 2.0 for v3.11.0, v3.10.0, v3.9.0, v3.8.0 and v3.5.0; Ryan Duguid Public Attribution Licence 1.0 for v3.6.0 and v3.7.0. The workbook is covered by MIT in the v3.2.0 to v3.4.2 tags. Earlier tags differ in what their grants cover. It calculates only: the reviewer decides the accounting and tax treatment.
+- [Ozzit Dates functions](https://duguid.com.au/tools/ozzit/functions/dates/): signatures, parameters, notes and worked examples, taken from each function's help in the released source. The 6 module pages cover all 189 v3.11.0 named formulas (183 LAMBDA functions and 6 help tables).
 - [Ozzit Essentials functions](https://duguid.com.au/tools/ozzit/functions/essentials/): the same reference for the Essentials module.
 - [Ozzit Financial functions](https://duguid.com.au/tools/ozzit/functions/financial/): the same reference for the Financial module.
 - [Ozzit Ratios functions](https://duguid.com.au/tools/ozzit/functions/ratios/): the same reference for the Ratios module.
 - [Ozzit Utilities functions](https://duguid.com.au/tools/ozzit/functions/utilities/): the same reference for the Utilities module.
 - [Ozzit Debt functions](https://duguid.com.au/tools/ozzit/functions/debt/): the same reference for the Debt module.
-- [Ozzit function reference data](https://duguid.com.au/assets/ozzit-function-reference-v3.9.0.json): the same reference as JSON.
+- [Ozzit function reference data](https://duguid.com.au/assets/ozzit-function-reference-v3.11.0.json): the same reference as JSON.
 
 - [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/): compares current and prior Xero-shaped trial balance CSVs and prepares an exception report for human review. The pinned fictional example returns REVIEW with 8 exceptions and 6 draft client queries. It reads local files and cannot approve a close.
 

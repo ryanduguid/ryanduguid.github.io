@@ -15,6 +15,20 @@
     <summary>The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.</summary>
   </entry>
   <entry>
+    <title>Ozzit v3.11.0</title>
+    <link href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0" />
+    <id>https://duguid.com.au/changelog/#entry-faa33d6404c0c6a6</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Ozzit: release v3.11.0.</summary>
+  </entry>
+  <entry>
+    <title>Ozzit v3.10.0</title>
+    <link href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0" />
+    <id>https://duguid.com.au/changelog/#entry-7f75469de51838f9</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Ozzit: release v3.10.0.</summary>
+  </entry>
+  <entry>
     <title>Subcontract ledger skills v0.9.0</title>
     <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0" />
     <id>https://duguid.com.au/changelog/#entry-4527a8f0d75ffc0c</id>
