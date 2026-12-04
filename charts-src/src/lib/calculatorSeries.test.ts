@@ -89,7 +89,7 @@ describe("calculatorSeries", () => {
           paydays: [{ payday: "2026-07-10", due: "2026-07-21", sg: 300, daysEarlier: 99, ahead: 300 }],
         },
       })?.points[0]
-    ).toMatchObject({ ahead: 300, sg: 300 });
+    ).toMatchObject({ label: "21 Jul", ahead: 300, sg: 300 });
 
     expect(buildCalculatorChartModel({ calculator: "deferred-revenue", result: {} })).toBeNull();
     expect(

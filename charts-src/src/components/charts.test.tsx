@@ -315,4 +315,46 @@ describe("Bklit chart components", () => {
       errSpy.mockRestore();
     }
   });
+
+  it("plots each rate table's own figures on a fitted axis, without the in-force marker", () => {
+    document.body.innerHTML = `
+      <main>
+        <table><tbody>
+          <tr><th scope="row">2026-27 <span class="rate-current">In force today</span></th><td>$69,883</td></tr>
+          <tr><th scope="row">2019-20</th><td>$57,581</td></tr>
+          <tr><th scope="row">2020-21</th><td>$59,136</td></tr>
+        </tbody></table>
+        <table><tbody>
+          <tr><th>$0 to $18,200</th><td>Nil</td></tr>
+          <tr><th>$18,201 to $45,000</th><td>15%</td></tr>
+          <tr><th>$190,001 and over</th><td>45%</td></tr>
+        </tbody></table>
+        <table><tbody>
+          <tr><th>October to December 2026</th><td>11.51%</td></tr>
+          <tr><th>July to September 2026</th><td>11.43%</td></tr>
+        </tbody></table>
+      </main>`;
+    const draw = (data: Record<string, string>) => {
+      const fig = document.createElement("figure");
+      Object.assign(fig.dataset, data);
+      return render(<RateChart figureEl={fig} animationDuration={0} />).container;
+    };
+    const leaves = (root: ParentNode) => [...root.querySelectorAll("*")].filter((el) => !el.children.length).map((el) => el.textContent ?? "");
+    const topTick = (root: ParentNode, unit: RegExp, scale: number) =>
+      Math.max(...leaves(root).map((text) => unit.exec(text)).filter((m) => m).map((m) => Number(m![1]) * scale));
+
+    const area = draw({ rateStyle: "area", rateUnit: "aud", rateTableIndex: "0" });
+    expect(area.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate: 2019-20 to 2026-27");
+    expect(area.textContent).not.toContain("In force today");
+    expect(area.textContent).toMatch(/2019-20.*2020-21.*2026-27/);
+    expect(topTick(area, /^\$(\d+)k$/, 1000)).toBeGreaterThanOrEqual(69883);
+
+    const steps = draw({ rateMode: "brackets", rateStyle: "line", rateTableIndex: "1" });
+    expect(steps.textContent).toContain("$190,001+");
+    expect(steps.textContent).not.toContain("256,501");
+
+    const quarters = draw({ rateStyle: "area", rateTableIndex: "2" });
+    expect(quarters.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Rate: Jul to Sep 2026 to Oct to Dec 2026");
+    expect(topTick(quarters, /^(\d+)%$/, 1)).toBeLessThan(20);
+  });
 });

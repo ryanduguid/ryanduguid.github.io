@@ -37,6 +37,58 @@ async function collectSvgStrokes(container) {
   );
 }
 
+/** Every leaf element's text inside a chart figure: axis ticks, labels, legend and any open tooltip. */
+const leafTexts = (figure) =>
+  figure.evaluate((el) => [...el.querySelectorAll('*')].filter((n) => !n.children.length).map((n) => n.textContent.trim()).filter(Boolean));
+
+/** The first number in a table cell or label: '$69,883' is 69883 and '11.51%' is 11.51. */
+const firstNumber = (text) => {
+  const match = /\d[\d,]*(?:\.\d+)?/.exec(text);
+  return match ? Number(match[0].replaceAll(',', '')) : Number.NaN;
+};
+
+/** The y-axis tick values, in the unit each tick prints: '$60k' is 60000, '12%' is 12, '90c' is 90. */
+const tickValues = (texts) =>
+  texts.flatMap((text) => {
+    const match = /^\$?(\d+(?:\.\d+)?)(k?)[%c]?$/.exec(text);
+    return match ? [Number(match[1]) * (match[2] ? 1000 : 1)] : [];
+  });
+
+/**
+ * Moves the pointer onto the first or last plotted point of the chart in a figure; for `bars` bars, onto the centre of the first or last bar.
+ * The plot sits 62 to 64px inside the left edge and 32px inside the right, and a bar chart leaves 24px on the right.
+ */
+async function hoverEnd(page, figure, side, bars = 0) {
+  const chart = figure.locator('[role="img"]').first();
+  await chart.scrollIntoViewIfNeeded();
+  const box = await chart.boundingBox();
+  // Just above the x axis: inside an area or a bar whatever its height, where the tooltip follows the pointer.
+  const y = box.y + box.height - 47;
+  const plot = box.width - 62 - 24;
+  const barX = box.x + 62 + (plot * (side === 'last' ? bars - 0.5 : 0.5)) / bars;
+  const x = bars ? barX : side === 'last' ? box.x + box.width - 32.4 : box.x + 66;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.move(x, y, { steps: 8 });
+}
+
+/** The charted table of a rate page, as the page prints it, with the row in force today if the page marks one. */
+const chartedTable = (page) =>
+  page.evaluate(() => {
+    const figure = document.querySelector('[data-bklit-chart="rate"]');
+    const table = document.querySelector('main').querySelectorAll('table')[Number(figure.dataset.rateTableIndex)];
+    const labelCol = Number(figure.dataset.rateLabelCol);
+    const valueCol = Number(figure.dataset.rateValueCol);
+    return {
+      text: table.textContent,
+      rows: [...table.tBodies[0].rows].map((row) => {
+        const cell = row.cells[labelCol].cloneNode(true);
+        const current = Boolean(cell.querySelector('.rate-current'));
+        cell.querySelector('.rate-current')?.remove();
+        return { label: cell.textContent.trim(), value: row.cells[valueCol].textContent.trim(), current };
+      }),
+    };
+  });
+
 test('historical /rates/ pages render Bklit charts from HTML tables cleanly', async ({ page }) => {
   const routes = [
     '/rates/super-guarantee/',
@@ -109,7 +161,135 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
   await checkClean();
 });
 
-test('resilience: reduced motion, forced colors, 320px width, print, and JS-disabled SSR fallback', async ({ browser }) => {
+test('rate charts plot the figures their own table prints, on an axis that fits them', async ({ page }) => {
+  const routes = [
+    '/rates/super-guarantee/',
+    '/rates/general-interest-charge/',
+    '/rates/individual-income-tax/',
+    '/rates/study-loan-repayment/',
+    '/rates/maximum-contribution-base/',
+    '/rates/car-limit/',
+    '/rates/cents-per-kilometre/',
+    '/rates/div7a-benchmark-rate/',
+  ];
+  for (const route of routes) {
+    await page.goto(route);
+    const figure = page.locator('[data-bklit-chart="rate"]');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(figure, route).toHaveAttribute('data-bklit-mounted', 'true');
+    await expect(figure.locator('[role="img"]'), route).toBeVisible();
+    const table = await chartedTable(page);
+    const texts = await leafTexts(figure);
+    const label = (await figure.locator('[role="img"]').getAttribute('aria-label')) ?? '';
+    expect(texts.join(' | '), route).not.toContain('In force today');
+
+    // The row marked in force today is plotted last, at its own period.
+    const current = table.rows.find((row) => row.current);
+    if (current && /^\d{4}-\d{2}$/.test(current.label)) expect(label, route).toMatch(new RegExp(`to ${current.label}$`));
+
+    if (await figure.getAttribute('data-rate-mode') === 'brackets') {
+      // An x label is a threshold the table prints, never a figure worked out for the chart.
+      const printed = new Set(table.text.match(/\d[\d,]*/g).map((n) => n.replaceAll(',', '')));
+      const thresholds = texts.filter((text) => /^\$[\d,]+\+?$/.test(text));
+      expect(thresholds.length, route).toBeGreaterThan(1);
+      for (const threshold of thresholds) expect(printed.has(threshold.replace(/[$,+]/g, '')), `${route} ${threshold}`).toBe(true);
+    } else {
+      // The top y tick is close to the largest figure printed: not far below it (the domain may end between ticks) and not far above.
+      const largest = Math.max(...table.rows.map((row) => firstNumber(row.value)));
+      const top = Math.max(...tickValues(texts));
+      expect(top, route).toBeGreaterThanOrEqual(largest * 0.7);
+      expect(top, route).toBeLessThanOrEqual(largest * 2.5);
+      // The newest period's tooltip prints the figure its table row prints.
+      const newest = current ?? table.rows[0];
+      await expect.poll(async () => {
+        // The chart ignores the pointer until its reveal animation ends, so each try moves it again.
+        await hoverEnd(page, figure, 'last', (await figure.getAttribute('data-rate-style')) === 'bar' ? table.rows.length : 0);
+        const seen = await leafTexts(figure);
+        return seen.some((text) => firstNumber(text) === firstNumber(newest.value) && /[$%c]/.test(text)) ? 'printed' : `${newest.label} ${newest.value}: ${seen.join(' | ')}`;
+      }, route).toBe('printed');
+    }
+  }
+});
+
+test('cash calculator chart is marked stale after saved inputs load', async ({ page }) => {
+  await page.goto('/tools/business-calculators/cash/');
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  await expect(figure.locator('.bklit-chart-stale')).toBeHidden();
+  const data = { version: 1, currency: 'AUD', startDate: '2026-09-28', opening: '200', buffer: '100', week: '1', amount: '100', delay: '2',
+    weeks: Array.from({ length: 13 }, () => ({ receipts: '1000', payments: '300' })) };
+  await page.getByLabel('Load inputs (replaces the current forecast)').setInputFiles({
+    name: 'scenario.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)),
+  });
+  await expect(page.locator('#cash-file-status')).toContainText('Inputs loaded');
+  await expect(figure.locator('.bklit-chart-stale')).toBeVisible();
+  await page.locator('#cash form').getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(figure.locator('.bklit-chart-stale')).toBeHidden();
+});
+
+test('calculator charts plot figures the page prints once calculated', async ({ page }) => {
+  for (const route of [
+    '/tools/business-calculators/cash/',
+    '/tools/individual-tax/super-projection/',
+    '/tools/business-calculators/loan/',
+    '/tools/business-calculators/div7a-schedule/',
+    '/tools/business-calculators/tofa-accruals/',
+    '/tools/business-calculators/payday-cashflow/',
+    '/tools/business-calculators/deferred-revenue/',
+  ]) {
+    await page.goto(route);
+    await waitForCalculators(page);
+    const figure = page.locator('[data-bklit-chart="calculator"]');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(figure, route).toHaveAttribute('data-bklit-mounted', 'true');
+    await page.locator('form[data-calculator]').getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(figure.locator('.bklit-chart-stale'), route).toBeHidden();
+    const printed = (await page.locator('main').innerText()).match(/\d[\d,]*(?:\.\d+)?/g).map((n) => Number(n.replaceAll(',', '')));
+    for (const side of ['first', 'last']) {
+      // The tooltip names each series in its own row, as a leaf of its own; the legend's names are not leaves.
+      const legend = (await figure.locator('.bklit-chart-legend-item').allTextContents()).map((text) => text.trim());
+      const amounts = async () => (await leafTexts(figure)).filter((t) => /^[−(-]?\$[\d,]+(?:\.\d+)?\)?$/.test(t));
+      await expect.poll(async () => {
+        await hoverEnd(page, figure, side);
+        return (await leafTexts(figure)).filter((text) => legend.includes(text)).length;
+      }, `${route} ${side} tooltip`).toBe(legend.length);
+      for (const text of await amounts()) {
+        const value = firstNumber(text);
+        expect(printed.some((n) => Math.abs(n - value) < (text.includes('.') ? 0.005 : 0.5)), `${route} ${side} ${text}`).toBe(true);
+      }
+    }
+  }
+});
+
+test('a second series is dashed as well as coloured, and a chart does not block vertical scrolling', async ({ page }) => {
+  await page.goto('/tools/individual-tax/super-projection/');
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  await expect.poll(() => figure.locator('[data-bklit-mount] svg path[stroke-dasharray]').count()).toBeGreaterThan(0);
+  await expect(figure.locator('.bklit-chart-legend-swatch--dashed')).toHaveCount(1);
+  const touch = await figure.locator('.bklit-chart-surface').evaluate((el) => getComputedStyle(el).touchAction);
+  expect(touch).toBe('pan-y');
+});
+
+test('super projection prints the yearly balances its chart plots', async ({ page }) => {
+  await page.goto('/tools/individual-tax/super-projection/');
+  await waitForCalculators(page);
+  const form = page.locator('form[data-calculator="super-projection"]');
+  const table = form.locator('table[data-results="schedule"]');
+  await expect(table).toBeHidden();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(table.locator('tbody tr').first().locator('th')).toHaveText('Age 31');
+  await expect(table.locator('tbody tr').last().locator('th')).toHaveText('Age 67');
+  const last = await table.locator('tbody tr').last().locator('td').allTextContents();
+  await expect(form.locator('output')).toContainText(last[0]);
+  await expect(form.locator('output')).toContainText(last[1]);
+});
+
+test('resilience: reduced motion, forced colors, 320px width and print keep the chart on the page', async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 320, height: 700 },
     reducedMotion: 'reduce',
@@ -123,6 +303,23 @@ test('resilience: reduced motion, forced colors, 320px width, print, and JS-disa
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
   await page.emulateMedia({ media: 'print' });
+  await expect(rateFig.locator('svg').first()).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
+  await context.close();
+});
+
+test('with JavaScript off a rate page keeps its table and one sentence, and a calculator keeps an empty figure', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/rates/general-interest-charge/');
+  const rateFig = page.locator('[data-bklit-chart="rate"]');
+  await expect(rateFig.locator('[data-chart-ssr]')).toBeVisible();
+  await expect(rateFig.locator('svg')).toHaveCount(0);
+  await expect(rateFig).not.toHaveAttribute('data-bklit-mounted', 'true');
+  expect(await page.locator('main table').first().locator('tbody tr').count()).toBeGreaterThan(50);
+  await page.goto('/tools/business-calculators/cash/');
+  const calcFig = page.locator('[data-bklit-chart="calculator"]');
+  await expect(calcFig.locator('svg')).toHaveCount(0);
+  await expect(calcFig.locator('figcaption')).toBeVisible();
   await context.close();
 });

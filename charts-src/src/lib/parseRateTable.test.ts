@@ -23,10 +23,10 @@ describe("parseRateTable", () => {
     expect(parsePeriodDate("1 July 2025 onwards", 0).shortLabel).toBe("2025+");
     expect(parsePeriodDate("1 July 2014 to 30 June 2021", 0).shortLabel).toBe("2014-21");
     expect(parsePeriodDate("1 July 2023", 0).shortLabel).toBe("2023-24");
-    expect(parsePeriodDate("October to December 2026", 0).shortLabel).toBe("Q4 2026");
+    expect(parsePeriodDate("October to December 2026", 0).shortLabel).toBe("Oct to Dec 2026");
     expect(parsePeriodDate("Unknown", 2).shortLabel).toBe("Unknown");
     expect(parsePeriodDate("1 Foo 2026", 0).date.getUTCMonth()).toBe(6);
-    expect(parsePeriodDate("Foo to Bar 2026", 0).shortLabel).toBe("Q1 2026");
+    expect(parsePeriodDate("Foo to Bar 2026", 0).shortLabel).toBe("Foo to Bar 2026");
   });
 
   it("extracts sorted chronological time-series and skips malformed tables/rows", () => {
@@ -56,7 +56,18 @@ describe("parseRateTable", () => {
       ["$0", 0, 0],
       ["$18,201", 18201, 15],
       ["$190,001", 190001, 17],
-      ["$256,501+", 256501, 17],
+      ["$190,001+", 256501, 17],
     ]);
+  });
+
+  it("reads a period without the in-force marker the page script adds", () => {
+    const table = makeTable(`
+      <tr><th>2026-27 <span class="rate-current">In force today</span></th><td>$69,883</td></tr>
+      <tr><th>2019-20</th><td>$57,581</td></tr>
+      <tr><th>2020-21</th><td>$59,136</td></tr>
+    `);
+    const points = parseRateTable(table, { mode: "time-series", unit: "aud" });
+    expect(points.map((p) => [p.label, p.value])).toEqual([["2019-20", 57581], ["2020-21", 59136], ["2026-27", 69883]]);
+    expect(points[2].rawPeriod).toBe("2026-27");
   });
 });

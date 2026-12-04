@@ -208,7 +208,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (cashDownload) cashDownload.disabled = true;
       if (csvDownload) csvDownload.disabled = true;
       for (const table of form.querySelectorAll('#cash-results, #div7a-schedule-results, table[data-results]')) table.parentElement.hidden = true;
-      if (event && CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
+      if (CHARTED_CALCULATORS.has(form.dataset.calculator ?? '')) {
         /** @type {HTMLFormElement & { __duguidChartDirty?: boolean }} */ (form).__duguidChartDirty = true;
         form.dispatchEvent(new CustomEvent('duguid:calculator-dirty'));
       }
@@ -300,7 +300,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           const kind = form.dataset.calculator;
           let chartExtra = out.chartExtra;
           if (kind === 'payday-cashflow') chartExtra = calculate.paydayCashflow(paydayCashflowInputs());
-          else if (kind === 'super-projection' && engines?.superProjectionSchedule) chartExtra = engines.superProjectionSchedule(superProjectionInputs());
+          else if (kind === 'super-projection' && engines?.superProjectionSchedule) {
+            chartExtra = engines.superProjectionSchedule(superProjectionInputs());
+            showTables({ schedule: chartExtra.map((row) => [`Age ${row.age}`, aud(row.balance), aud(row.present)]) });
+          }
           emitChart('duguid:calculator-result', { calculator: kind, result: out.result, extra: chartExtra });
         }
         if (applied) {

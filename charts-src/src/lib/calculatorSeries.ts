@@ -1,4 +1,4 @@
-import { formatTickerDate } from "./formatters";
+import { formatDayShort } from "./formatters";
 import { parseNumericCell } from "./parseRateTable";
 
 export type CalculatorKind =
@@ -211,7 +211,7 @@ function buildPaydayModel(extra: unknown): CalculatorChartModel | null {
       const date = parseDateIso(row.due, idx * 14);
       return {
         date,
-        label: formatTickerDate(date),
+        label: formatDayShort(date),
         ahead: row.ahead,
         sg: row.sg,
       };

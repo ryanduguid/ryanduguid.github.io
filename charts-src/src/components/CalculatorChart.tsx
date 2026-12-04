@@ -114,8 +114,8 @@ function CalculatorChartCanvas({
   if (model.chartType === "area") {
     return (
       <AreaChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
-        {model.series.map((s) => (
-          <Area key={s.key} curve={curve} dataKey={s.key} fill={s.color} stroke={s.color} fillOpacity={0.18} strokeWidth={2} fadeEdges={false} />
+        {model.series.map((s, index) => (
+          <Area key={s.key} curve={curve} dataKey={s.key} fill={s.color} stroke={s.color} fillOpacity={0.18} strokeWidth={2} fadeEdges={false} dashFromIndex={index ? 0 : undefined} />
         ))}
         {shared}
       </AreaChart>
@@ -123,8 +123,8 @@ function CalculatorChartCanvas({
   }
   return (
     <LineChart data={model.points} margin={{ top: 20, right: 32, bottom: 44, left: 64 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
-      {model.series.map((s) => (
-        <Line key={s.key} curve={curve} dataKey={s.key} stroke={s.color} strokeWidth={2.5} fadeEdges={false} />
+      {model.series.map((s, index) => (
+        <Line key={s.key} curve={curve} dataKey={s.key} stroke={s.color} strokeWidth={2.5} fadeEdges={false} dashFromIndex={index ? 0 : undefined} />
       ))}
       {shared}
     </LineChart>
@@ -156,9 +156,13 @@ export function CalculatorChart({
       <div className="bklit-chart-panel">
         <div className="bklit-chart-toolbar">
           <div className="bklit-chart-legend">
-            {model.series.map((s) => (
+            {model.series.map((s, index) => (
               <span className="bklit-chart-legend-item" key={s.key}>
-                <span className="bklit-chart-legend-swatch" style={{ backgroundColor: s.color }} />
+                {/* Later series are dashed on the chart and in the legend, so colour is not the only cue. */}
+                <span
+                  className={index ? "bklit-chart-legend-swatch bklit-chart-legend-swatch--dashed" : "bklit-chart-legend-swatch"}
+                  style={index ? { borderTopColor: s.color } : { backgroundColor: s.color }}
+                />
                 {s.label}
               </span>
             ))}

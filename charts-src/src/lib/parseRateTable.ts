@@ -87,10 +87,9 @@ export function parsePeriodDate(raw: string, fallbackIndex: number): { date: Dat
   if (quarterMatch) {
     const startMonth = QUARTER_START_MONTH[quarterMatch[1].toLowerCase()] ?? 0;
     const year = Number(quarterMatch[3]);
-    const q = Math.floor(startMonth / 3) + 1;
     return {
       date: new Date(Date.UTC(year, startMonth, 1)),
-      shortLabel: `Q${q} ${year}`,
+      shortLabel: `${quarterMatch[1].slice(0, 3)} to ${quarterMatch[2].slice(0, 3)} ${year}`,
     };
   }
 
@@ -154,6 +153,13 @@ function parseBracketRowBounds(rawRange: string): { lower: number; upper: number
   return { lower, upper };
 }
 
+/** A cell's text without the 'In force today' marker the page script adds to a row header. */
+function cellText(cell: Element | undefined): string {
+  const copy = cell?.cloneNode(true) as Element | undefined;
+  copy?.querySelector(".rate-current")?.remove();
+  return copy?.textContent ?? "";
+}
+
 export function parseRateTable(
   table: HTMLTableElement,
   config: RateChartConfig
@@ -171,7 +177,7 @@ export function parseRateTable(
     const originMs = Date.UTC(2026, 6, 1);
     const parsedRows = rows
       .map((row) => {
-        const labelText = row.cells[labelCol]?.textContent ?? "";
+        const labelText = cellText(row.cells[labelCol]);
         const rateText = row.cells[valueCol]?.textContent ?? "";
         const bounds = parseBracketRowBounds(labelText);
         const rate = extractBracketRate(rateText);
@@ -196,7 +202,7 @@ export function parseRateTable(
         const tailIncome = Math.round(startIncome * 1.35);
         points.push({
           date: new Date(originMs + tailIncome),
-          label: `$${tailIncome.toLocaleString("en-AU")}+`,
+          label: `$${startIncome.toLocaleString("en-AU")}+`,
           rawPeriod: item.labelText,
           value: item.rate,
           income: tailIncome,
@@ -208,7 +214,7 @@ export function parseRateTable(
 
   const points: RateChartPoint[] = [];
   rows.forEach((row, index) => {
-    const periodCell = row.cells[labelCol]?.textContent ?? "";
+    const periodCell = cellText(row.cells[labelCol]);
     const valueCell = row.cells[valueCol]?.textContent ?? "";
     const value = parseNumericCell(valueCell);
     if (value === null) {

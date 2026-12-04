@@ -130,29 +130,30 @@ function RateTimeSeriesCanvas({
   const formatTick = (val: number) => formatRateAxisTick(val, unit);
   const rowsRenderer = (row: Record<string, unknown>) =>
     buildRateTooltipRows(row, seriesLabel, unit);
-  const shared = (
+  const grid = <Grid horizontal numTicksRows={4} />;
+  const axes = (
     <>
-      <Grid horizontal numTicksRows={4} />
-      {style === "line" ? (
-        <Line curve={curve} dataKey="value" stroke="var(--chart-line-secondary)" strokeWidth={2.5} fadeEdges={false} />
-      ) : (
-        <Area curve={curve} dataKey="value" fill="var(--chart-line-secondary)" stroke="var(--chart-line-secondary)" fillOpacity={0.22} strokeWidth={2} fadeEdges={false} />
-      )}
       <XAxis numTicks={{ base: Math.min(3, points.length), sm: Math.min(5, points.length) }} tickMode="data" labels={labels} />
       <YAxis numTicks={4} formatValue={formatTick} />
       <ChartTooltip showDatePill dateLabels={labels} rows={rowsRenderer} />
     </>
   );
+  // The series stays a direct child of the chart: the area chart reads only
+  // direct children to fit its y axis to the data.
   if (style === "line") {
     return (
       <LineChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
-        {shared}
+        {grid}
+        <Line curve={curve} dataKey="value" stroke="var(--chart-line-secondary)" strokeWidth={2.5} fadeEdges={false} />
+        {axes}
       </LineChart>
     );
   }
   return (
     <AreaChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
-      {shared}
+      {grid}
+      <Area curve={curve} dataKey="value" fill="var(--chart-line-secondary)" stroke="var(--chart-line-secondary)" fillOpacity={0.22} strokeWidth={2} fadeEdges={false} />
+      {axes}
     </AreaChart>
   );
 }

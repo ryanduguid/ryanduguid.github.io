@@ -77,6 +77,14 @@
   height: 100%;
 }
 
+/* The vendored chart sets touch-action: none inline. Allow vertical panning so a
+   page scroll that starts on a chart still scrolls; horizontal drags still reach
+   the tooltip. */
+.bklit-chart-root .bklit-chart-surface,
+.bklit-chart-root .bklit-chart-surface * {
+  touch-action: pan-y !important;
+}
+
 .rate-chart,
 .calculator-chart {
   margin: var(--space-4) 0;
@@ -383,6 +391,12 @@
   width: 0.75rem;
   height: 2px;
   border-radius: 1px;
+}
+
+.bklit-chart-root .bklit-chart-legend-swatch--dashed {
+  height: 0;
+  border-top: 2px dashed;
+  border-radius: 0;
 }
 
 .bklit-chart-root .bklit-chart-stale {

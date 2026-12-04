@@ -807,10 +807,16 @@ difference tolerances are unchanged.
 Interactive charts on the historical rate tables and time-series planning
 calculators mount vendored MIT `@bklitui/ui` components
 (`charts-src/src/bklit/`) into self-hosted `/assets/charts/bklit-charts.mjs` and
-`/assets/charts/bklit-charts.css` over SSR SVG fallbacks. Styling stays strictly
+`/assets/charts/bklit-charts.css`. There is no server-rendered SVG: with scripts off
+or the bundle failed, a rate page keeps its table and one sentence, and a calculator
+keeps an empty captioned figure; the tables and calculator results do not depend on
+the bundle. Licence notices for the bundled code ship as
+`/assets/charts/THIRD-PARTY-LICENSES.txt`, generated with the bundle. A second
+series is dashed as well as coloured, and a chart still lets the page scroll
+vertically on touch. Styling stays strictly
 scoped under `.bklit-chart-root` and maps all Bklit colour tokens onto the site's
 `assets/tokens.css` custom properties for OLED dark, light mode, high contrast
-and forced-colours parity, with reduced-motion and non-script fallbacks intact.
+and forced-colours parity, with reduced motion honoured.
 Charts load via deferred `/assets/charts/loader.mjs` and strictly exclude runtime
 style injection (`@number-flow/react`) and `data:` SVG filters (`liquid-glass`) to
 preserve the strict `style-src 'self'; img-src 'self'` Content Security Policy.
