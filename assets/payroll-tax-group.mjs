@@ -158,8 +158,6 @@ const HALF = /** @type {Q} */ ([1n, 2n]);
 /** A percentage string as a fraction above nil and at most 1. @param {unknown} value @returns {Q} */
 function fraction(value) {
   const dec = typeof value === 'string' ? parseDecimal(value) : null;
-  // The command compares a NaN with nil, which its decimal arithmetic refuses.
-  if (typeof value === 'string' && /^\s*[+-]?s?nan\d*\s*$/i.test(value)) refuse('decimal.invalid_operation', 'percent is not a number.');
   const fail = () => refuse('payroll_tax_group.percent_invalid', 'percent must be a string above 0 and at most 100.');
   if (!dec?.finite || dec.negative || dec.coefficient === 0n) return fail();
   /** @type {Q} */

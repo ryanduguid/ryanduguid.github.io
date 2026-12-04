@@ -589,7 +589,7 @@ deliberately unfinished: it needs a recorder, and an observation marked complete
 needs its evidence, so it does not validate until a real round is recorded in it.
 A summary validates first and withholds every metric when any selected file fails.
 
-Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install`; they run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change.
+Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`; they run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change, and the design contracts on the rendered site (`cargo test --locked --test design`, which builds the site with Bundler) before each push.
 
 ## Pull requests
 

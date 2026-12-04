@@ -47,9 +47,7 @@
   :root[data-theme="light"] .bklit-chart-root {
     --chart-positive: var(--colour-pass);
     --chart-line-primary: var(--colour-pass);
-    --chart-line-secondary: var(--colour-ink);
     --chart-1: var(--colour-pass);
-    --chart-2: var(--colour-ink);
   }
 }
 
@@ -403,66 +401,6 @@
   color: var(--colour-ink-soft);
 }
 
-.bklit-chart-root .bklit-chart-chip-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.bklit-chart-root .bklit-chart-chip {
-  appearance: none;
-  border: 1px solid var(--colour-rule-strong);
-  border-radius: var(--radius-control);
-  background: var(--colour-paper);
-  color: var(--colour-ink-mid);
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  line-height: 1.2;
-  min-height: 2rem;
-  padding: 0.25rem 0.625rem;
-  cursor: pointer;
-}
-
-.bklit-chart-root .bklit-chart-chip:hover {
-  border-color: var(--colour-ink-mid);
-  color: var(--colour-ink);
-}
-
-.bklit-chart-root .bklit-chart-chip[aria-pressed="true"] {
-  border-color: var(--colour-stamp);
-  background: var(--colour-stamp);
-  color: var(--colour-on-stamp);
-}
-
-.bklit-chart-root .bklit-chart-chip:focus-visible {
-  outline: 0.1875rem solid var(--colour-ink);
-  outline-offset: 2px;
-}
-
-.bklit-chart-root .bklit-chart-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2) 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--colour-rule);
-  border-radius: var(--radius-control);
-  background: var(--colour-paper);
-}
-
-.bklit-chart-root .bklit-chart-summary dt {
-  font-size: var(--text-caption);
-  color: var(--colour-ink-soft);
-  margin: 0;
-}
-
-.bklit-chart-root .bklit-chart-summary dd {
-  font-size: var(--text-small);
-  font-weight: 600;
-  margin: 0.125rem 0 0 0;
-  color: var(--colour-ink);
-}
-
 .bklit-chart-root .bklit-chart-empty {
   padding: var(--space-3);
   border: 1px dashed var(--colour-rule-strong);
@@ -490,8 +428,15 @@
     border: 1px solid CanvasText;
   }
 
-  .bklit-chart-root .bklit-chart-chip:focus-visible {
-    outline: 3px solid Highlight;
+  /* Backgrounds are dropped, so each legend swatch becomes a line that is solid or dashed. */
+  .bklit-chart-root .bklit-chart-legend-swatch {
+    height: 0;
+    background: none;
+    border-top: 2px solid currentColor;
+  }
+
+  .bklit-chart-root .bklit-chart-legend-swatch--dashed {
+    border-top-style: dashed;
   }
 }
 

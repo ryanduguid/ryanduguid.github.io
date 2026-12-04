@@ -201,8 +201,8 @@ describe("Bklit chart components", () => {
         detail: {
           calculator: "super-projection",
           extra: [
-            { year: "2026-27", age: 31, balance: 50000, present: 48000, contributed: 8000, earnings: 2000, fees: 200 },
-            { year: "2027-28", age: 32, balance: 60000, present: 55000, contributed: 16000, earnings: 4000, fees: 400 },
+            { age: 31, balance: 50000, present: 48000 },
+            { age: 32, balance: 60000, present: 55000 },
           ],
         },
       })

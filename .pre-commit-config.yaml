@@ -23,3 +23,14 @@ repos:
         language: system
         pass_filenames: false
         files: ^scripts/(src|tests|examples)/|^scripts/Cargo\.(toml|lock)$
+
+      # The rendered-page design contracts (for example the phrases check_design
+      # refuses in visible text) otherwise run only in CI. This builds the site
+      # with Bundler on the first push after a change, then reuses the render.
+      - id: design-rendered
+        name: check the design contracts on the rendered site
+        entry: cargo test --manifest-path scripts/Cargo.toml --locked --test design
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+        files: \.(html|md|txt|css|mjs|json)$|^_config\.yml$|^scripts/(src|tests)/

@@ -181,8 +181,8 @@ export function RateChart({
     if (!(table instanceof HTMLTableElement)) {
       return [];
     }
-    return parseRateTable(table, { mode, unit, tableIndex, valueColumn, labelColumn, seriesLabel });
-  }, [figureEl, labelColumn, mode, seriesLabel, tableIndex, unit, valueColumn]);
+    return parseRateTable(table, { mode, unit, valueColumn, labelColumn });
+  }, [figureEl, labelColumn, mode, tableIndex, unit, valueColumn]);
 
   const labels = useMemo(() => points.map((pt) => pt.label), [points]);
   if (points.length === 0) {
