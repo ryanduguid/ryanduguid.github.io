@@ -45,14 +45,14 @@ export function resolveBundleUrl(moduleUrl = import.meta.url) {
 export function initBklitLoader(options = {}) {
   const doc = options.document ?? (typeof document !== 'undefined' ? document : null);
   const win = options.window ?? (typeof window !== 'undefined' ? window : null);
-  const importer = options.importer ?? (() => import(resolveBundleUrl()));
+  const importer = options.importer ?? (() => import(resolveBundleUrl())); // eslint-disable-line no-unsanitized/method -- the URL is this module's own location with its version query
   if (!doc) {
-    return () => {};
+    return () => { /* nothing was started, so there is nothing to undo */ };
   }
 
   const targets = resolveChartTargets(doc);
   if (targets.length === 0) {
-    return () => {};
+    return () => { /* nothing was started, so there is nothing to undo */ };
   }
 
   const state = createLoaderState(importer);
@@ -159,7 +159,7 @@ export function initBklitLoader(options = {}) {
 
 export function bootstrapBklitLoader(doc = typeof document === 'undefined' ? null : document) {
   if (!doc) {
-    return () => {};
+    return () => { /* nothing was started, so there is nothing to undo */ };
   }
   if (doc.readyState === 'loading') {
     let stop = null;

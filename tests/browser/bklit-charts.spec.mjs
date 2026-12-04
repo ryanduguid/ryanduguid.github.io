@@ -91,7 +91,7 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
   await fig.scrollIntoViewIfNeeded();
   await expect(fig.locator('[data-bklit-mount] svg').first()).toBeVisible();
   await expect.poll(() => collectSvgStrokes(fig)).toEqual(
-    expect.arrayContaining(['rgb(255, 255, 240)', 'rgb(231, 22, 47)']),
+    expect.arrayContaining(['rgb(229, 228, 226)', 'rgb(231, 22, 47)']),
   );
   await page.locator('input[name="theme-mode"][value="light"]').check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

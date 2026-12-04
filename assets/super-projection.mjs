@@ -70,7 +70,7 @@ function parseProjectionInputs(p) {
   }
   const rates = { employer: percent(p.employer, 30), earn: percent(p.returnRate, 20), fee: percent(p.percentFee, 5) };
   const [growth, discount] = [percent(p.growth, 10), percent(p.discount, 10)];
-  const y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n,
+  const y = { salary: BigInt(wholeDollars(p.salary)) * 100n, base: BigInt(SUPER_GUARANTEE[PROJECTION_YEAR].cap) * 100n, // eslint-disable-line security/detect-object-injection -- PROJECTION_YEAR is this module's own constant
     sacrifice: BigInt(cents(p.sacrifice)), afterTax: BigInt(cents(p.afterTax)), fee: BigInt(cents(p.adminFee)),
     insurance: BigInt(cents(p.insurance)) };
   const balance = BigInt(cents(p.balance));

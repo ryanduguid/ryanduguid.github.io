@@ -360,7 +360,7 @@ test('initBklitLoader and bootstrapBklitLoader use global defaults when options 
   const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
   let targetCalls = 0;
   let globalTargets = [];
-  const noop = () => {};
+  const noop = () => { /* a listener the test never needs to run */ };
   const fakeGlobalDoc = {
     readyState: 'complete',
     addEventListener: noop,
