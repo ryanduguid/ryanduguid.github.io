@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/workpaper-review-gate/
 
 The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT_READY or BLOCKED.
 
-Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 30 November 2026.
+Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 

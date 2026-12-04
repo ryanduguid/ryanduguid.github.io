@@ -5380,7 +5380,7 @@ Each route runs its own server and calculators versions:
 
 - Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.14.0 when this page was reviewed. Install calculators 2.0.0 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
 - Claude Desktop bundle. aus-accounting-mcp-bundle/v0.14.0 installs server 0.14.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
-- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.8.2 starts server 0.13.0 from its release commit, not 0.14.0. Install calculators 1.4.0 separately for it: 0.13.0 runs only that release or a source build whose digest you name. The Codex plugin in the same release carries the skills only and starts no server; add the server with the Codex command below.
+- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.9.0 starts server 0.13.0 from its release commit, not 0.14.0. Install calculators 1.4.0 separately for it: 0.13.0 runs only that release or a source build whose digest you name. The Codex plugin in the same release carries the skills only and starts no server; add the server with the Codex command below.
 
 ### Release v0.10.0
 
@@ -5532,7 +5532,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
 - calculator release 2.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.0.0
 - aus-accounting-mcp-bundle/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.14.0
-- Skills v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.8.2/README.md#install
+- Skills v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
@@ -5569,7 +5569,7 @@ Source: https://duguid.com.au/tools/workpaper-review-gate/
 
 The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT_READY or BLOCKED.
 
-Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 30 November 2026.
+Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 

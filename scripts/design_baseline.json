@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "9e6ceb22ff0167525d6cdd56d2879ce2ecb82ae7e3214894a29288ff6db43c7b"
+      "0e9ecdf8520c944f544dac9ace72146ef85345f6066b7ab1c41e97b114a0f8a4"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -582,7 +582,7 @@
       "41503c666e06b658cb23cf9bee82d9b570549de5be2c35fc4627f6797e06d303"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "17b0cd5e6df8e97c08bbdea31b9155e45e450f16f54207fbd3e9f89427375752"
+      "ea6709868b21a42372052de5cebdcd2128ec68b55d79b9987e4ff9e5c2ba480b"
     ],
     "tools/xero-trial-balance/index.html": [
       "387943ac9a8d6081a5fcb9176c65ceeb5820c439589df7b81f019236a1031881"
@@ -599,7 +599,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "e716b8b812f62f4f151f821fb09dd3ba3ea16e7008ca09c0d2986918e09933ff"
+    "sitemap.xml": "8b579c430f3a09a5cfec86a58da0fb967d27dcae2bbc4c5d4ba0564f0bcb9cb5"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
