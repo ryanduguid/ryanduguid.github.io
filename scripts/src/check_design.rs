@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! scripts/check_design.py: protect the site's factual surface and shipped design assets.
-use crate::cash_chart_webp;
 use crate::favicon_render::{self, RenderError};
 use crate::html::unescape;
 use crate::htmlparser::{self, Event};
@@ -397,39 +396,6 @@ pub fn check_favicon_assets(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The pages show WebP copies of the cash chart PNGs; a re-exported PNG without a
-/// fresh copy would leave the page showing the old chart.
-pub fn check_cash_chart_copies(root: &Path) -> Result<Vec<String>, String> {
-    let charts = cash_chart_webp::CHARTS
-        .split('/')
-        .fold(root.to_path_buf(), |p, part| p.join(part));
-    let mut failures = Vec::new();
-    for name in cash_chart_webp::NAMES {
-        let (png, webp) = (
-            charts.join(format!("{name}.png")),
-            charts.join(format!("{name}.webp")),
-        );
-        let rel = format!("{}/{name}.webp", cash_chart_webp::CHARTS);
-        if !png.is_file() || !webp.is_file() {
-            failures.push(format!("cash chart image missing: {rel} or its PNG"));
-            continue;
-        }
-        let same = match (
-            cash_chart_webp::decode_png(&read_bytes(&png)?),
-            cash_chart_webp::decode_webp(&read_bytes(&webp)?),
-        ) {
-            (Ok(a), Ok(b)) => a == b,
-            _ => false,
-        };
-        if !same {
-            failures.push(format!(
-                "cash chart copy out of date: {rel} (run site-tools encode_cash_chart_webp)"
-            ));
-        }
-    }
-    Ok(failures)
-}
-
 fn main_region(path: &Path) -> Result<Option<String>, String> {
     let matches = re(MAIN_PATTERN, S | I).findall(&crate::read(path)?);
     if matches.len() != 1 {
@@ -521,14 +487,27 @@ fn check_contrast_tokens(
     }
 }
 
-fn check_brand_accents(properties: &[(String, String)], failures: &mut Vec<String>) {
-    for (token, colour) in [
-        ("--colour-stamp", "#990024"),
-        ("--colour-stamp-strong", "#66023c"),
-        // Link underlines and accent rules only: 4.55:1 on black, 4.61:1 on white.
-        ("--colour-stroke", "#e7162f"),
-        ("--colour-pass", "#0f4b32"),
-    ] {
+const OLED_BRAND_ACCENTS: [(&str, &str); 4] = [
+    ("--colour-stamp", "#990024"),
+    ("--colour-stamp-strong", "#66023c"),
+    // Link underlines and accent rules only: 4.55:1 on black, 4.61:1 on white.
+    ("--colour-stroke", "#e7162f"),
+    ("--colour-pass", "#0f4b32"),
+];
+
+const LIGHT_BRAND_ACCENTS: [(&str, &str); 4] = [
+    ("--colour-stamp", "#0f4b32"),
+    ("--colour-stamp-strong", "#000000"),
+    ("--colour-stroke", "#0f4b32"),
+    ("--colour-pass", "#0f4b32"),
+];
+
+fn check_brand_accents(
+    properties: &[(String, String)],
+    expected: &[(&str, &str)],
+    failures: &mut Vec<String>,
+) {
+    for &(token, colour) in expected {
         if token_get(properties, token) != Some(colour) {
             failures.push(format!("{token} must be {colour}"));
         }
@@ -574,7 +553,7 @@ pub fn check_oled_tokens(tokens_css: &str) -> Vec<String> {
         4.5,
         &mut failures,
     );
-    check_brand_accents(&properties, &mut failures);
+    check_brand_accents(&properties, &OLED_BRAND_ACCENTS, &mut failures);
     let ink = token_get(&properties, "--colour-ink");
     for token in ["--colour-stamp", "--colour-stamp-strong"] {
         if let (Some(stamp), Some(ink)) = (token_get(&properties, token), ink)
@@ -615,7 +594,7 @@ fn check_light_code_and_home(
         let home_props = css_block_properties(&groups[0]);
         for token in ["--colour-ink-mid", "--colour-ink-soft"] {
             if token_get(&home_props, token).is_some() {
-                check_contrast_tokens(&home_props, "#fffff0", &[token], 4.5, failures);
+                check_contrast_tokens(&home_props, "#e5e4e2", &[token], 4.5, failures);
             }
         }
     }
@@ -632,19 +611,19 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     if !re(r"\bcolor-scheme\s*:\s*light\s*;", I).is_match(light_block) {
         failures.push("light theme colour scheme must be light".into());
     }
-    if token_get(&properties, "--colour-canvas") != Some("#fffff0") {
-        failures.push("light canvas must be #fffff0".into());
+    if token_get(&properties, "--colour-canvas") != Some("#e5e4e2") {
+        failures.push("light canvas must be #e5e4e2".into());
         return failures;
     }
-    if token_get(&properties, "--colour-paper") != Some("#fffff0") {
-        failures.push("light paper must be #fffff0".into());
+    if token_get(&properties, "--colour-paper") != Some("#e5e4e2") {
+        failures.push("light paper must be #e5e4e2".into());
     }
-    if token_get(&properties, "--colour-machine-canvas") != Some("#fffff0") {
-        failures.push("light machine canvas must be #fffff0".into());
+    if token_get(&properties, "--colour-machine-canvas") != Some("#e5e4e2") {
+        failures.push("light machine canvas must be #e5e4e2".into());
     }
     check_contrast_tokens(
         &properties,
-        "#fffff0",
+        "#e5e4e2",
         &[
             "--colour-ink",
             "--colour-ink-mid",
@@ -658,12 +637,12 @@ pub fn check_light_tokens(tokens_css: &str) -> Vec<String> {
     );
     check_contrast_tokens(
         &properties,
-        "#fffff0",
+        "#e5e4e2",
         &["--colour-rule-strong"],
         3.0,
         &mut failures,
     );
-    check_brand_accents(&properties, &mut failures);
+    check_brand_accents(&properties, &LIGHT_BRAND_ACCENTS, &mut failures);
     check_on_stamp_contrast(&properties, &mut failures);
     check_light_code_and_home(&properties, tokens_css, &mut failures);
     failures
@@ -1535,7 +1514,9 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
         core::html_files(root)
             .iter()
             .map(|path| core::rel(path, root))
-            .filter(|rel| crate::effective_life_pages::is_page(rel)),
+            .filter(|rel| {
+                crate::effective_life_pages::is_page(rel) || rel == crate::site_contracts::EMBED_REL
+            }),
     );
     styled.sort();
     styled.dedup();
@@ -1580,7 +1561,9 @@ pub fn check_document_delivery(root: &Path, baseline: &Json) -> Result<Vec<Strin
                 "{rel}: expected one versioned accounting stylesheet: {ACCOUNTING_LINK}"
             ));
         }
-        if count(&raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1 {
+        if rel != crate::site_contracts::EMBED_REL
+            && (count(&raw, LLMS_VISIBLE) != 1 || count(&footer, LLMS_VISIBLE) != 1)
+        {
             failures.push(format!(
                 "{rel}: expected one visible machine-readable index link"
             ));
@@ -1800,7 +1783,6 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
     failures.extend(check_security_txt(root)?);
     failures.extend(check_favicon(root)?);
     failures.extend(check_favicon_assets(root)?);
-    failures.extend(check_cash_chart_copies(root)?);
     failures.extend(check_stylesheets(root, &baseline)?);
     let tokens_path = root.join("assets").join("tokens.css");
     if tokens_path.is_file() {
@@ -2043,7 +2025,7 @@ mod tests {
         --colour-stamp-strong: #66023c;
         --colour-stroke: #e7162f;
         --colour-pass: #0f4b32;
-        --colour-on-stamp: #fffff0;
+        --colour-on-stamp: #e5e4e2;
         --text-display: clamp(2rem, 5vw, 4rem);
     }";
 

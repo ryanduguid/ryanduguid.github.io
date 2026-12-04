@@ -14,7 +14,7 @@ test('the published stylesheet and Markdown editions load from the served site',
   expect((await request.get(bundle)).headers()['content-type']).toContain('text/css');
   for (const [route, content] of [
     ['/', /\\?\$35,957\.55[\s\S]*\(?\\?\$25,160\)?[\s\S]*\[Source data\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/sensitivity\.json\)/],
-    ['/examples/profit-vs-cash-flow/', /!\[[^\]]+\]\(https:\/\/duguid\.com\.au\/assets\/examples\//],
+    ['/examples/profit-vs-cash-flow/', /\[Download the Excel example\]\(https:\/\/duguid\.com\.au\/assets\/examples\/lumbridge\/lumbridge\.xlsx\)/],
     ['/tools/business-calculators/margin/', /^\|\s*---\s*\|/m],
     ['/tools/depreciation-rates/', /Every row is in the \[data file\]\(https:\/\/duguid\.com\.au\/tools\/depreciation-rates\/effective-life\.json\)/],
     ['/tools/depreciation-rates/asset/working-dogs/', /\| Effective life \| 8 years \|/],
@@ -305,17 +305,75 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
+  const darkChart = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.className = 'bklit-chart-root';
+    document.body.append(probe);
+    try {
+      const chartCs = getComputedStyle(probe);
+      return {
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim().toLowerCase(),
+      };
+    } finally {
+      probe.remove();
+    }
+  });
+  expect(['', '#e7162f']).toContain(darkChart.chartSecondary);
+  expect(['', '#e7162f']).toContain(darkChart.chart2);
 
   await light.check();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#fffff0');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#e5e4e2');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
+  expect(await page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement);
+    const probe = document.createElement('div');
+    probe.className = 'bklit-chart-root';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    document.body.append(probe, checkbox, radio);
+    try {
+      const chartCs = getComputedStyle(probe);
+      const deficit = document.querySelector('.cash-chart__deficit');
+      const negLine = document.querySelector('.cash-chart__neg-line');
+      return {
+        stamp: cs.getPropertyValue('--colour-stamp').trim().toLowerCase(),
+        stampStrong: cs.getPropertyValue('--colour-stamp-strong').trim().toLowerCase(),
+        stroke: cs.getPropertyValue('--colour-stroke').trim().toLowerCase(),
+        alert: cs.getPropertyValue('--colour-alert').trim().toLowerCase(),
+        chartSecondary: chartCs.getPropertyValue('--chart-line-secondary').trim().toLowerCase(),
+        chart2: chartCs.getPropertyValue('--chart-2').trim().toLowerCase(),
+        checkboxAccent: getComputedStyle(checkbox).accentColor,
+        radioAccent: getComputedStyle(radio).accentColor,
+        deficitFill: deficit ? getComputedStyle(deficit).fill : null,
+        negLineStroke: negLine ? getComputedStyle(negLine).stroke : null,
+      };
+    } finally {
+      probe.remove();
+      checkbox.remove();
+      radio.remove();
+    }
+  })).toEqual({
+    stamp: '#0f4b32',
+    stampStrong: '#000000',
+    stroke: '#0f4b32',
+    alert: '#990024',
+    chartSecondary: '#000000',
+    chart2: '#000000',
+    checkboxAccent: 'rgb(15, 75, 50)',
+    radioAccent: 'rgb(15, 75, 50)',
+    deficitFill: 'rgb(153, 0, 36)',
+    negLineStroke: 'rgb(153, 0, 36)',
+  });
 
   await page.reload();
   await expect(light).toBeChecked();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.goto('/about/');
   await expect(light).toBeChecked();
   await expect(page.locator('.about-portrait')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
@@ -343,7 +401,7 @@ test('a stored Light Mode choice paints before the view script runs and the swit
   try {
     await expect(page.getByRole('heading', { name: 'Privacy and site use', exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
     await expect(page.getByRole('radiogroup', { name: 'Colour theme' })).toBeVisible();
     before = await tools.boundingBox();
   } finally {
@@ -404,6 +462,9 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   await page.keyboard.press('ArrowLeft');
   await expect(light).toBeChecked();
 
+  // A calculator's submit button fades from its disabled colours as the form enables;
+  // without motion the scan cannot sample a blend of the two.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['/', '/tools/', '/rates/super-guarantee/', '/tools/coal-lsl-levy/', '/tools/business-calculators/margin/', '/about/', '/evidence/', '/privacy/', '/examples/profit-vs-cash-flow/']) {
     await page.goto(route);
     await waitForCalculators(page);
@@ -413,16 +474,16 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   }
 
   await page.goto('/');
-  await expect(page.locator('.home-hero__actions a.button')).toHaveCSS('color', 'rgb(255, 255, 240)');
+  await expect(page.locator('.home-hero__actions a.button')).toHaveCSS('color', 'rgb(229, 228, 226)');
   if (projectKind(testInfo) === 'desktop') {
     await page.locator('.site-nav a').first().hover();
-    await expect(page.locator('.site-nav a').first()).toHaveCSS('color', 'rgb(255, 255, 240)');
+    await expect(page.locator('.site-nav a').first()).toHaveCSS('color', 'rgb(229, 228, 226)');
   }
   await page.goto('/evaluate/manager-review-gate/');
-  await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(255, 255, 240)');
+  await expect(page.locator('.is-pass > th').first()).toHaveCSS('color', 'rgb(229, 228, 226)');
 
   await page.getByRole('radio', { name: 'Machine', exact: true }).check();
-  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.getByRole('main', { name: 'Machine view' })).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.getByRole('radio', { name: 'Human', exact: true }).check();
 
   await page.emulateMedia({ media: 'print' });
@@ -436,7 +497,7 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
   });
   await page.goto('/');
   await page.getByRole('radio', { name: 'Light', exact: true }).check();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 240)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
 
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const noJsPage = await context.newPage();

@@ -3,13 +3,13 @@
 
 //! Coverage tests for CLI commands and artifact generators in `site_tools`:
 //! `fetch`, `pin_rates`, `effective_life::command`, `effective_life_pages::command`,
-//! `agent_skills`, `extract_xero_badge`, `favicon_render`, `cash_chart_webp`,
-//! `rates_json`, `ozzit_reference` and `build_site`.
+//! `agent_skills`, `extract_xero_badge`, `favicon_render`, `rates_json`,
+//! `ozzit_reference` and `build_site`.
 use crate::common;
 
 use site_tools::{
-    agent_skills, build_site, cash_chart_webp, effective_life, effective_life_pages,
-    extract_xero_badge, favicon_render, fetch, ozzit_reference, pin_rates, rates_json,
+    agent_skills, build_site, effective_life, effective_life_pages, extract_xero_badge,
+    favicon_render, fetch, ozzit_reference, pin_rates, rates_json,
 };
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -371,6 +371,11 @@ fn rates_json_refuses_empty_tables_and_undeclared_output() {
     assert_eq!(rates_json::build(root).unwrap_err(), "example: no rate CSV");
 
     std::fs::write(table.join("example.csv"), "year,rate\n2026-27,10%\n").unwrap();
+    std::fs::write(
+        root.join(rates_json::RATES_SCHEMA_REL),
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "object"}"#,
+    )
+    .unwrap();
     assert_eq!(rates_json::run(root, &s(&["--write"])).unwrap(), 0);
     std::fs::create_dir(root.join(".github")).unwrap();
     let declaration = root.join(".github/review-generated.json");
@@ -378,6 +383,8 @@ fn rates_json_refuses_empty_tables_and_undeclared_output() {
     assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 1);
     std::fs::write(declaration, r#"{"paths":["rates/rates.json"]}"#).unwrap();
     assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 0);
+    std::fs::remove_file(root.join(rates_json::RATES_SCHEMA_REL)).unwrap();
+    assert_eq!(rates_json::run(root, &s(&["--check"])).unwrap(), 1);
 }
 
 #[cfg(unix)]
@@ -414,7 +421,7 @@ fn build_site_passes_paths_to_bundler_and_returns_its_failure() {
 }
 
 #[test]
-fn rates_json_ozzit_favicon_badge_webp_build_site_and_effective_life_pages_commands() {
+fn rates_json_ozzit_favicon_badge_build_site_and_effective_life_pages_commands() {
     let repo = common::repository();
 
     // rates_json: committed --check, tempdir --write + --check + drift + missing + malformed CSV
@@ -424,6 +431,11 @@ fn rates_json_ozzit_favicon_badge_webp_build_site_and_effective_life_pages_comma
     let sample_csv = rdir.path().join("rates/sample/sample.csv");
     std::fs::create_dir_all(sample_csv.parent().unwrap()).unwrap();
     std::fs::write(&sample_csv, "year,rate\n2026-27,10%\n").unwrap();
+    std::fs::write(
+        rdir.path().join(rates_json::RATES_SCHEMA_REL),
+        r#"{"$id": "https://duguid.com.au/rates/rates.schema.json", "type": "object"}"#,
+    )
+    .unwrap();
     assert_eq!(rates_json::run(rdir.path(), &s(&["--check"])).unwrap(), 1); // missing
     assert_eq!(rates_json::run(rdir.path(), &s(&["--write"])).unwrap(), 0);
     assert_eq!(rates_json::run(rdir.path(), &s(&["--check"])).unwrap(), 0);
@@ -465,15 +477,6 @@ fn rates_json_ozzit_favicon_badge_webp_build_site_and_effective_life_pages_comma
     );
     assert_eq!(favicon_render::run(fdir.path()).unwrap(), 0);
     assert!(fdir.path().join("favicon.ico").is_file());
-
-    // cash_chart_webp: run on missing dir (Err) and valid PNG copy (Ok(0))
-    let cdir = tempfile::tempdir().unwrap();
-    assert!(cash_chart_webp::run(cdir.path()).is_err());
-    for name in cash_chart_webp::NAMES {
-        let rel = format!("{}/{name}.png", cash_chart_webp::CHARTS);
-        copy_file(&repo.join(&rel), &cdir.path().join(&rel));
-    }
-    assert_eq!(cash_chart_webp::run(cdir.path()).unwrap(), 0);
 
     // ozzit_reference: --help, --check on repo, --write + --check + drift in tempdir
     assert_eq!(ozzit_reference::run(&repo, &s(&["--help"])).unwrap(), 0);

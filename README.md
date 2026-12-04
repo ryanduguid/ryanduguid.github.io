@@ -26,8 +26,8 @@ The site publishes its pages as registers, each under one top-level path.
 - `/evaluate/` holds 3 reproducible evaluations with fabricated inputs and expected results.
 - `/rates/` holds maintained Australian rate tables with primary sources and review dates, each rendered by `_layouts/rate.html` from its front matter, and `/rates/register/register.json` is a versioned machine-readable register, which so far carries one series, the Coal LSL levy percentage. `/rates/` itself lists every table with its current value and Source checked date.
 - `/tools/accounting-questions/` indexes 100 question guides; each of the 10 topic pages under it carries 10 answers with search and checklist downloads. The pages are stubs rendered by `_layouts/question-topic.html` from `_data/accounting_questions.json`.
-- `/tools/business-calculators/` indexes 82 business calculators, one page each under it, rendered by `_layouts/calculator.html` from `_includes/calculators/`. The 13-week cash scenario, the loan schedule, the hire purchase schedule and the AASB 16 lease have CSV export.
-- `/tools/individual-tax/` indexes 19 individual tax calculators, rendered the same way. It covers income tax with a refund estimate, take-home pay with PAYG withholding from 2021-22, study and training loan repayment, and a sole trader's tax and GST set-aside from 2020-21 to 2026-27. It also covers salary packaging with an FBT-exempt employer from 2022-23, novated leases with the electric car exemption from 2023-24, Division 293 tax from 2021-22 to 2026-27, the lump sum in arrears tax offset, income tests and concessional contributions cap with carry-forward from 2024-25 to 2026-27, Schedule 5 withholding for a 2026-27 bonus or back payment and a super projection from 2026-27 on ASIC's default assumptions. The government super amounts calculator works the super co-contribution, LISTO and the spouse contribution tax offset for 2020-21 to 2026-27. The first home super saver calculator uses an ATO determination or estimates the maximum from a voluntary contribution ledger and SIC rates through 31 December 2026. The 183-day residency day count adds up the days in Australia in an income year from 2020-21 to 2026-27 and checks them against the 183-day test, without deciding residency. The published cases run in `scripts/individual-tax.test.mjs`. The independent tax table cases run in the `individual_tax_oracle` test.
+- `/tools/business-calculators/` indexes 102 business calculators, one page each under it, rendered by `_layouts/calculator.html` from `_includes/calculators/`. The 13-week cash scenario, the loan schedule, the hire purchase schedule and the AASB 16 lease have CSV export.
+- `/tools/individual-tax/` indexes 25 individual tax calculators, rendered the same way. It covers income tax with a refund estimate, take-home pay with PAYG withholding from 2021-22, study and training loan repayment, and a sole trader's tax and GST set-aside from 2020-21 to 2026-27. It also covers salary packaging with an FBT-exempt employer from 2022-23, novated leases with the electric car exemption from 2023-24, Division 293 tax from 2021-22 to 2026-27, the lump sum in arrears tax offset, income tests and concessional contributions cap with carry-forward from 2024-25 to 2026-27, Schedule 5 withholding for a 2026-27 bonus or back payment and a super projection from 2026-27 on ASIC's default assumptions. The government super amounts calculator works the super co-contribution, LISTO and the spouse contribution tax offset for 2020-21 to 2026-27. The first home super saver calculator uses an ATO determination or estimates the maximum from a voluntary contribution ledger and SIC rates through 31 December 2026. The 183-day residency day count adds up the days in Australia in an income year from 2020-21 to 2026-27 and checks them against the 183-day test, without deciding residency. The employee share scheme discount calculator works out what Division 83A includes for shares and rights acquired from 1 July 2015, for 2020-21 to 2026-27, upfront or at the deferred taxing point. The HELP indexation calculator works out the HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves. The published cases run in `scripts/individual-tax.test.mjs`. The independent tax table cases run in the `individual_tax_oracle` test.
 - `/tools/ozzit/` documents the Ozzit Excel function library, with one page per module under `functions/`, rendered by `site-tools build_ozzit_reference` from the function reference of the release `scripts/release_record.json` names.
 - `assets/hub-routes.mjs` forwards an old `#q12` or `#cash` bookmark on either index to the page that now holds it.
 - `/feed.xml` is an Atom feed built from the changelog tables by `site-tools build_feed`.
@@ -91,21 +91,21 @@ compression verified on GitHub Pages. Lighthouse uses this same server.
 
 ## Checks
 
-`.github/workflows/checks.yml` runs on every push to `main`, every pull request, a weekly schedule and on demand. A `lint` job first runs `ruff check .` and `mypy` over the remaining Python (pinned to `ruff==0.17.5` and `mypy==2.4.1`, configured in `pyproject.toml`) and `cargo fmt --check` and `cargo clippy` over the Rust site tools; the Rust tests also run on Windows. Then the site checks run:
+`.github/workflows/checks.yml` runs on every push to `main`, every pull request, a weekly schedule and on demand. A `lint` job first runs `ruff check .` over the remaining Python CI script (`ruff==0.17.5`, configured in `pyproject.toml`) and `cargo fmt --check` and `cargo clippy` over the Rust site tools; the Rust tests also run on Windows. Then the site checks run:
 
 - the Coal LSL levy engine's own test suite (`assets/levy.mjs`), run with `node --test scripts/levy.test.mjs`
 - the rates register's shape, provenance, ordering and checksums, and a primary `source_url` and a `checked_at` date on every row of the rate CSVs, run with `site-tools check_rates_register` and `cargo test --test rates`
 - the business planning arithmetic and the boundary cases each calculator page shows from `_data/calculator_cases.json`, run with `node --test scripts/business-calculators.test.mjs`
 - each calculator's worked example, the sentence in its Worked example section and at the end of its `llms.txt` entry, matches its `example` template filled from the first boundary case's call and result, run with `site-tools build_calculator_examples --check`
 - named money errors applied to a temporary copy of the Coal LSL, business and individual tax engines, each of which must fail an assertion in those engines' tests. Run `node scripts/mutation-check.mjs` for the current count and results.
-- 8,346 seeded fictional cases for 39 engines (loan, Division 7A, FBT car, Coal LSL, fixed fee, transfer duty, first home buyer duty, objection deadline, PAYG instalment, ETP, PCG 2021/4, PCG 2021/4 allocation, GIC payment plan, land tax, vehicle classifier, payroll tax, FBT benefits, Division 7A schedule, Division 296, company tax, the GST margin scheme, wine equalisation tax, rental property, depreciation pools and capital works, capital gains tax, foreign purchaser surcharges, the Payday Super charge, the quarterly super guarantee charge, long service leave, workers compensation premiums, the AASB 16 lease, ATO penalties and interest, the R&D tax offset, GST adjustments, deferred tax, casual and overtime pay, Payday Super cashflow, the tax invoice and trust streaming), each worked by a different route, which the engines must match, run with `cargo test --test calculator_oracle`
+- 8,586 seeded fictional cases for 40 engines (loan, Division 7A, FBT car, Coal LSL, fixed fee, transfer duty, first home buyer duty, objection deadline, PAYG instalment, ETP, PCG 2021/4, PCG 2021/4 allocation, GIC payment plan, land tax, vehicle classifier, payroll tax, FBT benefits, Division 7A schedule, Division 296, company tax, the GST margin scheme, wine equalisation tax, rental property, depreciation pools and capital works, capital gains tax, foreign purchaser surcharges, the Payday Super charge, the quarterly super guarantee charge, long service leave, workers compensation premiums, the AASB 16 lease, ATO penalties and interest, the R&D tax offset, GST adjustments, deferred tax, casual and overtime pay, Payday Super cashflow, the tax invoice, trust streaming and the FBT return), each worked by a different route, which the engines must match, run with `cargo test --test calculator_oracle`
 - the individual tax boundary cases from `_data/individual_tax_cases.json`, run with `node --test scripts/individual-tax.test.mjs`, and 8,784 seeded fictional income tax, Medicare levy surcharge, study loan, take-home, income test, sole trader, Division 293, bonus withholding, salary packaging, novated lease, super projection, salary against dividends, sole trader against company, work expenses and government super amounts cases worked from the ATO's printed tables and the Acts' definitions, run with `cargo test --test individual_tax_oracle`
 - every install command in the machine-readable files must name a package in the reviewed `scripts/agent_file_policy.json`, and a third-party one must name its version; those files must also carry no invisible or direction-control characters. Run with `site-tools check_agent_files` and `cargo test --test agent_files`
 - every `github.com/ryanduguid/...` link must resolve to that exact repository, not through a rename redirect, and must not resolve to an archived repository (looked up once per repository through the GitHub REST API)
 - every same-origin link, absolute or root-relative, must resolve to a file on disk
 - external links must resolve
 - the HTML must parse cleanly
-- retired repository names and em or en dashes must not appear
+- retired repository names and em or en dashes must not appear, except a dash inside a `<cite>` element, which quotes an official title as published
 - marketing and machine-written vocabulary ('delve', 'leverage', 'seamless', 'robust', 'tapestry' and the rest of the list in `scripts/src/check_design.rs`) must not appear in visible text, meta content, JSON-LD strings or `llms.txt`
 - every page carries a title, a meta description in the length band, a canonical matching its own path, Open Graph tags and parseable JSON-LD; ItemList counts and positions must match their entries
 - every question marked up as an FAQ is visible on the page that claims it
@@ -276,35 +276,34 @@ The published files include the Search Console verification file, `LICENSE`,
 
 ## Social-card provenance
 
-The homepage cash-flow chart is a native Excel export of the supplied fictional
-workbook. Its [capture record](assets/examples/lumbridge/preview-record.txt)
-records the scenario, source and image hashes, renderer, and refresh procedure.
+The cash-flow chart on the homepage and the worked example is an inline SVG
+drawn from the supplied fictional workbook's daily balances.
 
 The 9 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation and questions. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.
 
 The current cards use dated filenames so preview crawlers receive a fresh image
-URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104` and `-20261123` calculators sets)
-remain available for existing links. The site, tool guide, individual tax, depreciation and question
-cards use `-20261123`, and the business calculator card uses `-20261128`. The effective life tables keep their archived tool card.
-The evaluation, rate and evidence cards use `-20261104b`. Rebuild the cards
+URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104`, `-20261104b`, `-20261123` and `-20261128` sets)
+remain available for existing links. All 9 cards use `-20261204`, the set that moved card text from ivory to platinum. The effective life tables keep their archived tool card.
+Rebuild the cards
 with `node scripts/render-social-cards.mjs`, inspect all 9 outputs and update
-the hashes below. Advance the filename version in the context data, renderer,
-page metadata and contracts when changing published artwork. Messaging apps
+the hashes below. When changing published artwork, advance the dated filename
+in `_data/social_cards.json`, which the layouts, pages, contracts and renderer
+read, and in the table below. Messaging apps
 may retain a cached preview until they fetch the page again.
 
-Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `assets/social-cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
+Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `_data/social_cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
 
 | Asset | SHA-256 |
 | --- | --- |
-| `assets/social-card-site-20261123.png` | `5255646eb9216af0aa10ef323ab9e3f3405ef03da5d60a8100ae14db6a060a34` |
-| `assets/social-card-tools-20261123.png` | `bbd2bc9b244d9a53b0922634cb7c4eb7c1f944325eaa5fdc44ee8782e956121f` |
-| `assets/social-card-evaluations-20261104b.png` | `ddd78ec99d8694f70ce2397c79d11518e2bbb5b846e3ef90e0ce706c926cfaef` |
-| `assets/social-card-rates-20261104b.png` | `9ebf0ab19a41e4e0791a9ba56f5624532fab2b3bf4c5ac21dd3673a9f297518c` |
-| `assets/social-card-evidence-20261104b.png` | `21396f12f3a7856fc440f432807fad03ef31e33c01ffb2fdf370436bbb4ac67c` |
-| `assets/social-card-calculators-20261128.png` | `e0a9e1c6bfe7ad144462e6c3957fd9e992eec1b089e1c4b084acdbf9a2915a39` |
-| `assets/social-card-individual-tax-20261123.png` | `c542d842571113969696e61bed6acad5e5abc8f102ae43c658dd14a1d816b78a` |
-| `assets/social-card-depreciation-20261123.png` | `98331e3226d7361f7663768d18e00858d03db38dc43ad7b9ead4fbf40e32bb46` |
-| `assets/social-card-questions-20261123.png` | `687d0087eb413a443a7d927cd1da623349d452c5fe8b0e3e55f8074369ba81fe` |
+| `assets/social-card-site-20261204.png` | `4ca51b5414bf700cae596dc7f1162c5de48c8e6e42f82f4f4f79767f93597b5c` |
+| `assets/social-card-tools-20261204.png` | `e8b5e647bd92bc64aa27894037c13a13a01a36406ba8a870a601d7a372f90988` |
+| `assets/social-card-evaluations-20261204.png` | `3c903eaee33fbcbbfb8b856e74336caacf3e44713da764b461b6b6f47537699c` |
+| `assets/social-card-rates-20261204.png` | `baff17dcbdd68ae57e11764ab5b5ba5dc759b88cc7bc1a2a3e2e82519d90e176` |
+| `assets/social-card-evidence-20261204.png` | `40e1fa7c3cf2b0eec8938e1c1b319de995b916d7c619a7693f3c89e5b9f8f699` |
+| `assets/social-card-calculators-20261204.png` | `d62de9b90267856cbfdc2f474645ee927504b6dc56d51aaf68e41161a739ee32` |
+| `assets/social-card-individual-tax-20261204.png` | `864f6e38555b293dfdca63d369d64ccd76aa98f91d438321be576062b0ae5610` |
+| `assets/social-card-depreciation-20261204.png` | `e29a776cb2bbc535873b3ff77eacc147ee51f3ecbeb87bcc063346a8447d5d6d` |
+| `assets/social-card-questions-20261204.png` | `29c86a9a7bea5e73a8bd4382fa686883c7f590ee846e7c9582646f4b913f4eb3` |
 
 ## Favicon provenance
 

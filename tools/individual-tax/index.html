@@ -17,16 +17,16 @@
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content="https://duguid.com.au/tools/individual-tax/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/social-card-individual-tax-20261123.png" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards['individual-tax'].output }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="OLED register card: Australian income tax, pay and super tools." />
+  <meta property="og:image:alt" content="{{ site.data.social_cards['individual-tax'].alt }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Australian income tax, take-home pay and HELP calculators" />
   <meta name="twitter:description" content="Income tax, refund estimates and study loan repayments from 2020-21, and take-home pay with salary sacrifice and PAYG withholding from 2021-22, each step cited." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/social-card-individual-tax-20261123.png" />
-  <meta name="twitter:image:alt" content="OLED register card: Australian income tax, pay and super tools." />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards['individual-tax'].output }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards['individual-tax'].alt }}" />
   <link rel="canonical" href="https://duguid.com.au/tools/individual-tax/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -52,13 +52,13 @@
       <header class="article-header site-shell">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Individual tax calculators</li></ol></nav>
         <h1>Individual tax calculators</h1>
-        <p class="lead-note">Nineteen free calculators for one person’s tax, pay and super, grounded in legislation and ATO worked examples. They run in your browser with no sign-up.</p>
+        <p class="lead-note">Twenty-five free calculators for one person’s tax, pay and super, grounded in legislation and ATO worked examples. They run in your browser with no sign-up.</p>
         {% assign checked = "" %}{% for calculator in site.data.individual_tax_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
         <p class="page-meta">Published 17 November 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter individual tax calculators">
-          <label class="field" for="calc-search">Search 19 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
+          <label class="field" for="calc-search">Search 25 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
         <h2>Tax, pay and study loans</h2>
@@ -85,8 +85,17 @@
           <li id="transfer-balance"><a class="collection-entry__title" href="/tools/individual-tax/transfer-balance/">Transfer balance calculator</a> Your transfer balance account and personal cap with proportional indexation, excess transfer balance earnings and tax, the excess concessional contributions charge, and the release of excess non-concessional contributions.</li>
           <li id="pension-minimum"><a class="collection-entry__title" href="/tools/individual-tax/pension-minimum/">Pension minimum calculator</a> The minimum annual payment from an account-based pension for 2024-25 to 2027-28, with the first year pro-rated from the start day and rounding to the nearest $10.</li>
           <li id="residency-days"><a class="collection-entry__title" href="/tools/individual-tax/residency-days/">183-day residency day count</a> Your days in Australia in an income year from 2020-21 to 2026-27, added up from your arrival and departure days, against the 183-day residency test and its exception.</li>
+          <li id="help-indexation"><a class="collection-entry__title" href="/tools/individual-tax/help-indexation/">HELP indexation calculator</a> Your HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves.</li>
+          <li id="ess-discount"><a class="collection-entry__title" href="/tools/individual-tax/ess-discount/">Employee share scheme discount calculator</a> The taxable discount on employee share scheme shares and rights for 2020-21 to 2026-27, taxed upfront or at the deferred taxing point, with the $1,000 reduction, the start-up concession and question 12’s labels.</li>
         </ul>
-        <p>For a business, see the <a href="/tools/business-calculators/">82 business calculators</a>, <a href="/tools/depreciation-rates/">depreciation rates</a> and <a href="/rates/individual-income-tax/">individual income tax rate tables</a>.</p>
+        <h2>Pensions, scholarships and crystallisation</h2>
+        <ul class="calculator-list">
+          <li id="defined-benefit-income-cap"><a class="collection-entry__title" href="/tools/individual-tax/defined-benefit-income-cap/">Defined benefit income cap calculator</a> The defined benefit income cap for 2017-18 to 2026-27, the half of the excess that is assessable and the reduced untaxed element offset.</li>
+          <li id="foreign-pension-upp"><a class="collection-entry__title" href="/tools/individual-tax/foreign-pension-upp/">Foreign pension deductible amount</a> The undeducted purchase price of a foreign pension or annuity excluded each year under s 27H, or the ATO’s UK and Dutch pension rates for 2025-26.</li>
+          <li id="scholarship-exemption"><a class="collection-entry__title" href="/tools/individual-tax/scholarship-exemption/">Scholarship exemption check</a> Whether a scholarship, bursary or educational allowance paid to a full-time student is exempt income, 2017-18 to 2026-27.</li>
+          <li id="super-crystallisation"><a class="collection-entry__title" href="/tools/individual-tax/super-crystallisation/">Super crystallisation calculator</a> The crystallised segment and pre-July 83 component of a super interest at 30 June 2007.</li>
+        </ul>
+        <p>For a business, see the <a href="/tools/business-calculators/">102 business calculators</a>, <a href="/tools/depreciation-rates/">depreciation rates</a> and <a href="/rates/individual-income-tax/">individual income tax rate tables</a>.</p>
         <p class="field-note">Estimates in AUD for one person’s full income year: income tax and study loans from 2020-21 to 2026-27, take-home pay, a sole trader’s set-aside and Division 293 tax from 2021-22, salary packaging from 2022-23, novated leases from 2023-24, the withholding from a 2026-27 pay with a bonus or back payment, super projected from 2026-27, a transfer balance account from 2017-18, the excess concessional contributions charge for 2013-14 to 2020-21, the account-based pension minimum for 2024-25 to 2027-28, the days in Australia for the 183-day residency test from 2020-21 to 2026-27, and whether you must lodge a return for 2020-21 to 2025-26. Each page says what it does not compute. Amounts round to the nearest cent, with exact half cents rounded up.</p>
 </div></article></main>
 {% include site-footer.html %}
@@ -102,7 +111,7 @@
       "description": "Income tax, refund estimates and study loan repayments from 2020-21, and take-home pay with salary sacrifice and PAYG withholding from 2021-22, each step cited.",
       "inLanguage": "en-AU",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-02",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

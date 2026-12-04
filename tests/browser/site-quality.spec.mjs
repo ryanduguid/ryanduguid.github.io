@@ -30,6 +30,12 @@ const routes = [
   ['not-found page', '/404.html'],
 ];
 
+// A test that visits every route takes a limit that grows with the route count. The
+// fixed limits ran out on a busy PC on 3 December 2026, after 26 pages were added: the
+// print sweep at 60 seconds and the width sweeps at 120. On an idle PC the print sweep
+// took 17 seconds and a width sweep 30 for 198 routes (4 December 2026).
+const sweepLimit = (msPerRoute) => routes.length * msPerRoute;
+
 // Ryan cut the primary navigation to 5 links on 4 November 2026.
 const primaryNavigation = [
   ['/tools/', 'Tools'],
@@ -264,7 +270,7 @@ test('a focused and hovered skip link keeps its contrast', async ({ page }, test
     const style = getComputedStyle(element);
     return { color: style.color, background: style.backgroundColor };
   });
-  expect(colours).toEqual({ color: 'rgb(0, 0, 0)', background: 'rgb(255, 255, 240)' });
+  expect(colours).toEqual({ color: 'rgb(0, 0, 0)', background: 'rgb(229, 228, 226)' });
   const scan = await new AxeBuilder({ page }).include('.skip-link').withRules(['color-contrast']).analyze();
   expect(scan.violations).toEqual([]);
 });
@@ -475,7 +481,8 @@ test('homepage supporting text respects contrast and print overrides while stayi
   // restyles the loaded page only on the next load, so each contrast step reloads.
   await page.emulateMedia({ contrast: 'more' });
   await page.reload();
-  await expect(note).toHaveCSS('color', 'rgb(255, 255, 240)');
+  // Homepage mid ink already equals the platinum main ink, so more contrast must not dim it.
+  await expect(note).toHaveCSS('color', 'rgb(229, 228, 226)');
   for (const contrast of ['no-preference', 'more']) {
     await page.emulateMedia({ contrast, media: 'print' });
     await page.reload();
@@ -486,7 +493,7 @@ test('homepage supporting text respects contrast and print overrides while stayi
 
 test('printed pages keep every visible text colour readable on white paper', async ({ page }, testInfo) => {
   test.skip(projectKind(testInfo) !== 'desktop', 'print colours run once');
-  test.setTimeout(60_000);
+  test.setTimeout(sweepLimit(1_000));
   // Printers drop background colours, so light ink on a dark fill would print white on white.
   await page.emulateMedia({ media: 'print' });
   const failures = [];
@@ -701,11 +708,11 @@ const cueStates = (page) => page.evaluate(() => new Promise((resolve) => {
 // 22 to 35 seconds on a Windows CI runner against the 30-second test limit.
 // Each route loads once per width for every check below. Waiting for each calculator
 // page's modules took a width from about 15 to 20 seconds on that runner (19 November
-// 2026), and every calculator page added makes it longer, so a width has 60 seconds.
+// 2026), and every calculator page added makes it longer, so a width's limit scales.
 for (const width of [320, 390, 768, 1440]) {
   test(`public pages do not overflow at the ${width}px refinement acceptance width`, async ({ page }, testInfo) => {
     test.skip(projectKind(testInfo) !== 'desktop', 'width matrix runs once');
-    test.setTimeout(60_000);
+    test.setTimeout(sweepLimit(1_500));
     const health = observePageHealth(page);
     await page.setViewportSize({ width, height: 844 });
     const cueSupported = await supportsCue(page);
@@ -784,7 +791,7 @@ for (const width of [320, 390]) {
   test(`at ${width}px the edge cue marks exactly the tables that scroll`, async ({ page }, testInfo) => {
     test.skip(projectKind(testInfo) !== 'desktop', 'width matrix runs once');
     // Every page loads, and each visible region takes up to 4 screenshots.
-    test.setTimeout(120_000);
+    test.setTimeout(sweepLimit(1_500));
     const health = observePageHealth(page);
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
@@ -827,18 +834,12 @@ test('home matches its viewport visual baseline', async ({ page, browserName }, 
   test.skip(browserName !== 'chromium', 'the committed baselines are Chromium renders');
   test.skip(process.platform !== 'win32', 'the committed home baselines are Windows renders');
   const health = observePageHealth(page);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await gotoForVisualSnapshot(page, '/');
+  await page.evaluate(() => scrollTo(0, 0));
 
   const viewport = projectKind(testInfo) === 'mobile'
     ? 'mobile'
     : 'desktop';
-  if (viewport === 'desktop') {
-    await expect(page.locator('[data-bklit-chart="lumbridge-daily"]')).toHaveAttribute('data-bklit-mounted', 'true');
-    await expect(page.locator('[data-bklit-chart="lumbridge-daily"] [data-bklit-mount] svg').first()).toBeVisible();
-    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  }
-  await page.evaluate(() => scrollTo(0, 0));
   await expect(page).toHaveScreenshot(`homepage-${viewport}.png`, {
     animations: 'disabled',
     caret: 'hide',

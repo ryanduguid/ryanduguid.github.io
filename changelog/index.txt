@@ -13,12 +13,28 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
+2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
 30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
 30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
 30 November 2026 | A new business calculator, Help to Buy, works the Commonwealth’s contribution at the agreed share of the purchase price for an application in 2025-26 or 2026-27 and tests each condition of the Help to Buy Program Directions 2025 with its section: the price cap, the share limits, the deposit, the income threshold and the share at settlement. It refuses an arrangement unless every eligibility fact is stated. Its WebMCP tool is calculate_help_to_buy.
+27 November 2026 | A new business calculator, the FBT return, composes an employer’s FBT return from its benefits’ taxable values: the type 1 and type 2 gross-up at items 14 to 16, item 23, each employee’s reportable fringe benefits amount, a rebatable employer’s rebate under section 65J, the $30,000 and $17,000 caps of section 57A employers with the $5,000 entertainment cap, items 20 to 22 and a quarter’s FBT instalment, checked against the australian-accounting fbt-return and fbt-instalment commands on 775 cases.
+27 November 2026 | A new business calculator, foreign resident capital gains withholding, works the amount a purchaser of Australian real property or a company title interest pays the ATO at settlement for a contract from 1 July 2017 to 30 June 2027: 12.5% with the $750,000 exclusion, or 15% with no threshold from 1 January 2025. Its WebMCP tool, calculate_foreign_resident_withholding, takes up to 50 vendors.
+27 November 2026 | A new business calculator, partnership net income, works a partnership’s net income or partnership loss under section 90 of the Income Tax Assessment Act 1936 for 2024-25 to 2026-27 and each partner’s shares under section 92. Its WebMCP tool is calculate_partnership_net_income.
+27 November 2026 | A new business checker, trust loss tests, shows which Schedule 2F tests a fixed or non-fixed trust must pass to deduct a prior-year tax loss in 2024-25 to 2026-27: the 50% stake, pattern of distributions, control and income injection tests. Its WebMCP tool is check_trust_loss_tests.
+27 November 2026 | A new business calculator, non-resident withholding, works the amount a payer withholds from a dividend, interest or royalty paid to a foreign resident in 2024-25 to 2026-27 under Subdivision 12-F of Schedule 1 to the Taxation Administration Act 1953, with a treaty rate, franked dividends, conduit foreign income and the section 12-300 cap. Its WebMCP tool is calculate_non_resident_withholding.
+27 November 2026 | Added the HELP indexation calculator: the HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves. It agrees with the australian-accounting help-indexation command on 671 test cases.
+27 November 2026 | A new business calculator, the DGR and charity endorsement review, works through the ATO’s 3 endorsement review worksheets for a deductible gift recipient or an income tax exempt charity and says whether the entity is still entitled, needs to act or is no longer entitled, with the provision behind each answer and the notice the law requires. It checks nothing against a register, and agrees with the australian-accounting endorsement-review command on 107 cases.
+27 November 2026 | A new business calculator, the ABN and ACN check digit checker, applies the published check digit test of ABN Lookup or ASIC to the digits entered. It checks the format only: it calls no register, and a valid check digit does not show that the number was issued, is active or is registered for GST. It agrees with the australian-accounting identifier checks on 13,512 cases.
+27 November 2026 | A new business calculator, residential vacancy fee, works a foreign owner’s annual vacancy fee on a dwelling for vacancy years from 2020-21 to 2026-27 under Part 6A of the Foreign Acquisitions and Takeovers Act 1975, with the application fee schedule, the doubling from 9 April 2024 and the return’s due date. Its WebMCP tool is calculate_residential_vacancy_fee.
+27 November 2026 | A new business calculator, ESIC tax offset, works the early stage investor tax offset on new shares in an early stage innovation company for 2016-17 to 2026-27 under Subdivision 360-A of the Income Tax Assessment Act 1997: the company and investor tests, the 20% offset, the $200,000 cap and the modified CGT treatment. Its WebMCP tool is calculate_esic_tax_offset.
+27 November 2026 | A new business calculator, portable LSL levy, works the portable long service leave levy in each state and territory for construction, community services, contract cleaning and security, with each board’s rate, threshold and rounding. Its WebMCP tool is calculate_portable_lsl_levy.
+27 November 2026 | Added the employee share scheme discount calculator: what Division 83A includes for employee shares and rights acquired from 1 July 2015, for 2020-21 to 2026-27, taxed upfront or at the deferred taxing point, with the $1,000 reduction, the start-up concession and the regulations’ value for unlisted rights. It agrees with the australian-accounting ess-discount command on 701 test cases.
 27 November 2026 | The depreciation register distinguishes assets with the same name, shows the dates recorded against asset group headings and links directly to sections of long tables. The work expenses and rental property calculators now label telephone expenses as dollar amounts.
 27 November 2026 | The Markdown editions of calculators now preserve the instructions shown when JavaScript is off, including the link to the depreciation register data file.
 27 November 2026 | Reference tables now carry names for screen readers. Calculator fields and reference pages have more space between headings, instructions and tables. The depreciation register identifies the industry or asset group on links that share a name. Each indexed page also has a Markdown edition at index.md.
+26 November 2026 | The company tax and franking calculator now also works the company tax return’s calculation statement for 2021-22 to 2026-27: prior-year losses with the stated outcome of their loss test, net exempt income, the tax offsets at labels C to F, credits and PAYG instalments, and the amount due or refundable at label S. It works the Division 160 loss carry back tax offset only for the claim years the law gives one: 2021-22 and 2022-23 under the former Division 160, and 2026-27 under the Division 160 that Act No. 71 of 2026 substituted.
+26 November 2026 | A new business calculator, blackhole expenditure, deducts business capital expenditure under section 40-880 for 2020-21 to 2027-28: each item to the extent of its taxable purpose, a fifth a year over 5 income years, or at once as a start-up cost of a proposed business, and nothing where an exclusion applies.
 26 November 2026 | A new business calculator, leave provisions, measures annual and long service leave under AASB 119 for 2020-21 to 2026-27, line by line: short-term lines undiscounted, other long-term lines projected by salary growth, weighted by the probability of payment and discounted, and the total split current and non-current under AASB 101 para 69.
 26 November 2026 | A new business calculator, instant asset write-off, says whether a small business entity using simplified depreciation, or a medium sized business to 30 June 2021, writes one asset off in full for 2020-21 to 2026-27: the cost limit from the dates acquired and first used ($20,000 from 1 July 2026), and the deduction at the taxable use.
 26 November 2026 | The super lump sum tax calculator now also works the amount withheld from a super income stream payment under Schedule 13, for payments from 1 July 2024: weekly, fortnightly, monthly or quarterly, with the 15% or 10% tax offset and the offset adjustment, or 47% without a tax file number.
@@ -196,6 +212,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+3 December 2026 | Subcontract ledger skills | v0.9.0
+1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
 25 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.13.0
@@ -288,11 +306,26 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - age pension: https://duguid.com.au/tools/business-calculators/age-pension/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
+- FBT return: https://duguid.com.au/tools/business-calculators/fbt-return/
+- foreign resident capital gains withholding: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
+- partnership net income: https://duguid.com.au/tools/business-calculators/partnership-net-income/
+- trust loss tests: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
+- non-resident withholding: https://duguid.com.au/tools/business-calculators/non-resident-withholding/
+- HELP indexation calculator: https://duguid.com.au/tools/individual-tax/help-indexation/
+- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/
+- ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
+- residential vacancy fee: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
+- ESIC tax offset: https://duguid.com.au/tools/business-calculators/esic/
+- portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
+- employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register: https://duguid.com.au/tools/depreciation-rates/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
+- company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
+- blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
@@ -330,6 +363,8 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
+- v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - v0.8.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1

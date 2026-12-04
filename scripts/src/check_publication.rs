@@ -638,7 +638,7 @@ fn api_json(program: &str, limit: Duration, endpoint: &str, paginate: bool) -> R
     })
 }
 
-/// The child's exit status, or External once it has run for `limit` and been killed.
+/// The child's exit status, or External if waiting fails or the child exceeds `limit`.
 fn wait_up_to(
     child: &mut std::process::Child,
     limit: Duration,
@@ -1113,6 +1113,29 @@ mod tests {
                 api_json("/nonexistent/gh", MINUTE, "x", false),
                 Err(Refusal::External)
             );
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    mod linux {
+        use super::*;
+        use std::ffi::c_int;
+
+        #[test]
+        fn a_child_already_reaped_by_the_os_wait_is_refused() {
+            let mut child = std::process::Command::new("/bin/true").spawn().unwrap();
+            let pid = c_int::try_from(child.id()).unwrap();
+            // SAFETY: This test owns the unreaped child. A null status discards its exit code.
+            assert_eq!(unsafe { waitpid(pid, std::ptr::null_mut(), 0) }, pid);
+            assert!(child.try_wait().is_err());
+            assert_eq!(
+                wait_up_to(&mut child, Duration::from_secs(1)),
+                Err(Refusal::External)
+            );
+        }
+
+        unsafe extern "C" {
+            fn waitpid(pid: c_int, status: *mut c_int, options: c_int) -> c_int;
         }
     }
 }

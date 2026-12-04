@@ -1,0 +1,63 @@
+# SMSF member allocation: earnings, tax and pensions
+
+Source: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
+
+> Allocate SMSF net earnings and income tax across member accounts by daily weighted balance, with Schedule 7 pension minimums, TRIS caps and ECPI checks.
+
+# SMSF member allocation calculator
+
+Allocate SMSF net earnings and tax by daily weighted member balance.
+
+Published 1 December 2026. Last checked 1 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+Fund totals, accounts and transactions
+
+Fund net earnings (AUD) Fund income tax (AUD)
+
+Income year 2026-27 2025-26 2024-25
+
+Allocation method Daily weighted balance
+
+Member accounts (label | kind | opening | age on 1 July | minimum exception)Member A | account_based_pension | 400000 | 70 Member B | accumulation | 200000 Transactions (account label | YYYY-MM-DD | type | amount)Member A | 2025-12-31 | pension_payment | 20000 Member B | 2025-07-01 | concessional_contribution | 20000
+
+Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception).
+
+Transaction types: concessional_contribution, non_concessional_contribution, rollover_in (accumulation only), pension_payment (pension or TRIS only), lump_sum and rollover_out. Leave transactions blank if none occurred.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00. Opening member balances $600,000.00 Fund net earnings $30,000.00 Contributions tax (15% on concessional) $3,000.00 Earnings tax allocated $1,500.00 Closing member balances $625,500.00
+
+## How the SMSF member allocation calculator works
+
+The worksheet shares fund net earnings across up to 30 member accounts by daily weighted balance for 2024-25 to 2026-27 under regulation 5.03(2). Each transaction alters an account’s balance for every remaining day from and including its date in the 365-day year. Contributions and rollovers in are allowed only for accumulation accounts; pension payments are allowed only from pension or transition to retirement accounts. Earnings shares round cumulatively to the cent so member allocations sum exactly to fund net earnings.
+
+Before allocating fund income tax, the calculator reserves 15% of each account’s concessional contributions as its contributions tax under section 26(1)(a) and section 295-160. Under Schedule 7, an account-based pension meets the minimum standard when total pension payments at least equal the opening balance multiplied by its age factor rounded to the nearest $10 ($5 up). An account-based pension that meets the minimum, or holds a stated exception, stays exempt from earnings tax under sections 295-385 and 295-390. Remaining fund tax is then shared across taxed accounts (accumulation interests, non-retirement-phase TRISs and pensions failing standards) by daily weighted balance.
+
+## What the SMSF member allocation calculator does not cover
+
+The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
+
+## Worked example
+
+In 2025-26, a self-managed super fund opens with $400,000 in Member A (an account-based pension for a member aged 70) and $200,000 in Member B (accumulation). It pays $20,000 of pension payments, receives $20,000 of concessional contributions, earns $30,000 net earnings and pays $4,500 total income tax. Contributions tax takes $3,000, the pension stays exempt from earnings tax as the minimum standard is met, $1,500 of earnings tax falls on the accumulation account and $625,500 remains across both accounts. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: SMSF member allocation calculator
+
+Case | Inputs | Result
+Pension meeting its 5% minimum stays exempt; earnings tax falls wholly on accumulation | 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00 | net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $625,500.00
+Pension $1,000 short of its 5% minimum without a stated exception loses ECPI exemption | 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00 | net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00
+Stated minimum pension payment exception preserves retirement-phase exemption on shortfall | 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00 | net earnings $30,000.00, income tax $4,500.00, contributions tax $3,000.00, earnings tax $1,500.00, opening balances $600,000.00, closing balances $626,500.00
+TRIS member aged 64 on 1 July reaches 65 mid-year: refused | 2025-26; 1 account (Member C (TRIS, $300,000.00)); 1 transaction; net earnings $15,000.00, income tax $2,250.00 | Refused: account 1: a member aged 64 on 1 July reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet
+
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

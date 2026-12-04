@@ -4,10 +4,16 @@
 // Compile only. Runtime validation and rounding have separate Node tests.
 import * as calculate from '../../assets/business-calculators.mjs';
 import {
-  calculatorTools, fhssTools, governmentSuperTools, individualTaxTools, lodgmentRequiredTools, pensionMinimumTools, residencyDaysTools, transferBalanceTools,
-  workExpensesTools,
+  calculatorTools, fhssTools, governmentSuperTools, individualTaxTools, lodgmentRequiredTools, pensionMinimumTools, residencyDaysTools, crystallisationTools, dbIncomeCapTools, foreignPensionTools, scholarshipTools, transferBalanceTools,
+  workExpensesTools, helpIndexationTools, essDiscountTools,
 } from '../../assets/webmcp-tools.mjs';
 import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../../assets/residency-days.mjs';
+import { DB_INCOME_CAP_YEARS, definedBenefitIncomeCap } from '../../assets/defined-benefit-income-cap.mjs';
+import { FOREIGN_PENSION_YEARS, foreignPensionUpp } from '../../assets/foreign-pension-upp.mjs';
+import { COMMONWEALTH_PAYMENTS, PAYMENT_TYPES, SCHOLARSHIP_YEARS, scholarshipExemption } from '../../assets/scholarship-exemption.mjs';
+import { superCrystallisation } from '../../assets/super-crystallisation.mjs';
+import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../../assets/help-indexation.mjs';
+import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../../assets/ess-discount.mjs';
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../../assets/pension-minimum.mjs';
 import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../../assets/lodgment-required.mjs';
 import {
@@ -120,7 +126,7 @@ void withheld;
 void reachedText;
 const car = { method: 'statutory', cost: '60000', accessories: '0', reduced: false, days: '182', costs: '0',
   businessUse: '0', contribution: '1000' } as const;
-const fbtYear = { days: '365', grossUp: '2.0802', fbtRate: '47' };
+const fbtYear = { days: '365', type: '1', fbtRate: '47' };
 const fbt: number = calculate.fbtCar(car, fbtYear).fbt;
 // @ts-expect-error The 4-year answer is a boolean, as the form passes it.
 calculate.fbtCar({ ...car, reduced: 'yes' }, fbtYear);
@@ -343,6 +349,18 @@ calculate.soleTraderCompany({ ...structures, offset: 'yes' });
 // @ts-expect-error Money is a decimal string.
 calculate.soleTraderCompany({ ...structures, takenOut: 100000 });
 void structuresDifference;
+const fbtCall = { year_ended: 2027, benefits: [{ employee: 'A', label: '23A', gst_type: 'type_1', excluded: false,
+  gross_taxable_value: '9000.00', taxable_value: '9000.00' }] };
+const fbtWarnings: string[] = calculate.fbtReturn(fbtCall).warnings;
+// @ts-expect-error The FBT year is the number the return read, not text.
+const fbtYearText: string = calculate.fbtReturn(fbtCall).year;
+const fbtVaried: boolean = calculate.fbtInstalment({ year_ended: 2027, quarter: 1, ato_instalment: '1000.00' }).varied;
+// @ts-expect-error The quarter is a number from 1 to 4.
+const fbtQuarter: string = calculate.fbtInstalment({ year_ended: 2027, quarter: 1, ato_instalment: '1000.00' }).quarter;
+void fbtWarnings;
+void fbtYearText;
+void fbtVaried;
+void fbtQuarter;
 const leaseTerms = { payment: '1000', payments: '60', frequency: 'monthly', timing: 'arrears', rate: '7.5', start: '2026-07-01', residual: '0',
   prepaid: '0', incentives: '0', direct: '500', restoration: '0', ownership: 'no', life: '' } as const;
 const leaseLiability: number = calculate.lease(leaseTerms).liability;
@@ -481,17 +499,30 @@ const rdInput = { notional_deductions: '100000.00', rsp_crc_expenditure: '0', ag
   base_rate_entity: true, total_expenses: '0', recoupment_clawback: '0', feedstock_revenue: '0', feedstock_expenditure: '0',
   present_year_base_rate_entity: true, year: '2025-26', scope_confirmed: true };
 const rdOffset: number = calculate.rdTaxOffset(rdInput).taxOffset;
+const blackhole: string = calculate.businessCapitalExpenditure({ items: [], year: '2025-26', scope_confirmed: true }).amounts.deduction;
+const statementS: string = calculate.companyTaxStatement({ financial_year: 2027 }).calculation_statement.S;
+const frcgwPayable: string = calculate.foreignResidentWithholding({}).amounts.amount_payable;
+const partnershipNet: string = calculate.partnershipNetIncome({}).net_income;
+const trustDeductible: boolean | null = calculate.trustLossTests({}).deductible;
+void frcgwPayable;
+void partnershipNet;
+void trustDeductible;
 // @ts-expect-error An answer is a boolean, not 'yes'.
 calculate.rdTaxOffset({ ...rdInput, base_rate_entity: 'yes' });
 // @ts-expect-error The command's amounts are decimal text, not numbers.
 const rdAmounts: Record<string, number> = calculate.rdTaxOffset(rdInput).amounts;
 void rdOffset;
+void blackhole;
+void statementS;
 void rdAmounts;
 const ceInput = { year: '2026-27', hours: '38', salary: '100000', annualLeave: '4', otherLeave: '0', loading: '0', loadingQualifying: true,
   payrollRate: '0', payrollSuper: true, wcRate: '0', wcSuper: false, rate: '70', nonLabour: '0', expenses: '0', ownSuper: '0',
   gst: true, credits: true, individual: true, delegate: false, result: false, contractorPayroll: false, contractorWc: false,
   smallBusinessOffset: false, hospitalCover: true, studyLoan: false };
 const ceCost: number = calculate.contractorEmployee(ceInput).contractorCost;
+const cpNet: string = calculate.cgtParcels({ entity: 'individual', identification: 'first_in_first_out', parcels: [], disposals: [], year: '2025-26' }).amounts.net_capital_gain;
+// @ts-expect-error a parcels result has no single method
+void calculate.cgtParcels({}).method;
 // @ts-expect-error An answer is a boolean, not 'yes'.
 calculate.contractorEmployee({ ...ceInput, delegate: 'no' });
 // @ts-expect-error Section 12(3)'s answer is a boolean.
@@ -518,6 +549,19 @@ calculate.trustStreaming({ ...trustInput, other_trust_income: 80000 });
 const trustProvision: number = calculate.trustStreaming(trustInput).trustee.provision;
 void trustTax;
 void trustProvision;
+const erStatus: string = calculate.endorsementReview('dgr_whole', { abn_current: true }).status;
+// @ts-expect-error The worksheet is one of the 3 named.
+calculate.endorsementReview('dgr', {});
+// @ts-expect-error An answer is a boolean, not 'yes'.
+calculate.endorsementReview('dgr_fund', { abn_current: 'yes' });
+const idValid: boolean = calculate.identifierCheck('abn', ['51', '824', '753', '556'].join(' ')).checkDigitValid;
+// @ts-expect-error A pass never establishes registration.
+const idRegistered: true = calculate.identifierCheck('acn', '004 085 616').abrRegistrationEstablished;
+// @ts-expect-error Only an ABN or an ACN.
+calculate.identifierCheck('tfn', ['004', '085', '616'].join(' '));
+void erStatus;
+void idValid;
+void idRegistered;
 const gstBdInput = { party: 'supplier', event: 'written_off', amount: '550.00', taxable_or_creditable: true, cash_basis: false,
   special_rule: 'none', attributed: true, year: '2025-26', scope_confirmed: true };
 const gstApplies: boolean = calculate.gstBadDebt(gstBdInput).applies;
@@ -583,9 +627,24 @@ void businessSet['first-home-owner-grant'].execute({ place: 'AU-NSW', contractDa
   facts: { person: true, citizen: true, first: true, residence: true } });
 void businessSet['payg-instalments'].execute({ method: 'rate', instalmentIncome: '20100', instalmentRatePercent: '1.7' });
 void businessSet['payroll-tax'].execute({ place: 'AU-NSW', wages: '1500000' });
+void businessSet['payroll-tax-monthly'].execute({ year: '2026-27', jurisdiction: 'nsw', month: '2026-08', taxableWages: '150000',
+  interstateWages: '0', estimatedTaxableWages: '1800000', estimatedInterstateWages: '0', groupMember: false, employedAllYear: true });
+void businessSet['payroll-tax-reconcile'].execute({
+  jurisdiction: 'vic',
+  taxableWages: '4200000',
+  australianWages: '4200000',
+  groupMember: false,
+  employedAllYear: true,
+  regionalEmployer: false,
+  periodicTax: '180000',
+  otherRefunds: '0',
+});
 void businessSet['salary-dividend'].execute({ incomeYear: '2026-27', companyProfit: '200000', baseRateEntity: true, salary: '100000' });
 void businessSet['sole-trader-company'].execute({ incomeYear: '2026-27', businessProfit: '150000', amountTakenOut: '100000',
   salary: '60000', baseRateEntity: true, smallBusinessOffset: true });
+void businessSet['fbt-return'].execute({ yearEnded: '2027', benefits: [{ employee: 'A', label: '23A', gstType: 'type_1', excluded: false,
+  grossTaxableValue: '9000.00', taxableValue: '9000.00' }] });
+void businessSet['fbt-instalment'].execute({ yearEnded: '2027', quarter: 1, atoInstalment: '1000.00' });
 void businessSet['sgc-payday'].execute({ regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', receivedOnTime: '120' });
 void businessSet.staff.execute({ wages: '51.30', superAmount: '0', otherCosts: '0' });
 void businessSet.cgt.execute({ entity: 'individual', assetKind: 'investment', purchaseContractDate: '1997-07-01',
@@ -618,10 +677,22 @@ void businessSet['land-tax'].execute({ place: 'AU-NSW', taxableLandValue: 110000
 void businessSet['termination-payment'].execute({ genuineRedundancyPayment: '48000', completedYearsOfService: 5, codeOTaxableComponent: '17678', otherTaxablePayments: '140000', dateOfBirth: '1996-08-01' });
 void businessSet['transfer-duty'].execute({ place: 'AU-NSW', dutiableValue: 1350000 });
 void businessSet['contractor-employee'].execute({ incomeYear: '2026-27', hoursPerWeek: '38', salary: '100000', contractorHourlyRate: '70' });
+void businessSet['endorsement-review'].execute({ worksheet: 'dgr_fund', answers: { abn_current: true } });
+void businessSet['abn-acn-check'].execute({ identifier: 'acn', number: '004 085 616' });
 void businessSet['rd-tax-offset'].execute({ incomeYear: '2025-26', notionalDeductions: '100000', aggregatedTurnover: '10000000', totalExpenses: '100000' });
 void businessSet['tax-invoice'].execute({ supplierName: 'Example Stationery Pty Ltd', supplierAbn: '51 824 753 556', issued: '2026-11-26', lines: [{ description: 'Pens', quantity: '20', unitPrice: '1.10', treatment: 'taxable' }] });
+void businessSet['motor-vehicle-duty'].execute({ jurisdiction: 'nsw', dutiableValue: '50000', dutyDate: '2026-09-01' });
+void businessSet['insurance-duty'].execute({ jurisdiction: 'vic', class: 'general', premium: '1000', effectedDate: '2026-09-01' });
+void businessSet['vic-property-taxes'].execute({ tax: 'commercial_industrial', taxYear: '2026', entryDate: '2025-03-15' });
+const motorDuty: string = calculate.motorVehicleDuty({}).amounts.duty;
+const insuranceDutyShown: number = calculate.insuranceDuty({}).duty;
+const vicTotal: number = calculate.vicPropertyTaxes({}).total;
+void motorDuty;
+void insuranceDutyShown;
+void vicTotal;
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
+void businessSet['smsf-member-allocation'].execute({ incomeYear: '2025-26', accounts: [{ label: 'Member A', kind: 'accumulation', openingBalance: '100000' }], netEarnings: '5000', incomeTax: '750' });
 void businessSet['trading-stock'].execute({ incomeYear: '2025-26', entity: 'other', openingValue: '0', items: [{ cost: '10', method: 'cost' }] });
 void businessSet['crypto-cgt'].execute({ incomeYear: '2025-26', entity: 'individual', parcels: [{ parcel: 'P1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000' }], disposals: [{ event: 'sale', asset: 'Coin A', date: '2025-11-15', units: '20', capitalProceeds: '6000' }] });
 const cryptoNet: number = calculate.cryptoCgt({}).netCapitalGain;
@@ -652,6 +723,12 @@ pensionMinimumTools({ pensionMinimum });
 void residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays })['residency-days'].execute({ incomeYear: '2025-26', periods: [{ arrival: '2025-07-01', departure: '2025-09-30' }], usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false });
 // @ts-expect-error residencyDaysTools requires MAX_PERIODS alongside the years and residencyDays.
 residencyDaysTools({ RESIDENCY_YEARS, residencyDays });
+void helpIndexationTools({ HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation })['help-indexation'].execute({ incomeYear: '2025-26', previousAccumulatedDebt: '30000', voluntaryRepayments: [{ date: '2026-05-01', amount: '500' }] });
+// @ts-expect-error helpIndexationTools requires MAX_ENTRIES alongside the years and helpIndexation.
+helpIndexationTools({ HELP_INDEXATION_YEARS, helpIndexation });
+void essDiscountTools({ CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount })['ess-discount'].execute({ incomeYear: '2025-26', interests: [] });
+// @ts-expect-error essDiscountTools requires CAUSES alongside the years, the limit and essDiscount.
+essDiscountTools({ ESS_YEARS, MAX_INTERESTS, essDiscount });
 const coInput = { payday: '2026-07-10', base_rate: '30.00', casual_loading: '25', ordinary_hours: '30',
   lines: [{ hours: '3', percent: '175', overtime: true }], leave_hours: '0', leave_loading: '0', leave_loading_overtime: false };
 const coSuper: number = calculate.casualOvertime(coInput).superGuarantee;
@@ -660,6 +737,51 @@ calculate.casualOvertime({ ...coInput, lines: [{ hours: '3', percent: '175', ove
 // @ts-expect-error Rates and hours are decimal text, not numbers.
 calculate.casualOvertime({ ...coInput, base_rate: 30 });
 void coSuper;
+const roOut = calculate.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
+  facts: { transferor: 'individual', event: 'A1', event_date: '2025-11-03', basis: 'court_order', trading_stock: false,
+    transferor_acquired: '2012-05-14', cost_base: '10000.00', reduced_cost_base: '10000.00', asset_class: 'ordinary' } });
+const roCost: string = roOut.amounts.cost_base;
+// @ts-expect-error cgtRollover requires rollover, facts, year and scope_confirmed.
+calculate.cgtRollover({ rollover: 'marriage_breakdown' });
+void roCost;
+void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year: '2025-26',
+  facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
+    transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary' } });
+const nrwWithheld: string = calculate.nonResidentWithholding({}).amounts.withholding;
+void nrwWithheld;
+const esicOffset: string = calculate.esic({}).amounts.tax_offset;
+const esicMet: boolean | null = calculate.esic({}).tests[0].met;
+const rvfFee: string = calculate.residentialVacancyFee({}).amounts.vacancy_fee_payable;
+void esicOffset;
+void esicMet;
+void rvfFee;
+const plslLevy: string = calculate.portableLslLevy({}).amounts.levy;
+void plslLevy;
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
+void businessSet['home-guarantee'].execute({
+  year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
+  propertyValue: '1500000', loanAmount: '1425000', borrowers: 2,
+  noProperty10Years: true, adultCitizenOrResident: true, eligibleLender: true, ownerOccupied: true,
+  principalAndInterest: true, term30Years: true,
+});
+const hgLvr: string = calculate.homeGuarantee({
+  stream: 'first_home', area: 'nsw_capital_regional', issue_date: '2026-08-03',
+  property_value: '1500000', loan_amount: '1425000', borrowers: 2,
+  facts: { no_property_10_years: true, adult_citizen_or_resident: true, eligible_lender: true, owner_occupied: true, principal_and_interest: true, term_30_years: true },
+  year: '2026-27', scope_confirmed: true,
+}).loan_to_value_ratio;
+// @ts-expect-error loan_to_value_ratio is decimal text, not a number.
+const hgLvrNum: number = calculate.homeGuarantee({}).loan_to_value_ratio;
+void hgLvr;
+void hgLvrNum;
+
+const s10 = { ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }), ...foreignPensionTools({ FOREIGN_PENSION_YEARS, foreignPensionUpp }),
+  ...scholarshipTools({ SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONWEALTH_PAYMENTS, scholarshipExemption }), ...crystallisationTools({ superCrystallisation }) };
+void s10['defined-benefit-income-cap'].execute({ incomeYear: '2025-26', taxFreeAndTaxed: '1', untaxed: '0', otherDefinedBenefitIncome: '0' });
+void s10['super-crystallisation'].execute({ eligibleServiceStart: '1980-01-01', interestValue: '1', concessionalComponent: '0', postJune1994InvalidityComponent: '0', cgtExemptComponent: '0', undeductedContributions: '0' });
+// @ts-expect-error dbIncomeCapTools requires the years alongside the engine.
+dbIncomeCapTools({ definedBenefitIncomeCap });
+// @ts-expect-error scholarshipTools requires the payment lists.
+scholarshipTools({ SCHOLARSHIP_YEARS, scholarshipExemption });

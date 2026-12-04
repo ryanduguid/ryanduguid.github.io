@@ -2,8 +2,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChartErrorBoundary, mountBklitCharts, unmountBklitCharts } from "@/index";
 import { CalculatorChart } from "./CalculatorChart";
-import { LumbridgeComparisonChart } from "./LumbridgeComparisonChart";
-import { LumbridgeDailyChart, syncLumbridgeDom } from "./LumbridgeDailyChart";
 import { RateChart } from "./RateChart";
 
 class MockResizeObserver {
@@ -86,68 +84,6 @@ describe("Bklit chart components", () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     document.body.innerHTML = "";
-  });
-
-  it("renders LumbridgeDailyChart, hovers tooltip, syncs radio changes and handles bare DOM", async () => {
-    const bare = document.createElement("div");
-    syncLumbridgeDom(bare, "45", false);
-    const { unmount: unmountBare } = render(
-      <LumbridgeDailyChart containerEl={bare} animationDuration={0} />
-    );
-    expect(bare.getAttribute("data-state")).toBe("alert");
-    unmountBare();
-
-    const host = document.createElement("div");
-    host.innerHTML = `
-      <span data-cash-min-value></span>
-      <span data-cash-min-note></span>
-      <span data-cash-static-delay></span>
-      <span data-cash-receipt-sr hidden></span>
-      <div data-cash-controls hidden>
-        <input type="radio" name="d" value="0" />
-        <input type="radio" name="d" value="45" checked />
-        <input type="radio" name="d" value="invalid" />
-      </div>
-      <p data-cash-status></p>
-    `;
-    document.body.appendChild(host);
-    const { container } = render(
-      <LumbridgeDailyChart containerEl={host} animationDuration={0} />
-    );
-    expect(host.querySelector("[data-cash-min-value]")?.textContent).toBe("($25,160)");
-    expect(screen.getByRole("img").querySelector("svg")).not.toBeNull();
-    await triggerChartHover(container);
-    await waitFor(() => {
-      expect(container.textContent).toContain("Daily closing cash");
-    });
-
-    const r0 = host.querySelector<HTMLInputElement>('input[value="0"]')!;
-    r0.checked = true;
-    fireEvent.change(r0);
-    expect(host.getAttribute("data-state")).toBe("ok");
-    expect(host.querySelector("[data-cash-min-value]")?.textContent).toBe("$16,800");
-    expect(host.querySelector("[data-cash-status]")?.textContent).toContain("0 days");
-
-    const bad = host.querySelector<HTMLInputElement>('input[value="invalid"]')!;
-    fireEvent.change(bad);
-    expect(host.getAttribute("data-state")).toBe("ok");
-  });
-
-  it("renders LumbridgeComparisonChart, hovers tooltip and switches delay and granularity", async () => {
-    const { container } = render(
-      <LumbridgeComparisonChart initialDelay="45" animationDuration={0} />
-    );
-    expect(container.querySelector('[data-state="alert"]')).not.toBeNull();
-    await triggerChartHover(container);
-    await waitFor(() => {
-      expect(container.textContent).toContain("0-day baseline");
-    });
-    fireEvent.click(screen.getByRole("button", { name: "0d" }));
-    expect(container.querySelector('[data-state="ok"]')).not.toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Daily" }));
-    expect(screen.getByRole("img").getAttribute("aria-label")).toContain("0 days");
-    fireEvent.click(screen.getByRole("button", { name: "Weekly" }));
-    expect(screen.getByRole("button", { name: "Weekly" }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("renders RateChart across bar, line, area, missing-table, and empty-table branches", async () => {
@@ -304,12 +240,6 @@ describe("Bklit chart components", () => {
   it("mounts all registered chart targets via mountBklitCharts and skips unknown kinds", async () => {
     document.body.innerHTML = `
       <main>
-        <div data-bklit-chart="lumbridge-daily">
-          <div data-cash-min-value></div><div data-cash-min-note></div>
-          <div data-cash-controls><input type="radio" name="d" value="45" checked /></div>
-          <div data-bklit-mount></div>
-        </div>
-        <figure data-bklit-chart="lumbridge-comparison" data-initial-delay="bad"><figcaption>Cap</figcaption></figure>
         <figure data-bklit-chart="rate" data-rate-mode="time-series" data-rate-unit="percent" data-rate-style="area">
           <table><tbody><tr><th>2026-27</th><td>8.77%</td></tr></tbody></table>
         </figure>
@@ -319,12 +249,12 @@ describe("Bklit chart components", () => {
       </main>
     `;
     const first = mountBklitCharts();
-    expect(first.mounted).toBe(4);
+    expect(first.mounted).toBe(2);
     const second = mountBklitCharts();
-    expect(second.mounted).toBe(4);
+    expect(second.mounted).toBe(2);
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-bklit-mounted="true"]')).toHaveLength(4);
-      expect(document.querySelectorAll("[data-bklit-mount] svg").length).toBeGreaterThanOrEqual(3);
+      expect(document.querySelectorAll('[data-bklit-mounted="true"]')).toHaveLength(2);
+      expect(document.querySelectorAll("[data-bklit-mount] svg").length).toBeGreaterThanOrEqual(1);
       expect(document.querySelector('[data-bklit-chart="calculator"] [role="status"]')).not.toBeNull();
     });
     unmountBklitCharts();

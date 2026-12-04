@@ -63,22 +63,10 @@
   aspect-ratio: 12 / 5;
 }
 
-.bklit-chart-host.cash-chart__bklit {
-  aspect-ratio: 456 / 266;
-}
-
-.cash-chart:not([data-bklit-mounted="true"]) .cash-chart__bklit {
-  display: none;
-}
-
 @media (max-width: 40rem) {
   .bklit-chart-host,
   .bklit-chart-host--compact {
     aspect-ratio: 4 / 3;
-  }
-
-  .bklit-chart-host.cash-chart__bklit {
-    aspect-ratio: 3 / 2;
   }
 }
 

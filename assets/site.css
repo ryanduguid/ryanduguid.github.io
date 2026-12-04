@@ -341,7 +341,7 @@ button {
     border-color var(--motion-standard) var(--ease-standard);
 }
 
-/* The deeper hover fill keeps ivory text and a visible border. */
+/* The deeper hover fill keeps platinum text and a visible border. */
 @media (hover: hover) {
   .button:hover,
   .link-button:hover,
@@ -1061,7 +1061,7 @@ caption {
   width: 13rem;
 }
 
-/* A passed result fills its row label in Rhodesian green with ivory text, as
+/* A passed result fills its row label in Rhodesian green with platinum text, as
    a passed node does in the GitHub diagrams. The label text states the
    result, so the colour is never the only signal. */
 .is-pass > th:first-child {
@@ -1744,33 +1744,13 @@ caption {
   margin: 0;
 }
 
-.case-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.case-preview > a {
-  display: block;
-  border: var(--rule-thin) solid var(--colour-rule-strong);
-  cursor: zoom-in;
-  transition: border-color var(--motion-standard) var(--ease-standard);
-}
-
-@media (hover: hover) {
-  .case-preview > a:hover {
-    background: transparent;
-    border-color: var(--colour-stroke);
-  }
-}
-
 .case-preview figcaption {
   margin-top: var(--space-3);
   color: var(--colour-ink-soft);
   font-size: var(--text-small);
 }
 
-/* Interactive 5-delay Lumbridge cash-flow step chart on the homepage. */
+/* Interactive 5-delay Lumbridge cash-flow step chart on the homepage and the worked example. */
 .cash-chart {
   border: var(--rule-thin) solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
@@ -1855,6 +1835,12 @@ caption {
   stroke-dasharray: 2 3;
 }
 
+.cash-chart__baseline {
+  fill: none;
+  stroke: var(--colour-rule-strong);
+  stroke-width: 1.25;
+}
+
 .cash-chart__deficit {
   fill: var(--colour-stamp);
   fill-opacity: 0.38;
@@ -1862,7 +1848,12 @@ caption {
 
 @media screen {
   :root[data-theme="light"] .cash-chart__deficit {
+    fill: var(--colour-alert);
     fill-opacity: 0.18;
+  }
+
+  :root[data-theme="light"] .cash-chart__neg-line {
+    stroke: var(--colour-alert);
   }
 }
 
@@ -2003,32 +1994,6 @@ caption {
 .cash-chart__option:has(:focus-visible) {
   outline: 0.1875rem solid var(--colour-ink);
   outline-offset: 2px;
-}
-
-.chart-dialog {
-  max-width: calc(100vw - 2 * var(--space-4));
-  max-height: calc(100dvh - 2 * var(--space-4));
-  padding: var(--space-3);
-  border: var(--rule-thin) solid var(--colour-rule-strong);
-  color: var(--colour-ink);
-  background: var(--colour-paper);
-}
-
-.chart-dialog::backdrop {
-  background: rgb(0 0 0 / 0.8);
-}
-
-.chart-dialog button {
-  display: block;
-  margin: 0 0 var(--space-3) auto;
-}
-
-.chart-dialog img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: calc(100dvh - 8rem);
-  height: auto;
 }
 
 #month-end-preview {
@@ -2549,6 +2514,13 @@ input[type="checkbox"] {
   margin-top: 0.2em;
   accent-color: var(--colour-stamp-strong);
   outline: var(--rule-thin) solid var(--colour-ink);
+}
+
+@media screen {
+  :root[data-theme="light"] input[type="radio"],
+  :root[data-theme="light"] input[type="checkbox"] {
+    accent-color: var(--colour-stamp);
+  }
 }
 
 /* The rule above is as specific as the global focus ring and comes later, so
@@ -3278,8 +3250,6 @@ button.bonus-remove {
   }
 
   .skip-link,
-  .chart-dialog,
-  .chart-dialog::backdrop,
   .site-header,
   .site-footer__nav,
   .site-footer__links,
@@ -3777,6 +3747,11 @@ html[data-view-mode="machine"] body {
   .cash-chart__label,
   .cash-chart__receipt-label {
     font-size: 13.5px;
+  }
+
+  /* At 13.5px this label would run into the first receipt marker. */
+  .cash-chart__axis--baseline {
+    font-size: 12px;
   }
 
   .cash-chart__bar {

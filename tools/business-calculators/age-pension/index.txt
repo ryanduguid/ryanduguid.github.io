@@ -90,10 +90,10 @@ The armed services limit holds a couple member to $3,247.40 a year | Each member
 An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
 Financial assets above all assets are refused | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $400,000.01, assets $400,000.00 | Refused: financial assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10)
 
-One of the 82 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 82 business calculators: https://duguid.com.au/tools/business-calculators/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/

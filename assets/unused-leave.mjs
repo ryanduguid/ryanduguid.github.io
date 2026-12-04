@@ -21,8 +21,8 @@ const SCHEDULE_1_YEAR = '2026-27';
 //   dollar with 50 cents up, and 47% (45% for a foreign resident) of the payment with no TFN, cents
 //   ignored. Its marginal rate calculation uses Schedule 1 through payg-withholding.mjs, without
 //   the study and training support loan component.
-// - The ATO's STP Phase 2 employer reporting guidelines, 'When an employee transfers or leaves'
-//   (last updated 12 November 2025): lump sum A type R or T, lump sum B and paid leave type U.
+// - The ATO's Single Touch Payroll guidance, 'When an employee transfers or leaves'
+//   (last updated 23 October 2026): lump sum A type R or T, lump sum B and paid leave type U.
 // How much of each total accrued in each period (ss 83-95 to 83-115) is the user's figure.
 
 /** @typedef {'normal' | 'genuine-redundancy' | 'early-retirement' | 'invalidity'} LeaveReason */

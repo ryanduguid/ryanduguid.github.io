@@ -2,10 +2,7 @@ import "./styles/bklit-charts.css";
 import { Component, type ReactNode, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { CalculatorChart } from "@/components/CalculatorChart";
-import { LumbridgeComparisonChart } from "@/components/LumbridgeComparisonChart";
-import { LumbridgeDailyChart } from "@/components/LumbridgeDailyChart";
 import { RateChart } from "@/components/RateChart";
-import { isDelayKey } from "@/lib/lumbridge";
 
 export interface MountResult {
   mounted: number;
@@ -88,14 +85,6 @@ function resolveMountSlot(target: HTMLElement): HTMLElement {
 
 function renderChartForTarget(target: HTMLElement) {
   const kind = target.dataset.bklitChart;
-  if (kind === "lumbridge-daily") {
-    return <LumbridgeDailyChart containerEl={target} />;
-  }
-  if (kind === "lumbridge-comparison") {
-    const rawDelay = target.dataset.initialDelay ?? "45";
-    const initialDelay = isDelayKey(rawDelay) ? rawDelay : "45";
-    return <LumbridgeComparisonChart initialDelay={initialDelay} />;
-  }
   if (kind === "rate") {
     return <RateChart figureEl={target} />;
   }
@@ -151,14 +140,4 @@ export {
   formatPercent,
   formatTickerDate,
 } from "@/lib/formatters";
-export {
-  buildLumbridgeComparisonData,
-  buildLumbridgeDailyData,
-  buildLumbridgeStatusText,
-  countNegativeRuns,
-  isDelayKey,
-  LUMBRIDGE_BUFFER,
-  LUMBRIDGE_SCENARIOS,
-  stepValueAtDay,
-} from "@/lib/lumbridge";
 export { parseNumericCell, parsePeriodDate, parseRateTable } from "@/lib/parseRateTable";

@@ -14,7 +14,7 @@ const paths = [...readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>https:\/\/d
 const calculators = paths.filter((path) => /^\/tools\/(business-calculators|individual-tax)\/[a-z0-9-]+\/$/.test(path));
 // Each calculator page renders its own include, so the sitemap must list one page per include.
 const calculatorIncludes = readdirSync('_includes/calculators')
-  .filter((name) => name.endsWith('.html'))
+  .filter((name) => name.endsWith('.html') && !name.endsWith('-form.html'))
   .map((name) => name.slice(0, -'.html'.length))
   .sort();
 // A fixed 60 seconds for a walk of every page timed out on slow runners once the sitemap passed 150
@@ -31,7 +31,7 @@ test('calculator and question pages open on their working control', async ({ pag
   const overBudget = [];
   for (const path of [...calculators, ...topics]) {
     await page.goto(path);
-    const selector = calculators.includes(path) ? 'form[data-calculator] input' : 'details.question summary';
+    const selector = calculators.includes(path) ? 'form[data-calculator] input, form[data-calculator] select' : 'details.question summary';
     const box = await page.locator(selector).first().boundingBox();
     // The whole control, not only its first 44 pixels, ends inside the first screen.
     if (!box) overBudget.push(`${path}: no control`);

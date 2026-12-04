@@ -1,7 +1,7 @@
 # duguid.com.au design system
 
 **Status:** current refinement
-**Date:** 31 August 2026, revised 27 November 2026
+**Date:** 31 August 2026, revised 3 December 2026
 **Source baseline:** `adb31c63f17e608545197a703d3823c2cb3ca7f3`
 
 ## Design read
@@ -54,18 +54,18 @@ where something needs action. Its rules:
   stamp wash in full ink. Its labels stay at a fixed 12px, so enlarged text
   does not push it over the navigation. It has no shadow, blur or pill shape,
   and the Machine option tells screen readers what it shows.
-- A link's red underline becomes a crimson fill with ivory text on hover.
+- A link's red underline becomes a crimson fill with platinum text on hover.
   Buttons keep the deep purple hover.
 - Reader copy writes 'fictional' for invented data. IDs, anchors, fixture names
   and code keep 'synthetic' or 'fabricated', so `#synthetic-worked-example`
   and `#fabricated-inputs` still resolve. `check_fictional_wording` enforces
   this, including the social-card alt text, now that the evaluations card
   reads 'Fictional inputs'.
-- The 5 social cards (the `-20261104b` set) match the social previews of
+- The 9 social cards (the `-20261204` set) match the social previews of
   Ryan's GitHub repositories: a double dark gold (`#9B7735`) frame whose
   tabs carry the page address and Ryan Duguid between crimson brackets, the
   laptop emblem of the README banner, the context label in `#DADADA`, a gold
-  rule, and the ivory Besley heading after a gold `>` prompt and before a
+  rule, and the platinum Besley heading after a gold `>` prompt and before a
   gold block cursor. The emblem keeps the banner's colours, so dark gold and
   platinum (`#E5E4E2`) join the card palette. Ryan approved dark gold on
   4 November 2026 because it is in his diagram palette, where it draws
@@ -81,14 +81,16 @@ where something needs action. Its rules:
 - Every page title is the page's own name, with no site suffix.
 - The About lead states 'Provisional CA ANZ Member', 'Xero Certified
   Specialist, Level 3' and the LinkedIn profile within the first screen at 1440 by 900.
-- The homepage cash chart (`assets/cash-chart.mjs`, 27 November 2026) is an
+- The cash chart (`_includes/cash-chart.html`, `assets/cash-chart.mjs`,
+  27 November 2026) is an
   interactive, theme-aware inline SVG daily closing cash step chart reconciled
   across all 5 receipt delays (`0, 15, 30, 45, 60` days) from
   `assets/examples/lumbridge/sensitivity.json` and `lumbridge.xlsx`. It consumes
   the semantic tokens on both the pure-black OLED default and Light Mode without
-  an external image preload. `/examples/profit-vs-cash-flow/` keeps the native
-  Excel 16.0 13-week export PNG/WebP (`cash-preview.png`) in platinum (`#E5E4E2`,
-  16.53:1 against black; the green line it replaced measured 2.07:1).
+  an external image preload. Since 4 December 2026 the homepage and
+  `/examples/profit-vs-cash-flow/` share it, with the receipt paid on time
+  drawn behind the chosen delay as a thin `--colour-rule-strong` line. The
+  worked example showed a native Excel 16.0 13-week export until then.
 - Red `#E7162F` is no longer reserved for diagrams. Ryan decided on
   4 November 2026 that the site may use it, limited to link and rule
   strokes: `--colour-stroke` draws link underlines and the accent rules
@@ -96,8 +98,8 @@ where something needs action. Its rules:
   4.55:1 on black against the 3:1 non-text minimum. Crimson `#990024`
   measured 2.38:1 in those roles. The changelog target underline and the
   checked setup tab border are strokes too, so they draw in red; fills stay
-  crimson and link text stays ivory at 20.81:1.
-- Dark gold and lavender stay out of the site.
+  crimson and link text stays platinum at 16.53:1.
+- Dark gold and St Patrick's blue (lavender until 3 December 2026) stay out of the site.
 
 The brand exceptions stand: a true-black default canvas with an opt-in Light Mode toggle; Besley as the
 display face; crimson and deep purple accents; square register surfaces; 2px
@@ -178,50 +180,48 @@ The page behaves like a public workpaper register.
 
 All colour values live in `assets/tokens.css`. Component CSS consumes semantic tokens only.
 
-Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `theme-boot.mjs` loads without `defer` at the top of the body, before the header, so a stored Light Mode choice is set before any content is parsed and the switch is laid out from the start (no layout shift); `view-mode.mjs` stays deferred and syncs the switch and `theme-color` once the page has parsed. Without JavaScript the switch stays hidden. A script in the body cannot block rendering the way one in the head can, so a cold load on a slow link may show the black canvas for a frame before ivory; moving the script into every page's head would close that gap.
+Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `theme-boot.mjs` loads without `defer` at the top of the body, before the header, so a stored Light Mode choice is set before any content is parsed and the switch is laid out from the start (no layout shift); `view-mode.mjs` stays deferred and syncs the switch and `theme-color` once the page has parsed. Without JavaScript the switch stays hidden. A script in the body cannot block rendering the way one in the head can, so a cold load on a slow link may show the black canvas for a frame before platinum; moving the script into every page's head would close that gap.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
 | Canvas | `#000000` | Browser edge and dominant page ground | n/a |
 | Paper | `#000000` | Grouped surfaces, separated by rules alone | n/a |
 | Paper raised | `#0A0A0A` | Fields and the proof panel | n/a |
-| Ink | `#FFFFF0` (ivory) | Main reading text | 20.81:1 |
+| Ink | `#E5E4E2` (platinum) | Main reading text | 16.53:1 |
 | Ink mid | `#C8C8C8` | Lead and route paragraphs | 12.55:1 |
 | Ink soft | `#9A9A9A` | Supporting copy and metadata | 7.46:1 |
 | Rule | `#262626` | Hairlines and table rows | n/a |
 | Rule strong | `#606060` | Structural boundaries and field borders | 3.34:1 |
-| Stamp | `#990024` | Fills and link hover fills | 2.38:1 (8.75:1 on-stamp on stamp) |
-| Stamp strong | `#66023C` | Button hover fills and secondary emphasis with ivory text | 12.70:1 (on-stamp on stamp strong) |
+| Stamp | `#990024` | Fills and link hover fills | 2.38:1 (6.94:1 on-stamp on stamp) |
+| Stamp strong | `#66023C` | Button hover fills and secondary emphasis with platinum text | 10.08:1 (on-stamp on stamp strong) |
 | Stroke | `#E7162F` (red) | Link underlines, accent rules and selection marks only, from 4 November 2026 | 4.55:1 |
 | Stamp wash | `#161616` | Applied formula and interactive emphasis | n/a |
-| Pass | `#0F4B32` (Rhodesian green) | Passed-result labels with ivory text | 2.07:1 (10.04:1 on-stamp on pass) |
+| Pass | `#0F4B32` (Rhodesian green) | Passed-result labels with platinum text | 2.07:1 (7.97:1 on-stamp on pass) |
 | Alert | `#FF9C91` | Refusal and warning semantics only | 10.42:1 |
-| On stamp | `#FFFFF0` (ivory) | Text on filled brand, hover and pass surfaces | n/a |
+| On stamp | `#E5E4E2` (platinum) | Text on filled brand, hover and pass surfaces | n/a |
 | Machine ink | `#E5E4E2` (platinum) | Machine view text and the cash chart line | 16.53:1 |
-| Masthead | `#FFFFF0` (ivory) | Homepage identity statement only | n/a |
+| Masthead | `#E5E4E2` (platinum) | Homepage identity statement only | n/a |
 | Code | `#000000` | Code and install background, bounded by its rule | n/a |
-| Code ink | `#FFFFF0` (ivory) | Code text | n/a |
+| Code ink | `#E5E4E2` (platinum) | Code text | n/a |
 | Code comment | `#9A9A9A` | Secondary annotation inside code blocks | n/a |
 
-### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026, palette-aligned 29 November 2026)
+### Opt-in Light Mode tokens (`:root[data-theme="light"]`, 27 November 2026, Rhodesian green highlights 2 December 2026, platinum ground 3 December 2026)
 
-Every Light Mode value is a palette colour or a documented hue-free grey: an ivory ground replaces white and platinum replaces the raised grey.
+Every Light Mode value is a palette colour or a hue-free grey. The ground is platinum, the palette's light colour, with black ink. Rhodesian green (`#0F4B32`) replaces the crimson, Tyrian purple and red highlights, whilst alerts remain crimson (`#990024`). Fields, code blocks and selected controls lift to white (`#FFFFFF`, the print paper value), the one raised tone, so a field reads as a place to type and the page keeps the default mode's order of rules first and one quiet change of surface. The hairline is `#C8C8C8`, which draws at 1.32:1 on platinum, close to the default mode's 1.39:1 hairline on black.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
-| Canvas / Paper | `#FFFFF0` (ivory) | Page ground and grouped surfaces | n/a |
-| Paper raised / Code | `#E5E4E2` (platinum) | Fields, proof panel and code blocks | n/a |
-| Ink / Masthead / Code ink | `#000000` | Main reading text and code | 20.81:1 |
-| Ink mid / Machine ink | `#262626` | Lead paragraphs and Machine view text | 15.00:1 |
-| Ink soft / Code comment | `#606060` | Supporting copy, metadata and code comments | 6.23:1 (4.95:1 on platinum) |
-| Rule | `#DADADA` | Hairlines and table rows | n/a |
-| Rule strong | `#606060` | Structural boundaries and field borders | 6.23:1 |
-| Stamp / Alert | `#990024` | Fills, link hover fills and refusal/warning semantics | 8.75:1 |
-| Stamp strong | `#66023C` | Button hover fills with ivory text | 12.70:1 (on-stamp on stamp strong) |
-| Stroke | `#E7162F` (red) | Link underlines, accent rules and selection marks | 4.57:1 |
-| Stamp wash | `#E5E4E2` | Selected toggles, tabs and target rows | n/a |
-| Pass | `#0F4B32` (Rhodesian green) | Passed-result labels with ivory text | 10.04:1 (on-stamp on pass) |
-| On stamp | `#FFFFF0` (ivory) | Text on filled brand, hover and pass surfaces | n/a |
+| Canvas / Paper / Machine canvas | `#E5E4E2` (platinum) | Page ground and grouped surfaces | n/a |
+| Paper raised / Code / Stamp wash | `#FFFFFF` | Fields, proof panel, code blocks, selected toggles, tabs and target rows | 1.27:1 |
+| Ink / Masthead / Code ink / Stamp strong | `#000000` | Main reading text, code and button hover fills with platinum text | 16.53:1 (21.00:1 on raised) |
+| Ink mid / Machine ink | `#262626` | Lead paragraphs and Machine view text | 11.91:1 |
+| Ink soft / Code comment | `#606060` | Supporting copy, metadata and code comments | 4.95:1 (6.29:1 on raised) |
+| Rule | `#C8C8C8` | Hairlines and table rows | 1.32:1 |
+| Rule strong | `#606060` | Structural boundaries and field borders | 4.95:1 |
+| Stamp / Stroke / Pass | `#0F4B32` (Rhodesian green) | Fills, link hover fills, link underlines, accent rules, selection marks, native radio/checkbox accents and passed-result labels with platinum text | 7.97:1 (10.13:1 on raised) |
+| Alert | `#990024` (crimson) | Refusal, deficit and warning semantics | 6.94:1 (8.82:1 on raised) |
+| On stamp | `#E5E4E2` (platinum) | Text on filled brand, hover and pass surfaces | 7.97:1 on stamp |
+| Chart line secondary / Chart 2 (`.bklit-chart-root`) | `#000000` (`--colour-ink`) | Secondary chart series in Light Mode (distinct from primary `#0F4B32`) | 16.53:1 |
 
 In Light Mode, `.about-portrait` retains a dark `#000000` plate with light glyph tokens so the ASCII headshot stays positive rather than inverting into a negative. On `.page-home` in Light Mode, `--colour-ink-mid` is `#161616` and `--colour-ink-soft` is `#262626`; `prefers-contrast: more` forces `#000000` inks and borders.
 
@@ -229,18 +229,18 @@ True black is intentional: large canvas areas let OLED pixels switch off. This
 overrides the earlier pure-black prohibition. From 13 September 2026 the
 surfaces are true black rather than green-tinted near-black and the greys
 carry no hue. Crimson and deep purple are the requested accents beside the
-alert. From 1 October 2026 the main ink is ivory (`#FFFFF0`) rather than
-near-white, which raises its contrast on canvas from 18.76:1 to 20.81:1. Rules, not fills, separate the header, footer, bands and code blocks.
+alert. From 3 December 2026 the main ink is platinum (`#E5E4E2`) at 16.53:1 on
+canvas; it was ivory (`#FFFFF0`) from 1 October 2026 and near-white before that. Rules, not fills, separate the header, footer, bands and code blocks.
 No gradient, glow or texture is permitted; Light Mode is an opt-in screen theme.
 The Machine view canvas is also true black so its text sits on switched-off
 OLED pixels; its ink is platinum (`#E5E4E2`).
-On the homepage, mid ink is platinum (`#E5E4E2`), soft ink and the inactive view-switch
+On the homepage, mid ink matches the platinum main ink, and soft ink and the inactive view-switch
 label are `#DADADA`. Increased-contrast and print styles retain their overrides.
 Printers drop background colours, so print maps the page's ink tokens, mid ink,
 masthead and code ink included, to black on white, and a test holds every
 visible text colour on every page to 4.5:1 against white paper.
 The favicon seal and the social-card template draw lines in gold (`#FFD32A`),
-the social-card frame in dark gold (`#9B7735`) and social-card text in ivory,
+the social-card frame in dark gold (`#9B7735`) and social-card text in platinum,
 so their rasters are re-rendered whenever those values change.
 
 ## Typography and licence
@@ -288,9 +288,7 @@ reading hierarchy without synthesised weight.
 
 Besley sets about 8 per cent wider than Plex Serif. The homepage H1 keeps two
 lines at 1280 pixels but wraps to three at 390, and some long page titles gain
-a line on phones. The homepage cash chart was re-exported from Excel in
-Public Sans on 28 September 2026; the wide variant's title drops to 21 points
-so it stays on one line.
+a line on phones.
 
 Font rules:
 
@@ -354,8 +352,8 @@ The footer holds the site's one advice disclaimer: a single small line, `.site-f
 
 ### Buttons and links
 
-- primary actions are crimson rectangles with ivory text and 2px radius; they fill deep purple on hover
-- links underline in red and fill crimson with ivory text on hover
+- primary actions are crimson rectangles with platinum text and 2px radius; they fill deep purple on hover
+- links underline in red and fill crimson with platinum text on hover
 - secondary actions are underlined text with a directional phrase
 - labels describe the destination or action; no `Get started`
 - one label maps to one intent across a page
@@ -806,8 +804,8 @@ difference tolerances are unchanged.
 
 ## Interactive chart islands, 2 December 2026
 
-Interactive charts on the homepage, case study, historical rate tables and
-time-series planning calculators mount vendored MIT `@bklitui/ui` components
+Interactive charts on the historical rate tables and time-series planning
+calculators mount vendored MIT `@bklitui/ui` components
 (`charts-src/src/bklit/`) into self-hosted `/assets/charts/bklit-charts.mjs` and
 `/assets/charts/bklit-charts.css` over SSR SVG fallbacks. Styling stays strictly
 scoped under `.bklit-chart-root` and maps all Bklit colour tokens onto the site's

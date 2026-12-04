@@ -1,13 +1,21 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-//! `site-tools search_console`: argparse-style subcommands over the pure logic.
+//! `site-tools search_console`: stdio MCP server (when called with no subcommand)
+//! and CLI subcommands for OAuth management, read-only Search Console queries
+//! and offline validation/shaping helpers.
 
+use super::auth::{
+    BrowserOpener, DEFAULT_AUTH_TIMEOUT, HttpTransport, SystemBrowserOpener, UreqTransport,
+    authenticate_with, logout_with, now_epoch_secs,
+};
+use super::mcp;
+use super::store::{CredentialStore, DefaultCredentialStore};
 use super::{
     DEFAULT_DAYS, MAX_ROWS, build_compare_requests, build_inspect_request, build_search_request,
-    compare_search_rows, comparison_windows, default_dimensions, format_compare_response,
-    format_inspect_response, format_sitemaps_response, parse_date, self_test, validate_dimensions,
-    validate_site_url,
+    compare_search_performance_with, compare_search_rows, comparison_windows, default_dimensions,
+    format_compare_response, format_inspect_response, format_sitemaps_response, inspect_url_with,
+    list_sitemaps_with, parse_date, self_test, validate_dimensions, validate_site_url,
 };
 use crate::py::{self, Date};
 use crate::pyjson::{self, Dump, Json};
@@ -15,6 +23,7 @@ use num_bigint::Sign;
 use num_traits::ToPrimitive;
 use std::io::Read;
 use std::path::Path;
+use std::time::Duration;
 
 const USAGE: &str = include_str!("../help/search_console.usage");
 const HELP: &str = include_str!("../help/search_console.txt");
@@ -71,6 +80,7 @@ struct CliOptions {
     row_limit: Option<i64>,
     dimensions: Option<Vec<String>>,
     input: Option<String>,
+    client_secrets: Option<String>,
     positionals: Vec<String>,
 }
 
@@ -207,6 +217,7 @@ fn apply_option(
             match option {
                 "--end-date" => opts.end_date = value,
                 "--start-date" => opts.start_date = value,
+                "--client-secrets" => opts.client_secrets = value,
                 _ => opts.input = value,
             }
         }
@@ -287,21 +298,24 @@ fn require_arg<'a>(sub: &str, flag: &str, value: Option<&'a str>) -> CliResult<&
     })
 }
 
-fn read_input_json(input: Option<&str>) -> CliResult<Json> {
-    let bytes = match input {
-        Some(path) if path != "-" => std::fs::read(Path::new(path))
-            .map_err(|e| py::oserror_str(&e, path, py::OsStyle::Errno))?,
-        _ => {
-            let mut buf = Vec::new();
-            std::io::stdin()
-                .read_to_end(&mut buf)
-                .map_err(|e| e.to_string())?;
-            buf
-        }
-    };
-    let text = py::decode_utf8(&bytes).map_err(|e| e.to_string())?;
+/// Parse JSON from any `Read` source using Python universal-newline decoding.
+pub fn read_json_from_reader(reader: &mut dyn Read) -> Result<Json, String> {
+    let mut buf = Vec::new();
+    reader.read_to_end(&mut buf).map_err(|e| e.to_string())?;
+    let text = py::decode_utf8(&buf).map_err(|e| e.to_string())?;
     let text = py::universal_newlines(&text);
-    pyjson::loads(&text).map_err(|e| Exit::Error(format!("json.decoder.JSONDecodeError: {e}")))
+    pyjson::loads(&text).map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
+}
+
+fn read_input_json(input: Option<&str>) -> CliResult<Json> {
+    match input {
+        Some(path) if path != "-" => {
+            let bytes = std::fs::read(Path::new(path))
+                .map_err(|e| py::oserror_str(&e, path, py::OsStyle::Errno))?;
+            read_json_from_reader(&mut &bytes[..]).map_err(Exit::Error)
+        }
+        _ => read_json_from_reader(&mut std::io::stdin().lock()).map_err(Exit::Error),
+    }
 }
 
 fn json_string_list(value: &Json, field: &str) -> CliResult<Vec<String>> {
@@ -476,10 +490,75 @@ fn run_self_test(args: &[String]) -> CliResult<u8> {
     Ok(0)
 }
 
-fn dispatch(args: &[String]) -> CliResult<u8> {
+pub struct RuntimeDeps<'a> {
+    pub store: &'a dyn CredentialStore,
+    pub http: &'a dyn HttpTransport,
+    pub browser: &'a dyn BrowserOpener,
+    pub timeout: Duration,
+    pub now: fn() -> i64,
+}
+
+fn run_auth(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
+    let opts = parse_flags("auth", args, &["--client-secrets"])?;
+    let path = require_arg("auth", "--client-secrets", opts.client_secrets.as_deref())?;
+    let message = authenticate_with(
+        Path::new(path),
+        deps.store,
+        deps.http,
+        deps.browser,
+        deps.timeout,
+        (deps.now)(),
+    )?;
+    print(&format!("{message}\n"))?;
+    Ok(0)
+}
+
+fn run_logout(args: &[String], store: &dyn CredentialStore) -> CliResult<u8> {
+    parse_flags("logout", args, &[])?;
+    let message = logout_with(store)?;
+    print(&format!("{message}\n"))?;
+    Ok(0)
+}
+
+fn run_compare_live(
+    args: &[String],
+    store: &dyn CredentialStore,
+    http: &dyn HttpTransport,
+) -> CliResult<u8> {
+    let flags = ["--end-date", "--days", "--dimensions", "--row-limit"];
+    let c = comparison_options("compare_search_performance", args, &flags)?;
+    print_json(&compare_search_performance_with(
+        c.end_date,
+        c.days,
+        &c.dims,
+        c.row_limit,
+        store,
+        http,
+    )?)
+}
+
+fn run_inspect_live(
+    args: &[String],
+    store: &dyn CredentialStore,
+    http: &dyn HttpTransport,
+) -> CliResult<u8> {
+    let (url, _) = parse_url("inspect_url", args, &[])?;
+    print_json(&inspect_url_with(&url, store, http)?)
+}
+
+fn run_list_sitemaps(
+    args: &[String],
+    store: &dyn CredentialStore,
+    http: &dyn HttpTransport,
+) -> CliResult<u8> {
+    parse_flags("list_sitemaps", args, &[])?;
+    print_json(&list_sitemaps_with(store, http)?)
+}
+
+fn dispatch(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
     let Some(first) = args.first() else {
-        print_text_stderr(USAGE)?;
-        return Ok(2);
+        mcp::serve_stdio()?;
+        return Ok(0);
     };
     if matches!(first.as_str(), "-h" | "--help") {
         print(HELP)?;
@@ -487,6 +566,11 @@ fn dispatch(args: &[String]) -> CliResult<u8> {
     }
     let rest = &args[1..];
     match first.replace('-', "_").as_str() {
+        "auth" => run_auth(rest, deps),
+        "logout" => run_logout(rest, deps.store),
+        "compare_search_performance" => run_compare_live(rest, deps.store, deps.http),
+        "inspect_url" => run_inspect_live(rest, deps.store, deps.http),
+        "list_sitemaps" => run_list_sitemaps(rest, deps.store, deps.http),
         "comparison_windows" => run_comparison_windows(rest),
         "build_search_request" => run_build_search_request(rest),
         "validate_site_url" => run_validate_site_url(rest),
@@ -504,13 +588,25 @@ fn dispatch(args: &[String]) -> CliResult<u8> {
     }
 }
 
+pub fn run_with(args: &[String], deps: &RuntimeDeps<'_>) -> Result<u8, String> {
+    match dispatch(args, deps) {
+        Ok(code) | Err(Exit::Code(code)) => Ok(code),
+        Err(Exit::Error(error)) => Err(error),
+    }
+}
+
 fn print_text_stderr(text: &str) -> CliResult<()> {
     crate::print_text(text, true).map_err(|e| Exit::Error(e.to_string()))
 }
 
 pub fn run(args: &[String]) -> Result<u8, String> {
-    match dispatch(args) {
-        Ok(code) | Err(Exit::Code(code)) => Ok(code),
-        Err(Exit::Error(error)) => Err(error),
-    }
+    let http = UreqTransport::default();
+    let deps = RuntimeDeps {
+        store: &DefaultCredentialStore,
+        http: &http,
+        browser: &SystemBrowserOpener,
+        timeout: DEFAULT_AUTH_TIMEOUT,
+        now: now_epoch_secs,
+    };
+    run_with(args, &deps)
 }

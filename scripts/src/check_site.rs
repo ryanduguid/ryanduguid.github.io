@@ -4,9 +4,8 @@
 //! scripts/check_site.py: run every repository-defined site check through one command.
 //!
 //! The Python checks it ran are now `site-tools` commands and the Rust suites in
-//! `scripts/tests`, run with `cargo test`; the search-console tool and the Node tests
-//! keep their own runtimes. Suites that read the rendered site get the checked tree
-//! through `SITE_CHECKED`.
+//! `scripts/tests`, run with `cargo test`; the Node tests keep their own runtime.
+//! Suites that read the rendered site get the checked tree through `SITE_CHECKED`.
 use crate::htmlparser::{self, Event};
 use crate::pyre::{I, M, re};
 use crate::seo_core::VOID_ELEMENTS;
@@ -31,7 +30,7 @@ pub enum Check {
     Tool(&'static [&'static str]),
     /// `cargo test` for these suites in `scripts/tests`.
     Tests(&'static [&'static str]),
-    /// A command with its own runtime; `python` is the platform's interpreter.
+    /// A command with its own runtime. A leading `python` selects the platform interpreter.
     External(&'static [&'static str]),
 }
 
@@ -50,15 +49,8 @@ pub const CHECKS: &[Check] = &[
     Check::Tool(&["check_design"]),
     Check::Tests(&["links"]),
     Check::Tests(&["ci_metadata_selection"]),
-    Check::External(&["python", "scripts/test_search_console.py"]),
-    Check::External(&[
-        "uv",
-        "run",
-        "--locked",
-        "--script",
-        ".agents/tools/search-console/server.py",
-        "self-test",
-    ]),
+    Check::Tests(&["search_console"]),
+    Check::Tool(&["search_console", "self-test"]),
     Check::Tool(&["check_rates_register"]),
     Check::Tool(&["build_rates_json", "--check"]),
     Check::Tests(&["rates"]),
@@ -149,9 +141,10 @@ impl Check {
                 .collect(),
             Check::External(args) => args
                 .iter()
-                .map(|a| match *a {
-                    "python" if !cfg!(windows) => "python3".to_owned(),
-                    other => other.to_owned(),
+                .enumerate()
+                .map(|(index, &arg)| match (index, arg) {
+                    (0, "python") if !cfg!(windows) => "python3".to_owned(),
+                    _ => arg.to_owned(),
                 })
                 .collect(),
         }
@@ -261,12 +254,14 @@ pub fn paragraph_structure(source: &str) -> Option<String> {
         (prefix, source) = source.split_at(end + 5);
     }
     // The site's header/footer are balanced includes. The exact stylesheet version expression
-    // reads only _config.yml, whose changes keep live checks, and stays in the compared
+    // reads only _config.yml and the social-card expressions only
+    // _data/social_cards.json, whose changes keep live checks; both stay in the compared
     // structure, so base and candidate must match. Other Liquid stays conservative.
     let templates = re(
         concat!(
             r"\{%\s*include\s+site-(?:header|footer)\.html\s*%\}",
-            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})"
+            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})",
+            r"|(?<!\{)\{\{ site\.data\.social_cards(?:\.[a-z]+|\['individual-tax'\])\.(?:output|alt) \}\}(?!\})"
         ),
         0,
     )
@@ -599,7 +594,6 @@ impl Host for System<'_> {
             "README.md",
             "_config.yml",
             "assets/social-card-template.svg",
-            "assets/social-cards.json",
         ] {
             let source = self.root.join(name);
             let target = checked.join(name);
@@ -695,12 +689,9 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
     let event = host.event();
     if flags.contains(&"--ci-metadata-only") {
         if offline || ci {
-            let crate::pyargs::Parsed::Exit(code) =
-                PARSER.error("--ci-metadata-only cannot be combined with site-check modes")
-            else {
-                unreachable!()
-            };
-            return Ok(code);
+            return Ok(
+                PARSER.usage_error("--ci-metadata-only cannot be combined with site-check modes")
+            );
         }
         let selected = ci_metadata_only(event.as_deref(), host.git());
         host.say(if selected { "true\n" } else { "false\n" });
@@ -755,4 +746,26 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
 
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     main_with(root, args, &mut System::new(root))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Check, paragraph_spans};
+
+    #[test]
+    fn only_the_executable_selects_the_python_interpreter() {
+        let check = Check::External(&["python", "check.py", "python"]);
+        let interpreter = if cfg!(windows) { "python" } else { "python3" };
+        assert_eq!(
+            check.argv("site-tools"),
+            [interpreter, "check.py", "python"]
+        );
+    }
+
+    #[test]
+    fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
+        let source: Vec<char> = "<p>cost</p>".chars().collect();
+        assert_eq!(paragraph_spans(&source, "<p>cost</p>"), Some(vec![(3, 7)]));
+        assert_eq!(paragraph_spans(&source, "<p>date</p>"), None);
+    }
 }

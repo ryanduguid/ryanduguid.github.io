@@ -21,6 +21,8 @@ targetRules = ["au-tax-file-number", "au-business-number", "au-bank-account", "a
 regexes = [
   # The ABN this site publishes in its footer.
   '''^59[ -]?834[ -]?031[ -]?764$''',
+  # The ATO's own public ABN, which the worked examples use.
+  '''^51[ -]?824[ -]?753[ -]?556$''',
 ]
 
 [[allowlists]]

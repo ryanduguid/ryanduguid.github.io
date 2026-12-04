@@ -1,0 +1,99 @@
+# CGT roll-overs calculator: 126-A, 152-E and 122-A
+
+Source: https://duguid.com.au/tools/business-calculators/cgt-rollover/
+
+> Work out CGT roll-over cost bases, disregarded gains or losses, replacement asset periods, CGT events J5 and J6 and share cost bases for 2020-21 to 2026-27.
+
+# CGT roll-overs calculator
+
+Consequences of marriage breakdown, small business or wholly-owned company CGT roll-overs.
+
+Published 1 December 2026. Last checked 1 December 2026.
+
+JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+
+One CGT roll-over in 2020-21 to 2026-27
+
+Roll-over Marriage or relationship breakdown (Subdivision 126-A) Small business roll-over (Subdivision 152-E) Disposal to a wholly-owned company (Subdivision 122-A)
+
+Income year of the CGT event 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+
+Marriage or relationship breakdown (Subdivision 126-A)
+
+Transferor Individual (section 126-5) Company (section 126-15) Trustee (section 126-15)
+
+Trigger CGT event A1: disposal of a CGT asset B1: use and enjoyment before title passes D1: creating contractual or other rights D2: granting an option D3: granting a right to mining income F1: granting a lease
+
+CGT event date
+
+Ground under section 126-5(1) or 126-15(1) Court order Court-approved maintenance agreement Arbitral award Part VIIIA financial agreement Part VIIIAB financial agreement Binding state, territory or foreign agreement
+
+Disposal details (A1 or B1)
+
+Asset is trading stock of the transferor No Yes
+
+Date transferor acquired the asset Transferor cost base at acquisition by transferee (AUD) Transferor reduced cost base at acquisition by transferee (AUD)
+
+Asset character Ordinary CGT asset Collectable (stays a collectable) Personal use asset (stays a personal use asset)
+
+Stated capital proceeds, optional (AUD)
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 2012-05-14; cost base $10,000.00, reduced cost base $10,000.00; capital proceeds $25,000.00. Transferee first element of cost base $10,000.00 Transferee first element of reduced cost base $10,000.00 Transferee acquisition date 2025-11-03 Acquisition date for CGT discount 2012-05-14 Asset character carried ordinary Disregarded capital gain $15,000.00 Disregarded capital loss $0.00 ITAA 1997 s 126-5(5) (and s 126-15(1)): the first element of the transferee's cost base and reduced cost base is the transferor's cost base and reduced cost base when the transferee acquired the asset; Where the asset is a dwelling, ss 118-178 and 118-180 decide how the transferor's use counts towards the transferee's main residence exemption; this worksheet does not apply them.
+
+## How the CGT roll-overs calculator works
+
+The CGT roll-overs calculator works out the cost bases, disregarded capital gains or losses and acquisition dates for one chosen CGT roll-over in 2020-21 to 2026-27. You select Subdivision 126-A, Subdivision 152-E or Subdivision 122-A and confirm that the underlying statutory conditions are met.
+
+For marriage or relationship breakdown under Subdivision 126-A, disposal events A1 and B1 carry the transferor’s cost base and reduced cost base to the transferee and keep the original acquisition date for the CGT discount under section 115-30(1) item 1, whilst preserving collectable and personal use status. Creation events D1, D2, D3 and F1 set both first elements to the transferor’s expenditure.
+
+For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
+
+For a disposal to a wholly-owned company under Subdivision 122-A, the calculator sums asset cost bases (and precluded asset market values for a whole business), deducts liabilities undertaken up to the section 122-35 limit, divides across the shares received and carries non-precluded asset cost bases to the company.
+
+## What the CGT roll-overs calculator does not cover
+
+The calculator works out figures from stated eligibility, cost bases, capital proceeds and market values without testing facts outside the roll-over rules below. It does not cover:
+
+- assets acquired before 20 September 1985 (pre-CGT assets under sections 126-5(6), 122-40(3), 122-55 and 122-60) or Division 114 cost base indexation for assets acquired on or before 21 September 1999;
+- main residence roll-over rules in sections 118-178 and 118-180, or company and trust interest cost base reductions under sections 126-15(2) to (4);
+- CGT event J2 under section 104-185, modified replacement asset periods under section 104-190(1) or Commissioner extensions under section 104-190(2);
+- Division 122 creation cases, partnership transfers to a wholly-owned company under Subdivision 122-B, Division 124 roll-overs (including Subdivision 124-B compulsory acquisition and Subdivision 124-M scrip for scrip), Division 615 business restructures and Subdivision 328-G small business restructures;
+- income years outside 2020-21 to 2026-27, including changes starting from 2027-28 under Schedule 1 to the Treasury Laws Amendment (Tax Reform No. 1) Act 2026.
+
+Confirm eligibility, elections and asset valuations with the ATO or a registered tax agent before relying on the figures.
+
+## Worked example
+
+On 3 November 2025 in 2025-26, an individual transfers an ordinary asset acquired on 14 May 2012 under a court order (CGT event A1). The transferor’s cost base of $10,000 and reduced cost base of $10,000 carry to the transferee as $10,000 and $10,000, whilst the $15,000 capital gain on stated proceeds of $25,000 is disregarded under Subdivision 126-A. The calculator above opens on this case.
+
+## Boundary cases
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: CGT roll-overs calculator
+
+Case | Inputs | Result
+Subdivision 126-A disposal on court order with stated proceeds (s 126-5 example): $15,000.00 gain disregarded | 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 2012-05-14; cost base $10,000.00, reduced cost base $10,000.00; capital proceeds $25,000.00 | Cost base $10,000.00, reduced cost base $10,000.00, disregarded capital gain $15,000.00, disregarded capital loss $0.00
+Subdivision 152-E small business roll-over with $16,000.00 qualifying replacement (s 152-415): CGT event J6 for $4,000.00 | 2025-26; Subdivision 152-E small business roll-over; capital gain $25,000.00, disregard $20,000.00; last CGT event 2025-09-30; 2 replacement assets | Capital gain $25,000.00, disregarded capital gain $20,000.00, remaining capital gain $5,000.00, amount incurred $16,000.00, capital gain at period end $4,000.00
+Subdivision 122-A business disposal to wholly-owned company (s 122-50(1) Nick example): $18,500.00 cost base per share | 2025-26; Subdivision 122-A wholly-owned company roll-over; individual, business case on 2026-01-15; 10 shares; liabilities undertaken $15,000.00; 4 assets | Shares cost base $185,000.00, shares reduced cost base $183,000.00, cost base per share $18,500.00, reduced cost base per share $18,300.00
+Subdivision 122-A single asset over 3 shares with $50,000.00 liabilities: $83,333.33 per share | 2025-26; Subdivision 122-A wholly-owned company roll-over; trustee, asset case on 2026-02-01; 3 shares; liabilities undertaken $50,000.00; 1 asset | Shares cost base $250,000.00, shares reduced cost base $250,000.00, cost base per share $83,333.33, reduced cost base per share $83,333.33, disregarded capital gain $100,000.00, disregarded capital loss $0.00
+Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 1985-09-19; cost base $10,000.00, reduced cost base $10,000.00 | Refused: the transferor acquired the asset before 20 September 1985, so the transferee is taken to have acquired it before that day (ITAA 1997 s 126-5(6)) and no cost base carries; this worksheet has nothing to work out
+
+One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- Small business CGT concessions checker
+- Capital gains tax calculator
+- Companies and trusts questions
+- Investments and NSW questions
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
+- Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/

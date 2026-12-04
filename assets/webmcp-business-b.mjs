@@ -1,15 +1,19 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (10 calculators):
+// WebMCP tool descriptors for Business Calculators Cohort B (12 calculators):
 // 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
-// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping, salary against dividends,
-// SGC and Payday Super, and staff cost. Imported by assets/webmcp-tools.mjs.
+// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping,
+// annual payroll tax reconciliation, monthly payroll tax,
+// salary against dividends, SGC and Payday Super, and staff cost.
+// Imported by assets/webmcp-tools.mjs.
 
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
 } from './webmcp-business-b-payroll.mjs';
 import { payrollTaxGroupTool } from './webmcp-payroll-tax-group.mjs';
+import { payrollTaxMonthlyTool } from './webmcp-payroll-tax-monthly.mjs';
+import { payrollTaxReconcileTool } from './webmcp-payroll-tax-reconcile.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {import('./webmcp-tools.mjs').Schema} Schema */
@@ -418,12 +422,14 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
 }
 
 /**
- * Business Calculators Cohort B (10 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort B (12 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'cashForecast' | 'cashWeekDates' | 'lowValuePool' | 'smallBusinessPool'
  *   | 'capitalWorks' | 'POOL_YEARS' | 'div7aSchedule' | 'firstHomeOwnerGrant' | 'firstHomeDuty' | 'FHOG'
  *   | 'FHOG_FIRST' | 'FHOG_LAST' | 'FHOG_HOMES' | 'paygInstalment' | 'payrollTax' | 'salaryDividend'
- *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS'>} calculate
+ *   | 'paydaySuperCharge' | 'quarterlySgCharge' | 'staffCost' | 'payrollTaxGroupStated' | 'PAYROLL_GROUP_YEARS'
+ *   | 'payrollTaxMonthly' | 'PAYROLL_MONTHLY_YEARS' | 'PAYROLL_MONTHLY_PLACES' | 'PAYROLL_MONTHLY_MONTHS'
+ *   | 'payrollTaxReconcile' | 'PAYROLL_RECONCILE_PLACES' | 'PAYROLL_RECONCILE_YEARS'>} calculate
  */
 export function businessCohortBTools(kit, calculate) {
   return {
@@ -434,6 +440,8 @@ export function businessCohortBTools(kit, calculate) {
     'payg-instalments': paygInstalmentsTool(kit, calculate.paygInstalment),
     'payroll-tax': payrollTaxTool(kit, calculate.payrollTax),
     'payroll-tax-group': payrollTaxGroupTool(kit, calculate),
+    'payroll-tax-monthly': payrollTaxMonthlyTool(kit, calculate),
+    'payroll-tax-reconcile': payrollTaxReconcileTool(kit, calculate),
     'salary-dividend': salaryDividendTool(kit, calculate.salaryDividend),
     'sgc-payday': sgcPaydayTool(kit, calculate),
     staff: staffCostTool(kit, calculate.staffCost),

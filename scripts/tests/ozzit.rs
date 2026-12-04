@@ -488,7 +488,7 @@ fn wrong_count_fails_the_check() {
         .unwrap();
     assert_eq!(output.status.code(), Some(1));
     let message = format!(
-        "tools/index.html: states [5, 9] help tables; the {} index has 5",
+        "tools/index.html: states [6, 9] help tables; the {} index has 6",
         tag()
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains(&message));

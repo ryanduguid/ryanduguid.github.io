@@ -1,22 +1,13 @@
-# Tool configuration only. The site's checks are the Rust crate in scripts/
-# (`site-tools`); the Python left under scripts/ is the Search Console tool's
-# test, and nothing here is installed or built. The Search Console tool under
-# .agents/ declares its own inline script metadata and runs through uv, so it is
-# not part of this configuration.
+# Tool configuration only. The site's checks and agent tools are the Rust
+# crate in scripts/ (`site-tools`) and the Node tests; the only remaining
+# Python file is `.github/ci/check_gates.py`, linted with Ruff.
 
 [tool.ruff]
 target-version = "py314"
 line-length = 100
-src = ["scripts"]
-extend-exclude = [".agents"]
+src = [".github"]
 
 [tool.ruff.lint]
 # Ruff's default set plus import sorting: pycodestyle errors that are not
 # formatting opinions (E4, E7, E9), all of pyflakes (F), and isort (I).
 select = ["E4", "E7", "E9", "F", "I"]
-
-[tool.mypy]
-python_version = "3.14"
-files = ["scripts"]
-ignore_missing_imports = true
-pretty = true
