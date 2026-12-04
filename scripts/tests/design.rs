@@ -201,11 +201,15 @@ fn stylesheet_version() {
         .to_owned();
     let directory = tempfile::tempdir().unwrap();
     let site = directory.path();
-    for rel in STYLESHEET_PAGES.iter().chain(&[
-        "_config.yml",
-        design::PROOF_ASSET,
-        design::PROOF_MOBILE_ASSET,
-    ]) {
+    for rel in STYLESHEET_PAGES
+        .iter()
+        .chain(&design::VERSIONED_ASSETS)
+        .chain(&[
+            "_config.yml",
+            design::PROOF_ASSET,
+            design::PROOF_MOBILE_ASSET,
+        ])
+    {
         let target = site.join(rel);
         std::fs::create_dir_all(target.parent().unwrap()).unwrap();
         std::fs::copy(root().join(rel), target).unwrap();
@@ -272,9 +276,21 @@ fn stylesheet_version() {
         );
         std::fs::write(site.join(rel), original).unwrap();
     }
+    let stylesheet = read_text(site, "assets/site.css");
+    std::fs::write(site.join("assets/site.css"), stylesheet + "\na{}\n").unwrap();
+    let version = design::asset_version(site).unwrap();
+    expect_failure(
+        "stylesheet changed without a new version",
+        &delivery(site),
+        &format!("set it to \"{version}\""),
+    );
     std::fs::write(
         site.join("_config.yml"),
-        changed_text(&config, &version_line, "asset_version: \"20300101a\""),
+        changed_text(
+            &config,
+            &version_line,
+            &format!("asset_version: \"{version}\""),
+        ),
     )
     .unwrap();
     expect_failure(

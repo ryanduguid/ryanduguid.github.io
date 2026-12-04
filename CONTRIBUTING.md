@@ -85,13 +85,13 @@ both rules in `assets/business-calculators.mjs` and the note on the calculator
 pages in step.
 
 Stylesheet links carry a `v` query value because Cloudflare caches CSS for four
-hours. When changing `assets/tokens.css` or `assets/site.css`, update the quoted
-`asset_version` in `_config.yml` so the new HTML requests fresh CSS. Page and
-layout sources use that setting, and the design checks validate the rendered
-URLs and stylesheet order. When changing `assets/accounting-pages.css`, update
-its value in the layouts and pages that link it and in `scripts/src/check_design.rs`.
-Use the release date as `YYYYMMDD`, adding a lowercase suffix for another
-release on the same day.
+hours. The quoted `asset_version` in `_config.yml` is the first 12 hex digits
+of a SHA-256 over `assets/tokens.css` then `assets/site.css`. When either file
+changes, the design checks fail and print the new value to set, so the new
+HTML requests fresh CSS. Page and layout sources use that setting, and the
+design checks also validate the rendered URLs and stylesheet order. When
+changing `assets/accounting-pages.css`, update its value in the layouts and
+pages that link it and in `scripts/src/check_design.rs`.
 
 The browser job also runs `npm audit --audit-level=high`, including development
 dependencies, and fails on high or critical advisories. Lighthouse reports are

@@ -1113,7 +1113,10 @@ fn the_delivery_check_reads_every_effective_life_page() {
         "_config.yml",
         site_tools::check_design::PROOF_ASSET,
         site_tools::check_design::PROOF_MOBILE_ASSET,
-    ] {
+    ]
+    .into_iter()
+    .chain(site_tools::check_design::VERSIONED_ASSETS)
+    {
         let target = site.join(rel);
         std::fs::create_dir_all(target.parent().unwrap()).unwrap();
         std::fs::copy(root().join(rel), target).unwrap();

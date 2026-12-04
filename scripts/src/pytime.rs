@@ -58,12 +58,6 @@ pub fn strptime_day_month_year(text: &str) -> Option<Date> {
     })
 }
 
-/// `datetime.strptime(text, "%Y%m%d")`, or `None` for its ValueError.
-pub fn strptime_compact(text: &str) -> Option<Date> {
-    let pattern = format!(r"{YEAR}(?P<m>1[0-2]|0[1-9]|[1-9]){DAY}");
-    finish(text, &pattern, |m| int(&m["m"]))
-}
-
 /// A parsed `datetime.fromisoformat` value: microseconds since the epoch in local wall
 /// time, and the UTC offset in microseconds when the string carried one.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -347,12 +341,6 @@ mod tests {
             Some("2026-10-06".into())
         );
         assert!(strptime_day_month_year("31 February 2026").is_none());
-        assert!(strptime_compact("20300230").is_none());
-        assert!(strptime_compact("20301301").is_none());
-        assert_eq!(
-            strptime_compact("20300101").map(|d| d.isoformat()),
-            Some("2030-01-01".into())
-        );
     }
 
     #[test]
