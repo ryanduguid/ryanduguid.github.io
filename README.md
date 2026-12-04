@@ -132,6 +132,9 @@ This builds with Jekyll, checks the build and preview with a small fixture,
 tests CI check selection against the source pages,
 then runs the existing checks against generated HTML in a temporary copy
 containing the repository's test fixtures. The preview serves only `_site/`.
+A failed step before or during the build stops the run. After it, every check
+runs even when an earlier one fails, and the run ends by listing each failed
+command with its exit code, so one run reports every stale file.
 
 Use Node 24 LTS for the browser tests. Install the dependencies and Chromium once:
 
