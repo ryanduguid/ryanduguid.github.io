@@ -244,7 +244,7 @@ describe("Bklit chart components", () => {
           <table><tbody><tr><th>2026-27</th><td>8.77%</td></tr></tbody></table>
         </figure>
         <form data-calculator="cash"></form>
-        <figure data-bklit-chart="calculator" data-calculator="cash"></figure>
+        <figure data-bklit-chart="calculator" data-calculator="cash"><figcaption>Cap</figcaption></figure>
         <div data-bklit-chart="unknown-type"></div>
       </main>
     `;
