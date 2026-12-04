@@ -18266,7 +18266,7 @@ Source: https://duguid.com.au/tools/business-calculators/unused-leave/
 
 Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.
 
-Published 19 November 2026. Last checked 19 November 2026.
+Published 19 November 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
