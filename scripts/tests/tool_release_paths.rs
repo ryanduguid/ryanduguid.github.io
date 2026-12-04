@@ -208,6 +208,30 @@ fn the_published_patch_is_the_checked_one() {
     in_order(&publish, &[DIGEST, APPLY]);
 }
 
+/// The releases job exits 1 on the drift this refresh answers. Without a status
+/// function a job is skipped once any job before it failed, which kept the refresh
+/// pull request from opening on 2 and 3 December 2026. Publishing still waits for
+/// the content check to pass.
+#[test]
+fn release_drift_still_opens_the_refresh() {
+    let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
+    for (name, condition) in [
+        (
+            "check-tool-releases",
+            "if: ${{ !cancelled() && needs.tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}",
+        ),
+        (
+            "publish-tool-releases",
+            "if: ${{ !cancelled() && needs.check-tool-releases.result == 'success' && needs.tool-releases.outputs.changed == 'true' }}",
+        ),
+    ] {
+        assert!(
+            job(&text, name).contains(&condition),
+            "{name} must run after a drift failure, and only on its needed result"
+        );
+    }
+}
+
 /// A mode-only change to a generated file is a modification, so only the mode rule sees it.
 #[test]
 fn a_mode_change_is_refused() {
