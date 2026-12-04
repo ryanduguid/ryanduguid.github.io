@@ -4884,7 +4884,7 @@ test('the unused leave page opens on Norman’s result and cites each source wit
   assert.equal(result.note, example[4]);
   assert.equal(result.rows.at(-1).join('|'), 'Total to withhold from the leave|$6,786.00');
   for (const cited of ['read on the ATO Legal Database 19 November 2026', '(published 17 June 2026, for payments from 1 July 2026), read 19 November 2026',
-    '(both last updated 1 May 2020), read 19 November 2026', '(last updated 12 November 2025), read 19 November 2026']) {
+    '(both last updated 1 May 2020), read 19 November 2026', '(last updated 23 October 2026), read 4 December 2026']) {
     assert.ok(leaveHtml.includes(cited), cited);
   }
   // Without a TFN the form needs no earnings, and the result says why the whole payment counts.
