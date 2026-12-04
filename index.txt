@@ -77,8 +77,8 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Ozzit v3.11.0 4 December 2026
 - Subcontractor ledger skills for construction and mining v0.9.0 3 December 2026
-- Ozzit v3.9.0 1 December 2026
 - Aus Accounting MCP v0.14.0 30 November 2026
 
 ## Links
