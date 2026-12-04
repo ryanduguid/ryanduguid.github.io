@@ -26,7 +26,7 @@ The site publishes its pages as registers, each under one top-level path.
 - `/evaluate/` holds 3 reproducible evaluations with fabricated inputs and expected results.
 - `/rates/` holds maintained Australian rate tables with primary sources and review dates, each rendered by `_layouts/rate.html` from its front matter, and `/rates/register/register.json` is a versioned machine-readable register, which so far carries one series, the Coal LSL levy percentage. `/rates/` itself lists every table with its current value and Source checked date.
 - `/tools/accounting-questions/` indexes 100 question guides; each of the 10 topic pages under it carries 10 answers with search and checklist downloads. The pages are stubs rendered by `_layouts/question-topic.html` from `_data/accounting_questions.json`.
-- `/tools/business-calculators/` indexes 102 business calculators, one page each under it, rendered by `_layouts/calculator.html` from `_includes/calculators/`. The 13-week cash scenario, the loan schedule, the hire purchase schedule and the AASB 16 lease have CSV export.
+- `/tools/business-calculators/` indexes 106 business calculators, one page each under it, rendered by `_layouts/calculator.html` from `_includes/calculators/`. The 13-week cash scenario, the loan schedule, the hire purchase schedule and the AASB 16 lease have CSV export.
 - `/tools/individual-tax/` indexes 25 individual tax calculators, rendered the same way. It covers income tax with a refund estimate, take-home pay with PAYG withholding from 2021-22, study and training loan repayment, and a sole trader's tax and GST set-aside from 2020-21 to 2026-27. It also covers salary packaging with an FBT-exempt employer from 2022-23, novated leases with the electric car exemption from 2023-24, Division 293 tax from 2021-22 to 2026-27, the lump sum in arrears tax offset, income tests and concessional contributions cap with carry-forward from 2024-25 to 2026-27, Schedule 5 withholding for a 2026-27 bonus or back payment and a super projection from 2026-27 on ASIC's default assumptions. The government super amounts calculator works the super co-contribution, LISTO and the spouse contribution tax offset for 2020-21 to 2026-27. The first home super saver calculator uses an ATO determination or estimates the maximum from a voluntary contribution ledger and SIC rates through 31 December 2026. The 183-day residency day count adds up the days in Australia in an income year from 2020-21 to 2026-27 and checks them against the 183-day test, without deciding residency. The employee share scheme discount calculator works out what Division 83A includes for shares and rights acquired from 1 July 2015, for 2020-21 to 2026-27, upfront or at the deferred taxing point. The HELP indexation calculator works out the HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves. The published cases run in `scripts/individual-tax.test.mjs`. The independent tax table cases run in the `individual_tax_oracle` test.
 - `/tools/ozzit/` documents the Ozzit Excel function library, with one page per module under `functions/`, rendered by `site-tools build_ozzit_reference` from the function reference of the release `scripts/release_record.json` names.
 - `assets/hub-routes.mjs` forwards an old `#q12` or `#cash` bookmark on either index to the page that now holds it.
@@ -280,9 +280,7 @@ The published files include the Search Console verification file, `LICENSE`,
 ## Social-card provenance
 
 The cash-flow chart on the homepage and the worked example is an inline SVG
-drawn from the supplied fictional workbook's daily balances. Until 4 December
-2026 the worked example showed a native Excel export instead; its [capture record](assets/examples/lumbridge/preview-record.txt)
-records the scenario, source and image hashes, renderer, and refresh procedure.
+drawn from the supplied fictional workbook's daily balances.
 
 The 9 contexts cover the site, tools, evaluations, rates, evidence, calculators, individual tax, depreciation and questions. They are rendered from one editable source and one context file. The Playwright renderer is development-only; the public site serves static PNGs with no social-card runtime dependency. The cards contain pixel art and text, with no portrait: the laptop emblem of the README banner, drawn from its hand-drawn 64 by 56 grid at the banner's pixel shape, then the context label, a gold rule and the heading after a `>` prompt, closed by a block cursor, inside a double dark gold frame whose tabs carry the page address and Ryan Duguid. Frame, tabs, emblem, prompt and cursor follow the social previews of Ryan's GitHub repositories.
 
@@ -291,11 +289,12 @@ URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-202
 remain available for existing links. All 9 cards use `-20261204`, the set that moved card text from ivory to platinum. The effective life tables keep their archived tool card.
 Rebuild the cards
 with `node scripts/render-social-cards.mjs`, inspect all 9 outputs and update
-the hashes below. Advance the filename version in the context data, renderer,
-page metadata and contracts when changing published artwork. Messaging apps
+the hashes below. When changing published artwork, advance the dated filename
+in `_data/social_cards.json`, which the layouts, pages, contracts and renderer
+read, and in the table below. Messaging apps
 may retain a cached preview until they fetch the page again.
 
-Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `assets/social-cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
+Every card below shares one provenance record. Sources: `assets/social-card-template.svg`, `_data/social_cards.json`; licence: [Ryan Duguid Public Attribution Licence 1.0](LICENSE-DATA-AND-ARTWORK); renderer: Playwright 1.65.1, Chromium 159.0.8154.6 on Windows, device scale 1; a Linux render has identical pixels but different PNG bytes. Refresh when the template, context copy, embedded fonts or pinned browser changes.
 
 | Asset | SHA-256 |
 | --- | --- |

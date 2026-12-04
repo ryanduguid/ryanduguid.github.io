@@ -99,7 +99,7 @@ A 15 point change after one period is not significant | 2025-26, private company
 A private company whose offset would be reduced needs its income tax | 2025-26, private company, 30%, opening $55,000.00, 28 October 2025 PAYG instalment paid $42,000.00, 28 February 2026 PAYG instalment paid $42,000.00, 28 April 2026 PAYG instalment paid $42,000.00, 28 June 2026 PAYG instalment paid $42,000.00, 1 December 2025 Franking credit on a franked distribution received $13,714.00, 15 March 2026 Income tax refund received $330,000.00, 30 September 2025 distribution $70,000.00 franked $30,000.00 | Refused: the offset reduction applies unless section 205-70(5) does, which turns on the private company’s income tax: enter its income tax before this offset, the offset brought forward and whether it had an earlier liability
 Distributions out of date order are refused | 2025-26, not a private company, 30%, opening $0.00, 1 September 2025 distribution $1.00 franked $0.00, 1 August 2025 distribution $1.00 franked $0.00 | Refused: distribution 2: enter the distributions in date order; the first in a franking period sets its benchmark (s 203-30)
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -113,7 +113,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - ATO’s instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
 
@@ -221,7 +221,7 @@ A company new this year franks at 25% whatever its own year | Turnover $60,000,0
 Partly franked: 50% of the maximum, rounded down to the cent | Turnover $104,000.00, passive income $4,000.00 of $104,000.00, taxable income $104,000.00; last year turnover $104,000.00, passive income $4,000.00 of $104,000.00; dividend $1,000.01 franked 50%, marginal rate 32% | Tax rate 25%, tax $26,000.00, franking rate 25%, maximum franking credit $333.33, franking credit $166.66, tax left to pay $206.67
 Passive income above assessable income is refused | Turnover $100,000.00, passive income $100,000.01 of $100,000.00, taxable income $100,000.00; last year turnover $104,000.00, passive income $4,000.00 of $104,000.00; dividend $0.00 franked 100%, marginal rate 30% | Refused: base rate entity passive income cannot be more than assessable income
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -234,7 +234,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -314,13 +314,13 @@ Exempt entity control under $20 million turnover: non-refundable | 2024-25; noti
 The ATO’s feedstock example: a clawback leaving $13,000 is refused | 2024-25; notional deductions $22,000.00, aggregated turnover $10,000,000.00, a base rate entity, total expenses $0.00; feedstock revenue $9,000.00 and expenditure $10,000.00, a base rate entity in the present year | Refused: with a clawback amount, the notional deductions or the adjusted total is under $20,000: section 355-100(2) then limits the adjusted offset to research service provider and CRC expenditure, but neither section 355-450 nor the ATO says how the clawback reduces that expenditure, and the ATO’s feedstock example applies the full rate below $20,000; this calculator does not choose between them
 2020-21 is refused: the earlier rates and clawback rules | 2020-21; notional deductions $100,000.00, aggregated turnover $10,000,000.00, a base rate entity, total expenses $0.00 | Refused: choose an income year from 2021-22 to 2026-27. Income years starting before 1 July 2021 used the earlier R&D offset rates, cap and clawback rules, replaced by Act No. 92 of 2020 (Sch 4 item 14, Sch 5 item 56(3)); this calculator does not hold them
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -407,216 +407,115 @@ The group ratio test: the GR group’s ratio times tax EBITDA | 2025-26; group r
 The third party debt test: deductions on other debt are disallowed | 2025-26; third party debt test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Bank loan interest $3,500,000.00 (third party debt), Related party interest $1,000,000.00 (not third party debt); debt deductions with associates $4,500,000.00 | Third party earnings limit $3,500,000.00, disallowed $1,000,000.00, allowed $3,500,000.00
 A GR group EBITDA of nil or less is refused | 2025-26; group ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $4,000,000.00, Guarantee fee $1,500,000.00; debt deductions with associates $5,500,000.00; interest income $0.00; taxable income $5,000,000.00; Division 40 and 43 deductions $0.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; GR group net third party interest expense $30,000,000.00; GR group net profit -$25,000,000.00; adjusted net third party interest expense $20,000,000.00; GR group depreciation and amortisation $5,000,000.00 | Refused: the GR group EBITDA is nil or less, so the group ratio test cannot be chosen (s 820-46(3)(b))
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
-# Commercial debt forgiveness calculator (Division 245)
+# Thin capitalisation calculator: Subdivisions 820-B to 820-E
 
-Source: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
+Source: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 
-> Division 245 for one debtor: each debt’s gross and net forgiven amount, then the total applied to tax losses, capital losses, expenditure and cost bases, in order.
+> Subdivisions 820-B to 820-E for outward and inward financial entities and ADIs: maximum allowable debt, third party debt and minimum capital amount.
 
-# Commercial debt forgiveness calculator
+# Financial and ADI thin capitalisation
 
-How a forgiven commercial debt reduces a debtor’s tax losses, capital losses, expenditure and cost bases.
+Debt deductions disallowed for financial entities and ADIs.
 
-Published 30 November 2026. Last checked 30 November 2026.
+Published 2 December 2026. Last checked 2 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
-One debtor, one forgiveness income year
+The entity and the income year
 
-Forgiven debt 1 Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
+Debt deductions with associates (AUD)
 
-## Forgiven debt 2 (optional)
+Income year 2026-27 2025-26 2024-25 2023-24
 
-Leave the value blank to skip debt 2.
+Entity class (Subdivisions 820-B to 820-E) Outward investing financial entity (non-ADI) Inward investing financial entity (non-ADI) Outward investing ADI Inward investing ADI
 
-Description A commercial debt: interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10)No Yes Excluded by s 245-40 (a fringe benefit waiver, an amount assessable to you, bankruptcy, a will, natural love and affection, or a tax-related liability or Division 290 civil penalty)No Yes Value of the debt when forgiven (ss 245-55 to 245-61, AUD) Amount offset against the debt, such as what the creditor accepted (s 245-65, optional, AUD) Entities liable for the debt, you included, other than as partners in a partnership (s 245-77) Included in your assessable income by another provision because of the forgiveness (s 245-85(1)(a), optional, AUD) Deductions another provision, other than Division 727, reduces because of the forgiveness (s 245-85(1)(b), optional, AUD) Cost bases Part 3-1 or 3-3 reduces because of the forgiveness (s 245-85(1)(c), optional, AUD) Capital loss or deduction a creditor under common ownership agreed to forgo (s 245-90, optional, AUD) The agreement meets s 245-90: common ownership throughout, in writing, signed and made in timeNo Yes
+In that entity class for all of the income year (whole year) Yes No
 
-## Tax losses deductible in the year or later (s 245-115)
+A special purpose entity meeting s 820-39(3) throughout the year No Yes
 
-Tax loss 1 Description Amount (AUD)
+Outward entity assets threshold (s 820-37)
 
-Tax loss 2 (optional) Description Amount (AUD)
+An outward investor only, not an inward investing entity or an inward investment vehicle (financial) at any time in the year (ss 820-37(1)(b) and 820-185(2)) No Yes
 
-## Net capital losses of earlier years (s 245-130)
+Financial entity test
 
-Net capital loss 1 Description Amount (AUD)
+Test Maximum allowable debt (safe harbour or worldwide gearing) Third party debt test (chosen, s 820-85(2C) or s 820-185(2C))
 
-Net capital loss 2 (optional) Description Amount (AUD)
+## Debt deductions for the year
 
-## Expenditure incurred before the year (s 245-145)
+Debt deduction 1 Description Amount (AUD)
 
-Enter up to 2 items of expenditure from the table in s 245-145.
+Debt deduction 2 (optional) Description Amount (AUD)
 
-Expenditure 1 Description Item of the table in s 245-1451: Division 40 capital allowances 2: Borrowing expenses (s 25-25) 3: Scientific research (ITAA 1936 s 73A(2)) 4: R&D (Division 355) 5: Advance revenue expenditure 6: Industrial property (ITAA 1936 s 124M(1)) 7: Australian films (ITAA 1936 s 124ZAFA) 8: Capital works (s 43-10) Amount still deductible (AUD)
+Debt deduction 3 (optional) Description Amount (AUD)
 
-Expenditure 2 (optional) Description Item of the table in s 245-1451: Division 40 capital allowances 2: Borrowing expenses (s 25-25) 3: Scientific research (ITAA 1936 s 73A(2)) 4: R&D (Division 355) 5: Advance revenue expenditure 6: Industrial property (ITAA 1936 s 124M(1)) 7: Australian films (ITAA 1936 s 124ZAFA) 8: Capital works (s 43-10) Amount still deductible (AUD)
+Maximum allowable debt (Subdivisions 820-B and 820-C)
 
-## CGT assets held at the start of the year (s 245-175)
+Entity is an inward investment vehicle (financial) for all or any part of the year (ss 820-90, 820-185(2) and 820-190) No Yes
 
-CGT asset 1 Description An investment in an associate, reduced last (s 245-185)No Yes Most its cost base may be reduced by (s 245-190(3), AUD)
+Average debt capital (AUD) Average associate entity debt (AUD)
 
-CGT asset 2 (optional) Description An investment in an associate, reduced last (s 245-185)No Yes Most its cost base may be reduced by (s 245-190(3), AUD)
+Average borrowed securities amount (AUD) Average cost-free debt capital (AUD) Average assets (or Australian investments for an inward investor, AUD) Average excluded equity interests (AUD) Average associate entity equity (AUD) Controlled foreign entities (s 820-100)
 
-## The debtor and the forgiveness income year
+Average controlled foreign entity debt (AUD) Average controlled foreign entity equity (AUD)
 
-Forgiveness income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
+Average non-debt liabilities (AUD) Average zero-capital amount (AUD) Average associate entity excess amount (AUD) Average on-lent amount (AUD)
 
-The debtor is a partnership (Subdivision 245-F) No Yes
+Worldwide gearing figures (optional, s 820-110)
 
-Working out attributable income of a non-resident trust estate or a CFC (s 245-100) No Yes
+Average worldwide debt (AUD) Average worldwide equity, nil or negative allowed (AUD)
 
 Calculate
 
-Enter each fact as established. Each list is reduced in the order entered, each amount in full before the next: put the losses, expenditure and assets in the order you choose under ss 245-120, 245-135, 245-150 and 245-180. Those sections also let you choose the amount applied to each, so long as the class is reduced as far as it can be; the class totals are the same either way, but the calculator shows only the in-order allocation: to apply a different split, allocate each class total yourself. A row with no amount is left out.
+Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. Debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00. Total net forgiven amount $40.00 Tax losses reduced $25.00 Net capital losses reduced $10.00 Expenditure reduced $3.00 Cost bases reduced $2.00 Left over and disregarded $0.00
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00. Debt deductions disallowed $100,000.00 Debt deductions allowed $8,700,000.00 Debt deductions $8,800,000.00 Adjusted average debt $96,000,000.00 Total debt base $121,000,000.00 Total debt amount $117,437,500.00 On-lent base $95,000,000.00 Adjusted on-lent amount $87,000,000.00 Safe harbour debt amount $87,000,000.00 Worldwide gearing debt amount $94,750,000.00 Maximum allowable debt $94,750,000.00 Excess debt $1,250,000.00 Average debt $110,000,000.00 Worldwide gearing ratio 3 Exemption None
 
-## How the commercial debt forgiveness calculator works
+## How the thin capitalisation calculator for financial entities and ADIs works
 
-The calculator works Division 245 of the Income Tax Assessment Act 1997 for one debtor’s commercial debts forgiven in one income year from 2020-21. A debt is commercial when interest on it has been or can be deducted, could have been had it been payable, or could have been but for a provision that prevents the deduction, other than s 8-1(2)(a) to (c) (s 245-10), and the rules do not apply to a forgiveness s 245-40 excludes. Each debt’s gross forgiven amount is its value when forgiven less the amount offset, such as what the creditor accepted, and is nil when the value is not more (ss 245-65 and 245-75). Where 2 or more entities were liable, each takes an equal share, which the calculator rounds half up to the cent (s 245-77). The net forgiven amount is the gross forgiven amount less what other provisions include in assessable income or take off deductions or cost bases because of the forgiveness, and is nil rather than negative (s 245-85); a creditor company under common ownership may agree to forgo a capital loss or deduction of up to that amount, which then comes off it too (s 245-90). The total net forgiven amount (s 245-105) reduces, in this order and each class only as far as its amounts go, tax losses deductible in the year or later (s 245-115), net capital losses of earlier years (s 245-130), the expenditure in the table in s 245-145 incurred before the year, and the cost bases and reduced cost bases of CGT assets, investments in associates last (ss 245-175 and 245-185). Any part left is disregarded (s 245-195).
+The calculator works Subdivisions 820-B to 820-E of the Income Tax Assessment Act 1997 for financial entities (non-ADI) and authorised deposit-taking institutions across one full income year starting on or after 1 July 2023 (2023-24 to 2026-27). Disallowance is nil where associate-inclusive debt deductions are $2 million or less (s 820-35), where an outward investor’s Australian assets reach 90% of total assets (s 820-37) or for a qualifying special purpose entity (s 820-39). Otherwise, a non-ADI financial entity compares adjusted average debt with the greatest of its safe harbour debt amount and available worldwide gearing debt amount (ss 820-90, 820-100, 820-110, 820-111, 820-190, 820-200, 820-210, 820-217 and 820-219), or chooses the third party debt test (ss 820-85(2C), 820-185(2C) and 820-427A). Without audited consolidated financial statements, an inward investing or outward vehicle entity states No and no statement figures, and the worldwide gearing debt amount is unavailable (ss 820-90(3)(b) and 820-190(2)(b)). Financial entity safe harbour takes the lesser of the total debt amount at 15/16 of the total debt base plus zero-capital and associate excess amounts, and the adjusted on-lent amount at 3/5 of the on-lent base. An outward investing or inward investing ADI compares adjusted or average equity capital against the least of the 6% safe harbour capital amount (plus tier 1 prudential capital deductions for outward ADIs), the worldwide capital amount (where available) and the arm’s length capital amount (ss 820-300 to 820-320 and 820-395 to 820-410). Debt deductions above the limit are disallowed in the proportion excess debt or capital shortfall bears to average debt, allocated across each deduction entered (ss 820-115(3), 820-220(3), 820-325 and 820-415). The worksheet never disallows more than a debt deduction, its reading of ‘all or a part of each debt deduction’.
 
-## What the commercial debt forgiveness calculator does not cover
+## What the thin capitalisation calculator for financial entities and ADIs does not cover
 
-The calculator does not decide whether a debt is a commercial debt or is forgiven (Subdivisions 245-A and 245-B), its value or the amount offset (ss 245-55 to 245-65), or the amounts other provisions bring to account. Nor does it decide whether a s 245-90 agreement is valid, which losses, expenditure and assets qualify, or the most each may be reduced (ss 245-155, 245-157 and 245-190(3)). It does not split the amount within a class other than in order, though ss 245-120(1)(b), 245-135(1)(b), 245-150(1)(b) and 245-180(1)(b) let you choose the amount applied to each item. It does not work the later effect of a reduction on deductions and cost bases (ss 245-155 to 245-160 and 245-190), transferred losses of a consolidated group (s 707-415) or record keeping (Subdivision 245-G). It refuses a partnership, whose unapplied amount passes to its partners (Subdivision 245-F), the attributable income of a non-resident trust estate or a CFC (s 245-100), and an amount forgone by a creditor without a s 245-90 agreement or above the provisional net forgiven amount.
+General class investors stay under Subdivision 820-AA on the thin capitalisation calculator, rather than Subdivisions 820-B to 820-E. A financial entity (s 995-1(1)) is an entity other than an ADI that is a registered corporation carrying on a business of providing finance, not mainly for its associates, and deriving all or substantially all of its profits from it; a securitisation vehicle; or a financial services licensee, or an entity exempt from licensing, dealing in securities or derivatives, not mainly with its associates. An entity outside that definition is a general class investor (s 820-46(2)). Enter amounts without what is attributable to overseas permanent establishments. An inward investor (financial) enters associate entity debt and equity, non-debt liabilities, the zero-capital amount and the on-lent amount only as they arise because of its Australian investments (s 820-210). An inward ADI enters only debt deductions attributable to its Australian permanent establishment that are not allowable OB deductions (s 820-395(1)). Debt deductions entered must already reflect any disallowance under Subdivision 820-EAA (s 820-31), and Australian plantation forestry entities stay under the pre-2024 rules (Schedule 2 item 146), as does any income year that starts before 1 July 2023 (Schedule 2 item 144(1) of C2024A00023), such as an early balancer’s 2023-24 year. Part-year entities under ss 820-120, 820-225, 820-330 and 820-420 (or, where s 820-46(2) makes the entity a general class investor, Subdivision 820-AA) are refused, as are nil average debt when spreading a shortfall and shortfalls where unstated worldwide or arm’s length capital amounts could remove the disallowance. Average values under Subdivision 820-G, arm’s length capital judgements and third party debt conditions must be established before entry. Results are general information, not advice.
 
 ## Worked example
 
-A creditor accepts $60 in full settlement of a $100 commercial debt that section 245-40 does not exclude, owed by the debtor alone, not a partnership, so the net forgiven amount for 2025-26 is $40. In the order Subdivision 245-E sets, it reduces the 2023-24 tax loss of $25 by $25, the 2022-23 net capital loss of $10 by $10, Division 40 expenditure on Plant of $3 by $3, and the cost base of the Shares, not an investment in an associate, by $2, leaving nothing for section 245-195 to disregard. With a single item in each class, the choice Subdivision 245-E gives the taxpayer of the order and of the amount applied to each cannot change these figures; with more, the calculator applies each in full in the order entered. The calculator above opens on this case.
+In 2025-26, an outward investing financial entity that is not an inward investment vehicle, not a special purpose entity, does not use the assets threshold and is not a plantation forestry entity has debt deductions of $8,800,000. With its associate entities they are $50,000,000, so the de minimis exemption of section 820-35 does not apply. Under the maximum allowable debt test, starting from average debt capital of $110,000,000 less $5,000,000 of associate entity debt and $9,000,000 of controlled foreign entity debt, with no borrowed securities and no cost-free debt capital, adjusted average debt under section 820-85 is $96,000,000. Against average assets of $160,000,000 less excluded equity interests of $5,000,000, associate entity equity of $5,000,000, controlled foreign entity equity of $6,000,000, non-debt liabilities of $5,000,000, a zero-capital amount of $4,000,000 and an associate entity excess amount of nil, section 820-100 gives a total debt base of $121,000,000, a total debt amount of $117,437,500 and, with $35,000,000 on-lent, an on-lent base of $95,000,000 and an adjusted on-lent amount of $87,000,000; the lesser is a safe harbour debt amount of $87,000,000. Average worldwide debt of $120,000,000 and average worldwide equity of $40,000,000 give a worldwide gearing debt amount under section 820-110 of $94,750,000, setting maximum allowable debt under section 820-90 at $94,750,000. Excess debt of $1,250,000 over average debt of $110,000,000 disallows $100,000 under section 820-115 and allows $8,700,000. The calculator above opens on this case.
 
 ## Boundary cases
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
-Boundary cases: Commercial debt forgiveness calculator
+Boundary cases: Financial and ADI thin capitalisation
 
 Case | Inputs | Result
-A $100 debt settled for $60: the $40 forgiven reduces each class in order | 2025-26; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00 | Gross forgiven amount $40.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $40.00, tax losses reduced $25.00, net capital losses reduced $10.00, expenditure reduced $3.00, cost bases reduced $2.00, left over $0.00
-Three joint debtors each take a third, rounded half up to the cent | 2025-26; debt Loan $1,000.00, amount offset $0.00, 3 debtors | Gross forgiven amount $333.33, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $333.33, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $333.33
-Amounts other provisions bring to account and an agreed forgone loss come off | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $1,500.00 under a s 245-90 agreement | Gross forgiven amount $8,000.00, brought to account $1,500.00, forgone by creditors $1,500.00, total net forgiven amount $5,000.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $5,000.00
-A creditor may forgo up to the provisional net forgiven amount and no more | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $6,500.00 under a s 245-90 agreement | Gross forgiven amount $8,000.00, brought to account $1,500.00, forgone by creditors $6,500.00, total net forgiven amount $0.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $0.00
-Excluded and non-commercial debts, and an offset at or above the value, give nil | 2025-26; debt Loan (excluded, s 245-40) $500.00, amount offset $0.00; debt Loan (not a commercial debt) $700.00, amount offset $0.00; debt Loan $100.00, amount offset $100.00; debt Loan $100.00, amount offset $100.01; debt Loan $250.00, amount offset $50.00 | Gross forgiven amount $200.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $200.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $200.00
-Each class in turn, investments in an associate reduced last | 2025-26; debt Loan $1,000.00, amount offset $0.00; tax loss 2021-22 $300.00; tax loss 2022-23 $200.00; net capital loss 2020-21 $100.00; expenditure Borrowing costs (item 2) $150.00; cost base Shares in an associate (an investment in an associate) $500.00; cost base Land $100.00 | Gross forgiven amount $1,000.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $1,000.00, tax losses reduced $500.00, net capital losses reduced $100.00, expenditure reduced $150.00, cost bases reduced $250.00, left over $0.00
-A smaller amount stops part way through the tax losses | 2025-26; debt Loan $350.00, amount offset $0.00; tax loss 2021-22 $300.00; tax loss 2022-23 $200.00; net capital loss 2020-21 $100.00; expenditure Borrowing costs (item 2) $150.00; cost base Shares in an associate (an investment in an associate) $500.00; cost base Land $100.00 | Gross forgiven amount $350.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $350.00, tax losses reduced $350.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $0.00
-With nothing to reduce, the whole amount is disregarded | 2025-26; debt Loan $1,000.00, amount offset $0.00 | Gross forgiven amount $1,000.00, brought to account $0.00, forgone by creditors $0.00, total net forgiven amount $1,000.00, tax losses reduced $0.00, net capital losses reduced $0.00, expenditure reduced $0.00, cost bases reduced $0.00, left over $1,000.00
-A partnership is refused | 2025-26; a partnership; debt Loan $100.00, amount offset $60.00; tax loss 2023-24 tax loss $25.00; net capital loss 2022-23 net capital loss $10.00; expenditure Plant (item 1) $3.00; cost base Shares $50.00 | Refused: a partnership's unapplied net forgiven amount passes to its partners (Subdivision 245-F), which this worksheet does not apply
-An amount forgone above the provisional net forgiven amount is refused | 2025-26; debt Loan $10,000.00, amount offset $2,000.00, assessable income $1,000.00, deductions reduced $300.00, cost bases reduced $200.00, forgone by the creditor $6,500.01 under a s 245-90 agreement | Refused: loan: forgone_by_creditor 6500.01 is more than the provisional net forgiven amount 6500.00; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it
+Outward investing financial entity (GLM Limited): maximum allowable debt sets the limit | 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00 | Not exempt, debt deductions $8,800,000.00, adjusted average debt $96,000,000.00, total debt base $121,000,000.00, total debt amount $117,437,500.00, on-lent base $95,000,000.00, adjusted on-lent amount $87,000,000.00, safe harbour debt amount $87,000,000.00, worldwide gearing debt amount $94,750,000.00, maximum allowable debt $94,750,000.00, excess debt $1,250,000.00, average debt $110,000,000.00, disallowed $100,000.00, allowed $8,700,000.00
+Outward entity also an inward investment vehicle (TRR Limited): statement worldwide gearing | 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $140,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $5,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; statement worldwide debt $90,000,000.00; statement worldwide equity $30,000,000.00; statement worldwide assets $120,000,000.00; statement average Australian assets $60,000,000.00; audited consolidated statements | Total debt base $100,000,000.00, Australian assets share 0.5, worldwide gearing debt amount $80,000,000.00, maximum allowable debt $80,000,000.00, excess debt $16,000,000.00, disallowed $1,280,000.00
+Inward financial investor with unaudited statements: safe harbour applies and step 7 applies for investor | 2025-26; maximum allowable debt test; an inward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Loan $6,000,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $90,000,000.00; average associate entity debt $5,000,000.00; average PE associate entity debt $10,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $120,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $2,000,000.00; non-debt liabilities $3,000,000.00; zero-capital amount $5,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; statement worldwide debt $90,000,000.00; statement worldwide equity $30,000,000.00; statement worldwide assets $200,000,000.00; statement average Australian assets $100,000,000.00; not audited consolidated statements | Adjusted average debt $80,000,000.00, total debt amount $98,750,000.00, adjusted on-lent amount $75,000,000.00, safe harbour debt amount $75,000,000.00, maximum allowable debt $75,000,000.00, disallowed $333,333.33
+Inward financial investment vehicle: no step 7 floor makes adjusted on-lent negative; nil adjusted average debt leaves excess nil | 2025-26; maximum allowable debt test; an inward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Loan $6,000,000.00; debt deductions with associates $50,000,000.00; an inward investment vehicle; average debt capital $90,000,000.00; average associate entity debt $90,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $120,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $2,000,000.00; non-debt liabilities $3,000,000.00; zero-capital amount $5,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; statement worldwide debt $90,000,000.00; statement worldwide equity $30,000,000.00; statement worldwide assets $200,000,000.00; statement average Australian assets $100,000,000.00; not audited consolidated statements | Adjusted average debt $0.00, adjusted on-lent amount -$10,000,000.00, excess debt $0.00, disallowed $0.00
+Outward financial entity choosing the third party debt test: only third party debt deductions form the limit | 2025-26; third party debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bank debt $3,000,000.00 (third party debt), Associate debt $1,000,000.00 (not third party debt); debt deductions with associates $50,000,000.00 | Third party earnings limit $3,000,000.00, disallowed $1,000,000.00, allowed $3,000,000.00
+Outward investing ADI (Southern Cross Bank): minimum of safe harbour, worldwide capital and arm’s length capital amounts | 2025-26; minimum capital amount test; an outward investing ADI; whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Deposits $10,000,000.00; debt deductions with associates $50,000,000.00; not foreign controlled; average debt capital $200,000,000.00; controlled foreign entity equity $0.00; average ADI equity capital $10,000,000.00; average risk-weighted assets $150,000,000.00; tier 1 prudential capital deductions $2,000,000.00; worldwide capital risk-weighted assets $150,000,000.00; worldwide tier 1 prudential capital deductions $2,000,000.00; group average tier 1 capital $14,000,000.00; group average risk-weighted assets $160,000,000.00; arm's length capital amount $12,000,000.00 | Adjusted average equity capital $10,000,000.00, safe harbour capital amount $11,000,000.00, worldwide capital amount $15,125,000.00, minimum capital amount $11,000,000.00, capital shortfall $1,000,000.00, disallowed $50,000.00
+Inward investing ADI (Global Bank): permanent establishment equity plus interest-free loans against 6% safe harbour | 2025-26; minimum capital amount test; an inward investing ADI; whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Branch funding $5,000,000.00; debt deductions with associates $50,000,000.00; average debt capital $100,000,000.00; average ADI equity capital $8,000,000.00; interest-free PE loans $200,000.00; average risk-weighted assets $140,000,000.00; arm's length capital amount $9,000,000.00 | Average equity capital $8,200,000.00, safe harbour capital amount $8,400,000.00, minimum capital amount $8,400,000.00, capital shortfall $200,000.00, disallowed $10,000.00
+Debt deductions with associates of $2 million or less on an ADI: exempt under section 820-35 | 2025-26; minimum capital amount test; an outward investing ADI; whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Deposits $2,000,000.00; debt deductions with associates $2,000,000.00 | Exempt, disallowed $0.00
+Part-year entity: refused | 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); part of the income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00 | Refused: an entity in its class for only part of the income year is tested period by period under ss 820-120, 820-225, 820-330 or 820-420 (or, where s 820-46(2) makes it a general class investor, under Subdivision 820-AA), which this worksheet does not apply
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
-
----
-
-# CGT roll-overs calculator: 126-A, 152-E and 122-A
-
-Source: https://duguid.com.au/tools/business-calculators/cgt-rollover/
-
-> Work out CGT roll-over cost bases, disregarded gains or losses, replacement asset periods, CGT events J5 and J6 and share cost bases for 2020-21 to 2026-27.
-
-# CGT roll-overs calculator
-
-Consequences of marriage breakdown, small business or wholly-owned company CGT roll-overs.
-
-Published 1 December 2026. Last checked 1 December 2026.
-
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
-
-One CGT roll-over in 2020-21 to 2026-27
-
-Roll-over Marriage or relationship breakdown (Subdivision 126-A) Small business roll-over (Subdivision 152-E) Disposal to a wholly-owned company (Subdivision 122-A)
-
-Income year of the CGT event 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
-
-Marriage or relationship breakdown (Subdivision 126-A)
-
-Transferor Individual (section 126-5) Company (section 126-15) Trustee (section 126-15)
-
-Trigger CGT event A1: disposal of a CGT asset B1: use and enjoyment before title passes D1: creating contractual or other rights D2: granting an option D3: granting a right to mining income F1: granting a lease
-
-CGT event date
-
-Ground under section 126-5(1) or 126-15(1) Court order Court-approved maintenance agreement Arbitral award Part VIIIA financial agreement Part VIIIAB financial agreement Binding state, territory or foreign agreement
-
-Disposal details (A1 or B1)
-
-Asset is trading stock of the transferor No Yes
-
-Date transferor acquired the asset Transferor cost base at acquisition by transferee (AUD) Transferor reduced cost base at acquisition by transferee (AUD)
-
-Asset character Ordinary CGT asset Collectable (stays a collectable) Personal use asset (stays a personal use asset)
-
-Stated capital proceeds, optional (AUD)
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 2012-05-14; cost base $10,000.00, reduced cost base $10,000.00; capital proceeds $25,000.00. Transferee first element of cost base $10,000.00 Transferee first element of reduced cost base $10,000.00 Transferee acquisition date 2025-11-03 Acquisition date for CGT discount 2012-05-14 Asset character carried ordinary Disregarded capital gain $15,000.00 Disregarded capital loss $0.00 ITAA 1997 s 126-5(5) (and s 126-15(1)): the first element of the transferee's cost base and reduced cost base is the transferor's cost base and reduced cost base when the transferee acquired the asset; Where the asset is a dwelling, ss 118-178 and 118-180 decide how the transferor's use counts towards the transferee's main residence exemption; this worksheet does not apply them.
-
-## How the CGT roll-overs calculator works
-
-The CGT roll-overs calculator works out the cost bases, disregarded capital gains or losses and acquisition dates for one chosen CGT roll-over in 2020-21 to 2026-27. You select Subdivision 126-A, Subdivision 152-E or Subdivision 122-A and confirm that the underlying statutory conditions are met.
-
-For marriage or relationship breakdown under Subdivision 126-A, disposal events A1 and B1 carry the transferor’s cost base and reduced cost base to the transferee and keep the original acquisition date for the CGT discount under section 115-30(1) item 1, whilst preserving collectable and personal use status. Creation events D1, D2, D3 and F1 set both first elements to the transferor’s expenditure.
-
-For the small business roll-over under Subdivision 152-E, the calculator tracks the disregarded gain, the replacement asset period under section 104-190(1A) and any period-end gain under CGT event J5 or J6. Use the small business CGT concessions checker first when you still need to test Division 152 basic conditions.
-
-For a disposal to a wholly-owned company under Subdivision 122-A, the calculator sums asset cost bases (and precluded asset market values for a whole business), deducts liabilities undertaken up to the section 122-35 limit, divides across the shares received and carries non-precluded asset cost bases to the company.
-
-## What the CGT roll-overs calculator does not cover
-
-The calculator works out figures from stated eligibility, cost bases, capital proceeds and market values without testing facts outside the roll-over rules below. It does not cover:
-
-- assets acquired before 20 September 1985 (pre-CGT assets under sections 126-5(6), 122-40(3), 122-55 and 122-60) or Division 114 cost base indexation for assets acquired on or before 21 September 1999;
-- main residence roll-over rules in sections 118-178 and 118-180, or company and trust interest cost base reductions under sections 126-15(2) to (4);
-- CGT event J2 under section 104-185, modified replacement asset periods under section 104-190(1) or Commissioner extensions under section 104-190(2);
-- Division 122 creation cases, partnership transfers to a wholly-owned company under Subdivision 122-B, Division 124 roll-overs (including Subdivision 124-B compulsory acquisition and Subdivision 124-M scrip for scrip), Division 615 business restructures and Subdivision 328-G small business restructures;
-- income years outside 2020-21 to 2026-27, including changes starting from 2027-28 under Schedule 1 to the Treasury Laws Amendment (Tax Reform No. 1) Act 2026.
-
-Confirm eligibility, elections and asset valuations with the ATO or a registered tax agent before relying on the figures.
-
-## Worked example
-
-On 3 November 2025 in 2025-26, an individual transfers an ordinary asset acquired on 14 May 2012 under a court order (CGT event A1). The transferor’s cost base of $10,000 and reduced cost base of $10,000 carry to the transferee as $10,000 and $10,000, whilst the $15,000 capital gain on stated proceeds of $25,000 is disregarded under Subdivision 126-A. The calculator above opens on this case.
-
-## Boundary cases
-
-Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
-
-Boundary cases: CGT roll-overs calculator
-
-Case | Inputs | Result
-Subdivision 126-A disposal on court order with stated proceeds (s 126-5 example): $15,000.00 gain disregarded | 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 2012-05-14; cost base $10,000.00, reduced cost base $10,000.00; capital proceeds $25,000.00 | Cost base $10,000.00, reduced cost base $10,000.00, disregarded capital gain $15,000.00, disregarded capital loss $0.00
-Subdivision 152-E small business roll-over with $16,000.00 qualifying replacement (s 152-415): CGT event J6 for $4,000.00 | 2025-26; Subdivision 152-E small business roll-over; capital gain $25,000.00, disregard $20,000.00; last CGT event 2025-09-30; 2 replacement assets | Capital gain $25,000.00, disregarded capital gain $20,000.00, remaining capital gain $5,000.00, amount incurred $16,000.00, capital gain at period end $4,000.00
-Subdivision 122-A business disposal to wholly-owned company (s 122-50(1) Nick example): $18,500.00 cost base per share | 2025-26; Subdivision 122-A wholly-owned company roll-over; individual, business case on 2026-01-15; 10 shares; liabilities undertaken $15,000.00; 4 assets | Shares cost base $185,000.00, shares reduced cost base $183,000.00, cost base per share $18,500.00, reduced cost base per share $18,300.00
-Subdivision 122-A single asset over 3 shares with $50,000.00 liabilities: $83,333.33 per share | 2025-26; Subdivision 122-A wholly-owned company roll-over; trustee, asset case on 2026-02-01; 3 shares; liabilities undertaken $50,000.00; 1 asset | Shares cost base $250,000.00, shares reduced cost base $250,000.00, cost base per share $83,333.33, reduced cost base per share $83,333.33, disregarded capital gain $100,000.00, disregarded capital loss $0.00
-Pre-CGT asset on relationship breakdown: refused (s 126-5(6)) | 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 2025-11-03, court order; ordinary asset acquired 1985-09-19; cost base $10,000.00, reduced cost base $10,000.00 | Refused: the transferor acquired the asset before 20 September 1985, so the transferee is taken to have acquired it before that day (ITAA 1997 s 126-5(6)) and no cost base carries; this worksheet has nothing to work out
-
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Related
-
-- Small business CGT concessions checker
-- Capital gains tax calculator
-- Companies and trusts questions
-- Investments and NSW questions
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
-- Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
-- Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

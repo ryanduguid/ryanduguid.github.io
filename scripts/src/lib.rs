@@ -7,7 +7,6 @@ pub mod agent_skills;
 pub mod ato_sources;
 pub mod build_site;
 pub mod calculator_examples;
-pub mod cash_chart_webp;
 pub mod check_design;
 pub mod check_links;
 mod check_links_data;

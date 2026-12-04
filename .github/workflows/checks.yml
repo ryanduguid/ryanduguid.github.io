@@ -255,7 +255,9 @@ jobs:
           bundle exec jekyll build --destination "$checked"
           cp -r scripts .agents docs "$checked/"
           cp README.md _config.yml "$checked/"
-          cp assets/social-card-template.svg assets/social-cards.json "$checked/assets/"
+          mkdir -p "$checked/_data"
+          cp assets/social-card-template.svg "$checked/assets/"
+          cp _data/social_cards.json "$checked/_data/"
           printf 'SITE_CHECKED=%s\n' "$(cygpath -w "$checked")" >> "$GITHUB_ENV"
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools

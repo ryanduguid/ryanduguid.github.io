@@ -24,6 +24,7 @@ import { fhss } from '../../assets/fhss.mjs';
 import { WORK_EXPENSES_YEARS, workExpenses } from '../../assets/work-expenses.mjs';
 import { GOVERNMENT_SUPER_YEARS, governmentSuperAmounts } from '../../assets/government-super.mjs';
 import { engines as individualEngines } from '../../assets/individual-tax-results.mjs';
+import { ftbPartBTool } from '../../assets/webmcp-ftb-part-b.mjs';
 
 const result = calculate.gst('110.00', true);
 const tax: number = result.gst;
@@ -760,6 +761,41 @@ void plslLevy;
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
+const ftbInput = {
+  relationship: 'single',
+  youngest_child_age: 4,
+  adjusted_taxable_income: '80000',
+  partner_adjusted_taxable_income: '0.00',
+  income_support: false,
+  grandparent: false,
+  energy_supplement: false,
+  facts: { whole_year: true, no_parental_leave_pay: true, general_method: true },
+  year: '2026-27',
+  scope_confirmed: true,
+};
+const ftbOut: string = calculate.ftbPartB(ftbInput).amounts.part_b_rate;
+const ftbFlat: string = calculate.ftbPartBAmounts(ftbInput).maximum_rate;
+const ftbUi = calculate.ftbPartBResult((name) => (({ age: '4', relationship: 'single', income: '80000', 'income-support': 'no',
+  grandparent: 'no', 'energy-supplement': 'no', 'whole-year': 'yes', 'no-plp': 'yes', 'general-method': 'yes',
+  year: '2026-27' } as Record<string, string>)[name] ?? ''), (v) => `$${v}`);
+void [ftbOut, ftbFlat, ftbUi];
+void businessSet['ftb-part-b'].execute({
+  year: '2026-27',
+  relationship: 'single',
+  youngestChildAge: 4,
+  adjustedTaxableIncome: '80000',
+  incomeSupport: false,
+  grandparent: false,
+  energySupplement: false,
+  scopeConfirmed: true,
+  wholeYear: true,
+  noParentalLeavePay: true,
+  generalMethod: true,
+});
+// @ts-expect-error Inputs must be a JSON object, not a string.
+calculate.ftbPartB('single');
+// @ts-expect-error FTB_PART_B_YEARS is required alongside ftbPartB.
+ftbPartBTool(null as never, { ftbPartB: calculate.ftbPartB });
 void businessSet['home-guarantee'].execute({
   year: '2026-27', stream: 'first_home', issueDate: '2026-08-03', area: 'nsw_capital_regional',
   propertyValue: '1500000', loanAmount: '1425000', borrowers: 2,
@@ -785,3 +821,34 @@ void s10['super-crystallisation'].execute({ eligibleServiceStart: '1980-01-01', 
 dbIncomeCapTools({ definedBenefitIncomeCap });
 // @ts-expect-error scholarshipTools requires the payment lists.
 scholarshipTools({ SCHOLARSHIP_YEARS, scholarshipExemption });
+void businessSet['thin-capitalisation-financial-adi'].execute({
+  scopeConfirmed: true,
+  year: '2025-26',
+  test: 'third_party_debt',
+  entityClass: 'outward_investing_financial_entity',
+  specialPurposeEntity: false,
+  outwardInvestorOnly: false,
+  associateInclusiveDebtDeductions: '4000000.00',
+  debtDeductions: [{ label: 'Loan', amount: '4000000.00', thirdParty: true }],
+  wholeYear: true,
+});
+// @ts-expect-error A disallowed deduction amount is decimal text, not a number.
+const tcFinDisallowed: number = calculate.thinCapitalisationFinancialAdi({}).amounts.total_disallowed_amount;
+// @ts-expect-error A boundary exemption indicator is a boolean flag, not text.
+const tcFinExempt: string = calculate.thinCapitalisationFinancialAdiAmounts({}).exempt;
+void tcFinDisallowed;
+void tcFinExempt;
+void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0', scopeConfirmed: true });
+const jsPaid: string = calculate.jobseekerPayment({ date: '2026-10-01', situation: 'single', pharmaceutical_allowance: false, ordinary_income: '400', partner: 'none', partner_income: '0', facts: { qualified: true }, year: '2026-27', scope_confirmed: true }).rate;
+void jsPaid;
+
+const rentRate: string = calculate.rentAssistance({
+  date: '2026-10-01', situation: 'single', fortnightly_rent: '400.00',
+  facts: { rate_calculator: true, pays_private_rent: true, no_dependent_children: true, partner_not_veteran: true },
+  year: '2026-27', scope_confirmed: true,
+}).rent_assistance;
+// @ts-expect-error Fortnightly rent must be passed to calculate.rentAssistance as a call object.
+calculate.rentAssistance(null);
+void rentRate;
+void businessSet['rent-assistance'].execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
+  rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true, scopeConfirmed: true });

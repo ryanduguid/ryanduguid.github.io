@@ -100,7 +100,7 @@ fn render(repository: &Path, renders: &Path, kept: &Path, complete: &Path) -> Op
         "README.md",
         "_config.yml",
         "assets/social-card-template.svg",
-        "assets/social-cards.json",
+        "_data/social_cards.json",
     ] {
         let from = repository.join(name);
         let to = partial.join(name);

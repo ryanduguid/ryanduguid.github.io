@@ -56,10 +56,10 @@ Interest: cents dropped from the payment, then 10% | 2026-27; interest of $1,234
 A royalty under $1 is disregarded | 2024-25; royalty of $0.99; no treaty rate | Withholding base $0.99, amount to withhold $0.00, net payment $0.99
 Section 12-300 caps interest at a 5% treaty rate less $40 already withheld | 2026-27; interest of $1,000.00; treaty rate 5%; already withheld $40.00 | Withholding base $1,000.00, amount to withhold $10.00, net payment $950.00
 
-One of the 102 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. The payment and each withholding step drop their cents, and the section 12-300 cap rounds down to the cent.
 
 ## Links
 
-- 102 business calculators: https://duguid.com.au/tools/business-calculators/
+- 106 business calculators: https://duguid.com.au/tools/business-calculators/

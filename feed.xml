@@ -5,14 +5,63 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The About page now says that my personal projects, including Reformed Agent, a…</title>
+    <link href="https://duguid.com.au/changelog/#entry-3681aa1f9fbf9a1b" />
+    <id>https://duguid.com.au/changelog/#entry-3681aa1f9fbf9a1b</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.</summary>
+  </entry>
+  <entry>
+    <title>Subcontract ledger skills v0.9.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0" />
+    <id>https://duguid.com.au/changelog/#entry-4527a8f0d75ffc0c</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Subcontract ledger skills: release v0.9.0.</summary>
+  </entry>
   <entry>
     <title>A new business calculator, Home Guarantee Scheme, tests a loan against the…</title>
     <link href="https://duguid.com.au/changelog/#entry-063b34a1f264a311" />
     <id>https://duguid.com.au/changelog/#entry-063b34a1f264a311</id>
     <updated>2026-12-02T00:00:00Z</updated>
     <summary>A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, thin capitalisation for financial entities and ADIs…</title>
+    <link href="https://duguid.com.au/changelog/#entry-dced520bcb2d890f" />
+    <id>https://duguid.com.au/changelog/#entry-dced520bcb2d890f</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A new business calculator, thin capitalisation for financial entities and ADIs, works Subdivisions 820-B to 820-E of ITAA 1997 for outward and inward financial entities (non-ADI) and authorised deposit-taking institutions across 2023-24 to 2026-27: the maximum allowable debt test (total debt, adjusted on-lent and worldwide gearing amounts), the third party debt test choice, the minimum capital amount test (safe harbour, worldwide capital and arm’s length capital) and the $2 million, 90% assets and special purpose entity exemptions. Its WebMCP tool is calculate_thin_capitalisation_financial_adi.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, JobSeeker payment, works one fortnight’s JobSeeker…</title>
+    <link href="https://duguid.com.au/changelog/#entry-63766c447f05dc52" />
+    <id>https://duguid.com.au/changelog/#entry-63766c447f05dc52</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A new business calculator, JobSeeker payment, works one fortnight’s JobSeeker payment under Benefit Rate Calculator B (Social Security Act 1991 section 1068, compilation 234) on a day from 1 July 2026 to 19 March 2027: the maximum basic rate, the energy supplement, pharmaceutical allowance where eligible, the $150 personal income free area, the 50% and 60% or 40% principal carer tapers, and the partner income test for a pensioner partner or a partner aged 22 or over receiving no payment, with each rate’s date and source cited. It refuses out-of-scope circumstances, naming the statutory area. Its WebMCP tool is calculate_jobseeker_payment.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, rent assistance, works one fortnight’s rent…</title>
+    <link href="https://duguid.com.au/changelog/#entry-f4b9ecfdd87578f7" />
+    <id>https://duguid.com.au/changelog/#entry-f4b9ecfdd87578f7</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A new business calculator, rent assistance, works one fortnight’s rent assistance for a person without dependent children on a day from 1 July 2026 to 19 March 2027 under Part 3.7 of the Social Security Act 1991: 75 cents per dollar above the threshold up to Rate B, two-thirds rounded half up to the cent for a single sharer, or half each where both members of a couple receive it, with each source cited. Its WebMCP tool is calculate_rent_assistance.</summary>
+  </entry>
+  <entry>
+    <title>A new business calculator, Family Tax Benefit Part B, works annual Family Tax…</title>
+    <link href="https://duguid.com.au/changelog/#entry-2d9f7b1a8c4e6012" />
+    <id>https://duguid.com.au/changelog/#entry-2d9f7b1a8c4e6012</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>A new business calculator, Family Tax Benefit Part B, works annual Family Tax Benefit Part B for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999 from the youngest FTB child’s age, relationship status, adjusted taxable incomes, income support, grandparent carer status and grandfathered energy supplement, with each source cited. It refuses out-of-scope circumstances, naming the provision. Its WebMCP tool is calculate_ftb_part_b.</summary>
+  </entry>
+  <entry>
+    <title>Ozzit v3.9.0</title>
+    <link href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0" />
+    <id>https://duguid.com.au/changelog/#entry-dd383c22f5278db1</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Ozzit: release v3.9.0.</summary>
   </entry>
   <entry>
     <title>A new business calculator, age pension, works one fortnight’s age pension for a…</title>

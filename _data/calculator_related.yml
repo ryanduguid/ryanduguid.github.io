@@ -393,6 +393,13 @@ payroll-tax-reconcile:
     url: /tools/business-calculators/payroll-tax-group/
   - label: Payroll and super questions
     url: /tools/accounting-questions/payroll-super/
+jobseeker-payment:
+  - label: Age pension calculator
+    url: /tools/business-calculators/age-pension/
+  - label: Income tests calculator
+    url: /tools/individual-tax/income-tests/
+  - label: Income tax calculator
+    url: /tools/individual-tax/income-tax/
 foreign-surcharge:
   - label: Transfer duty calculator
     url: /tools/business-calculators/transfer-duty/

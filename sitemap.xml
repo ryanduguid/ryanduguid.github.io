@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/about/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/works-with/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/evidence/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/evaluate/</loc>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/subcontractor-ledgers/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/wip-schedule/</loc>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/australian-tax-ai-agents/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/workpaper-review-gate/</loc>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/changelog/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/monthly-close-controls/</loc>
@@ -570,7 +570,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/unused-leave/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/portable-lsl-levy/</loc>
@@ -595,6 +595,10 @@
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/thin-capitalisation/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/business-calculators/debt-forgiveness/</loc>
@@ -713,6 +717,18 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://duguid.com.au/tools/business-calculators/jobseeker-payment/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/rent-assistance/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://duguid.com.au/tools/business-calculators/ftb-part-b/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://duguid.com.au/tools/business-calculators/gst-adjustments/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
@@ -738,7 +754,7 @@
   </url>
   <url>
     <loc>https://duguid.com.au/tools/ozzit/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://duguid.com.au/tools/ozzit/functions/dates/</loc>

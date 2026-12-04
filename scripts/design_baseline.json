@@ -12,10 +12,10 @@
   },
   "json_ld": {
     "about/index.html": [
-      "65780cdb808c7333b5f5858b805ec0392de8a8f715af176299f0224f039d5e40"
+      "186ccd33c1d289261c3c40d2154a75a89a6eed785a5c3fc7b85e1a7a775e26e2"
     ],
     "changelog/index.html": [
-      "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
+      "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
     ],
     "contact/index.html": [
       "3416fc8fdbc480008ad7489b8d62879e0a6fb5e51be6237d0d3fc8205b8b0c25"
@@ -33,13 +33,13 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "8b5104f2c0a77182024b321eae9c99b8a312cf0c4a811ba395466482a52f5dac"
+      "a59ca3541e706b19617a6e959fc38cfc5f580668f77ece1528fd96bbf6bb73dd"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "a4db45398791d45c7a8662fa6ed93347d5e5bef76c58f11176acb9222e5c2897"
     ],
     "index.html": [
-      "51c4727e6282adc982971f35db21e5e74944cb77227d6956ce8bc716d08945da"
+      "ac56791c3dbe4f1fa11b078f05fd656270228699379f49601932405d913995b2"
     ],
     "privacy/index.html": [
       "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
@@ -120,7 +120,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "76ce7b8f5a187b27f5c3d867a0f7a0e1bf5131933e9644b0c4f388e4cf0b31f7"
+      "9e6ceb22ff0167525d6cdd56d2879ce2ecb82ae7e3214894a29288ff6db43c7b"
     ],
     "tools/bas-due-dates/index.html": [
       "6f22173930285ac0d6c7aa02c77b70e02e8f693c73fd2853ffa9b9863e1598b2"
@@ -248,6 +248,9 @@
     "tools/business-calculators/franking-account/index.html": [
       "e3972170c071272ba1384a38cf13db424ce6659aa9f71735f7a6d445fe8c4198"
     ],
+    "tools/business-calculators/ftb-part-b/index.html": [
+      "bd80c05ad0216fe8fba442ccfc43ad69d57539ec741f96a323a10e82dee46b4b"
+    ],
     "tools/business-calculators/fuel-tax-credits/index.html": [
       "b4257e7a89847ff25b96ec5560a0f833658d95c1f7cc446d99893c943d709e25"
     ],
@@ -292,6 +295,9 @@
     ],
     "tools/business-calculators/insurance-duty/index.html": [
       "d99174b6126771198fe0117e3e68b21cca32999f7742b69a092eb7c903c0ab20"
+    ],
+    "tools/business-calculators/jobseeker-payment/index.html": [
+      "96aba6e74c62dda2391e08dab74754f76a2f71fbab70da466ee5f2a63c423491"
     ],
     "tools/business-calculators/land-tax/index.html": [
       "90b1d2897a81b87c05cb1a74bb0937f468ac5e1806fa0b19603b5fff589b9e09"
@@ -362,6 +368,9 @@
     "tools/business-calculators/rd-tax-offset/index.html": [
       "ba20c885e6f2d379bdf64d82496107f93de2f704ac8a217638441754cfe65dac"
     ],
+    "tools/business-calculators/rent-assistance/index.html": [
+      "aad726e497ede34aa27a4b896f8f5e753ec7e00191773f3ae7f995774e49fbd6"
+    ],
     "tools/business-calculators/rental-property/index.html": [
       "c32598b6cff21efad5a091d1d915e4eb9090035c530ae74a8dd000783c43c7cc"
     ],
@@ -395,6 +404,9 @@
     "tools/business-calculators/termination-payment/index.html": [
       "b055a3fecec1e12e11404b465cc1031bccc9254058bbd4566e22509430287508"
     ],
+    "tools/business-calculators/thin-capitalisation-financial-adi/index.html": [
+      "52ec888a1ed23528e260f2130f15a69fb7d94f63afa189681604158eb2a7679a"
+    ],
     "tools/business-calculators/thin-capitalisation/index.html": [
       "5707cd39363de253ee842b0d7d78815bb08b9007fb802f91274b8b299e078184"
     ],
@@ -417,7 +429,7 @@
       "3a39a5a633c8bc503cbc2aec53241fef23637a0f1075ae47563adf653f95a43a"
     ],
     "tools/business-calculators/unused-leave/index.html": [
-      "7b49ac5c7805a39f463b9638dc30c54bb4bda8a27d1d875b134d29e53301827a"
+      "87994cf7f86d0347e801a97fe17b021722d0bdae0375e58fde64bc91111cff6c"
     ],
     "tools/business-calculators/variance/index.html": [
       "df911df18381de1d192b28ce232844db416a1d7fa74273f77f13e933a2e48a3c"
@@ -534,22 +546,22 @@
       "5537d607cb25ce9b8bcfcf42f4ce0bdd7d0eb96f7ad50b8b211243e3b4b59069"
     ],
     "tools/ozzit/functions/debt/index.html": [
-      "9822bf56e160bd08436b5dca2e1f2d30e92506c945a6f6804b041a0ef80e3d9b"
+      "470e2321131fbcc444d81cfbd4e1be891b5c2fbbcd1dff81c45b8336fe70485f"
     ],
     "tools/ozzit/functions/essentials/index.html": [
-      "9cd741a630df3ac5fcc71d643e55f6418720c0d0ac0cefcd78707e06b88095c1"
+      "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "49c8e7b79dc182c09ab2496c403ceee5f652ddfac612ba8f194090afc65df413"
+      "a11107a1e4547c34aa1b35647292d3096b7e907d849336657925c52f5ba88a45"
     ],
     "tools/ozzit/functions/ratios/index.html": [
       "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
     ],
     "tools/ozzit/functions/utilities/index.html": [
-      "d62c41aed258e3b2a2a0a2fe97a1c7776cef80a51344a53554876d5f664276c8"
+      "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
     ],
     "tools/ozzit/index.html": [
-      "a46b8281220358fb05c336f375b6fe6d95d20639ca293e5843c85f7ecb8c8ce4"
+      "5e1505e56c529f5960800cdfcc8d209fe024de082bed55229248ab81efb2377e"
     ],
     "tools/payday-super/business-days/index.html": [
       "6623ef0d7c96bd8b3d7e005b78c280616d8e0923434058067b53a0b8fa1b1df1"
@@ -561,7 +573,7 @@
       "ea39f4ba2c2513d647a0a93301edb13f57d2c31e761489202cd2b07478ea44c0"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "ab512a67b91f216b0c2fd791c5fa7d3ac71108b9a896333711e0baad987678ee"
+      "3ff6391957122d9f2f9388570d96896f68cb77df6fc6ae8e7d5c5429a86f5835"
     ],
     "tools/trust-distributions/index.html": [
       "ba0a863acb3e2e2dcfbf5f0362f62daf77e016bfed16f25fd2cba11ecd1c6138"
@@ -587,7 +599,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "465527604314d3d0e554adea5b3c4db8f2c503fc6b7f2fd424315dc586d86815"
+    "sitemap.xml": "e716b8b812f62f4f151f821fb09dd3ba3ea16e7008ca09c0d2986918e09933ff"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -647,7 +659,7 @@
     "rates/super-guarantee/index.html": "a5d7321076de35ab9916764165ca7cdc369eef5a36ae35762be3e2ed93c6dc56"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7865,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7869,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
