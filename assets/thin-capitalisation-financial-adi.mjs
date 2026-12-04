@@ -144,7 +144,7 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
 /** Subdivisions 820-B and 820-C: financial entity (non-ADI) maximum allowable debt test.
  * @param {Map<string, Field>} fields @param {string} c @param {D} dd @param {Array<[string, D]>} steps */
 function financialWork(fields, c, dd, steps) {
-  const { vehicle, outwardClass, outwardOnly, investor } = financialCase(fields, c);
+  const { outwardClass, outwardOnly, investor } = financialCase(fields, c);
 
   const need = (/** @type {string} */ k) => required(fields, k, 'the method statement uses it; state 0.00 if none');
   const debtCapital = need('average_debt_capital');
