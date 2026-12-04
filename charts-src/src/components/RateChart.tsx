@@ -117,6 +117,9 @@ function RateBarCanvas({
   );
 }
 
+// Room for the last x label, which is centred on the final point and can be 100px wide ("Oct to Dec 2026").
+const RIGHT_MARGIN = 56;
+
 function RateTimeSeriesCanvas({
   style,
   mode,
@@ -142,7 +145,7 @@ function RateTimeSeriesCanvas({
   // direct children to fit its y axis to the data.
   if (style === "line") {
     return (
-      <LineChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
+      <LineChart data={points} margin={{ top: 20, right: RIGHT_MARGIN, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
         {grid}
         <Line curve={curve} dataKey="value" stroke="var(--chart-line-secondary)" strokeWidth={2.5} fadeEdges={false} />
         {axes}
@@ -150,7 +153,7 @@ function RateTimeSeriesCanvas({
     );
   }
   return (
-    <AreaChart data={points} margin={{ top: 20, right: 32, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
+    <AreaChart data={points} margin={{ top: 20, right: RIGHT_MARGIN, bottom: 44, left: 62 }} aspectRatio="auto" className="bklit-chart-surface" animationDuration={animationDuration}>
       {grid}
       <Area curve={curve} dataKey="value" fill="var(--chart-line-secondary)" stroke="var(--chart-line-secondary)" fillOpacity={0.22} strokeWidth={2} fadeEdges={false} />
       {axes}
