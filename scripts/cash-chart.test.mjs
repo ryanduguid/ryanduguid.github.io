@@ -1,5 +1,6 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
+/* eslint-disable xss/no-mixed-html, security/detect-object-injection, @typescript-eslint/no-dynamic-delete -- mock DOM: its keys are fixed selectors and global names, and no HTML is parsed */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -55,14 +56,21 @@ class MockText extends MockNode {}
 async function withDom(run) {
   const keys = ['document', 'HTMLElement', 'HTMLInputElement', 'SVGPathElement', 'SVGLineElement', 'SVGCircleElement', 'SVGTextElement'];
   const saved = Object.fromEntries(keys.map((key) => [key, globalThis[key]]));
-  try {
-    return await run();
-  } finally {
+  const restore = () => {
     for (const key of keys) {
       if (saved[key] === undefined) delete globalThis[key];
       else globalThis[key] = saved[key];
     }
+  };
+  let result;
+  try {
+    result = await run();
+  } catch (error) {
+    restore();
+    throw error;
   }
+  restore();
+  return result;
 }
 
 function buildChartRoot(initialDelay, { includeOptional = true } = {}) {

@@ -47,21 +47,21 @@ import { essDiscountTool } from './webmcp-individual-ess.mjs';
 /** The patterns string inputs must match. A schema carries each one as its `source`. */
 const PATTERNS = {
   fraction: POSITIVE_FRACTION,
-  amount: /^\d{1,9}(?:\.\d{1,2})?$/,
-  percent: /^\d{1,3}(?:\.\d{1,2})?$/,
-  rate: /^\d{1,3}(?:\.\d{1,4})?$/,
-  cost: /^\d{1,10}(?:\.\d{1,2})?$/,
-  life: /^(?:\d{1,3}(?:\.\d{1,4})?|(?:\d{1,3} )?\d{1,2}\/\d{1,2})$/,
+  amount: /^\d{1,9}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  percent: /^\d{1,3}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  rate: /^\d{1,3}(?:\.\d{1,4})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  cost: /^\d{1,10}(?:\.\d{1,2})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  life: /^(?:\d{1,3}(?:\.\d{1,4})?|(?:\d{1,3} )?\d{1,2}\/\d{1,2})$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   date: /^\d{4}-\d{2}-\d{2}$/,
   month: /^\d{4}-(?:0[1-9]|1[0-2])$/,
-  share: /^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/,
-  quantity: /^\d{1,12}(?:\.\d{1,4})?$/,
-  units: /^\d{1,13}(?:\.\d{1,6})?$/,
-  consumption: /^\d{1,3}(?:\.\d{1,6})?$/,
+  share: /^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  quantity: /^\d{1,12}(?:\.\d{1,4})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  units: /^\d{1,13}(?:\.\d{1,6})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
+  consumption: /^\d{1,3}(?:\.\d{1,6})?$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   incomeYear: /^\d{4}-\d{2}$/,
   signedCost: /^-?\d{1,10}$|^-?\d{1,10}\.\d{1,2}$/,
   trillionCost: /^\d{1,13}$|^\d{1,13}\.\d{1,2}$/,
-  signedNilTrillionCost: /^(?:\d{1,13}(?:\.\d{1,2})?|-0{1,13}(?:\.0{1,2})?)$/,
+  signedNilTrillionCost: /^(?:\d{1,13}(?:\.\d{1,2})?|-0{1,13}(?:\.0{1,2})?)$/, // eslint-disable-line security/detect-unsafe-regex -- anchored, every repetition bounded, no overlap between adjacent quantifiers: linear
   signedTrillionCost: /^-?\d{1,13}$|^-?\d{1,13}\.\d{1,2}$/,
   identifier: /^[0-9 ]{1,40}$/,
 };
@@ -74,7 +74,7 @@ const PATTERNS = {
  */
 
 /** @param {keyof typeof PATTERNS} kind @param {string} description @returns {Schema} */
-const text = (kind, description) => ({ type: 'string', pattern: PATTERNS[kind].source, description });
+const text = (kind, description) => ({ type: 'string', pattern: PATTERNS[kind].source, description }); // eslint-disable-line security/detect-object-injection -- kind is one of the PATTERNS names
 
 /** @param {string[]} values @param {string} description @returns {Schema} */
 const choice = (values, description) => ({ type: 'string', enum: values, description });
@@ -99,7 +99,7 @@ function checked(value, schema, name) {
     for (const key of schema.required ?? []) {
       if (!Object.hasOwn(value, key)) throw new Error(`${key} is required.`);
     }
-    for (const [key, item] of Object.entries(value)) checked(item, properties[key], key);
+    for (const [key, item] of Object.entries(value)) checked(item, properties[key], key); // eslint-disable-line security/detect-object-injection -- key is an own key of the input being checked
   } else if (schema.type === 'array') {
     const limit = schema.maxItems ?? 0;
     if (!Array.isArray(value) || value.length > limit) {
@@ -222,8 +222,8 @@ const financeTool = ({ financeSchedule, interestByIncomeYear }, hirePurchase) =>
   run({ solve, amount = '', annualRate = '', payments, payment = '', balloon = '0', balloonKind = 'amount', frequency = 'monthly',
     timing = 'arrears', startDate }) {
     const given = /** @type {Record<string, unknown>} */ ({ amount, annualRate, payments, payment });
-    for (const key of FINANCE_NEEDS[/** @type {keyof typeof FINANCE_NEEDS} */ (solve)]) {
-      if (given[key] === '' || given[key] === undefined) throw new Error(`${key} is required to work out the ${solve}.`);
+    for (const key of FINANCE_NEEDS[/** @type {keyof typeof FINANCE_NEEDS} */ (solve)]) { // eslint-disable-line security/detect-object-injection -- key is one of the names FINANCE_NEEDS lists for this solve
+      if (given[key] === '' || given[key] === undefined) throw new Error(`${key} is required to work out the ${solve}.`); // eslint-disable-line security/detect-object-injection -- key is one of the names FINANCE_NEEDS lists for this solve
     }
     const terms = { solve, amount, rate: annualRate, payments: payments === undefined ? '' : String(payments), payment, balloon,
       balloonKind, frequency, timing, start: startDate };
@@ -568,7 +568,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
   }, ['year', 'lines']),
   run({ year, lines, smallClaimant, ratePeriod, returnDate }) {
     const r = fuelTaxCredits({ year, lines: lines.map((/** @type {Record<string, string>} */ line) => Object.fromEntries(Object.entries(line)
-      .map(([key, value]) => [FTC_FIELDS[/** @type {keyof typeof FTC_FIELDS} */ (key)] ?? key, value]))),
+      .map(([key, value]) => [FTC_FIELDS[/** @type {keyof typeof FTC_FIELDS} */ (key)] ?? key, value]))), // eslint-disable-line security/detect-object-injection -- key is looked up in a fixed field table
     ...(smallClaimant === undefined ? {} : { small_claimant: smallClaimant }), ...(ratePeriod ? { rate_at_period_end: ratePeriod } : {}),
     ...(returnDate ? { return_date: returnDate } : {}) });
     return {
@@ -605,6 +605,7 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS' | 'HOME_GUARANTEE_AREAS'
  *   | 'HOME_GUARANTEE_FIRST_FACTS' | 'HOME_GUARANTEE_FAMILY_FACTS' | 'HOME_GUARANTEE_LOAN_FACTS'
  *   | 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'
+ *   | 'jobseekerPayment' | 'JOBSEEKER_YEARS' | 'JOBSEEKER_FACTS' | 'JOBSEEKER_SITUATIONS' | 'JOBSEEKER_PARTNERS'
  *   | 'deferredTax' | 'DEFERRED_TAX_YEARS' | 'soleTraderCompany' | 'SOLE_TRADER_COMPANY_YEARS' | 'casualOvertime'
  *   | 'contractorEmployee' | 'CONTRACTOR_YEARS' | 'paydayCashflow' | 'taxInvoice' | 'TREATMENTS' | 'MAX_LINES'
  *   | 'trustStreaming' | 'TRUST_STREAMING_ROWS' | 'touristRefund' | 'TOURIST_REFUND_YEARS'
@@ -618,6 +619,9 @@ const fuelTaxCreditsTool = (fuelTaxCredits) => tool({
  *   | 'smsfTax' | 'SMSF_YEARS'
  *   | 'tradingStock' | 'TRADING_STOCK_YEARS' | 'prepayments' | 'PREPAYMENT_YEARS' | 'alcoholExcise' | 'ALCOHOL_YEARS'
  *   | 'consolidationEliminations' | 'CONSOLIDATION_YEARS' | 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'
+ *   | 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'
+ *   | 'rentAssistance' | 'RENT_ASSISTANCE_YEARS' | 'RENT_ASSISTANCE_SITUATIONS' | 'RENT_ASSISTANCE_FACTS'
+ *   | 'ftbPartB' | 'FTB_PART_B_YEARS'
  *   | 'cryptoCgt' | 'CRYPTO_CGT_YEARS' | 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'
  *   | 'cgtRollover' | 'CGT_ROLLOVER_YEARS' | 'bookToTax' | 'BOOK_TO_TAX_YEARS'
  *   | 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'
@@ -752,7 +756,7 @@ export function levyTools({ computeEntry, levyCents }) {
         const result = computeEntry({
           ...fields, bonuses: bonuses.map((/** @type {{amount: string, frequency: string}} */ b) => ({ ...b, amount: Number(b.amount) })),
           ...Object.fromEntries(['baseRate', 'overtime', 'allowances', 'annualSalary', 'casualBasePay', 'casualLoading',
-            'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])),
+            'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])), // eslint-disable-line security/detect-object-injection -- name is one of the fixed field names listed here
         });
         // Formula B keeps quarter cents for the levy; shown, a figure is rounded half up to the cent as on the page.
         const cent = (/** @type {number} */ cents) => dollars(Math.round(cents) / 100);
@@ -1309,7 +1313,7 @@ function incomeTestsTool(incomeTests) {
     inputSchema: record(Object.fromEntries(INCOME_TEST_INPUTS.map(([name, , description]) => [name, dollarsOnly(description)])),
       ['taxableIncome']),
     run(input) {
-      const parts = Object.fromEntries(INCOME_TEST_INPUTS.map(([name, key]) => [key, String(input[name] ?? 0)]));
+      const parts = Object.fromEntries(INCOME_TEST_INPUTS.map(([name, key]) => [key, String(input[name] ?? 0)])); // eslint-disable-line security/detect-object-injection -- name is a fixed input name from INCOME_TEST_INPUTS
       const r = incomeTests(/** @type {import('./income-tests.mjs').IncomeTestParts} */ ({ ...parts, resident: true }));
       return {
         incomeForSurchargePurposes: dollars(r.surchargeIncome), division293Income: dollars(r.division293Income),
@@ -1479,7 +1483,7 @@ function bonusWithholdingTool(bonusWithholding) {
     run({ payPeriod, residency, studyLoan = false, method, earnings, additionalPayment = '0', spreadOverPays, backPayPays = 0,
       backPayEach = '0', backPayPayEarnings = '0', backPayPayWithheld = '0', earningsToDate = '0', paysToDate = 1,
       earlierAdditionalPayments = '0', earlierAdditionalWithheld = '0' }) {
-      const spread = spreadOverPays ?? { week: 52, fortnight: 26, month: 12 }[/** @type {string} */ (payPeriod)];
+      const spread = spreadOverPays ?? { week: 52, fortnight: 26, month: 12 }[/** @type {string} */ (payPeriod)]; // eslint-disable-line security/detect-object-injection -- a lookup in a fixed table of 3 pay periods
       const r = bonusWithholding({ period: payPeriod, residency, studyLoan, method, earnings, additional: additionalPayment,
         spread: String(spread), backPays: String(backPayPays), backEarnings: backPayPayEarnings, backEach: backPayEach,
         backWithheld: backPayPayWithheld, yearToDate: earningsToDate, paysToDate: String(paysToDate),

@@ -254,12 +254,14 @@ pub fn paragraph_structure(source: &str) -> Option<String> {
         (prefix, source) = source.split_at(end + 5);
     }
     // The site's header/footer are balanced includes. The exact stylesheet version expression
-    // reads only _config.yml, whose changes keep live checks, and stays in the compared
+    // reads only _config.yml and the social-card expressions only
+    // _data/social_cards.json, whose changes keep live checks; both stay in the compared
     // structure, so base and candidate must match. Other Liquid stays conservative.
     let templates = re(
         concat!(
             r"\{%\s*include\s+site-(?:header|footer)\.html\s*%\}",
-            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})"
+            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})",
+            r"|(?<!\{)\{\{ site\.data\.social_cards(?:\.[a-z]+|\['individual-tax'\])\.(?:output|alt) \}\}(?!\})"
         ),
         0,
     )
@@ -592,7 +594,6 @@ impl Host for System<'_> {
             "README.md",
             "_config.yml",
             "assets/social-card-template.svg",
-            "assets/social-cards.json",
         ] {
             let source = self.root.join(name);
             let target = checked.join(name);
@@ -718,6 +719,9 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
         run_required(host, step, &exe, root)?;
     }
     let checked = host.checked(&rendered)?;
+    // The checks read the same checked tree and not each other's results, so each runs
+    // even after another fails; one run then reports every stale file.
+    let mut failed: Vec<(i32, String)> = Vec::new();
     for step in CHECKS {
         // A pull request warns on links still failing with HTTP 429, 5xx or a timeout
         // after their retries, and on unanswered web.archive.org snapshots; the weekly
@@ -731,9 +735,19 @@ pub fn main_with(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8
         };
         let code = run_check(host, step, &exe, root, Some(&checked), extra)?;
         if code != 0 {
-            // sys.exit(code): the platform keeps the low byte.
-            return Ok(code as u8);
+            let mut argv = step.argv(&exe);
+            argv.extend(extra.iter().map(|a| (*a).to_owned()));
+            failed.push((code, argv.join(" ")));
         }
+    }
+    if let Some(&(code, _)) = failed.first() {
+        let mut summary = format!("site checks failed: {} of {}\n", failed.len(), CHECKS.len());
+        for (code, line) in &failed {
+            summary.push_str(&format!("  exit {code}: {line}\n"));
+        }
+        host.say(&summary);
+        // sys.exit(code) with the first failure's code: the platform keeps the low byte.
+        return Ok(code as u8);
     }
     host.say(if offline {
         "site checks passed (external links skipped)\n"

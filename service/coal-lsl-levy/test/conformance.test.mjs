@@ -42,16 +42,23 @@ async function checkThrough(rewrite = () => undefined, args = []) {
     response.end(replaced.body ? JSON.stringify(replaced.body) : replaced.text ?? bytes);
   });
   const base = await listen(proxy);
+  const close = () => {
+    proxy.close();
+    app.server.close();
+  };
+  let result;
   try {
-    return await new Promise((resolve) => {
+    result = await new Promise((resolve) => {
       execFile(process.execPath, [CHECKER, '--base', base, ...args], { timeout: 20000 }, (error, stdout) => {
         resolve({ code: error ? error.code : 0, stdout });
       });
     });
-  } finally {
-    proxy.close();
-    app.server.close();
+  } catch (error) {
+    close();
+    throw error;
   }
+  close();
+  return result;
 }
 
 const failed = (stdout, name) => stdout.split('\n').some((line) => line.startsWith('FAIL') && line.includes(name));
