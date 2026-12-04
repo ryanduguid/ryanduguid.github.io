@@ -117,8 +117,8 @@ function auditedStatements(fields, outwardOnly, haveWorldwide) {
 
 /** The worldwide gearing debt amount, or null when it is unavailable.
  * @param {D[] | null} w @param {boolean} outwardOnly @param {boolean} audited @param {D} totalDebtBase
- * @param {D} excessAmount @param {Array<[string, D]>} steps @returns {D | null} */
-function worldwideGearing(w, outwardOnly, audited, totalDebtBase, excessAmount, steps) {
+ * @param {D} zero @param {D} excessAmount @param {Array<[string, D]>} steps @returns {D | null} */
+function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps) {
   /** @type {D | null} */
   let g = null;
   if (w !== null && cmp(w[1], ZERO) > 0) {
@@ -162,17 +162,15 @@ function financialWork(fields, c, dd, steps) {
   const cfeDebt = outwardClass ? need('average_controlled_foreign_entity_debt') : ZERO;
   const cfeEquity = outwardClass ? need('average_controlled_foreign_entity_equity') : ZERO;
 
-  const gearingWhy = 'the worldwide gearing debt amount uses all of them';
-  const w = allOrNone(fields, outwardOnly ? AVERAGE_WORLDWIDE : STATEMENT, gearingWhy);
+  const w = allOrNone(fields, outwardOnly ? AVERAGE_WORLDWIDE : STATEMENT, 'the worldwide gearing debt amount uses all of them');
   const audited = auditedStatements(fields, outwardOnly, w !== null);
 
   const aad = add(add(sub(sub(debtCapital, peAssocDebt ?? assocDebt), cfeDebt), borrowed), costFree);
   const totalDebtBase = max0(sub(sub(sub(sub(sub(sub(sub(assets, excluded), assocDebt), assocEquity), cfeDebt), cfeEquity), ndl), zero));
   const tda = add(add(div(mul(totalDebtBase, lit('15')), lit('16')), zero), excessAmount);
   const onLentBase = max0(sub(sub(sub(sub(sub(sub(assets, excluded), assocEquity), cfeDebt), cfeEquity), ndl), onLent));
-  let after = sub(add(div(mul(onLentBase, lit('3')), lit('5')), onLent), assocDebt);
-  if (investor) after = max0(after);
-  const ola = add(after, excessAmount);
+  const onLentAfter = sub(add(div(mul(onLentBase, lit('3')), lit('5')), onLent), assocDebt);
+  const ola = add(investor ? max0(onLentAfter) : onLentAfter, excessAmount);
   const sh = cmp(ola, tda) < 0 ? ola : tda;
   steps.push(
     ['adjusted_average_debt', aad],
@@ -183,7 +181,7 @@ function financialWork(fields, c, dd, steps) {
     ['safe_harbour_debt_amount', sh],
   );
 
-  const g = worldwideGearing(w, outwardOnly, audited, totalDebtBase, excessAmount, steps);
+  const g = worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps);
 
   const mad = g !== null && cmp(g, sh) > 0 ? g : sh;
   steps.push(['maximum_allowable_debt', mad]);

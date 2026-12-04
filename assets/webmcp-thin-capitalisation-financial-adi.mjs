@@ -74,7 +74,7 @@ function commonProperties(kit, years, w) {
     averageTotalAssets: amount("Outward investors using s 820-37 only: average total assets, associates' included"),
     associateInclusiveDebtDeductions: amount('Debt deductions of the entity and all its associate entities, at least its own total'),
     debtDeductions: {
-      type: 'array',
+      type: /** @type {const} */ ('array'),
       maxItems: 200,
       description: 'From 1 to 200 debt deductions for the year.',
       items: record({
@@ -123,7 +123,7 @@ function classProperties(w) {
     groupAverageTier1Capital: amount(`${adiOnly}, outward non-foreign-controlled ADI optional: group average tier 1 capital`),
     groupAverageRiskWeightedAssets: amount(`${adiOnly}, outward non-foreign-controlled ADI optional: group average risk-weighted assets`),
     armLengthCapitalAmount: amount(`${adiOnly}, optional: stated arm's length capital amount (s 820-315 or s 820-410); omitted if equity meets other amounts, refused on shortfall`),
-    scopeConfirmed: { type: 'boolean', description: 'Confirmed: the stated scope holds; required true, false refuses.' },
+    scopeConfirmed: { type: /** @type {const} */ ('boolean'), description: 'Confirmed: the stated scope holds; required true, false refuses.' },
   };
 }
 
