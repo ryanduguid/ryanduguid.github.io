@@ -1,4 +1,9 @@
 ---
+exclude_paths:
+  - "assets/charts/bklit-charts.mjs"
+  - "assets/charts/bklit-charts.css"
+  - "charts-src/src/bklit/**"
+  - "charts-src/src/**/*.test.*"
 # Opengrep's audit rules fire on the browser tests in tests/, the levy service
 # tests and the Node tests beside the scripts they cover, which build regular
 # expressions from fixed values and serve fake redirects on purpose; the Rust

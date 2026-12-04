@@ -18,7 +18,7 @@ import { incomeTests, INCOME_TEST_PARTS } from '../assets/income-tests.mjs';
 import { CAP, concessionalCatchUp } from '../assets/concessional-catch-up.mjs';
 import { privateHealthRebate } from '../assets/private-health-rebate.mjs';
 import { beneficiaryOffset, invalidCarerOffset, zoneOffset } from '../assets/individual-offsets.mjs';
-import { superProjection } from '../assets/super-projection.mjs';
+import { superProjection, superProjectionSchedule } from '../assets/super-projection.mjs';
 import { fhss } from '../assets/fhss.mjs';
 import { fhssFormFacts, fhssResult } from '../assets/fhss-result.mjs';
 import './fhss.test.mjs';
@@ -835,6 +835,10 @@ test('super projection works one year by hand', () => {
   const r = project({ age: '66' });
   assert.deepEqual([r.employer, r.contributed, r.earnings, r.fees, r.balance], [9600, 8160, 3278.81, 609.56, 60829.25]);
   assert.equal(r.present, 58658.87);
+  const sched = superProjectionSchedule({ ...SUPER, age: '65', retire: '67' });
+  assert.equal(sched.length, 2);
+  assert.equal(sched[1].age, 67);
+  assert.equal(sched[1].balance, project({ age: '65', retire: '67' }).balance);
 });
 
 test('super projection adds up: the balance is the start plus contributions and earnings less fees', () => {

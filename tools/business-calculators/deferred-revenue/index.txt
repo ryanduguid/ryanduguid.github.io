@@ -44,6 +44,10 @@ Whether the obligation is satisfied over time, and which measure of progress dep
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025. Revenue recognised to date $9,008.22 Contract liability $2,991.78 Contract asset $0.00 Receivable $0.00 Revenue not yet recognised $2,991.78
 
+## Revenue and liability chart
+
+Cumulative revenue recognised against remaining contract liability (AUD).
+
 ## How the deferred revenue calculator works
 
 The calculator works the revenue recognised and the contract balances at each period end for one performance obligation satisfied over time under AASB 15. Revenue to date is the price times the share of the performance period elapsed by day, or by whole month, or the total of the milestones reached by that day, rounded to the cent (paragraphs 39, B15 and B18). Amounts due and payments received to the period end, whichever total is larger, are set against revenue to date: an excess of consideration is a contract liability and an excess of revenue a contract asset (paragraphs 105 to 107). An amount due and not yet paid is a receivable (paragraph 108). Revenue in the period is the change in revenue to date.

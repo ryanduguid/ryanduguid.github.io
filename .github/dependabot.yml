@@ -44,6 +44,16 @@ updates:
         patterns:
           - "*"
   - package-ecosystem: npm
+    directory: /charts-src
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      chart-bundle-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
     directory: /service/coal-lsl-levy
     schedule:
       interval: weekly

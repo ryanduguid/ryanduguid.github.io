@@ -780,6 +780,10 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 Download schedule CSV
 
+## Loan balance chart
+
+Closing loan balance after each payment across the term (AUD).
+
 ## How the loan repayment schedule calculator works
 
 The calculator sets out a loan payment by payment, weekly, fortnightly, monthly, quarterly or yearly. Give any 3 of the regular payment, the amount financed, the number of payments and the annual nominal interest rate, with the balloon, and it works out the fourth. Each row shows the date, the balance before the payment, the payment, the interest since the last payment, the principal repaid and the balance after it.

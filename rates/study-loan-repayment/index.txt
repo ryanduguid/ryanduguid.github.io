@@ -16,6 +16,10 @@ Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 No
 
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
 
+Interactive chart loads from the published table below.
+
+2026-27 study and training loan repayment rates by bracket (marginal up to $186,050; 10% of whole income from $186,051).
+
 ## 2025-26 and 2026-27
 
 $69,528 for 2026-27. Each rate applies to every dollar of repayment income in its band, added to the base amount, until the top band, where the repayment is 10% of the whole repayment income.

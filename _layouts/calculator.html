@@ -45,8 +45,11 @@
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
 
   <link rel="stylesheet" href="/assets/accounting-pages.css?v=20261126a" />
-  <script type="module" src="/assets/accounting-pages.mjs"></script>
-</head>
+{% if page.chart %}  <link rel="stylesheet" href="/assets/charts/bklit-charts.css?v={{ site.asset_version }}" />
+  <link rel="modulepreload" href="/assets/charts/loader.mjs?v={{ site.asset_version }}" />
+{% endif %}  <script type="module" src="/assets/accounting-pages.mjs"></script>
+{% if page.chart %}  <script type="module" src="/assets/charts/loader.mjs?v={{ site.asset_version }}"></script>
+{% endif %}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 {% include site-header.html %}
