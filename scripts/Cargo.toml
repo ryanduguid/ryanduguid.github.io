@@ -23,7 +23,6 @@ getrandom = "0.4.3"
 htmd = "0.6.1"
 html5ever = "0.40.1"
 jiff = { version = "1.0.0", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
-libwebp-sys = "0.14.4"
 markup5ever_rcdom = "0.40.1"
 num-bigint = "0.5.1"
 num-traits = "0.2.19"

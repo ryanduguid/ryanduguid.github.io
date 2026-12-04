@@ -3749,6 +3749,11 @@ html[data-view-mode="machine"] body {
     font-size: 13.5px;
   }
 
+  /* At 13.5px this label would run into the first receipt marker. */
+  .cash-chart__axis--baseline {
+    font-size: 12px;
+  }
+
   .cash-chart__bar {
     gap: var(--space-1);
     padding: var(--space-2) var(--space-3);

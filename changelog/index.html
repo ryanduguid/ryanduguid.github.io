@@ -17,16 +17,16 @@
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:url" content="https://duguid.com.au/changelog/" />
-  <meta property="og:image" content="https://duguid.com.au/assets/social-card-site-20261204.png" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="OLED register card: Tools for Australian accountants" />
+  <meta property="og:image:alt" content="{{ site.data.social_cards.site.alt }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Australian accounting tools and site changelog" />
   <meta name="twitter:description" content="Trace changes to the calculators, rate tables and accounting tools by date, with links to tagged releases and the evidence for each change." />
-  <meta name="twitter:image" content="https://duguid.com.au/assets/social-card-site-20261204.png" />
-  <meta name="twitter:image:alt" content="OLED register card: Tools for Australian accountants" />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.site.output }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards.site.alt }}" />
   <link rel="canonical" href="https://duguid.com.au/changelog/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -67,6 +67,7 @@
                 <tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Change</th></tr>
               </thead>
               <tbody role="rowgroup">
+                <tr id="entry-3681aa1f9fbf9a1b" role="row"><th scope="row" role="rowheader">4 December 2026</th><td role="cell">The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.</td></tr>
                 <tr id="entry-063b34a1f264a311" role="row"><th scope="row" role="rowheader">2 December 2026</th><td role="cell">A new business calculator, <a href="/tools/business-calculators/home-guarantee/">Home Guarantee Scheme</a>, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is <code>calculate_home_guarantee</code>.</td></tr>
                 <tr id="entry-dced520bcb2d890f" role="row"><th scope="row" role="rowheader">2 December 2026</th><td role="cell">A new business calculator, <a href="/tools/business-calculators/thin-capitalisation-financial-adi/">thin capitalisation for financial entities and ADIs</a>, works Subdivisions 820-B to 820-E of ITAA 1997 for outward and inward financial entities (non-ADI) and authorised deposit-taking institutions across 2023-24 to 2026-27: the maximum allowable debt test (total debt, adjusted on-lent and worldwide gearing amounts), the third party debt test choice, the minimum capital amount test (safe harbour, worldwide capital and arm’s length capital) and the $2 million, 90% assets and special purpose entity exemptions. Its WebMCP tool is <code>calculate_thin_capitalisation_financial_adi</code>.</td></tr>
                 <tr id="entry-63766c447f05dc52" role="row"><th scope="row" role="rowheader">2 December 2026</th><td role="cell">A new business calculator, <a href="/tools/business-calculators/jobseeker-payment/">JobSeeker payment</a>, works one fortnight’s JobSeeker payment under Benefit Rate Calculator B (Social Security Act 1991 section 1068, compilation 234) on a day from 1 July 2026 to 19 March 2027: the maximum basic rate, the energy supplement, pharmaceutical allowance where eligible, the $150 personal income free area, the 50% and 60% or 40% principal carer tapers, and the partner income test for a pensioner partner or a partner aged 22 or over receiving no payment, with each rate’s date and source cited. It refuses out-of-scope circumstances, naming the statutory area. Its WebMCP tool is <code>calculate_jobseeker_payment</code>.</td></tr>
@@ -276,6 +277,8 @@
                 <tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Tool</th><th scope="col" role="columnheader">Release</th></tr>
               </thead>
               <tbody role="rowgroup">
+                <tr id="entry-4527a8f0d75ffc0c" role="row"><th scope="row" role="rowheader">3 December 2026</th><td role="cell">Subcontract ledger skills</td><td role="cell"><a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0">v0.9.0</a></td></tr>
+                <tr id="entry-dd383c22f5278db1" role="row"><th scope="row" role="rowheader">1 December 2026</th><td role="cell">Ozzit</td><td role="cell"><a href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0">v3.9.0</a></td></tr>
                 <tr id="entry-4f91e65c9457b499" role="row"><th scope="row" role="rowheader">30 November 2026</th><td role="cell">Subcontract ledger skills</td><td role="cell"><a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2">v0.8.2</a></td></tr>
                 <tr id="entry-3e01a8a9fbc04598" role="row"><th scope="row" role="rowheader">30 November 2026</th><td role="cell">Australian Accounting &amp; Tax MCP server</td><td role="cell"><a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0">aus-accounting-mcp/v0.14.0</a></td></tr>
                 <tr id="entry-651f367d536d05d0" role="row"><th scope="row" role="rowheader">25 November 2026</th><td role="cell">Australian Accounting &amp; Tax MCP server</td><td role="cell"><a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0">aus-accounting-mcp/v0.13.0</a></td></tr>

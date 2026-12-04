@@ -254,12 +254,14 @@ pub fn paragraph_structure(source: &str) -> Option<String> {
         (prefix, source) = source.split_at(end + 5);
     }
     // The site's header/footer are balanced includes. The exact stylesheet version expression
-    // reads only _config.yml, whose changes keep live checks, and stays in the compared
+    // reads only _config.yml and the social-card expressions only
+    // _data/social_cards.json, whose changes keep live checks; both stay in the compared
     // structure, so base and candidate must match. Other Liquid stays conservative.
     let templates = re(
         concat!(
             r"\{%\s*include\s+site-(?:header|footer)\.html\s*%\}",
-            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})"
+            r"|(?<!\{)\{\{ site\.asset_version \}\}(?!\})",
+            r"|(?<!\{)\{\{ site\.data\.social_cards(?:\.[a-z]+|\['individual-tax'\])\.(?:output|alt) \}\}(?!\})"
         ),
         0,
     )
@@ -592,7 +594,6 @@ impl Host for System<'_> {
             "README.md",
             "_config.yml",
             "assets/social-card-template.svg",
-            "assets/social-cards.json",
         ] {
             let source = self.root.join(name);
             let target = checked.join(name);
