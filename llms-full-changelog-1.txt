@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
 2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
 30 November 2026 | A new business calculator, age pension, works one fortnight’s age pension for a single person, or each member of a couple, from income, deemed financial assets and assets, at the rates in force on the day from 20 September 2025 to 19 March 2027: the maximum rate less the larger of the income test and assets test reductions, with each source cited. It refuses the circumstances it does not work, naming the provision. Its WebMCP tool is calculate_age_pension.
 30 November 2026 | A new business calculator, crypto CGT, works the capital gain or loss when crypto is sold, swapped for another crypto asset, lost or stolen in 2025-26 or 2026-27: parcels matched first in, first out or as selected, a swap at the market value of the crypto received, the 50% discount after 12 months, personal use assets and capital losses, each step cited to ITAA 1997 and the ATO. Its WebMCP tool is calculate_crypto_cgt.
@@ -335,6 +336,3 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
-- super lump sum tax calculator: https://duguid.com.au/tools/business-calculators/super-benefit-tax/
-- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/

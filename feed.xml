@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The About page now says that my personal projects, including Reformed Agent, a…</title>
+    <link href="https://duguid.com.au/changelog/#entry-3681aa1f9fbf9a1b" />
+    <id>https://duguid.com.au/changelog/#entry-3681aa1f9fbf9a1b</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.</summary>
+  </entry>
   <entry>
     <title>Subcontract ledger skills v0.9.0</title>
     <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0" />
