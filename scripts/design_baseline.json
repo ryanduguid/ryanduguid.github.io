@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "65780cdb808c7333b5f5858b805ec0392de8a8f715af176299f0224f039d5e40"
+      "1e97868a47eff766d05387514fd7561965ef40a11b47929a0beee3e3cc24977e"
     ],
     "changelog/index.html": [
       "2f99cacd968d0cce8b2c3be85df980d2ded4206f071d2663f2c82c23816fd1b2"
@@ -587,7 +587,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "93561fa0ce303beaff079ffcd669a9aad0f5b7da72bb81e4c2eed8411da3d56d"
+    "sitemap.xml": "74a589767734ed0df24e5a4edf2faaaf3c1d99144b6e7ba525fecd11863d6dc3"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
