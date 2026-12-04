@@ -1365,3 +1365,51 @@ fn a_get_sends_its_authorization_and_stops_at_its_time_limit() {
     );
     server.join().unwrap();
 }
+
+/// The MCP guide states the current worksheet count once, beside the calculators release
+/// the record pins; its intro, metadata and `llms.txt` entry carry no count to go stale.
+#[test]
+fn mcp_worksheet_count_is_stated_once_with_its_calculators_release() {
+    let record = current_record();
+    let mcp = record.get("components").and_then(|c| c.get(MCP)).unwrap();
+    let Some(Json::Str(calculators)) = mcp
+        .get("pinned_engines")
+        .and_then(|p| p.get("australian-tax-calculators"))
+    else {
+        panic!("australian-tax-calculators pin");
+    };
+    let lead = format!("{} advertises ", published(&record, "version"));
+    let Some(Json::Array(notes)) = mcp.get("notes") else {
+        panic!("notes");
+    };
+    let count = notes
+        .iter()
+        .find_map(|n| match n {
+            Json::Str(n) => n.strip_prefix(&lead)?.split(' ').next(),
+            _ => None,
+        })
+        .expect("a note on what the published release advertises");
+    let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let html = std::fs::read_to_string(repository.join(MCP_REL)).unwrap();
+    assert_eq!(html.matches(&format!("{count} worksheet")).count(), 1);
+    assert!(html.contains(&format!(
+        "calculator release {calculators}</a>, the server exposes {count} worksheet kinds."
+    )));
+    let counted = regex::Regex::new(r"\b\d+ (?:tax and super )?worksheet").unwrap();
+    let intro = html.split(r#"class="lead-note">"#).nth(1).unwrap();
+    let intro = &intro[..intro.find("</p>").unwrap()];
+    let llms = std::fs::read_to_string(repository.join("llms.txt")).unwrap();
+    let entry = llms
+        .lines()
+        .find(|l| l.starts_with("- [Aus Accounting MCP]"))
+        .unwrap();
+    for (what, text) in [("lead", intro), ("llms.txt", entry)] {
+        assert!(!counted.is_match(text), "{what} states a worksheet count");
+    }
+    for description in html
+        .lines()
+        .filter(|l| l.contains("description\" content="))
+    {
+        assert!(!counted.is_match(description), "{description}");
+    }
+}
