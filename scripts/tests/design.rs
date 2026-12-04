@@ -602,11 +602,11 @@ fn design_contracts_text_mutations() {
             "index.html: expected exactly one /tools/ homepage action",
         ),
         (
-            "second hero action returns",
+            "third hero action returns",
             "index.html",
             "<a class=\"button\" href=\"/examples/profit-vs-cash-flow/\">Explore the cash flow example</a>",
             "<a class=\"button\" href=\"/examples/profit-vs-cash-flow/\">Explore the cash flow example</a><a href=\"/evaluate/\">Evaluations</a>",
-            "index.html: expected exactly one action in home-hero__actions",
+            "index.html: expected exactly 2 actions in home-hero__actions",
         ),
         (
             "category preview removed",

@@ -680,10 +680,13 @@ pub const HOMEPAGE_HEADING: &str = "Tools for Australian accountants";
 pub const HOMEPAGE_HEADING_MARKUP: &str =
     "<h1 id=\"home-title\">Tools for Australian accountants</h1>";
 pub const HOMEPAGE_SUPPORT: &str = "Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.";
-pub const HOMEPAGE_ACTIONS: [(&str, &str); 1] = [(
-    "/examples/profit-vs-cash-flow/",
-    "Explore the cash flow example",
-)];
+pub const HOMEPAGE_ACTIONS: [(&str, &str); 2] = [
+    (
+        "/examples/profit-vs-cash-flow/",
+        "Explore the cash flow example",
+    ),
+    ("/tools/workpaper-review-gate/", "Check a BAS pack"),
+];
 /// The five starting routes: the homepage hero opens the first, its first
 /// reader route lists the other four, and Tools and llms.txt list all five.
 pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [

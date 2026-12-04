@@ -11,7 +11,8 @@
 //! A source that refuses the checker (HTTP 403 from a `.gov.au` host or
 //! developer.xero.com, or LinkedIn's 999) is reported as refused the runner, not failed: government sites refuse
 //! automated requests, GitHub's runners most of all, and the answer says nothing about
-//! the page. A 404, 410, a 403 from any other host or any other error still fails.
+//! the page, as is a timeout from a `.gov.au` host, whose firewalls drop the requests. A 404, 410, a 403
+//! from any other host or any other error still fails.
 //! With `--transient-warnings`, links still failing with HTTP 429, 5xx or a timeout
 //! after their retries, and web.archive.org snapshots that fail with a transport
 //! error, are reported as warnings instead.
@@ -201,6 +202,17 @@ pub fn refused_the_runner(href: &str, status: u16) -> bool {
         999 => within("linkedin.com"),
         _ => false,
     }
+}
+
+/// Whether a fetch that timed out on every retry came from an Australian government
+/// host, whose firewalls drop the runner's requests without answering, as they refuse
+/// them with a 403. A timeout from any other host may be an outage, so it still fails.
+pub fn gov_timeout(href: &str, error: &NetError) -> bool {
+    matches!(error, NetError::Timeout(_))
+        && pyurl::urlsplit(href)
+            .ok()
+            .and_then(|split| pyurl::hostname(&split.netloc))
+            .is_some_and(|host| host == "gov.au" || host.ends_with(".gov.au"))
 }
 
 /// Map an own-repository file view to its exact public file endpoint.
@@ -890,7 +902,10 @@ impl<'a> Checker<'a> {
             }
             let (status, final_url) = match self.fetch_final_url(href) {
                 Ok(found) => found,
-                Err(error) if self.transient_warnings && is_inconclusive(href, &error) => {
+                Err(error)
+                    if gov_timeout(href, &error)
+                        || (self.transient_warnings && is_inconclusive(href, &error)) =>
+                {
                     let shown = match error {
                         NetError::Http { code, .. } => format!("HTTP {code}"),
                         other => other.to_string(),
