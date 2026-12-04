@@ -331,3 +331,127 @@ fn a_summary_that_cannot_be_written_fails_the_command() {
     let after = std::fs::read_to_string(root.path().join(PAGE)).unwrap();
     assert!(!after.contains("old art"), "the page was rewritten first");
 }
+
+mod decode_png {
+    use site_tools::about_portrait::{Rgba, decode_png};
+
+    fn png(
+        width: u32,
+        height: u32,
+        colour: png::ColorType,
+        depth: png::BitDepth,
+        setup: impl FnOnce(&mut png::Encoder<'_, &mut Vec<u8>>),
+        data: &[u8],
+    ) -> Vec<u8> {
+        let mut out = Vec::new();
+        {
+            let mut encoder = png::Encoder::new(&mut out, width, height);
+            encoder.set_color(colour);
+            encoder.set_depth(depth);
+            setup(&mut encoder);
+            let mut writer = encoder.write_header().unwrap();
+            writer.write_image_data(data).unwrap();
+        }
+        out
+    }
+
+    #[test]
+    fn palette_transparency_expands_to_alpha() {
+        let data = png(
+            2,
+            1,
+            png::ColorType::Indexed,
+            png::BitDepth::Eight,
+            |e| {
+                e.set_palette(vec![10, 20, 30, 40, 50, 60]);
+                e.set_trns(vec![0]);
+            },
+            &[0, 1],
+        );
+        let image = decode_png(&data).unwrap();
+        assert_eq!(
+            image,
+            Rgba {
+                width: 2,
+                height: 1,
+                pixels: vec![10, 20, 30, 0, 40, 50, 60, 255]
+            }
+        );
+    }
+
+    #[test]
+    fn rgb_and_grey_become_opaque_rgba() {
+        let rgb = png(
+            1,
+            1,
+            png::ColorType::Rgb,
+            png::BitDepth::Eight,
+            |_| {},
+            &[1, 2, 3],
+        );
+        assert_eq!(decode_png(&rgb).unwrap().pixels, [1, 2, 3, 255]);
+        let grey = png(
+            1,
+            1,
+            png::ColorType::GrayscaleAlpha,
+            png::BitDepth::Eight,
+            |_| {},
+            &[7, 9],
+        );
+        assert_eq!(decode_png(&grey).unwrap().pixels, [7, 7, 7, 9]);
+    }
+
+    #[test]
+    fn sixteen_bit_input_is_refused() {
+        let data = png(
+            1,
+            1,
+            png::ColorType::Grayscale,
+            png::BitDepth::Sixteen,
+            |_| {},
+            &[1, 0],
+        );
+        assert_eq!(
+            decode_png(&data).unwrap_err(),
+            "16-bit PNGs are not supported"
+        );
+    }
+
+    #[test]
+    fn malformed_input_is_an_error() {
+        assert!(decode_png(b"not a png").is_err());
+        // A valid header whose image data is cut off fails on reading the frame.
+        let mut truncated = png(
+            1,
+            1,
+            png::ColorType::Rgb,
+            png::BitDepth::Eight,
+            |_| {},
+            &[1, 2, 3],
+        );
+        let data_start = truncated.windows(4).position(|w| w == b"IDAT").unwrap() + 4;
+        truncated.truncate(data_start);
+        assert!(decode_png(&truncated).is_err());
+    }
+
+    #[test]
+    fn animated_pngs_are_refused() {
+        // Pillow composites APNG frames onto a canvas, so a first raw frame is not
+        // what `convert("RGBA")` would give.
+        let mut data = Vec::new();
+        {
+            let mut encoder = png::Encoder::new(&mut data, 1, 1);
+            encoder.set_color(png::ColorType::Rgba);
+            encoder.set_depth(png::BitDepth::Eight);
+            encoder.set_animated(2, 0).unwrap();
+            let mut writer = encoder.write_header().unwrap();
+            writer.write_image_data(&[0, 0, 0, 0]).unwrap();
+            writer.write_image_data(&[1, 2, 3, 255]).unwrap();
+            writer.finish().unwrap();
+        }
+        assert_eq!(
+            decode_png(&data),
+            Err("animated PNGs are not supported".into())
+        );
+    }
+}

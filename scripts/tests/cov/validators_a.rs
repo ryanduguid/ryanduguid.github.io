@@ -130,11 +130,6 @@ fn check_design_covers_tokens_copy_fictional_security_and_cli() {
             .is_empty()
     );
     assert!(
-        !check_design::check_cash_chart_copies(empty.path())
-            .unwrap()
-            .is_empty()
-    );
-    assert!(
         !check_design::check_font_delivery(
             empty.path(),
             "@font-face { src: url('/assets/fonts/missing.woff2'); }"

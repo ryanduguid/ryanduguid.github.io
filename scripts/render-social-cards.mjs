@@ -20,7 +20,7 @@ import { chromium } from '@playwright/test';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ASSETS = path.join(ROOT, 'assets');
 const TEMPLATE_PATH = path.join(ASSETS, 'social-card-template.svg');
-const DATA_PATH = path.join(ASSETS, 'social-cards.json');
+const DATA_PATH = path.join(ROOT, '_data', 'social_cards.json');
 const CARD_IDS = Object.freeze(['site', 'tools', 'evaluations', 'rates', 'evidence', 'calculators', 'individual-tax', 'depreciation', 'questions']);
 const CARD_FIELDS = Object.freeze(['alt', 'heading', 'host', 'label', 'output']);
 const WIDTH = 1200;
@@ -70,9 +70,9 @@ function validateCards(value) {
     ) {
       throw new TypeError(`Social-card ${id} heading must contain two or three fitted lines`);
     }
-    const expectedOutput = `social-card-${id}-20261204.png`;
-    if (card.output !== expectedOutput) {
-      throw new Error(`Social-card ${id} output must be ${expectedOutput}`);
+    // The dated name lives in the data file; a re-render advances it there.
+    if (!new RegExp(`^social-card-${id}-\\d{8}[a-z]?\\.png$`, 'u').test(card.output)) {
+      throw new Error(`Social-card ${id} output must be social-card-${id}-<date>.png`);
     }
     if (!card.host.startsWith('duguid.com.au')) {
       throw new Error(`Social-card ${id} host must stay on duguid.com.au`);

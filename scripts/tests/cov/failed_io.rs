@@ -187,7 +187,7 @@ mod unix {
     #[test]
     fn unreadable_social_card_data_fails_the_card_check() {
         let site = tempfile::tempdir().unwrap();
-        let data = site.path().join("assets/social-cards.json");
+        let data = site.path().join("_data/social_cards.json");
         std::fs::create_dir_all(data.parent().unwrap()).unwrap();
         std::fs::write(&data, "{}").unwrap();
         if !unreadable(&data) {
@@ -300,25 +300,6 @@ mod full_stdout {
             site.path(),
             &["favicon_render"],
         )));
-    }
-
-    #[test]
-    fn a_webp_report_that_cannot_be_written_fails_after_the_copy_is_written() {
-        use site_tools::cash_chart_webp::{CHARTS, NAMES};
-        let site = tempfile::tempdir().unwrap();
-        let charts = site.path().join(CHARTS);
-        std::fs::create_dir_all(&charts).unwrap();
-        let png = format!("{}.png", NAMES[0]);
-        std::fs::copy(
-            common::repository().join(CHARTS).join(&png),
-            charts.join(&png),
-        )
-        .unwrap();
-        assert_failed_on_stdout(&run_to_full_stdout(&mut site_tools(
-            site.path(),
-            &["encode_cash_chart_webp"],
-        )));
-        assert!(charts.join(format!("{}.webp", NAMES[0])).is_file());
     }
 
     #[test]

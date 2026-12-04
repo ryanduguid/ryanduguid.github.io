@@ -374,10 +374,10 @@ fn site_contracts_site_covers_person_evidence_examples_evaluations_hubs_cards_an
 
     // 6. check_social_cards_for: invalid SVG, wrong dimensions/colours/image/placeholders, invalid JSON, bad PNG, oversized PNG, stale checksum
     write(root, "assets/social-card-template.svg", "<svg not valid");
-    write(root, "assets/social-cards.json", "{bad json");
+    write(root, "_data/social_cards.json", "{bad json");
     write(root, "README.md", "");
-    let card0 = &contracts::SOCIAL_CARD_CONTEXTS[0];
-    write(root, &format!("assets/{}", card0.output), "not-a-png");
+    let card0 = contracts::social_card("site", "output");
+    write(root, &format!("assets/{}", card0), "not-a-png");
     let sc1 = contracts::check_social_cards_for(root, "Wrong Heading").unwrap();
     assert!(sc1.iter().any(|m| m.contains("invalid SVG")));
     assert!(sc1.iter().any(|m| m.contains("invalid JSON")));
@@ -393,13 +393,13 @@ fn site_contracts_site_covers_person_evidence_examples_evaluations_hubs_cards_an
     big_png[..8].copy_from_slice(b"\x89PNG\r\n\x1a\n");
     big_png[16..20].copy_from_slice(&10u32.to_be_bytes());
     big_png[20..24].copy_from_slice(&10u32.to_be_bytes());
-    std::fs::write(root.join("assets").join(card0.output), &big_png).unwrap();
+    std::fs::write(root.join("assets").join(card0), &big_png).unwrap();
     write(
         root,
         "README.md",
         &format!(
             "Every card below shares one provenance record.\n- `assets/{}` sha256:0000\n",
-            card0.output
+            card0
         ),
     );
     let sc2 = contracts::check_social_cards_for(root, contracts::HOMEPAGE_HEADING).unwrap();
@@ -418,7 +418,7 @@ fn site_contracts_site_covers_person_evidence_examples_evaluations_hubs_cards_an
     common::expect_failure(
         "social card PNG dimensions",
         &sc2,
-        &format!("assets/{}: social card dimensions changed", card0.output),
+        &format!("assets/{}: social card dimensions changed", card0),
     );
     common::expect_failure("social card size budget", &sc2, "under 50,000 bytes");
     common::expect_failure("social card checksum", &sc2, "stale checksum");

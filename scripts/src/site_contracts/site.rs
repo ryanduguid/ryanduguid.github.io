@@ -1574,7 +1574,7 @@ pub fn check_social_cards(root: &Path) -> Result<Vec<String>, String> {
 /// check_social_cards against a given homepage headline (the tests patch HOMEPAGE_HEADING).
 pub fn check_social_cards_for(root: &Path, homepage_heading: &str) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
-    if social_card("site").heading.join(" ") != homepage_heading {
+    if social_card("site", "alt") != format!("OLED register card: {homepage_heading}") {
         failures.push("site social card must match the homepage headline".into());
     }
     let template_path = root.join("assets").join("social-card-template.svg");
@@ -1639,46 +1639,25 @@ pub fn check_social_cards_for(root: &Path, homepage_heading: &str) -> Result<Vec
         }
     }
 
-    let data_path = root.join("assets").join("social-cards.json");
-    let mut configured = Json::Object(vec![]);
+    let data_path = root.join("_data").join("social_cards.json");
+    let mut configured = serde_json::Value::Null;
     if !data_path.is_file() {
-        failures.push("assets/social-cards.json: missing social-card data".into());
+        failures.push("_data/social_cards.json: missing social-card data".into());
     } else {
         let bytes = std::fs::read(&data_path)
             .map_err(|e| py::oserror_str(&e, &data_path.to_string_lossy(), py::OsStyle::Errno))?;
-        match py::decode_utf8(&bytes)
-            .ok()
-            .and_then(|text| pyjson::loads(&py::universal_newlines(&text)).ok())
-        {
-            Some(value) => configured = value,
-            None => {
-                failures.push("assets/social-cards.json: social-card data is invalid JSON".into())
+        match serde_json::from_slice(&bytes) {
+            Ok(value) => configured = value,
+            Err(_) => {
+                failures.push("_data/social_cards.json: social-card data is invalid JSON".into())
             }
         }
     }
-    let expected_data = Json::Object(
-        SOCIAL_CARD_CONTEXTS
-            .iter()
-            .map(|card| {
-                (
-                    card.id.to_owned(),
-                    obj(vec![
-                        ("label", s(card.label)),
-                        ("heading", string_list(card.heading)),
-                        ("host", s(card.host)),
-                        ("output", s(card.output)),
-                        (
-                            "alt",
-                            s(&format!("OLED register card: {}", card.heading.join(" "))),
-                        ),
-                    ]),
-                )
-            })
-            .collect(),
-    );
-    if !configured.py_eq(&expected_data) {
-        failures
-            .push("assets/social-cards.json: social-card context copy or mapping is stale".into());
+    if configured != *SOCIAL_CARDS {
+        failures.push(
+            "_data/social_cards.json: social-card data differs from the copy site-tools was built with"
+                .into(),
+        );
     }
 
     let readme_path = root.join("README.md");
@@ -1688,9 +1667,9 @@ pub fn check_social_cards_for(root: &Path, homepage_heading: &str) -> Result<Vec
         String::new()
     };
     let readme_lines = py::splitlines(&readme);
-    for card in &SOCIAL_CARD_CONTEXTS {
-        let asset_rel = format!("assets/{}", card.output);
-        let card_path = root.join("assets").join(card.output);
+    for output in social_card_outputs() {
+        let asset_rel = format!("assets/{output}");
+        let card_path = root.join("assets").join(output);
         let mut bytes: Option<Vec<u8>> = None;
         if !card_path.is_file() {
             failures.push(format!("{asset_rel}: missing social card"));
@@ -1732,7 +1711,7 @@ pub fn check_social_cards_for(root: &Path, homepage_heading: &str) -> Result<Vec
         .unwrap_or("");
     for required in [
         "assets/social-card-template.svg",
-        "assets/social-cards.json",
+        "_data/social_cards.json",
         "Ryan Duguid Public Attribution Licence 1.0",
         "Playwright 1.65.1",
         "Chromium",
