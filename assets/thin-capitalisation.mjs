@@ -223,7 +223,7 @@ function checkUnused(fields, t, general) {
   const group = 'the GR group figures belong to the group ratio test (s 820-53)';
   const third = 'the third party debt test compares debt deductions with the third party earnings limit alone (s 820-50(1)(c))';
   /** @type {Array<readonly [string, string]>} */
-  const unused = { fixed_ratio: GR_GROUP.map((k) => /** @type {const} */ ([k, group])),
+  const unused = { fixed_ratio: GR_GROUP.map((k) => /** @type {const} */ ([k, group])), // eslint-disable-line security/detect-object-injection -- the keys are the fixed field names of this table
     group_ratio: [/** @type {const} */ (['excess_tax_ebitda_amount', 's 820-60 adds it only where no choice is made (fixed ratio test)']), NIL_CARRY],
     third_party_debt: [...['taxable_income', 'interest_and_equivalent_income', ...SUBTRACTED, ...ADDED, ...GR_GROUP].map((k) => /** @type {const} */ ([k, third])),
       NIL_CARRY] }[t] ?? [];
@@ -533,9 +533,9 @@ export function thinCapitalisationFormInput(value) {
   if (t === 'third_party_debt') return call;
   Object.assign(call, { interest_and_equivalent_income: value('interest'), taxable_income: value('taxable'),
     division_40_43_deductions: value('division-40-43') });
-  for (const [key, name] of EBITDA_FORM) if (value(name) !== '') call[key] = value(name);
+  for (const [key, name] of EBITDA_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key is a fixed name from EBITDA_FORM
   if (t === 'group_ratio') {
-    for (const [key, name] of GROUP_FORM) call[key] = value(name);
+    for (const [key, name] of GROUP_FORM) call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key is a fixed name from GROUP_FORM
     if (value('gr-negative') !== '') call.gr_group_negative_member_ebitda = [value('gr-negative')];
     return call;
   }
@@ -548,7 +548,7 @@ export function thinCapitalisationFormInput(value) {
 
 /** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function thinCapitalisationInputsText(x, aud) {
-  const money = (/** @type {string} */ key) => aud(Number(x[key]));
+  const money = (/** @type {string} */ key) => aud(Number(x[key])); // eslint-disable-line security/detect-object-injection -- key is a fixed input name
   const items = x.debt_deductions.map((/** @type {Record<string, any>} */ d) => `${d.label} ${aud(Number(d.amount))}`
     + `${d.third_party === undefined ? '' : d.third_party ? ' (third party debt)' : ' (not third party debt)'}`);
   const parts = [x.year, TEST_NAMES.get(x.test),
@@ -557,7 +557,7 @@ export function thinCapitalisationInputsText(x, aud) {
     x.outward_investor_only ? `outward investor only, average Australian assets ${money('average_australian_assets')} of ${money('average_total_assets')}`
       : 'not an outward investor only',
     `debt deductions ${items.join(', ')}`, `debt deductions with associates ${money('associate_inclusive_debt_deductions')}`];
-  for (const [key, words] of INPUT_WORDS) if (x[key] !== undefined) parts.push(`${words} ${money(key)}`);
+  for (const [key, words] of INPUT_WORDS) if (x[key] !== undefined) parts.push(`${words} ${money(key)}`); // eslint-disable-line security/detect-object-injection -- key is a fixed input name
   for (const v of x.gr_group_negative_member_ebitda ?? []) parts.push(`negative member EBITDA ${aud(Number(v))}`);
   for (const c of x.frt_disallowed_amounts ?? []) parts.push(`${c.year} disallowed ${aud(Number(c.amount))}${c.available ? '' : ' (not available)'}`);
   return parts.join('; ');
