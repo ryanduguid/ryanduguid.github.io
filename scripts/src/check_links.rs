@@ -291,6 +291,10 @@ pub struct Checker<'a> {
     pub warnings: Vec<String>,
     /// The links whose source refused the checker (see [`refused_the_runner`]).
     pub refusals: Vec<String>,
+    /// Files checked, links scanned and external links skipped offline, for [`Checker::tally`].
+    pub files: usize,
+    pub links: usize,
+    pub skipped: usize,
     /// Replace fetch_final_url, as the Python tests patch it.
     pub fetch_hook: Hook<'a, Fetched>,
     /// Replace repository_is_archived, as the Python tests patch it.
@@ -543,6 +547,9 @@ impl<'a> Checker<'a> {
             transient_warnings: false,
             warnings: Vec::new(),
             refusals: Vec::new(),
+            files: 0,
+            links: 0,
+            skipped: 0,
             fetch_hook: None,
             lookup_hook: None,
             archived_allowlist: ARCHIVED_TARGET_ALLOWLIST
@@ -578,6 +585,14 @@ impl<'a> Checker<'a> {
         Ok(self.fragments[target]
             .as_ref()
             .is_none_or(|ids| ids.contains(fragment) || ids.contains(&decoded)))
+    }
+
+    /// The run's one progress line: a line per link or file buried the failures.
+    pub fn tally(&self) -> String {
+        format!(
+            "{} files checked, {} links scanned, {} external links skipped in offline mode",
+            self.files, self.links, self.skipped
+        )
     }
 
     fn say(&mut self, line: &str) {
@@ -866,10 +881,6 @@ impl<'a> Checker<'a> {
                         "{rel}: {href} -> no element with id or name {} in {shown}",
                         py::repr_str(&parts.fragment)
                     ));
-                } else {
-                    self.say(&format!(
-                        "ok {rel}: {href} -> {shown} (same-origin, checked on disk)"
-                    ));
                 }
                 continue;
             }
@@ -930,13 +941,11 @@ impl<'a> Checker<'a> {
                 }
                 resolved_own.push(href.clone());
             }
-            self.say(&format!("ok {rel}: {href}"));
         }
         failures.extend(self.archived_target_failures(rel, &resolved_own));
-        self.say(&format!(
-            "{rel}: {} links scanned, {skipped} external links skipped in offline mode",
-            seen.len()
-        ));
+        self.files += 1;
+        self.links += seen.len();
+        self.skipped += skipped;
         Ok(failures)
     }
 
@@ -1264,6 +1273,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     }
     let llms = llms_hrefs(&root)?;
     failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    let tally = checker.tally();
     let (text, code) = summary(
         &checker.refusals,
         &checker.warnings,
@@ -1271,7 +1281,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         &failures,
         offline,
     );
-    crate::print_text(&text, false).map_err(|e| e.to_string())?;
+    crate::print_text(&format!("{tally}\n{text}"), false).map_err(|e| e.to_string())?;
     Ok(code)
 }
 
