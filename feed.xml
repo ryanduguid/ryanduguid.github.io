@@ -15,11 +15,25 @@
     <summary>The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.</summary>
   </entry>
   <entry>
+    <title>Subcontract ledger skills v0.9.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0" />
+    <id>https://duguid.com.au/changelog/#entry-4527a8f0d75ffc0c</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Subcontract ledger skills: release v0.9.0.</summary>
+  </entry>
+  <entry>
     <title>A new business calculator, Home Guarantee Scheme, tests a loan against the…</title>
     <link href="https://duguid.com.au/changelog/#entry-063b34a1f264a311" />
     <id>https://duguid.com.au/changelog/#entry-063b34a1f264a311</id>
     <updated>2026-12-02T00:00:00Z</updated>
     <summary>A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.</summary>
+  </entry>
+  <entry>
+    <title>Ozzit v3.9.0</title>
+    <link href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0" />
+    <id>https://duguid.com.au/changelog/#entry-dd383c22f5278db1</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Ozzit: release v3.9.0.</summary>
   </entry>
   <entry>
     <title>A new business calculator, age pension, works one fortnight’s age pension for a…</title>
