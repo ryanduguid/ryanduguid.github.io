@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/ozzit/functions/utilities/
 
-> Parameters and worked examples for 17 Ozzit Utilities Excel LAMBDA functions: standalone copies of the Essentials functions, each with a U suffix.
+> Parameters and worked examples for 18 Ozzit Utilities Excel LAMBDA functions: standalone copies of the Essentials functions, each with a U suffix.
 
 # Ozzit Utilities functions
 
-The 17 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 18 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Utilities formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Utilities formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -16,9 +16,9 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 17 functions
+## All 18 functions
 
 - oz.AboutUtilitiesλ
 - oz.CountCUλ
@@ -36,6 +36,7 @@ The text below is the help each function carries in the v3.8.0 workbook. The wor
 - oz.CountColsUλ
 - oz.IsBetweenUλ
 - oz.IsInListUλ
+- oz.CheckRollUpUλ
 - oz.RangeToDAUλ
 
 ### oz.AboutUtilitiesλ
@@ -374,6 +375,42 @@ The workbook help shows TRUE.
 
 Previous name: nabla.u.IsInListλ.
 
+### oz.CheckRollUpUλ
+
+oz.CheckRollUpUλ(Checks, [Labels], [Tolerance])
+
+Rolls a model's check results up into one status: OK with the number checked, or FAIL with the number failing and the first failing label
+
+Roll check results up into one status for a banner or summary cell.
+
+Note: Each cell of Checks is one check result. TRUE passes and FALSE fails. A number is a difference: it passes when its size is at most Tolerance and fails above it. An error or any other text fails. Blank cells and empty text are not checks. Returns one text value: OK and the number of checks when every check passes, or FAIL, the number failing, the number checked and the label of the first failure, reading across each row in turn. Without Labels, or with a blank label, the failure is named by its position in that order. A range with no check result fails, so an empty roll-up never reads as OK.
+
+Parameters:
+
+Checks (required)
+
+A row, column or grid of check results.
+
+Labels (optional)
+
+A label for each check, the same shape as Checks.
+
+Tolerance (optional)
+
+The largest difference that passes, 0 or more. Defaults to 0.
+
+```
+=oz.CheckRollUpUλ({TRUE,0,0.004}, {"Balance","Cash","GST"}, 0.005)
+```
+
+The workbook help shows OK: 3 checks pass.
+
+```
+=oz.CheckRollUpUλ({TRUE,FALSE,12.5}, {"Balance","Cash","GST"})
+```
+
+The workbook help shows FAIL: 2 of 3 checks fail, first: Cash.
+
 ### oz.RangeToDAUλ
 
 oz.RangeToDAUλ(Range, [Rows], [Columns])
@@ -415,7 +452,7 @@ Previous name: nabla.u.RangeToDAλ.
 
 ## Links
 
-- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Utilities.txt
+- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Utilities.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
@@ -434,6 +471,7 @@ Previous name: nabla.u.RangeToDAλ.
 - oz.CountColsU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcolsu
 - oz.IsBetweenU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isbetweenu
 - oz.IsInListU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isinlistu
+- oz.CheckRollUpU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-checkrollupu
 - oz.RangeToDAU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
 - Ozzit Dates functions: https://duguid.com.au/tools/ozzit/functions/dates/
 - Ozzit Essentials functions: https://duguid.com.au/tools/ozzit/functions/essentials/
