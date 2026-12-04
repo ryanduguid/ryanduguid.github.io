@@ -16,7 +16,7 @@ Source: https://duguid.com.au/
 
 Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.
 
-Explore the cash flow example
+Explore the cash flow example Check a BAS pack
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
@@ -92,6 +92,7 @@ Browse reproducible evaluations Set up AI tools
 ## Links
 
 - Explore the cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
+- Check a BAS pack: https://duguid.com.au/tools/workpaper-review-gate/
 - Source data: https://duguid.com.au/assets/examples/lumbridge/sensitivity.json
 - 106 business calculators (GST, FBT, CGT, duty, payroll tax): https://duguid.com.au/tools/business-calculators/
 - 25 individual tax, pay and super calculators: https://duguid.com.au/tools/individual-tax/
@@ -99,7 +100,6 @@ Browse reproducible evaluations Set up AI tools
 - Use accounting functions in Excel: https://duguid.com.au/tools/ozzit/
 - Review a month-end close: https://duguid.com.au/tools/monthly-close-controls/
 - Calculate a Coal LSL levy: https://duguid.com.au/tools/coal-lsl-levy/
-- Check a BAS pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/
 - All tools by accounting task: https://duguid.com.au/tools/
 - 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Maintained rate tables: https://duguid.com.au/rates/
@@ -872,7 +872,7 @@ Inspect the case, files and reproduction command at the captured source commit. 
 
 ## Workpaper Review Gate evaluation
 
-The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result.
+The Workpaper Review Gate evaluation runs 2 fictional BAS packs through the gate, fixes the stated failures and reproduces the READY result. It is the historical run of v0.1.3 from source; the native v1.1.0 demonstration runs the release executable on the packs as they stand at that release.
 
 Fictional input
 
@@ -959,6 +959,7 @@ Evaluation source · Primary source: Superannuation Guarantee (Administration) A
 - Inspect the case, files and reproduction command at the captured source commit: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/docs/manager-case-study.md
 - Payday Super: sent before the deadline, received when?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/payday-super-checker/docs/manager-case-study.md
 - Division 7A: does the repayment count?: https://github.com/ryanduguid/australian-accounting/blob/f10086d0c99c77bb3dabd3a0fc08b9e5ab1b939a/packages/div7a-loan-review/docs/manager-case-study.md
+- native v1.1.0 demonstration: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate
 - Australian Taxation Office, Business activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas
 - Evaluation source: https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity
@@ -5285,11 +5286,11 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
-> Aus Accounting MCP v0.14.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and 179 worksheets with the calculators executable.
+> Aus Accounting MCP v0.14.0: a local MCP server for ATO benchmarks, Payday Super timing, GST review and tax worksheets from the calculators executable.
 
 # Aus Accounting MCP
 
-Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and 148 tax and super worksheet kinds with the calculators executable.
+Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
 Current release aus-accounting-mcp v0.14.0, 30 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 4 December 2026.
 
@@ -5325,7 +5326,7 @@ Choose the tool by the work it supports: a calculation on established facts, a s
 
 ## The split, in one table
 
-The comparisons and capability list below describe reference release v0.2.8, so the worked example’s figures stay reproducible. The current release serves 179 worksheet kinds with the published 2.0.0 calculators executable. Use the current README for its complete scope.
+The comparisons and capability list below describe reference release v0.2.8, so the worked example’s figures stay reproducible. The current release, its worksheet count and the calculators each install route runs are under Adopt. Use the current README for its complete scope.
 
 Job | What to install | Where it runs | What it will not do
 Apply a statutory test to your own figures | Aus Accounting MCP | Local stdio MCP: Claude Code, Cursor, Claude Desktop, Codex | No hosted ATO corpus, formation of Division 7A amalgamated loans or lodgement.
@@ -5375,7 +5376,11 @@ The transcript’s first line shows the source-checkout command, uv run --locked
 
 The current published release is aus-accounting-mcp/v0.14.0, published on 30 November 2026. GitHub, PyPI and the MCP Registry all list 0.14.0. With calculator release 2.0.0, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0; the v0.9.0 release history and v0.2.8 demonstration are preserved below.
 
-Install the calculator separately for Claude Code or Codex. Put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory. The v0.14.0 Claude Desktop bundle includes the calculator on x86-64 Linux and Windows.
+Each route runs its own server and calculators versions:
+
+- Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.14.0 when this page was reviewed. Install calculators 2.0.0 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
+- Claude Desktop bundle. aus-accounting-mcp-bundle/v0.14.0 installs server 0.14.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
+- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.9.0 starts server 0.13.0 from its release commit, not 0.14.0. Install calculators 1.4.0 separately for it: 0.13.0 runs only that release or a source build whose digest you name. The Codex plugin in the same release carries the skills only and starts no server; add the server with the Codex command below.
 
 ### Release v0.10.0
 
@@ -5462,7 +5467,7 @@ The tools calculate and refuse. Professional judgement and lodgement stay human.
 
 ### What is aus-accounting-mcp?
 
-A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.14.0 serves 179 worksheet kinds with the 2.0.0 calculators executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
+A local Model Context Protocol server for ATO benchmark comparison, Payday Super timing, limited Division 7A review and optional search of a configured Markdown library. The reference example uses v0.2.8 and its 7 worksheets. Published v0.14.0 runs the tax and super worksheets of the calculators 2.0.0 executable, alongside GST coding and BAS reconciliation review. Outputs need human review.
 
 ### Is aus-accounting-mcp a hosted ATO document library?
 
@@ -5526,6 +5531,8 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - uv installed: https://docs.astral.sh/uv/
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
 - calculator release 2.0.0: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.0.0
+- aus-accounting-mcp-bundle/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.14.0
+- Skills v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
@@ -5562,7 +5569,7 @@ Source: https://duguid.com.au/tools/workpaper-review-gate/
 
 The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT_READY or BLOCKED.
 
-Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 November 2026.
+Current release review-ready-gate v1.1.0, 25 November 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 
@@ -5578,15 +5585,19 @@ READY means ready for human review, not approved or signed off.
 
 Get review-ready-gate Inspect the fictional BAS pack
 
-## Gate a corrected BAS pack
+## Compare 2 fictional BAS packs
 
-```
-review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
-```
+NOT_READY, then READY (release v1.1.0)
 
-Overall status: READY (0 findings, v1.1.0)
+Incomplete pack | Corrected pack
+NOT_READY | READY
+3 findings | 0 findings
+2 controls not run | 3 controls not run
+Fixtures, findings.csv | Fixtures, cover sheet
 
-Incomplete BAS fixture returns NOT_READY with 3 findings in v1.1.0. Inspect both fictional packs.
+Bank reconciliation, PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
+
+The run record covers both packs. Reproduce both at v1.1.0 or inspect the findings.
 
 A missing GST control export, an unsigned self-review or a trial balance that does not balance never reaches the manager.
 
@@ -5603,7 +5614,7 @@ Item OI-002 is BLOCKING and OPEN, with no resolution in open_items.csv. | OPEN_I
 
 Download the generated findings.csv, including the reasons, repeat flag and reviewer actions. Inspect the incomplete input pack and corrected input pack at that release.
 
-The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The fixed-release evaluation records the same 2 packs at v0.1.3, run from source.
+The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The historical v0.1.3 evaluation records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.
 
 Preparation got cheaper and review did not. Offshore teams, juniors and AI agents can produce a file faster than a manager can reconstruct it, so managers spend their review time finding the missing tie-out, the open item still sitting in email and the same error as last period.
 
@@ -5627,11 +5638,12 @@ Download review-ready-gate/v1.1.0 for Windows, Linux or macOS on x86_64 or aarch
 
 ### Reproduce the v1.1.0 example
 
-Check the v1.1.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.
+Check the v1.1.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
 
 ```
 git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
+review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
 
@@ -5671,12 +5683,13 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE
 - Get review-ready-gate: https://duguid.com.au/tools/workpaper-review-gate/#get-it
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready
+- findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready
+- cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
 - run record: https://duguid.com.au/assets/examples/review-gate/record.txt
-- Download the generated findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
-- incomplete input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready
-- corrected input pack: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready
-- generated cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
-- fixed-release evaluation: https://duguid.com.au/evaluate/manager-review-gate/
+- Reproduce both at v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/README.md
+- historical v0.1.3 evaluation: https://duguid.com.au/evaluate/manager-review-gate/
 - release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - contact page: https://duguid.com.au/contact/
@@ -5748,6 +5761,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
 4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
 2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
 2 December 2026 | A new business calculator, thin capitalisation for financial entities and ADIs, works Subdivisions 820-B to 820-E of ITAA 1997 for outward and inward financial entities (non-ADI) and authorised deposit-taking institutions across 2023-24 to 2026-27: the maximum allowable debt test (total debt, adjusted on-lent and worldwide gearing amounts), the third party debt test choice, the minimum capital amount test (safe harbour, worldwide capital and arm’s length capital) and the $2 million, 90% assets and special purpose entity exemptions. Its WebMCP tool is calculate_thin_capitalisation_financial_adi.
@@ -6045,6 +6059,7 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - JobSeeker payment: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
@@ -6083,7 +6098,6 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
-- general tax question 8: https://duguid.com.au/tools/accounting-questions/general-tax/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Ozzit reference: https://duguid.com.au/tools/ozzit/
@@ -7773,7 +7787,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 25 November 2026. Other guidance reviewed 11 September 2026. Page updated 25 November 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 5 December 2026.
 
 Search or build a checklist
 
@@ -7885,9 +7899,9 @@ You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in 
 
 This website does not collect payments or supply bank details.
 
-Paying the ATO · How to pay
+Paying the ATO · How to pay · Other payment options
 
-The bold answer was checked on 23 November 2026.
+The bold answer was checked on 5 December 2026.
 
 Link to question 6
 
@@ -7998,6 +8012,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
 - Paying the ATO: https://www.ato.gov.au/individuals-and-families/paying-the-ato
 - How to pay: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay
+- Other payment options: https://www.ato.gov.au/individuals-and-families/paying-the-ato/how-to-pay/other-payment-options
 - Link to question 6: https://duguid.com.au/tools/accounting-questions/general-tax/#q6
 - ATO income, deductions and records: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records
 - Income you must declare: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/income-you-must-declare

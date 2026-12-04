@@ -100,7 +100,10 @@ const homeHeightBaseline = {
   // calculators, individual tax, depreciation rates and BAS due dates) and
   // 3 footer links. Measured at 4,293px mobile and 2,515px desktop; keep the
   // 234px guard.
-  mobile: 4527,
+  // On 30 November 2026 the hero's 'Check a BAS pack' action wraps below the
+  // cash flow example on phones, adding a measured 56px mobile and 0px desktop.
+  // Keep the previous headroom above the new content height.
+  mobile: 4583,
   desktop: 2749,
 };
 
@@ -372,7 +375,7 @@ test('known missing-route response is explicitly allowed', async ({ page }) => {
   expect(() => health.assertHealthy()).not.toThrow();
 });
 
-test('home leads with one action, then 3 reader routes and the release register', async ({ page }, testInfo) => {
+test('home leads with the cash case and a BAS pack action, then 3 reader routes and the release register', async ({ page }, testInfo) => {
   const health = observePageHealth(page);
   await page.goto('/');
   await waitForVisualFonts(page);
@@ -385,8 +388,17 @@ test('home leads with one action, then 3 reader routes and the release register'
   const actions = page.getByRole('navigation', { name: 'Homepage actions' });
   await expect(actions.getByRole('link')).toHaveText([
     'Explore the cash flow example',
+    'Check a BAS pack',
   ]);
   await expect(actions.getByRole('link').nth(0)).toHaveAttribute('href', '/examples/profit-vs-cash-flow/');
+  await expect(actions.getByRole('link').nth(1)).toHaveAttribute('href', '/tools/workpaper-review-gate/');
+  // The cash case keeps the first focus stop; the BAS pack action follows it.
+  // WebKit's Tab skips links by default, so the manual WebKit pass skips this step.
+  if (page.context().browser().browserType().name() !== 'webkit') {
+    await actions.getByRole('link').nth(0).focus();
+    await page.keyboard.press('Tab');
+    await expect(actions.getByRole('link').nth(1)).toBeFocused();
+  }
   await expect(page.locator('.home-tool-preview a[href="/tools/"]')).toHaveText([
     'All tools by accounting task',
   ]);

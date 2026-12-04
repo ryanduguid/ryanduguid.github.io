@@ -60,7 +60,7 @@ tool: workpaper-review-gate
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The Workpaper Review Gate inspects a folder of workpapers and answers READY, NOT_READY or BLOCKED.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="23 November 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="4 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Get review-ready-gate</a>
@@ -68,10 +68,21 @@ tool: workpaper-review-gate
           </div>
         </div>
         <section class="article-preview" aria-labelledby="gate-preview-title">
-          <h2 id="gate-preview-title">Gate a corrected BAS pack</h2>
-          <pre class="copyable" tabindex="0" role="region" aria-label="Corrected BAS pack gate command"><code>review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready</code></pre>
-          <p class="preview-result"><strong>Overall status: READY</strong> (0 findings, v1.1.0)</p>
-          <p>Incomplete BAS fixture returns <code>NOT_READY</code> with 3 findings in v1.1.0. <a href="#worked-example">Inspect both fictional packs</a>.</p>
+          <h2 id="gate-preview-title">Compare 2 fictional BAS packs</h2>
+          <p class="preview-result"><strong>NOT_READY, then READY</strong> (release v1.1.0)</p>
+          <div class="table-scroll" role="region" aria-label="Gate results for the incomplete and corrected fictional BAS packs" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Incomplete pack</th><th scope="col">Corrected pack</th></tr></thead>
+              <tbody>
+                <tr><td><code>NOT_READY</code></td><td><code>READY</code></td></tr>
+                <tr><td>3 findings</td><td>0 findings</td></tr>
+                <tr><td>2 controls not run</td><td>3 controls not run</td></tr>
+                <tr><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready">Fixtures<span class="visually-hidden">, incomplete pack</span></a>, <a href="/assets/examples/review-gate/findings.csv" download>findings.csv<span class="visually-hidden">, incomplete pack</span></a></td><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready">Fixtures<span class="visually-hidden">, corrected pack</span></a>, <a href="/assets/examples/review-gate/readiness-summary.md" download>cover sheet<span class="visually-hidden">, corrected pack</span></a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Bank reconciliation, PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.</p>
+          <p>The <a href="/assets/examples/review-gate/record.txt">run record</a> covers both packs. <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/README.md">Reproduce both at v1.1.0</a> or <a href="#worked-example">inspect the findings</a>.</p>
         </section>
       </header>
       <div class="article-layout site-shell">
@@ -101,7 +112,7 @@ tool: workpaper-review-gate
       </table>
     </div>
     <p><a href="/assets/examples/review-gate/findings.csv" download>Download the generated findings.csv</a>, including the reasons, repeat flag and reviewer actions. Inspect the <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready">incomplete input pack</a> and <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready">corrected input pack</a> at that release.</p>
-    <p>The corrected pack’s <a href="/assets/examples/review-gate/readiness-summary.md" download>generated cover sheet</a> records <code>Overall status: READY</code> and <code>Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.</code> It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The <a href="/evaluate/manager-review-gate/">fixed-release evaluation</a> records the same 2 packs at v0.1.3, run from source.</p>
+    <p>The corrected pack’s <a href="/assets/examples/review-gate/readiness-summary.md" download>generated cover sheet</a> records <code>Overall status: READY</code> and <code>Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.</code> It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The <a href="/evaluate/manager-review-gate/">historical v0.1.3 evaluation</a> records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.</p>
     </section>
     <p>
       Preparation got cheaper and review did not. Offshore teams, juniors and AI agents can produce a file faster than a manager can reconstruct it, so managers spend their review time finding the missing tie-out, the open item still sitting in email and the same error as last period.
@@ -132,9 +143,10 @@ tool: workpaper-review-gate
     <h2>Get it</h2>
     <p class="install-needs">Download <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.1.0">review-ready-gate/v1.1.0</a> for Windows, Linux or macOS on x86_64 or aarch64 under the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/LICENSE">GNU Affero General Public License v3.0 or later</a>. The <code>review-ready</code> executable runs without Python or Rust. The <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/RELEASING.md">release guide</a> shows how to verify the download and its signed provenance.</p>
     <h3>Reproduce the v1.1.0 example</h3>
-    <p>Check the v1.1.0 download for your platform against the release’s <code>SHA256SUMS</code>, extract it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate the corrected one.</p>
+    <p>Check the v1.1.0 download for your platform against the release’s <code>SHA256SUMS</code>, extract it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate both.</p>
     <pre tabindex="0" role="region" aria-label="Commands for the v1.1.0 example"><code>git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
+review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready</code></pre>
     <p>The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.1.0 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point <code>--output</code> at a directory outside that one instead.</p>
     <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate">Source on GitHub</a></p>
@@ -179,7 +191,7 @@ review-ready gate --profile bas --pack examples/bas-ready --output ../../../revi
       "description": "Gate a BAS, month-end or year-end pack before a manager opens it. Incomplete, untied or unbalanced files are sent back to the preparer.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-04",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
