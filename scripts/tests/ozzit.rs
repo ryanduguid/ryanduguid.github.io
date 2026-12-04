@@ -993,11 +993,14 @@ fn a_documented_function_missing_from_the_index_is_refused() {
 
 #[test]
 fn a_note_over_the_passage_limit_is_left_out_with_a_link_to_the_source() {
-    let page = std::fs::read_to_string(repository().join("tools/ozzit/functions/financial/index.html"))
-        .unwrap();
+    let page =
+        std::fs::read_to_string(repository().join("tools/ozzit/functions/financial/index.html"))
+            .unwrap();
     for name in ["oz.RedundancyTaxFreeλ", "oz.ETPTaxλ"] {
         let start = page.find(&format!("id=\"{}-name\"", anchor(name))).unwrap();
-        let end = page[start..].find("<h3 id=").map_or(page.len(), |n| start + n);
+        let end = page[start..]
+            .find("<h3 id=")
+            .map_or(page.len(), |n| start + n);
         let section = &page[start..end];
         assert!(section.contains("Part of this function’s help text is not reproduced here."));
         assert!(!section.contains("Note: "), "{name} keeps its long note");
