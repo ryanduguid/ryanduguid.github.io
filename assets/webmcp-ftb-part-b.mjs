@@ -33,7 +33,7 @@ export function ftbPartBTool(kit, calculate) {
       wholeYear: { type: /** @type {const} */ ('boolean'), description: 'Confirmed: every FTB child was in full-time care all year with no shared care percentage; required true.' },
       noParentalLeavePay: { type: /** @type {const} */ ('boolean'), description: 'Confirmed: no parental leave pay was payable for any day of the year (clause 28C); required true.' },
       generalMethod: { type: /** @type {const} */ ('boolean'), description: 'Confirmed: rate worked out under clause 29 general method, not clause 29A; required true.' },
-      seniorSecondary: { type: /** @type {const} */ ('boolean'), description: 'Required true when youngestChildAge is 16 to 18: child is a senior secondary school child (clause 29(3)).' },
+      seniorSecondary: { type: /** @type {const} */ ('boolean'), description: 'Required true when youngestChildAge is 16 to 18: child is a senior secondary school child (clause 29(3)). Age 18 qualifies only for a child who turned 18 between 1 January and 30 June of the income year and is in full-time secondary study (s 22B(1)(a)(i)).' },
       scopeConfirmed: { type: /** @type {const} */ ('boolean'), description: 'Confirmed: the stated scope holds; required true, false refuses.' },
     }, ['year', 'relationship', 'youngestChildAge', 'adjustedTaxableIncome', 'incomeSupport', 'grandparent', 'energySupplement', 'scopeConfirmed']),
     run(input) {

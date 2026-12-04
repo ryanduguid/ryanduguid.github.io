@@ -1,7 +1,7 @@
 <section class="business-calculator" id="ftb-part-b">
 <form method="dialog" class="calculator-split" data-calculator="ftb-part-b">
 <fieldset disabled><legend>Family details</legend><div class="form-grid">
-<label class="field" for="ftb-part-b-age">Youngest FTB child’s age on the last day of the income year (years)<input enterkeyhint="next" id="ftb-part-b-age" name="age" type="number" inputmode="numeric" min="0" max="18" step="1" value="4" required /></label>
+<label class="field" for="ftb-part-b-age">Youngest FTB child’s age on the last day of the income year (years; the age band must hold on every day of the income year)<input enterkeyhint="next" id="ftb-part-b-age" name="age" type="number" inputmode="numeric" min="0" max="18" step="1" value="4" required /></label>
 <div class="field"><label for="ftb-part-b-year">Income year</label><select name="year" id="ftb-part-b-year"><option value="2026-27" selected>2026-27</option><option value="2025-26">2025-26</option></select></div>
 <div class="field"><label for="ftb-part-b-relationship">Single or a couple</label><select name="relationship" id="ftb-part-b-relationship"><option value="single" selected>Single</option><option value="couple">Couple</option></select></div>
 <label class="field" for="ftb-part-b-income">Your adjusted taxable income (AUD)<input enterkeyhint="next" id="ftb-part-b-income" name="income" type="number" inputmode="decimal" min="0" max="1000000000000" step=".01" value="80000" required /></label>
@@ -16,7 +16,7 @@
 <div class="field"><label for="ftb-part-b-whole-year">Every FTB child was in full-time care all year (no shared care)</label><select name="whole-year" id="ftb-part-b-whole-year"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 <div class="field"><label for="ftb-part-b-no-plp">No parental leave pay was payable for any day of the year</label><select name="no-plp" id="ftb-part-b-no-plp"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 <div class="field"><label for="ftb-part-b-general-method">Worked out under the general method (clause 29, not clause 29A)</label><select name="general-method" id="ftb-part-b-general-method"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
-<div class="field"><label for="ftb-part-b-senior-secondary">If youngest child is 16 to 18: senior secondary school child</label><select name="senior-secondary" id="ftb-part-b-senior-secondary"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
+<div class="field"><label for="ftb-part-b-senior-secondary">If youngest child is 16 to 18: senior secondary school child (age 18 only if the child turned 18 between 1 January and 30 June and is in full-time secondary study, s 22B(1)(a)(i))</label><select name="senior-secondary" id="ftb-part-b-senior-secondary"><option value="yes" selected>Yes</option><option value="no">No</option></select></div>
 </div></fieldset>
 <button type="submit" class="button">Calculate</button></fieldset>
 <p class="field-note">Annual figures in AUD. Partner income applies when relationship is couple.</p>

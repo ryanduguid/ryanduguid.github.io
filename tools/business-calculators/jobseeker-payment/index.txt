@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 

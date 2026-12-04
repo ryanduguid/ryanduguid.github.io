@@ -227,7 +227,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 4 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
@@ -405,7 +405,7 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 Family details
 
-Youngest FTB child’s age on the last day of the income year (years)
+Youngest FTB child’s age on the last day of the income year (years; the age band must hold on every day of the income year)
 
 Income year 2026-27 2025-26
 
@@ -427,7 +427,7 @@ No parental leave pay was payable for any day of the year Yes No
 
 Worked out under the general method (clause 29, not clause 29A) Yes No
 
-If youngest child is 16 to 18: senior secondary school child Yes No
+If youngest child is 16 to 18: senior secondary school child (age 18 only if the child turned 18 between 1 January and 30 June and is in full-time secondary study, s 22B(1)(a)(i)) Yes No
 
 Calculate
 

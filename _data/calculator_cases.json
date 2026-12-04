@@ -2008,7 +2008,7 @@
     ]
   },
   "jobseeker-payment": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-04",
     "function": "jobseekerPayment",
     "example": "On {call.0.date}, a {call.0.situation=single:single} claimant with {call.0.ordinary_income} of own ordinary income a fortnight and {call.0.pharmaceutical_allowance=false:no pharmaceutical allowance} can receive {result.rate} of JobSeeker payment a fortnight. That is the maximum rate of {result.max_rate} less the ordinary income reduction of {result.ordinary_income_reduction}. That assumes the claimant {call.0.facts.qualified=true:qualifies on the ordinary adult Benefit Rate Calculator B rate}, {call.0.facts.no_working_credit=true:reduces no employment income by a working credit}, {call.0.facts.no_rent_assistance=true:gets no rent assistance}, {call.0.facts.assets_within_limit=true:holds assets within the limit with no waiting period or compensation}, {call.0.facts.no_adjustments=true:takes no pension supplement, advance deduction or remote area allowance} and {call.0.facts.energy_fortnightly=true:resides in Australia under pension age with energy supplement paid fortnightly}, and {call.0.partner=none:has no partner}.",
     "rows": [

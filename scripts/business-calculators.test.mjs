@@ -12914,7 +12914,7 @@ test('the thin capitalisation financial, JobSeeker, rent assistance and FTB Part
 test('JobSeeker offers the not_receiving partner only under Age Pension age and cites the income test page', () => {
   assert.match(jsHtml, /Aged 22 or over and under Age Pension age, not receiving a payment/);
   assert.match(jsHtml, /of Age Pension age and receiving no payment \(the \$1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age\)/);
-  assert.ok(jsHtml.includes('https://www.servicesaustralia.gov.au/income-test-for-jobseeker-payment'));
+  assert.match(jsHtml, /href="https:\/\/www\.servicesaustralia\.gov\.au\/income-test-for-jobseeker-payment"/);
   assert.throws(() => calculations.jobseekerPayment({ ...jsBase(), partner: 'age_pension_age' }),
     (error) => error.code === 'jobseeker_payment.partner_invalid' && /aged 22 or over and under Age Pension age/.test(error.message));
 });
