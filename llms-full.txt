@@ -85,9 +85,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Subcontractor ledger skills for construction and mining v0.8.2 30 November 2026
+- Subcontractor ledger skills for construction and mining v0.9.0 3 December 2026
+- Ozzit v3.9.0 1 December 2026
 - Aus Accounting MCP v0.14.0 30 November 2026
-- Workpaper Review Gate v1.1.0 25 November 2026
 
 ## Links
 
@@ -112,7 +112,7 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Subcontractor ledger skills for construction and mining v0.8.2: https://duguid.com.au/tools/subcontractor-ledgers/
+- Subcontractor ledger skills for construction and mining v0.9.0: https://duguid.com.au/tools/subcontractor-ledgers/
 - Aus Accounting MCP v0.14.0: https://duguid.com.au/tools/australian-tax-ai-agents/
 
 ---
@@ -426,7 +426,7 @@ Use Claude Code or Claude Desktop with a local stdio server. This server has no 
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.8.2 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.9.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -466,7 +466,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - released client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.6.0/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
+- Australian Accounting Skills v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
@@ -489,7 +489,7 @@ Source: https://duguid.com.au/evidence/
 
 Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.
 
-Last reviewed 1 December 2026.
+Last reviewed 4 December 2026.
 
 ## Results you can check
 
@@ -598,7 +598,7 @@ Install commands are under Adopt. The package, release, compatibility and licenc
 - Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.14.0).
 - payday-super-checker: PyPI, repository, releases, release records and Apache License 2.0 (v0.2.3).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and Apache License 2.0 (v0.2.2); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0).
-- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.8.2); Hardhat Ledger, releases and Apache License 2.0 (v0.8.2); TheWIPTally repository and Apache License 2.0 (v0.2.0).
+- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.9.0); Hardhat Ledger, releases and Apache License 2.0 (v0.9.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and MIT License (v0.1.15); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
@@ -723,7 +723,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - GNU Affero General Public License v3.0 or later (v1.0.0): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE
 - Australian Accounting Skills: https://github.com/ryanduguid/australian-accounting-skills
 - releases: https://github.com/ryanduguid/australian-accounting-skills/releases
-- Apache License 2.0 (v0.8.2): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.8.2/LICENSE
+- Apache License 2.0 (v0.9.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/LICENSE
 - TheWIPTally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
 - Apache License 2.0 (v0.2.0): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
@@ -3341,7 +3341,7 @@ Try an example Source code Last commit 25 November 2026
 
 ### Ozzit
 
-165 native Excel LAMBDA functions and 5 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
+179 native Excel LAMBDA functions and 6 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
 
 Delivery
 
@@ -4847,7 +4847,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.8.2, 30 November 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 1 December 2026.
+Current release australian-accounting-skills v0.9.0, 3 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 
@@ -4902,7 +4902,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The current release, v0.8.2, published on 30 November 2026, has 113 skills, still including these 10 workflows, under the Apache License 2.0; human-confirmed verdicts cover 95 of its 247 validation cards. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.4.0 installation under the Apache License 2.0 for v0.4.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The current release, v0.9.0, published on 3 December 2026, has 113 skills, still including these 10 workflows, under the Apache License 2.0; human-confirmed verdicts cover 95 of its 247 validation cards. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.4.0 installation under the Apache License 2.0 for v0.4.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -4933,9 +4933,9 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.8.2/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
@@ -5259,7 +5259,7 @@ Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
 Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and 148 tax and super worksheet kinds with the calculators executable.
 
-Current release aus-accounting-mcp v0.14.0, 30 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 1 December 2026.
+Current release aus-accounting-mcp v0.14.0, 30 November 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 
@@ -5410,7 +5410,7 @@ npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 
 The MCP install commands above are unpinned. uvx may reuse a cached environment or an already installed tool, so an unpinned command does not guarantee the latest release on every run. Upgrade deliberately, and check which version you are running before you compare a result with anything. The pinned command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
-The Skills commands pin the installer to version 1.5.22. The primary Skills installation uses the Apache-licensed v0.4.0 tag. The current Skills release is v0.8.2, published on 30 November 2026, with 113 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
+The Skills commands pin the installer to version 1.5.22. The primary Skills installation uses the Apache-licensed v0.4.0 tag. The current Skills release is v0.9.0, published on 3 December 2026, with 113 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
 aus-accounting-mcp is published on PyPI and from its source repository. Source on GitHub, PyPI and registry record. payday-super-checker is already on PyPI. The official Model Context Protocol registry lists this server as io.github.ryanduguid/aus-accounting.
 
@@ -5500,7 +5500,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
 - Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.4.0/LICENSE
-- v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
 - registry record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
 - PyPI: https://pypi.org/project/payday-super-checker/
@@ -5915,6 +5915,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+3 December 2026 | Subcontract ledger skills | v0.9.0
+1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
 25 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.13.0
@@ -6064,6 +6066,8 @@ Published 30 August 2026. Last reviewed 24 November 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
+- v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0
 - v0.8.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.1
@@ -22313,13 +22317,13 @@ Cite as Duguid, R. (2026). Lumbridge Services fictional cash flow case [Data set
 
 Source: https://duguid.com.au/tools/ozzit/
 
-> A free Excel workbook of 165 native LAMBDA functions and 5 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation.
+> A free Excel workbook of 179 native LAMBDA functions and 6 help tables for Australian modelling: GST, financial years, AASB 16 leases and amortisation.
 
 # Ozzit
 
-The Ozzit workbook holds 165 functions and 5 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
+The Ozzit workbook holds 179 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Current release Ozzit v3.8.0, 24 November 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 24 November 2026.
+Current release Ozzit v3.9.0, 1 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
 
 Delivery
 
@@ -22333,9 +22337,9 @@ Boundary
 
 Calculates only. The reviewer decides the accounting treatment and the tax position.
 
-Download Ozzit v3.8.0 Browse worked formulas
+Download Ozzit v3.9.0 Browse worked formulas
 
-XLSX, 553,054 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
+XLSX, 617,709 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
 
 ## Extract GST from $1,100
 
@@ -22351,11 +22355,11 @@ Assumes a wholly taxable, GST-inclusive amount at 10%. Read the workings, the Ex
 
 An Excel workbook, not a program. Open it, copy a function into your own model, and the formula travels with the file. Every definition is a native LAMBDA stored as a defined name, so the arithmetic stays inside the workbook where a reviewer can read it.
 
-The v3.8.0 workbook carries 170 named formulas: 165 LAMBDA functions and 5 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
+The v3.9.0 workbook carries 185 named formulas: 179 LAMBDA functions and 6 help tables that document them inside the workbook. Each module also ships an editable demonstration worksheet, and the formula source is published as plain text in the repository’s src/ folder and indexed in functions.csv.
 
 The Australian helpers cover GST addition and extraction with a 10% default rate, 1 July financial year labels, 5 ATO small business benchmark ratio helpers, modelling depreciation schedules and pools, AASB 16 lessee schedules and journals, PAYG withholding, hire purchase, CGT parcels, general income tax rates, Division 7A minimum repayments, margin scheme GST and FBT gross-up. The rest of the library is general financial modelling.
 
-Release v3.8.0 adds 14 functions (oz.LeaseJournalλ, oz.HPScheduleλ, oz.HPJournalλ, oz.FinanceCompareλ, oz.CGTParcelsλ, oz.NetCapitalGainλ, oz.IncomeTaxλ, oz.Div7AMinRepaymentλ, oz.MarginSchemeGSTλ, oz.FBTGrossUpλ, oz.LowValuePoolλ, oz.SmallBusinessPoolλ, oz.IndexFactorλ and oz.BulletLoanλ), moves Ryan Duguid’s original work to the Apache License 2.0 and adds native workbook_source and audit CLI commands.
+Release v3.9.0 adds 14 functions, including a Division 7A loan schedule, income test measures, discounted cash flow valuation and model checks. The Debt module now has its own help table, oz.AboutDebtλ.
 
 ## Who it is for and what it needs
 
@@ -22366,7 +22370,7 @@ What the workbook needs. Scroll sideways on small screens.
 Requires | Microsoft 365 or Excel 2024 or later, with LAMBDA and dynamic arrays
 Does not run in | LibreOffice and Excel versions before 2024, which cannot evaluate the functions
 Contains | No VBA, no macros, no add-in and no external link
-Licence | Apache License 2.0 for v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
+Licence | Apache License 2.0 for v3.9.0, v3.8.0 and v3.5.0. Releases v3.6.0 and v3.7.0 use the Ryan Duguid Public Attribution Licence 1.0. The workbooks in v3.2.0 to v3.4.2 use the MIT License.
 Author | Ryan Duguid. Built from scratch, with provenance recorded in the repository
 
 ## Ten worked formulas
@@ -22535,19 +22539,21 @@ Limits: One outflow of 1,000 followed by an inflow of 1,100 one year later. Othe
 
 Link to this example · Released formula source
 
-## All 170 named formulas
+## All 185 named formulas
 
-Each module below lists the names its source file defines in the v3.8.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
+Each module below lists the names its source file defines in the v3.9.0 workbook, with the released signature of each. Square brackets mark optional arguments. Each name links to its entry on a module page with its parameters, notes and worked examples: Dates, Essentials, Financial, Ratios, Utilities and Debt.
 
-Download the full v3.8.0 function index (CSV) for a one-line description of each, or read it on GitHub.
+Download the full v3.9.0 function index (CSV) for a one-line description of each, or read it on GitHub.
 
-### Financial, 66 named formulas
+### Financial, 78 named formulas
 
 - oz.AboutFinancialλ
+- oz.AgeDebtorsλ(Amounts, DueDates, AsAt, [Debtors], [Days])
 - oz.Allocateλ(Amounts, [FromInterval], [ToInterval])
 - oz.Amortiseλ( Principals, APRs, Terms, StartDates, [Timeline], [FinalPeriodEnd])
 - oz.AmortiseλDV
 - oz.AnnualRateλ(PeriodRate, [PeriodsPerYear])
+- oz.BalancingAdjustmentλ(TerminationValue, AdjustableValue, [SumOfReductions], [TotalDecline])
 - oz.BulletLoanλ(Principal, Rates, [CashInterest])
 - oz.CGTParcelsλ(Parcels, Sales)
 - oz.CorkScrewReversalλ( Opening, ReversalFlags, Flow1, [Flow2], [Flow3], [Flow4])
@@ -22560,9 +22566,14 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.DayCountRateλ(Timeline, APR, [Convention], [EndDates])
 - oz.Depreciateλ(InitialValues, InServiceDates, LifeInYears, Timeline, [SalvageValues], [DisposalDates], [DisposalCosts], [Methods], [Factors])
 - oz.DepreciateλDV
+- oz.DifferenceCheckλ(Difference, [Amounts], [Tolerance])
 - oz.DiminishingValueλ(Cost, Life)
 - oz.Div7AMinRepaymentλ(OpeningBalance, BenchmarkRate, RemainingTerm)
+- oz.Div7AScheduleλ(LoanAmount, LoanYear, Term, [Repayments], [LodgmentDay], [Rates])
+- oz.Division296Projectionλ(TotalSuperEarnings, OpeningBalance, ClosingBalance, IncomeYear, [DecemberCPI], [BaseCPI])
+- oz.Division296Taxλ(TotalSuperEarnings, TotalSuperBalance, IncomeYear)
 - oz.FBTGrossUpλ(TaxableValues, Type)
+- oz.FCFFBridgeλ(EBIT, TaxRate, Depreciation, CapitalExpenditure, WorkingCapitalChange)
 - oz.FilterContainsλ( ArrayToFilter, FilterByArray, FilterByText, [IgnoreCase?] )
 - oz.FinanceCompareλ(CashFlows, DiscountRate, [PeriodsPerYear], [Labels])
 - oz.GSTAddλ(Amounts, [Rate])
@@ -22571,6 +22582,7 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.HPScheduleλ(Financed, AnnualRate, Periods, [PeriodsPerYear], [InAdvance], [Balloon])
 - oz.IRRλ( Values, Dates)
 - oz.IncomeTaxλ(TaxableIncome, IncomeYear, [Resident])
+- oz.IncomeTestλ(Measure, Components, IncomeYear)
 - oz.IndexFactorλ(Rates, [Periods])
 - oz.IntOnIntλ( Principal, Rate)
 - oz.LabelAmortiseλ(LoanNames, [LoanAmounts], [LoanAPRs], [LoanTerms])
@@ -22581,6 +22593,7 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.LeaseScheduleλ(Payments, Rate, [InAdvance])
 - oz.LevelPaymentλ(Principal, Rates, [Balloon])
 - oz.LowValuePoolλ(OpeningBalance, LowCostAssets, [LowValueAssets], [TerminationValues])
+- oz.LumpSumArrearsOffsetλ(TaxableIncome, IncomeYear, AccrualYears, Arrears, AccrualIncomes, [NormalTaxableIncome], [AccrualNormalIncomes])
 - oz.MarginSchemeGSTλ(Consideration, MarginBase)
 - oz.Movementλ( [BeginningValues], Values)
 - oz.NetCapitalGainλ(IncomeYear, Gains, [Discountable], [Losses], [PriorLosses], [Entity])
@@ -22589,6 +22602,7 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.PeriodRateλ(AnnualRate, [PeriodsPerYear])
 - oz.PeriodStartλ(AnyPeriodStart, MonthsPerPeriod, DateOfInterest)
 - oz.PrimeCostλ(Cost, Life)
+- oz.ProfitAllocationλ(Returned, Entitlement, TaxPaid, [Benchmark], [Remuneration])
 - oz.ROUScheduleλ(Cost, Periods)
 - oz.RangeToDAλ( Cell, [Rows], [Columns])
 - oz.Reversalλ( [OpeningValue], RowToReverse)
@@ -22598,6 +22612,7 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.RollingSumλ( Values, Size)
 - oz.SLNλ(Cost, Salvage, Life)
 - oz.SYDλ(Cost, Salvage, Life)
+- oz.SensitivityGridλ(Calculation, RowValues, ColumnValues)
 - oz.SmallBusinessPoolλ(OpeningBalance, Additions, [CostAdditions], [TerminationValues])
 - oz.SumAmortiseλ(AmortisationSchedule)
 - oz.SumContainsλ(ValuesToFilter, ValueLabels, FilterByText, [IgnoreCase?])
@@ -22608,6 +22623,7 @@ Download the full v3.8.0 function index (CSV) for a one-line description of each
 - oz.VDBλ(Cost, Salvage, Life, [Factor], [No_Switch])
 - oz.VariancePctλ(Actual, Budget, [Type])
 - oz.Varianceλ(Actual, Budget, [Type])
+- oz.WACCλ(EquityValue, DebtValue, RiskFreeRate, Beta, EquityRiskPremium, CostOfDebt, TaxRate)
 - oz.YearToDateλ(Values, Dates, AsAt, [StartMonth])
 
 Released Financial source
@@ -22665,6 +22681,52 @@ Released Financial source
 
 Released Ratios source
 
+### Essentials, 18 named formulas
+
+- oz.AboutEssentialsλ
+- oz.AvgColsλ( Array)
+- oz.AvgRowsλ( Array)
+- oz.CheckRollUpλ(Checks, [Labels], [Tolerance])
+- oz.CountAColsλ( Array )
+- oz.CountARowsλ( Array)
+- oz.CountColsλ( Array)
+- oz.CountCλ( Text, Characters)
+- oz.CountRowsλ( Array)
+- oz.IsBetweenEλ( Value, Low, Hi, [Inclusive])
+- oz.IsInListλ( Value, List)
+- oz.MaxColsλ( Array)
+- oz.MaxRowsλ( Array)
+- oz.MinColsλ( Array)
+- oz.MinRowsλ( Array)
+- oz.RangeToDAEλ(Range, [Rows], [Columns])
+- oz.SumColsλ( Array)
+- oz.SumRowsλ( Array)
+
+Released Essentials source
+
+### Utilities, 18 named formulas
+
+- oz.AboutUtilitiesλ
+- oz.AvgColsUλ( Array)
+- oz.AvgRowsUλ( Array)
+- oz.CheckRollUpUλ(Checks, [Labels], [Tolerance])
+- oz.CountAColsUλ( Array )
+- oz.CountARowsUλ( Array)
+- oz.CountCUλ( Text, Characters)
+- oz.CountColsUλ( Array)
+- oz.CountRowsUλ( Array)
+- oz.IsBetweenUλ( Value, Low, Hi, [Inclusive])
+- oz.IsInListUλ( Value, List)
+- oz.MaxColsUλ( Array)
+- oz.MaxRowsUλ( Array)
+- oz.MinColsUλ( Array)
+- oz.MinRowsUλ( Array)
+- oz.RangeToDAUλ(Range, [Rows], [Columns])
+- oz.SumColsUλ( Array)
+- oz.SumRowsUλ( Array)
+
+Released Utilities source
+
 ### Dates, 17 named formulas
 
 - oz.AboutDatesλ
@@ -22687,52 +22749,9 @@ Released Ratios source
 
 Released Dates source
 
-### Essentials, 17 named formulas
+### Debt, 6 named formulas
 
-- oz.AboutEssentialsλ
-- oz.AvgColsλ( Array)
-- oz.AvgRowsλ( Array)
-- oz.CountAColsλ( Array )
-- oz.CountARowsλ( Array)
-- oz.CountColsλ( Array)
-- oz.CountCλ( Text, Characters)
-- oz.CountRowsλ( Array)
-- oz.IsBetweenEλ( Value, Low, Hi, [Inclusive])
-- oz.IsInListλ( Value, List)
-- oz.MaxColsλ( Array)
-- oz.MaxRowsλ( Array)
-- oz.MinColsλ( Array)
-- oz.MinRowsλ( Array)
-- oz.RangeToDAEλ(Range, [Rows], [Columns])
-- oz.SumColsλ( Array)
-- oz.SumRowsλ( Array)
-
-Released Essentials source
-
-### Utilities, 17 named formulas
-
-- oz.AboutUtilitiesλ
-- oz.AvgColsUλ( Array)
-- oz.AvgRowsUλ( Array)
-- oz.CountAColsUλ( Array )
-- oz.CountARowsUλ( Array)
-- oz.CountCUλ( Text, Characters)
-- oz.CountColsUλ( Array)
-- oz.CountRowsUλ( Array)
-- oz.IsBetweenUλ( Value, Low, Hi, [Inclusive])
-- oz.IsInListUλ( Value, List)
-- oz.MaxColsUλ( Array)
-- oz.MaxRowsUλ( Array)
-- oz.MinColsUλ( Array)
-- oz.MinRowsUλ( Array)
-- oz.RangeToDAUλ(Range, [Rows], [Columns])
-- oz.SumColsUλ( Array)
-- oz.SumRowsUλ( Array)
-
-Released Utilities source
-
-### Debt, 5 named formulas
-
+- oz.AboutDebtλ
 - oz.AmortiseBλ(Principal, APR, Term, ModelPeriods, [StartPeriod], [MonthsPerPeriod])
 - oz.DebtSculptFixedλ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod])
 - oz.DebtSculptVariableLRVλ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates])
@@ -22759,24 +22778,24 @@ The 15 November 2026 native Excel record evaluates this formula against the exac
 
 ## Download and use it
 
-For an older workbook, check the licence at its tag. The v3.8.0 README describes releases through v3.4.2 as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
+For an older workbook, check the licence at its tag. The v3.9.0 README describes releases through v3.4.2 as MIT. The v3.1.0 grant covers the tooling and documentation and excludes the workbook and formula sources. The v3.2.0 grant explicitly includes them.
 
 Needs Microsoft 365 or Excel 2024 or later. Nothing is installed for the workbook alone, or install the workbook and CLI via Homebrew.
 
-- Download the v3.8.0 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
+- Download the v3.9.0 workbook under the Apache License 2.0. The release page also publishes SHA256SUMS, a provenance record and a Sigstore attestation bundle.
 - Or install via the Homebrew tap: brew tap ryanduguid/tap && brew install ozzit (installs the ozzit CLI and places ozzit.xlsx, oz.txt and functions.csv under $(brew --prefix)/share/ozzit).
-- Check the file before you trust it: the v3.8.0 asset is 553,054 bytes with SHA-256 6395c321ec12a1c77ae5a62c79cb9784f3bf99a408b8c1f97df278d15b13499a.
+- Check the file before you trust it: the v3.9.0 asset is 617,709 bytes with SHA-256 be222526c8896058fd0ab8bbe7b7e4f69b3cd0d24c15a101937c5289c9e1a439.
 - Read the source, guides and changelog, or start with the guide to opening the workbook and copying functions.
 
-To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.8.0 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
+To use a function in your own file, copy the cell that calls it, or copy the definition from the workbook’s name manager into your model. The copied definition travels with your workbook under the licence for the Ozzit release you copied. Cite the library with the metadata in the v3.9.0 CITATION.cff, which names the release this page documents. The default branch may already carry a later version.
 
 ## Release verification
 
-Release v3.8.0 was built from a signed tag. Its provenance record lists the static gates it passed:
+Release v3.9.0 was built from a signed tag. Its provenance record lists the static gates it passed:
 
-- The published formula source reproduced all 170 named formulas in the workbook.
-- All 170 rows of the function index matched the workbook and the source modules.
-- All 162 signatures, parameter tables and example blocks described their own function.
+- The published formula source reproduced all 185 named formulas in the workbook.
+- All 185 rows of the function index matched the workbook and the source modules.
+- All 176 signatures, parameter tables and example blocks described their own function.
 
 The repository’s release process requires a native Excel run before publication to recalculate formulas, run assertions and check cached values. The published provenance records the static checks. On 15 November 2026 the ten worked formulas above returned the same results against the v3.6.0 workbook as against v3.5.0.
 
@@ -22798,7 +22817,7 @@ The functions calculate; a person decides the accounting treatment and signs off
 
 ### What is Ozzit?
 
-An Excel workbook containing 165 native LAMBDA functions and 5 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency.
+An Excel workbook containing 179 native LAMBDA functions and 6 help tables for financial modelling under Australian conventions, published free under the Apache License 2.0. It has no add-in, macro or external dependency.
 
 ### Which Excel versions can run it?
 
@@ -22806,11 +22825,11 @@ Microsoft 365 or Excel 2024 or later, which support LAMBDA and dynamic arrays. L
 
 ### Does Ozzit calculate Australian tax?
 
-Ozzit applies 10% GST by default, labels Australian financial years, calculates PAYG withholding from supplied coefficients, and from v3.8.0 covers general-rate income tax (2024-25 to 2026-27), Division 7A minimum repayments, CGT parcels, margin scheme GST, FBT gross-up and depreciation pools. It leaves out the Medicare levy, tax offsets and tax advice.
+Ozzit includes GST, PAYG withholding, general-rate income tax, Division 7A loan schedules, CGT parcels, margin scheme GST, FBT gross-up and depreciation pools. Each function’s help states its inputs and limits.
 
 ### Where do I get the current release?
 
-Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (published 24 November 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
+Download Ozzit v3.9.0 from the GitHub release page or the Homebrew tap (published 1 December 2026). The release includes ozzit.xlsx, SHA256SUMS, a provenance record and a Sigstore attestation bundle. Compare the downloaded workbook’s SHA-256 with the published value before use.
 
 ## Related
 
@@ -22822,21 +22841,20 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 
 ## Links
 
-- v3.8.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.8.0
+- v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/LICENSE
-- Download Ozzit v3.8.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.8.0/ozzit.xlsx
+- Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/LICENSE
+- Download Ozzit v3.9.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/ozzit.xlsx
 - Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
-- oz.LeaseJournal λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-leasejournal
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE
 - Read the inputs and raw results: https://duguid.com.au/assets/ozzit-reference-v3.6.0.json
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstextract
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Financial.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Financial.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-gstadd
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-financialyear
-- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Dates.txt
+- Released formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Dates.txt
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-primecost
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-diminishingvalue
 - Link to this example: https://duguid.com.au/tools/ozzit/#fn-amortise
@@ -22850,13 +22868,15 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - Ratios: https://duguid.com.au/tools/ozzit/functions/ratios/
 - Utilities: https://duguid.com.au/tools/ozzit/functions/utilities/
 - Debt: https://duguid.com.au/tools/ozzit/functions/debt/
-- Download the full v3.8.0 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.8.0.csv
-- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/functions.csv
+- Download the full v3.9.0 function index (CSV): https://duguid.com.au/assets/ozzit-functions-v3.9.0.csv
+- read it on GitHub: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/functions.csv
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
+- oz.AgeDebtors λ (Amounts, DueDates, AsAt, [Debtors], [Days]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-agedebtors
 - oz.Allocate λ (Amounts, [FromInterval], [ToInterval]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-allocate
 - oz.Amortise λ ( Principals, APRs, Terms, StartDates, [Timeline], [FinalPeriodEnd]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-amortise
 - oz.Amortise λ DV: https://duguid.com.au/tools/ozzit/functions/financial/#oz-amortisedv
 - oz.AnnualRate λ (PeriodRate, [PeriodsPerYear]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-annualrate
+- oz.BalancingAdjustment λ (TerminationValue, AdjustableValue, [SumOfReductions], [TotalDecline]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-balancingadjustment
 - oz.BulletLoan λ (Principal, Rates, [CashInterest]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-bulletloan
 - oz.CGTParcels λ (Parcels, Sales): https://duguid.com.au/tools/ozzit/functions/financial/#oz-cgtparcels
 - oz.CorkScrewReversal λ ( Opening, ReversalFlags, Flow1, [Flow2], [Flow3], [Flow4]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-corkscrewreversal
@@ -22869,9 +22889,14 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.DayCountRate λ (Timeline, APR, [Convention], [EndDates]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-daycountrate
 - oz.Depreciate λ (InitialValues, InServiceDates, LifeInYears, Timeline, [SalvageValues], [DisposalDates], [DisposalCosts], [Methods], [Factors]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-depreciate
 - oz.Depreciate λ DV: https://duguid.com.au/tools/ozzit/functions/financial/#oz-depreciatedv
+- oz.DifferenceCheck λ (Difference, [Amounts], [Tolerance]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-differencecheck
 - oz.DiminishingValue λ (Cost, Life): https://duguid.com.au/tools/ozzit/functions/financial/#oz-diminishingvalue
 - oz.Div7AMinRepayment λ (OpeningBalance, BenchmarkRate, RemainingTerm): https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aminrepayment
+- oz.Div7ASchedule λ (LoanAmount, LoanYear, Term, [Repayments], [LodgmentDay], [Rates]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aschedule
+- oz.Division296Projection λ (TotalSuperEarnings, OpeningBalance, ClosingBalance, IncomeYear, [DecemberCPI], [BaseCPI]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-division296projection
+- oz.Division296Tax λ (TotalSuperEarnings, TotalSuperBalance, IncomeYear): https://duguid.com.au/tools/ozzit/functions/financial/#oz-division296tax
 - oz.FBTGrossUp λ (TaxableValues, Type): https://duguid.com.au/tools/ozzit/functions/financial/#oz-fbtgrossup
+- oz.FCFFBridge λ (EBIT, TaxRate, Depreciation, CapitalExpenditure, WorkingCapitalChange): https://duguid.com.au/tools/ozzit/functions/financial/#oz-fcffbridge
 - oz.FilterContains λ ( ArrayToFilter, FilterByArray, FilterByText, [IgnoreCase?] ): https://duguid.com.au/tools/ozzit/functions/financial/#oz-filtercontains
 - oz.FinanceCompare λ (CashFlows, DiscountRate, [PeriodsPerYear], [Labels]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-financecompare
 - oz.GSTAdd λ (Amounts, [Rate]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-gstadd
@@ -22880,15 +22905,18 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.HPSchedule λ (Financed, AnnualRate, Periods, [PeriodsPerYear], [InAdvance], [Balloon]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-hpschedule
 - oz.IRR λ ( Values, Dates): https://duguid.com.au/tools/ozzit/functions/financial/#oz-irr
 - oz.IncomeTax λ (TaxableIncome, IncomeYear, [Resident]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-incometax
+- oz.IncomeTest λ (Measure, Components, IncomeYear): https://duguid.com.au/tools/ozzit/functions/financial/#oz-incometest
 - oz.IndexFactor λ (Rates, [Periods]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-indexfactor
 - oz.IntOnInt λ ( Principal, Rate): https://duguid.com.au/tools/ozzit/functions/financial/#oz-intonint
 - oz.LabelAmortise λ (LoanNames, [LoanAmounts], [LoanAPRs], [LoanTerms]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-labelamortise
 - oz.LabelDepreciate λ ( AssetNames): https://duguid.com.au/tools/ozzit/functions/financial/#oz-labeldepreciate
+- oz.LeaseJournal λ (LeaseSchedule, ROUSchedule, [Accounts]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-leasejournal
 - oz.LeaseLiability λ (Payments, Rate, [InAdvance]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-leaseliability
 - oz.LeaseRemeasure λ (RevisedPayments, Rate, CarryingLiability, CarryingROU, [InAdvance]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-leaseremeasure
 - oz.LeaseSchedule λ (Payments, Rate, [InAdvance]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-leaseschedule
 - oz.LevelPayment λ (Principal, Rates, [Balloon]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-levelpayment
 - oz.LowValuePool λ (OpeningBalance, LowCostAssets, [LowValueAssets], [TerminationValues]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-lowvaluepool
+- oz.LumpSumArrearsOffset λ (TaxableIncome, IncomeYear, AccrualYears, Arrears, AccrualIncomes, [NormalTaxableIncome], [AccrualNormalIncomes]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-lumpsumarrearsoffset
 - oz.MarginSchemeGST λ (Consideration, MarginBase): https://duguid.com.au/tools/ozzit/functions/financial/#oz-marginschemegst
 - oz.Movement λ ( [BeginningValues], Values): https://duguid.com.au/tools/ozzit/functions/financial/#oz-movement
 - oz.NetCapitalGain λ (IncomeYear, Gains, [Discountable], [Losses], [PriorLosses], [Entity]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-netcapitalgain
@@ -22897,6 +22925,7 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.PeriodRate λ (AnnualRate, [PeriodsPerYear]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-periodrate
 - oz.PeriodStart λ (AnyPeriodStart, MonthsPerPeriod, DateOfInterest): https://duguid.com.au/tools/ozzit/functions/financial/#oz-periodstart
 - oz.PrimeCost λ (Cost, Life): https://duguid.com.au/tools/ozzit/functions/financial/#oz-primecost
+- oz.ProfitAllocation λ (Returned, Entitlement, TaxPaid, [Benchmark], [Remuneration]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-profitallocation
 - oz.ROUSchedule λ (Cost, Periods): https://duguid.com.au/tools/ozzit/functions/financial/#oz-rouschedule
 - oz.RangeToDA λ ( Cell, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-rangetoda
 - oz.Reversal λ ( [OpeningValue], RowToReverse): https://duguid.com.au/tools/ozzit/functions/financial/#oz-reversal
@@ -22906,6 +22935,7 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.RollingSum λ ( Values, Size): https://duguid.com.au/tools/ozzit/functions/financial/#oz-rollingsum
 - oz.SLN λ (Cost, Salvage, Life): https://duguid.com.au/tools/ozzit/functions/financial/#oz-sln
 - oz.SYD λ (Cost, Salvage, Life): https://duguid.com.au/tools/ozzit/functions/financial/#oz-syd
+- oz.SensitivityGrid λ (Calculation, RowValues, ColumnValues): https://duguid.com.au/tools/ozzit/functions/financial/#oz-sensitivitygrid
 - oz.SmallBusinessPool λ (OpeningBalance, Additions, [CostAdditions], [TerminationValues]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-smallbusinesspool
 - oz.SumAmortise λ (AmortisationSchedule): https://duguid.com.au/tools/ozzit/functions/financial/#oz-sumamortise
 - oz.SumContains λ (ValuesToFilter, ValueLabels, FilterByText, [IgnoreCase?]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-sumcontains
@@ -22916,6 +22946,7 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.VDB λ (Cost, Salvage, Life, [Factor], [No_Switch]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-vdb
 - oz.VariancePct λ (Actual, Budget, [Type]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-variancepct
 - oz.Variance λ (Actual, Budget, [Type]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-variance
+- oz.WACC λ (EquityValue, DebtValue, RiskFreeRate, Beta, EquityRiskPremium, CostOfDebt, TaxRate): https://duguid.com.au/tools/ozzit/functions/financial/#oz-wacc
 - oz.YearToDate λ (Values, Dates, AsAt, [StartMonth]): https://duguid.com.au/tools/ozzit/functions/financial/#oz-yeartodate
 - oz.ATOBenchmarkRatio λ (Amount, Turnover): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-atobenchmarkratio
 - oz.ATOCostOfSalesRatio λ (CostOfSales, Turnover, [IncludedWages]): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-atocostofsalesratio
@@ -22965,7 +22996,45 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.RetentionRatio λ ( RetainedEarnings, NetIncome ): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-retentionratio
 - oz.WIPDays λ (WIP, RelatedFlow, [Days]): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-wipdays
 - oz.WorkingCapitalTurnoverRatio λ ( NetAnnualSales, WorkingCapital): https://duguid.com.au/tools/ozzit/functions/ratios/#oz-workingcapitalturnoverratio
-- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Ratios.txt
+- Released Ratios source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Ratios.txt
+- oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
+- oz.AvgCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgcols
+- oz.AvgRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgrows
+- oz.CheckRollUp λ (Checks, [Labels], [Tolerance]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-checkrollup
+- oz.CountACols λ ( Array ): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countacols
+- oz.CountARows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countarows
+- oz.CountCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countcols
+- oz.CountC λ ( Text, Characters): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countc
+- oz.CountRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countrows
+- oz.IsBetweenE λ ( Value, Low, Hi, [Inclusive]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isbetweene
+- oz.IsInList λ ( Value, List): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isinlist
+- oz.MaxCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-maxcols
+- oz.MaxRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-maxrows
+- oz.MinCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-mincols
+- oz.MinRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-minrows
+- oz.RangeToDAE λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-rangetodae
+- oz.SumCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumcols
+- oz.SumRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumrows
+- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Essentials.txt
+- oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
+- oz.AvgColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgcolsu
+- oz.AvgRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgrowsu
+- oz.CheckRollUpU λ (Checks, [Labels], [Tolerance]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-checkrollupu
+- oz.CountAColsU λ ( Array ): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countacolsu
+- oz.CountARowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countarowsu
+- oz.CountCU λ ( Text, Characters): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcu
+- oz.CountColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcolsu
+- oz.CountRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countrowsu
+- oz.IsBetweenU λ ( Value, Low, Hi, [Inclusive]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isbetweenu
+- oz.IsInListU λ ( Value, List): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isinlistu
+- oz.MaxColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-maxcolsu
+- oz.MaxRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-maxrowsu
+- oz.MinColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-mincolsu
+- oz.MinRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-minrowsu
+- oz.RangeToDAU λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
+- oz.SumColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumcolsu
+- oz.SumRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumrowsu
+- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Utilities.txt
 - oz.AboutDates λ: https://duguid.com.au/tools/ozzit/functions/dates/#oz-aboutdates
 - oz.CountDOW λ (Starts, Ends, DayOfWeek): https://duguid.com.au/tools/ozzit/functions/dates/#oz-countdow
 - oz.DateDif λ (StartDate, EndDate, [Unit]): https://duguid.com.au/tools/ozzit/functions/dates/#oz-datedif
@@ -22983,58 +23052,23 @@ Download Ozzit v3.8.0 from the GitHub release page or the Homebrew tap (publishe
 - oz.ScheduleValuesByItems λ (PeriodStarts, PeriodEnds, ItemFilter, ItemList, EffectiveList, ValueList): https://duguid.com.au/tools/ozzit/functions/dates/#oz-schedulevaluesbyitems
 - oz.ScheduleValues λ (PeriodStarts, PeriodEnds, Values, EffectiveDates): https://duguid.com.au/tools/ozzit/functions/dates/#oz-schedulevalues
 - oz.Timeline λ (StartDate, Periods, Interval, PeriodStarts?): https://duguid.com.au/tools/ozzit/functions/dates/#oz-timeline
-- oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
-- oz.AvgCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgcols
-- oz.AvgRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-avgrows
-- oz.CountACols λ ( Array ): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countacols
-- oz.CountARows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countarows
-- oz.CountCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countcols
-- oz.CountC λ ( Text, Characters): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countc
-- oz.CountRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countrows
-- oz.IsBetweenE λ ( Value, Low, Hi, [Inclusive]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isbetweene
-- oz.IsInList λ ( Value, List): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isinlist
-- oz.MaxCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-maxcols
-- oz.MaxRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-maxrows
-- oz.MinCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-mincols
-- oz.MinRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-minrows
-- oz.RangeToDAE λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-rangetodae
-- oz.SumCols λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumcols
-- oz.SumRows λ ( Array): https://duguid.com.au/tools/ozzit/functions/essentials/#oz-sumrows
-- Released Essentials source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Essentials.txt
-- oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
-- oz.AvgColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgcolsu
-- oz.AvgRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-avgrowsu
-- oz.CountAColsU λ ( Array ): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countacolsu
-- oz.CountARowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countarowsu
-- oz.CountCU λ ( Text, Characters): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcu
-- oz.CountColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcolsu
-- oz.CountRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countrowsu
-- oz.IsBetweenU λ ( Value, Low, Hi, [Inclusive]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isbetweenu
-- oz.IsInListU λ ( Value, List): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isinlistu
-- oz.MaxColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-maxcolsu
-- oz.MaxRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-maxrowsu
-- oz.MinColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-mincolsu
-- oz.MinRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-minrowsu
-- oz.RangeToDAU λ (Range, [Rows], [Columns]): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
-- oz.SumColsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumcolsu
-- oz.SumRowsU λ ( Array): https://duguid.com.au/tools/ozzit/functions/utilities/#oz-sumrowsu
-- Released Utilities source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Utilities.txt
+- oz.AboutDebt λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-aboutdebt
 - oz.AmortiseB λ (Principal, APR, Term, ModelPeriods, [StartPeriod], [MonthsPerPeriod]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-amortiseb
 - oz.DebtSculptFixed λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptfixed
 - oz.DebtSculptVariableLRV λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariablelrv
 - oz.DebtSculptVariable λ ([OpeningBalance], Debt, CFADS, DSCR, APR, [MonthsPerPeriod], [PeriodRates]): https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariable
 - oz.InterestLRV λ (CFADS, DSCR, Principal, InterestRate): https://duguid.com.au/tools/ozzit/functions/debt/#oz-interestlrv
-- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Debt.txt
+- Released Debt source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Debt.txt
 - historical v3.2.0 screenshot record: https://github.com/ryanduguid/Ozzit/blob/v3.6.0/docs/native-gst-capture.md
-- v3.8.0 README: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/README.md
+- v3.9.0 README: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/README.md
 - v3.1.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.1.0/ATTRIBUTION.md
 - v3.2.0 grant: https://github.com/ryanduguid/Ozzit/blob/v3.2.0/ATTRIBUTION.md
 - Homebrew tap: https://github.com/ryanduguid/homebrew-tap
 - Read the source, guides and changelog: https://github.com/ryanduguid/Ozzit
-- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/docs/workbook-use.md
-- the v3.8.0 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/CITATION.cff
-- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.8.0/provenance.json
-- release process: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/RELEASING.md
+- guide to opening the workbook and copying functions: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/docs/workbook-use.md
+- the v3.9.0 CITATION.cff: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/CITATION.cff
+- provenance record: https://github.com/ryanduguid/Ozzit/releases/download/v3.9.0/provenance.json
+- release process: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/RELEASING.md
 - Profit vs cash flow: an Australian Excel worked example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - Browser calculators, nothing to install: https://duguid.com.au/tools/business-calculators/
 - Construction WIP schedule: https://duguid.com.au/tools/wip-schedule/
@@ -23053,7 +23087,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/dates/
 
 The 17 Dates formulas cover periods, timelines, schedules, overlaps and Australian financial year labels. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Dates formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Dates formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -23061,7 +23095,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 17 functions
 
@@ -23686,7 +23720,7 @@ The workbook help shows 1.
 
 ## Links
 
-- Dates formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Dates.txt
+- Dates formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Dates.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutDates λ: https://duguid.com.au/tools/ozzit/functions/dates/#oz-aboutdates
@@ -23719,13 +23753,13 @@ The workbook help shows 1.
 
 Source: https://duguid.com.au/tools/ozzit/functions/essentials/
 
-> Parameters and worked examples for 17 Ozzit Essentials Excel LAMBDA functions: row and column totals, averages, counts and range conversion for dynamic arrays.
+> Parameters and worked examples for 18 Ozzit Essentials Excel LAMBDA functions: row and column totals, averages, counts and range conversion for dynamic arrays.
 
 # Ozzit Essentials functions
 
-The 17 Essentials formulas cover row and column totals, averages, counts and range conversion for dynamic arrays. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 18 Essentials formulas cover row and column totals, averages, counts and range conversion for dynamic arrays. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Essentials formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Essentials formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -23733,9 +23767,9 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 17 functions
+## All 18 functions
 
 - oz.AboutEssentialsλ
 - oz.CountCλ
@@ -23753,6 +23787,7 @@ The text below is the help each function carries in the v3.8.0 workbook. The wor
 - oz.CountColsλ
 - oz.IsBetweenEλ
 - oz.IsInListλ
+- oz.CheckRollUpλ
 - oz.RangeToDAEλ
 
 ### oz.AboutEssentialsλ
@@ -24091,6 +24126,42 @@ The workbook help shows TRUE.
 
 Previous name: nabla.e.IsInListλ.
 
+### oz.CheckRollUpλ
+
+oz.CheckRollUpλ(Checks, [Labels], [Tolerance])
+
+Rolls a model's check results up into one status: OK with the number checked, or FAIL with the number failing and the first failing label
+
+Roll check results up into one status for a banner or summary cell.
+
+Note: Each cell of Checks is one check result. TRUE passes and FALSE fails. A number is a difference: it passes when its size is at most Tolerance and fails above it. An error or any other text fails. Blank cells and empty text are not checks. Returns one text value: OK and the number of checks when every check passes, or FAIL, the number failing, the number checked and the label of the first failure, reading across each row in turn. Without Labels, or with a blank label, the failure is named by its position in that order. A range with no check result fails, so an empty roll-up never reads as OK.
+
+Parameters:
+
+Checks (required)
+
+A row, column or grid of check results.
+
+Labels (optional)
+
+A label for each check, the same shape as Checks.
+
+Tolerance (optional)
+
+The largest difference that passes, 0 or more. Defaults to 0.
+
+```
+=oz.CheckRollUpλ({TRUE,0,0.004}, {"Balance","Cash","GST"}, 0.005)
+```
+
+The workbook help shows OK: 3 checks pass.
+
+```
+=oz.CheckRollUpλ({TRUE,FALSE,12.5}, {"Balance","Cash","GST"})
+```
+
+The workbook help shows FAIL: 2 of 3 checks fail, first: Cash.
+
 ### oz.RangeToDAEλ
 
 oz.RangeToDAEλ(Range, [Rows], [Columns])
@@ -24132,7 +24203,7 @@ Previous name: nabla.e.RangeToDAλ.
 
 ## Links
 
-- Essentials formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Essentials.txt
+- Essentials formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Essentials.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutEssentials λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-aboutessentials
@@ -24151,6 +24222,7 @@ Previous name: nabla.e.RangeToDAλ.
 - oz.CountCols λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-countcols
 - oz.IsBetweenE λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isbetweene
 - oz.IsInList λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-isinlist
+- oz.CheckRollUp λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-checkrollup
 - oz.RangeToDAE λ: https://duguid.com.au/tools/ozzit/functions/essentials/#oz-rangetodae
 - Ozzit Dates functions: https://duguid.com.au/tools/ozzit/functions/dates/
 - Ozzit Financial functions: https://duguid.com.au/tools/ozzit/functions/financial/
@@ -24165,13 +24237,13 @@ Previous name: nabla.e.RangeToDAλ.
 
 Source: https://duguid.com.au/tools/ozzit/functions/financial/
 
-> Parameters and worked examples for 66 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.
+> Parameters and worked examples for 78 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.
 
 # Ozzit Financial functions
 
-The 66 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 78 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Financial formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Financial formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -24179,9 +24251,9 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 66 functions
+## All 78 functions
 
 - oz.AboutFinancialλ
 - oz.Corkscrewλ
@@ -24229,6 +24301,16 @@ The text below is the help each function carries in the v3.8.0 workbook. The wor
 - oz.Varianceλ
 - oz.VariancePctλ
 - oz.YearToDateλ
+- oz.IncomeTestλ
+- oz.LumpSumArrearsOffsetλ
+- oz.Division296Taxλ
+- oz.Division296Projectionλ
+- oz.BalancingAdjustmentλ
+- oz.AgeDebtorsλ
+- oz.DifferenceCheckλ
+- oz.FCFFBridgeλ
+- oz.WACCλ
+- oz.SensitivityGridλ
 - oz.IndexFactorλ
 - oz.BulletLoanλ
 - oz.LowValuePoolλ
@@ -24236,7 +24318,9 @@ The text below is the help each function carries in the v3.8.0 workbook. The wor
 - oz.FBTGrossUpλ
 - oz.MarginSchemeGSTλ
 - oz.Div7AMinRepaymentλ
+- oz.Div7AScheduleλ
 - oz.IncomeTaxλ
+- oz.ProfitAllocationλ
 - oz.CGTParcelsλ
 - oz.NetCapitalGainλ
 - oz.LeaseJournalλ
@@ -25550,6 +25634,385 @@ Month the financial year starts, one whole number from 1 to 12. Blank cells and 
 
 The workbook help shows 70, 7.
 
+### oz.IncomeTestλ
+
+oz.IncomeTestλ(Measure, Components, IncomeYear)
+
+Income test measures for 2024-25 to 2026-27: income for surcharge purposes, Division 293 income, rebate income, repayment income, adjusted taxable income, co-contribution total income and spouse income, unrounded
+
+Income test measures from taxable income and the amounts each definition adds.
+
+Note: Income test measures for 2024-25 to 2026-27, unrounded: surcharge is income for surcharge purposes (ITAA 1997 s 995-1); division293 is that less reportable superannuation contributions (s 293-20(1)(a)); rebate is rebate income (ITAA 1936 s 6(1)); repayment is study and training loan repayment income (HESA s 154-5); adjusted is adjusted taxable income (Family Assistance Act Sch 3 cl 2); cocontribution is total income for the super co-contribution (Co-contribution Act s 8); spouse is the spouse's income for the spouse contribution offset (ITAA 1997 s 290-230(2)(c)). Section 57A fringe benefits count at 53% in rebate and adjusted (FBT rate 47%). Each component is taken as given: see the web page.
+
+Parameters:
+
+Measure (required)
+
+surcharge, division293, rebate, repayment, adjusted, cocontribution or spouse.
+
+Components (required)
+
+A column or row of 16 amounts, each 0 or more, blank for nil:
+
+- 1 taxable income; 2 assessable FHSS released amount; 3 family trust distributions kept out of assessable income by ITAA 1936 Sch 2F s 271-105(1); 4 reportable fringe benefits from section 57A employers; 5 other reportable fringe benefits; 6 reportable employer super contributions; 7 personal super deductions (Subdivision 290-C); 8 excess concessional contributions; 9 net financial investment loss; 10 net rental property loss; 11 tax free pensions or benefits; 12 target foreign income; 13 exempt foreign employment income, net; 14 child maintenance paid; 15 assessable income; 16 business deductions.
+
+IncomeYear (required)
+
+The year the income year ends, 2025 to 2027.
+
+```
+=oz.IncomeTestλ("rebate", {85000;0;0;0;0;0;5000;0;2000;0;0;0;0;0;0;0}, 2026)
+```
+
+The workbook help shows 92000.
+
+### oz.LumpSumArrearsOffsetλ
+
+oz.LumpSumArrearsOffsetλ(TaxableIncome, IncomeYear, AccrualYears, Arrears, AccrualIncomes, [NormalTaxableIncome], [AccrualNormalIncomes])
+
+Tax offset for lump sum payments in arrears, ITAA 1936 ss 159ZR to 159ZRD, for a resident individual's income year of receipt from 2012-13 to 2026-27, unrounded
+
+Tax offset for lump sum payments in arrears, ITAA 1936 ss 159ZR to 159ZRD.
+
+Note: Tax offset for lump sum payments in arrears for a full-year resident individual, nil unless the arrears are at least 10% of normal taxable income less the arrears. Earlier accrual years use the average of the 2 latest years' rates, to 3 decimal places (s 159ZRD). Resident rates from 2012-13. Not rounded. The web page lists what is left out.
+
+Parameters:
+
+TaxableIncome (required)
+
+Taxable income in the year of receipt, arrears included, 0 or more.
+
+IncomeYear (required)
+
+The year the income year of receipt ends, 2013 to 2027.
+
+AccrualYears (required)
+
+A column or row of the years ending each income year the arrears accrued in, before IncomeYear, each once.
+
+Arrears (required)
+
+The arrears that accrued in each year, 0 or more; nil or blank is not an accrual year.
+
+AccrualIncomes (required)
+
+Each year's taxable income without the arrears; needed for the 2 latest years, which must end from 2013.
+
+NormalTaxableIncome (optional, Default = TaxableIncome)
+
+Taxable income less net capital gains and other s 159ZR(1) exclusions, for the 10% test.
+
+AccrualNormalIncomes (optional, Default = AccrualIncomes)
+
+The recent years' normal taxable incomes, for the earlier years' rate.
+
+```
+=oz.LumpSumArrearsOffsetλ(314166, 2026, 2017, 43979, 100000, 202935)
+```
+
+The workbook help shows 3518.32.
+
+### oz.Division296Taxλ
+
+oz.Division296Taxλ(TotalSuperEarnings, TotalSuperBalance, IncomeYear)
+
+Division 296 tax on superannuation earnings for an individual with a total superannuation balance above $3 million, 2026-27, unrounded
+
+Division 296 tax on superannuation earnings, ITAA 1997 Subdivision 296-B, 2026-27.
+
+Note: Division 296 tax for the 2026-27 income year, as enacted on 13 March 2026 (Acts No. 8 and No. 9 of 2026, in force from 1 April 2026; read 29 November 2026): 15% of taxable superannuation earnings and 10% of the very large superannuation balance earnings component (Superannuation (Building a Stronger and Fairer Super System) Imposition Act 2026, s 5). Each is total superannuation earnings times the share of the balance above the $3,000,000 or $10,000,000 threshold, as a percentage rounded to 2 decimal places (ITAA 1997 ss 296-30 to 296-45). For 2026-27 the balance is the total superannuation balance at the end of the year (Income Tax (Transitional Provisions) Act 1997 s 296-1(2)), worked out without LRBA amounts (ITAA 1997 s 296-260). Nil when the balance is $3,000,000 or less or the earnings are nil or less. The result is not rounded. Arithmetic only: it does not work out the earnings (ss 296-55 to 296-75) or the balance, and leaves out a child recipient of a superannuation income stream (s 296-20), a structured settlement contribution (s 296-25) and refunds to departing temporary residents (Subdivision 296-E). No tax is payable for 2026-27 by someone who dies on or before 30 June 2027 (IT(TP)A 1997 s 296-1(3)), and a balance after death is nil (s 296-50): enter 0.
+
+Parameters:
+
+TotalSuperEarnings (required)
+
+One or more individuals' total superannuation earnings for the year (s 296-55), each over -10,000,000,000,000 and under 10,000,000,000,000. A blank stays blank.
+
+TotalSuperBalance (required)
+
+For each individual, the total superannuation balance at the end of the year, worked out without LRBA amounts (s 296-260), 0 or more and under 10,000,000,000,000, in the same shape.
+
+IncomeYear (required)
+
+The year the income year ends: 2027 for 2026-27, the only year supported.
+
+```
+=oz.Division296Taxλ({200000;500000;70000;100000}, {4000000;12500000;3500000;2900000}, 2027)
+```
+
+The workbook help shows 7500; 67000; 1500.45; 0.
+
+### oz.Division296Projectionλ
+
+oz.Division296Projectionλ(TotalSuperEarnings, OpeningBalance, ClosingBalance, IncomeYear, [DecemberCPI], [BaseCPI])
+
+Division 296 tax for each income year from 2026-27, the thresholds after 2026-27 indexed from the CPI index numbers given, unrounded
+
+Division 296 tax by income year from 2026-27, later thresholds from the CPI given.
+
+Note: One row for each income year: the thresholds, the reference amount, the 2 percentages and the tax (ITAA 1997 ss 296-30 to 296-45; Imposition Act 2026 s 5). 2026-27's thresholds are enacted. Each later year's are a projection: $3,000,000 and $10,000,000 indexed by the CPI index numbers given and rounded down to multiples of $150,000 and $500,000 (s 960-285), each year from the 2026-27 amount, so a fall in the CPI can lower one. The reference amount is the closing balance for 2026-27 and the greater of the 2 balances after. Nil when the earnings are nil or less. Not rounded.
+
+Parameters:
+
+TotalSuperEarnings (required)
+
+A column: total superannuation earnings for each income year.
+
+OpeningBalance (required)
+
+Total superannuation balance just before the start of each year, without LRBA amounts; not used for 2026-27.
+
+ClosingBalance (required)
+
+Total superannuation balance at the end of each year, without LRBA amounts.
+
+IncomeYear (required)
+
+The year each income year ends, from 2027 (2026-27) to 9999.
+
+DecemberCPI (optional)
+
+CPI index number for the December quarter before each year after 2026-27, to 3 places.
+
+BaseCPI (optional)
+
+CPI index number for the quarter ending 31 December 2025, in the same terms.
+
+```
+=TAKE(oz.Division296Projectionλ({100000;100000}, {0;3500000}, {4000000;3200000}, {2027;2028}, {0;147}, 140), -2, -1)
+Result (the tax for 2026-27 and 2027-28)
+3750
+1500
+```
+
+### oz.BalancingAdjustmentλ
+
+oz.BalancingAdjustmentλ(TerminationValue, AdjustableValue, [SumOfReductions], [TotalDecline])
+
+Balancing adjustment on a depreciating asset, ITAA 1997 s 40-285, reduced for non-taxable use under s 40-290, unrounded
+
+Balancing adjustment on a depreciating asset, ITAA 1997 s 40-285 and s 40-290.
+
+Note: The termination value less the adjustable value just before the balancing adjustment event (ITAA 1997 s 40-285): a positive result is assessable, a negative one deductible. Where deductions were reduced under s 40-25, for non-taxable use or a leisure facility (s 40-25(3) and (4)), the amount is reduced by sum of reductions / total decline (s 40-290(2)), which removes all of it when the sum of reductions equals a positive total decline. Omitting both assumes no reductions. An empty cell is not an omitted argument: use 0 or leave it out. An error in any argument beside a termination value shows. The result is not rounded. Arithmetic only, for an asset whose decline is worked out under Subdivision 40-B: it does not work out the termination value or the s 40-25 reductions, and does not decide the different car expense methods in s 40-370, the fixed reduction in s 40-291A, second-hand residential assets in s 40-291, split or merged assets (s 40-290(3)), R&D assets (ss 40-292 and 40-293, Division 355), misappropriation (s 25-47), pooled assets (s 40-445, Subdivision 328-D), roll-over relief (s 40-340), the involuntary disposal choice in s 40-365, mining, quarrying or prospecting information, which s 40-290(5) leaves unreduced, or CGT event K7.
+
+Parameters:
+
+TerminationValue (required)
+
+One or more termination values, each 0 or more and under 10,000,000,000,000. A blank stays blank.
+
+AdjustableValue (required)
+
+For each termination value, the asset's adjustable value just before the event, in the same shape.
+
+SumOfReductions (optional)
+
+For each asset, the reductions in its deductions under s 40-25, with a roll-over transferor's and, for a legal personal representative, the deceased individual's, in the same shape. Omitted is 0.
+
+TotalDecline (optional)
+
+For each asset, its total decline in value since you started to hold it, with the same earlier holders' decline, at least the sum of reductions, in the same shape.
+
+```
+=oz.BalancingAdjustmentλ({1300;1000;600}, {1200;1200;700}, {0;0;120}, {0;0;300})
+```
+
+The workbook help shows 100; -200; -60.
+
+### oz.AgeDebtorsλ
+
+oz.AgeDebtorsλ(Amounts, DueDates, AsAt, [Debtors], [Days])
+
+Ages amounts owed into buckets by days overdue as at a date, with a row for each debtor when debtors are given
+
+Age amounts owed into buckets by days overdue as at a date.
+
+Note: Each cell of Amounts is one invoice or balance, due on the date in the same position of DueDates. Days overdue are AsAt less the due date; an amount due on or after AsAt is Current. Days are the upper limits of the overdue buckets, whole numbers rising from 1, and the last bucket takes everything older. Returns a header row, a row for each debtor in the order they first appear, and a Total row; without Debtors, the Total row alone. A blank amount is skipped. Unrounded.
+
+Parameters:
+
+Amounts (required)
+
+The amount owed on each invoice or balance.
+
+DueDates (required)
+
+The date each amount fell or falls due, the same shape as Amounts.
+
+AsAt (required)
+
+The date to age the amounts at.
+
+Debtors (optional)
+
+The debtor who owes each amount, the same shape as Amounts.
+
+Days (optional)
+
+Upper limits of the overdue buckets in days. Defaults to {30,60,90}.
+
+```
+=oz.AgeDebtorsλ({100;250;40}, DATE(2026, {6;5;7}, {1;15;31}), DATE(2026, 6, 30))
+```
+
+The workbook help shows Total row: Current 40, 1-30 days 100, 31-60 days 250, Total 390.
+
+```
+=oz.AgeDebtorsλ({100;250;40}, DATE(2026, {6;5;7}, {1;15;31}), DATE(2026, 6, 30), {"Ash";"Bay";"Ash"})
+```
+
+The workbook help shows Ash: Current 40, 1-30 days 100; Bay: 31-60 days 250.
+
+### oz.DifferenceCheckλ
+
+oz.DifferenceCheckλ(Difference, [Amounts], [Tolerance])
+
+Tests a difference for the usual causes: divisible by 9 for a transposition or slide, and half the difference posted on the wrong side
+
+Test a difference, such as an out-of-balance trial balance, for its usual causes.
+
+Note: Returns 5 rows of a label and a value: the difference; whether, in whole cents, it is divisible by 9, as swapping 2 digits or moving a decimal point leaves; half the difference, the size of an amount posted to the wrong side; and how many of Amounts equal the difference, as an amount left out would, and equal half of it. An amount equals one when their sizes are within Tolerance. Without Amounts the last 2 rows read not checked. A clue, not a finding: the cause is for the reviewer.
+
+Parameters:
+
+Difference (required)
+
+One difference, such as total debits less total credits.
+
+Amounts (optional)
+
+The amounts to search, such as the trial balance; blanks and text are ignored.
+
+Tolerance (optional)
+
+The largest gap in size still counted as equal, 0 or more. Defaults to 0.005.
+
+```
+=oz.DifferenceCheckλ(270)
+```
+
+The workbook help shows Divisible by 9: TRUE; half the difference: 135.
+
+```
+=oz.DifferenceCheckλ(-300, {1200;150;-75})
+```
+
+The workbook help shows Amounts equal to the difference: 0; amounts equal to half: 1.
+
+### oz.FCFFBridgeλ
+
+oz.FCFFBridgeλ(EBIT, TaxRate, Depreciation, CapitalExpenditure, WorkingCapitalChange)
+
+Free cash flow to the firm for each period: EBIT less tax on it, plus depreciation, less capital expenditure and the increase in working capital, unrounded
+
+Free cash flow to the firm: EBIT, tax, NOPAT, the adjustments and FCFF rows.
+
+Note: Free cash flow to the firm for each period, the cash flow a discounted cash flow valuation discounts at the weighted average cost of capital: EBIT x (1 - TaxRate), plus depreciation and amortisation, less capital expenditure, less the increase in non-cash working capital (non-cash current assets less non-debt current liabilities). Returns seven rows: EBIT, tax on EBIT, NOPAT, depreciation, capital expenditure, the increase in working capital and FCFF, one period in each column. Enter capital expenditure and an increase in working capital as positive amounts and a decrease as negative. Tax on a negative EBIT is negative, a benefit. The result is not rounded. It does not set the tax rate or forecast any input.
+
+Parameters:
+
+EBIT (required)
+
+One row with earnings before interest and tax for each period.
+
+TaxRate (required)
+
+Tax rate on EBIT from 0 to under 1: one for every period, or one for each.
+
+Depreciation (required)
+
+One row with depreciation and amortisation for each period.
+
+CapitalExpenditure (required)
+
+One row with capital expenditure for each period, positive when spent.
+
+WorkingCapitalChange (required)
+
+One row with the increase in non-cash working capital for each period; a decrease is negative.
+
+```
+=oz.FCFFBridgeλ({1600,1680}, 0.4, {90,94.5}, {200,210}, {150,17.5})
+```
+
+The workbook help shows 1600, 1680; 640, 672; 960, 1008; 90, 94.5; 200, 210; 150, 17.5; 700, 875.
+
+### oz.WACCλ
+
+oz.WACCλ(EquityValue, DebtValue, RiskFreeRate, Beta, EquityRiskPremium, CostOfDebt, TaxRate)
+
+Weighted average cost of capital from market values, a CAPM cost of equity and an after-tax cost of debt, unrounded
+
+Weighted average cost of capital with a CAPM cost of equity.
+
+Note: Weighted average cost of capital: the cost of equity times equity's share of equity plus debt, plus the cost of debt times (1 - TaxRate) times debt's share. The cost of equity is the capital asset pricing model's RiskFreeRate + Beta x EquityRiskPremium. Use market values for the weights and the marginal tax rate. Rates are annual and as entered: nominal or real, but the same for all. The result is not rounded. It does not adjust for dividend imputation credits, and it chooses no input: the risk-free rate, beta, premium and cost of debt are the user's.
+
+Parameters:
+
+EquityValue (required)
+
+Market value of equity, 0 or more and under 10,000,000,000,000.
+
+DebtValue (required)
+
+Market value of debt, 0 or more and under 10,000,000,000,000. Equity and debt cannot both be 0.
+
+RiskFreeRate (required)
+
+Annual risk-free rate, above -1 and below 2.
+
+Beta (required)
+
+Equity beta, from -10 to 10.
+
+EquityRiskPremium (required)
+
+Annual equity risk premium, above -1 and below 2.
+
+CostOfDebt (required)
+
+Annual pre-tax cost of debt, above -1 and below 2.
+
+TaxRate (required)
+
+Marginal tax rate, from 0 to under 1.
+
+```
+=oz.WACCλ(600, 400, 0.04, 1.2, 0.06, 0.07, 0.3)
+```
+
+The workbook help shows 0.0868.
+
+### oz.SensitivityGridλ
+
+oz.SensitivityGridλ(Calculation, RowValues, ColumnValues)
+
+Two-way sensitivity grid: a calculation's result for each pair of row and column values, recalculated with the workbook and without a Data Table
+
+Two-way sensitivity grid: a result for each pair of row and column values.
+
+Note: Two-way sensitivity grid: Calculation's result for each value in RowValues (down) paired with each value in ColumnValues (across), one row for each row value and one column for each column value, in their order. Place the row values to the left of the grid and the column values above it. It recalculates with the workbook like any formula, without a What-If Data Table. Calculation is a LAMBDA of 2 parameters, the row value then the column value, returning one value. An error in a result shows in its cell; a LAMBDA with the wrong number of parameters gives #VALUE! in every cell.
+
+Parameters:
+
+Calculation (required)
+
+A LAMBDA of a row value and a column value that returns one value.
+
+RowValues (required)
+
+One column of values to try down the grid, at most 1,000.
+
+ColumnValues (required)
+
+One row of values to try across the grid, at most 1,000.
+
+```
+=oz.SensitivityGridλ(LAMBDA(Rate, Growth, 100 / (Rate - Growth)), {0.08;0.1}, {0.02,0.03})
+```
+
+The workbook help shows 1666.6667, 2000; 1250, 1428.5714.
+
 ### oz.IndexFactorλ
 
 oz.IndexFactorλ(Rates, [Periods])
@@ -25756,6 +26219,49 @@ Years left of the longest constituent loan's term, more than 0 and at most 25 (7
 
 The workbook help shows 25556.00; 13283.60.
 
+### oz.Div7AScheduleλ
+
+oz.Div7AScheduleλ(LoanAmount, LoanYear, Term, [Repayments], [LodgmentDay], [Rates])
+
+Division 7A complying loan schedule by income year under ITAA 1936 s 109E: minimum yearly repayment, interest, principal, shortfall and closing balance, to the cent as the ATO calculator rounds
+
+Division 7A loan schedule by income year, ITAA 1936 s 109E.
+
+Note: First base: loan less repayments before LodgmentDay. Interest: daily balance over the year's days (366 with 29 Feb). Cents as the ATO calculator rounds (30 Nov 2026); s 109E sets none. WEBPAGE: where a cent can differ. Unpaid interest and shortfalls leave the loan as is; no shortfall in a year that repays it. Rates to 2027 built in; rows stop at a year with none. Not s 109N, 109R or dividend status.
+
+Parameters:
+
+LoanAmount (required)
+
+The loan unpaid at the end of its income year, 0 or more.
+
+LoanYear (required)
+
+That income year, by the year of its 30 June, 1998 to 2100.
+
+Term (required)
+
+Term in years, above 0 and at most 25: 7 unless secured (s 109N(3)(a)).
+
+Repayments (optional)
+
+Two columns: date from 1 July after the loan year, amount 0 or more. Blank rows skipped.
+
+LodgmentDay (optional, Default = no repayment before it)
+
+Lodgment day for the loan year's return.
+
+Rates (optional)
+
+Two columns, income year and benchmark rate, before the built-in rates.
+
+```
+=CHOOSECOLS(DROP(oz.Div7AScheduleλ(75000, 2014, 7, HSTACK(DATE({2014;2015}, {8;5}, {31;30}), {20000;8000}), DATE(2015, 5, 15), {2015,0.0595;2016,0.0545}), 1), 1, 6, 8, 11)
+Result (columns 1, 6, 8 and 11)
+2015,  9834.92, 3429.64, 50429.64
+2016, 10078.96, 2748.42, 50429.64
+```
+
 ### oz.IncomeTaxλ
 
 oz.IncomeTaxλ(TaxableIncome, IncomeYear, [Resident])
@@ -25785,6 +26291,47 @@ TRUE or 1 for a resident, FALSE or 0 for a foreign resident, for the whole year.
 ```
 
 The workbook help shows 2068.8; 3328.
+
+### oz.ProfitAllocationλ
+
+oz.ProfitAllocationλ(Returned, Entitlement, TaxPaid, [Benchmark], [Remuneration])
+
+PCG 2021/4 risk assessment of a professional firm profit allocation: each risk assessment factor's score, the aggregate and the risk zone, the gateways left to the practitioner
+
+PCG 2021/4 risk scores and zone for a professional firm profit allocation.
+
+Note: Scores the risk assessment factors (Table 1) and gives the zone (Table 2) from factors 1 and 2, or all 3 with a Benchmark. Gateways 1 and 2 are not assessed: the zone holds only if both are passed. Returning the whole entitlement is green (para 81). Amounts are taken to the cent, each under 10,000,000,000; band edges are tested exactly. Measures are unrounded.
+
+Parameters:
+
+Returned (required)
+
+Profit entitlement in the IPP's assessable income (para 82), 0 or more.
+
+Entitlement (required)
+
+Total the IPP and associated entities are entitled to from the whole of firm group, above 0.
+
+TaxPaid (required)
+
+Tax on that income (para 85): a column, one amount for each person or entity, or 2 columns, (a) and (b), the larger used.
+
+Benchmark (optional)
+
+Commercial remuneration benchmark for factor 3, above 0.
+
+Remuneration (optional, Default = Returned)
+
+Remuneration returned in the IPP's hands, all components.
+
+```
+=TAKE(oz.ProfitAllocationλ(360000, 600000, {132667;51667;15600}, 350000), -4, -1)
+Result (the 3 scores and the aggregate)
+4
+3
+3
+10
+```
 
 ### oz.CGTParcelsλ
 
@@ -26187,7 +26734,7 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 
 ## Links
 
-- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Financial.txt
+- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Financial.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
@@ -26236,6 +26783,16 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 - oz.Variance λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-variance
 - oz.VariancePct λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-variancepct
 - oz.YearToDate λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-yeartodate
+- oz.IncomeTest λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-incometest
+- oz.LumpSumArrearsOffset λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-lumpsumarrearsoffset
+- oz.Division296Tax λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-division296tax
+- oz.Division296Projection λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-division296projection
+- oz.BalancingAdjustment λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-balancingadjustment
+- oz.AgeDebtors λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-agedebtors
+- oz.DifferenceCheck λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-differencecheck
+- oz.FCFFBridge λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-fcffbridge
+- oz.WACC λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-wacc
+- oz.SensitivityGrid λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-sensitivitygrid
 - oz.IndexFactor λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-indexfactor
 - oz.BulletLoan λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-bulletloan
 - oz.LowValuePool λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-lowvaluepool
@@ -26243,7 +26800,9 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 - oz.FBTGrossUp λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-fbtgrossup
 - oz.MarginSchemeGST λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-marginschemegst
 - oz.Div7AMinRepayment λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aminrepayment
+- oz.Div7ASchedule λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aschedule
 - oz.IncomeTax λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-incometax
+- oz.ProfitAllocation λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-profitallocation
 - oz.CGTParcels λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-cgtparcels
 - oz.NetCapitalGain λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-netcapitalgain
 - oz.LeaseJournal λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-leasejournal
@@ -26275,7 +26834,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/ratios/
 
 The 48 Ratios formulas cover liquidity, gearing, margin, return, market and working capital ratios. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Ratios formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Ratios formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -26283,7 +26842,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 48 functions
 
@@ -27700,7 +28259,7 @@ The workbook help shows 48.967.
 
 ## Links
 
-- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Ratios.txt
+- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Ratios.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutRatios λ: https://duguid.com.au/tools/ozzit/functions/ratios/#oz-aboutratios
@@ -27764,13 +28323,13 @@ The workbook help shows 48.967.
 
 Source: https://duguid.com.au/tools/ozzit/functions/utilities/
 
-> Parameters and worked examples for 17 Ozzit Utilities Excel LAMBDA functions: standalone copies of the Essentials functions, each with a U suffix.
+> Parameters and worked examples for 18 Ozzit Utilities Excel LAMBDA functions: standalone copies of the Essentials functions, each with a U suffix.
 
 # Ozzit Utilities functions
 
-The 17 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 18 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Utilities formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Utilities formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -27778,9 +28337,9 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 17 functions
+## All 18 functions
 
 - oz.AboutUtilitiesλ
 - oz.CountCUλ
@@ -27798,6 +28357,7 @@ The text below is the help each function carries in the v3.8.0 workbook. The wor
 - oz.CountColsUλ
 - oz.IsBetweenUλ
 - oz.IsInListUλ
+- oz.CheckRollUpUλ
 - oz.RangeToDAUλ
 
 ### oz.AboutUtilitiesλ
@@ -28136,6 +28696,42 @@ The workbook help shows TRUE.
 
 Previous name: nabla.u.IsInListλ.
 
+### oz.CheckRollUpUλ
+
+oz.CheckRollUpUλ(Checks, [Labels], [Tolerance])
+
+Rolls a model's check results up into one status: OK with the number checked, or FAIL with the number failing and the first failing label
+
+Roll check results up into one status for a banner or summary cell.
+
+Note: Each cell of Checks is one check result. TRUE passes and FALSE fails. A number is a difference: it passes when its size is at most Tolerance and fails above it. An error or any other text fails. Blank cells and empty text are not checks. Returns one text value: OK and the number of checks when every check passes, or FAIL, the number failing, the number checked and the label of the first failure, reading across each row in turn. Without Labels, or with a blank label, the failure is named by its position in that order. A range with no check result fails, so an empty roll-up never reads as OK.
+
+Parameters:
+
+Checks (required)
+
+A row, column or grid of check results.
+
+Labels (optional)
+
+A label for each check, the same shape as Checks.
+
+Tolerance (optional)
+
+The largest difference that passes, 0 or more. Defaults to 0.
+
+```
+=oz.CheckRollUpUλ({TRUE,0,0.004}, {"Balance","Cash","GST"}, 0.005)
+```
+
+The workbook help shows OK: 3 checks pass.
+
+```
+=oz.CheckRollUpUλ({TRUE,FALSE,12.5}, {"Balance","Cash","GST"})
+```
+
+The workbook help shows FAIL: 2 of 3 checks fail, first: Cash.
+
 ### oz.RangeToDAUλ
 
 oz.RangeToDAUλ(Range, [Rows], [Columns])
@@ -28177,7 +28773,7 @@ Previous name: nabla.u.RangeToDAλ.
 
 ## Links
 
-- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Utilities.txt
+- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Utilities.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
@@ -28196,6 +28792,7 @@ Previous name: nabla.u.RangeToDAλ.
 - oz.CountColsU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-countcolsu
 - oz.IsBetweenU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isbetweenu
 - oz.IsInListU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-isinlistu
+- oz.CheckRollUpU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-checkrollupu
 - oz.RangeToDAU λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-rangetodau
 - Ozzit Dates functions: https://duguid.com.au/tools/ozzit/functions/dates/
 - Ozzit Essentials functions: https://duguid.com.au/tools/ozzit/functions/essentials/
@@ -28210,13 +28807,13 @@ Previous name: nabla.u.RangeToDAλ.
 
 Source: https://duguid.com.au/tools/ozzit/functions/debt/
 
-> Parameters and worked examples for 5 Ozzit Debt Excel LAMBDA functions: debt amortisation and fixed or variable DSCR debt sculpting.
+> Parameters and worked examples for 6 Ozzit Debt Excel LAMBDA functions: debt amortisation and fixed or variable DSCR debt sculpting.
 
 # Ozzit Debt functions
 
-The 5 Debt formulas cover debt amortisation and fixed or variable DSCR debt sculpting. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt sculpting. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.8.0. Read from the released Debt formula source, which the workbook compiles.
+Release v3.9.0. Read from the released Debt formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -28224,15 +28821,20 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.8.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 5 functions
+## All 6 functions
 
+- oz.AboutDebtλ
 - oz.AmortiseBλ
 - oz.DebtSculptFixedλ
 - oz.DebtSculptVariableLRVλ
 - oz.DebtSculptVariableλ
 - oz.InterestLRVλ
+
+### oz.AboutDebtλ
+
+Displays this module's repository URL and function list
 
 ### oz.AmortiseBλ
 
@@ -28484,9 +29086,10 @@ Previous name: nabla.debt.InterestLRVλ.
 
 ## Links
 
-- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.8.0/src/Debt.txt
+- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Debt.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
+- oz.AboutDebt λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-aboutdebt
 - oz.AmortiseB λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-amortiseb
 - oz.DebtSculptFixed λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptfixed
 - oz.DebtSculptVariableLRV λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-debtsculptvariablelrv

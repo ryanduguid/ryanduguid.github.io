@@ -123,7 +123,8 @@
     "needs": "Microsoft 365 or Excel 2024 or later",
     "boundary": "Calculates only. The reviewer decides the accounting treatment and the tax position.",
     "licences": {
-      "3.8.0": "Apache License 2.0"
+      "3.8.0": "Apache License 2.0",
+      "3.9.0": "Apache License 2.0"
     }
   },
   "payday-super": {
@@ -164,7 +165,7 @@
     "needs": "An AI coding agent such as Claude Code or Codex, and Node",
     "boundary": "Requires human review of contracts, classifications and source records.",
     "licences": {
-      "0.8.2": "Apache License 2.0"
+      "0.9.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {
