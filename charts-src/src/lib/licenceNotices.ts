@@ -20,7 +20,7 @@ export function bundledPackages(moduleIds: Iterable<string>): string[] {
       names.add(last[1]);
     }
   }
-  return [...names].sort();
+  return [...names].sort((a, b) => a.localeCompare(b, "en"));
 }
 
 /** One bundled package's name, version and licence text, read from its folder under `node_modules`. */
