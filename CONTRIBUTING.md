@@ -473,7 +473,9 @@ locally or in a browser, every one on a `.gov.au` host, and every new citation o
 such a site needed an entry. The link checker therefore reports an HTTP 403 from a
 `.gov.au` host, and LinkedIn's HTTP 999, as "refused the runner": a `REFUSED`
 line, an Actions annotation and a count at the end, but not a failure, because the
-refusal says nothing about the page. Check a refused source in a browser when you
+refusal says nothing about the page. A timeout from a `.gov.au` host, after its
+retries, is a warning on every run, as those firewalls drop the runner's requests
+without answering. Check a refused source in a browser when you
 cite it or edit its citation. A 403 from any other host still fails, as cloud
 storage answers 403 for a missing file, and so do a 404, 410, 401 or any other
 HTTP error.

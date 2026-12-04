@@ -432,7 +432,7 @@ fn manual_resource_checks_are_exact_and_ci_only() {
             c.actions = actions;
             c.fetch_hook = Some(Box::new(move |url| {
                 record.borrow_mut().push(url.to_owned());
-                Err(NetError::Timeout("unavailable".into()))
+                Err(NetError::Url("unavailable".into()))
             }));
             c.check_hrefs("tools/index.html", &all, false).unwrap()
         });
@@ -638,6 +638,47 @@ fn transient_warnings_cover_only_exhausted_rate_limits_server_errors_and_timeout
     });
     assert!(failures.is_empty() && warnings.is_empty());
     assert_eq!(harness.requests().len(), 2);
+}
+
+#[test]
+fn gov_au_timeouts_warn_on_every_run_and_other_hosts_still_fail() {
+    let timeout = || Err(NetError::Timeout("timed out".into()));
+    for (href, warned) in [
+        ("https://www.servicesaustralia.gov.au/page", true),
+        ("https://gov.au/page", true),
+        ("https://example.com/page", false),
+        ("https://notgov.au/page", false),
+    ] {
+        let harness = Harness::new(vec![timeout()]);
+        let (failures, warnings) = harness.run(|c| {
+            let failures = c
+                .check_hrefs("page.html", &strings(&[href]), false)
+                .unwrap();
+            (failures, c.warnings.clone())
+        });
+        let expected = vec![format!("page.html: {href} -> timed out")];
+        if warned {
+            assert!(failures.is_empty(), "{failures:?}");
+            assert_eq!(warnings, expected);
+        } else {
+            assert_eq!(failures, expected);
+            assert!(warnings.is_empty(), "{warnings:?}");
+        }
+    }
+    // A dead page on the same host still fails.
+    let harness = Harness::new(vec![http(404)]);
+    let failures = harness.run(|c| {
+        c.check_hrefs(
+            "page.html",
+            &strings(&["https://www.fairwork.gov.au/page"]),
+            false,
+        )
+        .unwrap()
+    });
+    assert_eq!(
+        failures,
+        vec!["page.html: https://www.fairwork.gov.au/page -> HTTP 404"]
+    );
 }
 
 #[test]
