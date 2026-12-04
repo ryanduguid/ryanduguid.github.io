@@ -1,5 +1,6 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
+/* eslint-disable xss/no-mixed-html, security/detect-object-injection, @typescript-eslint/no-dynamic-delete -- mock DOM: its keys are fixed selectors and global names, and no HTML is parsed */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

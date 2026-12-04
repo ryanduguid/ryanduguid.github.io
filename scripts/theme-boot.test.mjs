@@ -18,7 +18,7 @@ async function boot(storage) {
   };
   try {
     run += 1;
-    await import(`../assets/theme-boot.mjs?run=${run}`);
+    await import(`../assets/theme-boot.mjs?run=${run}`); // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
   } catch (error) {
     restore();
     throw error;

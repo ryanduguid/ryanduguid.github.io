@@ -352,7 +352,7 @@ export function thinCapitalisationFinancialAdi(call) {
 /** The amounts a boundary case on the page states. @param {Record<string, unknown>} call */
 export function thinCapitalisationFinancialAdiAmounts(call) {
   const { amounts, rates, exemption } = thinCapitalisationFinancialAdi(call);
-  const ratios = Object.fromEntries(RATIO_WORDS.filter(([key]) => key in rates).map(([key]) => [key, rates[key]]));
+  const ratios = Object.fromEntries(RATIO_WORDS.filter(([key]) => key in rates).map(([key]) => [key, rates[key]])); // eslint-disable-line security/detect-object-injection -- key is a fixed name from RATIO_WORDS
   return { ...amounts, ...ratios, exempt: exemption !== null };
 }
 
@@ -571,7 +571,7 @@ export function thinCapitalisationFinancialAdiResult(value, aud) {
     ['Debt deductions', money(r.amounts.debt_deductions)],
   ];
   for (const [key, words] of RESULT_WORDS) if (a.has(key)) rows.push([words, money(/** @type {string} */ (a.get(key)))]);
-  for (const [key, words] of RATIO_WORDS) if (key in r.rates) rows.push([words, ratioShown(r.rates[key])]);
+  for (const [key, words] of RATIO_WORDS) if (key in r.rates) rows.push([words, ratioShown(r.rates[key])]); // eslint-disable-line security/detect-object-injection -- key is a fixed name from RATIO_WORDS
   rows.push(['Exemption', r.exemption ?? 'None']);
   return {
     inputs: thinCapitalisationFinancialAdiInputsText(input, aud),
