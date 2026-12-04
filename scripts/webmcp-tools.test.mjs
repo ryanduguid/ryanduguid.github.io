@@ -3596,7 +3596,7 @@ test('the thin capitalisation financial and ADI tool works all 4 classes, third 
   assert.deepEqual([glm.amounts.total_disallowed_amount, glm.amounts.maximum_allowable_debt, glm.exemption, glm.currency, glm.source],
     ['100000.00', '94750000.00', null, 'AUD', 'https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/']);
   const veh = await tool.execute(tcFinVehicle);
-  assert.deepEqual([veh.amounts.worldwide_gearing_debt_amount, veh.amounts.australian_assets_share], ['80000000.00', '0.50']);
+  assert.deepEqual([veh.amounts.worldwide_gearing_debt_amount, veh.rates.australian_assets_share], ['80000000.00', '0.5']);
   const inv = await tool.execute(tcFinInward);
   assert.deepEqual([inv.amounts.total_disallowed_amount, inv.amounts.safe_harbour_debt_amount], ['333333.33', '75000000.00']);
   const third = await tool.execute(tcFinThird);
@@ -3608,6 +3608,13 @@ test('the thin capitalisation financial and ADI tool works all 4 classes, third 
   const exempt = await tool.execute({ ...tcAdiOut, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00', averageTotalAssets: '100000000.00' });
   assert.match(exempt.exemption, /^s 820-37\(1\)/);
   assert.deepEqual([exempt.australian_assets_ratio, exempt.amounts.total_disallowed_amount], ['0.9', '0.00']);
+  assert.equal(adiOut.rates.worldwide_group_capital_ratio, '0.0875');
+  const unaudited = { ...tcFinInward, auditedConsolidatedStatements: false };
+  for (const k of ['statementWorldwideDebt', 'statementWorldwideEquity', 'statementWorldwideAssets', 'statementAverageAustralianAssets']) delete unaudited[k];
+  const bare = await tool.execute(unaudited);
+  assert.deepEqual([bare.amounts.total_disallowed_amount, bare.amounts.worldwide_gearing_debt_amount], ['333333.33', undefined]);
+  await assert.rejects(tool.execute({ ...tcFinGlm, outwardInvestorOnly: true, averageAustralianAssets: '90000000.00', averageTotalAssets: '100000000.00',
+    inwardInvestmentVehicle: true }), /820-37\(1\)\(b\) and 820-185\(2\)/);
 });
 
 test('each thin capitalisation financial and ADI tool input changes the result or is refused', async () => {
@@ -4812,4 +4819,18 @@ test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and ref
     assert.match(err.message, pattern, JSON.stringify(input));
   }
   assert.equal(Object.prototype.polluted, undefined);
+});
+
+// Fresh-context review findings: each tool says what its page says it does not cover (read 4 December 2026).
+test('the JobSeeker, rent assistance and FTB Part B tools state their legal limits', () => {
+  assert.match(tools['jobseeker-payment'].inputSchema.properties.partner.description, /under Age Pension age.*not worked/);
+  assert.match(tools['rent-assistance'].description, /does not apply to a person who pays board and lodging.*disability support pension or carer payment \(s 5A\(2\)\)/);
+  assert.match(tools['rent-assistance'].inputSchema.properties.situation.description, /single_sharer is not for a recipient of disability support pension/);
+  const ftb = tools['ftb-part-b'];
+  assert.match(ftb.description, /entitled to FTB on 19 September 2016 and continuously since \(clause 29AA\)/);
+  assert.match(ftb.description, /does not establish eligibility \(residence, FTB child status or care\), which Services Australia decides/);
+  assert.match(ftb.description, /Part-year income support, a youngest child turning 5 or 13 in the year/);
+  assert.match(ftb.inputSchema.properties.incomeSupport.description, /every day of the year \(clause 28B\(2\)/);
+  assert.match(ftb.inputSchema.properties.youngestChildAge.description, /last day of the income year.*s 22B\(1\)\(a\)\(i\)/);
+  assert.match(ftb.inputSchema.properties.energySupplement.description, /19 September 2016 and continuously since/);
 });

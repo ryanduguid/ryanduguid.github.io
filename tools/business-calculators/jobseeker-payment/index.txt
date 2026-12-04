@@ -22,7 +22,7 @@ Pharmaceutical allowance No Yes
 
 Own ordinary income a fortnight (AUD)
 
-Partner’s payment None (single) Aged 22 or over, not receiving a payment Receiving a pension
+Partner’s payment None (single) Aged 22 or over and under Age Pension age, not receiving a payment Receiving a pension
 
 Partner’s ordinary income a fortnight (AUD)
 
@@ -42,17 +42,17 @@ Under pension age, in Australia, and energy supplement paid fortnightly Yes No
 
 Calculate
 
-Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. Partnered situations require a partner status and non-single income rules match the Act.
+Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight. JobSeeker payment a fortnight $694.30 Maximum rate a fortnight $833.70 Ordinary income reduction $139.40 Rates applied indexed 20 September 2026, for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over receiving no payment has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
 
 ## What the JobSeeker payment calculator does not cover
 
-The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit or aged under 22, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
+The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit, aged under 22 or of Age Pension age and receiving no payment (the $1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age), a partner in gaol, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
 
 ## Worked example
 

@@ -440,7 +440,7 @@ function ratioTest(fields, t, year, dd, steps) {
 }
 
 export {
-  ZERO, lit, add, sub, mul, div, cmp, max0, shown, total, money, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
+  ZERO, lit, add, sub, mul, div, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
   deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass, DEDUCTION_ROWS,
 };
 

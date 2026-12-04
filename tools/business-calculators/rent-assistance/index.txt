@@ -16,7 +16,7 @@ The person and their rent
 
 Day the rate is for
 
-Family situation Single Single, sharing accommodation Couple, only one receives rent assistance Couple, both receive rent assistance Member of an illness-separated couple Member of a respite care couple Member of a temporarily separated couple Partner in prison
+Family situation Single Single, sharing accommodation (not with disability support pension or carer payment) Couple, only one receives rent assistance Couple, both receive rent assistance Member of an illness-separated couple Member of a respite care couple Member of a temporarily separated couple Partner in prison
 
 Fortnightly rent, a couple’s combined (AUD)
 
@@ -42,7 +42,7 @@ The calculator works one fortnight’s rent assistance on a day from 1 July 2026
 
 ## What the rent assistance calculator does not cover
 
-Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
+Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The single sharer rate does not apply to a person who pays board and lodging, lives in exempt accommodation (a boarding house, hostel or similar premises) or a nursing home, or receives disability support pension or carer payment (section 5A(2)); the calculator does not ask for the payment, so choose that situation only where the rate applies. Services Australia lists the sharer rate for ABSTUDY Living Allowance, Age Pension, Austudy, Farm Household Allowance, JobSeeker Payment, Special Benefit and Youth Allowance (read 4 December 2026). The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
 
 ## Worked example
 
@@ -59,7 +59,7 @@ The opening example: a single renter paying $400 a fortnight | Single, 1 October
 Single renter at the $157.80 threshold: $0.00 | Single, 1 October 2026; fortnightly rent $157.80 | Rent assistance $0.00
 Single renter at the $456.20 ceiling: maximum $223.80 | Single, 1 October 2026; fortnightly rent $456.20 | Rent assistance $223.80
 Single sharer from 20 September 2026: two-thirds of Rate B rounds to $149.20 | Single sharer, 1 October 2026; fortnightly rent $356.74 | Rent assistance $149.20
-Single sharer on 1 July 2026: two-thirds of $219.40 rounds half up to $146.27 | Single sharer, 1 July 2026; fortnightly rent $349.83 | Rent assistance $146.27
+Single sharer on 1 July 2026: two-thirds of $219.40 rounds to $146.27 | Single sharer, 1 July 2026; fortnightly rent $349.83 | Rent assistance $146.27
 Couple where only one receives rent assistance on $400 a fortnight | Couple (one receives rent assistance), 1 October 2026; fortnightly rent $400.00 | Rent assistance $108.15
 Each member of a couple who both receive rent assistance on $400 a fortnight | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $400.00 | Rent assistance $54.08
 Each member of a couple who both receive it at the ceiling: half of $211.00 | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $900.00 | Rent assistance $105.50

@@ -31,7 +31,7 @@ export function jobseekerPaymentTool(kit, calculate) {
       pharmaceuticalAllowance: boolean('Whether pharmaceutical allowance under Module D is payable (read to 2026-12-31 only).'),
       ordinaryIncome: text('cost', 'Person\'s ordinary income a fortnight in AUD.'),
       partner: choice([...calculate.JOBSEEKER_PARTNERS],
-        'Partner\'s status: none for single, not_receiving for a partner aged 22 or over receiving no social security payment, or pension.'),
+        'Partner\'s status: none for single, not_receiving for a partner aged 22 or over and under Age Pension age receiving no social security payment (a partner of Age Pension age receiving no payment is not worked), or pension.'),
       partnerIncome: text('cost', 'Partner\'s ordinary income a fortnight in AUD ("0.00" for single).'),
       ...Object.fromEntries(calculate.JOBSEEKER_FACTS.map(([key, words]) => [camel(key),
         boolean(`Established that ${words}; false when omitted.`)])),

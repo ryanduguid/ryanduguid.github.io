@@ -63,18 +63,19 @@ function commonProperties(kit, years, w) {
   const { choice, record } = kit;
   const { amount, flag } = w;
   return {
-    year: choice([...years], `Income year, ${years[0]} to ${years.at(-1)}.`),
+    year: choice([...years], `Income year, ${years[0]} to ${years.at(-1)}, starting on or after 1 July 2023.`),
     test: choice(['maximum_allowable_debt', 'third_party_debt', 'minimum_capital_amount'],
       'maximum_allowable_debt or third_party_debt (ss 820-85(2C), 820-185(2C)) for a financial entity; minimum_capital_amount for an ADI.'),
     entityClass: choice(['outward_investing_financial_entity', 'inward_investing_financial_entity', 'outward_investing_adi', 'inward_investing_adi'],
       'Entity class under Subdivisions 820-B to 820-E.'),
     specialPurposeEntity: flag('A special purpose entity meeting s 820-39(3) throughout the year.'),
-    outwardInvestorOnly: flag('An outward investor only, not an inward investing entity (s 820-37(1)(b)).'),
+    outwardInvestorOnly: flag('An outward investor only, not an inward investing entity or an inward investment vehicle (financial) at any time in the year (ss 820-37(1)(b), 820-185(2)); refused with inwardInvestmentVehicle true.'),
     averageAustralianAssets: amount("Outward investors using s 820-37 only: average Australian assets, associates' included"),
     averageTotalAssets: amount("Outward investors using s 820-37 only: average total assets, associates' included"),
     associateInclusiveDebtDeductions: amount('Debt deductions of the entity and all its associate entities, at least its own total'),
     debtDeductions: {
       type: /** @type {const} */ ('array'),
+      minItems: 1,
       maxItems: 200,
       description: 'From 1 to 200 debt deductions for the year.',
       items: record({
@@ -91,7 +92,7 @@ function commonProperties(kit, years, w) {
 function classProperties(w) {
   const { amount, signed, flag, financialMad, adiOnly } = w;
   return {
-    inwardInvestmentVehicle: flag(`${financialMad}: true if an inward investment vehicle (ss 820-90, 820-190).`),
+    inwardInvestmentVehicle: flag(`${financialMad}: true if an inward investment vehicle (financial) for all or any part of the year (ss 820-90, 820-190).`),
     foreignControlledAustralianEntity: flag(`${adiOnly}, outward ADI: true if a foreign controlled Australian entity (s 820-320(1)).`),
     averageDebtCapital: amount(`${financialMad} and ${adiOnly}: average debt capital`),
     averageAssociateEntityDebt: amount(`${financialMad}: average associate entity debt`),
@@ -113,7 +114,7 @@ function classProperties(w) {
     statementWorldwideEquity: signed(`${financialMad}, outward vehicle or inward optional: statement worldwide equity`),
     statementWorldwideAssets: signed(`${financialMad}, outward vehicle or inward optional: statement worldwide assets`),
     statementAverageAustralianAssets: amount(`${financialMad}, outward vehicle or inward optional: statement average Australian assets`),
-    auditedConsolidatedStatements: flag(`${financialMad}, outward vehicle or inward when statement worldwide figures are given: audited consolidated financial statements exist`),
+    auditedConsolidatedStatements: flag(`${financialMad}, outward vehicle or inward: audited consolidated financial statements exist. Required with the statement worldwide figures; false alone is allowed and leaves the worldwide gearing debt amount unavailable (ss 820-90(3)(b), 820-190(2)(b))`),
     averageAdiEquityCapital: amount(`${adiOnly}: average ADI equity capital`),
     averageInterestFreePeLoans: amount(`${adiOnly}, inward ADI only: average interest-free PE loans`),
     averageRiskWeightedAssets: amount(`${adiOnly}: average risk-weighted assets (and capitalised software intangibles for outward ADIs)`),
@@ -143,9 +144,18 @@ export function thinCapitalisationFinancialAdiTool(kit, calculate) {
     description: `For an income year from ${years[0]} to ${years.at(-1)}: how much of a financial entity's (non-ADI) or ADI's debt `
       + 'deductions Subdivisions 820-B to 820-E of the ITAA 1997 disallow, under the maximum allowable debt test (ss 820-90, 820-190), '
       + 'third party debt test choice (ss 820-85(2C), 820-185(2C), 820-427A) or ADI minimum capital amount test (ss 820-305, 820-400), '
-      + 'with the exemptions of ss 820-35, 820-37 and 820-39 and each debt deduction\'s share. Amounts in AUD. Does not work general class '
-      + 'investors, part-year periods, arm\'s length judgements or Subdivision 820-EAA: debt deductions are after any Subdivision 820-EAA '
-      + 'disallowance. An input another class or test does not use is refused.',
+      + 'with the exemptions of ss 820-35, 820-37 and 820-39 and each debt deduction\'s share. Amounts in AUD. Works income years starting on '
+      + 'or after 1 July 2023 only. A financial entity (s 995-1(1)) is an entity other than an ADI that is a registered corporation carrying '
+      + 'on a business of providing finance (not mainly for its associates) and deriving all or substantially all of its profits from it, a '
+      + 'securitisation vehicle, or a financial services licensee (or an entity exempt from licensing) dealing in securities or derivatives '
+      + '(not mainly with its associates); any other entity is a general class investor (s 820-46(2)) and belongs on the thin capitalisation '
+      + 'tool, not this one. Every amount must exclude what is attributable to overseas permanent establishments; an inward investor '
+      + '(financial) states only the associate entity debt and equity, non-debt liabilities, zero-capital amount and on-lent amount that '
+      + 'arise because of its Australian investments; an inward ADI states only debt deductions attributable to its Australian permanent '
+      + 'establishment that are not allowable OB deductions, and average debt without the debt capital giving rise to allowable OB '
+      + 'deductions. Does not work general class investors, part-year periods, arm\'s length judgements, Australian plantation forestry '
+      + 'entities (Schedule 2 item 146) or Subdivision 820-EAA (income years starting on or after 1 July 2024): debt deductions are after '
+      + 'any Subdivision 820-EAA disallowance. Unless an exemption applies, an input another class or test does not use is refused.',
     inputSchema: inputSchema(kit, years),
     run(input) {
       /** @type {Record<string, unknown>} */

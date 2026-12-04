@@ -22,10 +22,11 @@ export function rentAssistanceTool(kit, calculate) {
       + '(ss 1070L and 1070Q) for a person without dependent children: 75 cents per dollar of rent above the rent threshold (37.5 cents '
       + 'each where a couple both receive it), up to Rate B for the family situation (two-thirds rounded half up to the cent for a single sharer, '
       + 'half where a couple both receive it). From 20 September 2026 the maximum is $223.80 single, $149.20 single sharer and $211.00 couple combined. '
+      + 'The single sharer rate does not apply to a person who pays board and lodging, lives in exempt accommodation or a nursing home, or receives disability support pension or carer payment (s 5A(2)); the tool does not ask for the payment, so use single_sharer only where the rate applies. '
       + 'Every fact must be true or the call is refused. Amounts in AUD with at most 2 decimal places.',
     inputSchema: record({
       date: text('date', 'The day the rate is for, YYYY-MM-DD, from 2026-07-01 to 2027-03-19.'),
-      situation: choice([...calculate.RENT_ASSISTANCE_SITUATIONS.map(([key]) => key)], 'Family situation under s 1070L and s 1070Q.'),
+      situation: choice([...calculate.RENT_ASSISTANCE_SITUATIONS.map(([key]) => key)], 'Family situation under s 1070L and s 1070Q. single_sharer is not for a recipient of disability support pension or carer payment, a boarder or a resident of exempt accommodation or a nursing home (s 5A(2)).'),
       fortnightlyRent: text('trillionCost', 'Fortnightly rent paid or payable in AUD, a couple\'s combined, at most 2 decimal places.'),
       ...Object.fromEntries(calculate.RENT_ASSISTANCE_FACTS.map(([key, words]) => [camel(key), boolean(`Established that ${words}; false when omitted.`)])),
       scopeConfirmed: boolean('Confirmed: the stated scope holds; required true, false refuses.'),

@@ -228,7 +228,6 @@ export function ftbPartBResult(value, aud) {
   const r = ftbPartB(input);
   /** @param {string} text */
   const rateNum = (text) => aud(Number(text));
-  const reductionCents = toCents(r.amounts.maximum_rate) - toCents(r.amounts.part_b_rate);
   const rows = [
     ['Annual FTB Part B rate', rateNum(r.amounts.part_b_rate)],
     ['Maximum rate (with supplement)', rateNum(r.amounts.maximum_rate)],
@@ -238,7 +237,8 @@ export function ftbPartBResult(value, aud) {
   ];
   if (r.amounts.lower_income !== undefined) {
     rows.push(['Lower earner adjusted taxable income', rateNum(r.amounts.lower_income)]);
-    rows.push(['Income test reduction (20%)', aud(Number(shownCents(reductionCents)))]);
+    const excess = toCents(r.amounts.lower_income) - toCents(r.rates.income_free_area);
+    rows.push(['Income test reduction (20%)', aud(Number(shownCents(excess > 0n ? (excess + 2n) / 5n : 0n)))]);
   }
   const working = [
     ['Standard rate', rateNum(r.rates.standard_rate), 'Schedule 1 clause 30'],

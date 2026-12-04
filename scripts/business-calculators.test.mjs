@@ -12515,6 +12515,14 @@ test('the thin capitalisation financial and ADI engine agrees with the australia
       got = { refused: e.code };
     }
     if (code) refused += 1;
+    // The command shows the 3 ratios among its amounts to 2 places; this port returns them in `rates` at full precision.
+    for (const key of ['australian_assets_share', 'worldwide_gearing_ratio', 'worldwide_group_capital_ratio']) {
+      if (want.amounts?.[key] !== undefined) {
+        assert.ok(Math.abs(Number(got.rates[key]) - Number(want.amounts[key])) <= 0.005 + 1e-9, `${source} ${key}`);
+        delete got.rates[key];
+        delete want.amounts[key];
+      }
+    }
     assert.deepEqual(got, code ? { refused: code } : want, source);
   }
   assert.equal(refused, 67);
@@ -12567,6 +12575,46 @@ test('thin capitalisation financial and ADI works all 4 classes, edge cases and 
   assert.equal(s37.australian_assets_ratio, '0.9');
 });
 
+test('thin capitalisation financial and ADI returns its ratios at full precision, so none contradicts the decision made', () => {
+  const run = calculations.thinCapitalisationFinancialAdi;
+  assert.equal(run(tcBAdiOut()).rates.worldwide_group_capital_ratio, '0.0875');
+  assert.equal(run(tcBGlm()).rates.worldwide_gearing_ratio, '3');
+  assert.equal(run(tcBTrr()).rates.australian_assets_share, '0.5');
+  assert.equal(run(tcBTrr()).amounts.worldwide_gearing_debt_amount, '80000000.00');
+  const over = run(tcBTrr({ statement_average_australian_assets: '60000000.01' }));
+  assert.match(over.rates.australian_assets_share, /^0\.500000000083/);
+  assert.equal(over.amounts.worldwide_gearing_debt_amount, undefined);
+  assert.equal(over.rates.worldwide_gearing_ratio, undefined);
+  assert.equal(Object.keys(over.amounts).some((k) => k.endsWith('_ratio') || k.endsWith('_share')), false);
+});
+
+test('thin capitalisation financial and ADI refuses the s 820-37 exemption for an inward investment vehicle', () => {
+  const exempt = { average_australian_assets: '90.00', average_total_assets: '100.00' };
+  assert.match(calculations.thinCapitalisationFinancialAdi(tcBGlm({ outward_investor_only: true, ...exempt })).exemption, /^s 820-37\(1\)/);
+  const vehicle = tcBGlm({ outward_investor_only: true, inward_investment_vehicle: true, ...exempt });
+  assert.equal(tcBRefusal(vehicle), 'thin_capitalisation.fact_invalid');
+  assert.throws(() => calculations.thinCapitalisationFinancialAdi(vehicle), /820-37\(1\)\(b\) and 820-185\(2\)/);
+});
+
+test('thin capitalisation financial and ADI works an entity with no audited statements from the safe harbour alone', () => {
+  const run = calculations.thinCapitalisationFinancialAdi;
+  const drop = (obj) => { const c = structuredClone(obj); for (const k of ['statement_worldwide_debt', 'statement_worldwide_equity',
+    'statement_worldwide_assets', 'statement_average_australian_assets']) delete c[k]; return c; };
+  const unaudited = drop(tcBTrr({ audited_consolidated_statements: false }));
+  assert.equal(tcBRefusal(drop(tcBInvestor())), null);
+  assert.equal(tcBRefusal(unaudited), null);
+  const inward = run(drop(tcBInvestor()));
+  assert.deepEqual([inward.amounts.maximum_allowable_debt, inward.amounts.worldwide_gearing_debt_amount, inward.amounts.total_disallowed_amount],
+    ['75000000.00', undefined, '333333.33']);
+  const vehicle = run(unaudited);
+  assert.deepEqual([vehicle.amounts.maximum_allowable_debt, vehicle.amounts.excess_debt, vehicle.amounts.total_disallowed_amount],
+    ['75000000.00', '21000000.00', '1680000.00']);
+  const unstated = drop(tcBTrr());
+  delete unstated.audited_consolidated_statements;
+  assert.equal(tcBRefusal(unstated), 'thin_capitalisation.amount_not_worked_out');
+  assert.equal(tcBRefusal(drop(tcBTrr())), 'thin_capitalisation.input_not_used');
+});
+
 test('thin capitalisation financial and ADI refuses every out-of-scope, missing and unused case', () => {
   const drop = (obj, ...keys) => { const c = structuredClone(obj); for (const k of keys) delete c[k]; return c; };
   const dropWorld = drop(tcBGlm(), 'average_worldwide_debt', 'average_worldwide_equity');
@@ -12616,7 +12664,15 @@ test('the thin capitalisation financial and ADI page matches its served example 
   const trrPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '',
     'ov-stmt-debt': '90000000.00', 'ov-stmt-equity': '30000000.00', 'ov-stmt-assets': '120000000.00', 'ov-stmt-aus': '60000000.00',
     'ov-audited': 'yes' });
-  assert.ok(trrPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.50'));
+  assert.ok(trrPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.5'));
+  const overPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '',
+    'ov-stmt-debt': '90000000.00', 'ov-stmt-equity': '30000000.00', 'ov-stmt-assets': '120000000.00', 'ov-stmt-aus': '60000000.01',
+    'ov-audited': 'yes' });
+  assert.ok(overPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.500000000083…'));
+  assert.equal(overPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);
+  const unauditedPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '', 'ov-audited': 'no' });
+  assert.match(unauditedPage.inputs, /not audited consolidated statements$/);
+  assert.equal(unauditedPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);
   assert.match(trrPage.inputs, /an inward investment vehicle.*audited consolidated statements$/);
   const vehNoStmt = page({ vehicle: 'yes', 'fe-debt-capital': '80000000.00', 'ww-debt': '', 'ww-equity': '' });
   assert.equal(vehNoStmt.inputs.includes('audited'), false);
@@ -12639,7 +12695,7 @@ test('the thin capitalisation financial and ADI page matches its served example 
     'adi-cfe-equity': '0.00', 'adi-t1-deductions': '2000000.00', 'foreign-controlled': 'no',
     'wc-rwa': '150000000.00', 'wc-t1-deductions': '2000000.00', 'group-t1-capital': '14000000.00',
     'group-rwa': '160000000.00', 'adi-arm-length': '12000000.00' });
-  assert.ok(adiOutPage.rows.some(([k, v]) => k === 'Worldwide group capital ratio' && v === '0.09'));
+  assert.ok(adiOutPage.rows.some(([k, v]) => k === 'Worldwide group capital ratio' && v === '0.0875'));
   assert.match(adiOutPage.inputs, /not foreign controlled/);
   const adiFcNoArm = page({ class: 'outward_investing_adi', 'amount-1': '10000000.00', 'amount-2': '',
     'adi-debt-capital': '200000000.00', 'adi-equity-capital': '12000000.00', 'adi-rwa': '150000000.00',
@@ -12852,4 +12908,38 @@ test('the thin capitalisation financial, JobSeeker, rent assistance and FTB Part
       assert.throws(() => adi({ class: cls, [name]: '' }), /Enter .* in digits/, `${cls} ${name}`);
     }
   }
+});
+
+// Fresh-context review findings on the JobSeeker, rent assistance and FTB Part B pages (read 4 December 2026).
+test('JobSeeker offers the not_receiving partner only under Age Pension age and cites the income test page', () => {
+  assert.match(jsHtml, /Aged 22 or over and under Age Pension age, not receiving a payment/);
+  assert.match(jsHtml, /of Age Pension age and receiving no payment \(the \$1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age\)/);
+  assert.ok(jsHtml.includes('https://www.servicesaustralia.gov.au/income-test-for-jobseeker-payment'));
+  assert.throws(() => calculations.jobseekerPayment({ ...jsBase(), partner: 'age_pension_age' }),
+    (error) => error.code === 'jobseeker_payment.partner_invalid' && /aged 22 or over and under Age Pension age/.test(error.message));
+});
+
+test('rent assistance says the single sharer rate excludes disability support pension, carer payment and boarders (s 5A(2))', () => {
+  assert.match(raHtml, /Single, sharing accommodation \(not with disability support pension or carer payment\)/);
+  assert.match(raHtml, /does not apply to a person who pays board and lodging, lives in exempt accommodation .* or receives disability support pension or carer payment \(section 5A\(2\)\)/);
+  assert.match(raHtml, /Age Pension, Austudy, Farm Household Allowance, JobSeeker Payment, Special Benefit and Youth Allowance \(read 4 December 2026\)/);
+});
+
+test('FTB Part B states its limits: energy supplement date, part-year income support, age basis and eligibility', () => {
+  assert.match(ftbHtml, /entitled to FTB on 19 September 2016 and continuously since; clause 29AA/);
+  assert.equal(ftbHtml.includes('20 March 2017'), false);
+  assert.match(ftbHtml, /received an income support payment for every day of the year/);
+  assert.match(ftbHtml, /only while one is received, clause 28B\(2\)/);
+  assert.match(ftbHtml, /age on the last day of the income year/i);
+  assert.match(ftbHtml, /turned 18 between 1 January and 30 June of the income year, because .*\(Family Assistance Act s 22B\(1\)\(a\)\(i\)/);
+  assert.match(ftbHtml, /does not establish eligibility \(Australian residence, FTB child status or care\), which Services Australia decides/);
+});
+
+test('FTB Part B shows the full 20% income test reduction when it exceeds the maximum rate', () => {
+  const fields = formDefaults(ftbHtml);
+  const page = calculations.ftbPartBResult((name) => ({ ...fields, relationship: 'couple', income: '60000', 'partner-income': '50000' })[name] ?? '', ftbAud);
+  assert.equal(page.rows[0][1], '$0.00');
+  assert.equal(page.rows.find(([label]) => label === 'Income test reduction (20%)')[1], '$8,569.20');
+  const below = calculations.ftbPartBResult((name) => ({ ...fields, relationship: 'couple', income: '60000', 'partner-income': '5000' })[name] ?? '', ftbAud);
+  assert.equal(below.rows.find(([label]) => label === 'Income test reduction (20%)')[1], '$0.00');
 });

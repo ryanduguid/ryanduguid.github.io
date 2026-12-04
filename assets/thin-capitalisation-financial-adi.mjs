@@ -61,7 +61,7 @@ function wholeYear(fields) {
     return;
   }
   refuse('thin_capitalisation.part_year_not_built',
-    'An entity in its class for only part of the income year is tested period by period under ss 820-120, 820-225, 820-330 or 820-420, which this worksheet does not apply.');
+    'An entity in its class for only part of the income year is tested period by period under ss 820-120, 820-225, 820-330 or 820-420 (or, where s 820-46(2) makes it a general class investor, under Subdivision 820-AA), which this worksheet does not apply.');
 }
 
 /** @param {string} what @returns {never} */
@@ -99,26 +99,26 @@ function financialCase(fields, c) {
   return { vehicle, outwardClass, outwardOnly, investor };
 }
 
-/** Whether audited consolidated statements exist, which the statement worldwide figures need.
+/** Whether audited consolidated statements exist, which the statement worldwide figures need. Without them the worldwide
+ * gearing debt amount is unavailable and no statement figures exist to state (ss 820-90(3)(b), 820-190(2)(b) and 820-933).
  * @param {Map<string, Field>} fields @param {boolean} outwardOnly @param {boolean} haveWorldwide */
 function auditedStatements(fields, outwardOnly, haveWorldwide) {
-  let audited = true;
-  if (!outwardOnly) {
-    if (haveWorldwide) {
-      audited = statedFlag(fields, 'audited_consolidated_statements',
-        'without audited consolidated financial statements the worldwide gearing debt amount is not available (ss 820-90(3)(b) and 820-190(2)(b))');
-    } else if (fields.has('audited_consolidated_statements')) {
-      notUsed('audited_consolidated_statements',
-        'it matters only with the statement worldwide figures (ss 820-90(3) and 820-190(2))');
-    }
+  if (outwardOnly) return true;
+  const stated = haveWorldwide || fields.has('audited_consolidated_statements');
+  const audited = !stated || statedFlag(fields, 'audited_consolidated_statements',
+    'without audited consolidated financial statements the worldwide gearing debt amount is not available (ss 820-90(3)(b) and 820-190(2)(b))');
+  if (audited && !haveWorldwide && stated) {
+    notUsed('audited_consolidated_statements',
+      'with audited consolidated financial statements, state the statement worldwide figures (ss 820-90(3) and 820-190(2)); without them, state false');
   }
   return audited;
 }
 
-/** The worldwide gearing debt amount, or null when it is unavailable.
+/** The worldwide gearing debt amount, or null when it is unavailable. Its ratios go to `rates` at full precision, so a share
+ * just above 0.5 never reads as 0.5 (ss 820-90(3)(c) and 820-190(2)(c)).
  * @param {D[] | null} w @param {boolean} outwardOnly @param {boolean} audited @param {D} totalDebtBase
- * @param {D} zero @param {D} excessAmount @param {Array<[string, D]>} steps @returns {D | null} */
-function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps) {
+ * @param {D} zero @param {D} excessAmount @param {Array<[string, D]>} steps @param {Record<string, string>} rates @returns {D | null} */
+function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps, rates) {
   /** @type {D | null} */
   let g = null;
   if (w !== null && cmp(w[1], ZERO) > 0) {
@@ -128,14 +128,15 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
         available = false;
       } else {
         const share = div(w[3], w[2]);
-        steps.push(['australian_assets_share', share]);
+        rates.australian_assets_share = decText(share);
         available = cmp(share, lit('0.5')) <= 0;
       }
     }
     if (available) {
       const ratio = div(w[0], w[1]);
       g = add(add(mul(div(ratio, add(ratio, lit('1'))), totalDebtBase), zero), excessAmount);
-      steps.push(['worldwide_gearing_ratio', ratio], ['worldwide_gearing_debt_amount', g]);
+      rates.worldwide_gearing_ratio = decText(ratio);
+      steps.push(['worldwide_gearing_debt_amount', g]);
     }
   }
   return g;
@@ -145,6 +146,8 @@ function worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAm
  * @param {Map<string, Field>} fields @param {string} c @param {D} dd @param {Array<[string, D]>} steps */
 function financialWork(fields, c, dd, steps) {
   const { outwardClass, outwardOnly, investor } = financialCase(fields, c);
+  /** @type {Record<string, string>} */
+  const rates = { total_debt_fraction: '15/16', on_lent_fraction: '3/5' };
 
   const need = (/** @type {string} */ k) => required(fields, k, 'the method statement uses it; state 0.00 if none');
   const debtCapital = need('average_debt_capital');
@@ -181,12 +184,12 @@ function financialWork(fields, c, dd, steps) {
     ['safe_harbour_debt_amount', sh],
   );
 
-  const g = worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps);
+  const g = worldwideGearing(w, outwardOnly, audited, totalDebtBase, zero, excessAmount, steps, rates);
 
   const mad = g !== null && cmp(g, sh) > 0 ? g : sh;
   steps.push(['maximum_allowable_debt', mad]);
   const ex = cmp(aad, ZERO) > 0 ? max0(sub(aad, mad)) : ZERO;
-  if (cmp(ex, ZERO) !== 0 && w === null) {
+  if (cmp(ex, ZERO) !== 0 && w === null && audited) {
     notWorkedOut('Adjusted average debt exceeds the safe harbour debt amount, and the maximum allowable debt is the greatest of it and the worldwide gearing debt amount (ss 820-90 and 820-190), which was not stated: the disallowed amount is not worked out. State the worldwide figures (ss 820-110, 820-111, 820-217 or 820-219).');
   }
   const avg = add(debtCapital, costFree);
@@ -195,7 +198,7 @@ function financialWork(fields, c, dd, steps) {
     ? 's 820-115(3): each debt deduction x excess debt / average debt'
     : 's 820-220(3): each debt deduction x excess debt / average debt';
   proportionate(steps, 'excess_debt', disAuth, dd, ex, avg);
-  return { total_debt_fraction: '15/16', on_lent_fraction: '3/5' };
+  return rates;
 }
 
 /** The worldwide capital amount's inputs for an outward ADI.
@@ -221,8 +224,8 @@ function adiWorldwide(fields, outward) {
 
 /** The capital amounts the minimum capital amount is the least of, and those that were not stated.
  * @param {D} sh @param {D[] | null} w @param {boolean} controlled @param {boolean} outward
- * @param {D | null} arm @param {Array<[string, D]>} steps */
-function adiCandidates(sh, w, controlled, outward, arm, steps) {
+ * @param {D | null} arm @param {Array<[string, D]>} steps @param {Record<string, string>} rates */
+function adiCandidates(sh, w, controlled, outward, arm, steps, rates) {
   const candidates = [sh];
   /** @type {string[]} */
   const missingList = [];
@@ -230,7 +233,8 @@ function adiCandidates(sh, w, controlled, outward, arm, steps) {
     if (w !== null) {
       const ratio = div(w[2], w[3]);
       const wc = add(div(mul(w[0], w[2]), w[3]), w[1]);
-      steps.push(['worldwide_group_capital_ratio', ratio], ['worldwide_capital_amount', wc]);
+      rates.worldwide_group_capital_ratio = decText(ratio);
+      steps.push(['worldwide_capital_amount', wc]);
       candidates.push(wc);
     } else if (!controlled) {
       missingList.push('the worldwide capital amount (s 820-320)');
@@ -272,7 +276,9 @@ function adiWork(fields, c, dd, steps) {
   const sh = t1 !== null ? add(mul(lit('0.06'), rwa), t1) : mul(lit('0.06'), rwa);
   steps.push([outward ? 'adjusted_average_equity_capital' : 'average_equity_capital', eq], ['safe_harbour_capital_amount', sh]);
 
-  const { candidates, missingList } = adiCandidates(sh, w, controlled, outward, arm, steps);
+  /** @type {Record<string, string>} */
+  const rates = { safe_harbour_capital_rate: '0.06' };
+  const { candidates, missingList } = adiCandidates(sh, w, controlled, outward, arm, steps, rates);
   const least = candidates.reduce((best, v) => (cmp(v, best) < 0 ? v : best), sh);
   steps.push(['minimum_capital_amount', least]);
   const shortfall = max0(sub(least, eq));
@@ -284,7 +290,7 @@ function adiWork(fields, c, dd, steps) {
     ? 's 820-325: each debt deduction x capital shortfall / average debt'
     : 's 820-415: each debt deduction (other than an allowable OB deduction) x capital shortfall / average debt';
   proportionate(steps, 'capital_shortfall', disAuth, dd, shortfall, debtCapital);
-  return { safe_harbour_capital_rate: '0.06' };
+  return rates;
 }
 
 /**
@@ -306,8 +312,9 @@ export function thinCapitalisationFinancialAdi(call) {
   const items = deductions(field(fields, 'debt_deductions').value, t);
   checkUnused(fields, t, false);
   const dd = total(items.map((x) => x.amount));
-  if (c.startsWith('inward') && flag(field(fields, 'outward_investor_only').value, 'outward_investor_only')) {
-    fact('outward_investor_only cannot be true for an inward investing entity (s 820-37(1)(b)).');
+  if (flag(field(fields, 'outward_investor_only').value, 'outward_investor_only')
+    && (c.startsWith('inward') || (fields.has('inward_investment_vehicle') && flag(field(fields, 'inward_investment_vehicle').value, 'inward_investment_vehicle')))) {
+    fact('outward_investor_only cannot be true for an inward investing entity, an inward investment vehicle (financial) included (ss 820-37(1)(b) and 820-185(2)).');
   }
   const { reason, ratio } = exemption(fields, true, dd);
 
@@ -344,8 +351,9 @@ export function thinCapitalisationFinancialAdi(call) {
 
 /** The amounts a boundary case on the page states. @param {Record<string, unknown>} call */
 export function thinCapitalisationFinancialAdiAmounts(call) {
-  const { amounts, exemption } = thinCapitalisationFinancialAdi(call);
-  return { ...amounts, exempt: exemption !== null };
+  const { amounts, rates, exemption } = thinCapitalisationFinancialAdi(call);
+  const ratios = Object.fromEntries(RATIO_WORDS.filter(([key]) => key in rates).map(([key]) => [key, rates[key]]));
+  return { ...amounts, ...ratios, exempt: exemption !== null };
 }
 
 const FE_FORM = /** @type {const} */ ([
@@ -447,6 +455,13 @@ const RATIO_WORDS = /** @type {const} */ ([
   ['worldwide_group_capital_ratio', 'Worldwide group capital ratio'],
 ]);
 
+/** A ratio as the command writes it, cut (never rounded) after 12 decimal places so a share just above 0.5 never reads as 0.5.
+ * @param {string} text */
+const ratioShown = (text) => {
+  const [whole, fraction = ''] = text.split('.');
+  return fraction.length > 12 ? `${whole}.${fraction.slice(0, 12)}…` : text;
+};
+
 /** The ADI fields of the page's call.
  * @param {(name: string) => string} value @param {Record<string, unknown>} call @param {boolean} isOutwardClass */
 function adiFormCall(value, call, isOutwardClass) {
@@ -509,13 +524,13 @@ export function thinCapitalisationFinancialAdiFormInput(value) {
     } else {
       const hasStmt = OV_STMT_FORM.some(([, name]) => value(name) !== '');
       for (const [key, name] of OV_STMT_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
-      if (hasStmt) call.audited_consolidated_statements = value('ov-audited') === 'yes';
+      if (hasStmt || value('ov-audited') === 'no') call.audited_consolidated_statements = value('ov-audited') === 'yes';
     }
   } else {
     if (!vehicle) call.average_pe_associate_entity_debt = value('fe-pe-assoc-debt');
     const hasStmt = INWARD_STMT_FORM.some(([, name]) => value(name) !== '');
     for (const [key, name] of INWARD_STMT_FORM) if (value(name) !== '') call[key] = value(name); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
-    if (hasStmt) call.audited_consolidated_statements = value('audited') === 'yes';
+    if (hasStmt || value('audited') === 'no') call.audited_consolidated_statements = value('audited') === 'yes';
   }
   return call;
 }
@@ -556,7 +571,7 @@ export function thinCapitalisationFinancialAdiResult(value, aud) {
     ['Debt deductions', money(r.amounts.debt_deductions)],
   ];
   for (const [key, words] of RESULT_WORDS) if (a.has(key)) rows.push([words, money(/** @type {string} */ (a.get(key)))]);
-  for (const [key, words] of RATIO_WORDS) if (a.has(key)) rows.push([words, /** @type {string} */ (a.get(key))]);
+  for (const [key, words] of RATIO_WORDS) if (key in r.rates) rows.push([words, ratioShown(r.rates[key])]);
   rows.push(['Exemption', r.exemption ?? 'None']);
   return {
     inputs: thinCapitalisationFinancialAdiInputsText(input, aud),

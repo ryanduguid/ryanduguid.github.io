@@ -241,7 +241,7 @@ Pharmaceutical allowance No Yes
 
 Own ordinary income a fortnight (AUD)
 
-Partner’s payment None (single) Aged 22 or over, not receiving a payment Receiving a pension
+Partner’s payment None (single) Aged 22 or over and under Age Pension age, not receiving a payment Receiving a pension
 
 Partner’s ordinary income a fortnight (AUD)
 
@@ -261,17 +261,17 @@ Under pension age, in Australia, and energy supplement paid fortnightly Yes No
 
 Calculate
 
-Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. Partnered situations require a partner status and non-single income rules match the Act.
+Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight. JobSeeker payment a fortnight $694.30 Maximum rate a fortnight $833.70 Ordinary income reduction $139.40 Rates applied indexed 20 September 2026, for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
 
 ## How the JobSeeker payment calculator works
 
-The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over receiving no payment has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
+The JobSeeker payment calculator works one fortnight’s JobSeeker payment under Benefit Rate Calculator B. Starting from the maximum payment rate in force on the day entered, the calculator adds the maximum basic rate, the annual energy supplement divided by 26, and pharmaceutical allowance where eligible. Ordinary income up to $150 a fortnight reduces the rate by nothing. Above $150 a fortnight, a standard claimant’s rate falls by 50 cents for each dollar up to $256 and 60 cents for each dollar over $256, whilst a single principal carer’s rate falls by 40 cents for each dollar over $150. When partnered, a partner aged 22 or over and under Age Pension age, receiving no payment, has 60 cents of each dollar over the partner income free area added as a reduction, whereas a pensioner partner halves combined ordinary income instead.
 
 ## What the JobSeeker payment calculator does not cover
 
-The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit or aged under 22, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
+The JobSeeker payment calculator does not establish qualification, age, Australian residence, waiting periods or assets test limits, which are for Services Australia. Days run from 1 July 2026 to 19 March 2027, because rates indexed on 20 March 2027 are not yet published, and pharmaceutical allowance is refused from 1 January 2027 because it indexes each 1 January. Excluded cases include the higher exempt single principal carer rate under point 1068-B5, youth rates under 22, illness separated or respite care couples, a partner receiving a social security benefit, aged under 22 or of Age Pension age and receiving no payment (the $1,440 partner free area is Services Australia’s figure for a partner between 22 and Age Pension age), a partner in gaol, the working credit under Part 3.1A, rent assistance, quarterly energy supplement elections, pension supplement over pension age, advance deductions, compensation preclusion and remote area allowance. This is general information, not financial advice: confirm any payment rate with Services Australia.
 
 ## Worked example
 
@@ -328,7 +328,7 @@ The person and their rent
 
 Day the rate is for
 
-Family situation Single Single, sharing accommodation Couple, only one receives rent assistance Couple, both receive rent assistance Member of an illness-separated couple Member of a respite care couple Member of a temporarily separated couple Partner in prison
+Family situation Single Single, sharing accommodation (not with disability support pension or carer payment) Couple, only one receives rent assistance Couple, both receive rent assistance Member of an illness-separated couple Member of a respite care couple Member of a temporarily separated couple Partner in prison
 
 Fortnightly rent, a couple’s combined (AUD)
 
@@ -354,7 +354,7 @@ The calculator works one fortnight’s rent assistance on a day from 1 July 2026
 
 ## What the rent assistance calculator does not cover
 
-Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
+Services Australia decides qualification, what counts as rent (such as lodging rules where two-thirds of board and lodging counts) and whether the income or assets test on the primary payment reduces the total paid. The single sharer rate does not apply to a person who pays board and lodging, lives in exempt accommodation (a boarding house, hostel or similar premises) or a nursing home, or receives disability support pension or carer payment (section 5A(2)); the calculator does not ask for the payment, so choose that situation only where the rate applies. Services Australia lists the sharer rate for ABSTUDY Living Allowance, Age Pension, Austudy, Farm Household Allowance, JobSeeker Payment, Special Benefit and Youth Allowance (read 4 December 2026). The calculator covers days from 1 July 2026 to 19 March 2027 only; rates indexed on 20 March 2027 are not yet known. It does not cover families with dependent children receiving rent assistance with family tax benefit Part A under Schedule 1 clauses 38B to 38H of the A New Tax System (Family Assistance) Act 1999, partners receiving a veteran payment or service pension (section 1070L items 4 to 6), Youth Allowance, Austudy, parenting payments, or disability support pensioners aged under 21 (sections 1070N and 1070P). Check any rate with Services Australia before relying on it.
 
 ## Worked example
 
@@ -371,7 +371,7 @@ The opening example: a single renter paying $400 a fortnight | Single, 1 October
 Single renter at the $157.80 threshold: $0.00 | Single, 1 October 2026; fortnightly rent $157.80 | Rent assistance $0.00
 Single renter at the $456.20 ceiling: maximum $223.80 | Single, 1 October 2026; fortnightly rent $456.20 | Rent assistance $223.80
 Single sharer from 20 September 2026: two-thirds of Rate B rounds to $149.20 | Single sharer, 1 October 2026; fortnightly rent $356.74 | Rent assistance $149.20
-Single sharer on 1 July 2026: two-thirds of $219.40 rounds half up to $146.27 | Single sharer, 1 July 2026; fortnightly rent $349.83 | Rent assistance $146.27
+Single sharer on 1 July 2026: two-thirds of $219.40 rounds to $146.27 | Single sharer, 1 July 2026; fortnightly rent $349.83 | Rent assistance $146.27
 Couple where only one receives rent assistance on $400 a fortnight | Couple (one receives rent assistance), 1 October 2026; fortnightly rent $400.00 | Rent assistance $108.15
 Each member of a couple who both receive rent assistance on $400 a fortnight | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $400.00 | Rent assistance $54.08
 Each member of a couple who both receive it at the ceiling: half of $211.00 | Each member of a couple who both receive it, 1 October 2026; fortnightly rent $900.00 | Rent assistance $105.50
@@ -405,7 +405,7 @@ JavaScript is required for interactive calculations. The formula, assumptions an
 
 Family details
 
-Youngest FTB child’s age (years)
+Youngest FTB child’s age on the last day of the income year (years)
 
 Income year 2026-27 2025-26
 
@@ -413,11 +413,11 @@ Single or a couple Single Couple
 
 Your adjusted taxable income (AUD)
 
-Receives an income support payment No Yes
+You or your partner received an income support payment for every day of the year No Yes
 
 Grandparent or great-grandparent carer No Yes
 
-Energy supplement (kept since before 20 March 2017) No Yes
+Energy supplement (entitled to FTB on 19 September 2016 and continuously since; clause 29AA) No Yes
 
 Stated conditions
 
@@ -437,11 +437,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the Family Tax Benefit Part B calculator works
 
-The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999. For 2026-27 the maximum rate combines a standard rate of $5,223.15 when the youngest FTB child is under 5 or $3,646.35 when aged 5 to 18 (clause 30), the FTB Part B supplement of $478.15 (clause 31A) and, where kept since before 20 March 2017, energy supplement Part B of $73.00 under 5 or $51.10 from 5 (clause 31B); for 2025-26 the corresponding amounts are $5,040.65, $3,518.60 and $459.90 with the same energy supplement. Where neither member receives an income support payment and the higher adjusted taxable income exceeds $124,327 in 2026-27 or $120,007 in 2025-26, the rate is nil (clause 28B and Schedule 3 clause 3(2)(a)). For a couple whose youngest child is 13 or over and who is not the child’s grandparent or great-grandparent, the rate is also nil (clause 28D). Otherwise a single individual receives the maximum rate, and a couple’s maximum rate is reduced by 20 cents for each dollar of the lower earner’s adjusted taxable income over $7,154 in 2026-27 or $6,935 in 2025-26 (clauses 29(2), 32 and 33), rounded to the nearest cent with half cents up and floored at nil.
+The calculator works the annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4 of the A New Tax System (Family Assistance) Act 1999. For 2026-27 the maximum rate combines a standard rate of $5,223.15 when the youngest FTB child is under 5 or $3,646.35 when aged 5 to 18 (clause 30), the FTB Part B supplement of $478.15 (clause 31A) and, where the individual was entitled to FTB on 19 September 2016 and has been since (clause 29AA), energy supplement Part B of $73.00 under 5 or $51.10 from 5 (clause 31B); for 2025-26 the corresponding amounts are $5,040.65, $3,518.60 and $459.90 with the same energy supplement. Where neither member receives an income support payment (the limit is lifted only while one is received, clause 28B(2), so the calculator treats receipt as every day of the year or none) and the higher adjusted taxable income exceeds $124,327 in 2026-27 or $120,007 in 2025-26, the rate is nil (clause 28B and Schedule 3 clause 3(2)(a)). For a couple whose youngest child is 13 or over and who is not the child’s grandparent or great-grandparent, the rate is also nil (clause 28D). Otherwise a single individual receives the maximum rate, and a couple’s maximum rate is reduced by 20 cents for each dollar of the lower earner’s adjusted taxable income over $7,154 in 2026-27 or $6,935 in 2025-26 (clauses 29(2), 32 and 33), rounded to the nearest cent with half cents up and floored at nil.
 
 ## What the Family Tax Benefit Part B calculator does not cover
 
-The calculator does not work shared care percentages, days overlapping parental leave pay (clause 28C), the secondary earner return-to-work method (clause 29A), part-year claims, changes in relationship status or child age mid-year, Family Tax Benefit Part A or maintenance income rules. Services Australia reconciles FTB after the income year from lodged tax returns and pays the FTB Part B supplement only after reconciliation. This is general information, not advice.
+The calculator does not work shared care percentages, days overlapping parental leave pay (clause 28C), the secondary earner return-to-work method (clause 29A), part-year claims, changes in relationship status, Family Tax Benefit Part A or maintenance income rules. It does not work part-year receipt of an income support payment, a youngest child who turns 5 or 13 during the year (the age band must hold on every day) or a child aged 18 other than one who turned 18 between 1 January and 30 June of the income year, because a senior secondary school child aged 18 counts only until the end of that calendar year (Family Assistance Act s 22B(1)(a)(i)). It does not establish eligibility (Australian residence, FTB child status or care), which Services Australia decides. Services Australia reconciles FTB after the income year from lodged tax returns and pays the FTB Part B supplement only after reconciliation. This is general information, not advice.
 
 ## Worked example
 

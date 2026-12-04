@@ -71,7 +71,7 @@ function period(given) {
 /** @param {unknown} given @param {boolean} partnered @param {bigint} income */
 function partnerStatus(given, partnered, income) {
   if (typeof given !== 'string' || !JOBSEEKER_PARTNERS.includes(given)) {
-    refuse('jobseeker_payment.partner_invalid', 'partner must be none, not_receiving (aged 22 or over, receiving no social security payment) or pension; a partner receiving a benefit or under 22 is not worked here (point 1068-G9(a) and (c)).');
+    refuse('jobseeker_payment.partner_invalid', 'partner must be none, not_receiving (aged 22 or over and under Age Pension age, receiving no social security payment) or pension; a partner receiving a benefit, under 22 or of Age Pension age and receiving no payment is not worked here (point 1068-G9(a) and (c)).');
   }
   const single = given === 'none';
   if (partnered === single || (single && income !== 0n)) {
