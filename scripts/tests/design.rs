@@ -1111,7 +1111,8 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     .unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
-    std::fs::write(root.join("_site/plain.html"), rendered).unwrap();
+    std::fs::write(root.join("_site/plain.html"), "older static file").unwrap();
+    std::fs::write(root.join("draft.html"), rendered).unwrap();
     std::fs::write(
         root.join("conditional.html"),
         format!("---\n---\n{{% if page.show_schema %}}{rendered}{{% endif %}}"),
@@ -1155,6 +1156,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
             .py_eq(&Json::Array(vec![]))
     );
     assert!(pins.get("article.html").is_none());
+    assert!(pins.get("draft.html").is_none());
     assert!(pins.get("flow.html").is_none());
     for name in [
         "existing.html",
@@ -1196,14 +1198,15 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
             .unwrap()
             .py_eq(pins.get("plain.html").unwrap())
     );
-    std::fs::write(
-        root.join("scripts/design_baseline.json"),
-        r#"{"json_ld":{"article.html":[]}}"#,
-    )
-    .unwrap();
-    assert!(
-        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("article.html is missing from _site"))
-    );
+    for unpublished in ["article.html", "draft.html"] {
+        let old = format!(r#"{{"json_ld":{{"{unpublished}":[]}}}}"#);
+        let file = root.join("scripts/design_baseline.json");
+        std::fs::write(&file, &old).unwrap();
+        assert!(
+            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
+        );
+        assert_eq!(std::fs::read_to_string(file).unwrap(), old);
+    }
 }
 
 #[test]

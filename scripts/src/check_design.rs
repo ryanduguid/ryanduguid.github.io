@@ -1842,17 +1842,19 @@ fn jekyll_header(bytes: &[u8]) -> bool {
 }
 
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
-fn rendered_page(root: &Path, rel: &str) -> Result<Option<PathBuf>, String> {
-    let source = site_path(root, rel);
-    if source.is_file() && !jekyll_header(&read_bytes(&source)?) {
-        return Ok(Some(source));
-    }
+fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
     let destination = root.join("_site");
     let built = destination.join(rel);
     if destination.is_dir() && !built.is_file() {
-        return Ok(None);
+        return Err(format!(
+            "Design pin {rel} is missing from _site. Rebuild and use its published path if it moved."
+        ));
     }
-    Ok(Some(built))
+    let source = site_path(root, rel);
+    if source.is_file() && !jekyll_header(&read_bytes(&source)?) {
+        return Ok(source);
+    }
+    Ok(built)
 }
 
 /// Re-derive every digest in the design baseline from the current tree.
@@ -1884,11 +1886,7 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             let file = if key == "protected_files" {
                 site_path(root, rel)
             } else {
-                rendered_page(root, rel)?.ok_or_else(|| {
-                    format!(
-                        "Design pin {rel} is missing from _site. Rebuild and use its published path if it moved."
-                    )
-                })?
+                rendered_page(root, rel)?
             };
             *entry = match key {
                 "protected_files" => Json::Str(normalised_text_digest(&file)?),
@@ -1935,12 +1933,7 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
 
 /// Count rendered text and discover structured data at its published path.
 fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
-    let source_pages = core::html_files(root);
-    let mut pages: std::collections::BTreeSet<_> = source_pages
-        .iter()
-        .filter(|path| !path.starts_with(root.join("scripts/target")))
-        .map(|path| core::rel(path, root))
-        .collect();
+    let mut pages = Vec::new();
     let mut texts = Vec::new();
     let built = root.join("_site");
     let tree = if built.is_dir() {
@@ -1950,14 +1943,9 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
     };
     let count_text = std::fs::read_to_string(tree.join("index.html"))
         .is_ok_and(|home| !home.contains("{% include"));
-    let published_pages = if tree == root {
-        source_pages
-    } else {
-        core::html_files(tree)
-    };
-    for path in published_pages {
-        if tree == built {
-            pages.insert(core::rel(&path, tree));
+    for path in core::html_files(tree) {
+        if !path.starts_with(root.join("scripts/target")) {
+            pages.push(core::rel(&path, tree));
         }
         if count_text {
             texts.push(core::raw_text(&crate::read(&path)?));
@@ -1983,9 +1971,7 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
             {
                 continue;
             }
-            let Some(path) = rendered_page(root, &rel)? else {
-                continue;
-            };
+            let path = rendered_page(root, &rel)?;
             let (values, parse_failures) = json_ld_digests(&path)?;
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
