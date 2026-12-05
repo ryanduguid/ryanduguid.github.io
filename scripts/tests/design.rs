@@ -1578,9 +1578,17 @@ fn existing_pins_require_the_exact_relative_published_spelling() {
     std::fs::create_dir(&build).unwrap();
     std::fs::write(root.join("guide.html"), "<main>Guide</main>").unwrap();
     std::fs::write(build.join("guide.html"), "<main>Guide</main>").unwrap();
-    for route in ["Guide.html", "../guide.html", "./guide.html"] {
+    for route in [
+        "Guide.html",
+        "../guide.html",
+        "./guide.html",
+        r"rates\.\index.html",
+    ] {
         let path = root.join("scripts/design_baseline.json");
-        let contents = format!(r#"{{"protected_main_text":{{"{route}":"previous"}}}}"#);
+        let contents = format!(
+            r#"{{"protected_main_text":{{"{}":"previous"}}}}"#,
+            route.replace('\\', "\\\\")
+        );
         std::fs::write(&path, &contents).unwrap();
         assert!(
             design::update_published_baseline(root, &build).is_err(),
@@ -1598,28 +1606,38 @@ fn standalone_normalisation_alias_uses_the_stored_build_spelling() {
     let root = site.path();
     let build = root.join("_site");
     std::fs::create_dir(&build).unwrap();
-    std::fs::write(root.join("Cafe\u{301}.md"), "# Café").unwrap();
-    let json = r#"<script type="application/ld+json">{"name":"Café"}</script>"#;
-    std::fs::write(build.join("Café.html"), json).unwrap();
-    let stored = std::fs::read_dir(&build)
-        .unwrap()
-        .next()
-        .unwrap()
-        .unwrap()
-        .file_name();
-    let aliases = build.join("Cafe\u{301}.html").is_file();
-    design::update_baseline(root).unwrap();
-    let first = baseline(root);
-    assert_eq!(
-        first
-            .get("json_ld")
+    for (id, (source, rendered)) in [("Cafe\u{301}", "Café"), ("Σ", "ς")]
+        .into_iter()
+        .enumerate()
+    {
+        let dir = id.to_string();
+        let source_dir = root.join(&dir);
+        let render_dir = build.join(&dir);
+        std::fs::create_dir(&source_dir).unwrap();
+        std::fs::create_dir(&render_dir).unwrap();
+        std::fs::write(source_dir.join(format!("{source}.md")), "# Guide").unwrap();
+        let json = r#"<script type="application/ld+json">{"name":"Guide"}</script>"#;
+        std::fs::write(render_dir.join(format!("{rendered}.html")), json).unwrap();
+        let stored = std::fs::read_dir(&render_dir)
             .unwrap()
-            .get(stored.to_str().unwrap())
-            .is_some(),
-        aliases
-    );
-    design::update_baseline(root).unwrap();
-    assert!(first.py_eq(&baseline(root)));
+            .next()
+            .unwrap()
+            .unwrap()
+            .file_name();
+        let aliases = render_dir.join(format!("{source}.html")).is_file();
+        design::update_baseline(root).unwrap();
+        let first = baseline(root);
+        assert_eq!(
+            first
+                .get("json_ld")
+                .unwrap()
+                .get(&format!("{dir}/{}", stored.to_str().unwrap()))
+                .is_some(),
+            aliases
+        );
+        design::update_baseline(root).unwrap();
+        assert!(first.py_eq(&baseline(root)));
+    }
 }
 
 #[cfg(unix)]
@@ -1630,21 +1648,64 @@ fn standalone_cli_marker_error_cannot_select_a_parent_project() {
     std::fs::write(root.join("index.html"), "<p>footer</p>").unwrap();
     let nested = root.join("nested");
     std::fs::create_dir_all(nested.join("scripts")).unwrap();
-    std::os::unix::fs::symlink(
-        "design_baseline.json",
-        nested.join("scripts/design_baseline.json"),
-    )
-    .unwrap();
     let path = root.join("scripts/design_baseline.json");
     let before = std::fs::read(&path).unwrap();
-    let result = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
-        .env_remove("SITE_ROOT")
-        .current_dir(nested)
-        .args(["check_design", "--update-baseline"])
-        .output()
-        .unwrap();
-    assert!(!result.status.success());
-    assert!(String::from_utf8_lossy(&result.stderr).contains("Cannot inspect"));
+    let run = || {
+        std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .env_remove("SITE_ROOT")
+            .current_dir(&nested)
+            .args(["check_design", "--update-baseline"])
+            .output()
+            .unwrap()
+    };
+    let marker = nested.join("scripts/design_baseline.json");
+    for target in ["design_baseline.json", "missing.json"] {
+        std::os::unix::fs::symlink(target, &marker).unwrap();
+        let result = run();
+        assert!(!result.status.success());
+        assert!(String::from_utf8_lossy(&result.stderr).contains("Cannot inspect"));
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        std::fs::remove_file(&marker).unwrap();
+    }
+    std::fs::remove_dir(nested.join("scripts")).unwrap();
+    std::fs::write(nested.join("scripts"), "ordinary file").unwrap();
+    assert!(run().status.success());
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn standalone_non_utf8_html_still_contributes_to_footer_counts() {
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
+    let root = site.path();
+    let file = root.join(OsStr::from_bytes(b"guide-\xff.html"));
+    std::fs::write(&file, "<p>footer</p>").unwrap();
+    design::update_baseline(root).unwrap();
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+    let path = root.join("scripts/design_baseline.json");
+    let before = std::fs::read(&path).unwrap();
+    std::fs::write(
+        file,
+        r#"<script type="application/ld+json">{"name":"Changed"}</script>"#,
+    )
+    .unwrap();
+    assert!(design::update_baseline(root).is_err());
     assert_eq!(std::fs::read(path).unwrap(), before);
 }
 

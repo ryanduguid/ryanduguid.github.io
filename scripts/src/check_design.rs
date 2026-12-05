@@ -1878,14 +1878,14 @@ fn literal_body(text: &str) -> Option<&str> {
 fn rendered_page(
     root: &Path,
     published: Option<&Path>,
-    rel: &str,
+    rel: &Path,
     pages: &BTreeMap<PathBuf, usize>,
     names: &mut RouteSpellings,
 ) -> Result<(PathBuf, String), String> {
     if let Some(destination) = published {
         let built = destination.join(rel);
         if pages.contains_key(&built)
-            || names.stored_route(destination, Path::new(rel))?.as_ref() == Some(&built)
+            || names.stored_route(destination, rel)?.as_ref() == Some(&built)
         {
             return crate::read(&built).map(|html| (built, html));
         }
@@ -1896,19 +1896,22 @@ fn rendered_page(
             location
         };
         return Err(format!(
-            "Design pin {rel} is missing from {}. Rebuild and use its published path if it moved.",
+            "Design pin {} is missing from {}. Rebuild and use its published path if it moved.",
+            rel.display(),
             name.display()
         ));
     }
     let source = pin_route(root, rel, pages, names)?;
     if source != root.join(rel) {
         return Err(format!(
-            "Design pin {rel} has moved. Use its stored published path."
+            "Design pin {} has moved. Use its stored published path.",
+            rel.display()
         ));
     }
     if pages.get(&source).is_some_and(|sources| *sources > 1) {
         return Err(format!(
-            "Multiple source files publish {rel}. Use --update-from-build with the completed render."
+            "Multiple source files publish {}. Use --update-from-build with the completed render.",
+            rel.display()
         ));
     }
     if !checked_file(&source)? && pages.contains_key(&source) {
@@ -1968,6 +1971,7 @@ fn refresh_existing_pins(
         };
         for (rel, entry) in entries.iter_mut() {
             if rel.is_empty()
+                || rel.contains('\\')
                 || !Path::new(rel)
                     .components()
                     .all(|part| matches!(part, std::path::Component::Normal(_)))
@@ -1981,7 +1985,7 @@ fn refresh_existing_pins(
                 *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
                 continue;
             }
-            let (file, html) = rendered_page(root, published, rel, pages, names)?;
+            let (file, html) = rendered_page(root, published, Path::new(rel), pages, names)?;
             *entry = match key {
                 "protected_main_text" | "protected_main_links" => {
                     let main = main_region(&html).ok_or_else(|| {
@@ -2065,25 +2069,34 @@ fn refresh_page_entries(
         let known: std::collections::HashSet<_> =
             entries.iter().map(|(rel, _)| tree.join(rel)).collect();
         for (page, origins) in pages {
-            let rel = core::rel(page, tree);
+            let rel = page.strip_prefix(tree).expect("listed route under tree");
             if *origins > 1
-                || (published.is_none()
-                    && !checked_file(page)?
-                    && !checked_file(&build.join(&rel))?)
+                || (published.is_none() && !checked_file(page)? && !checked_file(&build.join(rel))?)
             {
                 continue;
             }
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
-            if known.contains(page) || crate::effective_life_pages::is_page(&rel) {
+            let key = rel.to_str().map(|_| core::rel(page, tree));
+            if known.contains(page)
+                || key
+                    .as_deref()
+                    .is_some_and(crate::effective_life_pages::is_page)
+            {
                 continue;
             }
-            let (path, html) = rendered_page(root, published, &rel, pages, names)?;
+            let (path, html) = rendered_page(root, published, rel, pages, names)?;
             let (values, parse_failures) = json_ld_in_html(&path, &html);
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
             }
             if !values.is_empty() {
+                let rel = key.ok_or_else(|| {
+                    format!(
+                        "Cannot create a JSON pin for a non-UTF-8 route: {}",
+                        page.display()
+                    )
+                })?;
                 let at = entries.partition_point(|(k, _)| k.as_str() < rel.as_str());
                 entries.insert(
                     at,
@@ -2115,6 +2128,29 @@ fn folded_name(name: &OsStr) -> String {
         .collect()
 }
 
+/// A filesystem may equate names beyond Unicode lowercasing. Use entry identity
+/// only for an accepted alias whose stored spelling is not already exact.
+fn same_route_entry(original: &Path, candidate: &Path) -> Result<bool, String> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let id = |path: &Path| {
+            std::fs::symlink_metadata(path)
+                .map(|metadata| (metadata.dev(), metadata.ino()))
+                .map_err(|e| format!("Cannot inspect {}: {e}", path.display()))
+        };
+        Ok(id(original)? == id(candidate)?)
+    }
+    #[cfg(not(unix))]
+    {
+        let actual = |path: &Path| {
+            std::fs::canonicalize(path)
+                .map_err(|e| format!("Cannot inspect {}: {e}", path.display()))
+        };
+        Ok(actual(original)? == actual(candidate)?)
+    }
+}
+
 impl RouteSpellings {
     /// Only a successful filesystem lookup may resolve a case or normalisation alias.
     /// Read each directory once, preserving exact entries, including symlinks.
@@ -2140,9 +2176,26 @@ impl RouteSpellings {
                 .get(&folded_name(part))
                 .map(Vec::as_slice)
                 .unwrap_or_default();
-            let stored = match matches {
-                [only] => Some(only),
-                names => names.iter().find(|name| name.as_os_str() == part),
+            let stored = if let Some(exact) = matches.iter().find(|name| name.as_os_str() == part) {
+                Some(exact)
+            } else {
+                let requested = path.join(part);
+                let mut found = None;
+                let candidates = if matches.is_empty() {
+                    directory.values().flatten().collect::<Vec<_>>()
+                } else {
+                    matches.iter().collect()
+                };
+                for candidate in candidates {
+                    if same_route_entry(&requested, &path.join(candidate))? {
+                        if found.is_some() {
+                            found = None;
+                            break;
+                        }
+                        found = Some(candidate);
+                    }
+                }
+                found
             };
             let Some(stored) = stored else {
                 return Err(format!(
@@ -2178,7 +2231,7 @@ fn standalone_route(
 
 fn pin_route(
     root: &Path,
-    rel: &str,
+    rel: &Path,
     pages: &BTreeMap<PathBuf, usize>,
     names: &mut RouteSpellings,
 ) -> Result<PathBuf, String> {
@@ -2186,7 +2239,7 @@ fn pin_route(
     if pages.contains_key(&path) {
         Ok(path)
     } else {
-        standalone_route(root, Path::new(rel), names)
+        standalone_route(root, rel, names)
     }
 }
 
@@ -2197,7 +2250,8 @@ fn standalone_pages(
     names: &mut RouteSpellings,
 ) -> Result<BTreeMap<PathBuf, usize>, String> {
     let build = root.join("_site");
-    let mut pages = BTreeMap::new();
+    let mut pages = BTreeMap::<PathBuf, usize>::new();
+    let mut rendered_origins = HashMap::<PathBuf, Vec<PathBuf>>::new();
     for file in core::checked_public_files(root, |name| {
         crate::glob_suffix(name, ".html")
             || MARKDOWN_SUFFIXES
@@ -2208,7 +2262,10 @@ fn standalone_pages(
             .file_name()
             .expect("a listed entry has a name")
             .to_string_lossy();
-        let mut relative = PathBuf::from(core::rel(&file, root));
+        let mut relative = file
+            .strip_prefix(root)
+            .expect("listed file under root")
+            .to_owned();
         if !crate::glob_suffix(&name, ".html") {
             if name.starts_with("google") || checked_file(&build.join(&relative))? {
                 continue;
@@ -2216,7 +2273,22 @@ fn standalone_pages(
             relative.set_extension("html");
         }
         let page = standalone_route(root, &relative, names)?;
+        if let Some(render) = names.stored_route(&build, &relative)? {
+            rendered_origins
+                .entry(render)
+                .or_default()
+                .push(page.clone());
+        }
         *pages.entry(page).or_default() += 1;
+    }
+    for origins in rendered_origins
+        .values()
+        .filter(|origins| origins.len() > 1)
+    {
+        for page in origins {
+            let count = pages.get_mut(page).expect("all source routes were counted");
+            *count = (*count).max(origins.len());
+        }
     }
     Ok(pages)
 }
@@ -2251,11 +2323,11 @@ fn text_for_recount(
         if *origins > 1 {
             return Ok(None);
         }
-        let rel = core::rel(page, root);
-        let built = build.join(&rel);
+        let rel = page.strip_prefix(root).expect("listed route under root");
+        let built = build.join(rel);
         if built_pages.contains(&built) {
             counted.insert(built.clone());
-        } else if let Some(alias) = names.stored_route(&build, Path::new(&rel))? {
+        } else if let Some(alias) = names.stored_route(&build, rel)? {
             counted.insert(alias);
         }
         if checked_file(page)? {

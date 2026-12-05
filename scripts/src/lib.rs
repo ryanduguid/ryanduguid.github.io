@@ -85,8 +85,10 @@ pub fn root() -> Result<PathBuf, String> {
     }
     let current = std::env::current_dir().map_err(|e| e.to_string())?;
     for directory in current.ancestors() {
+        let scripts = directory.join("scripts");
         if checked_file(&directory.join("_config.yml"))?
-            || checked_file(&directory.join("scripts/design_baseline.json"))?
+            || (checked_metadata(&scripts)?.is_some_and(|info| info.is_dir())
+                && checked_file(&scripts.join("design_baseline.json"))?)
         {
             return Ok(directory.to_owned());
         }
@@ -98,9 +100,18 @@ pub fn root() -> Result<PathBuf, String> {
 }
 
 pub(crate) fn checked_file(path: &Path) -> Result<bool, String> {
+    Ok(checked_metadata(path)?.is_some_and(|info| info.is_file()))
+}
+
+fn checked_metadata(path: &Path) -> Result<Option<std::fs::Metadata>, String> {
     match std::fs::metadata(path) {
-        Ok(info) => Ok(info.is_file()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Ok(info) => Ok(Some(info)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => match std::fs::symlink_metadata(path)
+        {
+            Err(missing) if missing.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Ok(_) => Err(format!("Cannot inspect {}: {e}", path.display())),
+            Err(other) => Err(format!("Cannot inspect {}: {other}", path.display())),
+        },
         Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
     }
 }
