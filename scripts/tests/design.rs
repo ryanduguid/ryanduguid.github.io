@@ -1065,19 +1065,26 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     design::update_baseline(site.path()).unwrap();
     let expected = baseline(site.path());
     assert!(!expected.py_eq(&pyjson::loads(PAGE_PINS).unwrap()));
-    std::fs::write(
-        site.path().join("index.html"),
-        format!("---\r\n---\r\n{current}"),
-    )
-    .unwrap();
-    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
-    design::update_baseline(site.path()).unwrap();
-    assert!(expected.py_eq(&baseline(site.path())));
-    std::fs::create_dir(site.path().join("_site")).unwrap();
-    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
-    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
-    design::update_baseline(site.path()).unwrap();
-    assert!(expected.py_eq(&baseline(site.path())));
+    for stale in [false, true] {
+        if stale {
+            std::fs::create_dir(site.path().join("_site")).unwrap();
+            std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+        }
+        for header in [
+            "",
+            "---\r\n---\r\n",
+            "---\n{}\n---\n",
+            "---\ntitle: Guide\n---\n",
+        ] {
+            std::fs::write(site.path().join("index.html"), format!("{header}{current}")).unwrap();
+            std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
+            design::update_baseline(site.path()).unwrap();
+            assert!(
+                expected.py_eq(&baseline(site.path())),
+                "{header:?}, stale: {stale}"
+            );
+        }
+    }
     std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
     std::fs::write(site.path().join("Gemfile"), "").unwrap();
     #[cfg(windows)]
@@ -1137,10 +1144,10 @@ fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
     let site = site_with_baseline(old);
     let root = site.path();
     let rendered = r#"<script type="application/ld+json">{"name":"Guide"}</script>"#;
-    let cli = |directory: &str| {
+    let cli = |current: &Path, directory: &str| {
         std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
             .args(["check_design", "--update-from-build", directory])
-            .current_dir(root)
+            .current_dir(current)
             .env_remove("SITE_ROOT")
             .output()
             .unwrap()
@@ -1148,23 +1155,39 @@ fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
     std::fs::write(root.join("article.html"), "---\npermalink: /guide/\n---\n").unwrap();
     std::fs::create_dir_all(root.join("_site/guide")).unwrap();
     std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
-    assert!(cli("_site").status.success());
+    std::fs::create_dir(root.join("guide")).unwrap();
+    std::fs::write(
+        root.join("guide/index.html"),
+        rendered.replace("Guide", "Source"),
+    )
+    .unwrap();
+    assert!(cli(root, "_site").status.success());
     let pinned = baseline(root);
     assert!(
         pinned
             .get("json_ld")
             .unwrap()
             .get("guide/index.html")
-            .is_some()
+            .unwrap()
+            .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(
+                r#"{"name":"Guide"}"#
+            ))]))
     );
+    std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
+    assert!(cli(&root.join("_site"), ".").status.success());
+    assert!(pinned.py_eq(&baseline(root)));
     std::fs::remove_file(root.join("article.html")).unwrap();
-    std::fs::rename(root.join("_site/guide"), root.join("guide")).unwrap();
-    std::fs::remove_dir(root.join("_site")).unwrap();
+    std::fs::copy(
+        root.join("_site/guide/index.html"),
+        root.join("guide/index.html"),
+    )
+    .unwrap();
+    std::fs::remove_dir_all(root.join("_site")).unwrap();
     std::fs::write(root.join("_config.yml"), "title: Flat render").unwrap();
     std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
-    assert!(cli(".").status.success());
+    assert!(cli(root, ".").status.success());
     assert!(pinned.py_eq(&baseline(root)));
-    let rejected = cli("missing");
+    let rejected = cli(root, "missing");
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("Use --update-from-build"));
     assert!(pinned.py_eq(&baseline(root)));

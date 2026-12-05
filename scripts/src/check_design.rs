@@ -1831,7 +1831,8 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Static pages may have an empty Jekyll header. Only a template needs an existing render.
+/// In a standalone tree keep the legacy layout rule, and read Liquid from its render.
+/// Configured projects read Jekyll's output directly, including permalinks and exclusions.
 fn needs_render(bytes: &[u8]) -> bool {
     let text = String::from_utf8_lossy(bytes);
     let Some((first, rest)) = text.split_once('\n') else {
@@ -1845,7 +1846,7 @@ fn needs_render(bytes: &[u8]) -> bool {
         if matches!(line.trim_ascii_end(), "---" | "...") {
             return lines.any(|line| line.contains("{{") || line.contains("{%"));
         }
-        if !line.trim_ascii().is_empty() && !line.trim_ascii_start().starts_with('#') {
+        if line.starts_with("layout:") {
             return true;
         }
     }
@@ -2088,7 +2089,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
                 if option == "--update-from-build"
                     && matches!(directory.as_str(), "." | "_site") =>
             {
-                report_baseline(update_published_baseline(root, &root.join(directory)))
+                report_baseline(update_published_baseline(root, Path::new(directory)))
             }
             _ => {
                 Err("Use --update-from-build _site or --update-from-build . on its own.".to_owned())
