@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! scripts/check_design.py: protect the site's factual surface and shipped design assets.
+use crate::checked_file;
 use crate::favicon_render::{self, RenderError};
 use crate::html::unescape;
 use crate::htmlparser::{self, Event};
@@ -11,9 +12,11 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
+use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
+use unicode_normalization::UnicodeNormalization;
 
 const JSON_LD_PATTERN: &str = r#"<script type="application/ld\+json">(.*?)</script>"#;
 const MAIN_PATTERN: &str = r"<main\b[^>]*>(.*?)</main>";
@@ -1877,10 +1880,13 @@ fn rendered_page(
     published: Option<&Path>,
     rel: &str,
     pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
 ) -> Result<(PathBuf, String), String> {
     if let Some(destination) = published {
         let built = destination.join(rel);
-        if checked_file(&built)? {
+        if pages.contains_key(&built)
+            || names.stored_route(destination, Path::new(rel))?.as_ref() == Some(&built)
+        {
             return crate::read(&built).map(|html| (built, html));
         }
         let location = destination.strip_prefix(root).unwrap_or(destination);
@@ -1894,7 +1900,12 @@ fn rendered_page(
             name.display()
         ));
     }
-    let source = pin_route(root, rel, pages)?;
+    let source = pin_route(root, rel, pages, names)?;
+    if source != root.join(rel) {
+        return Err(format!(
+            "Design pin {rel} has moved. Use its stored published path."
+        ));
+    }
     if pages.get(&source).is_some_and(|sources| *sources > 1) {
         return Err(format!(
             "Multiple source files publish {rel}. Use --update-from-build with the completed render."
@@ -1940,6 +1951,7 @@ fn refresh_existing_pins(
     published: Option<&Path>,
     pages: &BTreeMap<PathBuf, usize>,
     sections: &mut [(String, Json)],
+    names: &mut RouteSpellings,
 ) -> Result<(), UpdateError> {
     // Python updates the four digest sections in this order, whatever the file's order.
     for key in [
@@ -1955,11 +1967,21 @@ fn refresh_existing_pins(
             return Err(format!("TypeError: section {key} is not a dict").into());
         };
         for (rel, entry) in entries.iter_mut() {
+            if rel.is_empty()
+                || !Path::new(rel)
+                    .components()
+                    .all(|part| matches!(part, std::path::Component::Normal(_)))
+                || rel.split('/').any(|part| part.is_empty() || part == ".")
+            {
+                return Err(
+                    format!("Design pin {rel:?} must be a relative published path.").into(),
+                );
+            }
             if key == "protected_files" {
                 *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
                 continue;
             }
-            let (file, html) = rendered_page(root, published, rel, pages)?;
+            let (file, html) = rendered_page(root, published, rel, pages, names)?;
             *entry = match key {
                 "protected_main_text" | "protected_main_links" => {
                     let main = main_region(&html).ok_or_else(|| {
@@ -1997,16 +2019,17 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
         )
         .into());
     };
+    let mut names = RouteSpellings::default();
     let pages = if let Some(build) = published {
         baseline_pages(build)?
             .into_iter()
             .map(|file| (file, 1))
             .collect()
     } else {
-        standalone_pages(root)?
+        standalone_pages(root, &mut names)?
     };
-    refresh_existing_pins(root, published, &pages, sections)?;
-    refresh_page_entries(root, published, &pages, sections)?;
+    refresh_existing_pins(root, published, &pages, sections, &mut names)?;
+    refresh_page_entries(root, published, &pages, sections, &mut names)?;
     let text = pyjson::dumps(
         &baseline,
         Dump {
@@ -2027,24 +2050,20 @@ fn refresh_page_entries(
     published: Option<&Path>,
     pages: &BTreeMap<PathBuf, usize>,
     sections: &mut [(String, Json)],
+    names: &mut RouteSpellings,
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
     let build = root.join("_site");
     if sections
         .iter()
         .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
-        && let Some(texts) = text_for_recount(root, published.is_some(), pages)?
+        && let Some(texts) = text_for_recount(root, published.is_some(), pages, names)?
     {
         refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        let known = entries
-            .iter()
-            .map(|(rel, _)| match published {
-                Some(tree) => Ok(tree.join(rel)),
-                None => pin_route(root, rel, pages),
-            })
-            .collect::<Result<std::collections::HashSet<_>, String>>()?;
+        let known: std::collections::HashSet<_> =
+            entries.iter().map(|(rel, _)| tree.join(rel)).collect();
         for (page, origins) in pages {
             let rel = core::rel(page, tree);
             if *origins > 1
@@ -2059,7 +2078,7 @@ fn refresh_page_entries(
             if known.contains(page) || crate::effective_life_pages::is_page(&rel) {
                 continue;
             }
-            let (path, html) = rendered_page(root, published, &rel, pages)?;
+            let (path, html) = rendered_page(root, published, &rel, pages, names)?;
             let (values, parse_failures) = json_ld_in_html(&path, &html);
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
@@ -2083,75 +2102,100 @@ fn baseline_pages(tree: &Path) -> Result<Vec<PathBuf>, String> {
     core::checked_public_files(tree, |name| crate::glob_suffix(name, ".html"))
 }
 
-fn checked_file(path: &Path) -> Result<bool, String> {
-    match std::fs::metadata(path) {
-        Ok(info) => Ok(info.is_file()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
-        Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
-    }
+#[derive(Default)]
+struct RouteSpellings {
+    directories: HashMap<PathBuf, HashMap<String, Vec<OsString>>>,
 }
 
-/// Recover the directory entry's spelling after the filesystem accepted a lookup.
-/// Keep exact names, including symlinks and distinct case-sensitive routes.
-fn stored_route(tree: &Path, rel: &Path) -> Result<Option<PathBuf>, String> {
-    if !checked_file(&tree.join(rel))? {
-        return Ok(None);
-    }
-    let mut path = tree.to_owned();
-    for part in rel.iter() {
-        let folded = part.to_string_lossy().to_lowercase();
-        let entries = std::fs::read_dir(&path)
-            .map_err(|e| format!("Cannot inventory {}: {e}", path.display()))?;
-        let mut spelling = None;
-        let mut ambiguous = false;
-        for entry in entries {
-            let name = entry
-                .map_err(|e| format!("Cannot inventory {}: {e}", path.display()))?
-                .file_name();
-            if name == part {
-                spelling = Some(name);
-                ambiguous = false;
-                break;
-            }
-            if name.to_string_lossy().to_lowercase() == folded {
-                ambiguous = spelling.is_some();
-                spelling = Some(name);
-            }
+fn folded_name(name: &OsStr) -> String {
+    name.to_string_lossy()
+        .nfd()
+        .flat_map(char::to_lowercase)
+        .nfd()
+        .collect()
+}
+
+impl RouteSpellings {
+    /// Only a successful filesystem lookup may resolve a case or normalisation alias.
+    /// Read each directory once, preserving exact entries, including symlinks.
+    fn stored_route(&mut self, tree: &Path, rel: &Path) -> Result<Option<PathBuf>, String> {
+        if !checked_file(&tree.join(rel))? {
+            return Ok(None);
         }
-        let Some(name) = spelling.filter(|_| !ambiguous) else {
-            return Err(format!(
-                "Cannot determine the stored spelling of {}. Use --update-from-build with the completed render.",
-                tree.join(rel).display()
-            ));
-        };
-        path.push(name);
+        let mut path = tree.to_owned();
+        for part in rel.iter() {
+            let directory = match self.directories.entry(path.clone()) {
+                std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                std::collections::hash_map::Entry::Vacant(entry) => {
+                    let mut listing = HashMap::<String, Vec<OsString>>::new();
+                    let fail = |e| format!("Cannot inventory {}: {e}", path.display());
+                    for child in std::fs::read_dir(&path).map_err(fail)? {
+                        let name = child.map_err(fail)?.file_name();
+                        listing.entry(folded_name(&name)).or_default().push(name);
+                    }
+                    entry.insert(listing)
+                }
+            };
+            let matches = directory
+                .get(&folded_name(part))
+                .map(Vec::as_slice)
+                .unwrap_or_default();
+            let stored = match matches {
+                [only] => Some(only),
+                names => names.iter().find(|name| name.as_os_str() == part),
+            };
+            let Some(stored) = stored else {
+                return Err(format!(
+                    "Cannot determine the stored spelling of {}. Use --update-from-build with the completed render.",
+                    tree.join(rel).display()
+                ));
+            };
+            path.push(stored);
+        }
+        Ok(Some(path))
     }
-    Ok(Some(path))
 }
 
-fn standalone_route(root: &Path, rel: &Path) -> Result<PathBuf, String> {
-    if let Some(source) = stored_route(root, rel)? {
+fn standalone_route(
+    root: &Path,
+    rel: &Path,
+    names: &mut RouteSpellings,
+) -> Result<PathBuf, String> {
+    let source = names.stored_route(root, rel)?;
+    let build = root.join("_site");
+    let Some(built) = names.stored_route(&build, rel)? else {
+        return Ok(source.unwrap_or_else(|| root.join(rel)));
+    };
+    let published = root.join(built.strip_prefix(&build).expect("route under build"));
+    if let Some(source) = source
+        && source != published
+        && literal_body(&crate::read(&source)?).is_some()
+    {
         return Ok(source);
     }
-    let build = root.join("_site");
-    if let Some(built) = stored_route(&build, rel)? {
-        return Ok(root.join(built.strip_prefix(&build).expect("route under build")));
-    }
-    Ok(root.join(rel))
+    Ok(published)
 }
 
-fn pin_route(root: &Path, rel: &str, pages: &BTreeMap<PathBuf, usize>) -> Result<PathBuf, String> {
+fn pin_route(
+    root: &Path,
+    rel: &str,
+    pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
+) -> Result<PathBuf, String> {
     let path = root.join(rel);
     if pages.contains_key(&path) {
         Ok(path)
     } else {
-        standalone_route(root, Path::new(rel))
+        standalone_route(root, Path::new(rel), names)
     }
 }
 
 const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
 
-fn standalone_pages(root: &Path) -> Result<BTreeMap<PathBuf, usize>, String> {
+fn standalone_pages(
+    root: &Path,
+    names: &mut RouteSpellings,
+) -> Result<BTreeMap<PathBuf, usize>, String> {
     let build = root.join("_site");
     let mut pages = BTreeMap::new();
     for file in core::checked_public_files(root, |name| {
@@ -2164,21 +2208,14 @@ fn standalone_pages(root: &Path) -> Result<BTreeMap<PathBuf, usize>, String> {
             .file_name()
             .expect("a listed entry has a name")
             .to_string_lossy();
-        let page = if crate::glob_suffix(&name, ".html") {
-            file
-        } else {
-            if name.starts_with("google") {
+        let mut relative = PathBuf::from(core::rel(&file, root));
+        if !crate::glob_suffix(&name, ".html") {
+            if name.starts_with("google") || checked_file(&build.join(&relative))? {
                 continue;
             }
-            let download = build.join(core::rel(&file, root));
-            if checked_file(&download)? {
-                continue;
-            }
-            standalone_route(
-                root,
-                &Path::new(&core::rel(&file, root)).with_extension("html"),
-            )?
-        };
+            relative.set_extension("html");
+        }
+        let page = standalone_route(root, &relative, names)?;
         *pages.entry(page).or_default() += 1;
     }
     Ok(pages)
@@ -2190,6 +2227,7 @@ fn text_for_recount(
     root: &Path,
     published: bool,
     pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
 ) -> Result<Option<Vec<String>>, String> {
     if published {
         return pages
@@ -2217,7 +2255,7 @@ fn text_for_recount(
         let built = build.join(&rel);
         if built_pages.contains(&built) {
             counted.insert(built.clone());
-        } else if let Some(alias) = stored_route(&build, Path::new(&rel))? {
+        } else if let Some(alias) = names.stored_route(&build, Path::new(&rel))? {
             counted.insert(alias);
         }
         if checked_file(page)? {

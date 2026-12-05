@@ -1571,6 +1571,84 @@ fn standalone_inspection_errors_preserve_baseline_bytes() {
 }
 
 #[test]
+fn existing_pins_require_the_exact_relative_published_spelling() {
+    let site = site_with_baseline("{}");
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    std::fs::write(root.join("guide.html"), "<main>Guide</main>").unwrap();
+    std::fs::write(build.join("guide.html"), "<main>Guide</main>").unwrap();
+    for route in ["Guide.html", "../guide.html", "./guide.html"] {
+        let path = root.join("scripts/design_baseline.json");
+        let contents = format!(r#"{{"protected_main_text":{{"{route}":"previous"}}}}"#);
+        std::fs::write(&path, &contents).unwrap();
+        assert!(
+            design::update_published_baseline(root, &build).is_err(),
+            "{route}"
+        );
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), contents);
+        assert!(design::update_baseline(root).is_err(), "{route}");
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), contents);
+    }
+}
+
+#[test]
+fn standalone_normalisation_alias_uses_the_stored_build_spelling() {
+    let site = site_with_baseline(r#"{"json_ld":{}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    std::fs::write(root.join("Cafe\u{301}.md"), "# Café").unwrap();
+    let json = r#"<script type="application/ld+json">{"name":"Café"}</script>"#;
+    std::fs::write(build.join("Café.html"), json).unwrap();
+    let stored = std::fs::read_dir(&build)
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .file_name();
+    let aliases = build.join("Cafe\u{301}.html").is_file();
+    design::update_baseline(root).unwrap();
+    let first = baseline(root);
+    assert_eq!(
+        first
+            .get("json_ld")
+            .unwrap()
+            .get(stored.to_str().unwrap())
+            .is_some(),
+        aliases
+    );
+    design::update_baseline(root).unwrap();
+    assert!(first.py_eq(&baseline(root)));
+}
+
+#[cfg(unix)]
+#[test]
+fn standalone_cli_marker_error_cannot_select_a_parent_project() {
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
+    let root = site.path();
+    std::fs::write(root.join("index.html"), "<p>footer</p>").unwrap();
+    let nested = root.join("nested");
+    std::fs::create_dir_all(nested.join("scripts")).unwrap();
+    std::os::unix::fs::symlink(
+        "design_baseline.json",
+        nested.join("scripts/design_baseline.json"),
+    )
+    .unwrap();
+    let path = root.join("scripts/design_baseline.json");
+    let before = std::fs::read(&path).unwrap();
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .env_remove("SITE_ROOT")
+        .current_dir(nested)
+        .args(["check_design", "--update-baseline"])
+        .output()
+        .unwrap();
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("Cannot inspect"));
+    assert_eq!(std::fs::read(path).unwrap(), before);
+}
+
+#[test]
 fn standalone_deleted_htm_pin_cannot_use_a_markdown_sibling() {
     let site = site_with_baseline(r#"{"json_ld":{"guide.htm":["original"]}}"#);
     let root = site.path();
@@ -1613,7 +1691,7 @@ fn published_partial_directory_listings_cannot_overwrite_counts() {
     std::fs::write(child.join("saved.html"), "<p>footer</p>").unwrap();
     let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
     let original = std::fs::metadata(&child).unwrap().permissions();
-    std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0)).unwrap();
+    std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0o000)).unwrap();
     // Privileged CI users can still read mode 000. A looping public link gives
     // them a deterministic failure inspecting an entry of the same inventory.
     if std::fs::read_dir(&child).is_ok() {

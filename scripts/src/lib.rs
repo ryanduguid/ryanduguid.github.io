@@ -84,13 +84,25 @@ pub fn root() -> Result<PathBuf, String> {
         return Ok(PathBuf::from(root));
     }
     let current = std::env::current_dir().map_err(|e| e.to_string())?;
-    current
-        .ancestors()
-        .find(|p| p.join("_config.yml").is_file() || p.join("scripts/design_baseline.json").is_file())
-        .map(Path::to_path_buf)
-        .ok_or_else(|| {
-            "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT".into()
-        })
+    for directory in current.ancestors() {
+        if checked_file(&directory.join("_config.yml"))?
+            || checked_file(&directory.join("scripts/design_baseline.json"))?
+        {
+            return Ok(directory.to_owned());
+        }
+    }
+    Err(
+        "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT"
+            .into(),
+    )
+}
+
+pub(crate) fn checked_file(path: &Path) -> Result<bool, String> {
+    match std::fs::metadata(path) {
+        Ok(info) => Ok(info.is_file()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
+    }
 }
 
 pub fn read(path: &Path) -> Result<String, String> {
