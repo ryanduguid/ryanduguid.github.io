@@ -2,7 +2,14 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChartErrorBoundary, mountBklitCharts, unmountBklitCharts } from "@/index";
 import { CalculatorChart } from "./CalculatorChart";
+import { parseRateTable, type RateChartPoint } from "@/lib/parseRateTable";
 import { RateChart } from "./RateChart";
+
+// The real parser, made replaceable so one test can hand RateChart points without figures.
+vi.mock("@/lib/parseRateTable", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/parseRateTable")>();
+  return { ...actual, parseRateTable: vi.fn(actual.parseRateTable) };
+});
 
 class MockResizeObserver {
   private cb: ResizeObserverCallback;
@@ -155,6 +162,31 @@ describe("Bklit chart components", () => {
     });
   });
 
+  it("reads a rate point without a value as nil and names a chart without labels", async () => {
+    const main = document.createElement("main");
+    main.innerHTML = "<table><tbody><tr><th>2026-27</th><td>88</td></tr></tbody></table>";
+    document.body.append(main);
+    const fig = document.createElement("figure");
+    fig.dataset.rateUnit = "cents";
+    fig.dataset.rateStyle = "line";
+    const at = (year: number) => new Date(Date.UTC(year, 6, 1));
+
+    vi.mocked(parseRateTable).mockReturnValueOnce([
+      { date: at(2025), label: "2025-26" },
+      { date: at(2026), label: "2026-27" },
+    ] as RateChartPoint[]);
+    const { container } = render(<RateChart figureEl={fig} animationDuration={0} />);
+    await triggerChartHover(container, 600, 140);
+    await waitFor(() => {
+      expect(container.textContent).toContain("Rate0c/km");
+    });
+    cleanup();
+
+    vi.mocked(parseRateTable).mockReturnValueOnce([{ date: at(2025), value: 88 }, { date: at(2026), value: 91 }] as RateChartPoint[]);
+    const { container: unlabelled } = render(<RateChart figureEl={fig} animationDuration={0} />);
+    expect(unlabelled.querySelector("[role='img']")?.getAttribute("aria-label")).toBe("Rate:  to ");
+  });
+
   it("renders CalculatorChart for empty, pre-cached, area/line, preview, dirty, and result events", async () => {
     const noFormFig = document.createElement("figure");
     noFormFig.dataset.calculator = "missing";
@@ -234,6 +266,41 @@ describe("Bklit chart components", () => {
     await waitFor(() => {
       expect(container.textContent).toContain("($0.25)");
       expect(container.textContent).toContain("$60,829.25");
+    });
+  });
+
+  it("draws a step chart, ignores an event without a detail and shows a missing figure as nil", async () => {
+    const { container: blank } = render(
+      <CalculatorChart figureEl={document.createElement("figure")} animationDuration={0} />
+    );
+    expect(blank.textContent).toContain("Enter values");
+
+    const form = document.createElement("form");
+    form.dataset.calculator = "payday-cashflow";
+    document.body.appendChild(form);
+    const fig = document.createElement("figure");
+    fig.dataset.calculator = "payday-cashflow";
+    const { container } = render(<CalculatorChart figureEl={fig} animationDuration={0} />);
+    const payday = (due: string, ahead: number) => ({ payday: due, due, sg: 1200, daysEarlier: 21, ahead });
+    fireEvent(
+      form,
+      new CustomEvent("duguid:calculator-result", {
+        detail: { calculator: "payday-cashflow", extra: { paydays: [payday("2026-07-28", 1200), payday("2026-08-28", 2400)] } },
+      })
+    );
+    expect(screen.getByRole("img", { name: "Payday Super extra working capital" })).not.toBeNull();
+    fireEvent(form, new CustomEvent("duguid:calculator-preview"));
+    expect(screen.getByRole("img", { name: "Payday Super extra working capital" })).not.toBeNull();
+
+    fireEvent(
+      form,
+      new CustomEvent("duguid:calculator-result", {
+        detail: { calculator: "super-projection", extra: [{ age: 31, balance: 50000 }, { age: 32, balance: 60000 }] },
+      })
+    );
+    await triggerChartHover(container);
+    await waitFor(() => {
+      expect(container.textContent).toContain("Today’s dollars$0Age");
     });
   });
 
