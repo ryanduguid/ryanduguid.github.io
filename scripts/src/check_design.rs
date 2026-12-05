@@ -2009,18 +2009,11 @@ fn refresh_page_entries(
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
     let pages = baseline_pages(tree);
-    if (published.is_some() || tree.join("index.html").is_file())
-        && sections
-            .iter()
-            .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
+    if sections
+        .iter()
+        .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
+        && let Some(texts) = text_for_recount(root, published.is_some(), &pages)?
     {
-        let texts = pages
-            .iter()
-            .map(|path| {
-                rendered_page(root, published, &core::rel(path, tree))
-                    .map(|(_, html)| core::raw_text(&html))
-            })
-            .collect::<Result<Vec<_>, _>>()?;
         refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
@@ -2058,6 +2051,38 @@ fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
         .into_iter()
         .filter(|page| !page.starts_with(&target))
         .collect()
+}
+
+/// A rendered tree is complete, including pages without an HTML source. A standalone
+/// source tree can supply counts itself only if every discovered page is literal.
+fn text_for_recount(
+    root: &Path,
+    published: bool,
+    pages: &[PathBuf],
+) -> Result<Option<Vec<String>>, String> {
+    let rendered_text = |files: &[PathBuf]| {
+        files
+            .iter()
+            .map(|file| crate::read(file).map(|html| core::raw_text(&html)))
+            .collect::<Result<Vec<_>, _>>()
+    };
+    if published {
+        return rendered_text(pages).map(Some);
+    }
+    let mut texts = Vec::new();
+    for page in pages {
+        let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
+        let Some(body) = literal_body(&text) else {
+            let build = root.join("_site");
+            if !build.is_dir() {
+                return Ok(None);
+            }
+            let files = baseline_pages(&build);
+            return rendered_text(&files).map(Some);
+        };
+        texts.push(core::raw_text(body));
+    }
+    Ok((!texts.is_empty()).then_some(texts))
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {

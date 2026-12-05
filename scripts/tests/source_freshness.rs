@@ -1307,7 +1307,13 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
             std::fs::create_dir_all(&destination).unwrap();
             for name in ["index.html", "extra.html"] {
                 if root.join(name).is_file() {
-                    std::fs::copy(root.join(name), destination.join(name)).unwrap();
+                    let mut html = site_tools::read(&root.join(name)).unwrap();
+                    if name == "index.html" {
+                        html.push_str(
+                            r#"<script type="application/ld+json">{"name":"Published"}</script>"#,
+                        );
+                    }
+                    std::fs::write(destination.join(name), html).unwrap();
                 }
             }
             self.builds += 1;
@@ -1344,7 +1350,7 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
     .unwrap();
     std::fs::write(
         root.path().join("scripts/design_baseline.json"),
-        "{\n  \"protected_files\": {\n    \"robots.txt\": \"stale\"\n  },\n  \"protected_main_text\": {\n    \"index.html\": \"stale\"\n  }\n}\n",
+        "{\n  \"protected_files\": {\n    \"robots.txt\": \"stale\"\n  },\n  \"protected_main_text\": {\n    \"index.html\": \"stale\"\n  },\n  \"json_ld\": {\"index.html\": []}\n}\n",
     )
     .unwrap();
 
@@ -1358,6 +1364,10 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
         site_tools::read(&root.path().join("llms.txt")).unwrap()
     );
     let baseline = object(&root.path().join("scripts/design_baseline.json"));
+    assert_eq!(
+        baseline["json_ld"]["index.html"],
+        json!([site_tools::sha256(r#"{"name":"Published"}"#)])
+    );
     assert_ne!(baseline["protected_files"]["robots.txt"], "stale");
     assert_ne!(baseline["protected_main_text"]["index.html"], "stale");
 

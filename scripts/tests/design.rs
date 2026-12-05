@@ -1277,6 +1277,39 @@ fn deleted_static_source_cannot_be_pinned_from_an_old_build() {
 }
 
 #[test]
+fn standalone_footer_counts_follow_the_complete_available_tree() {
+    let pins = r#"{"protected_text":{"site footer":7}}"#;
+    let site = site_with_baseline(pins);
+    let root = site.path();
+    let count = |expected: u32| {
+        design::update_baseline(root).unwrap();
+        assert!(
+            baseline(root)
+                .get("protected_text")
+                .unwrap()
+                .get("site footer")
+                .unwrap()
+                .py_eq(&Json::Int(expected.into()))
+        );
+    };
+    let literal = "<footer>site footer</footer>";
+    std::fs::write(root.join("guide.html"), literal).unwrap();
+    count(1);
+    std::fs::write(
+        root.join("guide.html"),
+        "---\n---\n{% include footer.html %}",
+    )
+    .unwrap();
+    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+    count(7);
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    std::fs::write(build.join("guide.html"), literal).unwrap();
+    std::fs::write(build.join("from-markdown.html"), literal).unwrap();
+    count(2);
+}
+
+#[test]
 fn published_text_counts_do_not_depend_on_homepage_content() {
     let site = site_with_baseline(r#"{"protected_text":{"site footer":99}}"#);
     let root = site.path();
