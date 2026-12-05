@@ -1865,24 +1865,20 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
     if root.join("_config.yml").is_file() {
         if root.join("Gemfile").is_file() {
             crate::build_site::build(root, root)?;
-            return update_published_baseline(root);
         }
-        if root.join("_site").is_dir() {
-            return update_published_baseline(root);
-        }
+        return update_published_baseline(root, &root.join("_site"));
     }
     write_baseline(root, None)
 }
 
-/// Pin the output of a completed Jekyll build, including permalink destinations.
-pub fn update_published_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
-    let published = root.join("_site");
+/// Pin a completed build, including permalinks. A flattened render can supply itself as both paths.
+pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBuf, UpdateError> {
     if !published.is_dir() {
         return Err("Design baseline needs a completed build in _site."
             .to_owned()
             .into());
     }
-    write_baseline(root, Some(&published))
+    write_baseline(root, Some(published))
 }
 
 fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
@@ -1967,7 +1963,8 @@ fn refresh_page_entries(
     let tree = published.unwrap_or(root);
     let pages = baseline_pages(tree);
     let built = root.join("_site");
-    if built.is_dir()
+    if published.is_some()
+        || built.is_dir()
         || std::fs::read_to_string(root.join("index.html"))
             .is_ok_and(|home| !home.contains("{% include"))
     {
@@ -2057,7 +2054,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile uses its existing _site build when present. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }

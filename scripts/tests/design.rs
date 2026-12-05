@@ -1121,6 +1121,26 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
 }
 
 #[test]
+fn unbuilt_jekyll_project_without_a_gemfile_preserves_the_pins() {
+    let pins = r#"{"json_ld":{}}"#;
+    let site = site_with_baseline(pins);
+    let root = site.path();
+    std::fs::write(root.join("_config.yml"), "exclude: [draft.html]").unwrap();
+    std::fs::write(
+        root.join("draft.html"),
+        r#"<script type="application/ld+json">{"name":"Draft"}</script>"#,
+    )
+    .unwrap();
+    assert!(
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("completed build"))
+    );
+    assert_eq!(
+        std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
+        pins
+    );
+}
+
+#[test]
 fn deleted_static_source_cannot_be_pinned_from_an_old_build() {
     let site = site_with_baseline(PAGE_PINS);
     let root = site.path();
@@ -1138,7 +1158,7 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     let site = site_with_baseline(r#"{"protected_text":{"site footer":99}}"#);
     let root = site.path();
     assert!(matches!(
-        design::update_published_baseline(root),
+        design::update_published_baseline(root, &root.join("_site")),
         Err(design::UpdateError::Raised(_))
     ));
     let published = root.join("_site");
@@ -1150,7 +1170,7 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     )
     .unwrap();
     let count = || {
-        design::update_published_baseline(root).unwrap();
+        design::update_published_baseline(root, &root.join("_site")).unwrap();
         baseline(root)
             .get("protected_text")
             .unwrap()
@@ -1246,7 +1266,6 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         std::fs::write(root.join(name), format!("---\n---\n{source}")).unwrap();
         std::fs::write(root.join("_site").join(name), rendered).unwrap();
     }
-    assert!(design::update_baseline(root).is_ok());
     let cli = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .args(["check_design", "--update-baseline"])
         .env("SITE_ROOT", root)
@@ -1334,6 +1353,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(text.contains("check_site --offline"));
         assert!(text.contains("rebuilds the site"));
         assert!(text.contains("published HTML"));
+        assert!(text.contains("Refresh that build before updating pins"));
         assert!(text.contains("renaming or deleting a protected page"));
     }
 }
@@ -1389,7 +1409,7 @@ fn update_baseline_recounts_text_and_pins_new_pages() {
         }
     }
     std::fs::write(&path, pyjson::dumps(&changed, pyjson::Dump::default())).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    design::update_published_baseline(site.path(), site.path()).unwrap();
     let refreshed = pyjson::loads(&std::fs::read_to_string(&path).unwrap()).unwrap();
     // The checked tree is rendered, so only the two sections mutated above are compared.
     for key in ["protected_text", "json_ld"] {

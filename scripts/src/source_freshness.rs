@@ -152,6 +152,7 @@ pub trait Host {
             "check_design --update-baseline",
             crate::check_design::report_baseline(crate::check_design::update_published_baseline(
                 root,
+                &root.join("_site"),
             ))?,
         )?;
         Ok(())
