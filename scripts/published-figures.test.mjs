@@ -10,8 +10,9 @@
 // the boundary cases the Node suites run, and build_llms_full copies each page's lead and
 // example into llms-full.txt.
 
-/* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename -- every key is a case id,
-   engine name or field path from the repository's own case files, and every path a fixed data file or page */
+/* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename, xss/no-mixed-html -- every
+   key is a case id, engine name or field path from the repository's own case files, every path a fixed data file or
+   page, and page HTML is only read for its text, never rendered */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
