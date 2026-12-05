@@ -1130,6 +1130,13 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     .unwrap();
     std::fs::create_dir(root.join("_site/guide")).unwrap();
     std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("flow.html"),
+        "---\n{permalink: /reference/}\n---\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::create_dir(root.join("_site/reference")).unwrap();
+    std::fs::write(root.join("_site/reference/index.html"), rendered).unwrap();
     for (name, expression) in [
         ("existing.html", "{{ site.data.image }}"),
         ("new.html", "{% if page.image %}card.png{% endif %}"),
@@ -1147,11 +1154,13 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
             .py_eq(&Json::Array(vec![]))
     );
     assert!(pins.get("article.html").is_none());
+    assert!(pins.get("flow.html").is_none());
     for name in [
         "existing.html",
         "new.html",
         "included.html",
         "guide/index.html",
+        "reference/index.html",
     ] {
         assert!(
             pins.get(name)
@@ -1167,7 +1176,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     )
     .unwrap();
     assert!(
-        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("article.html has moved"))
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("article.html is missing from _site"))
     );
 }
 

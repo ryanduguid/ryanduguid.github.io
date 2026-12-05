@@ -1833,23 +1833,12 @@ impl From<String> for UpdateError {
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
 fn rendered_page(root: &Path, rel: &str) -> Result<Option<PathBuf>, String> {
     let source = site_path(root, rel);
-    let built = root.join("_site").join(rel);
-    if !source.is_file() {
-        return Ok(Some(built));
-    }
-    let text = crate::read(&source)?;
-    let mut lines = text.lines();
-    if lines.next() != Some("---") {
+    if source.is_file() && crate::read(&source)?.lines().next() != Some("---") {
         return Ok(Some(source));
     }
-    // Discover a moved page from the build itself, without interpreting its URL as a file path.
-    if !built.is_file()
-        && root.join("_site").is_dir()
-        && lines.take_while(|line| *line != "---").any(|line| {
-            line.split_once(':')
-                .is_some_and(|(key, _)| key.trim().trim_matches(['\'', '"']) == "permalink")
-        })
-    {
+    let destination = root.join("_site");
+    let built = destination.join(rel);
+    if destination.is_dir() && !built.is_file() {
         return Ok(None);
     }
     Ok(Some(built))
@@ -1886,7 +1875,7 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             } else {
                 rendered_page(root, rel)?.ok_or_else(|| {
                     format!(
-                        "Design pin {rel} has moved. Change its key to the published path in _site."
+                        "Design pin {rel} is missing from _site. Rebuild and use its published path if it moved."
                     )
                 })?
             };
