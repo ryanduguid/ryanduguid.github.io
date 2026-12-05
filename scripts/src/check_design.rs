@@ -1893,7 +1893,7 @@ fn rendered_page(
         ));
     }
     let source = site_path(root, rel);
-    if !source.is_file() && markdown_source(&source) {
+    if !source.is_file() && markdown_source(root, &source) {
         let built = root.join("_site").join(rel);
         return crate::read(&built).map(|html| (built, html));
     }
@@ -2018,15 +2018,10 @@ fn refresh_page_entries(
         standalone_pages(root)
     };
     let build = root.join("_site");
-    let rendered = if published.is_none() {
-        baseline_pages(&build)
-    } else {
-        Vec::new()
-    };
     if sections
         .iter()
         .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
-        && let Some(texts) = text_for_recount(root, published.is_some(), &pages, &rendered)?
+        && let Some(texts) = text_for_recount(root, published.is_some(), &pages)?
     {
         refresh_text_counts(sections, &texts);
     }
@@ -2035,7 +2030,7 @@ fn refresh_page_entries(
             let rel = core::rel(&page, tree);
             if published.is_none()
                 && !page.is_file()
-                && markdown_source(&page)
+                && markdown_source(root, &page)
                 && !build.join(&rel).is_file()
             {
                 continue;
@@ -2070,16 +2065,20 @@ fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
     let target = tree.join("scripts/target");
     core::html_files(tree)
         .into_iter()
-        .filter(|page| !page.starts_with(&target))
+        .filter(|page| page.is_file() && !page.starts_with(&target))
         .collect()
 }
 
 const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
 
-fn markdown_source(page: &Path) -> bool {
+fn standalone_markdown(root: &Path, file: &Path) -> bool {
+    file.is_file() && !root.join("_site").join(core::rel(file, root)).is_file()
+}
+
+fn markdown_source(root: &Path, page: &Path) -> bool {
     MARKDOWN_SUFFIXES
         .iter()
-        .any(|suffix| page.with_extension(&suffix[1..]).is_file())
+        .any(|suffix| standalone_markdown(root, &page.with_extension(&suffix[1..])))
 }
 
 fn standalone_pages(root: &Path) -> Vec<PathBuf> {
@@ -2102,11 +2101,7 @@ fn standalone_pages(root: &Path) -> Vec<PathBuf> {
         if name.starts_with("google") && name.ends_with(".html") {
             return None;
         }
-        let build = root.join("_site");
-        if page != file
-            && build.join(core::rel(&file, root)).is_file()
-            && !build.join(core::rel(&page, root)).is_file()
-        {
+        if page != file && !standalone_markdown(root, &file) {
             return None;
         }
         Some(page)
@@ -2123,7 +2118,6 @@ fn text_for_recount(
     root: &Path,
     published: bool,
     pages: &[PathBuf],
-    rendered: &[PathBuf],
 ) -> Result<Option<Vec<String>>, String> {
     if published {
         return pages
@@ -2134,7 +2128,6 @@ fn text_for_recount(
     }
     let mut texts = Vec::new();
     let build = root.join("_site");
-    let mut use_build = false;
     let mut counted = std::collections::HashSet::new();
     for page in pages {
         let built = build.join(core::rel(page, root));
@@ -2150,9 +2143,11 @@ fn text_for_recount(
             return Ok(None);
         }
         texts.push(core::raw_text(&crate::read(&built)?));
-        use_build = true;
     }
-    if use_build && rendered.iter().any(|file| !counted.contains(file)) {
+    if baseline_pages(&build)
+        .iter()
+        .any(|file| !counted.contains(file))
+    {
         return Ok(None);
     }
     Ok((!texts.is_empty()).then_some(texts))
@@ -2194,7 +2189,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. Refresh a standalone build after renaming or deleting any HTML or Markdown page. Update baseline keys for moved protected pages. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. Refresh a standalone build after any change to rendered output, including page moves and deletions. Use --update-from-build _site for generated pages. Update baseline keys for moved protected pages. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }
