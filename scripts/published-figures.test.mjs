@@ -10,6 +10,8 @@
 // the boundary cases the Node suites run, and build_llms_full copies each page's lead and
 // example into llms-full.txt.
 
+/* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename -- every key is a case id,
+   engine name or field path from the repository's own case files, and every path a fixed data file or page */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -159,8 +161,8 @@ function pages() {
 
 /** The dollar figures in `text`, as numbers: `$3 million` is 3000000. */
 function figures(text) {
-  return [...text.matchAll(/\$(\d[\d,]*(?:\.\d+)?)( million)?/g)]
-    .map(([, amount, million]) => Number(amount.replace(/[,.]$/, '').replaceAll(',', '')) * (million ? 1e6 : 1));
+  return [...text.matchAll(/\$(\d[\d,]*)(\.\d\d)?( million)?/g)]
+    .map(([, whole, cents = '', million]) => Number(whole.replaceAll(',', '') + cents) * (million ? 1e6 : 1));
 }
 
 test('figures reads amounts, thousands and millions', () => {
