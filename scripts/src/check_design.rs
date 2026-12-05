@@ -1831,7 +1831,7 @@ impl From<String> for UpdateError {
     }
 }
 
-/// In a standalone tree keep the legacy layout rule, and read Liquid from its render.
+/// A standalone source needs its rendered page when a layout or Liquid changes its HTML.
 /// Configured projects read Jekyll's output directly, including permalinks and exclusions.
 fn needs_render(bytes: &[u8]) -> bool {
     let text = String::from_utf8_lossy(bytes);
@@ -1841,16 +1841,26 @@ fn needs_render(bytes: &[u8]) -> bool {
     if first.trim_end_matches([' ', '\t', '\r', '\x0b', '\x0c']) != "---" {
         return false;
     }
-    let mut lines = rest.lines();
+    let mut lines = rest.split_inclusive('\n');
+    let mut header_len = 0;
     for line in lines.by_ref() {
         if matches!(line.trim_ascii_end(), "---" | "...") {
-            return lines.any(|line| line.contains("{{") || line.contains("{%"));
+            if lines.any(|line| line.contains("{{") || line.contains("{%")) {
+                return true;
+            }
+            use yaml_rust2::{Yaml, YamlLoader};
+            return YamlLoader::load_from_str(&rest[..header_len]).map_or(true, |documents| {
+                documents.first().is_some_and(|page| {
+                    !matches!(
+                        page["layout"],
+                        Yaml::BadValue | Yaml::Null | Yaml::Boolean(false)
+                    )
+                })
+            });
         }
-        if line.starts_with("layout:") {
-            return true;
-        }
+        header_len += line.len();
     }
-    true
+    false
 }
 
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
@@ -2115,11 +2125,15 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 mod tests {
     #[test]
     fn standalone_pages_need_a_build_for_front_matter_or_liquid() {
-        for first in [b"---\n".as_slice(), b"--- \t\x0b\x0c\r\n"] {
+        for first in [
+            b"---\nlayout: rate\n---\n".as_slice(),
+            b"--- \t\x0b\x0c\r\n{layout: rate}\r\n---\r\n",
+        ] {
             assert!(super::needs_render(first));
         }
         for first in [
             b"---".as_slice(),
+            b"---\n",
             b" ---\n",
             b"---x\n",
             b"---\rbody\n",
