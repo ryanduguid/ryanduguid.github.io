@@ -1305,14 +1305,45 @@ fn standalone_footer_counts_follow_the_complete_available_tree() {
     let build = root.join("_site");
     std::fs::create_dir(&build).unwrap();
     count(7);
+    std::fs::write(build.join("other.html"), "<p>Unrelated</p>").unwrap();
+    count(7);
     std::fs::write(build.join("guide.html"), literal).unwrap();
     std::fs::write(build.join("from-markdown.html"), literal).unwrap();
     count(2);
     std::fs::remove_file(root.join("guide.html")).unwrap();
     std::fs::remove_file(build.join("guide.html")).unwrap();
     std::fs::write(root.join("index.md"), "# Guide").unwrap();
+    std::fs::rename(build.join("from-markdown.html"), build.join("index.html")).unwrap();
     std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
     count(1);
+    std::fs::write(root.join("guide.html"), literal).unwrap();
+    std::fs::write(build.join("guide.html"), "<p>Stale</p>").unwrap();
+    count(2);
+}
+
+#[test]
+fn standalone_markdown_keeps_the_published_json_ld_digest_on_refresh() {
+    let site = site_with_baseline(r#"{"json_ld":{}}"#);
+    let root = site.path();
+    std::fs::write(root.join("index.md"), "# Guide").unwrap();
+    std::fs::create_dir(root.join("_site")).unwrap();
+    std::fs::write(
+        root.join("_site/index.html"),
+        r#"<script type="application/ld+json">{"name":"Guide"}</script>"#,
+    )
+    .unwrap();
+    let expected = Json::Array(vec![Json::Str(site_tools::sha256(r#"{"name":"Guide"}"#))]);
+    for _ in 0..2 {
+        design::update_baseline(root).unwrap();
+        assert!(
+            baseline(root)
+                .get("json_ld")
+                .unwrap()
+                .get("index.html")
+                .unwrap()
+                .py_eq(&expected)
+        );
+    }
 }
 
 #[test]

@@ -1893,6 +1893,10 @@ fn rendered_page(
         ));
     }
     let source = site_path(root, rel);
+    if !source.is_file() && markdown_source(&source) {
+        let built = root.join("_site").join(rel);
+        return crate::read(&built).map(|html| (built, html));
+    }
     let text = py::decode_utf8(&read_bytes(&source)?).map_err(|e| e.to_string())?;
     if let Some(body) = literal_body(&text) {
         return Ok((source, body.replace("\r\n", "\n").replace('\r', "\n")));
@@ -2008,11 +2012,22 @@ fn refresh_page_entries(
     sections: &mut [(String, Json)],
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
-    let pages = baseline_pages(tree);
+    let mut pages = baseline_pages(tree);
+    let build = root.join("_site");
+    let mut rendered = Vec::new();
+    if published.is_none() {
+        rendered = baseline_pages(&build);
+        for file in &rendered {
+            let source = root.join(core::rel(file, &build));
+            if !source.is_file() && markdown_source(&source) {
+                pages.push(source);
+            }
+        }
+    }
     if sections
         .iter()
         .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
-        && let Some(texts) = text_for_recount(root, published.is_some(), &pages)?
+        && let Some(texts) = text_for_recount(root, published.is_some(), &pages, &rendered)?
     {
         refresh_text_counts(sections, &texts);
     }
@@ -2053,39 +2068,53 @@ fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
-/// A rendered tree is complete, including pages without an HTML source. A standalone
-/// source tree can supply counts itself only if every discovered page is literal.
+fn markdown_source(page: &Path) -> bool {
+    ["md", "markdown"]
+        .iter()
+        .any(|ext| page.with_extension(ext).is_file())
+}
+
+/// Literal source overrides a stale render. A page with a layout needs a
+/// matching build before its text or any generated pages can be counted.
 fn text_for_recount(
     root: &Path,
     published: bool,
     pages: &[PathBuf],
+    rendered: &[PathBuf],
 ) -> Result<Option<Vec<String>>, String> {
-    let rendered_text = |files: &[PathBuf]| {
-        files
+    if published {
+        return pages
             .iter()
             .map(|file| crate::read(file).map(|html| core::raw_text(&html)))
             .collect::<Result<Vec<_>, _>>()
-    };
-    if published {
-        return rendered_text(pages).map(Some);
+            .map(Some);
     }
     let mut texts = Vec::new();
+    let build = root.join("_site");
+    let mut use_build = pages.is_empty();
+    let mut counted = std::collections::HashSet::new();
     for page in pages {
-        let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
-        let Some(body) = literal_body(&text) else {
-            texts.clear();
-            break;
-        };
-        texts.push(core::raw_text(body));
+        let built = build.join(core::rel(page, root));
+        counted.insert(built.clone());
+        if page.is_file() {
+            let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
+            if let Some(body) = literal_body(&text) {
+                texts.push(core::raw_text(body));
+                continue;
+            }
+        }
+        if !built.is_file() {
+            return Ok(None);
+        }
+        texts.push(core::raw_text(&crate::read(&built)?));
+        use_build = true;
     }
-    if !texts.is_empty() {
-        return Ok(Some(texts));
+    if use_build {
+        for file in rendered.iter().filter(|file| !counted.contains(*file)) {
+            texts.push(core::raw_text(&crate::read(file)?));
+        }
     }
-    let files = baseline_pages(&root.join("_site"));
-    if files.is_empty() {
-        return Ok(None);
-    }
-    rendered_text(&files).map(Some)
+    Ok((!texts.is_empty()).then_some(texts))
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
