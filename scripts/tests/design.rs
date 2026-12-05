@@ -1106,11 +1106,23 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     std::fs::create_dir(root.join("_site")).unwrap();
     std::fs::write(
         root.join("scripts/design_baseline.json"),
-        r#"{"json_ld":{"existing.html":[]}}"#,
+        r#"{"json_ld":{"conditional.html":["stale"],"existing.html":[]}}"#,
     )
     .unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("conditional.html"),
+        format!("---\n---\n{{% if page.show_schema %}}{rendered}{{% endif %}}"),
+    )
+    .unwrap();
+    std::fs::write(root.join("_site/conditional.html"), "").unwrap();
+    std::fs::write(
+        root.join("included.html"),
+        "---\n---\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::write(root.join("_site/included.html"), rendered).unwrap();
     for (name, expression) in [
         ("existing.html", "{{ site.data.image }}"),
         ("new.html", "{% if page.image %}card.png{% endif %}"),
@@ -1122,7 +1134,12 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     assert!(design::update_baseline(root).is_ok());
     let saved = baseline(root);
     let pins = saved.get("json_ld").unwrap();
-    for name in ["existing.html", "new.html"] {
+    assert!(
+        pins.get("conditional.html")
+            .unwrap()
+            .py_eq(&Json::Array(vec![]))
+    );
+    for name in ["existing.html", "new.html", "included.html"] {
         assert!(
             pins.get(name)
                 .unwrap()

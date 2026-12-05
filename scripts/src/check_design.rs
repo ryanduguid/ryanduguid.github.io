@@ -1830,7 +1830,7 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Use the build when a layout or Liquid supplies the JSON-LD. Plain HTML can be newer.
+/// Liquid can generate or suppress an entire script. Plain HTML can be newer than a build.
 fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
     let source = site_path(root, rel);
     let text = crate::read(&source)?;
@@ -1840,11 +1840,7 @@ fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
         && lines
             .take_while(|line| *line != "---")
             .any(|line| line.starts_with("layout:"));
-    let uses_liquid = has_front_matter
-        && re(JSON_LD_PATTERN, S)
-            .findall(&text)
-            .iter()
-            .any(|script| script.contains("{{") || script.contains("{%"));
+    let uses_liquid = has_front_matter && (text.contains("{{") || text.contains("{%"));
     if uses_layout || uses_liquid {
         Ok(root.join("_site").join(rel))
     } else {
