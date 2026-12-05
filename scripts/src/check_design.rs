@@ -1933,14 +1933,13 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
     Ok(path)
 }
 
-/// The rendered pages protected text is counted in: `_site` after a build, or
-/// the root itself when it is already a rendered tree. Source pages hold the
-/// shared footer only as an include, so they cannot be counted.
+/// Count rendered text and discover structured data at its published path.
 fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
-    let mut pages: std::collections::BTreeSet<_> = core::html_files(root)
-        .into_iter()
+    let source_pages = core::html_files(root);
+    let mut pages: std::collections::BTreeSet<_> = source_pages
+        .iter()
         .filter(|path| !path.starts_with(root.join("scripts/target")))
-        .map(|path| core::rel(&path, root))
+        .map(|path| core::rel(path, root))
         .collect();
     let mut texts = Vec::new();
     let built = root.join("_site");
@@ -1951,7 +1950,12 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
     };
     let count_text = std::fs::read_to_string(tree.join("index.html"))
         .is_ok_and(|home| !home.contains("{% include"));
-    for path in core::html_files(tree) {
+    let published_pages = if tree == root {
+        source_pages
+    } else {
+        core::html_files(tree)
+    };
+    for path in published_pages {
         if tree == built {
             pages.insert(core::rel(&path, tree));
         }
@@ -2006,7 +2010,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Before updating pins, run site-tools build_site after editing any page with front matter or an include, layout or data file it uses. Pins use the published path.",
+            "Usage: site-tools check_design [--update-baseline]\nRun site-tools build_site immediately before updating pins. This includes adding, renaming or deleting a page and editing any page with front matter or an include, layout or data file it uses. Pins use the published path. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }

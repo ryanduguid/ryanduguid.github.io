@@ -237,9 +237,10 @@ rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 touches only the pages you changed. It also pins the JSON-LD of a new page, and
 after `site-tools build_site` it recounts the protected footer text in `_site`;
 without a build it leaves those counts unchanged. Run `site-tools build_site`
-first after editing any page with front matter or an include, layout or data
-file it uses. Pins refer to the published path in `_site`. If a permalink moves
-an existing protected page, change its baseline key to the new path. After
+immediately before updating pins. This includes adding, renaming or deleting a
+page and changing any front matter, include, layout or data it uses. Pins refer
+to the published path in `_site`. When a protected page moves, change its
+baseline key to the new path. After
 updating the pins, run `site-tools check_site --offline` against the rendered site.
 
 ## Effective life tables

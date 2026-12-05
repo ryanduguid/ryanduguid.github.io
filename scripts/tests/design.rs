@@ -1111,6 +1111,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     .unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
+    std::fs::write(root.join("_site/plain.html"), rendered).unwrap();
     std::fs::write(
         root.join("conditional.html"),
         format!("---\n---\n{{% if page.show_schema %}}{rendered}{{% endif %}}"),
@@ -1170,6 +1171,31 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     }
     assert!(design::update_baseline(root).is_ok());
     assert!(saved.py_eq(&baseline(root)));
+    // A fresh build after a static rename contains only the new published path.
+    std::fs::rename(root.join("plain.html"), root.join("renamed.html")).unwrap();
+    std::fs::rename(
+        root.join("_site/plain.html"),
+        root.join("_site/renamed.html"),
+    )
+    .unwrap();
+    assert!(
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
+    );
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"json_ld":{}}"#,
+    )
+    .unwrap();
+    assert!(design::update_baseline(root).is_ok());
+    let after_rename = baseline(root);
+    let updated = after_rename.get("json_ld").unwrap();
+    assert!(updated.get("plain.html").is_none());
+    assert!(
+        updated
+            .get("renamed.html")
+            .unwrap()
+            .py_eq(pins.get("plain.html").unwrap())
+    );
     std::fs::write(
         root.join("scripts/design_baseline.json"),
         r#"{"json_ld":{"article.html":[]}}"#,
@@ -1195,6 +1221,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(text.contains("build_site"));
         assert!(text.contains("any page with front matter"));
         assert!(text.contains("include, layout or data file"));
+        assert!(text.contains("renaming or deleting a page"));
     }
 }
 
