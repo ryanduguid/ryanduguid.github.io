@@ -1846,7 +1846,10 @@ fn jekyll_header(bytes: &[u8]) -> bool {
 fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
     let destination = root.join("_site");
     let built = destination.join(rel);
-    if destination.is_dir() && !built.is_file() {
+    if destination.is_dir() {
+        if built.is_file() {
+            return Ok(built);
+        }
         return Err(format!(
             "Design pin {rel} is missing from _site. Rebuild and use its published path if it moved."
         ));
@@ -1944,10 +1947,12 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
     };
     let count_text = std::fs::read_to_string(tree.join("index.html"))
         .is_ok_and(|home| !home.contains("{% include"));
+    let target = tree.join("scripts/target");
     for path in core::html_files(tree) {
-        if !path.starts_with(root.join("scripts/target")) {
-            pages.push(core::rel(&path, tree));
+        if path.starts_with(&target) {
+            continue;
         }
+        pages.push(core::rel(&path, tree));
         if count_text {
             texts.push(core::raw_text(&crate::read(&path)?));
         }
@@ -1996,28 +2001,38 @@ fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
     }
 }
 
+pub(crate) fn write_published_baseline(root: &Path) -> Result<u8, String> {
+    match update_baseline(root) {
+        Ok(_) => {
+            crate::print_text(
+                "design baseline updated: scripts/design_baseline.json\n",
+                false,
+            )
+            .map_err(|e| e.to_string())?;
+            Ok(0)
+        }
+        Err(UpdateError::Exit(message)) => {
+            crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
+            Ok(1)
+        }
+        Err(UpdateError::Raised(error)) => Err(error),
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let say =
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nRun site-tools build_site immediately before updating pins. This includes adding, renaming or deleting a page and editing any page with front matter or an include, layout or data file it uses. Pins use the published path. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree, --update-baseline rebuilds the site and pins the published HTML from _site. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }
     if args.iter().any(|a| a == "--update-baseline") {
-        return match update_baseline(root) {
-            Ok(_) => {
-                say("design baseline updated: scripts/design_baseline.json")?;
-                Ok(0)
-            }
-            // SystemExit(message): the message on stderr and exit status 1.
-            Err(UpdateError::Exit(message)) => {
-                crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
-                Ok(1)
-            }
-            Err(UpdateError::Raised(error)) => Err(error),
-        };
+        if root.join("_config.yml").is_file() {
+            crate::build_site::build(root, root)?;
+        }
+        return write_published_baseline(root);
     }
     let failures = check_repository(root)?;
     if !failures.is_empty() {

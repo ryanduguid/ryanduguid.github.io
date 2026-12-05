@@ -234,12 +234,9 @@ rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `scripts/tests/llms.rs`, `check_design`, `build_llms_full --check` and
 `scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash). After a content edit, run
 `site-tools check_design --update-baseline` and check that the diff
-touches only the pages you changed. It also pins the JSON-LD of a new page, and
-after `site-tools build_site` it recounts the protected footer text in `_site`;
-without a build it leaves those counts unchanged. Run `site-tools build_site`
-immediately before updating pins. This includes adding, renaming or deleting a
-page and changing any front matter, include, layout or data it uses. Pins refer
-to the published path in `_site`. When a protected page moves, change its
+touches only the pages you changed. The command builds the Jekyll site first,
+then pins JSON-LD at published paths in `_site` and recounts protected footer
+text. When a protected page moves, change its
 baseline key to the new path. After
 updating the pins, run `site-tools check_site --offline` against the rendered site.
 

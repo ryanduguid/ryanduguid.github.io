@@ -1049,7 +1049,7 @@ fn favicon_rasters_match_the_committed_files() {
     }
 }
 
-/// A stale build must not replace edits in an ordinary page's complete source HTML.
+/// The public update command rebuilds before pinning an edited static page.
 #[test]
 fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     let site = site_with_baseline(PAGE_PINS);
@@ -1061,7 +1061,29 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     let expected = baseline(site.path());
     std::fs::create_dir(site.path().join("_site")).unwrap();
     std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
-    design::update_baseline(site.path()).unwrap();
+    std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
+    #[cfg(windows)]
+    std::fs::write(
+        site.path().join("bundle.bat"),
+        "@copy /y index.html _site\\index.html >nul\r\n",
+    )
+    .unwrap();
+    #[cfg(unix)]
+    write_script(
+        &site.path().join("bundle"),
+        "#!/bin/sh\nexec /bin/cp index.html _site/index.html\n",
+    );
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["check_design", "--update-baseline"])
+        .env("SITE_ROOT", site.path())
+        .env("PATH", site.path())
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     assert!(expected.py_eq(&baseline(site.path())));
 }
 
@@ -1089,7 +1111,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     std::fs::create_dir(root.join("_site")).unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
-    std::fs::write(root.join("_site/plain.html"), "older static file").unwrap();
+    std::fs::write(root.join("_site/plain.html"), rendered).unwrap();
     std::fs::write(root.join("draft.html"), rendered).unwrap();
     std::fs::write(
         root.join("conditional.html"),
@@ -1110,6 +1132,10 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     .unwrap();
     std::fs::create_dir(root.join("_site/guide")).unwrap();
     std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
+    std::fs::create_dir(root.join("guide")).unwrap();
+    std::fs::write(root.join("guide/index.html"), "excluded static source").unwrap();
+    std::fs::create_dir_all(root.join("_site/scripts/target")).unwrap();
+    std::fs::write(root.join("_site/scripts/target/report.html"), rendered).unwrap();
     std::fs::write(
         root.join("flow.html"),
         "---\n{permalink: /reference/}\n---\n{% include schema.html %}",
@@ -1135,6 +1161,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     );
     assert!(pins.get("article.html").is_none());
     assert!(pins.get("draft.html").is_none());
+    assert!(pins.get("scripts/target/report.html").is_none());
     assert!(pins.get("flow.html").is_none());
     for name in [
         "existing.html",
@@ -1199,10 +1226,9 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(output.status.success());
         let text = String::from_utf8(output.stdout).unwrap();
         assert!(text.contains("check_site --offline"));
-        assert!(text.contains("build_site"));
-        assert!(text.contains("any page with front matter"));
-        assert!(text.contains("include, layout or data file"));
-        assert!(text.contains("renaming or deleting a page"));
+        assert!(text.contains("rebuilds the site"));
+        assert!(text.contains("published HTML"));
+        assert!(text.contains("renaming or deleting a protected page"));
     }
 }
 
