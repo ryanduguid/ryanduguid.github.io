@@ -2039,12 +2039,16 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
         standalone_pages(root, &mut names)?
     };
     refresh_existing_pins(root, published, &pages, sections, &mut names)?;
-    if sections
-        .iter()
-        .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
+    if let Some((_, Json::Object(entries))) =
+        sections.iter_mut().find(|(k, _)| k == "protected_text")
         && let Some(texts) = text_for_recount(root, published.is_some(), &pages, &mut names)?
     {
-        refresh_text_counts(sections, &texts);
+        let html_text = texts.join("\n");
+        for (protected, count) in entries.iter_mut() {
+            *count = Json::Int(num_bigint::BigInt::from(
+                html_text.matches(protected.as_str()).count(),
+            ));
+        }
     }
     refresh_page_entries(root, published, &pages, sections, &mut names)?;
     let text = pyjson::dumps(
@@ -2355,19 +2359,6 @@ fn built_pages(build: &Path) -> Result<std::collections::HashSet<PathBuf>, Strin
     }
 }
 
-fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
-    if let Some((_, Json::Object(entries))) =
-        sections.iter_mut().find(|(k, _)| k == "protected_text")
-    {
-        let html_text = texts.join("\n");
-        for (protected, count) in entries.iter_mut() {
-            *count = Json::Int(num_bigint::BigInt::from(
-                html_text.matches(protected.as_str()).count(),
-            ));
-        }
-    }
-}
-
 pub(crate) fn report_baseline(result: Result<PathBuf, UpdateError>) -> Result<u8, String> {
     match result {
         Ok(_) => {
@@ -2375,7 +2366,7 @@ pub(crate) fn report_baseline(result: Result<PathBuf, UpdateError>) -> Result<u8
                 "design baseline updated: scripts/design_baseline.json\n",
                 false,
             )
-            .map_err(|e| e.to_string())?;
+            .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stdout fails; the update has already been written
             Ok(0)
         }
         Err(UpdateError::Exit(message)) => {
@@ -2428,6 +2419,73 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
+    #[test]
+    fn a_route_without_a_stored_spelling_is_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir(dir.path().join("a")).unwrap();
+        std::fs::write(dir.path().join("page.html"), "x").unwrap();
+        let mut names = super::RouteSpellings::default();
+        let error = names
+            .stored_route(dir.path(), Path::new("a/../page.html"))
+            .unwrap_err();
+        assert!(error.starts_with("Cannot determine the stored spelling"));
+        let missing = super::same_route_entry(&dir.path().join("gone"), &dir.path().join("a"));
+        assert!(missing.unwrap_err().starts_with("Cannot inspect"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn only_a_unique_linked_entry_is_an_alias() {
+        let dir = tempfile::tempdir().unwrap();
+        let d = dir.path();
+        std::fs::write(d.join("page.html"), "x").unwrap();
+        std::fs::write(d.join("other.html"), "y").unwrap();
+        std::fs::hard_link(d.join("page.html"), d.join("first.html")).unwrap();
+        let [other, first, second] =
+            ["other.html", "first.html", "second.html"].map(std::ffi::OsString::from);
+        let part = std::ffi::OsStr::new("page.html");
+        assert_eq!(
+            super::unique_alias(d, part, [&other, &first]).unwrap(),
+            Some(&first)
+        );
+        std::fs::hard_link(d.join("page.html"), d.join("second.html")).unwrap();
+        assert_eq!(
+            super::unique_alias(d, part, [&first, &second]).unwrap(),
+            None
+        );
+    }
+
+    /// Runs only where permissions bind the test user; root reads every directory.
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_directories_stop_a_pin_update() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let locked = dir.path().join("locked");
+        std::fs::create_dir(&locked).unwrap();
+        std::fs::write(locked.join("page.html"), "x").unwrap();
+        let mode = |bits| std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(bits));
+        mode(0o311).unwrap();
+        let listed = std::fs::read_dir(&locked).is_ok();
+        let mut names = super::RouteSpellings::default();
+        let route = names.stored_route(dir.path(), Path::new("locked/page.html"));
+        mode(0o600).unwrap();
+        let built = super::built_pages(&locked.join("_site"));
+        mode(0o755).unwrap();
+        if !listed {
+            assert!(route.unwrap_err().starts_with("Cannot inventory"));
+            assert!(built.unwrap_err().starts_with("Cannot inspect"));
+        }
+        std::os::unix::fs::symlink(dir.path().join("gone"), dir.path().join("broken.html"))
+            .unwrap();
+        let listing = crate::seo_core::checked_public_files(dir.path(), |name| {
+            crate::glob_suffix(name, ".html")
+        });
+        assert!(listing.unwrap_err().starts_with("Cannot inventory"));
+    }
+
     #[test]
     fn standalone_pages_need_a_build_for_front_matter_or_liquid() {
         let needs_render =

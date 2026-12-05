@@ -110,7 +110,7 @@ fn checked_metadata(path: &Path) -> Result<Option<std::fs::Metadata>, String> {
         {
             Err(missing) if missing.kind() == std::io::ErrorKind::NotFound => Ok(None),
             Ok(_) => Err(format!("Cannot inspect {}: {e}", path.display())),
-            Err(other) => Err(format!("Cannot inspect {}: {other}", path.display())),
+            Err(other) => Err(format!("Cannot inspect {}: {other}", path.display())), // LCOV_EXCL_LINE: cannot run in a passing suite: the entry changing between two lookups, a race
         },
         Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
     }

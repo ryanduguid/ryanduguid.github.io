@@ -1307,8 +1307,8 @@ fn walk(
         let entry = match entry {
             Ok(entry) => entry,
             Err(e) => {
-                failed(directory, e);
-                continue;
+                failed(directory, e); // LCOV_EXCL_LINE: needs a directory entry that fails mid-listing
+                continue; // LCOV_EXCL_LINE: needs a directory entry that fails mid-listing
             }
         };
         let name = entry.file_name().to_string_lossy().into_owned();
@@ -1330,7 +1330,7 @@ fn walk(
         match entry.file_type() {
             Ok(kind) if kind.is_dir() => subdirectories.push(path),
             Ok(_) => {}
-            Err(e) => failed(&path, e),
+            Err(e) => failed(&path, e), // LCOV_EXCL_LINE: needs an entry whose type cannot be read after listing
         }
     }
     for directory in subdirectories {

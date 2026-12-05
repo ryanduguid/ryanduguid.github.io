@@ -1496,6 +1496,39 @@ fn standalone_colliding_routes_need_an_explicit_render() {
 }
 
 #[test]
+fn a_flattened_render_names_itself_for_a_missing_pin() {
+    let site = site_with_baseline(r#"{"json_ld":{"gone.html":[]}}"#);
+    let root = site.path();
+    assert!(matches!(
+        design::update_published_baseline(root, root),
+        Err(design::UpdateError::Raised(message))
+            if message == "Design pin gone.html is missing from .. Rebuild and use its published path if it moved."
+    ));
+}
+
+#[test]
+fn a_literal_source_counts_text_once_its_differently_cased_render_is_matched() {
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    std::fs::write(root.join("guide.html"), "<p>footer</p>").unwrap();
+    std::fs::write(build.join("Guide.html"), "<p>footer footer</p>").unwrap();
+    let aliases = build.join("guide.html").is_file();
+    design::update_baseline(root).unwrap();
+    // Literal HTML is counted from source. Without an alias the render is unmatched,
+    // so the existing count stands.
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(if aliases { 1 } else { 7 }.into()))
+    );
+}
+
+#[test]
 fn standalone_case_variants_follow_the_fixture_filesystem() {
     let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
     let site = site_with_baseline(pins);
