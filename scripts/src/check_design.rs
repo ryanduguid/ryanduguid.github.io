@@ -2474,10 +2474,8 @@ mod tests {
         mode(0o600).unwrap();
         let built = super::built_pages(&locked.join("_site"));
         mode(0o755).unwrap();
-        if !listed {
-            assert!(route.unwrap_err().starts_with("Cannot inventory"));
-            assert!(built.unwrap_err().starts_with("Cannot inspect"));
-        }
+        assert!(listed || route.is_err_and(|e| e.starts_with("Cannot inventory")));
+        assert!(listed || built.is_err_and(|e| e.starts_with("Cannot inspect")));
         std::os::unix::fs::symlink(dir.path().join("gone"), dir.path().join("broken.html"))
             .unwrap();
         let listing = crate::seo_core::checked_public_files(dir.path(), |name| {
