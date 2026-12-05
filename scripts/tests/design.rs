@@ -1319,6 +1319,21 @@ fn standalone_footer_counts_follow_the_complete_available_tree() {
     std::fs::write(root.join("guide.html"), literal).unwrap();
     std::fs::write(build.join("guide.html"), "<p>Stale</p>").unwrap();
     count(2);
+    for suffix in ["mkd", "mkdn", "mkdown", "markdown"] {
+        let alt = root.join(format!("index.{suffix}"));
+        std::fs::rename(root.join("index.md"), &alt).unwrap();
+        std::fs::remove_file(build.join("index.html")).unwrap();
+        std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+        count(7);
+        std::fs::write(build.join("index.html"), literal).unwrap();
+        count(2);
+        std::fs::rename(&alt, root.join("index.md")).unwrap();
+    }
+    std::fs::rename(root.join("guide.html"), root.join("new.html")).unwrap();
+    std::fs::write(build.join("guide.html"), literal).unwrap();
+    count(2);
+    std::fs::rename(build.join("guide.html"), build.join("new.html")).unwrap();
+    count(2);
 }
 
 #[test]
@@ -1333,15 +1348,53 @@ fn standalone_markdown_keeps_the_published_json_ld_digest_on_refresh() {
     )
     .unwrap();
     let expected = Json::Array(vec![Json::Str(site_tools::sha256(r#"{"name":"Guide"}"#))]);
-    for _ in 0..2 {
-        design::update_baseline(root).unwrap();
+    for suffix in ["md", "mkd", "mkdn", "mkdown", "markdown"] {
+        let source = root.join(format!("index.{suffix}"));
+        if suffix != "md" {
+            std::fs::rename(root.join("index.md"), &source).unwrap();
+        }
+        for _ in 0..2 {
+            design::update_baseline(root).unwrap();
+            assert!(
+                baseline(root)
+                    .get("json_ld")
+                    .unwrap()
+                    .get("index.html")
+                    .unwrap()
+                    .py_eq(&expected)
+            );
+        }
+        if suffix != "md" {
+            std::fs::rename(&source, root.join("index.md")).unwrap();
+        }
+    }
+}
+
+#[test]
+fn published_super_guarantee_page_matches_all_three_committed_pins() {
+    if !rendered() {
+        return;
+    }
+    let rel = "rates/super-guarantee/index.html";
+    let committed = baseline(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(".."));
+    let site = site_with_baseline(&PAGE_PINS.replace("index.html", rel));
+    let source = site.path().join(rel);
+    let built = site.path().join("_site").join(rel);
+    std::fs::create_dir_all(source.parent().unwrap()).unwrap();
+    std::fs::create_dir_all(built.parent().unwrap()).unwrap();
+    std::fs::write(source, "---\nlayout: rate\n---\n").unwrap();
+    std::fs::copy(SITE.as_ref().unwrap().join(rel), built).unwrap();
+    design::update_baseline(site.path()).unwrap();
+    let updated = baseline(site.path());
+    for section in ["protected_main_text", "protected_main_links", "json_ld"] {
         assert!(
-            baseline(root)
-                .get("json_ld")
+            updated
+                .get(section)
                 .unwrap()
-                .get("index.html")
+                .get(rel)
                 .unwrap()
-                .py_eq(&expected)
+                .py_eq(committed.get(section).unwrap().get(rel).unwrap()),
+            "{section}"
         );
     }
 }

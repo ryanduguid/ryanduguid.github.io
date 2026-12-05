@@ -243,8 +243,8 @@ the baseline and its protected files. The path is relative to the directory
 where you run the command. Standalone trees read literal HTML from source
 and read pages using a layout or Liquid from their build. Select the build
 explicitly for Jekyll defaults, exclusions and remapped paths.
-When a protected page moves, change its
-baseline key to the new path. After
+Refresh a standalone build after renaming or deleting any HTML or Markdown
+page. When a protected page moves, change its baseline key to the new path. After
 updating the pins, run `site-tools check_site --offline` against the rendered site.
 
 ## Effective life tables

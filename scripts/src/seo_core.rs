@@ -1239,13 +1239,26 @@ pub fn html_files(root: &Path) -> Vec<PathBuf> {
 
 /// `html_files`, reporting each directory it lists (the tests' `os.scandir` patch).
 pub fn html_files_observed(root: &Path, listed: &mut dyn FnMut(&Path)) -> Vec<PathBuf> {
+    public_files(root, |name| crate::glob_suffix(name, ".html"), listed)
+}
+
+pub(crate) fn public_files(
+    root: &Path,
+    matches: fn(&str) -> bool,
+    listed: &mut dyn FnMut(&Path),
+) -> Vec<PathBuf> {
     let mut paths = Vec::new();
-    walk(root, &mut paths, listed);
+    walk(root, &mut paths, matches, listed);
     crate::sort_paths(&mut paths);
     paths
 }
 
-fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path)) {
+fn walk(
+    directory: &Path,
+    paths: &mut Vec<PathBuf>,
+    matches: fn(&str) -> bool,
+    listed: &mut dyn FnMut(&Path),
+) {
     listed(directory);
     let Ok(entries) = std::fs::read_dir(directory) else {
         return;
@@ -1255,7 +1268,7 @@ fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path
         let name = entry.file_name().to_string_lossy().into_owned();
         let path = entry.path();
         // Path.glob("*.html") matches names only, so a directory named *.html is listed too.
-        if crate::glob_suffix(&name, ".html")
+        if matches(&name)
             && !name.starts_with('.')
             && !(name.starts_with("google") && name.ends_with(".html"))
         {
@@ -1272,7 +1285,7 @@ fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path
         }
     }
     for directory in subdirectories {
-        walk(&directory, paths, listed);
+        walk(&directory, paths, matches, listed);
     }
 }
 

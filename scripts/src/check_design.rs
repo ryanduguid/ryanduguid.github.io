@@ -2012,18 +2012,17 @@ fn refresh_page_entries(
     sections: &mut [(String, Json)],
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
-    let mut pages = baseline_pages(tree);
+    let pages = if published.is_some() {
+        baseline_pages(tree)
+    } else {
+        standalone_pages(root)
+    };
     let build = root.join("_site");
-    let mut rendered = Vec::new();
-    if published.is_none() {
-        rendered = baseline_pages(&build);
-        for file in &rendered {
-            let source = root.join(core::rel(file, &build));
-            if !source.is_file() && markdown_source(&source) {
-                pages.push(source);
-            }
-        }
-    }
+    let rendered = if published.is_none() {
+        baseline_pages(&build)
+    } else {
+        Vec::new()
+    };
     if sections
         .iter()
         .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
@@ -2034,6 +2033,13 @@ fn refresh_page_entries(
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         for page in pages {
             let rel = core::rel(&page, tree);
+            if published.is_none()
+                && !page.is_file()
+                && markdown_source(&page)
+                && !build.join(&rel).is_file()
+            {
+                continue;
+            }
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
             if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
@@ -2068,10 +2074,33 @@ fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
+const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
+
 fn markdown_source(page: &Path) -> bool {
-    ["md", "markdown"]
+    MARKDOWN_SUFFIXES
         .iter()
-        .any(|ext| page.with_extension(ext).is_file())
+        .any(|suffix| page.with_extension(&suffix[1..]).is_file())
+}
+
+fn standalone_pages(root: &Path) -> Vec<PathBuf> {
+    let target = root.join("scripts/target");
+    let mut pages: Vec<_> = core::public_files(
+        root,
+        |name| {
+            crate::glob_suffix(name, ".html")
+                || MARKDOWN_SUFFIXES
+                    .iter()
+                    .any(|suffix| crate::glob_suffix(name, suffix))
+        },
+        &mut |_| {},
+    )
+    .into_iter()
+    .filter(|file| !file.starts_with(&target))
+    .map(|file| file.with_extension("html"))
+    .collect();
+    pages.sort();
+    pages.dedup();
+    pages
 }
 
 /// Literal source overrides a stale render. A page with a layout needs a
@@ -2107,7 +2136,7 @@ fn text_for_recount(
             return Ok(None);
         }
         texts.push(core::raw_text(&crate::read(&built)?));
-        use_build = true;
+        use_build |= page.is_file();
     }
     if use_build {
         for file in rendered.iter().filter(|file| !counted.contains(*file)) {
@@ -2153,7 +2182,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. Refresh a standalone build after renaming or deleting any HTML or Markdown page. Update baseline keys for moved protected pages. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }
