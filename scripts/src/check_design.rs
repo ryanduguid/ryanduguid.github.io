@@ -259,10 +259,13 @@ fn posix(path: &Path) -> String {
 }
 
 fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
+    Ok(json_ld_in_html(path, &crate::read(path)?))
+}
+
+fn json_ld_in_html(path: &Path, html: &str) -> (Vec<String>, Vec<String>) {
     let mut failures = Vec::new();
     let mut digests = Vec::new();
-    let text = crate::read(path)?;
-    for (index, raw) in re(JSON_LD_PATTERN, S).findall(&text).iter().enumerate() {
+    for (index, raw) in re(JSON_LD_PATTERN, S).findall(html).iter().enumerate() {
         match pyjson::loads(raw) {
             Ok(value) => digests.push(semantic_json_digest(&value)),
             Err(error) => failures.push(format!(
@@ -276,7 +279,7 @@ fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
             )),
         }
     }
-    Ok((digests, failures))
+    (digests, failures)
 }
 
 /// ScriptContentParser: raw-text script bodies from the standard HTML tokenizer.
@@ -396,26 +399,28 @@ pub fn check_favicon_assets(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-fn main_region(path: &Path) -> Result<Option<String>, String> {
-    let matches = re(MAIN_PATTERN, S | I).findall(&crate::read(path)?);
+fn main_region(html: &str) -> Option<String> {
+    let matches = re(MAIN_PATTERN, S | I).findall(html);
     if matches.len() != 1 {
-        return Ok(None);
+        return None;
     }
-    Ok(Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0])))
+    Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0]))
 }
 
 pub fn main_visible_digest(path: &Path) -> Result<Option<String>, String> {
-    Ok(main_region(path)?.map(|protected| crate::sha256(core::raw_text(&protected))))
+    Ok(main_region(&crate::read(path)?).map(|main| crate::sha256(core::raw_text(&main))))
 }
 
 pub fn main_link_targets(path: &Path) -> Result<Option<Vec<String>>, String> {
-    Ok(main_region(path)?.map(|protected| {
-        re(MAIN_LINK_PATTERN, S | I)
-            .findall_groups(&protected)
-            .iter()
-            .map(|groups| unescape(&groups[1]))
-            .collect()
-    }))
+    Ok(main_region(&crate::read(path)?).map(|main| links_in_main(&main)))
+}
+
+fn links_in_main(main: &str) -> Vec<String> {
+    re(MAIN_LINK_PATTERN, S | I)
+        .findall_groups(main)
+        .iter()
+        .map(|groups| unescape(&groups[1]))
+        .collect()
 }
 
 fn css_block_properties(block: &str) -> Vec<(String, String)> {
@@ -1833,42 +1838,48 @@ impl From<String> for UpdateError {
 
 /// A standalone source needs its rendered page when a layout or Liquid changes its HTML.
 /// Configured projects read Jekyll's output directly, including permalinks and exclusions.
-fn needs_render(bytes: &[u8]) -> bool {
-    let text = String::from_utf8_lossy(bytes);
+fn literal_body(text: &str) -> Option<&str> {
+    use yaml_rust2::{Yaml, YamlLoader};
+    let trailing = [' ', '\t', '\r', '\n', '\x0b', '\x0c'];
     let Some((first, rest)) = text.split_once('\n') else {
-        return false;
+        return Some(text);
     };
-    if first.trim_end_matches([' ', '\t', '\r', '\x0b', '\x0c']) != "---" {
-        return false;
+    if first.trim_end_matches(trailing) != "---" {
+        return Some(text);
     }
-    let mut lines = rest.split_inclusive('\n');
     let mut header_len = 0;
-    for line in lines.by_ref() {
-        if matches!(line.trim_ascii_end(), "---" | "...") {
-            if lines.any(|line| line.contains("{{") || line.contains("{%")) {
-                return true;
+    for line in rest.split_inclusive('\n') {
+        if matches!(line.trim_end_matches(trailing), "---" | "...") {
+            let documents = YamlLoader::load_from_str(&rest[..header_len]).ok()?;
+            let body = &rest[header_len + line.len()..];
+            if let Some(page) = documents.first() {
+                if !matches!(
+                    page["layout"],
+                    Yaml::BadValue | Yaml::Null | Yaml::Boolean(false)
+                ) {
+                    return None;
+                }
+                if page["render_with_liquid"] == Yaml::Boolean(false) {
+                    return Some(body);
+                }
             }
-            use yaml_rust2::{Yaml, YamlLoader};
-            return YamlLoader::load_from_str(&rest[..header_len]).map_or(true, |documents| {
-                documents.first().is_some_and(|page| {
-                    !matches!(
-                        page["layout"],
-                        Yaml::BadValue | Yaml::Null | Yaml::Boolean(false)
-                    )
-                })
-            });
+            return (!body.contains("{{") && !body.contains("{%")).then_some(body);
         }
         header_len += line.len();
     }
-    false
+    Some(text)
 }
 
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
-fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<PathBuf, String> {
+fn rendered_page(
+    root: &Path,
+    published: Option<&Path>,
+    rel: &str,
+) -> Result<(PathBuf, String), String> {
     if let Some(destination) = published {
         let built = destination.join(rel);
         if built.is_file() {
-            return Ok(built);
+            return crate::read(&built).map(|html| (built, html));
         }
         let location = destination.strip_prefix(root).unwrap_or(destination);
         let name = if location.as_os_str().is_empty() {
@@ -1882,10 +1893,12 @@ fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<Pat
         ));
     }
     let source = site_path(root, rel);
-    if !needs_render(&read_bytes(&source)?) {
-        return Ok(source);
+    let text = py::decode_utf8(&read_bytes(&source)?).map_err(|e| e.to_string())?;
+    if let Some(body) = literal_body(&text) {
+        return Ok((source, body.replace("\r\n", "\n").replace('\r', "\n")));
     }
-    Ok(root.join("_site").join(rel))
+    let built = root.join("_site").join(rel);
+    crate::read(&built).map(|html| (built, html))
 }
 
 /// Rebuild a bundled Jekyll project before pinning it. Static trees use current source HTML.
@@ -1936,31 +1949,26 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
             return Err(format!("TypeError: section {key} is not a dict").into());
         };
         for (rel, entry) in entries.iter_mut() {
-            let file = if key == "protected_files" {
-                site_path(root, rel)
-            } else {
-                rendered_page(root, published, rel)?
-            };
+            if key == "protected_files" {
+                *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
+                continue;
+            }
+            let (file, html) = rendered_page(root, published, rel)?;
             *entry = match key {
-                "protected_files" => Json::Str(normalised_text_digest(&file)?),
-                "protected_main_text" => match main_visible_digest(&file)? {
-                    Some(value) => Json::Str(value),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
+                "protected_main_text" | "protected_main_links" => {
+                    let main = main_region(&html).ok_or_else(|| {
+                        UpdateError::Exit(format!(
                             "{rel}: main missing or duplicated; baseline not written"
-                        )));
+                        ))
+                    })?;
+                    if key == "protected_main_text" {
+                        Json::Str(crate::sha256(core::raw_text(&main)))
+                    } else {
+                        Json::Array(links_in_main(&main).into_iter().map(Json::Str).collect())
                     }
-                },
-                "protected_main_links" => match main_link_targets(&file)? {
-                    Some(value) => Json::Array(value.into_iter().map(Json::Str).collect()),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
-                            "{rel}: main missing or duplicated; baseline not written"
-                        )));
-                    }
-                },
+                }
                 _ => {
-                    let (values, parse_failures) = json_ld_digests(&file)?;
+                    let (values, parse_failures) = json_ld_in_html(&file, &html);
                     if !parse_failures.is_empty() {
                         return Err(UpdateError::Exit(parse_failures.join("; ")));
                     }
@@ -1992,26 +2000,19 @@ fn refresh_page_entries(
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
     let pages = baseline_pages(tree);
-    let built = root.join("_site");
-    if published.is_some()
-        || built.is_dir()
-        || std::fs::read_to_string(root.join("index.html"))
-            .is_ok_and(|home| !home.contains("{% include"))
-    {
-        let rendered;
-        let count_pages = if published.is_none() && built.is_dir() {
-            rendered = baseline_pages(&built);
-            &rendered
-        } else {
-            &pages
-        };
-        let texts = count_pages
+    if (published.is_some() || tree.join("index.html").is_file())
+        && sections
             .iter()
-            .map(|path| crate::read(path).map(|html| core::raw_text(&html)))
+            .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
+    {
+        let texts = pages
+            .iter()
+            .map(|path| {
+                rendered_page(root, published, &core::rel(path, tree))
+                    .map(|(_, html)| core::raw_text(&html))
+            })
             .collect::<Result<Vec<_>, _>>()?;
-        if published.is_some() || !texts.is_empty() {
-            refresh_text_counts(sections, &texts);
-        }
+        refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         for page in pages {
@@ -2022,8 +2023,8 @@ fn refresh_page_entries(
             {
                 continue;
             }
-            let path = rendered_page(root, published, &rel)?;
-            let (values, parse_failures) = json_ld_digests(&path)?;
+            let (path, html) = rendered_page(root, published, &rel)?;
+            let (values, parse_failures) = json_ld_in_html(&path, &html);
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
             }
@@ -2125,11 +2126,13 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 mod tests {
     #[test]
     fn standalone_pages_need_a_build_for_front_matter_or_liquid() {
+        let needs_render =
+            |bytes: &[u8]| super::literal_body(std::str::from_utf8(bytes).unwrap()).is_none();
         for first in [
             b"---\nlayout: rate\n---\n".as_slice(),
             b"--- \t\x0b\x0c\r\n{layout: rate}\r\n---\r\n",
         ] {
-            assert!(super::needs_render(first));
+            assert!(needs_render(first));
         }
         for first in [
             b"---".as_slice(),
@@ -2139,16 +2142,12 @@ mod tests {
             b"---\rbody\n",
             b"---\xc2\xa0\n",
         ] {
-            assert!(!super::needs_render(first));
+            assert!(!needs_render(first));
         }
-        assert!(!super::needs_render(
-            b"---\r\n\n # comment\n...\r\n<p>Guide</p>"
-        ));
-        assert!(super::needs_render(b"---\n---\n<p>{{ page.title }}</p>"));
-        assert!(super::needs_render(b"---\n---\n{% include footer.html %}"));
-        assert!(super::needs_render(
-            b"---\nlayout: guide\n---\n<p>Guide</p>"
-        ));
+        assert!(!needs_render(b"---\r\n\n # comment\n...\r\n<p>Guide</p>"));
+        assert!(needs_render(b"---\n---\n<p>{{ page.title }}</p>"));
+        assert!(needs_render(b"---\n---\n{% include footer.html %}"));
+        assert!(needs_render(b"---\nlayout: guide\n---\n<p>Guide</p>"));
     }
     use super::*;
 

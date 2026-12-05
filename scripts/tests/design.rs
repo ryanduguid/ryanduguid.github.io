@@ -1088,11 +1088,14 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     }
     std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
     std::fs::write(site.path().join("Gemfile"), "").unwrap();
-    let rendered = current.replace("Current source", "Rendered result");
+    let rendered = RATE_PAGE
+        .replace("Rates", "Rendered result")
+        .replace("/rates/", "/rendered/");
     std::fs::write(site.path().join("rendered.fixture"), &rendered).unwrap();
-    let rendered_digest = Json::Array(vec![Json::Str(site_tools::sha256(
-        r#"{"name":"Rendered result"}"#,
-    ))]);
+    let expected_rendered = pyjson::loads(&format!(
+        r#"{{"protected_main_text":{{"index.html":"{}"}},"protected_main_links":{{"index.html":["/rendered/"]}},"json_ld":{{"index.html":["{}"]}}}}"#,
+        site_tools::sha256("Rendered result"), site_tools::sha256(r#"{"name":"Rendered result"}"#)
+    )).unwrap();
     #[cfg(windows)]
     std::fs::write(
         site.path().join("bundle.bat"),
@@ -1123,14 +1126,7 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         std::fs::read(site.path().join("_site/index.html")).unwrap(),
         rendered.as_bytes()
     );
-    assert!(
-        baseline(site.path())
-            .get("json_ld")
-            .unwrap()
-            .get("index.html")
-            .unwrap()
-            .py_eq(&rendered_digest)
-    );
+    assert!(baseline(site.path()).py_eq(&expected_rendered));
     std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
     std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
@@ -1148,14 +1144,48 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         std::fs::read(site.path().join("_site/index.html")).unwrap(),
         rendered.as_bytes()
     );
+    assert!(baseline(site.path()).py_eq(&expected_rendered));
+}
+
+#[test]
+fn standalone_literal_page_pins_only_its_body_even_with_a_stale_build() {
+    let pins = PAGE_PINS.replace(
+        "\"json_ld\"",
+        "\"protected_text\":{\"site footer\":99},\"json_ld\"",
+    );
+    let site = site_with_baseline(&pins);
+    let root = site.path();
+    let body = r#"<main><a href="/guide/">{{ example }}</a></main><code>{% include example %}</code><footer>site footer</footer>"#;
+    let header = "---\nrender_with_liquid: false\nunused: |\n  <main>metadata</main>\n  <script type=\"application/ld+json\">{}</script>\n  site footer\n---\n";
+    std::fs::write(root.join("index.html"), body).unwrap();
+    design::update_baseline(root).unwrap();
+    let expected = baseline(root);
     assert!(
-        baseline(site.path())
+        expected
+            .get("protected_text")
+            .unwrap()
+            .get("site footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+    assert!(
+        expected
             .get("json_ld")
             .unwrap()
             .get("index.html")
             .unwrap()
-            .py_eq(&rendered_digest)
+            .py_eq(&Json::Array(vec![]))
     );
+    for stale in [false, true] {
+        if stale {
+            std::fs::create_dir(root.join("_site")).unwrap();
+            std::fs::write(root.join("_site/index.html"), RATE_PAGE).unwrap();
+        }
+        std::fs::write(root.join("index.html"), format!("{header}{body}")).unwrap();
+        std::fs::write(root.join("scripts/design_baseline.json"), &pins).unwrap();
+        design::update_baseline(root).unwrap();
+        assert!(expected.py_eq(&baseline(root)), "stale: {stale}");
+    }
 }
 
 #[test]
@@ -1278,7 +1308,11 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     assert!(count().py_eq(&Json::Int(0.into())));
     let pins = r#"{"protected_text":{"site footer":7}}"#;
     std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-    std::fs::write(root.join("index.html"), "<footer>site footer</footer>").unwrap();
+    std::fs::write(
+        root.join("index.html"),
+        "<code>{% include example %}</code><footer>site footer</footer>",
+    )
+    .unwrap();
     design::update_baseline(root).unwrap();
     assert!(
         baseline(root)
@@ -1286,7 +1320,7 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
             .unwrap()
             .get("site footer")
             .unwrap()
-            .py_eq(&Json::Int(7.into()))
+            .py_eq(&Json::Int(1.into()))
     );
 }
 
@@ -1300,8 +1334,13 @@ fn update_baseline_reads_layout_pages_from_the_build() {
     let expected = baseline(site.path());
     std::fs::create_dir(site.path().join("_site")).unwrap();
     std::fs::rename(&source, site.path().join("_site/index.html")).unwrap();
-    for header in ["layout: rate", "{layout: rate}", "\"layout\": rate"] {
-        std::fs::write(&source, format!("---\n{header}\n---\n<p>Source</p>")).unwrap();
+    for header in [
+        "layout: rate",
+        "{layout: rate}",
+        "\"layout\": rate",
+        "layout: rate\nrender_with_liquid: false",
+    ] {
+        std::fs::write(&source, format!("---\n{header}\n---\x0b\n<p>Source</p>")).unwrap();
         std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
         design::update_baseline(site.path()).unwrap();
         assert!(expected.py_eq(&baseline(site.path())), "{header}");
