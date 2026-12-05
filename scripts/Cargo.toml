@@ -43,6 +43,7 @@ unicode-normalization = "0.1.26"
 ureq = { version = "3.4.2", default-features = false, features = ["rustls"] }
 url = "2.5.8"
 wuff = { version = "0.2.10", default-features = false, features = ["brotli"] }
+yaml-rust2 = { version = "0.13.2", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Credentials"] }

@@ -119,6 +119,7 @@ fn a_stale_binary_refuses_every_writing_invocation() {
         &["build_llms_full", "--write"][..],
         &["build_rates_json", "--check"],
         &["check_design", "--update-baseline"],
+        &["check_design", "--update-from-build", "."],
         &["stamp_source_freshness", "--write"],
         &["stamp_source_freshness", "--write-tool-releases"],
         &["stamp_source_freshness", "--sync-releases"],

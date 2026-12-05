@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! scripts/check_design.py: protect the site's factual surface and shipped design assets.
+use crate::checked_file;
 use crate::favicon_render::{self, RenderError};
 use crate::html::unescape;
 use crate::htmlparser::{self, Event};
@@ -11,8 +12,11 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
+use std::collections::{BTreeMap, HashMap};
+use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
+use unicode_normalization::UnicodeNormalization;
 
 const JSON_LD_PATTERN: &str = r#"<script type="application/ld\+json">(.*?)</script>"#;
 const MAIN_PATTERN: &str = r"<main\b[^>]*>(.*?)</main>";
@@ -259,10 +263,13 @@ fn posix(path: &Path) -> String {
 }
 
 fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
+    Ok(json_ld_in_html(path, &crate::read(path)?))
+}
+
+fn json_ld_in_html(path: &Path, html: &str) -> (Vec<String>, Vec<String>) {
     let mut failures = Vec::new();
     let mut digests = Vec::new();
-    let text = crate::read(path)?;
-    for (index, raw) in re(JSON_LD_PATTERN, S).findall(&text).iter().enumerate() {
+    for (index, raw) in re(JSON_LD_PATTERN, S).findall(html).iter().enumerate() {
         match pyjson::loads(raw) {
             Ok(value) => digests.push(semantic_json_digest(&value)),
             Err(error) => failures.push(format!(
@@ -276,7 +283,7 @@ fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
             )),
         }
     }
-    Ok((digests, failures))
+    (digests, failures)
 }
 
 /// ScriptContentParser: raw-text script bodies from the standard HTML tokenizer.
@@ -396,26 +403,28 @@ pub fn check_favicon_assets(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-fn main_region(path: &Path) -> Result<Option<String>, String> {
-    let matches = re(MAIN_PATTERN, S | I).findall(&crate::read(path)?);
+fn main_region(html: &str) -> Option<String> {
+    let matches = re(MAIN_PATTERN, S | I).findall(html);
     if matches.len() != 1 {
-        return Ok(None);
+        return None;
     }
-    Ok(Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0])))
+    Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0]))
 }
 
 pub fn main_visible_digest(path: &Path) -> Result<Option<String>, String> {
-    Ok(main_region(path)?.map(|protected| crate::sha256(core::raw_text(&protected))))
+    Ok(main_region(&crate::read(path)?).map(|main| crate::sha256(core::raw_text(&main))))
 }
 
 pub fn main_link_targets(path: &Path) -> Result<Option<Vec<String>>, String> {
-    Ok(main_region(path)?.map(|protected| {
-        re(MAIN_LINK_PATTERN, S | I)
-            .findall_groups(&protected)
-            .iter()
-            .map(|groups| unescape(&groups[1]))
-            .collect()
-    }))
+    Ok(main_region(&crate::read(path)?).map(|main| links_in_main(&main)))
+}
+
+fn links_in_main(main: &str) -> Vec<String> {
+    re(MAIN_LINK_PATTERN, S | I)
+        .findall_groups(main)
+        .iter()
+        .map(|groups| unescape(&groups[1]))
+        .collect()
 }
 
 fn css_block_properties(block: &str) -> Vec<(String, String)> {
@@ -1819,6 +1828,7 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
 }
 
 /// Why update_baseline stopped: SystemExit with a message, or an error Python would raise.
+#[derive(Debug)]
 pub enum UpdateError {
     Exit(String),
     Raised(String),
@@ -1830,34 +1840,122 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Only layout sources need `_site`; complete source HTML may be newer than a build.
-fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
-    let source = site_path(root, rel);
-    let text = crate::read(&source)?;
-    let mut lines = text.lines();
-    let uses_layout = lines.next() == Some("---")
-        && lines
-            .take_while(|line| *line != "---")
-            .any(|line| line.starts_with("layout:"));
-    if uses_layout {
-        Ok(root.join("_site").join(rel))
-    } else {
-        Ok(source)
+/// A standalone source needs its rendered page when a layout or Liquid changes its HTML.
+/// Configured projects read Jekyll's output directly, including permalinks and exclusions.
+fn literal_body(text: &str) -> Option<&str> {
+    use yaml_rust2::{Yaml, YamlLoader};
+    let trailing = [' ', '\t', '\r', '\n', '\x0b', '\x0c'];
+    let Some((first, rest)) = text.split_once('\n') else {
+        return Some(text);
+    };
+    if first.trim_end_matches(trailing) != "---" {
+        return Some(text);
     }
+    let mut header_len = 0;
+    for line in rest.split_inclusive('\n') {
+        if matches!(line.trim_end_matches(trailing), "---" | "...") {
+            let documents = YamlLoader::load_from_str(&rest[..header_len]).ok()?;
+            let body = &rest[header_len + line.len()..];
+            if let Some(page) = documents.first() {
+                if !matches!(
+                    page["layout"],
+                    Yaml::BadValue | Yaml::Null | Yaml::Boolean(false)
+                ) {
+                    return None;
+                }
+                if page["render_with_liquid"] == Yaml::Boolean(false) {
+                    return Some(body);
+                }
+            }
+            return (!body.contains("{{") && !body.contains("{%")).then_some(body);
+        }
+        header_len += line.len();
+    }
+    Some(text)
 }
 
-/// Re-derive every digest in the design baseline from the current tree.
-pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
-    let path = root.join("scripts").join("design_baseline.json");
-    let mut baseline = pyjson::loads(&crate::read(&path)?)
-        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
-    let Json::Object(sections) = &mut baseline else {
+/// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
+fn rendered_page(
+    root: &Path,
+    published: Option<&Path>,
+    rel: &Path,
+    pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
+) -> Result<(PathBuf, String), String> {
+    if let Some(destination) = published {
+        let built = destination.join(rel);
+        if pages.contains_key(&built)
+            || names.stored_route(destination, rel)?.as_ref() == Some(&built)
+        {
+            return crate::read(&built).map(|html| (built, html));
+        }
+        let location = destination.strip_prefix(root).unwrap_or(destination);
+        let name = if location.as_os_str().is_empty() {
+            Path::new(".")
+        } else {
+            location
+        };
         return Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(&baseline)
+            "Design pin {} is missing from {}. Rebuild and use its published path if it moved.",
+            rel.display(),
+            name.display()
+        ));
+    }
+    let source = pin_route(root, rel, pages, names)?;
+    if source != root.join(rel) {
+        return Err(format!(
+            "Design pin {} has moved. Use its stored published path.",
+            rel.display()
+        ));
+    }
+    if pages.get(&source).is_some_and(|sources| *sources > 1) {
+        return Err(format!(
+            "Multiple source files publish {}. Use --update-from-build with the completed render.",
+            rel.display()
+        ));
+    }
+    if !checked_file(&source)? && pages.contains_key(&source) {
+        let built = root.join("_site").join(rel);
+        return crate::read(&built).map(|html| (built, html));
+    }
+    let text = py::decode_utf8(&read_bytes(&source)?).map_err(|e| e.to_string())?;
+    if let Some(body) = literal_body(&text) {
+        return Ok((source, body.replace("\r\n", "\n").replace('\r', "\n")));
+    }
+    let built = root.join("_site").join(rel);
+    crate::read(&built).map(|html| (built, html))
+}
+
+/// Rebuild a bundled Jekyll project before pinning it. Static trees use current source HTML.
+pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
+    if checked_file(&root.join("_config.yml"))? {
+        if checked_file(&root.join("Gemfile"))? {
+            crate::build_site::build(root, root)?;
+        }
+        return update_published_baseline(root, &root.join("_site"));
+    }
+    write_baseline(root, None)
+}
+
+/// Pin a completed build, including permalinks. A flattened render can supply itself as both paths.
+pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBuf, UpdateError> {
+    if !published.is_dir() {
+        return Err(format!(
+            "Design baseline needs a completed build at {}.",
+            published.display()
         )
         .into());
-    };
+    }
+    write_baseline(root, Some(published))
+}
+
+fn refresh_existing_pins(
+    root: &Path,
+    published: Option<&Path>,
+    pages: &BTreeMap<PathBuf, usize>,
+    sections: &mut [(String, Json)],
+    names: &mut RouteSpellings,
+) -> Result<(), UpdateError> {
     // Python updates the four digest sections in this order, whatever the file's order.
     for key in [
         "protected_files",
@@ -1872,40 +1970,87 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             return Err(format!("TypeError: section {key} is not a dict").into());
         };
         for (rel, entry) in entries.iter_mut() {
-            let file = if key == "protected_files" {
-                site_path(root, rel)
-            } else {
-                rendered_page(root, rel)?
-            };
+            check_pin_path(rel)?;
+            if key == "protected_files" {
+                *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
+                continue;
+            }
+            let (file, html) = rendered_page(root, published, Path::new(rel), pages, names)?;
             *entry = match key {
-                "protected_files" => Json::Str(normalised_text_digest(&file)?),
-                "protected_main_text" => match main_visible_digest(&file)? {
-                    Some(value) => Json::Str(value),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
+                "protected_main_text" | "protected_main_links" => {
+                    let main = main_region(&html).ok_or_else(|| {
+                        UpdateError::Exit(format!(
                             "{rel}: main missing or duplicated; baseline not written"
-                        )));
+                        ))
+                    })?;
+                    if key == "protected_main_text" {
+                        Json::Str(crate::sha256(core::raw_text(&main)))
+                    } else {
+                        Json::Array(links_in_main(&main).into_iter().map(Json::Str).collect())
                     }
-                },
-                "protected_main_links" => match main_link_targets(&file)? {
-                    Some(value) => Json::Array(value.into_iter().map(Json::Str).collect()),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
-                            "{rel}: main missing or duplicated; baseline not written"
-                        )));
-                    }
-                },
-                _ => {
-                    let (values, parse_failures) = json_ld_digests(&file)?;
-                    if !parse_failures.is_empty() {
-                        return Err(UpdateError::Exit(parse_failures.join("; ")));
-                    }
-                    Json::Array(values.into_iter().map(Json::Str).collect())
                 }
+                _ => json_ld_pin(&file, &html)?,
             };
         }
     }
-    refresh_page_entries(root, sections)?;
+    Ok(())
+}
+
+fn check_pin_path(rel: &str) -> Result<(), UpdateError> {
+    if rel.is_empty()
+        || rel.contains('\\')
+        || !Path::new(rel)
+            .components()
+            .all(|part| matches!(part, std::path::Component::Normal(_)))
+        || rel.split('/').any(|part| part.is_empty() || part == ".")
+    {
+        return Err(format!("Design pin {rel:?} must be a relative published path.").into());
+    }
+    Ok(())
+}
+
+/// The page's JSON-LD digests, or an error naming each block that does not parse.
+fn json_ld_pin(file: &Path, html: &str) -> Result<Json, UpdateError> {
+    let (values, parse_failures) = json_ld_in_html(file, html);
+    if !parse_failures.is_empty() {
+        return Err(UpdateError::Exit(parse_failures.join("; ")));
+    }
+    Ok(Json::Array(values.into_iter().map(Json::Str).collect()))
+}
+
+fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
+    let path = root.join("scripts").join("design_baseline.json");
+    let mut baseline = pyjson::loads(&crate::read(&path)?)
+        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
+    let Json::Object(sections) = &mut baseline else {
+        return Err(format!(
+            "AttributeError: '{}' object has no attribute 'get'",
+            type_name(&baseline)
+        )
+        .into());
+    };
+    let mut names = RouteSpellings::default();
+    let pages = if let Some(build) = published {
+        baseline_pages(build)?
+            .into_iter()
+            .map(|file| (file, 1))
+            .collect()
+    } else {
+        standalone_pages(root, &mut names)?
+    };
+    refresh_existing_pins(root, published, &pages, sections, &mut names)?;
+    if let Some((_, Json::Object(entries))) =
+        sections.iter_mut().find(|(k, _)| k == "protected_text")
+        && let Some(texts) = text_for_recount(root, published.is_some(), &pages, &mut names)?
+    {
+        let html_text = texts.join("\n");
+        for (protected, count) in entries.iter_mut() {
+            *count = Json::Int(num_bigint::BigInt::from(
+                html_text.matches(protected.as_str()).count(),
+            ));
+        }
+    }
+    refresh_page_entries(root, published, &pages, sections, &mut names)?;
     let text = pyjson::dumps(
         &baseline,
         Dump {
@@ -1920,88 +2065,345 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
     Ok(path)
 }
 
-/// The rendered pages protected text is counted in: `_site` after a build, or
-/// the root itself when it is already a rendered tree. Source pages hold the
-/// shared footer only as an include, so they cannot be counted.
-fn rendered_pages(root: &Path) -> Option<Vec<std::path::PathBuf>> {
-    let built = root.join("_site");
-    let tree = if built.is_dir() {
-        built
-    } else {
-        root.to_path_buf()
-    };
-    let home = std::fs::read_to_string(tree.join("index.html")).ok()?;
-    (!home.contains("{% include")).then(|| core::html_files(&tree))
-}
-
-/// Recount each protected text across the rendered pages, as the check counts
-/// it, and pin the JSON-LD of any page that carries some but is not yet listed.
-/// Without rendered pages the counts stay as they are.
-fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
-    let pages: Vec<_> = core::html_files(root)
-        .into_iter()
-        .filter(|path| !path.starts_with(root.join("scripts/target")))
-        .collect();
-    let mut texts = Vec::new();
-    for path in rendered_pages(root).unwrap_or_default() {
-        texts.push(core::raw_text(&crate::read(&path)?));
-    }
-    let html_text = texts.join("\n");
-    if let Some((_, Json::Object(entries))) = sections
-        .iter_mut()
-        .find(|(k, _)| k == "protected_text")
-        .filter(|_| !texts.is_empty())
-    {
-        for (protected, count) in entries.iter_mut() {
-            *count = Json::Int(num_bigint::BigInt::from(
-                html_text.matches(protected.as_str()).count(),
-            ));
-        }
-    }
+/// Discover structured data at its published path.
+fn refresh_page_entries(
+    root: &Path,
+    published: Option<&Path>,
+    pages: &BTreeMap<PathBuf, usize>,
+    sections: &mut [(String, Json)],
+    names: &mut RouteSpellings,
+) -> Result<(), UpdateError> {
+    let tree = published.unwrap_or(root);
+    let build = root.join("_site");
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        for path in &pages {
-            let rel = core::rel(path, root);
-            // The generator's tests own these pages' structured data (see
-            // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
-            if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
+        let known: std::collections::HashSet<_> =
+            entries.iter().map(|(rel, _)| tree.join(rel)).collect();
+        for (page, origins) in pages {
+            let rel = page.strip_prefix(tree).expect("listed route under tree");
+            if *origins > 1
+                || (published.is_none() && !checked_file(page)? && !checked_file(&build.join(rel))?)
             {
                 continue;
             }
-            let (values, parse_failures) = json_ld_digests(&rendered_page(root, &rel)?)?;
-            if !parse_failures.is_empty() {
-                return Err(UpdateError::Exit(parse_failures.join("; ")));
+            // The generator's tests own these pages' structured data (see
+            // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
+            let key = rel.to_str().map(|_| core::rel(page, tree));
+            if known.contains(page)
+                || key
+                    .as_deref()
+                    .is_some_and(crate::effective_life_pages::is_page)
+            {
+                continue;
             }
-            if !values.is_empty() {
+            let (path, html) = rendered_page(root, published, rel, pages, names)?;
+            let pin = json_ld_pin(&path, &html)?;
+            if matches!(&pin, Json::Array(values) if !values.is_empty()) {
+                let rel = key.ok_or_else(|| {
+                    format!(
+                        "Cannot create a JSON pin for a non-UTF-8 route: {}",
+                        page.display()
+                    )
+                })?;
                 let at = entries.partition_point(|(k, _)| k.as_str() < rel.as_str());
-                entries.insert(
-                    at,
-                    (
-                        rel,
-                        Json::Array(values.into_iter().map(Json::Str).collect()),
-                    ),
-                );
+                entries.insert(at, (rel, pin));
             }
         }
     }
     Ok(())
 }
 
+fn baseline_pages(tree: &Path) -> Result<Vec<PathBuf>, String> {
+    core::checked_public_files(tree, |name| crate::glob_suffix(name, ".html"))
+}
+
+#[derive(Default)]
+struct RouteSpellings {
+    directories: HashMap<PathBuf, HashMap<String, Vec<OsString>>>,
+}
+
+fn folded_name(name: &OsStr) -> String {
+    name.to_string_lossy()
+        .nfd()
+        .flat_map(char::to_lowercase)
+        .nfd()
+        .collect()
+}
+
+/// A filesystem may equate names beyond Unicode lowercasing. Use entry identity
+/// only for an accepted alias whose stored spelling is not already exact.
+fn same_route_entry(original: &Path, candidate: &Path) -> Result<bool, String> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let id = |path: &Path| {
+            std::fs::symlink_metadata(path)
+                .map(|metadata| (metadata.dev(), metadata.ino()))
+                .map_err(|e| format!("Cannot inspect {}: {e}", path.display()))
+        };
+        Ok(id(original)? == id(candidate)?)
+    }
+    #[cfg(not(unix))]
+    {
+        let actual = |path: &Path| {
+            std::fs::canonicalize(path)
+                .map_err(|e| format!("Cannot inspect {}: {e}", path.display()))
+        };
+        Ok(actual(original)? == actual(candidate)?)
+    }
+}
+
+impl RouteSpellings {
+    /// Only a successful filesystem lookup may resolve a case or normalisation alias.
+    /// Read each directory once, preserving exact entries, including symlinks.
+    fn stored_route(&mut self, tree: &Path, rel: &Path) -> Result<Option<PathBuf>, String> {
+        if !checked_file(&tree.join(rel))? {
+            return Ok(None);
+        }
+        let mut path = tree.to_owned();
+        for part in rel.iter() {
+            let directory = match self.directories.entry(path.clone()) {
+                std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                std::collections::hash_map::Entry::Vacant(entry) => {
+                    let mut listing = HashMap::<String, Vec<OsString>>::new();
+                    let fail = |e| format!("Cannot inventory {}: {e}", path.display());
+                    for child in std::fs::read_dir(&path).map_err(fail)? {
+                        let name = child.map_err(fail)?.file_name();
+                        listing.entry(folded_name(&name)).or_default().push(name);
+                    }
+                    entry.insert(listing)
+                }
+            };
+            let matches = directory
+                .get(&folded_name(part))
+                .map(Vec::as_slice)
+                .unwrap_or_default();
+            let stored = if let Some(exact) = matches.iter().find(|name| name.as_os_str() == part) {
+                Some(exact)
+            } else if matches.is_empty() {
+                unique_alias(&path, part, directory.values().flatten())?
+            } else {
+                unique_alias(&path, part, matches)?
+            };
+            let Some(stored) = stored else {
+                return Err(format!(
+                    "Cannot determine the stored spelling of {}. Use --update-from-build with the completed render.",
+                    tree.join(rel).display()
+                ));
+            };
+            path.push(stored);
+        }
+        Ok(Some(path))
+    }
+}
+
+/// The one candidate the filesystem treats as `part` in `path`, if exactly one.
+fn unique_alias<'a>(
+    path: &Path,
+    part: &OsStr,
+    candidates: impl IntoIterator<Item = &'a OsString>,
+) -> Result<Option<&'a OsString>, String> {
+    let requested = path.join(part);
+    let mut found = None;
+    for candidate in candidates {
+        if same_route_entry(&requested, &path.join(candidate))? {
+            if found.is_some() {
+                return Ok(None);
+            }
+            found = Some(candidate);
+        }
+    }
+    Ok(found)
+}
+
+fn standalone_route(
+    root: &Path,
+    rel: &Path,
+    names: &mut RouteSpellings,
+) -> Result<PathBuf, String> {
+    let source = names.stored_route(root, rel)?;
+    let build = root.join("_site");
+    let Some(built) = names.stored_route(&build, rel)? else {
+        return Ok(source.unwrap_or_else(|| root.join(rel)));
+    };
+    let published = root.join(built.strip_prefix(&build).expect("route under build"));
+    if let Some(source) = source
+        && source != published
+        && literal_body(&crate::read(&source)?).is_some()
+    {
+        return Ok(source);
+    }
+    Ok(published)
+}
+
+fn pin_route(
+    root: &Path,
+    rel: &Path,
+    pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
+) -> Result<PathBuf, String> {
+    let path = root.join(rel);
+    if pages.contains_key(&path) {
+        Ok(path)
+    } else {
+        standalone_route(root, rel, names)
+    }
+}
+
+const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
+
+fn standalone_pages(
+    root: &Path,
+    names: &mut RouteSpellings,
+) -> Result<BTreeMap<PathBuf, usize>, String> {
+    let build = root.join("_site");
+    let mut pages = BTreeMap::<PathBuf, usize>::new();
+    let mut rendered_origins = HashMap::<PathBuf, Vec<PathBuf>>::new();
+    for file in core::checked_public_files(root, |name| {
+        crate::glob_suffix(name, ".html")
+            || MARKDOWN_SUFFIXES
+                .iter()
+                .any(|suffix| crate::glob_suffix(name, suffix))
+    })? {
+        let name = file
+            .file_name()
+            .expect("a listed entry has a name")
+            .to_string_lossy();
+        let mut relative = file
+            .strip_prefix(root)
+            .expect("listed file under root")
+            .to_owned();
+        if !crate::glob_suffix(&name, ".html") {
+            if name.starts_with("google") || checked_file(&build.join(&relative))? {
+                continue;
+            }
+            relative.set_extension("html");
+        }
+        let page = standalone_route(root, &relative, names)?;
+        if let Some(render) = names.stored_route(&build, &relative)? {
+            rendered_origins
+                .entry(render)
+                .or_default()
+                .push(page.clone());
+        }
+        *pages.entry(page).or_default() += 1;
+    }
+    for origins in rendered_origins
+        .values()
+        .filter(|origins| origins.len() > 1)
+    {
+        for page in origins {
+            let count = pages.get_mut(page).expect("all source routes were counted");
+            *count = (*count).max(origins.len());
+        }
+    }
+    Ok(pages)
+}
+
+/// A standalone source can identify its own routes. Only an explicitly
+/// selected render can decide whether an unmatched page was generated or removed.
+fn text_for_recount(
+    root: &Path,
+    published: bool,
+    pages: &BTreeMap<PathBuf, usize>,
+    names: &mut RouteSpellings,
+) -> Result<Option<Vec<String>>, String> {
+    if published {
+        return pages
+            .keys()
+            .map(|file| crate::read(file).map(|html| core::raw_text(&html)))
+            .collect::<Result<Vec<_>, _>>()
+            .map(Some);
+    }
+    let mut texts = Vec::new();
+    let build = root.join("_site");
+    let built_pages = built_pages(&build)?;
+    let mut counted = std::collections::HashSet::new();
+    for (page, origins) in pages {
+        if *origins > 1 {
+            return Ok(None);
+        }
+        let rel = page.strip_prefix(root).expect("listed route under root");
+        let built = build.join(rel);
+        if built_pages.contains(&built) {
+            counted.insert(built.clone());
+        } else if let Some(alias) = names.stored_route(&build, rel)? {
+            counted.insert(alias);
+        }
+        if checked_file(page)? {
+            let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
+            if let Some(body) = literal_body(&text) {
+                texts.push(core::raw_text(body));
+                continue;
+            }
+        }
+        if !checked_file(&built)? {
+            return Ok(None);
+        }
+        texts.push(core::raw_text(&crate::read(&built)?));
+    }
+    if !built_pages.is_subset(&counted) {
+        return Ok(None);
+    }
+    Ok((!texts.is_empty()).then_some(texts))
+}
+
+/// The pages of an existing build, or none when there is no build.
+fn built_pages(build: &Path) -> Result<std::collections::HashSet<PathBuf>, String> {
+    if build
+        .try_exists()
+        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
+    {
+        Ok(baseline_pages(build)?.into_iter().collect())
+    } else {
+        Ok(Default::default())
+    }
+}
+
+pub(crate) fn report_baseline(result: Result<PathBuf, UpdateError>) -> Result<u8, String> {
+    match result {
+        Ok(_) => {
+            crate::print_text(
+                "design baseline updated: scripts/design_baseline.json\n",
+                false,
+            )
+            .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stdout fails; the update has already been written
+            Ok(0)
+        }
+        Err(UpdateError::Exit(message)) => {
+            crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
+            Ok(1)
+        }
+        Err(UpdateError::Raised(error)) => Err(error),
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let say =
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
-    if args.iter().any(|a| a == "--update-baseline") {
-        return match update_baseline(root) {
-            Ok(_) => {
-                say("design baseline updated: scripts/design_baseline.json")?;
-                Ok(0)
+    if args.iter().any(|arg| arg == "--help" || arg == "-h") {
+        say(
+            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. Refresh a standalone build after any change to rendered output, including page moves and deletions. Use --update-from-build _site for generated pages. Update baseline keys for moved protected pages. Run site-tools check_site --offline to check the rendered site.",
+        )?;
+        return Ok(0);
+    }
+    if args
+        .iter()
+        .any(|arg| arg.starts_with("--update-from-build"))
+    {
+        return match args {
+            [option, directory]
+                if option == "--update-from-build"
+                    && matches!(directory.as_str(), "." | "_site") =>
+            {
+                report_baseline(update_published_baseline(root, Path::new(directory)))
             }
-            // SystemExit(message): the message on stderr and exit status 1.
-            Err(UpdateError::Exit(message)) => {
-                crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
-                Ok(1)
+            _ => {
+                Err("Use --update-from-build _site or --update-from-build . on its own.".to_owned())
             }
-            Err(UpdateError::Raised(error)) => Err(error),
         };
+    }
+    if args.iter().any(|a| a == "--update-baseline") {
+        return report_baseline(update_baseline(root));
     }
     let failures = check_repository(root)?;
     if !failures.is_empty() {
@@ -2017,6 +2419,96 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
+    #[test]
+    fn a_route_without_a_stored_spelling_is_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir(dir.path().join("a")).unwrap();
+        std::fs::write(dir.path().join("page.html"), "x").unwrap();
+        let mut names = super::RouteSpellings::default();
+        let error = names
+            .stored_route(dir.path(), Path::new("a/../page.html"))
+            .unwrap_err();
+        assert!(error.starts_with("Cannot determine the stored spelling"));
+        let missing = super::same_route_entry(&dir.path().join("gone"), &dir.path().join("a"));
+        assert!(missing.unwrap_err().starts_with("Cannot inspect"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn only_a_unique_linked_entry_is_an_alias() {
+        let dir = tempfile::tempdir().unwrap();
+        let d = dir.path();
+        std::fs::write(d.join("page.html"), "x").unwrap();
+        std::fs::write(d.join("other.html"), "y").unwrap();
+        std::fs::hard_link(d.join("page.html"), d.join("first.html")).unwrap();
+        let [other, first, second] =
+            ["other.html", "first.html", "second.html"].map(std::ffi::OsString::from);
+        let part = std::ffi::OsStr::new("page.html");
+        assert_eq!(
+            super::unique_alias(d, part, [&other, &first]).unwrap(),
+            Some(&first)
+        );
+        std::fs::hard_link(d.join("page.html"), d.join("second.html")).unwrap();
+        assert_eq!(
+            super::unique_alias(d, part, [&first, &second]).unwrap(),
+            None
+        );
+    }
+
+    /// Runs only where permissions bind the test user; root reads every directory.
+    #[cfg(unix)]
+    #[test]
+    fn unreadable_directories_stop_a_pin_update() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let locked = dir.path().join("locked");
+        std::fs::create_dir(&locked).unwrap();
+        std::fs::write(locked.join("page.html"), "x").unwrap();
+        let mode = |bits| std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(bits));
+        mode(0o311).unwrap();
+        let listed = std::fs::read_dir(&locked).is_ok();
+        let mut names = super::RouteSpellings::default();
+        let route = names.stored_route(dir.path(), Path::new("locked/page.html"));
+        mode(0o600).unwrap();
+        let built = super::built_pages(&locked.join("_site"));
+        mode(0o755).unwrap();
+        assert!(listed || route.is_err_and(|e| e.starts_with("Cannot inventory")));
+        assert!(listed || built.is_err_and(|e| e.starts_with("Cannot inspect")));
+        std::os::unix::fs::symlink(dir.path().join("gone"), dir.path().join("broken.html"))
+            .unwrap();
+        let listing = crate::seo_core::checked_public_files(dir.path(), |name| {
+            crate::glob_suffix(name, ".html")
+        });
+        assert!(listing.unwrap_err().starts_with("Cannot inventory"));
+    }
+
+    #[test]
+    fn standalone_pages_need_a_build_for_front_matter_or_liquid() {
+        let needs_render =
+            |bytes: &[u8]| super::literal_body(std::str::from_utf8(bytes).unwrap()).is_none();
+        for first in [
+            b"---\nlayout: rate\n---\n".as_slice(),
+            b"--- \t\x0b\x0c\r\n{layout: rate}\r\n---\r\n",
+        ] {
+            assert!(needs_render(first));
+        }
+        for first in [
+            b"---".as_slice(),
+            b"---\n",
+            b" ---\n",
+            b"---x\n",
+            b"---\rbody\n",
+            b"---\xc2\xa0\n",
+        ] {
+            assert!(!needs_render(first));
+        }
+        assert!(!needs_render(b"---\r\n\n # comment\n...\r\n<p>Guide</p>"));
+        assert!(needs_render(b"---\n---\n<p>{{ page.title }}</p>"));
+        assert!(needs_render(b"---\n---\n{% include footer.html %}"));
+        assert!(needs_render(b"---\nlayout: guide\n---\n<p>Guide</p>"));
+    }
     use super::*;
 
     #[test]

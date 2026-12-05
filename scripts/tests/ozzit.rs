@@ -483,7 +483,7 @@ fn wrong_count_fails_the_check() {
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .args(["build_ozzit_reference", "--check"])
         .current_dir(root.path())
-        .env_remove("SITE_ROOT")
+        .env("SITE_ROOT", root.path())
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(1));
@@ -491,7 +491,10 @@ fn wrong_count_fails_the_check() {
         "tools/index.html: states [6, 9] help tables; the {} index has 6",
         tag()
     );
-    assert!(String::from_utf8_lossy(&output.stdout).contains(&message));
+    assert!(
+        String::from_utf8_lossy(&output.stdout).contains(&message),
+        "{output:?}"
+    );
 }
 
 /// The checked tree has no _includes folder, so both includes are supplied here.
