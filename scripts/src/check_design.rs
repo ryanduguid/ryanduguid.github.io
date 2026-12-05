@@ -2073,16 +2073,19 @@ fn text_for_recount(
     for page in pages {
         let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
         let Some(body) = literal_body(&text) else {
-            let build = root.join("_site");
-            if !build.is_dir() {
-                return Ok(None);
-            }
-            let files = baseline_pages(&build);
-            return rendered_text(&files).map(Some);
+            texts.clear();
+            break;
         };
         texts.push(core::raw_text(body));
     }
-    Ok((!texts.is_empty()).then_some(texts))
+    if !texts.is_empty() {
+        return Ok(Some(texts));
+    }
+    let files = baseline_pages(&root.join("_site"));
+    if files.is_empty() {
+        return Ok(None);
+    }
+    rendered_text(&files).map(Some)
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {

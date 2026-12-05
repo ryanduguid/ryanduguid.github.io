@@ -1304,9 +1304,15 @@ fn standalone_footer_counts_follow_the_complete_available_tree() {
     count(7);
     let build = root.join("_site");
     std::fs::create_dir(&build).unwrap();
+    count(7);
     std::fs::write(build.join("guide.html"), literal).unwrap();
     std::fs::write(build.join("from-markdown.html"), literal).unwrap();
     count(2);
+    std::fs::remove_file(root.join("guide.html")).unwrap();
+    std::fs::remove_file(build.join("guide.html")).unwrap();
+    std::fs::write(root.join("index.md"), "# Guide").unwrap();
+    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+    count(1);
 }
 
 #[test]
