@@ -1666,7 +1666,6 @@ fn the_system_host_reads_the_environment_the_sydney_date_and_builds() {
 #[test]
 fn the_command_without_a_site_root_exits_2() {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::create_dir(dir.path().join("scripts")).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("stamp_source_freshness")
         .env_remove("SITE_ROOT")
@@ -1676,7 +1675,7 @@ fn the_command_without_a_site_root_exits_2() {
     assert_eq!(output.status.code(), Some(2));
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT\n"
+        "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT\n"
     );
 }
 

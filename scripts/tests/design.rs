@@ -1058,34 +1058,8 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         return;
     }
     let site = site_with_baseline(PAGE_PINS);
-    let current = RATE_PAGE
-        .replace("/rates/", "/fresh-source/")
-        .replace("Rates", "Current source");
-    std::fs::write(site.path().join("index.html"), &current).unwrap();
-    design::update_baseline(site.path()).unwrap();
-    let expected = baseline(site.path());
-    assert!(!expected.py_eq(&pyjson::loads(PAGE_PINS).unwrap()));
-    for stale in [false, true] {
-        if stale {
-            std::fs::create_dir(site.path().join("_site")).unwrap();
-            std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
-        }
-        for header in [
-            "",
-            "---\r\n---\r\n",
-            "---\n{}\n---\n",
-            "---\ntitle: Guide\n---\n",
-            "---\n",
-        ] {
-            std::fs::write(site.path().join("index.html"), format!("{header}{current}")).unwrap();
-            std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
-            design::update_baseline(site.path()).unwrap();
-            assert!(
-                expected.py_eq(&baseline(site.path())),
-                "{header:?}, stale: {stale}"
-            );
-        }
-    }
+    std::fs::create_dir(site.path().join("_site")).unwrap();
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
     std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
     std::fs::write(site.path().join("Gemfile"), "").unwrap();
     let rendered = RATE_PAGE
@@ -1148,47 +1122,6 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
 }
 
 #[test]
-fn standalone_literal_page_pins_only_its_body_even_with_a_stale_build() {
-    let pins = PAGE_PINS.replace(
-        "\"json_ld\"",
-        "\"protected_text\":{\"site footer\":99},\"json_ld\"",
-    );
-    let site = site_with_baseline(&pins);
-    let root = site.path();
-    let body = r#"<main><a href="/guide/">{{ example }}</a></main><code>{% include example %}</code><footer>site footer</footer>"#;
-    let header = "---\nrender_with_liquid: false\nunused: |\n  <main>metadata</main>\n  <script type=\"application/ld+json\">{}</script>\n  site footer\n---\n";
-    std::fs::write(root.join("index.html"), body).unwrap();
-    design::update_baseline(root).unwrap();
-    let expected = baseline(root);
-    assert!(
-        expected
-            .get("protected_text")
-            .unwrap()
-            .get("site footer")
-            .unwrap()
-            .py_eq(&Json::Int(1.into()))
-    );
-    assert!(
-        expected
-            .get("json_ld")
-            .unwrap()
-            .get("index.html")
-            .unwrap()
-            .py_eq(&Json::Array(vec![]))
-    );
-    for stale in [false, true] {
-        if stale {
-            std::fs::create_dir(root.join("_site")).unwrap();
-            std::fs::write(root.join("_site/index.html"), RATE_PAGE).unwrap();
-        }
-        std::fs::write(root.join("index.html"), format!("{header}{body}")).unwrap();
-        std::fs::write(root.join("scripts/design_baseline.json"), &pins).unwrap();
-        design::update_baseline(root).unwrap();
-        assert!(expected.py_eq(&baseline(root)), "stale: {stale}");
-    }
-}
-
-#[test]
 fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
     let old = r#"{"json_ld":{}}"#;
     let site = site_with_baseline(old);
@@ -1224,8 +1157,14 @@ fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
             ))]))
     );
     std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
-    assert!(cli(&root.join("_site"), ".").status.success());
+    // The build is found from the site root, not from the working directory.
+    assert!(cli(&root.join("scripts"), "_site").status.success());
     assert!(pinned.py_eq(&baseline(root)));
+    std::fs::write(root.join("Gemfile"), "").unwrap();
+    let source_tree = cli(root, ".");
+    assert!(!source_tree.status.success());
+    assert!(String::from_utf8_lossy(&source_tree.stderr).contains("this is a Jekyll source tree"));
+    std::fs::remove_file(root.join("Gemfile")).unwrap();
     std::fs::remove_file(root.join("article.html")).unwrap();
     std::fs::copy(
         root.join("_site/guide/index.html"),
@@ -1264,343 +1203,25 @@ fn unbuilt_jekyll_project_without_a_gemfile_preserves_the_pins() {
 }
 
 #[test]
-fn deleted_static_source_cannot_be_pinned_from_an_old_build() {
-    let site = site_with_baseline(PAGE_PINS);
-    let root = site.path();
-    std::fs::create_dir(root.join("_site")).unwrap();
-    std::fs::write(root.join("_site/index.html"), RATE_PAGE).unwrap();
-    assert!(design::update_baseline(root).is_err());
-    assert_eq!(
-        std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
-        PAGE_PINS
-    );
-}
-
-#[test]
-fn standalone_footer_counts_follow_the_complete_available_tree() {
-    let pins = r#"{"protected_text":{"site footer":7}}"#;
-    let site = site_with_baseline(pins);
-    let root = site.path();
-    let count = |expected: u32| {
-        design::update_baseline(root).unwrap();
-        assert!(
-            baseline(root)
-                .get("protected_text")
-                .unwrap()
-                .get("site footer")
-                .unwrap()
-                .py_eq(&Json::Int(expected.into()))
-        );
-    };
-    let literal = "<footer>site footer</footer>";
-    std::fs::write(root.join("guide.html"), literal).unwrap();
-    count(1);
-    std::fs::write(
-        root.join("guide.html"),
-        "---\n---\n{% include footer.html %}",
-    )
-    .unwrap();
-    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-    count(7);
-    let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
-    count(7);
-    std::fs::write(build.join("other.html"), "<p>Unrelated</p>").unwrap();
-    count(7);
-    std::fs::remove_file(build.join("other.html")).unwrap();
-    std::fs::write(build.join("guide.html"), literal).unwrap();
-    std::fs::write(build.join("from-markdown.html"), literal).unwrap();
-    count(7);
-    design::update_published_baseline(root, &build).unwrap();
-    assert!(
-        baseline(root)
-            .get("protected_text")
-            .unwrap()
-            .get("site footer")
-            .unwrap()
-            .py_eq(&Json::Int(2.into()))
-    );
-    std::fs::remove_file(root.join("guide.html")).unwrap();
-    std::fs::remove_file(build.join("guide.html")).unwrap();
-    std::fs::write(root.join("index.md"), "# Guide").unwrap();
-    std::fs::rename(build.join("from-markdown.html"), build.join("index.html")).unwrap();
-    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-    count(1);
-    std::fs::write(root.join("guide.html"), literal).unwrap();
-    std::fs::write(build.join("guide.html"), "<p>Stale</p>").unwrap();
-    count(2);
-    for suffix in ["mkd", "mkdn", "mkdown", "markdown"] {
-        let alt = root.join(format!("index.{suffix}"));
-        std::fs::rename(root.join("index.md"), &alt).unwrap();
-        std::fs::remove_file(build.join("index.html")).unwrap();
-        std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-        count(7);
-        std::fs::write(build.join("index.html"), literal).unwrap();
-        count(2);
-        std::fs::rename(&alt, root.join("index.md")).unwrap();
-    }
-    std::fs::rename(root.join("guide.html"), root.join("new.html")).unwrap();
-    std::fs::write(build.join("guide.html"), literal).unwrap();
-    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-    count(7);
-    std::fs::rename(build.join("guide.html"), build.join("new.html")).unwrap();
-    count(2);
-}
-
-#[test]
-fn standalone_markdown_keeps_the_published_json_ld_digest_on_refresh() {
-    let site = site_with_baseline(r#"{"json_ld":{}}"#);
-    let root = site.path();
-    std::fs::write(root.join("index.md"), "# Guide").unwrap();
-    std::fs::create_dir(root.join("_site")).unwrap();
-    for suffix in ["md", "mkd", "mkdn", "mkdown", "markdown"] {
-        let source = root.join(format!("index.{suffix}"));
-        if suffix != "md" {
-            std::fs::rename(root.join("index.md"), &source).unwrap();
-        }
-        for revision in ["first", "second"] {
-            let json = format!(r#"{{"name":"{suffix}-{revision}"}}"#);
-            std::fs::write(
-                root.join("_site/index.html"),
-                format!(r#"<script type="application/ld+json">{json}</script>"#),
-            )
-            .unwrap();
-            let expected = Json::Array(vec![Json::Str(site_tools::sha256(&json))]);
-            design::update_baseline(root).unwrap();
-            assert!(
-                baseline(root)
-                    .get("json_ld")
-                    .unwrap()
-                    .get("index.html")
-                    .unwrap()
-                    .py_eq(&expected)
-            );
-        }
-        if suffix != "md" {
-            std::fs::rename(&source, root.join("index.md")).unwrap();
-        }
-    }
-}
-
-#[test]
-fn generated_pages_require_the_completed_render_for_counts_and_structured_data() {
-    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
-    let json = r#"{"name":"Generated"}"#;
-    for (source, content) in [
-        ("index.md", "# Guide"),
-        ("index.html", "---\nlayout: guide\n---\n"),
-        ("index.html", "<p>footer</p>"),
-    ] {
-        let site = site_with_baseline(pins);
-        let root = site.path();
-        let built = root.join("_site");
-        std::fs::create_dir(&built).unwrap();
-        std::fs::write(root.join(source), content).unwrap();
-        std::fs::write(built.join("index.html"), "<p>footer</p>").unwrap();
-        std::fs::write(
-            built.join("generated.html"),
-            format!(r#"<p>footer</p><script type="application/ld+json">{json}</script>"#),
-        )
-        .unwrap();
-        design::update_baseline(root).unwrap();
-        let earlier = baseline(root);
-        assert!(
-            earlier
-                .get("protected_text")
-                .unwrap()
-                .get("footer")
-                .unwrap()
-                .py_eq(&Json::Int(7.into()))
-        );
-        assert!(
-            earlier
-                .get("json_ld")
-                .unwrap()
-                .get("generated.html")
-                .is_none()
-        );
-        for json in [json, r#"{"name":"Changed after discovery"}"#] {
-            std::fs::write(
-                built.join("generated.html"),
-                format!(r#"<p>footer</p><script type="application/ld+json">{json}</script>"#),
-            )
-            .unwrap();
-            design::update_published_baseline(root, &built).unwrap();
-            let after = baseline(root);
-            assert!(
-                after
-                    .get("protected_text")
-                    .unwrap()
-                    .get("footer")
-                    .unwrap()
-                    .py_eq(&Json::Int(2.into()))
-            );
-            assert!(
-                after
-                    .get("json_ld")
-                    .unwrap()
-                    .get("generated.html")
-                    .unwrap()
-                    .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(json))]))
-            );
-        }
-    }
-}
-
-#[test]
-fn standalone_colliding_routes_need_an_explicit_render() {
-    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
-    for second_source in ["guide.html", "guide.markdown"] {
-        let site = site_with_baseline(pins);
-        let root = site.path();
-        let build = root.join("_site");
-        std::fs::create_dir(&build).unwrap();
-        std::fs::write(root.join("guide.md"), "# Guide").unwrap();
-        std::fs::write(
-            root.join(second_source),
-            r#"<p>footer</p><script type="application/ld+json">{"from":"literal"}</script>"#,
-        )
-        .unwrap();
-        let json = r#"{"from":"rendered"}"#;
-        std::fs::write(
-            build.join("guide.html"),
-            format!(r#"<p>footer footer</p><script type="application/ld+json">{json}</script>"#),
-        )
-        .unwrap();
-        let before = baseline(root);
-        design::update_baseline(root).unwrap();
-        assert!(before.py_eq(&baseline(root)));
-        design::update_published_baseline(root, &build).unwrap();
-        let resolved = baseline(root);
-        assert!(
-            resolved
-                .get("protected_text")
-                .unwrap()
-                .get("footer")
-                .unwrap()
-                .py_eq(&Json::Int(2.into()))
-        );
-        assert!(
-            resolved
-                .get("json_ld")
-                .unwrap()
-                .get("guide.html")
-                .unwrap()
-                .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(json))]))
-        );
-        assert!(
-            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("--update-from-build"))
-        );
-        assert!(resolved.py_eq(&baseline(root)));
-    }
-}
-
-#[test]
 fn a_flattened_render_names_itself_for_a_missing_pin() {
     let site = site_with_baseline(r#"{"json_ld":{"gone.html":[]}}"#);
     let root = site.path();
     assert!(matches!(
         design::update_published_baseline(root, root),
         Err(design::UpdateError::Raised(message))
-            if message == "Design pin gone.html is missing from .. Rebuild and use its published path if it moved."
+            if message == "Design pin gone.html is missing from build directory '.'. Rebuild, then change its key to the published path if the page moved or remove the key if the page was deleted."
     ));
 }
 
-#[test]
-fn a_literal_source_counts_text_once_its_differently_cased_render_is_matched() {
-    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
-    let root = site.path();
-    let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
-    std::fs::write(root.join("guide.html"), "<p>footer</p>").unwrap();
-    std::fs::write(build.join("Guide.html"), "<p>footer footer</p>").unwrap();
-    let aliases = build.join("guide.html").is_file();
-    design::update_baseline(root).unwrap();
-    // Literal HTML is counted from source. Without an alias the render is unmatched,
-    // so the existing count stands.
-    assert!(
-        baseline(root)
-            .get("protected_text")
-            .unwrap()
-            .get("footer")
-            .unwrap()
-            .py_eq(&Json::Int(if aliases { 1 } else { 7 }.into()))
-    );
-}
-
-#[test]
-fn standalone_case_variants_follow_the_fixture_filesystem() {
-    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
-    let site = site_with_baseline(pins);
-    let root = site.path();
-    let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
-    let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Guide"}</script>"#;
-    std::fs::write(root.join("Guide.md"), "# Guide").unwrap();
-    std::fs::write(root.join("guide.html"), html).unwrap();
-    std::fs::write(build.join("guide.html"), html).unwrap();
-    let aliases = root.join("Guide.html").is_file();
-    if !aliases {
-        std::fs::write(build.join("Guide.html"), html).unwrap();
-    }
-    design::update_baseline(root).unwrap();
-    let result = baseline(root);
-    assert!(
-        result
-            .get("protected_text")
-            .unwrap()
-            .get("footer")
-            .unwrap()
-            .py_eq(&Json::Int(if aliases { 7 } else { 2 }.into()))
-    );
-    let ld = result.get("json_ld").unwrap();
-    assert_eq!(ld.get("guide.html").is_some(), !aliases);
-    assert_eq!(ld.get("Guide.html").is_some(), !aliases);
-    if aliases {
-        // An existing pin using the other spelling must find the same collision.
-        let pin = r#"{"json_ld":{"Guide.html":["original"]}}"#;
-        std::fs::write(root.join("scripts/design_baseline.json"), pin).unwrap();
-        assert!(design::update_baseline(root).is_err());
-        assert_eq!(
-            std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
-            pin
-        );
-        std::fs::remove_file(root.join("guide.html")).unwrap();
-        std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-        design::update_baseline(root).unwrap();
-        let single = baseline(root);
-        assert!(single.get("json_ld").unwrap().get("guide.html").is_some());
-        assert!(single.get("json_ld").unwrap().get("Guide.html").is_none());
-        design::update_baseline(root).unwrap();
-        assert!(single.py_eq(&baseline(root)));
-    }
-}
-
-#[cfg(unix)]
-#[test]
-fn standalone_inspection_errors_preserve_baseline_bytes() {
-    use std::os::unix::fs::symlink;
-    for bad in ["_site/guide.html", "_config.yml", "Gemfile"] {
-        let pins = r#"{"protected_text":{"footer":7},"json_ld":{"index.html":[]}}"#;
-        let site = site_with_baseline(pins);
-        let root = site.path();
-        let build = root.join("_site");
-        std::fs::create_dir(&build).unwrap();
-        let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Changed"}</script>"#;
-        std::fs::write(root.join("index.html"), html).unwrap();
-        std::fs::write(build.join("index.html"), html).unwrap();
-        std::fs::write(root.join("aaa.md"), "# Missing render").unwrap();
-        std::fs::write(root.join("guide.md"), "# Unreadable render").unwrap();
-        if bad == "Gemfile" {
-            std::fs::write(root.join("_config.yml"), "title: Site").unwrap();
-        }
-        let path = root.join(bad);
-        symlink(path.file_name().unwrap(), &path).unwrap();
-        let baseline = root.join("scripts/design_baseline.json");
-        let before = std::fs::read(&baseline).unwrap();
-        assert!(design::update_baseline(root).is_err(), "{bad}");
-        assert_eq!(std::fs::read(baseline).unwrap(), before, "{bad}");
-    }
+fn refused(root: &Path, build: &Path, pins: &str) -> String {
+    let path = root.join("scripts/design_baseline.json");
+    std::fs::write(&path, pins).unwrap();
+    let Err(design::UpdateError::Raised(message)) = design::update_published_baseline(root, build)
+    else {
+        panic!("{pins} was not refused");
+    };
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), pins);
+    message
 }
 
 #[test]
@@ -1608,121 +1229,59 @@ fn existing_pins_require_the_exact_relative_published_spelling() {
     let site = site_with_baseline("{}");
     let root = site.path();
     let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
+    std::fs::create_dir_all(build.join("work")).unwrap();
     std::fs::write(root.join("guide.html"), "<main>Guide</main>").unwrap();
     std::fs::write(build.join("guide.html"), "<main>Guide</main>").unwrap();
-    for route in [
-        "Guide.html",
-        "../guide.html",
-        "./guide.html",
-        r"rates\.\index.html",
-    ] {
-        let path = root.join("scripts/design_baseline.json");
-        let contents = format!(
-            r#"{{"protected_main_text":{{"{}":"previous"}}}}"#,
-            route.replace('\\', "\\\\")
-        );
-        std::fs::write(&path, &contents).unwrap();
+    std::fs::write(build.join("work/guide.html"), "<main>Guide</main>").unwrap();
+    for route in ["../guide.html", "./guide.html", r"rates\.\index.html"] {
+        let escaped = route.replace('\\', "\\\\");
+        for section in ["protected_main_text", "protected_files"] {
+            let pins = format!(r#"{{"{section}":{{"{escaped}":"previous"}}}}"#);
+            assert_eq!(
+                refused(root, &build, &pins),
+                format!("Design pin {route:?} must be a relative published path.")
+            );
+        }
+    }
+    // A case-insensitive filesystem would open Guide.html; the pin must use the stored name.
+    for route in ["Guide.html", "Work/guide.html"] {
+        let pins = format!(r#"{{"protected_main_text":{{"{route}":"previous"}}}}"#);
         assert!(
-            design::update_published_baseline(root, &build).is_err(),
+            refused(root, &build, &pins).starts_with(&format!(
+                "Design pin {route} is missing from build directory '_site'."
+            )),
             "{route}"
         );
-        assert_eq!(std::fs::read_to_string(&path).unwrap(), contents);
-        assert!(design::update_baseline(root).is_err(), "{route}");
-        assert_eq!(std::fs::read_to_string(&path).unwrap(), contents);
     }
-}
-
-#[test]
-fn standalone_normalisation_alias_uses_the_stored_build_spelling() {
-    let site = site_with_baseline(r#"{"json_ld":{}}"#);
-    let root = site.path();
-    let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
-    for (id, (source, rendered)) in [("Cafe\u{301}", "Café"), ("Σ", "ς")]
-        .into_iter()
-        .enumerate()
-    {
-        let dir = id.to_string();
-        let source_dir = root.join(&dir);
-        let render_dir = build.join(&dir);
-        std::fs::create_dir(&source_dir).unwrap();
-        std::fs::create_dir(&render_dir).unwrap();
-        std::fs::write(source_dir.join(format!("{source}.md")), "# Guide").unwrap();
-        let json = r#"<script type="application/ld+json">{"name":"Guide"}</script>"#;
-        std::fs::write(render_dir.join(format!("{rendered}.html")), json).unwrap();
-        let stored = std::fs::read_dir(&render_dir)
-            .unwrap()
-            .next()
-            .unwrap()
-            .unwrap()
-            .file_name();
-        let aliases = render_dir.join(format!("{source}.html")).is_file();
-        design::update_baseline(root).unwrap();
-        let first = baseline(root);
-        assert_eq!(
-            first
-                .get("json_ld")
-                .unwrap()
-                .get(&format!("{dir}/{}", stored.to_str().unwrap()))
-                .is_some(),
-            aliases
-        );
-        design::update_baseline(root).unwrap();
-        assert!(first.py_eq(&baseline(root)));
-    }
-}
-
-#[cfg(unix)]
-#[test]
-fn standalone_cli_marker_error_cannot_select_a_parent_project() {
-    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
-    let root = site.path();
-    std::fs::write(root.join("index.html"), "<p>footer</p>").unwrap();
-    let nested = root.join("nested");
-    std::fs::create_dir_all(nested.join("scripts")).unwrap();
-    let path = root.join("scripts/design_baseline.json");
-    let before = std::fs::read(&path).unwrap();
-    let run = || {
-        std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
-            .env_remove("SITE_ROOT")
-            .current_dir(&nested)
-            .args(["check_design", "--update-baseline"])
-            .output()
-            .unwrap()
-    };
-    let marker = nested.join("scripts/design_baseline.json");
-    for target in ["design_baseline.json", "missing.json"] {
-        std::os::unix::fs::symlink(target, &marker).unwrap();
-        let result = run();
-        assert!(!result.status.success());
-        assert!(String::from_utf8_lossy(&result.stderr).contains("Cannot inspect"));
-        assert_eq!(std::fs::read(&path).unwrap(), before);
-        std::fs::remove_file(&marker).unwrap();
-    }
-    std::fs::remove_dir(nested.join("scripts")).unwrap();
-    std::fs::write(nested.join("scripts"), "ordinary file").unwrap();
-    assert!(run().status.success());
+    // An exact pin outside the inventory (here a generated directory) is still read.
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"protected_main_text":{"work/guide.html":"previous"}}"#,
+    )
+    .unwrap();
+    design::update_published_baseline(root, &build).unwrap();
     assert!(
         baseline(root)
-            .get("protected_text")
+            .get("protected_main_text")
             .unwrap()
-            .get("footer")
+            .get("work/guide.html")
             .unwrap()
-            .py_eq(&Json::Int(1.into()))
+            .py_eq(&Json::Str(site_tools::sha256("Guide")))
     );
 }
 
 #[cfg(unix)]
 #[test]
-fn standalone_non_utf8_html_still_contributes_to_footer_counts() {
+fn a_new_page_with_a_non_utf8_name_counts_but_cannot_be_pinned() {
     use std::ffi::OsStr;
     use std::os::unix::ffi::OsStrExt;
     let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
     let root = site.path();
-    let file = root.join(OsStr::from_bytes(b"guide-\xff.html"));
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    let file = build.join(OsStr::from_bytes(b"guide-\xff.html"));
     std::fs::write(&file, "<p>footer</p>").unwrap();
-    design::update_baseline(root).unwrap();
+    design::update_published_baseline(root, &build).unwrap();
     assert!(
         baseline(root)
             .get("protected_text")
@@ -1731,44 +1290,14 @@ fn standalone_non_utf8_html_still_contributes_to_footer_counts() {
             .unwrap()
             .py_eq(&Json::Int(1.into()))
     );
-    let path = root.join("scripts/design_baseline.json");
-    let before = std::fs::read(&path).unwrap();
     std::fs::write(
         file,
         r#"<script type="application/ld+json">{"name":"Changed"}</script>"#,
     )
     .unwrap();
-    assert!(design::update_baseline(root).is_err());
-    assert_eq!(std::fs::read(path).unwrap(), before);
-}
-
-#[test]
-fn standalone_deleted_htm_pin_cannot_use_a_markdown_sibling() {
-    let site = site_with_baseline(r#"{"json_ld":{"guide.htm":["original"]}}"#);
-    let root = site.path();
-    let build = root.join("_site");
-    std::fs::create_dir(&build).unwrap();
-    std::fs::write(build.join("guide.htm"), "<p>Old published file</p>").unwrap();
-    std::fs::write(root.join("guide.md"), "# Different route").unwrap();
-    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
-    assert!(design::update_baseline(root).is_err());
-    assert_eq!(
-        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
-        before
-    );
-}
-
-#[test]
-fn standalone_unreadable_build_inventory_preserves_the_baseline() {
-    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
-    let root = site.path();
-    std::fs::write(root.join("guide.html"), "<p>footer</p>").unwrap();
-    std::fs::write(root.join("_site"), "not a directory").unwrap();
-    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
-    assert!(design::update_baseline(root).is_err());
-    assert_eq!(
-        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
-        before
+    let pins = read_text(root, "scripts/design_baseline.json");
+    assert!(
+        refused(root, &build, &pins).starts_with("Cannot create a JSON pin for a non-UTF-8 route")
     );
 }
 
@@ -1783,7 +1312,7 @@ fn published_partial_directory_listings_cannot_overwrite_counts() {
     std::fs::create_dir_all(&child).unwrap();
     std::fs::write(build.join("guide.html"), "<p>footer</p>").unwrap();
     std::fs::write(child.join("saved.html"), "<p>footer</p>").unwrap();
-    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
+    let pins = read_text(root, "scripts/design_baseline.json");
     let original = std::fs::metadata(&child).unwrap().permissions();
     std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0o000)).unwrap();
     // Privileged CI users can still read mode 000. A looping public link gives
@@ -1791,81 +1320,39 @@ fn published_partial_directory_listings_cannot_overwrite_counts() {
     if std::fs::read_dir(&child).is_ok() {
         symlink("loop.html", child.join("loop.html")).unwrap();
     }
-    let attempted = design::update_published_baseline(root, &build);
+    let message = refused(root, &build, &pins);
     std::fs::set_permissions(&child, original).unwrap();
-    assert!(attempted.is_err());
-    assert_eq!(
-        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
-        before
-    );
+    assert!(message.starts_with("Cannot inventory"), "{message}");
 }
 
 #[test]
-fn standalone_and_published_inventories_exclude_downloads_and_verification_pages() {
+fn the_published_inventory_excludes_verification_pages() {
     let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
     let root = site.path();
     let built = root.join("_site");
     let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Guide"}</script>"#;
-    for dir in [root, &built] {
-        for folder in ["archive.md", "archive.html"] {
-            std::fs::create_dir_all(dir.join(folder)).unwrap();
-            std::fs::write(dir.join(folder).join("child.html"), html).unwrap();
-        }
-        std::fs::write(dir.join("README.md"), "Public download").unwrap();
+    for folder in ["archive.md", "archive.html"] {
+        std::fs::create_dir_all(built.join(folder)).unwrap();
+        std::fs::write(built.join(folder).join("child.html"), html).unwrap();
     }
-    std::fs::write(root.join("google-guide.md"), "# Verification").unwrap();
     std::fs::write(built.join("google-guide.html"), html).unwrap();
-    design::update_baseline(root).unwrap();
-    let standalone = baseline(root);
-    assert!(
-        standalone
-            .get("protected_text")
-            .unwrap()
-            .get("footer")
-            .unwrap()
-            .py_eq(&Json::Int(2.into()))
-    );
-    assert!(
-        standalone
-            .get("json_ld")
-            .unwrap()
-            .get("archive.md/child.html")
-            .is_some()
-    );
-    assert!(
-        standalone
-            .get("json_ld")
-            .unwrap()
-            .get("google-guide.html")
-            .is_none()
-    );
-    design::update_published_baseline(root, &built).unwrap();
-    assert!(standalone.py_eq(&baseline(root)));
     let generated = r#"{"name":"Generated download page"}"#;
     std::fs::write(
         built.join("README.html"),
         format!(r#"<p>footer</p><script type="application/ld+json">{generated}</script>"#),
     )
     .unwrap();
-    design::update_baseline(root).unwrap();
-    assert!(standalone.py_eq(&baseline(root)));
     design::update_published_baseline(root, &built).unwrap();
     let published = baseline(root);
+    let pins = published.get("json_ld").unwrap();
     assert!(
-        published
-            .get("json_ld")
-            .unwrap()
-            .get("README.html")
+        pins.get("README.html")
             .unwrap()
             .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(generated))]))
     );
-    assert!(
-        published
-            .get("json_ld")
-            .unwrap()
-            .get("archive.html/child.html")
-            .is_some()
-    );
+    assert!(pins.get("archive.md/child.html").is_some());
+    assert!(pins.get("archive.html/child.html").is_some());
+    assert!(pins.get("google-guide.html").is_none());
     assert!(
         published
             .get("protected_text")
@@ -1874,8 +1361,6 @@ fn standalone_and_published_inventories_exclude_downloads_and_verification_pages
             .unwrap()
             .py_eq(&Json::Int(3.into()))
     );
-    assert!(design::update_baseline(root).is_err());
-    assert!(published.py_eq(&baseline(root)));
 }
 
 #[test]
@@ -1913,7 +1398,8 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     let root = site.path();
     assert!(matches!(
         design::update_published_baseline(root, &root.join("_site")),
-        Err(design::UpdateError::Raised(_))
+        Err(design::UpdateError::Raised(message))
+            if message.starts_with("Design baseline needs a completed build at ")
     ));
     let published = root.join("_site");
     std::fs::create_dir(&published).unwrap();
@@ -1937,45 +1423,27 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     assert!(count().py_eq(&Json::Int(1.into())));
     std::fs::remove_file(published.join("other.html")).unwrap();
     assert!(count().py_eq(&Json::Int(0.into())));
-    let pins = r#"{"protected_text":{"site footer":7}}"#;
-    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
-    std::fs::write(
-        root.join("index.html"),
-        "<code>{% include example %}</code><footer>site footer</footer>",
-    )
-    .unwrap();
-    design::update_baseline(root).unwrap();
-    assert!(
-        baseline(root)
-            .get("protected_text")
-            .unwrap()
-            .get("site footer")
-            .unwrap()
-            .py_eq(&Json::Int(1.into()))
-    );
+    // A page that cannot be read leaves the counts as they were.
+    std::fs::write(published.join("bad.html"), b"<p>\xff</p>").unwrap();
+    let pins = read_text(root, "scripts/design_baseline.json");
+    assert!(refused(root, &published, &pins).starts_with("'utf-8' codec can't decode byte 0xff"));
 }
 
 /// A rate page's source has no main or JSON-LD, so its digests come from the build.
 #[test]
 fn update_baseline_reads_layout_pages_from_the_build() {
     let site = site_with_baseline(PAGE_PINS);
-    let source = site.path().join("index.html");
-    std::fs::write(&source, RATE_PAGE).unwrap();
-    design::update_baseline(site.path()).unwrap();
-    let expected = baseline(site.path());
     std::fs::create_dir(site.path().join("_site")).unwrap();
-    std::fs::rename(&source, site.path().join("_site/index.html")).unwrap();
-    for header in [
-        "layout: rate",
-        "{layout: rate}",
-        "\"layout\": rate",
-        "layout: rate\nrender_with_liquid: false",
-    ] {
-        std::fs::write(&source, format!("---\n{header}\n---\x0b\n<p>Source</p>")).unwrap();
-        std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
-        design::update_baseline(site.path()).unwrap();
-        assert!(expected.py_eq(&baseline(site.path())), "{header}");
-    }
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("index.html"), "---\nlayout: rate\n---\n").unwrap();
+    design::update_baseline(site.path()).unwrap();
+    let expected = pyjson::loads(&format!(
+        r#"{{"protected_main_text":{{"index.html":"{}"}},"protected_main_links":{{"index.html":["/rates/"]}},"json_ld":{{"index.html":["{}"]}}}}"#,
+        site_tools::sha256("Rates"),
+        site_tools::sha256(r#"{"name":"Rates"}"#)
+    ))
+    .unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
     let footer_pin = r#"{"protected_text":{"rendered footer":99}}"#;
     std::fs::write(site.path().join("scripts/design_baseline.json"), footer_pin).unwrap();
     std::fs::write(
@@ -2089,7 +1557,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     )
     .unwrap();
     assert!(
-        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from build directory '_site'"))
     );
     std::fs::write(
         root.join("scripts/design_baseline.json"),
@@ -2111,7 +1579,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         let file = root.join("scripts/design_baseline.json");
         std::fs::write(&file, &old).unwrap();
         assert!(
-            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
+            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from build directory '_site'")))
         );
         assert_eq!(std::fs::read_to_string(file).unwrap(), old);
     }
@@ -2131,10 +1599,8 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(text.contains("check_site --offline"));
         assert!(text.contains("rebuilds the site"));
         assert!(text.contains("published HTML"));
-        assert!(text.contains("Refresh that build before updating pins"));
-        assert!(text.contains("--update-from-build . for a flattened render"));
-        assert!(text.contains("after any change to rendered output"));
-        assert!(text.contains("--update-from-build _site for generated pages"));
+        assert!(text.contains("--update-from-build . pins a flattened render"));
+        assert!(text.contains("relative to the site root"));
     }
 }
 

@@ -218,7 +218,7 @@ fn check_design_covers_missing_head_invalid_json_ld_and_clean_run() {
     );
     write(
         update_root.path(),
-        "extra.html",
+        "_site/extra.html",
         "<script type=\"application/ld+json\">{bad</script>",
     );
     assert!(matches!(

@@ -232,24 +232,20 @@ content last changed; it sets `dateModified`, and the sitemap date matches it.
 `scripts/design_baseline.json` pins digests of `robots.txt`, `sitemap.xml`, the
 rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `scripts/tests/llms.rs`, `check_design`, `build_llms_full --check` and
-`scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash). After a content edit, run
-`site-tools check_design --update-baseline` and check that the diff
-touches only the pages you changed. The command builds the Jekyll site first,
-then pins JSON-LD at published paths in `_site` and recounts protected footer
-text. A configured project without a `Gemfile` needs a current build in `_site`. Refresh that build before updating pins. For an externally built site, run
-`site-tools check_design --update-from-build _site` in the source tree or
-`site-tools check_design --update-from-build .` in a flattened render with
-the baseline and its protected files. The path is relative to the directory
-where you run the command. Standalone trees read literal HTML from source
-and read matching Markdown, layout or Liquid pages from their build. If a
-required render is missing, or that build has HTML without a matching source,
-the updater preserves the existing protected text counts. Select the completed
-build explicitly to count and discover generated pages, exclusions or permalinks.
-Refresh a standalone build after any change to rendered output, including edits
-to Liquid, Markdown, includes or layouts and page moves or deletions. Continue to select the
-completed render when refreshing generated pins. When a protected page moves,
-change its baseline key to the new path. After
-updating the pins, run `site-tools check_site --offline` against the rendered site.
+`scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash).
+It also pins the main text and links of the protected pages and counts of
+protected footer text, alongside fixed design contracts (fonts, CSP, favicons and
+proof images). `site-tools check_design` fails when a rendered page, protected
+file or count no longer matches its pin, or when a design contract is broken.
+After an intended change, run `site-tools check_design --update-baseline`, which
+rebuilds the site with Jekyll and re-pins each page at its published path in
+`_site`, and check that the baseline diff touches only the pages you changed.
+Without a `Gemfile` it needs a current `_site`. `--update-from-build _site` pins
+an existing build and `--update-from-build .` pins a flattened render that holds
+the baseline; both paths are relative to the site root. Protected files are
+still read from the source tree. When a protected page moves or is deleted,
+change or remove its baseline key. Then run `site-tools check_site --offline`
+against the rendered site.
 
 ## Effective life tables
 
@@ -605,9 +601,7 @@ deliberately unfinished: it needs a recorder, and an observation marked complete
 needs its evidence, so it does not validate until a real round is recorded in it.
 A summary validates first and withholds every metric when any selected file fails.
 
-Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`.
-They run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change.
-Before pushing changes that match the design hook's file filter, it runs `cargo test --locked --test design`. Install Bundler and the site's gems to run the rendered tests. The suite skips those tests when the build tools are unavailable.
+Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`; they run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change, and the design contracts on the rendered site (`cargo test --locked --test design`, which builds the site with Bundler; without Bundler and the site's gems the rendered tests are skipped, not failed) before each push.
 
 ## Pull requests
 

@@ -1240,30 +1240,19 @@ pub fn html_files(root: &Path) -> Vec<PathBuf> {
 /// `html_files`, reporting each directory it lists (the tests' `os.scandir` patch).
 pub fn html_files_observed(root: &Path, listed: &mut dyn FnMut(&Path)) -> Vec<PathBuf> {
     let mut paths = Vec::new();
-    walk(
-        root,
-        &mut paths,
-        |name| crate::glob_suffix(name, ".html"),
-        listed,
-        None,
-        &mut |_, _| {},
-    );
+    walk(root, &mut paths, listed, None, &mut |_, _| {});
     crate::sort_paths(&mut paths);
     paths
 }
 
 /// Baseline changes require a complete inventory. The normal checks keep os.walk's
 /// best-effort listing; a pin update reports any unreadable directory or entry.
-pub(crate) fn checked_public_files(
-    root: &Path,
-    matches: fn(&str) -> bool,
-) -> Result<Vec<PathBuf>, String> {
+pub(crate) fn checked_public_files(root: &Path) -> Result<Vec<PathBuf>, String> {
     let mut paths = Vec::new();
     let mut failure = None;
     walk(
         root,
         &mut paths,
-        matches,
         &mut |_| {},
         Some(&root.join("scripts/target")),
         &mut |path, e| {
@@ -1289,7 +1278,6 @@ pub(crate) fn checked_public_files(
 fn walk(
     directory: &Path,
     paths: &mut Vec<PathBuf>,
-    matches: fn(&str) -> bool,
     listed: &mut dyn FnMut(&Path),
     skip: Option<&Path>,
     failed: &mut dyn FnMut(&Path, std::io::Error),
@@ -1314,7 +1302,7 @@ fn walk(
         let name = entry.file_name().to_string_lossy().into_owned();
         let path = entry.path();
         // Path.glob("*.html") matches names only, so a directory named *.html is listed too.
-        if matches(&name)
+        if crate::glob_suffix(&name, ".html")
             && !name.starts_with('.')
             && !(name.starts_with("google") && name.ends_with(".html"))
         {
@@ -1334,7 +1322,7 @@ fn walk(
         }
     }
     for directory in subdirectories {
-        walk(&directory, paths, matches, listed, skip, failed);
+        walk(&directory, paths, listed, skip, failed);
     }
 }
 

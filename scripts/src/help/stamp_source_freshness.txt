@@ -8,7 +8,9 @@ options:
   --write                refresh the stamps from each source's last commit date on GitHub
   --check-releases       check the changelog and tool pages against the published GitHub releases
   --write-tool-releases  refresh _data/tool_releases.json and the pages that name a release
-  --sync-releases        apply _data/tool_releases.json offline, rebuild feed.xml and llms-full, and update scripts/design_baseline.json
+  --sync-releases        apply _data/tool_releases.json offline, rebuild feed.xml and llms-full,
+                         build the site with Jekyll (Bundler required) and update
+                         scripts/design_baseline.json from _site
   --build                --write-tool-releases, then build the site
   --verify-tool-releases BASE [PATH ...]
                          check a release refresh against BASE, a checkout of the commit it
