@@ -16,6 +16,15 @@ describe("parseRateTable", () => {
     expect(parseNumericCell("−$2,000.00")).toBe(-2000);
     expect(parseNumericCell("11.51%")).toBe(11.51);
     expect(parseNumericCell("No rate")).toBeNull();
+    expect(parseNumericCell("1".repeat(400))).toBeNull();
+  });
+
+  it("reads a column a row lacks as an empty cell", () => {
+    const table = makeTable(`<tr><th>$0 to $18,200</th><td>Nil</td></tr>`);
+    expect(parseRateTable(table, { mode: "brackets", unit: "percent", valueColumn: 2 })).toEqual([]);
+    expect(
+      parseRateTable(table, { mode: "time-series", unit: "percent", labelColumn: 2, valueColumn: 2 }).map((p) => [p.label, p.value])
+    ).toEqual([["", 0]]);
   });
 
   it("parses FY, single date, multi-year range, onwards, quarter, and fallback periods", () => {

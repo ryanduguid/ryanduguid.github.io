@@ -10159,6 +10159,7 @@ for (const [code, call] of [
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [impairmentBase().assets[0], impairmentBase().assets[0], impairmentBase().assets[1]] }],
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [{ ...impairmentBase().assets[0], floor: '10' }, impairmentBase().assets[1]] }],
   ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [] }],
+  ['impairment_test.asset_invalid', { ...impairmentBase(), assets: [null, impairmentBase().assets[1]] }],
   ['input.decimal_too_long', { ...impairmentBase(), discount_rate: '1'.repeat(8193) }],
   ['input.not_object', null],
 ]) {
