@@ -1970,17 +1970,7 @@ fn refresh_existing_pins(
             return Err(format!("TypeError: section {key} is not a dict").into());
         };
         for (rel, entry) in entries.iter_mut() {
-            if rel.is_empty()
-                || rel.contains('\\')
-                || !Path::new(rel)
-                    .components()
-                    .all(|part| matches!(part, std::path::Component::Normal(_)))
-                || rel.split('/').any(|part| part.is_empty() || part == ".")
-            {
-                return Err(
-                    format!("Design pin {rel:?} must be a relative published path.").into(),
-                );
-            }
+            check_pin_path(rel)?;
             if key == "protected_files" {
                 *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
                 continue;
@@ -1999,17 +1989,33 @@ fn refresh_existing_pins(
                         Json::Array(links_in_main(&main).into_iter().map(Json::Str).collect())
                     }
                 }
-                _ => {
-                    let (values, parse_failures) = json_ld_in_html(&file, &html);
-                    if !parse_failures.is_empty() {
-                        return Err(UpdateError::Exit(parse_failures.join("; ")));
-                    }
-                    Json::Array(values.into_iter().map(Json::Str).collect())
-                }
+                _ => json_ld_pin(&file, &html)?,
             };
         }
     }
     Ok(())
+}
+
+fn check_pin_path(rel: &str) -> Result<(), UpdateError> {
+    if rel.is_empty()
+        || rel.contains('\\')
+        || !Path::new(rel)
+            .components()
+            .all(|part| matches!(part, std::path::Component::Normal(_)))
+        || rel.split('/').any(|part| part.is_empty() || part == ".")
+    {
+        return Err(format!("Design pin {rel:?} must be a relative published path.").into());
+    }
+    Ok(())
+}
+
+/// The page's JSON-LD digests, or an error naming each block that does not parse.
+fn json_ld_pin(file: &Path, html: &str) -> Result<Json, UpdateError> {
+    let (values, parse_failures) = json_ld_in_html(file, html);
+    if !parse_failures.is_empty() {
+        return Err(UpdateError::Exit(parse_failures.join("; ")));
+    }
+    Ok(Json::Array(values.into_iter().map(Json::Str).collect()))
 }
 
 fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
@@ -2033,6 +2039,13 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
         standalone_pages(root, &mut names)?
     };
     refresh_existing_pins(root, published, &pages, sections, &mut names)?;
+    if sections
+        .iter()
+        .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
+        && let Some(texts) = text_for_recount(root, published.is_some(), &pages, &mut names)?
+    {
+        refresh_text_counts(sections, &texts);
+    }
     refresh_page_entries(root, published, &pages, sections, &mut names)?;
     let text = pyjson::dumps(
         &baseline,
@@ -2048,7 +2061,7 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
     Ok(path)
 }
 
-/// Count rendered text and discover structured data at its published path.
+/// Discover structured data at its published path.
 fn refresh_page_entries(
     root: &Path,
     published: Option<&Path>,
@@ -2058,13 +2071,6 @@ fn refresh_page_entries(
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
     let build = root.join("_site");
-    if sections
-        .iter()
-        .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
-        && let Some(texts) = text_for_recount(root, published.is_some(), pages, names)?
-    {
-        refresh_text_counts(sections, &texts);
-    }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         let known: std::collections::HashSet<_> =
             entries.iter().map(|(rel, _)| tree.join(rel)).collect();
@@ -2086,11 +2092,8 @@ fn refresh_page_entries(
                 continue;
             }
             let (path, html) = rendered_page(root, published, rel, pages, names)?;
-            let (values, parse_failures) = json_ld_in_html(&path, &html);
-            if !parse_failures.is_empty() {
-                return Err(UpdateError::Exit(parse_failures.join("; ")));
-            }
-            if !values.is_empty() {
+            let pin = json_ld_pin(&path, &html)?;
+            if matches!(&pin, Json::Array(values) if !values.is_empty()) {
                 let rel = key.ok_or_else(|| {
                     format!(
                         "Cannot create a JSON pin for a non-UTF-8 route: {}",
@@ -2098,13 +2101,7 @@ fn refresh_page_entries(
                     )
                 })?;
                 let at = entries.partition_point(|(k, _)| k.as_str() < rel.as_str());
-                entries.insert(
-                    at,
-                    (
-                        rel,
-                        Json::Array(values.into_iter().map(Json::Str).collect()),
-                    ),
-                );
+                entries.insert(at, (rel, pin));
             }
         }
     }
@@ -2178,24 +2175,10 @@ impl RouteSpellings {
                 .unwrap_or_default();
             let stored = if let Some(exact) = matches.iter().find(|name| name.as_os_str() == part) {
                 Some(exact)
+            } else if matches.is_empty() {
+                unique_alias(&path, part, directory.values().flatten())?
             } else {
-                let requested = path.join(part);
-                let mut found = None;
-                let candidates = if matches.is_empty() {
-                    directory.values().flatten().collect::<Vec<_>>()
-                } else {
-                    matches.iter().collect()
-                };
-                for candidate in candidates {
-                    if same_route_entry(&requested, &path.join(candidate))? {
-                        if found.is_some() {
-                            found = None;
-                            break;
-                        }
-                        found = Some(candidate);
-                    }
-                }
-                found
+                unique_alias(&path, part, matches)?
             };
             let Some(stored) = stored else {
                 return Err(format!(
@@ -2207,6 +2190,25 @@ impl RouteSpellings {
         }
         Ok(Some(path))
     }
+}
+
+/// The one candidate the filesystem treats as `part` in `path`, if exactly one.
+fn unique_alias<'a>(
+    path: &Path,
+    part: &OsStr,
+    candidates: impl IntoIterator<Item = &'a OsString>,
+) -> Result<Option<&'a OsString>, String> {
+    let requested = path.join(part);
+    let mut found = None;
+    for candidate in candidates {
+        if same_route_entry(&requested, &path.join(candidate))? {
+            if found.is_some() {
+                return Ok(None);
+            }
+            found = Some(candidate);
+        }
+    }
+    Ok(found)
 }
 
 fn standalone_route(
@@ -2310,14 +2312,7 @@ fn text_for_recount(
     }
     let mut texts = Vec::new();
     let build = root.join("_site");
-    let built_pages: std::collections::HashSet<_> = if build
-        .try_exists()
-        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
-    {
-        baseline_pages(&build)?.into_iter().collect()
-    } else {
-        Default::default()
-    };
+    let built_pages = built_pages(&build)?;
     let mut counted = std::collections::HashSet::new();
     for (page, origins) in pages {
         if *origins > 1 {
@@ -2346,6 +2341,18 @@ fn text_for_recount(
         return Ok(None);
     }
     Ok((!texts.is_empty()).then_some(texts))
+}
+
+/// The pages of an existing build, or none when there is no build.
+fn built_pages(build: &Path) -> Result<std::collections::HashSet<PathBuf>, String> {
+    if build
+        .try_exists()
+        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
+    {
+        Ok(baseline_pages(build)?.into_iter().collect())
+    } else {
+        Ok(Default::default())
+    }
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
