@@ -1052,6 +1052,11 @@ fn favicon_rasters_match_the_committed_files() {
 /// The public update command rebuilds before pinning an edited static page.
 #[test]
 fn update_baseline_keeps_current_source_when_a_build_is_stale() {
+    const FIXTURE: &str = "SITE_DIRECT_BASELINE_FIXTURE";
+    if let Some(root) = std::env::var_os(FIXTURE) {
+        design::update_baseline(Path::new(&root)).unwrap();
+        return;
+    }
     let site = site_with_baseline(PAGE_PINS);
     let current = RATE_PAGE
         .replace("/rates/", "/fresh-source/")
@@ -1061,7 +1066,10 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     let expected = baseline(site.path());
     std::fs::create_dir(site.path().join("_site")).unwrap();
     std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
     std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
+    std::fs::write(site.path().join("Gemfile"), "").unwrap();
     #[cfg(windows)]
     std::fs::write(
         site.path().join("bundle.bat"),
@@ -1073,6 +1081,26 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         &site.path().join("bundle"),
         "#!/bin/sh\nexec /bin/cp index.html _site/index.html\n",
     );
+    let direct = std::process::Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "update_baseline_keeps_current_source_when_a_build_is_stale",
+        ])
+        .env(FIXTURE, site.path())
+        .env("PATH", site.path())
+        .output()
+        .unwrap();
+    assert!(
+        direct.status.success(),
+        "{}",
+        String::from_utf8_lossy(&direct.stderr)
+    );
+    assert_eq!(
+        std::fs::read(site.path().join("_site/index.html")).unwrap(),
+        std::fs::read(site.path().join("index.html")).unwrap()
+    );
+    assert!(expected.py_eq(&baseline(site.path())));
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .args(["check_design", "--update-baseline"])
         .env("SITE_ROOT", site.path())
@@ -1085,6 +1113,38 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(expected.py_eq(&baseline(site.path())));
+}
+
+#[test]
+fn published_text_counts_do_not_depend_on_homepage_content() {
+    let site = site_with_baseline(r#"{"protected_text":{"site footer":99}}"#);
+    let root = site.path();
+    assert!(matches!(
+        design::update_published_baseline(root),
+        Err(design::UpdateError::Raised(_))
+    ));
+    let published = root.join("_site");
+    std::fs::create_dir(&published).unwrap();
+    std::fs::write(published.join("other.html"), "<footer>site footer</footer>").unwrap();
+    std::fs::write(
+        published.join("index.html"),
+        "<code>{% include example %}</code> <footer>site footer</footer>",
+    )
+    .unwrap();
+    let count = || {
+        design::update_published_baseline(root).unwrap();
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("site footer")
+            .unwrap()
+            .clone()
+    };
+    assert!(count().py_eq(&Json::Int(2.into())));
+    std::fs::remove_file(published.join("index.html")).unwrap();
+    assert!(count().py_eq(&Json::Int(1.into())));
+    std::fs::remove_file(published.join("other.html")).unwrap();
+    assert!(count().py_eq(&Json::Int(0.into())));
 }
 
 /// A rate page's source has no main or JSON-LD, so its digests come from the build.
@@ -1151,7 +1211,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         std::fs::write(root.join(name), format!("---\n---\n{source}")).unwrap();
         std::fs::write(root.join("_site").join(name), rendered).unwrap();
     }
-    assert!(design::update_baseline(root).is_ok());
+    assert!(design::update_published_baseline(root).is_ok());
     let saved = baseline(root);
     let pins = saved.get("json_ld").unwrap();
     assert!(
@@ -1176,7 +1236,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
                 .py_eq(pins.get("plain.html").unwrap())
         );
     }
-    assert!(design::update_baseline(root).is_ok());
+    assert!(design::update_published_baseline(root).is_ok());
     assert!(saved.py_eq(&baseline(root)));
     // A fresh build after a static rename contains only the new published path.
     std::fs::rename(root.join("plain.html"), root.join("renamed.html")).unwrap();
@@ -1186,14 +1246,14 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     )
     .unwrap();
     assert!(
-        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
+        matches!(design::update_published_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
     );
     std::fs::write(
         root.join("scripts/design_baseline.json"),
         r#"{"json_ld":{}}"#,
     )
     .unwrap();
-    assert!(design::update_baseline(root).is_ok());
+    assert!(design::update_published_baseline(root).is_ok());
     let after_rename = baseline(root);
     let updated = after_rename.get("json_ld").unwrap();
     assert!(updated.get("plain.html").is_none());
@@ -1208,7 +1268,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         let file = root.join("scripts/design_baseline.json");
         std::fs::write(&file, &old).unwrap();
         assert!(
-            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
+            matches!(design::update_published_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
         );
         assert_eq!(std::fs::read_to_string(file).unwrap(), old);
     }

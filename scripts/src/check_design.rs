@@ -1843,10 +1843,9 @@ fn jekyll_header(bytes: &[u8]) -> bool {
 }
 
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
-fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
-    let destination = root.join("_site");
-    let built = destination.join(rel);
-    if destination.is_dir() {
+fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<PathBuf, String> {
+    if let Some(destination) = published {
+        let built = destination.join(rel);
         if built.is_file() {
             return Ok(built);
         }
@@ -1858,11 +1857,30 @@ fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
     if source.is_file() && !jekyll_header(&read_bytes(&source)?) {
         return Ok(source);
     }
-    Ok(built)
+    Ok(root.join("_site").join(rel))
 }
 
-/// Re-derive every digest in the design baseline from the current tree.
+/// Rebuild a bundled Jekyll project before pinning it. Static trees use current source HTML.
 pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
+    if root.join("_config.yml").is_file() && root.join("Gemfile").is_file() {
+        crate::build_site::build(root, root)?;
+        return update_published_baseline(root);
+    }
+    write_baseline(root, None)
+}
+
+/// Pin the output of a completed Jekyll build, including permalink destinations.
+pub fn update_published_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
+    let published = root.join("_site");
+    if !published.is_dir() {
+        return Err("Design baseline needs a completed build in _site."
+            .to_owned()
+            .into());
+    }
+    write_baseline(root, Some(&published))
+}
+
+fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
     let path = root.join("scripts").join("design_baseline.json");
     let mut baseline = pyjson::loads(&crate::read(&path)?)
         .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
@@ -1890,7 +1908,7 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             let file = if key == "protected_files" {
                 site_path(root, rel)
             } else {
-                rendered_page(root, rel)?
+                rendered_page(root, published, rel)?
             };
             *entry = match key {
                 "protected_files" => Json::Str(normalised_text_digest(&file)?),
@@ -1920,7 +1938,7 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             };
         }
     }
-    refresh_page_entries(root, sections)?;
+    refresh_page_entries(root, published, sections)?;
     let text = pyjson::dumps(
         &baseline,
         Dump {
@@ -1936,17 +1954,17 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
 }
 
 /// Count rendered text and discover structured data at its published path.
-fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
+fn refresh_page_entries(
+    root: &Path,
+    published: Option<&Path>,
+    sections: &mut [(String, Json)],
+) -> Result<(), UpdateError> {
     let mut pages = Vec::new();
     let mut texts = Vec::new();
-    let built = root.join("_site");
-    let tree = if built.is_dir() {
-        built.as_path()
-    } else {
-        root
-    };
-    let count_text = std::fs::read_to_string(tree.join("index.html"))
-        .is_ok_and(|home| !home.contains("{% include"));
+    let tree = published.unwrap_or(root);
+    let count_text = published.is_some()
+        || std::fs::read_to_string(tree.join("index.html"))
+            .is_ok_and(|home| !home.contains("{% include"));
     let target = tree.join("scripts/target");
     for path in core::html_files(tree) {
         if path.starts_with(&target) {
@@ -1957,7 +1975,9 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
             texts.push(core::raw_text(&crate::read(&path)?));
         }
     }
-    refresh_text_counts(sections, &texts);
+    if count_text {
+        refresh_text_counts(sections, &texts);
+    }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         for rel in pages {
             // The generator's tests own these pages' structured data (see
@@ -1966,7 +1986,7 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
             {
                 continue;
             }
-            let path = rendered_page(root, &rel)?;
+            let path = rendered_page(root, published, &rel)?;
             let (values, parse_failures) = json_ld_digests(&path)?;
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
@@ -1987,10 +2007,8 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
-    if let Some((_, Json::Object(entries))) = sections
-        .iter_mut()
-        .find(|(k, _)| k == "protected_text")
-        .filter(|_| !texts.is_empty())
+    if let Some((_, Json::Object(entries))) =
+        sections.iter_mut().find(|(k, _)| k == "protected_text")
     {
         let html_text = texts.join("\n");
         for (protected, count) in entries.iter_mut() {
@@ -2001,8 +2019,8 @@ fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
     }
 }
 
-pub(crate) fn write_published_baseline(root: &Path) -> Result<u8, String> {
-    match update_baseline(root) {
+pub(crate) fn report_baseline(result: Result<PathBuf, UpdateError>) -> Result<u8, String> {
+    match result {
         Ok(_) => {
             crate::print_text(
                 "design baseline updated: scripts/design_baseline.json\n",
@@ -2024,15 +2042,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree, --update-baseline rebuilds the site and pins the published HTML from _site. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }
     if args.iter().any(|a| a == "--update-baseline") {
-        if root.join("_config.yml").is_file() {
-            crate::build_site::build(root, root)?;
-        }
-        return write_published_baseline(root);
+        return report_baseline(update_baseline(root));
     }
     let failures = check_repository(root)?;
     if !failures.is_empty() {

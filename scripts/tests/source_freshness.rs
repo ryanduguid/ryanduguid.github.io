@@ -1303,6 +1303,13 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
         fn build_site(&mut self, root: &Path) -> Result<(), String> {
             assert!(root.join("feed.xml").is_file());
             assert!(root.join("llms-full.txt").is_file());
+            let destination = root.join("_site");
+            std::fs::create_dir_all(&destination).unwrap();
+            for name in ["index.html", "extra.html"] {
+                if root.join(name).is_file() {
+                    std::fs::copy(root.join(name), destination.join(name)).unwrap();
+                }
+            }
             self.builds += 1;
             Ok(())
         }
