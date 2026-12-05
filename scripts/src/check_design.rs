@@ -1854,7 +1854,7 @@ fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<Pat
         ));
     }
     let source = site_path(root, rel);
-    if source.is_file() && !jekyll_header(&read_bytes(&source)?) {
+    if !jekyll_header(&read_bytes(&source)?) {
         return Ok(source);
     }
     Ok(root.join("_site").join(rel))
@@ -1862,9 +1862,14 @@ fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<Pat
 
 /// Rebuild a bundled Jekyll project before pinning it. Static trees use current source HTML.
 pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
-    if root.join("_config.yml").is_file() && root.join("Gemfile").is_file() {
-        crate::build_site::build(root, root)?;
-        return update_published_baseline(root);
+    if root.join("_config.yml").is_file() {
+        if root.join("Gemfile").is_file() {
+            crate::build_site::build(root, root)?;
+            return update_published_baseline(root);
+        }
+        if root.join("_site").is_dir() {
+            return update_published_baseline(root);
+        }
     }
     write_baseline(root, None)
 }
@@ -1959,27 +1964,29 @@ fn refresh_page_entries(
     published: Option<&Path>,
     sections: &mut [(String, Json)],
 ) -> Result<(), UpdateError> {
-    let mut pages = Vec::new();
-    let mut texts = Vec::new();
     let tree = published.unwrap_or(root);
-    let count_text = published.is_some()
-        || std::fs::read_to_string(tree.join("index.html"))
-            .is_ok_and(|home| !home.contains("{% include"));
-    let target = tree.join("scripts/target");
-    for path in core::html_files(tree) {
-        if path.starts_with(&target) {
-            continue;
-        }
-        pages.push(core::rel(&path, tree));
-        if count_text {
-            texts.push(core::raw_text(&crate::read(&path)?));
-        }
-    }
-    if count_text {
+    let pages = baseline_pages(tree);
+    let built = root.join("_site");
+    if built.is_dir()
+        || std::fs::read_to_string(root.join("index.html"))
+            .is_ok_and(|home| !home.contains("{% include"))
+    {
+        let rendered;
+        let count_pages = if published.is_none() && built.is_dir() {
+            rendered = baseline_pages(&built);
+            &rendered
+        } else {
+            &pages
+        };
+        let texts = count_pages
+            .iter()
+            .map(|path| crate::read(path).map(|html| core::raw_text(&html)))
+            .collect::<Result<Vec<_>, _>>()?;
         refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        for rel in pages {
+        for page in pages {
+            let rel = core::rel(&page, tree);
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
             if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
@@ -2004,6 +2011,14 @@ fn refresh_page_entries(
         }
     }
     Ok(())
+}
+
+fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
+    let target = tree.join("scripts/target");
+    core::html_files(tree)
+        .into_iter()
+        .filter(|page| !page.starts_with(&target))
+        .collect()
 }
 
 fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
@@ -2042,7 +2057,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile uses its existing _site build when present. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
     }

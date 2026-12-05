@@ -1101,6 +1101,7 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     );
     assert!(expected.py_eq(&baseline(site.path())));
     std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .args(["check_design", "--update-baseline"])
         .env("SITE_ROOT", site.path())
@@ -1112,7 +1113,24 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
+    assert_eq!(
+        std::fs::read(site.path().join("_site/index.html")).unwrap(),
+        std::fs::read(site.path().join("index.html")).unwrap()
+    );
     assert!(expected.py_eq(&baseline(site.path())));
+}
+
+#[test]
+fn deleted_static_source_cannot_be_pinned_from_an_old_build() {
+    let site = site_with_baseline(PAGE_PINS);
+    let root = site.path();
+    std::fs::create_dir(root.join("_site")).unwrap();
+    std::fs::write(root.join("_site/index.html"), RATE_PAGE).unwrap();
+    assert!(design::update_baseline(root).is_err());
+    assert_eq!(
+        std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
+        PAGE_PINS
+    );
 }
 
 #[test]
@@ -1157,9 +1175,25 @@ fn update_baseline_reads_layout_pages_from_the_build() {
     let expected = baseline(site.path());
     std::fs::create_dir(site.path().join("_site")).unwrap();
     std::fs::rename(&source, site.path().join("_site/index.html")).unwrap();
-    std::fs::write(source, "---\nlayout: rate\n---\n").unwrap();
+    std::fs::write(source, "---\nlayout: rate\n---\n{% include footer.html %}").unwrap();
     design::update_baseline(site.path()).unwrap();
     assert!(expected.py_eq(&baseline(site.path())));
+    let footer_pin = r#"{"protected_text":{"rendered footer":99}}"#;
+    std::fs::write(site.path().join("scripts/design_baseline.json"), footer_pin).unwrap();
+    std::fs::write(
+        site.path().join("_site/index.html"),
+        "<footer>rendered footer</footer>",
+    )
+    .unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(
+        baseline(site.path())
+            .get("protected_text")
+            .unwrap()
+            .get("rendered footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
 }
 
 /// Existing and newly discovered JSON-LD must use the values Jekyll publishes.
@@ -1168,6 +1202,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     let site =
         site_with_baseline(r#"{"json_ld":{"conditional.html":["stale"],"existing.html":[]}}"#);
     let root = site.path();
+    std::fs::write(root.join("_config.yml"), "title: Prebuilt").unwrap();
     std::fs::create_dir(root.join("_site")).unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
@@ -1211,7 +1246,18 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         std::fs::write(root.join(name), format!("---\n---\n{source}")).unwrap();
         std::fs::write(root.join("_site").join(name), rendered).unwrap();
     }
-    assert!(design::update_published_baseline(root).is_ok());
+    assert!(design::update_baseline(root).is_ok());
+    let cli = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["check_design", "--update-baseline"])
+        .env("SITE_ROOT", root)
+        .env("PATH", root)
+        .output()
+        .unwrap();
+    assert!(
+        cli.status.success(),
+        "{}",
+        String::from_utf8_lossy(&cli.stderr)
+    );
     let saved = baseline(root);
     let pins = saved.get("json_ld").unwrap();
     assert!(
@@ -1236,7 +1282,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
                 .py_eq(pins.get("plain.html").unwrap())
         );
     }
-    assert!(design::update_published_baseline(root).is_ok());
+    assert!(design::update_baseline(root).is_ok());
     assert!(saved.py_eq(&baseline(root)));
     // A fresh build after a static rename contains only the new published path.
     std::fs::rename(root.join("plain.html"), root.join("renamed.html")).unwrap();
@@ -1246,14 +1292,14 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     )
     .unwrap();
     assert!(
-        matches!(design::update_published_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from _site"))
     );
     std::fs::write(
         root.join("scripts/design_baseline.json"),
         r#"{"json_ld":{}}"#,
     )
     .unwrap();
-    assert!(design::update_published_baseline(root).is_ok());
+    assert!(design::update_baseline(root).is_ok());
     let after_rename = baseline(root);
     let updated = after_rename.get("json_ld").unwrap();
     assert!(updated.get("plain.html").is_none());
@@ -1268,7 +1314,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
         let file = root.join("scripts/design_baseline.json");
         std::fs::write(&file, &old).unwrap();
         assert!(
-            matches!(design::update_published_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
+            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from _site")))
         );
         assert_eq!(std::fs::read_to_string(file).unwrap(), old);
     }
