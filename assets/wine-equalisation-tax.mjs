@@ -16,7 +16,7 @@ import { ratioCents } from './money.mjs';
 //   rebate' (QC22756, last updated 30 June 2026: $350,000 from 1 July 2018 to 30 June 2026),
 //   'Calculate and claim your rebate' (QC22758) and 'Instructions for completing your BAS'
 //   (QC17458: whole dollars, rounded down).
-// Each amount is worked in whole cents and rounded half up once, as the command does.
+// Tax and eligible rebates use the unrounded valuation. Each is rounded half up to cents.
 
 export const WET_READ = '2026-11-22';
 export const WET_YEARS = ['2023-24', '2024-25', '2025-26', '2026-27', '2027-28'];
@@ -191,7 +191,6 @@ function parseDealing(value, n) {
   return { kind, valuation, retail: kind === 'retail_sale' ? retail : null, intention, conditions };
 }
 
-const at29 = (/** @type {bigint} */ cents) => ratioCents(cents * 29n, 100n);
 // Below 2^46 dollars a JavaScript number is within $0.004 of every cent amount, so it rounds back to the cent.
 const SAFE_CENTS = 100n * (1n << 46n);
 
@@ -204,10 +203,12 @@ const SAFE_CENTS = 100n * (1n << 46n);
 /** Dealing `n`'s working, in cents. @param {ReturnType<typeof parseDealing>} d @param {number} n */
 function workDealing(d, n) {
   const v = d.valuation;
-  const value = v.method === 'half_retail_price' ? ratioCents(v.price, 2n)
-    : v.method === 'average_wholesale_price' ? ratioCents(v.price * /** @type {bigint} */ (v.quantity), /** @type {bigint} */ (v.sold))
-      : v.price;
-  const tax = d.kind === 'quoted_sale' ? 0n : at29(value);
+  const average = v.method === 'average_wholesale_price';
+  const numerator = average ? v.price * /** @type {bigint} */ (v.quantity) : v.price;
+  const denominator = average ? /** @type {bigint} */ (v.sold) : v.method === 'half_retail_price' ? 2n : 1n;
+  const value = ratioCents(numerator, denominator);
+  const charge = ratioCents(numerator * 29n, denominator * 100n);
+  const tax = d.kind === 'quoted_sale' ? 0n : charge;
   let gst = null;
   let total = null;
   if (d.kind === 'wholesale_sale' || d.kind === 'quoted_sale') {
@@ -222,7 +223,7 @@ function workDealing(d, n) {
   if (d.conditions) {
     const liable = d.intention === null || d.intention === 'taxable_dealing';
     const allMet = liable && d.conditions.every(Boolean);
-    earned = allMet ? at29(value) : 0n;
+    earned = allMet ? charge : 0n;
     rebate = { conditions: d.conditions, liable, allMet, amount: Number(earned) / 100 };
   }
   const dollars = (/** @type {bigint | null} */ c) => (c === null ? null : Number(c) / 100);
