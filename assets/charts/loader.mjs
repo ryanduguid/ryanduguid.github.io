@@ -99,7 +99,11 @@ export function initBklitLoader(options = {}) {
         }
         return result;
       })
-      .catch(() => ({ mounted: 0 }))
+      .catch(() => {
+        // A failed import retries on a deliberate gesture, never on every hover.
+        doc.removeEventListener('pointerover', onInteract, true);
+        return { mounted: 0 };
+      })
       .finally(() => {
         activeMount = null;
       });
@@ -111,7 +115,7 @@ export function initBklitLoader(options = {}) {
     if (!el) {
       return;
     }
-    if (el.closest('[data-bklit-chart], [data-cash-controls], form[data-calculator]')) {
+    if (el.closest('[data-bklit-chart], form[data-calculator]')) {
       void triggerMount();
     }
   }

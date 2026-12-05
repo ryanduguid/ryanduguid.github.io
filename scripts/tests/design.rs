@@ -1272,3 +1272,19 @@ fn light_mode_tokens_require_scheme_canvas_contrast_and_on_stamp() {
             .contains(&"OLED canvas must be #000000".into())
     );
 }
+
+/// The design contracts on the rendered site are CI-only unless the local hooks run them too.
+#[test]
+fn local_pre_push_runs_the_rendered_design_test() {
+    let source = common::repository();
+    let hooks = std::fs::read_to_string(source.join(".pre-commit-config.yaml")).unwrap();
+    assert!(
+        hooks.contains("--test design") && hooks.contains("stages: [pre-push]"),
+        "no pre-push hook runs the rendered-page design test"
+    );
+    let guide = std::fs::read_to_string(source.join("CONTRIBUTING.md")).unwrap();
+    assert!(
+        guide.contains("--hook-type pre-push") && guide.contains("--test design"),
+        "CONTRIBUTING.md does not tell contributors to install the pre-push hook"
+    );
+}

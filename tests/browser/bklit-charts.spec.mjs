@@ -324,6 +324,29 @@ test('a second series is dashed as well as coloured, and a chart does not block 
   expect(touch).toBe('pan-y pinch-zoom');
 });
 
+test('under forced colors each legend swatch is a line in the text colour, solid or dashed', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active' });
+  const page = await context.newPage();
+  await page.goto('/tools/individual-tax/super-projection/');
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  const swatches = figure.locator('.bklit-chart-legend-swatch');
+  await expect(swatches).toHaveCount(2);
+  const lines = await swatches.evaluateAll((els) =>
+    els.map((el) => {
+      const style = getComputedStyle(el);
+      return [style.borderTopStyle, style.borderTopWidth, style.borderTopColor === style.color];
+    }),
+  );
+  expect(lines).toEqual([
+    ['solid', '2px', true],
+    ['dashed', '2px', true],
+  ]);
+  await context.close();
+});
+
 test('super projection prints the yearly balances its chart plots', async ({ page }) => {
   await page.goto('/tools/individual-tax/super-projection/');
   await waitForCalculators(page);

@@ -18,10 +18,9 @@ export interface SeriesDescriptor {
 
 export interface CalculatorChartModel {
   title: string;
-  subtitle: string;
   chartType: "line" | "area";
   curve: "monotone" | "step";
-  referenceLine?: { value: number; label: string };
+  referenceLine?: { value: number };
   series: SeriesDescriptor[];
   points: Array<Record<string, unknown> & { date: Date; label: string }>;
 }
@@ -48,13 +47,9 @@ export interface CashExtraDetail {
 }
 
 export interface SuperProjectionExtraRow {
-  year: string;
   age: number;
   balance: number;
   present: number;
-  contributed: number;
-  earnings: number;
-  fees: number;
 }
 
 export interface PaydayExtraDetail {
@@ -83,17 +78,14 @@ function buildCashModel(extra: unknown): CalculatorChartModel | null {
   }
   return {
     title: "13-week closing cash forecast",
-    subtitle: "AUD closing balance by week against the cash buffer.",
     chartType: "line",
     curve: "monotone",
-    referenceLine: data.buffer > 0 ? { value: data.buffer, label: "Target buffer" } : undefined,
+    referenceLine: data.buffer > 0 ? { value: data.buffer } : undefined,
     series: [{ key: "closing", label: "Closing cash", color: "var(--chart-line-primary)" }],
     points: data.rows.map((row, idx) => ({
       date: parseDateIso(data.dates[idx]?.end ?? "", idx * 7),
       label: `Wk ${row.week}`,
       closing: row.closing,
-      receipts: row.receipts,
-      payments: row.payments,
     })),
   };
 }
@@ -105,7 +97,6 @@ function buildSuperProjectionModel(extra: unknown): CalculatorChartModel | null 
   }
   return {
     title: "Projected superannuation balance",
-    subtitle: "Projected year-end balance in future dollars and today\u2019s dollars.",
     chartType: "area",
     curve: "monotone",
     series: [
@@ -117,7 +108,6 @@ function buildSuperProjectionModel(extra: unknown): CalculatorChartModel | null 
       label: `Age ${row.age}`,
       balance: row.balance,
       present: row.present,
-      contributed: row.contributed,
     })),
   };
 }
@@ -129,7 +119,6 @@ function buildDiv7aModel(result: CalculatorEventDetail["result"]): CalculatorCha
   }
   return {
     title: "Division 7A unpaid balance and interest",
-    subtitle: "Closing unpaid loan balance and yearly interest across income years.",
     chartType: "area",
     curve: "monotone",
     series: [
@@ -143,7 +132,6 @@ function buildDiv7aModel(result: CalculatorEventDetail["result"]): CalculatorCha
         label: cells[0] ?? `Yr ${idx + 1}`,
         closing: moneyCell(cells[7]),
         interest: moneyCell(cells[5]),
-        repayment: moneyCell(cells[4]),
       };
     }),
   };
@@ -156,7 +144,6 @@ function buildLoanModel(result: CalculatorEventDetail["result"]): CalculatorChar
   }
   return {
     title: "Amortising loan balance",
-    subtitle: "Closing balance after each payment across the loan term.",
     chartType: "area",
     curve: "monotone",
     series: [{ key: "closing", label: "Closing balance", color: "var(--chart-line-primary)" }],
@@ -164,8 +151,6 @@ function buildLoanModel(result: CalculatorEventDetail["result"]): CalculatorChar
       date: new Date(ORIGIN_MS + idx * 30 * DAY_MS),
       label: cells[0] === "Balloon" ? "Balloon" : `#${cells[0]}`,
       closing: moneyCell(cells[6]),
-      principal: moneyCell(cells[5]),
-      interest: moneyCell(cells[4]),
     })),
   };
 }
@@ -177,7 +162,6 @@ function buildTofaModel(result: CalculatorEventDetail["result"]): CalculatorChar
   }
   return {
     title: "TOFA accruals tax value by interval",
-    subtitle: "Closing tax value and accrual gain or loss for each interval.",
     chartType: "line",
     curve: "monotone",
     series: [
@@ -200,7 +184,6 @@ function buildPaydayModel(extra: unknown): CalculatorChartModel | null {
   }
   return {
     title: "Payday Super extra working capital",
-    subtitle: "Cumulative super guarantee paid earlier than the quarterly due date.",
     chartType: "area",
     curve: "step",
     series: [
@@ -226,7 +209,6 @@ function buildDeferredRevenueModel(result: CalculatorEventDetail["result"]): Cal
   }
   return {
     title: "Revenue recognition and contract liability",
-    subtitle: "Cumulative revenue recognised against remaining contract liability.",
     chartType: "area",
     curve: "monotone",
     series: [
