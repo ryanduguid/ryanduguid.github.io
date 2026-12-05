@@ -1830,10 +1830,21 @@ impl From<String> for UpdateError {
     }
 }
 
+/// Jekyll 3.10 Utils.has_yaml_header? tests the first binary line, including its newline.
+fn jekyll_header(bytes: &[u8]) -> bool {
+    let Some(rest) = bytes.strip_prefix(b"---") else {
+        return false;
+    };
+    rest.iter()
+        .copied()
+        .find(|b| !matches!(b, b' ' | b'\t' | b'\r' | 0x0b | 0x0c))
+        == Some(b'\n')
+}
+
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
 fn rendered_page(root: &Path, rel: &str) -> Result<Option<PathBuf>, String> {
     let source = site_path(root, rel);
-    if source.is_file() && crate::read(&source)?.lines().next() != Some("---") {
+    if source.is_file() && !jekyll_header(&read_bytes(&source)?) {
         return Ok(Some(source));
     }
     let destination = root.join("_site");
@@ -2027,6 +2038,21 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn identifies_jekylls_binary_opening_line() {
+        for first in [b"---\n".as_slice(), b"--- \t\x0b\x0c\r\n"] {
+            assert!(super::jekyll_header(first));
+        }
+        for first in [
+            b"---".as_slice(),
+            b" ---\n",
+            b"---x\n",
+            b"---\rbody\n",
+            b"---\xc2\xa0\n",
+        ] {
+            assert!(!super::jekyll_header(first));
+        }
+    }
     use super::*;
 
     #[test]

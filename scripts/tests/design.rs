@@ -1119,7 +1119,7 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     std::fs::write(root.join("_site/conditional.html"), "").unwrap();
     std::fs::write(
         root.join("included.html"),
-        "---\n---\n{% include schema.html %}",
+        "--- \t\r\n---\r\n{% include schema.html %}",
     )
     .unwrap();
     std::fs::write(root.join("_site/included.html"), rendered).unwrap();
