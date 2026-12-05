@@ -1307,9 +1307,19 @@ fn standalone_footer_counts_follow_the_complete_available_tree() {
     count(7);
     std::fs::write(build.join("other.html"), "<p>Unrelated</p>").unwrap();
     count(7);
+    std::fs::remove_file(build.join("other.html")).unwrap();
     std::fs::write(build.join("guide.html"), literal).unwrap();
     std::fs::write(build.join("from-markdown.html"), literal).unwrap();
-    count(2);
+    count(7);
+    design::update_published_baseline(root, &build).unwrap();
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("site footer")
+            .unwrap()
+            .py_eq(&Json::Int(2.into()))
+    );
     std::fs::remove_file(root.join("guide.html")).unwrap();
     std::fs::remove_file(build.join("guide.html")).unwrap();
     std::fs::write(root.join("index.md"), "# Guide").unwrap();
@@ -1368,6 +1378,106 @@ fn standalone_markdown_keeps_the_published_json_ld_digest_on_refresh() {
             std::fs::rename(&source, root.join("index.md")).unwrap();
         }
     }
+}
+
+#[test]
+fn generated_pages_require_the_completed_render_for_counts_and_structured_data() {
+    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
+    let json = r#"{"name":"Generated"}"#;
+    for (source, content) in [
+        ("index.md", "# Guide"),
+        ("index.html", "---\nlayout: guide\n---\n"),
+    ] {
+        let site = site_with_baseline(pins);
+        let root = site.path();
+        let built = root.join("_site");
+        std::fs::create_dir(&built).unwrap();
+        std::fs::write(root.join(source), content).unwrap();
+        std::fs::write(built.join("index.html"), "<p>footer</p>").unwrap();
+        std::fs::write(
+            built.join("generated.html"),
+            format!(r#"<p>footer</p><script type="application/ld+json">{json}</script>"#),
+        )
+        .unwrap();
+        design::update_baseline(root).unwrap();
+        let earlier = baseline(root);
+        assert!(
+            earlier
+                .get("protected_text")
+                .unwrap()
+                .get("footer")
+                .unwrap()
+                .py_eq(&Json::Int(7.into()))
+        );
+        assert!(
+            earlier
+                .get("json_ld")
+                .unwrap()
+                .get("generated.html")
+                .is_none()
+        );
+        for _ in 0..2 {
+            design::update_published_baseline(root, &built).unwrap();
+            let after = baseline(root);
+            assert!(
+                after
+                    .get("protected_text")
+                    .unwrap()
+                    .get("footer")
+                    .unwrap()
+                    .py_eq(&Json::Int(2.into()))
+            );
+            assert!(
+                after
+                    .get("json_ld")
+                    .unwrap()
+                    .get("generated.html")
+                    .unwrap()
+                    .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(json))]))
+            );
+        }
+    }
+}
+
+#[test]
+fn standalone_and_published_inventories_exclude_downloads_and_verification_pages() {
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
+    let root = site.path();
+    let built = root.join("_site");
+    let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Guide"}</script>"#;
+    for dir in [root, &built] {
+        std::fs::create_dir_all(dir.join("archive.md")).unwrap();
+        std::fs::write(dir.join("archive.md/child.html"), html).unwrap();
+        std::fs::write(dir.join("README.md"), "Public download").unwrap();
+    }
+    std::fs::write(root.join("google-guide.md"), "# Verification").unwrap();
+    std::fs::write(built.join("google-guide.html"), html).unwrap();
+    design::update_baseline(root).unwrap();
+    let standalone = baseline(root);
+    assert!(
+        standalone
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+    assert!(
+        standalone
+            .get("json_ld")
+            .unwrap()
+            .get("archive.md/child.html")
+            .is_some()
+    );
+    assert!(
+        standalone
+            .get("json_ld")
+            .unwrap()
+            .get("google-guide.html")
+            .is_none()
+    );
+    design::update_published_baseline(root, &built).unwrap();
+    assert!(standalone.py_eq(&baseline(root)));
 }
 
 #[test]
@@ -1625,7 +1735,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(text.contains("published HTML"));
         assert!(text.contains("Refresh that build before updating pins"));
         assert!(text.contains("--update-from-build . for a flattened render"));
-        assert!(text.contains("renaming or deleting a protected page"));
+        assert!(text.contains("renaming or deleting any HTML or Markdown page"));
     }
 }
 

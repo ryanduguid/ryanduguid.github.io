@@ -2095,16 +2095,30 @@ fn standalone_pages(root: &Path) -> Vec<PathBuf> {
         &mut |_| {},
     )
     .into_iter()
-    .filter(|file| !file.starts_with(&target))
-    .map(|file| file.with_extension("html"))
+    .filter(|file| file.is_file() && !file.starts_with(&target))
+    .filter_map(|file| {
+        let page = file.with_extension("html");
+        let name = page.file_name()?.to_string_lossy();
+        if name.starts_with("google") && name.ends_with(".html") {
+            return None;
+        }
+        let build = root.join("_site");
+        if page != file
+            && build.join(core::rel(&file, root)).is_file()
+            && !build.join(core::rel(&page, root)).is_file()
+        {
+            return None;
+        }
+        Some(page)
+    })
     .collect();
     pages.sort();
     pages.dedup();
     pages
 }
 
-/// Literal source overrides a stale render. A page with a layout needs a
-/// matching build before its text or any generated pages can be counted.
+/// A standalone source can identify its own routes. Only an explicitly
+/// selected render can decide whether an unmatched page was generated or removed.
 fn text_for_recount(
     root: &Path,
     published: bool,
@@ -2120,7 +2134,7 @@ fn text_for_recount(
     }
     let mut texts = Vec::new();
     let build = root.join("_site");
-    let mut use_build = pages.is_empty();
+    let mut use_build = false;
     let mut counted = std::collections::HashSet::new();
     for page in pages {
         let built = build.join(core::rel(page, root));
@@ -2136,12 +2150,10 @@ fn text_for_recount(
             return Ok(None);
         }
         texts.push(core::raw_text(&crate::read(&built)?));
-        use_build |= page.is_file();
+        use_build = true;
     }
-    if use_build {
-        for file in rendered.iter().filter(|file| !counted.contains(*file)) {
-            texts.push(core::raw_text(&crate::read(file)?));
-        }
+    if use_build && rendered.iter().any(|file| !counted.contains(file)) {
+        return Ok(None);
     }
     Ok((!texts.is_empty()).then_some(texts))
 }

@@ -241,10 +241,14 @@ text. A configured project without a `Gemfile` needs a current build in `_site`.
 `site-tools check_design --update-from-build .` in a flattened render with
 the baseline and its protected files. The path is relative to the directory
 where you run the command. Standalone trees read literal HTML from source
-and read pages using a layout or Liquid from their build. Select the build
-explicitly for Jekyll defaults, exclusions and remapped paths.
-Refresh a standalone build after renaming or deleting any HTML or Markdown
-page. When a protected page moves, change its baseline key to the new path. After
+and read matching Markdown, layout or Liquid pages from their build. If a
+required render is missing, or that build has HTML without a matching source,
+the updater preserves the existing protected text counts. Select the completed
+build explicitly to count and discover generated pages, exclusions or permalinks.
+Refresh a standalone build after editing Markdown, includes or layouts, or
+after renaming or deleting any HTML or Markdown page. Continue to select the
+completed render when refreshing generated pins. When a protected page moves,
+change its baseline key to the new path. After
 updating the pins, run `site-tools check_site --offline` against the rendered site.
 
 ## Effective life tables
