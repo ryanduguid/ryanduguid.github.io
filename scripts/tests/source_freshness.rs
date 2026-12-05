@@ -1287,7 +1287,9 @@ fn offline_release_sync_reproduces_stamped_pages_without_gh_and_reports_derived_
 
 #[test]
 fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero() {
-    struct DefaultSyncHost;
+    struct DefaultSyncHost {
+        builds: usize,
+    }
     impl Host for DefaultSyncHost {
         fn gh(&mut self, _: &[&str], _: Option<Duration>) -> Result<String, String> {
             Err("gh should not be called".into())
@@ -1298,7 +1300,10 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
         fn today(&self) -> String {
             "2026-11-24".into()
         }
-        fn build_site(&mut self, _: &Path) -> Result<(), String> {
+        fn build_site(&mut self, root: &Path) -> Result<(), String> {
+            assert!(root.join("feed.xml").is_file());
+            assert!(root.join("llms-full.txt").is_file());
+            self.builds += 1;
             Ok(())
         }
         fn say(&mut self, _: &str, _: bool) {}
@@ -1336,8 +1341,9 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
     )
     .unwrap();
 
-    let mut host = DefaultSyncHost;
+    let mut host = DefaultSyncHost { builds: 0 };
     host.sync_derived(root.path()).unwrap();
+    assert_eq!(host.builds, 1);
     assert!(root.path().join("feed.xml").is_file());
     assert!(root.path().join("llms-full.txt").is_file());
     assert_eq!(
@@ -1643,6 +1649,7 @@ fn the_system_host_reads_the_environment_the_sydney_date_and_builds() {
 #[test]
 fn the_command_without_a_site_root_exits_2() {
     let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir(dir.path().join("scripts")).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("stamp_source_freshness")
         .env_remove("SITE_ROOT")
@@ -1652,7 +1659,7 @@ fn the_command_without_a_site_root_exits_2() {
     assert_eq!(output.status.code(), Some(2));
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT\n"
+        "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT\n"
     );
 }
 

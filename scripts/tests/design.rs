@@ -1097,6 +1097,56 @@ fn update_baseline_reads_layout_pages_from_the_build() {
     }
 }
 
+/// Existing and newly discovered JSON-LD must use the values Jekyll publishes.
+#[test]
+fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
+    let site = tempfile::tempdir().unwrap();
+    let root = site.path();
+    std::fs::create_dir(root.join("scripts")).unwrap();
+    std::fs::create_dir(root.join("_site")).unwrap();
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"json_ld":{"existing.html":[]}}"#,
+    )
+    .unwrap();
+    let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
+    std::fs::write(root.join("plain.html"), rendered).unwrap();
+    for (name, expression) in [
+        ("existing.html", "{{ site.data.image }}"),
+        ("new.html", "{% if page.image %}card.png{% endif %}"),
+    ] {
+        let source = rendered.replace("card.png", expression);
+        std::fs::write(root.join(name), format!("---\n---\n{source}")).unwrap();
+        std::fs::write(root.join("_site").join(name), rendered).unwrap();
+    }
+    assert!(design::update_baseline(root).is_ok());
+    let saved = baseline(root);
+    let pins = saved.get("json_ld").unwrap();
+    for name in ["existing.html", "new.html"] {
+        assert!(
+            pins.get(name)
+                .unwrap()
+                .py_eq(pins.get("plain.html").unwrap())
+        );
+    }
+}
+
+#[test]
+fn design_help_identifies_the_rendered_check_and_pin_inputs() {
+    for option in ["--help", "-h"] {
+        let directory = tempfile::tempdir().unwrap();
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .env("SITE_ROOT", directory.path())
+            .args(["check_design", option])
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let text = String::from_utf8(output.stdout).unwrap();
+        assert!(text.contains("check_site --offline"));
+        assert!(text.contains("build_site"));
+    }
+}
+
 /// A new layout page's source holds no JSON-LD, so only the build can pin it.
 #[test]
 fn update_baseline_pins_a_new_layout_page_from_the_build() {

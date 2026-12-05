@@ -72,6 +72,11 @@ Playwright's `--shard`, and the first also runs the type check, proof capture an
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
+The homepage image baselines use Chromium on Windows. After an intentional
+visual change, open the Windows browser job for that commit and download its
+`browser-evidence-*` artefact. Compare the actual desktop and mobile images
+with the committed baselines before replacing either file.
+
 Run `npm run typecheck` after `npm ci` to check the calculator and WebMCP
 contracts. TypeScript checks the existing JavaScript without emitting files.
 The compiler cases in `tests/types/calculators.ts` must reject invalid input
@@ -231,9 +236,10 @@ rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `site-tools check_design --update-baseline` and check that the diff
 touches only the pages you changed. It also pins the JSON-LD of a new page, and
 after `site-tools build_site` it recounts the protected footer text in `_site`;
-without a build it leaves those counts unchanged. Build first after a rate page
-edit: the digests and the JSON-LD pin of a page that uses a layout come from
-`_site`.
+without a build it leaves those counts unchanged. Run `site-tools build_site`
+first after editing a layout, a rate page or a Liquid expression or data file
+that supplies JSON-LD. These pages take their digests from `_site`. After
+updating the pins, run `site-tools check_site --offline` against the rendered site.
 
 ## Effective life tables
 

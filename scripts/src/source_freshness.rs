@@ -147,6 +147,7 @@ pub trait Host {
         check("build_feed --write", crate::feed::run(root, &write)?)?;
         // build_llms_full --write exits 0 whenever it does not fail outright.
         crate::llms_full::run(root, &write)?;
+        self.build_site(root)?;
         check(
             "check_design --update-baseline",
             crate::check_design::run(root, &["--update-baseline".to_owned()])?,

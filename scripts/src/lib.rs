@@ -84,14 +84,12 @@ pub fn root() -> Result<PathBuf, String> {
         return Ok(PathBuf::from(root));
     }
     let current = std::env::current_dir().map_err(|e| e.to_string())?;
-    // The scripts found the site as their own directory's parent; the binary takes the
-    // nearest ancestor holding the site configuration or the scripts directory.
     current
         .ancestors()
-        .find(|p| p.join("_config.yml").is_file() || p.join("scripts").is_dir())
+        .find(|p| p.join("_config.yml").is_file() || p.join("scripts/design_baseline.json").is_file())
         .map(Path::to_path_buf)
         .ok_or_else(|| {
-            "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT".into()
+            "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT".into()
         })
 }
 

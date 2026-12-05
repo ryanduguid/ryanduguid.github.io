@@ -1830,16 +1830,22 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Only layout sources need `_site`; complete source HTML may be newer than a build.
+/// Use the build when a layout or Liquid supplies the JSON-LD. Plain HTML can be newer.
 fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
     let source = site_path(root, rel);
     let text = crate::read(&source)?;
     let mut lines = text.lines();
-    let uses_layout = lines.next() == Some("---")
+    let has_front_matter = lines.next() == Some("---");
+    let uses_layout = has_front_matter
         && lines
             .take_while(|line| *line != "---")
             .any(|line| line.starts_with("layout:"));
-    if uses_layout {
+    let uses_liquid = has_front_matter
+        && re(JSON_LD_PATTERN, S)
+            .findall(&text)
+            .iter()
+            .any(|script| script.contains("{{") || script.contains("{%"));
+    if uses_layout || uses_liquid {
         Ok(root.join("_site").join(rel))
     } else {
         Ok(source)
@@ -1989,6 +1995,12 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let say =
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
+    if args.iter().any(|arg| arg == "--help" || arg == "-h") {
+        say(
+            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Run site-tools build_site before updating pins for layouts or templated JSON-LD.",
+        )?;
+        return Ok(0);
+    }
     if args.iter().any(|a| a == "--update-baseline") {
         return match update_baseline(root) {
             Ok(_) => {
