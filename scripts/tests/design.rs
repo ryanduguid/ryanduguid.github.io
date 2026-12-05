@@ -1081,6 +1081,7 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         &site.path().join("bundle"),
         "#!/bin/sh\nexec /bin/cp index.html _site/index.html\n",
     );
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
     let direct = std::process::Command::new(std::env::current_exe().unwrap())
         .args([
             "--exact",
@@ -1118,6 +1119,44 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
         std::fs::read(site.path().join("index.html")).unwrap()
     );
     assert!(expected.py_eq(&baseline(site.path())));
+}
+
+#[test]
+fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
+    let old = r#"{"json_ld":{}}"#;
+    let site = site_with_baseline(old);
+    let root = site.path();
+    let rendered = r#"<script type="application/ld+json">{"name":"Guide"}</script>"#;
+    let cli = |directory: &str| {
+        std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .args(["check_design", "--update-from-build", directory])
+            .env("SITE_ROOT", root)
+            .output()
+            .unwrap()
+    };
+    std::fs::write(root.join("article.html"), "---\npermalink: /guide/\n---\n").unwrap();
+    std::fs::create_dir_all(root.join("_site/guide")).unwrap();
+    std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
+    assert!(cli("_site").status.success());
+    let pinned = baseline(root);
+    assert!(
+        pinned
+            .get("json_ld")
+            .unwrap()
+            .get("guide/index.html")
+            .is_some()
+    );
+    std::fs::remove_file(root.join("article.html")).unwrap();
+    std::fs::rename(root.join("_site/guide"), root.join("guide")).unwrap();
+    std::fs::remove_dir(root.join("_site")).unwrap();
+    std::fs::write(root.join("_config.yml"), "title: Flat render").unwrap();
+    std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
+    assert!(cli(".").status.success());
+    assert!(pinned.py_eq(&baseline(root)));
+    let rejected = cli("missing");
+    assert!(!rejected.status.success());
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("Use --update-from-build"));
+    assert!(pinned.py_eq(&baseline(root)));
 }
 
 #[test]
@@ -1183,6 +1222,18 @@ fn published_text_counts_do_not_depend_on_homepage_content() {
     assert!(count().py_eq(&Json::Int(1.into())));
     std::fs::remove_file(published.join("other.html")).unwrap();
     assert!(count().py_eq(&Json::Int(0.into())));
+    let pins = r#"{"protected_text":{"site footer":7}}"#;
+    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+    std::fs::write(root.join("index.html"), "<footer>site footer</footer>").unwrap();
+    design::update_baseline(root).unwrap();
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("site footer")
+            .unwrap()
+            .py_eq(&Json::Int(7.into()))
+    );
 }
 
 /// A rate page's source has no main or JSON-LD, so its digests come from the build.
@@ -1354,6 +1405,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         assert!(text.contains("rebuilds the site"));
         assert!(text.contains("published HTML"));
         assert!(text.contains("Refresh that build before updating pins"));
+        assert!(text.contains("--update-from-build . for a flattened render"));
         assert!(text.contains("renaming or deleting a protected page"));
     }
 }

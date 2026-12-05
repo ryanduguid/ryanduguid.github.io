@@ -1849,8 +1849,15 @@ fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<Pat
         if built.is_file() {
             return Ok(built);
         }
+        let location = destination.strip_prefix(root).unwrap_or(destination);
+        let name = if location.as_os_str().is_empty() {
+            Path::new(".")
+        } else {
+            location
+        };
         return Err(format!(
-            "Design pin {rel} is missing from _site. Rebuild and use its published path if it moved."
+            "Design pin {rel} is missing from {}. Rebuild and use its published path if it moved.",
+            name.display()
         ));
     }
     let source = site_path(root, rel);
@@ -1874,9 +1881,11 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
 /// Pin a completed build, including permalinks. A flattened render can supply itself as both paths.
 pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBuf, UpdateError> {
     if !published.is_dir() {
-        return Err("Design baseline needs a completed build in _site."
-            .to_owned()
-            .into());
+        return Err(format!(
+            "Design baseline needs a completed build at {}.",
+            published.display()
+        )
+        .into());
     }
     write_baseline(root, Some(published))
 }
@@ -1979,7 +1988,9 @@ fn refresh_page_entries(
             .iter()
             .map(|path| crate::read(path).map(|html| core::raw_text(&html)))
             .collect::<Result<Vec<_>, _>>()?;
-        refresh_text_counts(sections, &texts);
+        if published.is_some() || !texts.is_empty() {
+            refresh_text_counts(sections, &texts);
+        }
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         for page in pages {
@@ -2054,9 +2065,25 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
+            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nIn a Jekyll source tree with _config.yml and Gemfile, --update-baseline rebuilds the site and pins the published HTML from _site. A configured project without a Gemfile requires _site. Refresh that build before updating pins. Use --update-from-build _site for an existing build or --update-from-build . for a flattened render. After renaming or deleting a protected page, update its baseline key. Run site-tools check_site --offline to check the rendered site.",
         )?;
         return Ok(0);
+    }
+    if args
+        .iter()
+        .any(|arg| arg.starts_with("--update-from-build"))
+    {
+        return match args {
+            [option, directory]
+                if option == "--update-from-build"
+                    && matches!(directory.as_str(), "." | "_site") =>
+            {
+                report_baseline(update_published_baseline(root, &root.join(directory)))
+            }
+            _ => {
+                Err("Use --update-from-build _site or --update-from-build . on its own.".to_owned())
+            }
+        };
     }
     if args.iter().any(|a| a == "--update-baseline") {
         return report_baseline(update_baseline(root));

@@ -236,7 +236,10 @@ rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `site-tools check_design --update-baseline` and check that the diff
 touches only the pages you changed. The command builds the Jekyll site first,
 then pins JSON-LD at published paths in `_site` and recounts protected footer
-text. A configured project without a `Gemfile` needs a current build in `_site`. Refresh that build before updating pins. When a protected page moves, change its
+text. A configured project without a `Gemfile` needs a current build in `_site`. Refresh that build before updating pins. For an externally built site, run
+`site-tools check_design --update-from-build _site` in the source tree or
+`site-tools check_design --update-from-build .` in a flattened render with
+the baseline and its protected files. When a protected page moves, change its
 baseline key to the new path. After
 updating the pins, run `site-tools check_site --offline` against the rendered site.
 
