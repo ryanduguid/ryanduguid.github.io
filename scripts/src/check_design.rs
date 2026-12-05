@@ -1819,6 +1819,7 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
 }
 
 /// Why update_baseline stopped: SystemExit with a message, or an error Python would raise.
+#[derive(Debug)]
 pub enum UpdateError {
     Exit(String),
     Raised(String),
@@ -1951,18 +1952,7 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
             texts.push(core::raw_text(&crate::read(&path)?));
         }
     }
-    let html_text = texts.join("\n");
-    if let Some((_, Json::Object(entries))) = sections
-        .iter_mut()
-        .find(|(k, _)| k == "protected_text")
-        .filter(|_| !texts.is_empty())
-    {
-        for (protected, count) in entries.iter_mut() {
-            *count = Json::Int(num_bigint::BigInt::from(
-                html_text.matches(protected.as_str()).count(),
-            ));
-        }
-    }
+    refresh_text_counts(sections, &texts);
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
         for rel in pages {
             // The generator's tests own these pages' structured data (see
@@ -1989,6 +1979,21 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
         }
     }
     Ok(())
+}
+
+fn refresh_text_counts(sections: &mut [(String, Json)], texts: &[String]) {
+    if let Some((_, Json::Object(entries))) = sections
+        .iter_mut()
+        .find(|(k, _)| k == "protected_text")
+        .filter(|_| !texts.is_empty())
+    {
+        let html_text = texts.join("\n");
+        for (protected, count) in entries.iter_mut() {
+            *count = Json::Int(num_bigint::BigInt::from(
+                html_text.matches(protected.as_str()).count(),
+            ));
+        }
+    }
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {

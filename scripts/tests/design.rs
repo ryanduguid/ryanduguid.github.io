@@ -19,6 +19,16 @@ fn baseline(root: &Path) -> Json {
     pyjson::loads(&read_text(root, "scripts/design_baseline.json")).unwrap()
 }
 
+fn site_with_baseline(pins: &str) -> tempfile::TempDir {
+    let site = tempfile::tempdir().unwrap();
+    std::fs::create_dir(site.path().join("scripts")).unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), pins).unwrap();
+    site
+}
+
+const PAGE_PINS: &str = r#"{"protected_main_text":{"index.html":""},"protected_main_links":{"index.html":[]},"json_ld":{"index.html":[]}}"#;
+const RATE_PAGE: &str = r#"<main><a href="/rates/">Rates</a></main><script type="application/ld+json">{"name":"Rates"}</script>"#;
+
 #[test]
 fn copy_reporting() {
     let directory = tempfile::tempdir().unwrap();
@@ -1042,73 +1052,41 @@ fn favicon_rasters_match_the_committed_files() {
 /// A stale build must not replace edits in an ordinary page's complete source HTML.
 #[test]
 fn update_baseline_keeps_current_source_when_a_build_is_stale() {
-    if !rendered() {
-        return;
-    }
-    let site = copied_site();
-    let rel = "rates/index.html";
-    let original = read_text(site.path(), rel);
-    let current = changed_text(
-        &original,
-        "</main>",
-        "<p><a href=\"/fresh-source/\">Current source</a></p></main>",
-    ) + "\n<script type=\"application/ld+json\">{\"@type\":\"WebPage\",\"name\":\"Current source\"}</script>\n";
-    std::fs::write(site.path().join(rel), current).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    let site = site_with_baseline(PAGE_PINS);
+    let current = RATE_PAGE
+        .replace("/rates/", "/fresh-source/")
+        .replace("Rates", "Current source");
+    std::fs::write(site.path().join("index.html"), current).unwrap();
+    design::update_baseline(site.path()).unwrap();
     let expected = baseline(site.path());
-    let built = site.path().join("_site").join(rel);
-    std::fs::create_dir_all(built.parent().unwrap()).unwrap();
-    std::fs::write(built, original).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
-    let updated = baseline(site.path());
-    assert!(
-        expected
-            .get("json_ld")
-            .and_then(|s| s.get(rel))
-            .unwrap()
-            .py_eq(updated.get("json_ld").and_then(|s| s.get(rel)).unwrap())
-    );
+    std::fs::create_dir(site.path().join("_site")).unwrap();
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
 }
 
 /// A rate page's source has no main or JSON-LD, so its digests come from the build.
 #[test]
 fn update_baseline_reads_layout_pages_from_the_build() {
-    if !rendered() {
-        return;
-    }
-    let site = copied_site();
-    let rel = "rates/super-guarantee/index.html";
-    let built = site.path().join("_site").join(rel);
-    std::fs::create_dir_all(built.parent().unwrap()).unwrap();
-    std::fs::copy(site.path().join(rel), &built).unwrap();
-    std::fs::write(site.path().join(rel), "---\nlayout: rate\n---\n").unwrap();
-    let committed = baseline(site.path());
-    assert!(design::update_baseline(site.path()).is_ok());
-    let updated = baseline(site.path());
-    for section in ["protected_main_text", "protected_main_links", "json_ld"] {
-        assert!(
-            committed
-                .get(section)
-                .and_then(|s| s.get(rel))
-                .unwrap()
-                .py_eq(updated.get(section).and_then(|s| s.get(rel)).unwrap()),
-            "{section}"
-        );
-    }
+    let site = site_with_baseline(PAGE_PINS);
+    let source = site.path().join("index.html");
+    std::fs::write(&source, RATE_PAGE).unwrap();
+    design::update_baseline(site.path()).unwrap();
+    let expected = baseline(site.path());
+    std::fs::create_dir(site.path().join("_site")).unwrap();
+    std::fs::rename(&source, site.path().join("_site/index.html")).unwrap();
+    std::fs::write(source, "---\nlayout: rate\n---\n").unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
 }
 
 /// Existing and newly discovered JSON-LD must use the values Jekyll publishes.
 #[test]
 fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
-    let site = tempfile::tempdir().unwrap();
+    let site =
+        site_with_baseline(r#"{"json_ld":{"conditional.html":["stale"],"existing.html":[]}}"#);
     let root = site.path();
-    std::fs::create_dir(root.join("scripts")).unwrap();
     std::fs::create_dir(root.join("_site")).unwrap();
-    std::fs::write(
-        root.join("scripts/design_baseline.json"),
-        r#"{"json_ld":{"conditional.html":["stale"],"existing.html":[]}}"#,
-    )
-    .unwrap();
     let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
     std::fs::write(root.join("plain.html"), rendered).unwrap();
     std::fs::write(root.join("_site/plain.html"), "older static file").unwrap();
@@ -1231,10 +1209,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
 /// A new layout page's source holds no JSON-LD, so only the build can pin it.
 #[test]
 fn update_baseline_pins_a_new_layout_page_from_the_build() {
-    if !rendered() {
-        return;
-    }
-    let site = copied_site();
+    let site = site_with_baseline(r#"{"json_ld":{}}"#);
     let rel = "rates/a-new-table/index.html";
     let built = site.path().join("_site").join(rel);
     std::fs::create_dir_all(built.parent().unwrap()).unwrap();
@@ -1245,7 +1220,7 @@ fn update_baseline_pins_a_new_layout_page_from_the_build() {
     )
     .unwrap();
     std::fs::write(site.path().join(rel), "---\nlayout: rate\n---\n").unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    design::update_baseline(site.path()).unwrap();
     assert!(
         baseline(site.path())
             .get("json_ld")
