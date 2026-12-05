@@ -31,7 +31,7 @@ describe("calculatorSeries", () => {
     expect(
       buildCalculatorChartModel({
         calculator: "super-projection",
-        extra: [{ year: "2026-27", age: 31, balance: 50000, present: 48000, contributed: 8000, earnings: 2000, fees: 200 }],
+        extra: [{ age: 31, balance: 50000, present: 48000 }],
       })?.points[0]
     ).toMatchObject({ label: "Age 31", balance: 50000, present: 48000 });
 

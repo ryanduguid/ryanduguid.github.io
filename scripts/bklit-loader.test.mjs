@@ -416,7 +416,7 @@ test('initBklitLoader shares one in-flight mount across concurrent interactions 
   assert.equal(importCalls, 1);
 
   const hit = { closest: () => ({}) };
-  env.listeners.get('pointerover')({ target: hit });
+  env.listeners.get('pointerdown')({ target: hit });
   env.listeners.get('focusin')({ target: hit });
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(importCalls, 2);
@@ -430,5 +430,25 @@ test('initBklitLoader shares one in-flight mount across concurrent interactions 
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(mountCalls, 1);
   assert.equal(env.listeners.size, 0);
+  stop();
+});
+
+test('initBklitLoader stops listening for hovers after a failed import, but a deliberate gesture still retries', async () => {
+  const env = createFakeEnv({ withObserver: false, withIdle: false, withTimer: false });
+  let importCalls = 0;
+  const stop = initBklitLoader({
+    document: env.doc,
+    window: env.win,
+    importer: () => {
+      importCalls += 1;
+      return Promise.reject(new Error('offline'));
+    },
+  });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(importCalls, 1);
+  assert.equal(env.listeners.has('pointerover'), false, 'a hover must not retry the import');
+  env.listeners.get('submit')({ target: { closest: () => ({}) } });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(importCalls, 2);
   stop();
 });
