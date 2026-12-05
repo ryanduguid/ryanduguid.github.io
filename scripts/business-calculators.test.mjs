@@ -9926,6 +9926,7 @@ test('the tourist refund engine agrees with the australian-accounting command on
       assert.throws(() => calculations.touristRefund(call), { code }, source);
       continue;
     }
+    assert.equal(trsRefusal(() => calculations.touristRefund(call)), null, source);
     const nil = want.items.map((row, i) => (call.items[i].goods === 'wine' && !call.items[i].wine_tax_borne ? { ...row, wine_tax_borne: '0' } : row));
     if (JSON.stringify(nil) !== JSON.stringify(want.items)) wineDiffers.push(source);
     const { year, ...got } = calculations.touristRefund(call);

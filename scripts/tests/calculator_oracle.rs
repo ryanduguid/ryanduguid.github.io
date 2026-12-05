@@ -8710,10 +8710,11 @@ const WET_CASES: usize = 240;
 /// The largest price the seeded dealings take, $10,000,000.00, in cents.
 const MAX_WET_CENTS: u64 = 1_000_000_000;
 
-/// One seeded dealing: its command input, its taxable value in cents and whether it earns a rebate.
+/// One seeded dealing: its command input, its taxable value in cents as an exact fraction and
+/// whether it earns a rebate.
 struct WetDealing {
     input: Value,
-    value: u128,
+    exact: (u128, u128),
     taxed: bool,
     earns: bool,
 }
@@ -8739,14 +8740,14 @@ fn wet_dealing(rng: &mut Seeded) -> WetDealing {
         "sale_under_quote",
     ]);
     let mut input = json!({ "kind": kind });
-    let value = match kind {
+    let exact = match kind {
         "wholesale_sale" | "quoted_sale" => {
             input["price_excluding_wet_and_gst"] = json!(dollars(price));
-            u128::from(price)
+            (u128::from(price), 1)
         }
         "own_use_purchased_under_quote" => {
             input["purchase_price_excluding_gst"] = json!(dollars(price));
-            u128::from(price)
+            (u128::from(price), 1)
         }
         _ if rng.below(3) == 0 => {
             // Whole quantities, so the weights are exact.
@@ -8770,11 +8771,11 @@ fn wet_dealing(rng: &mut Seeded) -> WetDealing {
             if kind == "retail_sale" {
                 input["retail_price_including_wet_and_gst"] = json!(dollars(price));
             }
-            exact_half_up(numerator, sold)
+            (numerator, sold)
         }
         _ => {
             input["retail_price_including_wet_and_gst"] = json!(dollars(price));
-            exact_half_up(u128::from(price), 2)
+            (u128::from(price), 2)
         }
     };
     if kind == "quoted_sale" {
@@ -8787,7 +8788,7 @@ fn wet_dealing(rng: &mut Seeded) -> WetDealing {
     let liable = kind != "quoted_sale" || intention == "taxable_dealing";
     WetDealing {
         input,
-        value,
+        exact,
         taxed: kind != "quoted_sale",
         earns: claims && all_met && liable,
     }
@@ -8802,7 +8803,7 @@ fn wet_cap_cents(year: &str) -> u128 {
     }
 }
 
-/// The period's wine tax and rebate: each 29% of a value, half up to the cent; the rebate fills what
+/// The period's wine tax and rebate: each 29% of the exact value, half up to the cent; the rebate fills what
 /// the year's cap leaves one dealing at a time, where the engine compares the total with it; labels
 /// 1C and 1D drop the cents.
 fn wet_case(rng: &mut Seeded) -> (Value, Value) {
@@ -8822,15 +8823,15 @@ fn wet_case(rng: &mut Seeded) -> (Value, Value) {
     } else {
         0
     };
-    let tenth = |value: u128| exact_half_up(value * 29, 100);
+    let tenth = |(numerator, denominator): (u128, u128)| exact_half_up(numerator * 29, denominator * 100);
     let mut room = cap.saturating_sub(earlier);
     let (mut tax, mut earned, mut rebate) = (0, 0, 0);
     for d in &dealings {
         if d.taxed {
-            tax += tenth(d.value);
+            tax += tenth(d.exact);
         }
         if d.earns {
-            let amount = tenth(d.value);
+            let amount = tenth(d.exact);
             earned += amount;
             let fits = amount.min(room);
             room -= fits;
@@ -8839,10 +8840,13 @@ fn wet_case(rng: &mut Seeded) -> (Value, Value) {
     }
     let cents = |value: u128| shown(u64::try_from(value).unwrap());
     let whole = |value: u128| (value / 100).to_string();
-    let values: Vec<String> = dealings.iter().map(|d| cents(d.value)).collect();
+    let values: Vec<String> = dealings
+        .iter()
+        .map(|d| cents(exact_half_up(d.exact.0, d.exact.1)))
+        .collect();
     let taxes: Vec<String> = dealings
         .iter()
-        .map(|d| cents(if d.taxed { tenth(d.value) } else { 0 }))
+        .map(|d| cents(if d.taxed { tenth(d.exact) } else { 0 }))
         .collect();
     (
         input,
