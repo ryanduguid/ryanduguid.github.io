@@ -144,17 +144,25 @@ const FIGURES = {
   'work-expenses': { 250: value('work-expenses', 14, 'rates.self_education_reduction') },
 };
 
+/** A page's title, lead and description: from its front matter in the repository, or from the built page
+ * check_site runs this in. */
+const stated = (page) => (page.startsWith('---\n')
+  ? [...page.split('\n---\n', 1)[0].matchAll(/^(?:title|lead|description): (.*)$/gm)]
+  : [...page.matchAll(/<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"|<p class="lead-note">([^<]*)<\/p>/g)])
+  .map(([, ...parts]) => parts.find((part) => part !== undefined));
+
 /** Each page with a worked example, as build_calculator_examples finds them: its id and the text whose
  * figures it states (its title, lead and description, and its llms.txt entry before the example). */
 function pages() {
   const entries = read('llms.txt').split('\n');
   return [['calculator_cases', 'business-calculators/'], ['individual_tax_cases', 'individual-tax/'], ['tool_calculator_cases', '']]
     .flatMap(([file, section]) => Object.keys(JSON.parse(read(`_data/${file}.json`))).map((id) => {
-      const front = read(`tools/${section}${id}/index.html`).split('\n---\n', 1)[0];
-      const line = entries.findLast((text) => text.includes(`](https://duguid.com.au/tools/${section}${id}/): `));
+      // The 2 standalone tool pages take their own layout, so only their llms.txt entries are read.
+      const text = section ? stated(read(`tools/${section}${id}/index.html`)) : [];
+      assert.ok(!section || text.length === 3, `tools/${section}${id}/index.html: title, lead and description`);
+      const line = entries.findLast((entry) => entry.includes(`](https://duguid.com.au/tools/${section}${id}/): `));
       const example = ` ${EXAMPLES[id]}`;
       assert.ok(line?.endsWith(example), `llms.txt: no entry ending in the worked example for ${id}`);
-      const text = [...front.matchAll(/^(?:title|lead|description): (.*)$/gm)].map((match) => match[1]);
       return { id, text: [...text, line.slice(0, -example.length)] };
     }));
 }
@@ -167,6 +175,12 @@ function figures(text) {
 
 test('figures reads amounts, thousands and millions', () => {
   assert.deepEqual(figures('$11.48, $1,000, $500, and $3 million.'), [11.48, 1000, 500, 3000000]);
+});
+
+test('a built page states the same title, lead and description as its source', () => {
+  assert.deepEqual(stated('<title>T $1</title><meta name="description" content="D $2" /><p class="lead-note">L $3</p>'),
+    ['T $1', 'D $2', 'L $3']);
+  assert.deepEqual(stated('---\nlayout: calculator\ntitle: "T $1"\nlead: "L $3"\n---\n<p>$4</p>'), ['"T $1"', '"L $3"']);
 });
 
 test('each published rule figure is the one its calculator applies', () => {
