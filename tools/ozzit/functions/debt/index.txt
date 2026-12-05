@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/debt/
 
 The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt sculpting. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.9.0. Read from the released Debt formula source, which the workbook compiles.
+Release v3.11.0. Read from the released Debt formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -16,7 +16,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.9.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.11.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 6 functions
 
@@ -281,7 +281,7 @@ Previous name: nabla.debt.InterestLRVλ.
 
 ## Links
 
-- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.9.0/src/Debt.txt
+- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.11.0/src/Debt.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutDebt λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-aboutdebt

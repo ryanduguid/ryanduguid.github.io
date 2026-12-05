@@ -218,6 +218,8 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 3 December 2026 | Subcontract ledger skills | v0.9.0
+4 December 2026 | Ozzit | v3.11.0
+4 December 2026 | Ozzit | v3.10.0
 1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
@@ -373,6 +375,8 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
+- v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
+- v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0
 - v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0

@@ -52,7 +52,7 @@ describe("parseRateTable", () => {
       <tr><th>Invalid</th><td>Invalid cents only %</td></tr>
     `);
     const points = parseRateTable(brackets, { mode: "brackets", unit: "percent" });
-    expect(points.map((p) => [p.label, p.income, p.value])).toEqual([
+    expect(points.map((p) => [p.label, p.date.getTime() - Date.UTC(2026, 6, 1), p.value])).toEqual([
       ["$0", 0, 0],
       ["$18,201", 18201, 15],
       ["$190,001", 190001, 17],
@@ -68,6 +68,6 @@ describe("parseRateTable", () => {
     `);
     const points = parseRateTable(table, { mode: "time-series", unit: "aud" });
     expect(points.map((p) => [p.label, p.value])).toEqual([["2019-20", 57581], ["2020-21", 59136], ["2026-27", 69883]]);
-    expect(points[2].rawPeriod).toBe("2026-27");
+    expect(points[2].label).toBe("2026-27");
   });
 });

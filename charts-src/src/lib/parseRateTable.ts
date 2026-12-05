@@ -4,16 +4,13 @@ export type RateUnit = "percent" | "aud" | "cents";
 export interface RateChartConfig {
   mode: RateChartMode;
   unit: RateUnit;
-  tableIndex?: number;
   valueColumn?: number;
   labelColumn?: number;
-  seriesLabel?: string;
 }
 
 export interface RateChartPoint {
   date: Date;
   label: string;
-  rawPeriod: string;
   value: number;
   [key: string]: unknown;
 }
@@ -184,7 +181,7 @@ export function parseRateTable(
         if (!bounds || rate === null) {
           return null;
         }
-        return { labelText: labelText.trim(), bounds, rate };
+        return { bounds, rate };
       })
       .filter((item): item is NonNullable<typeof item> => item !== null);
 
@@ -194,18 +191,14 @@ export function parseRateTable(
       points.push({
         date: new Date(originMs + startIncome),
         label,
-        rawPeriod: item.labelText,
         value: item.rate,
-        income: startIncome,
       });
       if (idx === parsedRows.length - 1) {
         const tailIncome = Math.round(startIncome * 1.35);
         points.push({
           date: new Date(originMs + tailIncome),
           label: `$${startIncome.toLocaleString("en-AU")}+`,
-          rawPeriod: item.labelText,
           value: item.rate,
-          income: tailIncome,
         });
       }
     });
@@ -224,7 +217,6 @@ export function parseRateTable(
     points.push({
       date,
       label: shortLabel,
-      rawPeriod: periodCell.replace(/\s+/g, " ").trim(),
       value,
     });
   });

@@ -109,13 +109,9 @@ function runProjection(p) {
     const elapsed = BigInt(year + 1);
     const pv = ratioCents(balance * 10000n ** elapsed, (10000n + discount) ** elapsed);
     schedule.push({
-      year: `${2026 + year}-${String((27 + year) % 100).padStart(2, '0')}`,
       age: age + year + 1,
       balance: dollars(balance),
       present: dollars(pv),
-      contributed: dollars(totals.contributed),
-      earnings: dollars(totals.earnings),
-      fees: dollars(totals.fees),
     });
   }
   const years = BigInt(retire - age);
