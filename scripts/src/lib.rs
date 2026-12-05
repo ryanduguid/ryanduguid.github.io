@@ -84,36 +84,15 @@ pub fn root() -> Result<PathBuf, String> {
         return Ok(PathBuf::from(root));
     }
     let current = std::env::current_dir().map_err(|e| e.to_string())?;
-    for directory in current.ancestors() {
-        let scripts = directory.join("scripts");
-        if checked_file(&directory.join("_config.yml"))?
-            || (checked_metadata(&scripts)?.is_some_and(|info| info.is_dir())
-                && checked_file(&scripts.join("design_baseline.json"))?)
-        {
-            return Ok(directory.to_owned());
-        }
-    }
-    Err(
-        "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT"
-            .into(),
-    )
-}
-
-pub(crate) fn checked_file(path: &Path) -> Result<bool, String> {
-    Ok(checked_metadata(path)?.is_some_and(|info| info.is_file()))
-}
-
-fn checked_metadata(path: &Path) -> Result<Option<std::fs::Metadata>, String> {
-    match std::fs::metadata(path) {
-        Ok(info) => Ok(Some(info)),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => match std::fs::symlink_metadata(path)
-        {
-            Err(missing) if missing.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Ok(_) => Err(format!("Cannot inspect {}: {e}", path.display())),
-            Err(other) => Err(format!("Cannot inspect {}: {other}", path.display())),
-        },
-        Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
-    }
+    // The scripts found the site as their own directory's parent; the binary takes the
+    // nearest ancestor holding the site configuration or the scripts directory.
+    current
+        .ancestors()
+        .find(|p| p.join("_config.yml").is_file() || p.join("scripts").is_dir())
+        .map(Path::to_path_buf)
+        .ok_or_else(|| {
+            "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT".into()
+        })
 }
 
 pub fn read(path: &Path) -> Result<String, String> {

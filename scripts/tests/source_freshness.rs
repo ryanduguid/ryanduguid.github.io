@@ -1287,9 +1287,7 @@ fn offline_release_sync_reproduces_stamped_pages_without_gh_and_reports_derived_
 
 #[test]
 fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero() {
-    struct DefaultSyncHost {
-        builds: usize,
-    }
+    struct DefaultSyncHost;
     impl Host for DefaultSyncHost {
         fn gh(&mut self, _: &[&str], _: Option<Duration>) -> Result<String, String> {
             Err("gh should not be called".into())
@@ -1300,23 +1298,7 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
         fn today(&self) -> String {
             "2026-11-24".into()
         }
-        fn build_site(&mut self, root: &Path) -> Result<(), String> {
-            assert!(root.join("feed.xml").is_file());
-            assert!(root.join("llms-full.txt").is_file());
-            let destination = root.join("_site");
-            std::fs::create_dir_all(&destination).unwrap();
-            for name in ["index.html", "extra.html"] {
-                if root.join(name).is_file() {
-                    let mut html = site_tools::read(&root.join(name)).unwrap();
-                    if name == "index.html" {
-                        html.push_str(
-                            r#"<script type="application/ld+json">{"name":"Published"}</script>"#,
-                        );
-                    }
-                    std::fs::write(destination.join(name), html).unwrap();
-                }
-            }
-            self.builds += 1;
+        fn build_site(&mut self, _: &Path) -> Result<(), String> {
             Ok(())
         }
         fn say(&mut self, _: &str, _: bool) {}
@@ -1350,13 +1332,12 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
     .unwrap();
     std::fs::write(
         root.path().join("scripts/design_baseline.json"),
-        "{\n  \"protected_files\": {\n    \"robots.txt\": \"stale\"\n  },\n  \"protected_main_text\": {\n    \"index.html\": \"stale\"\n  },\n  \"json_ld\": {\"index.html\": []}\n}\n",
+        "{\n  \"protected_files\": {\n    \"robots.txt\": \"stale\"\n  },\n  \"protected_main_text\": {\n    \"index.html\": \"stale\"\n  }\n}\n",
     )
     .unwrap();
 
-    let mut host = DefaultSyncHost { builds: 0 };
+    let mut host = DefaultSyncHost;
     host.sync_derived(root.path()).unwrap();
-    assert_eq!(host.builds, 1);
     assert!(root.path().join("feed.xml").is_file());
     assert!(root.path().join("llms-full.txt").is_file());
     assert_eq!(
@@ -1364,10 +1345,6 @@ fn default_sync_derived_updates_feed_llms_full_and_baseline_and_stops_on_nonzero
         site_tools::read(&root.path().join("llms.txt")).unwrap()
     );
     let baseline = object(&root.path().join("scripts/design_baseline.json"));
-    assert_eq!(
-        baseline["json_ld"]["index.html"],
-        json!([site_tools::sha256(r#"{"name":"Published"}"#)])
-    );
     assert_ne!(baseline["protected_files"]["robots.txt"], "stale");
     assert_ne!(baseline["protected_main_text"]["index.html"], "stale");
 
@@ -1666,7 +1643,6 @@ fn the_system_host_reads_the_environment_the_sydney_date_and_builds() {
 #[test]
 fn the_command_without_a_site_root_exits_2() {
     let dir = tempfile::tempdir().unwrap();
-    std::fs::create_dir(dir.path().join("scripts")).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("stamp_source_freshness")
         .env_remove("SITE_ROOT")
@@ -1676,7 +1652,7 @@ fn the_command_without_a_site_root_exits_2() {
     assert_eq!(output.status.code(), Some(2));
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "Cannot locate the site root (_config.yml or scripts/design_baseline.json); set SITE_ROOT\n"
+        "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT\n"
     );
 }
 

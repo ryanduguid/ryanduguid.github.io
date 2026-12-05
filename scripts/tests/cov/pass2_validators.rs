@@ -564,9 +564,6 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
     assert!(failures.iter().any(|m| m.contains("proof image exceeds")));
 
     // update_baseline: success (plain + layout frontmatter -> _site), plus Exit/Raised error branches
-    for name in ["plain.html", "no-main.html"] {
-        std::fs::copy(root.join(name), root.join("_site").join(name)).unwrap();
-    }
     write(
         root,
         "scripts/design_baseline.json",
@@ -584,7 +581,6 @@ fn check_design_covers_stylesheets_fonts_security_homepage_dates_repository_and_
         "bad-ld.html",
         r#"<script type="application/ld+json">{bad}</script><main>x</main>"#,
     );
-    std::fs::copy(root.join("bad-ld.html"), root.join("_site/bad-ld.html")).unwrap();
 
     write(root, "scripts/design_baseline.json", "[]");
     assert!(matches!(

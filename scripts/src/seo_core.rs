@@ -1240,101 +1240,39 @@ pub fn html_files(root: &Path) -> Vec<PathBuf> {
 /// `html_files`, reporting each directory it lists (the tests' `os.scandir` patch).
 pub fn html_files_observed(root: &Path, listed: &mut dyn FnMut(&Path)) -> Vec<PathBuf> {
     let mut paths = Vec::new();
-    walk(
-        root,
-        &mut paths,
-        |name| crate::glob_suffix(name, ".html"),
-        listed,
-        None,
-        &mut |_, _| {},
-    );
+    walk(root, &mut paths, listed);
     crate::sort_paths(&mut paths);
     paths
 }
 
-/// Baseline changes require a complete inventory. The normal checks keep os.walk's
-/// best-effort listing; a pin update reports any unreadable directory or entry.
-pub(crate) fn checked_public_files(
-    root: &Path,
-    matches: fn(&str) -> bool,
-) -> Result<Vec<PathBuf>, String> {
-    let mut paths = Vec::new();
-    let mut failure = None;
-    walk(
-        root,
-        &mut paths,
-        matches,
-        &mut |_| {},
-        Some(&root.join("scripts/target")),
-        &mut |path, e| {
-            failure.get_or_insert_with(|| format!("Cannot inventory {}: {e}", path.display()));
-        },
-    );
-    if let Some(message) = failure {
-        return Err(message);
-    }
-    let mut files = Vec::new();
-    for path in paths {
-        if std::fs::metadata(&path)
-            .map_err(|e| format!("Cannot inventory {}: {e}", path.display()))?
-            .is_file()
-        {
-            files.push(path);
-        }
-    }
-    crate::sort_paths(&mut files);
-    Ok(files)
-}
-
-fn walk(
-    directory: &Path,
-    paths: &mut Vec<PathBuf>,
-    matches: fn(&str) -> bool,
-    listed: &mut dyn FnMut(&Path),
-    skip: Option<&Path>,
-    failed: &mut dyn FnMut(&Path, std::io::Error),
-) {
+fn walk(directory: &Path, paths: &mut Vec<PathBuf>, listed: &mut dyn FnMut(&Path)) {
     listed(directory);
-    let entries = match std::fs::read_dir(directory) {
-        Ok(entries) => entries,
-        Err(e) => {
-            failed(directory, e);
-            return;
-        }
+    let Ok(entries) = std::fs::read_dir(directory) else {
+        return;
     };
     let mut subdirectories = Vec::new();
-    for entry in entries {
-        let entry = match entry {
-            Ok(entry) => entry,
-            Err(e) => {
-                failed(directory, e);
-                continue;
-            }
-        };
+    for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
         let path = entry.path();
         // Path.glob("*.html") matches names only, so a directory named *.html is listed too.
-        if matches(&name)
+        if crate::glob_suffix(&name, ".html")
             && !name.starts_with('.')
             && !(name.starts_with("google") && name.ends_with(".html"))
         {
             paths.push(path.clone());
         }
-        if name.starts_with('.')
-            || GENERATED_HTML_DIRECTORIES.contains(&name.as_str())
-            || skip == Some(&path)
+        // os.walk lists a linked directory but, without followlinks, does not enter it.
+        let linked = entry.file_type().is_ok_and(|t| t.is_symlink());
+        if path.is_dir()
+            && !linked
+            && !name.starts_with('.')
+            && !GENERATED_HTML_DIRECTORIES.contains(&name.as_str())
         {
-            continue;
-        }
-        // os.walk does not enter linked directories.
-        match entry.file_type() {
-            Ok(kind) if kind.is_dir() => subdirectories.push(path),
-            Ok(_) => {}
-            Err(e) => failed(&path, e),
+            subdirectories.push(path);
         }
     }
     for directory in subdirectories {
-        walk(&directory, paths, matches, listed, skip, failed);
+        walk(&directory, paths, listed);
     }
 }
 

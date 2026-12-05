@@ -72,11 +72,6 @@ Playwright's `--shard`, and the first also runs the type check, proof capture an
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
-The homepage image baselines use Chromium on Windows. After an intentional
-visual change, open the Windows browser job for that commit and download its
-`browser-evidence-*` artefact. Compare the actual desktop and mobile images
-with the committed baselines before replacing either file.
-
 Run `npm run typecheck` after `npm ci` to check the calculator and WebMCP
 contracts. TypeScript checks the existing JavaScript without emitting files.
 The compiler cases in `tests/types/calculators.ts` must reject invalid input
@@ -234,22 +229,11 @@ rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `scripts/tests/llms.rs`, `check_design`, `build_llms_full --check` and
 `scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash). After a content edit, run
 `site-tools check_design --update-baseline` and check that the diff
-touches only the pages you changed. The command builds the Jekyll site first,
-then pins JSON-LD at published paths in `_site` and recounts protected footer
-text. A configured project without a `Gemfile` needs a current build in `_site`. Refresh that build before updating pins. For an externally built site, run
-`site-tools check_design --update-from-build _site` in the source tree or
-`site-tools check_design --update-from-build .` in a flattened render with
-the baseline and its protected files. The path is relative to the directory
-where you run the command. Standalone trees read literal HTML from source
-and read matching Markdown, layout or Liquid pages from their build. If a
-required render is missing, or that build has HTML without a matching source,
-the updater preserves the existing protected text counts. Select the completed
-build explicitly to count and discover generated pages, exclusions or permalinks.
-Refresh a standalone build after any change to rendered output, including edits
-to Liquid, Markdown, includes or layouts and page moves or deletions. Continue to select the
-completed render when refreshing generated pins. When a protected page moves,
-change its baseline key to the new path. After
-updating the pins, run `site-tools check_site --offline` against the rendered site.
+touches only the pages you changed. It also pins the JSON-LD of a new page, and
+after `site-tools build_site` it recounts the protected footer text in `_site`;
+without a build it leaves those counts unchanged. Build first after a rate page
+edit: the digests and the JSON-LD pin of a page that uses a layout come from
+`_site`.
 
 ## Effective life tables
 
@@ -605,9 +589,7 @@ deliberately unfinished: it needs a recorder, and an observation marked complete
 needs its evidence, so it does not validate until a real round is recorded in it.
 A summary validates first and withholds every metric when any selected file fails.
 
-Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`.
-They run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change.
-Before pushing changes that match the design hook's file filter, it runs `cargo test --locked --test design`. Install Bundler and the site's gems to run the rendered tests. The suite skips those tests when the build tools are unavailable.
+Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`; they run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change, and the design contracts on the rendered site (`cargo test --locked --test design`, which builds the site with Bundler; without Bundler and the site's gems the rendered tests are skipped, not failed) before each push.
 
 ## Pull requests
 
