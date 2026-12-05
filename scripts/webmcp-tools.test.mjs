@@ -4383,6 +4383,8 @@ const cgtRolloverMarriageArgs = {
 test('the CGT roll-overs tool works Subdivisions 126-A, 152-E and 122-A', async () => {
   const tool = tools['cgt-rollover'];
   const mb = await tool.execute(cgtRolloverMarriageArgs);
+  const { scopeConfirmed, ...withoutScope } = cgtRolloverMarriageArgs;
+  assert.deepEqual(await tool.execute(withoutScope), mb);
   assert.deepEqual([mb.amounts.cost_base, mb.amounts.disregarded_capital_gain, mb.acquired_for_discount, mb.currency, mb.source],
     ['10000.00', '15000.00', '2012-05-14', 'AUD', 'https://duguid.com.au/tools/business-calculators/cgt-rollover/']);
 

@@ -57,7 +57,7 @@ function rolloverInputSchema(kit, years) {
   return record({
     rollover: choice(CGT_ROLLOVER_MODES, 'Roll-over subdivision to apply.'),
     year: choice(years, 'Income year of the CGT trigger event (from 2020-21 to 2026-27).'),
-    scopeConfirmed: { type: 'boolean', description: 'true once the caller confirms eligibility and scope; false is refused.' },
+    scopeConfirmed: { type: 'boolean', description: 'You must confirm eligibility and scope. Omitting this field assumes you have done so (true). Pass false if either is unconfirmed and the tool will refuse the calculation.' },
     facts: record({
       transferor: choice(['individual', 'company', 'trustee'], 'Transferor entity kind (122-A accepts individual or trustee only).'),
       event: choice(['A1', 'B1', 'D1', 'D2', 'D3', 'F1'], '126-A CGT trigger event.'),

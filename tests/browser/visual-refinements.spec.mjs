@@ -141,12 +141,24 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
   expect(byline.rule).toBeGreaterThanOrEqual(byline.content - 0.5);
 
   await page.goto('/tools/');
-  const routesGap = await page.evaluate(() => {
+  const toolsGaps = await page.evaluate(() => {
     const routes = document.querySelector('.task-routes').getBoundingClientRect();
     const note = document.querySelector('.task-routes + .site-shell p').getBoundingClientRect();
-    return note.top - routes.bottom;
+    const heading = document.querySelector('.tool-contributions h2').getBoundingClientRect();
+    const list = document.querySelector('.tool-contributions ul').getBoundingClientRect();
+    const contributions = document.querySelector('.tool-contributions').getBoundingClientRect();
+    const nextSection = document.querySelector('.tool-filter:not([hidden]), .collection-register').getBoundingClientRect();
+    return {
+      afterRoutes: note.top - routes.bottom,
+      beforeHeading: heading.top - note.bottom,
+      beforeList: list.top - heading.bottom,
+      afterList: nextSection.top - contributions.bottom,
+    };
   });
-  expect(routesGap).toBeGreaterThanOrEqual(16);
+  expect(toolsGaps.afterRoutes).toBeGreaterThanOrEqual(16);
+  expect(toolsGaps.beforeHeading).toBeGreaterThanOrEqual(24);
+  expect(toolsGaps.beforeList).toBeGreaterThanOrEqual(12);
+  expect(toolsGaps.afterList).toBeGreaterThanOrEqual(16);
 
   await page.goto('/changelog/');
   // A row is as tall as its longest cell, so count the date's own text lines.
