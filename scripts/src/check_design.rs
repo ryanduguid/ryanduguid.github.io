@@ -1830,22 +1830,29 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Liquid can generate or suppress an entire script. Plain HTML can be newer than a build.
-fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
+/// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
+fn rendered_page(root: &Path, rel: &str) -> Result<Option<PathBuf>, String> {
     let source = site_path(root, rel);
+    let built = root.join("_site").join(rel);
+    if !source.is_file() {
+        return Ok(Some(built));
+    }
     let text = crate::read(&source)?;
     let mut lines = text.lines();
-    let has_front_matter = lines.next() == Some("---");
-    let uses_layout = has_front_matter
-        && lines
-            .take_while(|line| *line != "---")
-            .any(|line| line.starts_with("layout:"));
-    let uses_liquid = has_front_matter && (text.contains("{{") || text.contains("{%"));
-    if uses_layout || uses_liquid {
-        Ok(root.join("_site").join(rel))
-    } else {
-        Ok(source)
+    if lines.next() != Some("---") {
+        return Ok(Some(source));
     }
+    // Discover a moved page from the build itself, without interpreting its URL as a file path.
+    if !built.is_file()
+        && root.join("_site").is_dir()
+        && lines.take_while(|line| *line != "---").any(|line| {
+            line.split_once(':')
+                .is_some_and(|(key, _)| key.trim().trim_matches(['\'', '"']) == "permalink")
+        })
+    {
+        return Ok(None);
+    }
+    Ok(Some(built))
 }
 
 /// Re-derive every digest in the design baseline from the current tree.
@@ -1877,7 +1884,11 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             let file = if key == "protected_files" {
                 site_path(root, rel)
             } else {
-                rendered_page(root, rel)?
+                rendered_page(root, rel)?.ok_or_else(|| {
+                    format!(
+                        "Design pin {rel} has moved. Change its key to the published path in _site."
+                    )
+                })?
             };
             *entry = match key {
                 "protected_files" => Json::Str(normalised_text_digest(&file)?),
@@ -1925,28 +1936,28 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
 /// The rendered pages protected text is counted in: `_site` after a build, or
 /// the root itself when it is already a rendered tree. Source pages hold the
 /// shared footer only as an include, so they cannot be counted.
-fn rendered_pages(root: &Path) -> Option<Vec<std::path::PathBuf>> {
-    let built = root.join("_site");
-    let tree = if built.is_dir() {
-        built
-    } else {
-        root.to_path_buf()
-    };
-    let home = std::fs::read_to_string(tree.join("index.html")).ok()?;
-    (!home.contains("{% include")).then(|| core::html_files(&tree))
-}
-
-/// Recount each protected text across the rendered pages, as the check counts
-/// it, and pin the JSON-LD of any page that carries some but is not yet listed.
-/// Without rendered pages the counts stay as they are.
 fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
-    let pages: Vec<_> = core::html_files(root)
+    let mut pages: std::collections::BTreeSet<_> = core::html_files(root)
         .into_iter()
         .filter(|path| !path.starts_with(root.join("scripts/target")))
+        .map(|path| core::rel(&path, root))
         .collect();
     let mut texts = Vec::new();
-    for path in rendered_pages(root).unwrap_or_default() {
-        texts.push(core::raw_text(&crate::read(&path)?));
+    let built = root.join("_site");
+    let tree = if built.is_dir() {
+        built.as_path()
+    } else {
+        root
+    };
+    let count_text = std::fs::read_to_string(tree.join("index.html"))
+        .is_ok_and(|home| !home.contains("{% include"));
+    for path in core::html_files(tree) {
+        if tree == built {
+            pages.insert(core::rel(&path, tree));
+        }
+        if count_text {
+            texts.push(core::raw_text(&crate::read(&path)?));
+        }
     }
     let html_text = texts.join("\n");
     if let Some((_, Json::Object(entries))) = sections
@@ -1961,15 +1972,17 @@ fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<
         }
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        for path in &pages {
-            let rel = core::rel(path, root);
+        for rel in pages {
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
             if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
             {
                 continue;
             }
-            let (values, parse_failures) = json_ld_digests(&rendered_page(root, &rel)?)?;
+            let Some(path) = rendered_page(root, &rel)? else {
+                continue;
+            };
+            let (values, parse_failures) = json_ld_digests(&path)?;
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
             }
@@ -1993,7 +2006,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Before updating pins, run site-tools build_site after editing a page that uses a layout or Liquid, or an include, layout or data file that contributes to it.",
+            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Before updating pins, run site-tools build_site after editing any page with front matter or an include, layout or data file it uses. Pins use the published path.",
         )?;
         return Ok(0);
     }

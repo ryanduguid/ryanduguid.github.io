@@ -1123,6 +1123,13 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     )
     .unwrap();
     std::fs::write(root.join("_site/included.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("article.html"),
+        "---\npermalink: /guide/\n---\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::create_dir(root.join("_site/guide")).unwrap();
+    std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
     for (name, expression) in [
         ("existing.html", "{{ site.data.image }}"),
         ("new.html", "{% if page.image %}card.png{% endif %}"),
@@ -1139,13 +1146,29 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
             .unwrap()
             .py_eq(&Json::Array(vec![]))
     );
-    for name in ["existing.html", "new.html", "included.html"] {
+    assert!(pins.get("article.html").is_none());
+    for name in [
+        "existing.html",
+        "new.html",
+        "included.html",
+        "guide/index.html",
+    ] {
         assert!(
             pins.get(name)
                 .unwrap()
                 .py_eq(pins.get("plain.html").unwrap())
         );
     }
+    assert!(design::update_baseline(root).is_ok());
+    assert!(saved.py_eq(&baseline(root)));
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"json_ld":{"article.html":[]}}"#,
+    )
+    .unwrap();
+    assert!(
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("article.html has moved"))
+    );
 }
 
 #[test]
@@ -1161,7 +1184,7 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         let text = String::from_utf8(output.stdout).unwrap();
         assert!(text.contains("check_site --offline"));
         assert!(text.contains("build_site"));
-        assert!(text.contains("uses a layout or Liquid"));
+        assert!(text.contains("any page with front matter"));
         assert!(text.contains("include, layout or data file"));
     }
 }
