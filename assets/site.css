@@ -1502,6 +1502,12 @@ caption {
   gap: var(--space-4);
 }
 
+.tool-contributions {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
 .page-tools .collection-layout {
   padding-bottom: var(--space-5);
 }
