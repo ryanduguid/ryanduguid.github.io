@@ -1061,11 +1061,21 @@ fn update_baseline_keeps_current_source_when_a_build_is_stale() {
     let current = RATE_PAGE
         .replace("/rates/", "/fresh-source/")
         .replace("Rates", "Current source");
-    std::fs::write(site.path().join("index.html"), current).unwrap();
+    std::fs::write(site.path().join("index.html"), &current).unwrap();
     design::update_baseline(site.path()).unwrap();
     let expected = baseline(site.path());
+    assert!(!expected.py_eq(&pyjson::loads(PAGE_PINS).unwrap()));
+    std::fs::write(
+        site.path().join("index.html"),
+        format!("---\r\n---\r\n{current}"),
+    )
+    .unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
     std::fs::create_dir(site.path().join("_site")).unwrap();
     std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
     design::update_baseline(site.path()).unwrap();
     assert!(expected.py_eq(&baseline(site.path())));
     std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
@@ -1130,7 +1140,8 @@ fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
     let cli = |directory: &str| {
         std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
             .args(["check_design", "--update-from-build", directory])
-            .env("SITE_ROOT", root)
+            .current_dir(root)
+            .env_remove("SITE_ROOT")
             .output()
             .unwrap()
     };

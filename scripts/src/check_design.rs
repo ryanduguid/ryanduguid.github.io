@@ -1831,15 +1831,25 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Jekyll 3.10 Utils.has_yaml_header? tests the first binary line, including its newline.
-fn jekyll_header(bytes: &[u8]) -> bool {
-    let Some(rest) = bytes.strip_prefix(b"---") else {
+/// Static pages may have an empty Jekyll header. Only a template needs an existing render.
+fn needs_render(bytes: &[u8]) -> bool {
+    let text = String::from_utf8_lossy(bytes);
+    let Some((first, rest)) = text.split_once('\n') else {
         return false;
     };
-    rest.iter()
-        .copied()
-        .find(|b| !matches!(b, b' ' | b'\t' | b'\r' | 0x0b | 0x0c))
-        == Some(b'\n')
+    if first.trim_end_matches([' ', '\t', '\r', '\x0b', '\x0c']) != "---" {
+        return false;
+    }
+    let mut lines = rest.lines();
+    for line in lines.by_ref() {
+        if matches!(line.trim_ascii_end(), "---" | "...") {
+            return lines.any(|line| line.contains("{{") || line.contains("{%"));
+        }
+        if !line.trim_ascii().is_empty() && !line.trim_ascii_start().starts_with('#') {
+            return true;
+        }
+    }
+    true
 }
 
 /// Inputs are keyed by their published path. Jekyll may move a source to a permalink.
@@ -1861,7 +1871,7 @@ fn rendered_page(root: &Path, published: Option<&Path>, rel: &str) -> Result<Pat
         ));
     }
     let source = site_path(root, rel);
-    if !jekyll_header(&read_bytes(&source)?) {
+    if !needs_render(&read_bytes(&source)?) {
         return Ok(source);
     }
     Ok(root.join("_site").join(rel))
@@ -2103,9 +2113,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 #[cfg(test)]
 mod tests {
     #[test]
-    fn identifies_jekylls_binary_opening_line() {
+    fn standalone_pages_need_a_build_for_front_matter_or_liquid() {
         for first in [b"---\n".as_slice(), b"--- \t\x0b\x0c\r\n"] {
-            assert!(super::jekyll_header(first));
+            assert!(super::needs_render(first));
         }
         for first in [
             b"---".as_slice(),
@@ -2114,8 +2124,16 @@ mod tests {
             b"---\rbody\n",
             b"---\xc2\xa0\n",
         ] {
-            assert!(!super::jekyll_header(first));
+            assert!(!super::needs_render(first));
         }
+        assert!(!super::needs_render(
+            b"---\r\n\n # comment\n...\r\n<p>Guide</p>"
+        ));
+        assert!(super::needs_render(b"---\n---\n<p>{{ page.title }}</p>"));
+        assert!(super::needs_render(b"---\n---\n{% include footer.html %}"));
+        assert!(super::needs_render(
+            b"---\nlayout: guide\n---\n<p>Guide</p>"
+        ));
     }
     use super::*;
 
