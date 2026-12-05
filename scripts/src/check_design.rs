@@ -1880,7 +1880,7 @@ fn rendered_page(
 ) -> Result<(PathBuf, String), String> {
     if let Some(destination) = published {
         let built = destination.join(rel);
-        if built.is_file() {
+        if checked_file(&built)? {
             return crate::read(&built).map(|html| (built, html));
         }
         let location = destination.strip_prefix(root).unwrap_or(destination);
@@ -1894,13 +1894,13 @@ fn rendered_page(
             name.display()
         ));
     }
-    let source = site_path(root, rel);
+    let source = pin_route(root, rel, pages)?;
     if pages.get(&source).is_some_and(|sources| *sources > 1) {
         return Err(format!(
             "Multiple source files publish {rel}. Use --update-from-build with the completed render."
         ));
     }
-    if !source.is_file() && pages.contains_key(&source) {
+    if !checked_file(&source)? && pages.contains_key(&source) {
         let built = root.join("_site").join(rel);
         return crate::read(&built).map(|html| (built, html));
     }
@@ -1914,8 +1914,8 @@ fn rendered_page(
 
 /// Rebuild a bundled Jekyll project before pinning it. Static trees use current source HTML.
 pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
-    if root.join("_config.yml").is_file() {
-        if root.join("Gemfile").is_file() {
+    if checked_file(&root.join("_config.yml"))? {
+        if checked_file(&root.join("Gemfile"))? {
             crate::build_site::build(root, root)?;
         }
         return update_published_baseline(root, &root.join("_site"));
@@ -2038,17 +2038,25 @@ fn refresh_page_entries(
         refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
+        let known = entries
+            .iter()
+            .map(|(rel, _)| match published {
+                Some(tree) => Ok(tree.join(rel)),
+                None => pin_route(root, rel, pages),
+            })
+            .collect::<Result<std::collections::HashSet<_>, String>>()?;
         for (page, origins) in pages {
             let rel = core::rel(page, tree);
             if *origins > 1
-                || (published.is_none() && !page.is_file() && !build.join(&rel).is_file())
+                || (published.is_none()
+                    && !checked_file(page)?
+                    && !checked_file(&build.join(&rel))?)
             {
                 continue;
             }
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
-            if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
-            {
+            if known.contains(page) || crate::effective_life_pages::is_page(&rel) {
                 continue;
             }
             let (path, html) = rendered_page(root, published, &rel, pages)?;
@@ -2075,6 +2083,72 @@ fn baseline_pages(tree: &Path) -> Result<Vec<PathBuf>, String> {
     core::checked_public_files(tree, |name| crate::glob_suffix(name, ".html"))
 }
 
+fn checked_file(path: &Path) -> Result<bool, String> {
+    match std::fs::metadata(path) {
+        Ok(info) => Ok(info.is_file()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("Cannot inspect {}: {e}", path.display())),
+    }
+}
+
+/// Recover the directory entry's spelling after the filesystem accepted a lookup.
+/// Keep exact names, including symlinks and distinct case-sensitive routes.
+fn stored_route(tree: &Path, rel: &Path) -> Result<Option<PathBuf>, String> {
+    if !checked_file(&tree.join(rel))? {
+        return Ok(None);
+    }
+    let mut path = tree.to_owned();
+    for part in rel.iter() {
+        let folded = part.to_string_lossy().to_lowercase();
+        let entries = std::fs::read_dir(&path)
+            .map_err(|e| format!("Cannot inventory {}: {e}", path.display()))?;
+        let mut spelling = None;
+        let mut ambiguous = false;
+        for entry in entries {
+            let name = entry
+                .map_err(|e| format!("Cannot inventory {}: {e}", path.display()))?
+                .file_name();
+            if name == part {
+                spelling = Some(name);
+                ambiguous = false;
+                break;
+            }
+            if name.to_string_lossy().to_lowercase() == folded {
+                ambiguous = spelling.is_some();
+                spelling = Some(name);
+            }
+        }
+        let Some(name) = spelling.filter(|_| !ambiguous) else {
+            return Err(format!(
+                "Cannot determine the stored spelling of {}. Use --update-from-build with the completed render.",
+                tree.join(rel).display()
+            ));
+        };
+        path.push(name);
+    }
+    Ok(Some(path))
+}
+
+fn standalone_route(root: &Path, rel: &Path) -> Result<PathBuf, String> {
+    if let Some(source) = stored_route(root, rel)? {
+        return Ok(source);
+    }
+    let build = root.join("_site");
+    if let Some(built) = stored_route(&build, rel)? {
+        return Ok(root.join(built.strip_prefix(&build).expect("route under build")));
+    }
+    Ok(root.join(rel))
+}
+
+fn pin_route(root: &Path, rel: &str, pages: &BTreeMap<PathBuf, usize>) -> Result<PathBuf, String> {
+    let path = root.join(rel);
+    if pages.contains_key(&path) {
+        Ok(path)
+    } else {
+        standalone_route(root, Path::new(rel))
+    }
+}
+
 const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
 
 fn standalone_pages(root: &Path) -> Result<BTreeMap<PathBuf, usize>, String> {
@@ -2097,13 +2171,13 @@ fn standalone_pages(root: &Path) -> Result<BTreeMap<PathBuf, usize>, String> {
                 continue;
             }
             let download = build.join(core::rel(&file, root));
-            match std::fs::metadata(&download) {
-                Ok(stat) if stat.is_file() => continue,
-                Ok(_) => {}
-                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                Err(e) => return Err(format!("Cannot inspect {}: {e}", download.display())),
+            if checked_file(&download)? {
+                continue;
             }
-            file.with_extension("html")
+            standalone_route(
+                root,
+                &Path::new(&core::rel(&file, root)).with_extension("html"),
+            )?
         };
         *pages.entry(page).or_default() += 1;
     }
@@ -2126,32 +2200,39 @@ fn text_for_recount(
     }
     let mut texts = Vec::new();
     let build = root.join("_site");
+    let built_pages: std::collections::HashSet<_> = if build
+        .try_exists()
+        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
+    {
+        baseline_pages(&build)?.into_iter().collect()
+    } else {
+        Default::default()
+    };
     let mut counted = std::collections::HashSet::new();
     for (page, origins) in pages {
         if *origins > 1 {
             return Ok(None);
         }
-        let built = build.join(core::rel(page, root));
-        counted.insert(built.clone());
-        if page.is_file() {
+        let rel = core::rel(page, root);
+        let built = build.join(&rel);
+        if built_pages.contains(&built) {
+            counted.insert(built.clone());
+        } else if let Some(alias) = stored_route(&build, Path::new(&rel))? {
+            counted.insert(alias);
+        }
+        if checked_file(page)? {
             let text = py::decode_utf8(&read_bytes(page)?).map_err(|err| err.to_string())?;
             if let Some(body) = literal_body(&text) {
                 texts.push(core::raw_text(body));
                 continue;
             }
         }
-        if !built.is_file() {
+        if !checked_file(&built)? {
             return Ok(None);
         }
         texts.push(core::raw_text(&crate::read(&built)?));
     }
-    if build
-        .try_exists()
-        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
-        && baseline_pages(&build)?
-            .iter()
-            .any(|file| !counted.contains(file))
-    {
+    if !built_pages.is_subset(&counted) {
         return Ok(None);
     }
     Ok((!texts.is_empty()).then_some(texts))

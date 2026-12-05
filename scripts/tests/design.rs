@@ -1341,7 +1341,8 @@ fn standalone_footer_counts_follow_the_complete_available_tree() {
     }
     std::fs::rename(root.join("guide.html"), root.join("new.html")).unwrap();
     std::fs::write(build.join("guide.html"), literal).unwrap();
-    count(2);
+    std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+    count(7);
     std::fs::rename(build.join("guide.html"), build.join("new.html")).unwrap();
     count(2);
 }
@@ -1491,6 +1492,81 @@ fn standalone_colliding_routes_need_an_explicit_render() {
             matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("--update-from-build"))
         );
         assert!(resolved.py_eq(&baseline(root)));
+    }
+}
+
+#[test]
+fn standalone_case_variants_follow_the_fixture_filesystem() {
+    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
+    let site = site_with_baseline(pins);
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Guide"}</script>"#;
+    std::fs::write(root.join("Guide.md"), "# Guide").unwrap();
+    std::fs::write(root.join("guide.html"), html).unwrap();
+    std::fs::write(build.join("guide.html"), html).unwrap();
+    let aliases = root.join("Guide.html").is_file();
+    if !aliases {
+        std::fs::write(build.join("Guide.html"), html).unwrap();
+    }
+    design::update_baseline(root).unwrap();
+    let result = baseline(root);
+    assert!(
+        result
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(if aliases { 7 } else { 2 }.into()))
+    );
+    let ld = result.get("json_ld").unwrap();
+    assert_eq!(ld.get("guide.html").is_some(), !aliases);
+    assert_eq!(ld.get("Guide.html").is_some(), !aliases);
+    if aliases {
+        // An existing pin using the other spelling must find the same collision.
+        let pin = r#"{"json_ld":{"Guide.html":["original"]}}"#;
+        std::fs::write(root.join("scripts/design_baseline.json"), pin).unwrap();
+        assert!(design::update_baseline(root).is_err());
+        assert_eq!(
+            std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
+            pin
+        );
+        std::fs::remove_file(root.join("guide.html")).unwrap();
+        std::fs::write(root.join("scripts/design_baseline.json"), pins).unwrap();
+        design::update_baseline(root).unwrap();
+        let single = baseline(root);
+        assert!(single.get("json_ld").unwrap().get("guide.html").is_some());
+        assert!(single.get("json_ld").unwrap().get("Guide.html").is_none());
+        design::update_baseline(root).unwrap();
+        assert!(single.py_eq(&baseline(root)));
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn standalone_inspection_errors_preserve_baseline_bytes() {
+    use std::os::unix::fs::symlink;
+    for bad in ["_site/guide.html", "_config.yml", "Gemfile"] {
+        let pins = r#"{"protected_text":{"footer":7},"json_ld":{"index.html":[]}}"#;
+        let site = site_with_baseline(pins);
+        let root = site.path();
+        let build = root.join("_site");
+        std::fs::create_dir(&build).unwrap();
+        let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Changed"}</script>"#;
+        std::fs::write(root.join("index.html"), html).unwrap();
+        std::fs::write(build.join("index.html"), html).unwrap();
+        std::fs::write(root.join("aaa.md"), "# Missing render").unwrap();
+        std::fs::write(root.join("guide.md"), "# Unreadable render").unwrap();
+        if bad == "Gemfile" {
+            std::fs::write(root.join("_config.yml"), "title: Site").unwrap();
+        }
+        let path = root.join(bad);
+        symlink(path.file_name().unwrap(), &path).unwrap();
+        let baseline = root.join("scripts/design_baseline.json");
+        let before = std::fs::read(&baseline).unwrap();
+        assert!(design::update_baseline(root).is_err(), "{bad}");
+        assert_eq!(std::fs::read(baseline).unwrap(), before, "{bad}");
     }
 }
 
