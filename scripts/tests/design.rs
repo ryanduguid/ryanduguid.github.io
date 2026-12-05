@@ -19,6 +19,16 @@ fn baseline(root: &Path) -> Json {
     pyjson::loads(&read_text(root, "scripts/design_baseline.json")).unwrap()
 }
 
+fn site_with_baseline(pins: &str) -> tempfile::TempDir {
+    let site = tempfile::tempdir().unwrap();
+    std::fs::create_dir(site.path().join("scripts")).unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), pins).unwrap();
+    site
+}
+
+const PAGE_PINS: &str = r#"{"protected_main_text":{"index.html":""},"protected_main_links":{"index.html":[]},"json_ld":{"index.html":[]}}"#;
+const RATE_PAGE: &str = r#"<main><a href="/rates/">Rates</a></main><script type="application/ld+json">{"name":"Rates"}</script>"#;
+
 #[test]
 fn copy_reporting() {
     let directory = tempfile::tempdir().unwrap();
@@ -1039,71 +1049,565 @@ fn favicon_rasters_match_the_committed_files() {
     }
 }
 
-/// A stale build must not replace edits in an ordinary page's complete source HTML.
+/// The public update command rebuilds before pinning an edited static page.
 #[test]
 fn update_baseline_keeps_current_source_when_a_build_is_stale() {
+    const FIXTURE: &str = "SITE_DIRECT_BASELINE_FIXTURE";
+    if let Some(root) = std::env::var_os(FIXTURE) {
+        design::update_baseline(Path::new(&root)).unwrap();
+        return;
+    }
+    let site = site_with_baseline(PAGE_PINS);
+    std::fs::create_dir(site.path().join("_site")).unwrap();
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("_config.yml"), "title: Test").unwrap();
+    std::fs::write(site.path().join("Gemfile"), "").unwrap();
+    let rendered = RATE_PAGE
+        .replace("Rates", "Rendered result")
+        .replace("/rates/", "/rendered/");
+    std::fs::write(site.path().join("rendered.fixture"), &rendered).unwrap();
+    let expected_rendered = pyjson::loads(&format!(
+        r#"{{"protected_main_text":{{"index.html":"{}"}},"protected_main_links":{{"index.html":["/rendered/"]}},"json_ld":{{"index.html":["{}"]}}}}"#,
+        site_tools::sha256("Rendered result"), site_tools::sha256(r#"{"name":"Rendered result"}"#)
+    )).unwrap();
+    #[cfg(windows)]
+    std::fs::write(
+        site.path().join("bundle.bat"),
+        "@copy /y rendered.fixture _site\\index.html >nul\r\n",
+    )
+    .unwrap();
+    #[cfg(unix)]
+    write_script(
+        &site.path().join("bundle"),
+        "#!/bin/sh\nexec /bin/cp rendered.fixture _site/index.html\n",
+    );
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
+    let direct = std::process::Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "update_baseline_keeps_current_source_when_a_build_is_stale",
+        ])
+        .env(FIXTURE, site.path())
+        .env("PATH", site.path())
+        .output()
+        .unwrap();
+    assert!(
+        direct.status.success(),
+        "{}",
+        String::from_utf8_lossy(&direct.stderr)
+    );
+    assert_eq!(
+        std::fs::read(site.path().join("_site/index.html")).unwrap(),
+        rendered.as_bytes()
+    );
+    assert!(baseline(site.path()).py_eq(&expected_rendered));
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("scripts/design_baseline.json"), PAGE_PINS).unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["check_design", "--update-baseline"])
+        .env("SITE_ROOT", site.path())
+        .env("PATH", site.path())
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(
+        std::fs::read(site.path().join("_site/index.html")).unwrap(),
+        rendered.as_bytes()
+    );
+    assert!(baseline(site.path()).py_eq(&expected_rendered));
+}
+
+#[test]
+fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
+    let old = r#"{"json_ld":{}}"#;
+    let site = site_with_baseline(old);
+    let root = site.path();
+    let rendered = r#"<script type="application/ld+json">{"name":"Guide"}</script>"#;
+    let cli = |current: &Path, directory: &str| {
+        std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .args(["check_design", "--update-from-build", directory])
+            .current_dir(current)
+            .env_remove("SITE_ROOT")
+            .output()
+            .unwrap()
+    };
+    std::fs::write(root.join("article.html"), "---\npermalink: /guide/\n---\n").unwrap();
+    std::fs::create_dir_all(root.join("_site/guide")).unwrap();
+    std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
+    std::fs::create_dir(root.join("guide")).unwrap();
+    std::fs::write(
+        root.join("guide/index.html"),
+        rendered.replace("Guide", "Source"),
+    )
+    .unwrap();
+    assert!(cli(root, "_site").status.success());
+    let pinned = baseline(root);
+    assert!(
+        pinned
+            .get("json_ld")
+            .unwrap()
+            .get("guide/index.html")
+            .unwrap()
+            .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(
+                r#"{"name":"Guide"}"#
+            ))]))
+    );
+    std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
+    // The build is found from the site root, not from the working directory.
+    assert!(cli(&root.join("scripts"), "_site").status.success());
+    assert!(pinned.py_eq(&baseline(root)));
+    std::fs::write(root.join("Gemfile"), "").unwrap();
+    let source_tree = cli(root, ".");
+    assert!(!source_tree.status.success());
+    assert!(String::from_utf8_lossy(&source_tree.stderr).contains("this is a Jekyll source tree"));
+    std::fs::remove_file(root.join("Gemfile")).unwrap();
+    std::fs::remove_file(root.join("article.html")).unwrap();
+    std::fs::copy(
+        root.join("_site/guide/index.html"),
+        root.join("guide/index.html"),
+    )
+    .unwrap();
+    std::fs::remove_dir_all(root.join("_site")).unwrap();
+    std::fs::write(root.join("_config.yml"), "title: Flat render").unwrap();
+    std::fs::write(root.join("scripts/design_baseline.json"), old).unwrap();
+    assert!(cli(root, ".").status.success());
+    assert!(pinned.py_eq(&baseline(root)));
+    let rejected = cli(root, "missing");
+    assert!(!rejected.status.success());
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("Use --update-from-build"));
+    assert!(pinned.py_eq(&baseline(root)));
+}
+
+#[test]
+fn unbuilt_jekyll_project_without_a_gemfile_preserves_the_pins() {
+    let pins = r#"{"json_ld":{}}"#;
+    let site = site_with_baseline(pins);
+    let root = site.path();
+    std::fs::write(root.join("_config.yml"), "exclude: [draft.html]").unwrap();
+    std::fs::write(
+        root.join("draft.html"),
+        r#"<script type="application/ld+json">{"name":"Draft"}</script>"#,
+    )
+    .unwrap();
+    assert!(
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("completed build"))
+    );
+    assert_eq!(
+        std::fs::read_to_string(root.join("scripts/design_baseline.json")).unwrap(),
+        pins
+    );
+}
+
+#[test]
+fn a_flattened_render_names_itself_for_a_missing_pin() {
+    let site = site_with_baseline(r#"{"json_ld":{"gone.html":[]}}"#);
+    let root = site.path();
+    assert!(matches!(
+        design::update_published_baseline(root, root),
+        Err(design::UpdateError::Raised(message))
+            if message == "Design pin gone.html is missing from build directory '.'. Rebuild, then change its key to the published path if the page moved or remove the key if the page was deleted."
+    ));
+}
+
+fn refused(root: &Path, build: &Path, pins: &str) -> String {
+    let path = root.join("scripts/design_baseline.json");
+    std::fs::write(&path, pins).unwrap();
+    let Err(design::UpdateError::Raised(message)) = design::update_published_baseline(root, build)
+    else {
+        panic!("{pins} was not refused");
+    };
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), pins);
+    message
+}
+
+#[test]
+fn existing_pins_require_the_exact_relative_published_spelling() {
+    let site = site_with_baseline("{}");
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir_all(build.join("work")).unwrap();
+    std::fs::write(root.join("guide.html"), "<main>Guide</main>").unwrap();
+    std::fs::write(build.join("guide.html"), "<main>Guide</main>").unwrap();
+    std::fs::write(build.join("work/guide.html"), "<main>Guide</main>").unwrap();
+    for route in ["../guide.html", "./guide.html", r"rates\.\index.html"] {
+        let escaped = route.replace('\\', "\\\\");
+        for section in ["protected_main_text", "protected_files"] {
+            let pins = format!(r#"{{"{section}":{{"{escaped}":"previous"}}}}"#);
+            assert_eq!(
+                refused(root, &build, &pins),
+                format!("Design pin {route:?} must be a relative published path.")
+            );
+        }
+    }
+    // A case-insensitive filesystem would open Guide.html; the pin must use the stored name.
+    for route in ["Guide.html", "Work/guide.html"] {
+        let pins = format!(r#"{{"protected_main_text":{{"{route}":"previous"}}}}"#);
+        assert!(
+            refused(root, &build, &pins).starts_with(&format!(
+                "Design pin {route} is missing from build directory '_site'."
+            )),
+            "{route}"
+        );
+    }
+    // An exact pin outside the inventory (here a generated directory) is still read.
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"protected_main_text":{"work/guide.html":"previous"}}"#,
+    )
+    .unwrap();
+    design::update_published_baseline(root, &build).unwrap();
+    assert!(
+        baseline(root)
+            .get("protected_main_text")
+            .unwrap()
+            .get("work/guide.html")
+            .unwrap()
+            .py_eq(&Json::Str(site_tools::sha256("Guide")))
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn a_new_page_with_a_non_utf8_name_counts_but_cannot_be_pinned() {
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    let file = build.join(OsStr::from_bytes(b"guide-\xff.html"));
+    std::fs::write(&file, "<p>footer</p>").unwrap();
+    design::update_published_baseline(root, &build).unwrap();
+    assert!(
+        baseline(root)
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+    std::fs::write(
+        file,
+        r#"<script type="application/ld+json">{"name":"Changed"}</script>"#,
+    )
+    .unwrap();
+    let pins = read_text(root, "scripts/design_baseline.json");
+    assert!(
+        refused(root, &build, &pins).starts_with("Cannot create a JSON pin for a non-UTF-8 route")
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn published_partial_directory_listings_cannot_overwrite_counts() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    let child = build.join("child");
+    std::fs::create_dir_all(&child).unwrap();
+    std::fs::write(build.join("guide.html"), "<p>footer</p>").unwrap();
+    std::fs::write(child.join("saved.html"), "<p>footer</p>").unwrap();
+    let pins = read_text(root, "scripts/design_baseline.json");
+    let original = std::fs::metadata(&child).unwrap().permissions();
+    std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0o000)).unwrap();
+    // Privileged CI users can still read mode 000. A looping public link gives
+    // them a deterministic failure inspecting an entry of the same inventory.
+    if std::fs::read_dir(&child).is_ok() {
+        symlink("loop.html", child.join("loop.html")).unwrap();
+    }
+    let message = refused(root, &build, &pins);
+    std::fs::set_permissions(&child, original).unwrap();
+    assert!(message.starts_with("Cannot inventory"), "{message}");
+}
+
+#[test]
+fn the_published_inventory_excludes_verification_pages() {
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7},"json_ld":{}}"#);
+    let root = site.path();
+    let built = root.join("_site");
+    let html = r#"<p>footer</p><script type="application/ld+json">{"name":"Guide"}</script>"#;
+    for folder in ["archive.md", "archive.html"] {
+        std::fs::create_dir_all(built.join(folder)).unwrap();
+        std::fs::write(built.join(folder).join("child.html"), html).unwrap();
+    }
+    std::fs::write(built.join("google-guide.html"), html).unwrap();
+    let generated = r#"{"name":"Generated download page"}"#;
+    std::fs::write(
+        built.join("README.html"),
+        format!(r#"<p>footer</p><script type="application/ld+json">{generated}</script>"#),
+    )
+    .unwrap();
+    design::update_published_baseline(root, &built).unwrap();
+    let published = baseline(root);
+    let pins = published.get("json_ld").unwrap();
+    assert!(
+        pins.get("README.html")
+            .unwrap()
+            .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(generated))]))
+    );
+    assert!(pins.get("archive.md/child.html").is_some());
+    assert!(pins.get("archive.html/child.html").is_some());
+    assert!(pins.get("google-guide.html").is_none());
+    assert!(
+        published
+            .get("protected_text")
+            .unwrap()
+            .get("footer")
+            .unwrap()
+            .py_eq(&Json::Int(3.into()))
+    );
+}
+
+#[test]
+fn published_super_guarantee_page_matches_all_three_committed_pins() {
     if !rendered() {
         return;
     }
-    let site = copied_site();
-    let rel = "rates/index.html";
-    let original = read_text(site.path(), rel);
-    let current = changed_text(
-        &original,
-        "</main>",
-        "<p><a href=\"/fresh-source/\">Current source</a></p></main>",
-    ) + "\n<script type=\"application/ld+json\">{\"@type\":\"WebPage\",\"name\":\"Current source\"}</script>\n";
-    std::fs::write(site.path().join(rel), current).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
-    let expected = baseline(site.path());
+    let rel = "rates/super-guarantee/index.html";
+    let committed = baseline(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(".."));
+    let site = site_with_baseline(&PAGE_PINS.replace("index.html", rel));
+    let source = site.path().join(rel);
     let built = site.path().join("_site").join(rel);
+    std::fs::create_dir_all(source.parent().unwrap()).unwrap();
     std::fs::create_dir_all(built.parent().unwrap()).unwrap();
-    std::fs::write(built, original).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    std::fs::write(source, "---\nlayout: rate\n---\n").unwrap();
+    std::fs::copy(SITE.as_ref().unwrap().join(rel), built).unwrap();
+    design::update_baseline(site.path()).unwrap();
     let updated = baseline(site.path());
-    assert!(
-        expected
-            .get("json_ld")
-            .and_then(|s| s.get(rel))
+    for section in ["protected_main_text", "protected_main_links", "json_ld"] {
+        assert!(
+            updated
+                .get(section)
+                .unwrap()
+                .get(rel)
+                .unwrap()
+                .py_eq(committed.get(section).unwrap().get(rel).unwrap()),
+            "{section}"
+        );
+    }
+}
+
+#[test]
+fn published_text_counts_do_not_depend_on_homepage_content() {
+    let site = site_with_baseline(r#"{"protected_text":{"site footer":99}}"#);
+    let root = site.path();
+    assert!(matches!(
+        design::update_published_baseline(root, &root.join("_site")),
+        Err(design::UpdateError::Raised(message))
+            if message.starts_with("Design baseline needs a completed build at ")
+    ));
+    let published = root.join("_site");
+    std::fs::create_dir(&published).unwrap();
+    std::fs::write(published.join("other.html"), "<footer>site footer</footer>").unwrap();
+    std::fs::write(
+        published.join("index.html"),
+        "<code>{% include example %}</code> <footer>site footer</footer>",
+    )
+    .unwrap();
+    let count = || {
+        design::update_published_baseline(root, &root.join("_site")).unwrap();
+        baseline(root)
+            .get("protected_text")
             .unwrap()
-            .py_eq(updated.get("json_ld").and_then(|s| s.get(rel)).unwrap())
-    );
+            .get("site footer")
+            .unwrap()
+            .clone()
+    };
+    assert!(count().py_eq(&Json::Int(2.into())));
+    std::fs::remove_file(published.join("index.html")).unwrap();
+    assert!(count().py_eq(&Json::Int(1.into())));
+    std::fs::remove_file(published.join("other.html")).unwrap();
+    assert!(count().py_eq(&Json::Int(0.into())));
+    // A page that cannot be read leaves the counts as they were.
+    std::fs::write(published.join("bad.html"), b"<p>\xff</p>").unwrap();
+    let pins = read_text(root, "scripts/design_baseline.json");
+    assert!(refused(root, &published, &pins).starts_with("'utf-8' codec can't decode byte 0xff"));
 }
 
 /// A rate page's source has no main or JSON-LD, so its digests come from the build.
 #[test]
 fn update_baseline_reads_layout_pages_from_the_build() {
-    if !rendered() {
-        return;
+    let site = site_with_baseline(PAGE_PINS);
+    std::fs::create_dir(site.path().join("_site")).unwrap();
+    std::fs::write(site.path().join("_site/index.html"), RATE_PAGE).unwrap();
+    std::fs::write(site.path().join("index.html"), "---\nlayout: rate\n---\n").unwrap();
+    design::update_baseline(site.path()).unwrap();
+    let expected = pyjson::loads(&format!(
+        r#"{{"protected_main_text":{{"index.html":"{}"}},"protected_main_links":{{"index.html":["/rates/"]}},"json_ld":{{"index.html":["{}"]}}}}"#,
+        site_tools::sha256("Rates"),
+        site_tools::sha256(r#"{"name":"Rates"}"#)
+    ))
+    .unwrap();
+    assert!(expected.py_eq(&baseline(site.path())));
+    let footer_pin = r#"{"protected_text":{"rendered footer":99}}"#;
+    std::fs::write(site.path().join("scripts/design_baseline.json"), footer_pin).unwrap();
+    std::fs::write(
+        site.path().join("_site/index.html"),
+        "<footer>rendered footer</footer>",
+    )
+    .unwrap();
+    design::update_baseline(site.path()).unwrap();
+    assert!(
+        baseline(site.path())
+            .get("protected_text")
+            .unwrap()
+            .get("rendered footer")
+            .unwrap()
+            .py_eq(&Json::Int(1.into()))
+    );
+}
+
+/// Existing and newly discovered JSON-LD must use the values Jekyll publishes.
+#[test]
+fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
+    let site =
+        site_with_baseline(r#"{"json_ld":{"conditional.html":["stale"],"existing.html":[]}}"#);
+    let root = site.path();
+    std::fs::write(root.join("_config.yml"), "title: Prebuilt").unwrap();
+    std::fs::create_dir(root.join("_site")).unwrap();
+    let rendered = r#"<script type="application/ld+json">{"image":"card.png"}</script>"#;
+    std::fs::write(root.join("plain.html"), rendered).unwrap();
+    std::fs::write(root.join("_site/plain.html"), rendered).unwrap();
+    std::fs::write(root.join("draft.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("conditional.html"),
+        format!("---\n---\n{{% if page.show_schema %}}{rendered}{{% endif %}}"),
+    )
+    .unwrap();
+    std::fs::write(root.join("_site/conditional.html"), "").unwrap();
+    std::fs::write(
+        root.join("included.html"),
+        "--- \t\r\n---\r\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::write(root.join("_site/included.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("article.html"),
+        "---\npermalink: /guide/\n---\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::create_dir(root.join("_site/guide")).unwrap();
+    std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
+    std::fs::create_dir(root.join("guide")).unwrap();
+    std::fs::write(root.join("guide/index.html"), "excluded static source").unwrap();
+    std::fs::create_dir_all(root.join("_site/scripts/target")).unwrap();
+    std::fs::write(root.join("_site/scripts/target/report.html"), rendered).unwrap();
+    std::fs::write(
+        root.join("flow.html"),
+        "---\n{permalink: /reference/}\n---\n{% include schema.html %}",
+    )
+    .unwrap();
+    std::fs::create_dir(root.join("_site/reference")).unwrap();
+    std::fs::write(root.join("_site/reference/index.html"), rendered).unwrap();
+    for (name, expression) in [
+        ("existing.html", "{{ site.data.image }}"),
+        ("new.html", "{% if page.image %}card.png{% endif %}"),
+    ] {
+        let source = rendered.replace("card.png", expression);
+        std::fs::write(root.join(name), format!("---\n---\n{source}")).unwrap();
+        std::fs::write(root.join("_site").join(name), rendered).unwrap();
     }
-    let site = copied_site();
-    let rel = "rates/super-guarantee/index.html";
-    let built = site.path().join("_site").join(rel);
-    std::fs::create_dir_all(built.parent().unwrap()).unwrap();
-    std::fs::copy(site.path().join(rel), &built).unwrap();
-    std::fs::write(site.path().join(rel), "---\nlayout: rate\n---\n").unwrap();
-    let committed = baseline(site.path());
-    assert!(design::update_baseline(site.path()).is_ok());
-    let updated = baseline(site.path());
-    for section in ["protected_main_text", "protected_main_links", "json_ld"] {
+    let cli = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(["check_design", "--update-baseline"])
+        .env("SITE_ROOT", root)
+        .env("PATH", root)
+        .output()
+        .unwrap();
+    assert!(
+        cli.status.success(),
+        "{}",
+        String::from_utf8_lossy(&cli.stderr)
+    );
+    let saved = baseline(root);
+    let pins = saved.get("json_ld").unwrap();
+    assert!(
+        pins.get("conditional.html")
+            .unwrap()
+            .py_eq(&Json::Array(vec![]))
+    );
+    assert!(pins.get("article.html").is_none());
+    assert!(pins.get("draft.html").is_none());
+    assert!(pins.get("scripts/target/report.html").is_none());
+    assert!(pins.get("flow.html").is_none());
+    for name in [
+        "existing.html",
+        "new.html",
+        "included.html",
+        "guide/index.html",
+        "reference/index.html",
+    ] {
         assert!(
-            committed
-                .get(section)
-                .and_then(|s| s.get(rel))
+            pins.get(name)
                 .unwrap()
-                .py_eq(updated.get(section).and_then(|s| s.get(rel)).unwrap()),
-            "{section}"
+                .py_eq(pins.get("plain.html").unwrap())
         );
+    }
+    assert!(design::update_baseline(root).is_ok());
+    assert!(saved.py_eq(&baseline(root)));
+    // A fresh build after a static rename contains only the new published path.
+    std::fs::rename(root.join("plain.html"), root.join("renamed.html")).unwrap();
+    std::fs::rename(
+        root.join("_site/plain.html"),
+        root.join("_site/renamed.html"),
+    )
+    .unwrap();
+    assert!(
+        matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("plain.html is missing from build directory '_site'"))
+    );
+    std::fs::write(
+        root.join("scripts/design_baseline.json"),
+        r#"{"json_ld":{}}"#,
+    )
+    .unwrap();
+    assert!(design::update_baseline(root).is_ok());
+    let after_rename = baseline(root);
+    let updated = after_rename.get("json_ld").unwrap();
+    assert!(updated.get("plain.html").is_none());
+    assert!(
+        updated
+            .get("renamed.html")
+            .unwrap()
+            .py_eq(pins.get("plain.html").unwrap())
+    );
+    for unpublished in ["article.html", "draft.html"] {
+        let old = format!(r#"{{"json_ld":{{"{unpublished}":[]}}}}"#);
+        let file = root.join("scripts/design_baseline.json");
+        std::fs::write(&file, &old).unwrap();
+        assert!(
+            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains(&format!("{unpublished} is missing from build directory '_site'")))
+        );
+        assert_eq!(std::fs::read_to_string(file).unwrap(), old);
+    }
+}
+
+#[test]
+fn design_help_identifies_the_rendered_check_and_pin_inputs() {
+    for option in ["--help", "-h"] {
+        let directory = tempfile::tempdir().unwrap();
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+            .env("SITE_ROOT", directory.path())
+            .args(["check_design", option])
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let text = String::from_utf8(output.stdout).unwrap();
+        assert!(text.contains("check_site --offline"));
+        assert!(text.contains("rebuilds the site"));
+        assert!(text.contains("published HTML"));
+        assert!(text.contains("--update-from-build . pins a flattened render"));
+        assert!(text.contains("relative to the site root"));
     }
 }
 
 /// A new layout page's source holds no JSON-LD, so only the build can pin it.
 #[test]
 fn update_baseline_pins_a_new_layout_page_from_the_build() {
-    if !rendered() {
-        return;
-    }
-    let site = copied_site();
+    let site = site_with_baseline(r#"{"json_ld":{}}"#);
     let rel = "rates/a-new-table/index.html";
     let built = site.path().join("_site").join(rel);
     std::fs::create_dir_all(built.parent().unwrap()).unwrap();
@@ -1114,7 +1618,7 @@ fn update_baseline_pins_a_new_layout_page_from_the_build() {
     )
     .unwrap();
     std::fs::write(site.path().join(rel), "---\nlayout: rate\n---\n").unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    design::update_baseline(site.path()).unwrap();
     assert!(
         baseline(site.path())
             .get("json_ld")
@@ -1151,7 +1655,7 @@ fn update_baseline_recounts_text_and_pins_new_pages() {
         }
     }
     std::fs::write(&path, pyjson::dumps(&changed, pyjson::Dump::default())).unwrap();
-    assert!(design::update_baseline(site.path()).is_ok());
+    design::update_published_baseline(site.path(), site.path()).unwrap();
     let refreshed = pyjson::loads(&std::fs::read_to_string(&path).unwrap()).unwrap();
     // The checked tree is rendered, so only the two sections mutated above are compared.
     for key in ["protected_text", "json_ld"] {
