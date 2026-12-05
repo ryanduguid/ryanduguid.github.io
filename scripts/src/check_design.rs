@@ -1924,17 +1924,11 @@ pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBu
     write_baseline(root, Some(published))
 }
 
-fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
-    let path = root.join("scripts").join("design_baseline.json");
-    let mut baseline = pyjson::loads(&crate::read(&path)?)
-        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
-    let Json::Object(sections) = &mut baseline else {
-        return Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(&baseline)
-        )
-        .into());
-    };
+fn refresh_existing_pins(
+    root: &Path,
+    published: Option<&Path>,
+    sections: &mut [(String, Json)],
+) -> Result<(), UpdateError> {
     // Python updates the four digest sections in this order, whatever the file's order.
     for key in [
         "protected_files",
@@ -1977,6 +1971,21 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
             };
         }
     }
+    Ok(())
+}
+
+fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, UpdateError> {
+    let path = root.join("scripts").join("design_baseline.json");
+    let mut baseline = pyjson::loads(&crate::read(&path)?)
+        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
+    let Json::Object(sections) = &mut baseline else {
+        return Err(format!(
+            "AttributeError: '{}' object has no attribute 'get'",
+            type_name(&baseline)
+        )
+        .into());
+    };
+    refresh_existing_pins(root, published, sections)?;
     refresh_page_entries(root, published, sections)?;
     let text = pyjson::dumps(
         &baseline,
