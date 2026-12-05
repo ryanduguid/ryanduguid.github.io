@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 183 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Current release Ozzit v3.11.0, 4 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
+Current release Ozzit v3.11.0, 5 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
 
 Delivery
 
