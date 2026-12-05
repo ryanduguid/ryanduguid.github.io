@@ -627,6 +627,12 @@ also refuses an `llms.txt` URL listed twice or text after an entry's example. Af
 an example or a case it names, run `site-tools build_calculator_examples --write`, then
 build the site and run `build_llms_full --write`.
 
+Any other dollar figure in a calculator's title, lead or description, or in its `llms.txt`
+entry before the example, is a rule figure such as a threshold, cap or fee.
+`scripts/published-figures.test.mjs` binds each to the engine: a value the engine returns
+for one of the page's boundary cases, or a boundary its answer changes at within a cent
+(or a dollar) either side. Adding, changing or removing such a figure needs its binding there.
+
 Keep every link to a live target, keep marketing vocabulary out of visible
 text, regenerate `feed.xml` with `site-tools build_feed --write` after a
 changelog edit, and regenerate `llms-full.txt` with `site-tools build_llms_full
