@@ -8823,7 +8823,8 @@ fn wet_case(rng: &mut Seeded) -> (Value, Value) {
     } else {
         0
     };
-    let tenth = |(numerator, denominator): (u128, u128)| exact_half_up(numerator * 29, denominator * 100);
+    let tenth =
+        |(numerator, denominator): (u128, u128)| exact_half_up(numerator * 29, denominator * 100);
     let mut room = cap.saturating_sub(earlier);
     let (mut tax, mut earned, mut rebate) = (0, 0, 0);
     for d in &dealings {
