@@ -6539,8 +6539,9 @@ test('wine tax and the producer rebate round from the exact dealing value', () =
 
 // The command this page ports, run on the same cases: see the fixture's engine line.
 test('wine equalisation tax agrees with the australian-accounting command on every differential case', () => {
-  const { cases } = JSON.parse(readFileSync(new URL('./wine-equalisation-tax-engine-differential.json', import.meta.url), 'utf8'));
-  assert.ok(cases.length > 250);
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./wine-equalisation-tax-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 5aa5c9164bc755cd1caa4672b542ce1a9eb9c37b \(main\)/);
+  assert.equal(cases.length, 260);
   const f = (v) => (v === null ? null : Number(v).toFixed(2));
   for (const { source, call, amounts, refused } of cases) {
     if (refused) {

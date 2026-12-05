@@ -204,7 +204,7 @@ export function touristRefund(call) {
   ];
   const failingConditions = failing(conditions);
   // Unsettled only when it decides the claim: another failed condition refuses it whatever the $300 reading (the command
-  // refuses before reading the departure facts).
+  // reads the departure facts and the other conditions first, as here).
   if (failingConditions.length === 1 && !met && acquisitionPrice >= 30000n) {
     refuse('tourist_refund.threshold_unsettled', "The items meeting Subdivision 168-A reach $300 only with items exported more than 60 days after acquisition; whether those count towards reg 168-5.04's $300 is not settled by the sources read, so the command does not decide it.");
   }
