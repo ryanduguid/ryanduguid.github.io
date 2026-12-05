@@ -1993,7 +1993,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         say(
-            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Run site-tools build_site before updating pins for layouts or templated JSON-LD.",
+            "Usage: site-tools check_design [--update-baseline]\nRun site-tools check_site --offline to check the rendered site. Before updating pins, run site-tools build_site after editing a page that uses a layout or Liquid, or an include, layout or data file that contributes to it.",
         )?;
         return Ok(0);
     }

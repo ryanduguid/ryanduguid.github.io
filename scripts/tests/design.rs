@@ -1161,6 +1161,8 @@ fn design_help_identifies_the_rendered_check_and_pin_inputs() {
         let text = String::from_utf8(output.stdout).unwrap();
         assert!(text.contains("check_site --offline"));
         assert!(text.contains("build_site"));
+        assert!(text.contains("uses a layout or Liquid"));
+        assert!(text.contains("include, layout or data file"));
     }
 }
 
