@@ -1352,18 +1352,19 @@ fn standalone_markdown_keeps_the_published_json_ld_digest_on_refresh() {
     let root = site.path();
     std::fs::write(root.join("index.md"), "# Guide").unwrap();
     std::fs::create_dir(root.join("_site")).unwrap();
-    std::fs::write(
-        root.join("_site/index.html"),
-        r#"<script type="application/ld+json">{"name":"Guide"}</script>"#,
-    )
-    .unwrap();
-    let expected = Json::Array(vec![Json::Str(site_tools::sha256(r#"{"name":"Guide"}"#))]);
     for suffix in ["md", "mkd", "mkdn", "mkdown", "markdown"] {
         let source = root.join(format!("index.{suffix}"));
         if suffix != "md" {
             std::fs::rename(root.join("index.md"), &source).unwrap();
         }
-        for _ in 0..2 {
+        for revision in ["first", "second"] {
+            let json = format!(r#"{{"name":"{suffix}-{revision}"}}"#);
+            std::fs::write(
+                root.join("_site/index.html"),
+                format!(r#"<script type="application/ld+json">{json}</script>"#),
+            )
+            .unwrap();
+            let expected = Json::Array(vec![Json::Str(site_tools::sha256(&json))]);
             design::update_baseline(root).unwrap();
             assert!(
                 baseline(root)
@@ -1417,7 +1418,12 @@ fn generated_pages_require_the_completed_render_for_counts_and_structured_data()
                 .get("generated.html")
                 .is_none()
         );
-        for _ in 0..2 {
+        for json in [json, r#"{"name":"Changed after discovery"}"#] {
+            std::fs::write(
+                built.join("generated.html"),
+                format!(r#"<p>footer</p><script type="application/ld+json">{json}</script>"#),
+            )
+            .unwrap();
             design::update_published_baseline(root, &built).unwrap();
             let after = baseline(root);
             assert!(
@@ -1438,6 +1444,112 @@ fn generated_pages_require_the_completed_render_for_counts_and_structured_data()
             );
         }
     }
+}
+
+#[test]
+fn standalone_colliding_routes_need_an_explicit_render() {
+    let pins = r#"{"protected_text":{"footer":7},"json_ld":{}}"#;
+    for second_source in ["guide.html", "guide.markdown"] {
+        let site = site_with_baseline(pins);
+        let root = site.path();
+        let build = root.join("_site");
+        std::fs::create_dir(&build).unwrap();
+        std::fs::write(root.join("guide.md"), "# Guide").unwrap();
+        std::fs::write(
+            root.join(second_source),
+            r#"<p>footer</p><script type="application/ld+json">{"from":"literal"}</script>"#,
+        )
+        .unwrap();
+        let json = r#"{"from":"rendered"}"#;
+        std::fs::write(
+            build.join("guide.html"),
+            format!(r#"<p>footer footer</p><script type="application/ld+json">{json}</script>"#),
+        )
+        .unwrap();
+        let before = baseline(root);
+        design::update_baseline(root).unwrap();
+        assert!(before.py_eq(&baseline(root)));
+        design::update_published_baseline(root, &build).unwrap();
+        let resolved = baseline(root);
+        assert!(
+            resolved
+                .get("protected_text")
+                .unwrap()
+                .get("footer")
+                .unwrap()
+                .py_eq(&Json::Int(2.into()))
+        );
+        assert!(
+            resolved
+                .get("json_ld")
+                .unwrap()
+                .get("guide.html")
+                .unwrap()
+                .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(json))]))
+        );
+        assert!(
+            matches!(design::update_baseline(root), Err(design::UpdateError::Raised(message)) if message.contains("--update-from-build"))
+        );
+        assert!(resolved.py_eq(&baseline(root)));
+    }
+}
+
+#[test]
+fn standalone_deleted_htm_pin_cannot_use_a_markdown_sibling() {
+    let site = site_with_baseline(r#"{"json_ld":{"guide.htm":["original"]}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    std::fs::create_dir(&build).unwrap();
+    std::fs::write(build.join("guide.htm"), "<p>Old published file</p>").unwrap();
+    std::fs::write(root.join("guide.md"), "# Different route").unwrap();
+    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
+    assert!(design::update_baseline(root).is_err());
+    assert_eq!(
+        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
+        before
+    );
+}
+
+#[test]
+fn standalone_unreadable_build_inventory_preserves_the_baseline() {
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
+    let root = site.path();
+    std::fs::write(root.join("guide.html"), "<p>footer</p>").unwrap();
+    std::fs::write(root.join("_site"), "not a directory").unwrap();
+    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
+    assert!(design::update_baseline(root).is_err());
+    assert_eq!(
+        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
+        before
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn published_partial_directory_listings_cannot_overwrite_counts() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    let site = site_with_baseline(r#"{"protected_text":{"footer":7}}"#);
+    let root = site.path();
+    let build = root.join("_site");
+    let child = build.join("child");
+    std::fs::create_dir_all(&child).unwrap();
+    std::fs::write(build.join("guide.html"), "<p>footer</p>").unwrap();
+    std::fs::write(child.join("saved.html"), "<p>footer</p>").unwrap();
+    let before = std::fs::read(root.join("scripts/design_baseline.json")).unwrap();
+    let original = std::fs::metadata(&child).unwrap().permissions();
+    std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0)).unwrap();
+    // Privileged CI users can still read mode 000. A looping public link gives
+    // them a deterministic failure inspecting an entry of the same inventory.
+    if std::fs::read_dir(&child).is_ok() {
+        symlink("loop.html", child.join("loop.html")).unwrap();
+    }
+    let attempted = design::update_published_baseline(root, &build);
+    std::fs::set_permissions(&child, original).unwrap();
+    assert!(attempted.is_err());
+    assert_eq!(
+        std::fs::read(root.join("scripts/design_baseline.json")).unwrap(),
+        before
+    );
 }
 
 #[test]

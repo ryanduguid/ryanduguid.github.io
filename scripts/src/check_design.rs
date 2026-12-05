@@ -11,6 +11,7 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -1875,6 +1876,7 @@ fn rendered_page(
     root: &Path,
     published: Option<&Path>,
     rel: &str,
+    pages: &BTreeMap<PathBuf, usize>,
 ) -> Result<(PathBuf, String), String> {
     if let Some(destination) = published {
         let built = destination.join(rel);
@@ -1893,7 +1895,12 @@ fn rendered_page(
         ));
     }
     let source = site_path(root, rel);
-    if !source.is_file() && markdown_source(root, &source) {
+    if pages.get(&source).is_some_and(|sources| *sources > 1) {
+        return Err(format!(
+            "Multiple source files publish {rel}. Use --update-from-build with the completed render."
+        ));
+    }
+    if !source.is_file() && pages.contains_key(&source) {
         let built = root.join("_site").join(rel);
         return crate::read(&built).map(|html| (built, html));
     }
@@ -1931,6 +1938,7 @@ pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBu
 fn refresh_existing_pins(
     root: &Path,
     published: Option<&Path>,
+    pages: &BTreeMap<PathBuf, usize>,
     sections: &mut [(String, Json)],
 ) -> Result<(), UpdateError> {
     // Python updates the four digest sections in this order, whatever the file's order.
@@ -1951,7 +1959,7 @@ fn refresh_existing_pins(
                 *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
                 continue;
             }
-            let (file, html) = rendered_page(root, published, rel)?;
+            let (file, html) = rendered_page(root, published, rel, pages)?;
             *entry = match key {
                 "protected_main_text" | "protected_main_links" => {
                     let main = main_region(&html).ok_or_else(|| {
@@ -1989,8 +1997,16 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
         )
         .into());
     };
-    refresh_existing_pins(root, published, sections)?;
-    refresh_page_entries(root, published, sections)?;
+    let pages = if let Some(build) = published {
+        baseline_pages(build)?
+            .into_iter()
+            .map(|file| (file, 1))
+            .collect()
+    } else {
+        standalone_pages(root)?
+    };
+    refresh_existing_pins(root, published, &pages, sections)?;
+    refresh_page_entries(root, published, &pages, sections)?;
     let text = pyjson::dumps(
         &baseline,
         Dump {
@@ -2009,29 +2025,23 @@ fn write_baseline(root: &Path, published: Option<&Path>) -> Result<PathBuf, Upda
 fn refresh_page_entries(
     root: &Path,
     published: Option<&Path>,
+    pages: &BTreeMap<PathBuf, usize>,
     sections: &mut [(String, Json)],
 ) -> Result<(), UpdateError> {
     let tree = published.unwrap_or(root);
-    let pages = if published.is_some() {
-        baseline_pages(tree)
-    } else {
-        standalone_pages(root)
-    };
     let build = root.join("_site");
     if sections
         .iter()
         .any(|(key, value)| key == "protected_text" && matches!(value, Json::Object(_)))
-        && let Some(texts) = text_for_recount(root, published.is_some(), &pages)?
+        && let Some(texts) = text_for_recount(root, published.is_some(), pages)?
     {
         refresh_text_counts(sections, &texts);
     }
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        for page in pages {
-            let rel = core::rel(&page, tree);
-            if published.is_none()
-                && !page.is_file()
-                && markdown_source(root, &page)
-                && !build.join(&rel).is_file()
+        for (page, origins) in pages {
+            let rel = core::rel(page, tree);
+            if *origins > 1
+                || (published.is_none() && !page.is_file() && !build.join(&rel).is_file())
             {
                 continue;
             }
@@ -2041,7 +2051,7 @@ fn refresh_page_entries(
             {
                 continue;
             }
-            let (path, html) = rendered_page(root, published, &rel)?;
+            let (path, html) = rendered_page(root, published, &rel, pages)?;
             let (values, parse_failures) = json_ld_in_html(&path, &html);
             if !parse_failures.is_empty() {
                 return Err(UpdateError::Exit(parse_failures.join("; ")));
@@ -2061,55 +2071,43 @@ fn refresh_page_entries(
     Ok(())
 }
 
-fn baseline_pages(tree: &Path) -> Vec<PathBuf> {
-    let target = tree.join("scripts/target");
-    core::html_files(tree)
-        .into_iter()
-        .filter(|page| page.is_file() && !page.starts_with(&target))
-        .collect()
+fn baseline_pages(tree: &Path) -> Result<Vec<PathBuf>, String> {
+    core::checked_public_files(tree, |name| crate::glob_suffix(name, ".html"))
 }
 
 const MARKDOWN_SUFFIXES: &[&str] = &[".md", ".markdown", ".mkd", ".mkdn", ".mkdown"];
 
-fn standalone_markdown(root: &Path, file: &Path) -> bool {
-    file.is_file() && !root.join("_site").join(core::rel(file, root)).is_file()
-}
-
-fn markdown_source(root: &Path, page: &Path) -> bool {
-    MARKDOWN_SUFFIXES
-        .iter()
-        .any(|suffix| standalone_markdown(root, &page.with_extension(&suffix[1..])))
-}
-
-fn standalone_pages(root: &Path) -> Vec<PathBuf> {
-    let target = root.join("scripts/target");
-    let mut pages: Vec<_> = core::public_files(
-        root,
-        |name| {
-            crate::glob_suffix(name, ".html")
-                || MARKDOWN_SUFFIXES
-                    .iter()
-                    .any(|suffix| crate::glob_suffix(name, suffix))
-        },
-        &mut |_| {},
-    )
-    .into_iter()
-    .filter(|file| file.is_file() && !file.starts_with(&target))
-    .filter_map(|file| {
-        let page = file.with_extension("html");
-        let name = page.file_name()?.to_string_lossy();
-        if name.starts_with("google") && name.ends_with(".html") {
-            return None;
-        }
-        if page != file && !standalone_markdown(root, &file) {
-            return None;
-        }
-        Some(page)
-    })
-    .collect();
-    pages.sort();
-    pages.dedup();
-    pages
+fn standalone_pages(root: &Path) -> Result<BTreeMap<PathBuf, usize>, String> {
+    let build = root.join("_site");
+    let mut pages = BTreeMap::new();
+    for file in core::checked_public_files(root, |name| {
+        crate::glob_suffix(name, ".html")
+            || MARKDOWN_SUFFIXES
+                .iter()
+                .any(|suffix| crate::glob_suffix(name, suffix))
+    })? {
+        let name = file
+            .file_name()
+            .expect("a listed entry has a name")
+            .to_string_lossy();
+        let page = if crate::glob_suffix(&name, ".html") {
+            file
+        } else {
+            if name.starts_with("google") {
+                continue;
+            }
+            let download = build.join(core::rel(&file, root));
+            match std::fs::metadata(&download) {
+                Ok(stat) if stat.is_file() => continue,
+                Ok(_) => {}
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => return Err(format!("Cannot inspect {}: {e}", download.display())),
+            }
+            file.with_extension("html")
+        };
+        *pages.entry(page).or_default() += 1;
+    }
+    Ok(pages)
 }
 
 /// A standalone source can identify its own routes. Only an explicitly
@@ -2117,11 +2115,11 @@ fn standalone_pages(root: &Path) -> Vec<PathBuf> {
 fn text_for_recount(
     root: &Path,
     published: bool,
-    pages: &[PathBuf],
+    pages: &BTreeMap<PathBuf, usize>,
 ) -> Result<Option<Vec<String>>, String> {
     if published {
         return pages
-            .iter()
+            .keys()
             .map(|file| crate::read(file).map(|html| core::raw_text(&html)))
             .collect::<Result<Vec<_>, _>>()
             .map(Some);
@@ -2129,7 +2127,10 @@ fn text_for_recount(
     let mut texts = Vec::new();
     let build = root.join("_site");
     let mut counted = std::collections::HashSet::new();
-    for page in pages {
+    for (page, origins) in pages {
+        if *origins > 1 {
+            return Ok(None);
+        }
         let built = build.join(core::rel(page, root));
         counted.insert(built.clone());
         if page.is_file() {
@@ -2144,9 +2145,12 @@ fn text_for_recount(
         }
         texts.push(core::raw_text(&crate::read(&built)?));
     }
-    if baseline_pages(&build)
-        .iter()
-        .any(|file| !counted.contains(file))
+    if build
+        .try_exists()
+        .map_err(|e| format!("Cannot inspect {}: {e}", build.display()))?
+        && baseline_pages(&build)?
+            .iter()
+            .any(|file| !counted.contains(file))
     {
         return Ok(None);
     }
