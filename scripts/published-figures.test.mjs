@@ -211,8 +211,9 @@ const FIGURES = {
     3000: [/up to #/, value('government-super', 2, 'amounts.spouse_contribution_limit')],
     37000: [/taxable income of #/, edge('government-super', 11, 'taxable_income', 'below',
       { holds: positive('amounts.listo'), patch: { assessable_income: '50000' }, step: 1 })],
-    40000: [/income under #/, edge('government-super', 2, 'spouse_assessable_income', 'above',
-      { holds: positive('amounts.spouse_contribution_limit'), step: 1 })],
+    // Both the spouse's income test and the taper of the limit end at the figure.
+    40000: [/income under #/, both(...['spouse_contribution_offset', 'spouse_contribution_limit'].map((amount) =>
+      edge('government-super', 2, 'spouse_assessable_income', 'above', { holds: positive(`amounts.${amount}`), step: 1 })))],
   },
   // The 2026 rule starts on 1 July 2026 with the $20,000 limit the 2023-24 to 2025-26 rule had.
   'instant-asset-write-off': {
@@ -591,10 +592,11 @@ test('an engine applying a threshold a cent from the page\'s fails', () => {
     ['division-296 $10000000: the engine does not apply it (false)']);
 });
 
-test('an engine whose calculation applies another figure fails, though its stated rates still echo the page\'s', async () => {
+test('an engine whose calculation applies another figure fails, though its result still shows the page\'s elsewhere', async () => {
   for (const [id, name, from, to, figure] of [['smsf-tax', 'smsfTax', 'LEVY = 259n', 'LEVY = 260n', 259],
     ['prepayments', 'prepayments', 'EXCLUDED_BELOW = 100000n', 'EXCLUDED_BELOW = 100100n', 1000],
-    ['trading-stock', 'tradingStock', 'LIMIT = 500000n', 'LIMIT = 500100n', 5000]]) {
+    ['trading-stock', 'tradingStock', 'LIMIT = 500000n', 'LIMIT = 500100n', 5000],
+    ['government-super', 'governmentSuperAmounts', 'SPOUSE_LIMIT = 40000n', 'SPOUSE_LIMIT = 39999n', 40000]]) {
     assert.deepEqual(withFault(engines, id, await mutant(id, name, from, to)),
       [`${id} $${figure}: the engine does not apply it (false)`], id);
   }
