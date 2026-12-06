@@ -429,6 +429,8 @@ fn wrong_or_missing_counts_are_reported() {
     let lambdas = named - tables;
     let page = std::fs::read_to_string(repository().join(COUNT_PAGES[0])).unwrap();
     let llms = std::fs::read_to_string(repository().join("llms.txt")).unwrap();
+    let about = std::fs::read_to_string(repository().join("about/index.html")).unwrap();
+    let release = tag();
     let help_tables = regex::Regex::new(r"\d+ help tables").unwrap();
     let cases = [
         (
@@ -454,6 +456,38 @@ fn wrong_or_missing_counts_are_reported() {
             "llms.txt",
             llms.replace(&format!("{lambdas} native LAMBDA"), "1 native LAMBDA"),
             &format!("llms.txt: states [1, {lambdas}] LAMBDA functions"),
+        ),
+        (
+            "about page",
+            "about/index.html",
+            about.replace(&format!("{lambdas} Excel LAMBDA"), "165 Excel LAMBDA"),
+            &format!("about/index.html: states [165, {lambdas}] LAMBDA functions"),
+        ),
+        (
+            "hyphenated count",
+            "about/index.html",
+            about.replace(
+                "the Ozzit Excel library",
+                "the 165-function Ozzit Excel library",
+            ),
+            &format!("about/index.html: states [165, {lambdas}] LAMBDA functions"),
+        ),
+        (
+            "other release linked",
+            "about/index.html",
+            about.replace(
+                &format!("releases/tag/{release}\""),
+                "releases/tag/v3.9.0\"",
+            ),
+            &format!(
+                "about/index.html: names Ozzit release v3.9.0; the record documents {release}"
+            ),
+        ),
+        (
+            "other release labelled",
+            "about/index.html",
+            about.replace(&format!(">{release}</a>"), ">v3.9.0</a>"),
+            "about/index.html: names Ozzit release v3.9.0",
         ),
     ];
     for (label, rel, changed, message) in cases {
