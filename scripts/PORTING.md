@@ -11,18 +11,17 @@
 - `mutation_check` ([`scripts/src/mutation_check.rs`](src/mutation_check.rs), tested in [`src/mutation_check/tests/mod.rs`](src/mutation_check/tests/mod.rs)), formerly `scripts/mutation-check.mjs`:
   - The mutation table, controls, shared paths and test files are data in [`src/mutation_check/table.json`](src/mutation_check/table.json), one mutation a line in the script's order. The runner, TAP reading, test targeting and worker queue are ported; Node still runs the engine tests.
   - Parity: on the same tree both runs gave every one of the 1,851 mutations the same verdict and wrote the same lines. Each case of the retired `mutation-check.test.mjs` has a Rust test of the same name.
+- `.github/ci/check_gates.py` is retired: the `checks-gates` job downloads the released `release-policy` 0.9.0 binary, checks its SHA-256 against the pin in `.github/workflows/checks.yml` and runs `release-policy check-gates`, which takes the same arguments. On this workflow both gave the same result for the full job list, a job left out of `needs`, a failed job and a pull request that renames the workflow.
 
 ## Retained non-Rust scripts and constraint classifications
 
 Constraint numbering follows the repository implementation standard:
 - Constraint 1: host accepts only another language (browser runtime, Cloudflare Worker, browser automation hooks, Windows COM automation).
 - Constraint 2: required library or platform integration lacks adequate Rust support (headless Chromium automation via Playwright/Puppeteer, `wrangler`).
-- Constraint 3: must run without a build step on machines that may lack Rust (GitHub Actions bootstrap gate).
 - Constraint 5: existing project stack for its extensions and fixes.
 
 | Path | Language / runtime | Constraint | Reason retained |
 | --- | --- | --- | --- |
-| `.github/ci/check_gates.py` | Python 3 | 3, 5 | Shared CI gate script executed directly by `.github/workflows/checks.yml` (`checks-gates`) before or without a Rust build step. |
 | `scripts/*.test.mjs` | Node 24 ESM | 1, 2 | Import the browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines; `site-tools mutation_check` runs them against mutated copies. |
 | `scripts/render-social-cards.mjs` (+ `scripts/capture-social-cards.spec.mjs`) | Node 24 / Playwright | 1, 2 | Renders SVG social-card templates to PNG using headless Chromium via `@playwright/test`. |
 | `scripts/capture-coal-lsl-proof.mjs` (+ `scripts/capture-coal-lsl-proof.spec.mjs`, `scripts/coal-lsl-proof-fixture.mjs`) | Node 24 / Playwright | 1, 2 | Drives interactive DOM calculation and captures WebP proof screenshots in headless Chromium via `@playwright/test`. |
