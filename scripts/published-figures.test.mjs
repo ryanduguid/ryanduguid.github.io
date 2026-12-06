@@ -63,7 +63,7 @@ const yearLabel = (year) => `${year}-${String((year + 1) % 100).padStart(2, '0')
 const formYear = (slug) => Object.fromEntries([...read(`_includes/calculators/${slug}.html`).match(/<form [^>]*>/)[0]
   .matchAll(/ data-([\w-]+)="([^"]*)"/g)].map(([, name, given]) => [name.replace(/-(\w)/g, (_, c) => c.toUpperCase()), given]));
 /** Form parameters a test puts in place of the page's, by page. */
-const forms = {};
+const forms = new Map();
 /** The income year an engine input is for: its `year`, or its first date's. */
 const incomeYear = (input) => {
   const given = input.year ?? Object.values(input).find((v) => /^\d{4}-\d\d-\d\d$/.test(v));
@@ -101,7 +101,7 @@ const run = (slug, row, patch = {}) => {
   if (moved) call[0] = move(call[0], moved);
   let year = incomeYear(call[0]);
   if (call[1]) {
-    const page = { ...formYear(slug), ...forms[slug] };
+    const page = { ...formYear(slug), ...forms.get(slug) };
     const keys = Object.keys(call[1]).filter((key) => key in page);
     assert.ok(keys.length, `${slug}: its form passes none of the engine's year parameters`);
     for (const key of keys) call[1][key] = page[key];
@@ -255,7 +255,7 @@ function pages() {
     }));
 }
 
-const FIGURE = /\$(\d[\d,]*)(\.\d+)?(?: (thousand|million|billion))?/g;
+const FIGURE = /\$(\d[\d,]*)(\.\d\d|\.\d)?(?: (thousand|million|billion))?/g;
 const UNITS = { thousand: 1e3, million: 1e6, billion: 1e9 };
 const amount = ([, whole, decimals = '', unit]) => Number(whole.replaceAll(',', '') + decimals) * (UNITS[unit] ?? 1);
 /** The dollar figures in `text`, as numbers: `$3 million` is 3000000. */
@@ -411,11 +411,11 @@ const inventory = (list) => list.map(({ id, text }) => [id, [...new Set(text.fla
 const faults = (list) => problems(list).wrong.map((fault) => fault.replace(/: '.*'$/, ''));
 /** What is wrong with the published pages whilst page `id`'s form passes its engine `given` parameters. */
 function withForm(id, given) {
-  forms[id] = given;
+  forms.set(id, given);
   try {
     return faults(pages());
   } finally {
-    delete forms[id];
+    forms.delete(id);
   }
 }
 
