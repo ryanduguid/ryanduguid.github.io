@@ -1663,20 +1663,59 @@ fn the_system_host_reads_the_environment_the_sydney_date_and_builds() {
     assert!(System.build_site(root.path()).is_err());
 }
 
-#[test]
-fn the_command_without_a_site_root_exits_2() {
-    let dir = tempfile::tempdir().unwrap();
-    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+const NO_SITE_ROOT: &str =
+    "Cannot locate the site root (_config.yml beside scripts/Cargo.toml); set SITE_ROOT\n";
+
+fn stamp_from(cwd: &Path) -> std::process::Output {
+    std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("stamp_source_freshness")
         .env_remove("SITE_ROOT")
-        .current_dir(dir.path())
+        .current_dir(cwd)
         .output()
-        .unwrap();
+        .unwrap()
+}
+
+fn assert_no_site_root(cwd: &Path) {
+    let output = stamp_from(cwd);
     assert_eq!(output.status.code(), Some(2));
-    assert_eq!(
-        String::from_utf8_lossy(&output.stderr),
-        "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT\n"
-    );
+    assert_eq!(String::from_utf8_lossy(&output.stderr), NO_SITE_ROOT);
+}
+
+#[test]
+fn the_command_without_a_site_root_exits_2() {
+    assert_no_site_root(tempfile::tempdir().unwrap().path());
+}
+
+#[test]
+fn a_bare_scripts_folder_does_not_make_a_site_root() {
+    // A home folder often holds an unrelated scripts folder.
+    let home = tempfile::tempdir().unwrap();
+    std::fs::create_dir(home.path().join("scripts")).unwrap();
+    let nested = home.path().join("work");
+    std::fs::create_dir(&nested).unwrap();
+    assert_no_site_root(&nested);
+}
+
+#[test]
+fn a_jekyll_config_without_the_tools_crate_is_not_a_site_root() {
+    let other = tempfile::tempdir().unwrap();
+    std::fs::write(other.path().join("_config.yml"), "").unwrap();
+    assert_no_site_root(other.path());
+}
+
+#[test]
+fn the_site_root_is_found_from_a_nested_folder() {
+    let site = tempfile::tempdir().unwrap();
+    std::fs::write(site.path().join("_config.yml"), "").unwrap();
+    std::fs::create_dir(site.path().join("scripts")).unwrap();
+    std::fs::write(site.path().join("scripts/Cargo.toml"), "").unwrap();
+    let nested = site.path().join("scripts/src");
+    std::fs::create_dir(&nested).unwrap();
+    let output = stamp_from(&nested);
+    assert_eq!(output.status.code(), Some(2));
+    let name = site.path().file_name().unwrap().to_string_lossy();
+    let stderr = String::from_utf8_lossy(&output.stderr).replace('\\', "/");
+    assert!(stderr.contains(&format!("{name}/tools/index.html")), "{stderr}");
 }
 
 #[cfg(unix)]
