@@ -519,6 +519,8 @@ fhss:
     url: /tools/business-calculators/transfer-duty/
   - label: Concessional catch-up calculator
     url: /tools/individual-tax/concessional-catch-up/
+  - label: NSW stamp duty calculator (HomeReady)
+    url: https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
 government-super:
   - label: Concessional catch-up calculator
     url: /tools/individual-tax/concessional-catch-up/
