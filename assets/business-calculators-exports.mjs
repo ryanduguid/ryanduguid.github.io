@@ -15,7 +15,7 @@ export { psiDetermination, psiDeterminationResult } from './psi-determination.mj
 export { CPI, capitalGain, cgtEventOf, cgtResult, indexationFactor } from './cgt.mjs';
 export { cgtParcels } from './cgt-parcels.mjs';
 export { cgtParcelsResult, parcelsInput } from './cgt-parcels-page.mjs';
-export { CALENDAR_END, NON_BUSINESS_WEEKDAYS, compoundedEarnings, paydaySuperDue, paydaySuperCharge, quarterlySgCharge, sgcPaydayResult }
+export { CALENDAR_END, NON_BUSINESS_WEEKDAYS, UNRESOLVED_DAYS, compoundedEarnings, paydaySuperDue, paydaySuperCharge, quarterlySgCharge, sgcPaydayResult }
   from './sgc-payday.mjs';
 export { CASHFLOW_QUARTERS, cashflowInputsText, paydayCashflow, paydayCashflowResult } from './payday-cashflow.mjs';
 export { LSL_ACTS, LSL_REASONS, longServiceLeave, longServiceLeaveResult, lslReasonText } from './long-service-leave.mjs';

@@ -461,8 +461,8 @@ fn payday_business_days_csv_matches_the_calendar_copy() {
     let Json::Array(days) = get(&calendar, "non_business_days") else {
         panic!("non_business_days must be a list");
     };
-    let Json::Array(unknown) = get(&calendar, "unresolved_part_days") else {
-        panic!("unresolved_part_days must be a list");
+    let Json::Array(unknown) = get(&calendar, "unresolved_days") else {
+        panic!("unresolved_days must be a list");
     };
     let holidays: Vec<_> = days
         .iter()
@@ -485,15 +485,15 @@ fn payday_business_days_csv_matches_the_calendar_copy() {
         let part_day = unknown.iter().find(|day| text_of(get(day, "date")) == iso);
         let weekend = date.weekday().to_monday_one_offset() > 5;
         let (status, reason) = if weekend {
-            ("NON_BUSINESS", "WEEKEND")
+            ("NON_BUSINESS", "WEEKEND".to_string())
         } else if let Some(day) = full_day {
             visible_holidays.push((date, day));
-            ("NON_BUSINESS", "FULL_DAY_PUBLIC_HOLIDAY")
-        } else if part_day.is_some() {
+            ("NON_BUSINESS", "FULL_DAY_PUBLIC_HOLIDAY".to_string())
+        } else if let Some(day) = part_day {
             unknown_dates.push(iso.clone());
-            ("UNKNOWN", "PART_DAY_UNRESOLVED")
+            ("UNKNOWN", text_of(get(day, "reason")))
         } else {
-            ("BUSINESS", "")
+            ("BUSINESS", String::new())
         };
         assert_eq!(field(record, "status"), status, "{iso}");
         assert_eq!(field(record, "reason"), reason, "{iso}");
@@ -516,7 +516,10 @@ fn payday_business_days_csv_matches_the_calendar_copy() {
         date = date.tomorrow().unwrap();
     }
     assert_eq!(date, until.tomorrow().unwrap(), "complete daily coverage");
-    assert_eq!(unknown_dates, ["2026-12-24", "2026-12-31"]);
+    assert_eq!(
+        unknown_dates,
+        ["2026-09-28", "2026-11-03", "2026-12-24", "2026-12-31"]
+    );
 
     if !rendered() {
         return;
