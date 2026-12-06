@@ -469,6 +469,7 @@ async function mutant(file, name, from, to) {
   // A data: module resolves no relative import, so each becomes the file's URL.
   const code = source.replace(from, to)
     .replace(/from '\.\/([\w-]+\.mjs)'/g, (_, imported) => `from '${new URL(`../assets/${imported}`, import.meta.url)}'`);
+  // eslint-disable-next-line no-unsanitized/method -- the module is this repository's own engine with one constant changed
   return (await import(`data:text/javascript,${encodeURIComponent(code)}`))[name];
 }
 
