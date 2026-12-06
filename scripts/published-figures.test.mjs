@@ -278,9 +278,11 @@ function pages() {
   const entries = read('llms.txt').split('\n');
   return [['calculator_cases', 'business-calculators/'], ['individual_tax_cases', 'individual-tax/'], ['tool_calculator_cases', '']]
     .flatMap(([file, section]) => Object.keys(JSON.parse(read(`_data/${file}.json`))).map((id) => {
-      const text = stated(read(`tools/${section}${id}/index.html`));
-      // A standalone tool page has no front matter lead, and one of them no lead at all.
-      assert.ok(text.length >= (section ? 4 : 3), `tools/${section}${id}/index.html: title, heading, lead and description`);
+      const html = read(`tools/${section}${id}/index.html`);
+      const text = stated(html);
+      // A standalone tool page has no front matter, and one of them no lead at all.
+      assert.ok(text.length >= (section || html.includes('<p class="lead-note">') ? 4 : 3),
+        `tools/${section}${id}/index.html: title, heading, lead and description`);
       const line = entries.findLast((entry) => entry.includes(`](https://duguid.com.au/tools/${section}${id}/): `));
       const example = ` ${EXAMPLES[id]}`;
       assert.ok(line?.endsWith(example), `llms.txt: no entry ending in the worked example for ${id}`);
