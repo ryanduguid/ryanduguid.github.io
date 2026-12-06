@@ -638,6 +638,22 @@ fn main_with_passes_when_every_mutation_is_caught_and_fails_a_control_that_is_ca
 }
 
 #[test]
+fn main_with_reports_a_find_that_occurs_twice_as_stale() {
+    let (root, table) = site(vec![], vec![mutation("(a, b)", "(b, a)")]);
+    assert_eq!(ENGINE.matches("(a, b)").count(), 2);
+    let (code, out) = check_site(&table, root.path(), &fake(false), "1");
+    assert_eq!(code, Ok(1));
+    assert!(out.contains("STALE "), "{out}");
+    assert!(
+        out.ends_with(
+            "mutation check: 1 of 1 need attention
+"
+        ),
+        "{out}"
+    );
+}
+
+#[test]
 fn main_with_stops_on_a_failing_baseline_a_runner_error_or_bad_settings() {
     let (root, table) = site(vec![], vec![mutation("a + b", "CAUGHT")]);
     assert_eq!(
@@ -649,10 +665,10 @@ fn main_with_stops_on_a_failing_baseline_a_runner_error_or_bad_settings() {
         check_site(&table, root.path(), &fake(false), "1").0,
         Err("node: cannot start".into())
     );
-    assert!(
-        check_site(&table, root.path(), &fake(false), "none")
-            .0
-            .is_err()
+    let (root, table) = site(vec![], vec![mutation("a + b", "CAUGHT")]);
+    assert_eq!(
+        check_site(&table, root.path(), &fake(false), "none").0,
+        Err("MUTATION_WORKERS must be a positive integer, got \"none\"".into())
     );
     let empty = tempfile::tempdir().unwrap();
     let error = check_site(&table, empty.path(), &fake(false), "1")
