@@ -558,8 +558,7 @@ const BAS_AGENT_SOURCE: &str = "https://www.ato.gov.au/tax-and-super-professiona
 const BAS_WEEKENDS_SOURCE: &str = "https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays";
 const QLD_HOLIDAYS: &str = "https://www.qld.gov.au/recreation/travel/holidays/public";
 const NT_HOLIDAYS: &str = "https://nt.gov.au/nt-public-holidays";
-const WA_HOLIDAYS: &str =
-    "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia";
+const WA_HOLIDAYS: &str = "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia";
 const BAS_HOLIDAYS: &str = "tools/bas-due-dates/public-holidays-2026-27.csv";
 /// The public holiday table's checked range: a derived date past its end is a refusal.
 const BAS_HOLIDAYS_FROM: &str = "2026-07-01";
@@ -594,20 +593,34 @@ fn bas_holidays(csv: &str) -> Vec<(Day, String, String, bool)> {
             let date = parse(field(record, "date"));
             let place = field(record, "state_or_territory");
             assert!(range.contains(&date), "{date} is outside the table's range");
-            assert!(date.weekday().to_monday_one_offset() <= 5, "{date} is a weekend");
-            assert!(STATES.iter().any(|(code, _)| *code == place), "{date}: {place}");
+            assert!(
+                date.weekday().to_monday_one_offset() <= 5,
+                "{date} is a weekend"
+            );
+            assert!(
+                STATES.iter().any(|(code, _)| *code == place),
+                "{date}: {place}"
+            );
             let source = field(record, "source");
             assert!(
                 [BAS_WEEKENDS_SOURCE, QLD_HOLIDAYS, NT_HOLIDAYS].contains(&source),
                 "{date}: {source}"
             );
-            assert!(site_tools::iso_day(field(record, "checked_at")).is_some(), "{date}");
+            assert!(
+                site_tools::iso_day(field(record, "checked_at")).is_some(),
+                "{date}"
+            );
             let whole = match field(record, "scope") {
                 "whole" => true,
                 "part" => false,
                 other => panic!("{date}: scope must be whole or part, not {other}"),
             };
-            (date, place.to_owned(), field(record, "name").to_owned(), whole)
+            (
+                date,
+                place.to_owned(),
+                field(record, "name").to_owned(),
+                whole,
+            )
         })
         .collect();
     assert!(rows.is_sorted_by_key(|row| row.0), "rows in date order");
@@ -643,19 +656,26 @@ fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
     let whole: Vec<Day> = rows.iter().filter(|r| r.3).map(|r| r.0).collect();
     let parse = |date: &str| site_tools::iso_day(date).unwrap();
     let until = parse(BAS_HOLIDAYS_UNTIL);
-    let next = |date: &str| bas_business_day(parse(date), &whole, until).map(|(d, _)| d.to_string());
+    let next =
+        |date: &str| bas_business_day(parse(date), &whole, until).map(|(d, _)| d.to_string());
     // Saturday 21 November 2026 moves to Monday 23 November.
     assert_eq!(next("2026-11-21").as_deref(), Some("2026-11-23"));
     // Quarter 2: Sunday 28 February 2027, then Labour Day throughout WA on Monday 1 March.
     assert!(rows.contains(&(parse("2027-03-01"), "WA".into(), "Labour Day".into(), true)));
     assert_eq!(next("2027-02-28").as_deref(), Some("2027-03-02"));
     // The Royal Queensland Show holiday covers only the Brisbane area, so it moves nothing.
-    assert!(rows.iter().any(|r| r.0 == parse("2027-08-11") && r.1 == "QLD" && !r.3));
+    assert!(
+        rows.iter()
+            .any(|r| r.0 == parse("2027-08-11") && r.1 == "QLD" && !r.3)
+    );
     assert_eq!(next("2027-08-11").as_deref(), Some("2027-08-11"));
     // The table's last day still counts; the day after it, or a walk past it, does not.
     assert_eq!(next("2027-08-31").as_deref(), Some("2027-08-31"));
     assert_eq!(next("2027-09-01"), None);
-    assert_eq!(bas_business_day(parse("2027-08-28"), &whole, parse("2027-08-29")), None);
+    assert_eq!(
+        bas_business_day(parse("2027-08-28"), &whole, parse("2027-08-29")),
+        None
+    );
 }
 
 /// BAS due dates for 2026-27 as the 4 ATO pages above showed them on 15 November 2026:
@@ -850,7 +870,10 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         for passed in skipped {
             reasons.push(passed.strftime("%A %-d %B %Y").to_string());
             for (_, place, name, _) in holidays.iter().filter(|h| h.3 && h.0 == *passed) {
-                let (_, state) = STATES.iter().find(|(code, _)| *code == place.as_str()).unwrap();
+                let (_, state) = STATES
+                    .iter()
+                    .find(|(code, _)| *code == place.as_str())
+                    .unwrap();
                 reasons.push(format!("{name} throughout {state}"));
             }
         }
