@@ -194,8 +194,9 @@ const FIGURES = {
   },
   esic: { 200000: [/# cap|capped at #/, value('esic', 0, 'taxOffset', { amount_paid: '5000000' })] },
   'ess-discount': {
-    1000: [/# reduction/, value('ess-discount', 0, 'rates.reduction_cap')],
-    180000: [/income for the test is #/, value('ess-discount', 0, 'rates.income_test_limit')],
+    1000: [/# reduction/, value('ess-discount', 0, 'amounts.reduction')],
+    180000: [/income for the test is #/,
+      edge('ess-discount', 0, 'income_test.taxable_income', 'below', { holds: positive('amounts.reduction') })],
   },
   'fbt-car-parking': { 11.48: [/# threshold/, edge('fbt-car-parking', 1, 'fee', 'below', { holds: (r) => r.benefit })] },
   'fbt-property': { 1000: [/# (in-house )?reduction/, edge('fbt-property', 1, 'available', 'below')] },
@@ -217,14 +218,22 @@ const FIGURES = {
   },
   // The 2026 rule starts on 1 July 2026 with the $20,000 limit the 2023-24 to 2025-26 rule had.
   'instant-asset-write-off': {
-    20000: [/cost limit from the dates, # from/, value('instant-asset-write-off', 2, 'rates.cost_limit'), true],
+    20000: [/cost limit from the dates, # from/, edge('instant-asset-write-off', 2, 'cost', 'above', { holds: (r) => r.written }), true],
   },
   'lodgment-required': {
     395: [/\$ plus # a month for a part-year resident/, (figure) => partYear(2) - partYear(1) === figure],
-    416: [/# for a person under 18/, edge('lodgment-required', 1, 'under_18.income_excluding_work', 'below',
-      { holds: (r) => r.lodgment_required, patch: { taxable_income: '1000', under_18: { income_excluding_work: '0' } } })],
+    // Under 18, either the other income or the dividends over the figure.
+    416: [/# for a person under 18/, both(...['under_18.income_excluding_work', 'dividends_and_franking_credits'].map((field) =>
+      edge('lodgment-required', 1, field, 'below', { holds: (r) => r.lodgment_required,
+        patch: { taxable_income: '1000', under_18: { income_excluding_work: '0' } } })))],
     13464: [/# plus \$ a month for a part-year resident/, (figure) => partYear(1) - (partYear(2) - partYear(1)) === figure],
-    18200: [/the # threshold/, edge('lodgment-required', 1, 'taxable_income', 'below', { holds: (r) => r.lodgment_required })],
+    // Dividends, a whole-year resident's taxable income and the cap on a part-year resident's limit
+    // (13,464 plus 12 months of 395 is 18,204).
+    18200: [/the # threshold/, both(
+      edge('lodgment-required', 1, 'taxable_income', 'below', { holds: (r) => r.lodgment_required }),
+      edge('lodgment-required', 1, 'dividends_and_franking_credits', 'below',
+        { holds: (r) => r.lodgment_required, patch: { taxable_income: '1000' } }),
+      (figure) => partYear(12) === figure)],
   },
   'payroll-tax-reconcile': {
     20: [/# shortfall floor/, edge('payroll-tax-reconcile', 3, 'periodic_tax', 'above',
@@ -260,7 +269,7 @@ const FIGURES = {
     350000: [/producer rebate.*cap/, value('wine-equalisation-tax', 2, 'cap')],
     400000: [/producer rebate.*cap/, value('wine-equalisation-tax', 0, 'cap')],
   },
-  'work-expenses': { 250: [/self-education with the # reduction/, value('work-expenses', 14, 'rates.self_education_reduction')] },
+  'work-expenses': { 250: [/self-education with the # reduction/, value('work-expenses', 14, 'amounts.reduction')] },
 };
 
 const FIELDS = /^(?:title|heading|lead|description): (.*)$/gm;
