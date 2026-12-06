@@ -15,10 +15,11 @@ const WRITING_COMMANDS: [&str; 5] = [
 ];
 
 /// Arguments that make any other command write.
-const WRITING_FLAGS: [&str; 5] = [
+const WRITING_FLAGS: [&str; 6] = [
     "--build",
     "--sync-releases",
     "--update-baseline",
+    "--update-from-build",
     "--write",
     "--write-tool-releases",
 ];

@@ -72,6 +72,11 @@ Playwright's `--shard`, and the first also runs the type check, proof capture an
 dependency audit. Lighthouse runs as three jobs: `LHCI_SHARD=2/3 npm run test:lighthouse`
 runs the second job's pages, and leaving it unset runs every page.
 
+The homepage image baselines use Chromium on Windows. After an intentional
+visual change, open the Windows browser job for that commit and download its
+`browser-evidence-*` artefact. Compare the actual desktop and mobile images
+with the committed baselines before replacing either file.
+
 Run `npm run typecheck` after `npm ci` to check the calculator and WebMCP
 contracts. TypeScript checks the existing JavaScript without emitting files.
 The compiler cases in `tests/types/calculators.ts` must reject invalid input
@@ -227,13 +232,20 @@ content last changed; it sets `dateModified`, and the sitemap date matches it.
 `scripts/design_baseline.json` pins digests of `robots.txt`, `sitemap.xml`, the
 rates pages and every page's JSON-LD (`llms.txt` is verified structurally by
 `scripts/tests/llms.rs`, `check_design`, `build_llms_full --check` and
-`scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash). After a content edit, run
-`site-tools check_design --update-baseline` and check that the diff
-touches only the pages you changed. It also pins the JSON-LD of a new page, and
-after `site-tools build_site` it recounts the protected footer text in `_site`;
-without a build it leaves those counts unchanged. Build first after a rate page
-edit: the digests and the JSON-LD pin of a page that uses a layout come from
-`_site`.
+`scripts/webmcp-tools.test.mjs` so concurrent PRs do not conflict on a whole-file hash).
+It also pins the main text and links of the protected pages and counts of
+protected footer text, alongside fixed design contracts (fonts, CSP, favicons and
+proof images). `site-tools check_design` fails when a rendered page, protected
+file or count no longer matches its pin, or when a design contract is broken.
+After an intended change, run `site-tools check_design --update-baseline`, which
+rebuilds the site with Jekyll and re-pins each page at its published path in
+`_site`, and check that the baseline diff touches only the pages you changed.
+Without a `Gemfile` it needs a current `_site`. `--update-from-build _site` pins
+an existing build and `--update-from-build .` pins a flattened render that holds
+the baseline; both paths are relative to the site root. Protected files are
+still read from the source tree. When a protected page moves or is deleted,
+change or remove its baseline key. Then run `site-tools check_site --offline`
+against the rendered site.
 
 ## Effective life tables
 
