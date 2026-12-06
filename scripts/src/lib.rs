@@ -53,6 +53,7 @@ pub mod search_console;
 pub mod seo_core;
 pub mod serve_site;
 pub mod site_contracts;
+pub mod skills_release;
 pub mod source_freshness;
 pub mod source_identity;
 pub mod visibility;

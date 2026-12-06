@@ -3,21 +3,22 @@
 
 //! scripts/build_agent_skills_manifest.py: build and check .well-known/agent-skills/index.json.
 //!
-//! The manifest lists every SKILL.md in one pinned release of
-//! ryanduguid/australian-accounting-skills with its name, description, a URL that serves
-//! the exact bytes and a sha256 digest of them. `--write` reads the release from GitHub
-//! and rewrites the manifest; `--check` validates the committed manifest offline, which is
-//! what the site checks run.
+//! The manifest lists every SKILL.md in the release of
+//! ryanduguid/australian-accounting-skills that `_data/skills_release.json` records, with
+//! its name, description, a URL that serves the exact bytes and a sha256 digest of them.
+//! `--write` reads the release from GitHub, refuses it unless its tag resolves to the
+//! recorded commit and holds the recorded number of skills, and rewrites the manifest;
+//! `--check` validates the committed manifest offline, which is what the site checks run.
 use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Dump, Json};
 use crate::pyobj::type_name;
 use crate::pyre::{M, re};
+use crate::skills_release::{self, SkillsRelease};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const REPOSITORY: &str = "ryanduguid/australian-accounting-skills";
-const RELEASE: &str = "v0.4.0";
 const SKILLS_DIR: &str = ".claude/skills";
 const FORMAT: &str = "duguid.com.au/agent-skills-index/1";
 /// The `$schema` identifier of Agent Skills Discovery v0.2.0
@@ -62,12 +63,6 @@ fn install_commands(commit: &str) -> Vec<String> {
     ]
 }
 
-fn note_gives_pin_reason(note: &str, license: &str) -> bool {
-    note.contains(&format!(
-        "Read on 5 November 2026, {RELEASE} was the latest release under {license}, the licence declared here, so it is pinned"
-    ))
-}
-
 /// URLs pin the commit, not the tag: a tag can be moved, a commit cannot.
 fn raw_prefix(commit: &str) -> String {
     format!("https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{SKILLS_DIR}/")
@@ -100,6 +95,7 @@ fn matches(pattern: &str, value: &str) -> bool {
 }
 
 fn check(root: &Path) -> Result<Vec<String>> {
+    let release = skills_release::load(root)?;
     let mut failures = Vec::new();
     let path = manifest_path(root);
     let text = match py::read_text(&path) {
@@ -126,17 +122,8 @@ fn check(root: &Path) -> Result<Vec<String>> {
         ));
     }
     let source = get(&manifest, "source")?.unwrap_or(Json::Object(Vec::new()));
-    if !get(&source, "release")?.is_some_and(|r| r.py_eq(&Json::str_obj(RELEASE))) {
-        failures.push(format!("source.release is not {RELEASE}"));
-    }
-    // A pin behind the current release needs its reason where a reader of the file sees
-    // it. This ties the reason to the licence the file declares; it does not read upstream,
-    // so the note gives the reason as a dated observation, not a continuing claim.
-    let license = py_str(get(&source, "license")?.as_ref())?;
-    if !note_gives_pin_reason(&py_str(get(&manifest, "note")?.as_ref())?, &license) {
-        failures.push(format!(
-            "note does not say {RELEASE} is pinned as the latest release under {license}"
-        ));
+    if !get(&source, "release")?.is_some_and(|r| r.py_eq(&Json::str_obj(&release.tag))) {
+        failures.push(format!("source.release is not {}", release.tag));
     }
     let commit = match get(&source, "commit")? {
         Some(Json::Str(commit)) if matches(COMMIT_PATTERN, &commit) => commit,
@@ -278,11 +265,11 @@ fn released_skill_names(fetch: Fetch, commit: &str) -> Result<Vec<String>> {
     Ok(names)
 }
 
-/// The commit the pinned release tag points at.
-fn release_commit(fetch: Fetch) -> Result<String> {
+/// The commit the release tag points at.
+fn release_commit(fetch: Fetch, tag: &str) -> Result<String> {
     let commit = match fetch_json(
         fetch,
-        &format!("https://api.github.com/repos/{REPOSITORY}/commits/{RELEASE}"),
+        &format!("https://api.github.com/repos/{REPOSITORY}/commits/{tag}"),
     )?
     .get("sha")
     {
@@ -297,7 +284,7 @@ fn release_commit(fetch: Fetch) -> Result<String> {
     };
     if !matches(COMMIT_PATTERN, &commit) {
         return Err(format!(
-            "ValueError: {RELEASE} did not resolve to a commit: {}",
+            "ValueError: {tag} did not resolve to a commit: {}",
             py::repr_str(&commit)
         ));
     }
@@ -330,16 +317,17 @@ fn skill_entry(fetch: Fetch, commit: &str, name: &str) -> Result<Json> {
 }
 
 /// The manifest's `source` object: where the pinned skills come from.
-fn source_entry(commit: &str) -> Json {
+fn source_entry(release: &SkillsRelease) -> Json {
+    let commit = release.commit.as_str();
     let s = Json::str_obj;
     Json::Object(vec![
         (
             "repository".into(),
             Json::Str(format!("https://github.com/{REPOSITORY}")),
         ),
-        ("release".into(), s(RELEASE)),
+        ("release".into(), s(&release.tag)),
         ("commit".into(), s(commit)),
-        ("license".into(), s("Apache-2.0")),
+        ("license".into(), s(&release.license)),
         (
             "install".into(),
             Json::Array(
@@ -352,13 +340,25 @@ fn source_entry(commit: &str) -> Json {
     ])
 }
 
-fn build(fetch: Fetch) -> Result<(Json, usize)> {
-    let commit = release_commit(fetch)?;
+fn build(fetch: Fetch, release: &SkillsRelease) -> Result<(Json, usize)> {
+    let commit = release_commit(fetch, &release.tag)?;
+    if commit != release.commit {
+        return Err(format!(
+            "ValueError: {} resolves to {commit}, not the recorded {}",
+            release.tag, release.commit
+        ));
+    }
     let mut skills = Vec::new();
     for name in released_skill_names(fetch, &commit)? {
         skills.push(skill_entry(fetch, &commit, &name)?);
     }
     let count = skills.len();
+    if count != release.skills {
+        return Err(format!(
+            "ValueError: {} has {count} skills, not the recorded {}",
+            release.tag, release.skills
+        ));
+    }
     let s = Json::str_obj;
     let manifest = Json::Object(vec![
         ("$schema".into(), s(DISCOVERY_SCHEMA)),
@@ -375,17 +375,13 @@ fn build(fetch: Fetch) -> Result<(Json, usize)> {
             "skill_format".into(),
             s("https://agentskills.io/specification"),
         ),
-        ("source".into(), source_entry(&commit)),
+        ("source".into(), source_entry(release)),
         (
             "note".into(),
             s(concat!(
                 "Preparation-only accounting workflows for review by an authorised human. ",
-                "Not tax advice and not lodgement. Each url serves the released bytes; ",
-                "check the digest before use. Read on 5 November 2026, v0.4.0 was the latest ",
-                "release under Apache-2.0, the licence declared here, so it is pinned; the ",
-                "current release was v0.5.0 (28 October 2026), under FSL-1.1-ALv2. That is a ",
-                "dated observation: the site check holds it to the declared licence, not to ",
-                "later releases."
+                "Not tax advice and not lodgement. Each url serves the released bytes at ",
+                "source.commit; check the digest before use."
             )),
         ),
         ("skills".into(), Json::Array(skills)),
@@ -407,7 +403,8 @@ fn run_with(root: &Path, args: &[String], fetch: Fetch) -> Result<u8> {
         Parsed::Exit(code) => return Ok(code),
     };
     if flags.contains(&"--write") {
-        let (manifest, count) = build(fetch)?;
+        let release = skills_release::load(root)?;
+        let (manifest, count) = build(fetch, &release)?;
         let path = manifest_path(root);
         let parent = path.parent().expect("a parent");
         std::fs::create_dir_all(parent)
@@ -423,8 +420,9 @@ fn run_with(root: &Path, args: &[String], fetch: Fetch) -> Result<u8> {
         std::fs::write(&path, text)
             .map_err(|e| py::oserror_str(&e, &path.to_string_lossy(), py::OsStyle::Errno))?;
         say(&format!(
-            "{} written: {count} skills from {RELEASE}\n",
-            manifest_rel()
+            "{} written: {count} skills from {}\n",
+            manifest_rel(),
+            release.tag
         ))?;
         return Ok(0);
     }
@@ -444,6 +442,29 @@ mod tests {
     use super::*;
 
     const SHA: &str = "0123456789abcdef0123456789abcdef01234567";
+    const TAG: &str = "v0.9.0";
+
+    fn recorded() -> SkillsRelease {
+        SkillsRelease {
+            tag: TAG.into(),
+            commit: SHA.into(),
+            license: "Apache-2.0".into(),
+            license_name: "Apache License 2.0".into(),
+            skills: 2,
+        }
+    }
+
+    /// `_data/skills_release.json` for the fixture release under `root`.
+    fn record(root: &Path) {
+        std::fs::create_dir_all(root.join("_data")).unwrap();
+        std::fs::write(
+            root.join(skills_release::DATA),
+            format!(
+                r#"{{"tag": "{TAG}", "commit": "{SHA}", "license": "Apache-2.0", "licenseName": "Apache License 2.0", "skills": 2}}"#
+            ),
+        )
+        .unwrap();
+    }
 
     /// A fresh, empty directory under the system temp folder for one test.
     fn scratch(name: &str) -> PathBuf {
@@ -453,11 +474,12 @@ mod tests {
         ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
+        record(&dir);
         dir
     }
 
     fn commit_url() -> String {
-        format!("https://api.github.com/repos/{REPOSITORY}/commits/{RELEASE}")
+        format!("https://api.github.com/repos/{REPOSITORY}/commits/{TAG}")
     }
 
     fn tree_url() -> String {
@@ -563,19 +585,56 @@ mod tests {
             ("{}", "KeyError: 'sha'"),
             (
                 r#"{"sha": "v0.4.0"}"#,
-                "ValueError: v0.4.0 did not resolve to a commit: 'v0.4.0'",
+                "ValueError: v0.9.0 did not resolve to a commit: 'v0.4.0'",
             ),
         ];
         for (body, expected) in cases {
             let fetch = table(with(commit_url(), body));
-            assert_eq!(build(&fetch), Err(expected.to_owned()), "{body}");
+            assert_eq!(
+                build(&fetch, &recorded()),
+                Err(expected.to_owned()),
+                "{body}"
+            );
         }
         let fetch = table(with(commit_url(), "not json"));
-        let error = build(&fetch).unwrap_err();
+        let error = build(&fetch, &recorded()).unwrap_err();
         assert!(
             error.starts_with("json.decoder.JSONDecodeError: "),
             "{error}"
         );
+    }
+
+    #[test]
+    fn build_refuses_a_release_other_than_the_recorded_one() {
+        let fetch = table(release());
+        let moved = SkillsRelease {
+            commit: "f".repeat(40),
+            ..recorded()
+        };
+        assert_eq!(
+            build(&fetch, &moved),
+            Err(format!(
+                "ValueError: v0.9.0 resolves to {SHA}, not the recorded {}",
+                "f".repeat(40)
+            ))
+        );
+        let fewer = SkillsRelease {
+            skills: 3,
+            ..recorded()
+        };
+        assert_eq!(
+            build(&fetch, &fewer),
+            Err("ValueError: v0.9.0 has 2 skills, not the recorded 3".into())
+        );
+        let root = Path::new(env!("OUT_DIR")).join("site-tools-agent-skills-unrecorded");
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        assert!(
+            run_with(&root, &args("--write"), &fetch)
+                .unwrap_err()
+                .starts_with("_data/skills_release.json: ")
+        );
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
@@ -594,9 +653,13 @@ mod tests {
         ];
         for (body, expected) in cases {
             let fetch = table(with(tree_url(), body));
-            assert_eq!(build(&fetch), Err(expected.to_owned()), "{body}");
+            assert_eq!(
+                build(&fetch, &recorded()),
+                Err(expected.to_owned()),
+                "{body}"
+            );
         }
-        let error = build(&table(with(tree_url(), "["))).unwrap_err();
+        let error = build(&table(with(tree_url(), "[")), &recorded()).unwrap_err();
         assert!(
             error.starts_with("json.decoder.JSONDecodeError: "),
             "{error}"
@@ -611,12 +674,12 @@ mod tests {
             "---\nname: gamma\ndescription: x\n---\n",
         ));
         assert_eq!(
-            build(&fetch),
+            build(&fetch, &recorded()),
             Err("ValueError: alpha: frontmatter name differs from its directory".into())
         );
         let fetch = table(with(alpha.clone(), "---\nname: alpha\n---\n"));
         assert_eq!(
-            build(&fetch),
+            build(&fetch, &recorded()),
             Err("ValueError: frontmatter has no description".into())
         );
         let invalid = [(alpha.clone(), vec![0xff_u8])];
@@ -628,13 +691,13 @@ mod tests {
                 .map_or_else(|| table(release())(url), Ok)
         };
         assert!(
-            build(&fetch)
+            build(&fetch, &recorded())
                 .unwrap_err()
                 .starts_with("UnicodeDecodeError: ")
         );
         let fetch = table(release().into_iter().filter(|(u, _)| *u != alpha).collect());
         assert_eq!(
-            build(&fetch),
+            build(&fetch, &recorded()),
             Err(format!("urllib.error.HTTPError: HTTP Error 404: {alpha}"))
         );
     }

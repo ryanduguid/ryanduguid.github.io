@@ -22,7 +22,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 
 | Command | Purpose |
 | --- | --- |
-| `build_agent_skills_manifest --write \| --check` | `.well-known/agent-skills/index.json` from the pinned skills release |
+| `build_agent_skills_manifest --write \| --check` | `.well-known/agent-skills/index.json` from the release `_data/skills_release.json` records |
 | `build_calculator_examples --write \| --check` | each calculator's worked example in `_data/calculator_examples.json` and its `llms.txt` entry |
 | `build_feed [--write \| --check]` | `feed.xml` from the changelog tables |
 | `build_llms_full [--write \| --check]` | `llms-full.txt`, each page's `index.txt` and `.well-known/llms.txt` |
@@ -38,6 +38,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_rates_register` | the rates register, and each rate CSV row's source and check date |
 | `check_seo` | metadata, structured data (against the pinned schema.org vocabulary in `schemaorg/`), sitemap and site contracts |
 | `check_site [--offline] [--ci] [--ci-metadata-only]` | every check, in order |
+| `check_skills_release` | the current Australian Accounting Skills release, licence and skill count in `_data/skills_release.json` against every current-release statement in the built guide (install command included), subcontract ledger page and its JSON-LD, mirrors, `llms.txt`, `llms-full` and agent-skills manifest; a statement missing from an output fails |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |

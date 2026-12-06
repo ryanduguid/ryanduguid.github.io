@@ -47,12 +47,13 @@ pub const AUTHORITY_URLS: [(&str, &str); 2] = [
 ];
 pub const CODEX_MCP_INSTALL_PATTERN: &str =
     r"\bcodex\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b";
+/// The tag is held to `_data/skills_release.json` by `check_skills_release`.
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
-    r"\bgit\s+clone\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
-    r"accounting-skills-release\s+git\s+-C\s+accounting-skills-release\s+checkout\s+",
-    r"--detach\s+v0\.4\.0\s+",
+    r"\bgit\s+clone\s+--branch\s+v\d+\.\d+\.\d+\s+--depth\s+1\s+",
+    r"https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
+    r"accounting-skills-release\s+",
     r"npx\s+--yes\s+skills@1\.5\.22\s+add\s+",
-    r"\./accounting-skills-release\s+--agent\s+codex\s+claude-code\s+",
+    r"\./accounting-skills-release\s+--agent\s+claude-code\s+codex\s+",
     r"--skill\s+'\*'\s+--yes\s+--copy\b"
 );
 pub const PRIMARY_INSTALL_PATTERNS: [&str; 4] = [

@@ -259,6 +259,12 @@ fn seo_core_metadata_faq_and_item_list_failures() {
 #[test]
 fn agent_skills_unhashable_and_duplicate_names() {
     let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(dir.path().join("_data")).unwrap();
+    std::fs::copy(
+        common::repository().join("_data/skills_release.json"),
+        dir.path().join("_data/skills_release.json"),
+    )
+    .unwrap();
     let well_known = dir.path().join(".well-known/agent-skills");
     std::fs::create_dir_all(&well_known).unwrap();
     let commit = "0123456789abcdef0123456789abcdef01234567";
