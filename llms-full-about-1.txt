@@ -61,7 +61,7 @@ The evidence register links identity, releases, source reviews, repository contr
 The tools extract records into a reviewable shape, apply deterministic calculations or stop incomplete work before it reaches a reviewer. AI workflows call those fixed-scope tools; they do not replace the calculation, invent missing facts or approve the result.
 
 - Payday Super checker: tests super timing and SG charge exposure against a payroll export.
-- Workpaper Review Gate: keeps incomplete packs off the review desk.
+- Workpaper Review Gate: flags incomplete packs before manager review.
 - Xero trial balance export: produces a CSV that has to balance.
 - ATO benchmark comparison: compares a small business with the ATO benchmarks on your own machine.
 - Coal LSL levy calculator: applies the section 3B eligible wages test in your browser.

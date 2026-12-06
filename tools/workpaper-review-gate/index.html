@@ -96,7 +96,7 @@ tool: workpaper-review-gate
           <a href="#related">Related</a>
         </nav>
         <div class="article-body">
-    <p>Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review. It reports readiness; it cannot stop anyone forwarding a pack.</p>
+    <p>The gate flags the pack as not ready and shows what needs fixing.</p>
     <section id="worked-example">
     <h2>Inspect a fictional BAS pack</h2>
     <p>Release <code>review-ready-gate/v1.1.0</code> returns <code>NOT_READY</code> for its incomplete pack and <code>READY</code> with no findings for its corrected pack. Both runs were reproduced on 29 November 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The <a href="/assets/examples/review-gate/record.txt">run record</a> gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.</p>
