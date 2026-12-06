@@ -639,6 +639,22 @@ also refuses an `llms.txt` URL listed twice or text after an entry's example. Af
 an example or a case it names, run `site-tools build_calculator_examples --write`, then
 build the site and run `build_llms_full --write`.
 
+Any other dollar figure in a calculator's title, heading, lead or description (on a
+standalone tool page, its `<title>`, `<h1>`, lead and meta description), or in its `llms.txt`
+entry before the example, is a rule figure such as a threshold, cap or fee.
+`scripts/published-figures.test.mjs` binds each to the engine by value (exactly the value the
+engine returns for one of the page's boundary cases, or a boundary its answer changes at
+between a cent or a dollar either side, with the answer at the figure itself on the side the
+page puts it), by label (a pattern the words beside every statement of it on the page must
+match), by income year (each engine call the binding makes is for a year the page states
+beside the figure, where both state one, and where the figure's clause, or a field stating
+one date, starts or ends that period, the binding must also hold with its calls moved into
+that day's income year on the page's side of the day, and fail with them moved by whole months
+to the other side, unless the binding records that the figure continues there) and by unit ('$3 million' is 3000000). Adding, changing or removing such a figure needs
+its binding there. Rule figures that are not dollar amounts, such as cents rates,
+percentages, day counts and dates, are outside this check, as are figures in the page body,
+its option labels and its `faq` entries.
+
 Keep every link to a live target, keep marketing vocabulary out of visible
 text, regenerate `feed.xml` with `site-tools build_feed --write` after a
 changelog edit, and regenerate `llms-full.txt` with `site-tools build_llms_full
