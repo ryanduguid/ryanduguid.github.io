@@ -69,7 +69,7 @@ pub const CHECKS: &[Check] = &[
     Check::External(&["node", "--test", "scripts/levy.test.mjs"]),
     Check::External(&["node", "--test", "scripts/business-calculators.test.mjs"]),
     Check::External(&["node", "--test", "scripts/first-home-grant.test.mjs"]),
-    Check::External(&["node", "scripts/mutation-check.mjs"]),
+    Check::Tool(&["mutation_check"]),
     Check::Tests(&["calculator_oracle"]),
     Check::External(&["node", "--test", "scripts/individual-tax.test.mjs"]),
     Check::Tests(&["individual_tax_oracle"]),
@@ -525,7 +525,7 @@ impl<'a> System<'a> {
 }
 
 /// `shutil.copytree(source, destination, ignore=...)`: the destination must not exist.
-fn copy_tree(
+pub(crate) fn copy_tree(
     source: &Path,
     destination: &Path,
     skip: &dyn Fn(&Path) -> bool,
