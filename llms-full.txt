@@ -85,7 +85,7 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Ozzit v3.11.0 4 December 2026
+- Ozzit v3.11.0 5 December 2026
 - Subcontractor ledger skills for construction and mining v0.9.0 3 December 2026
 - Aus Accounting MCP v0.14.0 30 November 2026
 
@@ -5967,7 +5967,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 3 December 2026 | Subcontract ledger skills | v0.9.0
-4 December 2026 | Ozzit | v3.11.0
+5 December 2026 | Ozzit | v3.11.0
 4 December 2026 | Ozzit | v3.10.0
 1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
@@ -22782,7 +22782,7 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 183 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
-Current release Ozzit v3.11.0, 4 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
+Current release Ozzit v3.11.0, 5 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 2 December 2026.
 
 Delivery
 
