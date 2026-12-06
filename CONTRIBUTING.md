@@ -652,7 +652,8 @@ one date, starts or ends that period, the binding must also hold with its calls 
 that day's income year on the page's side of the day, and fail with them moved by whole months
 to the other side, unless the binding records that the figure continues there) and by unit ('$3 million' is 3000000). Adding, changing or removing such a figure needs
 its binding there. Rule figures that are not dollar amounts, such as cents rates,
-percentages, day counts and dates, are outside this check.
+percentages, day counts and dates, are outside this check, as are figures in the page body,
+its option labels and its `faq` entries.
 
 Keep every link to a live target, keep marketing vocabulary out of visible
 text, regenerate `feed.xml` with `site-tools build_feed --write` after a

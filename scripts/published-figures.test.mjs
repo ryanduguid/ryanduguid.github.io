@@ -19,7 +19,7 @@
 //   side, unless the binding records that the figure continues there;
 // - unit: '$3 million' is 3000000 and '$3 thousand' 3000.
 // Rule figures that are not dollar amounts (cents rates, percentages, day counts, dates) are out of
-// scope. The worked examples are checked elsewhere: build_calculator_examples renders them from
+// scope, as are figures in the page body, its option labels and its faq entries. The worked examples are checked elsewhere: build_calculator_examples renders them from
 // the boundary cases the Node suites run, and build_llms_full copies each page's lead and
 // example into llms-full.txt.
 
