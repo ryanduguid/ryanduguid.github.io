@@ -24,7 +24,7 @@ fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {
     let missing_pdf = site.path().join("missing.pdf");
     let missing_pdf = missing_pdf.to_str().unwrap();
     // (arguments, exit code, whether the words are on stdout, words)
-    let cases: [(&[&str], i32, bool, &str); 14] = [
+    let cases: [(&[&str], i32, bool, &str); 15] = [
         (
             &["build_calculator_examples", "--zzz"],
             2,
@@ -81,6 +81,12 @@ fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {
             1,
             false,
             "usage: site-tools minify_site [directory]",
+        ),
+        (
+            &["mutation_check", "--zzz"],
+            2,
+            false,
+            "usage: site-tools mutation_check",
         ),
         (&["release_record"], 1, false, "release_record.json"),
         (

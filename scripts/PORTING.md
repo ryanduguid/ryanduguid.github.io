@@ -8,6 +8,9 @@
   - Ports all validation, reporting window calculation (`comparison_windows`), Search Analytics request construction (`build_search_request`), same-site HTTPS URL validation (`validate_site_url`), period-over-period row joining and ranking (`compare_search_rows`), endpoint/response shaping, Windows Credential Manager storage (`CredReadW`, `CredWriteW`, `CredDeleteW` via `windows-sys` matching the `keyring` WinVault record format), OAuth2 PKCE loopback sign-in and token refresh (`ureq`, `sha2`, `base64`, `getrandom`), stdio JSON-RPC 2.0 MCP server (zero-argument `site-tools search_console`) and CLI subcommands.
   - Parity: [`scripts/tests/search_console.rs`](tests/search_console.rs) preserves the golden input/output vectors captured from the retired Python `core.py` (including edge cases and error messages) alongside mocked credential-store, OAuth loopback/refresh and stdio MCP protocol tests. Rows whose metrics are NaN are refused; non-object rows fail cleanly with `Search Console row must be an object`; CLI parsing matches argparse, including `-1.5` and `-.5` tokens as values.
   - Reuses existing locked dependencies in `scripts/Cargo.toml` (`ureq`, `sha2`, `url`, `serde_json`, `jiff`, `num-bigint`, `num-traits`) plus `base64`, `getrandom` and target-gated `windows-sys`.
+- `mutation_check` ([`scripts/src/mutation_check.rs`](src/mutation_check.rs), tested in [`src/mutation_check/tests/mod.rs`](src/mutation_check/tests/mod.rs)), formerly `scripts/mutation-check.mjs`:
+  - The mutation table, controls, shared paths and test files are data in [`src/mutation_check/table.json`](src/mutation_check/table.json), one mutation a line in the script's order. The runner, TAP reading, test targeting and worker queue are ported; Node still runs the engine tests.
+  - Parity: on the same tree both runs gave every one of the 1,851 mutations the same verdict and wrote the same lines. Each case of the retired `mutation-check.test.mjs` has a Rust test of the same name.
 
 ## Retained non-Rust scripts and constraint classifications
 
@@ -20,7 +23,7 @@ Constraint numbering follows the repository implementation standard:
 | Path | Language / runtime | Constraint | Reason retained |
 | --- | --- | --- | --- |
 | `.github/ci/check_gates.py` | Python 3 | 3, 5 | Shared CI gate script executed directly by `.github/workflows/checks.yml` (`checks-gates`) before or without a Rust build step. |
-| `scripts/mutation-check.mjs` (+ `scripts/*.test.mjs`) | Node 24 ESM | 1, 2 | Directly mutates and imports browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines. |
+| `scripts/*.test.mjs` | Node 24 ESM | 1, 2 | Import the browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines; `site-tools mutation_check` runs them against mutated copies. |
 | `scripts/render-social-cards.mjs` (+ `scripts/capture-social-cards.spec.mjs`) | Node 24 / Playwright | 1, 2 | Renders SVG social-card templates to PNG using headless Chromium via `@playwright/test`. |
 | `scripts/capture-coal-lsl-proof.mjs` (+ `scripts/capture-coal-lsl-proof.spec.mjs`, `scripts/coal-lsl-proof-fixture.mjs`) | Node 24 / Playwright | 1, 2 | Drives interactive DOM calculation and captures WebP proof screenshots in headless Chromium via `@playwright/test`. |
 | `scripts/lighthouse-browser.cjs` (+ `scripts/clean-lighthouse-output.mjs`, `lighthouserc.cjs`, `playwright*.config.mjs`, `tests/browser/*.{mjs,spec.mjs}`) | Node 24 CJS/ESM | 1, 2 | Configuration and browser-launcher hooks loaded directly by Lighthouse CI, Puppeteer and Playwright. |

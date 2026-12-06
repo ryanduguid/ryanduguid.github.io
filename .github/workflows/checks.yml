@@ -246,6 +246,10 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: .
+      # The mutation_check tests run Node with --test-isolation, which the image's Node may lack.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
       - name: Render site for tests
         working-directory: .
         run: |
@@ -422,7 +426,7 @@ jobs:
           awk "$LCOV_EXCL_LINE" "$GITHUB_WORKSPACE/coverage-rust.lcov" > coverage-rust.kept
           mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
       # The calculator engines' Node suites, as check_site runs them, plus
-      # super-lump-sum-options and cgt-parcels, which only mutation-check runs. Page modules that
+      # super-lump-sum-options and cgt-parcels, which only site-tools mutation_check runs. Page modules that
       # only the browser tests load are not measured here. c8 merges the test
       # processes' coverage: the test runner's own merge can count a line no
       # process ran (nodejs/node#66860).
