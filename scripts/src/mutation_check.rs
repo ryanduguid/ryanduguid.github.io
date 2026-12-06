@@ -320,13 +320,10 @@ fn prepare_template(root: &Path, work: &Path, table: &Table) -> Result<PathBuf, 
 fn parallel<T: Send, F: FnOnce() -> T + Send>(jobs: impl IntoIterator<Item = F>) -> Vec<T> {
     std::thread::scope(|scope| {
         let handles: Vec<_> = jobs.into_iter().map(|job| scope.spawn(job)).collect();
-        handles
+        let joined = handles
             .into_iter()
-            .map(|h| {
-                h.join()
-                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
-            })
-            .collect()
+            .map(|h| h.join().expect("a worker panicked"));
+        joined.collect()
     })
 }
 
@@ -482,23 +479,21 @@ pub fn main_with(
     out: &mut dyn Write,
 ) -> Result<u8, String> {
     let configured = resolve_worker_count(workers, parallelism, table.mutations.len())?;
-    let work = tempfile::Builder::new()
-        .prefix("mutation-check-")
-        .tempdir()
-        .map_err(|e| e.to_string())?;
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("mutation-check-");
+    let work = builder.tempdir().map_err(|e| e.to_string())?;
     let work = work.path();
     let template = prepare_template(root, work, table)?;
     let suites = run_baselines(runner, &template, table)?;
     let sources = read_sources(root, table)?;
     let (results, ready) = find_stale(table, &sources);
     let queue = interleave_queue(&ready, &table.mutations);
-    let workers = (0..configured.min(queue.len().max(1)))
-        .map(|index| {
-            let cwd = work.join(format!("worker-{index}"));
-            crate::check_site::copy_tree(&template, &cwd, &|_| false)?;
-            Ok((cwd, work.join(format!("cache-{index}"))))
-        })
-        .collect::<Result<Vec<_>, String>>()?;
+    let mut workers = Vec::new();
+    for index in 0..configured.min(queue.len().max(1)) {
+        let cwd = work.join(format!("worker-{index}"));
+        crate::check_site::copy_tree(&template, &cwd, &|_| false)?;
+        workers.push((cwd, work.join(format!("cache-{index}"))));
+    }
 
     let plain = Run {
         runner,

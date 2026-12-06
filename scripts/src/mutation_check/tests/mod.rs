@@ -573,6 +573,8 @@ fn main_with_reports_each_mutation_in_table_order_and_counts_failures() {
             named("will not load", "a * b", "BROKEN"),
             named("no longer there", "a / b", "a * b"),
             named("caught again", "a * b", "CAUGHT"),
+            // Every passing test matches this name, so no targeted subset is smaller.
+            named("unrelated calc", "const mul", "const CAUGHT mul"),
         ],
     );
     let runner = fake(false);
@@ -587,16 +589,18 @@ fn main_with_reports_each_mutation_in_table_order_and_counts_failures() {
          INVALID will not load\n\
          STALE     no longer there: the text to change is not in assets/calc.mjs exactly once\n\
          caught    caught again\n\
-         mutation check: 3 of 6 need attention\n"
+         caught    unrelated calc\n\
+         mutation check: 3 of 7 need attention\n"
     );
-    // 40 of the 41 passing tests name the engine, so targeted runs use them.
+    // 40 of the 41 passing tests name the engine, so targeted runs use them; the
+    // mutation every test matches falls back to any learned killer instead.
     let patterns = lock(&runner.patterns);
-    assert!(!patterns.is_empty());
     assert!(
         patterns
             .iter()
-            .all(|p| p.contains("calc case 39") && !p.contains("unrelated"))
+            .any(|p| p.contains("calc case 39") && !p.contains("unrelated"))
     );
+    assert!(!patterns.iter().any(|p| p.contains("unrelated")));
     // The site itself is never changed.
     assert_eq!(
         std::fs::read_to_string(root.path().join(CALC)).unwrap(),

@@ -46,11 +46,11 @@ impl Runner for Node {
         let mut tracker = TapTracker::new(options.collect_passed);
         let mut stopped = false;
         let mut line = Vec::new();
-        while stdout
-            .read_until(b'\n', &mut line)
-            .map_err(|e| e.to_string())?
-            > 0
-        {
+        loop {
+            let read = stdout.read_until(b'\n', &mut line);
+            if read.map_err(|e| e.to_string())? == 0 {
+                break;
+            }
             if tracker.feed(&String::from_utf8_lossy(&line)) && options.fail_fast {
                 stopped = true;
                 // The rest of the suite cannot change the verdict.
