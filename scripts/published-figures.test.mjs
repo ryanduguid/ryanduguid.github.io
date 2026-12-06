@@ -14,7 +14,9 @@
 // - income year: each engine call the binding makes is for a year the page states for the figure
 //   (in its clause, else its field, else anywhere on the page), where both state one; where its
 //   clause or field starts or ends that period ('from 1 July 2026', 'before 1 January 2025',
-//   '2021-22 to 2026-27'), the binding must also hold with its engine calls moved to that day;
+//   '2021-22 to 2026-27'), the binding must also hold with its engine calls moved into that day's
+//   income year on the page's side of the day, and fail with them moved by whole months to the other
+//   side, unless the binding records that the figure continues there;
 // - unit: '$3 million' is 3000000 and '$3 thousand' 3000.
 // Rule figures that are not dollar amounts (cents rates, percentages, day counts, dates) are out of
 // scope. The worked examples are checked elsewhere: build_calculator_examples renders them from
@@ -70,27 +72,52 @@ const incomeYear = (input) => {
   const given = input.year ?? Object.values(input).find((v) => /^\d{4}-\d\d-\d\d$/.test(v));
   return typeof given === 'string' ? yearOf(given) : undefined;
 };
-/** The income years of the engine calls the current check has made, and how many it moved. */
+/** The income years of the engine calls the current check has made, how many calls it placed by a day (they
+ * have a date or a year) and how many of those it changed. */
 let years = [];
+let placed = 0;
 let moves = 0;
-/** Where the current check's engine calls go: none, or the first (or `last`) day of a period the page states. */
+/** Where the current check's engine calls go: none, or by the first (or `last`) day of a period the page states. */
 let moved;
-/** `input` moved into the income year of `day`: its income years and dates by the whole years that move its
- * earliest date (for a last day, its latest), else its year, there, and then its dates by the days that put
- * that date on `day` where it would fall before a first day or after a last one. */
-function move(input, { day, last }) {
+/** `date` a whole number of calendar months later, on the same day of the month or, where there is none, the last. */
+function addMonths(date, months) {
+  const total = Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1 + months;
+  const [year, month] = [Math.floor(total / 12), total % 12];
+  const day = Math.min(Number(date.slice(8)), new Date(Date.UTC(year, month + 1, 0)).getUTCDate());
+  return iso(Date.UTC(year, month, day));
+}
+/** `input` placed by `day`, its income years moving with its dates. Not `across` it: moved into the income year
+ * of `day` by whole years (its earliest date for a first day, latest for a last, else its year), then by the days
+ * that put that date on `day` where it would fall before a first day or after a last one. `across` it: moved by
+ * the fewest whole months that put its latest date before a first day (earliest after a last), or into the
+ * income year before (after) for a year alone. Whole months keep a 'within one month' or a month count as it was;
+ * an engine call placed only by its year is in the day's income year, not on the day. */
+function move(input, { day, last, across }) {
   const text = JSON.stringify(input);
   const dates = [...text.matchAll(/"(\d{4}-\d\d-\d\d)"/g)].map(([, date]) => date).sort();
-  const from = last ? dates.at(-1) : dates[0];
-  if (!from && !input.year) return input;
-  moves += 1;
-  const by = yearOf(day) - yearOf(from ?? input.year);
-  const later = (date) => `${Number(date.slice(0, 4)) + by}${date.slice(4)}`;
-  const anchor = from && later(from);
-  const shift = anchor && (last ? anchor > day : anchor < day) ? Date.parse(day) - Date.parse(anchor) : 0;
-  return JSON.parse(text.replace(/"(\d{4}-\d\d-\d\d)"/g, (_, date) => `"${iso(Date.parse(later(date)) + shift)}"`)
+  if (!dates.length && !input.year) return input;
+  placed += 1;
+  const from = Boolean(last) === Boolean(across) ? dates[0] : dates.at(-1);
+  let months = 0;
+  let days = 0;
+  let by;
+  if (!from) {
+    by = yearOf(day) - yearOf(input.year) + (across ? (last ? 1 : -1) : 0);
+  } else if (across) {
+    months = 12 * (Number(day.slice(0, 4)) - Number(from.slice(0, 4))) + Number(day.slice(5, 7)) - Number(from.slice(5, 7));
+    while (last ? addMonths(from, months) <= day : addMonths(from, months) >= day) months += last ? 1 : -1;
+    by = yearOf(addMonths(from, months)) - yearOf(from);
+  } else {
+    by = yearOf(day) - yearOf(from);
+    months = 12 * by;
+    const anchor = addMonths(from, months);
+    if (last ? anchor > day : anchor < day) days = (Date.parse(day) - Date.parse(anchor)) / DAY;
+  }
+  const result = text.replace(/"(\d{4}-\d\d-\d\d)"/g, (_, date) => `"${iso(Date.parse(addMonths(date, months)) + days * DAY)}"`)
     .replace(/"(\d{4})-(\d\d)"/g, (whole, start, end) =>
-      (Number(end) === (Number(start) + 1) % 100 ? `"${yearLabel(Number(start) + by)}"` : whole)));
+      (Number(end) === (Number(start) + 1) % 100 ? `"${yearLabel(Number(start) + by)}"` : whole));
+  if (!across && result !== text) moves += 1;
+  return JSON.parse(result);
 }
 /** The engine's result for boundary case `row` of `slug`, with `patch` paths of its first argument replaced.
  * An engine taking the year's parameters as its second argument gets those the page's form passes it, and
@@ -136,7 +163,7 @@ const partYear = (months) => Number(run('lodgment-required', 1, { residency: { s
 const pension = (balance) => run('pension-minimum', 0, { account_balance: String(balance) }).amounts;
 
 // Each figure: [the pattern every statement of it matches, with the figure as # and any other figure as $;
-// its value check].
+// its value check; true where the day the page starts or ends it is a rule's, and the figure also holds across it].
 const FIGURES = {
   'alcohol-excise': {
     350000: [/remission[^.]*cap/, value('alcohol-excise', 0, 'rates.remission_cap',
@@ -187,7 +214,10 @@ const FIGURES = {
     40000: [/income under #/, edge('government-super', 2, 'spouse_assessable_income', 'above',
       { holds: positive('amounts.spouse_contribution_limit'), step: 1 })],
   },
-  'instant-asset-write-off': { 20000: [/cost limit from the dates, # from/, value('instant-asset-write-off', 2, 'rates.cost_limit')] },
+  // The 2026 rule starts on 1 July 2026 with the $20,000 limit the 2023-24 to 2025-26 rule had.
+  'instant-asset-write-off': {
+    20000: [/cost limit from the dates, # from/, value('instant-asset-write-off', 2, 'rates.cost_limit'), true],
+  },
   'lodgment-required': {
     395: [/\$ plus # a month for a part-year resident/, (figure) => partYear(2) - partYear(1) === figure],
     416: [/# for a person under 18/, edge('lodgment-required', 1, 'under_18.income_excluding_work', 'below',
@@ -336,7 +366,7 @@ function checked(check, figure, to) {
 
 /** What is wrong with page `id`'s figure `key`, stated at `mine`, given its bindings. */
 function bindingFaults(id, key, mine, bindings) {
-  const [label, check] = bindings[key];
+  const [label, check, continues = false] = bindings[key];
   const name = `${id} $${key}`;
   const wrong = [];
   const held = checked(check, Number(key));
@@ -350,10 +380,17 @@ function bindingFaults(id, key, mine, bindings) {
     }
   }
   moves = 0;
+  let ends = 0;
   for (const end of new Map(mine.flatMap((o) => o.ends).map((end) => [`${end.day}${end.last}`, end])).values()) {
+    const where = end.last ? `up to ${end.day}, where the page ends it` : `from ${end.day}, where the page starts it`;
+    placed = 0;
     const there = checked(check, Number(key), end);
-    if (there !== true) {
-      wrong.push(`${name}: the engine does not apply it on ${end.day}, where the page ${end.last ? 'ends' : 'starts'} it (${there})`);
+    if (!placed) continue;
+    ends = 1;
+    if (there !== true) wrong.push(`${name}: the engine does not apply it ${where} (${there})`);
+    const across = `${end.last ? 'after' : 'before'} ${end.day}, where the page ${end.last ? 'ends' : 'starts'} it`;
+    if ((checked(check, Number(key), { ...end, across: true }) === true) !== continues) {
+      wrong.push(`${name}: the engine ${continues ? 'does not also apply' : 'also applies'} it ${across}`);
     }
   }
   const own = (o) => label.test(o.clause) || label.test(o.whole);
@@ -366,7 +403,7 @@ function bindingFaults(id, key, mine, bindings) {
     }
   }
   const shared = Object.entries(bindings).some(([other, [pattern]]) => other !== key && pattern.source === label.source);
-  return { wrong, shared, dated: Number(mine.some((o) => o.years) && engineYears.length > 0), moved: Number(moves > 0) };
+  return { wrong, shared, dated: Number(mine.some((o) => o.years) && engineYears.length > 0), ends, moved: Number(moves > 0) };
 }
 
 /** What is wrong with the figures `list` states, and how many are bound by their own label or by a label shared
@@ -374,7 +411,7 @@ function bindingFaults(id, key, mine, bindings) {
  * page starts or ends it on. */
 function problems(list) {
   const wrong = [];
-  const counts = { bound: 0, shared: 0, pages: 0, years: 0, moved: 0 };
+  const counts = { bound: 0, shared: 0, pages: 0, years: 0, ends: 0, moved: 0 };
   for (const id of Object.keys(FIGURES)) if (!list.some((page) => page.id === id)) wrong.push(`${id}: bound, but no such page`);
   for (const page of list) {
     const found = occurrences(page);
@@ -393,6 +430,7 @@ function problems(list) {
       wrong.push(...result.wrong);
       counts[result.shared ? 'shared' : 'bound'] += 1;
       counts.years += result.dated;
+      counts.ends += result.ends;
       counts.moved += result.moved;
     }
   }
@@ -465,8 +503,8 @@ test('each published rule figure matches its engine by value, label, income year
   const { wrong, counts } = problems(pages());
   t.diagnostic(`${counts.bound} figures bound by value, unit and their own label; ${counts.shared} by value, unit and a `
     + `label they share with another figure on the page; on ${counts.pages} pages; income year compared for `
-    + `${counts.years} (for the rest, the page or the engine call states none), and ${counts.moved} also checked on `
-    + 'the day the page starts or ends them');
+    + `${counts.years} (for the rest, the page or the engine call states none); ${counts.ends} also checked in the income `
+    + `year of the day the page starts or ends them (${counts.moved} with their calls moved there) and found not to hold across that day`);
   assert.deepEqual(wrong, []);
 });
 
@@ -499,16 +537,20 @@ test('a wrong label fails in any one statement of a figure, though another state
 test('moving a figure to a year its engine does not apply it in fails', () => {
   assert.deepEqual(faults(changed('work-expenses', 'education to 2021-22', 'education from 2022-23')),
     ['work-expenses $250: the engine applies it in 2021-22, outside the years beside it',
-      'work-expenses $250: the engine does not apply it on 2022-07-01, where the page starts it (prescribed_course is not '
-        + 'an input of work-expenses with method self_education in 2022-23.)']);
+      'work-expenses $250: the engine does not apply it from 2022-07-01, where the page starts it (prescribed_course is not '
+        + 'an input of work-expenses with method self_education in 2022-23.)',
+      'work-expenses $250: the engine also applies it before 2022-07-01, where the page starts it']);
 });
 
-test('moving the day a page starts or ends a figure on fails where the engine does not apply it that day', () => {
+test('moving the day a page starts or ends a figure on fails where the engine disagrees on either side of it', () => {
   assert.deepEqual(faults(changed('instant-asset-write-off', '$20,000 from 1 July 2026', '$20,000 from 1 July 2019')),
-    ['instant-asset-write-off $20000: the engine does not apply it on 2019-07-01, where the page starts it (Choose an '
-      + 'income year from 2020-21 to 2026-27.)']);
+    ['instant-asset-write-off $20000: the engine does not apply it from 2019-07-01, where the page starts it (Choose an '
+      + 'income year from 2020-21 to 2026-27.)',
+    'instant-asset-write-off $20000: the engine does not also apply it before 2019-07-01, where the page starts it']);
   assert.deepEqual(faults(changed('foreign-resident-withholding', 'before 1 January 2025', 'before 1 January 2026')),
-    ['foreign-resident-withholding $750000: the engine does not apply it on 2025-12-31, where the page ends it (false)']);
+    ['foreign-resident-withholding $750000: the engine does not apply it up to 2025-12-31, where the page ends it (false)']);
+  assert.deepEqual(faults(changed('asic-fees', 'fees from 1 July 2026', 'fees from 1 September 2026')),
+    ['asic-fees $102: the engine also applies it before 2026-09-01, where the page starts it']);
 });
 
 test('changing a figure\'s unit fails', () => {

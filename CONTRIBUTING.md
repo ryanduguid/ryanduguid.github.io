@@ -648,8 +648,9 @@ between a cent or a dollar either side, with the answer at the figure itself on 
 page puts it), by label (a pattern the words beside every statement of it on the page must
 match), by income year (each engine call the binding makes is for a year the page states
 beside the figure, where both state one, and where the figure's clause, or a field stating
-one date, starts or ends that period, the binding must also hold with its calls moved to that
-day) and by unit ('$3 million' is 3000000). Adding, changing or removing such a figure needs
+one date, starts or ends that period, the binding must also hold with its calls moved into
+that day's income year on the page's side of the day, and fail with them moved by whole months
+to the other side, unless the binding records that the figure continues there) and by unit ('$3 million' is 3000000). Adding, changing or removing such a figure needs
 its binding there. Rule figures that are not dollar amounts, such as cents rates,
 percentages, day counts and dates, are outside this check.
 
