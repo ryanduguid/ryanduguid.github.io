@@ -1203,6 +1203,7 @@ fn check_publication_visibility_agent_files_and_ozzit_reference_cover_cli_and_er
         "tools/index.html".to_owned(),
         "index.html".to_owned(),
         "llms.txt".to_owned(),
+        "about/index.html".to_owned(),
     ] {
         let src = repo.join(&rel);
         let dst = or.join(&rel);

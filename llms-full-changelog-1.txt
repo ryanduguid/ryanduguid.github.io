@@ -227,7 +227,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 3 December 2026 | Subcontract ledger skills | v0.9.0
-4 December 2026 | Ozzit | v3.11.0
+5 December 2026 | Ozzit | v3.11.0
 4 December 2026 | Ozzit | v3.10.0
 1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
