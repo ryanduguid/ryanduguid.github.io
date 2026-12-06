@@ -1080,19 +1080,30 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         });
         assert_eq!(cells, &expected, "{period}");
     }
+    // The `datetime` attributes: the 2 ATO tables' dates, then each derived row's nominal
+    // date and next business day.
     let tree = parse_structure(&html);
-    let times: Vec<&str> = tree
-        .descendants(Tree::ROOT, Some("tbody"), false)
+    let bodies = tree.descendants(Tree::ROOT, Some("tbody"), false);
+    assert_eq!(bodies.len(), 3, "2 ATO tables and the derived table");
+    let times: Vec<Vec<&str>> = bodies
         .into_iter()
-        .take(2)
-        .flat_map(|body| tree.descendants(body, Some("time"), false))
-        .filter_map(|time| tree.attr(time, "datetime"))
+        .map(|body| {
+            tree.descendants(body, Some("time"), false)
+                .into_iter()
+                .filter_map(|time| tree.attr(time, "datetime"))
+                .collect()
+        })
         .collect();
     let mut by_row: Vec<&str> = Vec::new();
     for &[_, _, _, due, online, agent, _] in &rows {
         by_row.extend([due, online, agent].into_iter().filter(|d| !d.is_empty()));
     }
-    assert_eq!(times, by_row);
+    assert_eq!(times[..2].concat(), by_row);
+    let derived_times: Vec<String> = moved
+        .iter()
+        .flat_map(|(_, date, next, _)| [date.to_string(), next.to_string()])
+        .collect();
+    assert_eq!(times[2], derived_times, "derived table datetime attributes");
 }
 
 #[test]
