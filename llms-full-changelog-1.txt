@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+6 December 2026 | The BAS due dates page now gives the next business day for each date that falls on a weekend or a public holiday for the whole of a state or territory, such as Tuesday 2 March 2027 for quarter 2 after Western Australia’s Labour Day, with the law, the ATO’s guidance and a dated public holiday table. The published dates are unchanged.
 5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
 4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
 2 December 2026 | A new business calculator, Home Guarantee Scheme, tests a loan against the price cap, unrounded loan-to-value ratio band and borrower limit for a First Home Guarantee or Family Home Guarantee issued from 1 October 2025 under Part 5A of the Housing Australia Investment Mandate Direction 2018, including the 1 July 2026 Northern Territory split and refusal of exact boundary ratios before that day. Its WebMCP tool is calculate_home_guarantee.
@@ -306,8 +307,3 @@ Date | Tool | Release
 24 September 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.2.7
 22 September 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.2.6
 22 September 2026 | Xero trial balance CSV export | xero-trial-balance-export/v0.1.11
-22 September 2026 | ATO benchmark comparison | ato-benchmark-compare/v0.1.9
-22 September 2026 | Payday Super timing | payday-super-checker/v0.1.7
-20 September 2026 | Workpaper Review Gate | review-ready-gate/v0.1.7
-20 September 2026 | Division 7A loan review | div7a-loan-review/v0.1.4
-20 September 2026 | Trust distribution checks | solomons-sword/v0.1.7
