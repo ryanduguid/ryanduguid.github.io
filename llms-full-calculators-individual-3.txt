@@ -181,6 +181,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - First home owner grant calculator
 - Transfer duty calculator
 - Concessional catch-up calculator
+- NSW stamp duty calculator (HomeReady)
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -195,6 +196,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
+- NSW stamp duty calculator (HomeReady): https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
 
 ---
 
