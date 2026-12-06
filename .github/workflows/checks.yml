@@ -246,6 +246,10 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: .
+      # The mutation_check tests run Node with --test-isolation, which the image's Node may lack.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
       - name: Render site for tests
         working-directory: .
         run: |

@@ -10,22 +10,24 @@
 //! exactly once also fails, so the table cannot go stale.
 //!
 //! Run with: site-tools mutation_check
-use regex::Regex;
+mod tap;
+mod targeting;
+
 use serde_json::Value;
-use std::collections::{HashMap, HashSet};
-use std::io::{BufRead, BufReader, Write};
+use std::collections::HashMap;
+use std::io::Write;
 use std::num::NonZero;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::sync::{LazyLock, Mutex, MutexGuard, PoisonError};
+use std::sync::{Mutex, MutexGuard, PoisonError};
+pub use tap::{Node, TapTracker};
+use targeting::{MAX_CANDIDATE_TESTS, MAX_PATTERN_LENGTH, MIN_SUITE_FOR_TARGETING};
+pub use targeting::{
+    SuiteTest, build_name_pattern, index_suite_tests, interleave_queue, rank_candidate_tests,
+};
 
 const TABLE: &str = include_str!("mutation_check/table.json");
 const USAGE: &str = "usage: site-tools mutation_check\n";
 
-const MAX_PATTERN_LENGTH: usize = 12000;
-const MAX_CANDIDATE_TESTS: usize = 60;
-const MIN_CANDIDATE_SCORE: u32 = 10;
-const MIN_SUITE_FOR_TARGETING: usize = 40;
 /// The largest integer JavaScript holds exactly.
 const MAX_SAFE_INTEGER: u64 = (1 << 53) - 1;
 
@@ -35,27 +37,6 @@ const BASELINES: [&str; 3] = [
     "scripts/business-calculators.test.mjs",
     "scripts/individual-tax.test.mjs",
 ];
-
-const STOP_WORDS: &[&str] = &[
-    "the", "and", "for", "from", "with", "that", "this", "not", "are", "its", "has", "have", "was",
-    "can", "per", "off", "out", "all", "one", "two", "uses", "used", "does", "when", "than",
-    "into", "over", "only", "each", "more", "less", "also", "without", "instead", "before",
-    "after", "under", "above", "below", "between", "returns", "gives", "takes", "keeps", "leaves",
-    "adds", "drops", "skips", "accepted", "refused", "page", "result", "amount", "amounts", "rate",
-    "rates",
-];
-
-/// JavaScript's `.` as a character class: anything but a line terminator.
-const ANY: &str = r"[^\n\r\x{2028}\x{2029}]";
-static OK: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!("^ok [0-9]+ - ({ANY}+)$")).expect("valid pattern"));
-static NOT_OK: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
-        "^([{}]*)not ok [0-9]+ - ({ANY}+)$",
-        crate::node::SPACE
-    ))
-    .expect("valid pattern")
-});
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mutation {
@@ -153,191 +134,6 @@ pub trait Runner: Sync {
     fn verdict(&self, cwd: &Path, test: &str, options: &Options) -> Result<Verdict, String>;
 }
 
-/// `node --test` on the PATH.
-pub struct Node;
-
-impl Runner for Node {
-    fn verdict(&self, cwd: &Path, test: &str, options: &Options) -> Result<Verdict, String> {
-        let mut command = Command::new("node");
-        command.args(["--test", "--test-isolation=none", "--test-reporter=tap"]);
-        if let Some(pattern) = options.name_pattern {
-            command.arg(format!("--test-name-pattern={pattern}"));
-        }
-        command
-            .arg(test)
-            .current_dir(cwd)
-            .env_remove("NODE_TEST_CONTEXT")
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null());
-        if let Some(cache) = options.compile_cache {
-            command.env("NODE_COMPILE_CACHE", cache);
-        }
-        let mut child = command.spawn().map_err(|e| format!("node: {e}"))?;
-        let mut stdout = BufReader::new(child.stdout.take().expect("stdout is piped"));
-        let mut tracker = TapTracker::new(options.collect_passed);
-        let mut stopped = false;
-        let mut line = Vec::new();
-        while stdout
-            .read_until(b'\n', &mut line)
-            .map_err(|e| e.to_string())?
-            > 0
-        {
-            if tracker.feed(&String::from_utf8_lossy(&line)) && options.fail_fast {
-                stopped = true;
-                // The rest of the suite cannot change the verdict.
-                let _ = child.kill();
-                break;
-            }
-            line.clear();
-        }
-        drop(stdout);
-        let exit = child.wait().map_err(|e| e.to_string())?;
-        let (caught, killer, passed) = tracker.flush();
-        let status = match (stopped, exit.code()) {
-            (true, _) => Status::Caught,
-            (false, Some(0)) => Status::Survived,
-            (false, Some(1)) if caught => Status::Caught,
-            _ => Status::Invalid,
-        };
-        let killer = killer.filter(|_| status == Status::Caught);
-        Ok(Verdict {
-            status,
-            killer,
-            passed,
-        })
-    }
-}
-
-/// Reads TAP for an assertion that failed inside a test: a crafted error code, an
-/// assertion at module level or a nested report quoted in an error is not one.
-pub struct TapTracker {
-    buffer: String,
-    block: Option<Block>,
-    caught: bool,
-    killer: Option<String>,
-    passed: Vec<String>,
-    collect_passed: bool,
-}
-
-struct Block {
-    name: String,
-    top_level: bool,
-    key_indent: String,
-    in_yaml: bool,
-    test_code_failure: bool,
-    assertion: bool,
-    assertion_name: bool,
-    operator: bool,
-}
-
-impl TapTracker {
-    pub fn new(collect_passed: bool) -> Self {
-        TapTracker {
-            buffer: String::new(),
-            block: None,
-            caught: false,
-            killer: None,
-            passed: Vec::new(),
-            collect_passed,
-        }
-    }
-
-    /// Takes output in any pieces; whether an assertion failure has been seen.
-    pub fn feed(&mut self, chunk: &str) -> bool {
-        self.buffer.push_str(chunk);
-        while let Some(end) = self.buffer.find('\n') {
-            let line: String = self.buffer.drain(..=end).collect();
-            let line = &line[..end];
-            self.line(line.strip_suffix('\r').unwrap_or(line));
-        }
-        self.caught
-    }
-
-    /// Whether an assertion failed, the top-level test that failed it and the passed tests.
-    pub fn flush(mut self) -> (bool, Option<String>, Vec<String>) {
-        let rest = std::mem::take(&mut self.buffer);
-        if !rest.is_empty() {
-            self.line(rest.strip_suffix('\r').unwrap_or(&rest));
-        }
-        (self.caught, self.killer, self.passed)
-    }
-
-    fn line(&mut self, line: &str) {
-        if self.caught {
-            return;
-        }
-        if let Some(block) = &mut self.block
-            && block.in_yaml
-        {
-            let Some(key) = line.strip_prefix(block.key_indent.as_str()) else {
-                return;
-            };
-            match key {
-                "..." => {
-                    if block.test_code_failure
-                        && block.assertion
-                        && block.assertion_name
-                        && block.operator
-                    {
-                        self.caught = true;
-                        if block.top_level {
-                            self.killer = Some(block.name.clone());
-                        }
-                    }
-                    self.block = None;
-                }
-                "failureType: 'testCodeFailure'" => block.test_code_failure = true,
-                "code: 'ERR_ASSERTION'" => block.assertion = true,
-                "name: 'AssertionError'" => block.assertion_name = true,
-                _ => block.operator |= key.starts_with("operator: "),
-            }
-            return;
-        }
-        if self.collect_passed
-            && let Some(ok) = OK.captures(line)
-        {
-            self.passed.push(unescape_tap_name(&ok[1]));
-            self.block = None;
-            return;
-        }
-        if let Some(not_ok) = NOT_OK.captures(line) {
-            self.block = Some(Block {
-                name: unescape_tap_name(&not_ok[2]),
-                top_level: not_ok[1].is_empty(),
-                key_indent: format!("{}  ", &not_ok[1]),
-                in_yaml: false,
-                test_code_failure: false,
-                assertion: false,
-                assertion_name: false,
-                operator: false,
-            });
-            return;
-        }
-        if let Some(block) = &mut self.block {
-            block.in_yaml = line.strip_prefix(block.key_indent.as_str()) == Some("---");
-            if !block.in_yaml {
-                self.block = None;
-            }
-        }
-    }
-}
-
-fn unescape_tap_name(raw: &str) -> String {
-    let mut name = String::with_capacity(raw.len());
-    let mut chars = raw.chars().peekable();
-    while let Some(c) = chars.next() {
-        match (c, chars.peek()) {
-            ('\\', Some(&next @ ('\\' | '#'))) => {
-                name.push(next);
-                chars.next();
-            }
-            _ => name.push(c),
-        }
-    }
-    name
-}
-
 /// The worker count: MUTATION_WORKERS or the parallelism, at most one a task.
 pub fn resolve_worker_count(
     requested: Option<&str>,
@@ -369,147 +165,6 @@ pub fn resolve_worker_count(
         }
     };
     Ok(count.min(tasks.max(1)))
-}
-
-/// A `--test-name-pattern` matching exactly these names, as many as fit `max_length`.
-pub fn build_name_pattern<S: AsRef<str>>(names: &[S], max_length: usize) -> Option<String> {
-    let mut parts: Vec<String> = Vec::new();
-    let mut length = 6; // ^(?:)$
-    for name in names {
-        let escaped: String = name
-            .as_ref()
-            .chars()
-            .flat_map(|c| {
-                let special = ".*+?^${}()|[]\\".contains(c);
-                special.then_some('\\').into_iter().chain([c])
-            })
-            .collect();
-        let added = crate::node::length(&escaped) + usize::from(!parts.is_empty());
-        if length + added > max_length {
-            break;
-        }
-        parts.push(escaped);
-        length += added;
-    }
-    (!parts.is_empty()).then(|| format!("^(?:{})$", parts.join("|")))
-}
-
-fn tokenize(text: &str) -> Vec<String> {
-    let mut spaced = String::with_capacity(text.len());
-    let mut after_lower = false;
-    for c in text.chars() {
-        if after_lower && c.is_ascii_uppercase() {
-            spaced.push(' ');
-        }
-        after_lower = c.is_ascii_lowercase();
-        spaced.push(c);
-    }
-    let mut tokens: Vec<String> = Vec::new();
-    for word in spaced
-        .to_lowercase()
-        .split(|c: char| !c.is_ascii_lowercase() && !c.is_ascii_digit())
-    {
-        if word.len() >= 2 && !STOP_WORDS.contains(&word) && !tokens.iter().any(|t| t == word) {
-            tokens.push(word.to_owned());
-        }
-    }
-    tokens
-}
-
-pub struct SuiteTest {
-    name: String,
-    lower: String,
-    tokens: HashSet<String>,
-}
-
-pub fn index_suite_tests(names: &[String]) -> Vec<SuiteTest> {
-    names
-        .iter()
-        .map(|name| SuiteTest {
-            name: name.clone(),
-            lower: name.to_lowercase(),
-            tokens: tokenize(name).into_iter().collect(),
-        })
-        .collect()
-}
-
-fn score_tokens(entry: &SuiteTest, tokens: &[String], exact: u32, partial: u32) -> u32 {
-    tokens
-        .iter()
-        .map(|token| {
-            if entry.tokens.contains(token) {
-                exact
-            } else if partial > 0 && token.len() >= 4 && entry.lower.contains(token.as_str()) {
-                partial
-            } else {
-                0
-            }
-        })
-        .sum()
-}
-
-/// The tests most likely to catch `mutation`, learned killers first.
-pub fn rank_candidate_tests(
-    entries: &[SuiteTest],
-    mutation: &Mutation,
-    killers: Option<&[String]>,
-    limit: usize,
-) -> Vec<String> {
-    let base = mutation.file.rsplit('/').next().unwrap_or_default();
-    let base = base.strip_suffix(".mjs").unwrap_or(base);
-    let stem = base.strip_suffix("-result").unwrap_or(base).to_lowercase();
-    let specific = stem != "business-calculators";
-    let phrase = stem.replace('-', " ");
-    let file_tokens = if specific {
-        tokenize(&stem)
-    } else {
-        Vec::new()
-    };
-    let name_tokens = tokenize(&mutation.name);
-    let mut find_tokens = tokenize(&mutation.find);
-    find_tokens.retain(|token| token.len() >= 4);
-    let mut scored: Vec<(&str, u32)> = entries
-        .iter()
-        .filter_map(|entry| {
-            let mut score = if killers.is_some_and(|k| k.contains(&entry.name)) {
-                200
-            } else {
-                0
-            };
-            if specific && (entry.lower.contains(&stem) || entry.lower.contains(&phrase)) {
-                score += 15;
-            }
-            score += score_tokens(entry, &name_tokens, 12, 5);
-            score += score_tokens(entry, &file_tokens, 6, 3);
-            score += score_tokens(entry, &find_tokens, 4, 0);
-            (score >= MIN_CANDIDATE_SCORE).then_some((entry.name.as_str(), score))
-        })
-        .collect();
-    scored.sort_by_key(|&(_, score)| std::cmp::Reverse(score));
-    scored
-        .into_iter()
-        .take(limit)
-        .map(|(name, _)| name.to_owned())
-        .collect()
-}
-
-/// Round-robin over the (engine, test file) groups, so parallel workers spread out.
-pub fn interleave_queue(indices: &[usize], mutations: &[Mutation]) -> Vec<usize> {
-    let mut slots: HashMap<(&str, &str), usize> = HashMap::new();
-    let mut groups: Vec<Vec<usize>> = Vec::new();
-    for &index in indices {
-        let Mutation { file, test, .. } = &mutations[index];
-        let slot = *slots.entry((file, test)).or_insert_with(|| {
-            groups.push(Vec::new());
-            groups.len() - 1
-        });
-        groups[slot].push(index);
-    }
-    let rounds = groups.iter().map(Vec::len).max().unwrap_or(0);
-    (0..rounds)
-        .flat_map(|round| groups.iter().filter_map(move |group| group.get(round)))
-        .copied()
-        .collect()
 }
 
 /// `source.replace(find, replace)`: the first match, with JavaScript's `$` patterns.
@@ -706,33 +361,23 @@ fn run_baselines(runner: &dyn Runner, template: &Path, table: &Table) -> Result<
     Ok(suites)
 }
 
-/// The check against the site at `root`; the exit code.
-pub fn main_with(
-    root: &Path,
-    table: &Table,
-    runner: &dyn Runner,
-    workers: Option<&str>,
-    parallelism: usize,
-    out: &mut dyn Write,
-) -> Result<u8, String> {
-    let configured = resolve_worker_count(workers, parallelism, table.mutations.len())?;
-    let work = tempfile::Builder::new()
-        .prefix("mutation-check-")
-        .tempdir()
-        .map_err(|e| e.to_string())?;
-    let work = work.path();
-    let template = prepare_template(root, work, table)?;
-    let suites = run_baselines(runner, &template, table)?;
-    let mut sources: HashMap<&str, String> = HashMap::new();
+/// Each engine's text, read once from the site.
+fn read_sources<'a>(root: &Path, table: &'a Table) -> Result<HashMap<&'a str, String>, String> {
+    let mut sources = HashMap::new();
     for mutation in table.controls.iter().chain(&table.mutations) {
         if !sources.contains_key(mutation.file.as_str()) {
             let path = root.join(&mutation.file);
             let text = std::fs::read_to_string(&path).map_err(io_error(&path))?;
-            sources.insert(&mutation.file, text);
+            sources.insert(mutation.file.as_str(), text);
         }
     }
+    Ok(sources)
+}
 
-    let mut results: Vec<Option<Status>> = vec![None; table.mutations.len()];
+/// Stale results for mutations whose text is not in their engine exactly once, and the
+/// indices of the rest.
+fn find_stale(table: &Table, sources: &HashMap<&str, String>) -> (Vec<Option<Status>>, Vec<usize>) {
+    let mut results = vec![None; table.mutations.len()];
     let mut ready = Vec::new();
     for (index, mutation) in table.mutations.iter().enumerate() {
         if sources[mutation.file.as_str()]
@@ -745,45 +390,40 @@ pub fn main_with(
             results[index] = Some(Status::Stale);
         }
     }
-    let queue = interleave_queue(&ready, &table.mutations);
-    let workers = (0..configured.min(queue.len().max(1)))
-        .map(|index| {
-            let cwd = work.join(format!("worker-{index}"));
-            crate::check_site::copy_tree(&template, &cwd, &|_| false)?;
-            Ok((cwd, work.join(format!("cache-{index}"))))
-        })
-        .collect::<Result<Vec<_>, String>>()?;
+    (results, ready)
+}
 
+/// Checks each control, which must read as invalid; the number that do not.
+fn check_controls(
+    run: &Run,
+    cwd: &Path,
+    table: &Table,
+    sources: &HashMap<&str, String>,
+    out: &mut dyn Write,
+) -> Result<usize, String> {
     let mut failures = 0;
-    let plain = Run {
-        runner,
-        template: &template,
-        killers: None,
-        suites: None,
-    };
     for control in &table.controls {
-        let status = plain.check(
-            &workers[0].0,
-            &sources[control.file.as_str()],
-            control,
-            None,
-        )?;
+        let status = run.check(cwd, &sources[control.file.as_str()], control, None)?;
         let _ = writeln!(out, "control   {}: {}", control.name, status.label());
         if status != Status::Invalid {
             failures += 1;
         }
     }
+    Ok(failures)
+}
 
-    let killers = Killers::default();
-    let run = Run {
-        runner,
-        template: &template,
-        killers: Some(&killers),
-        suites: Some(&suites),
-    };
+/// Checks the queued mutations on the workers, learning which tests catch each engine.
+fn run_queue(
+    run: &Run,
+    workers: &[(PathBuf, PathBuf)],
+    queue: &[usize],
+    table: &Table,
+    sources: &HashMap<&str, String>,
+    results: Vec<Option<Status>>,
+) -> Result<Vec<Option<Status>>, String> {
     let next = Mutex::new(0);
     let shared = Mutex::new(results);
-    let (run, next, shared, queue, sources) = (&run, &next, &shared, &queue, &sources);
+    let (next, shared) = (&next, &shared);
     let jobs = workers.iter().map(|(cwd, cache)| {
         move || -> Result<(), String> {
             loop {
@@ -803,8 +443,12 @@ pub fn main_with(
         }
     });
     parallel(jobs).into_iter().collect::<Result<(), String>>()?;
+    Ok(std::mem::take(&mut *lock(shared)))
+}
 
-    let results = std::mem::take(&mut *lock(shared));
+/// Prints each mutation's result in table order; the number that need attention.
+fn report(table: &Table, results: Vec<Option<Status>>, out: &mut dyn Write) -> usize {
+    let mut failures = 0;
     for (mutation, status) in table.mutations.iter().zip(results) {
         match status.expect("every mutation has a result") {
             Status::Caught => {
@@ -825,6 +469,52 @@ pub fn main_with(
             }
         }
     }
+    failures
+}
+
+/// The check against the site at `root`; the exit code.
+pub fn main_with(
+    root: &Path,
+    table: &Table,
+    runner: &dyn Runner,
+    workers: Option<&str>,
+    parallelism: usize,
+    out: &mut dyn Write,
+) -> Result<u8, String> {
+    let configured = resolve_worker_count(workers, parallelism, table.mutations.len())?;
+    let work = tempfile::Builder::new()
+        .prefix("mutation-check-")
+        .tempdir()
+        .map_err(|e| e.to_string())?;
+    let work = work.path();
+    let template = prepare_template(root, work, table)?;
+    let suites = run_baselines(runner, &template, table)?;
+    let sources = read_sources(root, table)?;
+    let (results, ready) = find_stale(table, &sources);
+    let queue = interleave_queue(&ready, &table.mutations);
+    let workers = (0..configured.min(queue.len().max(1)))
+        .map(|index| {
+            let cwd = work.join(format!("worker-{index}"));
+            crate::check_site::copy_tree(&template, &cwd, &|_| false)?;
+            Ok((cwd, work.join(format!("cache-{index}"))))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+
+    let plain = Run {
+        runner,
+        template: &template,
+        killers: None,
+        suites: None,
+    };
+    let mut failures = check_controls(&plain, &workers[0].0, table, &sources, out)?;
+    let killers = Killers::default();
+    let run = Run {
+        killers: Some(&killers),
+        suites: Some(&suites),
+        ..plain
+    };
+    let results = run_queue(&run, &workers, &queue, table, &sources, results)?;
+    failures += report(table, results, out);
     let count = table.mutations.len();
     let _ = if failures > 0 {
         writeln!(out, "mutation check: {failures} of {count} need attention")

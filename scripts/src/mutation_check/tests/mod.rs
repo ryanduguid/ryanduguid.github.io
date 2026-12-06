@@ -1,7 +1,9 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+use super::targeting::tokenize;
 use super::*;
+use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
 const ENGINE: &str = "export const add = (a, b) => a + b;\nexport const mul = (a, b) => a * b;\n";
