@@ -150,3 +150,24 @@ fn pin_needs_exactly_one_checkout() {
         "Usage: site-tools pin_rates_dataset <path to an australian-accounting checkout>\n"
     );
 }
+
+#[test]
+fn check_skills_release_reports_each_disagreement_from_the_command_line() {
+    let site = tempfile::tempdir().unwrap();
+    std::fs::write(site.path().join("_config.yml"), "").unwrap();
+    let (code, _, stderr) = run(site.path(), &["check_skills_release"]);
+    assert_eq!(code, Some(1));
+    assert!(
+        stderr.starts_with("_data/skills_release.json: "),
+        "{stderr}"
+    );
+    std::fs::create_dir_all(site.path().join("_data")).unwrap();
+    std::fs::copy(
+        repository().join("_data/skills_release.json"),
+        site.path().join("_data/skills_release.json"),
+    )
+    .unwrap();
+    let (code, stdout, _) = run(site.path(), &["check_skills_release"]);
+    assert_eq!(code, Some(1));
+    assert!(stdout.contains("skills release: llms.txt: "), "{stdout}");
+}
