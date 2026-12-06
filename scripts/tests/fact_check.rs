@@ -560,7 +560,7 @@ const QLD_HOLIDAYS: &str = "https://www.qld.gov.au/recreation/travel/holidays/pu
 const NT_HOLIDAYS: &str = "https://nt.gov.au/nt-public-holidays";
 const WA_HOLIDAYS: &str = "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia";
 const BAS_HOLIDAYS: &str = "tools/bas-due-dates/public-holidays-2026-27.csv";
-/// The public holiday table's checked range: a derived date past its end is a refusal.
+/// The public holiday table's checked range: a date outside it is a refusal.
 const BAS_HOLIDAYS_FROM: &str = "2026-07-01";
 const BAS_HOLIDAYS_UNTIL: &str = "2027-08-31";
 const STATES: [(&str, &str); 8] = [
@@ -672,12 +672,16 @@ fn bas_holidays(csv: &str) -> Vec<(Day, String, String, Scope)> {
 /// The day a BAS due on `date` may be lodged and paid: the date itself, or the first
 /// business day after it (TAA 1953 s 8AAZMB, and Schedule 1 s 388-52), where a business
 /// day is not a Saturday, a Sunday or a public holiday for the whole of a state or
-/// territory (ITAA 1997 s 995-1). It returns the holidays it passed, or `None` once it
-/// would pass `until`, after which the table is unverified.
-fn bas_business_day(date: Day, whole: &[Day], until: Day) -> Option<(Day, Vec<Day>)> {
+/// territory (ITAA 1997 s 995-1). It returns the holidays it passed, or `None` for a date
+/// before `table` or once it would pass its end, since the table is unverified there.
+fn bas_business_day(
+    date: Day,
+    whole: &[Day],
+    table: &std::ops::RangeInclusive<Day>,
+) -> Option<(Day, Vec<Day>)> {
     let mut skipped = Vec::new();
     let mut day = date;
-    while day <= until {
+    while table.contains(&day) {
         if day.weekday().to_monday_one_offset() <= 5 {
             if !whole.contains(&day) {
                 return Some((day, skipped));
@@ -706,9 +710,9 @@ fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
     let rows = bas_holidays(&site_tools::read(&repository.join(BAS_HOLIDAYS)).unwrap());
     let counted = bas_counted(&rows);
     let parse = |date: &str| site_tools::iso_day(date).unwrap();
-    let until = parse(BAS_HOLIDAYS_UNTIL);
+    let table = parse(BAS_HOLIDAYS_FROM)..=parse(BAS_HOLIDAYS_UNTIL);
     let next =
-        |date: &str| bas_business_day(parse(date), &counted, until).map(|(d, _)| d.to_string());
+        |date: &str| bas_business_day(parse(date), &counted, &table).map(|(d, _)| d.to_string());
     // Saturday 21 November 2026 moves to Monday 23 November.
     assert_eq!(next("2026-11-21").as_deref(), Some("2026-11-23"));
     // Quarter 2: Sunday 28 February 2027, then Labour Day throughout WA on Monday 1 March.
@@ -726,7 +730,12 @@ fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
     // A Monday and a Tuesday holiday after a weekend (none falls in the table's range).
     let synthetic = [parse("2027-12-27"), parse("2027-12-28")];
     assert_eq!(
-        bas_business_day(parse("2027-12-25"), &synthetic, parse("2027-12-31")).map(|r| r.0),
+        bas_business_day(
+            parse("2027-12-25"),
+            &synthetic,
+            &(parse("2027-12-25")..=parse("2027-12-31"))
+        )
+        .map(|r| r.0),
         Some(parse("2027-12-29"))
     );
     // The ATO's tables list exactly the counted days to 14 June 2027, and each first
@@ -754,11 +763,20 @@ fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
             .any(|r| r.0 == parse("2027-08-11") && r.1 == "QLD" && r.3 == Scope::Part)
     );
     assert_eq!(next("2027-08-11").as_deref(), Some("2027-08-11"));
-    // The table's last day still counts; the day after it, or a walk past it, does not.
+    // The table's first and last days still count; a day outside it, or a walk past its
+    // end, does not. Monday 8 June 2026 was King's Birthday in 6 jurisdictions, before
+    // the table's first row.
+    assert_eq!(next("2026-07-01").as_deref(), Some("2026-07-01"));
+    assert_eq!(next("2026-06-30"), None);
+    assert_eq!(next("2026-06-08"), None);
     assert_eq!(next("2027-08-31").as_deref(), Some("2027-08-31"));
     assert_eq!(next("2027-09-01"), None);
     assert_eq!(
-        bas_business_day(parse("2027-08-28"), &counted, parse("2027-08-29")),
+        bas_business_day(
+            parse("2027-08-28"),
+            &counted,
+            &(parse(BAS_HOLIDAYS_FROM)..=parse("2027-08-29"))
+        ),
         None
     );
 }
@@ -964,6 +982,7 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
     let holidays = bas_holidays(&source(BAS_HOLIDAYS));
     let counted = bas_counted(&holidays);
     let until = parse(BAS_HOLIDAYS_UNTIL);
+    let table = parse(BAS_HOLIDAYS_FROM)..=until;
     let mut moved = Vec::new();
     for &[period, _, _, due, online, agent, _] in &rows {
         let statement = if period.starts_with("Quarter") {
@@ -979,8 +998,8 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
             if date.is_empty() {
                 continue;
             }
-            let (next, skipped) = bas_business_day(parse(date), &counted, until)
-                .unwrap_or_else(|| panic!("{date} is past the holiday table"));
+            let (next, skipped) = bas_business_day(parse(date), &counted, &table)
+                .unwrap_or_else(|| panic!("{date} is outside the holiday table"));
             // The page says no day only the ATO's tables count meets a date in the tables.
             assert!(
                 !holidays
