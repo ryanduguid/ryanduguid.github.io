@@ -11,6 +11,7 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -259,10 +260,13 @@ fn posix(path: &Path) -> String {
 }
 
 fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
+    Ok(json_ld_in_html(path, &crate::read(path)?))
+}
+
+fn json_ld_in_html(path: &Path, html: &str) -> (Vec<String>, Vec<String>) {
     let mut failures = Vec::new();
     let mut digests = Vec::new();
-    let text = crate::read(path)?;
-    for (index, raw) in re(JSON_LD_PATTERN, S).findall(&text).iter().enumerate() {
+    for (index, raw) in re(JSON_LD_PATTERN, S).findall(html).iter().enumerate() {
         match pyjson::loads(raw) {
             Ok(value) => digests.push(semantic_json_digest(&value)),
             Err(error) => failures.push(format!(
@@ -276,7 +280,7 @@ fn json_ld_digests(path: &Path) -> Result<(Vec<String>, Vec<String>), String> {
             )),
         }
     }
-    Ok((digests, failures))
+    (digests, failures)
 }
 
 /// ScriptContentParser: raw-text script bodies from the standard HTML tokenizer.
@@ -396,26 +400,28 @@ pub fn check_favicon_assets(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-fn main_region(path: &Path) -> Result<Option<String>, String> {
-    let matches = re(MAIN_PATTERN, S | I).findall(&crate::read(path)?);
+fn main_region(html: &str) -> Option<String> {
+    let matches = re(MAIN_PATTERN, S | I).findall(html);
     if matches.len() != 1 {
-        return Ok(None);
+        return None;
     }
-    Ok(Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0])))
+    Some(re(ARTICLE_CRUMB_PATTERN, S | I).sub("", &matches[0]))
 }
 
 pub fn main_visible_digest(path: &Path) -> Result<Option<String>, String> {
-    Ok(main_region(path)?.map(|protected| crate::sha256(core::raw_text(&protected))))
+    Ok(main_region(&crate::read(path)?).map(|main| crate::sha256(core::raw_text(&main))))
 }
 
 pub fn main_link_targets(path: &Path) -> Result<Option<Vec<String>>, String> {
-    Ok(main_region(path)?.map(|protected| {
-        re(MAIN_LINK_PATTERN, S | I)
-            .findall_groups(&protected)
-            .iter()
-            .map(|groups| unescape(&groups[1]))
-            .collect()
-    }))
+    Ok(main_region(&crate::read(path)?).map(|main| links_in_main(&main)))
+}
+
+fn links_in_main(main: &str) -> Vec<String> {
+    re(MAIN_LINK_PATTERN, S | I)
+        .findall_groups(main)
+        .iter()
+        .map(|groups| unescape(&groups[1]))
+        .collect()
 }
 
 fn css_block_properties(block: &str) -> Vec<(String, String)> {
@@ -1819,6 +1825,7 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
 }
 
 /// Why update_baseline stopped: SystemExit with a message, or an error Python would raise.
+#[derive(Debug)]
 pub enum UpdateError {
     Exit(String),
     Raised(String),
@@ -1830,34 +1837,70 @@ impl From<String> for UpdateError {
     }
 }
 
-/// Only layout sources need `_site`; complete source HTML may be newer than a build.
-fn rendered_page(root: &Path, rel: &str) -> Result<PathBuf, String> {
-    let source = site_path(root, rel);
-    let text = crate::read(&source)?;
-    let mut lines = text.lines();
-    let uses_layout = lines.next() == Some("---")
-        && lines
-            .take_while(|line| *line != "---")
-            .any(|line| line.starts_with("layout:"));
-    if uses_layout {
-        Ok(root.join("_site").join(rel))
-    } else {
-        Ok(source)
+/// A pin is read at its published path in the build.
+fn rendered_page(
+    root: &Path,
+    build: &Path,
+    rel: &Path,
+    pages: &BTreeSet<PathBuf>,
+) -> Result<(PathBuf, String), String> {
+    let page = build.join(rel);
+    if pages.contains(&page) || stored_exactly(build, rel) {
+        return crate::read(&page).map(|html| (page, html));
     }
+    let location = build.strip_prefix(root).unwrap_or(build);
+    let name = if location.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        location
+    };
+    Err(format!(
+        "Design pin {} is missing from build directory '{}'. Rebuild, then change its key to the published path if the page moved or remove the key if the page was deleted.",
+        rel.display(),
+        name.display()
+    ))
 }
 
-/// Re-derive every digest in the design baseline from the current tree.
+/// Whether `rel` names a file under `build` with exactly this spelling. A pin
+/// outside the inventory, such as one in a linked directory, is still accepted,
+/// but a case-insensitive filesystem cannot accept a differently cased pin.
+fn stored_exactly(build: &Path, rel: &Path) -> bool {
+    let mut path = build.to_owned();
+    rel.iter().all(|part| {
+        let listed = std::fs::read_dir(&path).is_ok_and(|mut entries| {
+            entries.any(|entry| entry.is_ok_and(|entry| entry.file_name() == part))
+        });
+        path.push(part);
+        listed
+    }) && path.is_file()
+}
+
+/// Rebuild a bundled Jekyll project, then pin the published HTML in `_site`.
 pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
-    let path = root.join("scripts").join("design_baseline.json");
-    let mut baseline = pyjson::loads(&crate::read(&path)?)
-        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
-    let Json::Object(sections) = &mut baseline else {
+    if root.join("_config.yml").is_file() && root.join("Gemfile").is_file() {
+        crate::build_site::build(root, root)?;
+    }
+    update_published_baseline(root, &root.join("_site"))
+}
+
+/// Pin a completed build, including permalinks. A flattened render can supply itself as both paths.
+pub fn update_published_baseline(root: &Path, published: &Path) -> Result<PathBuf, UpdateError> {
+    if !published.is_dir() {
         return Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(&baseline)
+            "Design baseline needs a completed build at {}.",
+            published.display()
         )
         .into());
-    };
+    }
+    write_baseline(root, published)
+}
+
+fn refresh_existing_pins(
+    root: &Path,
+    build: &Path,
+    pages: &BTreeSet<PathBuf>,
+    sections: &mut [(String, Json)],
+) -> Result<(), UpdateError> {
     // Python updates the four digest sections in this order, whatever the file's order.
     for key in [
         "protected_files",
@@ -1872,40 +1915,82 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
             return Err(format!("TypeError: section {key} is not a dict").into());
         };
         for (rel, entry) in entries.iter_mut() {
-            let file = if key == "protected_files" {
-                site_path(root, rel)
-            } else {
-                rendered_page(root, rel)?
-            };
+            check_pin_path(rel)?;
+            if key == "protected_files" {
+                *entry = Json::Str(normalised_text_digest(&site_path(root, rel))?);
+                continue;
+            }
+            let (file, html) = rendered_page(root, build, Path::new(rel), pages)?;
             *entry = match key {
-                "protected_files" => Json::Str(normalised_text_digest(&file)?),
-                "protected_main_text" => match main_visible_digest(&file)? {
-                    Some(value) => Json::Str(value),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
+                "protected_main_text" | "protected_main_links" => {
+                    let main = main_region(&html).ok_or_else(|| {
+                        UpdateError::Exit(format!(
                             "{rel}: main missing or duplicated; baseline not written"
-                        )));
+                        ))
+                    })?;
+                    if key == "protected_main_text" {
+                        Json::Str(crate::sha256(core::raw_text(&main)))
+                    } else {
+                        Json::Array(links_in_main(&main).into_iter().map(Json::Str).collect())
                     }
-                },
-                "protected_main_links" => match main_link_targets(&file)? {
-                    Some(value) => Json::Array(value.into_iter().map(Json::Str).collect()),
-                    None => {
-                        return Err(UpdateError::Exit(format!(
-                            "{rel}: main missing or duplicated; baseline not written"
-                        )));
-                    }
-                },
-                _ => {
-                    let (values, parse_failures) = json_ld_digests(&file)?;
-                    if !parse_failures.is_empty() {
-                        return Err(UpdateError::Exit(parse_failures.join("; ")));
-                    }
-                    Json::Array(values.into_iter().map(Json::Str).collect())
                 }
+                _ => json_ld_pin(&file, &html)?,
             };
         }
     }
-    refresh_page_entries(root, sections)?;
+    Ok(())
+}
+
+fn check_pin_path(rel: &str) -> Result<(), UpdateError> {
+    if rel.is_empty()
+        || rel.contains('\\')
+        || !Path::new(rel)
+            .components()
+            .all(|part| matches!(part, std::path::Component::Normal(_)))
+        || rel.split('/').any(|part| part.is_empty() || part == ".")
+    {
+        return Err(format!("Design pin {rel:?} must be a relative published path.").into());
+    }
+    Ok(())
+}
+
+/// The page's JSON-LD digests, or an error naming each block that does not parse.
+fn json_ld_pin(file: &Path, html: &str) -> Result<Json, UpdateError> {
+    let (values, parse_failures) = json_ld_in_html(file, html);
+    if !parse_failures.is_empty() {
+        return Err(UpdateError::Exit(parse_failures.join("; ")));
+    }
+    Ok(Json::Array(values.into_iter().map(Json::Str).collect()))
+}
+
+fn write_baseline(root: &Path, build: &Path) -> Result<PathBuf, UpdateError> {
+    let path = root.join("scripts").join("design_baseline.json");
+    let mut baseline = pyjson::loads(&crate::read(&path)?)
+        .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))?;
+    let Json::Object(sections) = &mut baseline else {
+        return Err(format!(
+            "AttributeError: '{}' object has no attribute 'get'",
+            type_name(&baseline)
+        )
+        .into());
+    };
+    let pages: BTreeSet<PathBuf> = core::checked_public_files(build)?.into_iter().collect();
+    refresh_existing_pins(root, build, &pages, sections)?;
+    if let Some((_, Json::Object(entries))) =
+        sections.iter_mut().find(|(k, _)| k == "protected_text")
+    {
+        let html_text = pages
+            .iter()
+            .map(|file| crate::read(file).map(|html| core::raw_text(&html)))
+            .collect::<Result<Vec<_>, _>>()?
+            .join("\n");
+        for (protected, count) in entries.iter_mut() {
+            *count = Json::Int(num_bigint::BigInt::from(
+                html_text.matches(protected.as_str()).count(),
+            ));
+        }
+    }
+    refresh_page_entries(build, &pages, sections)?;
     let text = pyjson::dumps(
         &baseline,
         Dump {
@@ -1920,88 +2005,94 @@ pub fn update_baseline(root: &Path) -> Result<PathBuf, UpdateError> {
     Ok(path)
 }
 
-/// The rendered pages protected text is counted in: `_site` after a build, or
-/// the root itself when it is already a rendered tree. Source pages hold the
-/// shared footer only as an include, so they cannot be counted.
-fn rendered_pages(root: &Path) -> Option<Vec<std::path::PathBuf>> {
-    let built = root.join("_site");
-    let tree = if built.is_dir() {
-        built
-    } else {
-        root.to_path_buf()
-    };
-    let home = std::fs::read_to_string(tree.join("index.html")).ok()?;
-    (!home.contains("{% include")).then(|| core::html_files(&tree))
-}
-
-/// Recount each protected text across the rendered pages, as the check counts
-/// it, and pin the JSON-LD of any page that carries some but is not yet listed.
-/// Without rendered pages the counts stay as they are.
-fn refresh_page_entries(root: &Path, sections: &mut [(String, Json)]) -> Result<(), UpdateError> {
-    let pages: Vec<_> = core::html_files(root)
-        .into_iter()
-        .filter(|path| !path.starts_with(root.join("scripts/target")))
-        .collect();
-    let mut texts = Vec::new();
-    for path in rendered_pages(root).unwrap_or_default() {
-        texts.push(core::raw_text(&crate::read(&path)?));
-    }
-    let html_text = texts.join("\n");
-    if let Some((_, Json::Object(entries))) = sections
-        .iter_mut()
-        .find(|(k, _)| k == "protected_text")
-        .filter(|_| !texts.is_empty())
-    {
-        for (protected, count) in entries.iter_mut() {
-            *count = Json::Int(num_bigint::BigInt::from(
-                html_text.matches(protected.as_str()).count(),
-            ));
-        }
-    }
+/// Discover structured data at its published path.
+fn refresh_page_entries(
+    build: &Path,
+    pages: &BTreeSet<PathBuf>,
+    sections: &mut [(String, Json)],
+) -> Result<(), UpdateError> {
     if let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld") {
-        for path in &pages {
-            let rel = core::rel(path, root);
+        let known: std::collections::HashSet<_> =
+            entries.iter().map(|(rel, _)| build.join(rel)).collect();
+        for page in pages {
+            let rel = page.strip_prefix(build).expect("listed page under build");
             // The generator's tests own these pages' structured data (see
             // `check_document_delivery`); pinning 7,000 digests here would only repeat them.
-            if entries.iter().any(|(k, _)| *k == rel) || crate::effective_life_pages::is_page(&rel)
+            let key = rel.to_str().map(|_| core::rel(page, build));
+            if known.contains(page)
+                || key
+                    .as_deref()
+                    .is_some_and(crate::effective_life_pages::is_page)
             {
                 continue;
             }
-            let (values, parse_failures) = json_ld_digests(&rendered_page(root, &rel)?)?;
-            if !parse_failures.is_empty() {
-                return Err(UpdateError::Exit(parse_failures.join("; ")));
-            }
-            if !values.is_empty() {
+            let pin = json_ld_pin(page, &crate::read(page)?)?;
+            if matches!(&pin, Json::Array(values) if !values.is_empty()) {
+                let rel = key.ok_or_else(|| {
+                    format!(
+                        "Cannot create a JSON pin for a non-UTF-8 route: {}",
+                        page.display()
+                    )
+                })?;
                 let at = entries.partition_point(|(k, _)| k.as_str() < rel.as_str());
-                entries.insert(
-                    at,
-                    (
-                        rel,
-                        Json::Array(values.into_iter().map(Json::Str).collect()),
-                    ),
-                );
+                entries.insert(at, (rel, pin));
             }
         }
     }
     Ok(())
 }
 
+pub(crate) fn report_baseline(result: Result<PathBuf, UpdateError>) -> Result<u8, String> {
+    match result {
+        Ok(_) => {
+            crate::print_text(
+                "design baseline updated: scripts/design_baseline.json\n",
+                false,
+            )
+            .map_err(|e| e.to_string())?; // LCOV_EXCL_LINE: runs only when stdout fails; the update has already been written
+            Ok(0)
+        }
+        Err(UpdateError::Exit(message)) => {
+            crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
+            Ok(1)
+        }
+        Err(UpdateError::Raised(error)) => Err(error),
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let say =
         |text: &str| crate::print_text(&format!("{text}\n"), false).map_err(|e| e.to_string());
-    if args.iter().any(|a| a == "--update-baseline") {
-        return match update_baseline(root) {
-            Ok(_) => {
-                say("design baseline updated: scripts/design_baseline.json")?;
-                Ok(0)
+    if args.iter().any(|arg| arg == "--help" || arg == "-h") {
+        say(
+            "Usage: site-tools check_design [--update-baseline | --update-from-build <_site|.>]\nWith _config.yml and a Gemfile, --update-baseline rebuilds the site with Jekyll (Bundler required); otherwise it needs a current _site. It then pins the published HTML in _site. --update-from-build _site pins an existing build without rebuilding, and --update-from-build . pins a flattened render that holds the baseline. Both are relative to the site root. When a protected page moves, change its baseline key to the published path. Run site-tools check_site --offline to check the rendered site.",
+        )?;
+        return Ok(0);
+    }
+    if args
+        .iter()
+        .any(|arg| arg.starts_with("--update-from-build"))
+    {
+        return match args {
+            [option, directory]
+                if option == "--update-from-build"
+                    && matches!(directory.as_str(), "." | "_site") =>
+            {
+                if directory == "_site" {
+                    report_baseline(update_published_baseline(root, &root.join("_site")))
+                } else if root.join("Gemfile").is_file() {
+                    Err("--update-from-build . needs a flattened render; this is a Jekyll source tree, so use _site.".to_owned())
+                } else {
+                    report_baseline(update_published_baseline(root, root))
+                }
             }
-            // SystemExit(message): the message on stderr and exit status 1.
-            Err(UpdateError::Exit(message)) => {
-                crate::print_text(&format!("{message}\n"), true).map_err(|e| e.to_string())?;
-                Ok(1)
+            _ => {
+                Err("Use --update-from-build _site or --update-from-build . on its own.".to_owned())
             }
-            Err(UpdateError::Raised(error)) => Err(error),
         };
+    }
+    if args.iter().any(|a| a == "--update-baseline") {
+        return report_baseline(update_baseline(root));
     }
     let failures = check_repository(root)?;
     if !failures.is_empty() {
@@ -2018,6 +2109,17 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A page link with no target makes the inventory incomplete.
+    #[cfg(unix)]
+    #[test]
+    fn a_dangling_page_link_stops_a_pin_update() {
+        let dir = tempfile::tempdir().unwrap();
+        std::os::unix::fs::symlink(dir.path().join("gone"), dir.path().join("broken.html"))
+            .unwrap();
+        let listing = core::checked_public_files(dir.path());
+        assert!(listing.unwrap_err().starts_with("Cannot inventory"));
+    }
 
     #[test]
     fn suffix_follows_pathlib_for_leading_and_trailing_dots() {

@@ -6525,10 +6525,23 @@ test('the WET form shares one set of wholesale sales and rebate answers, and pas
   assert.deepEqual([worked.dealings[0].taxableValue, worked.dealings[0].wineTax, worked.dealings[0].rebate], [100, 29, null]);
 });
 
+test('wine tax and the producer rebate round from the exact dealing value', () => {
+  const ownUse = (price, units) => ({ kind: 'own_use', average_wholesale: {
+    grape_wine: true, wholesale_share_at_least_10_percent: true, quantity: '1',
+    wholesale_sales: [{ quantity: units, price_excluding_wet_and_gst: price }],
+  }, rebate_conditions: wetMet });
+  const result = wet('2026-27', [wetRetail('100.03', { rebate_conditions: wetMet }),
+    ownUse('70.12', '7'), ownUse('0.50', '29')], { rebate_claimed_earlier_in_year: '0', associated_producer: false });
+  assert.deepEqual(result.dealings.map((d) => [d.taxableValue, d.wineTax, d.rebate.amount]),
+    [[50.02, 14.5, 14.5], [10.02, 2.9, 2.9], [0.02, 0.01, 0.01]]);
+  assert.deepEqual([result.wineTax, result.rebateBeforeCap], [17.41, 17.41]);
+});
+
 // The command this page ports, run on the same cases: see the fixture's engine line.
 test('wine equalisation tax agrees with the australian-accounting command on every differential case', () => {
-  const { cases } = JSON.parse(readFileSync(new URL('./wine-equalisation-tax-engine-differential.json', import.meta.url), 'utf8'));
-  assert.ok(cases.length > 250);
+  const { engine, cases } = JSON.parse(readFileSync(new URL('./wine-equalisation-tax-engine-differential.json', import.meta.url), 'utf8'));
+  assert.match(engine, /at 5aa5c9164bc755cd1caa4672b542ce1a9eb9c37b \(main\)/);
+  assert.equal(cases.length, 260);
   const f = (v) => (v === null ? null : Number(v).toFixed(2));
   for (const { source, call, amounts, refused } of cases) {
     if (refused) {
@@ -9902,39 +9915,26 @@ const trsRefusal = (claim) => { try { claim(); return null; } catch (e) { return
 
 test('the tourist refund engine agrees with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./tourist-refund-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /at a95e9ea /);
+  assert.match(engine, /at 5aa5c9164bc755cd1caa4672b542ce1a9eb9c37b \(main\)/);
   assert.equal(cases.filter((c) => c.source.startsWith('AA test')).length, 74);
   assert.equal(cases.length, 482);
-  // Stated differences from the command, each tested: the page shows nil wine tax for wine on which wine tax was not
-  // borne (the command works 29% of half its price), and refuses the $300 total as unsettled only when it decides the
-  // claim, after reading the departure facts (the command refuses before, whatever else fails).
+  // The page shows nil wine tax for wine on which the traveller bore none.
   const wineDiffers = [];
-  const unsettledDiffers = [];
   let refused = 0;
   for (const { source, call, refused: code, command: _command, ...want } of cases) {
-    if (code === 'tourist_refund.threshold_unsettled' && trsRefusal(() => calculations.touristRefund(call)) !== code) {
-      unsettledDiffers.push(source);
-      const got = trsRefusal(() => calculations.touristRefund(call)) ?? calculations.touristRefund(call);
-      if (typeof got === 'string') assert.equal(got, 'tourist_refund.fact_invalid', source);
-      else {
-        assert.ok(got.failing_conditions.length > 1 && got.failing_conditions.includes('purchase_threshold'), source);
-        assert.equal(got.amounts.total_refund, '0.00', source);
-      }
-      continue;
-    }
     if (code) {
       refused += 1;
       assert.throws(() => calculations.touristRefund(call), { code }, source);
       continue;
     }
+    assert.equal(trsRefusal(() => calculations.touristRefund(call)), null, source);
     const nil = want.items.map((row, i) => (call.items[i].goods === 'wine' && !call.items[i].wine_tax_borne ? { ...row, wine_tax_borne: '0' } : row));
     if (JSON.stringify(nil) !== JSON.stringify(want.items)) wineDiffers.push(source);
     const { year, ...got } = calculations.touristRefund(call);
     assert.deepEqual({ period: year, ...got }, { ...want, items: nil }, source);
   }
   assert.deepEqual(wineDiffers, ['AA test 27', 'seeded 42', 'seeded 378']);
-  assert.equal(unsettledDiffers.length, 16);
-  assert.equal(refused, 290);
+  assert.equal(refused, 292);
 });
 
 // GST Regulations 2019 (F2025C01015) regs 168-5.04, 168-5.09 and 168-5.10(3), read 29 November 2026: at least $300 from
