@@ -12,10 +12,10 @@ tool: workpaper-review-gate
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <title>Workpaper Review Gate for manager review packs</title>
-  <meta name="description" content="Current release review-ready-gate v{{ release.version }}. Check BAS, month-end or year-end packs before manager review. Incomplete files return to the preparer." />
+  <meta name="description" content="Current release review-ready-gate v{{ release.version }}. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:title" content="Workpaper Review Gate for manager review packs" />
-  <meta property="og:description" content="Current release review-ready-gate v{{ release.version }}. Check BAS, month-end or year-end packs before manager review. Incomplete files return to the preparer." />
+  <meta property="og:description" content="Current release review-ready-gate v{{ release.version }}. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Duguid" />
   <meta property="og:locale" content="en_AU" />
@@ -27,7 +27,7 @@ tool: workpaper-review-gate
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Workpaper Review Gate for manager review packs" />
-  <meta name="twitter:description" content="Current release review-ready-gate v{{ release.version }}. Check BAS, month-end or year-end packs before manager review. Incomplete files return to the preparer." />
+  <meta name="twitter:description" content="Current release review-ready-gate v{{ release.version }}. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review." />
   <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards.tools.output }}" />
   <meta name="twitter:image:alt" content="{{ site.data.social_cards.tools.alt }}" />
   <link rel="canonical" href="https://duguid.com.au/tools/workpaper-review-gate/" />
@@ -96,7 +96,7 @@ tool: workpaper-review-gate
           <a href="#related">Related</a>
         </nav>
         <div class="article-body">
-    <p>A missing GST control export, an unsigned self-review or a trial balance that does not balance never reaches the manager.</p>
+    <p>Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review. It reports readiness; it cannot stop anyone forwarding a pack.</p>
     <section id="worked-example">
     <h2>Inspect a fictional BAS pack</h2>
     <p>Release <code>review-ready-gate/v1.1.0</code> returns <code>NOT_READY</code> for its incomplete pack and <code>READY</code> with no findings for its corrected pack. Both runs were reproduced on 29 November 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The <a href="/assets/examples/review-gate/record.txt">run record</a> gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.</p>
@@ -123,7 +123,7 @@ tool: workpaper-review-gate
     <section id="what-this-tool-does">
     <h2>What this tool does</h2>
     <ul>
-      <li>Gates BAS, month-end and year-end packs before they reach a reviewer.</li>
+      <li>Checks BAS, month-end and year-end packs for readiness before manager review.</li>
       <li>Writes a cover sheet, a findings CSV and a hashed JSON pack a manager can archive.</li>
       <li>Flags findings that were still OPEN on the prior pack as repeats.</li>
     </ul>
@@ -188,7 +188,7 @@ review-ready gate --profile bas --pack examples/bas-ready --output ../../../revi
       "@id": "https://duguid.com.au/tools/workpaper-review-gate/#webpage",
       "url": "https://duguid.com.au/tools/workpaper-review-gate/",
       "name": "Workpaper Review Gate for manager review packs",
-      "description": "Gate a BAS, month-end or year-end pack before a manager opens it. Incomplete, untied or unbalanced files are sent back to the preparer.",
+      "description": "Check a BAS, month-end or year-end pack before manager review. Flags missing, untied or unbalanced files for the preparer; a person decides what happens next.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
       "dateModified": "2026-12-04",
@@ -240,7 +240,7 @@ review-ready gate --profile bas --pack examples/bas-ready --output ../../../revi
         "SoftwareSourceCode"
       ],
       "name": "Workpaper Review Gate",
-      "description": "Gate a BAS, month-end or year-end pack before a manager opens it. Incomplete, untied or unbalanced files are sent back to the preparer.",
+      "description": "Check a BAS, month-end or year-end pack before manager review. Flags missing, untied or unbalanced files for the preparer; a person decides what happens next.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Windows, Linux, macOS on x86_64 and aarch64",
       "url": "https://duguid.com.au/tools/workpaper-review-gate/",
