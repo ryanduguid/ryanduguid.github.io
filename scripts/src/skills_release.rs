@@ -5,8 +5,9 @@
 //! `_data/skills_release.json` (tag, licence and skill count) must be the one every built
 //! output states as current: the AI tools guide and the subcontract ledger page (visible
 //! text and JSON-LD), their `index.txt` mirrors, `llms.txt` and its `.well-known` copy,
-//! `llms-full.txt` and its parts, and the agent-skills manifest. An element marked
-//! `data-skills-history` is a dated record, such as a pinned evaluation, and is exempt.
+//! `llms-full.txt` and its parts, and the agent-skills manifest. Each output must carry every
+//! current-release statement expected of it. An element marked `data-skills-history` is a
+//! dated record, such as a pinned evaluation, and is exempt.
 use regex::Regex;
 use serde_json::Value;
 use std::path::Path;
@@ -14,20 +15,80 @@ use std::path::Path;
 pub const DATA: &str = "_data/skills_release.json";
 const REPOSITORY_URL: &str = "https://github.com/ryanduguid/australian-accounting-skills";
 const GUIDE: &str = "tools/australian-tax-ai-agents/index.html";
-const PAGES: [&str; 2] = [GUIDE, "tools/subcontractor-ledgers/index.html"];
+const LEDGER: &str = "tools/subcontractor-ledgers/index.html";
 const GUIDE_MIRROR: &str = "tools/australian-tax-ai-agents/index.txt";
 const LEDGER_MIRROR: &str = "tools/subcontractor-ledgers/index.txt";
 const INDEXES: [&str; 2] = ["llms.txt", ".well-known/llms.txt"];
 const FULL: &str = "llms-full.txt";
 const MANIFEST: &str = ".well-known/agent-skills/index.json";
 const HISTORY: &str = "data-skills-history";
+
+/// A current-release statement: its name and a pattern whose `tag`, `count`, `licence` (name)
+/// and `spdx` groups must each equal the recorded release. Each group takes whatever stands
+/// in the fact's place, so a stale value fails rather than leaving the statement unmatched.
+/// Visible text puts a space where a tag was, so a link may leave one before punctuation.
+type Statement = (&'static str, &'static str);
 /// The one sentence current-release copy uses, so a stale copy cannot hide in rewording.
-/// Visible text puts a space where a tag was, so a link may leave one before a comma.
-const CLAIM: &str = concat!(
-    r"The\s+current\s+Australian\s+Accounting\s+Skills\s+release\s+is\s+(v\d+\.\d+\.\d+)\s*,",
-    r"\s+published\s+on\s+[^,]+,\s+with\s+(\d+)\s+workflows\s+under\s+the\s+",
-    r"(.+?)\s*(?:[,;]|\.(?:\s|$))"
+const CLAIM: Statement = (
+    "current release",
+    concat!(
+        r"The\s+current\s+Australian\s+Accounting\s+Skills\s+release\s+is\s+",
+        r"(?P<tag>v\d+\.\d+\.\d+)\s*,\s+published\s+on\s+[^,]+,\s+with\s+(?P<count>\d+)\s+",
+        r"workflows\s+under\s+the\s+(?P<licence>.+?)\s*(?:[,;]|\.(?:\s|$))"
+    ),
 );
+const INSTALL_SIZE: Statement = (
+    "install size",
+    concat!(
+        r"This\s+installs\s+the\s+(?P<count>\d+)\s+workflows\s+in\s+(?P<tag>v\d+\.\d+\.\d+)\s+",
+        r"under\s+the\s+(?P<licence>.+?)\s*\.(?:\s|$)"
+    ),
+);
+/// The stable install command; site_contracts holds the rest of its form.
+const CLONE: Statement = (
+    "clone command",
+    r"git\s+clone\s+--branch\s+(?P<tag>\S+)\s+--depth\s+1\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\b",
+);
+const PLUGINS: Statement = (
+    "plugin commands",
+    r"plugin\s+commands\s+pinned\s+to\s+(?P<tag>v\d+\.\d+\.\d+)",
+);
+const DEVELOPMENT: Statement = (
+    "development install",
+    r"ahead\s+of\s+the\s+(?P<tag>v\d+\.\d+\.\d+)\s+release",
+);
+const PINNED: Statement = (
+    "pinned tag",
+    r"the\s+skills\s+to\s+the\s+(?P<tag>v\d+\.\d+\.\d+)\s+tag\b",
+);
+const LEDGER_ADOPT: Statement = (
+    "ledger Adopt",
+    r"Use\s+Adopt\s+for\s+the\s+(?P<tag>v\d+\.\d+\.\d+)\s+installation",
+);
+const INDEX_ADOPT: Statement = ("Adopt", r"Adopt\s+installs\s+(?P<tag>v\d+\.\d+\.\d+)");
+const MANIFEST_LINE: Statement = (
+    "manifest",
+    concat!(
+        r"the\s+(?P<count>\d+)\s+released\s+SKILL\.md\s+files\s+of\s+australian-accounting-skills\s+",
+        r"(?P<tag>v\d+\.\d+\.\d+)\s+under\s+(?P<spdx>[A-Za-z0-9.+-]*[A-Za-z0-9+])"
+    ),
+);
+const GUIDE_FACTS: [Statement; 6] = [CLAIM, INSTALL_SIZE, CLONE, PLUGINS, DEVELOPMENT, PINNED];
+const LEDGER_FACTS: [Statement; 2] = [CLAIM, LEDGER_ADOPT];
+const INDEX_FACTS: [Statement; 3] = [CLAIM, INDEX_ADOPT, MANIFEST_LINE];
+/// `llms-full` carries both pages.
+const FULL_FACTS: [Statement; 7] = [
+    CLAIM,
+    INSTALL_SIZE,
+    CLONE,
+    PLUGINS,
+    DEVELOPMENT,
+    PINNED,
+    LEDGER_ADOPT,
+];
+/// Each page, the statements it must carry, and whether its JSON-LD must describe the skills.
+const PAGES: [(&str, &[Statement], bool); 2] =
+    [(GUIDE, &GUIDE_FACTS, false), (LEDGER, &LEDGER_FACTS, true)];
 /// A release link or a `skills vX.Y.Z` name.
 const MENTION: &str =
     r"(?i)(?:australian-accounting-skills/(?:releases/tag|blob|tree)/|\bskills\s+)(v\d+\.\d+\.\d+)";
@@ -75,14 +136,16 @@ fn json(rel: &str, text: &str, failures: &mut Vec<String>) -> Option<Value> {
 }
 
 /// The page without each element marked `data-skills-history`, its content included.
+/// Only the attribute marks an element; the words elsewhere strip nothing.
 fn without_history(html: &str) -> String {
+    let marked = Regex::new(&format!(
+        r"<([A-Za-z][A-Za-z0-9]*)\s[^>]*?\b{HISTORY}[\s=/>]"
+    ))
+    .expect("the history pattern");
     let mut out = html.to_owned();
-    while let Some(marker) = out.find(HISTORY) {
-        let start = out[..marker].rfind('<').unwrap_or(0);
-        let name: String = out[start + 1..]
-            .chars()
-            .take_while(char::is_ascii_alphanumeric)
-            .collect();
+    while let Some(found) = marked.captures(&out) {
+        let start = found.get(0).expect("the whole match").start();
+        let name = found[1].to_owned();
         let tags = Regex::new(&format!(r"(?i)<{name}\b|</{name}\s*>")).expect("a tag pattern");
         let mut depth = 0;
         let mut end = out.len();
@@ -102,37 +165,53 @@ fn without_history(html: &str) -> String {
     out
 }
 
-/// Each current-release statement in `text` checked against `release`; how many there are.
-fn claims(rel: &str, text: &str, release: &SkillsRelease, failures: &mut Vec<String>) -> usize {
-    let claim = Regex::new(CLAIM).expect("the claim pattern");
-    let mut count = 0;
-    for found in claim.captures_iter(text) {
-        count += 1;
-        if found[1] != release.tag {
-            failures.push(format!(
-                "{rel}: current release is {}, not {}",
-                &found[1], release.tag
-            ));
-        }
-        if found[2] != release.skills.to_string() {
-            failures.push(format!(
-                "{rel}: current release has {} workflows, not {}",
-                &found[2], release.skills
-            ));
-        }
-        if found[3] != release.license_name {
-            failures.push(format!(
-                "{rel}: current release licence is the {}, not the {}",
-                &found[3], release.license_name
-            ));
+/// Each `statement` in `text` checked against `release`; how many there are.
+fn statements(
+    rel: &str,
+    text: &str,
+    (name, pattern): Statement,
+    release: &SkillsRelease,
+    failures: &mut Vec<String>,
+) -> usize {
+    let count = release.skills.to_string();
+    let facts = [
+        ("tag", "release", release.tag.as_str()),
+        ("count", "workflow count", count.as_str()),
+        ("licence", "licence", release.license_name.as_str()),
+        ("spdx", "licence", release.license.as_str()),
+    ];
+    let mut stated = 0;
+    for found in Regex::new(pattern)
+        .expect("a statement pattern")
+        .captures_iter(text)
+    {
+        stated += 1;
+        for (group, what, expected) in facts {
+            if let Some(given) = found.name(group)
+                && given.as_str() != expected
+            {
+                failures.push(format!(
+                    "{rel}: {name} statement gives {what} {}, not {expected}",
+                    given.as_str()
+                ));
+            }
         }
     }
-    count
+    stated
 }
 
-fn require_claim(rel: &str, text: &str, release: &SkillsRelease, failures: &mut Vec<String>) {
-    if claims(rel, text, release, failures) == 0 {
-        failures.push(format!("{rel}: no current-release statement"));
+/// Every statement in `facts` appears in `text` and agrees with `release`.
+fn require(
+    rel: &str,
+    text: &str,
+    facts: &[Statement],
+    release: &SkillsRelease,
+    failures: &mut Vec<String>,
+) {
+    for &statement in facts {
+        if statements(rel, text, statement, release, failures) == 0 {
+            failures.push(format!("{rel}: no {} statement", statement.0));
+        }
     }
 }
 
@@ -149,25 +228,36 @@ fn stale_mentions(rel: &str, text: &str, release: &SkillsRelease, failures: &mut
     }
 }
 
-/// The JSON-LD software entries for the skills repository, and any statement in its strings.
-fn json_ld(rel: &str, html: &str, release: &SkillsRelease, failures: &mut Vec<String>) {
+/// The JSON-LD software entries for the skills repository, checked; how many there are.
+/// A current-release sentence in any JSON-LD string is checked too.
+fn json_ld(rel: &str, html: &str, release: &SkillsRelease, failures: &mut Vec<String>) -> usize {
     let block = Regex::new(r#"(?s)<script type="?application/ld\+json"?>(.*?)</script>"#)
         .expect("the JSON-LD pattern");
+    let mut entries = 0;
     for found in block.captures_iter(html) {
         if let Some(value) = json(&format!("{rel} JSON-LD"), &found[1], failures) {
-            software(&format!("{rel} JSON-LD"), &value, release, failures);
+            entries += software(&format!("{rel} JSON-LD"), &value, release, failures);
         }
     }
+    entries
 }
 
-fn software(rel: &str, value: &Value, release: &SkillsRelease, failures: &mut Vec<String>) {
+fn software(
+    rel: &str,
+    value: &Value,
+    release: &SkillsRelease,
+    failures: &mut Vec<String>,
+) -> usize {
     match value {
         Value::Array(items) => items
             .iter()
-            .for_each(|item| software(rel, item, release, failures)),
+            .map(|item| software(rel, item, release, failures))
+            .sum(),
         Value::Object(map) => {
             let repository = map.get("codeRepository").and_then(Value::as_str);
+            let mut entries = 0;
             if repository.is_some_and(|url| url.starts_with(&format!("{REPOSITORY_URL}/"))) {
+                entries = 1;
                 let version = release.tag.trim_start_matches('v');
                 if map.get("softwareVersion").and_then(Value::as_str) != Some(version) {
                     failures.push(format!("{rel}: softwareVersion is not {version}"));
@@ -177,13 +267,17 @@ fn software(rel: &str, value: &Value, release: &SkillsRelease, failures: &mut Ve
                     failures.push(format!("{rel}: license is not {license}"));
                 }
             }
-            map.values()
-                .for_each(|item| software(rel, item, release, failures));
+            entries
+                + map
+                    .values()
+                    .map(|item| software(rel, item, release, failures))
+                    .sum::<usize>()
         }
         Value::String(text) => {
-            claims(rel, text, release, failures);
+            statements(rel, text, CLAIM, release, failures);
+            0
         }
-        _ => {}
+        _ => 0,
     }
 }
 
@@ -212,13 +306,17 @@ fn manifest(root: &Path, release: &SkillsRelease, failures: &mut Vec<String>) {
 
 /// The guide and the subcontract ledger page, outside their dated records, and their JSON-LD.
 fn pages(root: &Path, release: &SkillsRelease, failures: &mut Vec<String>) {
-    for rel in PAGES {
+    for (rel, facts, described) in PAGES {
         if let Some(html) = read(root, rel, failures) {
             let current = without_history(&html);
             let text = crate::seo_core::visible_text(&current);
-            require_claim(rel, &text, release, failures);
+            require(rel, &text, facts, release, failures);
             stale_mentions(rel, &current, release, failures);
-            json_ld(rel, &html, release, failures);
+            if json_ld(rel, &html, release, failures) == 0 && described {
+                failures.push(format!(
+                    "{rel} JSON-LD: no software entry for {REPOSITORY_URL}"
+                ));
+            }
         }
     }
 }
@@ -239,12 +337,15 @@ pub fn check(root: &Path) -> Result<Vec<String>, String> {
     pages(root, &release, &mut failures);
     // A mirror loses the history markers, so only the guide's, which has none, is held to
     // naming no other release; build_llms_full --check ties each mirror to its page.
-    for rel in [GUIDE_MIRROR, LEDGER_MIRROR, FULL]
-        .into_iter()
-        .chain(INDEXES)
-    {
+    for (rel, facts) in [
+        (GUIDE_MIRROR, &GUIDE_FACTS[..]),
+        (LEDGER_MIRROR, &LEDGER_FACTS[..]),
+        (FULL, &FULL_FACTS[..]),
+        (INDEXES[0], &INDEX_FACTS[..]),
+        (INDEXES[1], &INDEX_FACTS[..]),
+    ] {
         if let Some(text) = read(root, rel, &mut failures) {
-            require_claim(rel, &text, &release, &mut failures);
+            require(rel, &text, facts, &release, &mut failures);
             if rel == GUIDE_MIRROR || INDEXES.contains(&rel) {
                 stale_mentions(rel, &text, &release, &mut failures);
             }
@@ -255,7 +356,8 @@ pub fn check(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The `llms-full-*.txt` parts state the release at least once between them.
+/// The `llms-full-*.txt` parts carry each of `llms-full.txt`'s statements at least once
+/// between them, and every one they carry agrees.
 fn full_parts(root: &Path, release: &SkillsRelease, failures: &mut Vec<String>) {
     let mut parts: Vec<_> = std::fs::read_dir(root)
         .into_iter()
@@ -264,14 +366,18 @@ fn full_parts(root: &Path, release: &SkillsRelease, failures: &mut Vec<String>) 
         .filter(|name| name.starts_with("llms-full-") && name.ends_with(".txt"))
         .collect();
     parts.sort();
-    let mut stated = 0;
-    for rel in &parts {
-        if let Some(text) = read(root, rel, failures) {
-            stated += claims(rel, &text, release, failures);
+    let texts: Vec<_> = parts
+        .iter()
+        .filter_map(|rel| Some((rel, read(root, rel, failures)?)))
+        .collect();
+    for statement in FULL_FACTS {
+        let stated: usize = texts
+            .iter()
+            .map(|(rel, text)| statements(rel, text, statement, release, failures))
+            .sum();
+        if stated == 0 {
+            failures.push(format!("llms-full-*.txt: no {} statement", statement.0));
         }
-    }
-    if stated == 0 {
-        failures.push("llms-full-*.txt: no current-release statement".into());
     }
 }
 

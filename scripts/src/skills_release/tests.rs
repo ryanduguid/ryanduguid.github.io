@@ -5,12 +5,23 @@ use super::*;
 
 const COMMIT: &str = "db6e4a4c098e80352129899148cd6b79c0e6afd5";
 const STATEMENT: &str = "The current Australian Accounting Skills release is v0.9.0, published on 3 December 2026, with 113 workflows under the Apache License 2.0.";
-const LEDGER: &str = "tools/subcontractor-ledgers/index.html";
+/// One line for each current-release statement, as the built outputs word them.
+const LINES: [&str; 9] = [
+    STATEMENT,
+    "Needs Git and Node. This installs the 113 workflows in v0.9.0 under the Apache License 2.0.",
+    "git clone --branch v0.9.0 --depth 1 https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release",
+    "The release README also gives Claude Code and Codex plugin commands pinned to v0.9.0.",
+    "This command installs the default branch, which can be ahead of the v0.9.0 release.",
+    "The Skills commands pin the installer to version 1.5.22 and the skills to the v0.9.0 tag.",
+    "Use Adopt for the v0.9.0 installation or its separate development option.",
+    "Adopt installs v0.9.0.",
+    "The manifest lists the 113 released SKILL.md files of australian-accounting-skills v0.9.0 under Apache-2.0, each with its digest.",
+];
 
 fn page() -> String {
     format!(
         concat!(
-            "<main><p>{statement}</p>",
+            "<main>{lines}",
             "<p><span data-skills-history>Release <a href=\"{repo}/releases/tag/v0.4.0\">v0.4.0</a> ",
             "<span>had 65 skills</span>.</span> Install Skills v0.9.0.</p>",
             "<section class=\"preview\" data-skills-history><code>australian-accounting-skills v0.7.0</code>",
@@ -20,6 +31,7 @@ fn page() -> String {
             " \"license\": \"{repo}/blob/v0.9.0/LICENSE\", \"version\": 1,",
             " \"description\": \"{statement} JSON-LD\"}}]}}</script>"
         ),
+        lines = LINES.map(|line| format!("<p>{line}</p>")).concat(),
         statement = STATEMENT,
         repo = REPOSITORY_URL
     )
@@ -43,14 +55,14 @@ fn site() -> tempfile::TempDir {
         "_data/tool_releases.json",
         r#"{"subcontractor-ledgers": {"tag": "v0.9.0"}}"#,
     );
-    for rel in PAGES {
+    for (rel, _, _) in PAGES {
         write(rel, &page());
     }
-    for rel in [GUIDE_MIRROR, LEDGER_MIRROR, FULL, "llms-full-tools-1.txt"]
+    for rel in [GUIDE_MIRROR, LEDGER_MIRROR, FULL, PART]
         .into_iter()
         .chain(INDEXES)
     {
-        write(rel, &format!("Intro\n{STATEMENT}\n"));
+        write(rel, &format!("Intro\n{}\n", LINES.join("\n")));
     }
     write("llms-full-about-1.txt", "No skills here.\n");
     let skills = vec![serde_json::json!({}); 113];
@@ -63,6 +75,22 @@ fn site() -> tempfile::TempDir {
         .to_string(),
     );
     dir
+}
+
+const PART: &str = "llms-full-tools-1.txt";
+
+/// Each output and the statements it must carry.
+fn outputs() -> Vec<(&'static str, &'static [Statement])> {
+    vec![
+        (GUIDE, &GUIDE_FACTS[..]),
+        (LEDGER, &LEDGER_FACTS[..]),
+        (GUIDE_MIRROR, &GUIDE_FACTS[..]),
+        (LEDGER_MIRROR, &LEDGER_FACTS[..]),
+        (FULL, &FULL_FACTS[..]),
+        (PART, &FULL_FACTS[..]),
+        (INDEXES[0], &INDEX_FACTS[..]),
+        (INDEXES[1], &INDEX_FACTS[..]),
+    ]
 }
 
 fn edit(dir: &Path, rel: &str, from: &str, to: &str) {
@@ -86,65 +114,173 @@ fn agreeing_outputs_pass_and_history_is_exempt() {
 }
 
 #[test]
-fn each_output_fails_on_each_wrong_fact() {
-    let tag = (STATEMENT, &STATEMENT.replace("v0.9.0", "v0.8.2"));
-    let count = (STATEMENT, &STATEMENT.replace("113", "112"));
-    let licence = (
-        STATEMENT,
-        &STATEMENT.replace("Apache License 2.0", "MIT License"),
-    );
-    let text_outputs = [
-        GUIDE,
-        GUIDE_MIRROR,
-        LEDGER_MIRROR,
-        FULL,
-        "llms-full-tools-1.txt",
-    ]
-    .into_iter()
-    .chain(INDEXES);
-    for rel in text_outputs {
-        for ((from, to), expected) in [
-            (tag, "current release is v0.8.2, not v0.9.0"),
-            (count, "current release has 112 workflows, not 113"),
-            (
-                licence,
-                "current release licence is the MIT License, not the Apache License 2.0",
-            ),
-        ] {
+fn each_output_fails_on_each_wrong_fact_in_each_statement() {
+    // (statement, from, to, what the statement then gives)
+    let wrong: [(Statement, &str, &str, &str); 15] = [
+        (
+            CLAIM,
+            "release is v0.9.0,",
+            "release is v0.8.2,",
+            "release v0.8.2, not v0.9.0",
+        ),
+        (
+            CLAIM,
+            "with 113 workflows",
+            "with 112 workflows",
+            "workflow count 112, not 113",
+        ),
+        (
+            CLAIM,
+            "with 113 workflows under the Apache License 2.0",
+            "with 113 workflows under the MIT License",
+            "licence MIT License, not Apache License 2.0",
+        ),
+        (
+            INSTALL_SIZE,
+            "installs the 113",
+            "installs the 65",
+            "workflow count 65, not 113",
+        ),
+        (
+            INSTALL_SIZE,
+            "workflows in v0.9.0",
+            "workflows in v0.4.0",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            INSTALL_SIZE,
+            "in v0.9.0 under the Apache License 2.0",
+            "in v0.9.0 under the MIT License",
+            "licence MIT License, not Apache License 2.0",
+        ),
+        (
+            CLONE,
+            "--branch v0.9.0",
+            "--branch v0.2.1",
+            "release v0.2.1, not v0.9.0",
+        ),
+        (
+            PLUGINS,
+            "pinned to v0.9.0",
+            "pinned to v0.4.0",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            DEVELOPMENT,
+            "the v0.9.0 release",
+            "the v0.4.0 release",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            PINNED,
+            "the v0.9.0 tag",
+            "the v0.4.0 tag",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            LEDGER_ADOPT,
+            "the v0.9.0 installation",
+            "the v0.4.0 installation",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            INDEX_ADOPT,
+            "Adopt installs v0.9.0",
+            "Adopt installs v0.4.0",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            MANIFEST_LINE,
+            "the 113 released",
+            "the 65 released",
+            "workflow count 65, not 113",
+        ),
+        (
+            MANIFEST_LINE,
+            "australian-accounting-skills v0.9.0 under",
+            "australian-accounting-skills v0.4.0 under",
+            "release v0.4.0, not v0.9.0",
+        ),
+        (
+            MANIFEST_LINE,
+            "under Apache-2.0,",
+            "under FSL-1.1-ALv2,",
+            "licence FSL-1.1-ALv2, not Apache-2.0",
+        ),
+    ];
+    let mut cases = 0;
+    for (rel, facts) in outputs() {
+        for (statement, from, to, gives) in wrong {
+            if !facts.contains(&statement) {
+                continue;
+            }
+            cases += 1;
             let failures = failures_after(rel, from, to);
-            assert!(
-                failures.contains(&format!("{rel}: {expected}")),
-                "{rel}: {failures:?}"
-            );
+            let expected = format!("{rel}: {} statement gives {gives}", statement.0);
+            assert!(failures.contains(&expected), "{expected}: {failures:?}");
+        }
+    }
+    // Guide pages 10 cases each, ledger pages 4, llms-full files 11, llms.txt copies 7.
+    assert_eq!(cases, 2 * 10 + 2 * 4 + 2 * 11 + 2 * 7);
+}
+
+#[test]
+fn each_output_fails_without_each_statement() {
+    for (rel, facts) in outputs() {
+        for &statement in facts {
+            let line = LINES
+                .iter()
+                .find(|line| Regex::new(statement.1).unwrap().is_match(line))
+                .unwrap();
+            let failures = failures_after(rel, line, "");
+            let prefix = if rel == PART { "llms-full-*.txt" } else { rel };
+            let expected = format!("{prefix}: no {} statement", statement.0);
+            assert!(failures.contains(&expected), "{expected}: {failures:?}");
         }
     }
 }
 
 #[test]
 fn json_ld_fails_on_each_wrong_fact() {
-    let ld = format!("{GUIDE} JSON-LD");
-    for (from, to, expected) in [
-        (
-            "\"softwareVersion\": \"0.9.0\"",
-            "\"softwareVersion\": \"0.8.2\"",
-            "softwareVersion is not 0.9.0".to_owned(),
-        ),
-        (
-            "blob/v0.9.0/LICENSE",
-            "blob/v0.4.0/LICENSE",
-            format!("license is not {REPOSITORY_URL}/blob/v0.9.0/LICENSE"),
-        ),
-        (
-            "113 workflows under the Apache License 2.0. JSON-LD",
-            "65 workflows under the Apache License 2.0. JSON-LD",
-            "current release has 65 workflows, not 113".into(),
-        ),
+    for page in [GUIDE, LEDGER] {
+        let ld = format!("{page} JSON-LD");
+        for (from, to, expected) in [
+            (
+                "\"softwareVersion\": \"0.9.0\"",
+                "\"softwareVersion\": \"0.8.2\"",
+                "softwareVersion is not 0.9.0".to_owned(),
+            ),
+            (
+                "blob/v0.9.0/LICENSE",
+                "blob/v0.4.0/LICENSE",
+                format!("license is not {REPOSITORY_URL}/blob/v0.9.0/LICENSE"),
+            ),
+            (
+                "113 workflows under the Apache License 2.0. JSON-LD",
+                "65 workflows under the Apache License 2.0. JSON-LD",
+                "current release statement gives workflow count 65, not 113".into(),
+            ),
+        ] {
+            let failures = failures_after(page, from, to);
+            assert!(
+                failures.contains(&format!("{ld}: {expected}")),
+                "{failures:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_ledger_json_ld_must_describe_the_skills() {
+    let moved = format!("{REPOSITORY_URL}-old/tree/main");
+    let missing = format!("{LEDGER} JSON-LD: no software entry for {REPOSITORY_URL}");
+    for (from, to) in [
+        (format!("{REPOSITORY_URL}/tree/main"), moved.as_str()),
+        ("\"codeRepository\"".to_owned(), "\"url\""),
     ] {
-        let failures = failures_after(GUIDE, from, to);
-        assert!(
-            failures.contains(&format!("{ld}: {expected}")),
-            "{failures:?}"
-        );
+        assert_eq!(failures_after(LEDGER, &from, to), vec![missing.clone()]);
+        // The guide states the release in text only, so it needs no entry.
+        assert_eq!(failures_after(GUIDE, &from, to), Vec::<String>::new());
     }
 }
 
@@ -178,18 +314,7 @@ fn the_manifest_and_release_data_fail_on_each_wrong_fact() {
 }
 
 #[test]
-fn a_missing_statement_or_an_unmarked_older_release_fails() {
-    for rel in [GUIDE, LEDGER_MIRROR, "llms.txt"] {
-        let failures = failures_after(rel, "The current", "The latest");
-        assert!(
-            failures.contains(&format!("{rel}: no current-release statement")),
-            "{failures:?}"
-        );
-    }
-    assert_eq!(
-        failures_after("llms-full-tools-1.txt", "The current", "The latest"),
-        vec!["llms-full-*.txt: no current-release statement".to_owned()]
-    );
+fn an_unmarked_older_release_fails() {
     for (rel, from) in [
         (LEDGER, "Install Skills v0.9.0"),
         (GUIDE_MIRROR, "Intro"),
@@ -279,13 +404,23 @@ fn bad_release_data_is_an_error() {
 }
 
 #[test]
-fn history_removal_takes_nested_and_unclosed_elements() {
+fn history_removal_takes_marked_nested_and_unclosed_elements_only() {
     assert_eq!(
         without_history("a<div data-skills-history>b<div>c</div>d</div>e"),
         "ae"
     );
+    assert_eq!(
+        without_history("a<span class=\"x\" data-skills-history=\"\">b</span>c"),
+        "ac"
+    );
     assert_eq!(without_history("a<p data-skills-history>b"), "a");
-    assert_eq!(without_history("data-skills-history b"), "");
+    // The words outside an attribute mark nothing.
+    for text in [
+        "data-skills-history b",
+        "<p>Mark dated copy with data-skills-history.</p>",
+    ] {
+        assert_eq!(without_history(text), text);
+    }
 }
 
 #[test]
@@ -304,6 +439,6 @@ fn a_statement_reads_through_the_spaces_a_removed_link_leaves() {
     let text = crate::seo_core::visible_text(&html);
     assert!(text.contains("v0.9.0 ,"), "{text}");
     let mut failures = Vec::new();
-    assert_eq!(claims("page", &text, &release, &mut failures), 1);
+    assert_eq!(statements("page", &text, CLAIM, &release, &mut failures), 1);
     assert_eq!(failures, Vec::<String>::new());
 }

@@ -753,15 +753,16 @@ fn public_contracts_install_and_adoption_routes() {
         "{}: install commands must appear exactly once inside #install",
         contracts::MCP_REL
     );
+    // check_skills_release ties the clone tag to _data/skills_release.json.
     let _saved = SavedFile::capture(site.path(), contracts::MCP_REL);
     replace_file(
         site.path(),
         contracts::MCP_REL,
-        "--branch v0.9.0 --depth 1",
-        "--branch v0.2.1",
+        "skills@1.5.22 add ./accounting-skills-release",
+        "skills@1.5.21 add ./accounting-skills-release",
     );
     expect_failure(
-        "stable skills release pin",
+        "stable skills installer pin",
         &contracts::check_authority_surface(site.path()).unwrap(),
         once.as_str(),
     );

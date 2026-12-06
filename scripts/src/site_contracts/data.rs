@@ -47,6 +47,7 @@ pub const AUTHORITY_URLS: [(&str, &str); 2] = [
 ];
 pub const CODEX_MCP_INSTALL_PATTERN: &str =
     r"\bcodex\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b";
+/// The tag is held to `_data/skills_release.json` by `check_skills_release`.
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\bgit\s+clone\s+--branch\s+v\d+\.\d+\.\d+\s+--depth\s+1\s+",
     r"https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",

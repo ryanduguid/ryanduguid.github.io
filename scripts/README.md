@@ -38,7 +38,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_rates_register` | the rates register, and each rate CSV row's source and check date |
 | `check_seo` | metadata, structured data (against the pinned schema.org vocabulary in `schemaorg/`), sitemap and site contracts |
 | `check_site [--offline] [--ci] [--ci-metadata-only]` | every check, in order |
-| `check_skills_release` | the current Australian Accounting Skills release, licence and skill count in `_data/skills_release.json` against the built guide, subcontract ledger page, mirrors, `llms.txt`, `llms-full` and agent-skills manifest |
+| `check_skills_release` | the current Australian Accounting Skills release, licence and skill count in `_data/skills_release.json` against every current-release statement in the built guide (install command included), subcontract ledger page and its JSON-LD, mirrors, `llms.txt`, `llms-full` and agent-skills manifest; a statement missing from an output fails |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |
