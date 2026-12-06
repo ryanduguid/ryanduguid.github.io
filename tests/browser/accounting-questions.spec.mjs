@@ -914,7 +914,9 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
   await form.getByLabel('Assessment date').fill('2027-02-01');
   await form.getByLabel('Disclosure date').fill('2027-01-10');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on part-day holidays. Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
+  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on unresolved holidays: it is not settled whether part-day holidays, '
+    + 'or statewide holidays that a local holiday replaces in part of a State, are public holidays for the whole of that State. '
+    + 'Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
   await expect(form.locator('output .result-row--principal')).toHaveCount(0);
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');
   // A contribution received on the due date is refused, not counted as late.
@@ -1267,7 +1269,7 @@ test('R&D tax offset page works Company V, a refundable offset and refuses a cla
   await expect(form.locator('output')).toContainText('does not choose between them');
 });
 
-// Fortnightly pay from 2 July 2026 is the form's default; weekly pay to Christmas takes the earliest part-day dates,
+// Fortnightly pay from 2 July 2026 is the form's default; weekly pay to Christmas takes the earliest possible dates,
 // and a first payday after the quarter's first week is refused.
 test('Payday Super cashflow page works a fortnightly quarter, a December quarter and refuses a late first payday offline', async ({ page, context }) => {
   await page.goto('/tools/business-calculators/payday-cashflow/');
