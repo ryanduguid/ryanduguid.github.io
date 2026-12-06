@@ -1,6 +1,5 @@
 # Tool configuration only. The site's checks and agent tools are the Rust
-# crate in scripts/ (`site-tools`) and the Node tests; the only remaining
-# Python file is `.github/ci/check_gates.py`, linted with Ruff.
+# crate in scripts/ (`site-tools`) and the Node tests; no Python file remains.
 
 [tool.ruff]
 target-version = "py314"
