@@ -1,19 +1,23 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// Every dollar figure a calculator page states in its title, lead or description, or its
+// Every dollar figure a calculator page states in its title, heading, lead or description, or its
 // llms.txt entry states before the worked example, is a rule figure (a threshold, cap, fee
 // or rounding step) the page's engine must apply. Each is bound here to that engine by value,
 // label, income year and unit:
-// - value: the engine returns it for a boundary case's call, or its answer changes a cent (or a
-//   dollar) either side of it;
-// - label: the words the page puts beside it (its clause, or its whole sentence when that states
-//   no other figure) match the binding's pattern, and no other figure's pattern on the page;
+// - value: the engine returns exactly it for a boundary case's call, or its answer changes between a
+//   cent (or a dollar) below and above it and, at the figure itself, is the answer on the side the
+//   page puts the figure ('exceed', 'or less', 'from');
+// - label: the words beside every statement of it (its clause, or its whole title, heading, lead,
+//   description or llms.txt entry when that states no other figure) match the binding's pattern,
+//   and a statement that does not is also reported against each other figure's pattern it matches;
 // - income year: each engine call the binding makes is for a year the page states for the figure
-//   (in its clause, else its sentence, else anywhere on the page), where both state one;
+//   (in its clause, else its field, else anywhere on the page), where both state one; where its
+//   clause or field starts or ends that period ('from 1 July 2026', 'before 1 January 2025',
+//   '2021-22 to 2026-27'), the binding must also hold with its engine calls moved to that day;
 // - unit: '$3 million' is 3000000 and '$3 thousand' 3000.
-// A figure without a label pattern is checked by value and income year only (inventory only).
-// The worked examples are checked elsewhere: build_calculator_examples renders them from
+// Rule figures that are not dollar amounts (cents rates, percentages, day counts, dates) are out of
+// scope. The worked examples are checked elsewhere: build_calculator_examples renders them from
 // the boundary cases the Node suites run, and build_llms_full copies each page's lead and
 // example into llms-full.txt.
 
@@ -43,6 +47,7 @@ const ENGINES = { concessionalCatchUp, division293Tax, essDiscountAmounts: essDi
   workExpenses };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
+const DAY = 864e5;
 
 const at = (value, path) => path.split('.').reduce((v, key) => v?.[key], value);
 const put = (value, path, given) => {
@@ -50,38 +55,67 @@ const put = (value, path, given) => {
   const last = keys.pop();
   keys.reduce((v, key) => v[key], value)[last] = given;
 };
+const iso = (time) => new Date(time).toISOString().slice(0, 10);
+/** The income year, as its starting calendar year, of an income year ('2026-27') or a day ('2026-07-01'). */
+const yearOf = (given) => Number(given.slice(0, 4)) - (given.length > 7 && Number(given.slice(5, 7)) < 7 ? 1 : 0);
+const yearLabel = (year) => `${year}-${String((year + 1) % 100).padStart(2, '0')}`;
 /** The year's parameters a page's form passes its engine: the form's `data-*` attributes, camel-cased. */
 const formYear = (slug) => Object.fromEntries([...read(`_includes/calculators/${slug}.html`).match(/<form [^>]*>/)[0]
   .matchAll(/ data-([\w-]+)="([^"]*)"/g)].map(([, name, given]) => [name.replace(/-(\w)/g, (_, c) => c.toUpperCase()), given]));
-/** The income year (as its starting calendar year) an engine input is for: its `year`, or its first date's. */
+/** Form parameters a test puts in place of the page's, by page. */
+const forms = {};
+/** The income year an engine input is for: its `year`, or its first date's. */
 const incomeYear = (input) => {
   const given = input.year ?? Object.values(input).find((v) => /^\d{4}-\d\d-\d\d$/.test(v));
-  if (typeof given !== 'string') return undefined;
-  return Number(given.slice(0, 4)) - (given.length > 7 && Number(given.slice(5, 7)) < 7 ? 1 : 0);
+  return typeof given === 'string' ? yearOf(given) : undefined;
 };
-/** The income years of the engine calls the current check has made. */
+/** The income years of the engine calls the current check has made, and how many it moved. */
 let years = [];
+let moves = 0;
+/** Where the current check's engine calls go: none, or the first (or `last`) day of a period the page states. */
+let moved;
+/** `input` moved into the income year of `day`: its income years and dates by the whole years that move its
+ * earliest date (for a last day, its latest), else its year, there, and then its dates by the days that put
+ * that date on `day` where it would fall before a first day or after a last one. */
+function move(input, { day, last }) {
+  const text = JSON.stringify(input);
+  const dates = [...text.matchAll(/"(\d{4}-\d\d-\d\d)"/g)].map(([, date]) => date).sort();
+  const from = last ? dates.at(-1) : dates[0];
+  if (!from && !input.year) return input;
+  moves += 1;
+  const by = yearOf(day) - yearOf(from ?? input.year);
+  const later = (date) => `${Number(date.slice(0, 4)) + by}${date.slice(4)}`;
+  const anchor = from && later(from);
+  const shift = anchor && (last ? anchor > day : anchor < day) ? Date.parse(day) - Date.parse(anchor) : 0;
+  return JSON.parse(text.replace(/"(\d{4}-\d\d-\d\d)"/g, (_, date) => `"${iso(Date.parse(later(date)) + shift)}"`)
+    .replace(/"(\d{4})-(\d\d)"/g, (whole, start, end) =>
+      (Number(end) === (Number(start) + 1) % 100 ? `"${yearLabel(Number(start) + by)}"` : whole)));
+}
 /** The engine's result for boundary case `row` of `slug`, with `patch` paths of its first argument replaced.
- * An engine taking the year's parameters as its second argument gets those the page's form passes it. */
+ * An engine taking the year's parameters as its second argument gets those the page's form passes it, and
+ * its income year is the form's FBT year where the form states one. */
 const run = (slug, row, patch = {}) => {
   const { function: name, rows } = CASES[slug];
   const call = structuredClone(rows[row].call);
   for (const [path, given] of Object.entries(patch)) put(call[0], path, given);
+  if (moved) call[0] = move(call[0], moved);
+  let year = incomeYear(call[0]);
   if (call[1]) {
-    const page = formYear(slug);
+    const page = { ...formYear(slug), ...forms[slug] };
     const keys = Object.keys(call[1]).filter((key) => key in page);
     assert.ok(keys.length, `${slug}: its form passes none of the engine's year parameters`);
     for (const key of keys) call[1][key] = page[key];
+    year ??= page.yearEnded ? Number(page.yearEnded) - 1 : undefined;
   }
-  years.push(incomeYear(call[0]));
+  years.push(year);
   return (ENGINES[name] ?? calculations[rows[row].function ?? name])(...call);
 };
 /** The figure is what the engine returns at `path`. */
 const value = (slug, row, path, patch) => (figure) => Number(at(run(slug, row, patch), path)) === figure;
-/** `holds` changes between a step (a cent, or a dollar for a whole-dollar field) below and above the
- * figure, entered at `field` as `input(figure)`. Without `holds`, the engine accepts one side and refuses
- * the other. */
-const edge = (slug, row, field, holds, { patch = {}, input = (x) => x, step = 0.01 } = {}) => (figure) => {
+/** The answer changes between a step (a cent, or a dollar for a whole-dollar field) below and above the figure,
+ * entered at `field` as `input(figure)`, and at the figure is the answer on the side `on` ('below' or 'above')
+ * names. The answer is `holds(result)`, or without `holds` whether the engine accepts the input or refuses it. */
+const edge = (slug, row, field, on, { holds, patch = {}, input = (x) => x, step = 0.01 } = {}) => (figure) => {
   const side = (x) => {
     const given = { ...patch, [field]: step < 1 ? input(x).toFixed(2) : String(input(x)) };
     if (holds) return holds(run(slug, row, given));
@@ -92,46 +126,54 @@ const edge = (slug, row, field, holds, { patch = {}, input = (x) => x, step = 0.
       return 'refused';
     }
   };
-  return side(figure - step) !== side(figure + step);
+  const [below, exact, above] = [figure - step, figure, figure + step].map(side);
+  return below !== above && exact === (on === 'below' ? below : above);
 };
 const both = (...checks) => (figure) => checks.every((check) => check(figure));
 const positive = (path) => (result) => Number(at(result, path)) > 0;
 const partYear = (months) => Number(run('lodgment-required', 1, { residency: { status: 'part_year', months } }).tests.part_year_limit);
 const pension = (balance) => run('pension-minimum', 0, { account_balance: String(balance) }).amounts;
 
-// Each figure: [the pattern its label matches, with the figure as # and any other figure as $; its value check].
+// Each figure: [the pattern every statement of it matches, with the figure as # and any other figure as $;
+// its value check].
 const FIGURES = {
   'alcohol-excise': {
     350000: [/remission[^.]*cap/, value('alcohol-excise', 0, 'rates.remission_cap',
       { year: '2022-23', 'lines.0.date': '2022-09-01', 'lines.1.date': '2022-10-15' })],
     400000: [/remission[^.]*cap/, value('alcohol-excise', 0, 'rates.remission_cap')],
   },
-  'asic-fees': { 102: [/# within one month/, value('asic-fees', 0, 'amount')], 428: [/# after/, value('asic-fees', 3, 'amount')] },
-  'borrowing-expenses': {
-    100: [/the # rule/, edge('borrowing-expenses', 4, 'loans.1.borrowing_expenses', (r) => r.deduction === r.borrowingExpenses,
-      { input: (x) => x - 60 })],
+  'asic-fees': {
+    102: [/# within one month|# or \$ late fee tier/, value('asic-fees', 0, 'amount')],
+    428: [/# after|\$ or # late fee tier/, value('asic-fees', 3, 'amount')],
   },
-  'concessional-catch-up': { 500000: [/below a # balance/, edge('concessional-catch-up', 6, 'balance', (r) => r.carriesForward)] },
+  'borrowing-expenses': {
+    100: [/the # rule/, edge('borrowing-expenses', 4, 'loans.1.borrowing_expenses', 'below',
+      { holds: (r) => r.deduction === r.borrowingExpenses, input: (x) => x - 60 })],
+  },
+  'concessional-catch-up': {
+    500000: [/below a # balance/, edge('concessional-catch-up', 6, 'balance', 'above', { holds: (r) => r.carriesForward })],
+  },
   'division-293': {
     250000: [/exceed #|the # threshold/,
-      edge('division-293', 4, 'taxable', positive('over'), { input: (x) => x - 15000, step: 1 })],
+      edge('division-293', 4, 'taxable', 'below', { holds: positive('over'), input: (x) => x - 15000, step: 1 })],
   },
   'division-296': {
-    3000000: [/15% above #/, edge('division-296', 2, 'balance', (r) => r.liability)],
-    // The share of a balance of twice the threshold above it is half.
-    10000000: [/10% more above #/,
-      (figure) => run('division-296', 1, { balance: String(2 * figure) }).veryLargePercentage === 50],
+    3000000: [/(^|15% )above #/, edge('division-296', 2, 'balance', 'below', { holds: (r) => r.liability })],
+    // A balance of 1.28 times the threshold has exactly 21.875% of it above the threshold, which rounds half up
+    // to 21.88% (s 296-45(3)), and a cent less rounds down, so the share moves at the threshold to the cent.
+    10000000: [/(and|10% more) above #/, edge('division-296', 1, 'balance', 'above',
+      { holds: (r) => r.veryLargePercentage, input: (x) => 1.28 * x })],
   },
   esic: { 200000: [/# cap|capped at #/, value('esic', 0, 'taxOffset', { amount_paid: '5000000' })] },
   'ess-discount': {
     1000: [/# reduction/, value('ess-discount', 0, 'rates.reduction_cap')],
     180000: [/income for the test is #/, value('ess-discount', 0, 'rates.income_test_limit')],
   },
-  'fbt-car-parking': { 11.48: [/# threshold/, edge('fbt-car-parking', 1, 'fee', (r) => r.benefit)] },
-  'fbt-property': { 1000: [/# (in-house )?reduction/, edge('fbt-property', 1, 'available')] },
+  'fbt-car-parking': { 11.48: [/# threshold/, edge('fbt-car-parking', 1, 'fee', 'below', { holds: (r) => r.benefit })] },
+  'fbt-property': { 1000: [/# (in-house )?reduction/, edge('fbt-property', 1, 'available', 'below')] },
   'foreign-resident-withholding': {
-    750000: [/12\.5% (from|with the) #/, edge('foreign-resident-withholding', 0, 'market_value', positive('amountPayable'),
-      { patch: { acquisition_date: '2024-06-01', year: '2023-24' } })],
+    750000: [/12\.5% (from|with the) #/, edge('foreign-resident-withholding', 0, 'market_value', 'above',
+      { holds: positive('amountPayable'), patch: { acquisition_date: '2024-06-01', year: '2023-24' } })],
   },
   'government-super': {
     10: [/# to \$/, value('government-super', 11, 'amounts.listo')],
@@ -139,21 +181,22 @@ const FIGURES = {
     500: [/at most #|\$ to #/,
       both(value('government-super', 0, 'amounts.co_contribution_maximum'), value('government-super', 1, 'amounts.listo'))],
     3000: [/up to #/, value('government-super', 2, 'amounts.spouse_contribution_limit')],
-    37000: [/taxable income of #/, edge('government-super', 11, 'taxable_income', positive('amounts.listo'),
-      { patch: { assessable_income: '50000' }, step: 1 })],
-    40000: [/income under #/, edge('government-super', 2, 'spouse_assessable_income', positive('amounts.spouse_contribution_limit'),
-      { step: 1 })],
+    37000: [/taxable income of #/, edge('government-super', 11, 'taxable_income', 'below',
+      { holds: positive('amounts.listo'), patch: { assessable_income: '50000' }, step: 1 })],
+    40000: [/income under #/, edge('government-super', 2, 'spouse_assessable_income', 'above',
+      { holds: positive('amounts.spouse_contribution_limit'), step: 1 })],
   },
-  'instant-asset-write-off': { 20000: [/cost limit.*# from/, value('instant-asset-write-off', 2, 'rates.cost_limit')] },
+  'instant-asset-write-off': { 20000: [/cost limit from the dates, # from/, value('instant-asset-write-off', 2, 'rates.cost_limit')] },
   'lodgment-required': {
     395: [/\$ plus # a month for a part-year resident/, (figure) => partYear(2) - partYear(1) === figure],
-    416: [/# for a person under 18/, edge('lodgment-required', 1, 'under_18.income_excluding_work', (r) => r.lodgment_required,
-      { patch: { taxable_income: '1000', under_18: { income_excluding_work: '0' } } })],
+    416: [/# for a person under 18/, edge('lodgment-required', 1, 'under_18.income_excluding_work', 'below',
+      { holds: (r) => r.lodgment_required, patch: { taxable_income: '1000', under_18: { income_excluding_work: '0' } } })],
     13464: [/# plus \$ a month for a part-year resident/, (figure) => partYear(1) - (partYear(2) - partYear(1)) === figure],
-    18200: [/the # threshold/, edge('lodgment-required', 1, 'taxable_income', (r) => r.lodgment_required)],
+    18200: [/the # threshold/, edge('lodgment-required', 1, 'taxable_income', 'below', { holds: (r) => r.lodgment_required })],
   },
   'payroll-tax-reconcile': {
-    20: [/# shortfall floor/, edge('payroll-tax-reconcile', 3, 'periodic_tax', positive('adjustment_payable'), { input: (x) => 84375 - x })],
+    20: [/# shortfall floor/, edge('payroll-tax-reconcile', 3, 'periodic_tax', 'above',
+      { holds: positive('adjustment_payable'), input: (x) => 84375 - x })],
   },
   'pension-minimum': {
     5: [/# rounded up/,
@@ -169,13 +212,15 @@ const FIGURES = {
     30000: [/(FBT|grossed-up) cap/, value('salary-packaging', 0, 'cap')],
   },
   'smsf-tax': { 259: [/# (supervisory )?levy/, value('smsf-tax', 0, 'rates.levy')] },
-  'sole-trader': { 1000: [/tax offset.*at most #/, value('sole-trader', 1, 'smallBusinessOffset')] },
-  'tax-invoice': { 1000: [/the # (recipient )?rule/, edge('tax-invoice', 8, 'lines.0.unit_price')] },
+  'sole-trader': { 1000: [/tax offset[^.]*at most #/, value('sole-trader', 1, 'smallBusinessOffset')] },
+  'tax-invoice': { 1000: [/the # (recipient )?rule/, edge('tax-invoice', 8, 'lines.0.unit_price', 'above')] },
   'thin-capitalisation': {
-    2000000: [/# and assets exemptions/, edge('thin-capitalisation', 1, 'associate_inclusive_debt_deductions', (r) => r.exempt,
-      { patch: { 'debt_deductions.0.amount': '1000000.00' } })],
+    2000000: [/# and assets exemptions|after the #, assets threshold/, edge('thin-capitalisation', 1,
+      'associate_inclusive_debt_deductions', 'below', { holds: (r) => r.exempt, patch: { 'debt_deductions.0.amount': '1000000.00' } })],
   },
-  'tourist-refund': { 300: [/the # total|at least # including GST/, edge('tourist-refund', 2, 'items.0.price', (r) => r.eligible)] },
+  'tourist-refund': {
+    300: [/the # total|at least # including GST/, edge('tourist-refund', 2, 'items.0.price', 'above', { holds: (r) => r.eligible })],
+  },
   'trading-stock': { 5000: [/the # (rule|choice)|change of # or less/, value('trading-stock', 0, 'rates.simplified_limit')] },
   'wine-equalisation-tax': {
     350000: [/producer rebate.*cap/, value('wine-equalisation-tax', 2, 'cap')],
@@ -184,22 +229,25 @@ const FIGURES = {
   'work-expenses': { 250: [/self-education with the # reduction/, value('work-expenses', 14, 'rates.self_education_reduction')] },
 };
 
-/** A page's title, lead and description: from its front matter in the repository, or from the built page
- * check_site runs this in. */
-const stated = (page) => (page.startsWith('---\n')
-  ? [...page.split('\n---\n', 1)[0].matchAll(/^(?:title|lead|description): (.*)$/gm)]
-  : [...page.matchAll(/<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"|<p class="lead-note">([^<]*)<\/p>/g)])
-  .map(([, ...parts]) => parts.find((part) => part !== undefined));
+const FIELDS = /^(?:title|heading|lead|description): (.*)$/gm;
+const TAGS = /<title>([^<]*)<\/title>|<meta name="description" content="([^"]*)"|<p class="lead-note">([^<]*)<\/p>|<h1>([^<]*)<\/h1>/g;
+/** A page's title, heading, lead and description: from its front matter, or its HTML where it has none there (a
+ * standalone tool page, or the built page check_site runs this in). */
+const stated = (page) => {
+  const [, front = '', body = page] = page.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  const fields = [...front.matchAll(FIELDS)];
+  return (fields.length ? fields : [...body.matchAll(TAGS)]).map(([, ...parts]) => parts.find((part) => part !== undefined));
+};
 
 /** Each page with a worked example, as build_calculator_examples finds them: its id and the text whose
- * figures it states (its title, lead and description, and its llms.txt entry before the example). */
+ * figures it states (its title, heading, lead and description, and its llms.txt entry before the example). */
 function pages() {
   const entries = read('llms.txt').split('\n');
   return [['calculator_cases', 'business-calculators/'], ['individual_tax_cases', 'individual-tax/'], ['tool_calculator_cases', '']]
     .flatMap(([file, section]) => Object.keys(JSON.parse(read(`_data/${file}.json`))).map((id) => {
-      // The 2 standalone tool pages take their own layout, so only their llms.txt entries are read.
-      const text = section ? stated(read(`tools/${section}${id}/index.html`)) : [];
-      assert.ok(!section || text.length === 3, `tools/${section}${id}/index.html: title, lead and description`);
+      const text = stated(read(`tools/${section}${id}/index.html`));
+      // A standalone tool page has no front matter lead, and one of them no lead at all.
+      assert.ok(text.length >= (section ? 4 : 3), `tools/${section}${id}/index.html: title, heading, lead and description`);
       const line = entries.findLast((entry) => entry.includes(`](https://duguid.com.au/tools/${section}${id}/): `));
       const example = ` ${EXAMPLES[id]}`;
       assert.ok(line?.endsWith(example), `llms.txt: no entry ending in the worked example for ${id}`);
@@ -207,9 +255,9 @@ function pages() {
     }));
 }
 
-const FIGURE = /\$(\d[\d,]*)(\.\d\d)?(?: (thousand|million|billion))?/g;
+const FIGURE = /\$(\d[\d,]*)(\.\d+)?(?: (thousand|million|billion))?/g;
 const UNITS = { thousand: 1e3, million: 1e6, billion: 1e9 };
-const amount = ([, whole, cents = '', unit]) => Number(whole.replaceAll(',', '') + cents) * (UNITS[unit] ?? 1);
+const amount = ([, whole, decimals = '', unit]) => Number(whole.replaceAll(',', '') + decimals) * (UNITS[unit] ?? 1);
 /** The dollar figures in `text`, as numbers: `$3 million` is 3000000. */
 const figures = (text) => [...text.matchAll(FIGURE)].map(amount);
 /** `text` with its `at`th figure as `#` and the others as `$`. */
@@ -218,40 +266,112 @@ const mark = (text, at) => {
   return text.replace(FIGURE, () => (n++ === at ? '#' : '$'));
 };
 
-const DATED = /\b(from |to |before )?(?:(\d{4})-\d\d\b|\d{1,2} ([A-Z][a-z]+) (\d{4}))/g;
-/** The income years `text` states, as [first, last] starting calendar years: a year, the span of several,
- * or open-ended after 'from' and before 'to' or 'before'. */
-function period(text) {
-  const found = [...text.matchAll(DATED)].map(([, word, income, month, calendar]) =>
-    [word, income ? Number(income) : Number(calendar) - (MONTHS.indexOf(month) < 6 ? 1 : 0)]);
-  if (found.length > 1) return span(found.map(([, year]) => [year, year]));
-  if (!found.length) return undefined;
-  const [[word, year]] = found;
-  return [word && word !== 'from ' ? -Infinity : year, word === 'from ' ? Infinity : year];
+const DATED = /\b(from |to |before )?(?:(\d{4})-\d\d\b|(\d{1,2}) ([A-Z][a-z]+) (\d{4}))/g;
+/** The first and last days a date or income year covers: open after 'from', and before 'to' or 'before',
+ * which ends on the day before. */
+function days([, word, income, date, month, calendar]) {
+  const [first, last] = income ? [`${income}-07-01`, `${Number(income) + 1}-06-30`]
+    : Array(2).fill(iso(Date.UTC(Number(calendar), MONTHS.indexOf(month), Number(date))));
+  if (word === 'from ') return [first, null];
+  if (word === 'to ') return [null, last];
+  return word === 'before ' ? [null, iso(Date.parse(first) - DAY)] : [first, last];
 }
 /** The smallest period covering `periods`, ignoring unknown ones. */
 function span(periods) {
   const known = periods.filter(Boolean);
-  return known.length ? [Math.min(...known.map(([first]) => first)), Math.max(...known.map(([, last]) => last))] : undefined;
+  if (!known.length) return undefined;
+  const firsts = known.map(({ first }) => first).sort();
+  const lasts = known.map(({ last }) => last).sort();
+  return { first: firsts.includes(null) ? null : firsts[0], last: lasts.includes(null) ? null : lasts.at(-1), ends: [] };
 }
+/** The period `text` states, from its `first` to its `last` day (null where open), and the `ends` it starts
+ * or ends it on (`{ day, last }`): a date after 'from', 'to' or 'before', or the first and last of several. */
+function period(text) {
+  const found = [...text.matchAll(DATED)];
+  if (found.length > 1) {
+    const { first, last } = span(found.map(days).map(([from, to]) => ({ first: from ?? to, last: to ?? from })));
+    return { first, last, ends: [{ day: first }, { day: last, last: true }] };
+  }
+  if (!found.length) return undefined;
+  const [first, last] = days(found[0]);
+  return { first, last, ends: found[0][1] ? [first ? { day: first } : { day: last, last: true }] : [] };
+}
+/** A period's first and last income years. */
+const incomeYears = ({ first, last }) => [first ? yearOf(first) : -Infinity, last ? yearOf(last) : Infinity];
 
-/** Each figure a page states, where it stands: its clause marked for it, its whole sentence marked when that
- * states no other figure, and the income years its clause, else its sentence, else the page states. */
+/** Each figure a page states, where it stands: its clause marked for it, its whole field (title, heading, lead,
+ * description or llms.txt entry) marked when that states no other figure, the period its clause, else its field,
+ * else the page states, and the days its clause, or a field stating one date, starts or ends that period on. A
+ * field stating several dates gives the calculator's span, which a figure may cover only part of: the wine
+ * equalisation tax page's '$350,000 or $400,000 cap' shares its llms.txt entry's 2023-24 to 2027-28. */
 function occurrences({ text }) {
   const onPage = span(text.map(period));
-  return text.flatMap((sentence) => {
-    const inSentence = period(sentence) ?? onPage;
-    const whole = figures(sentence).length === 1 ? mark(sentence, 0) : '';
-    return sentence.split(/[;:()]|[,.]\s/).flatMap((clause) => [...clause.matchAll(FIGURE)].map((found, i) =>
-      ({ figure: amount(found), clause: mark(clause, i), whole, years: period(clause) ?? inSentence })));
+  return text.flatMap((field) => {
+    const inField = period(field);
+    const fieldEnds = [...field.matchAll(DATED)].length === 1 ? inField.ends : [];
+    const whole = figures(field).length === 1 ? mark(field, 0) : '';
+    return field.split(/[;:()]|[,.]\s/).flatMap((clause) => {
+      const inClause = period(clause);
+      return [...clause.matchAll(FIGURE)].map((found, i) => ({ figure: amount(found), clause: mark(clause, i), whole,
+        years: inClause ?? inField ?? onPage, ends: inClause?.ends ?? fieldEnds }));
+    });
   });
 }
 
-/** What is wrong with the figures `list` states, and how many are bound by label, by a label shared with another
- * figure, or by value only, on how many pages, with how many checked against an income year. */
+/** The check's answer for `figure`, or the error it throws, with its engine calls moved to `to`. */
+function checked(check, figure, to) {
+  years = [];
+  moved = to;
+  try {
+    return check(figure);
+  } catch (error) {
+    return error.message;
+  } finally {
+    moved = undefined;
+  }
+}
+
+/** What is wrong with page `id`'s figure `key`, stated at `mine`, given its bindings. */
+function bindingFaults(id, key, mine, bindings) {
+  const [label, check] = bindings[key];
+  const name = `${id} $${key}`;
+  const wrong = [];
+  const held = checked(check, Number(key));
+  if (held !== true) wrong.push(`${name}: the engine does not apply it (${held})`);
+  const engineYears = [...new Set(years)].filter((year) => year !== undefined);
+  for (const { years: range, clause } of mine.filter((o) => o.years)) {
+    const [first, last] = incomeYears(range);
+    const outside = engineYears.filter((year) => year < first || year > last);
+    if (outside.length) {
+      wrong.push(`${name}: the engine applies it in ${outside.map(yearLabel).join(', ')}, outside the years beside it: '${clause}'`);
+    }
+  }
+  moves = 0;
+  for (const end of new Map(mine.flatMap((o) => o.ends).map((end) => [`${end.day}${end.last}`, end])).values()) {
+    const there = checked(check, Number(key), end);
+    if (there !== true) {
+      wrong.push(`${name}: the engine does not apply it on ${end.day}, where the page ${end.last ? 'ends' : 'starts'} it (${there})`);
+    }
+  }
+  const own = (o) => label.test(o.clause) || label.test(o.whole);
+  for (const o of mine.filter((occurrence) => !own(occurrence))) {
+    wrong.push(`${name}: does not read as ${label}: '${o.clause}'`);
+    for (const [other, [pattern]] of Object.entries(bindings)) {
+      if (pattern.source !== label.source && pattern.test(o.clause)) {
+        wrong.push(`${name}: reads as the $${other} figure's ${pattern}: '${o.clause}'`);
+      }
+    }
+  }
+  const shared = Object.entries(bindings).some(([other, [pattern]]) => other !== key && pattern.source === label.source);
+  return { wrong, shared, dated: Number(mine.some((o) => o.years) && engineYears.length > 0), moved: Number(moves > 0) };
+}
+
+/** What is wrong with the figures `list` states, and how many are bound by their own label or by a label shared
+ * with another figure, on how many pages, with how many checked against an income year and moved to a day the
+ * page starts or ends it on. */
 function problems(list) {
   const wrong = [];
-  const counts = { bound: 0, shared: 0, inventory: 0, pages: 0, years: 0 };
+  const counts = { bound: 0, shared: 0, pages: 0, years: 0, moved: 0 };
   for (const id of Object.keys(FIGURES)) if (!list.some((page) => page.id === id)) wrong.push(`${id}: bound, but no such page`);
   for (const page of list) {
     const found = occurrences(page);
@@ -260,46 +380,17 @@ function problems(list) {
       if (!(figure in bindings)) wrong.push(`${page.id} $${figure}: stated, but has no binding`);
     }
     counts.pages += Number(found.length > 0);
-    for (const [key, [label, check]] of Object.entries(bindings)) {
-      const figure = Number(key);
-      const mine = found.filter((o) => o.figure === figure);
+    for (const key of Object.keys(bindings)) {
+      const mine = found.filter((o) => o.figure === Number(key));
       if (!mine.length) {
-        wrong.push(`${page.id} $${figure}: bound, but not stated`);
+        wrong.push(`${page.id} $${key}: bound, but not stated`);
         continue;
       }
-      years = [];
-      let held;
-      try {
-        held = check(figure);
-      } catch (error) {
-        held = error.message;
-      }
-      if (held !== true) wrong.push(`${page.id} $${figure}: the engine does not apply it (${held})`);
-      const engineYears = [...new Set(years)].filter((year) => year !== undefined);
-      const dated = mine.filter((o) => o.years);
-      for (const { years: [first, last], clause } of dated) {
-        const outside = engineYears.filter((year) => year < first || year > last);
-        if (outside.length) {
-          wrong.push(`${page.id} $${figure}: the engine applies it in ${outside.map((year) => `${year}-${String(year + 1).slice(2)}`)
-            .join(', ')}, outside the years beside it: '${clause}'`);
-        }
-      }
-      counts.years += Number(dated.length > 0 && engineYears.length > 0);
-      if (!label) {
-        counts.inventory += 1;
-        continue;
-      }
-      const own = (o) => label.test(o.clause) || label.test(o.whole);
-      if (!mine.some(own)) wrong.push(`${page.id} $${figure}: no occurrence reads as ${label}`);
-      const others = Object.entries(bindings).filter(([other, [pattern]]) => other !== key && pattern);
-      for (const o of mine.filter((occurrence) => !own(occurrence))) {
-        for (const [other, [pattern]] of others) {
-          if (pattern.source !== label.source && pattern.test(o.clause)) {
-            wrong.push(`${page.id} $${figure}: reads as the $${other} figure's ${pattern}: '${o.clause}'`);
-          }
-        }
-      }
-      counts[others.some(([, [pattern]]) => pattern.source === label.source) ? 'shared' : 'bound'] += 1;
+      const result = bindingFaults(page.id, key, mine, bindings);
+      wrong.push(...result.wrong);
+      counts[result.shared ? 'shared' : 'bound'] += 1;
+      counts.years += result.dated;
+      counts.moved += result.moved;
     }
   }
   return { wrong, counts };
@@ -318,29 +409,52 @@ function changed(id, from, to) {
 const inventory = (list) => list.map(({ id, text }) => [id, [...new Set(text.flatMap(figures))].sort((a, b) => a - b)]);
 /** What is wrong with `list`, without the clause quoted (a built page's text and its source's differ in quoting). */
 const faults = (list) => problems(list).wrong.map((fault) => fault.replace(/: '.*'$/, ''));
+/** What is wrong with the published pages whilst page `id`'s form passes its engine `given` parameters. */
+function withForm(id, given) {
+  forms[id] = given;
+  try {
+    return faults(pages());
+  } finally {
+    delete forms[id];
+  }
+}
 
-test('figures reads amounts, thousands and millions', () => {
-  assert.deepEqual(figures('$11.48, $1,000, $500, $3 thousand and $3 million.'), [11.48, 1000, 500, 3000, 3000000]);
+test('figures reads amounts, decimals before a unit, thousands and millions', () => {
+  assert.deepEqual(figures('$11.48, $1,000, $500, $3 thousand, $3 million, $1.5 million and $0.5 billion.'),
+    [11.48, 1000, 500, 3000, 3000000, 1500000, 500000000]);
 });
 
-test('period reads a year, a span, and open-ended dates', () => {
-  assert.deepEqual([period('for 2026-27'), period('for 2021-22 to 2026-27'), period('from 1 July 2026'),
-    period('before 1 January 2025'), period('to 2021-22'), period('no year')],
-  [[2026, 2026], [2021, 2026], [2026, Infinity], [-Infinity, 2024], [-Infinity, 2021], undefined]);
+test('period reads a year, a span, and open-ended dates, ending the day before a date after before', () => {
+  const read = (text) => {
+    const found = period(text);
+    return found && [found.first, found.last, incomeYears(found), found.ends.map(({ day, last }) => `${last ? 'to' : 'from'} ${day}`)];
+  };
+  assert.deepEqual([read('for 2026-27'), read('for 2021-22 to 2026-27'), read('from 1 July 2026'),
+    read('before 1 January 2025'), read('before 1 July 2024'), read('to 2021-22'), read('no year')], [
+    ['2026-07-01', '2027-06-30', [2026, 2026], []],
+    ['2021-07-01', '2027-06-30', [2021, 2026], ['from 2021-07-01', 'to 2027-06-30']],
+    ['2026-07-01', null, [2026, Infinity], ['from 2026-07-01']],
+    [null, '2024-12-31', [-Infinity, 2024], ['to 2024-12-31']],
+    [null, '2024-06-30', [-Infinity, 2023], ['to 2024-06-30']],
+    [null, '2022-06-30', [-Infinity, 2021], ['to 2022-06-30']],
+    undefined,
+  ]);
 });
 
-test('a built page states the same title, lead and description as its source', () => {
-  assert.deepEqual(stated('<title>T $1</title><meta name="description" content="D $2" /><p class="lead-note">L $3</p>'),
-    ['T $1', 'D $2', 'L $3']);
-  assert.deepEqual(stated('---\nlayout: calculator\ntitle: "T $1"\nlead: "L $3"\n---\n<p>$4</p>'), ['"T $1"', '"L $3"']);
+test('a page states its title, heading, lead and description, from its front matter or its HTML', () => {
+  assert.deepEqual(stated('<title>T $1</title><meta name="description" content="D $2" /><h1>H $4</h1><p class="lead-note">L $3</p>'),
+    ['T $1', 'D $2', 'H $4', 'L $3']);
+  assert.deepEqual(stated('---\nlayout: calculator\ntitle: "T $1"\nheading: "H $4"\nlead: "L $3"\n---\n<p>$5</p>'),
+    ['"T $1"', '"H $4"', '"L $3"']);
+  assert.deepEqual(stated('---\ntool: x\n---\n<title>T $1</title><h1>H $4</h1>'), ['T $1', 'H $4']);
 });
 
 test('each published rule figure matches its engine by value, label, income year and unit', (t) => {
   const { wrong, counts } = problems(pages());
   t.diagnostic(`${counts.bound} figures bound by value, unit and their own label; ${counts.shared} by value, unit and a `
-    + `label they share with another figure on the page; ${counts.inventory} inventory only (no label); on `
-    + `${counts.pages} pages; income year compared for ${counts.years} (for the rest, the page or the engine call `
-    + 'states none)');
+    + `label they share with another figure on the page; on ${counts.pages} pages; income year compared for `
+    + `${counts.years} (for the rest, the page or the engine call states none), and ${counts.moved} also checked on `
+    + 'the day the page starts or ends them');
   assert.deepEqual(wrong, []);
 });
 
@@ -349,16 +463,40 @@ test('swapping the labels of 2 thresholds fails, though the page keeps the same 
     '15% above $10 million, 10% more above $3 million');
   assert.deepEqual(inventory(swapped), inventory(pages()));
   assert.deepEqual(faults(swapped), [
-    'division-296 $3000000: no occurrence reads as /15% above #/',
-    'division-296 $3000000: reads as the $10000000 figure\'s /10% more above #/',
-    'division-296 $10000000: no occurrence reads as /10% more above #/',
-    'division-296 $10000000: reads as the $3000000 figure\'s /15% above #/',
+    'division-296 $3000000: does not read as /(^|15% )above #/',
+    'division-296 $3000000: reads as the $10000000 figure\'s /(and|10% more) above #/',
+    'division-296 $10000000: does not read as /(and|10% more) above #/',
+    'division-296 $10000000: reads as the $3000000 figure\'s /(^|15% )above #/',
   ]);
+});
+
+test('a wrong label fails in any one statement of a figure, though another statement reads correctly', () => {
+  assert.deepEqual(faults(changed('foreign-resident-withholding', '12.5% from $750,000 before 1 January 2025, then 15%',
+    '15% from $750,000 before 1 January 2025, then 12.5%')),
+  ['foreign-resident-withholding $750000: does not read as /12\\.5% (from|with the) #/']);
+  assert.deepEqual(faults(changed('asic-fees', 'the $102 or $428 late fee tier', 'the $428 or $102 late fee tier')), [
+    'asic-fees $102: does not read as /# within one month|# or \\$ late fee tier/',
+    'asic-fees $102: reads as the $428 figure\'s /# after|\\$ or # late fee tier/',
+    'asic-fees $428: does not read as /# after|\\$ or # late fee tier/',
+    'asic-fees $428: reads as the $102 figure\'s /# within one month|# or \\$ late fee tier/',
+  ]);
+  assert.deepEqual(faults(changed('fbt-car-parking', 'The $11.48 threshold test', 'The $11.48 cap test')),
+    ['fbt-car-parking $11.48: does not read as /# threshold/']);
 });
 
 test('moving a figure to a year its engine does not apply it in fails', () => {
   assert.deepEqual(faults(changed('work-expenses', 'education to 2021-22', 'education from 2022-23')),
-    ['work-expenses $250: the engine applies it in 2021-22, outside the years beside it']);
+    ['work-expenses $250: the engine applies it in 2021-22, outside the years beside it',
+      'work-expenses $250: the engine does not apply it on 2022-07-01, where the page starts it (prescribed_course is not '
+        + 'an input of work-expenses with method self_education in 2022-23.)']);
+});
+
+test('moving the day a page starts or ends a figure on fails where the engine does not apply it that day', () => {
+  assert.deepEqual(faults(changed('instant-asset-write-off', '$20,000 from 1 July 2026', '$20,000 from 1 July 2019')),
+    ['instant-asset-write-off $20000: the engine does not apply it on 2019-07-01, where the page starts it (Choose an '
+      + 'income year from 2020-21 to 2026-27.)']);
+  assert.deepEqual(faults(changed('foreign-resident-withholding', 'before 1 January 2025', 'before 1 January 2026')),
+    ['foreign-resident-withholding $750000: the engine does not apply it on 2025-12-31, where the page ends it (false)']);
 });
 
 test('changing a figure\'s unit fails', () => {
@@ -368,7 +506,31 @@ test('changing a figure\'s unit fails', () => {
   ]);
 });
 
-test('changing a figure fails', () => {
-  assert.deepEqual(faults(changed('asic-fees', '$428 after', '$429 after')),
-    ['asic-fees $429: stated, but has no binding', 'asic-fees $428: no occurrence reads as /# after/']);
+test('changing a figure fails, in a heading and on a standalone tool page too', () => {
+  assert.deepEqual(faults(changed('asic-fees', '$428 after', '$429 after')), ['asic-fees $429: stated, but has no binding']);
+  assert.deepEqual(faults(changed('asic-fees', 'ASIC fees calculator', 'ASIC fees calculator: $999 late fee')),
+    ['asic-fees $999: stated, but has no binding']);
+  assert.deepEqual(faults(changed('depreciation-rates', 'Depreciation rates: ATO', '$999 depreciation rates: ATO')),
+    ['depreciation-rates $999: stated, but has no binding']);
+});
+
+test('a binding refuses the cent or dollar either side of its figure', () => {
+  for (const [id, figure, step] of [['fbt-car-parking', 11.48, 0.01], ['division-293', 250000, 1],
+    ['foreign-resident-withholding', 750000, 0.01], ['division-296', 3000000, 0.01], ['division-296', 10000000, 0.01],
+    ['asic-fees', 428, 1]]) {
+    const check = FIGURES[id][figure][1];
+    assert.deepEqual([checked(check, figure - step), checked(check, figure), checked(check, figure + step)],
+      [false, true, false], `${id} $${figure}`);
+  }
+});
+
+test('an engine applying a threshold a cent from the page\'s fails', () => {
+  assert.deepEqual(withForm('fbt-car-parking', { threshold: '11.47' }),
+    ['fbt-car-parking $11.48: the engine does not apply it (false)']);
+  assert.deepEqual(withForm('division-296', { largeThreshold: '2999999.99' }),
+    ['division-296 $3000000: the engine does not apply it (false)']);
+  assert.deepEqual(withForm('division-296', { veryLargeThreshold: '10000000.01' }),
+    ['division-296 $10000000: the engine does not apply it (false)']);
+  assert.deepEqual(withForm('division-296', { veryLargeThreshold: '9999999.99' }),
+    ['division-296 $10000000: the engine does not apply it (false)']);
 });
