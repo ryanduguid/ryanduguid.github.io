@@ -221,6 +221,7 @@ fn the_command_reports_each_failing_page() {
     let root = site.path();
     let page = "https://duguid.com.au/page/";
     std::fs::write(root.join("_config.yml"), "").unwrap();
+    std::fs::create_dir(root.join("scripts")).unwrap();
     std::fs::write(
         root.join("sitemap.xml"),
         format!("<urlset><url><loc>{page}</loc></url></urlset>"),

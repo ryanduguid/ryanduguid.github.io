@@ -67,6 +67,7 @@ fn inputs() -> tempfile::TempDir {
     for rel in COUNT_PAGES {
         copy(root.path(), rel);
     }
+    std::fs::write(root.path().join("_config.yml"), "").unwrap();
     root
 }
 

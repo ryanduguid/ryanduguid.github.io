@@ -85,14 +85,14 @@ pub fn root() -> Result<PathBuf, String> {
         return Ok(PathBuf::from(root));
     }
     let current = std::env::current_dir().map_err(|e| e.to_string())?;
-    // The scripts found the site as their own directory's parent; the binary takes the
-    // nearest ancestor holding the site configuration or the scripts directory.
+    // The nearest ancestor holding both the site configuration and the scripts folder.
+    // Either alone is too common: a home folder often holds an unrelated scripts folder.
     current
         .ancestors()
-        .find(|p| p.join("_config.yml").is_file() || p.join("scripts").is_dir())
+        .find(|p| p.join("_config.yml").is_file() && p.join("scripts").is_dir())
         .map(Path::to_path_buf)
         .ok_or_else(|| {
-            "Cannot locate the site root (_config.yml or scripts/); set SITE_ROOT".into()
+            "Cannot locate the site root (_config.yml beside scripts/); set SITE_ROOT".into()
         })
 }
 

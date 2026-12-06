@@ -1135,6 +1135,8 @@ fn explicit_build_updates_unconfigured_permalinks_and_flattened_renders() {
             .output()
             .unwrap()
     };
+    // The commands below find the site root from their working folder.
+    std::fs::write(root.join("_config.yml"), "").unwrap();
     std::fs::write(root.join("article.html"), "---\npermalink: /guide/\n---\n").unwrap();
     std::fs::create_dir_all(root.join("_site/guide")).unwrap();
     std::fs::write(root.join("_site/guide/index.html"), rendered).unwrap();
