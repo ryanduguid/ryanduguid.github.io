@@ -1665,7 +1665,19 @@ fn the_system_host_reads_the_environment_the_sydney_date_and_builds() {
 
 #[test]
 fn the_command_without_a_site_root_exits_2() {
-    let dir = tempfile::tempdir().unwrap();
+    // The command walks up from its folder, so a temp folder under a home that holds a
+    // `scripts` directory would find a site root; use the volume root then.
+    let mut dir = tempfile::tempdir().unwrap();
+    let marked =
+        |p: &std::path::Path| p.join("_config.yml").is_file() || p.join("scripts").is_dir();
+    if dir.path().ancestors().any(marked) {
+        let volume = dir.path().ancestors().last().unwrap().to_path_buf();
+        let Ok(root_dir) = tempfile::tempdir_in(volume) else {
+            eprintln!("skipped: no folder here lies outside a site root");
+            return;
+        };
+        dir = root_dir;
+    }
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("stamp_source_freshness")
         .env_remove("SITE_ROOT")
