@@ -62,8 +62,9 @@ const yearLabel = (year) => `${year}-${String((year + 1) % 100).padStart(2, '0')
 /** The year's parameters a page's form passes its engine: the form's `data-*` attributes, camel-cased. */
 const formYear = (slug) => Object.fromEntries([...read(`_includes/calculators/${slug}.html`).match(/<form [^>]*>/)[0]
   .matchAll(/ data-([\w-]+)="([^"]*)"/g)].map(([, name, given]) => [name.replace(/-(\w)/g, (_, c) => c.toUpperCase()), given]));
-/** Form parameters a test puts in place of the page's, by page. */
+/** Form parameters, and engines, a test puts in place of the page's, by page. */
 const forms = new Map();
+const engines = new Map();
 /** The income year an engine input is for: its `year`, or its first date's. */
 const incomeYear = (input) => {
   const given = input.year ?? Object.values(input).find((v) => /^\d{4}-\d\d-\d\d$/.test(v));
@@ -108,7 +109,7 @@ const run = (slug, row, patch = {}) => {
     year ??= page.yearEnded ? Number(page.yearEnded) - 1 : undefined;
   }
   years.push(year);
-  return (ENGINES[name] ?? calculations[rows[row].function ?? name])(...call);
+  return (engines.get(slug) ?? ENGINES[name] ?? calculations[rows[row].function ?? name])(...call);
 };
 /** The figure is what the engine returns at `path`. */
 const value = (slug, row, path, patch) => (figure) => Number(at(run(slug, row, patch), path)) === figure;
@@ -204,14 +205,15 @@ const FIGURES = {
     10: [/rounding to #|nearest #/,
       (figure) => Number(pension(600100).minimum_payment) - Number(pension(600099).minimum_payment) === figure],
   },
-  prepayments: { 1000: [/excluded expenditure under #/, value('prepayments', 0, 'rates.excluded_below')] },
+  prepayments: { 1000: [/excluded expenditure under #/, edge('prepayments', 0, 'expenditure', 'above',
+    { holds: (r) => r.treatment === 'excluded_expenditure' })] },
   'rd-tax-offset': { 150000000: [/the # cap/, value('rd-tax-offset', 4, 'amounts.capped_base')] },
   'salary-packaging': {
     5000: [/# meal entertainment allowance/, value('salary-packaging', 1, 'mealAllowance')],
     17000: [/(FBT|grossed-up) cap/, value('salary-packaging', 2, 'cap')],
     30000: [/(FBT|grossed-up) cap/, value('salary-packaging', 0, 'cap')],
   },
-  'smsf-tax': { 259: [/# (supervisory )?levy/, value('smsf-tax', 0, 'rates.levy')] },
+  'smsf-tax': { 259: [/# (supervisory )?levy/, value('smsf-tax', 0, 'amounts.supervisory_levy')] },
   'sole-trader': { 1000: [/tax offset[^.]*at most #/, value('sole-trader', 1, 'smallBusinessOffset')] },
   'tax-invoice': { 1000: [/the # (recipient )?rule/, edge('tax-invoice', 8, 'lines.0.unit_price', 'above')] },
   'thin-capitalisation': {
@@ -221,7 +223,8 @@ const FIGURES = {
   'tourist-refund': {
     300: [/the # total|at least # including GST/, edge('tourist-refund', 2, 'items.0.price', 'above', { holds: (r) => r.eligible })],
   },
-  'trading-stock': { 5000: [/the # (rule|choice)|change of # or less/, value('trading-stock', 0, 'rates.simplified_limit')] },
+  'trading-stock': { 5000: [/the # (rule|choice)|change of # or less/, edge('trading-stock', 0, 'estimated_closing_value', 'below',
+    { holds: (r) => r.simplifiedAvailable, input: (x) => 40000 + x })] },
   'wine-equalisation-tax': {
     350000: [/producer rebate.*cap/, value('wine-equalisation-tax', 2, 'cap')],
     400000: [/producer rebate.*cap/, value('wine-equalisation-tax', 0, 'cap')],
@@ -409,14 +412,23 @@ function changed(id, from, to) {
 const inventory = (list) => list.map(({ id, text }) => [id, [...new Set(text.flatMap(figures))].sort((a, b) => a - b)]);
 /** What is wrong with `list`, without the clause quoted (a built page's text and its source's differ in quoting). */
 const faults = (list) => problems(list).wrong.map((fault) => fault.replace(/: '.*'$/, ''));
-/** What is wrong with the published pages whilst page `id`'s form passes its engine `given` parameters. */
-function withForm(id, given) {
-  forms.set(id, given);
+/** What is wrong with the published pages whilst `replaced` (`forms` or `engines`) gives page `id` `given`. */
+function withFault(replaced, id, given) {
+  replaced.set(id, given);
   try {
     return faults(pages());
   } finally {
-    forms.delete(id);
+    replaced.delete(id);
   }
+}
+/** Engine `name` from `assets/<file>.mjs` with `from` replaced by `to` in its source. */
+async function mutant(file, name, from, to) {
+  const source = read(`assets/${file}.mjs`);
+  assert.ok(source.includes(from), `${file} does not state '${from}'`);
+  // A data: module resolves no relative import, so each becomes the file's URL.
+  const code = source.replace(from, to)
+    .replace(/from '\.\/([\w-]+\.mjs)'/g, (_, imported) => `from '${new URL(`../assets/${imported}`, import.meta.url)}'`);
+  return (await import(`data:text/javascript,${encodeURIComponent(code)}`))[name];
 }
 
 test('figures reads amounts, decimals before a unit, thousands and millions', () => {
@@ -525,12 +537,21 @@ test('a binding refuses the cent or dollar either side of its figure', () => {
 });
 
 test('an engine applying a threshold a cent from the page\'s fails', () => {
-  assert.deepEqual(withForm('fbt-car-parking', { threshold: '11.47' }),
+  assert.deepEqual(withFault(forms, 'fbt-car-parking', { threshold: '11.47' }),
     ['fbt-car-parking $11.48: the engine does not apply it (false)']);
-  assert.deepEqual(withForm('division-296', { largeThreshold: '2999999.99' }),
+  assert.deepEqual(withFault(forms, 'division-296', { largeThreshold: '2999999.99' }),
     ['division-296 $3000000: the engine does not apply it (false)']);
-  assert.deepEqual(withForm('division-296', { veryLargeThreshold: '10000000.01' }),
+  assert.deepEqual(withFault(forms, 'division-296', { veryLargeThreshold: '10000000.01' }),
     ['division-296 $10000000: the engine does not apply it (false)']);
-  assert.deepEqual(withForm('division-296', { veryLargeThreshold: '9999999.99' }),
+  assert.deepEqual(withFault(forms, 'division-296', { veryLargeThreshold: '9999999.99' }),
     ['division-296 $10000000: the engine does not apply it (false)']);
+});
+
+test('an engine whose calculation applies another figure fails, though its stated rates still echo the page\'s', async () => {
+  for (const [id, name, from, to, figure] of [['smsf-tax', 'smsfTax', 'LEVY = 259n', 'LEVY = 260n', 259],
+    ['prepayments', 'prepayments', 'EXCLUDED_BELOW = 100000n', 'EXCLUDED_BELOW = 100100n', 1000],
+    ['trading-stock', 'tradingStock', 'LIMIT = 500000n', 'LIMIT = 500100n', 5000]]) {
+    assert.deepEqual(withFault(engines, id, await mutant(id, name, from, to)),
+      [`${id} $${figure}: the engine does not apply it (false)`], id);
+  }
 });
