@@ -559,6 +559,8 @@ const BAS_WEEKENDS_SOURCE: &str = "https://www.ato.gov.au/tax-and-super-professi
 const QLD_HOLIDAYS: &str = "https://www.qld.gov.au/recreation/travel/holidays/public";
 const NT_HOLIDAYS: &str = "https://nt.gov.au/nt-public-holidays";
 const WA_HOLIDAYS: &str = "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia";
+const VIC_HOLIDAYS_2026: &str = "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026";
+const SA_HOLIDAYS: &str = "https://www.safework.sa.gov.au/resources/public-holidays";
 const BAS_HOLIDAYS: &str = "tools/bas-due-dates/public-holidays-2026-27.csv";
 /// The public holiday table's checked range: a date outside it is a refusal.
 const BAS_HOLIDAYS_FROM: &str = "2026-07-01";
@@ -640,8 +642,15 @@ fn bas_holidays(csv: &str) -> Vec<(Day, String, String, Scope)> {
                 "{date}: {place}"
             );
             let source = field(record, "source");
+            let state_pages = [
+                WA_HOLIDAYS,
+                VIC_HOLIDAYS_2026,
+                QLD_HOLIDAYS,
+                NT_HOLIDAYS,
+                SA_HOLIDAYS,
+            ];
             assert!(
-                [BAS_WEEKENDS_SOURCE, QLD_HOLIDAYS, NT_HOLIDAYS].contains(&source),
+                source == BAS_WEEKENDS_SOURCE || state_pages.contains(&source),
                 "{date}: {source}"
             );
             assert!(
@@ -654,8 +663,14 @@ fn bas_holidays(csv: &str) -> Vec<(Day, String, String, Scope)> {
                 "part" => Scope::Part,
                 other => panic!("{date}: scope must be whole, ato-listed or part, not {other}"),
             };
+            // An ATO-listed row's name states a local or part-day fact, so it cites the
+            // state or territory page that gives it; the ATO's own listing of each such
+            // day is checked against ATO_FIRST_BUSINESS_DAYS.
             if scope == Scope::AtoListed {
-                assert_eq!(source, BAS_WEEKENDS_SOURCE, "{date}: only the ATO lists it");
+                assert!(
+                    state_pages.contains(&source),
+                    "{date}: cite the state or territory page"
+                );
             }
             (
                 date,
@@ -962,8 +977,8 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         WA_HOLIDAYS,
         QLD_HOLIDAYS,
         NT_HOLIDAYS,
-        "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026",
-        "https://www.safework.sa.gov.au/resources/public-holidays",
+        VIC_HOLIDAYS_2026,
+        SA_HOLIDAYS,
         "https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays",
     ] {
         assert!(
