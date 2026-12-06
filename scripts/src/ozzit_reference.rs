@@ -19,16 +19,22 @@ use std::path::Path;
 const EXAMPLES: &str = "scripts/ozzit_reference_examples.json";
 const OUTPUT: &str = "_includes/ozzit-reference.html";
 const INDEX_OUTPUT: &str = "_includes/ozzit-function-index.html";
-/// Pages that state the library's size. Each stated count must match the index.
-pub const COUNT_PAGES: [&str; 4] = [
+/// Pages that state the library's size. Each stated count must match the index, and
+/// each Ozzit release a page links or labels must be the documented one.
+pub const COUNT_PAGES: [&str; 5] = [
     "tools/ozzit/index.html",
     "tools/index.html",
     "index.html",
     "llms.txt",
+    "about/index.html",
 ];
 const NAMED_COUNT: &str = r"\b(?:all|carries) (\d+) named formulas";
-const LAMBDA_COUNT: &str = r"\b(\d+) (?:native )?(?:Excel )?LAMBDA functions|\b(\d+) functions and";
+const LAMBDA_COUNT: &str =
+    r"\b(\d+) (?:native )?(?:Excel )?LAMBDA functions|\b(\d+) functions and|\b(\d+)-function\b";
 const TABLE_COUNT: &str = r"\b(\d+) help tables";
+/// An Ozzit release a page links, with the link text when it is a version label.
+const RELEASE_LINK: &str =
+    r#"github\.com/ryanduguid/Ozzit/releases/(?:tag|download)/([^/"]+)[^"]*"(?:>(v[^<]*)</a>)?"#;
 const USAGE: &str = include_str!("help/build_ozzit_reference.usage");
 const HELP: &str = include_str!("help/build_ozzit_reference.txt");
 
@@ -433,9 +439,17 @@ pub fn count_failures(root: &Path) -> Result<Vec<String>> {
         (re(LAMBDA_COUNT, 0), rows.len() - tables, "LAMBDA functions"),
         (re(TABLE_COUNT, 0), tables, "help tables"),
     ];
+    let release = re(RELEASE_LINK, 0);
     let mut failures = Vec::new();
     for rel in COUNT_PAGES {
         let text = crate::read(&root.join(rel))?;
+        for named in release.findall_groups(&text).into_iter().flatten() {
+            if !named.is_empty() && named != tag {
+                failures.push(format!(
+                    "{rel}: names Ozzit release {named}; the record documents {tag}"
+                ));
+            }
+        }
         for (pattern, count, label) in &expected {
             let stated = stated_counts(pattern, &text)?;
             if stated.iter().any(|value| *value != (*count).into()) {
