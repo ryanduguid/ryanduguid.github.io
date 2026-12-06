@@ -82,6 +82,7 @@ fn broken_manifest_reports_each_finding() {
     let site = tempfile::tempdir().unwrap();
     std::fs::write(site.path().join("_config.yml"), "").unwrap();
     std::fs::create_dir_all(site.path().join(".well-known/agent-skills")).unwrap();
+    std::fs::create_dir(site.path().join("scripts")).unwrap();
     let text = std::fs::read_to_string(repository().join(MANIFEST)).unwrap();
     let mut manifest = pyjson::loads(&text).unwrap();
     *member(&mut manifest, "format") = Json::str_obj("x");
@@ -129,6 +130,7 @@ fn a_pin_reason_must_match_the_declared_licence() {
     let site = tempfile::tempdir().unwrap();
     std::fs::write(site.path().join("_config.yml"), "").unwrap();
     std::fs::create_dir_all(site.path().join(".well-known/agent-skills")).unwrap();
+    std::fs::create_dir(site.path().join("scripts")).unwrap();
     let text = std::fs::read_to_string(repository().join(MANIFEST)).unwrap();
     let check = |manifest: &Json| {
         let dump = Dump {
