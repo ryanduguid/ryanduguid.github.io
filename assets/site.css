@@ -1405,7 +1405,7 @@ caption {
 
 .latest-releases__title {
   padding-block: var(--space-4) var(--space-3);
-  border-top: var(--rule-strong) solid var(--colour-ink);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
 }
 
 .latest-releases {
@@ -2144,7 +2144,7 @@ caption {
   display: grid;
   gap: var(--space-5);
   padding-top: var(--space-4);
-  border-top: var(--rule-strong) solid var(--colour-ink);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
 }
 
 .home-register__lead > p:not(.home-register__links) {
