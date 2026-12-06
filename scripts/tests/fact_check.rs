@@ -555,6 +555,312 @@ const BAS_DUE_SOURCE: &str = "https://www.ato.gov.au/businesses-and-organisation
 const BAS_ONLINE_SOURCE: &str = "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements";
 const BAS_ONLINE_TERMS: &str = "https://www.ato.gov.au/online-services/businesses-and-organisations-online-services/lodgments-in-online-services-for-business/two-week-lodgment-concession-terms-and-conditions";
 const BAS_AGENT_SOURCE: &str = "https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/bas-agent-lodgment-program-2026-27";
+const BAS_WEEKENDS_SOURCE: &str = "https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays";
+const QLD_HOLIDAYS: &str = "https://www.qld.gov.au/recreation/travel/holidays/public";
+const NT_HOLIDAYS: &str = "https://nt.gov.au/nt-public-holidays";
+const WA_HOLIDAYS: &str = "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia";
+const VIC_HOLIDAYS_2026: &str = "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026";
+const SA_HOLIDAYS: &str = "https://www.safework.sa.gov.au/resources/public-holidays";
+const BAS_HOLIDAYS: &str = "tools/bas-due-dates/public-holidays-2026-27.csv";
+/// The public holiday table's checked range: a date outside it is a refusal.
+const BAS_HOLIDAYS_FROM: &str = "2026-07-01";
+const BAS_HOLIDAYS_UNTIL: &str = "2027-08-31";
+const STATES: [(&str, &str); 8] = [
+    ("ACT", "the Australian Capital Territory"),
+    ("NSW", "New South Wales"),
+    ("NT", "the Northern Territory"),
+    ("QLD", "Queensland"),
+    ("SA", "South Australia"),
+    ("TAS", "Tasmania"),
+    ("VIC", "Victoria"),
+    ("WA", "Western Australia"),
+];
+
+type Day = jiff::civil::Date;
+
+/// How a BAS holiday row counts for the business day rule. `Whole`: a public holiday
+/// throughout the state or territory. `AtoListed`: in the ATO's tables, though the state
+/// or territory page shows it as replaced locally or part-day; it counts because the page
+/// follows the ATO's tables. `Part`: a regional holiday, which does not count.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Scope {
+    Whole,
+    AtoListed,
+    Part,
+}
+
+/// The ATO's tables at BAS_WEEKENDS_SOURCE as read on 6 December 2026: each public
+/// holiday and the first business day the ATO gives for it.
+const ATO_FIRST_BUSINESS_DAYS: [(&str, &str); 20] = [
+    ("2026-08-03", "2026-08-04"),
+    ("2026-09-25", "2026-09-28"),
+    ("2026-09-28", "2026-09-29"),
+    ("2026-10-05", "2026-10-06"),
+    ("2026-11-03", "2026-11-04"),
+    ("2026-12-24", "2026-12-29"),
+    ("2026-12-25", "2026-12-29"),
+    ("2026-12-28", "2026-12-29"),
+    ("2026-12-31", "2027-01-04"),
+    ("2027-01-01", "2027-01-04"),
+    ("2027-01-26", "2027-01-27"),
+    ("2027-03-01", "2027-03-02"),
+    ("2027-03-08", "2027-03-09"),
+    ("2027-03-26", "2027-03-30"),
+    ("2027-03-29", "2027-03-30"),
+    ("2027-04-26", "2027-04-27"),
+    ("2027-05-03", "2027-05-04"),
+    ("2027-05-31", "2027-06-01"),
+    ("2027-06-07", "2027-06-08"),
+    ("2027-06-14", "2027-06-15"),
+];
+
+/// The BAS public holiday table's rows: date, state or territory, name and scope. Each
+/// row is a weekday in the checked range, once per state or territory, from the ATO's
+/// tables or the state or territory page the table names, with a checked date.
+fn bas_holidays(csv: &str) -> Vec<(Day, String, String, Scope)> {
+    assert_eq!(
+        csv.lines().next(),
+        Some("date,state_or_territory,name,scope,source,checked_at")
+    );
+    let parse = |date: &str| site_tools::iso_day(date).unwrap();
+    let range = parse(BAS_HOLIDAYS_FROM)..=parse(BAS_HOLIDAYS_UNTIL);
+    let records = pycsv::dict_reader(csv).unwrap();
+    let mut seen = std::collections::HashSet::new();
+    let rows: Vec<_> = records
+        .iter()
+        .map(|record| {
+            let date = parse(field(record, "date"));
+            let place = field(record, "state_or_territory");
+            assert!(seen.insert((date, place)), "{date} {place} is listed twice");
+            assert!(range.contains(&date), "{date} is outside the table's range");
+            assert!(
+                date.weekday().to_monday_one_offset() <= 5,
+                "{date} is a weekend"
+            );
+            assert!(
+                STATES.iter().any(|(code, _)| *code == place),
+                "{date}: {place}"
+            );
+            let source = field(record, "source");
+            let state_pages = [
+                WA_HOLIDAYS,
+                VIC_HOLIDAYS_2026,
+                QLD_HOLIDAYS,
+                NT_HOLIDAYS,
+                SA_HOLIDAYS,
+            ];
+            assert!(
+                source == BAS_WEEKENDS_SOURCE || state_pages.contains(&source),
+                "{date}: {source}"
+            );
+            assert!(
+                site_tools::iso_day(field(record, "checked_at")).is_some(),
+                "{date}"
+            );
+            let scope = match field(record, "scope") {
+                "whole" => Scope::Whole,
+                "ato-listed" => Scope::AtoListed,
+                "part" => Scope::Part,
+                other => panic!("{date}: scope must be whole, ato-listed or part, not {other}"),
+            };
+            // An ATO-listed row's name states a local or part-day fact, so it cites the
+            // state or territory page that gives it; the ATO's own listing of each such
+            // day is checked against ATO_FIRST_BUSINESS_DAYS.
+            if scope == Scope::AtoListed {
+                assert!(
+                    state_pages.contains(&source),
+                    "{date}: cite the state or territory page"
+                );
+            }
+            (
+                date,
+                place.to_owned(),
+                field(record, "name").to_owned(),
+                scope,
+            )
+        })
+        .collect();
+    assert!(rows.is_sorted_by_key(|row| row.0), "rows in date order");
+    rows
+}
+
+/// The day a BAS due on `date` may be lodged and paid: the date itself, or the first
+/// business day after it (TAA 1953 s 8AAZMB, and Schedule 1 s 388-52), where a business
+/// day is not a Saturday, a Sunday or a public holiday for the whole of a state or
+/// territory (ITAA 1997 s 995-1). It returns the holidays it passed, or `None` for a date
+/// before `table` or once it would pass its end, since the table is unverified there.
+fn bas_business_day(
+    date: Day,
+    whole: &[Day],
+    table: &std::ops::RangeInclusive<Day>,
+) -> Option<(Day, Vec<Day>)> {
+    let mut skipped = Vec::new();
+    let mut day = date;
+    while table.contains(&day) {
+        if day.weekday().to_monday_one_offset() <= 5 {
+            if !whole.contains(&day) {
+                return Some((day, skipped));
+            }
+            skipped.push(day);
+        }
+        day = day.tomorrow().unwrap();
+    }
+    None
+}
+
+/// The days the rule counts: every row but a regional holiday.
+fn bas_counted(rows: &[(Day, String, String, Scope)]) -> Vec<Day> {
+    rows.iter()
+        .filter(|r| r.3 != Scope::Part)
+        .map(|r| r.0)
+        .collect()
+}
+
+/// The rule's cases: a weekend, a whole-of-state holiday on the next weekday, a run of
+/// holidays and a weekend across the year's end, a holiday in only part of a state, the
+/// ATO's own first business days and the end of the holiday table.
+#[test]
+fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
+    let repository = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let rows = bas_holidays(&site_tools::read(&repository.join(BAS_HOLIDAYS)).unwrap());
+    let counted = bas_counted(&rows);
+    let parse = |date: &str| site_tools::iso_day(date).unwrap();
+    let table = parse(BAS_HOLIDAYS_FROM)..=parse(BAS_HOLIDAYS_UNTIL);
+    let next =
+        |date: &str| bas_business_day(parse(date), &counted, &table).map(|(d, _)| d.to_string());
+    // Saturday 21 November 2026 moves to Monday 23 November.
+    assert_eq!(next("2026-11-21").as_deref(), Some("2026-11-23"));
+    // Quarter 2: Sunday 28 February 2027, then Labour Day throughout WA on Monday 1 March.
+    assert!(rows.contains(&(
+        parse("2027-03-01"),
+        "WA".into(),
+        "Labour Day".into(),
+        Scope::Whole
+    )));
+    assert_eq!(next("2027-02-28").as_deref(), Some("2027-03-02"));
+    // Christmas Eve, Christmas Day, a weekend and the Boxing Day holiday; then New Year's
+    // Eve, New Year's Day and a weekend into 2027.
+    assert_eq!(next("2026-12-24").as_deref(), Some("2026-12-29"));
+    assert_eq!(next("2026-12-31").as_deref(), Some("2027-01-04"));
+    // A Monday and a Tuesday holiday after a weekend (none falls in the table's range).
+    let synthetic = [parse("2027-12-27"), parse("2027-12-28")];
+    assert_eq!(
+        bas_business_day(
+            parse("2027-12-25"),
+            &synthetic,
+            &(parse("2027-12-25")..=parse("2027-12-31"))
+        )
+        .map(|r| r.0),
+        Some(parse("2027-12-29"))
+    );
+    // The ATO's tables list exactly the counted days to 14 June 2027, and each first
+    // business day they give follows from the table, except that they give Monday
+    // 28 September 2026 after Friday 25 September although they list that Monday too.
+    let ato_end = parse(ATO_FIRST_BUSINESS_DAYS[19].0);
+    let mut listed: Vec<Day> = counted.iter().copied().filter(|d| *d <= ato_end).collect();
+    listed.dedup();
+    let ato: Vec<Day> = ATO_FIRST_BUSINESS_DAYS
+        .iter()
+        .map(|(d, _)| parse(d))
+        .collect();
+    assert_eq!(listed, ato, "the ATO's tables against the counted days");
+    for (holiday, first) in ATO_FIRST_BUSINESS_DAYS {
+        let expected = if holiday == "2026-09-25" {
+            "2026-09-29"
+        } else {
+            first
+        };
+        assert_eq!(next(holiday).as_deref(), Some(expected), "{holiday}");
+    }
+    // The Royal Queensland Show holiday covers only the Brisbane area, so it moves nothing.
+    assert!(
+        rows.iter()
+            .any(|r| r.0 == parse("2027-08-11") && r.1 == "QLD" && r.3 == Scope::Part)
+    );
+    assert_eq!(next("2027-08-11").as_deref(), Some("2027-08-11"));
+    // The table's first and last days still count; a day outside it, or a walk past its
+    // end, does not. Monday 8 June 2026 was King's Birthday in 6 jurisdictions, before
+    // the table's first row.
+    assert_eq!(next("2026-07-01").as_deref(), Some("2026-07-01"));
+    assert_eq!(next("2026-06-30"), None);
+    assert_eq!(next("2026-06-08"), None);
+    assert_eq!(next("2027-08-31").as_deref(), Some("2027-08-31"));
+    assert_eq!(next("2027-09-01"), None);
+    assert_eq!(
+        bas_business_day(
+            parse("2027-08-28"),
+            &counted,
+            &(parse(BAS_HOLIDAYS_FROM)..=parse("2027-08-29"))
+        ),
+        None
+    );
+}
+
+/// The counts the BAS page, its text mirror and `llms.txt` state for the holiday table
+/// must be the table's, and its whole-of-state dates must be the Payday Super calendar's
+/// confirmed weekday holidays, whose count `llms.txt` also states.
+#[test]
+fn bas_holiday_counts_match_the_table_and_the_payday_super_calendar() {
+    let repository = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let source = |rel: &str| site_tools::read(&repository.join(rel)).unwrap();
+    let rows = bas_holidays(&source(BAS_HOLIDAYS));
+    let dates = |scope: Scope| {
+        let mut days: Vec<Day> = rows.iter().filter(|r| r.3 == scope).map(|r| r.0).collect();
+        days.dedup();
+        days
+    };
+    let (whole, listed, part) = (
+        dates(Scope::Whole),
+        dates(Scope::AtoListed),
+        dates(Scope::Part),
+    );
+    let counted = whole.len() + listed.len();
+    let (w, l, p) = (whole.len(), listed.len(), part.len());
+    let page_terms = [
+        format!(
+            "counts {counted} dates: {w} that are public holidays throughout a state or territory"
+        ),
+        format!("and the {l} above"),
+        format!("It also holds {p} regional dates that do not count"),
+    ];
+    for page in [
+        "tools/bas-due-dates/index.html",
+        "tools/bas-due-dates/index.txt",
+    ] {
+        let text = source(page);
+        for term in &page_terms {
+            assert!(text.contains(term.as_str()), "{page} must say {term}");
+        }
+    }
+    let llms = source("llms.txt");
+    for term in [
+        format!(
+            "{counted} counted dates, being {w} public holidays throughout a state or territory"
+        ),
+        format!("and {l} days the ATO's tables list"),
+        format!("and {p} Royal Queensland Show dates"),
+        format!("the {w} weekdays from 1 July 2026 to 31 August 2027 that are public holidays"),
+    ] {
+        assert!(llms.contains(&term), "llms.txt must say {term}");
+    }
+
+    let calendar = pyjson::loads(&source("_data/payday_super_business_days.json")).unwrap();
+    let Json::Array(days) = get(&calendar, "non_business_days") else {
+        panic!("non_business_days must be a list");
+    };
+    let range = site_tools::iso_day(BAS_HOLIDAYS_FROM).unwrap()
+        ..=site_tools::iso_day(BAS_HOLIDAYS_UNTIL).unwrap();
+    let payday: Vec<Day> = days
+        .iter()
+        .filter(|day| !matches!(day.get("provisional"), Some(Json::Bool(true))))
+        .map(|day| site_tools::iso_day(&text_of(get(day, "date"))).unwrap())
+        .filter(|d| range.contains(d) && d.weekday().to_monday_one_offset() <= 5)
+        .collect();
+    assert_eq!(
+        whole, payday,
+        "whole-of-state dates against the Payday Super calendar"
+    );
+}
 
 /// BAS due dates for 2026-27 as the 4 ATO pages above showed them on 15 November 2026:
 /// period, start, end, due date, online date, agent date and agent status, one CSV row each.
@@ -601,9 +907,9 @@ fn bas_due_dates() -> Vec<[&'static str; 7]> {
 }
 
 /// The BAS due dates CSV must hold every ATO date with the page it came from, the page
-/// must list each source and name every weekend date, and the rendered tables must show
-/// the CSV's dates. No weekday date may be a whole-state holiday on the Payday Super
-/// calendar, as the page says.
+/// must list each source and state the rule, and the rendered tables must show the CSV's
+/// dates and, for each date that is not a business day, the next business day the
+/// holiday table gives, with the reason.
 #[test]
 fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
     let repository = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
@@ -665,6 +971,15 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         BAS_ONLINE_SOURCE,
         BAS_ONLINE_TERMS,
         BAS_AGENT_SOURCE,
+        BAS_WEEKENDS_SOURCE,
+        "https://www.legislation.gov.au/C1953A00001/latest/text",
+        "https://www.legislation.gov.au/C2004A05138/latest/text",
+        WA_HOLIDAYS,
+        QLD_HOLIDAYS,
+        NT_HOLIDAYS,
+        VIC_HOLIDAYS_2026,
+        SA_HOLIDAYS,
+        "https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays",
     ] {
         assert!(
             page.contains(&format!(r#"<a href="{url}">"#)),
@@ -677,29 +992,54 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
             "the page must state the online concession's terms: {term}"
         );
     }
-    let calendar = pyjson::loads(&source("_data/payday_super_business_days.json")).unwrap();
-    let Json::Array(days) = get(&calendar, "non_business_days") else {
-        panic!("non_business_days must be a list");
-    };
-    let holidays: Vec<String> = days.iter().map(|day| text_of(get(day, "date"))).collect();
-    let until = text_of(get(&calendar, "verified_until"));
-    let dates: Vec<&str> = rows
-        .iter()
-        .flat_map(|row| [row[3], row[4], row[5]])
-        .filter(|date| !date.is_empty())
-        .collect();
-    for &date in &dates {
-        let parsed = parse(date);
-        if parsed.weekday().to_monday_one_offset() <= 5 {
-            assert!(
-                date <= until.as_str(),
-                "{date} is past the holiday calendar"
-            );
-            assert!(!holidays.iter().any(|h| h == date), "{date} is a holiday");
+    // Each date that is not a business day, with the statement it belongs to, the first
+    // business day the rule gives and the holidays passed on the way.
+    let holidays = bas_holidays(&source(BAS_HOLIDAYS));
+    let counted = bas_counted(&holidays);
+    let until = parse(BAS_HOLIDAYS_UNTIL);
+    let table = parse(BAS_HOLIDAYS_FROM)..=until;
+    let mut moved = Vec::new();
+    for &[period, _, _, due, online, agent, _] in &rows {
+        let statement = if period.starts_with("Quarter") {
+            period.to_owned()
         } else {
-            let named = parsed.strftime("%A %-d %B %Y").to_string();
-            assert!(page.contains(&named), "the page must name {named}");
+            format!("{period} monthly")
+        };
+        for (date, kind) in [
+            (due, "due date"),
+            (online, "online date"),
+            (agent, "registered agent concession"),
+        ] {
+            if date.is_empty() {
+                continue;
+            }
+            let (next, skipped) = bas_business_day(parse(date), &counted, &table)
+                .unwrap_or_else(|| panic!("{date} is outside the holiday table"));
+            // The page says no day only the ATO's tables count meets a date in the tables.
+            assert!(
+                !holidays
+                    .iter()
+                    .any(|h| h.3 == Scope::AtoListed && skipped.contains(&h.0)),
+                "{date} meets a day only the ATO's tables count"
+            );
+            if next != parse(date) {
+                moved.push((format!("{statement}, {kind}"), date, next, skipped));
+            }
         }
+    }
+    for term in [
+        "section 388-52",
+        "section 8AAZMB",
+        "section 995-1",
+        "for the whole of a state or territory, taxpayers in all states and territories can lodge or pay on the first business day",
+        "check the date on your BAS",
+        r#"<a href="/tools/bas-due-dates/public-holidays-2026-27.csv">"#,
+        &format!(
+            "The table ends on {}, so a date after that is unverified here and has no derived business day.",
+            until.strftime("%-d %B %Y")
+        ),
+    ] {
+        assert!(page.contains(term), "the page must say {term}");
     }
 
     if !rendered() {
@@ -710,10 +1050,36 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
     let visible = measure_rows(&html);
     assert_eq!(
         visible.len(),
-        rows.len(),
-        "table rows against the ATO dates"
+        rows.len() + moved.len(),
+        "table rows against the ATO dates and the derived business days"
     );
-    for (cells, &[period, _, _, due, online, agent, status]) in visible.iter().zip(&rows) {
+    let (nominal, derived) = visible.split_at(rows.len());
+    for (cells, (statement, date, next, skipped)) in derived.iter().zip(&moved) {
+        let day = |d: &Day| d.strftime("%a %-d %b %Y").to_string();
+        assert_eq!(
+            [&cells[0], &cells[1], &cells[3]],
+            [statement, &shown(date), &day(next)],
+            "{statement}"
+        );
+        let mut reasons = vec![parse(date).strftime("%A").to_string()];
+        for passed in skipped {
+            reasons.push(passed.strftime("%A %-d %B %Y").to_string());
+            for (_, place, name, _) in holidays
+                .iter()
+                .filter(|h| h.3 == Scope::Whole && h.0 == *passed)
+            {
+                let (_, state) = STATES
+                    .iter()
+                    .find(|(code, _)| *code == place.as_str())
+                    .unwrap();
+                reasons.push(format!("{name} throughout {state}"));
+            }
+        }
+        for reason in reasons {
+            assert!(cells[2].contains(&reason), "{statement}: {reason}");
+        }
+    }
+    for (cells, &[period, _, _, due, online, agent, status]) in nominal.iter().zip(&rows) {
         let mut expected = vec![period.to_owned(), shown(due)];
         if period.starts_with("Quarter") {
             expected.push(if online.is_empty() {
@@ -729,18 +1095,30 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         });
         assert_eq!(cells, &expected, "{period}");
     }
+    // The `datetime` attributes: the 2 ATO tables' dates, then each derived row's nominal
+    // date and next business day.
     let tree = parse_structure(&html);
-    let times: Vec<&str> = tree
-        .descendants(Tree::ROOT, Some("tbody"), false)
+    let bodies = tree.descendants(Tree::ROOT, Some("tbody"), false);
+    assert_eq!(bodies.len(), 3, "2 ATO tables and the derived table");
+    let times: Vec<Vec<&str>> = bodies
         .into_iter()
-        .flat_map(|body| tree.descendants(body, Some("time"), false))
-        .filter_map(|time| tree.attr(time, "datetime"))
+        .map(|body| {
+            tree.descendants(body, Some("time"), false)
+                .into_iter()
+                .filter_map(|time| tree.attr(time, "datetime"))
+                .collect()
+        })
         .collect();
     let mut by_row: Vec<&str> = Vec::new();
     for &[_, _, _, due, online, agent, _] in &rows {
         by_row.extend([due, online, agent].into_iter().filter(|d| !d.is_empty()));
     }
-    assert_eq!(times, by_row);
+    assert_eq!(times[..2].concat(), by_row);
+    let derived_times: Vec<String> = moved
+        .iter()
+        .flat_map(|(_, date, next, _)| [date.to_string(), next.to_string()])
+        .collect();
+    assert_eq!(times[2], derived_times, "derived table datetime attributes");
 }
 
 #[test]
