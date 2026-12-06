@@ -209,6 +209,7 @@ fn an_agent_file_policy_that_is_not_json_is_refused() {
 fn a_design_baseline_that_is_not_json_is_not_updated() {
     let site = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(site.path().join("scripts")).unwrap();
+    std::fs::create_dir(site.path().join("_site")).unwrap();
     let baseline = site.path().join("scripts/design_baseline.json");
     std::fs::write(&baseline, "{").unwrap();
     match site_tools::check_design::update_baseline(site.path()) {

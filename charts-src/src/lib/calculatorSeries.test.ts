@@ -103,4 +103,19 @@ describe("calculatorSeries", () => {
 
     expect(buildCalculatorChartModel({ calculator: "unknown" })).toBeNull();
   });
+
+  it("plots short and unreadable table rows at nil on fallback dates and labels", () => {
+    expect(
+      buildCalculatorChartModel({
+        calculator: "div7a-schedule",
+        result: { table: [[], ["Later", "", "", "", "", "n/a", "", "n/a"]] },
+      })?.points
+    ).toMatchObject([
+      { date: new Date(Date.UTC(2027, 5, 30)), label: "Yr 1", closing: 0, interest: 0 },
+      { date: new Date(Date.UTC(2028, 5, 30)), label: "Later", closing: 0, interest: 0 },
+    ]);
+    expect(
+      buildCalculatorChartModel({ calculator: "tofa-accruals", result: { tables: { intervals: [[]] } } })?.points[0]
+    ).toMatchObject({ date: new Date(Date.UTC(2026, 6, 1)), closing: 0, accrual: 0 });
+  });
 });

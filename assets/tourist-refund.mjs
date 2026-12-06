@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The tourist refund scheme for one traveller's purchases from one registered supplier, exported as accompanied
-// baggage: the `tourist-refund` command of ryanduguid/australian-accounting (main at a95e9ea) ported line for line,
+// baggage: the `tourist-refund` command of ryanduguid/australian-accounting (including its threshold ordering from PR #1064),
 // with its inputs, conditions and refusal codes in the order the command checks them. The command reads the GST Act
 // compilation 96 (C2026C00081) s 168-5, the GST Regulations 2019 compilation 5 (F2025C01015) Division 168, the WET Act
 // compilation 32 (C2026C00149) ss 25-5 and 31-10 and the WET Regulations 2019 (F2019L01154) Division 25, read on
@@ -204,7 +204,7 @@ export function touristRefund(call) {
   ];
   const failingConditions = failing(conditions);
   // Unsettled only when it decides the claim: another failed condition refuses it whatever the $300 reading (the command
-  // refuses before reading the departure facts).
+  // reads the departure facts and the other conditions first, as here).
   if (failingConditions.length === 1 && !met && acquisitionPrice >= 30000n) {
     refuse('tourist_refund.threshold_unsettled', "The items meeting Subdivision 168-A reach $300 only with items exported more than 60 days after acquisition; whether those count towards reg 168-5.04's $300 is not settled by the sources read, so the command does not decide it.");
   }

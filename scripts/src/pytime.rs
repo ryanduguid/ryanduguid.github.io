@@ -341,6 +341,8 @@ mod tests {
             Some("2026-10-06".into())
         );
         assert!(strptime_day_month_year("31 February 2026").is_none());
+        // CPython: "unconverted data remains".
+        assert!(strptime_day_month_year("6 October 2026 onwards").is_none());
     }
 
     #[test]
