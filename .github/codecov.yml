@@ -2,10 +2,9 @@
 # reports the site tools' Rust coverage, the calculator engines' Node coverage
 # and the Coal LSL levy service's Node coverage together. c8 measures both Node
 # suites: the test runner's own merge of several processes' coverage can count
-# lines that never ran. The project floor is main's measured line coverage
-# (97.46% on 27 November 2026, at the merge of #818). Raise it with the tests
-# until it reaches 100%, never lower it to pass. Every change must test each
-# line it adds or changes. Codecov posts no comments.
+# lines that never ran. The project floor is 100% since 6 December 2026, when
+# main's measured line coverage reached it; it is never lowered. Every change
+# must test each line it adds or changes. Codecov posts no comments.
 ignore:
   - "assets/charts/bklit-charts.mjs"
   - "charts-src/src/bklit/**"
@@ -15,7 +14,7 @@ coverage:
   status:
     project:
       default:
-        target: 97.46%
+        target: 100%
         threshold: 0%
         if_not_found: failure
       # Each flag is one upload in checks.yml's codecov job.
