@@ -757,8 +757,8 @@ fn public_contracts_install_and_adoption_routes() {
     replace_file(
         site.path(),
         contracts::MCP_REL,
-        "checkout --detach v0.4.0",
-        "checkout v0.2.1",
+        "--branch v0.9.0 --depth 1",
+        "--branch v0.2.1",
     );
     expect_failure(
         "stable skills release pin",

@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The Adopt Skills route now installs Australian Accounting Skills v0.9.0, with…</title>
+    <link href="https://duguid.com.au/changelog/#entry-173b3cd4e99f9763" />
+    <id>https://duguid.com.au/changelog/#entry-173b3cd4e99f9763</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>The Adopt Skills route now installs Australian Accounting Skills v0.9.0, with 113 workflows under the Apache License 2.0, in place of v0.4.0. The agent skills manifest now lists the 113 SKILL.md files of v0.9.0 at its release commit, each with a recomputed digest.</summary>
+  </entry>
   <entry>
     <title>General tax question 6 now also cites the ATO’s Other payment options page…</title>
     <link href="https://duguid.com.au/changelog/#entry-3bcc50cd47f3c261" />

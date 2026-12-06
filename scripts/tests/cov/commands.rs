@@ -303,6 +303,12 @@ fn agent_skills_covers_manifest_validation_failure_branches_and_happy_path() {
     assert_eq!(agent_skills::run(&repo, &[]).unwrap(), 2);
 
     let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(dir.path().join("_data")).unwrap();
+    std::fs::copy(
+        repo.join("_data/skills_release.json"),
+        dir.path().join("_data/skills_release.json"),
+    )
+    .unwrap();
     // Missing manifest -> exit 1
     assert_eq!(agent_skills::run(dir.path(), &s(&["--check"])).unwrap(), 1);
 
