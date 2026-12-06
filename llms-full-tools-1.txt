@@ -1175,7 +1175,7 @@ Download both tables as CSV: one row per month or quarter, with the period, each
 
 The ATO’s due dates page says: ‘If the due date is on a weekend or public holiday, you have until the next business day to lodge and pay.’ The tables above show each nominal date as the ATO publishes it and do not move it. The table below derives the next business day for each date that is not one.
 
-The law moves a lodgment to the first business day after a due date that is not a business day (Taxation Administration Act 1953, Schedule 1, section 388-52), and a payment the same way (section 8AAZMB). A business day is any day other than a Saturday, a Sunday or ‘a day which is a public holiday for the whole of’ any state, the ACT or the Northern Territory (Income Tax Assessment Act 1997, section 995-1, and section 8AAZMB). The ATO’s page on weekends and public holidays says: ‘This means if a due date falls on a public holiday that is a public holiday for the whole of a state or territory, taxpayers in all states and territories can lodge or pay on the first business day, even if they don’t celebrate that public holiday.’
+When a due date is not a business day, the law lets the form be lodged on the first business day after it (Taxation Administration Act 1953, Schedule 1, section 388-52) and makes the payment due on that day (section 8AAZMB). A business day is any day other than a Saturday, a Sunday or ‘a day which is a public holiday for the whole of’ any state, the ACT or the Northern Territory (Income Tax Assessment Act 1997, section 995-1, and section 8AAZMB). The ATO’s page on weekends and public holidays says: ‘This means if a due date falls on a public holiday that is a public holiday for the whole of a state or territory, taxpayers in all states and territories can lodge or pay on the first business day, even if they don’t celebrate that public holiday.’
 
 Next business day for BAS dates that fall on a weekend or public holiday (derived)
 
@@ -1190,7 +1190,13 @@ Every other date in the tables is a business day, so it stays as published. Wedn
 
 The derived dates are this site’s reading of the rule, not ATO dates. The ATO shows the due date on each activity statement, so check the date on your BAS. A deferral, or a date the ATO sets for one client or agent, is not modelled.
 
-Download the public holiday table as CSV: one row per state or territory for each weekday public holiday from 1 July 2026 to 31 August 2027, with its name, whether it applies to the whole of the state or territory or only part (scope), its source and the date it was checked. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.
+### Public holidays behind the derived dates
+
+The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s Payday Super business days leaves them out or marks them unresolved. None of them meets a date in the tables above. The ATO’s tables give Monday 28 September 2026 as the first business day after Friday 25 September, although they also list that Monday as a holiday.
+
+The holiday table counts 21 dates: 17 that are public holidays throughout a state or territory (scope whole) and the 4 above (ato-listed). It also holds 2 regional dates that do not count (part), the Royal Queensland Show in the Brisbane area, because the 2027 one falls on the quarter 4 online date. Other regional holidays are left out: Tuesday 2 March 2027, the derived quarter 2 date, is the King Island Show holiday on King Island only, so it stays a business day.
+
+Download the public holiday table as CSV: one row per state or territory for each of those dates, with its name, scope, source and the date it was checked. It is as the sources stood on 6 December 2026; the ATO says ‘Public holiday dates may change during the year’, and a holiday declared or moved after that date is not in it. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.
 
 ## Who gets the later BAS dates
 
@@ -1221,13 +1227,17 @@ Each source below was read on 6 December 2026.
 - ATO, Lodgment and payment dates on weekends or public holidays, last updated 1 July 2026: the business day rule, the meaning of a public holiday for it and the ATO’s tables of public holidays and first business days from 3 August 2026 to 14 June 2027.
 - Taxation Administration Act 1953, compilation 228 of 27 November 2026: section 8AAZMB, for payments, and Schedule 1, section 388-52, for lodgments.
 - Income Tax Assessment Act 1997, compilation 268 of 1 October 2026: the definition of business day in section 995-1.
-- Government of Western Australia, Public holidays in Western Australia, last updated 5 November 2026: Labour Day on Monday 1 March 2027.
-- Queensland Government, Public holidays, last updated 16 January 2026: the Royal Queensland Show holiday, Brisbane area only, on 12 August 2026 and 11 August 2027.
-- Northern Territory Government, NT public and regional holidays: Picnic Day on Monday 2 August 2027.
+- Government of Western Australia, Public holidays in Western Australia, last updated 5 November 2026: Labour Day on Monday 1 March 2027, and the regional King’s Birthday holiday in Karratha and Port Hedland on 3 August 2026.
+- Queensland Government, Public holidays, last updated 16 January 2026: the Royal Queensland Show holiday, Brisbane area only, on 12 August 2026 and 11 August 2027, and Christmas Eve from 6pm to midnight.
+- Northern Territory Government, NT public and regional holidays: Picnic Day on Monday 2 August 2027, and Christmas Eve and New Year’s Eve 2026 as part-day holidays from 7pm.
+- Business Victoria, Victorian public holidays 2026: Melbourne Cup Day across Victoria unless a non-metropolitan council arranged a local holiday instead.
+- SafeWork SA, Public holidays: Christmas Eve and New Year’s Eve 2026 from 7pm to midnight.
+- WorkSafe Tasmania, Public holidays: the King Island Show holiday on 2 March 2027, King Island only.
 
 ## Links
 
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
+- Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Download the public holiday table as CSV: https://duguid.com.au/tools/bas-due-dates/public-holidays-2026-27.csv
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
@@ -1239,3 +1249,6 @@ Each source below was read on 6 December 2026.
 - Public holidays in Western Australia: https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia
 - Public holidays: https://www.qld.gov.au/recreation/travel/holidays/public
 - NT public and regional holidays: https://nt.gov.au/nt-public-holidays
+- Victorian public holidays 2026: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+- Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
+- Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays

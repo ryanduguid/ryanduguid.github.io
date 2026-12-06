@@ -657,7 +657,12 @@ fn bas_holidays(csv: &str) -> Vec<(Day, String, String, Scope)> {
             if scope == Scope::AtoListed {
                 assert_eq!(source, BAS_WEEKENDS_SOURCE, "{date}: only the ATO lists it");
             }
-            (date, place.to_owned(), field(record, "name").to_owned(), scope)
+            (
+                date,
+                place.to_owned(),
+                field(record, "name").to_owned(),
+                scope,
+            )
         })
         .collect();
     assert!(rows.is_sorted_by_key(|row| row.0), "rows in date order");
@@ -730,10 +735,17 @@ fn bas_business_day_follows_whole_of_state_holidays_to_the_tables_end() {
     let ato_end = parse(ATO_FIRST_BUSINESS_DAYS[19].0);
     let mut listed: Vec<Day> = counted.iter().copied().filter(|d| *d <= ato_end).collect();
     listed.dedup();
-    let ato: Vec<Day> = ATO_FIRST_BUSINESS_DAYS.iter().map(|(d, _)| parse(d)).collect();
+    let ato: Vec<Day> = ATO_FIRST_BUSINESS_DAYS
+        .iter()
+        .map(|(d, _)| parse(d))
+        .collect();
     assert_eq!(listed, ato, "the ATO's tables against the counted days");
     for (holiday, first) in ATO_FIRST_BUSINESS_DAYS {
-        let expected = if holiday == "2026-09-25" { "2026-09-29" } else { first };
+        let expected = if holiday == "2026-09-25" {
+            "2026-09-29"
+        } else {
+            first
+        };
         assert_eq!(next(holiday).as_deref(), Some(expected), "{holiday}");
     }
     // The Royal Queensland Show holiday covers only the Brisbane area, so it moves nothing.
@@ -778,7 +790,10 @@ fn bas_holiday_counts_match_the_table_and_the_payday_super_calendar() {
         format!("and the {l} above"),
         format!("It also holds {p} regional dates that do not count"),
     ];
-    for page in ["tools/bas-due-dates/index.html", "tools/bas-due-dates/index.txt"] {
+    for page in [
+        "tools/bas-due-dates/index.html",
+        "tools/bas-due-dates/index.txt",
+    ] {
         let text = source(page);
         for term in &page_terms {
             assert!(text.contains(term.as_str()), "{page} must say {term}");
@@ -786,7 +801,9 @@ fn bas_holiday_counts_match_the_table_and_the_payday_super_calendar() {
     }
     let llms = source("llms.txt");
     for term in [
-        format!("{counted} counted dates, being {w} public holidays throughout a state or territory"),
+        format!(
+            "{counted} counted dates, being {w} public holidays throughout a state or territory"
+        ),
         format!("and {l} days the ATO's tables list"),
         format!("and {p} Royal Queensland Show dates"),
         format!("the {w} weekdays from 1 July 2026 to 31 August 2027 that are public holidays"),
@@ -806,7 +823,10 @@ fn bas_holiday_counts_match_the_table_and_the_payday_super_calendar() {
         .map(|day| site_tools::iso_day(&text_of(get(day, "date"))).unwrap())
         .filter(|d| range.contains(d) && d.weekday().to_monday_one_offset() <= 5)
         .collect();
-    assert_eq!(whole, payday, "whole-of-state dates against the Payday Super calendar");
+    assert_eq!(
+        whole, payday,
+        "whole-of-state dates against the Payday Super calendar"
+    );
 }
 
 /// BAS due dates for 2026-27 as the 4 ATO pages above showed them on 15 November 2026:
@@ -1010,7 +1030,10 @@ fn bas_due_dates_csv_holds_the_ato_dates_and_sources() {
         let mut reasons = vec![parse(date).strftime("%A").to_string()];
         for passed in skipped {
             reasons.push(passed.strftime("%A %-d %B %Y").to_string());
-            for (_, place, name, _) in holidays.iter().filter(|h| h.3 == Scope::Whole && h.0 == *passed) {
+            for (_, place, name, _) in holidays
+                .iter()
+                .filter(|h| h.3 == Scope::Whole && h.0 == *passed)
+            {
                 let (_, state) = STATES
                     .iter()
                     .find(|(code, _)| *code == place.as_str())
