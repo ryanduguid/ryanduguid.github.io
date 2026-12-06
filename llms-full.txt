@@ -169,10 +169,10 @@ The evidence register links identity, releases, source reviews, repository contr
 
 ## What I build
 
-The tools extract records into a reviewable shape, apply deterministic calculations or stop incomplete work before it reaches a reviewer. AI workflows call those fixed-scope tools; they do not replace the calculation, invent missing facts or approve the result.
+The tools extract records into a reviewable shape, apply deterministic calculations or flag incomplete work before review. AI workflows call those fixed-scope tools; they do not replace the calculation, invent missing facts or approve the result.
 
 - Payday Super checker: tests super timing and SG charge exposure against a payroll export.
-- Workpaper Review Gate: keeps incomplete packs off the review desk.
+- Workpaper Review Gate: flags incomplete packs before manager review.
 - Xero trial balance export: produces a CSV that has to balance.
 - ATO benchmark comparison: compares a small business with the ATO benchmarks on your own machine.
 - Coal LSL levy calculator: applies the section 3B eligible wages test in your browser.
@@ -3388,11 +3388,11 @@ Try an example Source code Last commit 30 November 2026
 
 Control
 
-## Stop incomplete work before manager review
+## Flag incomplete work before manager review
 
 ### Workpaper Review Gate
 
-Returns a BAS, month-end or year-end pack when artefacts are missing, untied or unbalanced.
+Flags a BAS, month-end or year-end pack whose artefacts are missing, untied or unbalanced.
 
 Delivery
 
@@ -5603,7 +5603,7 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 
 Source: https://duguid.com.au/tools/workpaper-review-gate/
 
-> Current release review-ready-gate v1.1.0. Check BAS, month-end or year-end packs before manager review. Incomplete files return to the preparer.
+> Current release review-ready-gate v1.1.0. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
 
 # Workpaper Review Gate
 
@@ -5639,7 +5639,7 @@ Bank reconciliation, PAYG withholding control and prior findings did not run on 
 
 The run record covers both packs. Reproduce both at v1.1.0 or inspect the findings.
 
-A missing GST control export, an unsigned self-review or a trial balance that does not balance never reaches the manager.
+The gate flags the pack as not ready and shows what needs fixing.
 
 ## Inspect a fictional BAS pack
 
@@ -5662,7 +5662,7 @@ Point the CLI at a pack directory. It checks that the required artefacts are pre
 
 ## What this tool does
 
-- Gates BAS, month-end and year-end packs before they reach a reviewer.
+- Checks BAS, month-end and year-end packs for readiness before manager review.
 - Writes a cover sheet, a findings CSV and a hashed JSON pack a manager can archive.
 - Flags findings that were still OPEN on the prior pack as repeats.
 

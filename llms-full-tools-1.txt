@@ -167,11 +167,11 @@ Try an example Source code Last commit 30 November 2026
 
 Control
 
-## Stop incomplete work before manager review
+## Flag incomplete work before manager review
 
 ### Workpaper Review Gate
 
-Returns a BAS, month-end or year-end pack when artefacts are missing, untied or unbalanced.
+Flags a BAS, month-end or year-end pack whose artefacts are missing, untied or unbalanced.
 
 Delivery
 
