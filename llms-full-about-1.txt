@@ -14,7 +14,7 @@ Source: https://duguid.com.au/about/
 
 # About Ryan Duguid
 
-I’m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 133 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (165 Excel LAMBDA functions) and Aus Accounting MCP, with primary sources visible.
+I’m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 133 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (183 Excel LAMBDA functions and 6 help tables) and Aus Accounting MCP, with primary sources visible.
 
 I hold a Bachelor of Commerce (Accounting) from the University of Newcastle, am a Provisional CA ANZ Member, am SAP S/4HANA certified in Financial Accounting (FI) and Management Accounting (CO), and am a Xero Certified Specialist, Level 3. My LinkedIn profile is linkedin.com/in/ryan-duguid.
 
@@ -28,7 +28,7 @@ Last reviewed 4 December 2026.
 
 Name | Ryan Duguid
 Based in | Newcastle, NSW, Australia
-Flagship projects | 133 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (165 Excel LAMBDA functions), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
+Flagship projects | 133 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (v3.11.0: 183 Excel LAMBDA functions and 6 help tables), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
 Field | Accounting, Australian taxation, payroll and statutory compliance
 Professional body | I am a Provisional CA ANZ Member.
 
@@ -109,6 +109,7 @@ I write and maintain this site in my own time and on my own equipment.
 - 133 Australian tax and business calculators: https://duguid.com.au/tools/business-calculators/
 - 7,430 ATO depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Ozzit: https://duguid.com.au/tools/ozzit/
+- v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/

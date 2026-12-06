@@ -466,14 +466,22 @@ fn wrong_or_missing_counts_are_reported() {
         (
             "hyphenated count",
             "about/index.html",
-            about.replace("the Ozzit Excel library", "the 165-function Ozzit Excel library"),
+            about.replace(
+                "the Ozzit Excel library",
+                "the 165-function Ozzit Excel library",
+            ),
             &format!("about/index.html: states [165, {lambdas}] LAMBDA functions"),
         ),
         (
             "other release linked",
             "about/index.html",
-            about.replace(&format!("releases/tag/{release}\""), "releases/tag/v3.9.0\""),
-            &format!("about/index.html: names Ozzit release v3.9.0; the record documents {release}"),
+            about.replace(
+                &format!("releases/tag/{release}\""),
+                "releases/tag/v3.9.0\"",
+            ),
+            &format!(
+                "about/index.html: names Ozzit release v3.9.0; the record documents {release}"
+            ),
         ),
         (
             "other release labelled",
