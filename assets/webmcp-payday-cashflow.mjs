@@ -35,11 +35,12 @@ export function paydayCashflowTool(kit, paydayCashflow) {
       const money = (/** @type {number} */ value) => value.toFixed(2);
       return {
         paydays: r.paydays.map((p) => ({ payday: p.payday, superGuarantee: money(p.sg), fundMustReceiveBy: p.due,
-          dueDateDependsOnPartDayHolidays: p.partDay, daysBeforeQuarterlyDueDate: p.daysEarlier,
-          extraWorkingCapital: money(p.ahead) })),
+          dueDateDependsOnPartDayHolidays: p.partDay, dueDateDependsOnUnresolvedHolidays: p.partDay,
+          daysBeforeQuarterlyDueDate: p.daysEarlier, extraWorkingCapital: money(p.ahead) })),
         quarterlyDueDate: r.quarterlyDue, superGuaranteeForQuarter: money(r.total),
-        peakExtraWorkingCapital: money(r.peak), peakFrom: r.peakFrom, peakDays: r.peakDays,
-        averageDaysEarlier: r.averageDaysEarlier.toFixed(1), currency: 'AUD', source: `${CALCULATORS}payday-cashflow/`,
+        peakExtraWorkingCapital: money(r.peak), peakFrom: r.peakFrom,
+        peakFromIsEarliestPossible: r.paydays[r.paydays.length - 1].partDay,
+        peakDays: r.peakDays, averageDaysEarlier: r.averageDaysEarlier.toFixed(1), currency: 'AUD', source: `${CALCULATORS}payday-cashflow/`,
       };
     },
   });

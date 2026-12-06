@@ -95,8 +95,8 @@ const BD_REQUIRED = new Map([
   ['subtract', ['businessDays']],
 ]);
 
-/** @param {ToolKit} kit @param {BusinessCalculators['businessDays']} businessDays */
-export function businessDaysTool(kit, businessDays) {
+/** @param {ToolKit} kit @param {BusinessCalculators['businessDays']} businessDays @param {BusinessCalculators['businessDaysResult']} businessDaysResult */
+export function businessDaysTool(kit, businessDays, businessDaysResult) {
   const { text, choice, whole, record, tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_business_days',
@@ -104,9 +104,10 @@ export function businessDaysTool(kit, businessDays) {
     description: 'Count business days after a start date up to and including an end date, or find the date a whole '
       + 'number of business days after or before a start date (no AUD amount), skipping weekends and confirmed '
       + 'full-day public holidays in 2026 and 2027 for one Australian state or territory (including Melbourne Cup '
-      + 'Day for Victoria and WA King\'s Birthday for WA) or "any" state or territory (matching the Payday Super '
-      + 'business days table). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar dates and '
-      + 'mismatched mode fields. Part-day and regional holidays count as business days.',
+      + 'Day for Victoria and WA King\'s Birthday for WA) or "any" state or territory (skipping confirmed full-day '
+      + 'holidays across Australia and flagging 28 September 2026 and 3 November 2026 when counted because their '
+      + 'Payday Super status is unresolved). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar '
+      + 'dates and mismatched mode fields. Part-day and regional holidays count as business days.',
     inputSchema: record({
       mode: choice(['count', 'add', 'subtract'], '"count" (business days between 2 dates), "add" (date N business days after startDate) or "subtract" (date N business days before startDate).'),
       place: choice([...ALL_STATES, 'any'], 'Australian state or territory code ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA") or "any".'),
@@ -117,10 +118,10 @@ export function businessDaysTool(kit, businessDays) {
     run(input) {
       checkModeFields(input, input.mode, BD_ALLOWED, BD_REQUIRED, BD_COMMON);
       const { mode, place, startDate, endDate = '', businessDays: count } = input;
-      const r = businessDays(
-        { mode, place, start: startDate, end: endDate, count: count === undefined ? '' : String(count) },
-        CONFIRMED_HOLIDAYS,
-      );
+      const question = { mode, place, start: startDate, end: endDate, count: count === undefined ? '' : String(count) };
+      const r = businessDays(question, CONFIRMED_HOLIDAYS);
+      const page = businessDaysResult(question, CONFIRMED_HOLIDAYS);
+      const unresolved = page.rows.find(([label]) => label === 'Counted as business days, status unresolved')?.[1] ?? null;
       return {
         mode,
         place,
@@ -129,6 +130,8 @@ export function businessDaysTool(kit, businessDays) {
         businessDays: r.days,
         resultDate: r.date,
         skippedHolidays: r.skipped,
+        unresolvedStatusHolidays: unresolved,
+        ...(unresolved ? { note: page.note } : {}),
         coverage: { from: '2026-01-01', until: '2027-12-31' },
         source: `${CALCULATORS}business-days/`,
       };
@@ -242,13 +245,13 @@ export function terminationPaymentTool(kit, terminationPayment) {
 /**
  * Business Calculators Cohort D (the final 11 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
- * @param {Pick<BusinessCalculators, 'businessDays' | 'division296' | 'fbtCar' | 'fbtEvExemption'
+ * @param {Pick<BusinessCalculators, 'businessDays' | 'businessDaysResult' | 'division296' | 'fbtCar' | 'fbtEvExemption'
  *   | 'fbtCarParking' | 'fbtExpensePayment' | 'fbtLoan' | 'fbtMealEntertainment' | 'fbtProperty'
  *   | 'landTaxYear' | 'terminationPayment' | 'transferDuty' | 'firstHomeDuty'>} calculate
  */
 export function businessCohortDTools(kit, calculate) {
   return {
-    'business-days': businessDaysTool(kit, calculate.businessDays),
+    'business-days': businessDaysTool(kit, calculate.businessDays, calculate.businessDaysResult),
     'division-296': division296Tool(kit, calculate.division296),
     'fbt-car': fbtCarTool(kit, calculate),
     'fbt-car-parking': fbtCarParkingTool(kit, calculate.fbtCarParking),

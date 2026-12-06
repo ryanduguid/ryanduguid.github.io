@@ -135,9 +135,9 @@ export function paydaySuperDue({ payday, timing, nextPayday, determination }) {
   const possibleDays = [...new Set(deadlines.map(([day]) => day))].sort((a, b) => a - b);
   if (possibleDays.length > 1) {
     const dates = new Intl.ListFormat('en-AU').format(possibleDays.map(plainDay));
-    throw new Error('This Payday Super deadline depends on unresolved holidays: it is not settled whether part-day holidays, '
-      + 'or statewide holidays that a local holiday replaces in part of a State, are public holidays for the whole of that State. '
-      + 'Possible dates are ' + dates + '.');
+    throw new Error('This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday '
+      + 'is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a '
+      + 'public holiday ‘for the whole of’ that state. Possible dates are ' + dates + '.');
   }
   const [day, rule] = deadlines[0];
   return { due: isoOf(day), rule: deadlines.every(([, candidate]) => candidate === rule)

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/payday-super/business-days/
 
 Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Calendar sources checked 14 November 2026.
+Published 14 November 2026. Last reviewed 7 December 2026. Calendar sources checked 14 November 2026.
 
 ## Weekday public holidays to 31 August 2027
 
@@ -57,7 +57,7 @@ The bank holiday on the first Monday in August in NSW and the ACT does not count
 
 The calendar marks these 4 weekdays as UNKNOWN. Melbourne Cup Day and the WA King’s Birthday apply across their state except where a local holiday replaces them: some non-metropolitan Victorian councils replaced Melbourne Cup Day, and Karratha and Port Hedland observed King’s Birthday on 3 August 2026 instead. The Christmas Eve and New Year’s Eve holidays cover only the evening.
 
-Superannuation Guarantee (Administration) Act 1992 s 6(1) excludes from business days only a day that is 'a public holiday for the whole of' a State, the ACT or the NT. Two readings are open. On the literal reading, a statewide holiday that a local holiday replaces in part of the State (WA King’s Birthday on 28 September 2026, replaced in Karratha and Port Hedland; Melbourne Cup Day on 3 November 2026, replaced by some non-metropolitan councils) and an evening part-day holiday (24 and 31 December 2026) are not public holidays for the whole of the State, so they are business days. On the reading the ATO applies in its lodgment table, which defines a public holiday in the same words, all 4 are public holidays and not business days. The ATO's Payday Super page gives the same definition and lists no dates. Nothing read settles which reading applies, so all 4 are UNKNOWN.
+Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes from business days only ‘a day which is a public holiday for the whole of’ a state, the ACT or the NT. Two statutory questions are open: whether a statewide holiday replaced locally in part of a state is a public holiday ‘for the whole of’ that state, and whether an evening part-day holiday is ‘a day which is a public holiday’. On the narrow reading, none of the 4 satisfies the definition, so all 4 are business days. On the reading the ATO applies in its lodgment table, using the same words, all 4 are public holidays and not business days. The ATO’s Payday Super page states the same definition and lists no dates, leaving all 4 UNKNOWN.
 
 - 28 September 2026 (King’s Birthday, WA)
 - 3 November 2026 (Melbourne Cup Day, VIC)
@@ -78,7 +78,7 @@ A contribution is on time if the fund receives it, with the information needed t
 
 The ATO’s own example: for earnings paid on Thursday 30 July 2026, the fund must receive the contribution by Tuesday 11 August 2026. Without a holiday, the seventh business day after 30 July would be Monday 10 August; NT Picnic Day on 3 August is not a business day, so the due date is a day later.
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses this calendar for its due dates.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
 
 ## What the calendar covers
 

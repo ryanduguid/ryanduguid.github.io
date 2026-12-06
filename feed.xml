@@ -5,8 +5,15 @@
   <link href="https://duguid.com.au/feed.xml" rel="self" />
   <link href="https://duguid.com.au/changelog/" />
   <id>https://duguid.com.au/changelog/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
+  <entry>
+    <title>The Payday Super business days calendar now marks WA King’s Birthday (28…</title>
+    <link href="https://duguid.com.au/changelog/#entry-111b531d3882d992" />
+    <id>https://duguid.com.au/changelog/#entry-111b531d3882d992</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>The Payday Super business days calendar now marks WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026) as unresolved alongside 24 and 31 December 2026, SGC and Payday Super withholds deadlines that turn on any of the 4 days, and Payday Super cashflow shows the earliest possible date when a payday is affected.</summary>
+  </entry>
   <entry>
     <title>The BAS due dates page now gives the next business day for each date that falls…</title>
     <link href="https://duguid.com.au/changelog/#entry-51c75d2c7a72d788" />

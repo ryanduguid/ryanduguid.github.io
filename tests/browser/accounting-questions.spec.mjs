@@ -914,8 +914,9 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
   await form.getByLabel('Assessment date').fill('2027-02-01');
   await form.getByLabel('Disclosure date').fill('2027-01-10');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on unresolved holidays: it is not settled whether part-day holidays, '
-    + 'or statewide holidays that a local holiday replaces in part of a State, are public holidays for the whole of that State. '
+  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday '
+    + 'is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a '
+    + 'public holiday ‘for the whole of’ that state. '
     + 'Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
   await expect(form.locator('output .result-row--principal')).toHaveCount(0);
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');

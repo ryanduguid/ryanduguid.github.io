@@ -868,7 +868,7 @@ Object.assign(ENGINE_LABELS, { contractorEmployee: { employeeCost: 'employee cos
 // The Payday Super cashflow page's rows (its tests are with the SGC page's below).
 Object.assign(INPUTS, { paydayCashflow: (x) => calculations.cashflowInputsText(x, dollars) });
 Object.assign(ENGINE_LABELS, { paydayCashflow: { quarterlyDue: (v) => `quarterly date ${longDay(v)}`, total: (v) => `quarter ${dollars(v)}`,
-  peak: (v) => `peak ${dollars(v)}`, peakFrom: (v) => `peak from ${longDay(v)}`,
+  peak: (v) => `peak ${dollars(v)}`, peakFrom: (v) => `peak from ${longDay(v)}${v === '2026-09-29' || v === '2026-10-07' ? ' (earliest possible)' : ''}`,
   averageDaysEarlier: (v) => `${v.toFixed(1)} days earlier on average` } });
 // The trust streaming page's rows (its tests are with the page's other tests below): beneficiary n's figures are b<n>...
 Object.assign(INPUTS, { trustStreaming: (x) => calculations.trustStreamingInputsText(x,
@@ -4079,17 +4079,17 @@ test('Payday Super due dates count business days from the site’s calendar, to 
   }
 });
 
-test('Payday Super withholds deadlines that depend on part-day holidays', () => {
+test('Payday Super withholds deadlines that depend on unresolved holidays', () => {
   const due = (payday, timing = 'standard', nextPayday = '', determination = '') =>
     calculations.paydaySuperDue({ payday, timing, nextPayday, determination }).due;
   assert.equal(due('2026-12-14'), '2026-12-23');
-  assert.throws(() => due('2026-12-15'), /part-day holidays.*24 December 2026.*29 December 2026/);
-  assert.throws(() => due('2026-12-21'), /part-day holidays.*4 January 2027.*5 January 2027.*6 January 2027/);
-  assert.throws(() => due('2026-12-24'), /part-day holidays.*7 January 2027.*8 January 2027/);
+  assert.throws(() => due('2026-12-15'), /part-day holiday.*24 December 2026.*29 December 2026/);
+  assert.throws(() => due('2026-12-21'), /part-day holiday.*4 January 2027.*5 January 2027.*6 January 2027/);
+  assert.throws(() => due('2026-12-24'), /part-day holiday.*7 January 2027.*8 January 2027/);
   assert.equal(due('2026-12-31'), '2027-01-12');
-  assert.throws(() => due('2026-12-01', 'first'), /part-day holidays.*31 December 2026.*4 January 2027.*5 January 2027/);
-  assert.throws(() => due('2026-12-01', 'out-of-cycle', '2026-12-21'), /part-day holidays.*6 January 2027/);
-  assert.throws(() => due('2026-12-01', 'exceptional', '', '2026-12-09'), /part-day holidays/);
+  assert.throws(() => due('2026-12-01', 'first'), /part-day holiday.*31 December 2026.*4 January 2027.*5 January 2027/);
+  assert.throws(() => due('2026-12-01', 'out-of-cycle', '2026-12-21'), /part-day holiday.*6 January 2027/);
+  assert.throws(() => due('2026-12-01', 'exceptional', '', '2026-12-09'), /part-day holiday/);
   assert.equal(due('2026-12-21', 'out-of-cycle', '2027-01-08'), '2027-01-19');
 });
 
@@ -4126,7 +4126,7 @@ test('Payday Super preserves an invariant charge and omits an ambiguous business
   assert.deepEqual([result.notional, result.charge], [0.04, 0.06]);
   for (const received of ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07']) {
     assert.throws(() => calculations.paydaySuperCharge({ ...inputs, payday: '2026-12-21', received }),
-      /part-day holidays.*4 January 2027.*6 January 2027/);
+      /part-day holiday.*4 January 2027.*6 January 2027/);
   }
 });
 
@@ -4276,6 +4276,8 @@ test('the Payday Super cashflow page opens on the result its calculation gives',
   assert.equal(calculations.paydayCashflowResult((name) => december[name] ?? '', aud).note,
     'Earliest possible dates for the 29 October 2026, 17 December 2026 and 24 December 2026 paydays: 3 November 2026, '
     + '24 December 2026 and 31 December 2026 have unresolved status');
+  const unaffected = { ...fields, quarter: '3', cycle: 'monthly', 'first-payday': '2027-01-31' };
+  assert.equal(calculations.paydayCashflowResult((name) => unaffected[name] ?? '', aud).note, undefined);
 });
 
 test('the SGC page refuses malformed, nil and out-of-range money instead of reading it as nil', () => {
