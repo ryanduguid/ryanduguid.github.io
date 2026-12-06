@@ -156,7 +156,7 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
         "review-ready-gate",
         "review-ready-gate",
         "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate",
-        "Stop incomplete workpapers reaching manager review. Deterministic readiness gate for Australian public practice packs.",
+        "Flag incomplete workpapers before manager review. Deterministic readiness gate for Australian public practice packs.",
     ),
     (
         "australian-accounting-power-bi",

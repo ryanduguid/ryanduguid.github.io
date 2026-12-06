@@ -26,7 +26,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 - [Use accounting functions in Excel](https://duguid.com.au/tools/ozzit/): Try GST, financial year, depreciation and loan examples in Ozzit. It needs Microsoft 365 or Excel 2024 or later.
 - [Review a month-end close](https://duguid.com.au/tools/monthly-close-controls/): Inspect eight exceptions in a fictional July close, including a $250 creditors difference. Read the report in your browser; rerunning it needs Git and Rust.
 - [Calculate a Coal LSL levy](https://duguid.com.au/tools/coal-lsl-levy/): Calculate eligible wages and see which formula applies. It runs in your browser with nothing to install.
-- [Check a BAS pack before manager review](https://duguid.com.au/tools/workpaper-review-gate/): See why a sample pack is sent back for missing work and unresolved items. Read the findings in your browser; the standalone executable runs without Python or Rust.
+- [Check a BAS pack before manager review](https://duguid.com.au/tools/workpaper-review-gate/): See why a sample pack is marked NOT_READY for missing work and unresolved items. Read the findings in your browser; the standalone executable runs without Python or Rust.
 
 - [Lodgeit’s Coal LSL calculator listing](https://lodgeit.org/coal-lsl.html): Ryan Duguid built and hosts the external levy calculator. Revision 53ba9b8 is conformance-passed, awaiting practitioner review.
 - [OpenAccountants Australian capital gains tax guide](https://www.openaccountants.com/skills/au-capital-gains-2): written by Ryan Duguid. The guide records his approval of its current text on 3 November 2026.
@@ -260,7 +260,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 
 - [Monthly Close Controls](https://duguid.com.au/tools/monthly-close-controls/): compares current and prior Xero-shaped trial balance CSVs and prepares an exception report for human review. The pinned fictional example returns REVIEW with 8 exceptions and 6 draft client queries. It reads local files and cannot approve a close.
 
-- [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/): local readiness gate for BAS, month-end and year-end folders. A missing artefact or unbalanced trial balance is sent back to the preparer. READY is not sign-off.
+- [Workpaper Review Gate](https://duguid.com.au/tools/workpaper-review-gate/): local readiness gate for BAS, month-end and year-end folders. Flags a missing artefact, incomplete self-review or unbalanced trial balance before manager review; it cannot stop a pack being forwarded. READY is not sign-off.
 - [Xero trial balance CSV export tool](https://duguid.com.au/tools/xero-trial-balance/): pulls the trial balance from the Xero reporting API and refuses to write a file unless the month movement and the year-to-date figures both balance. Read-only scope.
 - [ATO small business benchmark comparison tool](https://duguid.com.au/tools/ato-benchmarks/): maps a profit and loss to the ATO benchmark categories and shows whether each ratio falls inside the published range. Runs offline with no network call.
 - [TheWIPTally construction WIP schedule](https://duguid.com.au/tools/wip-schedule/): deterministic AASB 15 cost-to-cost WIP from a contract CSV. Contract assets and liabilities are per contract and never netted. Review aid, not a determination.
