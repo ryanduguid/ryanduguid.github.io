@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/tools/workpaper-review-gate/
 
-> Current release review-ready-gate v1.1.0. Check BAS, month-end or year-end packs before manager review. Incomplete files return to the preparer.
+> Current release review-ready-gate v1.1.0. Flags missing GST evidence, incomplete self-review or an unbalanced trial balance before manager review.
 
 # Workpaper Review Gate
 
@@ -38,7 +38,7 @@ Bank reconciliation, PAYG withholding control and prior findings did not run on 
 
 The run record covers both packs. Reproduce both at v1.1.0 or inspect the findings.
 
-A missing GST control export, an unsigned self-review or a trial balance that does not balance never reaches the manager.
+The gate flags the pack as not ready and shows what needs fixing.
 
 ## Inspect a fictional BAS pack
 
@@ -61,7 +61,7 @@ Point the CLI at a pack directory. It checks that the required artefacts are pre
 
 ## What this tool does
 
-- Gates BAS, month-end and year-end packs before they reach a reviewer.
+- Checks BAS, month-end and year-end packs for readiness before manager review.
 - Writes a cover sheet, a findings CSV and a hashed JSON pack a manager can archive.
 - Flags findings that were still OPEN on the prior pack as repeats.
 
