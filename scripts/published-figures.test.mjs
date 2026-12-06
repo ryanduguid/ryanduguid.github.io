@@ -507,7 +507,7 @@ test('each published rule figure matches its engine by value, label, income year
   t.diagnostic(`${counts.bound} figures bound by value, unit and their own label; ${counts.shared} by value, unit and a `
     + `label they share with another figure on the page; on ${counts.pages} pages; income year compared for `
     + `${counts.years} (for the rest, the page or the engine call states none); ${counts.ends} also checked in the income `
-    + `year of the day the page starts or ends them (${counts.moved} with their calls moved there) and found not to hold across that day`);
+    + `year of the day the page starts or ends them (${counts.moved} with their calls moved there) and across that day`);
   assert.deepEqual(wrong, []);
 });
 
