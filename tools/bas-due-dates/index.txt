@@ -48,7 +48,7 @@ Download both tables as CSV: one row per month or quarter, with the period, each
 
 ## BAS due dates on a weekend or public holiday
 
-The ATO’s due dates page says: ‘If the due date is on a weekend or public holiday, you have until the next business day to lodge and pay.’ The tables above show each nominal date as the ATO publishes it and do not move it. The table below gives the next business day this site derives for each date in the tables that is not a business day.
+The ATO’s due dates page says: ‘If the due date is on a weekend or public holiday, you have until the next business day to lodge and pay.’ The tables above show each nominal date as the ATO publishes it and do not move it. The table below derives the next business day for each date that is not one.
 
 The law moves a lodgment to the first business day after a due date that is not a business day (Taxation Administration Act 1953, Schedule 1, section 388-52), and a payment the same way (section 8AAZMB). A business day is any day other than a Saturday, a Sunday or ‘a day which is a public holiday for the whole of’ any state, the ACT or the Northern Territory (Income Tax Assessment Act 1997, section 995-1, and section 8AAZMB). The ATO’s page on weekends and public holidays says: ‘This means if a due date falls on a public holiday that is a public holiday for the whole of a state or territory, taxpayers in all states and territories can lodge or pay on the first business day, even if they don’t celebrate that public holiday.’
 
@@ -65,7 +65,7 @@ Every other date in the tables is a business day, so it stays as published. Wedn
 
 The derived dates are this site’s reading of the rule, not ATO dates. The ATO shows the due date on each activity statement, so check the date on your BAS. A deferral, or a date the ATO sets for one client or agent, is not modelled.
 
-Download the public holiday table as CSV: one row per state or territory for each weekday public holiday from 1 July 2026 to 31 August 2027, with its name, whether it applies to the whole of the state or territory or only part (scope), its source and the date it was checked. The rows to 14 June 2027 follow the ATO’s own tables; the later rows and the Royal Queensland Show come from the Queensland and Northern Territory governments. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.
+Download the public holiday table as CSV: one row per state or territory for each weekday public holiday from 1 July 2026 to 31 August 2027, with its name, whether it applies to the whole of the state or territory or only part (scope), its source and the date it was checked. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.
 
 ## Who gets the later BAS dates
 
