@@ -641,9 +641,13 @@ build the site and run `build_llms_full --write`.
 
 Any other dollar figure in a calculator's title, lead or description, or in its `llms.txt`
 entry before the example, is a rule figure such as a threshold, cap or fee.
-`scripts/published-figures.test.mjs` binds each to the engine: a value the engine returns
-for one of the page's boundary cases, or a boundary its answer changes at within a cent
-(or a dollar) either side. Adding, changing or removing such a figure needs its binding there.
+`scripts/published-figures.test.mjs` binds each to the engine by value (a value the engine
+returns for one of the page's boundary cases, or a boundary its answer changes at within a
+cent or a dollar either side), by label (a pattern the words beside it on the page must match,
+and no other figure's), by income year (each engine call the binding makes is for a year the
+page states beside the figure, where both state one) and by unit ('$3 million' is 3000000).
+A binding without a label pattern checks value and year only, and the test reports it as
+inventory only. Adding, changing or removing such a figure needs its binding there.
 
 Keep every link to a live target, keep marketing vocabulary out of visible
 text, regenerate `feed.xml` with `site-tools build_feed --write` after a
