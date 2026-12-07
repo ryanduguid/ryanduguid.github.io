@@ -1587,6 +1587,68 @@ fn liquid_json_ld_pins_the_rendered_value_for_existing_and_new_pages() {
     }
 }
 
+/// Baseline updates normalise CRLF inputs, pin rendered Liquid pages from `_site` and keep LF output.
+#[test]
+fn update_baseline_writes_lf_and_normalises_crlf_inputs() {
+    let lf_site =
+        site_with_baseline("{\"protected_files\":{\"robots.txt\":\"old\"},\"json_ld\":{}}");
+    let crlf_site = site_with_baseline(
+        "{\r\n  \"protected_files\": {\r\n    \"robots.txt\": \"old\"\r\n  },\r\n  \"json_ld\": {}\r\n}\r\n",
+    );
+    let rendered = "<main><a href=\"/rates/\">Rates</a></main>\n<script type=\"application/ld+json\">{\"image\":\"card.png\"}</script>\n";
+    let liquid_source = rendered.replace(
+        "card.png",
+        "{{ site.data.social_cards.evaluations.output }}",
+    );
+    for (site, eol) in [(lf_site.path(), "\n"), (crlf_site.path(), "\r\n")] {
+        std::fs::write(site.join("_config.yml"), "title: Prebuilt").unwrap();
+        std::fs::write(
+            site.join("robots.txt"),
+            format!("User-agent: *{eol}Allow: /{eol}"),
+        )
+        .unwrap();
+        std::fs::create_dir_all(site.join("_site/evaluate")).unwrap();
+        std::fs::create_dir_all(site.join("evaluate")).unwrap();
+        std::fs::write(
+            site.join("evaluate/index.html"),
+            format!("---{eol}---{eol}{liquid_source}").replace('\n', eol),
+        )
+        .unwrap();
+        std::fs::write(
+            site.join("_site/evaluate/index.html"),
+            rendered.replace('\n', eol),
+        )
+        .unwrap();
+        design::update_published_baseline(site, &site.join("_site")).unwrap();
+    }
+    let lf_bytes = std::fs::read(lf_site.path().join("scripts/design_baseline.json")).unwrap();
+    let crlf_bytes = std::fs::read(crlf_site.path().join("scripts/design_baseline.json")).unwrap();
+    assert!(!lf_bytes.contains(&b'\r'), "baseline output must use LF");
+    assert_eq!(crlf_bytes, lf_bytes);
+    let saved = baseline(crlf_site.path());
+    assert!(
+        saved
+            .get("json_ld")
+            .unwrap()
+            .get("evaluate/index.html")
+            .unwrap()
+            .py_eq(&Json::Array(vec![Json::Str(site_tools::sha256(
+                r#"{"image":"card.png"}"#
+            ))]))
+    );
+    std::fs::remove_file(crlf_site.path().join("_site/evaluate/index.html")).unwrap();
+    let before_missing =
+        std::fs::read(crlf_site.path().join("scripts/design_baseline.json")).unwrap();
+    assert!(matches!(
+        design::update_published_baseline(crlf_site.path(), &crlf_site.path().join("_site")),
+        Err(design::UpdateError::Raised(message)) if message.contains("evaluate/index.html is missing from build directory '_site'")
+    ));
+    assert_eq!(
+        std::fs::read(crlf_site.path().join("scripts/design_baseline.json")).unwrap(),
+        before_missing
+    );
+}
+
 #[test]
 fn design_help_identifies_the_rendered_check_and_pin_inputs() {
     for option in ["--help", "-h"] {

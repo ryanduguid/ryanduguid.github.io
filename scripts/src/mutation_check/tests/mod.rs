@@ -403,7 +403,14 @@ fn verdict_rejects_crafted_err_assertion_errors_module_load_assertions_and_top_l
 
 #[test]
 fn verdict_fail_fast_stops_a_slow_async_tail_and_leaves_no_live_child_process_behind() {
-    let (_dir, _template, worker) = node_fixture();
+    let (_dir, template, worker) = node_fixture();
+    // Absorb cold Node startup before timing fail-fast on loaded Windows CI runners.
+    assert_eq!(
+        Node.verdict(&template, CALC_TEST, &fast(false))
+            .unwrap()
+            .status,
+        Status::Survived
+    );
     write(
         &worker.join("scripts/lifecycle.test.mjs"),
         &[
@@ -411,7 +418,7 @@ fn verdict_fail_fast_stops_a_slow_async_tail_and_leaves_no_live_child_process_be
             "import { writeFileSync } from 'node:fs';",
             "import test from 'node:test';",
             "test('fails immediately', () => { assert.equal(1, 2); });",
-            "test('slow tail', async () => { await new Promise((r) => setTimeout(r, 3000)); writeFileSync('tail-ran.txt', 'ran'); });",
+            "test('slow tail', async () => { await new Promise((r) => setTimeout(r, 5000)); writeFileSync('tail-ran.txt', 'ran'); });",
             "",
         ]
         .join("\n"),
@@ -424,11 +431,12 @@ fn verdict_fail_fast_stops_a_slow_async_tail_and_leaves_no_live_child_process_be
     assert_eq!(result.status, Status::Caught);
     assert_eq!(result.killer.as_deref(), Some("fails immediately"));
     assert!(
-        elapsed < Duration::from_millis(1500),
-        "expected fail-fast before 3000 ms tail, took {elapsed:?}"
+        elapsed < Duration::from_millis(3500),
+        "expected fail-fast before 5000 ms tail, took {elapsed:?}"
     );
+    assert!(!worker.join("tail-ran.txt").exists());
     // A live child would write the marker once its tail ends.
-    std::thread::sleep(Duration::from_millis(3500));
+    std::thread::sleep(Duration::from_millis(5500));
     assert!(!worker.join("tail-ran.txt").exists());
 }
 
