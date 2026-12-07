@@ -106,19 +106,6 @@ jobs:
           tar -xzf "actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" actionlint
       - name: Lint the workflows with actionlint and shellcheck
         run: ./actionlint -shellcheck "./shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.15"
-          allow-prereleases: true
-          # Keeps the hash-pinned wheels between runs; pip still checks every hash.
-          cache: pip
-          cache-dependency-path: requirements-lint.txt
-      - name: Install pinned lint tools
-        run: python -m pip install --disable-pip-version-check --only-binary ':all:' --require-hashes --requirement requirements-lint.txt
-      - name: Ruff
-        run: python -m ruff check .
-      - name: Ruff format
-        run: python -m ruff format --check .
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy,rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3

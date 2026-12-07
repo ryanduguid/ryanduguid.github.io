@@ -107,19 +107,30 @@ const chartedTable = (page) =>
     };
   });
 
+const rateRoutes = [
+  '/rates/super-guarantee/',
+  '/rates/general-interest-charge/',
+  '/rates/individual-income-tax/',
+  '/rates/study-loan-repayment/',
+  '/rates/maximum-contribution-base/',
+  '/rates/car-limit/',
+  '/rates/cents-per-kilometre/',
+  '/rates/div7a-benchmark-rate/',
+];
+
+const calculatorRoutes = [
+  '/tools/business-calculators/cash/',
+  '/tools/individual-tax/super-projection/',
+  '/tools/business-calculators/loan/',
+  '/tools/business-calculators/div7a-schedule/',
+  '/tools/business-calculators/tofa-accruals/',
+  '/tools/business-calculators/payday-cashflow/',
+  '/tools/business-calculators/deferred-revenue/',
+];
+
 test('historical /rates/ pages render Bklit charts from HTML tables cleanly', async ({ page }) => {
-  const routes = [
-    '/rates/super-guarantee/',
-    '/rates/general-interest-charge/',
-    '/rates/individual-income-tax/',
-    '/rates/study-loan-repayment/',
-    '/rates/maximum-contribution-base/',
-    '/rates/car-limit/',
-    '/rates/cents-per-kilometre/',
-    '/rates/div7a-benchmark-rate/',
-  ];
   const checkClean = attachSecurityObservers(page);
-  for (const route of routes) {
+  for (const route of rateRoutes) {
     await page.goto(route);
     const figure = page.locator('[data-bklit-chart="rate"]');
     await figure.scrollIntoViewIfNeeded();
@@ -134,15 +145,7 @@ test('historical /rates/ pages render Bklit charts from HTML tables cleanly', as
 
 test('time-series calculators preview defaults, mark stale on edit, and refresh live outside <output>', async ({ page }) => {
   const checkClean = attachSecurityObservers(page);
-  for (const route of [
-    '/tools/business-calculators/cash/',
-    '/tools/individual-tax/super-projection/',
-    '/tools/business-calculators/loan/',
-    '/tools/business-calculators/div7a-schedule/',
-    '/tools/business-calculators/tofa-accruals/',
-    '/tools/business-calculators/payday-cashflow/',
-    '/tools/business-calculators/deferred-revenue/',
-  ]) {
+  for (const route of calculatorRoutes) {
     await page.goto(route);
     await waitForCalculators(page);
     const fig = page.locator('[data-bklit-chart="calculator"]');
@@ -181,17 +184,7 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
 
 test('rate charts plot the figures their own table prints, on an axis that fits them', async ({ page }, testInfo) => {
   const checkClean = attachSecurityObservers(page);
-  const routes = [
-    '/rates/super-guarantee/',
-    '/rates/general-interest-charge/',
-    '/rates/individual-income-tax/',
-    '/rates/study-loan-repayment/',
-    '/rates/maximum-contribution-base/',
-    '/rates/car-limit/',
-    '/rates/cents-per-kilometre/',
-    '/rates/div7a-benchmark-rate/',
-  ];
-  for (const route of routes) {
+  for (const route of rateRoutes) {
     await page.goto(route);
     const figure = page.locator('[data-bklit-chart="rate"]');
     await figure.scrollIntoViewIfNeeded();
@@ -269,15 +262,7 @@ test('cash calculator chart is marked stale after saved inputs load', async ({ p
 
 test('calculator charts plot figures the page prints once calculated', async ({ page }) => {
   const checkClean = attachSecurityObservers(page);
-  for (const route of [
-    '/tools/business-calculators/cash/',
-    '/tools/individual-tax/super-projection/',
-    '/tools/business-calculators/loan/',
-    '/tools/business-calculators/div7a-schedule/',
-    '/tools/business-calculators/tofa-accruals/',
-    '/tools/business-calculators/payday-cashflow/',
-    '/tools/business-calculators/deferred-revenue/',
-  ]) {
+  for (const route of calculatorRoutes) {
     await page.goto(route);
     await waitForCalculators(page);
     const figure = page.locator('[data-bklit-chart="calculator"]');

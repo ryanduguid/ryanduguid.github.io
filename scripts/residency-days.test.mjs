@@ -9,19 +9,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { code } from './form-fields.mjs';
 import { RESIDENCY_YEARS, residencyDays, residencyDaysResult, residencyFormPresence, residencyTests } from '../assets/residency-days.mjs';
 
 const fixture = createRequire(import.meta.url)('./residency-days-engine-differential.json');
 // Every runner (check_site, mutation-check and `node --test scripts/`) starts in the site's root.
 const page = readFileSync('_includes/calculators/residency-days.html', 'utf8');
-const code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
 /** A form's value reader over the given fields. */
 const ask = (fields) => (name) => new Map(Object.entries(fields)).get(name) ?? '';
 const span = (from, to) => ({ from, to });

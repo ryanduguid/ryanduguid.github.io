@@ -73,129 +73,26 @@ const homepagePreviewRoutes = [
 ];
 
 const homeHeightBaseline = {
-  // Ceilings, not targets, re-measured against the merged page: main shortened
-  // these routes with the shared rhythm and the adoption route lengthens the
-  // homepage, so neither side's numbers described the result. Mobile now
-  // renders at 9,489px and keeps the 234px guard the adoption route documented.
-  // Desktop renders at 6,360px, under the ceilings main already had, so those
-  // stay as they are rather than being loosened to fit.
-  // On 25 September the Adopt and Verify routes shrank to one sentence, two
-  // links and a note each. Home measures 5,945px mobile and 4,411px desktop;
-  // both ceilings drop to that plus the 234px guard so the page stays short.
-  // The single chart action of 1 October adds a measured 35px mobile and
-  // 36px desktop. Keep the previous headroom above the new content height.
-  // The Latest tool releases list of 25 October adds a measured 332px mobile
-  // and 260px desktop. Keep the previous headroom above the new content height.
-  // The 29 October Skills release replaces the shorter MCP link in the latest
-  // releases list. Its extra wrapped line adds 50px on mobile; retain the margin.
-  // The footer's humans.txt link of 29 October adds a measured 52px mobile and
-  // 32px desktop to every page. Keep the previous headroom above the new
-  // content height, here and in the route ceilings below.
-  // On 4 November reader routes and one release register replace the Coal
-  // LSL proof and the 3 closing sections. Home measures 3,626px mobile and
-  // 2,136px desktop; both ceilings drop to that plus the 234px guard.
-  // Contribution links with 44px tap targets take the mobile page from
-  // 3,850px to 3,947px. Keep its 10px allowance.
-  // On 23 November 2026 the homepage adds 4 direct route links (business
-  // calculators, individual tax, depreciation rates and BAS due dates) and
-  // 3 footer links. Measured at 4,293px mobile and 2,515px desktop; keep the
-  // 234px guard.
-  // On 30 November 2026 the hero's 'Check a BAS pack' action wraps below the
-  // cash flow example on phones, adding a measured 56px mobile and 0px desktop.
-  // Keep the previous headroom above the new content height.
+  // Ceilings = latest measured height + allowance.
+  // 4,293px mobile + 234px guard + 56px action wrap (30 Nov 2026) = 4,583px;
+  // 2,515px desktop + 234px guard (23 Nov 2026) = 2,749px.
   mobile: 4583,
   desktop: 2749,
 };
 
 const representativeHeightBaseline = {
   mobile: new Map([
-    // Shortened homepage, 25 September: 5,945px plus the 234px guard.
     ['/', homeHeightBaseline.mobile],
-    // The four starting routes (heading plus four two-line rows) replaced the
-    // direct example links on 18 September 2026, and the Ozzit entry joined
-    // the Calculate group the same day. Tools measures 8,978px at 390px wide
-    // in the mobile project. Retain the 234px guard.
-    // The 21 September Excel chooser row and calculator shortcut add 121px
-    // at 390px in Camofox. Add that measured content cost to the existing
-    // ceiling; Chromium CI run 35598730192 confirms this limit passes.
-    // The 29 October footer link adds 52px.
-    // The contribution credits and licence note measure 9,650px on a 390px phone.
+    // 9,650px at 390px + 234px guard = 9,884px.
     ['/tools/', 9884],
-    // The Xero certification record adds a badge, 4 dated facts and its
-    // boundary note to Identity and credentials. The upstream summary then
-    // gained the detection-is-not-prevention qualification on 18 September
-    // 2026. Evidence measures 7,354px at 390px wide, with the record's facts
-    // held to 2 columns at this width rather than stacking to 8 lines. Retain
-    // the same 234px guard.
-    // The 22 September local-engine, AI-host and optional-adapter boundaries
-    // add 350px. Measured at 7,704px; retain the existing 234px guard.
-    // On 23 September the upstream details move below the contents into a
-    // named section with normal body text. Navigation arrives sooner; the
-    // page measures 8,062px. Keep the 234px guard for this readable layout.
-    // On 25 September the XeroAPI command-line merge joins accepted upstream
-    // work. Chromium CI run 36020935294 measures 8,372px; keep the 234px guard.
-    // The corpus and release policy links moved here from the homepage on
-    // 25 September. With both changes the page measures 8,595px; keep the
-    // 234px guard.
-    // On 28 September six more merged upstream changes join the section.
-    // Measured at 10,221px; keep the 234px guard.
-    // Supplier information for AI registers, 29 September: 11,335px, plus the
-    // 234px guard.
-    // The security policy and Actions table of 30 September replaces two
-    // link-chain sentences; its 44px phone targets make it 12,031px. Keep
-    // the 234px guard.
-    // The fabricated quarter case of 4 October adds the checked narrative,
-    // three cash rows and six evidence downloads. It measures 14,555px at
-    // 390px; retain the existing 234px allowance above the content height.
-    // The 29 October footer link adds 52px.
-    // 'Results you can check' and the dated nearby products measure 16,743px;
-    // retain the 234px allowance.
-    // On 7 December 2026 the 14-row worked-example verification matrix joins
-    // 'Results you can check'. Measured at 20,818px at 390px in Chromium CI;
-    // retain the 234px allowance.
+    // 20,818px at 390px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 21,052px.
     ['/evidence/', 21052],
   ]),
   desktop: new Map([
-    // The browser-calculator route replaced 'nothing sent anywhere' with the
-    // input-scoped description on 18 September 2026, which wraps to a third
-    // line. Home measures 6,535px at 1440px wide, plus the 234px guard.
-    // Shortened homepage, 25 September: 4,411px plus the 234px guard.
     ['/', homeHeightBaseline.desktop],
-    // Tools renders at 5,386px in Chromium CI run 35598730192 after the
-    // Excel chooser row and calculator shortcut. Retain the 234px guard.
-    // Later content had used most of that guard: on 5 October main measured
-    // 5,611px, 9px under this ceiling. The gap added that day between the
-    // starting routes and the note after them measures 24px (5,635px), so the
-    // ceiling rises by 24px and keeps the same 9px allowance.
-    // The keyword and delivery filter of 25 October measures 205px (5,840px);
-    // the ceiling rises by that cost and keeps the same 9px allowance.
-    // The 29 October footer link adds 32px (5,872px); same allowance.
+    // 5,872px at 1440px + 9px allowance = 5,881px.
     ['/tools/', 5881],
-    // Evidence renders at 4,802px with the article body on the 68ch reading
-    // measure and the Xero certification record under Identity and
-    // credentials, plus the 234px guard.
-    // The same scoped privacy explanation measures 5,241px on desktop.
-    // The XeroAPI command-line merge adds a paragraph: 5,563px in Chromium CI
-    // run 36020935294, plus the 234px guard.
-    // With the corpus and release policy links from the homepage (25
-    // September) and the XeroAPI paragraph it measures 5,724px. Keep the
-    // 234px guard.
-    // The 56ch reading measure of 26 September wraps its prose sooner: 6,451px
-    // locally, plus the 234px guard.
-    // Six more merged upstream changes on 28 September: 7,682px locally,
-    // plus the 234px guard.
-    // Supplier information for AI registers, 29 September: 8,534px locally,
-    // plus the 234px guard.
-    // The security policy and Actions table, 30 September: 8,986px locally,
-    // plus the 234px guard.
-    // The same quarter case measures 11,036px at 1440px. Retain the 234px
-    // allowance; the new content accounts for this increase.
-    // The 29 October footer link adds 32px.
-    // 'Results you can check' and the dated nearby products measure 12,662px;
-    // retain the 234px allowance.
-    // On 7 December 2026 the 14-row worked-example verification matrix joins
-    // 'Results you can check'. Measured at 17,684px at 1440px in Chromium CI;
-    // retain the 234px allowance.
+    // 17,684px at 1440px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 17,918px.
     ['/evidence/', 17918],
   ]),
 };
