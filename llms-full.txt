@@ -4374,7 +4374,7 @@ A contribution is on time if the fund receives it, with the information needed t
 
 Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own worked example, earnings paid on Thursday 30 July 2026 would fall due on Monday 10 August without holidays; NT Picnic Day on Monday 3 August 2026 is not a business day, moving the seventh business day after payday to Tuesday 11 August 2026.
 
-Period: 2026-27 income year (Payday Super from 1 July 2026; calendar checked 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
+Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
 
 The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
 
@@ -7961,13 +7961,13 @@ For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $4
 
 Fictional worked example
 
-Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 5 December 2026; Medicare thresholds checked 17 November 2026).
+Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
 
 The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
 
 Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 14 November 2026.
 
 Link to question 1
 
@@ -8551,7 +8551,7 @@ The ATO automatically enters an individual, including a sole trader, into PAYG i
 
 Fictional worked example
 
-Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive profit above $75,000 requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026).
+Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive business income ($100,000.00 turnover) above the $75,000 GST registration threshold, requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026).
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
@@ -21667,7 +21667,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 The calculator skips Saturdays, Sundays and the public holidays of the state or territory you choose, using the dates confirmed for 2026 and 2027. Between 2 dates, it counts the business days after the start date up to and including the end date, so a Friday to the next Monday is 1. Forward or back, it finds the date that is that many business days after or before the start, and lists each weekday holiday it skipped.
 
-‘Any state or territory’ skips confirmed full-day public holidays that apply throughout at least one state or territory. That choice counts 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) as business days, whilst flagging all 4 in the result. The site’s Payday Super business days table leaves all 4 unresolved under section 6(1) of the Superannuation Guarantee (Administration) Act 1992, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027, listed on the BAS due dates page) treat all 4 as holidays that move tax due dates under sections 8AAZMB and Schedule 1 section 388-52 of the Taxation Administration Act 1953 (those ATO tables also give 28 September 2026 as the first business day after 25 September).
+‘Any state or territory’ skips confirmed full-day public holidays that apply throughout at least one state or territory. That choice counts 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) as business days, whilst flagging all 4 in the result. The site’s Payday Super business days table leaves all 4 unresolved under section 6(1) of the Superannuation Guarantee (Administration) Act 1992, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027, listed on the BAS due dates page) treat all 4 as holidays that move tax due dates under section 8AAZMB and Schedule 1 section 388-52 of the Taxation Administration Act 1953 (those ATO tables also give 28 September 2026 as the first business day after 25 September).
 
 ## What the business days calculator does not cover
 

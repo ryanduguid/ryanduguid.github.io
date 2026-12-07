@@ -35,13 +35,13 @@ For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $4
 
 Fictional worked example
 
-Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 5 December 2026; Medicare thresholds checked 17 November 2026).
+Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
 
 The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
 
 Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 14 November 2026.
 
 Link to question 1
 

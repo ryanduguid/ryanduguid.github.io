@@ -2930,8 +2930,11 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
                     "topic `{topic_id}` example missing `{required}`"
                 );
             }
+            assert!(
+                example_text.contains("(checked ") || example_text.contains("(reviewed "),
+                "topic `{topic_id}` example missing `(checked ` or `(reviewed `"
+            );
             found = true;
-            break;
         }
         assert!(found, "topic `{topic_id}` missing worked example");
     }
