@@ -1,0 +1,154 @@
+# Australian tax and duty rates changelog
+
+Source: https://duguid.com.au/rates/changelog/
+
+> Chronological before-and-after record of enacted Australian tax, super, GIC, car limit and threshold changes generated from the verified rate tables.
+
+# Australian tax and duty rates changelog
+
+Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on announced tax measures.
+
+Published 7 December 2026. Last reviewed 7 December 2026. Latest rate-table source check 17 November 2026.
+
+## Enacted rate and threshold changes
+
+Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table.
+
+Effective from | Rate or threshold | Before | After | Primary source
+1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 15 November 2026)
+1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
+1 July 2026 | Cents per kilometre car expense rate | 88 cents (2025-26) | 91 cents (2026-27) | Federal Register of Legislation (F2026L00785) (checked 13 November 2026)
+1 July 2026 | Division 7A benchmark interest rate | 8.37% (2025-26) | 8.77% (2026-27) | RBA (checked 13 November 2026)
+1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 15 November 2026)
+1 July 2026 | Individual income tax rates (residents) | 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
+1 July 2026 | Maximum super contribution base | $62,500 per quarter (2025-26) | $270,830 per year (2026-27) | ATO (checked 13 November 2026)
+1 July 2026 | Study and training loan minimum threshold | $67,000 (marginal system) (2025-26) | $69,528 (marginal system) (2026-27) | ATO (checked 14 November 2026)
+1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 15 November 2026)
+1 January 2026 | General interest charge (GIC) annual rate | 10.61% | 10.65% | ATO (checked 15 November 2026)
+1 October 2025 | General interest charge (GIC) annual rate | 10.78% | 10.61% | ATO (checked 15 November 2026)
+1 July 2025 | Division 7A benchmark interest rate | 8.77% (2024-25) | 8.37% (2025-26) | RBA (checked 13 November 2026)
+1 July 2025 | General interest charge (GIC) annual rate | 11.17% | 10.78% | ATO (checked 15 November 2026)
+1 July 2025 | Medicare levy low-income threshold (single) | $27,222 to $34,027 (2024-25) | $28,011 to $35,013 (2025-26) | ATO (checked 14 November 2026)
+1 July 2025 | Maximum super contribution base | $65,070 per quarter (2024-25) | $62,500 per quarter (2025-26) | ATO (checked 13 November 2026)
+1 July 2025 | Study and training loan minimum threshold | $54,434 (whole-income system) (2024-25) | $67,000 (marginal system) (2025-26) | ATO (checked 14 November 2026)
+1 July 2025 | Super guarantee rate | 11.50% | 12.00% | ATO (checked 13 November 2026)
+1 April 2025 | General interest charge (GIC) annual rate | 11.42% | 11.17% | ATO (checked 15 November 2026)
+1 January 2025 | General interest charge (GIC) annual rate | 11.38% | 11.42% | ATO (checked 15 November 2026)
+1 October 2024 | General interest charge (GIC) annual rate | 11.36% | 11.38% | ATO (checked 15 November 2026)
+1 July 2024 | Car limit for depreciation | $68,108 (2023-24) | $69,674 (2024-25) | ATO (checked 13 November 2026)
+1 July 2024 | Division 7A benchmark interest rate | 8.27% (2023-24) | 8.77% (2024-25) | RBA (checked 13 November 2026)
+1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 15 November 2026)
+1 July 2024 | Medicare levy low-income threshold (single) | $26,000 to $32,500 (2023-24) | $27,222 to $34,027 (2024-25) | ATO (checked 14 November 2026)
+1 July 2024 | Individual income tax rates (residents) | 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
+1 July 2024 | Maximum super contribution base | $62,270 per quarter (2023-24) | $65,070 per quarter (2024-25) | ATO (checked 13 November 2026)
+1 July 2024 | Study and training loan minimum threshold | $51,549 (whole-income system) (2023-24) | $54,434 (whole-income system) (2024-25) | ATO (checked 14 November 2026)
+1 July 2024 | Super guarantee rate | 11.00% | 11.50% | ATO (checked 13 November 2026)
+1 April 2024 | General interest charge (GIC) annual rate | 11.38% | 11.34% | ATO (checked 15 November 2026)
+1 January 2024 | General interest charge (GIC) annual rate | 11.15% | 11.38% | ATO (checked 15 November 2026)
+1 October 2023 | General interest charge (GIC) annual rate | 10.90% | 11.15% | ATO (checked 15 November 2026)
+1 July 2023 | Car limit for depreciation | $64,741 (2022-23) | $68,108 (2023-24) | ATO (checked 13 November 2026)
+1 July 2023 | Division 7A benchmark interest rate | 4.77% (2022-23) | 8.27% (2023-24) | RBA (checked 13 November 2026)
+1 July 2023 | General interest charge (GIC) annual rate | 10.46% | 10.90% | ATO (checked 15 November 2026)
+1 July 2023 | Medicare levy low-income threshold (single) | $24,276 to $30,345 (2022-23) | $26,000 to $32,500 (2023-24) | ATO (checked 14 November 2026)
+1 July 2023 | Maximum super contribution base | $60,220 per quarter (2022-23) | $62,270 per quarter (2023-24) | ATO (checked 13 November 2026)
+1 July 2023 | Study and training loan minimum threshold | $48,360 (whole-income system) (2022-23) | $51,549 (whole-income system) (2023-24) | ATO (checked 14 November 2026)
+1 July 2023 | Super guarantee rate | 10.50% | 11.00% | ATO (checked 13 November 2026)
+1 April 2023 | General interest charge (GIC) annual rate | 10.06% | 10.46% | ATO (checked 15 November 2026)
+1 January 2023 | General interest charge (GIC) annual rate | 9.31% | 10.06% | ATO (checked 15 November 2026)
+1 October 2022 | General interest charge (GIC) annual rate | 8.00% | 9.31% | ATO (checked 15 November 2026)
+1 July 2022 | Car limit for depreciation | $60,733 (2021-22) | $64,741 (2022-23) | ATO (checked 13 November 2026)
+1 July 2022 | Division 7A benchmark interest rate | 4.52% (2021-22) | 4.77% (2022-23) | RBA (checked 13 November 2026)
+1 July 2022 | General interest charge (GIC) annual rate | 7.07% | 8.00% | ATO (checked 15 November 2026)
+1 July 2022 | Medicare levy low-income threshold (single) | $23,365 to $29,206 (2021-22) | $24,276 to $30,345 (2022-23) | ATO (checked 14 November 2026)
+1 July 2022 | Maximum super contribution base | $58,920 per quarter (2021-22) | $60,220 per quarter (2022-23) | ATO (checked 13 November 2026)
+1 July 2022 | Study and training loan minimum threshold | $47,013 (whole-income system) (2021-22) | $48,360 (whole-income system) (2022-23) | ATO (checked 14 November 2026)
+1 July 2022 | Super guarantee rate | 10.00% | 10.50% | ATO (checked 13 November 2026)
+1 April 2022 | General interest charge (GIC) annual rate | 7.04% | 7.07% | ATO (checked 15 November 2026)
+1 January 2022 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
+1 October 2021 | General interest charge (GIC) annual rate | 7.04% | 7.01% | ATO (checked 15 November 2026)
+1 July 2021 | Car limit for depreciation | $59,136 (2020-21) | $60,733 (2021-22) | ATO (checked 13 November 2026)
+1 July 2021 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
+1 July 2021 | Medicare levy low-income threshold (single) | $23,226 to $29,032 (2020-21) | $23,365 to $29,206 (2021-22) | ATO (checked 14 November 2026)
+1 July 2021 | Study and training loan minimum threshold | $46,619 (whole-income system) (2020-21) | $47,013 (whole-income system) (2021-22) | ATO (checked 14 November 2026)
+1 July 2021 | Super guarantee rate | 9.50% | 10.00% | ATO (checked 13 November 2026)
+1 April 2021 | General interest charge (GIC) annual rate | 7.02% | 7.01% | ATO (checked 15 November 2026)
+1 January 2021 | General interest charge (GIC) annual rate | 7.10% | 7.02% | ATO (checked 15 November 2026)
+1 July 2020 | Car limit for depreciation | $57,581 (2019-20) | $59,136 (2020-21) | ATO (checked 13 November 2026)
+1 July 2020 | Division 7A benchmark interest rate | 5.37% (2019-20) | 4.52% (2020-21) | RBA (checked 13 November 2026)
+1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 15 November 2026)
+1 July 2020 | Individual income tax rates (residents) | 19% ($18,201 to $37,000); 32.5% ($37,001 to $90,000); 37% ($90,001 to $180,000); 45% (over $180,000) | 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | ATO (checked 14 November 2026)
+1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 15 November 2026)
+1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 15 November 2026)
+1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 15 November 2026)
+1 July 2019 | General interest charge (GIC) annual rate | 8.96% | 8.54% | ATO (checked 15 November 2026)
+1 July 2014 | Super guarantee rate | 9.25% | 9.50% | ATO (checked 13 November 2026)
+1 July 2013 | Super guarantee rate | 9.00% | 9.25% | ATO (checked 13 November 2026)
+
+## Unchanged and single-schedule tables
+
+Three rate tables hold either unchanged values across every published year or a single effective schedule without an earlier baseline in their CSV:
+
+- FBT rate and gross-up rates: 47%, Type 1 gross-up 2.0802 and Type 2 gross-up 1.8868 stayed unchanged across every FBT year ending 31 March 2018 to 31 March 2027 (ATO, checked 13 November 2026).
+- PAYG withholding Schedule 1 coefficients: current weekly coefficients for scales 1 to 3 apply from 1 July 2026, with no prior period in the CSV (ATO, checked 14 November 2026).
+- Transfer duty (stamp duty): general scales for all 8 states and territories, showing each jurisdiction’s current effective date and top general rate below.
+
+Jurisdiction | Effective from | Top general rate | Primary source
+Australian Capital Territory | 1 July 2026 | 6.4% | ACT Legislation Register (checked 15 November 2026)
+New South Wales | 1 July 2026 | 7% | Revenue NSW (checked 15 November 2026)
+Northern Territory | 1 July 2025 | 5.95% | NT Legislation (checked 15 November 2026)
+Victoria | 1 July 2021 | 6.5% | SRO Victoria (checked 15 November 2026)
+Western Australia | 2 July 2014 | 5.15% | RevenueWA (checked 15 November 2026)
+Tasmania | 21 October 2013 | 4.5% | SRO Tasmania (checked 15 November 2026)
+Queensland | 21 September 2012 | 5.75% | Queensland Revenue Office (checked 15 November 2026)
+South Australia | 5 September 2002 | 5.5% | RevenueSA (checked 15 November 2026)
+
+## Related
+
+- All maintained Australian accounting rates
+- Combined rate tables JSON
+- Announced tax measures and enacted law
+- Evidence behind the tools
+- Site and tool release changelog
+
+## Links
+
+- rates.json: https://duguid.com.au/rates/rates.json
+- announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
+- full GIC table: https://duguid.com.au/rates/general-interest-charge/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- Car limit for depreciation: https://duguid.com.au/rates/car-limit/
+- ATO: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
+- Cents per kilometre car expense rate: https://duguid.com.au/rates/cents-per-kilometre/
+- Federal Register of Legislation (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
+- Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
+- RBA: https://www.rba.gov.au/statistics/tables/csv/f5-data.csv
+- Individual income tax rates (residents): https://duguid.com.au/rates/individual-income-tax/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+- Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
+- Study and training loan minimum threshold: https://duguid.com.au/rates/study-loan-repayment/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
+- ATO: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+- Super guarantee rate: https://duguid.com.au/rates/super-guarantee/
+- ATO: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim
+- ATO: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2025/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption
+- ATO: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2024/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption
+- ATO: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2023/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption
+- ATO: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2022/medicare-and-private-health-insurance/medicare-levy-reduction-or-exemption
+- ATO: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- PAYG withholding Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
+- ATO: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments
+- Transfer duty (stamp duty): https://duguid.com.au/rates/transfer-duty/
+- ACT Legislation Register: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
+- Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
+- NT Legislation: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
+- SRO Victoria: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates
+- RevenueWA: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment
+- SRO Tasmania: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
+- Queensland Revenue Office: https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/
+- RevenueSA: https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty
+- All maintained Australian accounting rates: https://duguid.com.au/rates/
+- Evidence behind the tools: https://duguid.com.au/evidence/
+- Site and tool release changelog: https://duguid.com.au/changelog/
