@@ -97,15 +97,19 @@ pub const CHECKS: &[Check] = &[
     Check::External(&["node", "--test", "scripts/engine-notes-refusals.test.mjs"]),
     Check::External(&["node", "--test", "scripts/engine-edge-cases.test.mjs"]),
     Check::External(&["node", "--test", "scripts/published-figures.test.mjs"]),
+    Check::External(&["node", "--test", "scripts/work-expenses.test.mjs"]),
 ];
 
 /// The steps before the checked tree exists, in order, around the Jekyll build.
-pub const BEFORE_BUILD: [Check; 3] = [
+pub const BEFORE_BUILD: [Check; 5] = [
     // The worked examples are Jekyll data, so the build must read current ones.
     Check::Tool(&["build_calculator_examples", "--check"]),
     Check::Tool(&["build_ozzit_reference", "--check"]),
-    // The effective life pages are committed output; Jekyll must build current ones.
+    // The effective life and rates changelog pages are committed Jekyll source;
+    // check them before Jekyll expands Liquid into _site.
     Check::Tool(&["build_effective_life_pages", "--check"]),
+    Check::External(&["node", "scripts/build-rates-changelog.mjs", "--check"]),
+    Check::External(&["node", "--test", "scripts/build-rates-changelog.test.mjs"]),
 ];
 pub const AFTER_BUILD: [Check; 3] = [
     Check::Tests(&["build_site"]),

@@ -6,9 +6,9 @@ Source: https://duguid.com.au/rates/
 
 # Rates
 
-Twelve maintained Australian reference tables with the current value, source-checked date and primary material kept together. See also depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
+Twelve maintained Australian reference tables with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 23 November 2026.
+Last reviewed 7 December 2026.
 
 ## Super guarantee rate history
 
@@ -206,7 +206,7 @@ Verify a figure against current guidance before relying on it. Historical and cu
 
 Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 11 rate CSVs names the source it was checked against in source_url and the date of that check in checked_at.
 
-All 11 rate tables and the announced measures as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. Published under the Ryan Duguid Public Attribution Licence 1.0.
+All 11 rate tables and the announced measures as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. For a chronological before-and-after view of enacted rate and threshold steps, see the rates changelog. Published under the Ryan Duguid Public Attribution Licence 1.0.
 
 ## Use these tables in Excel
 
@@ -498,6 +498,7 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 
 ## Links
 
+- unified rates changelog: https://duguid.com.au/rates/changelog/
 - depreciation effective lives (LI 2025/20): https://duguid.com.au/tools/depreciation-rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/

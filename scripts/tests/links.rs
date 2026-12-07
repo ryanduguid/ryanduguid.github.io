@@ -1104,7 +1104,7 @@ impl site_tools::check_site::Host for Recorder {
 
 #[test]
 fn site_runner_reports_every_failed_check_in_one_run() {
-    use site_tools::check_site::{CHECKS, main_with};
+    use site_tools::check_site::{AFTER_BUILD, BEFORE_BUILD, CHECKS, main_with};
     // A stale contracts date, a stale llms-full.txt, a live link refused by its host and a
     // Node suite after it are independent: each must surface.
     let mut host = Recorder {
@@ -1120,7 +1120,7 @@ fn site_runner_reports_every_failed_check_in_one_run() {
     let ran = host.commands.len();
     assert_eq!(
         ran,
-        6 + CHECKS.len(),
+        BEFORE_BUILD.len() + AFTER_BUILD.len() + CHECKS.len(),
         "every check ran after the first failure"
     );
     let summary = host.said.split("site checks failed").nth(1).unwrap();
@@ -1191,6 +1191,8 @@ fn site_runner_passes_link_modes_only_to_the_link_checker() {
             words(&["site-tools", "build_calculator_examples", "--check"]),
             words(&["site-tools", "build_ozzit_reference", "--check"]),
             words(&["site-tools", "build_effective_life_pages", "--check"]),
+            words(&["node", "scripts/build-rates-changelog.mjs", "--check"]),
+            words(&["node", "--test", "scripts/build-rates-changelog.test.mjs"]),
             cargo("build_site"),
             cargo("ci_link_selection"),
             cargo("publication"),

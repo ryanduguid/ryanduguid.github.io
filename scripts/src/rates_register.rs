@@ -797,7 +797,7 @@ pub fn check_register(register: &Path, today: Option<Date>) -> Result<Vec<String
 
 /// The rate CSVs, `rates/<table>/<name>.csv`, sorted, with a failure for each table
 /// directory that holds none. The announced measures record a status rather than a rate
-/// and carry their own `checked_at` and source columns; `register` holds no CSV.
+/// and carry their own `checked_at` and source columns; `changelog` and `register` hold no CSV.
 pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Vec<PathBuf>> {
     // Directory and metadata errors name their path; `metadata` follows a link, so a
     // linked table is read and a dangling one is an error rather than a skipped file.
@@ -810,6 +810,7 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
         let directory = entry.map_err(at(rates))?.path();
         let name = directory.file_name().unwrap_or_default().to_string_lossy();
         if name == "announced-not-yet-law"
+            || name == "changelog"
             || name == "register"
             || !std::fs::metadata(&directory)
                 .map_err(at(&directory))?

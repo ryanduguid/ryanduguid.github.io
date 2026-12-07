@@ -150,7 +150,10 @@ const representativeHeightBaseline = {
     // The 29 October footer link adds 52px.
     // 'Results you can check' and the dated nearby products measure 16,743px;
     // retain the 234px allowance.
-    ['/evidence/', 16977],
+    // On 7 December 2026 the 14-row worked-example verification matrix joins
+    // 'Results you can check'. Measured at 20,818px at 390px in Chromium CI;
+    // retain the 234px allowance.
+    ['/evidence/', 21052],
   ]),
   desktop: new Map([
     // The browser-calculator route replaced 'nothing sent anywhere' with the
@@ -190,7 +193,10 @@ const representativeHeightBaseline = {
     // The 29 October footer link adds 32px.
     // 'Results you can check' and the dated nearby products measure 12,662px;
     // retain the 234px allowance.
-    ['/evidence/', 12896],
+    // On 7 December 2026 the 14-row worked-example verification matrix joins
+    // 'Results you can check'. Measured at 17,684px at 1440px in Chromium CI;
+    // retain the 234px allowance.
+    ['/evidence/', 17918],
   ]),
 };
 
