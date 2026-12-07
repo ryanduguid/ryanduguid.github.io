@@ -1031,6 +1031,7 @@ pub fn collection_breadcrumb_shape(
     } else if rel == "tools/index.html"
         || rel == "evaluate/index.html"
         || rel == "rates/index.html"
+        || rel == "reformed-agent/index.html"
         || rel.starts_with("examples/")
     {
         vec![home]

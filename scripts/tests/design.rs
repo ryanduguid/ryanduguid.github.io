@@ -1856,3 +1856,40 @@ fn local_pre_push_runs_the_rendered_design_test() {
         "CONTRIBUTING.md does not tell contributors to install the pre-push hook"
     );
 }
+
+#[test]
+fn reformed_agent_stylesheet_rejects_imports_and_raw_colours() {
+    let temp = tempfile::tempdir().unwrap();
+    let assets = temp.path().join("assets");
+    std::fs::create_dir_all(&assets).unwrap();
+    std::fs::write(
+        assets.join("tokens.css"),
+        ":root { --colour-ink: #e5e4e2; }",
+    )
+    .unwrap();
+    std::fs::write(
+        assets.join("site.css"),
+        "body { overflow-wrap: anywhere; } a { transition: color var(--motion-standard); }",
+    )
+    .unwrap();
+    std::fs::write(
+        assets.join("reformed-agent.css"),
+        "@import url(\"tokens.css\"); .ra { color: #123456; }",
+    )
+    .unwrap();
+    let empty_baseline = Json::Object(Default::default());
+    let failures = design::check_stylesheets(temp.path(), &empty_baseline).unwrap();
+    assert!(failures.contains(
+        &"assets/reformed-agent.css: token import creates a serial request chain".to_owned()
+    ));
+    assert!(failures.contains(&"raw colour outside assets/tokens.css: #123456".to_owned()));
+
+    std::fs::remove_file(assets.join("reformed-agent.css")).unwrap();
+    let without_page_css = design::check_stylesheets(temp.path(), &empty_baseline).unwrap();
+    assert!(!without_page_css.contains(
+        &"assets/reformed-agent.css: token import creates a serial request chain".to_owned()
+    ));
+    assert!(
+        !without_page_css.contains(&"raw colour outside assets/tokens.css: #123456".to_owned())
+    );
+}

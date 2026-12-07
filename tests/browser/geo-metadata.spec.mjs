@@ -48,6 +48,8 @@ const site = 'https://duguid.com.au';
 const person = { '@id': `${site}/about/#person` };
 const date = /^\d{4}-\d{2}-\d{2}$/;
 const softwareLicenceFile = /^https:\/\/github\.com\/ryanduguid\/[^/]+\/blob\/.+\/LICENSE$/;
+const reformedAgentRepo = 'https://github.com/yungSNAT/reformed-agent';
+const reformedAgentLicence = 'https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE';
 const siteSoftwareLicence = 'https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE';
 const pageRights = `${site}/privacy/#licences`;
 const dataLicence = `${site}/LICENSE-DATA-AND-ARTWORK`;
@@ -55,7 +57,7 @@ const commonwealthLicence = 'https://creativecommons.org/licenses/by/4.0/';
 const documentTypes = ['WebPage', 'ContactPage', 'ProfilePage', 'TechArticle'];
 const articleRoutes = new Set([
   '/evidence/', '/evaluate/manager-review-gate/', '/evaluate/payday-super-evidence/',
-  '/evaluate/xero-trial-balance-integrity/', '/examples/profit-vs-cash-flow/',
+  '/evaluate/xero-trial-balance-integrity/', '/examples/profit-vs-cash-flow/', '/reformed-agent/',
   '/tools/australian-tax-ai-agents/', '/tools/limitations/', '/tools/ozzit/', '/tools/refusals/',
 ]);
 const softwareTypes = ['SoftwareApplication', 'SoftwareSourceCode', 'WebApplication'];
@@ -117,11 +119,15 @@ for (const route of routes) {
     }
 
     for (const node of nodes.filter(n => typesOf(n).some(t => softwareTypes.includes(t)))) {
-      expect(node.codeRepository, `${node.name} codeRepository`).toMatch(/^https:\/\/github\.com\/ryanduguid\//);
-      if (typesOf(node).includes('WebApplication')) {
-        expect(node.license, `${node.name} licence`).toBe(siteSoftwareLicence);
+      if (route === '/reformed-agent/' && node.codeRepository === reformedAgentRepo) {
+        expect(node.license, `${node.name} licence`).toBe(reformedAgentLicence);
       } else {
-        expect(node.license, `${node.name} licence`).toMatch(softwareLicenceFile);
+        expect(node.codeRepository, `${node.name} codeRepository`).toMatch(/^https:\/\/github\.com\/ryanduguid\//);
+        if (typesOf(node).includes('WebApplication')) {
+          expect(node.license, `${node.name} licence`).toBe(siteSoftwareLicence);
+        } else {
+          expect(node.license, `${node.name} licence`).toMatch(softwareLicenceFile);
+        }
       }
       expect(node.author, `${node.name} author`).toEqual(person);
       if ('softwareVersion' in node) expect(node.dateModified, `${node.name} dateModified`).toMatch(date);

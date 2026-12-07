@@ -288,7 +288,7 @@ The current cards use dated filenames so preview crawlers receive a fresh image
 URL after a redesign. Earlier cards (the undated PNGs and the `-20260922`, `-20260924`, `-20261004`, `-20261013`, `-20261016`, `-20261104`, `-20261104b`, `-20261123` and `-20261128` sets)
 remain available for existing links. All 9 cards use `-20261204`, the set that moved card text from ivory to platinum. The effective life tables keep their archived tool card.
 Rebuild the cards
-with `node scripts/render-social-cards.mjs`, inspect all 9 outputs and update
+with `node scripts/render-social-cards.mjs`, inspect all 10 outputs and update
 the hashes below. When changing published artwork, advance the dated filename
 in `_data/social_cards.json`, which the layouts, pages, contracts and renderer
 read, and in the table below. Messaging apps
@@ -307,6 +307,7 @@ Every card below shares one provenance record. Sources: `assets/social-card-temp
 | `assets/social-card-individual-tax-20261204.png` | `864f6e38555b293dfdca63d369d64ccd76aa98f91d438321be576062b0ae5610` |
 | `assets/social-card-depreciation-20261204.png` | `e29a776cb2bbc535873b3ff77eacc147ee51f3ecbeb87bcc063346a8447d5d6d` |
 | `assets/social-card-questions-20261204.png` | `29c86a9a7bea5e73a8bd4382fa686883c7f590ee846e7c9582646f4b913f4eb3` |
+| `assets/social-card-reformed-agent-20261207.png` | `b9495e65ebe7164f338e0139fd578e753e27234c7f9280b8bcc86b3109bb8681` |
 
 ## Favicon provenance
 

@@ -820,3 +820,7 @@ and forced-colours parity, with reduced motion honoured.
 Charts load via deferred `/assets/charts/loader.mjs` and strictly exclude runtime
 style injection (`@number-flow/react`) and `data:` SVG filters (`liquid-glass`) to
 preserve the strict `style-src 'self'; img-src 'self'` Content Security Policy.
+
+## Reformed Agent page, 7 December 2026
+
+`/reformed-agent/` (`reformed-agent/index.html`) documents Reformed Agent (`yungSNAT/reformed-agent`, release `v0.22.0`) on the shared pure-black OLED and opt-in Light Mode chrome. Scoped `.page-reformed-agent` tokens in `assets/tokens.css` apply the Mermaid colour palette in its stated roles across dark, light, high-contrast and print modes (keeping bright gold `#FFD32A` dark-only and keeping all gold strictly off body text). Page styles live in `assets/reformed-agent.css`, registered in `VERSIONED_ASSETS` and `check_stylesheets`, with zero raw colour literals, zero banned CSS patterns and zero inline style attributes. Its social card (`reformed-agent`) uses the shared template and renderer.
