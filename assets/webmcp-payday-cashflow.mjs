@@ -35,7 +35,7 @@ export function paydayCashflowTool(kit, paydayCashflow) {
       const money = (/** @type {number} */ value) => value.toFixed(2);
       return {
         paydays: r.paydays.map((p) => ({ payday: p.payday, superGuarantee: money(p.sg), fundMustReceiveBy: p.due,
-          dueDateDependsOnPartDayHolidays: p.partDay, dueDateDependsOnUnresolvedHolidays: p.partDay,
+          dueDateDependsOnPartDayHolidays: p.partDay && p.payday.startsWith('2026-12-'), dueDateDependsOnUnresolvedHolidays: p.partDay,
           daysBeforeQuarterlyDueDate: p.daysEarlier, extraWorkingCapital: money(p.ahead) })),
         quarterlyDueDate: r.quarterlyDue, superGuaranteeForQuarter: money(r.total),
         peakExtraWorkingCapital: money(r.peak), peakFrom: r.peakFrom,

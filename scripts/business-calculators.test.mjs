@@ -4117,6 +4117,24 @@ test('Payday Super withholds deadlines that turn on the 2026 WA King’s Birthda
   assert.equal(due('2026-11-03'), '2026-11-12');
 });
 
+test('Payday Super selects the latest period per scenario before comparing across scenarios for items 2 and 3', () => {
+  const due = (payday, nextPayday, determination) =>
+    calculations.paydaySuperDue({ payday, timing: 'out-of-cycle-exceptional', nextPayday, determination });
+  // Unaffected later-fixed item 2 beats earlier periods that turn on 28 September or 3 November 2026.
+  assert.deepEqual(due('2026-09-17', '2026-10-20', '2026-09-17'),
+    { due: '2026-10-29', rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
+  assert.deepEqual(due('2026-10-23', '2026-11-16', '2026-10-23'),
+    { due: '2026-11-25', rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
+  // Unaffected later-fixed item 3 beats earlier periods that turn on 28 September or 3 November 2026.
+  assert.deepEqual(due('2026-09-17', '2026-09-24', '2026-09-29'),
+    { due: '2026-10-28', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
+  assert.deepEqual(due('2026-10-23', '2026-11-04', '2026-11-04'),
+    { due: '2026-12-02', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
+  // Where the winning item 2 or item 3 period itself crosses an unresolved day, both possible dates are refused.
+  assert.throws(() => due('2026-09-17', '2026-10-26', '2026-09-17'), /Possible dates are 4 November 2026 and 5 November 2026\.$/);
+  assert.throws(() => due('2026-09-17', '2026-10-08', '2026-09-17'), /Possible dates are 19 October 2026 and 20 October 2026\.$/);
+});
+
 test('Payday Super preserves an invariant charge and omits an ambiguous business-day count', () => {
   const inputs = { payday: '2026-12-14', timing: 'standard', nextPayday: '', determination: '',
     earnings: '1000', earlier: '0', onTime: '0', late: '120', received: '2026-12-24',

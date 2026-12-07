@@ -1824,13 +1824,13 @@ test('Payday Super cashflow tool returns the page worked example and refuses wha
   '2026-10-28', '8400.00', '8400.00', '2026-10-07', true, 21, '64.6',
   'AUD', 'https://duguid.com.au/tools/business-calculators/payday-cashflow/']);
   assert.deepEqual([r.paydays[6].payday, r.paydays[6].fundMustReceiveBy, r.paydays[6].dueDateDependsOnPartDayHolidays,
-    r.paydays[6].dueDateDependsOnUnresolvedHolidays], ['2026-09-24', '2026-10-07', true, true]);
+    r.paydays[6].dueDateDependsOnUnresolvedHolidays], ['2026-09-24', '2026-10-07', false, true]);
   assert.doesNotThrow(() => JSON.stringify(r));
   const december = await tool.execute({ quarter: '2', payCycle: 'weekly', firstPayday: '2026-10-01', earningsPerPayday: '10000' });
   assert.equal(december.peakFromIsEarliestPossible, false);
   assert.deepEqual(december.paydays.filter((p) => p.payday === '2026-10-29' || p.payday >= '2026-12-10')
     .map((p) => [p.fundMustReceiveBy, p.dueDateDependsOnPartDayHolidays, p.dueDateDependsOnUnresolvedHolidays]),
-  [['2026-11-09', true, true], ['2026-12-21', false, false], ['2026-12-30', true, true], ['2027-01-07', true, true], ['2027-01-12', false, false]]);
+  [['2026-11-09', false, true], ['2026-12-21', false, false], ['2026-12-30', true, true], ['2027-01-07', true, true], ['2027-01-12', false, false]]);
   await assert.rejects(tool.execute({ quarter: '1', payCycle: 'weekly', firstPayday: '2026-07-08', earningsPerPayday: '10000' }),
     /a date in its first 7 days/);
   await assert.rejects(tool.execute({ quarter: '1', payCycle: 'weekly', firstPayday: '2026-07-01', earningsPerPayday: 10000 }),

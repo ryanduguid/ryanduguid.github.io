@@ -134,9 +134,10 @@ export function paydayCashflowResult(value, aud) {
   const quarterlyDue = dayOf(r.quarterlyDue);
   const rows = r.paydays.map((p) => [`Payday ${plainDay(dayOf(p.payday))}: ${aud(p.sg)}, fund must receive it by`,
     `${longDay(dayOf(p.due))}${p.partDay ? ' (earliest possible)' : ''}, ${count(p.daysEarlier, 'day')} before the quarterly date`]);
+  const peakUnresolved = r.paydays[r.paydays.length - 1].partDay;
   rows.push([`Quarterly rule: ${aud(r.total)} for the quarter, fund to receive it by`, longDay(quarterlyDue)],
     ['Average days earlier, weighted by amount', r.averageDaysEarlier.toFixed(1)],
-    ['Peak held', `${plainDay(dayOf(r.peakFrom))} to ${plainDay(quarterlyDue - 1)}, ${count(r.peakDays, 'day')}`],
+    ['Peak held', `${plainDay(dayOf(r.peakFrom))}${peakUnresolved ? ' (earliest possible)' : ''} to ${plainDay(quarterlyDue - 1)}, ${peakUnresolved ? 'at most ' : ''}${count(r.peakDays, 'day')}`],
     ['Peak extra working capital', aud(r.peak)]);
   const partDays = r.paydays.filter((p) => p.partDay).map((p) => plainDay(dayOf(p.payday)));
   // The unresolved days between each such payday and its latest possible date, when all of them are holidays.

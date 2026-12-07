@@ -1280,12 +1280,14 @@ test('Payday Super cashflow page works a fortnightly quarter, a December quarter
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Peak extra working capital: $8,400.00.');
   await expect(form.locator('output')).toContainText('Payday 30 July 2026: $1,200.00, fund must receive it by: Tuesday 11 August 2026, 78 days before the quarterly date.');
+  await expect(form.locator('output')).toContainText('Peak held: 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days.');
   await form.getByLabel('October to December 2026').check();
   await form.getByLabel('Weekly').check();
   await form.locator('[name="first-payday"]').fill('2026-10-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Peak extra working capital: $16,800.00.');
   await expect(form.locator('output')).toContainText('Wednesday 30 December 2026 (earliest possible), 29 days before the quarterly date.');
+  await expect(form.locator('output')).toContainText('Peak held: 12 January 2027 to 27 January 2027, 16 days.');
   await form.locator('[name="first-payday"]').fill('2026-10-08');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('a date in its first 7 days');
