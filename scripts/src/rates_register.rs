@@ -92,17 +92,6 @@ fn in_set(value: Option<&Json>, members: &[&str]) -> Result<bool> {
     }
 }
 
-fn sorted_repr(members: &[&str]) -> String {
-    format!(
-        "[{}]",
-        members
-            .iter()
-            .map(|m| py::repr_str(m))
-            .collect::<Vec<_>>()
-            .join(", ")
-    )
-}
-
 /// `sorted(values)` with Python's ordering: strings by code point, numbers by value,
 /// and TypeError when two values of incomparable kinds must be compared.
 fn py_sorted(mut values: Vec<Json>) -> Result<Vec<Json>> {
@@ -197,13 +186,6 @@ fn https_host(
     Ok(())
 }
 
-fn keys(value: &Json) -> Vec<&str> {
-    match value {
-        Json::Object(pairs) => pairs.iter().map(|(k, _)| k.as_str()).collect(),
-        _ => Vec::new(),
-    }
-}
-
 fn check_row(row: &Json, series_id: &str, today: Date, failures: &mut Vec<String>) -> Result<()> {
     let at = format!("{series_id}: a row");
     if !matches!(row, Json::Object(_)) {
@@ -229,14 +211,14 @@ fn check_row(row: &Json, series_id: &str, today: Date, failures: &mut Vec<String
         failures.push(format!(
             "{at}: status {} is not one of {}",
             repr(get("status")),
-            sorted_repr(&STATUSES)
+            crate::pyval::repr_list(STATUSES)
         ));
     }
     if !in_set(get("review"), &REVIEWS)? {
         failures.push(format!(
             "{at}: review {} is not one of {}",
             repr(get("review")),
-            sorted_repr(&REVIEWS)
+            crate::pyval::repr_list(REVIEWS)
         ));
     }
     if !matches!(get("value"), Some(Json::Str(v)) if fullmatch(DECIMAL, 0, v)) {
@@ -255,11 +237,10 @@ fn check_row(row: &Json, series_id: &str, today: Date, failures: &mut Vec<String
         }
     }
     let source = get("primary_source").expect("required");
-    let source_keys = keys(source);
     if !matches!(source, Json::Object(_))
         || !["title", "url", "publisher"]
             .iter()
-            .all(|k| source_keys.contains(k))
+            .all(|k| source.get(k).is_some())
     {
         failures.push(format!(
             "{at}: primary_source needs title, url and publisher"
@@ -387,7 +368,7 @@ fn check_series(path: &Path, failures: &mut Vec<String>, today: Date) -> Result<
         failures.push(format!(
             "{name}: unit {} is not one of {}",
             repr(get("unit")),
-            sorted_repr(&UNITS)
+            crate::pyval::repr_list(UNITS)
         ));
     }
     if !in_set(get("jurisdiction"), &JURISDICTIONS)? {
@@ -401,7 +382,7 @@ fn check_series(path: &Path, failures: &mut Vec<String>, today: Date) -> Result<
     }
     match get("basis") {
         Some(basis @ Json::Object(_))
-            if keys(basis).contains(&"instrument") && keys(basis).contains(&"provision") =>
+            if basis.get("instrument").is_some() && basis.get("provision").is_some() =>
         {
             if basis.get("url").is_some() {
                 https_host(
@@ -1071,10 +1052,5 @@ mod row_tests {
             failures,
             vec!["SHA256SUMS: malformed line 'not a digest'".to_owned()]
         );
-    }
-
-    #[test]
-    fn only_an_object_has_keys() {
-        assert!(keys(&Json::Array(vec![])).is_empty());
     }
 }

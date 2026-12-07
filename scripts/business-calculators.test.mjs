@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { aud, code } from './form-fields.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
@@ -240,7 +241,6 @@ test('income-year interest shares a period across 30 June by days', () => {
 
 // The 3-payment schedule above, as the hire purchase page sets it out from 15 June 2027.
 test('the hire purchase result sets out the income years, the journal and the CSV', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const terms = { ...OPENING_TERMS, amount: '1000', rate: '12', payments: '3', balloon: '0', start: '2027-06-15' };
   const result = calculations.financeResult(terms, aud, 'hire-purchase');
   assert.deepEqual(result.tables.years, [['2026-27', '$5.33'], ['2027-28', '$14.74']]);
@@ -752,7 +752,7 @@ Object.assign(ENGINE_LABELS, { asicFee: { amount: (v) => `fee ${dollars(v)}`, co
   firstMonthEnds: (v) => `first month ends ${longDay(v)}` } });
 
 // The depreciation pools page's rows (its tests are with the page's other tests below).
-const poolAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const poolAud = aud;
 Object.assign(INPUTS, Object.fromEntries(['lowValuePool', 'smallBusinessPool', 'capitalWorks']
   .map((name) => [name, (x) => calculations.poolInputsText(name, x, poolAud)])));
 Object.assign(ENGINE_LABELS, {
@@ -853,7 +853,7 @@ Object.assign(INPUTS, { deferredTax: (x) => calculations.deferredTaxInputsText(x
 Object.assign(ENGINE_LABELS, { deferredTax: { deferredTaxLiability: 'deferred tax liability', deferredTaxAsset: 'deferred tax asset',
   deferredTaxExpense: 'deferred tax expense', currentTax: 'current tax', incomeTaxExpense: 'income tax expense' } });
 
-const s9Aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const s9Aud = aud;
 Object.assign(INPUTS, { motorVehicleDuty: (x) => calculations.motorVehicleDutyInputsText(x, s9Aud),
   insuranceDuty: (x) => calculations.insuranceDutyInputsText(x, s9Aud), vicPropertyTaxes: (x) => calculations.vicPropertyInputsText(x, s9Aud) });
 // The casual and overtime pay page's rows (its tests are with the page's other tests below).
@@ -938,7 +938,7 @@ Object.assign(INPUTS, { touristRefundAmounts: (x) => calculations.touristRefundI
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { touristRefundAmounts: { eligible: (v) => (v ? 'eligible' : 'not eligible'), qualifying_price: 'qualifying price',
   gst_refund: 'GST refund', wine_tax_refund: 'wine tax refund', total_refund: 'total refund' } });
-const audText = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const audText = aud;
 Object.assign(INPUTS, { deferredRevenueAmounts: (x) => calculations.deferredRevenueInputsText(x, audText),
   impairmentTestAmounts: (x) => calculations.impairmentTestInputsText(x, audText) });
 Object.assign(ENGINE_LABELS, { deferredRevenueAmounts: { revenue_recognised: 'revenue recognised to date', contract_liability: 'contract liability',
@@ -961,7 +961,7 @@ Object.assign(ENGINE_LABELS, { payrollGroupAmounts: { group: (v) => `group ${v}`
   group_deduction: (v) => `group deduction ${ptgAud(v)}`, dge_deduction: (v) => `designated group employer’s deduction ${ptgAud(v)}`,
   excess_deduction: (v) => `excess ${ptgAud(v)}`, top_bracket_deduction: (v) => `top bracket deduction ${ptgAud(v)}`,
   taxable_wages: (v) => `taxable wages ${ptgAud(v)}`, australian_wages: (v) => `Australian wages ${ptgAud(v)}` } });
-const tofaAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const tofaAud = aud;
 Object.assign(INPUTS, { cgtRolloverAmounts: (x) => calculations.cgtRolloverInputsText(x,
   (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' })) });
 Object.assign(ENGINE_LABELS, { cgtRolloverAmounts: { cost_base: 'cost base', reduced_cost_base: 'reduced cost base',
@@ -3761,7 +3761,6 @@ test('the margin scheme GST on a lot is worked from the exact share and rounded 
 });
 
 test('the margin scheme leaves the buyer without an input tax credit and says so', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const call = FORM_CALLS.gstMarginScheme(formDefaults(calculatorInclude('gst-margin-scheme')))[0];
   assert.match(calculations.gstMarginSchemeResult(call, aud).note, /cannot claim an input tax credit .*section 75-20/);
   const ineligible = calculations.gstMarginSchemeResult({ ...call, acquired: 'full-gst' }, aud);
@@ -4296,7 +4295,6 @@ test('the Payday Super cashflow page opens on the result its calculation gives',
   const html = calculatorInclude('payday-cashflow');
   const [inputs, rows, principal, note] = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const r = calculations.paydayCashflowResult((name) => fields[name] ?? '', aud);
   assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], [inputs, rows, principal, note]);
   const december = { ...fields, quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' };
@@ -5877,7 +5875,6 @@ test('workers compensation refuses what only the insurer decides and malformed i
 // ATO Key superannuation rates and thresholds, Table 21, read 19 November 2026: Norfolk Island's
 // transitional rate is 11% for 2026-27 and 7% to 10% for 2022-23 to 2025-26.
 test('the SGC page refuses Norfolk Island salary or wages under either law rather than apply the general rate', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const fields = formDefaults(sgcHtml);
   assert.equal(fields['norfolk-island'], 'no');
   for (const regime of ['payday', 'quarter']) {
@@ -5894,7 +5891,7 @@ test('the SGC page refuses Norfolk Island salary or wages under either law rathe
 // and the command's cases, the accounting column against an independent effective rate, and the
 // command it ports, run on the same cases.
 const borrowHtml = readFileSync(new URL('../_includes/calculators/borrowing-expenses.html', import.meta.url), 'utf8');
-const borrowAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const borrowAud = aud;
 Object.assign(INPUTS, { borrowingSchedule: (x) => calculations.borrowingInputsText(x, borrowAud) });
 Object.assign(FORM_CALLS, { borrowingSchedule: (f) => [calculations.borrowingFormInput((name) => f[name] ?? '')] });
 Object.assign(ENGINE_LABELS, { borrowingSchedule: { borrowingExpenses: 'borrowing expenses', maximumDeduction: 'maximum deduction', deduction: 'deduction',
@@ -5917,32 +5914,18 @@ test('a mixed-use loan shows remaining costs before apportionment', () => {
   assert.doesNotMatch(result.note, /26-155/);
 });
 
-const borrowCode = (input) => {
-  try {
-    calculations.borrowingSchedule(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const borrowCode = (input) => code(() => calculations.borrowingSchedule(input));
 
 // The fuel tax credit page: how each call and result reads, the ATO's rates for each period, the
 // small claimant methods and the command it ports, run on the same cases.
 const ftcHtml = readFileSync(new URL('../_includes/calculators/fuel-tax-credits.html', import.meta.url), 'utf8');
-const ftcAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const ftcAud = aud;
 Object.assign(INPUTS, { fuelTaxCredits: (x) => calculations.fuelInputsText(x, ftcAud) });
 Object.assign(FORM_CALLS, { fuelTaxCredits: (f) => [calculations.fuelFormInput((name) => f[name] ?? '')] });
 Object.assign(ENGINE_LABELS, { fuelTaxCredits: { total: 'fuel tax credits', label7d: (v) => `label 7D ${dollars(v)}` } });
 const ftcLine = (fuel, use, acquired, quantity) => ({ fuel, use, acquired, quantity });
 const ftc = (year, lines, more = {}) => calculations.fuelTaxCredits({ year, lines, ...more });
-const ftcCode = (input) => {
-  try {
-    calculations.fuelTaxCredits(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const ftcCode = (input) => code(() => calculations.fuelTaxCredits(input));
 
 test('the borrowing expenses page opens on the result its calculation gives, and dates its sources', () => {
   const example = borrowHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -6288,14 +6271,7 @@ const sbPool = (year, opening, additions = '0', cost = '0', termination = '0') =
 const works = (year, expenditure, start, four, days, use, undeducted) => calculations.capitalWorks({ year,
   construction_expenditure: expenditure, construction_start: start, four_percent_manner: four, days_used: days, taxable_use: use,
   undeducted_construction_expenditure: undeducted });
-const poolCode = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const poolCode = code;
 
 test('the depreciation pools page opens on the ATO’s John and dates its sources', () => {
   const example = poolHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -6452,16 +6428,9 @@ test('depreciation pools agree with the australian-accounting commands on every 
 // The wine equalisation tax page: how each call and result reads, the ATO's and the Library's worked
 // examples, the cap by year, the form's narrowing of the command's input and the command it ports.
 const wetHtml = readFileSync(new URL('../_includes/calculators/wine-equalisation-tax.html', import.meta.url), 'utf8');
-const wetAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const wetAud = aud;
 const wet = (year, dealings, more = {}) => calculations.wineEqualisationTax({ year, dealings, ...more });
-const wetCode = (input) => {
-  try {
-    calculations.wineEqualisationTax(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const wetCode = (input) => code(() => calculations.wineEqualisationTax(input));
 const wetMet = { producer: true, source_product_owned_85_percent: true, container_and_trade_mark: true };
 const wetSale = (price, more = {}) => ({ kind: 'wholesale_sale', price_excluding_wet_and_gst: price, ...more });
 const wetRetail = (price, more = {}) => ({ kind: 'retail_sale', retail_price_including_wet_and_gst: price, ...more });
@@ -6631,14 +6600,7 @@ const rentalBase = { year: '2025-26', ownership_share: '1', acquired: '2020-07-0
   section_26_50_applies: false, income: {}, expenses: {}, rental_only_expenses: {}, loans: [], borrowing_loans: [], capital_works: [],
   depreciating_assets: [] };
 const rental = (change) => calculations.rentalProperty({ ...rentalBase, ...change });
-const rentalCode = (change) => {
-  try {
-    rental(change);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const rentalCode = (change) => code(() => rental(change));
 const rentalLoan = (interest, rentalPart, total, redrawn = false) => ({ interest, principal_for_rental: rentalPart, principal_total: total,
   redrawn_in_year: redrawn });
 const rentalWorks = (cost, kind, began, firstUsed, taken) => ({ construction_expenditure: cost, kind, began, first_used: firstUsed,
@@ -6781,7 +6743,7 @@ test('rental property agrees with the australian-accounting command on every dif
 // the Acts Interpretation Act 1901 s 2G(1) and s 36(1) item 6, and its refusals. Amounts are ASIC's fee
 // data read 22 November 2026 (SHA-256 03281f57...866da); the Rust oracle types them separately.
 const asicHtml = readFileSync(new URL('../_includes/calculators/asic-fees.html', import.meta.url), 'utf8');
-const asicAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const asicAud = aud;
 const asicLate = (due, received, fee = 'late-review-payment') => calculations.asicFee({ fee, due, received });
 
 test('the ASIC fees page opens on a payment exactly one month late and dates its sources', () => {
@@ -6880,14 +6842,7 @@ Object.assign(FORM_CALLS, { luxuryCarTax: (f) => [calculations.lctFormInput((nam
 Object.assign(ENGINE_LABELS, { luxuryCarTax: { onSales: 'luxury car tax on sales', increasing: 'increasing adjustments',
   decreasing: 'decreasing adjustments', label1e: (v) => `label 1E ${dollars(v)}`, label1f: (v) => `label 1F ${dollars(v)}`,
   onImportations: 'on importations', refunds: 'refunds' } });
-const lctCode = (input) => {
-  try {
-    calculations.luxuryCarTax(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const lctCode = (input) => code(() => calculations.luxuryCarTax(input));
 const lctForm = (change = {}) => {
   const fields = { ...formDefaults(lctHtml), ...change };
   return calculations.lctFormInput((name) => fields[name] ?? '');
@@ -7299,14 +7254,7 @@ Object.assign(INPUTS, { superBenefitTax: (x) => calculations.sbtInputsText(x, ft
 Object.assign(FORM_CALLS, { superBenefitTax: (f) => [calculations.sbtFormInput((name) => f[name] ?? '')] });
 Object.assign(ENGINE_LABELS, { superBenefitTax: { maximumTax: (v) => `most tax ${dollars(v)}`, assessable: (v) => `assessable ${dollars(v)}`,
   notAssessable: (v) => `not assessable ${dollars(v)}` } });
-const sbtCode = (input) => {
-  try {
-    calculations.superBenefitTax(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const sbtCode = (input) => code(() => calculations.superBenefitTax(input));
 const sbtForm = (change = {}) => {
   const fields = { ...formDefaults(sbtHtml), ...change };
   return calculations.sbtFormInput((name) => fields[name] ?? '');
@@ -7394,16 +7342,9 @@ test('the super lump sum tax form leaves the low rate cap out on the 60th birthd
 // are the build 7 spec of 22 November 2026 (ATO GIC and SIC rate pages, last updated 4 September 2026; Penalty units,
 // last updated 26 June 2026; TAA 1953 Sch 1 ss 284-90, 284-225 and 286-80; Overpayments Act ss 8A to 12E).
 const atoHtml = readFileSync(new URL('../_includes/calculators/ato-penalties-interest.html', import.meta.url), 'utf8');
-const atoAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const atoAud = aud;
 const ato = calculations.atoPenaltiesInterest;
-const atoCode = (input) => {
-  try {
-    ato(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const atoCode = (input) => code(() => ato(input));
 const atoFields = (more) => { const fields = { ...formDefaults(atoHtml), ...more }; return (name) => fields[name] ?? ''; };
 
 test('the ATO penalties page opens on spec G9 and dates its sources', () => {
@@ -7526,19 +7467,12 @@ test('the ATO penalties page refuses figures a JavaScript number cannot hold to 
 // and vectors are the build 10 spec of 22 November 2026 (ITAA 1997 ss 355-100, 355-115 and 355-440 to 355-450 on the ATO's
 // legal database; the ATO's 'Calculate the clawback adjustment' and 'Clawback of feedstock adjustments', last updated 13 May 2026).
 const rdHtml = readFileSync(new URL('../_includes/calculators/rd-tax-offset.html', import.meta.url), 'utf8');
-const rdAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const rdAud = aud;
 const rdBase = { notional_deductions: '0.00', rsp_crc_expenditure: '0.00', aggregated_turnover: '10000000.00', exempt_entity_controlled: false,
   base_rate_entity: true, total_expenses: '0.00', recoupment_clawback: '0.00', feedstock_revenue: '0.00', feedstock_expenditure: '0.00',
   present_year_base_rate_entity: true, year: '2024-25', scope_confirmed: true };
 const rd = (more) => calculations.rdTaxOffset({ ...rdBase, ...more });
-const rdCode = (input) => {
-  try {
-    calculations.rdTaxOffset(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const rdCode = (input) => code(() => calculations.rdTaxOffset(input));
 const rdFour = (r) => ['tax_offset', 'adjusted_offset', 'deduction_amount', 'clawback_income'].map((key) => r.amounts[key]);
 
 test('the R&D tax offset page opens on the ATO’s Company V and dates its sources', () => {
@@ -7629,18 +7563,11 @@ test('the R&D tax offset refuses as the command does, in its order', () => {
 // form. The rules and vectors are the build 13 spec of 22 November 2026 (GST Act compilations 96 and 82 on the Federal
 // Register of Legislation; GSTR 2000/24, GSTR 2003/9, GSTR 2002/5, GSTD 2012/6 and GSTR 2000/2).
 const gstHtml = readFileSync(new URL('../_includes/calculators/gst-adjustments.html', import.meta.url), 'utf8');
-const gstAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const gstAud = aud;
 const gstCommands = { 'gst-creditable-purpose-change': calculations.gstCreditablePurposeChange,
   'gst-annual-apportionment': calculations.gstAnnualApportionment, 'gst-financial-acquisitions-threshold': calculations.gstFinancialAcquisitionsThreshold,
   'gst-going-concern': calculations.gstGoingConcern, 'gst-second-hand-goods': calculations.gstSecondHandGoods, 'gst-bad-debt': calculations.gstBadDebt };
-const gstCode = (command, input) => {
-  try {
-    gstCommands[command](input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const gstCode = (command, input) => code(() => gstCommands[command](input));
 const gstCp = (more) => ({ gst_exclusive_value: '3000.00', relates_to_business_finance: false, full_input_tax_credit: '300.00',
   intended_or_former_application: '0.90', actual_application: '0.60', application_basis: 'Hours logged', attributed_period_end: '2021-03-31',
   tax_period_months: 3, year: '2021-22', scope_confirmed: true, ...more });
@@ -7800,7 +7727,7 @@ test('the GST adjustments form sends each worksheet’s inputs and leaves out th
 // form. The rules and vectors are the build 14 spec of 22 November 2026 (AASB 112, the March 2020 and September 2023
 // compilations; Income Tax Rates Act 1986 s 23(2); the ATO's company tax rate pages), its own figures.
 const deferredHtml = readFileSync(new URL('../_includes/calculators/deferred-tax.html', import.meta.url), 'utf8');
-const deferredAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const deferredAud = aud;
 const dtItem = (label, cls, carrying, base, openingCarrying, openingBase) => ({ label, class: cls, carrying_amount: carrying, tax_base: base,
   opening_carrying_amount: openingCarrying, opening_tax_base: openingBase });
 const dtBase = (more) => ({ items: [dtItem('Plant', 'asset', '70000.00', '50000.00', '80000.00', '65000.00'),
@@ -7810,14 +7737,7 @@ unrecognised_used: '0.00', accounting_profit: '100000.00', non_deductible_expens
 taxable_income: '100000.00', tax_offsets: '0.00', base_rate_entity: false, expected_rate: 'standard', opening_expected_rate: 'standard',
 business_combination: false, uncertain_tax_treatment: false, tax_consolidated_group: false, outside_profit_or_loss: false, year: '2025-26',
 scope_confirmed: true, ...more });
-const dtCode = (input) => {
-  try {
-    calculations.deferredTax(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const dtCode = (input) => code(() => calculations.deferredTax(input));
 
 test('the deferred tax page opens on 3 items at 30% and dates its sources', () => {
   const example = deferredHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -8001,7 +7921,7 @@ test('both engines refuse and answer each edge call as the commands do', () => {
 });
 
 const blackholeHtml = readFileSync(new URL('../_includes/calculators/blackhole-expenditure.html', import.meta.url), 'utf8');
-const blackholeAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const blackholeAud = aud;
 
 test('the blackhole expenditure page opens on its example and cites section 40-880 read on 26 November 2026', () => {
   const example = blackholeHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
@@ -8075,7 +7995,7 @@ test('blackhole expenditure spreads, deducts at once, excludes and refuses as se
 });
 
 const companyHtml = readFileSync(new URL('../_includes/calculators/company-tax.html', import.meta.url), 'utf8');
-const companyAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const companyAud = aud;
 
 test('the company tax page’s statement option adds the return’s labels and checks taxable income against label A', () => {
   const fields = formDefaults(companyHtml);
@@ -8315,7 +8235,7 @@ for (const [slug, run] of [['partnership-net-income', 'partnershipNetIncome'], [
 }
 
 // The S8 pages' boundary rows: the form's call, how the page writes it, and the figures each row shows.
-const s8Aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const s8Aud = aud;
 Object.assign(INPUTS, { frcgwFigures: (x) => calculations.frcgwInputsText(x, s8Aud), partnershipNetIncome: (x) => calculations.partnershipInputsText(x, s8Aud),
   trustLossTests: (x) => calculations.trustLossInputsText(x) });
 Object.assign(ENGINE_LABELS, {
@@ -8346,7 +8266,6 @@ test('the S8 pages put their refusals in the page’s words', () => {
 });
 
 test('the S8 pages work their own examples from the form', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const frcgwPage = { date: '2026-03-15', asset: 'taxable_australian_real_property', 'market-value': '1200000', price: '1200000',
     option: '0', 'sale-price': '1200000', exclusion: 'none', 'class-nil': 'no', 'vendor-1-interest': '50', 'vendor-1-document': 'none',
     'vendor-2-interest': '50', 'vendor-2-document': 'variation', 'vendor-2-rate': '0.05', 'vendor-2-maximum': '1250000' };
@@ -8378,14 +8297,7 @@ test('exact decimals read what the command reads, and plain decimals are digits 
 
 // The motor vehicle duty, insurance duty and Victorian property taxes pages: ports of australian-accounting's
 // motor-vehicle-duty, insurance-duty and vic-property-taxes commands, checked against the commands' release build.
-const s9Code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const s9Code = (run) => code(() => run());
 const s9Engines = { 'motor-vehicle-duty': calculations.motorVehicleDuty, 'insurance-duty': calculations.insuranceDuty,
   'vic-property-taxes': calculations.vicPropertyTaxes };
 const s9Sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -8470,7 +8382,7 @@ test('the Victorian property taxes page applies the year rules, the CIPT transit
 // are SGAA s 6(1) and s 17A(2) (Compilation No. 78), SGR 2009/2 paras 22, 27, 35, 41 and 42 and draft LCR 2026/D1
 // paras 63 and 64, read 26 November 2026.
 const coHtml = readFileSync(new URL('../_includes/calculators/casual-overtime.html', import.meta.url), 'utf8');
-const coAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const coAud = aud;
 const coBase = { payday: '2026-07-10', base_rate: '30.00', casual_loading: '0', ordinary_hours: '0', lines: [], leave_hours: '0',
   leave_loading: '0', leave_loading_overtime: false };
 const co = (more) => calculations.casualOvertime({ ...coBase, ...more });
@@ -8536,7 +8448,7 @@ test('casual and overtime pay refuses unreadable rates, hours and lines', () => 
 // The contractor against employee page: its example, the section 12(3) elements, hand-worked figures and the refusals.
 // SGAA 1992 ss 10A(1)(d) and 12(3) (Compilation No. 78, 1 July 2026) and TR 2023/4 Appendix 2, paragraphs 93 to 111, read 26 November 2026.
 const ceHtml = readFileSync(new URL('../_includes/calculators/contractor-employee.html', import.meta.url), 'utf8');
-const ceAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const ceAud = aud;
 const ceBase = calculations.contractorFormInput((name) => formDefaults(ceHtml)[name] ?? '');
 const ce = (more) => calculations.contractorEmployee({ ...ceBase, ...more });
 
@@ -8714,7 +8626,7 @@ Object.assign(INPUTS, { taxInvoice: (x) => calculations.taxInvoiceInputsText(x) 
 Object.assign(ENGINE_LABELS, { taxInvoice: { heading: (v) => v, totalPrice: 'total price' } });
 Object.assign(FORM_CALLS, { taxInvoice: (f) => [calculations.taxInvoiceFormInput((name) => f[name] ?? '')] });
 const invoiceHtmlSource = readFileSync(new URL('../_includes/calculators/tax-invoice.html', import.meta.url), 'utf8');
-const invoiceAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const invoiceAud = aud;
 // ABN Lookup's worked example in 'Format of the ABN', and ASIC's example ACN 004 085 616 with the check digits of an ABN.
 const ABR_EXAMPLE = '51 824 753 556';
 const ASIC_EXAMPLE = '53 004 085 616';
@@ -8859,7 +8771,7 @@ test('the tax invoice form skips empty rows and reads each line row', () => {
 // The trust streaming page. Its figures are the ATO's worked examples in 'Streaming trust capital gains and franked
 // distributions' (read 26 November 2026), which round percentages to 2 places before multiplying; the engine does not.
 const trustHtml = calculatorInclude('trust-streaming');
-const trustAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const trustAud = aud;
 const trustZero = { other_trust_income: '0', other_net_income: '0', franked_distributions: '0', franking_credits: '0', franked_deductions: '0',
   capital_gain: '0', capital_gain_remaining: '0', capital_gain_concessions: 'none', capital_gain_trust_income: '0', beneficiaries: [] };
 const trustPerson = (name, present, gain = '0', franked = '0', kind = 'individual') => ({ name, kind, present_entitlement: present,
@@ -9005,18 +8917,11 @@ test('trust streaming refuses inputs it cannot settle', () => {
 // 23 November 2026; the ATO's 'Instant asset write-off for eligible businesses' (last updated 28 August 2026) was
 // read again on 26 November 2026.
 const iawoHtml = readFileSync(new URL('../_includes/calculators/instant-asset-write-off.html', import.meta.url), 'utf8');
-const iawoAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const iawoAud = aud;
 const iawoBase = { entity: 'small_business_simplified', acquired: '2025-11-18', first_used: '2025-11-18', cost: '6800.00',
   taxable_use: '0.8', year: '2025-26', scope_confirmed: true };
 const iawo = (more) => calculations.instantAssetWriteOff({ ...iawoBase, ...more });
-const iawoCode = (input) => {
-  try {
-    calculations.instantAssetWriteOff(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const iawoCode = (input) => code(() => calculations.instantAssetWriteOff(input));
 
 test('the instant asset write-off page opens on the ATO’s Fiona and dates its sources', () => {
   const example = iawoHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -9069,15 +8974,8 @@ test('the instant asset write-off takes the ATO’s examples and each limit’s 
 // read the AASB 119 and AASB 101 compilations on 23 November 2026; AASB 119 compilation no. 6 (30 June 2026) and
 // AASB 101 compilation no. 6 (31 December 2022) on the Federal Register of Legislation were read on 26 November 2026.
 const provisionsHtml = readFileSync(new URL('../_includes/calculators/leave-provisions.html', import.meta.url), 'utf8');
-const provisionsAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-const provisionsCode = (input) => {
-  try {
-    calculations.leaveProvisions(input);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const provisionsAud = aud;
+const provisionsCode = (input) => code(() => calculations.leaveProvisions(input));
 
 test('the leave provisions page opens on its example and dates its sources', () => {
   const example = provisionsHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -9138,14 +9036,7 @@ const s5Run = (run, note) => {
     return assert.fail(`${note}: refused with ${error.code}`);
   }
 };
-const s5Code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const s5Code = (run) => code(() => run());
 
 const s5Shown = {
   'smsf-tax': (r) => ({ period: r.year, amounts: r.amounts, rates: r.rates }),
@@ -9258,7 +9149,7 @@ test('the alcohol excise page classifies beer by strength and container and caps
 
 // The 4 pages' results as accounting-pages.mjs shows them: every differential case the form can enter (the form
 // gives back the case's call), with each row checked against the australian-accounting command's amounts.
-const s5Aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const s5Aud = aud;
 const s5Computed = (name) => JSON.parse(readFileSync(new URL(`./${name}-engine-differential.json`, import.meta.url), 'utf8')).cases
   .filter((c) => !c.refused);
 const s5Enterable = (name, formOf, formInput) => s5Computed(name).flatMap((c) => {
@@ -9701,7 +9592,6 @@ test('the thin capitalisation page works the group ratio and third party debt te
 // The crypto CGT page: its example from the engine, the command's results on every differential case, and the 12-month count.
 test('the crypto CGT page opens on the ATO’s swap example and dates its sources', () => {
   const html = calculatorInclude('crypto-cgt');
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const fields = formDefaults(html);
   const r = calculations.cryptoCgtResult((name) => fields[name] ?? '', aud);
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
@@ -9764,7 +9654,6 @@ test('crypto CGT refuses a number for an amount or units and a bad selection, an
     { code: 'cgt_parcels.fact_conflict', message: /parcel P1 is selected twice/ });
   assert.throws(() => calculations.cryptoCgt(picked([{ parcel: 'P2', units: '20' }], [parcel, { ...parcel, parcel: 'P2', acquired: '2025-12-01' }])),
     { code: 'cgt_parcels.fact_conflict', message: /parcel P2 was acquired after the disposal/ });
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const words = calculations.cryptoCgtInputsText(call({ parcels: [{ ...parcel, how: 'income', market_value: '40', acquisition_cost: undefined },
     { parcel: 'P2', asset: 'Coin C', acquired: '2025-08-01', units: '3', how: 'chain_split' }],
     disposals: [{ ...sale, event: 'lost_or_stolen' }, { ...sale, event: 'chain_split_ended' }] }), aud);
@@ -9780,7 +9669,6 @@ test('crypto CGT refuses a number for an amount or units and a bad selection, an
 // beyond 6 places; its rows word the holding period from the dates, a loss or nil gain included.
 test('the crypto CGT page refuses what it cannot work in its own words and words each holding from its dates', () => {
   const html = calculatorInclude('crypto-cgt');
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const fields = formDefaults(html);
   const result = (over) => calculations.cryptoCgtResult((name) => ({ ...fields, ...over })[name] ?? '', aud);
   const refused = (over, message) => assert.throws(() => result(over), (error) => message.test(error.message) && error.code === undefined, message.source);
@@ -9939,14 +9827,12 @@ test('the GST corrections page states the example its form works on arrival', ()
   const html = calculatorInclude('gst-corrections');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const result = calculations.gstCorrectionsResult((name) => fields[name] ?? '', aud);
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
 });
 
 test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
   assert.throws(() => calculations.gstCorrection('vat', {}), { message: 'Choose what to work out.' });
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const form = formDefaults(calculatorInclude('gst-corrections'));
   const result = (more) => calculations.gstCorrectionsResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const debit = result({});
@@ -10060,7 +9946,6 @@ test('the tourist refund page states the example its form works on arrival', () 
   const html = calculatorInclude('tourist-refund');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const result = calculations.touristRefundResult((name) => fields[name] ?? '', aud);
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
   assert.deepEqual(result.rows[0], ['Total refund', '$53.59']);
@@ -10070,7 +9955,6 @@ test('the tourist refund page states the example its form works on arrival', () 
 });
 
 test('the tourist refund page leaves out an empty item row and shows each failing condition', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const form = formDefaults(calculatorInclude('tourist-refund'));
   const result = (more) => calculations.touristRefundResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const general = result({ 'goods-2': '', crew: 'yes', 'consumed-1': 'yes' });
@@ -10087,7 +9971,6 @@ test('the tourist refund page leaves out an empty item row and shows each failin
 });
 
 test('the tourist refund page shows nil wine tax for wine on which wine tax was not borne, as a stated difference', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const form = formDefaults(calculatorInclude('tourist-refund'));
   const page = calculations.touristRefundResult((name) => ({ ...form, 'borne-2': 'no' })[name] ?? '', aud);
   assert.deepEqual(page.tables.items[1], ['Item 2', 'No', 'goods kind', '$0.00']);
@@ -10140,7 +10023,6 @@ for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'defer
 }
 
 test('the deferred revenue and impairment test pages open on their worked examples', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   for (const [page, result] of [['deferred-revenue', calculations.deferredRevenueResult], ['impairment-test', calculations.impairmentTestResult]]) {
     const html = calculatorInclude(page);
     const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
@@ -10378,7 +10260,6 @@ test('consolidation eliminations keeps the command’s decimal signs, places and
 test('consolidation eliminations reads the page’s text areas and lists each journal line', () => {
   const html = calculatorInclude('consolidation-eliminations');
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const r = calculations.consolidationResult((name) => fields[name] ?? '', aud);
   assert.equal(r.rows[0][1], '$40,500.00');
   assert.deepEqual(r.tables.journals[0], ['S Ltd: investment and equity at acquisition', 'Share capital', '$60,000.00', '$0.00']);
@@ -10494,7 +10375,6 @@ test('the food retailer page states the example its form works on arrival', () =
   const html = calculatorInclude('gst-food-retailer');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const result = calculations.gstFoodResult((name) => fields[name] ?? '', aud);
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
   assert.deepEqual(result.tables.rates, [['sales norm percent', '50%'], ['purchases norm percent', '75%']]);
@@ -10506,7 +10386,6 @@ test('the food retailer page states the example its form works on arrival', () =
 
 // Each method sends only the inputs it reads (the command refuses any other), so each form path is worked to an answer.
 test('the food retailer form sends each method only the inputs it reads', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const form = formDefaults(calculatorInclude('gst-food-retailer'));
   const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const call = (more) => calculations.gstFoodFormInput((name) => ({ ...form, ...more })[name] ?? '');
@@ -10553,7 +10432,6 @@ test('the food retailer form sends each method only the inputs it reads', () => 
 
 // F2026L01275 s 7 (a) to (d), F2017L01274 ss 5(3)(b), 6(5), 7(5) and 8, F2025L01055 ss 6(e) and 7(1), read 30 November 2026.
 test('the food retailer page says which sample case, purchases, turnover and share each field means', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const html = calculatorInclude('gst-food-retailer');
   const form = formDefaults(html);
   const page = (more) => calculations.gstFoodResult((name) => ({ ...form, ...more })[name] ?? '', aud);
@@ -10598,18 +10476,11 @@ test('the food retailer page says which sample case, purchases, turnover and sha
 // rules' vectors and the form. The vectors are AA's tests/age_pension_rules.rs; the rates are the DSS Social Security
 // Guide's and Services Australia's, reread 30 November 2026.
 const apHtml = readFileSync(new URL('../_includes/calculators/age-pension.html', import.meta.url), 'utf8');
-const apAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const apAud = aud;
 const apBase = () => structuredClone(shownCases['age-pension'].rows[0].call[0]);
 const apNil = (more = {}, stated = {}) => { const c = apBase(); Object.assign(c, { ordinary_income: '0', financial_assets: '0', assets: '0' }, more);
   Object.assign(c.facts, stated); return c; };
-const apCode = (call) => {
-  try {
-    calculations.agePension(call);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const apCode = (call) => code(() => calculations.agePension(call));
 
 test('the age pension page opens on its example and dates its rates and sources', () => {
   const example = apHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -10756,16 +10627,9 @@ test('the age pension form derives the year from the day and states only the cir
 // ryanduguid/australian-accounting packages/australian-tax-calculators/tests/centrelink.rs at d6c0f7b, DSS Social Security Guide
 // and Services Australia JobSeeker payment pages, read 2 December 2026.
 const jsHtml = readFileSync(new URL('../_includes/calculators/jobseeker-payment.html', import.meta.url), 'utf8');
-const jsAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const jsAud = aud;
 const jsBase = () => structuredClone(shownCases['jobseeker-payment'].rows[0].call[0]);
-const jsCode = (call) => {
-  try {
-    calculations.jobseekerPayment(call);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const jsCode = (call) => code(() => calculations.jobseekerPayment(call));
 
 test('the JobSeeker payment page opens on its example and dates its rates and sources', () => {
   const example = jsHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -10981,7 +10845,6 @@ test('the Help to Buy limits hold at each boundary', () => {
 // Program Directions s 5, s 17(e) and s 18, read 30 November 2026: a disqualifying property interest includes one in the
 // home being bought, and only a single parent is excepted.
 test('the Help to Buy property interest answer follows s 17(e) and s 18', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const html = calculatorInclude('help-to-buy');
   assert.match(html, />No disqualifying property interest, or the single parent exception applies \(s 18\)</);
   const form = { ...formDefaults(html), ...htbConfirmed };
@@ -10997,7 +10860,6 @@ test('the worked Help to Buy example is separate from the unanswered form', () =
   const html = calculatorInclude('help-to-buy');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   for (const name of Object.keys(htbConfirmed)) assert.equal(fields[name], '', name);
   assert.throws(() => calculations.helpToBuyResult((name) => fields[name] ?? '', aud), { code: 'help_to_buy.facts_not_stated' });
   const answered = { ...fields, ...htbConfirmed };
@@ -11007,7 +10869,6 @@ test('the worked Help to Buy example is separate from the unanswered form', () =
 });
 
 test('the Help to Buy page shows the share at settlement and the unmet conditions', () => {
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const form = { ...formDefaults(calculatorInclude('help-to-buy')), ...htbConfirmed };
   const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   const lower = result({ price: '500000', valuation: '475000', deposit: '10000' });
@@ -11371,7 +11232,7 @@ test('debt forgiveness refuses what it does not decide, each with the command\'s
   ]) assert.equal(dfCode(call === null ? null : JSON.parse(JSON.stringify(call))), code, code);
 });
 
-const dfAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const dfAud = aud;
 const dfForm = () => formDefaults(calculatorInclude('debt-forgiveness'));
 const dfPage = (more = {}) => calculations.debtForgivenessResult((name) => ({ ...dfForm(), ...more })[name] ?? '', dfAud);
 
@@ -11571,7 +11432,6 @@ test('the worked Home Guarantee Scheme example is separate from the unanswered f
   const html = calculatorInclude('home-guarantee');
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
   const fields = formDefaults(html);
-  const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   for (const name of Object.keys(hgConfirmed)) assert.equal(fields[name], '', name);
   assert.throws(() => calculations.homeGuaranteeResult((name) => fields[name] ?? '', aud), { code: 'home_guarantee.facts_not_stated' });
   const answered = { ...fields, ...hgConfirmed };
@@ -11766,7 +11626,7 @@ test('CGT roll-overs checks warnings, authorities, signed nil, earnout bounds an
   assert.throws(() => calculations.cgtRollover(mbCall({ event: 'B1', title_passes: false })), { code: 'cgt_rollover.not_available' });
 });
 
-const cgtRoAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const cgtRoAud = aud;
 const cgtRoForm = () => formDefaults(calculatorInclude('cgt-rollover'));
 const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...cgtRoForm(), ...more })[name] ?? '', cgtRoAud);
 
@@ -11875,7 +11735,7 @@ test('book-to-tax works s 36-17(3) and (4) and keeps the command\'s exponents an
   assert.equal(calculations.bookToTax(b2tCall('1.00', [b2tLine('permanent', 'add', '1.00', 'é'.repeat(200))])).amounts.permanent_additions, '1.00');
 });
 
-const b2tAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const b2tAud = aud;
 const b2tBrowserAud = (value) => b2tAud(value).replace(/^-/, '−');
 const b2tForm = () => formDefaults(calculatorInclude('book-to-tax'));
 const b2tPage = (more = {}, aud = b2tAud) => calculations.bookToTaxResult((name) => ({ ...b2tForm(), ...more })[name] ?? '', aud);
@@ -12785,16 +12645,9 @@ test('the thin capitalisation financial and ADI page matches its served example 
 
 
 const raHtml = readFileSync(new URL('../_includes/calculators/rent-assistance.html', import.meta.url), 'utf8');
-const raAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const raAud = aud;
 const raBase = () => structuredClone(shownCases['rent-assistance'].rows[0].call[0]);
-const raCode = (call) => {
-  try {
-    calculations.rentAssistance(call);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const raCode = (call) => code(() => calculations.rentAssistance(call));
 
 test('the rent assistance page opens on its example, covers all 8 situations and cites its live sources', () => {
   const example = raHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
@@ -12862,7 +12715,7 @@ test('rent assistance refuses every malformed, uncovered or unstated input with 
 });
 
 const ftbHtml = calculatorInclude('ftb-part-b');
-const ftbAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+const ftbAud = aud;
 const ftbBase = () => structuredClone(shownCases['ftb-part-b'].rows[0].call[0]);
 
 test('ftb-part-b page opens on the first boundary case and cites its legislation and guides', () => {

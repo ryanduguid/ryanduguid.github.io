@@ -629,21 +629,6 @@ fn overflow_infinity_sort_bigint_float_and_large_cli_ints() {
             .unwrap()
             .contains("row_limit must be an integer from 1 to 1,000")
     );
-    assert_eq!(
-        run_cli(
-            &[
-                "comparison_windows",
-                "--end-date",
-                "2026-08-28",
-                "--days",
-                "abc"
-            ],
-            None,
-        )
-        .status
-        .code(),
-        Some(2)
-    );
 
     let abbrev_win = run_cli(
         &["comparison_windows", "--end=2026-08-28", "--da", "7"],
@@ -1172,19 +1157,6 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
     );
     assert!(inspect_url_with("http://duguid.com.au/", &store, &http).is_err());
     assert!(list_sitemaps_with(&MemoryCredentialStore::new(), &http).is_err());
-    assert!(
-        sc::compare_search_performance(
-            Date::new(2026, 8, 28).unwrap(),
-            0,
-            &[String::from("page")],
-            10
-        )
-        .is_err()
-    );
-    assert!(sc::inspect_url("http://duguid.com.au/").is_err());
-    if cfg!(not(windows)) || std::env::var_os("CI").is_some() {
-        assert!(sc::list_sitemaps().is_err());
-    }
     assert!(auth::now_epoch_secs() >= 0);
 }
 

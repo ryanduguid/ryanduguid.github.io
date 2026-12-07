@@ -6,15 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { periodOf, australianToday, toTabSeparated } from '../assets/rate-tables.mjs';
 import { foreignIncomeConversion, foreignIncomeConversionResult } from '../assets/foreign-income-conversion.mjs';
-
-const refusal = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+import { code as refusal } from './form-fields.mjs';
 
 // A foreign amount translated at a rate the person states (ITAA 1997 s 960-50(6) item 6(b), the day it is derived):
 // NZ$1,000 at 1.1 NZD to A$1 is A$909.0909..., A$909.09 to the cent.

@@ -17,7 +17,6 @@ include:
 exclude:
   - charts-src
   - geo-out
-  - requirements-lint.txt
   - AGENTS.md
   - CLAUDE.md
   - GATES.md
@@ -40,7 +39,6 @@ exclude:
   - playwright.config.mjs
   - playwright.webkit.config.mjs
   - playwright.firefox.config.mjs
-  - pyproject.toml
   - SECURITY.md
   - CITATION.cff
   - scripts

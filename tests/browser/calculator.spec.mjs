@@ -968,6 +968,13 @@ test('Formula B result matches the mobile visual baseline', async ({ page, brows
   health.assertHealthy();
 });
 
+function stubModelContext() {
+  window.registeredTools = [];
+  Object.defineProperty(document, 'modelContext', {
+    value: { registerTool: async tool => { window.registeredTools.push(tool); } },
+  });
+}
+
 test('GST page registers a read-only WebMCP tool only where the browser offers modelContext', async ({ page }) => {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
@@ -975,12 +982,7 @@ test('GST page registers a read-only WebMCP tool only where the browser offers m
   await waitForCalculator(page.locator('form[data-calculator="gst"]'));
   expect(requests.some(url => url.endsWith('/assets/webmcp-tools.mjs'))).toBe(false);
 
-  await page.addInitScript(() => {
-    window.registeredTools = [];
-    Object.defineProperty(document, 'modelContext', {
-      value: { registerTool: async tool => { window.registeredTools.push(tool); } },
-    });
-  });
+  await page.addInitScript(stubModelContext);
   await page.reload();
   await page.waitForFunction(() => window.registeredTools.length === 1);
   const result = await page.evaluate(async () => {
@@ -1016,12 +1018,7 @@ for (const [path, name, input, expected] of [
     { reportingMonth: '2026-09', branch: 'baseRate', baseRate: '6000' }, { levy: '162.00' }],
 ]) {
   test(`${path} registers ${name} where the browser offers modelContext`, async ({ page }) => {
-    await page.addInitScript(() => {
-      window.registeredTools = [];
-      Object.defineProperty(document, 'modelContext', {
-        value: { registerTool: async tool => { window.registeredTools.push(tool); } },
-      });
-    });
+    await page.addInitScript(stubModelContext);
     await page.goto(path);
     await page.waitForFunction(() => window.registeredTools.length === 1);
     const result = await page.evaluate(async input => {
@@ -1065,12 +1062,7 @@ test('Ozzit module pages register a read-only WebMCP lookup only where the brows
   await page.waitForLoadState('networkidle');
   expect(requests.some(url => url.endsWith('/assets/webmcp-tools.mjs'))).toBe(false);
 
-  await page.addInitScript(() => {
-    window.registeredTools = [];
-    Object.defineProperty(document, 'modelContext', {
-      value: { registerTool: async tool => { window.registeredTools.push(tool); } },
-    });
-  });
+  await page.addInitScript(stubModelContext);
   await page.reload();
   await page.waitForFunction(() => window.registeredTools.length === 1);
   const result = await page.evaluate(async () => {
@@ -1085,12 +1077,7 @@ test('the Ozzit WebMCP lookup retries the reference after a failed load', async 
   let failures = 1;
   await page.route('**/assets/ozzit-function-reference-*.json', route =>
     failures-- > 0 ? route.fulfill({ status: 503, body: '' }) : route.continue());
-  await page.addInitScript(() => {
-    window.registeredTools = [];
-    Object.defineProperty(document, 'modelContext', {
-      value: { registerTool: async tool => { window.registeredTools.push(tool); } },
-    });
-  });
+  await page.addInitScript(stubModelContext);
   await page.goto('/tools/ozzit/functions/financial/');
   await page.waitForFunction(() => window.registeredTools.length === 1);
   const result = await page.evaluate(async () => {

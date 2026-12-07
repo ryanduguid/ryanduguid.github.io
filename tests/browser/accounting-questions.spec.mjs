@@ -339,11 +339,16 @@ test('calculators show working, invalidate edited results and reject empty input
   await expect(form.getByLabel('Amount (AUD)')).toBeFocused();
 });
 
-test('cash scenario exports delayed receipts and reports the funding gap offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/cash/');
-  const form = page.locator('#cash form');
+async function openOffline(page, context, slug) {
+  await page.goto(`/tools/business-calculators/${slug}/`);
+  const form = page.locator(`#${slug} form`);
   await waitForCalculator(form);
   await context.setOffline(true);
+  return form;
+}
+
+test('cash scenario exports delayed receipts and reports the funding gap offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'cash');
   await form.getByLabel('First day of week 1').fill('2026-09-28');
   await form.getByLabel('Opening bank balance (AUD)').fill('200');
   await form.getByLabel('Minimum cash buffer (AUD)').fill('100');
@@ -411,10 +416,7 @@ test('a calculator whose modules arrive late works offline once its form is read
     await new Promise((resolve) => setTimeout(resolve, 1000));
     await route.continue();
   });
-  await page.goto('/tools/business-calculators/gst/');
-  const form = page.locator('#gst form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'gst');
   await form.getByLabel('Amount (AUD)').fill('110');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('GST: $10.00');
@@ -538,10 +540,7 @@ test('hire purchase totals interest by income year and sets out the journal', as
 });
 
 test('the AASB 16 lease page works IFRS 16 Example 13 and hides the comparison once it is turned off', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/lease/');
-  const form = page.locator('#lease form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'lease');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('table[data-results="comparison"] tbody tr').last()).toHaveText('Tax value left at the end$0.00$8,882.68$8,882.68');
   await form.getByLabel('Regular lease payment, excluding GST you can claim (AUD)').fill('50000');
@@ -580,10 +579,7 @@ test('CGT concessions give Janet’s 40% interest the 15-year exemption and refu
 });
 
 test('Division 7A takes the chosen year’s rate from the table and works the repayment offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/div7a/');
-  const form = page.locator('#div7a form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'div7a');
   await form.getByLabel('Income year (benchmark rate)').selectOption('2023-24');
   await form.getByLabel('Loan not repaid at the end of the previous income year (AUD)').fill('250000');
   await form.getByLabel('Remaining term (whole years)').fill('7');
@@ -669,10 +665,7 @@ test('Division 7A schedule lists each year, stops at a shortfall and refuses an 
 });
 
 test('ETP withholding takes the date of birth and works both caps offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/termination-payment/');
-  const form = page.locator('#termination-payment form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'termination-payment');
   await form.getByLabel('Genuine redundancy or early retirement scheme payment, before its tax-free part (AUD)').fill('0');
   await form.getByLabel('Completed years of service').fill('0');
   await form.locator('[name="non-excluded"]').fill('120000');
@@ -691,10 +684,7 @@ test('ETP withholding takes the date of birth and works both caps offline', asyn
 });
 
 test('FBT car works the operating cost method at the Type 2 gross-up offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fbt-car/');
-  const form = page.locator('#fbt-car form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fbt-car');
   await form.getByLabel('Operating cost, elected, with log book records').check();
   await form.getByLabel('Cost price, including GST, dealer delivery and accessories fitted at purchase (AUD)').fill('50000');
   await form.getByLabel('Days used or available for private use').fill('365');
@@ -715,10 +705,7 @@ test('FBT car works the operating cost method at the Type 2 gross-up offline', a
 });
 
 test('FBT property values goods bought for the business and takes the in-house reduction offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fbt-property/');
-  const form = page.locator('#fbt-property form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fbt-property');
   await form.getByLabel('In-house goods you buy for the business').check();
   await form.getByLabel('Price rules only').fill('500');
   await form.getByLabel('Notional value: what the employee').fill('750');
@@ -739,10 +726,7 @@ test('FBT property values goods bought for the business and takes the in-house r
 });
 
 test('FBT expense payment refuses the otherwise deductible rule in-house, then works the guide’s petroleum offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fbt-expense-payment/');
-  const form = page.locator('#fbt-expense-payment form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fbt-expense-payment');
   await form.getByLabel('In-house goods the seller bought for its business').check();
   await form.getByLabel('Employee’s expenditure before any reimbursement (AUD)').fill('1000');
   await form.getByLabel('Your payment or reimbursement of it (AUD)').fill('250');
@@ -764,10 +748,7 @@ test('FBT expense payment refuses the otherwise deductible rule in-house, then w
 });
 
 test('FBT car exempts an eligible electric car and keeps its value reportable offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fbt-car/');
-  const form = page.locator('#fbt-car form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fbt-car');
   await form.getByLabel('Battery electric').check();
   await form.getByLabel('Electric cars only: first day held and used').fill('2026-07-01');
   await form.getByLabel('Electric cars only: first retail sale').fill('2026-07-01');
@@ -818,10 +799,7 @@ test('fixed fee takes its rounding step from a radio and shows one payment for o
 });
 
 test('PCG 2021/4 refuses a failed gateway and scores case study 7 on all 3 factors offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/pcg-2021-4/');
-  const form = page.locator('#pcg-2021-4 form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'pcg-2021-4');
   const gateway2 = form.getByRole('group', { name: 'Gateway 2: is the arrangement free of high-risk features, as paragraphs 47 to 63 describe?' });
   await gateway2.getByLabel('No').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -843,10 +821,7 @@ test('PCG 2021/4 refuses a failed gateway and scores case study 7 on all 3 facto
 // PCG 2021/4 case study 2: Donald returns $480,000, a company $320,000 and an adult beneficiary $80,000 of the
 // service trust's income; the guideline's tax is $186,667, $83,200 and $16,467, 32.54% in all.
 test('PCG 2021/4 allocation works case study 2 and refuses a recipient it cannot tax offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/pcg-2021-4-allocation/');
-  const form = page.locator('#pcg-2021-4-allocation form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'pcg-2021-4-allocation');
   await form.getByLabel('IPP firm income', { exact: true }).fill('480000');
   await form.getByLabel('Associate 1 firm income', { exact: true }).fill('320000');
   await form.getByRole('group', { name: 'Who associate 2 is' }).getByLabel('Individual').check();
@@ -866,10 +841,7 @@ test('PCG 2021/4 allocation works case study 2 and refuses a recipient it cannot
 });
 
 test('GIC payment plan works a weekly plan and one past the published rates offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/gic-payment-plan/');
-  const form = page.locator('#gic-payment-plan form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'gic-payment-plan');
   await form.getByLabel('Tax debt on the plan’s first day (AUD)').fill('1000000');
   await form.getByLabel('Date of the first instalment').fill('2026-09-30');
   await form.getByLabel('Number of equal instalments').fill('2');
@@ -893,10 +865,7 @@ test('GIC payment plan works a weekly plan and one past the published rates offl
 });
 
 test('SGC page works a Payday Super charge, an old-law quarter and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/sgc-payday/');
-  const form = page.locator('#sgc-payday form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'sgc-payday');
   // Part paid late after an ATO-initiated assessment, disclosed on day 29: 60% less 40 points.
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');
   await form.getByLabel('Qualifying earnings (AUD)').fill('6500');
@@ -936,10 +905,7 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
 });
 
 test('franking account page works EKW Ltd’s example, shows the ledger and refuses a private company without its income tax offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/franking-account/');
-  const form = page.locator('#franking-account form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'franking-account');
   // EKW Ltd, the ATO's example 4, is the form's default.
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Franking tax payable (label E), due 31 July 2026: $80,000.00.');
@@ -955,10 +921,7 @@ test('franking account page works EKW Ltd’s example, shows the ledger and refu
 });
 
 test('franking account page rolls a late refund and its additional deficit tax into the next year offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/franking-account/');
-  const form = page.locator('#franking-account form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'franking-account');
   const field = (name) => form.locator(`[name="${name}"]`);
   const calc = form.getByRole('button', { name: 'Calculate', exact: true });
   const output = form.locator('output');
@@ -989,10 +952,7 @@ test('franking account page rolls a late refund and its additional deficit tax i
 });
 
 test('unused leave page works Schedule 7’s example, a no-TFN payment and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/unused-leave/');
-  const form = page.locator('#unused-leave form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'unused-leave');
   // Norman, Schedule 7's example, is the form's default.
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Total to withhold from the leave: $6,786.00.');
@@ -1008,10 +968,7 @@ test('unused leave page works Schedule 7’s example, a no-TFN payment and a ref
 
 // The ATO's Peter and Fiona and Max in 2024-25, the accounting column beside them, and a loan first drawn after the year.
 test('borrowing expenses page works its example, the accounting column and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/borrowing-expenses/');
-  const form = page.locator('#borrowing-expenses form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'borrowing-expenses');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Section 25-25 amount for 2024-25: $591.36.');
   await expect(form.locator('table[data-results="loans"] tbody tr')).toHaveCount(12);
@@ -1026,10 +983,7 @@ test('borrowing expenses page works its example, the accounting column and a ref
 });
 
 test('borrowing expenses page nets same-lender fees paid and received offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/borrowing-expenses/');
-  const form = page.locator('#borrowing-expenses form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'borrowing-expenses');
   await form.locator('[name="repaid-1"]').fill('2023-03-15');
   await form.locator('[name="expenses-2"]').fill('900');
   await form.locator('[name="start-2"]').fill('2023-03-15');
@@ -1066,10 +1020,7 @@ test('borrowing expenses page nets same-lender fees paid and received offline', 
 // The fuel tax credit page's example, its second line by the cost and average price (PCG 2016/2 Method 1), and fuel
 // acquired after the last rate the page holds.
 test('fuel tax credit page works its example, a line from its cost and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fuel-tax-credits/');
-  const form = page.locator('#fuel-tax-credits form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fuel-tax-credits');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Label 7D on the BAS, in whole dollars: $3,204.00.');
   await form.locator('[name="quantity-2"]').fill('');
@@ -1087,10 +1038,7 @@ test('fuel tax credit page works its example, a line from its cost and a refusal
 // The depreciation pools page's 3 worksheets: John's printer (the example), Loretta's small business pool, example 29's
 // capital works and works begun before 16 September 1987, which the page refuses.
 test('depreciation pools page works each worksheet and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/depreciation-pools/');
-  const form = page.locator('#depreciation-pools form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'depreciation-pools');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Decline in value, the deduction: $1,986.38.');
   await form.getByLabel('A general small business pool').check();
@@ -1110,10 +1058,7 @@ test('depreciation pools page works each worksheet and a refusal offline', async
 // The luxury car tax page's example (the ATO's Matty Bee Motors and Jimmy's Mustang), a refund line whose fields
 // show only once chosen, and an adjustment without the year of its sale.
 test('luxury car tax page works its example, a refund and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/luxury-car-tax/');
-  const form = page.locator('#luxury-car-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'luxury-car-tax');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Label 1E on the BAS, in whole dollars: $2,157.00.');
   await expect(form.locator('output')).toContainText('Luxury car tax on importations, paid to the Department of Home Affairs: $6,207.30.');
@@ -1156,10 +1101,7 @@ test('rental property page works the guide’s Example 33, lists each deduction 
 // The super lump sum tax page's example (Schedule 12's Chloe), the member's fields that hide for a
 // death benefit, a preservation age case that asks for the low rate cap, and a refusal.
 test('super lump sum tax page works its example, a death benefit and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/super-benefit-tax/');
-  const form = page.locator('#super-benefit-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'super-benefit-tax');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Most income tax on the lump sum, before Medicare levy: $12,000.00.');
   await form.locator('[name="recipient"]').selectOption('non_dependant');
@@ -1182,10 +1124,7 @@ test('super lump sum tax page works its example, a death benefit and a refusal o
 // The same page's other calculations: Schedule 12 withholding on its example (Chloe, $13,600), a roll-over's
 // fields, and a departing Australia superannuation payment ($5,950, or $11,050 at the working holiday maker rate).
 test('super lump sum page works withholding and DASP tax offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/super-benefit-tax/');
-  const form = page.locator('#super-benefit-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'super-benefit-tax');
   await expect(form.locator('[name="tfn"]')).toBeHidden();
   await form.locator('[name="calc"][value="withholding"]').check();
   await expect(form.locator('[name="tfn"]')).toBeVisible();
@@ -1207,10 +1146,7 @@ test('super lump sum page works withholding and DASP tax offline', async ({ page
 // The ATO's Company V is the form's default; Company F is refundable, and a clawback leaving under $20,000 is refused.
 // The form opens on a casual's week; overtime then leaves ordinary time earnings, and a quarterly payday changes the note.
 test('casual and overtime pay page works its example, annual leave loading and refuses a casual on leave offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/casual-overtime/');
-  const form = page.locator('#casual-overtime form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'casual-overtime');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Super guarantee at 12% of qualifying earnings: $162.00.');
   await expect(form.locator('output')).toContainText('Gross pay: $1,507.50.');
@@ -1233,10 +1169,7 @@ test('casual and overtime pay page works its example, annual leave loading and r
 
 // The form's default has section 12(3) apply; a right to delegate takes it away and leaves the GST registration note.
 test('contractor against employee page works its example, drops section 12(3) on a right to delegate offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/contractor-employee/');
-  const form = page.locator('#contractor-employee form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'contractor-employee');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Cost to the business: employee less contractor: -$23,397.60.');
   await expect(form.locator('output')).toContainText('Contractor: super guarantee under section 12(3), at 12% of the labour part: $15,321.60.');
@@ -1248,10 +1181,7 @@ test('contractor against employee page works its example, drops section 12(3) on
 });
 
 test('R&D tax offset page works Company V, a refundable offset and refuses a clawback under the threshold offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/rd-tax-offset/');
-  const form = page.locator('#rd-tax-offset form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'rd-tax-offset');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Tax offset, non-refundable: $1,650,000.00.');
   await expect(form.locator('output')).toContainText('Included in assessable income in the present year, over 30%: $1,265,000.00.');
@@ -1273,10 +1203,7 @@ test('R&D tax offset page works Company V, a refundable offset and refuses a cla
 // Fortnightly pay from 2 July 2026 is the form's default; weekly pay to Christmas takes the earliest possible dates,
 // and a first payday after the quarter's first week is refused.
 test('Payday Super cashflow page works a fortnightly quarter, a December quarter and refuses a late first payday offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/payday-cashflow/');
-  const form = page.locator('#payday-cashflow form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'payday-cashflow');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Peak extra working capital: $8,400.00.');
   await expect(form.locator('output')).toContainText('Payday 30 July 2026: $1,200.00, fund must receive it by: Tuesday 11 August 2026, 78 days before the quarterly date.');
@@ -1296,10 +1223,7 @@ test('Payday Super cashflow page works a fortnightly quarter, a December quarter
 // GSTR 2013/1 example 2 is the form's default; a GST-free line makes it mixed, the download is the invoice itself,
 // and $1,000 without the recipient is refused.
 test('tax invoice page works GSTR 2013/1 example 2, a mixed invoice and its download, and refuses $1,000 without the recipient offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/tax-invoice/');
-  const form = page.locator('#tax-invoice form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'tax-invoice');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('GST: $17.00.');
   await expect(form.locator('table[data-results="checks"] tbody tr')).toHaveCount(7);
@@ -1329,10 +1253,7 @@ test('tax invoice page works GSTR 2013/1 example 2, a mixed invoice and its down
 
 // The SMSF example is the form's default; a wholly pension phase fund is refunded, and a part dollar is refused.
 test('SMSF tax page works its example, a refund and refuses cents in a whole dollar field offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/smsf-tax/');
-  const form = page.locator('#smsf-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'smsf-tax');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Amount due (S): $16,559.00.');
   await form.locator('[name="contributions"]').fill('0');
@@ -1348,10 +1269,7 @@ test('SMSF tax page works its example, a refund and refuses cents in a whole dol
 
 // The trading stock example is the form's default; within $5,000 the choice gives nil.
 test('trading stock page works its example and the small business choice offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/trading-stock/');
-  const form = page.locator('#trading-stock form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'trading-stock');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Deduction for the decrease (section 70-35(3)): $6,000.00.');
   await form.locator('[name="opening"]').fill('36000');
@@ -1362,10 +1280,7 @@ test('trading stock page works its example and the small business choice offline
 
 // The crypto CGT example is the form's default, the ATO's swap; Coin A bought on 5 July 2025 is discounted from 6 July 2026.
 test('crypto CGT page works its swap example and the 12-month day count offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/crypto-cgt/');
-  const form = page.locator('#crypto-cgt form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'crypto-cgt');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Net capital gain: $3,000.00.');
   await form.locator('[name="year"]').selectOption('2026-27');
@@ -1379,10 +1294,7 @@ test('crypto CGT page works its swap example and the 12-month day count offline'
 
 // The prepaid expenses example is the form's default; a small business entity takes the 12-month rule.
 test('prepaid expenses page apportions its example and applies the 12-month rule offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/prepayments/');
-  const form = page.locator('#prepayments form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'prepayments');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Deduction in 2025-26: $8,021.92.');
   await form.locator('[name="taxpayer"]').selectOption('small_business_entity');
@@ -1392,10 +1304,7 @@ test('prepaid expenses page apportions its example and applies the 12-month rule
 
 // The alcohol excise example is the form's default; 31 January 2027 is the last published rate day.
 test('alcohol excise page works its example and the last published rate day without remission offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/alcohol-excise/');
-  const form = page.locator('#alcohol-excise form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'alcohol-excise');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Net duty payable: $7,918.67.');
   await form.locator('[name="date-1"]').fill('2027-01-31');
@@ -1406,10 +1315,7 @@ test('alcohol excise page works its example and the last published rate day with
 
 // The motor vehicle duty example is the form's default; a Victorian green car pays the concessional rate.
 test('motor vehicle duty page works its example and a Victorian green car offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/motor-vehicle-duty/');
-  const form = page.locator('#motor-vehicle-duty form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'motor-vehicle-duty');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Motor vehicle duty: $1,600.00.');
   await form.locator('[name="jurisdiction"]').selectOption('vic');
@@ -1421,10 +1327,7 @@ test('motor vehicle duty page works its example and a Victorian green car offlin
 
 // The insurance duty example is the form's default; South Australia charges 11%.
 test('insurance duty page works its example and South Australia offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/insurance-duty/');
-  const form = page.locator('#insurance-duty form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'insurance-duty');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Insurance duty: $100.00.');
   await form.locator('[name="class"]').selectOption('sa/general');
@@ -1434,10 +1337,7 @@ test('insurance duty page works its example and South Australia offline', async 
 
 // The Victorian property taxes example is the form's default; windfall gains tax reads the titles.
 test('Victorian property taxes page works its example and windfall gains tax offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/vic-property-taxes/');
-  const form = page.locator('#vic-property-taxes form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'vic-property-taxes');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('2026 vacant residential land tax: $8,000.00.');
   await form.locator('[name="tax"][value="windfall_gains"]').check();
@@ -1447,10 +1347,7 @@ test('Victorian property taxes page works its example and windfall gains tax off
 
 // GSTR 2000/24's Bill is the form's default; the bad debt worksheet shows its own fields and the conditions table.
 test('GST adjustments page works Bill, a recipient bad debt and refuses a margin scheme debt offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/gst-adjustments/');
-  const form = page.locator('#gst-adjustments form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'gst-adjustments');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Increasing adjustment: $90.00.');
   await form.getByLabel('A bad debt (Division 21)').check();
@@ -1470,10 +1367,7 @@ test('GST adjustments page works Bill, a recipient bad debt and refuses a margin
 
 // The form opens on 3 items at 30%; a fourth item and a business combination change the result.
 test('Deferred tax page works its example, a further item and refuses a business combination offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/deferred-tax/');
-  const form = page.locator('#deferred-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'deferred-tax');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Income tax expense: $31,200.00.');
   await expect(form.locator('table[data-results="differences"] tbody tr')).toHaveCount(3);
@@ -1493,10 +1387,7 @@ test('Deferred tax page works its example, a further item and refuses a business
 // The form opens on a gain streamed to Alex and franked distributions to Bea Pty Ltd, the rest the trustee's at 45%;
 // a third beneficiary takes the rest, and entitlements above the trust's income are refused.
 test('Trust streaming page works its example, a third beneficiary and refuses entitlements above income offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/trust-streaming/');
-  const form = page.locator('#trust-streaming form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'trust-streaming');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Trustee’s income tax after the offset (before the Medicare levy): $20,142.86.');
   await expect(form.locator('table[data-results="beneficiaries"] tbody tr')).toHaveCount(3);
@@ -1513,10 +1404,7 @@ test('Trust streaming page works its example, a third beneficiary and refuses en
 // The return opens on a taxable employer's 4 benefits; a rebatable employer gets the s 65J rebate, contributions above the
 // gross taxable value are refused, and the quarter's varied instalment is 3 quarters of the estimate less earlier instalments.
 test('FBT return page works its example, the rebate, refuses inconsistent amounts and varies an instalment offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/fbt-return/');
-  const form = page.locator('#fbt-return form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'fbt-return');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Item 19, amount of tax payable: $18,735.61.');
   await form.locator('[name="kind"]').selectOption('rebatable');
@@ -1534,10 +1422,7 @@ test('FBT return page works its example, the rebate, refuses inconsistent amount
 
 // Veronica's fortnightly pension: $2 withheld with a tax file number and the threshold, $517 (47%) without one.
 test('super lump sum page works Schedule 13 income stream withholding offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/super-benefit-tax/');
-  const form = page.locator('#super-benefit-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'super-benefit-tax');
   await expect(form.locator('[name="stream-period"]')).toBeHidden();
   await form.locator('[name="calc"][value="stream"]').check();
   await expect(form.locator('[name="stream-period"]')).toBeVisible();
@@ -1551,10 +1436,7 @@ test('super lump sum page works Schedule 13 income stream withholding offline', 
 
 // The ATO's Fiona writes her $6,800 computer off at 80%; Daryl's $40,000 ute at 40% goes to the pool.
 test('Instant asset write-off page works Fiona and Daryl and refuses a budget day offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/instant-asset-write-off/');
-  const form = page.locator('#instant-asset-write-off form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'instant-asset-write-off');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Instant asset write-off deduction: $5,440.00.');
   for (const [field, value] of [['acquired', '2025-07-28'], ['used', '2025-07-28'], ['cost', '40000'], ['use', '40']]) {
@@ -1572,10 +1454,7 @@ test('Instant asset write-off page works Fiona and Daryl and refuses a budget da
 // The form opens on 3 lines; dropping the unvested line leaves only current provisions, and 10 hours of
 // short-term annual leave at $38 with the line's 40% probability adds $152.
 test('Leave provisions page works its example, drops a blank line and adds a short-term line offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/leave-provisions/');
-  const form = page.locator('#leave-provisions form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'leave-provisions');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Total leave provisions: $28,882.49.');
   await form.locator('[name="line-3-label"]').fill('');
@@ -1594,10 +1473,7 @@ test('Leave provisions page works its example, drops a blank line and adds a sho
 });
 
 test('ATO penalties and interest page works GIC by quarter, a failure to lodge penalty and refuses remission offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/ato-penalties-interest/');
-  const form = page.locator('#ato-penalties-interest form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'ato-penalties-interest');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('GIC to 30 June 2026: $676.86.');
   const working = form.locator('table[data-results="working"]');
@@ -1618,10 +1494,7 @@ test('ATO penalties and interest page works GIC by quarter, a failure to lodge p
 // The ATO's rebate table for 2026-27 (QC22758) is the form's default; the average wholesale price method is
 // refused for wine that is not grape wine (section 9-30).
 test('wine equalisation tax page works the ATO’s rebate table, shows each dealing and refuses the average method for other wine offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/wine-equalisation-tax/');
-  const form = page.locator('#wine-equalisation-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'wine-equalisation-tax');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Label 1C, WET payable, in whole dollars: $11,890.00.');
   await expect(form.locator('output')).toContainText('Label 1D, WET refundable, in whole dollars: $16,240.00.');
@@ -1642,10 +1515,7 @@ test('wine equalisation tax page works the ATO’s rebate table, shows each deal
 // Western Australia's Anastasia (serious misconduct after 12 years and 1 month: the 8 2/3 weeks accrued), the same
 // service still employed, and the Northern Territory death under 10 years the page refuses.
 test('long service leave page works a Western Australian example, the leave still to come and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/long-service-leave/');
-  const form = page.locator('#long-service-leave form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'long-service-leave');
   await form.getByLabel('Western Australia', { exact: true }).check();
   await form.getByLabel('First day of service').fill('2014-01-01');
   await form.getByLabel('Last day of employment, or the day to work it out at').fill('2026-01-31');
@@ -1671,10 +1541,7 @@ test('long service leave page works a Western Australian example, the leave stil
 // ReturnToWorkSA's example 1 ($450,000 at 2%: a $9,000 base premium less the 5% discount), then a Queensland
 // policy renewed from before 1 July 2026, whose rate only WorkCover Queensland sets, refused.
 test('workers compensation page works a South Australian example and refuses a renewed Queensland policy offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/workers-compensation/');
-  const form = page.locator('#workers-compensation form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'workers-compensation');
   await form.getByLabel('South Australia', { exact: true }).check();
   await form.getByLabel('Estimated wages for the policy period').fill('450000');
   await form.getByLabel('Industry or premium rate from your insurer').fill('2');
@@ -1693,10 +1560,7 @@ test('workers compensation page works a South Australian example and refuses a r
 // GemCo found him through his website; equal thirds are this test's figures. Then an agent paid 75% commission,
 // whom section 87-40 may cover, is refused.
 test('PSI rules checker works TR 2022/3 example 22 and refuses an agent it cannot assess offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/psi-determination/');
-  const form = page.locator('#psi-determination form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'psi-determination');
   for (const [payer, amount] of [[1, '30000'], [2, '30000'], [3, '30000']]) {
     await form.getByLabel(`PSI from payer ${payer} (AUD)`, { exact: true }).fill(amount);
   }
@@ -1864,10 +1728,7 @@ test('transfer duty takes a first home buyer chosen by keyboard and says where t
 // ATO, Allocating franking credits, example 2: Dillmore Manufacture's $52 million year sets a 30% rate
 // for franking a $100,000 distribution, whatever this year's 25% rate; the exact credit is $42,857.14.
 test('company tax and franking works Dillmore Manufacture offline and refuses impossible passive income', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/company-tax/');
-  const form = page.locator('#company-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'company-tax');
   for (const [label, amount] of [['Aggregated turnover for the year (AUD)', '45000000'],
     ['Assessable income for the year (AUD)', '45000000'], ['Base rate entity passive income in it, franking credits included (AUD)', '0'],
     ['Taxable income for the year (AUD)', '4500000'], ['Previous year’s aggregated turnover (AUD)', '52000000'],
@@ -1890,10 +1751,7 @@ test('company tax and franking works Dillmore Manufacture offline and refuses im
 });
 
 test('salary against dividends works a 30% company in 2021-22 and Division 293 offline and refuses unpaid super', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/salary-dividend/');
-  const form = page.locator('#salary-dividend form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'salary-dividend');
   const fill = async (profit, salary) => {
     await form.getByLabel('Company profit before the owner’s salary and super (AUD)', { exact: true }).fill(profit);
     await form.getByLabel('Salary paid to the owner (AUD)', { exact: true }).fill(salary);
@@ -1919,10 +1777,7 @@ test('salary against dividends works a 30% company in 2021-22 and Division 293 o
 // Sole trader against company: a 30% company in 2021-22 paying everything out as dividends with no
 // offset gives equal totals; taking out more than the profit after company tax is refused.
 test('sole trader against company works a 2021-22 payout offline and refuses an unpaid dividend', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/sole-trader-company/');
-  const form = page.locator('#sole-trader-company form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'sole-trader-company');
   const fill = async (profit, takenOut, salary) => {
     await form.getByLabel('Business profit before the owner’s pay (AUD)', { exact: true }).fill(profit);
     await form.getByLabel('Amount the owner takes out (AUD)', { exact: true }).fill(takenOut);
@@ -1945,10 +1800,7 @@ test('sole trader against company works a 2021-22 payout offline and refuses an 
 // GSTR 2006/8 Example 14: a GST-exclusive price of $96,364 on land acquired for $60,000 comes to $100,000.40
 // GST-inclusive, a margin of $40,000.40 and GST of $3,636.40; a sale to an associate is refused.
 test('GST margin scheme works GSTR 2006/8 Example 14 offline and refuses a sale to an associate', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/gst-margin-scheme/');
-  const form = page.locator('#gst-margin-scheme form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'gst-margin-scheme');
   await form.getByLabel('Price for the sale (AUD)', { exact: true }).fill('96364');
   await form.getByRole('group', { name: 'Does the price include GST?' }).getByLabel('No, GST-exclusive', { exact: true }).check();
   await form.getByLabel('Consideration or approved valuation for the whole (AUD)', { exact: true }).fill('60000');
@@ -1966,10 +1818,7 @@ test('GST margin scheme works GSTR 2006/8 Example 14 offline and refuses a sale 
 });
 
 test('GST margin scheme refuses the wrong valuation date and accepts the earlier GST application date offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/gst-margin-scheme/');
-  const form = page.locator('#gst-margin-scheme form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'gst-margin-scheme');
   await form.getByRole('radio', { name: /^Acquired, or contracted for, before 1 July 2000/ }).check();
   await form.getByRole('radio', { name: 'An approved valuation (held since before 1 July 2000)', exact: true }).check();
   await form.getByLabel('Price for the sale (AUD)', { exact: true }).fill('660000');
@@ -2001,10 +1850,7 @@ test('GST margin scheme refuses the wrong valuation date and accepts the earlier
 // SRO Victoria's Clara: a fixed trust holding $1,000,000 of land, half for absentee beneficiaries, pays
 // $20,000 of absentee owner surcharge; at 50% foreign it is not a foreign purchaser for duty.
 test('foreign purchaser surcharges work SRO Victoria’s fixed trust offline and refuse an exemption', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/foreign-surcharge/');
-  const form = page.locator('#foreign-surcharge form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'foreign-surcharge');
   await form.getByLabel('Victoria', { exact: true }).check();
   await form.getByLabel('The trustee of a fixed or unit trust', { exact: true }).check();
   await form.getByLabel('Land value for land tax: all the buyer’s taxable land in the state or territory, their share only (whole dollars)',
@@ -2027,10 +1873,7 @@ test('foreign purchaser surcharges work SRO Victoria’s fixed trust offline and
 });
 
 test('foreign purchaser surcharges add the FIRB fee, compare every state offline and hide the comparison off residential land', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/foreign-surcharge/');
-  const form = page.locator('#foreign-surcharge form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'foreign-surcharge');
   await form.getByLabel('An established dwelling, generally banned to 30 June 2029', { exact: true }).check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   const output = form.locator('output');
@@ -2066,10 +1909,7 @@ test('foreign purchaser surcharges add the FIRB fee, compare every state offline
 // Business Victoria lists Melbourne Cup Day, Tuesday 3 November 2026, for all of Victoria; the WA
 // Government's page lists no such day, so the same dates give 1 business day in Victoria and 2 in WA.
 test('business days skip Melbourne Cup Day and the Grand Final holiday offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/business-days/');
-  const form = page.locator('#business-days form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'business-days');
   await form.getByLabel('Victoria', { exact: true }).check();
   await form.getByLabel('Start date', { exact: true }).fill('2026-11-02');
   await form.getByLabel('End date, to count between 2 dates', { exact: true }).fill('2026-11-04');
@@ -2095,10 +1935,7 @@ test('business days skip Melbourne Cup Day and the Grand Final holiday offline',
 // The first home owner grant page: its New South Wales example, Western Australia's northern cap
 // once its location is chosen, with the duty beside it, and the refusal when a fact is not stated.
 test('first home owner grant page works its example, a northern WA home and a refusal offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/first-home-owner-grant/');
-  const form = page.locator('#first-home-owner-grant form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'first-home-owner-grant');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('First home owner grant: $10,000.00.');
   await expect(form.locator('output')).toContainText('General transfer duty on the same value: $21,187.00.');
@@ -2240,10 +2077,7 @@ for (const route of ['/tools/accounting-questions/', '/tools/accounting-question
 // The month after a due date of 30 November 2026 starts on 1 December, so it runs to 31 December
 // (Acts Interpretation Act 1901 s 2G(1)); a payment after a Sunday month end and by the Wednesday is refused.
 test('ASIC fees page counts the late fee month from the day after the due date and refuses a weekend boundary offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/asic-fees/');
-  const form = page.locator('#asic-fees form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'asic-fees');
   const output = form.locator('output');
   await form.locator('[name="fee"]').selectOption('late-lodgement');
   await form.locator('[name="due"]').fill('2026-11-30');
@@ -2271,10 +2105,7 @@ test('ASIC fees page counts the late fee month from the day after the due date a
 });
 
 test('objection deadline takes the later of an amended assessment’s 2 dates offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/objection-deadline/');
-  const form = page.locator('#objection-deadline form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'objection-deadline');
   await form.getByLabel('Amended income tax assessment', { exact: true }).check();
   await form.getByLabel('No: 4 years').check();
   await form.getByLabel('Day notice of the decision was given or served').fill('2028-10-02');
@@ -2304,10 +2135,7 @@ test('objection deadline takes the later of an amended assessment’s 2 dates of
 });
 
 test('a varied PAYG instalment rate gives the instalment and its credit offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/payg-instalments/');
-  const form = page.locator('#payg-instalments form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'payg-instalments');
   await form.getByLabel('Option 2, varied: a rate from your estimates for the year').check();
   await form.getByLabel('Varying only: estimated tax on instalment income for the year, T8 (AUD)').fill('10125');
   await form.getByLabel('Varied rate only: estimated instalment income for the year (AUD)').fill('82480');
@@ -2335,10 +2163,7 @@ test('a varied PAYG instalment rate gives the instalment and its credit offline'
 });
 
 test('land tax adds the ACT fixed charge and names the band it applied, offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/land-tax/');
-  const form = page.locator('#land-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'land-tax');
   await form.getByLabel('Australian Capital Territory', { exact: true }).check();
   await form.getByLabel('Total taxable land value (whole dollars)').fill('600000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -2349,10 +2174,7 @@ test('land tax adds the ACT fixed charge and names the band it applied, offline'
 });
 
 test('land tax adds a foreign owner surcharge and MRIT from the radios and checkbox, offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/land-tax/');
-  const form = page.locator('#land-tax form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'land-tax');
   const text = () => form.locator('output').evaluate((element) => element.textContent);
   // Revenue NSW's surcharge land tax example 1.
   await form.getByLabel('Yes', { exact: true }).check();
@@ -2416,10 +2238,7 @@ test('payroll tax reconciliation allows clearing periodic tax', async ({ page })
 });
 
 test('thin capitalisation financial and ADI exercises nested fieldsets across classes and tests offline', async ({ page, context }) => {
-  await page.goto('/tools/business-calculators/thin-capitalisation-financial-adi/');
-  const form = page.locator('#thin-capitalisation-financial-adi form');
-  await waitForCalculator(form);
-  await context.setOffline(true);
+  const form = await openOffline(page, context, 'thin-capitalisation-financial-adi');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Debt deductions disallowed: $100,000.00.');
 
