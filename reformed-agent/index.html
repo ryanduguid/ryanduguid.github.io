@@ -627,27 +627,27 @@ if ($LASTEXITCODE -eq 0 -and (Select-String SHA256SUMS -Pattern "^$hash  hermes-
           <section id="faq" class="faq">
             <h2>Common questions</h2>
             <p>Answers below summarise the published v0.22.0 runtime, migration and licence boundaries recorded in the repository.</p>
-            <details>
+            <details class="question">
               <summary><h3>Does Reformed Agent require Python or Node.js?</h3></summary>
               <p>No. Reformed Agent installs as a standalone Rust executable with no Python or Node.js runtime. Tools that invoke an external program, such as FFmpeg for video or npx for some MCP servers, still require that external program on PATH.</p>
             </details>
-            <details>
+            <details class="question">
               <summary><h3>How does Reformed Agent relate to Hermes Agent and Hermes Agent Ultra?</h3></summary>
               <p>Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.</p>
             </details>
-            <details>
+            <details class="question">
               <summary><h3>Which command names does Reformed Agent v0.22.0 install?</h3></summary>
               <p>Release v0.22.0 keeps Ultra's binary names, hermes-agent-ultra and hermes-ultra, and its default home directory ~/.hermes-agent-ultra, leaving any upstream hermes command untouched. The Windows v0.22.0 ZIP archive contains a single hermes.exe executable.</p>
             </details>
-            <details>
+            <details class="question">
               <summary><h3>Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?</h3></summary>
               <p>Yes. Run hermes-ultra migrate for Hermes Agent, hermes-ultra import-agent claude-code or codex for Claude Code and Codex, or hermes-ultra claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials.</p>
             </details>
-            <details>
+            <details class="question">
               <summary><h3>How do I verify a Reformed Agent download before running it?</h3></summary>
               <p>Both install.sh and scripts/install.ps1 verify downloads against SHA256SUMS and check cosign signatures when cosign is on PATH. Set HERMES_REQUIRE_SIGNATURE=true to enforce signature verification, or run gh attestation verify against yungSNAT/reformed-agent.</p>
             </details>
-            <details>
+            <details class="question">
               <summary><h3>What licence covers Reformed Agent?</h3></summary>
               <p>The MIT License in the repository LICENSE file covers contributions made in the fork after it diverged from upstream. Upstream-authored code, assets and documentation retain their own upstream terms recorded in NOTICE and UPSTREAM_ATTRIBUTION.md.</p>
             </details>
