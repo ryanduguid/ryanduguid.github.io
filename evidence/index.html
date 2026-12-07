@@ -61,7 +61,6 @@
         <nav class="article-toc contents-nav" aria-label="On this page">
           <p>On this page</p>
           <a href="#results-you-can-check">Results you can check</a>
-          <a href="#worked-example-verification-matrix">Worked-example verification matrix</a>
           <a href="#quarter-close-to-forecast">From monthly close to a cash forecast</a>
           <a href="#accepted-upstream-work">Accepted upstream work</a>
           <a href="#identity-and-credentials">Identity and credentials</a>
@@ -83,10 +82,7 @@
               <li><strong>Payday Super.</strong> For wages paid on 30 July 2026, <code>payday-super-check</code> 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The <a href="https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super">ATO’s worked example</a> gives the same date on the usual 7 business day path. Run and read 5 November 2026.</li>
               <li><strong>MCP tools.</strong> Aus Accounting MCP 0.14.0, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.0.0 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added <code>find_citing_provisions</code> and <code>itr_label</code>. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added <code>validate_bsb_format</code> and <code>validate_account_number_format</code>. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including <code>get_reviewed_rate</code>, <code>validate_abn</code> and <code>validate_acn</code>.</li>
             </ul>
-          </section>
-
-          <section aria-labelledby="worked-example-verification-matrix">
-            <h2 id="worked-example-verification-matrix">Worked-example verification matrix</h2>
+            <h3 id="worked-example-verification-matrix">Worked-example verification matrix</h3>
             <p>The table below lists official ATO and State Revenue Office worked examples reproduced by executable automated tests in this repository. Each row states its published schedule or period, any rounding difference between a guide’s whole-dollar presentation and statutory cent precision, and the test file you can run locally with <code>node --test</code>. Passing a worked-example test verifies only those stated assumptions and figures, not unstated edge cases or client outcomes.</p>
             <div class="table-scroll" role="region" aria-label="Verified official ATO and State Revenue Office worked examples" tabindex="0">
               <table class="tool-table tool-table--wide" aria-label="Verified official ATO and State Revenue Office worked examples">

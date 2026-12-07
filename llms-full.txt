@@ -955,7 +955,7 @@ Australian Accounting’s Division 7A, Payday Super and MCP results below each c
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run and read 5 November 2026.
 - MCP tools. Aus Accounting MCP 0.14.0, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.0.0 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
-## Worked-example verification matrix
+### Worked-example verification matrix
 
 The table below lists official ATO and State Revenue Office worked examples reproduced by executable automated tests in this repository. Each row states its published schedule or period, any rounding difference between a guide’s whole-dollar presentation and statutory cent precision, and the test file you can run locally with node --test. Passing a worked-example test verifies only those stated assumptions and figures, not unstated edge cases or client outcomes.
 

@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
 import {
-  escapeHtml,
+  escapeText,
   extractChanges,
   extractSingleSchedules,
   formatDate,
@@ -19,11 +18,11 @@ import {
 } from './build-rates-changelog.mjs';
 
 const RATES_JSON = resolve('rates/rates.json');
-const OUTPUT_HTML = resolve('rates/changelog/index.html');
+const OUTPUT_PATH = resolve('rates/changelog/index.html');
 const ratesData = JSON.parse(readFileSync(RATES_JSON, 'utf8'));
 
-test('formatting helpers handle dates, dollars, HTML entities and source hosts', () => {
-  assert.equal(escapeHtml('A & B <"c">'), 'A &amp; B &lt;&quot;c&quot;&gt;');
+test('formatting helpers handle dates, dollars, entities and source hosts', () => {
+  assert.equal(escapeText('A & B <"c">'), 'A &amp; B &lt;&quot;c&quot;&gt;');
   assert.equal(formatDate('2026-07-01'), '1 July 2026');
   assert.equal(incomeYearStart('2026-27'), '2026-07-01');
   assert.equal(formatDollars('69883'), '$69,883');
@@ -44,8 +43,10 @@ test('formatting helpers handle dates, dollars, HTML entities and source hosts',
 test('extractChanges produces verified newest-first transitions from rates.json', () => {
   const changes = extractChanges(ratesData);
   assert.ok(changes.length >= 30);
-  for (let i = 1; i < changes.length; i += 1) {
-    assert.ok(changes[i - 1].effectiveIso >= changes[i].effectiveIso);
+  let previous = null;
+  for (const item of changes) {
+    if (previous !== null) assert.ok(previous.effectiveIso >= item.effectiveIso);
+    previous = item;
   }
   const cpk = changes.find((c) => c.table === 'cents-per-kilometre');
   assert.equal(cpk.effectiveIso, '2026-07-01');
@@ -73,8 +74,8 @@ test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdicti
       },
     ],
   };
-  assert.equal(extractSingleSchedules(custom).transferDuty[0].jurisdiction, 'AU-XX');
-  assert.equal(extractSingleSchedules(custom).transferDuty[0].topRate, '5%');
+  assert.equal(extractSingleSchedules(custom).transferDuty.at(0).jurisdiction, 'AU-XX');
+  assert.equal(extractSingleSchedules(custom).transferDuty.at(0).topRate, '5%');
 });
 
 test('extractChanges ignores unknown individual-income-tax components', () => {
@@ -93,24 +94,29 @@ test('extractChanges ignores unknown individual-income-tax components', () => {
 });
 
 test('runCli supports --write, --check, missing file, drift and invalid usage', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'rates-changelog-'));
-  try {
-    const out = join(dir, 'index.html');
-    assert.equal(runCli(['--bad'], { ratesJson: RATES_JSON, outputHtml: out }).status, 2);
-    assert.equal(runCli(['--check'], { ratesJson: RATES_JSON, outputHtml: out }).status, 1);
-    assert.equal(runCli(['--write'], { ratesJson: RATES_JSON, outputHtml: out }).status, 0);
-    assert.equal(runCli(['--check'], { ratesJson: RATES_JSON, outputHtml: out }).status, 0);
-    writeFileSync(out, 'stale\n', 'utf8');
-    assert.equal(runCli(['--check'], { ratesJson: RATES_JSON, outputHtml: out }).status, 1);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  const store = new Map([[RATES_JSON, JSON.stringify(ratesData)]]);
+  const target = 'memory/rates-changelog.out';
+  const io = {
+    mkdirSync: () => {},
+    readFileSync: (p) => {
+      if (!store.has(p)) throw new Error('ENOENT');
+      return store.get(p);
+    },
+    writeFileSync: (p, data) => { store.set(p, data); },
+  };
+  const paths = { ratesJson: RATES_JSON, outputPath: target };
+  assert.equal(runCli(['--bad'], paths, io).status, 2);
+  assert.equal(runCli(['--check'], paths, io).status, 1);
+  assert.equal(runCli(['--write'], paths, io).status, 0);
+  assert.equal(runCli(['--check'], paths, io).status, 0);
+  store.set(target, 'stale\n');
+  assert.equal(runCli(['--check'], paths, io).status, 1);
 });
 
 test('committed rates/changelog/index.html matches deterministic output with 0 CRLF bytes', () => {
-  const result = runCli(['--check'], { ratesJson: RATES_JSON, outputHtml: OUTPUT_HTML });
+  const result = runCli(['--check'], { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH });
   assert.equal(result.status, 0, result.message);
-  const html = readFileSync(OUTPUT_HTML, 'utf8');
-  assert.equal(html.includes('\r'), false);
-  assert.equal(html, renderRatesChangelog(ratesData));
+  const committed = readFileSync(OUTPUT_PATH, 'utf8');
+  assert.equal(committed.includes('\r'), false);
+  assert.equal(committed, renderRatesChangelog(ratesData));
 });
