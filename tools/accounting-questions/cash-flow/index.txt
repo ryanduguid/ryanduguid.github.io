@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/cash-flow/
 
 Practical steps, records and official guidance on cash flow.
 
-Source review: 11 September 2026. Page updated 27 September 2026.
+Source review: 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -35,7 +35,7 @@ Forecast cash by the week it is expected to move through the bank.
 
 Fictional worked example
 
-Start a fictional forecast on 28 September 2026 with $200 opening cash and a $100 buffer. Enter $1,000 receipts and $300 payments in week 1, and zero in every later week. Closing cash is $900. Delay the full $1,000 receipt by two weeks: cash closes at minus $100 in weeks 1 and 2, then returns to $900 in week 3. The lowest balance is minus $100, so the funding gap to the buffer is $200. The eventual closing balance is unchanged.
+Result: minus $100.00 lowest weekly cash and a $200.00 funding gap to the $100.00 buffer. Starting a fictional forecast on 28 September 2026 with $200 opening cash, a $100 buffer, $1,000 receipts and $300 payments in week 1 (zero later) closes at $900; delaying the $1,000 receipt by 2 weeks drops weeks 1 and 2 to minus $100 before returning to $900 in week 3. Period: 13-week forecast starting 28 September 2026. Basis: direct weekly cash receipts and payments under the cash forecast tool. Primary source: business.gov.au cash flow statement guide (reviewed 27 September 2026).
 
 Weekly closing balances can hide a shortage within the week; review daily timing where cash is tight.
 

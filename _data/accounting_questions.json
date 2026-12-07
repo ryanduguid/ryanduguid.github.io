@@ -619,7 +619,8 @@
       "fact": "For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above that, plus the 2% Medicare levy.",
       "fact_sources": [
         "ato-rates"
-      ]
+      ],
+      "example": "Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 5 December 2026; Medicare thresholds checked 17 November 2026)."
     },
     {
       "id": 2,
@@ -803,7 +804,8 @@
       "fact": "Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25 and 2025-26. The actual cost method is the alternative.",
       "fact_sources": [
         "wfh"
-      ]
+      ],
+      "example": "Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400 recorded hours worked from home at the 70-cent fixed rate give $280.00 with no separate energy, phone or internet claims (actual cost would require apportioned bills and diary records). Period: 2025-26 income year (1 July 2025 to 30 June 2026). Basis: ATO fixed rate method under PCG 2023/1 with full hours records and eligible running expenses incurred. Primary source: ATO Practical Compliance Guideline PCG 2023/1 and ATO fixed rate guidance (checked 22 November 2026)."
     },
     {
       "id": 12,
@@ -1045,7 +1047,8 @@
       "fact": "The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily.",
       "fact_sources": [
         "payg-instalments"
-      ]
+      ],
+      "example": "Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive profit above $75,000 requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026)."
     },
     {
       "id": 26,
@@ -1231,7 +1234,7 @@
       "boundary": "The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.",
       "source": "bas-source",
       "tool": "bas",
-      "example": "For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800. The GST component payable is $1,200. Keep the sales and purchase reconciliations with the BAS workpaper, then reconcile other applicable BAS obligations separately. This example assumes the supplied GST amounts are already classified correctly.",
+      "example": "Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 label 1B). For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800, assuming supplied GST amounts are already classified correctly; keep the sales and purchase reconciliations with the BAS workpaper and reconcile other obligations separately. Period: one fictional quarterly BAS period. Basis: accruals or cash GST accounting matching the entity’s BAS registration. Primary source: ATO BAS preparation and GST reporting guidance (reviewed 27 September 2026).",
       "fact": "If your GST turnover is under $10 million, you generally report GST using Simpler BAS: total sales at G1, GST on sales at 1A and GST on purchases at 1B.",
       "fact_sources": [
         "gst-reporting",
@@ -1325,7 +1328,8 @@
         "sg-rate",
         "max-base"
       ],
-      "fact_checked": "2026-10-29"
+      "fact_checked": "2026-10-29",
+      "example": "Result: $240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days. Period: 2026-27 income year (Payday Super from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard 7-business-day timing, assuming cumulative year-to-date earnings stay under the $270,830 annual maximum contribution base. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 19 November 2026)."
     },
     {
       "id": 42,
@@ -1621,7 +1625,7 @@
       "boundary": "The existing close pack supports review; it does not automatically approve journals or finalise accounts.",
       "source": "records",
       "tool": "close",
-      "example": "At 30 September 2026, a fictional bank statement shows $12,000 and the ledger bank account shows $11,700. A $300 customer receipt is on the statement but missing from the ledger. After confirming the invoice and posting the missing receipt, both bank balances are $12,000. The aged receivables report still shows $9,500 against a $10,000 control account. Record that separate $500 exception, its owner and the evidence needed to resolve it before completing the close."
+      "example": "Result: $12,000.00 reconciled bank balance and one $500.00 receivables control exception logged. At 30 September 2026, a fictional bank statement shows $12,000 and the ledger shows $11,700; after confirming the invoice and posting the missing $300 customer receipt, both bank balances equal $12,000, whilst the aged receivables report ($9,500) still differs from the $10,000 control account by $500, recorded with its owner and resolution evidence before close. Period: quarter ending 30 September 2026. Basis: reconciliation on a matching reporting date and accruals basis. Primary source: ATO record keeping and month-end close control procedure (reviewed 27 September 2026)."
     },
     {
       "id": 61,
@@ -1636,7 +1640,7 @@
       "source": "cash",
       "tool": "cash",
       "keywords": "cashflow",
-      "example": "Start a fictional forecast on 28 September 2026 with $200 opening cash and a $100 buffer. Enter $1,000 receipts and $300 payments in week 1, and zero in every later week. Closing cash is $900. Delay the full $1,000 receipt by two weeks: cash closes at minus $100 in weeks 1 and 2, then returns to $900 in week 3. The lowest balance is minus $100, so the funding gap to the buffer is $200. The eventual closing balance is unchanged."
+      "example": "Result: minus $100.00 lowest weekly cash and a $200.00 funding gap to the $100.00 buffer. Starting a fictional forecast on 28 September 2026 with $200 opening cash, a $100 buffer, $1,000 receipts and $300 payments in week 1 (zero later) closes at $900; delaying the $1,000 receipt by 2 weeks drops weeks 1 and 2 to minus $100 before returning to $900 in week 3. Period: 13-week forecast starting 28 September 2026. Basis: direct weekly cash receipts and payments under the cash forecast tool. Primary source: business.gov.au cash flow statement guide (reviewed 27 September 2026)."
     },
     {
       "id": 62,
@@ -1775,7 +1779,8 @@
       ],
       "boundary": "The calculator assumes one product or a stable representative mix; it excludes tax and financing cash timing.",
       "source": "pricing",
-      "tool": "break-even"
+      "tool": "break-even",
+      "example": "Result: 300 units ($30,000.00 of sales) to break even. In a fictional monthly budget example, fixed costs of $12,000.00 with a $100.00 unit selling price and $60.00 variable cost give a $40.00 contribution margin per unit, requiring 300 whole units to cover fixed costs. Period: one fictional calendar month. Basis: fixed costs divided by unit contribution, rounded up to whole units, on consistent GST-exclusive management figures. Primary source: contribution-margin break-even arithmetic implemented in this site’s break-even calculator (checked 13 November 2026)."
     },
     {
       "id": 72,
@@ -1963,7 +1968,8 @@
       "fact": "The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property.",
       "fact_sources": [
         "div7a-rate"
-      ]
+      ],
+      "example": "Result: $19,715.97 minimum yearly repayment. In a fictional 2026-27 example, a complying 7-year unsecured Division 7A loan with a $100,000.00 prior-year closing balance requires a repayment of $19,715.97 ($8,770.00 interest at 8.77% plus $10,945.97 principal). Period: 2026-27 income year (30 June balance date). Basis: section 109E(6) Income Tax Assessment Act 1936 formula over 7 remaining years at the 8.77% benchmark rate assuming one repayment on 30 June. Primary source: ATO Division 7A benchmark interest rate table and ITAA 1936 s 109N(2) (checked 17 November 2026)."
     },
     {
       "id": 85,
@@ -2126,7 +2132,8 @@
       "fact_sources": [
         "cgt-calc",
         "cgt-reform"
-      ]
+      ],
+      "example": "Result: $100,000.00 net capital gain and $37,350.00 extra income tax and Medicare levy. In a fictional 2026-27 example, an investment property bought on 1 July 2020 for a $400,000.00 cost base and sold on 1 September 2026 for $600,000.00 produces a $200,000.00 gross gain, reduced by the 50% discount to $100,000.00 and taxed alongside $100,000.00 of other taxable income. Period: 2026-27 income year (contract 1 September 2026). Basis: Australian resident individual holding an investment asset for more than 12 months with nil capital losses, applying Division 115 discount. Primary source: Income Tax Assessment Act 1997 Parts 3-1 and 3-3 and ATO Guide to capital gains tax 2026 (checked 19 November 2026)."
     },
     {
       "id": 94,

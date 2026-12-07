@@ -269,12 +269,13 @@ test('the business days page counts on and back in words, for any state, and nam
   const on = businessDaysResult({ mode: 'add', place: 'any', start: '2026-12-24', end: '', count: '3' }, holidays);
   assert.equal(on.inputs, 'any state or territory, start 24 December 2026, 3 business days on');
   assert.deepEqual(on.rows, [['3 business days after the start', '31 December 2026'], ['Weekday public holidays skipped',
-    '25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed))']]);
-  assert.match(on.note, /^A public holiday throughout any one state or territory is skipped/);
+    '25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed))'],
+  ['Counted as business days, status unresolved', '31 December 2026 (New Year’s Eve evening, NT, SA)']]);
+  assert.match(on.note, /^A public holiday throughout any one state or territory is skipped.*ATO’s lodgment and payment tables/);
   const back = businessDaysResult({ mode: 'subtract', place: 'NSW', start: '2026-01-05', end: '', count: '1' }, holidays);
   assert.equal(back.inputs, 'New South Wales, start 5 January 2026, 1 business day back');
   assert.deepEqual(back.rows, [['1 business day before the start', '2 January 2026'], ['Weekday public holidays skipped', 'none']]);
-  assert.match(back.note, /^Part-day and regional holidays count as business days/);
+  assert.match(back.note, /^Part-day and regional holidays count as business days.*ATO tax lodgment and payment due dates/);
   // A count needs an end date, and 2 holidays on one day are named once, by the first.
   assert.throws(() => businessDays({ mode: 'count', place: 'VIC', start: '2026-03-02' }, holidays), { message: 'Enter the end date as a date.' });
   const sameDay = [{ date: '2026-03-03', name: 'First', jurisdictions: ['NSW'] }, { date: '2026-03-03', name: 'Second', jurisdictions: ['VIC'] }];

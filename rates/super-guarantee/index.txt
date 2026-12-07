@@ -38,6 +38,12 @@ These are the general rates. Norfolk Island has a separate transitional rate tha
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Super guarantee rate history (2002-03 to today) [Data set]. https://duguid.com.au/rates/super-guarantee/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days.
+
+Period: 2026-27 income year (payments from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard Payday Super timing (assuming earlier year-to-date earnings stay below the $270,830 annual cap); check deadlines on the SGC and Payday Super calculator. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the super guarantee rate for 2025-26?
@@ -77,6 +83,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Treasury Laws Amendment (Payday Superannuation) Act 2025: https://www.legislation.gov.au/C2025A00057/asmade
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/super-guarantee/super-guarantee-rates.csv
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - When is payday super due: https://duguid.com.au/tools/payday-super/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/

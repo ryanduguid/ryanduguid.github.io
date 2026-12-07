@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
 Practical steps, records and official guidance on payroll and super.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 29 October 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -32,6 +32,10 @@ The super guarantee rate is 12%, as it has been since 1 July 2025. From 1 July 2
 
 - From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
 - Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
+
+Fictional worked example
+
+Result: $240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days. Period: 2026-27 income year (Payday Super from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard 7-business-day timing, assuming cumulative year-to-date earnings stay under the $270,830 annual maximum contribution base. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 19 November 2026).
 
 The old quarterly SG worksheet does not establish current Payday Super entitlement.
 

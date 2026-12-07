@@ -36,7 +36,13 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 ## How the rate and the gross-up fit together
 
-FBT is charged on the grossed-up taxable value, not the taxable value itself. The gross-up converts the benefit to the pre-tax salary that would have bought it, so the 47% rate then produces the same tax as the top marginal rate plus Medicare levy. A $10,000 Type 2 benefit grosses up to $18,868 and attracts $8,867.96 of FBT.
+FBT is charged on the grossed-up taxable value, not the taxable value itself. The gross-up converts the benefit to the pre-tax salary that would have bought it, so the 47% rate then produces the same tax as the top marginal rate plus Medicare levy.
+
+## Worked example
+
+$8,867.96 FBT using the published Type 2 rate ($8,867.92 unrounded). In a fictional FBT example, a $10,000.00 external benefit where no GST credit applies grosses up at 1.8868 to $18,868.00, attracting $8,867.96 of FBT at 47% (the unrounded section 5B(1C) fraction gives $18,867.92 and $8,867.92).
+
+Period: FBT year ending 31 March 2027 (1 April 2026 to 31 March 2027). Basis: taxable employer, Type 2 gross-up rate with no employee contribution or otherwise deductible reduction; test benefits on the FBT return calculator. Primary source: ATO FBT rates and thresholds (Tables 1 to 4) and Fringe Benefits Tax Act 1986 s 6 (checked 13 November 2026).
 
 ## Common questions
 
@@ -74,6 +80,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - historical rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds
 - Fringe Benefits Tax Act 1986: https://www.legislation.gov.au/C2004A03281/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/fbt-rate/fbt-rates.csv
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/

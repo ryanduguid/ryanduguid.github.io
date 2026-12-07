@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 4 November 2026. Other guidance reviewed 11 September 2026. Page updated 4 November 2026.
+10 of 10 answers checked between 27 September 2026 and 4 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -66,6 +66,10 @@ The capital gain is the capital proceeds less the cost base. An Australian resid
 
 - Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
 - Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
+
+Fictional worked example
+
+Result: $100,000.00 net capital gain and $37,350.00 extra income tax and Medicare levy. In a fictional 2026-27 example, an investment property bought on 1 July 2020 for a $400,000.00 cost base and sold on 1 September 2026 for $600,000.00 produces a $200,000.00 gross gain, reduced by the 50% discount to $100,000.00 and taxed alongside $100,000.00 of other taxable income. Period: 2026-27 income year (contract 1 September 2026). Basis: Australian resident individual holding an investment asset for more than 12 months with nil capital losses, applying Division 115 discount. Primary source: Income Tax Assessment Act 1997 Parts 3-1 and 3-3 and ATO Guide to capital gains tax 2026 (checked 19 November 2026).
 
 A sale price minus purchase price calculation can omit material tax adjustments.
 

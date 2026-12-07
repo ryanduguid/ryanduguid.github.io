@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 2 November 2026.
+10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -32,6 +32,10 @@ Under the fixed rate method, you claim 70 cents for each hour you work from home
 
 - Record actual hours worked at home and the costs or rate that the chosen method covers.
 - Keep separately claimed costs out of any category already included in the chosen method.
+
+Fictional worked example
+
+Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400 recorded hours worked from home at the 70-cent fixed rate give $280.00 with no separate energy, phone or internet claims (actual cost would require apportioned bills and diary records). Period: 2025-26 income year (1 July 2025 to 30 June 2026). Basis: ATO fixed rate method under PCG 2023/1 with full hours records and eligible running expenses incurred. Primary source: ATO Practical Compliance Guideline PCG 2023/1 and ATO fixed rate guidance (checked 22 November 2026).
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 

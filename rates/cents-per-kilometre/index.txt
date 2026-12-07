@@ -48,6 +48,12 @@ Section 28-25 of the Income Tax Assessment Act 1997 sets the calculation: busine
 - No substantiation of the car expenses. Section 28-35 removes that requirement for this method, which is not the same as needing no records: the business kilometres still have to be a reasonable estimate you can explain.
 - The rate is meant to cover everything. In setting it, the Commissioner must have regard to average operating costs, which the Act’s own note describes as including registration, insurance and depreciation as well as fuel and maintenance. Claiming those separately on top of the rate is double counting.
 
+## Worked example
+
+$4,550.00 car expense deduction for 2026-27. In a fictional example, a car driven 5,085 business kilometres is capped at 5,000 kilometres under section 28-25(2), multiplying 5,000 kilometres by 91 cents to give a $4,550.00 deduction (discarding the extra 85 kilometres).
+
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: cents per kilometre method for one eligible car, with reasonable estimate records and no separate running or depreciation claim; check claims on the work expenses calculator. Primary source: Income Tax Assessment (Cents per Kilometre Deduction Rate for Car Expenses) Determination 2026, F2026L00785 s 6 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the cents per kilometre rate for 2026-27?
@@ -89,6 +95,7 @@ Rates here were read from the determinations on the date above. Check the curren
 - 2024 determination (F2024L00697): https://www.legislation.gov.au/F2024L00697/asmade
 - Download the table as CSV: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-rates.csv
 - ATO limits this method: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/cents-per-kilometre-method
+- work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/

@@ -64,6 +64,12 @@ The ATO page lists thresholds from 2020-21. Earlier years are not listed here.
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026. The basis column says how a band’s rate applies: nil, marginal (on each dollar from repayment_income_from, which is the dollar after the threshold, plus base_repayment) or total (on the whole repayment income). Cite as Duguid, R. (2026). Study and training loan repayment thresholds by year [Data set]. https://duguid.com.au/rates/study-loan-repayment/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$2,320.80 compulsory HELP repayment in 2026-27. In a fictional example, a borrower with $85,000 of repayment income sits $15,472 above the $69,528 threshold, so the marginal 15c-per-dollar rate gives a $2,320.80 compulsory repayment before the loan balance cap.
+
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: 2026-27 marginal repayment scale assuming taxable income is the only component of repayment income and accumulated HELP debt exceeds $2,320.80; test scenarios on the study loan repayment calculator. Primary source: ATO study and training loan thresholds, QC16176 (checked 14 November 2026).
+
 ## Common questions
 
 ### What is the study loan repayment threshold for 2026-27?
@@ -96,6 +102,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download the table as CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
+- study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/

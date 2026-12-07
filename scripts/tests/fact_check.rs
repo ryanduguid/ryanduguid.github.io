@@ -2859,3 +2859,106 @@ fn evidence_results_name_published_releases_and_limits() {
         assert!(text.contains(&claim), "{claim}");
     }
 }
+
+#[test]
+fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
+    let example_pages = [
+        "rates/car-limit/index.html",
+        "rates/cents-per-kilometre/index.html",
+        "rates/div7a-benchmark-rate/index.html",
+        "rates/fbt-rate/index.html",
+        "rates/general-interest-charge/index.html",
+        "rates/individual-income-tax/index.html",
+        "rates/maximum-contribution-base/index.html",
+        "rates/payg-withholding/index.html",
+        "rates/study-loan-repayment/index.html",
+        "rates/super-guarantee/index.html",
+        "rates/transfer-duty/index.html",
+        "tools/bas-due-dates/index.html",
+    ];
+    for page in example_pages {
+        let html = read(page);
+        let text = site_tools::seo_core::visible_text(&html);
+        for required in [
+            "Worked example",
+            "Period:",
+            "Basis:",
+            "Primary source:",
+            "(checked ",
+        ] {
+            assert!(text.contains(required), "{page} missing `{required}`");
+        }
+    }
+
+    let payday_text =
+        site_tools::seo_core::visible_text(&read("tools/payday-super/business-days/index.html"));
+    for required in ["Period:", "Basis:", "Primary source:", "(checked "] {
+        assert!(
+            payday_text.contains(required),
+            "tools/payday-super/business-days/index.html missing `{required}`"
+        );
+    }
+
+    let aq = json("_data/accounting_questions.json");
+    let Json::Array(topics) = get(&aq, "topics") else {
+        panic!("accounting_questions topics should be an array");
+    };
+    let Json::Array(questions) = get(&aq, "questions") else {
+        panic!("accounting_questions questions should be an array");
+    };
+    assert_eq!(topics.len(), 10, "expected 10 accounting question topics");
+    for topic in topics {
+        let topic_id = text_of(get(topic, "id"));
+        let mut found = false;
+        for q in questions {
+            if text_of(get(q, "topic")) != topic_id {
+                continue;
+            }
+            let Json::Object(fields) = q else {
+                continue;
+            };
+            let Some((_, example)) = fields.iter().find(|(k, _)| k == "example") else {
+                continue;
+            };
+            let example_text = text_of(example);
+            for required in ["Result:", "Period:", "Basis:", "Primary source:"] {
+                assert!(
+                    example_text.contains(required),
+                    "topic `{topic_id}` example missing `{required}`"
+                );
+            }
+            found = true;
+            break;
+        }
+        assert!(found, "topic `{topic_id}` missing worked example");
+    }
+
+    let bd_include = read("_includes/calculators/business-days.html");
+    for required in [
+        "28 September 2026",
+        "3 November 2026",
+        "24 December 2026",
+        "31 December 2026",
+        "/tools/bas-due-dates/#holiday-table",
+    ] {
+        assert!(
+            bd_include.contains(required),
+            "_includes/calculators/business-days.html missing `{required}`"
+        );
+    }
+    if rendered() {
+        let bd_rendered = read("tools/business-calculators/business-days/index.html");
+        for required in [
+            "28 September 2026",
+            "3 November 2026",
+            "24 December 2026",
+            "31 December 2026",
+            "/tools/bas-due-dates/#holiday-table",
+        ] {
+            assert!(
+                bd_rendered.contains(required),
+                "rendered business-days page missing `{required}`"
+            );
+        }
+    }
+}

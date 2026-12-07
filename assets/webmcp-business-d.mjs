@@ -105,8 +105,9 @@ export function businessDaysTool(kit, businessDays, businessDaysResult) {
       + 'number of business days after or before a start date (no AUD amount), skipping weekends and confirmed '
       + 'full-day public holidays in 2026 and 2027 for one Australian state or territory (including Melbourne Cup '
       + 'Day for Victoria and WA King\'s Birthday for WA) or "any" state or territory (skipping confirmed full-day '
-      + 'holidays across Australia and flagging 28 September 2026 and 3 November 2026 when counted because their '
-      + 'Payday Super status is unresolved). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar '
+      + 'holidays across Australia and flagging 28 September 2026, 3 November 2026, 24 December 2026 and 31 December 2026 '
+      + 'when counted because Payday Super leaves them unresolved whilst the ATO\'s lodgment and payment tables (3 August 2026 '
+      + 'to 14 June 2027) list all 4 as holidays). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar '
       + 'dates and mismatched mode fields. Part-day and regional holidays count as business days.',
     inputSchema: record({
       mode: choice(['count', 'add', 'subtract'], '"count" (business days between 2 dates), "add" (date N business days after startDate) or "subtract" (date N business days before startDate).'),
@@ -131,7 +132,7 @@ export function businessDaysTool(kit, businessDays, businessDaysResult) {
         resultDate: r.date,
         skippedHolidays: r.skipped,
         unresolvedStatusHolidays: unresolved,
-        ...(unresolved ? { note: page.note } : {}),
+        ...(unresolved || place === 'any' ? { note: page.note } : {}),
         coverage: { from: '2026-01-01', until: '2027-12-31' },
         source: `${CALCULATORS}business-days/`,
       };
