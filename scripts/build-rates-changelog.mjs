@@ -280,7 +280,12 @@ export function extractSingleSchedules(ratesData) {
   const transferDuty = [...byJur.entries()].map(([jur, rows]) => {
     const sorted = [...rows].sort((a, b) => Number(a.value_over) - Number(b.value_over));
     const latest = sorted.reduce(
-      (best, r) => (r.in_force_from > best.in_force_from || r.checked_at > best.checked_at ? r : best),
+      (best, r) => (
+        r.in_force_from > best.in_force_from
+          || (r.in_force_from === best.in_force_from && r.checked_at > best.checked_at)
+          ? r
+          : best
+      ),
       sorted.at(0),
     );
     const peak = sorted.reduce(

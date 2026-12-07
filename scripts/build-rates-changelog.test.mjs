@@ -83,8 +83,10 @@ test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdicti
       {
         table: 'transfer-duty',
         rows: [
-          { jurisdiction: 'AU-XX', in_force_from: '2026-07-01', value_over: '0', value_to: '100', rate_percent: '5', rule: 'excess', source_url: 'https://example.org/a', checked_at: '2026-11-15' },
-          { jurisdiction: 'AU-XX', in_force_from: '2026-07-02', value_over: '100', value_to: '500', rate_percent: '2', rule: 'excess', source_url: 'https://example.org/a', checked_at: '2026-11-16' },
+          { jurisdiction: 'AU-XX', in_force_from: '2026-07-01', value_over: '0', value_to: '100', rate_percent: '5', rule: 'excess', source_url: 'https://example.org/a', checked_at: '2026-11-10' },
+          { jurisdiction: 'AU-XX', in_force_from: '2026-07-02', value_over: '100', value_to: '200', rate_percent: '3', rule: 'excess', source_url: 'https://example.org/b', checked_at: '2026-11-12' },
+          { jurisdiction: 'AU-XX', in_force_from: '2026-07-02', value_over: '200', value_to: '300', rate_percent: '2', rule: 'excess', source_url: 'https://example.org/c', checked_at: '2026-11-15' },
+          { jurisdiction: 'AU-XX', in_force_from: '2025-07-01', value_over: '300', value_to: '500', rate_percent: '1', rule: 'excess', source_url: 'https://example.org/d', checked_at: '2026-11-20' },
         ],
       },
     ],
@@ -92,6 +94,7 @@ test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdicti
   assert.equal(extractSingleSchedules(custom).transferDuty.at(0).jurisdiction, 'AU-XX');
   assert.equal(extractSingleSchedules(custom).transferDuty.at(0).topRate, '5%');
   assert.equal(extractSingleSchedules(custom).transferDuty.at(0).inForceFrom, '2026-07-02');
+  assert.equal(extractSingleSchedules(custom).transferDuty.at(0).checkedAt, '2026-11-15');
   assert.match(renderRatesChangelogHtml(custom), /datetime="2026-11-17"/);
 });
 
