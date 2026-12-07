@@ -1966,7 +1966,9 @@ fn rate_page_glob(root: &std::path::Path) -> Vec<String> {
     let mut pages: Vec<String> = std::fs::read_dir(root.join("rates"))
         .unwrap()
         .flatten()
-        .filter(|entry| entry.path().join("index.html").is_file())
+        .filter(|entry| {
+            entry.file_name() != "changelog" && entry.path().join("index.html").is_file()
+        })
         .map(|entry| format!("rates/{}/index.html", entry.file_name().to_string_lossy()))
         .collect();
     pages.sort();

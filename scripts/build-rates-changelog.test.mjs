@@ -12,7 +12,7 @@ import {
   formatDate,
   formatDollars,
   incomeYearStart,
-  renderRatesChangelog,
+  renderRatesChangelogHtml,
   runCli,
   sourceLabel,
 } from './build-rates-changelog.mjs';
@@ -96,8 +96,9 @@ test('extractChanges ignores unknown individual-income-tax components', () => {
 test('runCli supports --write, --check, missing file, drift and invalid usage', () => {
   const store = new Map([[RATES_JSON, JSON.stringify(ratesData)]]);
   const target = 'memory/rates-changelog.out';
+  const created = [];
   const io = {
-    mkdirSync: () => {},
+    mkdirSync: (p) => { created.push(p); },
     readFileSync: (p) => {
       if (!store.has(p)) throw new Error('ENOENT');
       return store.get(p);
@@ -108,6 +109,7 @@ test('runCli supports --write, --check, missing file, drift and invalid usage', 
   assert.equal(runCli(['--bad'], paths, io).status, 2);
   assert.equal(runCli(['--check'], paths, io).status, 1);
   assert.equal(runCli(['--write'], paths, io).status, 0);
+  assert.equal(created.length, 1);
   assert.equal(runCli(['--check'], paths, io).status, 0);
   store.set(target, 'stale\n');
   assert.equal(runCli(['--check'], paths, io).status, 1);
@@ -118,5 +120,5 @@ test('committed rates/changelog/index.html matches deterministic output with 0 C
   assert.equal(result.status, 0, result.message);
   const committed = readFileSync(OUTPUT_PATH, 'utf8');
   assert.equal(committed.includes('\r'), false);
-  assert.equal(committed, renderRatesChangelog(ratesData));
+  assert.equal(committed, renderRatesChangelogHtml(ratesData));
 });
