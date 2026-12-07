@@ -66,8 +66,7 @@ function forEachStep(items, fn) {
 
 /** @param {Record<string, string>[]} rows */
 function formatTaxSchedule(rows) {
-  return rows
-    .filter((r) => Number(r.rate_percent) > 0)
+  return [...rows]
     .sort((a, b) => Number(a.income_from) - Number(b.income_from))
     .map((r) => {
       const range = r.income_to
@@ -279,15 +278,26 @@ export function extractSingleSchedules(ratesData) {
     byJur.set(row.jurisdiction, list);
   }
   const transferDuty = [...byJur.entries()].map(([jur, rows]) => {
-    const first = rows.at(0);
-    const top = rows.reduce((best, r) => (Number(r.rate_percent) > Number(best.rate_percent) ? r : best), first);
+    const sorted = [...rows].sort((a, b) => Number(a.value_over) - Number(b.value_over));
+    const latest = sorted.reduce(
+      (best, r) => (r.in_force_from > best.in_force_from || r.checked_at > best.checked_at ? r : best),
+      sorted.at(0),
+    );
+    const peak = sorted.reduce(
+      (best, r) => (Number(r.rate_percent) > Number(best.rate_percent) ? r : best),
+      sorted.at(0),
+    );
+    const unbounded = sorted.find((r) => r.value_to === '') ?? sorted.at(-1);
+    const topRate = peak !== unbounded && unbounded.rule === 'whole-value'
+      ? `${peak.rate_percent}% marginal (${formatDollars(Number(peak.value_over) + 1)} to ${formatDollars(peak.value_to)}); ${unbounded.rate_percent}% flat over ${formatDollars(unbounded.value_over)}`
+      : `${peak.rate_percent}%`;
     return {
       jurisdiction: JURISDICTION_LABELS.get(jur) ?? jur,
-      inForceFrom: first.in_force_from,
-      topRate: `${top.rate_percent}%`,
-      sourceUrl: first.source_url,
-      sourceText: sourceLabel(first.source_url),
-      checkedAt: first.checked_at,
+      inForceFrom: latest.in_force_from,
+      topRate,
+      sourceUrl: latest.source_url,
+      sourceText: sourceLabel(latest.source_url),
+      checkedAt: latest.checked_at,
     };
   });
   transferDuty.sort((a, b) => b.inForceFrom.localeCompare(a.inForceFrom) || a.jurisdiction.localeCompare(b.jurisdiction));
@@ -310,7 +320,10 @@ export function extractSingleSchedules(ratesData) {
 export function renderRatesChangelogHtml(ratesData) {
   const changes = extractChanges(ratesData);
   const single = extractSingleSchedules(ratesData);
-  const latestChecked = ratesData.checks.at(0).checked_at;
+  const latestChecked = ratesData.checks.reduce(
+    (max, item) => (item.checked_at > max ? item.checked_at : max),
+    '',
+  );
   return renderDocumentHtml(changes, single, latestChecked);
 }
 

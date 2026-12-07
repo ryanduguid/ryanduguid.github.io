@@ -15,7 +15,8 @@ const MONTHS = new Map([
 export function escapeText(value) {
   return String(value)
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+    .replaceAll('\'', '&#39;');
 }
 
 /** @param {string} iso */
@@ -109,7 +110,7 @@ function renderChangeRowsHtml(changes) {
   return changes
     .map(
       (c) =>
-        `                <tr><th scope="row" class="nowrap"><time datetime="${c.effectiveIso}">${escapeText(formatDate(c.effectiveIso))}</time></th><td><a href="${c.href}">${escapeText(c.label)}</a></td><td>${escapeText(c.before)}</td><td>${escapeText(c.after)}</td><td><a href="${escapeText(c.sourceUrl)}">${escapeText(c.sourceText)}</a> (checked <time datetime="${c.checkedAt}">${escapeText(formatDate(c.checkedAt))}</time>)</td></tr>`,
+        `                <tr><th scope="row" class="nowrap"><time datetime="${escapeText(c.effectiveIso)}">${escapeText(formatDate(c.effectiveIso))}</time></th><td><a href="${escapeText(c.href)}">${escapeText(c.label)}</a></td><td>${escapeText(c.before)}</td><td>${escapeText(c.after)}</td><td><a href="${escapeText(c.sourceUrl)}">${escapeText(c.sourceText)}</a> (checked <time datetime="${escapeText(c.checkedAt)}">${escapeText(formatDate(c.checkedAt))}</time>)</td></tr>`,
     )
     .join('\n');
 }
@@ -119,7 +120,7 @@ function renderDutyRowsHtml(duty) {
   return duty
     .map(
       (d) =>
-        `                <tr><th scope="row">${escapeText(d.jurisdiction)}</th><td class="nowrap"><time datetime="${d.inForceFrom}">${escapeText(formatDate(d.inForceFrom))}</time></td><td class="nowrap">${escapeText(d.topRate)}</td><td><a href="${escapeText(d.sourceUrl)}">${escapeText(d.sourceText)}</a> (checked <time datetime="${d.checkedAt}">${escapeText(formatDate(d.checkedAt))}</time>)</td></tr>`,
+        `                <tr><th scope="row">${escapeText(d.jurisdiction)}</th><td class="nowrap"><time datetime="${escapeText(d.inForceFrom)}">${escapeText(formatDate(d.inForceFrom))}</time></td><td>${escapeText(d.topRate)}</td><td><a href="${escapeText(d.sourceUrl)}">${escapeText(d.sourceText)}</a> (checked <time datetime="${escapeText(d.checkedAt)}">${escapeText(formatDate(d.checkedAt))}</time>)</td></tr>`,
     )
     .join('\n');
 }
@@ -142,7 +143,7 @@ function renderHeaderSectionHtml(count, latestChecked) {
         </nav>
         <h1>Australian tax and duty rates changelog</h1>
         <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
-        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-07">7 December 2026</time>. Latest rate-table source check <time datetime="${latestChecked}">${escapeText(formatDate(latestChecked))}</time>.</p>
+        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-07">7 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -158,9 +159,9 @@ function renderHeaderSectionHtml(count, latestChecked) {
 function renderChangesSectionHtml(changes) {
   return `          <section aria-labelledby="rate-changes">
             <h2 id="rate-changes">Enacted rate and threshold changes</h2>
-            <p>Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the <a href="/rates/general-interest-charge/">full GIC table</a>.</p>
+            <p>Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the <a href="/rates/general-interest-charge/">full GIC table</a>. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the <a href="/rates/study-loan-repayment/">study loan repayment page</a>.</p>
             <div class="table-scroll" role="region" aria-label="Enacted Australian tax and super rate changes" tabindex="0">
-              <table class="facts" aria-label="Enacted Australian tax and super rate changes">
+              <table class="rate-table--wide" aria-label="Enacted Australian tax and super rate changes">
                 <thead>
                   <tr><th scope="col">Effective from</th><th scope="col">Rate or threshold</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Primary source</th></tr>
                 </thead>
@@ -178,12 +179,12 @@ function renderSingleSectionHtml(single) {
             <h2 id="single-schedule-tables">Unchanged and single-schedule tables</h2>
             <p>Three rate tables hold either unchanged values across every published year or a single effective schedule without an earlier baseline in their CSV:</p>
             <ul>
-              <li><strong><a href="/rates/fbt-rate/">FBT rate and gross-up rates</a>:</strong> ${escapeText(single.fbt.rate)}, Type 1 gross-up ${escapeText(single.fbt.type1)} and Type 2 gross-up ${escapeText(single.fbt.type2)} stayed unchanged across every FBT year ending 31 March 2018 to 31 March 2027 (<a href="${escapeText(single.fbt.sourceUrl)}">${escapeText(single.fbt.sourceText)}</a>, checked <time datetime="${single.fbt.checkedAt}">${escapeText(formatDate(single.fbt.checkedAt))}</time>).</li>
-              <li><strong><a href="/rates/payg-withholding/">PAYG withholding Schedule 1 coefficients</a>:</strong> current weekly coefficients for scales 1 to 3 apply from <time datetime="${single.payg.appliesFrom}">${escapeText(formatDate(single.payg.appliesFrom))}</time>, with no prior period in the CSV (<a href="${escapeText(single.payg.sourceUrl)}">${escapeText(single.payg.sourceText)}</a>, checked <time datetime="${single.payg.checkedAt}">${escapeText(formatDate(single.payg.checkedAt))}</time>).</li>
+              <li><strong><a href="/rates/fbt-rate/">FBT rate and gross-up rates</a>:</strong> ${escapeText(single.fbt.rate)}, Type 1 gross-up ${escapeText(single.fbt.type1)} and Type 2 gross-up ${escapeText(single.fbt.type2)} stayed unchanged across every FBT year ending 31 March 2018 to 31 March 2027 (<a href="${escapeText(single.fbt.sourceUrl)}">${escapeText(single.fbt.sourceText)}</a>, checked <time datetime="${escapeText(single.fbt.checkedAt)}">${escapeText(formatDate(single.fbt.checkedAt))}</time>).</li>
+              <li><strong><a href="/rates/payg-withholding/">PAYG withholding Schedule 1 coefficients</a>:</strong> current weekly coefficients for scales 1 to 3 apply from <time datetime="${escapeText(single.payg.appliesFrom)}">${escapeText(formatDate(single.payg.appliesFrom))}</time>, with no prior period in the CSV (<a href="${escapeText(single.payg.sourceUrl)}">${escapeText(single.payg.sourceText)}</a>, checked <time datetime="${escapeText(single.payg.checkedAt)}">${escapeText(formatDate(single.payg.checkedAt))}</time>).</li>
               <li><strong><a href="/rates/transfer-duty/">Transfer duty (stamp duty)</a>:</strong> general scales for all 8 states and territories, showing each jurisdiction’s current effective date and top general rate below.</li>
             </ul>
             <div class="table-scroll" role="region" aria-label="Current transfer duty scale effective dates by state and territory" tabindex="0">
-              <table class="facts" aria-label="Current transfer duty scale effective dates by state and territory">
+              <table class="rate-table--wide" aria-label="Current transfer duty scale effective dates by state and territory">
                 <thead>
                   <tr><th scope="col">Jurisdiction</th><th scope="col">Effective from</th><th scope="col">Top general rate</th><th scope="col">Primary source</th></tr>
                 </thead>

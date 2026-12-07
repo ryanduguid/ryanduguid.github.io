@@ -962,8 +962,8 @@ The table below lists official ATO and State Revenue Office worked examples repr
 Worked example | Publisher | Rate schedule / period | Verification status & date | Reproducible test / record
 Division 7A minimum yearly repayment ($55,000 at 5.95% over 7 years; $50,430 at 5.45% over 6 years) | ATO (‘Loans by private companies’) | 2014-15 and 2015-16 benchmark rates | Reproduced to the dollar (cents retained internally); source read 13 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (Division 7A repayment test)
 Payday Super payment deadlines (Example 3: 10 December 2026 due 21 December 2026; Example 4: 3 September 2026 due 14 September 2026) | ATO (‘Payment deadlines for Payday Super’) | 2026-27 (standard 7 business days from 1 July 2026) | Reproduced exactly; source read 26 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (Payday Super cashflow due dates test)
-Decline in value ($80,000 asset over 5 years, Laura’s $1,500 photocopier and Paul’s $2,000 leap-year refrigerator) | ATO (‘Guide to depreciating assets 2026’) | 2022-23 to 2027-28 (Division 40 effective-life schedules) | Reproduced to the cent (leap year retains exact cents where guide prints whole dollars); source read 13 November 2026; automated test active 7 December 2026 | scripts/depreciation-rates.test.mjs (ATO depreciation example tests)
-PAYG instalments (Sophia rate method, Julie Co, Cari varied amounts Q3 and Q4, Harmander varied rate and Bill credit) | ATO (Activity statement, Calculate and Vary PAYG instalments guides) | Subdivision 45-C and 45-F TAA 1953 | Reproduced exactly; source read 15 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (PAYG instalments test)
+Decline in value ($80,000 asset over 5 years, Laura’s $1,500 photocopier and Paul’s $2,000 leap-year refrigerator) | ATO (‘Guide to depreciating assets 2026’ and ‘Prime cost and diminishing value methods’) | 2022-23 to 2027-28 (Division 40 effective-life schedules) | Reproduced to the cent (2027-28 leap-year 366/365 proration gives $6,930.94 on the $80,000 asset vs the guide’s 365-day $6,912, and Paul’s long year keeps $200.55 vs $201 printed in whole dollars); source read 13 November 2026; automated test active 7 December 2026 | scripts/depreciation-rates.test.mjs (ATO depreciation example tests)
+PAYG instalments (Sophia rate method, Julie Co, Cari varied amounts Q3 and Q4, Harmander varied rate and Bill credit) | ATO (Activity statement, Calculate and Vary PAYG instalments guides) | Subdivision 45-C and 45-F, Schedule 1 to TAA 1953 | Reproduced exactly; source read 15 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (PAYG instalments test)
 Personal services income results and unrelated clients tests (TR 2022/3 Examples 17 to 26 and ATO results test examples) | ATO (TR 2022/3 and ‘Results test’) | Division 87 ITAA 1997 (qualitative facts with test-supplied amounts) | Reproduced for all 3 results-test conditions and unrelated-clients outcomes; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (PSI results and unrelated clients tests)
 FBT car taxable value (Examples 23, 28 and 31: statutory formula, operating cost method and one-third base reduction) | ATO (FBT guide for employers, chapter 7) | FBT year ending 31 March 2027 | Reproduced to whole dollars (guide drops cents at step 4; calculator retains cents); source read 15 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (FBT car values test)
 Car limit and GST credit cap (2025-26 $69,674 / $6,334; 2026-27 $69,883 / $6,353; TD 2006/40 Examples 1 and 2) | ATO (QC 107449, Instant asset write-off and TD 2006/40) | 2025-26, 2026-27 and TD 2006/40 ($57,009 limit) | Reproduced to the cent (TD 2006/40 whole-dollar truncation also checked); source read 16 November 2026; automated test active 7 December 2026 | scripts/business-calculators.test.mjs (GST credit cap and car limit tests)
@@ -2339,7 +2339,7 @@ Published 7 December 2026. Last reviewed 7 December 2026. Latest rate-table sour
 
 ## Enacted rate and threshold changes
 
-Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table.
+Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the study loan repayment page.
 
 Effective from | Rate or threshold | Before | After | Primary source
 1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 15 November 2026)
@@ -2347,7 +2347,7 @@ Effective from | Rate or threshold | Before | After | Primary source
 1 July 2026 | Cents per kilometre car expense rate | 88 cents (2025-26) | 91 cents (2026-27) | Federal Register of Legislation (F2026L00785) (checked 13 November 2026)
 1 July 2026 | Division 7A benchmark interest rate | 8.37% (2025-26) | 8.77% (2026-27) | RBA (checked 13 November 2026)
 1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 15 November 2026)
-1 July 2026 | Individual income tax rates (residents) | 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
+1 July 2026 | Individual income tax rates (residents) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 0% ($0 to $18,200); 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2026 | Maximum super contribution base | $62,500 per quarter (2025-26) | $270,830 per year (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Study and training loan minimum threshold | $67,000 (marginal system) (2025-26) | $69,528 (marginal system) (2026-27) | ATO (checked 14 November 2026)
 1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 15 November 2026)
@@ -2366,7 +2366,7 @@ Effective from | Rate or threshold | Before | After | Primary source
 1 July 2024 | Division 7A benchmark interest rate | 8.27% (2023-24) | 8.77% (2024-25) | RBA (checked 13 November 2026)
 1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 15 November 2026)
 1 July 2024 | Medicare levy low-income threshold (single) | $26,000 to $32,500 (2023-24) | $27,222 to $34,027 (2024-25) | ATO (checked 14 November 2026)
-1 July 2024 | Individual income tax rates (residents) | 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
+1 July 2024 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2024 | Maximum super contribution base | $62,270 per quarter (2023-24) | $65,070 per quarter (2024-25) | ATO (checked 13 November 2026)
 1 July 2024 | Study and training loan minimum threshold | $51,549 (whole-income system) (2023-24) | $54,434 (whole-income system) (2024-25) | ATO (checked 14 November 2026)
 1 July 2024 | Super guarantee rate | 11.00% | 11.50% | ATO (checked 13 November 2026)
@@ -2403,7 +2403,7 @@ Effective from | Rate or threshold | Before | After | Primary source
 1 July 2020 | Car limit for depreciation | $57,581 (2019-20) | $59,136 (2020-21) | ATO (checked 13 November 2026)
 1 July 2020 | Division 7A benchmark interest rate | 5.37% (2019-20) | 4.52% (2020-21) | RBA (checked 13 November 2026)
 1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 15 November 2026)
-1 July 2020 | Individual income tax rates (residents) | 19% ($18,201 to $37,000); 32.5% ($37,001 to $90,000); 37% ($90,001 to $180,000); 45% (over $180,000) | 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | ATO (checked 14 November 2026)
+1 July 2020 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $37,000); 32.5% ($37,001 to $90,000); 37% ($90,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | ATO (checked 14 November 2026)
 1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 15 November 2026)
 1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 15 November 2026)
 1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 15 November 2026)
@@ -2420,7 +2420,7 @@ Three rate tables hold either unchanged values across every published year or a 
 - Transfer duty (stamp duty): general scales for all 8 states and territories, showing each jurisdiction’s current effective date and top general rate below.
 
 Jurisdiction | Effective from | Top general rate | Primary source
-Australian Capital Territory | 1 July 2026 | 6.4% | ACT Legislation Register (checked 15 November 2026)
+Australian Capital Territory | 1 July 2026 | 6.4% marginal ($1,000,001 to $1,455,000); 4.54% flat over $1,455,000 | ACT Legislation Register (checked 15 November 2026)
 New South Wales | 1 July 2026 | 7% | Revenue NSW (checked 15 November 2026)
 Northern Territory | 1 July 2025 | 5.95% | NT Legislation (checked 15 November 2026)
 Victoria | 1 July 2021 | 6.5% | SRO Victoria (checked 15 November 2026)
@@ -2442,6 +2442,7 @@ South Australia | 5 September 2002 | 5.5% | RevenueSA (checked 15 November 2026)
 - rates.json: https://duguid.com.au/rates/rates.json
 - announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - full GIC table: https://duguid.com.au/rates/general-interest-charge/
+- study loan repayment page: https://duguid.com.au/rates/study-loan-repayment/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - ATO: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
@@ -2453,7 +2454,6 @@ South Australia | 5 September 2002 | 5.5% | RevenueSA (checked 15 November 2026)
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
-- Study and training loan minimum threshold: https://duguid.com.au/rates/study-loan-repayment/
 - ATO: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - ATO: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Super guarantee rate: https://duguid.com.au/rates/super-guarantee/

@@ -22,7 +22,7 @@ const OUTPUT_PATH = resolve('rates/changelog/index.html');
 const ratesData = JSON.parse(readFileSync(RATES_JSON, 'utf8'));
 
 test('formatting helpers handle dates, dollars, entities and source hosts', () => {
-  assert.equal(escapeText('A & B <"c">'), 'A &amp; B &lt;&quot;c&quot;&gt;');
+  assert.equal(escapeText('A & B <"c"> \'d\''), 'A &amp; B &lt;&quot;c&quot;&gt; &#39;d&#39;');
   assert.equal(formatDate('2026-07-01'), '1 July 2026');
   assert.equal(incomeYearStart('2026-27'), '2026-07-01');
   assert.equal(formatDollars('69883'), '$69,883');
@@ -42,7 +42,7 @@ test('formatting helpers handle dates, dollars, entities and source hosts', () =
 
 test('extractChanges produces verified newest-first transitions from rates.json', () => {
   const changes = extractChanges(ratesData);
-  assert.ok(changes.length >= 30);
+  assert.equal(changes.length, 68);
   let previous = null;
   for (const item of changes) {
     if (previous !== null) assert.ok(previous.effectiveIso >= item.effectiveIso);
@@ -55,6 +55,18 @@ test('extractChanges produces verified newest-first transitions from rates.json'
   const sg = changes.find((c) => c.table === 'super-guarantee' && c.effectiveIso === '2025-07-01');
   assert.equal(sg.before, '11.50%');
   assert.equal(sg.after, '12.00%');
+  const iit = changes.find((c) => c.table === 'individual-income-tax-resident' && c.effectiveIso === '2026-07-01');
+  assert.match(iit.before, /^0% \(\$0 to \$18,200\); 16% \(\$18,201 to \$45,000\)/);
+  assert.match(iit.after, /^0% \(\$0 to \$18,200\); 15% \(\$18,201 to \$45,000\)/);
+  const medicare = changes.find((c) => c.table === 'individual-income-tax-medicare' && c.effectiveIso === '2025-07-01');
+  assert.equal(medicare.before, '$27,222 to $34,027 (2024-25)');
+  assert.equal(medicare.after, '$28,011 to $35,013 (2025-26)');
+  const study = changes.find((c) => c.table === 'study-loan-repayment' && c.effectiveIso === '2026-07-01');
+  assert.equal(study.before, '$67,000 (marginal system) (2025-26)');
+  assert.equal(study.after, '$69,528 (marginal system) (2026-27)');
+  const gic = changes.find((c) => c.table === 'general-interest-charge' && c.effectiveIso === '2026-10-01');
+  assert.equal(gic.before, '11.43%');
+  assert.equal(gic.after, '11.51%');
 });
 
 test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdictions', () => {
@@ -62,20 +74,25 @@ test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdicti
   assert.equal(single.fbt.rate, '47%');
   assert.equal(single.payg.appliesFrom, '2026-07-01');
   assert.equal(single.transferDuty.length, 8);
+  const act = single.transferDuty.find((d) => d.jurisdiction === 'Australian Capital Territory');
+  assert.equal(act.topRate, '6.4% marginal ($1,000,001 to $1,455,000); 4.54% flat over $1,455,000');
   const custom = {
+    checks: [{ checked_at: '2026-11-10' }, { checked_at: '2026-11-17' }, { checked_at: '2026-11-12' }],
     tables: [
       ...ratesData.tables.filter((t) => t.table !== 'transfer-duty'),
       {
         table: 'transfer-duty',
         rows: [
-          { jurisdiction: 'AU-XX', in_force_from: '2026-07-01', rate_percent: '5', source_url: 'https://example.org/a', checked_at: '2026-11-15' },
-          { jurisdiction: 'AU-XX', in_force_from: '2026-07-01', rate_percent: '2', source_url: 'https://example.org/a', checked_at: '2026-11-15' },
+          { jurisdiction: 'AU-XX', in_force_from: '2026-07-01', value_over: '0', value_to: '100', rate_percent: '5', rule: 'excess', source_url: 'https://example.org/a', checked_at: '2026-11-15' },
+          { jurisdiction: 'AU-XX', in_force_from: '2026-07-02', value_over: '100', value_to: '500', rate_percent: '2', rule: 'excess', source_url: 'https://example.org/a', checked_at: '2026-11-16' },
         ],
       },
     ],
   };
   assert.equal(extractSingleSchedules(custom).transferDuty.at(0).jurisdiction, 'AU-XX');
   assert.equal(extractSingleSchedules(custom).transferDuty.at(0).topRate, '5%');
+  assert.equal(extractSingleSchedules(custom).transferDuty.at(0).inForceFrom, '2026-07-02');
+  assert.match(renderRatesChangelogHtml(custom), /datetime="2026-11-17"/);
 });
 
 test('extractChanges ignores unknown individual-income-tax components', () => {
