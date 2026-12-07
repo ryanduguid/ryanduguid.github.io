@@ -9,22 +9,47 @@ import {
   triggeredPatterns,
 } from 'slop-detect-core';
 
-// Intentional duguid.com.au design primitives that slop-detect's generic
-// landing-page heuristics flag: pure-black OLED default (with an explicit
-// Light toggle), left-ruled boundary/register accents and <details> FAQs.
-const ALLOWED_DESIGN_PATTERNS = new Set([
-  'accent_stripe',
-  'faq_accordion',
-  'perma_dark_mode',
-]);
-
+// Route-scoped allowances for intentional duguid.com.au design primitives that
+// slop-detect's generic landing-page heuristics flag: pure-black OLED default
+// (with an explicit Light toggle), left-ruled boundary/register accents and
+// <details> FAQs.
 const ROUTES = [
-  { path: '/reformed-agent/', theme: 'dark', maxDesignScore: 12 },
-  { path: '/reformed-agent/', theme: 'light', maxDesignScore: 8 },
-  { path: '/', theme: 'dark', maxDesignScore: 6 },
-  { path: '/tools/', theme: 'dark', maxDesignScore: 12 },
-  { path: '/about/', theme: 'dark', maxDesignScore: 12 },
-  { path: '/tools/australian-tax-ai-agents/', theme: 'dark', maxDesignScore: 12 },
+  {
+    path: '/reformed-agent/',
+    theme: 'dark',
+    maxDesignScore: 12,
+    allowedPatterns: ['accent_stripe', 'faq_accordion', 'perma_dark_mode'],
+  },
+  {
+    path: '/reformed-agent/',
+    theme: 'light',
+    maxDesignScore: 8,
+    allowedPatterns: ['accent_stripe', 'faq_accordion'],
+  },
+  {
+    path: '/',
+    theme: 'dark',
+    maxDesignScore: 6,
+    allowedPatterns: ['perma_dark_mode'],
+  },
+  {
+    path: '/tools/',
+    theme: 'dark',
+    maxDesignScore: 12,
+    allowedPatterns: ['accent_stripe', 'perma_dark_mode'],
+  },
+  {
+    path: '/about/',
+    theme: 'dark',
+    maxDesignScore: 12,
+    allowedPatterns: ['accent_stripe', 'perma_dark_mode'],
+  },
+  {
+    path: '/tools/australian-tax-ai-agents/',
+    theme: 'dark',
+    maxDesignScore: 12,
+    allowedPatterns: ['accent_stripe', 'perma_dark_mode'],
+  },
 ];
 
 const evaluateScript = buildPageEvaluateScript(PATTERNS, {
@@ -58,8 +83,9 @@ for (const route of ROUTES) {
     expect(result.axes.craft.score, `${route.path} (${route.theme}) craft score`)
       .toBeGreaterThanOrEqual(85);
 
+    const allowed = new Set(route.allowedPatterns);
     const unexpected = triggeredPatterns(result)
-      .filter(hit => !ALLOWED_DESIGN_PATTERNS.has(hit.id))
+      .filter(hit => !allowed.has(hit.id))
       .map(hit => `${hit.id} (${hit.label})`);
     expect(unexpected, `${route.path} (${route.theme}) unexpected slop patterns`).toEqual([]);
   });

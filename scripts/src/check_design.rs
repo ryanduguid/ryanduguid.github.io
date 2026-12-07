@@ -882,12 +882,15 @@ pub fn check_stylesheets(root: &Path, baseline: &Json) -> Result<Vec<String>, St
     } else {
         String::new()
     };
-    if re(r"@import\b", I).is_match(&site_css) {
-        failures.push("assets/site.css: token import creates a serial request chain".into());
-    }
-    if re(r"@import\b", I).is_match(&reformed_css) {
-        failures
-            .push("assets/reformed-agent.css: token import creates a serial request chain".into());
+    for (name, css) in [
+        ("assets/site.css", &site_css),
+        ("assets/reformed-agent.css", &reformed_css),
+    ] {
+        if re(r"@import\b", I).is_match(css) {
+            failures.push(format!(
+                "{name}: token import creates a serial request chain"
+            ));
+        }
     }
     let combined = format!("{site_css}\n{reformed_css}\n{tokens_css}").to_lowercase();
     for pattern in BANNED_CSS_PATTERNS {
