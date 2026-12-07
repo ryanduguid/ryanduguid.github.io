@@ -520,7 +520,8 @@ pub const PRIMARY_NAV_LINKS: [(&str, &str); 5] = [
     ("/about/", "About"),
 ];
 
-pub const BREADCRUMB_LEAF_NAMES: [(&str, &str); 13] = [
+pub const BREADCRUMB_LEAF_NAMES: [(&str, &str); 14] = [
+    ("reformed-agent/index.html", "Reformed Agent"),
     (
         "examples/profit-vs-cash-flow/index.html",
         "Profit vs cash flow",

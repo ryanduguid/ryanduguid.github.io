@@ -14,7 +14,7 @@ To send feedback on a tool or example, use the Contact page.
 
 See my accounting work samples, including a cash forecast, month-end checks and Excel functions.
 
-Last reviewed 4 December 2026.
+Last reviewed 7 December 2026.
 
 ## The short facts
 
@@ -65,7 +65,7 @@ The tools extract records into a reviewable shape, apply deterministic calculati
 - planning-analytics-model: an IBM Planning Analytics budget model with an offline Rust rule evaluator and fictional data.
 - au-accounting-hotkeys: Windows AutoHotkey v2 shortcuts for workpaper dates, period labels and draft snippets.
 
-Outside accounting, my personal projects are on a separate GitHub account, yungSNAT. They include Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js.
+Outside accounting, my personal projects are on a separate GitHub account, yungSNAT. They include Reformed Agent (source on GitHub), a Rust port of Hermes Agent that runs without Python or Node.js.
 
 ## Published packages
 
@@ -123,7 +123,8 @@ I write and maintain this site in my own time and on my own equipment.
 - planning-analytics-model: https://github.com/ryanduguid/planning-analytics-model
 - au-accounting-hotkeys: https://github.com/ryanduguid/au-accounting-hotkeys
 - yungSNAT: https://github.com/yungSNAT
-- Reformed Agent: https://github.com/yungSNAT/reformed-agent
+- Reformed Agent: https://duguid.com.au/reformed-agent/
+- source on GitHub: https://github.com/yungSNAT/reformed-agent
 - payday-super-checker: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - PyPI distribution: https://pypi.org/project/payday-super-checker/
 - Aus Accounting MCP: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
