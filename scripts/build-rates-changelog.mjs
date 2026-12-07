@@ -78,10 +78,18 @@ function formatTaxSchedule(rows) {
     .join('; ');
 }
 
-function makeChange(effectiveIso, table, label, href, before, after, sourceUrl, checkedAt, extra = '') {
+/** @param {Record<string, string>} entry */
+function makeChange(entry) {
   return {
-    effectiveIso, table, label, href, before, after,
-    sourceUrl, sourceText: sourceLabel(sourceUrl, extra), checkedAt,
+    effectiveIso: entry.effectiveIso,
+    table: entry.table,
+    label: entry.label,
+    href: entry.href,
+    before: entry.before,
+    after: entry.after,
+    sourceUrl: entry.sourceUrl,
+    sourceText: sourceLabel(entry.sourceUrl, entry.extra ?? ''),
+    checkedAt: entry.checkedAt,
   };
 }
 
@@ -91,22 +99,24 @@ function collectSimpleSeries(byName, out) {
     .sort((a, b) => a.period_start.localeCompare(b.period_start));
   forEachStep(sg, (prev, curr) => {
     if (curr.general_sg_rate_percent !== prev.general_sg_rate_percent) {
-      out.push(makeChange(
-        curr.period_start, 'super-guarantee', 'Super guarantee rate', '/rates/super-guarantee/',
-        `${prev.general_sg_rate_percent}%`, `${curr.general_sg_rate_percent}%`,
-        curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: curr.period_start, table: 'super-guarantee', label: 'Super guarantee rate',
+        href: '/rates/super-guarantee/', before: `${prev.general_sg_rate_percent}%`,
+        after: `${curr.general_sg_rate_percent}%`, sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
   const div7a = [...byName.get('div7a-benchmark-rate').rows]
     .sort((a, b) => a.income_year.localeCompare(b.income_year));
   forEachStep(div7a, (prev, curr) => {
     if (curr.benchmark_rate_percent !== prev.benchmark_rate_percent) {
-      out.push(makeChange(
-        incomeYearStart(curr.income_year), 'div7a-benchmark-rate', 'Division 7A benchmark interest rate',
-        '/rates/div7a-benchmark-rate/', `${prev.benchmark_rate_percent}% (${prev.income_year})`,
-        `${curr.benchmark_rate_percent}% (${curr.income_year})`, curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(curr.income_year), table: 'div7a-benchmark-rate',
+        label: 'Division 7A benchmark interest rate', href: '/rates/div7a-benchmark-rate/',
+        before: `${prev.benchmark_rate_percent}% (${prev.income_year})`,
+        after: `${curr.benchmark_rate_percent}% (${curr.income_year})`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
 }
@@ -117,11 +127,13 @@ function collectCapSeries(byName, out) {
     .sort((a, b) => a.income_year.localeCompare(b.income_year));
   forEachStep(cpk, (prev, curr) => {
     if (curr.cents_per_km !== prev.cents_per_km) {
-      out.push(makeChange(
-        incomeYearStart(curr.income_year), 'cents-per-kilometre', 'Cents per kilometre car expense rate',
-        '/rates/cents-per-kilometre/', `${prev.cents_per_km} cents (${prev.income_year})`,
-        `${curr.cents_per_km} cents (${curr.income_year})`, curr.source_url, curr.checked_at, curr.register_id,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(curr.income_year), table: 'cents-per-kilometre',
+        label: 'Cents per kilometre car expense rate', href: '/rates/cents-per-kilometre/',
+        before: `${prev.cents_per_km} cents (${prev.income_year})`,
+        after: `${curr.cents_per_km} cents (${curr.income_year})`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at, extra: curr.register_id,
+      }));
     }
   });
   const mcb = [...byName.get('maximum-contribution-base').rows]
@@ -131,22 +143,25 @@ function collectCapSeries(byName, out) {
     const prevText = `${formatDollars(prev.maximum_contribution_base)} per ${unitOf(prev.basis)}`;
     const currText = `${formatDollars(curr.maximum_contribution_base)} per ${unitOf(curr.basis)}`;
     if (prevText !== currText) {
-      out.push(makeChange(
-        incomeYearStart(curr.income_year), 'maximum-contribution-base', 'Maximum super contribution base',
-        '/rates/maximum-contribution-base/', `${prevText} (${prev.income_year})`,
-        `${currText} (${curr.income_year})`, curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(curr.income_year), table: 'maximum-contribution-base',
+        label: 'Maximum super contribution base', href: '/rates/maximum-contribution-base/',
+        before: `${prevText} (${prev.income_year})`, after: `${currText} (${curr.income_year})`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
   const car = [...byName.get('car-limit').rows]
     .sort((a, b) => a.income_year.localeCompare(b.income_year));
   forEachStep(car, (prev, curr) => {
     if (curr.car_limit !== prev.car_limit) {
-      out.push(makeChange(
-        incomeYearStart(curr.income_year), 'car-limit', 'Car limit for depreciation',
-        '/rates/car-limit/', `${formatDollars(prev.car_limit)} (${prev.income_year})`,
-        `${formatDollars(curr.car_limit)} (${curr.income_year})`, curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(curr.income_year), table: 'car-limit',
+        label: 'Car limit for depreciation', href: '/rates/car-limit/',
+        before: `${formatDollars(prev.car_limit)} (${prev.income_year})`,
+        after: `${formatDollars(curr.car_limit)} (${curr.income_year})`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
 }
@@ -173,11 +188,11 @@ function collectIncomeTaxSeries(byName, out) {
     const currText = formatTaxSchedule(currRows);
     const head = currRows.at(0);
     if (prevText !== currText) {
-      out.push(makeChange(
-        incomeYearStart(currYear), 'individual-income-tax-resident',
-        'Individual income tax rates (residents)', '/rates/individual-income-tax/',
-        prevText, currText, head.source_url, head.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(currYear), table: 'individual-income-tax-resident',
+        label: 'Individual income tax rates (residents)', href: '/rates/individual-income-tax/',
+        before: prevText, after: currText, sourceUrl: head.source_url, checkedAt: head.checked_at,
+      }));
     }
   });
   medicareRows.sort((a, b) => a.income_year.localeCompare(b.income_year));
@@ -185,12 +200,12 @@ function collectIncomeTaxSeries(byName, out) {
     const prevText = `${formatDollars(prev.income_from)} to ${formatDollars(prev.income_to)}`;
     const currText = `${formatDollars(curr.income_from)} to ${formatDollars(curr.income_to)}`;
     if (prevText !== currText) {
-      out.push(makeChange(
-        incomeYearStart(curr.income_year), 'individual-income-tax-medicare',
-        'Medicare levy low-income threshold (single)', '/rates/individual-income-tax/',
-        `${prevText} (${prev.income_year})`, `${currText} (${curr.income_year})`,
-        curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(curr.income_year), table: 'individual-income-tax-medicare',
+        label: 'Medicare levy low-income threshold (single)', href: '/rates/individual-income-tax/',
+        before: `${prevText} (${prev.income_year})`, after: `${currText} (${curr.income_year})`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
 }
@@ -218,22 +233,24 @@ function collectStudyAndGicSeries(byName, out) {
     const prev = summariseStudy(studyByYear.get(prevYear));
     const curr = summariseStudy(studyByYear.get(currYear));
     if (prev.text !== curr.text) {
-      out.push(makeChange(
-        incomeYearStart(currYear), 'study-loan-repayment', 'Study and training loan minimum threshold',
-        '/rates/study-loan-repayment/', `${prev.text} (${prevYear})`, `${curr.text} (${currYear})`,
-        curr.sourceUrl, curr.checkedAt,
-      ));
+      out.push(makeChange({
+        effectiveIso: incomeYearStart(currYear), table: 'study-loan-repayment',
+        label: 'Study and training loan minimum threshold', href: '/rates/study-loan-repayment/',
+        before: `${prev.text} (${prevYear})`, after: `${curr.text} (${currYear})`,
+        sourceUrl: curr.sourceUrl, checkedAt: curr.checkedAt,
+      }));
     }
   });
   const gic = [...byName.get('general-interest-charge').rows]
     .sort((a, b) => a.quarter_start.localeCompare(b.quarter_start));
   forEachStep(gic, (prev, curr) => {
     if (curr.quarter_start >= GIC_CUTOFF && curr.annual_rate_percent !== prev.annual_rate_percent) {
-      out.push(makeChange(
-        curr.quarter_start, 'general-interest-charge', 'General interest charge (GIC) annual rate',
-        '/rates/general-interest-charge/', `${prev.annual_rate_percent}%`,
-        `${curr.annual_rate_percent}%`, curr.source_url, curr.checked_at,
-      ));
+      out.push(makeChange({
+        effectiveIso: curr.quarter_start, table: 'general-interest-charge',
+        label: 'General interest charge (GIC) annual rate', href: '/rates/general-interest-charge/',
+        before: `${prev.annual_rate_percent}%`, after: `${curr.annual_rate_percent}%`,
+        sourceUrl: curr.source_url, checkedAt: curr.checked_at,
+      }));
     }
   });
 }
