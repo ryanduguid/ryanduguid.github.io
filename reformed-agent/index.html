@@ -1,0 +1,811 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <title>Reformed Agent: a Rust port of Hermes Agent</title>
+  <meta name="description" content="Reformed Agent v0.22.0 is a standalone Rust binary port of Hermes Agent with no Python or Node.js runtime, 17 chat platforms, MCP and verified benchmarks." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:title" content="Reformed Agent: a Rust port of Hermes Agent" />
+  <meta property="og:description" content="Reformed Agent v0.22.0 is a standalone Rust binary port of Hermes Agent with no Python or Node.js runtime, 17 chat platforms, MCP and verified benchmarks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Ryan Duguid" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:url" content="https://duguid.com.au/reformed-agent/" />
+  <meta property="og:image" content="https://duguid.com.au/assets/{{ site.data.social_cards['reformed-agent'].output }}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="{{ site.data.social_cards['reformed-agent'].alt }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reformed Agent: a Rust port of Hermes Agent" />
+  <meta name="twitter:description" content="Reformed Agent v0.22.0 is a standalone Rust binary port of Hermes Agent with no Python or Node.js runtime, 17 chat platforms, MCP and verified benchmarks." />
+  <meta name="twitter:image" content="https://duguid.com.au/assets/{{ site.data.social_cards['reformed-agent'].output }}" />
+  <meta name="twitter:image:alt" content="{{ site.data.social_cards['reformed-agent'].alt }}" />
+  <link rel="canonical" href="https://duguid.com.au/reformed-agent/" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+  <link rel="alternate" type="text/plain" href="https://duguid.com.au/reformed-agent/index.txt" />
+  <link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/SplineSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
+  <link rel="stylesheet" href="/assets/reformed-agent.css?v={{ site.asset_version }}" />
+  <script defer src="/assets/copy-commands.mjs"></script>
+</head>
+<body class="page-reformed-agent">
+  <a class="skip-link" href="#main">Skip to content</a>
+{% include site-header.html %}
+  <main id="main" class="site-main">
+    <article class="article">
+      <header class="article-header ra-hero site-shell">
+        <nav class="article-crumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Reformed Agent</li>
+          </ol>
+        </nav>
+        <div class="ra-hero__intro">
+          <h1>Reformed Agent: a Rust port of Hermes Agent</h1>
+          <p class="lead-note">Reformed Agent is an open source autonomous AI agent runtime in Rust that installs as one binary without Python or Node.js. Reformed Agent forks Hermes Agent Ultra, targets functional parity with NousResearch Hermes Agent and runs in the terminal or across 17 chat platforms.</p>
+          <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-07">7 December 2026</time>. Current release <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0">v0.22.0</a> (<time datetime="2026-11-24">24 November 2026</time>).</p>
+          <div class="article-actions">
+            <a class="button" href="#install">Install v0.22.0</a>
+            <a href="https://github.com/yungSNAT/reformed-agent">Inspect source on GitHub</a>
+          </div>
+          <div class="ra-install" role="region" aria-label="Install commands by platform">
+            <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-unix" checked />
+            <label class="adopt-tab" for="ra-tab-unix">Linux / macOS</label>
+            <div class="adopt-panel">
+              <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS install command"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh -o install.sh
+bash install.sh</code></pre>
+            </div>
+            <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-win" />
+            <label class="adopt-tab" for="ra-tab-win">Windows</label>
+            <div class="adopt-panel">
+              <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell install command"><code>irm https://raw.githubusercontent.com/yungSNAT/reformed-agent/main/scripts/install.ps1 -OutFile install.ps1
+.\install.ps1</code></pre>
+            </div>
+            <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-brew" />
+            <label class="adopt-tab" for="ra-tab-brew">Homebrew</label>
+            <div class="adopt-panel">
+              <pre class="copyable" tabindex="0" role="region" aria-label="Homebrew install command"><code>test -d "$(brew --repository local/reformed)/Formula" || brew tap-new --no-git local/reformed
+curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/latest/download/hermes-agent-ultra.rb -o "$(brew --repository local/reformed)/Formula/hermes-agent-ultra.rb"
+brew install local/reformed/hermes-agent-ultra</code></pre>
+            </div>
+            <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-cargo" />
+            <label class="adopt-tab" for="ra-tab-cargo">Cargo</label>
+            <div class="adopt-panel">
+              <pre class="copyable" tabindex="0" role="region" aria-label="Cargo source install command"><code>cargo install --git https://github.com/yungSNAT/reformed-agent hermes-cli --locked --bin hermes-agent-ultra --bin hermes-ultra</code></pre>
+            </div>
+            <p class="ra-install__note">Both installers check <code>SHA256SUMS</code>, verify <code>cosign</code> signatures when on <code>PATH</code> and leave any existing <code>hermes</code> binary untouched.</p>
+          </div>
+        </div>
+        <aside class="ra-proof-plate" aria-label="Turn architecture and measured footprint">
+          <div class="ra-proof-plate__head">
+            <p class="ra-proof-plate__title">Turn architecture</p>
+            <span class="ra-proof-plate__tag">Single Rust binary</span>
+          </div>
+          <div class="ra-diagram-wrap">
+            <svg class="ra-diagram" viewBox="0 0 560 336" width="560" height="336" role="img" aria-labelledby="ra-arch-title ra-arch-desc">
+              <title id="ra-arch-title">Reformed Agent single-binary turn architecture</title>
+              <desc id="ra-arch-desc">Diagram showing CLI, TUI and 17 chat platforms entering the Gateway and SQLite session store, running through the Agent loop with external providers and MCP, passing the red-outlined Tool Guard and Policy Gate before executing in Local, Docker, SSH or Singularity backends.</desc>
+              <rect class="ra-diagram__frame" x="10" y="92" width="540" height="234" rx="2" />
+              <text class="ra-diagram__frame-label" x="22" y="109">Reformed Agent binary</text>
+              <text class="ra-diagram__frame-label" x="538" y="109" text-anchor="end">No Python or Node.js</text>
+              <!-- External inputs -->
+              <rect class="ra-node--external" x="24" y="16" width="236" height="48" rx="2" />
+              <text class="ra-node__text" x="142" y="37" text-anchor="middle">CLI and Ratatui TUI</text>
+              <text class="ra-node__sub" x="142" y="54" text-anchor="middle">Interactive, one-shot, ACP</text>
+              <rect class="ra-node--external" x="300" y="16" width="236" height="48" rx="2" />
+              <text class="ra-node__text" x="418" y="37" text-anchor="middle">17 Chat Platforms</text>
+              <text class="ra-node__sub" x="418" y="54" text-anchor="middle">Telegram, Slack, Discord, webhooks</text>
+              <!-- Connectors row 1 to row 2 -->
+              <path class="ra-diagram__connector" d="M 142 64 L 142 80 L 240 80 L 240 120" />
+              <polygon class="ra-diagram__arrow" points="235,118 245,118 240,126" />
+              <path class="ra-diagram__connector" d="M 418 64 L 418 80 L 320 80 L 320 120" />
+              <polygon class="ra-diagram__arrow" points="315,118 325,118 320,126" />
+              <!-- Core gateway & SQLite -->
+              <rect class="ra-node--core" x="120" y="126" width="320" height="46" rx="2" />
+              <text class="ra-node__text" x="280" y="146" text-anchor="middle">Gateway and SQLite Store</text>
+              <text class="ra-node__sub" x="280" y="162" text-anchor="middle">Sessions, FTS5 search, UTC cron, OIDC</text>
+              <!-- Connector row 2 to row 3 -->
+              <path class="ra-diagram__connector" d="M 210 172 L 210 194" />
+              <polygon class="ra-diagram__arrow" points="205,192 215,192 210,200" />
+              <!-- Core agent loop + external providers -->
+              <rect class="ra-node--core" x="28" y="200" width="268" height="46" rx="2" />
+              <text class="ra-node__text" x="162" y="220" text-anchor="middle">Agent Loop and Dispatch</text>
+              <text class="ra-node__sub" x="162" y="236" text-anchor="middle">Turn caps, cost guard, secret redaction</text>
+              <path class="ra-diagram__connector" d="M 296 223 L 336 223" />
+              <polygon class="ra-diagram__arrow" points="334,218 334,228 342,223" />
+              <rect class="ra-node--external" x="342" y="200" width="190" height="46" rx="2" />
+              <text class="ra-node__text" x="437" y="220" text-anchor="middle">Providers and MCP</text>
+              <text class="ra-node__sub" x="437" y="236" text-anchor="middle">Cloud, 13 local, gateway mode</text>
+              <!-- Connector row 3 to row 4 -->
+              <path class="ra-diagram__connector" d="M 136 246 L 136 266" />
+              <polygon class="ra-diagram__arrow" points="131,264 141,264 136,272" />
+              <!-- Decision gate + execution -->
+              <rect class="ra-node--decision" x="28" y="272" width="216" height="42" rx="2" />
+              <text class="ra-node__text--decision" x="136" y="290" text-anchor="middle">Tool Guard and Policy</text>
+              <text class="ra-node__sub--decision" x="136" y="305" text-anchor="middle">PreToolUse hook, /approve</text>
+              <path class="ra-diagram__connector" d="M 244 293 L 278 293" />
+              <polygon class="ra-diagram__arrow" points="276,288 276,298 284,293" />
+              <rect class="ra-node--review" x="284" y="272" width="248" height="42" rx="2" />
+              <text class="ra-node__text" x="408" y="290" text-anchor="middle">4 Sandbox Backends</text>
+              <text class="ra-node__sub" x="408" y="305" text-anchor="middle">Local, Docker, SSH, Singularity</text>
+            </svg>
+          </div>
+          <dl class="ra-proof-strip">
+            <div class="ra-proof-strip__item">
+              <dt>Linux musl binary</dt>
+              <dd>41.49 MiB</dd>
+            </div>
+            <div class="ra-proof-strip__item">
+              <dt>Cold --version</dt>
+              <dd>35.5 ms</dd>
+            </div>
+            <div class="ra-proof-strip__item">
+              <dt>Built-in chat adapters</dt>
+              <dd>17</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+      <div class="article-layout site-shell">
+        <nav class="article-toc" aria-label="On this page">
+          <p>On this page</p>
+          <a href="#footprint">Measured footprint</a>
+          <a href="#migration">Carry over a setup</a>
+          <a href="#usage">Daily CLI workflows</a>
+          <a href="#capabilities">What Reformed Agent adds</a>
+          <a href="#surfaces">Providers and platforms</a>
+          <a href="#parity">Parity and limits</a>
+          <a href="#install">Verify and try offline</a>
+          <a href="#faq">Common questions</a>
+          <a href="#provenance">Credits and licence</a>
+        </nav>
+        <div class="article-body">
+
+          <section id="footprint">
+            <h2>Measured footprint and start-up benchmarks</h2>
+            <p>Reformed Agent v0.22.0 shipped the smallest installed payload of the 4 AI agent CLIs measured on Linux x86-64 on 4 December 2026. The extracted static musl executable measured 43,504,416 bytes (41.49 MiB), 18.1% smaller than Hermes Ultra v0.22.0.</p>
+            <p>Every chart below compares measurements that share one scope, date, platform and unit. Full byte sums, SHA-256 hashes and raw timing runs are published in the <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md">installed footprint benchmark</a>.</p>
+
+            <figure class="ra-chart-card">
+              <p class="ra-chart-card__title">Linux x86-64 installed payload (same-scope bytes, 4 December 2026)</p>
+              <p class="ra-chart-card__meta">Lower is smaller. Scratch install homes are excluded here and tabled separately below.</p>
+              <svg class="ra-bar-svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="ra-payload-title ra-payload-desc">
+                <title id="ra-payload-title">Installed payload size comparison on Linux x86-64</title>
+                <desc id="ra-payload-desc">Horizontal bar chart comparing installed payload bytes on 4 December 2026: Reformed Agent v0.22.0 at 43.5 MB, Hermes Ultra v0.22.0 at 53.1 MB, OpenClaw v2026.12.1 npm prefix at 577.1 MB and Hermes Agent v0.23.6 install directory at 956.1 MB.</desc>
+                <line class="ra-bar-svg__axis" x1="196" y1="8" x2="196" y2="156" />
+                <text class="ra-bar-svg__label" x="188" y="31" text-anchor="end">Reformed Agent v0.22.0</text>
+                <rect class="ra-bar-svg__track" x="196" y="16" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="16" width="15" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="31">43.5 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="69" text-anchor="end">Hermes Ultra v0.22.0</text>
+                <rect class="ra-bar-svg__track" x="196" y="54" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="54" width="18" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="69">53.1 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="107" text-anchor="end">OpenClaw v2026.12.1</text>
+                <rect class="ra-bar-svg__track" x="196" y="92" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="92" width="199" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="107">577.1 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="145" text-anchor="end">Hermes Agent v0.23.6</text>
+                <rect class="ra-bar-svg__track" x="196" y="130" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="130" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="145">956.1 MB</text>
+              </svg>
+            </figure>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Linux x86-64 installed payload and scratch home sizes">
+              <table class="facts rate-table--wide">
+                <caption>Four AI agent CLIs measured on Linux x86-64, rechecked 4 December 2026. For Hermes Agent, the scratch home includes the install directory, so the 2 columns cannot be added.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tool and version</th>
+                    <th scope="col">Installed payload (bytes)</th>
+                    <th scope="col">Scratch install home (bytes)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Reformed Agent v0.22.0</th>
+                    <td>43,504,416</td>
+                    <td>n/a</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hermes Ultra v0.22.0</th>
+                    <td>53,130,632</td>
+                    <td>n/a</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OpenClaw v2026.12.1</th>
+                    <td>577,057,690</td>
+                    <td>319,657,194</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hermes Agent v0.23.6</th>
+                    <td>956,133,554</td>
+                    <td>3,103,032,091</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Gateway and archive comparison against a comparable Rust rewrite</h3>
+            <p>Reformed Agent v0.22.0 led mercury-hermes-rust-rewrite v0.2.0-main.477 on every measured size, library, start-up, memory and idle CPU row on an Ubuntu 24.04.5 codespace on 4 December 2026, whilst both ran 1 process. Reformed Agent v0.22.0 required an empty home directory to exist before gateway start (fixed on <code>main</code> afterwards).</p>
+
+            <figure class="ra-chart-card">
+              <p class="ra-chart-card__title">Release archive download and warm gateway ready time (4 December 2026)</p>
+              <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 codespace (AMD EPYC 9V74). Warm medians of 10 runs after 1 warm-up.</p>
+              <svg class="ra-bar-svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
+                <title id="ra-gw-title">Download size and warm gateway start-up comparison</title>
+                <desc id="ra-gw-desc">Grouped bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.</desc>
+                <line class="ra-bar-svg__axis" x1="196" y1="8" x2="196" y2="156" />
+                <text class="ra-bar-svg__label" x="188" y="31" text-anchor="end">Download: Reformed</text>
+                <rect class="ra-bar-svg__track" x="196" y="16" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="16" width="57" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="31">19.1 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="69" text-anchor="end">Download: mercury-rs</text>
+                <rect class="ra-bar-svg__track" x="196" y="54" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="54" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="69">110.2 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="107" text-anchor="end">Warm ready: Reformed</text>
+                <rect class="ra-bar-svg__track" x="196" y="92" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="92" width="109" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="107">61.7 ms</text>
+
+                <text class="ra-bar-svg__label" x="188" y="145" text-anchor="end">Warm ready: mercury-rs</text>
+                <rect class="ra-bar-svg__track" x="196" y="130" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="130" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="145">186.3 ms</text>
+              </svg>
+            </figure>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Gateway and archive comparison against mercury-hermes-rust-rewrite">
+              <table class="facts rate-table--wide">
+                <caption>Measured on 4 December 2026 on 1 machine. The comparison reflects what each release ships, not equal feature sets.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Reformed Agent v0.22.0</th>
+                    <th scope="col">mercury-hermes-rust-rewrite v0.2.0-main.477</th>
+                    <th scope="col">Ratio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Release download (.tar.gz)</th>
+                    <td>19,111,557 B</td>
+                    <td>110,172,279 B</td>
+                    <td>5.8x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Extracted install size (files)</th>
+                    <td>43,238,136 B (1 file)</td>
+                    <td>266,899,713 B (3,004 files)</td>
+                    <td>6.2x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Extra system libraries</th>
+                    <td>None beyond libc, libm, libgcc_s</td>
+                    <td>158 packages (542,087,168 B)</td>
+                    <td>n/a</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gateway cold health median</th>
+                    <td>0.4247 s</td>
+                    <td>0.6901 s</td>
+                    <td>1.6x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gateway warm health median</th>
+                    <td>0.0617 s</td>
+                    <td>0.1863 s</td>
+                    <td>3.0x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gateway RSS (15 s after ready)</th>
+                    <td>23,268 KiB</td>
+                    <td>41,876 KiB</td>
+                    <td>1.8x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Idle CPU over 10 s (3 runs)</th>
+                    <td>0.0, 0.0, 0.0%</td>
+                    <td>0.2, 0.1, 0.2%</td>
+                    <td>n/a</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Offline CLI start-up and peak RSS</h3>
+            <p>Reformed Agent started <code>--version</code> in 35.5 ms cold and 4.6 ms warm on an offline Linux x86-64 Ryzen 7 4800H machine on 13 November 2026, and in 46.7 ms cold and 5.2 ms warm under higher machine load on 15 November 2026. Both tables reflect 1 machine and measure CLI start-up rather than model inference speed.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Offline CLI start-up and peak RSS benchmarks">
+              <table class="facts rate-table--wide">
+                <caption>Medians of 5 cold runs (page cache dropped) and 10 warm runs in an offline network namespace. The 13 November run (load 2.35 to 2.46) and 15 November run (load 5.28 to 7.19) are kept separate.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Run and tool</th>
+                    <th scope="col">Cold --version</th>
+                    <th scope="col">Warm --version</th>
+                    <th scope="col">Cold peak RSS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">13 Nov: Reformed Agent (5cdde8fd)</th>
+                    <td>35.5 ms</td>
+                    <td>4.6 ms</td>
+                    <td>13.9 MiB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">13 Nov: Hermes Agent v0.23.1</th>
+                    <td>881 ms</td>
+                    <td>353 ms</td>
+                    <td>36.5 MiB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">15 Nov: Reformed Agent (a9fa2077)</th>
+                    <td>46.7 ms</td>
+                    <td>5.2 ms</td>
+                    <td>12.4 MiB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">15 Nov: OpenClaw v2026.11.3</th>
+                    <td>577 ms</td>
+                    <td>98.2 ms</td>
+                    <td>65.8 MiB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="migration">
+            <h2>Carry over an existing agent setup</h2>
+            <p>Reformed Agent imports existing Hermes Agent, Claude Code, Codex and OpenClaw configurations with a dry-run preview by default. Every migration command lists planned items and writes nothing until <code>--apply</code> is passed.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Migration commands from Hermes, Claude Code, Codex and OpenClaw"><code>hermes-ultra migrate                            # plan only: lists each item
+hermes-ultra migrate --apply                    # migrate ~/.hermes into a new home
+hermes-ultra import-agent claude-code --apply   # import ~/.claude memories, MCP and skills
+hermes-ultra import-agent codex --apply         # import ~/.codex memories, MCP and skills
+hermes-ultra claw migrate                       # preview OpenClaw migration</code></pre>
+            <ul>
+              <li><strong>What moves from Hermes Agent:</strong> <code>config.yaml</code>, <code>.env</code>, SQLite sessions from <code>state.db</code>, <code>memories/</code>, <code>skills/</code>, <code>SOUL.md</code>, <code>plugins/</code>, <code>cron/jobs.json</code> and <code>scripts/</code>.</li>
+              <li><strong>Non-destructive safety:</strong> existing items in the destination home are never overwritten, symbolic links are neither followed nor copied, and a new home is removed if a run fails.</li>
+              <li><strong>Credential isolation:</strong> <code>auth.json</code> is never copied from Hermes Agent, and Claude Code or Codex credentials and secret-named environment entries are skipped and reported.</li>
+              <li><strong>Paused cron schedules:</strong> imported cron jobs start paused because Reformed Agent evaluates schedules in UTC; resume each after checking its timing with <code>hermes-ultra cron resume &lt;id&gt;</code>.</li>
+            </ul>
+          </section>
+
+          <section id="usage">
+            <h2>Start in the folder you work in</h2>
+            <p>Reformed Agent runs interactively in a single-instance Ratatui terminal UI, executes bounded one-shot queries with hard turn and spend caps, serves a foreground gateway or embeds inside another Rust program.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Core Reformed Agent CLI commands"><code>hermes-ultra setup                                              # interactive provider and model wizard
+hermes-ultra                                                    # start the Ratatui terminal session
+hermes-ultra chat --query "summarise this repository"           # one-shot prompt
+hermes-ultra -z "fix the failing test" --max-turns 20 --max-cost 0.50
+hermes-ultra gateway run                                        # foreground gateway, cron and webhooks
+hermes-ultra doctor --deep --snapshot --bundle                  # full diagnostics bundle</code></pre>
+            <p>One-shot queries accept <code>--max-turns &lt;N&gt;</code> and <code>--max-cost &lt;USD&gt;</code> for that run alone. At 80% of the cost cap, Reformed Agent switches to the first configured fallback model; crossing the cap keeps the reply and exits with code 3.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="One-shot exit codes for bounded runs">
+              <table class="facts rate-table--wide">
+                <caption>Exit codes for one-shot queries with --max-turns or --max-cost. Cost is estimated from reported reply usage and listed model prices; tool-initiated sub-calls are excluded.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Exit code</th>
+                    <th scope="col">One-shot outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">0</th>
+                    <td>Finished normally, or stopped by a limit configured only in <code>config.yaml</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Runtime or scope error, including flags used outside a query run, on a slash command or with $0 reported spend under <code>--max-cost</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>Usage error, such as an invalid numeric argument to <code>--max-cost</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>Stopped by <code>--max-turns</code> or <code>--max-cost</code>, including when the crossing reply completed the final answer.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Embed in another Rust program</h3>
+            <p>The <code>hermes_agent::embed</code> module runs the agent loop inside another Rust binary with that caller's own <code>LlmProvider</code> and tools. Embedded agents start in an empty temporary home dropped on exit, reading no user profile unless <code>.home(path)</code> is passed.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Rust embedding example using hermes_agent::embed"><code>let agent = Agent::builder(provider)
+    .model("gpt-4o-mini")
+    .tool(schema, |args| Ok(answer(args)))
+    .build()?;
+let reply = agent.ask("What time is it?").await?;</code></pre>
+          </section>
+
+          <section id="capabilities">
+            <h2>What Reformed Agent adds</h2>
+            <p>Reformed Agent pairs the Rust-native core from Hermes Agent Ultra with strict security controls, operator observability and zero-runtime packaging.</p>
+            <ul class="ra-grid-2">
+              <li class="ra-entry">
+                <h3>Reformation TUI and session time-travel</h3>
+                <p>The default Reformation skin targets a pure-black terminal canvas on Ratatui, enforces a single interactive instance per home by default and supports checkpoint branching and <code>/timetravel</code> rollback.</p>
+              </li>
+              <li class="ra-entry ra-entry--review">
+                <h3>PreToolUse hook tool guard</h3>
+                <p>Setting <code>security.tool_guard</code> routes every local terminal command, <code>write_file</code>, <code>patch</code> and cron script through an external hook program speaking Claude Code's <code>PreToolUse</code> format, running only on a clean allow.</p>
+              </li>
+              <li class="ra-entry ra-entry--review">
+                <h3>Loaded-secret redaction and refusal</h3>
+                <p>Credential-named environment variables and config values of 8 or more characters are redacted to <code>***</code> in tool output and refused outright if passed in tool call arguments.</p>
+              </li>
+              <li class="ra-entry ra-entry--external">
+                <h3>MCP gateway mode and ACP editor support</h3>
+                <p>Setting <code>mcp_tool_mode: gateway</code> exposes one stable <code>mcp</code> search-and-call tool so provider prompt caches stay warm as MCP servers connect or change. ACP mode runs inside compatible editors.</p>
+              </li>
+              <li class="ra-entry">
+                <h3>Runtime policy packs and simulator</h3>
+                <p>Tool execution runs in <code>off</code>, <code>audit</code>, <code>simulate</code> or <code>enforce</code> mode with <code>strict</code>, <code>balanced</code>, <code>dev</code> and <code>relaxed</code> presets, plus <code>/simulate</code> dry runs and mandatory skill security scanning.</p>
+              </li>
+              <li class="ra-entry ra-entry--passed">
+                <h3>Always-on gateway, OIDC and UTC cron</h3>
+                <p><code>hermes-ultra up</code> composes gateway service install and start. The HTTP dashboard supports native OIDC alongside bearer keys, whilst chat sessions pause risky commands until <code>/approve</code>.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section id="surfaces">
+            <h2>Providers, chat platforms and sandboxes</h2>
+            <p>Reformed Agent connects to major cloud model providers, 13 local or self-hosted endpoints with no mandatory API key, 17 built-in chat platforms and 4 terminal execution backends.</p>
+
+            <h3>Cloud and OAuth providers</h3>
+            <ul class="ra-chip-list" aria-label="Supported cloud and OAuth model providers">
+              <li class="ra-chip ra-chip--blue">Anthropic</li>
+              <li class="ra-chip ra-chip--blue">OpenAI</li>
+              <li class="ra-chip ra-chip--blue">OpenAI Codex</li>
+              <li class="ra-chip ra-chip--blue">Google Gemini</li>
+              <li class="ra-chip ra-chip--blue">Google Vertex AI</li>
+              <li class="ra-chip ra-chip--blue">Amazon Bedrock</li>
+              <li class="ra-chip ra-chip--blue">OpenRouter</li>
+              <li class="ra-chip ra-chip--blue">GitHub Copilot</li>
+              <li class="ra-chip ra-chip--blue">Nous Portal (300+ models)</li>
+              <li class="ra-chip ra-chip--blue">xAI</li>
+              <li class="ra-chip ra-chip--blue">DeepSeek</li>
+              <li class="ra-chip ra-chip--blue">Fireworks</li>
+              <li class="ra-chip ra-chip--blue">DeepInfra</li>
+              <li class="ra-chip ra-chip--blue">Hugging Face</li>
+              <li class="ra-chip ra-chip--blue">Kimi</li>
+              <li class="ra-chip ra-chip--blue">MiniMax</li>
+              <li class="ra-chip ra-chip--blue">Qwen</li>
+              <li class="ra-chip ra-chip--blue">Z.ai</li>
+              <li class="ra-chip ra-chip--blue">OpenAI-compatible</li>
+            </ul>
+
+            <h3>13 local and self-hosted backends (no API key)</h3>
+            <ul class="ra-chip-list" aria-label="Supported local and self-hosted model backends">
+              <li class="ra-chip ra-chip--purple">Ollama</li>
+              <li class="ra-chip ra-chip--purple">llama.cpp / llamafile</li>
+              <li class="ra-chip ra-chip--purple">vLLM</li>
+              <li class="ra-chip ra-chip--purple">MLX</li>
+              <li class="ra-chip ra-chip--purple">Apple ANE</li>
+              <li class="ra-chip ra-chip--purple">SGLang</li>
+              <li class="ra-chip ra-chip--purple">TGI</li>
+              <li class="ra-chip ra-chip--purple">LM Studio</li>
+              <li class="ra-chip ra-chip--purple">LMDeploy</li>
+              <li class="ra-chip ra-chip--purple">LocalAI</li>
+              <li class="ra-chip ra-chip--purple">KoboldCpp</li>
+              <li class="ra-chip ra-chip--purple">text-generation-webui</li>
+              <li class="ra-chip ra-chip--purple">TabbyAPI</li>
+            </ul>
+
+            <h3>17 built-in chat platforms</h3>
+            <ul class="ra-chip-list" aria-label="Built-in chat platform adapters">
+              <li class="ra-chip ra-chip--blue">BlueBubbles</li>
+              <li class="ra-chip ra-chip--blue">DingTalk</li>
+              <li class="ra-chip ra-chip--blue">Discord</li>
+              <li class="ra-chip ra-chip--blue">Email</li>
+              <li class="ra-chip ra-chip--blue">Feishu</li>
+              <li class="ra-chip ra-chip--blue">Home Assistant</li>
+              <li class="ra-chip ra-chip--blue">Matrix</li>
+              <li class="ra-chip ra-chip--blue">Mattermost</li>
+              <li class="ra-chip ra-chip--blue">ntfy</li>
+              <li class="ra-chip ra-chip--blue">QQ Bot</li>
+              <li class="ra-chip ra-chip--blue">Signal</li>
+              <li class="ra-chip ra-chip--blue">Slack</li>
+              <li class="ra-chip ra-chip--blue">SMS</li>
+              <li class="ra-chip ra-chip--blue">Telegram</li>
+              <li class="ra-chip ra-chip--blue">WeCom</li>
+              <li class="ra-chip ra-chip--blue">Weixin</li>
+              <li class="ra-chip ra-chip--blue">WhatsApp</li>
+            </ul>
+
+            <h3>Terminal execution backends</h3>
+            <ul class="ra-chip-list" aria-label="Terminal execution backends and intentional omissions">
+              <li class="ra-chip ra-chip--purple">Local</li>
+              <li class="ra-chip ra-chip--purple">Docker</li>
+              <li class="ra-chip ra-chip--purple">SSH</li>
+              <li class="ra-chip ra-chip--purple">Singularity</li>
+              <li class="ra-chip ra-chip--omitted">Modal (omitted, fails closed)</li>
+              <li class="ra-chip ra-chip--omitted">Daytona (omitted, fails closed)</li>
+            </ul>
+            <p class="boundary"><strong>Boundary:</strong> Modal and Daytona backends are intentionally left out of every Reformed Agent build. Configuring either stops commands and file operations with an explicit error instead of running them locally.</p>
+          </section>
+
+          <section id="parity">
+            <h2>Parity status and known limits</h2>
+            <p>Reformed Agent tracks parity against pinned upstream commit <code>a6d60eda</code> of <code>NousResearch/hermes-agent</code> through automated parity gates and a daily <a href="https://github.com/yungSNAT/reformed-agent/actions/workflows/parity-audit.yml">Parity Audit</a> workflow. Figures below come from <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/parity/PARITY_DASHBOARD.md">PARITY_DASHBOARD.md</a> generated on 6 December 2026.</p>
+            <div class="ra-status-grid" role="region" aria-label="Parity gate status as of 6 December 2026">
+              <div class="ra-status-row">
+                <span class="ra-status-row__name">CI functional gate</span>
+                <span class="ra-status-row__detail">0 failures, 0 warnings</span>
+                <span class="ra-badge ra-badge--pass">PASS</span>
+              </div>
+              <div class="ra-status-row">
+                <span class="ra-status-row__name">SOTA harness matrix</span>
+                <span class="ra-status-row__detail">3 / 3 domains, 12 Rust tests, 0 critical gaps</span>
+                <span class="ra-badge ra-badge--pass">PASS</span>
+              </div>
+              <div class="ra-status-row">
+                <span class="ra-status-row__name">Behavioural similarity diff</span>
+                <span class="ra-status-row__detail">13 / 13 equal or better (8 superior, 0 regressions)</span>
+                <span class="ra-badge ra-badge--pass">PASS</span>
+              </div>
+              <div class="ra-status-row">
+                <span class="ra-status-row__name">Deep problem-solving diff</span>
+                <span class="ra-status-row__detail">10 / 10 superior, 0 regressions</span>
+                <span class="ra-badge ra-badge--pass">PASS</span>
+              </div>
+              <div class="ra-status-row">
+                <span class="ra-status-row__name">Release parity gate</span>
+                <span class="ra-status-row__detail">32 / 452 tracked rows rechecked, 18 deferred diffs</span>
+                <span class="ra-badge ra-badge--fail">FAIL</span>
+              </div>
+            </div>
+            <div class="boundary">
+              <p><strong>Known limits in v0.22.0:</strong></p>
+              <ul>
+                <li><strong>No desktop or mobile app yet:</strong> Reformed Agent v0.22.0 ships CLI and gateway binaries only. On Linux and macOS, <code>hermes-ultra gateway run</code> serves Hermes Desktop's local socket protocol (<code>gateway.sock</code>) without tools or profile management.</li>
+                <li><strong>Windows coverage:</strong> hosted CI cross-builds for Windows; local Windows test runs cover <code>hermes-config</code>, <code>hermes-cron</code>, <code>hermes-environments</code> and <code>hermes-tools</code>. Local shell commands and cron scripts on Windows need a POSIX <code>sh</code> on <code>PATH</code>.</li>
+                <li><strong>External helper tools:</strong> Reformed Agent needs no Python or Node.js runtime itself, but tools that invoke another program (such as FFmpeg for video or <code>npx</code> for some MCP servers) still require that program.</li>
+                <li><strong>No RL batch training runners:</strong> the <code>rl_*</code> training tools and batch trajectory runners were removed because they reported simulated runs without calling a model.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="install">
+            <h2>Verify downloads and try without an API key</h2>
+            <p>Every Reformed Agent v0.22.0 release archive ships with <code>SHA256SUMS</code>, a <code>cosign</code> signature bundle and a GitHub build provenance attestation. Running <code>--version</code> needs no API key, account or profile and prints <code>Reformed Agent 0.22.0</code>.</p>
+            <p>Confirm a downloaded archive's GitHub Actions build provenance before extracting:</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Verify GitHub build provenance attestation"><code>gh attestation verify hermes-linux-x86_64.tar.gz --repo yungSNAT/reformed-agent</code></pre>
+            <p>Set <code>HERMES_REQUIRE_SIGNATURE=true</code> before running the installer to refuse any download whose <code>cosign</code> signature cannot be verified.</p>
+
+            <h3>Linux and macOS key-free check</h3>
+            <p>The Unix installer verifies the pinned v0.22.0 archive against <code>SHA256SUMS</code>, installs <code>hermes-agent-ultra</code> and links <code>hermes-ultra</code> beside it without modifying any existing <code>hermes</code> command.</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS pinned v0.22.0 smoke check"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/download/v0.22.0/install.sh -o install.sh
+bash install.sh v0.22.0 --skip-setup
+hermes-ultra --version</code></pre>
+
+            <h3>Windows key-free check</h3>
+            <p>The published Windows archive <code>hermes-windows-x86_64.zip</code> holds one executable named <code>hermes.exe</code>. Verify its SHA-256 hash against <code>SHA256SUMS</code> and check its version offline:</p>
+            <pre class="copyable" tabindex="0" role="region" aria-label="Windows PowerShell pinned v0.22.0 smoke check"><code>$base = 'https://github.com/yungSNAT/reformed-agent/releases/download/v0.22.0'
+curl.exe -fsSL -O "$base/hermes-windows-x86_64.zip" -O "$base/SHA256SUMS"
+$hash = (Get-FileHash hermes-windows-x86_64.zip).Hash
+if ($LASTEXITCODE -eq 0 -and (Select-String SHA256SUMS -Pattern "^$hash  hermes-windows-x86_64\.zip$" -Quiet)) {
+  Expand-Archive hermes-windows-x86_64.zip -DestinationPath reformed-agent-v0.22.0
+  .\reformed-agent-v0.22.0\hermes.exe --version
+} else { throw 'Download or SHA256 check failed' }</code></pre>
+            <p>Debian, Ubuntu, Fedora and Rocky Linux <code>.deb</code> and <code>.rpm</code> packages are built from the first release after v0.22.0 and are not included in v0.22.0. See <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/demo.md#release-artefact-smoke">release artefact smoke proof</a> for the 7 CI smoke jobs that checked v0.22.0.</p>
+          </section>
+
+          <section id="faq">
+            <h2>Common questions</h2>
+            <p>Answers below summarise the published v0.22.0 runtime, migration and licence boundaries recorded in the repository.</p>
+            <details class="question">
+              <summary><h3>Does Reformed Agent require Python or Node.js?</h3></summary>
+              <p>No. Reformed Agent installs as a standalone Rust executable with no Python or Node.js runtime. Tools that invoke an external program, such as FFmpeg for video or npx for some MCP servers, still require that external program on PATH.</p>
+            </details>
+            <details class="question">
+              <summary><h3>How does Reformed Agent relate to Hermes Agent and Hermes Agent Ultra?</h3></summary>
+              <p>Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.</p>
+            </details>
+            <details class="question">
+              <summary><h3>Which command names does Reformed Agent v0.22.0 install?</h3></summary>
+              <p>Release v0.22.0 keeps Ultra's binary names, hermes-agent-ultra and hermes-ultra, and its default home directory ~/.hermes-agent-ultra, leaving any upstream hermes command untouched. The Windows v0.22.0 ZIP archive contains a single hermes.exe executable.</p>
+            </details>
+            <details class="question">
+              <summary><h3>Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?</h3></summary>
+              <p>Yes. Run hermes-ultra migrate for Hermes Agent, hermes-ultra import-agent claude-code or codex for Claude Code and Codex, or hermes-ultra claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials.</p>
+            </details>
+            <details class="question">
+              <summary><h3>How do I verify a Reformed Agent download before running it?</h3></summary>
+              <p>Both install.sh and scripts/install.ps1 verify downloads against SHA256SUMS and check cosign signatures when cosign is on PATH. Set HERMES_REQUIRE_SIGNATURE=true to enforce signature verification, or run gh attestation verify against yungSNAT/reformed-agent.</p>
+            </details>
+            <details class="question">
+              <summary><h3>What licence covers Reformed Agent?</h3></summary>
+              <p>The MIT License in the repository LICENSE file covers contributions made in the fork after it diverged from upstream. Upstream-authored code, assets and documentation retain their own upstream terms recorded in NOTICE and UPSTREAM_ATTRIBUTION.md.</p>
+            </details>
+          </section>
+
+          <section id="provenance">
+            <h2>Maintainer, upstream credits and licence</h2>
+            <p>Reformed Agent is maintained by <a href="/about/">Ryan Duguid</a> in the public <a href="https://github.com/yungSNAT/reformed-agent">yungSNAT/reformed-agent</a> repository. Australian accounting practitioners using Reformed Agent over MCP can connect <a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> for local ATO benchmark, Payday Super and tax worksheet checks.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Reformed Agent provenance, upstream credits and licence">
+              <table class="facts rate-table--wide">
+                <caption>Repository provenance, upstream lineage and licence scope.</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Repository</th>
+                    <td><a href="https://github.com/yungSNAT/reformed-agent">github.com/yungSNAT/reformed-agent</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fork base</th>
+                    <td><a href="https://github.com/sheawinkler/hermes-agent-ultra">sheawinkler/hermes-agent-ultra</a> v0.22.0 (<code>c002f8c4</code>)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Upstream parity target</th>
+                    <td><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a> (pinned at <code>a6d60eda</code>)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Licence scope</th>
+                    <td><a href="https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE">MIT License (fork contributions only)</a>. Upstream-authored material retains its upstream terms in <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/NOTICE">NOTICE</a> and <a href="https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/UPSTREAM_ATTRIBUTION.md">UPSTREAM_ATTRIBUTION.md</a>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Documentation</th>
+                    <td><a href="https://github.com/yungSNAT/reformed-agent/blob/main/README_QUICKSTART.md">Quickstart</a>, <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/mcp.md">MCP guide</a>, <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/local-backends.md">local backends</a> and <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/architecture/how-a-turn-runs.md">how a turn runs</a>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </article>
+  </main>
+{% include site-footer.html %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://duguid.com.au/reformed-agent/#article",
+        "url": "https://duguid.com.au/reformed-agent/",
+        "headline": "Reformed Agent: a Rust port of Hermes Agent",
+        "name": "Reformed Agent: a Rust port of Hermes Agent",
+        "description": "Reformed Agent v0.22.0 is a standalone Rust binary port of Hermes Agent with no Python or Node.js runtime, 17 chat platforms, MCP and verified benchmarks.",
+        "inLanguage": "en-AU",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "license": "https://duguid.com.au/privacy/#licences",
+        "isPartOf": { "@id": "https://duguid.com.au/#website" },
+        "author": {
+          "@id": "https://duguid.com.au/about/#person",
+          "@type": "Person",
+          "name": "Ryan Duguid"
+        },
+        "publisher": {
+          "@id": "https://duguid.com.au/about/#person",
+          "@type": "Person",
+          "name": "Ryan Duguid"
+        },
+        "about": { "@id": "https://duguid.com.au/reformed-agent/#software" }
+      },
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://duguid.com.au/reformed-agent/#software",
+        "name": "Reformed Agent",
+        "url": "https://duguid.com.au/reformed-agent/",
+        "description": "A Rust port of Hermes Agent and fork of Hermes Agent Ultra that installs as a single binary without Python or Node.js. The linked MIT License covers fork contributions only; upstream-authored work retains its own terms.",
+        "softwareVersion": "0.22.0",
+        "dateModified": "2026-11-24",
+        "codeRepository": "https://github.com/yungSNAT/reformed-agent",
+        "license": "https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE",
+        "programmingLanguage": "Rust",
+        "operatingSystem": "Linux, macOS, Windows",
+        "applicationCategory": "DeveloperApplication",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "AUD"
+        },
+        "author": { "@id": "https://duguid.com.au/about/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://duguid.com.au/reformed-agent/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://duguid.com.au/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Reformed Agent",
+            "item": "https://duguid.com.au/reformed-agent/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://duguid.com.au/reformed-agent/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Reformed Agent require Python or Node.js?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Reformed Agent installs as a standalone Rust executable with no Python or Node.js runtime. Tools that invoke an external program, such as FFmpeg for video or npx for some MCP servers, still require that external program on PATH."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Reformed Agent relate to Hermes Agent and Hermes Agent Ultra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which command names does Reformed Agent v0.22.0 install?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Release v0.22.0 keeps Ultra's binary names, hermes-agent-ultra and hermes-ultra, and its default home directory ~/.hermes-agent-ultra, leaving any upstream hermes command untouched. The Windows v0.22.0 ZIP archive contains a single hermes.exe executable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Run hermes-ultra migrate for Hermes Agent, hermes-ultra import-agent claude-code or codex for Claude Code and Codex, or hermes-ultra claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I verify a Reformed Agent download before running it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both install.sh and scripts/install.ps1 verify downloads against SHA256SUMS and check cosign signatures when cosign is on PATH. Set HERMES_REQUIRE_SIGNATURE=true to enforce signature verification, or run gh attestation verify against yungSNAT/reformed-agent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What licence covers Reformed Agent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The MIT License in the repository LICENSE file covers contributions made in the fork after it diverged from upstream. Upstream-authored code, assets and documentation retain their own upstream terms recorded in NOTICE and UPSTREAM_ATTRIBUTION.md."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>

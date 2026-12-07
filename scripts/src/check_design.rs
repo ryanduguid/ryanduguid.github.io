@@ -876,16 +876,27 @@ pub fn check_stylesheets(root: &Path, baseline: &Json) -> Result<Vec<String>, St
     }
     let site_css = crate::read(&site_file)?;
     let tokens_css = crate::read(&tokens_path)?;
+    let reformed_file = root.join("assets").join("reformed-agent.css");
+    let reformed_css = if reformed_file.is_file() {
+        crate::read(&reformed_file)?
+    } else {
+        String::new()
+    };
     if re(r"@import\b", I).is_match(&site_css) {
         failures.push("assets/site.css: token import creates a serial request chain".into());
     }
-    let combined = format!("{site_css}\n{tokens_css}").to_lowercase();
+    if re(r"@import\b", I).is_match(&reformed_css) {
+        failures
+            .push("assets/reformed-agent.css: token import creates a serial request chain".into());
+    }
+    let combined = format!("{site_css}\n{reformed_css}\n{tokens_css}").to_lowercase();
     for pattern in BANNED_CSS_PATTERNS {
         if combined.contains(pattern) {
             failures.push(format!("banned CSS pattern {pattern}"));
         }
     }
-    let mut colours = re(RAW_COLOUR_PATTERN, I).findall(&site_css.to_lowercase());
+    let mut colours =
+        re(RAW_COLOUR_PATTERN, I).findall(&format!("{site_css}\n{reformed_css}").to_lowercase());
     colours.sort();
     colours.dedup();
     for colour in colours {
@@ -894,7 +905,8 @@ pub fn check_stylesheets(root: &Path, baseline: &Json) -> Result<Vec<String>, St
     if !re(r"\bbody\s*\{[^}]*\boverflow-wrap\s*:\s*anywhere\s*;", S | I).is_match(&site_css) {
         failures.push("body must wrap unbroken identifiers at the 320px boundary".into());
     }
-    let transitions = re(r"\btransition\s*:\s*(.*?);", S | I).findall(&site_css);
+    let transitions =
+        re(r"\btransition\s*:\s*(.*?);", S | I).findall(&format!("{site_css}\n{reformed_css}"));
     if transitions.is_empty()
         || transitions
             .iter()
@@ -924,7 +936,7 @@ pub fn check_stylesheets(root: &Path, baseline: &Json) -> Result<Vec<String>, St
     if !rule(r"\.route-note\.boundary\s*\{(.*?)\}").is_some_and(|r| r.contains("--colour-alert")) {
         failures.push("boundary route notes must retain the alert rule".into());
     }
-    let uncommented = re(r"/\*.*?\*/", S).sub("", &site_css);
+    let uncommented = re(r"/\*.*?\*/", S).sub("", &format!("{site_css}\n{reformed_css}"));
     for groups in re(r"([^{}]+)\{([^{}]*)\}", 0).findall_groups(&uncommented) {
         let (selector, body) = (&groups[0], &groups[1]);
         let spacing = re(r"letter-spacing\s*:\s*([^;]+);", I)
@@ -1419,11 +1431,12 @@ pub fn check_homepage_refinement(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-/// The assets whose URLs carry `asset_version`, in digest order: the 2 site
+/// The assets whose URLs carry `asset_version`, in digest order: the 3 site
 /// stylesheets, then the chart loader, stylesheet and bundle.
-pub const VERSIONED_ASSETS: [&str; 5] = [
+pub const VERSIONED_ASSETS: [&str; 6] = [
     "assets/tokens.css",
     "assets/site.css",
+    "assets/reformed-agent.css",
     "assets/charts/loader.mjs",
     "assets/charts/bklit-charts.css",
     "assets/charts/bklit-charts.mjs",

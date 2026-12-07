@@ -89,5 +89,15 @@
     "host": "duguid.com.au/tools/accounting-questions/",
     "output": "social-card-questions-20261204.png",
     "alt": "OLED register card: 100 Australian accounting questions."
+  },
+  "reformed-agent": {
+    "label": "Reformed Agent",
+    "heading": [
+      "Hermes Agent in",
+      "one Rust binary."
+    ],
+    "host": "duguid.com.au/reformed-agent/",
+    "output": "social-card-reformed-agent-20261207.png",
+    "alt": "OLED register card: Hermes Agent in one Rust binary."
   }
 }

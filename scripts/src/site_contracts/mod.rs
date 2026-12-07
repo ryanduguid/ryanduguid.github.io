@@ -33,6 +33,8 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
         "site"
     } else if rel == EVIDENCE_REL {
         "evidence"
+    } else if rel == "reformed-agent/index.html" {
+        "reformed-agent"
     } else if rel.starts_with("tools/business-calculators/") {
         "calculators"
     } else if rel.starts_with("tools/individual-tax/") {

@@ -210,6 +210,42 @@
     --colour-ink-mid: #161616;
     --colour-ink-soft: #262626;
   }
+
+  /* Scoped Mermaid colour palette for /reformed-agent/ (dark default, light opt-in).
+     Gold tokens draw lines, arrows and frames only, never body text. */
+  .page-reformed-agent {
+    --mermaid-canvas: #000000;
+    --mermaid-ink: #e5e4e2;
+    --mermaid-gold: #ffd32a;
+    --mermaid-gold-dark: #9b7735;
+    --mermaid-blue: #23297a;
+    --mermaid-purple: #66023c;
+    --mermaid-crimson: #990024;
+    --mermaid-red: #e7162f;
+    --mermaid-green: #0f4b32;
+    --mermaid-onyx: #2a2727;
+    --mermaid-onyx-border: #5b5b63;
+    --mermaid-onyx-ink: #a8a8b4;
+    --mermaid-node-stroke: #e5e4e2;
+    --mermaid-decision-fill: #000000;
+    --mermaid-decision-ink: #e5e4e2;
+    --mermaid-on-fill: #e5e4e2;
+    --mermaid-ui-border: #606060;
+  }
+
+  :root[data-theme="light"] .page-reformed-agent {
+    --mermaid-canvas: #e5e4e2;
+    --mermaid-ink: #000000;
+    --mermaid-gold: #9b7735;
+    --mermaid-gold-dark: #9b7735;
+    --mermaid-node-stroke: #000000;
+    --mermaid-decision-fill: #e5e4e2;
+    --mermaid-decision-ink: #000000;
+    --mermaid-onyx: #a8a8b4;
+    --mermaid-onyx-border: #5b5b63;
+    --mermaid-onyx-ink: #2a2727;
+    --mermaid-ui-border: #606060;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,6 +265,13 @@
     --rule-thin: 0.125rem;
   }
 
+  .page-reformed-agent {
+    --mermaid-gold: #e5e4e2;
+    --mermaid-gold-dark: #e5e4e2;
+    --mermaid-onyx-border: #e5e4e2;
+    --mermaid-ui-border: #e5e4e2;
+  }
+
   :root[data-theme="light"],
   :root[data-theme="light"] .page-home {
     --colour-ink-mid: #000000;
@@ -236,5 +279,34 @@
     --colour-rule: #606060;
     --colour-rule-strong: #000000;
     --rule-thin: 0.125rem;
+  }
+
+  :root[data-theme="light"] .page-reformed-agent {
+    --mermaid-gold: #000000;
+    --mermaid-gold-dark: #000000;
+    --mermaid-onyx-border: #000000;
+    --mermaid-ui-border: #000000;
+  }
+}
+
+@media print {
+  .page-reformed-agent {
+    --mermaid-canvas: #ffffff;
+    --mermaid-ink: #000000;
+    --mermaid-gold: #000000;
+    --mermaid-gold-dark: #000000;
+    --mermaid-blue: #ffffff;
+    --mermaid-purple: #ffffff;
+    --mermaid-crimson: #ffffff;
+    --mermaid-red: #000000;
+    --mermaid-green: #ffffff;
+    --mermaid-onyx: #ffffff;
+    --mermaid-onyx-border: #000000;
+    --mermaid-onyx-ink: #000000;
+    --mermaid-node-stroke: #000000;
+    --mermaid-decision-fill: #ffffff;
+    --mermaid-decision-ink: #000000;
+    --mermaid-on-fill: #000000;
+    --mermaid-ui-border: #000000;
   }
 }
