@@ -67,7 +67,9 @@
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-unix" checked />
             <label class="adopt-tab" for="ra-tab-unix">Linux / macOS</label>
             <div class="adopt-panel">
-              <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS install command"><code>curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh -o install.sh
+              <pre class="copyable" tabindex="0" role="region" aria-label="Linux and macOS install command"><code>curl -fsSL \
+  https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh \
+  -o install.sh
 bash install.sh</code></pre>
             </div>
             <input class="adopt-input visually-hidden" type="radio" name="ra-install-tab" id="ra-tab-win" />
@@ -251,29 +253,34 @@ brew install local/reformed/hermes-agent-ultra</code></pre>
             <figure class="ra-chart-card">
               <p class="ra-chart-card__title">Release archive download and warm gateway ready time (4 December 2026)</p>
               <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 codespace (AMD EPYC 9V74). Warm medians of 10 runs after 1 warm-up.</p>
-              <svg class="ra-bar-svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
+              <svg class="ra-bar-svg" viewBox="0 0 640 218" width="640" height="218" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
                 <title id="ra-gw-title">Download size and warm gateway start-up comparison</title>
-                <desc id="ra-gw-desc">Grouped bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.</desc>
-                <line class="ra-bar-svg__axis" x1="196" y1="8" x2="196" y2="156" />
-                <text class="ra-bar-svg__label" x="188" y="31" text-anchor="end">Download: Reformed</text>
-                <rect class="ra-bar-svg__track" x="196" y="16" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--winner" x="196" y="16" width="57" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="31">19.1 MB</text>
+                <desc id="ra-gw-desc">Two-group horizontal bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.</desc>
+                <text class="ra-bar-svg__group" x="196" y="14">Download archive size (MB)</text>
+                <line class="ra-bar-svg__axis" x1="196" y1="22" x2="196" y2="96" />
+                <text class="ra-bar-svg__label" x="188" y="42" text-anchor="end">Reformed Agent</text>
+                <rect class="ra-bar-svg__track" x="196" y="27" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="27" width="57" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="42">19.1 MB</text>
 
-                <text class="ra-bar-svg__label" x="188" y="69" text-anchor="end">Download: mercury-rs</text>
-                <rect class="ra-bar-svg__track" x="196" y="54" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--other" x="196" y="54" width="330" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="69">110.2 MB</text>
+                <text class="ra-bar-svg__label" x="188" y="80" text-anchor="end">mercury-rs</text>
+                <rect class="ra-bar-svg__track" x="196" y="65" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="65" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="80">110.2 MB</text>
 
-                <text class="ra-bar-svg__label" x="188" y="107" text-anchor="end">Warm ready: Reformed</text>
-                <rect class="ra-bar-svg__track" x="196" y="92" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--winner" x="196" y="92" width="109" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="107">61.7 ms</text>
+                <line class="ra-bar-svg__divider" x1="12" y1="108" x2="628" y2="108" />
 
-                <text class="ra-bar-svg__label" x="188" y="145" text-anchor="end">Warm ready: mercury-rs</text>
-                <rect class="ra-bar-svg__track" x="196" y="130" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--other" x="196" y="130" width="330" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="145">186.3 ms</text>
+                <text class="ra-bar-svg__group" x="196" y="128">Warm gateway ready to HTTP 200 (ms)</text>
+                <line class="ra-bar-svg__axis" x1="196" y1="136" x2="196" y2="210" />
+                <text class="ra-bar-svg__label" x="188" y="156" text-anchor="end">Reformed Agent</text>
+                <rect class="ra-bar-svg__track" x="196" y="141" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="141" width="109" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="156">61.7 ms</text>
+
+                <text class="ra-bar-svg__label" x="188" y="194" text-anchor="end">mercury-rs</text>
+                <rect class="ra-bar-svg__track" x="196" y="179" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="179" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="194">186.3 ms</text>
               </svg>
             </figure>
 
@@ -617,30 +624,30 @@ if ($LASTEXITCODE -eq 0 -and (Select-String SHA256SUMS -Pattern "^$hash  hermes-
             <p>Debian, Ubuntu, Fedora and Rocky Linux <code>.deb</code> and <code>.rpm</code> packages are built from the first release after v0.22.0 and are not included in v0.22.0. See <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/demo.md#release-artefact-smoke">release artefact smoke proof</a> for the 7 CI smoke jobs that checked v0.22.0.</p>
           </section>
 
-          <section id="faq">
+          <section id="faq" class="faq">
             <h2>Common questions</h2>
             <p>Answers below summarise the published v0.22.0 runtime, migration and licence boundaries recorded in the repository.</p>
-            <details class="question">
+            <details>
               <summary><h3>Does Reformed Agent require Python or Node.js?</h3></summary>
               <p>No. Reformed Agent installs as a standalone Rust executable with no Python or Node.js runtime. Tools that invoke an external program, such as FFmpeg for video or npx for some MCP servers, still require that external program on PATH.</p>
             </details>
-            <details class="question">
+            <details>
               <summary><h3>How does Reformed Agent relate to Hermes Agent and Hermes Agent Ultra?</h3></summary>
               <p>Reformed Agent forks Hermes Agent Ultra at v0.22.0 (commit c002f8c4) and targets functional parity with NousResearch Hermes Agent (pinned at commit a6d60eda). Upstream history and divergences are tracked in UPSTREAM_ATTRIBUTION.md and the parity dashboard.</p>
             </details>
-            <details class="question">
+            <details>
               <summary><h3>Which command names does Reformed Agent v0.22.0 install?</h3></summary>
               <p>Release v0.22.0 keeps Ultra's binary names, hermes-agent-ultra and hermes-ultra, and its default home directory ~/.hermes-agent-ultra, leaving any upstream hermes command untouched. The Windows v0.22.0 ZIP archive contains a single hermes.exe executable.</p>
             </details>
-            <details class="question">
+            <details>
               <summary><h3>Can I migrate an existing Hermes Agent, Claude Code, Codex or OpenClaw setup?</h3></summary>
               <p>Yes. Run hermes-ultra migrate for Hermes Agent, hermes-ultra import-agent claude-code or codex for Claude Code and Codex, or hermes-ultra claw migrate for OpenClaw. Every importer previews changes by default, writes nothing without --apply and never copies auth.json or agent credentials.</p>
             </details>
-            <details class="question">
+            <details>
               <summary><h3>How do I verify a Reformed Agent download before running it?</h3></summary>
               <p>Both install.sh and scripts/install.ps1 verify downloads against SHA256SUMS and check cosign signatures when cosign is on PATH. Set HERMES_REQUIRE_SIGNATURE=true to enforce signature verification, or run gh attestation verify against yungSNAT/reformed-agent.</p>
             </details>
-            <details class="question">
+            <details>
               <summary><h3>What licence covers Reformed Agent?</h3></summary>
               <p>The MIT License in the repository LICENSE file covers contributions made in the fork after it diverged from upstream. Upstream-authored code, assets and documentation retain their own upstream terms recorded in NOTICE and UPSTREAM_ATTRIBUTION.md.</p>
             </details>
@@ -720,6 +727,9 @@ if ($LASTEXITCODE -eq 0 -and (Select-String SHA256SUMS -Pattern "^$hash  hermes-
         "softwareVersion": "0.22.0",
         "dateModified": "2026-11-24",
         "codeRepository": "https://github.com/yungSNAT/reformed-agent",
+        "downloadUrl": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0",
+        "releaseNotes": "https://github.com/yungSNAT/reformed-agent/releases/tag/v0.22.0",
+        "softwareRequirements": "No Python or Node.js runtime required; optional external tools (such as FFmpeg, npx or POSIX sh on Windows) are needed only by tools that invoke them.",
         "license": "https://github.com/yungSNAT/reformed-agent/blob/v0.22.0/LICENSE",
         "programmingLanguage": "Rust",
         "operatingSystem": "Linux, macOS, Windows",

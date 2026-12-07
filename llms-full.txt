@@ -273,7 +273,9 @@ Install v0.22.0 Inspect source on GitHub
 Linux / macOS
 
 ```
-curl -fsSL https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh -o install.sh
+curl -fsSL \
+  https://github.com/yungSNAT/reformed-agent/releases/latest/download/install.sh \
+  -o install.sh
 bash install.sh
 ```
 
@@ -378,21 +380,23 @@ Release archive download and warm gateway ready time (4 December 2026)
 
 4-core, 16 GiB Ubuntu 24.04.5 codespace (AMD EPYC 9V74). Warm medians of 10 runs after 1 warm-up.
 
-Download size and warm gateway start-up comparison Grouped bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.
+Download size and warm gateway start-up comparison Two-group horizontal bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms. Download archive size (MB)
 
-Download: Reformed
+Reformed Agent
 
 19.1 MB
 
-Download: mercury-rs
+mercury-rs
 
 110.2 MB
 
-Warm ready: Reformed
+Warm gateway ready to HTTP 200 (ms)
+
+Reformed Agent
 
 61.7 ms
 
-Warm ready: mercury-rs
+mercury-rs
 
 186.3 ms
 
