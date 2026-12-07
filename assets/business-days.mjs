@@ -134,7 +134,7 @@ export function businessDaysResult(question, holidays) {
     : `${plural(Number(question.count))} ${question.mode === 'add' ? 'on' : 'back'}`}`, rows, principal: 0,
   note: question.place === 'any' ? 'A public holiday throughout any one state or territory is skipped, matching the confirmed Payday Super list. '
     + 'That table leaves 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) unresolved; '
-    + 'this count treats all 4 as business days, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027) list them as holidays that move tax due dates (the ATO tables also give 28 September 2026 as the first business day after 25 September)'
+    + 'this count treats all 4 as business days, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027) list them as holidays that move tax due dates (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day)'
     : 'Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. '
       + 'For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates' };
 }

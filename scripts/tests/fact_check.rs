@@ -2949,6 +2949,8 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
             "24 December 2026",
             "31 December 2026",
             "/tools/bas-due-dates/#holiday-table",
+            "29 September as the next business day",
+            "internally inconsistent",
         ] {
             assert!(
                 source.contains(required),
@@ -2956,4 +2958,10 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
             );
         }
     }
+    let bas_html = read("tools/bas-due-dates/index.html");
+    assert!(
+        bas_html.contains("29 September 2026 as the next business day")
+            && bas_html.contains("internally inconsistent"),
+        "tools/bas-due-dates/index.html missing 29 September inconsistency explanation"
+    );
 }

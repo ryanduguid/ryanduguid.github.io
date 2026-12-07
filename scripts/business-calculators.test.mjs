@@ -3975,7 +3975,7 @@ test('business days refuse an unusable table, an impossible date and a count the
     '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC), '
     + '24 December 2026 (Christmas Eve evening, NT, QLD, SA), 31 December 2026 (New Year’s Eve evening, NT, SA)');
   assert.match(calculations.businessDaysResult({ mode: 'count', place: 'any', start: '2026-12-23', end: '2026-12-31', count: '1' }, businessDayHolidays).note,
-    /ATO’s lodgment and payment tables \(3 August 2026 to 14 June 2027\) list them as holidays/);
+    /ATO’s lodgment and payment tables \(3 August 2026 to 14 June 2027\) list them as holidays.*25 September 2026 entry is internally inconsistent.*29 September as the next business day/);
   assert.match(calculations.businessDaysResult({ mode: 'count', place: 'NSW', start: '2026-11-18', end: '2026-11-18', count: '1' }, businessDayHolidays).note,
     /For ATO tax lodgment and payment due dates/);
   assert.equal(flagged({ mode: 'add', count: '1' }), '28 September 2026 (King’s Birthday, WA)');
