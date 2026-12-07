@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "cf738020153048f9b3ef02666cf41be42624ee6321f7dd78ba82460f1b16fca1"
+      "64849bc78ebda49d01d4ba33942b98385dd3cb7484b8d164c41eb43c41582052"
     ],
     "changelog/index.html": [
       "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
@@ -83,6 +83,9 @@
     "rates/transfer-duty/index.html": [
       "8fd211ab8ae23beb0bc328fc6a6345e225ef58f37a3c2d4fc4479add1ff30c8a"
     ],
+    "reformed-agent/index.html": [
+      "5ebe65442b3012b6710e0b335d160559c3c8a7035506ddb79a8b329425081a10"
+    ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
       "9ef3f6fd8c7835a40a6718ccdbe6b4c660871288f68c3fcc4f0b3bcda630dd4c"
     ],
@@ -120,7 +123,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "df358ffe23c72bfb0660db3225e677a6d09daf5b0666041bd575328bfc7403ab"
+      "8f666bfcd02d4017220e4b3ea857f8fd0abe251d0c84a76887286f9ed4c80511"
     ],
     "tools/bas-due-dates/index.html": [
       "22c00b7a1d69829e31700622468a9dbceb14f9410f587def0345fc7a634f1348"
@@ -599,7 +602,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "86258834b848c8a6565c6bc68953bf4b259eadd45e997ba71d68bdb34cd67a08"
+    "sitemap.xml": "6e2aef4902b9dd8fc81e538ece4ec554c55f551be093f2f76314ed8ed3fb5527"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -665,7 +668,7 @@
     "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7869,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7870,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
