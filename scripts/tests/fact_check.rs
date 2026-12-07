@@ -2899,7 +2899,10 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
         );
     }
 
-    let aq = json("_data/accounting_questions.json");
+    assert!(rendered(), "worked examples require a rendered site");
+    let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let aq_text = std::fs::read_to_string(repo.join("_data/accounting_questions.json")).unwrap();
+    let aq = pyjson::loads(&aq_text).unwrap();
     let Json::Array(topics) = get(&aq, "topics") else {
         panic!("accounting_questions topics should be an array");
     };
@@ -2933,21 +2936,10 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
         assert!(found, "topic `{topic_id}` missing worked example");
     }
 
-    let bd_include = read("_includes/calculators/business-days.html");
-    for required in [
-        "28 September 2026",
-        "3 November 2026",
-        "24 December 2026",
-        "31 December 2026",
-        "/tools/bas-due-dates/#holiday-table",
-    ] {
-        assert!(
-            bd_include.contains(required),
-            "_includes/calculators/business-days.html missing `{required}`"
-        );
-    }
-    if rendered() {
-        let bd_rendered = read("tools/business-calculators/business-days/index.html");
+    let bd_include =
+        std::fs::read_to_string(repo.join("_includes/calculators/business-days.html")).unwrap();
+    let bd_rendered = read("tools/business-calculators/business-days/index.html");
+    for source in [&bd_include, &bd_rendered] {
         for required in [
             "28 September 2026",
             "3 November 2026",
@@ -2956,8 +2948,8 @@ fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
             "/tools/bas-due-dates/#holiday-table",
         ] {
             assert!(
-                bd_rendered.contains(required),
-                "rendered business-days page missing `{required}`"
+                source.contains(required),
+                "business-days source or render missing `{required}`"
             );
         }
     }
