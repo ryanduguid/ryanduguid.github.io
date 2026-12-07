@@ -852,14 +852,23 @@ test('home matches its viewport visual baseline', async ({ page, browserName }, 
   const viewport = projectKind(testInfo) === 'mobile'
     ? 'mobile'
     : 'desktop';
-  await expect(page).toHaveScreenshot(`homepage-${viewport}.png`, {
-    animations: 'disabled',
-    caret: 'hide',
-    fullPage: true,
-    // The former ratio allowance grew with page height and hid a stale
-    // adoption heading. Keep a fixed margin for incidental raster noise.
-    maxDiffPixels: 100,
-  });
+  const snapshot = `homepage-${viewport}.png`;
+  try {
+    await expect(page).toHaveScreenshot(snapshot, {
+      animations: 'disabled',
+      caret: 'hide',
+      fullPage: true,
+      // The former ratio allowance grew with page height and hid a stale
+      // adoption heading. Keep a fixed margin for incidental raster noise.
+      maxDiffPixels: 100,
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Home visual baseline ${snapshot} differs. Home-page PNG baselines are win32 renders only; a branch built on Linux must download updated PNG baselines from the CI browser-evidence artefact.\n${detail}`,
+      { cause: error },
+    );
+  }
   health.assertHealthy();
 });
 

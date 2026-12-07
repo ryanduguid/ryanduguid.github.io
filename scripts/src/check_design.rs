@@ -2012,8 +2012,8 @@ fn write_baseline(root: &Path, build: &Path) -> Result<PathBuf, UpdateError> {
             ..Default::default()
         },
     ) + "\n";
-    // Path.write_text writes the platform's line ending.
-    std::fs::write(&path, crate::platform_text(&text))
+    // Always write LF line endings so Windows and Linux match scripts/design_baseline.json.
+    std::fs::write(&path, &text)
         .map_err(|e| py::oserror_str(&e, &path.to_string_lossy(), py::OsStyle::Errno))?;
     Ok(path)
 }
