@@ -2495,6 +2495,12 @@ These are the general rates. Norfolk Island has a separate transitional rate tha
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Super guarantee rate history (2002-03 to today) [Data set]. https://duguid.com.au/rates/super-guarantee/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days.
+
+Period: 2026-27 income year (payments from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard Payday Super timing (assuming earlier year-to-date earnings stay below the $270,830 annual cap); check deadlines on the SGC and Payday Super calculator. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the super guarantee rate for 2025-26?
@@ -2534,6 +2540,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Treasury Laws Amendment (Payday Superannuation) Act 2025: https://www.legislation.gov.au/C2025A00057/asmade
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/super-guarantee/super-guarantee-rates.csv
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - When is payday super due: https://duguid.com.au/tools/payday-super/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
@@ -2600,6 +2607,12 @@ A loan from a private company to a shareholder or an associate that is still unp
 
 A higher benchmark rate increases the minimum yearly repayment when the unpaid balance and remaining term are unchanged.
 
+## Worked example
+
+$19,715.97 minimum yearly repayment in 2026-27. In a fictional example, a complying 7-year unsecured Division 7A loan with a $100,000.00 balance at the start of 2026-27 requires a minimum repayment of $19,715.97 ($8,770.00 interest at 8.77% and $10,945.97 principal).
+
+Period: 2026-27 income year (30 June year-end private company). Basis: section 109E(6) complying loan formula at the 8.77% benchmark rate with 7 whole years remaining and one repayment on the last day of the income year; test schedules on the Division 7A loan calculator. Primary source: Income Tax Assessment Act 1936 s 109N(2), RBA table F5 FILRHLBVS (May 2026) and ATO benchmark rate table (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the Division 7A benchmark interest rate for 2026-27?
@@ -2638,6 +2651,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
 - Download the table as CSV: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rates.csv
+- Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Section 100A and Division 6 trust distributions: https://duguid.com.au/tools/trust-distributions/
@@ -2696,6 +2710,12 @@ Section 28-25 of the Income Tax Assessment Act 1997 sets the calculation: busine
 - No substantiation of the car expenses. Section 28-35 removes that requirement for this method, which is not the same as needing no records: the business kilometres still have to be a reasonable estimate you can explain.
 - The rate is meant to cover everything. In setting it, the Commissioner must have regard to average operating costs, which the Act’s own note describes as including registration, insurance and depreciation as well as fuel and maintenance. Claiming those separately on top of the rate is double counting.
 
+## Worked example
+
+$4,550.00 car expense deduction for 2026-27. In a fictional example, a car driven 5,085 business kilometres is capped at 5,000 kilometres under section 28-25(2), multiplying 5,000 kilometres by 91 cents to give a $4,550.00 deduction (discarding the extra 85 kilometres).
+
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: cents per kilometre method for one eligible car, with reasonable estimate records and no separate running or depreciation claim; check claims on the work expenses calculator. Primary source: Income Tax Assessment (Cents per Kilometre Deduction Rate for Car Expenses) Determination 2026, F2026L00785 s 6 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the cents per kilometre rate for 2026-27?
@@ -2737,6 +2757,7 @@ Rates here were read from the determinations on the date above. Check the curren
 - 2024 determination (F2024L00697): https://www.legislation.gov.au/F2024L00697/asmade
 - Download the table as CSV: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-rates.csv
 - ATO limits this method: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions/deductions-for-motor-vehicle-expenses/cents-per-kilometre-method
+- work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/
@@ -2788,6 +2809,12 @@ The base is indexed to average weekly ordinary time earnings. Earlier years are 
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$99.60 super guarantee on a $1,000.00 payday, $32,499.60 annual cap. In a fictional 2026-27 example, an employee paid $270,000.00 earlier in the year and $1,000.00 on 3 September 2026 reaches the $270,830 annual cap after $830.00, attracting 12% on $830.00 ($99.60).
+
+Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the SGC and Payday Super calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the maximum super contribution base for 2026-27?
@@ -2823,6 +2850,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - super guarantee rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - When is payday super due: https://duguid.com.au/tools/payday-super/
@@ -2874,6 +2902,12 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 When a car costs more than the limit, the GST credit is generally capped at one-eleventh of the limit: $6,353 for 2026-27, per the ATO’s motor vehicle purchase guidance. Luxury car tax paid on the purchase is never creditable. The luxury car tax thresholds are separate figures, $91,661 for fuel-efficient vehicles and $80,809 for other vehicles in 2026-27, and are not maintained here.
 
+## Worked example
+
+$6,353.00 maximum GST credit and $69,883.00 depreciable cost limit. In a fictional 2026-27 example, a GST-registered business buying a $79,200.00 GST-inclusive passenger car (below the $80,809 luxury car tax threshold) claims one-eleventh of the $69,883 limit ($6,353.00) and depreciates $69,883.00.
+
+Period: 2026-27 income year (car first used or leased between 1 July 2026 and 30 June 2027). Basis: section 40-230 passenger car limit and GST Act section 69-10 one-eleventh credit cap for a vehicle used 100% in the business; check vehicles on the vehicle classifier. Primary source: ATO car thresholds notice, QC107449 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the car limit for 2026-27?
@@ -2912,6 +2946,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/car-limit/car-limit.csv
 - motor vehicle purchase guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/motor-vehicle-and-transport/gst-and-motor-vehicles/purchasing-a-motor-vehicle
+- vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
@@ -2959,7 +2994,13 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 ## How the rate and the gross-up fit together
 
-FBT is charged on the grossed-up taxable value, not the taxable value itself. The gross-up converts the benefit to the pre-tax salary that would have bought it, so the 47% rate then produces the same tax as the top marginal rate plus Medicare levy. A $10,000 Type 2 benefit grosses up to $18,868 and attracts $8,867.96 of FBT.
+FBT is charged on the grossed-up taxable value, not the taxable value itself. The gross-up converts the benefit to the pre-tax salary that would have bought it, so the 47% rate then produces the same tax as the top marginal rate plus Medicare levy.
+
+## Worked example
+
+$8,867.96 FBT using the published Type 2 rate ($8,867.92 unrounded). In a fictional FBT example, a $10,000.00 external benefit where no GST credit applies grosses up at 1.8868 to $18,868.00, attracting $8,867.96 of FBT at 47% (the unrounded section 5B(1C) fraction gives $18,867.92 and $8,867.92).
+
+Period: FBT year ending 31 March 2027 (1 April 2026 to 31 March 2027). Basis: taxable employer, Type 2 gross-up rate with no employee contribution or otherwise deductible reduction; test benefits on the FBT return calculator. Primary source: ATO FBT rates and thresholds (Tables 1 to 4) and Fringe Benefits Tax Act 1986 s 6 (checked 13 November 2026).
 
 ## Common questions
 
@@ -2997,6 +3038,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - historical rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds
 - Fringe Benefits Tax Act 1986: https://www.legislation.gov.au/C2004A03281/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/fbt-rate/fbt-rates.csv
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
@@ -3081,6 +3123,12 @@ The 2026-27 row is the law in force on 17 November 2026, not an ATO table: that 
 
 Download the table as CSV. Each row of the CSV gives the page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026 except the 2026-27 Medicare levy row, read from the Act on 17 November 2026. Rows with component resident_tax hold the tax bands; rows with medicare_levy_low_income_single hold the lower and upper thresholds in income_from and income_to. Cite as Duguid, R. (2026). Australian resident income tax rates by year [Data set]. https://duguid.com.au/rates/individual-income-tax/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$20,920.00 of income tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income pays $19,020.00 of income tax ($4,020.00 on $18,201 to $45,000 at 15%, plus $15,000.00 on $45,001 to $95,000 at 30%) and $1,900.00 of Medicare levy (2%).
+
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident tax scale and 2% Medicare levy above $35,013, assuming no tax offsets, study loan repayment or Medicare levy surcharge; test scenarios on the income tax calculator. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026 and 17 November 2026).
+
 ## Common questions
 
 ### What are the resident income tax rates for 2026-27?
@@ -3116,6 +3164,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Medicare Levy Act 1986: https://www.legislation.gov.au/C2004A03351/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
+- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Source and contact: https://github.com/ryanduguid
 - Study and training loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
@@ -3190,6 +3239,12 @@ The ATO page lists thresholds from 2020-21. Earlier years are not listed here.
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026. The basis column says how a band’s rate applies: nil, marginal (on each dollar from repayment_income_from, which is the dollar after the threshold, plus base_repayment) or total (on the whole repayment income). Cite as Duguid, R. (2026). Study and training loan repayment thresholds by year [Data set]. https://duguid.com.au/rates/study-loan-repayment/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$2,320.80 compulsory HELP repayment in 2026-27. In a fictional example, a borrower with $85,000 of repayment income sits $15,472 above the $69,528 threshold, so the marginal 15c-per-dollar rate gives a $2,320.80 compulsory repayment before the loan balance cap.
+
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: 2026-27 marginal repayment scale assuming taxable income is the only component of repayment income and accumulated HELP debt exceeds $2,320.80; test scenarios on the study loan repayment calculator. Primary source: ATO study and training loan thresholds, QC16176 (checked 14 November 2026).
+
 ## Common questions
 
 ### What is the study loan repayment threshold for 2026-27?
@@ -3222,6 +3277,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download the table as CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
+- study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
@@ -3249,7 +3305,7 @@ Read on 14 November 2026 from the ATO’s Schedule 1 coefficients page and its A
 
 ## Tax-free threshold claimed (scale 2)
 
-No coefficients below $362 a week. Each range is a weekly earnings amount x less than the figure shown. For example, weekly earnings of $1,000.40 give x = 1,000.99, so y = 0.3227 × 1,000.99 − 185.1935, which rounds to $138.
+No coefficients below $362 a week. Each range is a weekly earnings amount x less than the figure shown.
 
 Weekly earnings (x) | a | b
 Less than $362 | None | None
@@ -3282,6 +3338,12 @@ $3,653 and over | 0.4500 | 474.0385
 Scales 5 and 6, for payees claiming a full or half Medicare levy exemption, and the Medicare levy adjustment parameters are on the ATO page and are not listed here. Nor are the fortnightly, monthly and quarterly tax tables, which the ATO builds from these formulas, or earlier years’ schedules.
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 14 November 2026. A blank weekly_earnings_less_than marks a scale’s top row, and blank coefficients mark the range with none. Cite as Duguid, R. (2026). PAYG withholding Schedule 1 weekly coefficients [Data set]. https://duguid.com.au/rates/payg-withholding/. Verify against current ATO guidance before relying on a figure.
+
+## Worked example
+
+$138 withheld on $1,000.40 of weekly earnings. In a fictional example, a resident payee claiming the tax-free threshold (scale 2) ignores cents and adds 99 cents (x = 1,000.99), giving y = 0.3227 × 1,000.99 − 185.1935 = $137.826..., which rounds to $138.
+
+Period: payments made from 1 July 2026 (2026-27). Basis: Schedule 1 scale 2 weekly formula for a payee with a TFN, no study loan and no withholding tax offsets, rounded to the nearest dollar (50 cents up); check pay periods on the take-home pay calculator. Primary source: ATO Schedule 1 coefficients, QC107116 (checked 14 November 2026).
 
 ## Common questions
 
@@ -3320,6 +3382,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Working out the weekly earnings: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings
 - Withholding amounts sample data: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/sample-data/withholding-amounts-sample-data
 - Download the table as CSV: https://duguid.com.au/rates/payg-withholding/schedule-1-coefficients.csv
+- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - Study and training loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
@@ -3470,9 +3533,15 @@ Download the table as CSV. Each row of the CSV gives the quarter’s first and l
 
 ## How GIC is worked out
 
-GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC). On a $10,000 debt left unpaid for all 92 days of October to December 2026, each day adds 11.51% ÷ 365 of the balance, and the debt grows to $10,294.32: $294.32 of GIC.
+GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC).
 
 The GIC payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
+
+## Worked example
+
+$294.32 of GIC and a $10,294.32 closing balance over 92 days. In a fictional example, an unpaid $10,000.00 tax debt accruing GIC across all 92 days from 1 October to 31 December 2026 at 11.51% divided by 365 (0.03153425% a day) grows to $10,294.32: $294.32 of GIC before remission.
+
+Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or GIC payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 15 November 2026).
 
 ## Common questions
 
@@ -3509,6 +3578,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Source and contact: https://github.com/ryanduguid
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - ATO: Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans
@@ -3640,6 +3710,12 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 ## What the scales leave out
 
 Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory charges lower rates on an eligible owner occupier transaction, and Victoria on a principal place of residence; neither is listed.
+
+## Worked example
+
+$55,537.00 general transfer duty on a $1,350,000.00 NSW home. In a fictional example matching Revenue NSW’s own example, the $60,000.00 excess over $1,290,000 is 600 steps of $100 at $5.50 ($3,300.00) added to the $52,237.00 base amount, giving $55,537.00 before concessions or surcharges.
+
+Period: NSW general scale in force from 1 July 2026 (2026-27). Basis: general residential transfer duty scale with excess rounded up to the next $100, excluding first home buyer relief and foreign purchaser surcharge; compare all 8 jurisdictions on the transfer duty calculator. Primary source: Revenue NSW, How to calculate transfer duty (checked 15 November 2026).
 
 ## Common questions
 
@@ -4751,7 +4827,9 @@ Sources for these readings:
 
 A contribution is on time if the fund receives it, with the information needed to allocate it, within 7 business days after payday. Payday itself does not count.
 
-The ATO’s own example: for earnings paid on Thursday 30 July 2026, the fund must receive the contribution by Tuesday 11 August 2026. Without a holiday, the seventh business day after 30 July would be Monday 10 August; NT Picnic Day on 3 August is not a business day, so the due date is a day later.
+Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own worked example, earnings paid on Thursday 30 July 2026 would fall due on Monday 10 August without holidays; NT Picnic Day on Monday 3 August 2026 is not a business day, moving the seventh business day after payday to Tuesday 11 August 2026.
+
+Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
 
 The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
 
@@ -4878,11 +4956,17 @@ The derived dates are this site’s reading of the rule, not ATO dates. The ATO 
 
 ### Public holidays behind the derived dates
 
-The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s Payday Super business days marks all 4 unresolved. None of them meets a date in the tables above. The ATO’s tables give Monday 28 September 2026 as the first business day after Friday 25 September, although they also list that Monday as a holiday.
+The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s Payday Super business days marks all 4 unresolved. None of them meets a date in the tables above. The ATO table’s 25 September 2026 entry is internally inconsistent with its next row: it lists Monday 28 September 2026 as the next business day, whilst the next row identifies 28 September as WA King’s Birthday and gives Tuesday 29 September 2026 as the next business day.
 
 The holiday table counts 21 dates: 17 that are public holidays throughout a state or territory (scope whole) and the 4 above (ato-listed). It also holds 2 regional dates that do not count (part), the Royal Queensland Show in the Brisbane area, because the 2027 one falls on the quarter 4 online date. Other regional holidays are left out: Tuesday 2 March 2027, the derived quarter 2 date, is the King Island Show holiday on King Island only, so it stays a business day.
 
 Download the public holiday table as CSV: one row per state or territory for each of those dates, with its name, scope, source and the date it was checked. It is as the sources stood on 6 December 2026; the ATO says ‘Public holiday dates may change during the year’, and a holiday declared or moved after that date is not in it. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.
+
+## Worked example
+
+Due date: Tuesday 2 March 2027 for a Quarter 2 2026-27 BAS. In a fictional example without a deferral, the nominal due date of Sunday 28 February 2027 falls on a Sunday, and Monday 1 March 2027 is Labour Day throughout Western Australia, so lodgment and payment both move to Tuesday 2 March 2027.
+
+Period: Quarter 2 of 2026-27 (October to December 2026). Basis: standard quarterly BAS rule under Taxation Administration Act 1953 Schedule 1 section 388-52 (lodgment) and section 8AAZMB (payment without general interest charge), applying the ATO’s national public holiday rule across all states and territories. Primary source: ATO BAS due dates and ATO weekends and public holidays tables (checked 6 December 2026).
 
 ## Who gets the later BAS dates
 
@@ -6268,6 +6352,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+7 December 2026 | Added answer-first fictional worked examples showing period, basis, primary source and checked date to 11 tax and duty rate pages, 2026-27 BAS due dates, Payday Super business days and all 10 topics in 100 Australian accounting questions. The business days calculator now flags 24 December and 31 December 2026 alongside 28 September and 3 November 2026 for ‘Any state or territory’ and notes that the ATO’s lodgment and payment tables treat all 4 as holidays.
 7 December 2026 | The Payday Super business days calendar now marks WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026) as unresolved alongside 24 and 31 December 2026, SGC and Payday Super withholds deadlines that turn on any of the 4 days, and Payday Super cashflow shows the earliest possible date when a payday is affected.
 6 December 2026 | The BAS due dates page now gives the next business day for each date that falls on a weekend or a public holiday in the ATO’s tables, such as Tuesday 2 March 2027 for quarter 2 after Western Australia’s Labour Day, with the law, the ATO’s guidance and a dated public holiday table. The published dates are unchanged.
 5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
@@ -6570,10 +6655,13 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- tax and duty rate pages: https://duguid.com.au/rates/
+- 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
+- 100 Australian accounting questions: https://duguid.com.au/tools/accounting-questions/
+- business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - SGC and Payday Super: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Payday Super cashflow: https://duguid.com.au/tools/business-calculators/payday-cashflow/
-- BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
 - thin capitalisation for financial entities and ADIs: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
@@ -7204,7 +7292,7 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 One hundred and six free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 4 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 6 December 2026, the newest of the calculators’ source checks.
 
 Search 106 calculators
 
@@ -8303,7 +8391,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 5 December 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -8328,11 +8416,15 @@ For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $4
 - Gather income statements, investment statements, deductible expenses and PAYG credits.
 - Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
 
+Fictional worked example
+
+Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
+
 The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
 
 Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 14 November 2026.
 
 Link to question 1
 
@@ -8565,7 +8657,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 2 November 2026.
+10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -8589,6 +8681,10 @@ Under the fixed rate method, you claim 70 cents for each hour you work from home
 
 - Record actual hours worked at home and the costs or rate that the chosen method covers.
 - Keep separately claimed costs out of any category already included in the chosen method.
+
+Fictional worked example
+
+Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400 recorded hours worked from home at the 70-cent fixed rate give $280.00 with no separate energy, phone or internet claims (actual cost would require apportioned bills and diary records). Period: 2025-26 income year (1 July 2025 to 30 June 2026). Basis: ATO fixed rate method under PCG 2023/1 with full hours records and eligible running expenses incurred. Primary source: ATO Practical Compliance Guideline PCG 2023/1 and ATO fixed rate guidance (checked 22 November 2026).
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 
@@ -8817,7 +8913,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 29 October 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -8909,6 +9005,10 @@ The ATO automatically enters an individual, including a sole trader, into PAYG i
 
 - Forecast business profit alongside salary and other personal income, deductions and credits.
 - Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
+
+Fictional worked example
+
+Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive business income ($100,000.00 turnover) above the $75,000 GST registration threshold, requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026).
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
@@ -9068,7 +9168,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 27 September 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -9180,7 +9280,7 @@ If your GST turnover is under $10 million, you generally report GST using Simple
 
 Fictional worked example
 
-For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800. The GST component payable is $1,200. Keep the sales and purchase reconciliations with the BAS workpaper, then reconcile other applicable BAS obligations separately. This example assumes the supplied GST amounts are already classified correctly.
+Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 label 1B). For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800, assuming supplied GST amounts are already classified correctly; keep the sales and purchase reconciliations with the BAS workpaper and reconcile other obligations separately. Period: one fictional quarterly BAS period. Basis: accruals or cash GST accounting matching the entity’s BAS registration. Primary source: ATO BAS preparation and GST reporting guidance (reviewed 27 September 2026).
 
 The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.
 
@@ -9326,7 +9426,7 @@ Source: https://duguid.com.au/tools/accounting-questions/payroll-super/
 
 Practical steps, records and official guidance on payroll and super.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 29 October 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -9350,6 +9450,10 @@ The super guarantee rate is 12%, as it has been since 1 July 2025. From 1 July 2
 
 - From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
 - Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
+
+Fictional worked example
+
+Result: $240.00 of super guarantee due Monday 17 August 2026. In a fictional Payday Super example, paying $2,000.00 of qualifying earnings on Thursday 6 August 2026 requires a 12% contribution of $240.00 to reach the employee’s fund within 7 business days. Period: 2026-27 income year (Payday Super from 1 July 2026). Basis: general 12% super guarantee rate on qualifying earnings under standard 7-business-day timing, assuming cumulative year-to-date earnings stay under the $270,830 annual maximum contribution base. Primary source: ATO super guarantee table and Superannuation Guarantee (Administration) Act 1992 (checked 19 November 2026).
 
 The old quarterly SG worksheet does not establish current Payday Super entitlement.
 
@@ -9582,7 +9686,7 @@ Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 27 September 2026.
+1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -9746,7 +9850,7 @@ Close from reconciled balances and documented review decisions.
 
 Fictional worked example
 
-At 30 September 2026, a fictional bank statement shows $12,000 and the ledger bank account shows $11,700. A $300 customer receipt is on the statement but missing from the ledger. After confirming the invoice and posting the missing receipt, both bank balances are $12,000. The aged receivables report still shows $9,500 against a $10,000 control account. Record that separate $500 exception, its owner and the evidence needed to resolve it before completing the close.
+Result: $12,000.00 reconciled bank balance and one $500.00 receivables control exception logged. At 30 September 2026, a fictional bank statement shows $12,000 and the ledger shows $11,700; after confirming the invoice and posting the missing $300 customer receipt, both bank balances equal $12,000, whilst the aged receivables report ($9,500) still differs from the $10,000 control account by $500, recorded with its owner and resolution evidence before close. Period: quarter ending 30 September 2026. Basis: reconciliation on a matching reporting date and accruals basis. Primary source: ATO record keeping and month-end close control procedure (reviewed 27 September 2026).
 
 The existing close pack supports review; it does not automatically approve journals or finalise accounts.
 
@@ -9813,7 +9917,7 @@ Source: https://duguid.com.au/tools/accounting-questions/cash-flow/
 
 Practical steps, records and official guidance on cash flow.
 
-Source review: 11 September 2026. Page updated 27 September 2026.
+Source review: 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -9840,7 +9944,7 @@ Forecast cash by the week it is expected to move through the bank.
 
 Fictional worked example
 
-Start a fictional forecast on 28 September 2026 with $200 opening cash and a $100 buffer. Enter $1,000 receipts and $300 payments in week 1, and zero in every later week. Closing cash is $900. Delay the full $1,000 receipt by two weeks: cash closes at minus $100 in weeks 1 and 2, then returns to $900 in week 3. The lowest balance is minus $100, so the funding gap to the buffer is $200. The eventual closing balance is unchanged.
+Result: minus $100.00 lowest weekly cash and a $200.00 funding gap to the $100.00 buffer. Starting a fictional forecast on 28 September 2026 with $200 opening cash, a $100 buffer, $1,000 receipts and $300 payments in week 1 (zero later) closes at $900; delaying the $1,000 receipt by 2 weeks drops weeks 1 and 2 to minus $100 before returning to $900 in week 3. Period: 13-week forecast starting 28 September 2026. Basis: direct weekly cash receipts and payments under the cash forecast tool. Primary source: business.gov.au cash flow statement guide (reviewed 27 September 2026).
 
 Weekly closing balances can hide a shortage within the week; review daily timing where cash is tight.
 
@@ -10040,7 +10144,7 @@ Source: https://duguid.com.au/tools/accounting-questions/management-reporting/
 
 Practical steps, records and official guidance on management reporting.
 
-Source review: 11 September 2026. Page updated 27 September 2026.
+Source review: 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -10064,6 +10168,10 @@ Break-even sales cover fixed costs after variable costs. For one product, divide
 
 - Use the same period for fixed costs and the expected selling price and variable cost per unit.
 - Round required units up and compare them with practical sales capacity.
+
+Fictional worked example
+
+Result: 300 units ($30,000.00 of sales) to break even. In a fictional monthly budget example, fixed costs of $12,000.00 with a $100.00 unit selling price and $60.00 variable cost give a $40.00 contribution margin per unit, requiring 300 whole units to cover fixed costs. Period: one fictional calendar month. Basis: fixed costs divided by unit contribution, rounded up to whole units, on consistent GST-exclusive management figures. Primary source: contribution-margin break-even arithmetic implemented in this site’s break-even calculator (checked 13 November 2026).
 
 The calculator assumes one product or a stable representative mix; it excludes tax and financing cash timing.
 
@@ -10268,7 +10376,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 23 November 2026. Other guidance reviewed 11 September 2026. Page updated 23 November 2026.
+10 of 10 answers checked between 27 September 2026 and 23 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -10343,6 +10451,10 @@ The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27
 
 - Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
 - Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
+
+Fictional worked example
+
+Result: $19,715.97 minimum yearly repayment. In a fictional 2026-27 example, a complying 7-year unsecured Division 7A loan with a $100,000.00 prior-year closing balance requires a repayment of $19,715.97 ($8,770.00 interest at 8.77% plus $10,945.97 principal). Period: 2026-27 income year (30 June balance date). Basis: section 109E(6) Income Tax Assessment Act 1936 formula over 7 remaining years at the 8.77% benchmark rate assuming one repayment on 30 June. Primary source: ATO Division 7A benchmark interest rate table and ITAA 1936 s 109N(2) (checked 17 November 2026).
 
 Eligibility, amalgamation and repayment classification must already have been reviewed.
 
@@ -10530,7 +10642,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments and NSW matters.
 
-10 of 10 answers checked between 27 September 2026 and 4 November 2026. Other guidance reviewed 11 September 2026. Page updated 4 November 2026.
+10 of 10 answers checked between 27 September 2026 and 4 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -10588,6 +10700,10 @@ The capital gain is the capital proceeds less the cost base. An Australian resid
 
 - Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
 - Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
+
+Fictional worked example
+
+Result: $100,000.00 net capital gain and $37,350.00 extra income tax and Medicare levy. In a fictional 2026-27 example, an investment property bought on 1 July 2020 for a $400,000.00 cost base and sold on 1 September 2026 for $600,000.00 produces a $200,000.00 gross gain, reduced by the 50% discount to $100,000.00 and taxed alongside $100,000.00 of other taxable income. Period: 2026-27 income year (contract 1 September 2026). Basis: Australian resident individual holding an investment asset for more than 12 months with nil capital losses, applying Division 115 discount. Primary source: Income Tax Assessment Act 1997 Parts 3-1 and 3-3 and ATO Guide to capital gains tax 2026 (checked 19 November 2026).
 
 A sale price minus purchase price calculation can omit material tax adjustments.
 
@@ -21992,29 +22108,29 @@ Source: https://duguid.com.au/tools/business-calculators/business-days/
 
 Business days between 2 dates, or the date a number of business days after or before one, skipping weekends and each state’s public holidays for 2026 and 2027.
 
-Published 18 November 2026. Last checked 23 November 2026.
+Published 18 November 2026. Last checked 6 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Business days inputs, 2026 and 2027
 
-Work out Business days between 2 dates The date a number of business days after the start The date a number of business days before the start Public holidays of Australian Capital Territory New South Wales Northern Territory Queensland South Australia Tasmania Victoria Western Australia Any state or territory: skip a holiday that applies throughout any of them Start date End date, to count between 2 dates Number of business days, to find a date
+Work out Business days between 2 dates The date a number of business days after the start The date a number of business days before the start Public holidays of Australian Capital Territory New South Wales Northern Territory Queensland South Australia Tasmania Victoria Western Australia Any state or territory: skip full-day holidays throughout any of them (not ATO due-date concessions) Start date End date, to count between 2 dates Number of business days, to find a date
 
 The count starts the day after the start date and includes the end date. Dates run from 1 January 2026 to 31 December 2027.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, start 21 December 2026, end 4 January 2027. Business days after the start, to and including the end 7 Weekday public holidays skipped 25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day) Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, start 21 December 2026, end 4 January 2027. Business days after the start, to and including the end 7 Weekday public holidays skipped 25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day) Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates.
 
 ## How the business days calculator works
 
 The calculator skips Saturdays, Sundays and the public holidays of the state or territory you choose, using the dates confirmed for 2026 and 2027. Between 2 dates, it counts the business days after the start date up to and including the end date, so a Friday to the next Monday is 1. Forward or back, it finds the date that is that many business days after or before the start, and lists each weekday holiday it skipped.
 
-‘Any state or territory’ skips full-day public holidays that apply throughout at least one state or territory. It counts Melbourne Cup Day and the WA King’s Birthday as business days because regions can observe them on different dates. For 2026 the result flags them: the site’s Payday Super business days table leaves their status unresolved, because the ATO’s lodgment table counts both as holidays.
+‘Any state or territory’ skips confirmed full-day public holidays that apply throughout at least one state or territory. That choice counts 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) as business days, whilst flagging all 4 in the result. The site’s Payday Super business days table leaves all 4 unresolved under section 6(1) of the Superannuation Guarantee (Administration) Act 1992, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027, listed on the BAS due dates page) treat all 4 as holidays that move tax due dates under section 8AAZMB and Schedule 1 section 388-52 of the Taxation Administration Act 1953 (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day).
 
 ## What the business days calculator does not cover
 
-Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in South Australia and the Northern Territory, count as business days. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
+Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in Queensland, South Australia and the Northern Territory, count as business days here. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
 
-The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
+ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
 
 ## Worked example
 
@@ -22053,6 +22169,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
+- BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/

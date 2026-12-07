@@ -2859,3 +2859,109 @@ fn evidence_results_name_published_releases_and_limits() {
         assert!(text.contains(&claim), "{claim}");
     }
 }
+
+#[test]
+fn answer_first_worked_examples_and_business_days_ato_caveat_are_present() {
+    let example_pages = [
+        "rates/car-limit/index.html",
+        "rates/cents-per-kilometre/index.html",
+        "rates/div7a-benchmark-rate/index.html",
+        "rates/fbt-rate/index.html",
+        "rates/general-interest-charge/index.html",
+        "rates/individual-income-tax/index.html",
+        "rates/maximum-contribution-base/index.html",
+        "rates/payg-withholding/index.html",
+        "rates/study-loan-repayment/index.html",
+        "rates/super-guarantee/index.html",
+        "rates/transfer-duty/index.html",
+        "tools/bas-due-dates/index.html",
+    ];
+    for page in example_pages {
+        let html = read(page);
+        let text = site_tools::seo_core::visible_text(&html);
+        for required in [
+            "Worked example",
+            "Period:",
+            "Basis:",
+            "Primary source:",
+            "(checked ",
+        ] {
+            assert!(text.contains(required), "{page} missing `{required}`");
+        }
+    }
+
+    let payday_text =
+        site_tools::seo_core::visible_text(&read("tools/payday-super/business-days/index.html"));
+    for required in ["Period:", "Basis:", "Primary source:", "(checked "] {
+        assert!(
+            payday_text.contains(required),
+            "tools/payday-super/business-days/index.html missing `{required}`"
+        );
+    }
+
+    assert!(rendered(), "worked examples require a rendered site");
+    let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let aq_text = std::fs::read_to_string(repo.join("_data/accounting_questions.json")).unwrap();
+    let aq = pyjson::loads(&aq_text).unwrap();
+    let Json::Array(topics) = get(&aq, "topics") else {
+        panic!("accounting_questions topics should be an array");
+    };
+    let Json::Array(questions) = get(&aq, "questions") else {
+        panic!("accounting_questions questions should be an array");
+    };
+    assert_eq!(topics.len(), 10, "expected 10 accounting question topics");
+    for topic in topics {
+        let topic_id = text_of(get(topic, "id"));
+        let mut found = false;
+        for q in questions {
+            if text_of(get(q, "topic")) != topic_id {
+                continue;
+            }
+            let Json::Object(fields) = q else {
+                continue;
+            };
+            let Some((_, example)) = fields.iter().find(|(k, _)| k == "example") else {
+                continue;
+            };
+            let example_text = text_of(example);
+            for required in ["Result:", "Period:", "Basis:", "Primary source:"] {
+                assert!(
+                    example_text.contains(required),
+                    "topic `{topic_id}` example missing `{required}`"
+                );
+            }
+            assert!(
+                example_text.contains("(checked ") || example_text.contains("(reviewed "),
+                "topic `{topic_id}` example missing `(checked ` or `(reviewed `"
+            );
+            found = true;
+        }
+        assert!(found, "topic `{topic_id}` missing worked example");
+    }
+
+    let bd_include =
+        std::fs::read_to_string(repo.join("_includes/calculators/business-days.html")).unwrap();
+    let bd_rendered = read("tools/business-calculators/business-days/index.html");
+    for source in [&bd_include, &bd_rendered] {
+        for required in [
+            "28 September 2026",
+            "3 November 2026",
+            "24 December 2026",
+            "31 December 2026",
+            "/tools/bas-due-dates/#holiday-table",
+            "29 September as the next business day",
+            "internally inconsistent",
+        ] {
+            assert!(
+                source.contains(required),
+                "business-days source or render missing `{required}`"
+            );
+        }
+    }
+    let bas_html = read("tools/bas-due-dates/index.html");
+    assert!(
+        bas_html.contains("29 September 2026 as the next business day")
+            && bas_html.contains("internally inconsistent"),
+        "tools/bas-due-dates/index.html missing 29 September inconsistency explanation"
+    );
+}

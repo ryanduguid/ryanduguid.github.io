@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-10 of 10 answers checked between 27 September 2026 and 23 November 2026. Other guidance reviewed 11 September 2026. Page updated 23 November 2026.
+10 of 10 answers checked between 27 September 2026 and 23 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -83,6 +83,10 @@ The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27
 
 - Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
 - Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
+
+Fictional worked example
+
+Result: $19,715.97 minimum yearly repayment. In a fictional 2026-27 example, a complying 7-year unsecured Division 7A loan with a $100,000.00 prior-year closing balance requires a repayment of $19,715.97 ($8,770.00 interest at 8.77% plus $10,945.97 principal). Period: 2026-27 income year (30 June balance date). Basis: section 109E(6) Income Tax Assessment Act 1936 formula over 7 remaining years at the 8.77% benchmark rate assuming one repayment on 30 June. Primary source: ATO Division 7A benchmark interest rate table and ITAA 1936 s 109N(2) (checked 17 November 2026).
 
 Eligibility, amalgamation and repayment classification must already have been reviewed.
 

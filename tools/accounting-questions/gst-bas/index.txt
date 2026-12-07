@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 27 September 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -120,7 +120,7 @@ If your GST turnover is under $10 million, you generally report GST using Simple
 
 Fictional worked example
 
-For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800. The GST component payable is $1,200. Keep the sales and purchase reconciliations with the BAS workpaper, then reconcile other applicable BAS obligations separately. This example assumes the supplied GST amounts are already classified correctly.
+Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 label 1B). For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800, assuming supplied GST amounts are already classified correctly; keep the sales and purchase reconciliations with the BAS workpaper and reconcile other obligations separately. Period: one fictional quarterly BAS period. Basis: accruals or cash GST accounting matching the entity’s BAS registration. Primary source: ATO BAS preparation and GST reporting guidance (reviewed 27 September 2026).
 
 The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.
 

@@ -52,6 +52,12 @@ A loan from a private company to a shareholder or an associate that is still unp
 
 A higher benchmark rate increases the minimum yearly repayment when the unpaid balance and remaining term are unchanged.
 
+## Worked example
+
+$19,715.97 minimum yearly repayment in 2026-27. In a fictional example, a complying 7-year unsecured Division 7A loan with a $100,000.00 balance at the start of 2026-27 requires a minimum repayment of $19,715.97 ($8,770.00 interest at 8.77% and $10,945.97 principal).
+
+Period: 2026-27 income year (30 June year-end private company). Basis: section 109E(6) complying loan formula at the 8.77% benchmark rate with 7 whole years remaining and one repayment on the last day of the income year; test schedules on the Division 7A loan calculator. Primary source: Income Tax Assessment Act 1936 s 109N(2), RBA table F5 FILRHLBVS (May 2026) and ATO benchmark rate table (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the Division 7A benchmark interest rate for 2026-27?
@@ -90,6 +96,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
 - Download the table as CSV: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rates.csv
+- Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Section 100A and Division 6 trust distributions: https://duguid.com.au/tools/trust-distributions/

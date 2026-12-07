@@ -301,7 +301,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 5 December 2026.
+10 of 10 answers checked between 27 September 2026 and 5 December 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -326,11 +326,15 @@ For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $4
 - Gather income statements, investment statements, deductible expenses and PAYG credits.
 - Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
 
+Fictional worked example
+
+Result: $20,920.00 total tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income owes $19,020.00 income tax ($4,020.00 at 15% from $18,201 to $45,000 plus $15,000.00 at 30% from $45,001 to $95,000) and $1,900.00 Medicare levy (2%). Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident marginal rates and 2% Medicare levy above $35,013, assuming no tax offsets, HELP repayment or Medicare levy surcharge. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026; Medicare thresholds checked 17 November 2026).
+
 The linked experimental income tax worksheet excludes levies and offsets; check its supported years.
 
 Your tax return · Tax rates for Australian residents · Experimental tax worksheets and supported years
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 14 November 2026.
 
 Link to question 1
 
@@ -563,7 +567,7 @@ Source: https://duguid.com.au/tools/accounting-questions/deductions/
 
 Practical steps, records and official guidance on deductions.
 
-10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 2 November 2026.
+10 of 10 answers checked between 27 September 2026 and 2 November 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -587,6 +591,10 @@ Under the fixed rate method, you claim 70 cents for each hour you work from home
 
 - Record actual hours worked at home and the costs or rate that the chosen method covers.
 - Keep separately claimed costs out of any category already included in the chosen method.
+
+Fictional worked example
+
+Result: $280.00 working-from-home deduction. In a fictional 2025-26 example, 400 recorded hours worked from home at the 70-cent fixed rate give $280.00 with no separate energy, phone or internet claims (actual cost would require apportioned bills and diary records). Period: 2025-26 income year (1 July 2025 to 30 June 2026). Basis: ATO fixed rate method under PCG 2023/1 with full hours records and eligible running expenses incurred. Primary source: ATO Practical Compliance Guideline PCG 2023/1 and ATO fixed rate guidance (checked 22 November 2026).
 
 Eligibility, rates and record requirements must be checked for the year; this site does not select the method for you.
 
@@ -815,7 +823,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 29 October 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -907,6 +915,10 @@ The ATO automatically enters an individual, including a sole trader, into PAYG i
 
 - Forecast business profit alongside salary and other personal income, deductions and credits.
 - Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
+
+Fictional worked example
+
+Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive business income ($100,000.00 turnover) above the $75,000 GST registration threshold, requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026).
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 
@@ -1066,7 +1078,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 27 September 2026.
+10 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -1178,7 +1190,7 @@ If your GST turnover is under $10 million, you generally report GST using Simple
 
 Fictional worked example
 
-For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800. The GST component payable is $1,200. Keep the sales and purchase reconciliations with the BAS workpaper, then reconcile other applicable BAS obligations separately. This example assumes the supplied GST amounts are already classified correctly.
+Result: GST component payable is $1,200.00 ($3,000.00 label 1A less $1,800.00 label 1B). For a fictional quarter, reconciled GST on sales at label 1A is $3,000 and eligible GST credits at label 1B are $1,800, assuming supplied GST amounts are already classified correctly; keep the sales and purchase reconciliations with the BAS workpaper and reconcile other obligations separately. Period: one fictional quarterly BAS period. Basis: accruals or cash GST accounting matching the entity’s BAS registration. Primary source: ATO BAS preparation and GST reporting guidance (reviewed 27 September 2026).
 
 The linked readiness gate checks a prepared pack. It does not prepare the BAS, decide tax treatment or authorise lodgement.
 

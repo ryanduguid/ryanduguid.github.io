@@ -21,6 +21,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+7 December 2026 | Added answer-first fictional worked examples showing period, basis, primary source and checked date to 11 tax and duty rate pages, 2026-27 BAS due dates, Payday Super business days and all 10 topics in 100 Australian accounting questions. The business days calculator now flags 24 December and 31 December 2026 alongside 28 September and 3 November 2026 for ‘Any state or territory’ and notes that the ATO’s lodgment and payment tables treat all 4 as holidays.
 7 December 2026 | The Payday Super business days calendar now marks WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026) as unresolved alongside 24 and 31 December 2026, SGC and Payday Super withholds deadlines that turn on any of the 4 days, and Payday Super cashflow shows the earliest possible date when a payday is affected.
 6 December 2026 | The BAS due dates page now gives the next business day for each date that falls on a weekend or a public holiday in the ATO’s tables, such as Tuesday 2 March 2027 for quarter 2 after Western Australia’s Labour Day, with the law, the ATO’s guidance and a dated public holiday table. The published dates are unchanged.
 5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
@@ -298,9 +299,3 @@ Date | Tool | Release
 27 September 2026 | Xero trial balance CSV export | xero-trial-balance-export/v0.1.13
 27 September 2026 | Division 7A loan review | div7a-loan-review/v0.1.5
 27 September 2026 | Trust distribution checks | solomons-sword/v0.1.9
-26 September 2026 | Workpaper Review Gate | review-ready-gate/v0.1.8
-26 September 2026 | Xero trial balance CSV export | xero-trial-balance-export/v0.1.12
-26 September 2026 | Trust distribution checks | solomons-sword/v0.1.8
-26 September 2026 | Company tax and franking checks | the-exchequer-tally/v0.1.7
-26 September 2026 | Construction WIP schedule | the-wip-tally/v0.1.2
-25 September 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.2.9

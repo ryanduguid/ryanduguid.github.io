@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/business-setup/
 
 Practical steps, records and official guidance on starting a business.
 
-10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 29 October 2026.
+10 of 10 answers checked between 27 September 2026 and 29 October 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -100,6 +100,10 @@ The ATO automatically enters an individual, including a sole trader, into PAYG i
 
 - Forecast business profit alongside salary and other personal income, deductions and credits.
 - Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
+
+Fictional worked example
+
+Result: $18,320.00 annual tax and Medicare levy ($4,580.00 a quarter, or $183.20 from each $1,000.00 invoice). In a fictional 2026-27 example, a sole trader with $100,000.00 business income and $10,000.00 expenses ($90,000.00 taxable profit) owes $17,520.00 basic tax less the $1,000.00 small business income tax offset plus $1,800.00 Medicare levy. Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Australian resident sole trader, no other wages, private hospital cover held, no study loan, GST-exclusive business income ($100,000.00 turnover) above the $75,000 GST registration threshold, requiring GST registration assessment separately. Primary source: ATO sole trader rates, ITAA 1997 s 328-360 and Medicare Levy Act 1986 (checked 19 November 2026).
 
 A fixed percentage of sales can miss deductions, other income and tax already paid.
 

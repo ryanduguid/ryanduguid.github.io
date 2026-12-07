@@ -2008,7 +2008,12 @@ test('business days tool returns the page worked example, matches holiday JSON a
   assert.doesNotThrow(() => JSON.stringify(r));
   const anyCount = await tool.execute({ mode: 'count', place: 'any', startDate: '2026-09-25', endDate: '2026-11-03' });
   assert.equal(anyCount.unresolvedStatusHolidays, '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC)');
-  assert.match(anyCount.note, /^A public holiday throughout any one state or territory is skipped/);
+  assert.match(anyCount.note, /^A public holiday throughout any one state or territory is skipped.*ATO’s lodgment and payment tables/);
+  const anyDec = await tool.execute({ mode: 'count', place: 'any', startDate: '2026-12-23', endDate: '2026-12-31' });
+  assert.equal(anyDec.unresolvedStatusHolidays, '24 December 2026 (Christmas Eve evening, NT, QLD, SA), 31 December 2026 (New Year’s Eve evening, NT, SA)');
+  const anyClean2027 = await tool.execute({ mode: 'count', place: 'any', startDate: '2027-02-01', endDate: '2027-02-05' });
+  assert.equal(anyClean2027.unresolvedStatusHolidays, null);
+  assert.match(anyClean2027.note, /ATO’s lodgment and payment tables/);
   const anyAdd = await tool.execute({ mode: 'add', place: 'any', startDate: '2026-09-25', businessDays: 1 });
   assert.deepEqual([anyAdd.resultDate, anyAdd.unresolvedStatusHolidays],
     ['2026-09-28', '28 September 2026 (King’s Birthday, WA)']);

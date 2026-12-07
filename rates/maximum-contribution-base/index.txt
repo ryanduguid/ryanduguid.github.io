@@ -42,6 +42,12 @@ The base is indexed to average weekly ordinary time earnings. Earlier years are 
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
 
+## Worked example
+
+$99.60 super guarantee on a $1,000.00 payday, $32,499.60 annual cap. In a fictional 2026-27 example, an employee paid $270,000.00 earlier in the year and $1,000.00 on 3 September 2026 reaches the $270,830 annual cap after $830.00, attracting 12% on $830.00 ($99.60).
+
+Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the SGC and Payday Super calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the maximum super contribution base for 2026-27?
@@ -77,6 +83,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - super guarantee rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - When is payday super due: https://duguid.com.au/tools/payday-super/

@@ -1001,7 +1001,7 @@
     ]
   },
   "business-days": {
-    "checked": "2026-11-23",
+    "checked": "2026-12-06",
     "function": "businessDays",
     "example": "Counting from the day after {call.0.start} up to and including {call.0.end}, New South Wales has {result.days|n} business days once weekends and its public holidays are left out.",
     "rows": [

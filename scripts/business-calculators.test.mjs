@@ -3969,6 +3969,15 @@ test('business days refuse an unusable table, an impossible date and a count the
     count: '1', ...question }, businessDayHolidays).rows.find(([label]) => label === 'Counted as business days, status unresolved')?.[1];
   assert.equal(flagged({}), '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC)');
   assert.equal(flagged({ start: '2026-11-03', end: '2026-11-04' }), undefined);
+  assert.equal(flagged({ start: '2026-12-23', end: '2026-12-31' }),
+    '24 December 2026 (Christmas Eve evening, NT, QLD, SA), 31 December 2026 (New Year’s Eve evening, NT, SA)');
+  assert.equal(flagged({ start: '2026-09-25', end: '2026-12-31' }),
+    '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC), '
+    + '24 December 2026 (Christmas Eve evening, NT, QLD, SA), 31 December 2026 (New Year’s Eve evening, NT, SA)');
+  assert.match(calculations.businessDaysResult({ mode: 'count', place: 'any', start: '2026-12-23', end: '2026-12-31', count: '1' }, businessDayHolidays).note,
+    /ATO’s lodgment and payment tables \(3 August 2026 to 14 June 2027\) list them as holidays.*25 September 2026 entry is internally inconsistent.*29 September as the next business day/);
+  assert.match(calculations.businessDaysResult({ mode: 'count', place: 'NSW', start: '2026-11-18', end: '2026-11-18', count: '1' }, businessDayHolidays).note,
+    /For ATO tax lodgment and payment due dates/);
   assert.equal(flagged({ mode: 'add', count: '1' }), '28 September 2026 (King’s Birthday, WA)');
   assert.equal(flagged({ mode: 'subtract', start: '2026-11-04' }), '3 November 2026 (Melbourne Cup Day, VIC)');
   assert.equal(flagged({ mode: 'subtract', start: '2026-11-03' }), undefined);

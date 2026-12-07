@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/management-reporting/
 
 Practical steps, records and official guidance on management reporting.
 
-Source review: 11 September 2026. Page updated 27 September 2026.
+Source review: 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -32,6 +32,10 @@ Break-even sales cover fixed costs after variable costs. For one product, divide
 
 - Use the same period for fixed costs and the expected selling price and variable cost per unit.
 - Round required units up and compare them with practical sales capacity.
+
+Fictional worked example
+
+Result: 300 units ($30,000.00 of sales) to break even. In a fictional monthly budget example, fixed costs of $12,000.00 with a $100.00 unit selling price and $60.00 variable cost give a $40.00 contribution margin per unit, requiring 300 whole units to cover fixed costs. Period: one fictional calendar month. Basis: fixed costs divided by unit contribution, rounded up to whole units, on consistent GST-exclusive management figures. Primary source: contribution-margin break-even arithmetic implemented in this site’s break-even calculator (checked 13 November 2026).
 
 The calculator assumes one product or a stable representative mix; it excludes tax and financing cash timing.
 

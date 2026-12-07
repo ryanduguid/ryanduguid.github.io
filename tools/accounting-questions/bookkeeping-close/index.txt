@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 27 September 2026.
+1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 7 December 2026.
 
 Search or build a checklist
 
@@ -172,7 +172,7 @@ Close from reconciled balances and documented review decisions.
 
 Fictional worked example
 
-At 30 September 2026, a fictional bank statement shows $12,000 and the ledger bank account shows $11,700. A $300 customer receipt is on the statement but missing from the ledger. After confirming the invoice and posting the missing receipt, both bank balances are $12,000. The aged receivables report still shows $9,500 against a $10,000 control account. Record that separate $500 exception, its owner and the evidence needed to resolve it before completing the close.
+Result: $12,000.00 reconciled bank balance and one $500.00 receivables control exception logged. At 30 September 2026, a fictional bank statement shows $12,000 and the ledger shows $11,700; after confirming the invoice and posting the missing $300 customer receipt, both bank balances equal $12,000, whilst the aged receivables report ($9,500) still differs from the $10,000 control account by $500, recorded with its owner and resolution evidence before close. Period: quarter ending 30 September 2026. Basis: reconciliation on a matching reporting date and accruals basis. Primary source: ATO record keeping and month-end close control procedure (reviewed 27 September 2026).
 
 The existing close pack supports review; it does not automatically approve journals or finalise accounts.
 

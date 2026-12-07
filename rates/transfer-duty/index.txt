@@ -123,6 +123,12 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 
 Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory charges lower rates on an eligible owner occupier transaction, and Victoria on a principal place of residence; neither is listed.
 
+## Worked example
+
+$55,537.00 general transfer duty on a $1,350,000.00 NSW home. In a fictional example matching Revenue NSW’s own example, the $60,000.00 excess over $1,290,000 is 600 steps of $100 at $5.50 ($3,300.00) added to the $52,237.00 base amount, giving $55,537.00 before concessions or surcharges.
+
+Period: NSW general scale in force from 1 July 2026 (2026-27). Basis: general residential transfer duty scale with excess rounded up to the next $100, excluding first home buyer relief and foreign purchaser surcharge; compare all 8 jurisdictions on the transfer duty calculator. Primary source: Revenue NSW, How to calculate transfer duty (checked 15 November 2026).
+
 ## Common questions
 
 ### How much transfer duty is payable on a $1,350,000 home in New South Wales?

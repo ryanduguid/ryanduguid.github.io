@@ -40,6 +40,12 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 When a car costs more than the limit, the GST credit is generally capped at one-eleventh of the limit: $6,353 for 2026-27, per the ATO’s motor vehicle purchase guidance. Luxury car tax paid on the purchase is never creditable. The luxury car tax thresholds are separate figures, $91,661 for fuel-efficient vehicles and $80,809 for other vehicles in 2026-27, and are not maintained here.
 
+## Worked example
+
+$6,353.00 maximum GST credit and $69,883.00 depreciable cost limit. In a fictional 2026-27 example, a GST-registered business buying a $79,200.00 GST-inclusive passenger car (below the $80,809 luxury car tax threshold) claims one-eleventh of the $69,883 limit ($6,353.00) and depreciates $69,883.00.
+
+Period: 2026-27 income year (car first used or leased between 1 July 2026 and 30 June 2027). Basis: section 40-230 passenger car limit and GST Act section 69-10 one-eleventh credit cap for a vehicle used 100% in the business; check vehicles on the vehicle classifier. Primary source: ATO car thresholds notice, QC107449 (checked 13 November 2026).
+
 ## Common questions
 
 ### What is the car limit for 2026-27?
@@ -78,6 +84,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/car-limit/car-limit.csv
 - motor vehicle purchase guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/motor-vehicle-and-transport/gst-and-motor-vehicles/purchasing-a-motor-vehicle
+- vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/

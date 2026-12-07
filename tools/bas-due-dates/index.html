@@ -61,6 +61,7 @@
           <a href="#monthly">Monthly BAS</a>
           <a href="#quarterly">Quarterly BAS</a>
           <a href="#weekends">Weekends and public holidays</a>
+          <a href="#worked-example">Worked example</a>
           <a href="#concessions">Who gets the later dates</a>
           <a href="#coverage">What the tables cover</a>
           <a href="#sources">Sources</a>
@@ -136,9 +137,15 @@
             <p>Every other date in the tables is a business day, so it stays as published. Wednesday 11 August 2027, the quarter 4 online date, is the Royal Queensland Show holiday only in the Brisbane area; a holiday in part of a state is not a public holiday for the whole of it, so that date does not move.</p>
             <p>The derived dates are this site’s reading of the rule, not ATO dates. The ATO shows the due date on each activity statement, so check the date on your BAS. A deferral, or a date the ATO sets for one client or agent, is not modelled.</p>
             <h3 id="holiday-table">Public holidays behind the derived dates</h3>
-            <p>The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s <a href="/tools/payday-super/business-days/">Payday Super business days</a> marks all 4 unresolved. None of them meets a date in the tables above. The ATO’s tables give Monday 28 September 2026 as the first business day after Friday 25 September, although they also list that Monday as a holiday.</p>
+            <p>The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s <a href="/tools/payday-super/business-days/">Payday Super business days</a> marks all 4 unresolved. None of them meets a date in the tables above. The ATO table’s 25 September 2026 entry is internally inconsistent with its next row: it lists Monday 28 September 2026 as the next business day, whilst the next row identifies 28 September as WA King’s Birthday and gives Tuesday 29 September 2026 as the next business day.</p>
             <p>The holiday table counts 21 dates: 17 that are public holidays throughout a state or territory (<code>scope</code> <code>whole</code>) and the 4 above (<code>ato-listed</code>). It also holds 2 regional dates that do not count (<code>part</code>), the Royal Queensland Show in the Brisbane area, because the 2027 one falls on the quarter 4 online date. Other regional holidays are left out: Tuesday 2 March 2027, the derived quarter 2 date, is the King Island Show holiday on King Island only, so it stays a business day.</p>
             <p><a href="/tools/bas-due-dates/public-holidays-2026-27.csv">Download the public holiday table as CSV</a>: one row per state or territory for each of those dates, with its name, <code>scope</code>, source and the date it was checked. It is as the sources stood on 6 December 2026; the ATO says ‘Public holiday dates may change during the year’, and a holiday declared or moved after that date is not in it. The table ends on 31 August 2027, so a date after that is unverified here and has no derived business day.</p>
+          </section>
+
+          <section aria-labelledby="worked-example">
+            <h2 id="worked-example">Worked example</h2>
+            <p><strong>Due date: Tuesday 2 March 2027 for a Quarter 2 2026-27 BAS.</strong> In a fictional example without a deferral, the nominal due date of Sunday 28 February 2027 falls on a Sunday, and Monday 1 March 2027 is Labour Day throughout Western Australia, so lodgment and payment both move to Tuesday 2 March 2027.</p>
+            <p>Period: Quarter 2 of 2026-27 (October to December 2026). Basis: standard quarterly BAS rule under <em>Taxation Administration Act 1953</em> Schedule 1 section 388-52 (lodgment) and section 8AAZMB (payment without general interest charge), applying the ATO’s national public holiday rule across all states and territories. Primary source: ATO BAS due dates and ATO weekends and public holidays tables (checked 6 December 2026).</p>
           </section>
 
           <section aria-labelledby="concessions">
@@ -195,7 +202,7 @@
       "description": "Monthly and quarterly BAS due dates for 2026-27, with the online and registered agent concessions, each checked at the ATO on 15 November 2026, and a CSV.",
       "inLanguage": "en-AU",
       "datePublished": "2026-11-15",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-07",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": { "@id": "https://duguid.com.au/#website" },
       "author": { "@id": "https://duguid.com.au/about/#person" },

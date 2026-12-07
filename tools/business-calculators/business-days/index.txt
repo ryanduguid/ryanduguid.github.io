@@ -8,29 +8,29 @@ Source: https://duguid.com.au/tools/business-calculators/business-days/
 
 Business days between 2 dates, or the date a number of business days after or before one, skipping weekends and each state’s public holidays for 2026 and 2027.
 
-Published 18 November 2026. Last checked 23 November 2026.
+Published 18 November 2026. Last checked 6 December 2026.
 
 JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
 
 Business days inputs, 2026 and 2027
 
-Work out Business days between 2 dates The date a number of business days after the start The date a number of business days before the start Public holidays of Australian Capital Territory New South Wales Northern Territory Queensland South Australia Tasmania Victoria Western Australia Any state or territory: skip a holiday that applies throughout any of them Start date End date, to count between 2 dates Number of business days, to find a date
+Work out Business days between 2 dates The date a number of business days after the start The date a number of business days before the start Public holidays of Australian Capital Territory New South Wales Northern Territory Queensland South Australia Tasmania Victoria Western Australia Any state or territory: skip full-day holidays throughout any of them (not ATO due-date concessions) Start date End date, to count between 2 dates Number of business days, to find a date
 
 The count starts the day after the start date and includes the end date. Dates run from 1 January 2026 to 31 December 2027.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, start 21 December 2026, end 4 January 2027. Business days after the start, to and including the end 7 Weekday public holidays skipped 25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day) Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped.
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, start 21 December 2026, end 4 January 2027. Business days after the start, to and including the end 7 Weekday public holidays skipped 25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day) Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates.
 
 ## How the business days calculator works
 
 The calculator skips Saturdays, Sundays and the public holidays of the state or territory you choose, using the dates confirmed for 2026 and 2027. Between 2 dates, it counts the business days after the start date up to and including the end date, so a Friday to the next Monday is 1. Forward or back, it finds the date that is that many business days after or before the start, and lists each weekday holiday it skipped.
 
-‘Any state or territory’ skips full-day public holidays that apply throughout at least one state or territory. It counts Melbourne Cup Day and the WA King’s Birthday as business days because regions can observe them on different dates. For 2026 the result flags them: the site’s Payday Super business days table leaves their status unresolved, because the ATO’s lodgment table counts both as holidays.
+‘Any state or territory’ skips confirmed full-day public holidays that apply throughout at least one state or territory. That choice counts 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) as business days, whilst flagging all 4 in the result. The site’s Payday Super business days table leaves all 4 unresolved under section 6(1) of the Superannuation Guarantee (Administration) Act 1992, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027, listed on the BAS due dates page) treat all 4 as holidays that move tax due dates under section 8AAZMB and Schedule 1 section 388-52 of the Taxation Administration Act 1953 (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day).
 
 ## What the business days calculator does not cover
 
-Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in South Australia and the Northern Territory, count as business days. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
+Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in Queensland, South Australia and the Northern Territory, count as business days here. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
 
-The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
+ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate SGC and Payday Super calculator works out those due dates within its own coverage period.
 
 ## Worked example
 
@@ -69,6 +69,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
+- BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
