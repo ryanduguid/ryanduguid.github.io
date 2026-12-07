@@ -4228,11 +4228,11 @@ Source: https://duguid.com.au/tools/payday-super/business-days/
 
 Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Calendar sources checked 14 November 2026.
+Published 14 November 2026. Last reviewed 7 December 2026. Calendar sources checked 14 November 2026.
 
 ## Weekday public holidays to 31 August 2027
 
-A weekday in this table is not a business day anywhere in Australia. The 2 part-day holidays below have unresolved status. The other weekdays in the coverage period are business days.
+A weekday in this table is not a business day anywhere in Australia. The 4 holidays under ‘Holidays with unresolved status’ below may or may not be business days. The other weekdays in the coverage period are business days.
 
 Weekdays that are not Payday Super business days, 1 July 2026 to 31 August 2027
 
@@ -4268,21 +4268,29 @@ One national calendar applies to every employer. The ATO says a state or territo
 A public holiday for only part of a state or territory does not count; the ATO’s example is Royal Hobart Show Day. For the same reason, these days are business days and are not in the table:
 
 - regional show days and other local holidays, such as Royal Hobart Regatta in southern Tasmania (8 February 2027) and the Royal Queensland Show day for the Brisbane area (12 August 2026 and 11 August 2027)
-- Melbourne Cup Day (3 November 2026), which a non-metropolitan Victorian council can replace with a local holiday
-- King’s Birthday in WA (28 September 2026), which Karratha and Port Hedland observed on 3 August 2026 instead
 - Recreation Day in Tasmania (2 November 2026), observed only where Royal Hobart Regatta is not
 - Easter Tuesday in Tasmania (30 March 2027), which section 6 of the Statutory Holidays Act 2000 gives only to certain employees
 
 The bank holiday on the first Monday in August in NSW and the ACT does not count either: NSW says it is not a declared public holiday. In 2026 and 2027 that Monday is NT Picnic Day, so it is in the table anyway.
 
-## Part-day holidays with unresolved status
+## Holidays with unresolved status
 
-The ATO Payday Super guidance leaves the treatment of statewide part-day holidays open. The calendar marks these 2 weekdays as UNKNOWN.
+The calendar marks these 4 weekdays as UNKNOWN. Melbourne Cup Day and the WA King’s Birthday apply across their state except where a local holiday replaces them: some non-metropolitan Victorian councils replaced Melbourne Cup Day, and Karratha and Port Hedland observed King’s Birthday on 3 August 2026 instead. The Christmas Eve and New Year’s Eve holidays cover only the evening.
 
+Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes from business days only ‘a day which is a public holiday for the whole of’ a state, the ACT or the NT. Two statutory questions are open: whether a statewide holiday replaced locally in part of a state is a public holiday ‘for the whole of’ that state, and whether an evening part-day holiday is ‘a day which is a public holiday’. On the narrow reading, none of the 4 satisfies the definition, so all 4 are business days. On the reading the ATO applies in its lodgment table, using the same words, all 4 are public holidays and not business days. The ATO’s Payday Super page states the same definition and lists no dates, leaving all 4 UNKNOWN.
+
+- 28 September 2026 (King’s Birthday, WA)
+- 3 November 2026 (Melbourne Cup Day, VIC)
 - 24 December 2026 (Christmas Eve evening, NT, QLD, SA)
 - 31 December 2026 (New Year’s Eve evening, NT, SA)
 
-For ordinary qualifying earnings paid on 21 December 2026, the 7-business-day deadline would be 4 January 2027 if both days count, 5 January if exactly one counts or 6 January if neither counts. The SGC and Payday Super calculator withholds the deadline and charge when the scenarios differ.
+For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The SGC and Payday Super calculator tries every combination of the 4 days and withholds the deadline and charge when they give different dates.
+
+Sources for these readings:
+
+- Superannuation Guarantee (Administration) Act 1992 s 6(1), Federal Register of Legislation (wording checked against the AustLII consolidation), read 7 December 2026
+- ATO, Payment deadlines for Payday Super (last updated 29 September 2026), read 7 December 2026
+- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026), read 7 December 2026
 
 ## Counting a due date
 
@@ -4290,7 +4298,7 @@ A contribution is on time if the fund receives it, with the information needed t
 
 The ATO’s own example: for earnings paid on Thursday 30 July 2026, the fund must receive the contribution by Tuesday 11 August 2026. Without a holiday, the seventh business day after 30 July would be Monday 10 August; NT Picnic Day on 3 August is not a business day, so the due date is a day later.
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses this calendar for its due dates.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
 
 ## What the calendar covers
 
@@ -4326,13 +4334,14 @@ Each source below was read on 14 November 2026.
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Statutory Holidays Act 2000: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-096
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- ATO, Payment deadlines for Payday Super (last updated 29 September 2026): https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
+- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026): https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
 - general business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - australian-accounting commit 701b3d4: https://github.com/ryanduguid/australian-accounting/blob/701b3d4425b62c1e2e707d46b754aee68470626e/packages/payday-super-checker/data/business_days.json
 - Queensland Holidays Act 1983: https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1983-018
 - South Australian Public Holidays Act 2023: https://www.legislation.sa.gov.au/lz?path=/c/a/public%20holidays%20act%202023
 - Northern Territory Public Holidays Act 1981: https://legislation.nt.gov.au/en/Legislation/PUBLIC-HOLIDAYS-ACT-1981
-- Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - Public holidays, school terms and daylight saving: https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving
 - NSW public holidays: https://www.nsw.gov.au/about-nsw/public-holidays
 - NT public and regional holidays: https://nt.gov.au/nt-public-holidays
@@ -4414,7 +4423,7 @@ The derived dates are this site’s reading of the rule, not ATO dates. The ATO 
 
 ### Public holidays behind the derived dates
 
-The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s Payday Super business days leaves them out or marks them unresolved. None of them meets a date in the tables above. The ATO’s tables give Monday 28 September 2026 as the first business day after Friday 25 September, although they also list that Monday as a holiday.
+The derived dates count every public holiday in the ATO’s tables, because the ATO administers the rule. Those tables include 4 days that a state or territory page shows as replaced locally or part-day: Western Australia’s King’s Birthday on 28 September 2026 (Karratha and Port Hedland observed 3 August instead), Melbourne Cup Day on 3 November 2026 (unless a non-metropolitan council arranged a local holiday), and the part-day holidays from 6pm or 7pm on Christmas Eve 2026 (Northern Territory, Queensland and South Australia) and New Year’s Eve 2026 (Northern Territory and South Australia). The Acts do not say whether such a day is a public holiday ‘for the whole of’ a state. On these 4 days the table follows the ATO’s tables, not a reading of the Acts, and this site’s Payday Super business days marks all 4 unresolved. None of them meets a date in the tables above. The ATO’s tables give Monday 28 September 2026 as the first business day after Friday 25 September, although they also list that Monday as a holiday.
 
 The holiday table counts 21 dates: 17 that are public holidays throughout a state or territory (scope whole) and the 4 above (ato-listed). It also holds 2 regional dates that do not count (part), the Royal Queensland Show in the Brisbane area, because the 2027 one falls on the quarter 4 online date. Other regional holidays are left out: Tuesday 2 March 2027, the derived quarter 2 date, is the King Island Show holiday on King Island only, so it stays a business day.
 
@@ -5802,6 +5811,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+7 December 2026 | The Payday Super business days calendar now marks WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026) as unresolved alongside 24 and 31 December 2026, SGC and Payday Super withholds deadlines that turn on any of the 4 days, and Payday Super cashflow shows the earliest possible date when a payday is affected.
 6 December 2026 | The BAS due dates page now gives the next business day for each date that falls on a weekend or a public holiday in the ATO’s tables, such as Tuesday 2 March 2027 for quarter 2 after Western Australia’s Labour Day, with the law, the ATO’s guidance and a dated public holiday table. The published dates are unchanged.
 5 December 2026 | General tax question 6 now also cites the ATO’s Other payment options page, which gives 30 June 2027 as the last day for credit card payments. The answer is unchanged.
 4 December 2026 | The About page now says that my personal projects, including Reformed Agent, a Rust port of Hermes Agent that runs without Python or Node.js, are on a separate GitHub account.
@@ -6103,6 +6113,9 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
+- SGC and Payday Super: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super cashflow: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - General tax question 6: https://duguid.com.au/tools/accounting-questions/general-tax/
 - Home Guarantee Scheme: https://duguid.com.au/tools/business-calculators/home-guarantee/
@@ -6136,7 +6149,6 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/
-- Payday Super cashflow: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
 - trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -17695,7 +17707,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 ## How the SGC and Payday Super calculator works
 
-From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If an unresolved part-day holiday changes the due date, the calculator shows the possible dates and withholds the charge. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
+From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator shows the possible dates and withholds the charge. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
 
 ## What the SGC and Payday Super calculator does not cover
 
@@ -17789,15 +17801,15 @@ Super guarantee cash timing for one quarter of 2026-27
 
 Quarter July to September 2026 October to December 2026 January to March 2027 April to June 2027 Pay cycle Weekly Fortnightly Monthly First payday in the quarter
 
-A date in the quarter’s first 7 days for weekly pay, first 14 days for fortnightly pay or first month for monthly pay. Monthly paydays fall on the same date each month, or the month’s last day if it is shorter.
+Within the quarter’s first 7 days (weekly), 14 days (fortnightly) or month (monthly). Later monthly paydays fall on the same date, or the month’s last day if shorter.
 
 Ordinary time earnings each payday, one employee (AUD)
 
-Include salary sacrificed to super and any other qualifying earnings under section 10A(1). Super guarantee is worked out and rounded to the cent for each employee, so for a payroll work out each employee and add the results.
+Include salary sacrificed to super and other qualifying earnings (section 10A(1)). For a payroll, work out each employee, rounded to the cent, and add the results.
 
-Due dates are from the Payday Super calendar, as the SGC and Payday Super calculator works them.
+Due dates follow the Payday Super calendar and the SGC and Payday Super calculator.
 
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026, 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 to 27 October 2026, 21 days Peak extra working capital $8,400.00
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026 (earliest possible), 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days Peak extra working capital $8,400.00 Earliest possible date for the 24 September 2026 payday: 28 September 2026 has unresolved status.
 
 ## Cumulative super guarantee chart
 
@@ -17822,7 +17834,7 @@ Confirm the figures with the ATO or a registered tax agent before relying on the
 
 ## Worked example
 
-An employer paying $10,000 of ordinary time earnings fortnightly from 2 July 2026 owes $8,400 of super guarantee for its paydays in the July to September quarter. Under Payday Super each contribution must reach the fund within the set number of business days after its payday, so the last is due by 7 October 2026. The calculator above opens on this case.
+An employer paying $10,000 of ordinary time earnings fortnightly from 2 July 2026 owes $8,400 of super guarantee for its paydays in the July to September quarter. Under Payday Super each contribution must reach the fund within the set number of business days after its payday, so the last is due by 7 October 2026 at the earliest. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -17831,9 +17843,9 @@ Each row is a test: scripts/business-calculators.test.mjs runs this calculator o
 Boundary cases: Payday Super cashflow calculator
 
 Case | Inputs | Result
-Fortnightly from 2 July 2026: the whole quarter’s $8,400 is with funds from 7 October, 21 days before 28 October | July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday | Quarterly date Wednesday 28 October 2026, quarter $8,400.00, peak $8,400.00, peak from Wednesday 7 October 2026, 64.6 days earlier on average
-ATO example 3’s weekly 10 December payday is due 21 December; 17 and 24 December take the earliest part-day date | October to December 2026, paid weekly from 1 October 2026, one employee’s ordinary time earnings $10,000.00 each payday | Quarterly date Thursday 28 January 2027, quarter $16,800.00, peak $16,800.00, peak from Tuesday 12 January 2027, 62.0 days earlier on average
-ATO example 4’s fortnightly 3 September payday is due 14 September; each payday rounds to the cent | July to September 2026, paid fortnightly from 9 July 2026, one employee’s ordinary time earnings $4,321.07 each payday | Quarterly date Wednesday 28 October 2026, quarter $3,111.18, peak $3,111.18, peak from Tuesday 29 September 2026, 64.7 days earlier on average
+Fortnightly from 2 July 2026: the whole quarter’s $8,400 is with funds from 7 October at the earliest, 21 days before 28 October | July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday | Quarterly date Wednesday 28 October 2026, quarter $8,400.00, peak $8,400.00, peak from Wednesday 7 October 2026 (earliest possible), 64.6 days earlier on average
+ATO example 3’s weekly 10 December payday is due 21 December; 29 October, 17 and 24 December take the earliest possible date | October to December 2026, paid weekly from 1 October 2026, one employee’s ordinary time earnings $10,000.00 each payday | Quarterly date Thursday 28 January 2027, quarter $16,800.00, peak $16,800.00, peak from Tuesday 12 January 2027, 62.0 days earlier on average
+ATO example 4’s fortnightly 3 September payday is due 14 September; 17 September takes the earliest possible date; each payday rounds to the cent | July to September 2026, paid fortnightly from 9 July 2026, one employee’s ordinary time earnings $4,321.07 each payday | Quarterly date Wednesday 28 October 2026, quarter $3,111.18, peak $3,111.18, peak from Tuesday 29 September 2026 (earliest possible), 64.7 days earlier on average
 Monthly on the 31st falls on 28 February and 31 March | January to March 2027, paid monthly from 31 January 2027, one employee’s ordinary time earnings $5,000.00 each payday | Quarterly date Wednesday 28 April 2027, quarter $1,800.00, peak $1,800.00, peak from Friday 9 April 2027, 48.3 days earlier on average
 The smallest earnings with a cent of super guarantee, weekly to 30 June 2027 | April to June 2027, paid weekly from 7 April 2027, one employee’s ordinary time earnings $0.05 each payday | Quarterly date Wednesday 28 July 2027, quarter $0.13, peak $0.13, peak from Friday 9 July 2027, 59.6 days earlier on average
 A first weekly payday after the quarter’s first 7 days is refused | July to September 2026, paid weekly from 8 July 2026, one employee’s ordinary time earnings $10,000.00 each payday | Refused: enter the first payday of the quarter: a date in its first 7 days
@@ -21539,7 +21551,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 The calculator skips Saturdays, Sundays and the public holidays of the state or territory you choose, using the dates confirmed for 2026 and 2027. Between 2 dates, it counts the business days after the start date up to and including the end date, so a Friday to the next Monday is 1. Forward or back, it finds the date that is that many business days after or before the start, and lists each weekday holiday it skipped.
 
-‘Any state or territory’ skips full-day public holidays that apply throughout at least one state or territory. It counts Melbourne Cup Day and the WA King’s Birthday as business days because regions can observe them on different dates.
+‘Any state or territory’ skips full-day public holidays that apply throughout at least one state or territory. It counts Melbourne Cup Day and the WA King’s Birthday as business days because regions can observe them on different dates. For 2026 the result flags them: the site’s Payday Super business days table leaves their status unresolved, because the ATO’s lodgment table counts both as holidays.
 
 ## What the business days calculator does not cover
 
@@ -21583,9 +21595,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
-- Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 

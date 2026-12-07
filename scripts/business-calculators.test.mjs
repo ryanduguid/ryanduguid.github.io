@@ -868,7 +868,7 @@ Object.assign(ENGINE_LABELS, { contractorEmployee: { employeeCost: 'employee cos
 // The Payday Super cashflow page's rows (its tests are with the SGC page's below).
 Object.assign(INPUTS, { paydayCashflow: (x) => calculations.cashflowInputsText(x, dollars) });
 Object.assign(ENGINE_LABELS, { paydayCashflow: { quarterlyDue: (v) => `quarterly date ${longDay(v)}`, total: (v) => `quarter ${dollars(v)}`,
-  peak: (v) => `peak ${dollars(v)}`, peakFrom: (v) => `peak from ${longDay(v)}`,
+  peak: (v) => `peak ${dollars(v)}`, peakFrom: (v) => `peak from ${longDay(v)}${v === '2026-09-29' || v === '2026-10-07' ? ' (earliest possible)' : ''}`,
   averageDaysEarlier: (v) => `${v.toFixed(1)} days earlier on average` } });
 // The trust streaming page's rows (its tests are with the page's other tests below): beneficiary n's figures are b<n>...
 Object.assign(INPUTS, { trustStreaming: (x) => calculations.trustStreamingInputsText(x,
@@ -3962,8 +3962,18 @@ test('business days refuse an unusable table, an impossible date and a count the
   assert.throws(() => days({ place: 'AU-NSW' }), { message: 'Choose a state or territory.' });
   assert.throws(() => days({ mode: 'sum' }), { message: 'Choose what to work out.' });
   assert.throws(() => days({ start: '2025-12-31' }), { message: /^This page has public holidays from 1 January 2026 to 31 December 2027/ });
-  // Melbourne Cup Day is not a holiday throughout Victoria in the table, so 'any' does not skip it.
+  // Melbourne Cup Day is not a holiday throughout Victoria in the table, so 'any' does not skip it;
+  // the result flags it and the 2026 WA King’s Birthday, whose status the table leaves unresolved.
   assert.equal(days({ place: 'any', start: '2026-11-02', end: '2026-11-04' }).days, 2);
+  const flagged = (question) => calculations.businessDaysResult({ mode: 'count', place: 'any', start: '2026-09-25', end: '2026-11-03',
+    count: '1', ...question }, businessDayHolidays).rows.find(([label]) => label === 'Counted as business days, status unresolved')?.[1];
+  assert.equal(flagged({}), '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC)');
+  assert.equal(flagged({ start: '2026-11-03', end: '2026-11-04' }), undefined);
+  assert.equal(flagged({ mode: 'add', count: '1' }), '28 September 2026 (King’s Birthday, WA)');
+  assert.equal(flagged({ mode: 'subtract', start: '2026-11-04' }), '3 November 2026 (Melbourne Cup Day, VIC)');
+  assert.equal(flagged({ mode: 'subtract', start: '2026-11-03' }), undefined);
+  assert.equal(flagged({ place: 'VIC' }), undefined);
+  assert.equal(flagged({ start: '2027-09-24', end: '2027-11-03' }), undefined);
   // The last covered day counts, and a count back stops at the first covered day.
   assert.equal(days({ start: '2027-12-30', end: '2027-12-31' }).days, 1);
   assert.equal(days({ mode: 'subtract', start: '2026-01-05', count: '1' }).date, '2026-01-02');
@@ -4037,7 +4047,8 @@ test('Payday Super due dates count business days from the site’s calendar, to 
   assert.deepEqual(csv.filter(([, , , reason]) => reason === 'FULL_DAY_PUBLIC_HOLIDAY').map(([day]) => day),
     calculations.NON_BUSINESS_WEEKDAYS);
   assert.deepEqual(csv.filter(([, , status]) => status === 'UNKNOWN').map(([day]) => day),
-    calendar.unresolved_part_days.map(({ date }) => date));
+    calendar.unresolved_days.map(({ date }) => date));
+  assert.deepEqual(calculations.UNRESOLVED_DAYS, calendar.unresolved_days.map(({ date }) => date));
   const due = (payday, timing = 'standard', nextPayday = '', determination = '') =>
     calculations.paydaySuperDue({ payday, timing, nextPayday, determination }).due;
   // 3 August 2026 (NT Picnic Day) is not a business day; a weekend is not either.
@@ -4068,18 +4079,60 @@ test('Payday Super due dates count business days from the site’s calendar, to 
   }
 });
 
-test('Payday Super withholds deadlines that depend on part-day holidays', () => {
+test('Payday Super withholds deadlines that depend on unresolved holidays', () => {
   const due = (payday, timing = 'standard', nextPayday = '', determination = '') =>
     calculations.paydaySuperDue({ payday, timing, nextPayday, determination }).due;
   assert.equal(due('2026-12-14'), '2026-12-23');
-  assert.throws(() => due('2026-12-15'), /part-day holidays.*24 December 2026.*29 December 2026/);
-  assert.throws(() => due('2026-12-21'), /part-day holidays.*4 January 2027.*5 January 2027.*6 January 2027/);
-  assert.throws(() => due('2026-12-24'), /part-day holidays.*7 January 2027.*8 January 2027/);
+  assert.throws(() => due('2026-12-15'), /part-day holiday.*24 December 2026.*29 December 2026/);
+  assert.throws(() => due('2026-12-21'), /part-day holiday.*4 January 2027.*5 January 2027.*6 January 2027/);
+  assert.throws(() => due('2026-12-24'), /part-day holiday.*7 January 2027.*8 January 2027/);
   assert.equal(due('2026-12-31'), '2027-01-12');
-  assert.throws(() => due('2026-12-01', 'first'), /part-day holidays.*31 December 2026.*4 January 2027.*5 January 2027/);
-  assert.throws(() => due('2026-12-01', 'out-of-cycle', '2026-12-21'), /part-day holidays.*6 January 2027/);
-  assert.throws(() => due('2026-12-01', 'exceptional', '', '2026-12-09'), /part-day holidays/);
+  assert.throws(() => due('2026-12-01', 'first'), /part-day holiday.*31 December 2026.*4 January 2027.*5 January 2027/);
+  assert.throws(() => due('2026-12-01', 'out-of-cycle', '2026-12-21'), /part-day holiday.*6 January 2027/);
+  assert.throws(() => due('2026-12-01', 'exceptional', '', '2026-12-09'), /part-day holiday/);
   assert.equal(due('2026-12-21', 'out-of-cycle', '2027-01-08'), '2027-01-19');
+});
+
+test('Payday Super withholds deadlines that turn on the 2026 WA King’s Birthday or Melbourne Cup Day', () => {
+  const due = (payday) => calculations.paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).due;
+  // Each payday from 16 to 27 September and from 23 October to 2 November 2026, with the deadline
+  // if 28 September or 3 November is a business day, then if it is not.
+  for (const [payday, early, late] of [
+    ['2026-09-16', '2026-09-28', '2026-09-29'], ['2026-09-17', '2026-09-29', '2026-09-30'], ['2026-09-18', '2026-09-30', '2026-10-01'],
+    ['2026-09-19', '2026-09-30', '2026-10-01'], ['2026-09-20', '2026-09-30', '2026-10-01'], ['2026-09-21', '2026-10-01', '2026-10-02'],
+    ['2026-09-22', '2026-10-02', '2026-10-06'], ['2026-09-23', '2026-10-06', '2026-10-07'], ['2026-09-24', '2026-10-07', '2026-10-08'],
+    ['2026-09-25', '2026-10-07', '2026-10-08'], ['2026-09-26', '2026-10-07', '2026-10-08'], ['2026-09-27', '2026-10-07', '2026-10-08'],
+    ['2026-10-23', '2026-11-03', '2026-11-04'], ['2026-10-24', '2026-11-03', '2026-11-04'], ['2026-10-25', '2026-11-03', '2026-11-04'],
+    ['2026-10-26', '2026-11-04', '2026-11-05'], ['2026-10-27', '2026-11-05', '2026-11-06'], ['2026-10-28', '2026-11-06', '2026-11-09'],
+    ['2026-10-29', '2026-11-09', '2026-11-10'], ['2026-10-30', '2026-11-10', '2026-11-11'], ['2026-10-31', '2026-11-10', '2026-11-11'],
+    ['2026-11-01', '2026-11-10', '2026-11-11'], ['2026-11-02', '2026-11-11', '2026-11-12'],
+  ]) {
+    assert.throws(() => due(payday), { message: new RegExp(`^This Payday Super deadline depends on unresolved holidays: .*`
+      + `Possible dates are ${plainDate(early)} and ${plainDate(late)}\\.$`) }, payday);
+  }
+  // Just outside those windows the deadline is what it was.
+  assert.equal(due('2026-09-15'), '2026-09-24');
+  assert.equal(due('2026-09-28'), '2026-10-08');
+  assert.equal(due('2026-10-22'), '2026-11-02');
+  assert.equal(due('2026-11-03'), '2026-11-12');
+});
+
+test('Payday Super selects the latest period per scenario before comparing across scenarios for items 2 and 3', () => {
+  const due = (payday, nextPayday, determination) =>
+    calculations.paydaySuperDue({ payday, timing: 'out-of-cycle-exceptional', nextPayday, determination });
+  // Unaffected later-fixed item 2 beats earlier periods that turn on 28 September or 3 November 2026.
+  assert.deepEqual(due('2026-09-17', '2026-10-20', '2026-09-17'),
+    { due: '2026-10-29', rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
+  assert.deepEqual(due('2026-10-23', '2026-11-16', '2026-10-23'),
+    { due: '2026-11-25', rule: '7 business days after the next regular payday, subsection 18C(2) item 2' });
+  // Unaffected later-fixed item 3 beats earlier periods that turn on 28 September or 3 November 2026.
+  assert.deepEqual(due('2026-09-17', '2026-09-24', '2026-09-29'),
+    { due: '2026-10-28', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
+  assert.deepEqual(due('2026-10-23', '2026-11-04', '2026-11-04'),
+    { due: '2026-12-02', rule: 'the later of 20 business days after payday and after the determination, subsection 18C(2) item 3' });
+  // Where the winning item 2 or item 3 period itself crosses an unresolved day, both possible dates are refused.
+  assert.throws(() => due('2026-09-17', '2026-10-26', '2026-09-17'), /Possible dates are 4 November 2026 and 5 November 2026\.$/);
+  assert.throws(() => due('2026-09-17', '2026-10-08', '2026-09-17'), /Possible dates are 19 October 2026 and 20 October 2026\.$/);
 });
 
 test('Payday Super preserves an invariant charge and omits an ambiguous business-day count', () => {
@@ -4091,7 +4144,7 @@ test('Payday Super preserves an invariant charge and omits an ambiguous business
   assert.deepEqual([result.notional, result.charge], [0.04, 0.06]);
   for (const received of ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07']) {
     assert.throws(() => calculations.paydaySuperCharge({ ...inputs, payday: '2026-12-21', received }),
-      /part-day holidays.*4 January 2027.*6 January 2027/);
+      /part-day holiday.*4 January 2027.*6 January 2027/);
   }
 });
 
@@ -4181,9 +4234,10 @@ test('Payday Super cashflow due dates are the SGC page’s, and match the ATO’
   }
 });
 
-test('Payday Super cashflow takes the earliest due date where a part-day holiday leaves it open', () => {
+test('Payday Super cashflow takes the earliest due date where an unresolved holiday leaves it open', () => {
   const r = cashflow({ quarter: '2', cycle: 'weekly', firstPayday: '2026-10-01' });
-  assert.deepEqual(r.paydays.filter((p) => p.partDay).map((p) => [p.payday, p.due]), [['2026-12-17', '2026-12-30'], ['2026-12-24', '2027-01-07']]);
+  assert.deepEqual(r.paydays.filter((p) => p.partDay).map((p) => [p.payday, p.due]),
+    [['2026-10-29', '2026-11-09'], ['2026-12-17', '2026-12-30'], ['2026-12-24', '2027-01-07']]);
   for (const p of r.paydays.filter((row) => row.partDay)) {
     assert.throws(() => calculations.paydaySuperDue({ payday: p.payday, timing: 'standard', nextPayday: '', determination: '' }),
       (error) => error.message.includes(`Possible dates are ${plainDate(p.due)} `) || error.message.includes(`Possible dates are ${plainDate(p.due)},`));
@@ -4231,15 +4285,17 @@ test('Payday Super cashflow loads when sgc-payday.mjs is the first module import
 
 test('the Payday Super cashflow page opens on the result its calculation gives', () => {
   const html = calculatorInclude('payday-cashflow');
-  const [inputs, rows, principal] = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  const [inputs, rows, principal, note] = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
   const fields = formDefaults(html);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const r = calculations.paydayCashflowResult((name) => fields[name] ?? '', aud);
-  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], [inputs, rows, principal, undefined]);
+  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], [inputs, rows, principal, note]);
   const december = { ...fields, quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' };
   assert.equal(calculations.paydayCashflowResult((name) => december[name] ?? '', aud).note,
-    'For the 17 December 2026 and 24 December 2026 paydays, the due date depends on whether 24 or 31 December, part-day holidays, '
-    + 'are business days; the date shown is the earliest possible');
+    'Earliest possible dates for the 29 October 2026, 17 December 2026 and 24 December 2026 paydays: 3 November 2026, '
+    + '24 December 2026 and 31 December 2026 have unresolved status');
+  const unaffected = { ...fields, quarter: '3', cycle: 'monthly', 'first-payday': '2027-01-31' };
+  assert.equal(calculations.paydayCashflowResult((name) => unaffected[name] ?? '', aud).note, undefined);
 });
 
 test('the SGC page refuses malformed, nil and out-of-range money instead of reading it as nil', () => {

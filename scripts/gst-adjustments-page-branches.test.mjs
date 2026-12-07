@@ -199,12 +199,15 @@ test('the PSI page restates ticked payer answers, an apprentice, premises, an ag
 
 const CASHFLOW_FORM = readFileSync('_includes/calculators/payday-cashflow.html', 'utf8');
 const cashflow = (changes) => paydayCashflowResult(formReader(CASHFLOW_FORM, changes), aud);
-test('the cashflow page names one or more paydays whose due date turns on 24 or 31 December', () => {
-  const tail = ', the due date depends on whether 24 or 31 December, part-day holidays, are business days; the date shown is the earliest possible';
+test('the cashflow page names one or more paydays whose due date turns on an unresolved holiday', () => {
   const fortnightly = cashflow({ quarter: '2', cycle: 'fortnightly', 'first-payday': '2026-10-08' });
-  assert.equal(fortnightly.note, `For the 17 December 2026 payday${tail}`);
+  assert.equal(fortnightly.note, 'Earliest possible date for the 17 December 2026 payday: 24 December 2026 and 31 December 2026 '
+    + 'have unresolved status');
   assert.deepEqual(fortnightly.rows.at(-2), ['Peak held', '12 January 2027 to 27 January 2027, 16 days']);
-  assert.equal(cashflow({ quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' }).note, `For the 17 December 2026 and 24 December 2026 paydays${tail}`);
+  assert.equal(cashflow({ quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' }).note,
+    'Earliest possible dates for the 29 October 2026, 17 December 2026 and 24 December 2026 paydays: 3 November 2026, '
+    + '24 December 2026 and 31 December 2026 have unresolved status');
+  assert.equal(cashflow({ quarter: '1', cycle: 'fortnightly', 'first-payday': '2026-07-02' }).note, 'Earliest possible date for the 24 September 2026 payday: 28 September 2026 has unresolved status');
   // An exported reader given a quarter the page does not offer states it as given.
   assert.match(cashflowInputsText({ quarter: 'Q9', cycle: 'weekly', firstPayday: '2026-07-02', earnings: '1000' }, aud), /^Q9, paid weekly from 2 July 2026,/);
 });

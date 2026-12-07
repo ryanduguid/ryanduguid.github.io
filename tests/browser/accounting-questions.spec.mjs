@@ -914,7 +914,10 @@ test('SGC page works a Payday Super charge, an old-law quarter and a refusal off
   await form.getByLabel('Assessment date').fill('2027-02-01');
   await form.getByLabel('Disclosure date').fill('2027-01-10');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on part-day holidays. Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
+  await expect(form.locator('output')).toHaveText('This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday '
+    + 'is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a '
+    + 'public holiday ‘for the whole of’ that state. '
+    + 'Possible dates are 4 January 2027, 5 January 2027 and 6 January 2027.');
   await expect(form.locator('output .result-row--principal')).toHaveCount(0);
   await form.getByLabel('Payday', { exact: true }).fill('2026-08-06');
   // A contribution received on the due date is refused, not counted as late.
@@ -1267,7 +1270,7 @@ test('R&D tax offset page works Company V, a refundable offset and refuses a cla
   await expect(form.locator('output')).toContainText('does not choose between them');
 });
 
-// Fortnightly pay from 2 July 2026 is the form's default; weekly pay to Christmas takes the earliest part-day dates,
+// Fortnightly pay from 2 July 2026 is the form's default; weekly pay to Christmas takes the earliest possible dates,
 // and a first payday after the quarter's first week is refused.
 test('Payday Super cashflow page works a fortnightly quarter, a December quarter and refuses a late first payday offline', async ({ page, context }) => {
   await page.goto('/tools/business-calculators/payday-cashflow/');
@@ -1277,12 +1280,14 @@ test('Payday Super cashflow page works a fortnightly quarter, a December quarter
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Peak extra working capital: $8,400.00.');
   await expect(form.locator('output')).toContainText('Payday 30 July 2026: $1,200.00, fund must receive it by: Tuesday 11 August 2026, 78 days before the quarterly date.');
+  await expect(form.locator('output')).toContainText('Peak held: 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days.');
   await form.getByLabel('October to December 2026').check();
   await form.getByLabel('Weekly').check();
   await form.locator('[name="first-payday"]').fill('2026-10-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output .result-row--principal')).toHaveText('Peak extra working capital: $16,800.00.');
   await expect(form.locator('output')).toContainText('Wednesday 30 December 2026 (earliest possible), 29 days before the quarterly date.');
+  await expect(form.locator('output')).toContainText('Peak held: 12 January 2027 to 27 January 2027, 16 days.');
   await form.locator('[name="first-payday"]').fill('2026-10-08');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('a date in its first 7 days');

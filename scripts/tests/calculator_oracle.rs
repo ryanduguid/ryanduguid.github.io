@@ -5906,7 +5906,9 @@ fn sgc_payday_oracle(scenarios: &[Vec<i64>], quarters: &[(i64, i64, u64)], p: &P
             .collect();
         let last = shown.pop().unwrap();
         return json!({"refused": format!(
-            "This Payday Super deadline depends on part-day holidays. Possible dates are {} and {last}.",
+            "This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday \
+             is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a \
+             public holiday ‘for the whole of’ that state. Possible dates are {} and {last}.",
             shown.join(", ")
         )});
     }

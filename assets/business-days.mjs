@@ -10,6 +10,9 @@ import { number } from './money.mjs';
 // leaves out because a local day can replace them: Melbourne Cup Day (Business Victoria, 2026 and
 // 2027 pages) and Western Australia's King's Birthday (WA Government public holidays page, last
 // updated 5 November 2026). Victoria's 1 October 2027 holiday follows Gazette S 229 and the AFL fixture.
+// For 'any', the 2026 dates of those 2 holidays count as business days and the result flags them: the
+// Payday Super table marks them unresolved, because SGAA s 6(1) counts only a holiday 'for the whole
+// of' a State, whilst the ATO's lodgment table counts both (both read 7 December 2026).
 
 /** @typedef {{date: string, name: string, jurisdictions: string[]}} Holiday
  * @typedef {'count' | 'add' | 'subtract'} BusinessDaysMode
@@ -110,8 +113,19 @@ export function businessDaysResult(question, holidays) {
     ? [['Business days after the start, to and including the end', String(r.days)]]
     : [[`${plural(r.days)} ${question.mode === 'add' ? 'after' : 'before'} the start`, longDate(/** @type {string} */ (r.date))]];
   rows.push(['Weekday public holidays skipped', skippedText]);
+  // The Payday Super table marks the 2026 WA King's Birthday and Melbourne Cup Day unresolved; 'any' counts them.
+  const counted = (/** @type {string} */ date) => (question.mode === 'subtract' ? /** @type {string} */ (r.date) <= date && date < question.start
+    : question.start < date && date <= (r.date ?? question.end));
+  const unresolved = question.place === 'any'
+    ? STATE_ONLY_HOLIDAYS.filter(({ date }) => date.startsWith('2026') && counted(date)) : [];
+  if (unresolved.length) {
+    rows.push(['Counted as business days, status unresolved', unresolved.map(({ date, name, jurisdictions }) =>
+      `${longDate(date)} (${name}, ${jurisdictions[0]})`).join(', ')]);
+  }
   return { inputs: `${where}, start ${longDate(question.start)}, ${question.mode === 'count' ? `end ${longDate(question.end)}`
     : `${plural(Number(question.count))} ${question.mode === 'add' ? 'on' : 'back'}`}`, rows, principal: 0,
-  note: question.place === 'any' ? 'A public holiday throughout any one state or territory is skipped, as the site’s Payday Super business days table counts them'
+  note: question.place === 'any' ? 'A public holiday throughout any one state or territory is skipped, as the site’s Payday Super business days table counts them. '
+    + 'That table leaves unresolved whether the WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026), '
+    + 'which a local holiday replaced in part of the state, are holidays throughout it; this count treats them as business days'
     : 'Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped' };
 }

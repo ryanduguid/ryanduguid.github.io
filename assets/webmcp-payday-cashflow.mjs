@@ -15,7 +15,7 @@ export function paydayCashflowTool(kit, paydayCashflow) {
     title: 'Payday Super cashflow calculator',
     description: 'Super guarantee cash timing in AUD for one employee and one quarter of 2026-27: each payday\'s 12% of ordinary time earnings '
       + '(qualifying earnings, SGAA s 17A) and the date the fund must receive it under Payday Super, 7 business days after '
-      + 'payday on the site\'s Payday Super calendar (the earliest possible date where 24 or 31 December decides it), against '
+      + 'payday on the site\'s Payday Super calendar (the earliest possible date where a holiday with unresolved status decides it), against '
       + 'the old quarterly due date 28 days after the quarter (old s 23(6)), with the days earlier, the running extra working '
       + 'capital and its peak. It assumes the same earnings each payday and does not apply the longer due periods, the '
       + 'maximum contributions base or the Norfolk Island rate.',
@@ -35,11 +35,12 @@ export function paydayCashflowTool(kit, paydayCashflow) {
       const money = (/** @type {number} */ value) => value.toFixed(2);
       return {
         paydays: r.paydays.map((p) => ({ payday: p.payday, superGuarantee: money(p.sg), fundMustReceiveBy: p.due,
-          dueDateDependsOnPartDayHolidays: p.partDay, daysBeforeQuarterlyDueDate: p.daysEarlier,
-          extraWorkingCapital: money(p.ahead) })),
+          dueDateDependsOnPartDayHolidays: p.partDay && p.payday.startsWith('2026-12-'), dueDateDependsOnUnresolvedHolidays: p.partDay,
+          daysBeforeQuarterlyDueDate: p.daysEarlier, extraWorkingCapital: money(p.ahead) })),
         quarterlyDueDate: r.quarterlyDue, superGuaranteeForQuarter: money(r.total),
-        peakExtraWorkingCapital: money(r.peak), peakFrom: r.peakFrom, peakDays: r.peakDays,
-        averageDaysEarlier: r.averageDaysEarlier.toFixed(1), currency: 'AUD', source: `${CALCULATORS}payday-cashflow/`,
+        peakExtraWorkingCapital: money(r.peak), peakFrom: r.peakFrom,
+        peakFromIsEarliestPossible: r.paydays[r.paydays.length - 1].partDay,
+        peakDays: r.peakDays, averageDaysEarlier: r.averageDaysEarlier.toFixed(1), currency: 'AUD', source: `${CALCULATORS}payday-cashflow/`,
       };
     },
   });

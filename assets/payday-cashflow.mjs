@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { cents, ratioCents } from './money.mjs';
-import { NON_BUSINESS_WEEKDAYS, paydaySuperDue } from './sgc-payday.mjs';
+import { NON_BUSINESS_WEEKDAYS, UNRESOLVED_DAYS, paydaySuperDue } from './sgc-payday.mjs';
 import { businessDays } from './business-days.mjs';
 
 // The cash timing of super guarantee for one quarter of 2026-27 under Payday Super, against the
@@ -91,8 +91,8 @@ export function paydayCashflow(inputs) {
     try {
       due = paydaySuperDue({ payday, timing: 'standard', nextPayday: '', determination: '' }).due;
     } catch (error) {
-      if (!String(/** @type {Error} */ (error).message).startsWith('This Payday Super deadline depends on part-day holidays')) throw error;
-      // Counting 24 and 31 December as business days gives the earliest of the possible dates.
+      if (!String(/** @type {Error} */ (error).message).startsWith('This Payday Super deadline depends on unresolved holidays')) throw error;
+      // Counting every unresolved holiday as a business day gives the earliest of the possible dates.
       due = /** @type {string} */ (businessDays({ mode: 'add', place: 'any', start: payday, end: '', count: '7' }, calendar()).date);
       partDay = true;
     }
@@ -134,13 +134,20 @@ export function paydayCashflowResult(value, aud) {
   const quarterlyDue = dayOf(r.quarterlyDue);
   const rows = r.paydays.map((p) => [`Payday ${plainDay(dayOf(p.payday))}: ${aud(p.sg)}, fund must receive it by`,
     `${longDay(dayOf(p.due))}${p.partDay ? ' (earliest possible)' : ''}, ${count(p.daysEarlier, 'day')} before the quarterly date`]);
+  const peakUnresolved = r.paydays[r.paydays.length - 1].partDay;
   rows.push([`Quarterly rule: ${aud(r.total)} for the quarter, fund to receive it by`, longDay(quarterlyDue)],
     ['Average days earlier, weighted by amount', r.averageDaysEarlier.toFixed(1)],
-    ['Peak held', `${plainDay(dayOf(r.peakFrom))} to ${plainDay(quarterlyDue - 1)}, ${count(r.peakDays, 'day')}`],
+    ['Peak held', `${plainDay(dayOf(r.peakFrom))}${peakUnresolved ? ' (earliest possible)' : ''} to ${plainDay(quarterlyDue - 1)}, ${peakUnresolved ? 'at most ' : ''}${count(r.peakDays, 'day')}`],
     ['Peak extra working capital', aud(r.peak)]);
   const partDays = r.paydays.filter((p) => p.partDay).map((p) => plainDay(dayOf(p.payday)));
+  // The unresolved days between each such payday and its latest possible date, when all of them are holidays.
+  const holidays = [...calendar(), ...UNRESOLVED_DAYS.map((date) => ({ date, name: 'unresolved', jurisdictions: [] }))];
+  const undecided = [...new Set(r.paydays.filter((p) => p.partDay).flatMap(({ payday }) => {
+    const latest = /** @type {string} */ (businessDays({ mode: 'add', place: 'any', start: payday, end: '', count: '7' }, holidays).date);
+    return UNRESOLVED_DAYS.filter((day) => payday < day && day <= latest);
+  }))].map((day) => plainDay(dayOf(day)));
   return { inputs: cashflowInputsText(inputs, aud), rows, principal: rows.length - 1,
-    note: partDays.length ? `For the ${new Intl.ListFormat('en-AU').format(partDays)} payday${partDays.length === 1 ? '' : 's'}, `
-      + 'the due date depends on whether 24 or 31 December, part-day holidays, are business days; the date shown is the earliest possible'
+    note: partDays.length ? `Earliest possible date${partDays.length === 1 ? '' : 's'} for the ${new Intl.ListFormat('en-AU').format(partDays)} `
+      + `payday${partDays.length === 1 ? '' : 's'}: ${new Intl.ListFormat('en-AU').format(undecided)} ${undecided.length === 1 ? 'has' : 'have'} unresolved status`
       : undefined };
 }

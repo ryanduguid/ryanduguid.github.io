@@ -1818,14 +1818,19 @@ test('Payday Super cashflow tool returns the page worked example and refuses wha
   const tool = tools['payday-cashflow'];
   const r = await tool.execute({ quarter: '1', payCycle: 'fortnightly', firstPayday: '2026-07-02', earningsPerPayday: '10000' });
   assert.deepEqual([r.paydays.length, r.paydays[2], r.quarterlyDueDate, r.superGuaranteeForQuarter, r.peakExtraWorkingCapital,
-    r.peakFrom, r.peakDays, r.averageDaysEarlier, r.currency, r.source],
+    r.peakFrom, r.peakFromIsEarliestPossible, r.peakDays, r.averageDaysEarlier, r.currency, r.source],
   [7, { payday: '2026-07-30', superGuarantee: '1200.00', fundMustReceiveBy: '2026-08-11', dueDateDependsOnPartDayHolidays: false,
-    daysBeforeQuarterlyDueDate: 78, extraWorkingCapital: '3600.00' }, '2026-10-28', '8400.00', '8400.00', '2026-10-07', 21, '64.6',
+    dueDateDependsOnUnresolvedHolidays: false, daysBeforeQuarterlyDueDate: 78, extraWorkingCapital: '3600.00' },
+  '2026-10-28', '8400.00', '8400.00', '2026-10-07', true, 21, '64.6',
   'AUD', 'https://duguid.com.au/tools/business-calculators/payday-cashflow/']);
+  assert.deepEqual([r.paydays[6].payday, r.paydays[6].fundMustReceiveBy, r.paydays[6].dueDateDependsOnPartDayHolidays,
+    r.paydays[6].dueDateDependsOnUnresolvedHolidays], ['2026-09-24', '2026-10-07', false, true]);
   assert.doesNotThrow(() => JSON.stringify(r));
   const december = await tool.execute({ quarter: '2', payCycle: 'weekly', firstPayday: '2026-10-01', earningsPerPayday: '10000' });
-  assert.deepEqual(december.paydays.filter((p) => p.payday >= '2026-12-10').map((p) => [p.fundMustReceiveBy, p.dueDateDependsOnPartDayHolidays]),
-    [['2026-12-21', false], ['2026-12-30', true], ['2027-01-07', true], ['2027-01-12', false]]);
+  assert.equal(december.peakFromIsEarliestPossible, false);
+  assert.deepEqual(december.paydays.filter((p) => p.payday === '2026-10-29' || p.payday >= '2026-12-10')
+    .map((p) => [p.fundMustReceiveBy, p.dueDateDependsOnPartDayHolidays, p.dueDateDependsOnUnresolvedHolidays]),
+  [['2026-11-09', false, true], ['2026-12-21', false, false], ['2026-12-30', true, true], ['2027-01-07', true, true], ['2027-01-12', false, false]]);
   await assert.rejects(tool.execute({ quarter: '1', payCycle: 'weekly', firstPayday: '2026-07-08', earningsPerPayday: '10000' }),
     /a date in its first 7 days/);
   await assert.rejects(tool.execute({ quarter: '1', payCycle: 'weekly', firstPayday: '2026-07-01', earningsPerPayday: 10000 }),
@@ -1998,9 +2003,15 @@ test('business days tool returns the page worked example, matches holiday JSON a
   const holidaysJson = JSON.parse(readFileSync('_data/payday_super_business_days.json', 'utf8'));
   assert.deepEqual(CONFIRMED_HOLIDAYS, calculate.parseHolidays(JSON.stringify(holidaysJson.non_business_days)));
   const r = await tool.execute({ mode: 'count', place: 'NSW', startDate: '2026-12-21', endDate: '2027-01-04' });
-  assert.deepEqual([r.businessDays, r.resultDate, r.skippedHolidays.length, r.source],
-    [7, null, 3, 'https://duguid.com.au/tools/business-calculators/business-days/']);
+  assert.deepEqual([r.businessDays, r.resultDate, r.skippedHolidays.length, r.unresolvedStatusHolidays, r.note, r.source],
+    [7, null, 3, null, undefined, 'https://duguid.com.au/tools/business-calculators/business-days/']);
   assert.doesNotThrow(() => JSON.stringify(r));
+  const anyCount = await tool.execute({ mode: 'count', place: 'any', startDate: '2026-09-25', endDate: '2026-11-03' });
+  assert.equal(anyCount.unresolvedStatusHolidays, '28 September 2026 (King’s Birthday, WA), 3 November 2026 (Melbourne Cup Day, VIC)');
+  assert.match(anyCount.note, /^A public holiday throughout any one state or territory is skipped/);
+  const anyAdd = await tool.execute({ mode: 'add', place: 'any', startDate: '2026-09-25', businessDays: 1 });
+  assert.deepEqual([anyAdd.resultDate, anyAdd.unresolvedStatusHolidays],
+    ['2026-09-28', '28 September 2026 (King’s Birthday, WA)']);
   const added = await tool.execute({ mode: 'add', place: 'VIC', startDate: '2026-11-02', businessDays: 1 });
   assert.deepEqual([added.resultDate, added.skippedHolidays.length], ['2026-11-04', 1]);
   await assert.rejects(tool.execute({ mode: 'count', place: 'NSW', startDate: '2026-02-30', endDate: '2026-03-02' }), /as a date/);

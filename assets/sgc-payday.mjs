@@ -62,10 +62,13 @@ export const NON_BUSINESS_WEEKDAYS = ['2026-08-03', '2026-09-25', '2026-10-05', 
   '2027-01-01', '2027-01-26', '2027-03-01', '2027-03-08', '2027-03-26', '2027-03-29', '2027-04-26', '2027-05-03',
   '2027-05-31', '2027-06-07', '2027-06-14', '2027-08-02'];
 const HOLIDAYS = new Set(NON_BUSINESS_WEEKDAYS.map(dayOf));
-// ATO Payday Super guidance does not settle the treatment of these statewide part-day holidays.
-const PART_DAYS = ['2026-12-24', '2026-12-31'].map(dayOf);
-const [christmasEve, newYearsEve] = PART_DAYS;
-const PART_DAY_SCENARIOS = [[], [christmasEve], [newYearsEve], PART_DAYS];
+// Weekdays whose s 6(1) status nothing read settles: WA King's Birthday and Melbourne Cup Day 2026,
+// which a local holiday replaced in part of the State, and the Christmas Eve and New Year's Eve
+// evening holidays. The ATO's lodgment table counts all 4 as holidays. A Node test holds this list
+// to the calendar's `unresolved_days`. Each scenario counts a different subset as business days.
+export const UNRESOLVED_DAYS = ['2026-09-28', '2026-11-03', '2026-12-24', '2026-12-31'];
+const UNRESOLVED = UNRESOLVED_DAYS.map(dayOf);
+const SCENARIOS = UNRESOLVED.reduce((sets, day) => [...sets, ...sets.map((set) => [...set, day])], [/** @type {number[]} */ ([])]);
 /** @param {number} day */
 const businessDay = (day) => ![0, 6].includes(new Date(day * DAY).getUTCDay()) && !HOLIDAYS.has(day);
 
@@ -106,7 +109,7 @@ export function paydaySuperDue({ payday, timing, nextPayday, determination }) {
   ]).get(timing);
   if (!items) throw new Error('Choose how long the fund has to receive the contribution.');
 
-  const deadlines = PART_DAY_SCENARIOS.map((excluded) => {
+  const deadlines = SCENARIOS.map((excluded) => {
     /** @param {number} day @param {number} days */
     const after = (day, days) => businessDaysAfter(day, days, excluded);
     /** @type {[string, () => [number, string]][]} */
@@ -132,7 +135,9 @@ export function paydaySuperDue({ payday, timing, nextPayday, determination }) {
   const possibleDays = [...new Set(deadlines.map(([day]) => day))].sort((a, b) => a - b);
   if (possibleDays.length > 1) {
     const dates = new Intl.ListFormat('en-AU').format(possibleDays.map(plainDay));
-    throw new Error('This Payday Super deadline depends on part-day holidays. Possible dates are ' + dates + '.');
+    throw new Error('This Payday Super deadline depends on unresolved holidays: it is not settled whether an evening part-day holiday '
+      + 'is ‘a day which is a public holiday’, or whether a statewide holiday replaced by a local holiday in part of a state is a '
+      + 'public holiday ‘for the whole of’ that state. Possible dates are ' + dates + '.');
   }
   const [day, rule] = deadlines[0];
   return { due: isoOf(day), rule: deadlines.every(([, candidate]) => candidate === rule)
@@ -229,7 +234,7 @@ export function paydaySuperCharge(inputs) {
   const uplift = Number(ratioCents(BigInt(final + notional) * BigInt(upliftPercent), 100n));
   return { due, rule, sgAmount: sgAmount / 100, base: base / 100, applied: applied / 100, final: final / 100,
     businessDays: received !== null && received <= dayOf(CALENDAR_END)
-      && !PART_DAYS.some((day) => qe < day && day <= received)
+      && !UNRESOLVED.some((day) => qe < day && day <= received)
       ? Array.from({ length: received - qe }, (_, i) => qe + 1 + i).filter(businessDay).length : null,
     daysLate: received === null ? null : received - dueDay,
     earningsTo: last > dueDay ? isoOf(last) : null,

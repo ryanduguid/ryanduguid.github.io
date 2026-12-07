@@ -8,11 +8,11 @@ Source: https://duguid.com.au/tools/payday-super/business-days/
 
 Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Calendar sources checked 14 November 2026.
+Published 14 November 2026. Last reviewed 7 December 2026. Calendar sources checked 14 November 2026.
 
 ## Weekday public holidays to 31 August 2027
 
-A weekday in this table is not a business day anywhere in Australia. The 2 part-day holidays below have unresolved status. The other weekdays in the coverage period are business days.
+A weekday in this table is not a business day anywhere in Australia. The 4 holidays under ‘Holidays with unresolved status’ below may or may not be business days. The other weekdays in the coverage period are business days.
 
 Weekdays that are not Payday Super business days, 1 July 2026 to 31 August 2027
 
@@ -48,21 +48,29 @@ One national calendar applies to every employer. The ATO says a state or territo
 A public holiday for only part of a state or territory does not count; the ATO’s example is Royal Hobart Show Day. For the same reason, these days are business days and are not in the table:
 
 - regional show days and other local holidays, such as Royal Hobart Regatta in southern Tasmania (8 February 2027) and the Royal Queensland Show day for the Brisbane area (12 August 2026 and 11 August 2027)
-- Melbourne Cup Day (3 November 2026), which a non-metropolitan Victorian council can replace with a local holiday
-- King’s Birthday in WA (28 September 2026), which Karratha and Port Hedland observed on 3 August 2026 instead
 - Recreation Day in Tasmania (2 November 2026), observed only where Royal Hobart Regatta is not
 - Easter Tuesday in Tasmania (30 March 2027), which section 6 of the Statutory Holidays Act 2000 gives only to certain employees
 
 The bank holiday on the first Monday in August in NSW and the ACT does not count either: NSW says it is not a declared public holiday. In 2026 and 2027 that Monday is NT Picnic Day, so it is in the table anyway.
 
-## Part-day holidays with unresolved status
+## Holidays with unresolved status
 
-The ATO Payday Super guidance leaves the treatment of statewide part-day holidays open. The calendar marks these 2 weekdays as UNKNOWN.
+The calendar marks these 4 weekdays as UNKNOWN. Melbourne Cup Day and the WA King’s Birthday apply across their state except where a local holiday replaces them: some non-metropolitan Victorian councils replaced Melbourne Cup Day, and Karratha and Port Hedland observed King’s Birthday on 3 August 2026 instead. The Christmas Eve and New Year’s Eve holidays cover only the evening.
 
+Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes from business days only ‘a day which is a public holiday for the whole of’ a state, the ACT or the NT. Two statutory questions are open: whether a statewide holiday replaced locally in part of a state is a public holiday ‘for the whole of’ that state, and whether an evening part-day holiday is ‘a day which is a public holiday’. On the narrow reading, none of the 4 satisfies the definition, so all 4 are business days. On the reading the ATO applies in its lodgment table, using the same words, all 4 are public holidays and not business days. The ATO’s Payday Super page states the same definition and lists no dates, leaving all 4 UNKNOWN.
+
+- 28 September 2026 (King’s Birthday, WA)
+- 3 November 2026 (Melbourne Cup Day, VIC)
 - 24 December 2026 (Christmas Eve evening, NT, QLD, SA)
 - 31 December 2026 (New Year’s Eve evening, NT, SA)
 
-For ordinary qualifying earnings paid on 21 December 2026, the 7-business-day deadline would be 4 January 2027 if both days count, 5 January if exactly one counts or 6 January if neither counts. The SGC and Payday Super calculator withholds the deadline and charge when the scenarios differ.
+For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The SGC and Payday Super calculator tries every combination of the 4 days and withholds the deadline and charge when they give different dates.
+
+Sources for these readings:
+
+- Superannuation Guarantee (Administration) Act 1992 s 6(1), Federal Register of Legislation (wording checked against the AustLII consolidation), read 7 December 2026
+- ATO, Payment deadlines for Payday Super (last updated 29 September 2026), read 7 December 2026
+- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026), read 7 December 2026
 
 ## Counting a due date
 
@@ -70,7 +78,7 @@ A contribution is on time if the fund receives it, with the information needed t
 
 The ATO’s own example: for earnings paid on Thursday 30 July 2026, the fund must receive the contribution by Tuesday 11 August 2026. Without a holiday, the seventh business day after 30 July would be Monday 10 August; NT Picnic Day on 3 August is not a business day, so the due date is a day later.
 
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses this calendar for its due dates.
+The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
 
 ## What the calendar covers
 
@@ -106,13 +114,14 @@ Each source below was read on 14 November 2026.
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Statutory Holidays Act 2000: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-096
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- ATO, Payment deadlines for Payday Super (last updated 29 September 2026): https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
+- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026): https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
 - general business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
 - australian-accounting commit 701b3d4: https://github.com/ryanduguid/australian-accounting/blob/701b3d4425b62c1e2e707d46b754aee68470626e/packages/payday-super-checker/data/business_days.json
 - Queensland Holidays Act 1983: https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1983-018
 - South Australian Public Holidays Act 2023: https://www.legislation.sa.gov.au/lz?path=/c/a/public%20holidays%20act%202023
 - Northern Territory Public Holidays Act 1981: https://legislation.nt.gov.au/en/Legislation/PUBLIC-HOLIDAYS-ACT-1981
-- Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - Public holidays, school terms and daylight saving: https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving
 - NSW public holidays: https://www.nsw.gov.au/about-nsw/public-holidays
 - NT public and regional holidays: https://nt.gov.au/nt-public-holidays
