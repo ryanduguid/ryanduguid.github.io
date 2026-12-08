@@ -50,7 +50,7 @@ pub const CODEX_MCP_INSTALL_PATTERN: &str =
 pub const STABLE_SKILLS_INSTALL_PATTERN: &str = concat!(
     r"\bgit\s+clone\s+https://github\.com/ryanduguid/australian-accounting-skills\.git\s+",
     r"accounting-skills-release\s+git\s+-C\s+accounting-skills-release\s+checkout\s+",
-    r"--detach\s+v0\.4\.0\s+",
+    r"--detach\s+v0\.10\.0\s+",
     r"npx\s+--yes\s+skills@1\.5\.22\s+add\s+",
     r"\./accounting-skills-release\s+--agent\s+codex\s+claude-code\s+",
     r"--skill\s+'\*'\s+--yes\s+--copy\b"

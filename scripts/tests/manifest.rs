@@ -191,3 +191,160 @@ fn pin_needs_exactly_one_checkout() {
         "Usage: site-tools pin_rates_dataset <path to an australian-accounting checkout>\n"
     );
 }
+
+const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [
+    (
+        "tools/australian-tax-ai-agents/index.html",
+        &[
+            "v0.10.0",
+            "118 workflows",
+            "b37b6b96",
+            "0.14.2",
+            "checkout --detach v0.10.0",
+        ],
+        &["checkout --detach v0.4.0"],
+    ),
+    (
+        "tools/australian-tax-ai-agents/index.txt",
+        &[
+            "v0.10.0",
+            "118 workflows",
+            "b37b6b96",
+            "0.14.2",
+            "checkout --detach v0.10.0",
+        ],
+        &["checkout --detach v0.4.0"],
+    ),
+    (
+        "tools/subcontractor-ledgers/index.html",
+        &["v0.10.0", "118 skills", "b37b6b96", "0.14.2"],
+        &["The current release is v0.9.0"],
+    ),
+    (
+        "tools/subcontractor-ledgers/index.txt",
+        &["v0.10.0", "118 skills", "b37b6b96", "0.14.2"],
+        &["The current release is v0.9.0"],
+    ),
+    (
+        "llms.txt",
+        &["v0.10.0", "118", "b37b6b96", "0.14.2"],
+        &["australian-accounting-skills v0.4.0"],
+    ),
+    (
+        ".well-known/llms.txt",
+        &["v0.10.0", "118", "b37b6b96", "0.14.2"],
+        &["australian-accounting-skills v0.4.0"],
+    ),
+];
+
+fn check_skills_release_surfaces(root: &Path) -> Vec<String> {
+    let mut errors = Vec::new();
+    for (rel, required, forbidden) in SKILLS_SURFACES {
+        let Ok(text) = std::fs::read_to_string(root.join(rel)) else {
+            errors.push(format!("{rel}: unreadable"));
+            continue;
+        };
+        for needle in required {
+            if !text.contains(needle) {
+                errors.push(format!("{rel}: missing '{needle}'"));
+            }
+        }
+        for needle in forbidden {
+            if text.contains(needle) {
+                errors.push(format!("{rel}: stale '{needle}'"));
+            }
+        }
+    }
+    if let (Ok(llms), Ok(well_known)) = (
+        std::fs::read_to_string(root.join("llms.txt")),
+        std::fs::read_to_string(root.join(".well-known/llms.txt")),
+    ) && llms != well_known
+    {
+        errors.push(".well-known/llms.txt: differs from llms.txt".to_string());
+    }
+    let manifest_text = std::fs::read_to_string(root.join(MANIFEST)).unwrap_or_default();
+    match serde_json::from_str::<serde_json::Value>(&manifest_text) {
+        Ok(index) => {
+            if index["source"]["release"] != "v0.10.0" {
+                errors.push(format!("{MANIFEST}: source.release is not v0.10.0"));
+            }
+            if !index["source"]["commit"]
+                .as_str()
+                .is_some_and(|c| c.starts_with("b37b6b96"))
+            {
+                errors.push(format!(
+                    "{MANIFEST}: source.commit does not start with b37b6b96"
+                ));
+            }
+            if index["source"]["license"] != "Apache-2.0" {
+                errors.push(format!("{MANIFEST}: source.license is not Apache-2.0"));
+            }
+            if index["skills"].as_array().map(Vec::len) != Some(118) {
+                errors.push(format!("{MANIFEST}: skills count is not 118"));
+            }
+        }
+        Err(_) => errors.push(format!("{MANIFEST}: invalid JSON")),
+    }
+    errors
+}
+
+#[test]
+fn skills_release_named_surfaces_stay_in_sync() {
+    let errors = check_skills_release_surfaces(repository());
+    assert!(
+        errors.is_empty(),
+        "skills release drift:\n{}",
+        errors.join("\n")
+    );
+}
+
+#[test]
+fn skills_release_named_surfaces_catch_drift_on_every_surface() {
+    let copy_all = |dest: &Path| {
+        for (rel, _, _) in SKILLS_SURFACES {
+            let target = dest.join(rel);
+            std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+            std::fs::copy(repository().join(rel), target).unwrap();
+        }
+        let manifest_dest = dest.join(MANIFEST);
+        std::fs::create_dir_all(manifest_dest.parent().unwrap()).unwrap();
+        std::fs::copy(repository().join(MANIFEST), manifest_dest).unwrap();
+    };
+
+    for (rel, _, _) in SKILLS_SURFACES {
+        let site = tempfile::tempdir().unwrap();
+        copy_all(site.path());
+        let drifted = std::fs::read_to_string(site.path().join(rel))
+            .unwrap()
+            .replace("v0.10.0", "v0.9.0")
+            .replace("b37b6b96", "00000000")
+            .replace("0.14.2", "0.14.0");
+        std::fs::write(site.path().join(rel), drifted).unwrap();
+        let errors = check_skills_release_surfaces(site.path());
+        assert!(
+            errors.iter().any(|err| err.starts_with(rel)),
+            "expected drift detection for {rel}, got {errors:?}"
+        );
+    }
+
+    let site = tempfile::tempdir().unwrap();
+    copy_all(site.path());
+    let mut index: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(site.path().join(MANIFEST)).unwrap())
+            .unwrap();
+    index["source"]["release"] = serde_json::Value::String("v0.9.0".to_string());
+    index["source"]["commit"] = serde_json::Value::String("00000000".to_string());
+    index["source"]["license"] = serde_json::Value::String("MIT".to_string());
+    index["skills"].as_array_mut().unwrap().pop();
+    std::fs::write(
+        site.path().join(MANIFEST),
+        serde_json::to_string_pretty(&index).unwrap(),
+    )
+    .unwrap();
+    let errors = check_skills_release_surfaces(site.path());
+    assert_eq!(
+        errors.len(),
+        4,
+        "expected 4 manifest drift errors, got {errors:?}"
+    );
+}
