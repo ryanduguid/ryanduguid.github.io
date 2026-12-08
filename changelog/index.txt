@@ -220,6 +220,9 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
+8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
+8 December 2026 | Workpaper Review Gate | review-ready-gate/v1.2.1
 3 December 2026 | Subcontract ledger skills | v0.9.0
 5 December 2026 | Ozzit | v3.11.0
 4 December 2026 | Ozzit | v3.10.0
@@ -383,6 +386,9 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
+- monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
+- review-ready-gate/v1.2.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.2.1
 - v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
 - v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0

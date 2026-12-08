@@ -188,12 +188,12 @@ tool: australian-tax-ai-agents
     </section>
     <section id="install" class="install-panel">
     <h2>Adopt</h2>
-    <p>The current published release is <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0">aus-accounting-mcp/v0.14.0</a>, published on 30 November 2026. GitHub, PyPI and the MCP Registry all list 0.14.0. With <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.0.0">calculator release 2.0.0</a>, the server exposes 179 worksheet kinds. Read <code>aus-accounting://scope</code> for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0; the v0.9.0 release history and v0.2.8 demonstration are preserved below.</p>
+    <p>The current published release is <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2">aus-accounting-mcp/v0.14.2</a>, published on 8 December 2026. GitHub, PyPI and the MCP Registry all list 0.14.2. With <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.0.0">calculator release 2.0.0</a>, the server exposes 179 worksheet kinds. Read <code>aus-accounting://scope</code> for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0; the v0.9.0 release history and v0.2.8 demonstration are preserved below.</p>
     <p>Each route runs its own server and calculators versions:</p>
     <ul>
-      <li><strong>Standalone.</strong> The Claude Code and Codex commands below start the server from PyPI, 0.14.0 when this page was reviewed. Install calculators 2.0.0 separately and put it on <code>PATH</code> or set <code>AUS_TAX_CALCULATORS_BIN</code> to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set <code>AUS_TAX_CALCULATORS_SHA256</code> to its verified digest. The server needs permission to run the verified copy from its temporary directory.</li>
+      <li><strong>Standalone.</strong> The Claude Code and Codex commands below start the server from PyPI, 0.14.2 when this page was reviewed. Install calculators 2.0.0 separately and put it on <code>PATH</code> or set <code>AUS_TAX_CALCULATORS_BIN</code> to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set <code>AUS_TAX_CALCULATORS_SHA256</code> to its verified digest. The server needs permission to run the verified copy from its temporary directory.</li>
       <li><strong>Claude Desktop bundle.</strong> <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.14.0">aus-accounting-mcp-bundle/v0.14.0</a> installs server 0.14.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.</li>
-      <li><strong>Tagged Claude Code Skills plugin.</strong> The Claude Code plugin in <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/README.md#install">Skills v0.9.0</a> starts server 0.13.0 from its release commit, not 0.14.0. Install calculators 1.4.0 separately for it: 0.13.0 runs only that release or a source build whose digest you name. The Codex plugin in the same release carries the skills only and starts no server; add the server with the Codex command below.</li>
+      <li><strong>Tagged Claude Code Skills plugin.</strong> The Claude Code plugin in <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/README.md#install">Skills v0.9.0</a> starts server 0.13.0 from its release commit, not 0.14.2. Install calculators 1.4.0 separately for it: 0.13.0 runs only that release or a source build whose digest you name. The Codex plugin in the same release carries the skills only and starts no server; add the server with the Codex command below.</li>
     </ul>
     <h3>Release v0.10.0</h3>
     <p>Release <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0">v0.10.0</a> added BSB and bank account number format tests against AusPayNet’s published formats. A valid format establishes no institution, account or payee. This release moved the 14 worksheets to a separately installed calculators executable and corrected the amount the contribution cap worksheet reports as carried forward.</p>
@@ -213,14 +213,14 @@ tool: australian-tax-ai-agents
         <input class="adopt-input" type="radio" name="adopt-route" id="adopt-claude" />
         <label class="adopt-tab" for="adopt-claude">Claude Code</label>
         <div class="adopt-panel">
-          <p class="install-needs">Needs Python 3.14 or later and uv. Release v0.14.0 uses the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.0/apps/aus-accounting-mcp/LICENSE">GNU Affero General Public License v3.0 or later</a>. Check the version uvx installs.</p>
+          <p class="install-needs">Needs Python 3.14 or later and uv. Release v0.14.2 uses the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/LICENSE">GNU Affero General Public License v3.0 or later</a>. Check the version uvx installs.</p>
           <pre tabindex="0" role="region" aria-label="Claude Code install command"><code><span class="comment"># Australian Accounting &amp; Tax MCP server for Claude Code</span>
 <span class="cmd">claude mcp add aus-accounting -- uvx aus-accounting-mcp</span></code></pre>
         </div>
         <input class="adopt-input" type="radio" name="adopt-route" id="adopt-codex" />
         <label class="adopt-tab" for="adopt-codex">Codex</label>
         <div class="adopt-panel">
-          <p class="install-needs">Needs Python 3.14 or later and uv. Release v0.14.0 uses the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.0/apps/aus-accounting-mcp/LICENSE">GNU Affero General Public License v3.0 or later</a>. Check the version uvx installs.</p>
+          <p class="install-needs">Needs Python 3.14 or later and uv. Release v0.14.2 uses the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/LICENSE">GNU Affero General Public License v3.0 or later</a>. Check the version uvx installs.</p>
           <pre tabindex="0" role="region" aria-label="Codex install command"><code><span class="comment"># Australian Accounting &amp; Tax MCP server for Codex</span>
 <span class="cmd">codex mcp add aus-accounting -- uvx aus-accounting-mcp</span></code></pre>
         </div>
@@ -436,8 +436,8 @@ tool: australian-tax-ai-agents
       "sameAs": [
         "https://pypi.org/project/aus-accounting-mcp/"
       ],
-      "softwareVersion": "0.14.0",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.0/apps/aus-accounting-mcp/LICENSE",
+      "softwareVersion": "0.14.2",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/LICENSE",
       "author": {
         "@id": "https://duguid.com.au/about/#person"
       },
@@ -447,7 +447,7 @@ tool: australian-tax-ai-agents
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-22",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-08",
       "offers": {
         "@type": "Offer",
         "price": "0",
