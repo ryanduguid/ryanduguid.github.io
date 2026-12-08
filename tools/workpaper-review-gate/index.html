@@ -69,20 +69,20 @@ tool: workpaper-review-gate
         </div>
         <section class="article-preview" aria-labelledby="gate-preview-title">
           <h2 id="gate-preview-title">Compare 2 fictional BAS packs</h2>
-          <p class="preview-result"><strong>NOT_READY, then READY</strong> (release v1.1.0)</p>
+          <p class="preview-result"><strong>NOT_READY, then READY</strong> (release v1.2.1)</p>
           <div class="table-scroll" role="region" aria-label="Gate results for the incomplete and corrected fictional BAS packs" tabindex="0">
             <table>
               <thead><tr><th scope="col">Incomplete pack</th><th scope="col">Corrected pack</th></tr></thead>
               <tbody>
                 <tr><td><code>NOT_READY</code></td><td><code>READY</code></td></tr>
                 <tr><td>3 findings</td><td>0 findings</td></tr>
-                <tr><td>2 controls not run</td><td>3 controls not run</td></tr>
-                <tr><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready">Fixtures<span class="visually-hidden">, incomplete pack</span></a>, <a href="/assets/examples/review-gate/findings.csv" download>findings.csv<span class="visually-hidden">, incomplete pack</span></a></td><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready">Fixtures<span class="visually-hidden">, corrected pack</span></a>, <a href="/assets/examples/review-gate/readiness-summary.md" download>cover sheet<span class="visually-hidden">, corrected pack</span></a></td></tr>
+                <tr><td>1 controls not run</td><td>2 controls not run</td></tr>
+                <tr><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-not-ready">Fixtures<span class="visually-hidden">, incomplete pack</span></a>, <a href="/assets/examples/review-gate/findings.csv" download>findings.csv<span class="visually-hidden">, incomplete pack</span></a></td><td><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-ready">Fixtures<span class="visually-hidden">, corrected pack</span></a>, <a href="/assets/examples/review-gate/readiness-summary.md" download>cover sheet<span class="visually-hidden">, corrected pack</span></a></td></tr>
               </tbody>
             </table>
           </div>
-          <p>Bank reconciliation, PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.</p>
-          <p>The <a href="/assets/examples/review-gate/record.txt">run record</a> covers both packs. <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/README.md">Reproduce both at v1.1.0</a> or <a href="#worked-example">inspect the findings</a>.</p>
+          <p>PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.</p>
+          <p>The <a href="/assets/examples/review-gate/record.txt">run record</a> covers both packs. <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/README.md">Reproduce both at v1.2.1</a> or <a href="#worked-example">inspect the findings</a>.</p>
         </section>
       </header>
       <div class="article-layout site-shell">
@@ -99,7 +99,7 @@ tool: workpaper-review-gate
     <p>The gate flags the pack as not ready and shows what needs fixing.</p>
     <section id="worked-example">
     <h2>Inspect a fictional BAS pack</h2>
-    <p>Release <code>review-ready-gate/v1.1.0</code> returns <code>NOT_READY</code> for its incomplete pack and <code>READY</code> with no findings for its corrected pack. Both runs were reproduced on 29 November 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The <a href="/assets/examples/review-gate/record.txt">run record</a> gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.</p>
+    <p>Release <code>review-ready-gate/v1.2.1</code> returns <code>NOT_READY</code> for its incomplete pack and <code>READY</code> with no findings for its corrected pack. Both runs were reproduced on 8 December 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The <a href="/assets/examples/review-gate/record.txt">run record</a> gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.</p>
     <div class="table-scroll" role="region" aria-label="Fictional BAS inputs and generated findings" tabindex="0">
       <table class="tool-table--wide">
         <caption>Three findings in the incomplete pack’s generated findings.csv.</caption>
@@ -111,8 +111,8 @@ tool: workpaper-review-gate
         </tbody>
       </table>
     </div>
-    <p><a href="/assets/examples/review-gate/findings.csv" download>Download the generated findings.csv</a>, including the reasons, repeat flag and reviewer actions. Inspect the <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready">incomplete input pack</a> and <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready">corrected input pack</a> at that release.</p>
-    <p>The corrected pack’s <a href="/assets/examples/review-gate/readiness-summary.md" download>generated cover sheet</a> records <code>Overall status: READY</code> and <code>Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.</code> It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The <a href="/evaluate/manager-review-gate/">historical v0.1.3 evaluation</a> records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.</p>
+    <p><a href="/assets/examples/review-gate/findings.csv" download>Download the generated findings.csv</a>, including the reasons, repeat flag and reviewer actions. Inspect the <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-not-ready">incomplete input pack</a> and <a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-ready">corrected input pack</a> at that release.</p>
+    <p>The corrected pack’s <a href="/assets/examples/review-gate/readiness-summary.md" download>generated cover sheet</a> records <code>Overall status: READY</code> and <code>Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.</code> It also lists 2 controls that did not run because the pack supplies no file for them: a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The <a href="/evaluate/manager-review-gate/">historical v0.1.3 evaluation</a> records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.</p>
     </section>
     <p>
       Preparation got cheaper and review did not. Offshore teams, juniors and AI agents can produce a file faster than a manager can reconstruct it, so managers spend their review time finding the missing tie-out, the open item still sitting in email and the same error as last period.
@@ -135,20 +135,20 @@ tool: workpaper-review-gate
         Local files only. No Xero connection, no lodgement, no LLM, no period lock. A READY result is not sign-off.
       </p>
       <p>
-        Release v1.1.0 is under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
+        Releases from v1.1.0 (including v1.2.1) are under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
       </p>
     </blockquote>
     </section>
     <section id="get-it" class="install-panel">
     <h2>Get it</h2>
     <p class="install-needs">Download <a href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.2.1">review-ready-gate/v1.2.1</a> for Windows, Linux or macOS on x86_64 or aarch64 under the <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/LICENSE">GNU Affero General Public License v3.0 or later</a>. The <code>review-ready</code> executable runs without Python or Rust. The <a href="https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/RELEASING.md">release guide</a> shows how to verify the download and its signed provenance.</p>
-    <h3>Reproduce the v1.1.0 example</h3>
-    <p>Check the v1.1.0 download for your platform against the release’s <code>SHA256SUMS</code>, extract it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate both.</p>
-    <pre tabindex="0" role="region" aria-label="Commands for the v1.1.0 example"><code>git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
+    <h3>Reproduce the v1.2.1 example</h3>
+    <p>Check the v1.2.1 download for your platform against the release’s <code>SHA256SUMS</code>, extract it and put <code>review-ready</code> on <code>PATH</code>. The commands below then need only Git; they fetch the fictional packs at the release and gate both.</p>
+    <pre tabindex="0" role="region" aria-label="Commands for the v1.2.1 example"><code>git clone --branch review-ready-gate/v1.2.1 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
 review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready</code></pre>
-    <p>The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.1.0 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point <code>--output</code> at a directory outside that one instead.</p>
+    <p>The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.2.1 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point <code>--output</code> at a directory outside that one instead.</p>
     <p><a href="https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate">Source on GitHub</a></p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/accounting-review-pipeline/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=Workpaper%20Review%20Gate">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     </section>

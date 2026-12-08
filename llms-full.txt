@@ -952,7 +952,7 @@ Australian Accounting’s Division 7A, Payday Super and MCP results below each c
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the unreleased Rust port. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
 - Payday Super. For wages paid on 30 July 2026, payday-super-check 0.2.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run and read 5 November 2026.
-- MCP tools. Aus Accounting MCP 0.14.0, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.0.0 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
+- MCP tools. Aus Accounting MCP 0.14.2, the published release, lists 29 tools and serves 179 worksheet kinds with the 2.0.0 calculators executable. Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
 
@@ -6358,23 +6358,23 @@ Get review-ready-gate Inspect the fictional BAS pack
 
 ## Compare 2 fictional BAS packs
 
-NOT_READY, then READY (release v1.1.0)
+NOT_READY, then READY (release v1.2.1)
 
 Incomplete pack | Corrected pack
 NOT_READY | READY
 3 findings | 0 findings
-2 controls not run | 3 controls not run
+1 controls not run | 2 controls not run
 Fixtures, findings.csv | Fixtures, cover sheet
 
-Bank reconciliation, PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
+PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
 
-The run record covers both packs. Reproduce both at v1.1.0 or inspect the findings.
+The run record covers both packs. Reproduce both at v1.2.1 or inspect the findings.
 
 The gate flags the pack as not ready and shows what needs fixing.
 
 ## Inspect a fictional BAS pack
 
-Release review-ready-gate/v1.1.0 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 29 November 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The run record gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.
+Release review-ready-gate/v1.2.1 returns NOT_READY for its incomplete pack and READY with no findings for its corrected pack. Both runs were reproduced on 8 December 2026 with the standalone executable from the published x86_64 Linux download, using the unchanged fictional fixtures. The run record gives the download’s SHA-256, each command and exit code, and the SHA-256 of each published output.
 
 Three findings in the incomplete pack’s generated findings.csv.
 
@@ -6385,7 +6385,7 @@ Item OI-002 is BLOCKING and OPEN, with no resolution in open_items.csv. | OPEN_I
 
 Download the generated findings.csv, including the reasons, repeat flag and reviewer actions. Inspect the incomplete input pack and corrected input pack at that release.
 
-The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. It also lists 3 controls that did not run because the pack supplies no file for them: a bank reconciliation, a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The historical v0.1.3 evaluation records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.
+The corrected pack’s generated cover sheet records Overall status: READY and Findings: 0 total; 0 blocked; 0 not ready; 0 repeats. It also lists 2 controls that did not run because the pack supplies no file for them: a PAYG withholding control account and prior findings. A human still decides whether the file is acceptable. The historical v0.1.3 evaluation records both packs as they stood at that release, run from source; the corrected pack’s trial balance has since gained a GST Payable account.
 
 Preparation got cheaper and review did not. Offshore teams, juniors and AI agents can produce a file faster than a manager can reconstruct it, so managers spend their review time finding the missing tie-out, the open item still sitting in email and the same error as last period.
 
@@ -6401,24 +6401,24 @@ Point the CLI at a pack directory. It checks that the required artefacts are pre
 
 Local files only. No Xero connection, no lodgement, no LLM, no period lock. A READY result is not sign-off.
 
-Release v1.1.0 is under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
+Releases from v1.1.0 (including v1.2.1) are under the GNU Affero General Public License v3.0 or later; v1.0.0 and v1.0.1 are under the Ryan Duguid Public Attribution Licence 1.0, and earlier releases keep their own licences. No warranty.
 
 ## Get it
 
 Download review-ready-gate/v1.2.1 for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust. The release guide shows how to verify the download and its signed provenance.
 
-### Reproduce the v1.1.0 example
+### Reproduce the v1.2.1 example
 
-Check the v1.1.0 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
+Check the v1.2.1 download for your platform against the release’s SHA256SUMS, extract it and put review-ready on PATH. The commands below then need only Git; they fetch the fictional packs at the release and gate both.
 
 ```
-git clone --branch review-ready-gate/v1.1.0 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
+git clone --branch review-ready-gate/v1.2.1 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git
 cd accounting-review-pipeline/packages/review-ready-gate
 review-ready gate --profile bas --pack examples/bas-not-ready --output ../../../review-ready-demo/bas-not-ready
 review-ready gate --profile bas --pack examples/bas-ready --output ../../../review-ready-demo/bas-ready
 ```
 
-The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.1.0 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
+The output goes outside the clone on purpose. A readiness pack names a client’s file and its open findings, so it belongs outside version control rather than behind an ignore entry the next commit can waive. Releases since v0.1.6 refuse an output inside a version control checkout; v1.2.1 exits 1. The path above leaves the clone, which is what you want when you run these commands from an ordinary directory. If you are already inside another checkout, point --output at a directory outside that one instead.
 
 Source on GitHub
 
@@ -6454,12 +6454,12 @@ No. It reads local files and writes a readiness pack. It cannot post, pay, lodge
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/LICENSE
 - Get review-ready-gate: https://duguid.com.au/tools/workpaper-review-gate/#get-it
 - Inspect the fictional BAS pack: https://duguid.com.au/tools/workpaper-review-gate/#worked-example
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-not-ready
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-not-ready
 - findings.csv: https://duguid.com.au/assets/examples/review-gate/findings.csv
-- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/bas-ready
+- Fixtures: https://github.com/ryanduguid/accounting-review-pipeline/tree/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/bas-ready
 - cover sheet: https://duguid.com.au/assets/examples/review-gate/readiness-summary.md
 - run record: https://duguid.com.au/assets/examples/review-gate/record.txt
-- Reproduce both at v1.1.0: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.1.0/packages/review-ready-gate/examples/README.md
+- Reproduce both at v1.2.1: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/examples/README.md
 - historical v0.1.3 evaluation: https://duguid.com.au/evaluate/manager-review-gate/
 - release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/review-ready-gate/v1.2.1/packages/review-ready-gate/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
