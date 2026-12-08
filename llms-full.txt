@@ -875,9 +875,9 @@ Published 25 October 2026. Last reviewed 9 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. The current GitHub and PyPI release is v0.14.2; the official MCP Registry listing update is still pending and currently shows 0.14.0.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. The current GitHub and PyPI release is v0.14.2; the official MCP Registry listing update is still pending and currently lists 0.14.0 (local stdio only).
 
-For Claude’s web app or quick stateless checks without installing Python, a live hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) runs at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve_until window through 31 December 2026. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released v0.14.2 client integration guide shows the local configuration.
+For Claude’s web app or quick stateless checks without installing Python, a live hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) runs at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve-until=2026-12-31 cutoff: it serves until 31 December 2026 00:00 UTC (11 am AEDT) and stops serving from 31 December 2026 00:00 UTC (11 am AEDT). Its release tarball is a Cloudflare Worker build, not a Claude Desktop .mcpb bundle. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released v0.14.2 client integration guide shows the manual pinned stdio configuration.
 
 ### Preparation through accounting skills
 
@@ -891,13 +891,13 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 
 - Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
 - Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
-- Run a fictional GST calculation: ask Claude to call calculate_tax_worksheet with kind gst on a fictional GST-inclusive taxable supply of $1,100 and check that the tool returns $100 GST, $1,000 GST-exclusive value and its statutory citation.
-- Verify release metadata: confirm the response’s release metadata and serve_until window (through 31 December 2026); the endpoint refuses calls after that date rather than serving stale rates.
+- Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link. Sending the identical payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
+- Verify release metadata: confirm the response’s x-connector-release metadata (serve-until=2026-12-31); it serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
 
 ## Set up and try
 
 - For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-- For MCP in Claude Desktop: use the same Python and uv prerequisites with the local stdio configuration in the released v0.14.2 README.
+- For MCP in Claude Desktop: use the manual pinned stdio setup in the released v0.14.2 README with Python 3.14 or later and uv. GitHub Releases currently ships a .mcpb bundle and SHA256SUMS only for v0.14.0 (none for v0.14.1 or v0.14.2), and the hosted connector Worker tarball is not an MCPB bundle.
 - For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
@@ -911,7 +911,7 @@ Keep ledger access, public statutory checks, confidential calculations and pract
 Each layer has a distinct data boundary and responsibility. Scroll sideways on small screens.
 
 Layer | Role | Data boundary
-Authorised ledger MCP or CSV export | Read-only ledger access through an official Xero MCP connection or an exported CSV; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s authorised ledger scope and export controls.
+Authorised ledger MCP or CSV export | Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s verified scopes and export controls.
 Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (7 tools, aus-accounting-connector/v0.1.0). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
 Local Australian engines (aus-accounting-mcp stdio) | Confidential calculations, benchmark checks, Payday Super timing and full worksheet runs on your machine. | Runs locally under practitioner device controls; check your Claude client’s cloud model policy before sharing outputs.
 Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.

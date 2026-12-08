@@ -46,9 +46,28 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page).toHaveURL('/works-with/claude/');
   await expect(page.getByRole('region', { name: 'Claude accounting routes and access' })).toContainText('It has no Xero connection');
   await expect(page.locator('#choose')).toContainText('https://duguid.com.au/mcp');
+  await expect(page.locator('#choose')).toContainText('until 31 December 2026 00:00 UTC (11 am AEDT)');
   await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
   await expect(page.locator('#quickstart')).toContainText('calculate_tax_worksheet');
+  await expect(page.locator('#quickstart')).toContainText('A$100.00');
+  await expect(page.locator('#quickstart')).toContainText('A$1,000.00');
+  await expect(page.locator('#quickstart')).toContainText('source link');
+  await expect(page.locator('#quickstart')).toContainText('"year":"2026-27"');
+  await expect(page.locator('#quickstart')).toContainText('validation refusal');
+  await expect(page.locator('#quickstart')).toContainText('from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving');
+  const fixtureText = await page.locator('#gst-quickstart-fixture').textContent();
+  const fixture = JSON.parse(fixtureText ?? '{}');
+  expect(fixture).toEqual({
+    kind: 'gst',
+    scope_confirmed: true,
+    year: '2025-26',
+    amount: '1100.00',
+    gst_inclusive: true,
+  });
+  await expect(page.locator('#setup')).toContainText('manual pinned stdio setup');
+  await expect(page.locator('#setup')).toContainText('not an MCPB bundle');
+  await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export');
   await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('TPB(GS) 55/2026');
   await page.getByRole('link', { name: 'installation guide', exact: true }).first().click();
   await expect(page).toHaveURL('/tools/australian-tax-ai-agents/#install');
@@ -57,6 +76,61 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await page.getByRole('link', { name: 'Works with Claude: MCP and skills', exact: true }).click();
   await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Works with', exact: true }).click();
   await expect(page).toHaveURL('/works-with/');
+});
+
+test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal contract', async ({ page, request }) => {
+  await page.goto('/works-with/claude/');
+  const fixture = JSON.parse((await page.locator('#gst-quickstart-fixture').textContent()) ?? '{}');
+  expect(fixture).toEqual({
+    kind: 'gst',
+    scope_confirmed: true,
+    year: '2025-26',
+    amount: '1100.00',
+    gst_inclusive: true,
+  });
+  // Offline contract check: 1/11th GST on GST-inclusive 1100.00 equals 100.00 GST and 1000.00 exclusive.
+  const inclusiveCents = Math.round(Number(fixture.amount) * 100);
+  const gstCents = Math.round(inclusiveCents / 11);
+  expect(gstCents).toBe(10000);
+  expect(inclusiveCents - gstCents).toBe(100000);
+
+  if (process.env.VERIFY_HOSTED_MCP === '1') {
+    const headers = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+      'MCP-Protocol-Version': '2025-11-25',
+      'User-Agent': 'duguid-site-verify/1.0',
+    };
+    const okRes = await request.post('https://duguid.com.au/mcp', {
+      headers,
+      data: {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'calculate_tax_worksheet', arguments: { facts: fixture } },
+      },
+    });
+    expect(okRes.status()).toBe(200);
+    expect(okRes.headers()['x-connector-release']).toContain('aus-accounting-connector/v0.1.0');
+    expect(okRes.headers()['x-connector-release']).toContain('serve-until=2026-12-31');
+    const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
+    expect(okPayload.ok).toBe(true);
+    expect(okPayload.amounts).toEqual({ gst: '100.00', exclusive: '1000.00', inclusive: '1100.00' });
+
+    const badRes = await request.post('https://duguid.com.au/mcp', {
+      headers,
+      data: {
+        jsonrpc: '2.0',
+        id: 2,
+        method: 'tools/call',
+        params: { name: 'calculate_tax_worksheet', arguments: { facts: { ...fixture, year: '2026-27' } } },
+      },
+    });
+    expect(badRes.status()).toBe(200);
+    const badJson = await badRes.json();
+    expect(badJson.result.isError).toBe(true);
+    expect(badJson.result.content[0].text).toContain("Input should be '2025-26'");
+  }
 });
 
 test('software guides and setup links remain available without JavaScript', async ({ browser, baseURL }) => {
