@@ -123,17 +123,6 @@ fn type_of(value: Option<&Json>) -> &'static str {
     value.map_or("NoneType", type_name)
 }
 
-fn sorted_repr(members: &[&str]) -> String {
-    format!(
-        "[{}]",
-        members
-            .iter()
-            .map(|m| py::repr_str(m))
-            .collect::<Vec<_>>()
-            .join(", ")
-    )
-}
-
 /// One usable http or https URL's host, or None when the value cannot be one.
 fn usable_host(url: Option<&Json>) -> Option<String> {
     let Some(Json::Str(url)) = url.filter(|u| is_text(Some(u))) else {
@@ -250,7 +239,7 @@ fn check_observation(
         other => {
             return Ok(vec![format!(
                 "{at}: status must be one of {}, found {}",
-                sorted_repr(&RUN_STATES),
+                crate::pyval::repr_list(RUN_STATES),
                 repr(other)
             )]);
         }
@@ -286,7 +275,7 @@ fn check_observation(
     if !matches!(get("search_enabled"), Some(Json::Str(s)) if SEARCH_STATES.contains(&s.as_str())) {
         failures.push(format!(
             "{at}: search_enabled must be one of {}, found {}",
-            sorted_repr(&SEARCH_STATES),
+            crate::pyval::repr_list(SEARCH_STATES),
             repr(get("search_enabled"))
         ));
     }

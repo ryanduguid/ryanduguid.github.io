@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { code } from './form-fields.mjs';
 import { cgtParcels } from '../assets/cgt-parcels.mjs';
 import { cgtParcelsResult, inPageWords, parcelLines, saleLines } from '../assets/cgt-parcels-page.mjs';
 
@@ -16,14 +17,6 @@ const fixture = createRequire(import.meta.url)('./cgt-parcels-engine-differentia
 const page = readFileSync('_includes/cgt-parcels.html', 'utf8');
 const sources = readFileSync('_includes/calculators/cgt.html', 'utf8');
 const pick = (r) => ({ amounts: r.amounts, rates: r.rates, matches: r.matches, holdings: r.holdings });
-const code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
 const base = { entity: 'individual', identification: 'first_in_first_out', other_discount_capital_gains: '0', other_capital_gains: '0',
   other_capital_losses: '0', prior_net_capital_losses: '0', year: '2025-26', scope_confirmed: true };
 const parcel = (id, acquired, units, cost) => ({ parcel: id, security: 'ABC', acquired, units, acquisition_cost: cost, incidental_costs: '0' });

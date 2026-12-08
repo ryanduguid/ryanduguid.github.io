@@ -531,40 +531,6 @@ pub fn list_sitemaps_with(
     format_sitemaps_response(&payload)
 }
 
-/// Compare adjacent finalised periods using Windows Credential Manager and `ureq`.
-pub fn compare_search_performance(
-    end_date: Date,
-    days: i64,
-    dimensions: &[String],
-    row_limit: i64,
-) -> Result<Json> {
-    compare_search_performance_with(
-        end_date,
-        days,
-        dimensions,
-        row_limit,
-        &store::DefaultCredentialStore,
-        &auth::UreqTransport::default(),
-    )
-}
-
-/// Inspect one same-site HTTPS URL using Windows Credential Manager and `ureq`.
-pub fn inspect_url(url: &str) -> Result<Json> {
-    inspect_url_with(
-        url,
-        &store::DefaultCredentialStore,
-        &auth::UreqTransport::default(),
-    )
-}
-
-/// List sitemaps for `sc-domain:duguid.com.au` using Windows Credential Manager and `ureq`.
-pub fn list_sitemaps() -> Result<Json> {
-    list_sitemaps_with(
-        &store::DefaultCredentialStore,
-        &auth::UreqTransport::default(),
-    )
-}
-
 /// A fixed fixture below; it is valid JSON, so a parse failure is a bug.
 fn fixture(text: &str) -> Json {
     pyjson::loads(text).expect("fixture JSON")

@@ -56,12 +56,9 @@ const div7aYears: number = calculate.div7aSchedule(div7aLoan).years.length;
 calculate.div7aSchedule({ ...div7aLoan, interposed: 'no' });
 // @ts-expect-error A year's funding dividend is null when no marginal rate is given.
 const funding: number = calculate.div7aSchedule(div7aLoan).years[0].funding;
-void div7aYears;
-void funding;
 const duty: number = calculate.transferDuty('1350000', [['0', '', '0', '1', 'excess']]).duty;
 // @ts-expect-error A dutiable value is a decimal string, as the form field gives it.
 calculate.transferDuty(1350000, [['0', '', '0', '1', 'excess']]);
-void duty;
 const arrangement = { gateway1: true, gateway2: true, entitlement: '600000', returned: '330000', tax: '189367',
   factor3: false, remuneration: '0', benchmark: '0' };
 const zone: string = calculate.pcgRisk(arrangement).zone;
@@ -75,19 +72,11 @@ const gic: number = calculate.gicPaymentPlan(plan).gic;
 calculate.gicPaymentPlan({ ...plan, frequency: 'quarterly' });
 // @ts-expect-error The last instalment date is an ISO date string.
 const lastDay: Date = calculate.gicPaymentPlan(plan).lastDate;
-void gic;
-void lastDay;
-void zone;
-void factor3;
-void tax;
-void formatted;
 const objection: string = calculate.objectionDeadline('assessment', '2', '2026-11-18', '2026-11-18').lastDay;
 // @ts-expect-error A private ruling is not one of the decisions the checker covers.
 calculate.objectionDeadline('ruling', '2', '2026-11-18', '2026-11-18');
 // @ts-expect-error The 60 days after an amended notice are null for an unamended assessment.
 const amendedEnds: string = calculate.objectionDeadline('assessment', '2', '2026-11-18', '2026-11-18').amendedEnds;
-void objection;
-void amendedEnds;
 const psiPayer = { amount: '100000', associate: false, offer: true, result: false, tools: false, defects: false };
 const psiAnswers = { earner: 'sole-trader' as const, mainly: true, determination: false, payers: [psiPayer], agent: false,
   commission: '0', principal: '0', others: '0', apprentice: false,
@@ -103,9 +92,6 @@ const psiReligious: string = calculate.psiDetermination({ ...psiAnswers, earner:
   payers: [psiPayer, { ...psiPayer, same: 1 }] }).rule;
 // @ts-expect-error A row names its payer's first row by number, as the form passes it.
 calculate.psiDetermination({ ...psiAnswers, payers: [psiPayer, { ...psiPayer, same: '1' }] });
-void psiReligious;
-void psiRule;
-void psiResults;
 const payg = { method: 'rate', notified: '0', instalment: '1', estimatedTax: '0', earlier: '0', credits: '0', income: '20100',
   rate: '1.7', estimatedIncome: '0', earlierIncome: '0', previousRate: '0' } as const;
 const instalment: number = calculate.paygInstalment(payg).instalment;
@@ -113,8 +99,6 @@ const instalment: number = calculate.paygInstalment(payg).instalment;
 calculate.paygInstalment({ ...payg, method: 'annual' });
 // @ts-expect-error The amount due by an instalment is null under the instalment rate method.
 const due: number = calculate.paygInstalment(payg).due;
-void instalment;
-void due;
 const etpYear = { yearEnd: '2027-06-30', etpCap: '270000', wholeOfIncomeCap: '180000', baseAmount: '13598',
   serviceAmount: '6801', rateUnder: '32', rateReached: '17', rateAbove: '47' };
 const etpPayment = { redundancy: '48000', years: '5', excluded: '0', nonExcluded: '17678', other: '140000', born: '1996-08-01' };
@@ -123,8 +107,6 @@ const withheld: number = calculate.terminationPayment(etpPayment, etpYear).withh
 calculate.terminationPayment({ ...etpPayment, years: 5 }, etpYear);
 // @ts-expect-error Whether preservation age is reached is a boolean, not text.
 const reachedText: string = calculate.terminationPayment(etpPayment, etpYear).reached;
-void withheld;
-void reachedText;
 const car = { method: 'statutory', cost: '60000', accessories: '0', reduced: false, days: '182', costs: '0',
   businessUse: '0', contribution: '1000' } as const;
 const fbtYear = { days: '365', type: '1', fbtRate: '47' };
@@ -133,8 +115,6 @@ const fbt: number = calculate.fbtCar(car, fbtYear).fbt;
 calculate.fbtCar({ ...car, reduced: 'yes' }, fbtYear);
 // @ts-expect-error The operating cost value is null under the statutory formula.
 const operatingValue: number = calculate.fbtCar(car, fbtYear).operating;
-void fbt;
-void operatingValue;
 const ev = { vehicle: 'battery', currentEmployee: true, firstUsed: '2026-04-01', firstSale: '2026-04-01', lctValue: '60000',
   otherSupply: false } as const;
 const evExempt: boolean = calculate.fbtEvExemption(ev, { ended: '2027' }).exempt;
@@ -144,8 +124,6 @@ calculate.fbtEvExemption({ ...ev, currentEmployee: 'yes' }, { ended: '2027' });
 calculate.fbtEvExemption({ ...ev, vehicle: 'diesel' }, { ended: '2027' });
 // @ts-expect-error The threshold is whole dollars, a number, or null for a first retail sale after the FBT year.
 const evThreshold: string = calculate.fbtEvExemption(ev, { ended: '2027' }).threshold;
-void evExempt;
-void evThreshold;
 const terms = { solve: 'payment', amount: '60000', rate: '7.5', payments: '60', payment: '', balloon: '18000',
   balloonKind: 'amount', frequency: 'monthly', timing: 'advance', start: '2026-07-01' } as const;
 const lastPayment: number = calculate.financeSchedule(terms).finalPayment;
@@ -156,17 +134,11 @@ calculate.financeSchedule({ ...terms, timing: 'start' });
 calculate.financeSchedule({ ...terms, frequency: 'daily' });
 // @ts-expect-error The balloon row is null when there is no balloon.
 const balloonInterest: number = calculate.financeSchedule(terms).balloonRow.interest;
-void lastPayment;
-void yearInterest;
-void balloonInterest;
-void tax;
-void formatted;
 const fee: number = calculate.fixedFee('18.5', '95', '40', '10', true, '12').first;
 // @ts-expect-error A fixed fee rounds up to the cent, $10, $50 or $100 only.
 calculate.fixedFee('18.5', '95', '40', '5', true, '12');
 // @ts-expect-error Adding GST is a boolean flag.
 calculate.fixedFee('18.5', '95', '40', '10', 'yes', '12');
-void fee;
 const member = { balance: '4000000', earnings: '100000', child: false, settlement: false, died: false };
 const division296Year = { largeThreshold: '3000000', veryLargeThreshold: '10000000', rate: '15', veryLargeRate: '10' };
 const division296Total: number = calculate.division296(member, division296Year).total;
@@ -174,8 +146,6 @@ const division296Total: number = calculate.division296(member, division296Year).
 calculate.division296({ ...member, died: 'no' }, division296Year);
 // The very large component keeps the sign of the earnings, so it is always a number.
 const component: number = calculate.division296(member, division296Year).component;
-void division296Total;
-void component;
 const parking = { method: 'station', fee: '12.36', benefits: '22', each: '12.36', firstFee: '0', lastFee: '0', registerValue: '0',
   days: '0', firstYear: '2027', rate: '0', spaceDays: '1', spaces: '1', employeesStart: '0', employeesEnd: '0', spacesStart: '0',
   spacesEnd: '0', contribution: '0' } as const;
@@ -199,19 +169,12 @@ const expense = { method: 'external', expenditure: '500', paid: '250', contribut
 const expenseValue: number = calculate.fbtExpensePayment(expense).taxableValue;
 // @ts-expect-error An external property rule does not value an expense payment.
 calculate.fbtExpensePayment({ ...expense, method: 'external-cost-price' });
-void parkingValue;
-void loanValue;
-void mealValue;
-void propertyValue;
-void inHouseReduction;
-void expenseValue;
 const landTax: number = calculate.landTaxYear('1100000', { name: 'Tasmania', scale: '0,0,0,0,excess', surcharge: '0,0,2,0,excess' },
   { foreign: true, surchargeValue: '400000' }).total;
 // @ts-expect-error A land value is a decimal string, as the form field gives it.
 calculate.landTaxYear(1100000, { name: 'Tasmania', scale: '0,0,0,0,excess' });
 // @ts-expect-error A foreign or absentee owner is a boolean flag.
 calculate.landTaxYear('1100000', { name: 'Tasmania', scale: '0,0,0,0,excess' }, { foreign: 'yes' });
-void landTax;
 const dualCab = { body: 'dual-cab', seats: '5', gvm: '2000', kerb: '1400', payload: '0', accessories: '0', modified: 'no',
   cost: '50000', credit: 'full', fuel: 'other', use: 'limited' } as const;
 const vehicleYear = { carLimit: '69883', fuelEfficientThreshold: '91661', otherThreshold: '80809' };
@@ -222,15 +185,11 @@ calculate.vehicleClass({ ...dualCab, use: true }, vehicleYear);
 calculate.vehicleClass({ ...dualCab, seats: 5 }, vehicleYear);
 // @ts-expect-error The GST credit is null when the classifier cannot decide it.
 const vehicleCredit: number = calculate.vehicleClass(dualCab, vehicleYear).credit;
-void passengers;
-void vehicleCredit;
 const payroll: number = calculate.payrollTax('1500000', '', 'AU-NSW').total;
 // @ts-expect-error Wages are decimal strings, as the form passes them.
 calculate.payrollTax(1500000, '', 'AU-NSW');
 // @ts-expect-error A tax line's rate is the text the page shows.
 const payrollRate: number = calculate.payrollTax('1500000', '', 'AU-NSW').lines[0].rate;
-void payroll;
-void payrollRate;
 const allocationYear = { scale: '0,0,0;18201,0,15;45001,4020,30;135001,31020,37;190001,51370,45', baseRate: '25', companyRate: '30' };
 const allocation = { gateway1: true, gateway2: true, factor3: false, benchmark: '0',
   recipients: [{ kind: 'individual' as const, firm: '330000', deductions: '0', other: '0' }] };
@@ -241,7 +200,6 @@ calculate.pcgAllocation({ ...allocation, recipients: [{ kind: 'trust', firm: '1'
 calculate.pcgAllocation({ ...allocation, recipients: [{ kind: 'individual', firm: '1', deductions: '0', other: -50 }] }, allocationYear);
 // @ts-expect-error The year's company rates come from the form as decimal strings.
 calculate.pcgAllocation(allocation, { ...allocationYear, baseRate: 25 });
-void counted;
 const companyYear = { turnover: '104000', assessable: '104000', passive: '4000' };
 const companyInput = { ...companyYear, taxable: '104000', existed: true, prior: companyYear, dividend: '30000', franking: '100', marginal: '30' };
 const companyNet: number = calculate.companyTax(companyInput).net;
@@ -249,8 +207,6 @@ const companyNet: number = calculate.companyTax(companyInput).net;
 calculate.companyTax({ ...companyInput, existed: 'yes' });
 // @ts-expect-error The base rate entity test names its reason; the rate is a number.
 const companyReason: number = calculate.companyTax(companyInput).entity;
-void companyNet;
-void companyReason;
 const marginInput = { interest: 'freehold' as const, taxable: true, agreed: true, acquired: 'margin' as const, associate: false,
   method: 'consideration' as const, price: '190000', basis: 'inclusive' as const, cost: '400000', part: '200000', whole: '2000000' };
 const marginGst: number = calculate.gstMarginScheme(marginInput).gst;
@@ -260,8 +216,6 @@ calculate.gstMarginScheme({ ...marginInput, agreed: 'yes' });
 calculate.gstMarginScheme({ ...marginInput, acquired: 'gift' });
 // @ts-expect-error Whether the scheme applies is a boolean, not an amount.
 const marginApplies: number = calculate.gstMarginScheme(marginInput).applies;
-void marginGst;
-void marginApplies;
 const surchargeBuyer = { type: 'individual' as const, status: 'other' as const, daysBefore: '0', daysDecember: '0', nzResident: false,
   resides: false, absent: false, home: false, overseas: false, largest: '0', combined: '0', absentee: '0', capital: '0', amendable: false, control: false,
   named: false, defaults: '0', exemption: false };
@@ -274,14 +228,11 @@ calculate.foreignSurcharge({ ...surchargeBuyer, type: 'partnership' }, surcharge
 const firb: number = calculate.firbFee('established', '2000000').fee;
 // @ts-expect-error A FIRB application is for residential land without or with an established dwelling, or none.
 calculate.firbFee('commercial', '2000000');
-void firb;
-void surchargeDuty;
 const holidays = calculate.parseHolidays('[]');
 const businessDayCount: number = calculate.businessDays({ mode: 'count', place: 'NSW', start: '2026-12-21', end: '2027-01-04', count: '10' },
   holidays).days;
 // @ts-expect-error The mode is count, add or subtract.
 calculate.businessDays({ mode: 'sum', place: 'NSW', start: '2026-12-21', end: '2027-01-04', count: '10' }, holidays);
-void businessDayCount;
 const sgcPay = { payday: '2026-07-30', timing: 'standard', nextPayday: '2026-07-30', determination: '2026-07-30', earnings: '1000',
   earlier: '0', onTime: '0', late: '120', received: '2026-08-25', assessment: '2026-12-01', assessed: 'no', disclosure: 'none',
   lodged: '2026-07-30', assumedRate: '11.51' } as const;
@@ -294,15 +245,12 @@ calculate.paydaySuperCharge({ ...sgcPay, timing: 'bunched' });
 const sgcDue: number = calculate.paydaySuperDue(sgcPay).due;
 // @ts-expect-error The old law covers 2022-23 to 2025-26 only.
 calculate.quarterlySgCharge({ year: '2026-27', quarter: '1', wages: '1', ote: '1', contributions: '0', lodged: '2026-11-20' });
-void sgcCharge;
-void sgcDue;
 const cashflowCall = { quarter: '1', cycle: 'fortnightly', firstPayday: '2026-07-02', earnings: '10000' } as const;
 const cashflowPeak: number = calculate.paydayCashflow(cashflowCall).peak;
 // @ts-expect-error Money is a decimal string, as the form passes it.
 calculate.paydayCashflow({ ...cashflowCall, earnings: 10000 });
 // @ts-expect-error The pay cycle is weekly, fortnightly or monthly.
 calculate.paydayCashflow({ ...cashflowCall, cycle: 'daily' });
-void cashflowPeak;
 const cgtHome = { purchased: '', sold: '', movedIn: '', practicable: 'yes', exclusions: 'none',
   away: [{ from: '', to: '', rented: false, choose: false }], partPercent: '0', partFrom: '', partTo: '', market: '0' };
 const cgtSale = { entity: 'individual', resident: 'yes', kind: 'investment', acquired: '1997-07-01', event: '2026-02-01', proceeds: '496000',
@@ -315,7 +263,6 @@ calculate.capitalGain({ ...cgtSale, proceeds: 496000 });
 calculate.capitalGain({ ...cgtSale, entity: 'partnership' });
 // @ts-expect-error An absence's rented and chosen marks are checkbox states.
 calculate.capitalGain({ ...cgtSale, home: { ...cgtHome, away: [{ from: '', to: '', rented: 'yes', choose: false }] } });
-void cgtNet;
 const concessionAnswers = { entity: 'individual', partnership: 'no', asset: 'business', acquired: '2014-03-03', event: '2026-02-02',
   business: 'yes', previousBusiness: 'yes', previous: '2150000', earlierBusiness: 'yes', earlier: '1900000', likely: '2100000',
   actual: '1950000', netAssets: '6200000', passive: 'none', ceased: '', extension: 'no', active: '3000', born: '1975-08-14',
@@ -325,7 +272,6 @@ const concessionsOpen: boolean = calculate.cgtConcessions(concessionAnswers).bas
 calculate.cgtConcessions({ ...concessionAnswers, netAssets: 6200000 });
 // @ts-expect-error The entity is an individual, a company or a trust.
 calculate.cgtConcessions({ ...concessionAnswers, entity: 'partnership' });
-void concessionsOpen;
 const leaveInput = { place: 'AU-NSW', start: '2014-02-01', end: '2026-07-31', excluded: '0', taken: '0', mode: 'ends',
   reason: 'redundancy', pay: '1500' } as const;
 const leaveWeeks: number = calculate.longServiceLeave(leaveInput).weeks;
@@ -335,21 +281,18 @@ calculate.longServiceLeave({ ...leaveInput, place: 'NSW' });
 calculate.longServiceLeave({ ...leaveInput, pay: 1500 });
 // @ts-expect-error The reason is one of the form's 10 reasons.
 calculate.longServiceLeave({ ...leaveInput, reason: 'sacked' });
-void leaveWeeks;
 const ownerPay = { year: '2026-27', profit: '200000', baseRate: true, salary: '100000', other: '0' };
 const ownerKept: number = calculate.salaryDividend(ownerPay).bestKept;
 // @ts-expect-error Whether the company is a base rate entity is a boolean, as the form passes it.
 calculate.salaryDividend({ ...ownerPay, baseRate: 'yes' });
 // @ts-expect-error Money is a decimal string.
 calculate.salaryDividend({ ...ownerPay, profit: 200000 });
-void ownerKept;
 const structures = { year: '2026-27', profit: '150000', takenOut: '100000', salary: '60000', baseRate: true, offset: true };
 const structuresDifference: number = calculate.soleTraderCompany(structures).difference;
 // @ts-expect-error Whether the business qualifies for the offset is a boolean, as the form passes it.
 calculate.soleTraderCompany({ ...structures, offset: 'yes' });
 // @ts-expect-error Money is a decimal string.
 calculate.soleTraderCompany({ ...structures, takenOut: 100000 });
-void structuresDifference;
 const fbtCall = { year_ended: 2027, benefits: [{ employee: 'A', label: '23A', gst_type: 'type_1', excluded: false,
   gross_taxable_value: '9000.00', taxable_value: '9000.00' }] };
 const fbtWarnings: string[] = calculate.fbtReturn(fbtCall).warnings;
@@ -358,10 +301,6 @@ const fbtYearText: string = calculate.fbtReturn(fbtCall).year;
 const fbtVaried: boolean = calculate.fbtInstalment({ year_ended: 2027, quarter: 1, ato_instalment: '1000.00' }).varied;
 // @ts-expect-error The quarter is a number from 1 to 4.
 const fbtQuarter: string = calculate.fbtInstalment({ year_ended: 2027, quarter: 1, ato_instalment: '1000.00' }).quarter;
-void fbtWarnings;
-void fbtYearText;
-void fbtVaried;
-void fbtQuarter;
 const leaseTerms = { payment: '1000', payments: '60', frequency: 'monthly', timing: 'arrears', rate: '7.5', start: '2026-07-01', residual: '0',
   prepaid: '0', incentives: '0', direct: '500', restoration: '0', ownership: 'no', life: '' } as const;
 const leaseLiability: number = calculate.lease(leaseTerms).liability;
@@ -373,16 +312,12 @@ const leasePurchase = { price: '50000', gst: 'credit', hpRate: '7.5', life: '8',
 const leaseNet: number = calculate.leaseComparison(leaseTerms, leasePurchase).hirePurchase.net;
 // @ts-expect-error GST is charged and claimed, charged and not claimed, or not charged.
 calculate.leaseComparison(leaseTerms, { ...leasePurchase, gst: 'partly' });
-void leaseLiability;
-void leaseNet;
 const ftcInput = { year: '2026-27', lines: [{ fuel: 'diesel', use: 'other_business', acquired: '2026-09-15', quantity: '2000' }] };
 const ftcTotal: number = calculate.fuelTaxCredits(ftcInput).total;
 // @ts-expect-error The income year is a string such as '2026-27', as the form's select gives it.
 calculate.fuelTaxCredits({ ...ftcInput, year: 2026 });
 // @ts-expect-error Label 7D is whole dollars as a number, not text.
 const ftcLabel: string = calculate.fuelTaxCredits(ftcInput).label7d;
-void ftcTotal;
-void ftcLabel;
 const poolInput = { year: '2025-26', opening_pool_balance: '100000.00', additions: '28000.00', cost_additions: '0', termination_values: '8000.00' };
 const poolDeduction: number = calculate.smallBusinessPool(poolInput).deduction;
 // @ts-expect-error The income year is a string such as '2025-26', as the form's select gives it.
@@ -392,24 +327,18 @@ const poolThreshold: string = calculate.smallBusinessPool(poolInput).threshold;
 // @ts-expect-error Whether the part was used in the 4% manner is a boolean, not text.
 calculate.capitalWorks({ year: '2025-26', construction_expenditure: '1', construction_start: '2000-01-01', four_percent_manner: 'no',
   days_used: 365, taxable_use: '1', undeducted_construction_expenditure: '1' });
-void poolDeduction;
-void poolThreshold;
 const lctInput = { year: '2026-27', lines: [{ kind: 'sale', luxury_car_tax_value: '88000', fuel_consumption_litres_per_100km: null }] };
 const lctOnSales: number = calculate.luxuryCarTax(lctInput).onSales;
 // @ts-expect-error The tax period's year is a string such as '2026-27', as the form's select gives it.
 calculate.luxuryCarTax({ ...lctInput, year: 2026 });
 // @ts-expect-error Label 1E is whole dollars as a number, not text.
 const lctLabel: string = calculate.luxuryCarTax(lctInput).label1e;
-void lctOnSales;
-void lctLabel;
 const fhogInput = { place: 'AU-NSW', date: '2026-08-01', home: 'bought', value: '600000', facts: { person: true, citizen: true, first: true, residence: true } };
 const fhogGrant: number = calculate.firstHomeOwnerGrant(fhogInput).grant;
 // @ts-expect-error The value is whole dollars as the form's text, not a number.
 calculate.firstHomeOwnerGrant({ ...fhogInput, value: 600000 });
 // @ts-expect-error The cap reads as text, such as 'up to $600,000'.
 const fhogCap: number = calculate.firstHomeOwnerGrant(fhogInput).cap;
-void fhogGrant;
-void fhogCap;
 const sbtInput = { benefit: '11000', interest_value: '11000', interest_tax_free_component: '1000', untaxed_element: '0', recipient: 'member',
   payment_date: '2022-10-01', date_of_birth: '1972-05-01', terminal_medical_condition: false, disability_superannuation_benefit: false,
   year: '2022-23', scope_confirmed: true };
@@ -418,25 +347,18 @@ const sbtMaximum: number = calculate.superBenefitTax(sbtInput).maximumTax;
 const sbtText: string = calculate.superBenefitTax(sbtInput).maximumTax;
 // @ts-expect-error Each part's ceiling rate is a percentage number.
 const sbtRate: string = calculate.superBenefitTax(sbtInput).parts[0].rate;
-void sbtMaximum;
-void sbtText;
-void sbtRate;
 const wetInput = { year: '2026-27', dealings: [{ kind: 'wholesale_sale', price_excluding_wet_and_gst: '120.00' }] };
 const wetLabel: number = calculate.wineEqualisationTax(wetInput).label1c;
 // @ts-expect-error The year is a financial year string, not a number.
 calculate.wineEqualisationTax({ ...wetInput, year: 2027 });
 // @ts-expect-error The cap is a number of dollars, not a string.
 const wetCap: string = calculate.wineEqualisationTax(wetInput).cap;
-void wetLabel;
 const rentalInput = { year: '2025-26', ownership_share: '1', acquired: '2020-07-01', disposed: null, days_available: 365,
   section_26_50_applies: false, income: {}, expenses: {}, rental_only_expenses: {}, loans: [], borrowing_expenses: '0',
   capital_works: [], depreciating_assets: [] };
 const rentalNet: number = calculate.rentalProperty(rentalInput).netRent;
 // @ts-expect-error The net rent is a number of dollars, not a string.
 const rentalText: string = calculate.rentalProperty(rentalInput).netRent;
-void rentalNet;
-void rentalText;
-void wetCap;
 const leavePay = { annual: '0', loading: '0', longService: '22020', accrualStart: '1977-01-01', reason: 'normal', annualBefore1993: '',
   loadingBefore1993: '', lslBefore1978: '780', lsl1978To1993: '6420', payee: 'tfn', earnings: '1155', period: 'week' } as const;
 const leaveWithheld: number = calculate.unusedLeave(leavePay).withholding;
@@ -447,8 +369,6 @@ calculate.unusedLeave({ ...leavePay, annual: 0 });
 calculate.unusedLeave({ ...leavePay, reason: 'death' });
 // @ts-expect-error A working holiday maker is not a payee choice: Schedule 15 covers them.
 calculate.unusedLeave({ ...leavePay, payee: 'working-holiday-maker' });
-void leaveWithheld;
-void leaveType;
 const frankingInput = { year: '2025-26', entity: 'public', rate: '30', opening: '10000', rdForward: '0', lastBenchmark: '', periodsSince: '',
   determination: false, taxBefore: '', offsetForward: '', earlierLiability: '',
   events: [{ date: '2025-10-28', type: 'payg_instalment', amount: '125000', rdPart: '' }],
@@ -459,15 +379,11 @@ const frankingCode: 'F' | 'P' | null = calculate.frankingAccount(frankingInput).
 calculate.frankingAccount({ ...frankingInput, entity: 'trust' });
 // @ts-expect-error Money is a decimal string, as the form passes it.
 calculate.frankingAccount({ ...frankingInput, opening: 10000 });
-void frankingOffset;
-void frankingCode;
 const borrowInput = { year: '2024-25', loans: [{ borrowing_expenses: '1600.00', loan_start: '2020-07-03', loan_term_end: '2045-07-02',
   repaid_on: null, income_use: '1', section_26_50_applies: false }] };
 const borrowDeduction: number = calculate.borrowingSchedule(borrowInput).deduction;
 // @ts-expect-error The rows hold whole cents as bigint, not dollars.
 const borrowRemaining: number = calculate.borrowingSchedule(borrowInput).loans[0].rows[0].remaining;
-void borrowDeduction;
-void borrowRemaining;
 const premiumInput = { place: 'AU-SA', wages: '450000', rate: '2', apprentice: '0', actual: '', group: 'no', dust: '', reward: '0',
   vicEmployer: 'new', days: '365', buyout: 'no', qldStart: 'q1', firstYear: 'no', claims: '0' } as const;
 const premiumTotal: number = calculate.workersCompensation(premiumInput).total;
@@ -477,7 +393,6 @@ calculate.workersCompensation({ ...premiumInput, place: 'SA' });
 calculate.workersCompensation({ ...premiumInput, wages: 450000 });
 // @ts-expect-error The Queensland start is one of the form's 5 choices.
 calculate.workersCompensation({ ...premiumInput, qldStart: 'q5' });
-void premiumTotal;
 const asicLate = calculate.asicFee({ fee: 'late-review-payment', due: '2026-09-15', received: '2026-10-15' });
 const asicAmount: number = asicLate.amount;
 // @ts-expect-error The fee is one of the page's fee types.
@@ -486,16 +401,12 @@ calculate.asicFee({ fee: 'late-payment' });
 calculate.asicFee({ fee: 'late-lodgement', due: 20260915, received: '2026-10-15' });
 // @ts-expect-error The tier is a phrase or null, not a number.
 const asicTier: number = asicLate.tier;
-void asicAmount;
-void asicTier;
 const atoInput = { question: 'gic', year: '2025-26', amount: '10000', due_date: '2025-11-21', to: '2026-06-30' };
 const atoYear: string = calculate.atoPenaltiesInterest(atoInput).year;
 // @ts-expect-error The year is a financial year string, not a number.
 calculate.atoPenaltiesInterest({ ...atoInput, year: 2026 });
 // @ts-expect-error Warnings are sentences, not numbers.
 const atoWarnings: number[] = calculate.atoPenaltiesInterest(atoInput).warnings;
-void atoYear;
-void atoWarnings;
 const rdInput = { notional_deductions: '100000.00', rsp_crc_expenditure: '0', aggregated_turnover: '1000000', exempt_entity_controlled: false,
   base_rate_entity: true, total_expenses: '0', recoupment_clawback: '0', feedstock_revenue: '0', feedstock_expenditure: '0',
   present_year_base_rate_entity: true, year: '2025-26', scope_confirmed: true };
@@ -505,17 +416,10 @@ const statementS: string = calculate.companyTaxStatement({ financial_year: 2027 
 const frcgwPayable: string = calculate.foreignResidentWithholding({}).amounts.amount_payable;
 const partnershipNet: string = calculate.partnershipNetIncome({}).net_income;
 const trustDeductible: boolean | null = calculate.trustLossTests({}).deductible;
-void frcgwPayable;
-void partnershipNet;
-void trustDeductible;
 // @ts-expect-error An answer is a boolean, not 'yes'.
 calculate.rdTaxOffset({ ...rdInput, base_rate_entity: 'yes' });
 // @ts-expect-error The command's amounts are decimal text, not numbers.
 const rdAmounts: Record<string, number> = calculate.rdTaxOffset(rdInput).amounts;
-void rdOffset;
-void blackhole;
-void statementS;
-void rdAmounts;
 const ceInput = { year: '2026-27', hours: '38', salary: '100000', annualLeave: '4', otherLeave: '0', loading: '0', loadingQualifying: true,
   payrollRate: '0', payrollSuper: true, wcRate: '0', wcSuper: false, rate: '70', nonLabour: '0', expenses: '0', ownSuper: '0',
   gst: true, credits: true, individual: true, delegate: false, result: false, contractorPayroll: false, contractorWc: false,
@@ -528,8 +432,6 @@ void calculate.cgtParcels({}).method;
 calculate.contractorEmployee({ ...ceInput, delegate: 'no' });
 // @ts-expect-error Section 12(3)'s answer is a boolean.
 const ceSection: string = calculate.contractorEmployee(ceInput).section12;
-void ceCost;
-void ceSection;
 const ABR_EXAMPLE = '51 824 753 556';
 const invoiceInput = { issuer: 'supplier', supplier_name: 'Example Stationery Pty Ltd', supplier_business_number: ABR_EXAMPLE, issued: '2026-11-26',
   prices: 'inclusive', rounding: 'invoice', lines: [{ description: 'Pens', quantity: '20', unit_price: '1.10', treatment: 'taxable' }] };
@@ -538,8 +440,6 @@ const invoiceGst: number = calculate.taxInvoice(invoiceInput).gst;
 calculate.taxInvoice({ ...invoiceInput, lines: [{ description: 'Pens', quantity: 20, unit_price: '1.10', treatment: 'taxable' }] });
 // @ts-expect-error The check digit test returns an outcome and the formatted number, not a boolean.
 const abnPasses: boolean = calculate.abnCheck('51 824 753 556');
-void invoiceGst;
-void abnPasses;
 const trustInput = { other_trust_income: '80000', other_net_income: '80000', franked_distributions: '0', franking_credits: '0', franked_deductions: '0',
   capital_gain: '0', capital_gain_remaining: '0', capital_gain_concessions: 'none', capital_gain_trust_income: '0',
   beneficiaries: [{ name: 'Lucy', kind: 'individual', present_entitlement: '80000', capital_gain_entitled: '0', franked_entitled: '0' }] };
@@ -548,8 +448,6 @@ const trustTax: number = calculate.trustStreaming(trustInput).trustee.tax;
 calculate.trustStreaming({ ...trustInput, other_trust_income: 80000 });
 // @ts-expect-error The trustee's provision is text or null, not a number.
 const trustProvision: number = calculate.trustStreaming(trustInput).trustee.provision;
-void trustTax;
-void trustProvision;
 const erStatus: string = calculate.endorsementReview('dgr_whole', { abn_current: true }).status;
 // @ts-expect-error The worksheet is one of the 3 named.
 calculate.endorsementReview('dgr', {});
@@ -560,18 +458,12 @@ const idValid: boolean = calculate.identifierCheck('abn', ['51', '824', '753', '
 const idRegistered: true = calculate.identifierCheck('acn', '004 085 616').abrRegistrationEstablished;
 // @ts-expect-error Only an ABN or an ACN.
 calculate.identifierCheck('tfn', ['004', '085', '616'].join(' '));
-void erStatus;
-void idValid;
-void idRegistered;
 const gstBdInput = { party: 'supplier', event: 'written_off', amount: '550.00', taxable_or_creditable: true, cash_basis: false,
   special_rule: 'none', attributed: true, year: '2025-26', scope_confirmed: true };
 const gstApplies: boolean = calculate.gstBadDebt(gstBdInput).applies;
 // @ts-expect-error The command's amounts are decimal text, not numbers.
 const gstAmounts: Record<string, number> = calculate.gstBadDebt(gstBdInput).amounts;
 const gstOutcome: string = calculate.gstAdjustment('bad-debt', gstBdInput).outcome;
-void gstApplies;
-void gstAmounts;
-void gstOutcome;
 const dtInput = { items: [{ label: 'Plant', class: 'asset', carrying_amount: '70000', tax_base: '50000', opening_carrying_amount: '0',
   opening_tax_base: '0' }], unused_tax_losses: '0', opening_unused_tax_losses: '0', unrecognised_deductible: '0', opening_unrecognised_deductible: '0',
   unrecognised_used: '0', accounting_profit: '100000', non_deductible_expenses: '0', non_assessable_income: '0', taxable_income: '100000',
@@ -580,8 +472,6 @@ const dtInput = { items: [{ label: 'Plant', class: 'asset', carrying_amount: '70
 const dtExpense: number = calculate.deferredTax(dtInput).incomeTaxExpense;
 // @ts-expect-error The command's amounts are decimal text, not numbers.
 const dtAmounts: Record<string, number> = calculate.deferredTax(dtInput).amounts;
-void dtExpense;
-void dtAmounts;
 const individualSet = individualTaxTools(individualEngines);
 void individualSet['study-loan'].execute({ incomeYear: '2026-27', taxableIncome: 86380 });
 void individualSet['concessional-catch-up'].execute({ incomeYear: '2024-25', totalSuperBalance: '450000',
@@ -688,9 +578,6 @@ void businessSet['vic-property-taxes'].execute({ tax: 'commercial_industrial', t
 const motorDuty: string = calculate.motorVehicleDuty({}).amounts.duty;
 const insuranceDutyShown: number = calculate.insuranceDuty({}).duty;
 const vicTotal: number = calculate.vicPropertyTaxes({}).total;
-void motorDuty;
-void insuranceDutyShown;
-void vicTotal;
 void businessSet['gst-adjustments'].execute({ worksheet: 'going-concern', year: '2025-26', forConsideration: true, recipientRegistration: 'registered', writtenAgreement: 'on_or_before_supply_day', allThingsNecessary: true, carriedOnUntilSupply: true });
 void businessSet['smsf-tax'].execute({ incomeYear: '2025-26', unsegregatedIncome: '120000', exemptProportion: '0.25' });
 void businessSet['smsf-member-allocation'].execute({ incomeYear: '2025-26', accounts: [{ label: 'Member A', kind: 'accumulation', openingBalance: '100000' }], netEarnings: '5000', incomeTax: '750' });
@@ -699,8 +586,6 @@ void businessSet['crypto-cgt'].execute({ incomeYear: '2025-26', entity: 'individ
 const cryptoNet: number = calculate.cryptoCgt({}).netCapitalGain;
 // @ts-expect-error A crypto CGT match's capital gain is decimal text, not a number.
 const cryptoMatchGain: number = calculate.cryptoCgt({}).matches[0].capital_gain;
-void cryptoNet;
-void cryptoMatchGain;
 void businessSet.prepayments.execute({ incomeYear: '2025-26', taxpayer: 'other', expenditure: '24000', incurred: '2026-03-01', serviceStart: '2026-03-01', serviceEnd: '2027-02-28' });
 void businessSet['alcohol-excise'].execute({ financialYear: '2026-27', lines: [{ date: '2026-09-01', product: 'spirit', volumeLitres: '1', strengthPercent: '40' }] });
 const smsfDue: string = calculate.smsfTax({}).amounts.amount_due_or_refundable ?? '';
@@ -709,11 +594,6 @@ const prepaidNow: number = calculate.prepayments({}).deductionNow;
 const exciseNet: number = calculate.alcoholExcise({}).netDuty;
 // @ts-expect-error A trading stock item's value is decimal text, not a number.
 const stockItemValue: number = calculate.tradingStock({}).items[0].value;
-void smsfDue;
-void stockClosing;
-void prepaidNow;
-void exciseNet;
-void stockItemValue;
 void businessSet['deferred-tax'].execute({ incomeYear: '2025-26', items: [{ label: 'Plant', class: 'asset', carryingAmount: '70000', taxBase: '50000', openingCarryingAmount: '0', openingTaxBase: '0' }], accountingProfit: '100000', taxableIncome: '100000' });
 void businessSet['payday-cashflow'].execute({ quarter: '1', payCycle: 'fortnightly', firstPayday: '2026-07-02', earningsPerPayday: '10000' });
 void businessSet['trust-streaming'].execute({ otherTrustIncome: '80000', otherNetIncome: '80000', beneficiaries: [{ kind: 'individual', presentEntitlement: '80000' }] });
@@ -737,27 +617,20 @@ const coSuper: number = calculate.casualOvertime(coInput).superGuarantee;
 calculate.casualOvertime({ ...coInput, lines: [{ hours: '3', percent: '175', overtime: 'overtime' }] });
 // @ts-expect-error Rates and hours are decimal text, not numbers.
 calculate.casualOvertime({ ...coInput, base_rate: 30 });
-void coSuper;
 const roOut = calculate.cgtRollover({ rollover: 'marriage_breakdown', year: '2025-26', scope_confirmed: true,
   facts: { transferor: 'individual', event: 'A1', event_date: '2025-11-03', basis: 'court_order', trading_stock: false,
     transferor_acquired: '2012-05-14', cost_base: '10000.00', reduced_cost_base: '10000.00', asset_class: 'ordinary' } });
 const roCost: string = roOut.amounts.cost_base;
 // @ts-expect-error cgtRollover requires rollover, facts, year and scope_confirmed.
 calculate.cgtRollover({ rollover: 'marriage_breakdown' });
-void roCost;
 void businessSet['cgt-rollover'].execute({ rollover: 'marriage_breakdown', year: '2025-26',
   facts: { transferor: 'individual', event: 'A1', eventDate: '2025-11-03', basis: 'court_order', tradingStock: false,
     transferorAcquired: '2012-05-14', costBase: '10000.00', reducedCostBase: '10000.00', assetClass: 'ordinary' } });
 const nrwWithheld: string = calculate.nonResidentWithholding({}).amounts.withholding;
-void nrwWithheld;
 const esicOffset: string = calculate.esic({}).amounts.tax_offset;
 const esicMet: boolean | null = calculate.esic({}).tests[0].met;
 const rvfFee: string = calculate.residentialVacancyFee({}).amounts.vacancy_fee_payable;
-void esicOffset;
-void esicMet;
-void rvfFee;
 const plslLevy: string = calculate.portableLslLevy({}).amounts.levy;
-void plslLevy;
 void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
 // @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
 lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
@@ -778,7 +651,6 @@ const ftbFlat: string = calculate.ftbPartBAmounts(ftbInput).maximum_rate;
 const ftbUi = calculate.ftbPartBResult((name) => (({ age: '4', relationship: 'single', income: '80000', 'income-support': 'no',
   grandparent: 'no', 'energy-supplement': 'no', 'whole-year': 'yes', 'no-plp': 'yes', 'general-method': 'yes',
   year: '2026-27' } as Record<string, string>)[name] ?? ''), (v) => `$${v}`);
-void [ftbOut, ftbFlat, ftbUi];
 void businessSet['ftb-part-b'].execute({
   year: '2026-27',
   relationship: 'single',
@@ -810,8 +682,6 @@ const hgLvr: string = calculate.homeGuarantee({
 }).loan_to_value_ratio;
 // @ts-expect-error loan_to_value_ratio is decimal text, not a number.
 const hgLvrNum: number = calculate.homeGuarantee({}).loan_to_value_ratio;
-void hgLvr;
-void hgLvrNum;
 
 const s10 = { ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }), ...foreignPensionTools({ FOREIGN_PENSION_YEARS, foreignPensionUpp }),
   ...scholarshipTools({ SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONWEALTH_PAYMENTS, scholarshipExemption }), ...crystallisationTools({ superCrystallisation }) };
@@ -836,11 +706,8 @@ void businessSet['thin-capitalisation-financial-adi'].execute({
 const tcFinDisallowed: number = calculate.thinCapitalisationFinancialAdi({}).amounts.total_disallowed_amount;
 // @ts-expect-error A boundary exemption indicator is a boolean flag, not text.
 const tcFinExempt: string = calculate.thinCapitalisationFinancialAdiAmounts({}).exempt;
-void tcFinDisallowed;
-void tcFinExempt;
 void businessSet['jobseeker-payment'].execute({ date: '2026-10-01', situation: 'single', pharmaceuticalAllowance: false, ordinaryIncome: '400', partner: 'none', partnerIncome: '0', scopeConfirmed: true });
 const jsPaid: string = calculate.jobseekerPayment({ date: '2026-10-01', situation: 'single', pharmaceutical_allowance: false, ordinary_income: '400', partner: 'none', partner_income: '0', facts: { qualified: true }, year: '2026-27', scope_confirmed: true }).rate;
-void jsPaid;
 
 const rentRate: string = calculate.rentAssistance({
   date: '2026-10-01', situation: 'single', fortnightly_rent: '400.00',
@@ -849,6 +716,5 @@ const rentRate: string = calculate.rentAssistance({
 }).rent_assistance;
 // @ts-expect-error Fortnightly rent must be passed to calculate.rentAssistance as a call object.
 calculate.rentAssistance(null);
-void rentRate;
 void businessSet['rent-assistance'].execute({ date: '2026-10-01', situation: 'single', fortnightlyRent: '400.00',
   rateCalculator: true, paysPrivateRent: true, noDependentChildren: true, partnerNotVeteran: true, scopeConfirmed: true });

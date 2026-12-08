@@ -20,17 +20,17 @@ base64 = "0.23.1"
 fancy-regex = "0.20.0"
 flate2 = { version = "1.1.10", default-features = false, features = ["zlib-rs"] }
 getrandom = "0.4.3"
-htmd = "0.6.1"
+htmd = "0.7.0"
 html5ever = "0.40.1"
 jiff = { version = "1.0.0", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
 markup5ever_rcdom = "0.40.1"
 num-bigint = "0.5.1"
 num-traits = "0.2.19"
-oxc_allocator = "0.160.0"
-oxc_codegen = "0.160.0"
-oxc_minifier = "0.160.0"
-oxc_parser = "0.160.0"
-oxc_span = "0.160.0"
+oxc_allocator = "0.161.0"
+oxc_codegen = "0.161.0"
+oxc_minifier = "0.161.0"
+oxc_parser = "0.161.0"
+oxc_span = "0.161.0"
 png = "0.18.1"
 regex = "1.13.1"
 roxmltree = "0.21.1"
@@ -45,7 +45,7 @@ url = "2.5.8"
 wuff = { version = "0.2.10", default-features = false, features = ["brotli"] }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
 
 # Tests only: proves the minified stylesheets parse to the same rules as the sources.
 [dev-dependencies]

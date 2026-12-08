@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { code } from './form-fields.mjs';
 import { DASP_YEARS, daspFormInput, daspTax } from '../assets/dasp-tax.mjs';
 import { civil, sbtFormInput, sbtInputsText, superBenefitTax } from '../assets/super-benefit-tax.mjs';
 import { superBenefitTaxResult } from '../assets/super-lump-sum.mjs';
@@ -34,14 +35,6 @@ const defaults = () => {
 const form = (change = {}) => {
   const fields = new Map([...defaults(), ...Object.entries(change)]);
   return (name) => fields.get(name) ?? '';
-};
-const code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
 };
 const withheld = (change) => superWithholding(swhFormInput(form({ calc: 'withholding', ...change }))).withholding;
 

@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { code } from './form-fields.mjs';
 import { LODGMENT_YEARS, lodgmentFormInput, lodgmentRequired, lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
 
 const fixture = createRequire(import.meta.url)('./lodgment-required-engine-differential.json');
@@ -16,14 +17,6 @@ const fixture = createRequire(import.meta.url)('./lodgment-required-engine-diffe
 const page = readFileSync('_includes/calculators/lodgment-required.html', 'utf8');
 const pick = (r) => ({ period: r.period ?? r.year, lodgment_required: r.lodgment_required, required_by: r.required_by,
   exceptions_applied: r.exceptions_applied, due_date: r.due_date, instrument: r.instrument, tests: r.tests, steps: r.steps });
-const code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
 const base = (year, taxable, extra = {}) => ({ residency: { status: 'whole_year' }, taxable_income: taxable, dividends_and_franking_credits: '0.00',
   under_18: null, triggers: [], study_loan: null, working_holiday_maker: null, listed_payment: null, sapto: null,
   child_support_parent: false, year, scope_confirmed: true, ...extra });

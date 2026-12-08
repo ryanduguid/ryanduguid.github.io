@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { code } from './form-fields.mjs';
 import { CHARGE_YEARS, RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
 import { TBA_YEARS, dayOf, decimalParts, dollarsText, transferBalance, yearLength } from '../assets/transfer-balance.mjs';
 import { excessFormInput, tbaFormInput, transferBalanceResult } from '../assets/transfer-balance-result.mjs';
@@ -18,14 +19,6 @@ const fixture = createRequire(import.meta.url)('./transfer-balance-engine-differ
 // Every runner (check_site, mutation-check and `node --test scripts/`) starts in the site's root.
 const page = readFileSync('_includes/calculators/transfer-balance.html', 'utf8');
 const aud = (v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
-const code = (run) => {
-  try {
-    run();
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
 const events = (list) => list.map(([date, kind, amount]) => ({ date, kind, amount }));
 const account = (list, to, liable = false) => transferBalance({ events: events(list), to, previously_liable: liable,
   year: `${Number(to.slice(0, 4)) - (Number(to.slice(5, 7)) < 7 ? 1 : 0)}-${String((Number(to.slice(0, 4)) + (Number(to.slice(5, 7)) < 7 ? 0 : 1)) % 100).padStart(2, '0')}`,
