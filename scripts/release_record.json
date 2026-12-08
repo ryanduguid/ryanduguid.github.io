@@ -64,7 +64,7 @@
         }
       ],
       "notes": [
-        "GitHub, PyPI and the MCP Registry list 0.14.0, verified on 30 November 2026. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
+        "GitHub, PyPI and the MCP Registry list 0.14.2, verified on 8 December 2026. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
         "0.6.0 adds GST coding review and BAS reconciliation through gst-review 0.1.0 and pins the Apache-2.0 releases of the payday, benchmark and Division 7A engines, which change no check, comparison or review.",
         "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.14.0 overview records the separately verified calculator requirements.",
         "0.7.0 adds lodgment due-date lookup through lodgment-calendar 0.1.0 and a bundled-data freshness report. Missing facts or recorded periods remain UNKNOWN.",
@@ -75,7 +75,8 @@
         "0.11.0 advertises 66 calculator worksheet kinds with calculators 1.1.0, verifies the calculator executable by SHA-256 and pins lodgment-calendar 0.2.0.",
         "0.12.0 advertises 102 calculator worksheet kinds with calculators 1.2.0, moves to AGPL-3.0-or-later and is published as latest on the official MCP Registry.",
         "0.13.0 advertises 148 calculator worksheet kinds with calculators 1.4.0 and adds find_citing_provisions and itr_label for 29 tools. It was published to the official MCP Registry. Engine pins other than the calculators are unchanged.",
-        "0.14.0 advertises 179 worksheet kinds with calculators 2.0.0, including the franking account rollover correction. Other engine pins are unchanged."
+        "0.14.0 advertises 179 worksheet kinds with calculators 2.0.0, including the franking account rollover correction. Other engine pins are unchanged.",
+        "0.14.2 advertises 179 worksheet kinds with calculators 2.0.0 and adds optional PII-free JSONL audit logging, raw-TFN and BSB leak guards, and prompt safety tags. Other engine pins are unchanged."
       ]
     },
     "ozzit": {
