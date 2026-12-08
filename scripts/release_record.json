@@ -20,10 +20,10 @@
       "application_path": "apps/aus-accounting-mcp",
       "registry_identity": "io.github.ryanduguid/aus-accounting",
       "published": {
-        "version": "0.14.0",
-        "released_utc": "2026-11-30T00:49:49Z",
-        "verified": "2026-11-30",
-        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0",
+        "version": "0.14.2",
+        "released_utc": "2026-12-07T23:39:47Z",
+        "verified": "2026-12-08",
+        "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2",
         "pypi_url": "https://pypi.org/project/aus-accounting-mcp/",
         "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest",
         "registry_status": "active, latest"
@@ -31,8 +31,8 @@
       "documented": {
         "page": "tools/australian-tax-ai-agents/index.html",
         "version": "0.9.0",
-        "visible_label": "Current release aus-accounting-mcp v0.14.0",
-        "software_version": "0.14.0",
+        "visible_label": "Current release aus-accounting-mcp v0.14.2",
+        "software_version": "0.14.2",
         "pinned_engines": {
           "payday-super-checker": "0.2.3",
           "ato-benchmark-compare": "0.2.2",

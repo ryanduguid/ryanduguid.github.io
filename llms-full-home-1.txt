@@ -85,9 +85,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Aus Accounting MCP v0.14.1 8 December 2026
-- Ozzit v3.11.0 5 December 2026
-- Subcontractor ledger skills for construction and mining v0.9.0 3 December 2026
+- Workpaper Review Gate v1.2.1 8 December 2026
+- Monthly Close Controls v1.3.0 8 December 2026
+- Aus Accounting MCP v0.14.2 8 December 2026
 
 ## Links
 
@@ -112,5 +112,4 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Aus Accounting MCP v0.14.1: https://duguid.com.au/tools/australian-tax-ai-agents/
-- Subcontractor ledger skills for construction and mining v0.9.0: https://duguid.com.au/tools/subcontractor-ledgers/
+- Aus Accounting MCP v0.14.2: https://duguid.com.au/tools/australian-tax-ai-agents/
