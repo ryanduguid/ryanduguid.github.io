@@ -1,13 +1,7 @@
-# Local git hooks. Install once with `pre-commit install`. Ruff and the Rust
-# hooks run the same commands as CI's lint job; CI also checks Python formatting.
-# The Rust hooks need `cargo` on PATH; rustup installs the toolchain pinned in
-# scripts/rust-toolchain.toml on first use.
+# Local git hooks. Install once with `pre-commit install`. The Rust hooks run
+# the same commands as CI's lint job and need `cargo` on PATH; rustup installs
+# the toolchain pinned in scripts/rust-toolchain.toml on first use.
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.8
-    hooks:
-      - id: ruff
-
   - repo: local
     hooks:
       - id: rustfmt

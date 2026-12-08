@@ -39,3 +39,14 @@ export const readCalculatorInclude = (name, read) => read(`_includes/calculators
 
 /** Money as the pages write it. @param {number} value */
 export const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+
+/** Run a calculation and return its refusal code, or `'computed'` when it succeeds.
+ * @param {() => unknown} run */
+export const code = (run) => {
+  try {
+    run();
+  } catch (error) {
+    return error.code;
+  }
+  return 'computed';
+};

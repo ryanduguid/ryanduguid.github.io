@@ -548,6 +548,7 @@ fn a_lookalike_host_credentials_or_an_empty_table_is_refused() {
 fn a_table_directory_without_a_csv_or_an_unreadable_rates_directory_fails() {
     let rates = tempfile::tempdir().unwrap();
     std::fs::create_dir(rates.path().join("car-limit")).unwrap();
+    std::fs::create_dir(rates.path().join("changelog")).unwrap();
     std::fs::create_dir(rates.path().join("register")).unwrap();
     assert_eq!(
         check_tables(rates.path(), today()).unwrap(),

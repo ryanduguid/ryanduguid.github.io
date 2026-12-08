@@ -17,9 +17,6 @@ source digests. `.github/workflows/checks.yml` runs the pinned linters first, th
 site checks:
 
 ```bash
-python -m pip install --require-hashes --requirement requirements-lint.txt
-python -m ruff check .
-python -m ruff format --check .
 cargo fmt --manifest-path scripts/Cargo.toml --check
 cargo clippy --manifest-path scripts/Cargo.toml --locked --all-targets -- -D warnings
 site-tools check_site
@@ -601,7 +598,7 @@ deliberately unfinished: it needs a recorder, and an observation marked complete
 needs its evidence, so it does not validate until a real round is recorded in it.
 A summary validates first and withholds every metric when any selected file fails.
 
-Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`; they run the pinned ruff check on staged files and `cargo fmt` and `cargo clippy` when the Rust site tools change, and the design contracts on the rendered site (`cargo test --locked --test design`, which builds the site with Bundler; without Bundler and the site's gems the rendered tests are skipped, not failed) before each push.
+Install the git hooks once with `python -m pip install "pre-commit==4.6.2" && pre-commit install --hook-type pre-commit --hook-type pre-push`; they run `cargo fmt` and `cargo clippy` when the Rust site tools change, and the design contracts on the rendered site (`cargo test --locked --test design`, which builds the site with Bundler; without Bundler and the site's gems the rendered tests are skipped, not failed) before each push.
 
 ## Pull requests
 

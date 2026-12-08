@@ -33,7 +33,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "a59ca3541e706b19617a6e959fc38cfc5f580668f77ece1528fd96bbf6bb73dd"
+      "3038ad8820cb2c650d9bc3a1a83a10cacd702af71770d9d759eee522c704942d"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "eda11fd53572ad4824c8855356971015aa113ff30379c7e324e3778a64193c96"
@@ -53,6 +53,9 @@
     "rates/cents-per-kilometre/index.html": [
       "8b22dbb513134443d5bfe93b0e82877afe568483a68f06ce6e9acc08dcf5a99f"
     ],
+    "rates/changelog/index.html": [
+      "1c8cb4410eec3a65d959a54f5eb8e31050cb1d9af8e0c8ff1c57ca152aae9a38"
+    ],
     "rates/div7a-benchmark-rate/index.html": [
       "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
     ],
@@ -63,7 +66,7 @@
       "e176b07ef887c056c08d98b843d5fc2bf21c371191d8643a7e8fb3dae8d9de3c"
     ],
     "rates/index.html": [
-      "9cfddc87fb9120ac75da5a06e505b0a649f2965de8d5e77576a3ab23fb3bec98"
+      "39b0dd02a5ea9564df9c2195bfca4185159a07111d4b2080ef59a0edc874c4a2"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -602,7 +605,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "6e2aef4902b9dd8fc81e538ece4ec554c55f551be093f2f76314ed8ed3fb5527"
+    "sitemap.xml": "84859a788cb731fed7573d17fff2eeb3dc186d113979000c5f0048795a305483"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -668,7 +671,7 @@
     "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7870,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7871,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
