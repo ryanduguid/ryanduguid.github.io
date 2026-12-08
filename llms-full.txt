@@ -867,7 +867,7 @@ Source: https://duguid.com.au/works-with/claude/
 
 # Works with Claude
 
-Give Claude a bounded accounting tool or a workflow to follow. Use the keyless hosted Streamable HTTP connector at https://duguid.com.au/mcp for public or non-confidential statutory checks, the local aus-accounting-mcp stdio server for confidential calculations, and released accounting skills for preparation in Claude Code.
+Use https://duguid.com.au/mcp for public stateless checks, local aus-accounting-mcp stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.
 
 Published 25 October 2026. Last reviewed 9 December 2026.
 
@@ -891,8 +891,8 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 
 - Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
 - Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
-- Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link. Sending the identical payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
-- Verify release metadata: confirm the response’s x-connector-release metadata (serve-until=2026-12-31); it serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
+- Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
+- Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2026-12-31); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
 
 ## Set up and try
 
@@ -913,7 +913,7 @@ Each layer has a distinct data boundary and responsibility. Scroll sideways on s
 Layer | Role | Data boundary
 Authorised ledger MCP or CSV export | Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s verified scopes and export controls.
 Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (7 tools, aus-accounting-connector/v0.1.0). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
-Local Australian engines (aus-accounting-mcp stdio) | Confidential calculations, benchmark checks, Payday Super timing and full worksheet runs on your machine. | Runs locally under practitioner device controls; check your Claude client’s cloud model policy before sharing outputs.
+Local Australian engines (aus-accounting-mcp stdio) | Benchmark checks, Payday Super timing and full worksheet runs executed on your machine. | The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.
 Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
 Accountant or registered practitioner | Independent verification, professional judgement, client advice and final approval. | Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.
 

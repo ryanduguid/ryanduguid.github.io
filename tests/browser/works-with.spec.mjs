@@ -49,12 +49,14 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#choose')).toContainText('until 31 December 2026 00:00 UTC (11 am AEDT)');
   await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
+  await expect(page.locator('#quickstart')).toContainText('arguments.facts');
   await expect(page.locator('#quickstart')).toContainText('calculate_tax_worksheet');
   await expect(page.locator('#quickstart')).toContainText('A$100.00');
   await expect(page.locator('#quickstart')).toContainText('A$1,000.00');
   await expect(page.locator('#quickstart')).toContainText('source link');
   await expect(page.locator('#quickstart')).toContainText('"year":"2026-27"');
   await expect(page.locator('#quickstart')).toContainText('validation refusal');
+  await expect(page.locator('#quickstart')).toContainText('direct HTTP inspection');
   await expect(page.locator('#quickstart')).toContainText('from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving');
   const fixtureText = await page.locator('#gst-quickstart-fixture').textContent();
   const fixture = JSON.parse(fixtureText ?? '{}');
@@ -68,6 +70,7 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#setup')).toContainText('manual pinned stdio setup');
   await expect(page.locator('#setup')).toContainText('not an MCPB bundle');
   await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export');
+  await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('This does not guarantee end-to-end local processing.');
   await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('TPB(GS) 55/2026');
   await page.getByRole('link', { name: 'installation guide', exact: true }).first().click();
   await expect(page).toHaveURL('/tools/australian-tax-ai-agents/#install');
@@ -116,6 +119,7 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
     const okPayload = JSON.parse((await okRes.json()).result.content[0].text);
     expect(okPayload.ok).toBe(true);
     expect(okPayload.amounts).toEqual({ gst: '100.00', exclusive: '1000.00', inclusive: '1100.00' });
+    expect(okPayload.sources).toContain('https://smallbusiness.taxsuperandyou.gov.au/goods-and-services-tax/fast-facts');
 
     const badRes = await request.post('https://duguid.com.au/mcp', {
       headers,

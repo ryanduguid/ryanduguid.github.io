@@ -58,7 +58,7 @@
           </ol>
         </nav>
         <h1>Works with Claude</h1>
-        <p class="short-answer">Give Claude a bounded accounting tool or a workflow to follow. Use the keyless hosted Streamable HTTP connector at <code>https://duguid.com.au/mcp</code> for public or non-confidential statutory checks, the local <code>aus-accounting-mcp</code> stdio server for confidential calculations, and released accounting skills for preparation in Claude Code.</p>
+        <p class="short-answer">Use <code>https://duguid.com.au/mcp</code> for public stateless checks, local <code>aus-accounting-mcp</code> stdio to run the engine on your machine (subject to your Claude client’s cloud model and data-handling policies) and released accounting skills in Claude Code.</p>
         <p class="page-meta">Published 25 October 2026. Last reviewed 9 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
@@ -87,8 +87,8 @@
             <ol>
               <li><strong>Add the remote connector:</strong> in Claude’s custom connector settings, add <code>https://duguid.com.au/mcp</code> (Streamable HTTP, no API key required).</li>
               <li><strong>Inspect scope first:</strong> ask Claude to call <code>describe_tax_worksheet</code> for kind <code>gst</code> and confirm the supported period, required inputs and caveats.</li>
-              <li><strong>Run the pinned fictional 2025-26 GST fixture:</strong> ask Claude to call <code>calculate_tax_worksheet</code> with <code id="gst-quickstart-fixture">{"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true}</code> and check that it returns GST <code>A$100.00</code>, GST-exclusive <code>A$1,000.00</code> and its ATO GST Fast Facts source link. Sending the identical payload with <code>"year":"2026-27"</code> returns a validation refusal rather than guessing an unsupported year.</li>
-              <li><strong>Verify release metadata:</strong> confirm the response’s <code>x-connector-release</code> metadata (<code>serve-until=2026-12-31</code>); it serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.</li>
+              <li><strong>Run the pinned fictional 2025-26 GST fixture:</strong> ask Claude to call <code>calculate_tax_worksheet</code> with the <code>facts</code> argument (<code>arguments.facts</code>) set to <code id="gst-quickstart-fixture">{"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true}</code> and check that it returns GST <code>A$100.00</code>, GST-exclusive <code>A$1,000.00</code> and its ATO GST Fast Facts source link (<code>sources</code>). Sending the identical <code>arguments.facts</code> payload with <code>"year":"2026-27"</code> returns a validation refusal rather than guessing an unsupported year.</li>
+              <li><strong>Verify release metadata:</strong> direct HTTP inspection or a diagnostic client can read the <code>x-connector-release</code> HTTP response header (<code>serve-until=2026-12-31</code>); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.</li>
             </ol>
           </section>
           <section id="setup">
@@ -111,7 +111,7 @@
                 <tbody>
                   <tr><th scope="row">Authorised ledger MCP or CSV export</th><td>Xero MCP configured with verified read-only scopes/tool access, or an authorised CSV export. Official Xero remote MCP can write when authorised, so being official does not make it read-only; CSV remains a first-class alternative with no live API token.</td><td>Operates only within the firm’s verified scopes and export controls.</td></tr>
                   <tr><th scope="row">Hosted Australian MCP (<code>https://duguid.com.au/mcp</code>)</th><td>Public statutory rates, dates and explicitly supported stateless calculations (7 tools, <code>aus-accounting-connector/v0.1.0</code>).</td><td>Public and non-confidential inputs only. Never send confidential client records or identifying numbers.</td></tr>
-                  <tr><th scope="row">Local Australian engines (<code>aus-accounting-mcp</code> stdio)</th><td>Confidential calculations, benchmark checks, Payday Super timing and full worksheet runs on your machine.</td><td>Runs locally under practitioner device controls; check your Claude client’s cloud model policy before sharing outputs.</td></tr>
+                  <tr><th scope="row">Local Australian engines (<code>aus-accounting-mcp</code> stdio)</th><td>Benchmark checks, Payday Super timing and full worksheet runs executed on your machine.</td><td>The calculation engine runs locally under practitioner device controls. This does not guarantee end-to-end local processing. Verify the Claude client’s model, data-handling, retention and tool-access policies before supplying confidential inputs, files, tool arguments or outputs.</td></tr>
                   <tr><th scope="row">Accounting review pipeline</th><td>Deterministic workpaper preparation, exception reports and readiness checks before manager review.</td><td>Local files only; writes draft workpapers outside version control and cannot post or lodge.</td></tr>
                   <tr><th scope="row">Accountant or registered practitioner</th><td>Independent verification, professional judgement, client advice and final approval.</td><td>Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.</td></tr>
                 </tbody>
