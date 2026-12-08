@@ -160,21 +160,21 @@ Return to Works with for the other supported software route.
 
 Source: https://duguid.com.au/works-with/claude/
 
-> Choose local accounting tools for Claude Code or Claude Desktop. Compare MCP and skills, prerequisites, data handling, first examples and review limits.
+> Connect Claude to Australian accounting tools: keyless hosted MCP at duguid.com.au/mcp, local aus-accounting-mcp stdio server and skills, with trust boundaries.
 
 # Works with Claude
 
-Give Claude a bounded accounting tool or a workflow to follow. Use Aus Accounting MCP for local calculations and released accounting skills for preparation in Claude Code.
+Give Claude a bounded accounting tool or a workflow to follow. Use the keyless hosted Streamable HTTP connector at https://duguid.com.au/mcp for public or non-confidential statutory checks, the local aus-accounting-mcp stdio server for confidential calculations, and released accounting skills for preparation in Claude Code.
 
-Published 25 October 2026. Last reviewed 8 December 2026.
+Published 25 October 2026. Last reviewed 9 December 2026.
 
 ## Choose a route
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client a local set of calculation and review tools, including ATO benchmark comparison, Payday Super timing and bounded tax worksheets. The current release is v0.14.2.
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. The current GitHub and PyPI release is v0.14.2; the official MCP Registry listing update is still pending and currently shows 0.14.0.
 
-For Claude’s web app or quick stateless checks without installing Python, a hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) is live at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve_until window through 31 December 2026. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released client integration guide shows the local configuration.
+For Claude’s web app or quick stateless checks without installing Python, a live hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) runs at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve_until window through 31 December 2026. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released v0.14.2 client integration guide shows the local configuration.
 
 ### Preparation through accounting skills
 
@@ -182,15 +182,37 @@ The released Australian Accounting Skills v0.10.0 gives Claude Code workflows fo
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
+## Hosted connection and verification quickstart
+
+Verify the live hosted connector with a fictional, non-confidential GST check before connecting any practice workflow. Never send confidential client records to the hosted endpoint.
+
+- Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
+- Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
+- Run a fictional GST calculation: ask Claude to call calculate_tax_worksheet with kind gst on a fictional GST-inclusive taxable supply of $1,100 and check that the tool returns $100 GST, $1,000 GST-exclusive value and its statutory citation.
+- Verify release metadata: confirm the response’s release metadata and serve_until window (through 31 December 2026); the endpoint refuses calls after that date rather than serving stale rates.
+
 ## Set up and try
 
 - For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-- For MCP in Claude Desktop: use the same Python and uv prerequisites with the local stdio configuration in the released README.
+- For MCP in Claude Desktop: use the same Python and uv prerequisites with the local stdio configuration in the released v0.14.2 README.
 - For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
 
 For a skills walkthrough, follow the released BAS preparation example. Check its required inputs and expected tie-outs before asking Claude Code to prepare a workpaper.
+
+## Pairing and trust boundaries
+
+Keep ledger access, public statutory checks, confidential calculations and practitioner sign-off in separate layers.
+
+Each layer has a distinct data boundary and responsibility. Scroll sideways on small screens.
+
+Layer | Role | Data boundary
+Authorised ledger MCP or CSV export | Read-only ledger access through an official Xero MCP connection or an exported CSV; CSV remains a first-class alternative with no live API token. | Operates only within the firm’s authorised ledger scope and export controls.
+Hosted Australian MCP (https://duguid.com.au/mcp) | Public statutory rates, dates and explicitly supported stateless calculations (7 tools, aus-accounting-connector/v0.1.0). | Public and non-confidential inputs only. Never send confidential client records or identifying numbers.
+Local Australian engines (aus-accounting-mcp stdio) | Confidential calculations, benchmark checks, Payday Super timing and full worksheet runs on your machine. | Runs locally under practitioner device controls; check your Claude client’s cloud model policy before sharing outputs.
+Accounting review pipeline | Deterministic workpaper preparation, exception reports and readiness checks before manager review. | Local files only; writes draft workpapers outside version control and cannot post or lodge.
+Accountant or registered practitioner | Independent verification, professional judgement, client advice and final approval. | Retains sole responsibility for competence, supervision and sign-off under TPB(GS) 55/2026.
 
 ## Read and write access
 
@@ -218,7 +240,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - aus-accounting-connector/v0.1.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0
-- released client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.6.0/apps/aus-accounting-mcp/README.md#client-integration
+- released v0.14.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install

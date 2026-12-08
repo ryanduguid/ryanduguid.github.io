@@ -10,11 +10,15 @@ test('software guides reflow and access tables can scroll at narrow widths', asy
       await page.goto(route);
       await expect(page.locator('h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${route} at ${width}px`).toBeLessThanOrEqual(1);
-      const table = page.locator('.table-scroll');
-      if (width < 768 && await table.count()) {
-        await table.focus();
-        await table.press('ArrowRight');
-        await expect.poll(() => table.evaluate(el => el.scrollLeft), { message: `${route} table scrolls with the keyboard` }).toBeGreaterThan(0);
+      const tables = page.locator('.table-scroll');
+      const count = await tables.count();
+      if (width < 768) {
+        for (let i = 0; i < count; i += 1) {
+          const table = tables.nth(i);
+          await table.focus();
+          await table.press('ArrowRight');
+          await expect.poll(() => table.evaluate(el => el.scrollLeft), { message: `${route} table ${i + 1} scrolls with the keyboard` }).toBeGreaterThan(0);
+        }
       }
     }
   }
@@ -44,6 +48,8 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#choose')).toContainText('https://duguid.com.au/mcp');
   await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
+  await expect(page.locator('#quickstart')).toContainText('calculate_tax_worksheet');
+  await expect(page.getByRole('region', { name: 'Claude accounting pairing and trust boundaries' })).toContainText('TPB(GS) 55/2026');
   await page.getByRole('link', { name: 'installation guide', exact: true }).first().click();
   await expect(page).toHaveURL('/tools/australian-tax-ai-agents/#install');
   await page.locator('label[for="adopt-claude"]').click();
