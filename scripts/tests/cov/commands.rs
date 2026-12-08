@@ -348,9 +348,9 @@ fn agent_skills_covers_manifest_validation_failure_branches_and_happy_path() {
         r#"{
           "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
           "format": "duguid.com.au/agent-skills-index/1",
-          "note": "Read on 5 November 2026, v0.4.0 was the latest release under Apache-2.0, the licence declared here, so it is pinned",
+          "note": "Read on 8 December 2026, v0.10.0 was the latest release under Apache-2.0, the licence declared here, so it is pinned",
           "source": {
-            "release": "v0.4.0",
+            "release": "v0.10.0",
             "license": "Apache-2.0",
             "commit": "0123456789abcdef0123456789abcdef01234567",
             "install": ["wrong"]

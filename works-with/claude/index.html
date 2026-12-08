@@ -59,7 +59,7 @@
         </nav>
         <h1>Works with Claude</h1>
         <p class="short-answer">Give Claude a bounded accounting tool or a workflow to follow. Use Aus Accounting MCP for local calculations and released accounting skills for preparation in Claude Code.</p>
-        <p class="page-meta">Published 25 October 2026. Last reviewed 25 October 2026.</p>
+        <p class="page-meta">Published 25 October 2026. Last reviewed 8 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
@@ -74,7 +74,7 @@
             <h2>Choose a route</h2>
             <h3>Calculations through Aus Accounting MCP</h3>
             <p><a href="/tools/australian-tax-ai-agents/">Aus Accounting MCP</a> gives a compatible Claude client a local set of calculation and review tools, including ATO benchmark comparison, Payday Super timing and bounded tax worksheets. The current release is <a href="{{ mcp.url }}">v{{ mcp.version }}</a>.</p>
-            <p>Use Claude Code or Claude Desktop with a local stdio server. This server has no hosted endpoint that you can paste into Claude’s web app. The <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.6.0/apps/aus-accounting-mcp/README.md#client-integration">released client integration guide</a> shows the local configuration.</p>
+            <p>For Claude’s web app or quick stateless checks without installing Python, a hosted Streamable HTTP connector (<a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0">aus-accounting-connector/v0.1.0</a>) is live at <code>https://duguid.com.au/mcp</code> with 7 stateless tools, keyless access and a <code>serve_until</code> window through 31 December 2026. For the full local tool set (<code>aus-accounting-mcp</code> v{{ mcp.version }}), run the local stdio server in Claude Code or Claude Desktop; the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.6.0/apps/aus-accounting-mcp/README.md#client-integration">released client integration guide</a> shows the local configuration.</p>
             <h3>Preparation through accounting skills</h3>
             <p>The released <a href="{{ skills.url }}">Australian Accounting Skills v{{ skills.version }}</a> gives Claude Code workflows for preparing and checking workpapers. The <a href="/tools/subcontractor-ledgers/">subcontract ledger guide</a> covers progress claims, retentions and WIP preparation.</p>
             <p>Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.</p>
@@ -128,7 +128,7 @@
       "description": "Choose local accounting tools for Claude Code or Claude Desktop. Compare MCP and skills, prerequisites, data handling, first examples and review limits.",
       "inLanguage": "en-AU",
       "datePublished": "2026-10-25",
-      "dateModified": "2026-10-25",
+      "dateModified": "2026-12-08",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
