@@ -86,8 +86,8 @@ Browse reproducible evaluations Set up AI tools
 ### Latest tool releases
 
 - Workpaper Review Gate v1.2.1 8 December 2026
+- Subcontractor ledger skills for construction and mining v0.10.0 8 December 2026
 - Monthly Close Controls v1.3.0 8 December 2026
-- Aus Accounting MCP v0.14.2 8 December 2026
 
 ## Links
 
@@ -112,7 +112,7 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Aus Accounting MCP v0.14.2: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Subcontractor ledger skills for construction and mining v0.10.0: https://duguid.com.au/tools/subcontractor-ledgers/
 
 ---
 
@@ -869,7 +869,7 @@ Source: https://duguid.com.au/works-with/claude/
 
 Give Claude a bounded accounting tool or a workflow to follow. Use Aus Accounting MCP for local calculations and released accounting skills for preparation in Claude Code.
 
-Published 25 October 2026. Last reviewed 25 October 2026.
+Published 25 October 2026. Last reviewed 8 December 2026.
 
 ## Choose a route
 
@@ -877,11 +877,11 @@ Published 25 October 2026. Last reviewed 25 October 2026.
 
 Aus Accounting MCP gives a compatible Claude client a local set of calculation and review tools, including ATO benchmark comparison, Payday Super timing and bounded tax worksheets. The current release is v0.14.2.
 
-Use Claude Code or Claude Desktop with a local stdio server. This server has no hosted endpoint that you can paste into Claude’s web app. The released client integration guide shows the local configuration.
+For Claude’s web app or quick stateless checks without installing Python, a hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) is live at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve_until window through 31 December 2026. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released client integration guide shows the local configuration.
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.9.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.10.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -920,8 +920,9 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
+- aus-accounting-connector/v0.1.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0
 - released client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.6.0/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
+- Australian Accounting Skills v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
@@ -5649,7 +5650,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.9.0, 3 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 4 December 2026.
+Current release australian-accounting-skills v0.10.0, 8 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 4 December 2026.
 
 Delivery
 
@@ -5735,13 +5736,14 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
+- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - Apache License 2.0 for v0.4.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.4.0/LICENSE
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
@@ -6143,7 +6145,7 @@ The transcript’s first line shows the source-checkout command, uv run --locked
 
 ## Adopt
 
-The current published release is aus-accounting-mcp/v0.14.2, published on 8 December 2026. GitHub, PyPI and the MCP Registry all list 0.14.2. With calculator release 2.0.0, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0; the v0.9.0 release history and v0.2.8 demonstration are preserved below.
+The current published release is aus-accounting-mcp/v0.14.2, published on 8 December 2026. GitHub and PyPI list 0.14.2; the MCP Registry still lists 0.14.0. With calculator release 2.0.0, the server exposes 179 worksheet kinds. Read aus-accounting://scope for each worksheet’s periods, scope and required inputs. The v0.12.0 release served 102 worksheet kinds with calculators 1.2.0 and v0.11.0 served 66 with calculators 1.1.0; the v0.9.0 release history and v0.2.8 demonstration are preserved below.
 
 Each route runs its own server and calculators versions:
 
@@ -6363,7 +6365,7 @@ NOT_READY, then READY (release v1.2.1)
 Incomplete pack | Corrected pack
 NOT_READY | READY
 3 findings | 0 findings
-1 controls not run | 2 controls not run
+1 control not run | 2 controls not run
 Fixtures, findings.csv | Fixtures, cover sheet
 
 PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.
@@ -6739,6 +6741,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+8 December 2026 | Subcontract ledger skills | v0.10.0
 8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
 8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
 8 December 2026 | Workpaper Review Gate | review-ready-gate/v1.2.1
@@ -6905,6 +6908,7 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
 - review-ready-gate/v1.2.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.2.1
@@ -23517,7 +23521,7 @@ To reproduce the additional sensitivity rows, run the same command with --delay-
 
 ## Provenance and verification
 
-- Source. OzFPA at commit 386c7ff. That captured commit identifies the example and its assumptions. The current GitHub release is OzFPA v0.10.0.
+- Source. OzFPA at commit 386c7ff. That captured commit identifies the example and its assumptions. The current GitHub release is OzFPA v0.11.0.
 - Distributed workbook. SHA-256 b150de6281fccb6dcb1d221c034b047eb610ad4064972c5d9ac9fca8916b8463, 23,506 bytes. Its model and all 6 input files match the captured source after normalising line endings.
 - Formula check. A fresh check on 11 September 2026 passed all 21 monthly workbook lines against the Python model, and the repository’s offline suite passed.
 - Native Excel record. The file distributed here is the exact workbook from the original native check, dated 11 September 2026, which exercised 116 cells and 13 chart values per case at 0, 45 and 100-day delays, plus invalid input bounds, formula errors and save-and-reopen behaviour. That record covers this artefact and that scenario control only.
@@ -23576,7 +23580,7 @@ Cite as Duguid, R. (2026). Lumbridge Services fictional cash flow case [Data set
 - Jeff Brines / Guiderail’s openfpa: https://github.com/JeffBrines/openfpa
 - uv: https://docs.astral.sh/uv/
 - Read the source and assumptions at the captured commit: https://github.com/ryanduguid/OzFPA/tree/386c7ff31f7989b86445ef37d83a912fcb02bb47/examples/lumbridge-services
-- OzFPA v0.10.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.10.0
+- OzFPA v0.11.0: https://github.com/ryanduguid/OzFPA/releases/tag/v0.11.0
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - Ozzit: Excel LAMBDA functions for Australian modelling: https://duguid.com.au/tools/ozzit/
 - Browser cash flow and planning calculators: https://duguid.com.au/tools/business-calculators/

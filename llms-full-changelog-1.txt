@@ -228,6 +228,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+8 December 2026 | Subcontract ledger skills | v0.10.0
 8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
 8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
 8 December 2026 | Workpaper Review Gate | review-ready-gate/v1.2.1
@@ -298,4 +299,3 @@ Date | Tool | Release
 27 September 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.2.10
 27 September 2026 | Payday Super timing | payday-super-checker/v0.1.8
 27 September 2026 | ATO benchmark comparison | ato-benchmark-compare/v0.1.10
-27 September 2026 | Workpaper Review Gate | review-ready-gate/v0.1.9

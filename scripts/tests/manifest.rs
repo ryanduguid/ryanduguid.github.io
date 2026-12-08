@@ -109,14 +109,14 @@ fn broken_manifest_reports_each_finding() {
     assert_eq!(
         stdout,
         "agent-skills manifest: format is 'x', expected 'duguid.com.au/agent-skills-index/1'
-agent-skills manifest: source.release is not v0.4.0
-agent-skills manifest: note does not say v0.4.0 is pinned as the latest release under Apache-2.0
+agent-skills manifest: source.release is not v0.10.0
+agent-skills manifest: note does not say v0.10.0 is pinned as the latest release under Apache-2.0
 agent-skills manifest: skill names repeat
 agent-skills manifest: 'Bad_Name': name breaks the Agent Skills name rule
 agent-skills manifest: Bad_Name: url is not the file at the pinned commit
-agent-skills manifest: au-ato-penalties-interest: description missing or over 1024 characters
-agent-skills manifest: au-bookkeeping: digest is not sha256:<64 hex>
-agent-skills manifest: au-capital-gains: url is not the file at the pinned commit
+agent-skills manifest: au-aml-ctf-cdd-reliance: description missing or over 1024 characters
+agent-skills manifest: au-aml-ctf-client-coverage: digest is not sha256:<64 hex>
+agent-skills manifest: au-aml-ctf-risk-assessment: url is not the file at the pinned commit
 "
     );
     std::fs::remove_file(site.path().join(MANIFEST)).unwrap();
@@ -144,19 +144,19 @@ fn a_pin_reason_must_match_the_declared_licence() {
     // The phrase alone is not a reason.
     let mut wrong_reason = pyjson::loads(&text).unwrap();
     *member(&mut wrong_reason, "note") =
-        Json::str_obj("v0.4.0 is pinned because it was convenient.");
+        Json::str_obj("v0.10.0 is pinned because it was convenient.");
     assert!(
-        check(&wrong_reason).contains("note does not say v0.4.0 is pinned as the latest release"),
+        check(&wrong_reason).contains("note does not say v0.10.0 is pinned as the latest release"),
         "wrong reason"
     );
 
     // Nor is one that outlives its date: nothing here reads upstream.
     let mut undated = pyjson::loads(&text).unwrap();
     *member(&mut undated, "note") = Json::str_obj(
-        "v0.4.0 is pinned because it is the latest release under Apache-2.0, the licence declared here.",
+        "v0.10.0 is pinned because it is the latest release under Apache-2.0, the licence declared here.",
     );
     assert!(
-        check(&undated).contains("note does not say v0.4.0 is pinned as the latest release"),
+        check(&undated).contains("note does not say v0.10.0 is pinned as the latest release"),
         "undated reason"
     );
 

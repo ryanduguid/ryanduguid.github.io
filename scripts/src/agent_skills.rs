@@ -17,7 +17,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const REPOSITORY: &str = "ryanduguid/australian-accounting-skills";
-const RELEASE: &str = "v0.4.0";
+const RELEASE: &str = "v0.10.0";
 const SKILLS_DIR: &str = ".claude/skills";
 const FORMAT: &str = "duguid.com.au/agent-skills-index/1";
 /// The `$schema` identifier of Agent Skills Discovery v0.2.0
@@ -64,7 +64,7 @@ fn install_commands(commit: &str) -> Vec<String> {
 
 fn note_gives_pin_reason(note: &str, license: &str) -> bool {
     note.contains(&format!(
-        "Read on 5 November 2026, {RELEASE} was the latest release under {license}, the licence declared here, so it is pinned"
+        "Read on 8 December 2026, {RELEASE} was the latest release under {license}, the licence declared here, so it is pinned"
     ))
 }
 
@@ -381,9 +381,8 @@ fn build(fetch: Fetch) -> Result<(Json, usize)> {
             s(concat!(
                 "Preparation-only accounting workflows for review by an authorised human. ",
                 "Not tax advice and not lodgement. Each url serves the released bytes; ",
-                "check the digest before use. Read on 5 November 2026, v0.4.0 was the latest ",
-                "release under Apache-2.0, the licence declared here, so it is pinned; the ",
-                "current release was v0.5.0 (28 October 2026), under FSL-1.1-ALv2. That is a ",
+                "check the digest before use. Read on 8 December 2026, v0.10.0 was the latest ",
+                "release under Apache-2.0, the licence declared here, so it is pinned. That is a ",
                 "dated observation: the site check holds it to the declared licence, not to ",
                 "later releases."
             )),
@@ -562,8 +561,8 @@ mod tests {
             (r#"{"sha": 7}"#, "TypeError: expected string, got int"),
             ("{}", "KeyError: 'sha'"),
             (
-                r#"{"sha": "v0.4.0"}"#,
-                "ValueError: v0.4.0 did not resolve to a commit: 'v0.4.0'",
+                r#"{"sha": "v0.10.0"}"#,
+                "ValueError: v0.10.0 did not resolve to a commit: 'v0.10.0'",
             ),
         ];
         for (body, expected) in cases {

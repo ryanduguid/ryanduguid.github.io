@@ -41,7 +41,8 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await page.getByRole('link', { name: 'See Claude setup and access', exact: true }).click();
   await expect(page).toHaveURL('/works-with/claude/');
   await expect(page.getByRole('region', { name: 'Claude accounting routes and access' })).toContainText('It has no Xero connection');
-  await expect(page.locator('#choose')).toContainText('no hosted endpoint');
+  await expect(page.locator('#choose')).toContainText('https://duguid.com.au/mcp');
+  await expect(page.locator('#choose')).toContainText('local stdio server');
   await expect(page.locator('#choose')).toContainText('do not disable the agent’s other tools');
   await page.getByRole('link', { name: 'installation guide', exact: true }).first().click();
   await expect(page).toHaveURL('/tools/australian-tax-ai-agents/#install');

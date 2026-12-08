@@ -265,7 +265,7 @@ fn agent_skills_unhashable_and_duplicate_names() {
     let dup = serde_json::json!({
         "format": "duguid.com.au/agent-skills-index/1",
         "source": {
-            "release": "v0.4.0",
+            "release": "v0.10.0",
             "commit": commit,
             "install": [
                 "git clone https://github.com/ryanduguid/skills.git",
@@ -273,7 +273,7 @@ fn agent_skills_unhashable_and_duplicate_names() {
                 "npx skills add ./skills"
             ]
         },
-        "note": "v0.4.0 is pinned as the latest release under Apache-2.0",
+        "note": "v0.10.0 is pinned as the latest release under Apache-2.0",
         "skills": [
             {"name": "alpha", "description": "d", "url": "https://bad", "digest": "bad"},
             {"name": "alpha", "description": "", "url": "https://bad", "digest": "bad"}
@@ -287,8 +287,8 @@ fn agent_skills_unhashable_and_duplicate_names() {
 
     let unhash = serde_json::json!({
         "format": "duguid.com.au/agent-skills-index/1",
-        "source": {"release": "v0.4.0", "commit": commit, "install": []},
-        "note": "v0.4.0",
+        "source": {"release": "v0.10.0", "commit": commit, "install": []},
+        "note": "v0.10.0",
         "skills": [{"name": ["unhashable"]}]
     });
     std::fs::write(well_known.join("index.json"), unhash.to_string()).unwrap();

@@ -31,7 +31,7 @@ NOT_READY, then READY (release v1.2.1)
 Incomplete pack | Corrected pack
 NOT_READY | READY
 3 findings | 0 findings
-1 controls not run | 2 controls not run
+1 control not run | 2 controls not run
 Fixtures, findings.csv | Fixtures, cover sheet
 
 PAYG withholding control and prior findings did not run on the corrected pack: it supplies no file for them. READY means the pack is ready for a reviewer, who remains responsible for sign-off. All data is fictional.

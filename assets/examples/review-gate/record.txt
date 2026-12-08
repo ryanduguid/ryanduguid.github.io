@@ -11,7 +11,7 @@ at the release commit, unchanged and fictional.
 
 Run on 8 December 2026 on x86_64 Linux, from packages/review-ready-gate:
 review-ready gate --profile bas --pack examples/bas-not-ready --output <outside the clone>/bas-not-ready
-  exit 2: NOT_READY; 3 findings; 1 controls not run (paygw_control_gl)
+  exit 2: NOT_READY; 3 findings; 1 control not run (paygw_control_gl)
 review-ready gate --profile bas --pack examples/bas-ready --output <outside the clone>/bas-ready
   exit 0: READY; 0 findings; 2 controls not run (paygw_control_gl, prior_findings)
 
