@@ -196,43 +196,59 @@ const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [
     (
         "tools/australian-tax-ai-agents/index.html",
         &[
-            "v0.10.0",
-            "118 workflows",
-            "b37b6b96",
-            "0.14.2",
-            "checkout --detach v0.10.0",
+            r#"<a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/README.md#install">Skills v0.10.0</a> (commit <code>b37b6b96</code>) starts server 0.14.2"#,
+            r#"This installs the 118 workflows in v0.10.0 (commit <code>b37b6b96</code>) under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE">Apache License 2.0</a>."#,
+            "git -C accounting-skills-release checkout --detach v0.10.0",
+            r#"The primary Skills installation uses the Apache-licensed current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026, with 118 workflows under the Apache License 2.0."#,
         ],
         &["checkout --detach v0.4.0"],
     ),
     (
         "tools/australian-tax-ai-agents/index.txt",
         &[
-            "v0.10.0",
-            "118 workflows",
-            "b37b6b96",
-            "0.14.2",
-            "checkout --detach v0.10.0",
+            "The Claude Code plugin in Skills v0.10.0 (commit b37b6b96) starts server 0.14.2",
+            "This installs the 118 workflows in v0.10.0 (commit b37b6b96) under the Apache License 2.0.",
+            "git -C accounting-skills-release checkout --detach v0.10.0",
+            "The primary Skills installation uses the Apache-licensed current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0.",
         ],
         &["checkout --detach v0.4.0"],
     ),
     (
         "tools/subcontractor-ledgers/index.html",
-        &["v0.10.0", "118 skills", "b37b6b96", "0.14.2"],
-        &["The current release is v0.9.0"],
+        &[
+            r#"The current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026, has 118 skills, still including these 10 workflows, under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE">Apache License 2.0</a>, with 252 validation cards; its Claude Code plugin pins Aus Accounting MCP 0.14.2"#,
+            r#"Use <a href="/tools/australian-tax-ai-agents/#install">Adopt</a> for the v0.10.0 installation under the Apache License 2.0"#,
+            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE""#,
+        ],
+        &[
+            r#"The current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0">v0.9.0</a>"#,
+        ],
     ),
     (
         "tools/subcontractor-ledgers/index.txt",
-        &["v0.10.0", "118 skills", "b37b6b96", "0.14.2"],
-        &["The current release is v0.9.0"],
+        &[
+            "Current release australian-accounting-skills v0.10.0, 8 December 2026",
+            "The current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, has 118 skills, still including these 10 workflows, under the Apache License 2.0, with 252 validation cards; its Claude Code plugin pins Aus Accounting MCP 0.14.2",
+            "Use Adopt for the v0.10.0 installation under the Apache License 2.0",
+        ],
+        &["The current release, v0.9.0"],
     ),
     (
         "llms.txt",
-        &["v0.10.0", "118", "b37b6b96", "0.14.2"],
+        &[
+            "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
+            "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): current release v0.10.0 (8 December 2026, commit b37b6b96) contains 118 workflows under the Apache License 2.0",
+            "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
+        ],
         &["australian-accounting-skills v0.4.0"],
     ),
     (
         ".well-known/llms.txt",
-        &["v0.10.0", "118", "b37b6b96", "0.14.2"],
+        &[
+            "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
+            "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): current release v0.10.0 (8 December 2026, commit b37b6b96) contains 118 workflows under the Apache License 2.0",
+            "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
+        ],
         &["australian-accounting-skills v0.4.0"],
     ),
 ];
@@ -311,40 +327,197 @@ fn skills_release_named_surfaces_catch_drift_on_every_surface() {
         std::fs::copy(repository().join(MANIFEST), manifest_dest).unwrap();
     };
 
-    for (rel, _, _) in SKILLS_SURFACES {
+    let text_mutations: [(&str, &str, &str); 27] = [
+        // tools/subcontractor-ledgers/index.html: single-claim mutations
+        (
+            "tools/subcontractor-ledgers/index.html",
+            r#"releases/tag/v0.10.0">v0.10.0</a>"#,
+            r#"releases/tag/v0.9.0">v0.9.0</a>"#,
+        ),
+        (
+            "tools/subcontractor-ledgers/index.html",
+            "has 118 skills",
+            "has 117 skills",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.html",
+            "commit <code>b37b6b96</code>",
+            "commit <code>00000000</code>",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.html",
+            "MCP 0.14.2",
+            "MCP 0.14.0",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.html",
+            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE""#,
+            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/LICENSE""#,
+        ),
+        // tools/subcontractor-ledgers/index.txt: single-claim mutations
+        (
+            "tools/subcontractor-ledgers/index.txt",
+            "The current release, v0.10.0",
+            "The current release, v0.9.0",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.txt",
+            "has 118 skills",
+            "has 117 skills",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.txt",
+            "commit b37b6b96",
+            "commit 00000000",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.txt",
+            "MCP 0.14.2",
+            "MCP 0.14.0",
+        ),
+        // tools/australian-tax-ai-agents/index.html: single-claim mutations
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "Skills v0.10.0",
+            "Skills v0.9.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "118 workflows in v0.10.0",
+            "117 workflows in v0.10.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "commit <code>b37b6b96</code>",
+            "commit <code>00000000</code>",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "starts server 0.14.2",
+            "starts server 0.14.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.html",
+            "checkout --detach v0.10.0",
+            "checkout --detach v0.4.0",
+        ),
+        // tools/australian-tax-ai-agents/index.txt: single-claim mutations
+        (
+            "tools/australian-tax-ai-agents/index.txt",
+            "Skills v0.10.0",
+            "Skills v0.9.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.txt",
+            "118 workflows in v0.10.0",
+            "117 workflows in v0.10.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.txt",
+            "commit b37b6b96",
+            "commit 00000000",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.txt",
+            "starts server 0.14.2",
+            "starts server 0.14.0",
+        ),
+        (
+            "tools/australian-tax-ai-agents/index.txt",
+            "checkout --detach v0.10.0",
+            "checkout --detach v0.4.0",
+        ),
+        // llms.txt: single-claim mutations
+        (
+            "llms.txt",
+            "australian-accounting-skills v0.10.0",
+            "australian-accounting-skills v0.4.0",
+        ),
+        (
+            "llms.txt",
+            "contains 118 workflows",
+            "contains 117 workflows",
+        ),
+        ("llms.txt", "commit b37b6b96", "commit 00000000"),
+        (
+            "llms.txt",
+            "aus-accounting-mcp 0.14.2",
+            "aus-accounting-mcp 0.14.0",
+        ),
+        // .well-known/llms.txt: single-claim mutations
+        (
+            ".well-known/llms.txt",
+            "current release v0.10.0",
+            "current release v0.9.0",
+        ),
+        (
+            ".well-known/llms.txt",
+            "118 released SKILL.md",
+            "117 released SKILL.md",
+        ),
+        (".well-known/llms.txt", "commit b37b6b96", "commit 00000000"),
+        (
+            ".well-known/llms.txt",
+            "aus-accounting-mcp 0.14.2",
+            "aus-accounting-mcp 0.14.0",
+        ),
+    ];
+
+    for (rel, needle, replacement) in text_mutations {
         let site = tempfile::tempdir().unwrap();
         copy_all(site.path());
-        let drifted = std::fs::read_to_string(site.path().join(rel))
-            .unwrap()
-            .replace("v0.10.0", "v0.9.0")
-            .replace("b37b6b96", "00000000")
-            .replace("0.14.2", "0.14.0");
+        let original = std::fs::read_to_string(site.path().join(rel)).unwrap();
+        let drifted = original.replacen(needle, replacement, 1);
+        assert_ne!(
+            drifted, original,
+            "mutation needle '{needle}' not found in {rel}"
+        );
         std::fs::write(site.path().join(rel), drifted).unwrap();
         let errors = check_skills_release_surfaces(site.path());
         assert!(
             errors.iter().any(|err| err.starts_with(rel)),
-            "expected drift detection for {rel}, got {errors:?}"
+            "expected drift detection for {rel} mutating '{needle}', got {errors:?}"
         );
     }
 
-    let site = tempfile::tempdir().unwrap();
-    copy_all(site.path());
-    let mut index: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(site.path().join(MANIFEST)).unwrap())
-            .unwrap();
-    index["source"]["release"] = serde_json::Value::String("v0.9.0".to_string());
-    index["source"]["commit"] = serde_json::Value::String("00000000".to_string());
-    index["source"]["license"] = serde_json::Value::String("MIT".to_string());
-    index["skills"].as_array_mut().unwrap().pop();
-    std::fs::write(
-        site.path().join(MANIFEST),
-        serde_json::to_string_pretty(&index).unwrap(),
-    )
-    .unwrap();
-    let errors = check_skills_release_surfaces(site.path());
-    assert_eq!(
-        errors.len(),
-        4,
-        "expected 4 manifest drift errors, got {errors:?}"
-    );
+    // .well-known/agent-skills/index.json: independent single-field mutations
+    type ManifestMutation = (&'static str, fn(&mut serde_json::Value));
+    let manifest_mutations: [ManifestMutation; 4] = [
+        ("source.release", |idx| {
+            idx["source"]["release"] = serde_json::Value::String("v0.9.0".to_string());
+        }),
+        ("source.commit", |idx| {
+            idx["source"]["commit"] = serde_json::Value::String("00000000".to_string());
+        }),
+        ("source.license", |idx| {
+            idx["source"]["license"] = serde_json::Value::String("MIT".to_string());
+        }),
+        ("skills.len", |idx| {
+            idx["skills"].as_array_mut().unwrap().pop();
+        }),
+    ];
+
+    for (field, mutate) in manifest_mutations {
+        let site = tempfile::tempdir().unwrap();
+        copy_all(site.path());
+        let mut index: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(site.path().join(MANIFEST)).unwrap())
+                .unwrap();
+        mutate(&mut index);
+        std::fs::write(
+            site.path().join(MANIFEST),
+            serde_json::to_string_pretty(&index).unwrap(),
+        )
+        .unwrap();
+        let errors = check_skills_release_surfaces(site.path());
+        assert_eq!(
+            errors.len(),
+            1,
+            "expected 1 manifest drift error for {field}, got {errors:?}"
+        );
+        assert!(
+            errors[0].starts_with(MANIFEST),
+            "expected {MANIFEST} prefix for {field}, got {errors:?}"
+        );
+    }
 }
