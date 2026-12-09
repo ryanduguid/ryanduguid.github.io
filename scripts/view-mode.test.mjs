@@ -455,12 +455,23 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
   assert.equal(h.tocLink1.getAttribute('aria-current'), null);
 
-  h.roCallbacks[0]();
+  h.roCallbacks[0]([{ borderBoxSize: [{ blockSize: 72 }] }]);
+  h.roCallbacks[0]([{}]);
   assert.equal(h.ioInstances.length, 1);
   h.header.rect = { top: 0, bottom: 96, height: 96 };
   h.roCallbacks[0]();
   assert.equal(h.ioInstances.length, 2);
   assert.equal(h.ioInstances[0].disconnected, true);
+
+  // Stationary-viewport reflow: #main ResizeObserver updates aria-current without any scroll event.
+  assert.equal(h.doc.documentElement.dataset.navReady, 'true');
+  h.sec1.rect = { top: 40, bottom: 600, height: 560 };
+  h.sec2.rect = { top: 620, bottom: 1020, height: 400 };
+  h.roCallbacks[1]();
+  h.flushRaf();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+
   h.win.dispatch('resize');
   h.flushRaf();
 });
@@ -485,6 +496,7 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   errHarness.navToggle.dispatch('click');
   errHarness.win.dispatch('resize');
   assert.equal(errHarness.doc.documentElement.styles.get('--measured-header-height'), '72px');
+  assert.equal(errHarness.doc.documentElement.dataset.navReady, undefined);
 
   // Fetch 503 failure path + retry without win.fetch override, plus storage error on theme click and sparse scroll state.
   const failHarness = makeHarness({ hasObservers: false });
@@ -517,10 +529,14 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
     globalThis.fetch = savedFetch;
   }
 
-  // Sparse documentElement absent branch in sync.
+  // Sparse documentElement absent branch in sync, and missing #main with ResizeObserver present.
   const emptyDocTocHarness = makeHarness({ hasObservers: false });
   emptyDocTocHarness.doc.documentElement = null;
   initTocScrollSpy(emptyDocTocHarness.toc, { addEventListener: () => 0, matchMedia: null }, emptyDocTocHarness.doc, null);
+
+  const noMainTocHarness = makeHarness({ hasObservers: true });
+  noMainTocHarness.main.remove();
+  initTocScrollSpy(noMainTocHarness.toc, noMainTocHarness.win, noMainTocHarness.doc, noMainTocHarness.header);
 
   // Missing DOM shell guard + direct window/document auto-bootstrap guard.
   const sparseDoc = new FakeDocument();

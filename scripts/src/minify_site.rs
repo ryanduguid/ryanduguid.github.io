@@ -400,6 +400,9 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
         ))
         .expect("site stylesheet tags")
     });
+    const FONT_PRELOAD: &str = r#"<link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2""#;
+    const VIEW_PRELOAD: &str = r#"<link rel="modulepreload" href="/assets/view-mode.mjs" />"#;
+    const VIEW_MODULE: &str = r#"<script type="module" src="/assets/view-mode.mjs"></script>"#;
     let accounting = assets.join("accounting-pages.css");
     let has_accounting = accounting.is_file();
     let mut link = String::new();
@@ -418,11 +421,23 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
                 page.display()
             ));
         }
+        let head_len = head.len();
         let range = tags.start()..tags.end();
         if link.is_empty() {
             link = screen_bundle(&assets, has_accounting.then_some(accounting.as_path()))?;
         }
-        html.replace_range(range, &link);
+        // Hoist view-mode ahead of font preloads and page modules so mobile nav collapses before first paint.
+        let hoist = html[head_len..].find(VIEW_MODULE).map(|offset| {
+            let script_at = head_len + offset;
+            html.drain(script_at..script_at + VIEW_MODULE.len());
+        });
+        html.replace_range(range.clone(), &link);
+        if hoist.is_some() {
+            let at = html[..range.start]
+                .find(FONT_PRELOAD)
+                .unwrap_or(range.start);
+            html.insert_str(at, &format!("{VIEW_PRELOAD}{VIEW_MODULE}"));
+        }
         std::fs::write(page, html).map_err(|e| format!("{}: {e}", page.display()))?;
     }
     Ok(())

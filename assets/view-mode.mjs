@@ -138,6 +138,10 @@ export function initTocScrollSpy(toc, win, doc, header) {
   win.addEventListener('hashchange', scheduleSync);
   win.addEventListener('resize', refresh, { passive: true });
   toc.addEventListener('toggle', sync, true);
+  const layoutTarget = doc.querySelector('#main');
+  if (typeof win.ResizeObserver === 'function' && layoutTarget) {
+    new win.ResizeObserver(sync).observe(layoutTarget);
+  }
 
   return { refresh, sync };
 }
@@ -185,8 +189,9 @@ function createMachineTextLoader({ win, doc, main, view, canonical }) {
   };
 }
 
-function bindNavControls({ header, nav, navToggle, win, isNavOpen, setNavOpen }) {
+function bindNavControls({ root, header, nav, navToggle, win, isNavOpen, setNavOpen }) {
   if (!navToggle || !nav) return;
+  root.dataset.navReady = 'true';
   navToggle.addEventListener('click', () => { setNavOpen(!isNavOpen()); });
   nav.addEventListener('click', (event) => {
     if (isNavOpen() && event.target?.closest?.('a')) setNavOpen(false);
@@ -208,14 +213,19 @@ function bindNavControls({ header, nav, navToggle, win, isNavOpen, setNavOpen })
 function setupHeaderAndTocs(win, doc, header, root) {
   const tocSpyList = [];
   const hasResizeObserver = typeof win.ResizeObserver === 'function';
+  let lastHeaderHeight = -1;
   // Anchor destinations must clear the header after text or viewport resizing.
-  const measureHeader = () => {
-    root.style.setProperty('--measured-header-height', `${header.getBoundingClientRect().height}px`);
+  const measureHeader = (entries) => {
+    const entry = Array.isArray(entries) ? entries[0] : null;
+    const box = entry && Array.isArray(entry.borderBoxSize) ? entry.borderBoxSize[0] : null;
+    const height = box ? box.blockSize : header.getBoundingClientRect().height;
+    if (height === lastHeaderHeight) return;
+    lastHeaderHeight = height;
+    root.style.setProperty('--measured-header-height', `${height}px`);
     for (const spy of tocSpyList) spy.refresh();
   };
   if (hasResizeObserver) new win.ResizeObserver(measureHeader).observe(header);
   else win.addEventListener('resize', measureHeader);
-  measureHeader();
 
   for (const toc of doc.querySelectorAll('.article-toc')) {
     initTocDisclosure(toc, win, doc);
@@ -253,11 +263,12 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
     if (options.userSwitch && state.mode === 'machine' && prevMode !== 'machine') {
       savedHumanScroll = win.scrollY ?? 0;
     }
-    state.root.dataset.viewMode = state.mode;
-    view.hidden = state.mode !== 'machine';
+    const isMachine = state.mode === 'machine';
+    if (state.root.dataset.viewMode !== state.mode) state.root.dataset.viewMode = state.mode;
+    if (view.hidden !== !isMachine) view.hidden = !isMachine;
     for (const element of inactiveRegions) {
-      element.hidden = state.mode === 'machine';
-      element.inert = state.mode === 'machine';
+      if (element.hidden !== isMachine) element.hidden = isMachine;
+      if (element.inert !== isMachine) element.inert = isMachine;
     }
     if (state.mode === 'machine') {
       setNavOpen(false);
@@ -311,7 +322,7 @@ function setupPageView(win, doc, state) {
 
   const setTheme = createThemeSetter(win, state, doc.querySelector('.theme-mode'));
   const setMode = createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, setNavOpen, measureHeader, hasResizeObserver });
-  bindNavControls({ header, nav, navToggle, win, isNavOpen: () => navOpen, setNavOpen });
+  bindNavControls({ root: state.root, header, nav, navToggle, win, isNavOpen: () => navOpen, setNavOpen });
   win.addEventListener('storage', (event) => {
     if (event.key === VIEW_MODE_KEY || event.key === null) setMode(event.newValue);
     if (event.key === THEME_KEY || event.key === null) setTheme(event.newValue);
@@ -319,6 +330,7 @@ function setupPageView(win, doc, state) {
 
   setTheme(state.theme);
   setMode(state.mode);
+  if (!hasResizeObserver) measureHeader();
 }
 
 export function initViewMode(win, doc) {

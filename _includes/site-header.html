@@ -7,6 +7,7 @@
         <button type="button" class="theme-mode__option" data-theme-value="light" aria-pressed="false">Light</button>
         <button type="button" class="theme-mode__option" data-theme-value="dark" aria-pressed="true">Dark</button>
       </div>
+      <button type="button" class="site-nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="site-nav" aria-label="Primary">
         <a href="/tools/"{% if page.url == "/tools/" %} aria-current="page"{% elsif page.url contains "/tools/accounting-questions/" %}{% elsif page.url contains "/tools/" %} aria-current="location"{% elsif page.url contains "/works-with/" %} aria-current="location"{% elsif page.url contains "/evaluate/" %} aria-current="location"{% endif %}>Tools</a>
         <a href="/tools/accounting-questions/"{% if page.url == "/tools/accounting-questions/" %} aria-current="page"{% elsif page.url contains "/tools/accounting-questions/" %} aria-current="location"{% endif %}>Questions</a>
@@ -14,7 +15,6 @@
         <a href="/evidence/"{% if page.url == "/evidence/" %} aria-current="page"{% elsif page.url contains "/evidence/" %} aria-current="location"{% endif %}>Evidence</a>
         <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% elsif page.url contains "/about/" %} aria-current="location"{% endif %}>About</a>
       </nav>
-      <button type="button" class="site-nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <div class="view-mode" role="radiogroup" aria-label="View mode">
         <label class="view-mode__option">
           <input type="radio" name="view-mode" value="human" checked />

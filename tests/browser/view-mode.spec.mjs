@@ -564,14 +564,24 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
     const collapsedHeight = await header.evaluate((el) => el.getBoundingClientRect().height);
     expect(collapsedHeight, `${width}px collapsed mobile header`).toBeLessThanOrEqual(112);
 
-    await toggle.click();
+    await toggle.focus();
+    await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(nav).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(nav.getByRole('link').first()).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    await page.keyboard.press('Space');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    await expect(nav.getByRole('link').first()).toBeFocused();
+    await page.keyboard.press('Escape');
     await expect(toggle).toBeFocused();
   }
 
@@ -591,6 +601,22 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
     await expect(page.locator(`.article-toc a[href="${lastHref}"]`)).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('partial JS failure keeps mobile primary navigation visible when view-mode.mjs fails', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
+  await page.route('**/assets/view-mode.mjs', (route) => route.abort());
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/evidence/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(await page.evaluate(() => document.documentElement.dataset.navReady)).toBeUndefined();
+    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Tools', exact: true })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'About', exact: true })).toBeVisible();
   }
 });
 
@@ -641,4 +667,37 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
     expect(page.url()).toBe(initialUrl);
     expect(await page.evaluate(() => ({ push: window.__s3PushCalls, live: window.__s3LiveMutations }))).toEqual({ push: 0, live: 0 });
   }
+
+  // Stationary-viewport reflow updates aria-current without scrolling or header resizing.
+  await page.goto('/tools/ozzit/');
+  const links = await page.locator('.article-toc a[href^="#"]').evaluateAll((all) => all.map((el) => el.getAttribute('href')));
+  const firstHref = links[0];
+  const secondHref = links[1];
+  await page.evaluate((id) => {
+    const second = document.getElementById(id.slice(1));
+    const y = second.getBoundingClientRect().top + window.scrollY - 85;
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }, secondHref);
+  await expect(page.locator(`.article-toc a[href="${secondHref}"]`)).toHaveAttribute('aria-current', 'location');
+
+  const beforeReflow = await page.evaluate(() => ({
+    y: window.scrollY,
+    header: document.querySelector('.site-header').getBoundingClientRect().height,
+  }));
+  await page.evaluate((id) => {
+    window.__s3ReflowScrolls = 0;
+    window.addEventListener('scroll', () => { window.__s3ReflowScrolls += 1; }, { passive: true });
+    document.documentElement.style.overflowAnchor = 'none';
+    const first = document.getElementById(id.slice(1));
+    const spacer = document.createElement('p');
+    spacer.style.marginBlock = '120px 240px';
+    spacer.textContent = 'Expanded content block';
+    first.append(spacer);
+  }, firstHref);
+  await expect(page.locator(`.article-toc a[href="${firstHref}"]`)).toHaveAttribute('aria-current', 'location');
+  expect(await page.evaluate(() => ({
+    y: window.scrollY,
+    header: document.querySelector('.site-header').getBoundingClientRect().height,
+    scrolls: window.__s3ReflowScrolls,
+  }))).toEqual({ ...beforeReflow, scrolls: 0 });
 });

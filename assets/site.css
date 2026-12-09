@@ -3008,7 +3008,7 @@ button.bonus-remove {
 
 @media (max-width: 40rem) {
   :root {
-    --header-height: 6.25rem;
+    --header-height: 6.75rem;
   }
 
   html {
@@ -3084,7 +3084,7 @@ button.bonus-remove {
     }
   }
 
-  :root[data-theme]:not([data-nav-open="true"]) .site-nav {
+  :root[data-nav-ready="true"]:not([data-nav-open="true"]) .site-nav {
     display: none;
   }
 
@@ -3113,6 +3113,32 @@ button.bonus-remove {
     padding-inline: var(--space-1);
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  /* Hold the mobile row-2 slot before view-mode.mjs loads or on partial failure so <main> never shifts. */
+  :root[data-theme]:not([data-nav-ready="true"]) .site-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+    align-items: center;
+    width: 0;
+    min-width: 100%;
+    max-width: 100%;
+    height: 2.75rem;
+    box-sizing: border-box;
+    padding: 0;
+    border-top: 0;
+    gap: var(--space-1);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  :root[data-theme]:not([data-nav-ready="true"]) .site-nav a {
+    white-space: nowrap;
   }
 
   .site-footer__links a {
@@ -3511,7 +3537,8 @@ button.bonus-remove {
 #main[hidden],
 .site-footer[hidden],
 .skip-link[hidden],
-:root:not([data-theme]) :is(.theme-mode, .view-mode, .site-nav-toggle),
+:root:not([data-theme]) :is(.theme-mode, .view-mode),
+:root:not([data-nav-ready="true"]) .site-nav-toggle,
 .machine-view[hidden],
 .machine-view [hidden] {
   display: none !important;
