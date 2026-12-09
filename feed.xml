@@ -8,6 +8,13 @@
   <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Ryan Duguid</name></author>
   <entry>
+    <title>Monthly Close Controls monthly-close-control-plane/v1.5.1</title>
+    <link href="https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1" />
+    <id>https://duguid.com.au/changelog/#entry-784145ea55860238</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Monthly Close Controls: release monthly-close-control-plane/v1.5.1.</summary>
+  </entry>
+  <entry>
     <title>Subcontract ledger skills v0.11.0</title>
     <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0" />
     <id>https://duguid.com.au/changelog/#entry-6be4ccdb2cb368e1</id>
