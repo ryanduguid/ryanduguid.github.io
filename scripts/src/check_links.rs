@@ -189,8 +189,9 @@ pub fn is_inconclusive(url: &str, error: &NetError) -> bool {
 
 /// Whether an answer refuses the checker rather than answering for the page: HTTP 403
 /// from an Australian government host or developer.xero.com, whose firewalls refuse
-/// GitHub's runners, or LinkedIn's 999. A 403 from any other host can mean a missing file (cloud storage
-/// answers 403 for one), so it still fails.
+/// GitHub's runners, or HTTP 999 from LinkedIn or an Australian government host (for example
+/// ACT Legislation Register). A 403 or 999 from any other host can mean a missing file (cloud
+/// storage answers 403 for one), so it still fails.
 pub fn refused_the_runner(href: &str, status: u16) -> bool {
     let host = pyurl::urlsplit(href)
         .ok()
@@ -199,7 +200,7 @@ pub fn refused_the_runner(href: &str, status: u16) -> bool {
     let within = |domain: &str| host == domain || host.ends_with(&format!(".{domain}"));
     match status {
         403 => within("gov.au") || host == "developer.xero.com",
-        999 => within("linkedin.com"),
+        999 => within("linkedin.com") || within("gov.au"),
         _ => false,
     }
 }
