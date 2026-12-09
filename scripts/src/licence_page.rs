@@ -37,13 +37,22 @@ fn format_inline(text: &str) -> String {
     linkify_urls(&escape_html(text))
 }
 
-fn is_ordered_item(line: &str) -> Option<&str> {
-    let (digits, rest) = line.split_once(". ")?;
-    if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) {
-        Some(rest.trim())
-    } else {
-        None
+fn parse_ordered_item(line: &str) -> Result<Option<(usize, &str)>, String> {
+    let Some((digits, rest)) = line.split_once(". ") else {
+        return Ok(None);
+    };
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return Ok(None);
     }
+    if digits.starts_with('0') {
+        return Err(format!(
+            "{SOURCE_REL}: unsupported ordered list number '{digits}.'"
+        ));
+    }
+    let num = digits
+        .parse::<usize>()
+        .map_err(|_| format!("{SOURCE_REL}: ordered list number overflow '{digits}.'"))?;
+    Ok(Some((num, rest.trim())))
 }
 
 fn flush_para(para: &mut Vec<&str>, out: &mut Vec<String>) {
@@ -56,44 +65,90 @@ fn flush_para(para: &mut Vec<&str>, out: &mut Vec<String>) {
     }
 }
 
-fn flush_list(items: &mut Vec<String>, out: &mut Vec<String>) {
-    if !items.is_empty() {
+fn flush_list(start: &mut Option<usize>, items: &mut Vec<String>, out: &mut Vec<String>) {
+    if let Some(first) = start.take() {
         let joined = items
             .drain(..)
             .map(|i| format!("              <li>{i}</li>"))
             .collect::<Vec<_>>()
             .join("\n");
-        out.push(format!("            <ol>\n{joined}\n            </ol>"));
+        let open = if first == 1 {
+            "<ol>".to_owned()
+        } else {
+            format!("<ol start=\"{first}\">")
+        };
+        out.push(format!("            {open}\n{joined}\n            </ol>"));
     }
 }
 
-fn render_blocks(section: &str, h1_offset: usize) -> String {
+fn push_list_item(
+    list_start: &mut Option<usize>,
+    list_items: &mut Vec<String>,
+    saw_blank: &mut bool,
+    out: &mut Vec<String>,
+    num: usize,
+    item: &str,
+) -> Result<(), String> {
+    if let Some(start) = *list_start {
+        let expected = start + list_items.len();
+        if num == expected {
+            *saw_blank = false;
+        } else if *saw_blank && num == 1 {
+            flush_list(list_start, list_items, out);
+            *list_start = Some(1);
+            *saw_blank = false;
+        } else {
+            return Err(format!(
+                "{SOURCE_REL}: unexpected ordered list item '{num}.' (expected '{expected}.')"
+            ));
+        }
+    } else {
+        *list_start = Some(num);
+        *saw_blank = false;
+    }
+    list_items.push(format_inline(item));
+    Ok(())
+}
+
+fn render_blocks(section: &str, h1_offset: usize) -> Result<String, String> {
     let mut out = Vec::new();
+    let mut list_start: Option<usize> = None;
     let mut list_items: Vec<String> = Vec::new();
     let mut para_lines: Vec<&str> = Vec::new();
+    let mut saw_blank = false;
     for raw in section.lines() {
         let trimmed = raw.trim();
         if trimmed.is_empty() {
             flush_para(&mut para_lines, &mut out);
-        } else if let Some(item) = is_ordered_item(trimmed) {
+            saw_blank = list_start.is_some();
+        } else if let Some((num, item)) = parse_ordered_item(trimmed)? {
             flush_para(&mut para_lines, &mut out);
-            list_items.push(format_inline(item));
-        } else if raw.starts_with("   ") && !list_items.is_empty() {
+            push_list_item(
+                &mut list_start,
+                &mut list_items,
+                &mut saw_blank,
+                &mut out,
+                num,
+                item,
+            )?;
+        } else if raw.starts_with("   ") && !list_items.is_empty() && !saw_blank {
             let last = list_items.last_mut().expect("non-empty list");
             last.push(' ');
             last.push_str(&format_inline(trimmed));
         } else if let Some(heading) = render_heading(trimmed, h1_offset) {
             flush_para(&mut para_lines, &mut out);
-            flush_list(&mut list_items, &mut out);
+            flush_list(&mut list_start, &mut list_items, &mut out);
+            saw_blank = false;
             out.push(heading);
         } else {
-            flush_list(&mut list_items, &mut out);
+            flush_list(&mut list_start, &mut list_items, &mut out);
+            saw_blank = false;
             para_lines.push(trimmed);
         }
     }
     flush_para(&mut para_lines, &mut out);
-    flush_list(&mut list_items, &mut out);
-    out.join("\n")
+    flush_list(&mut list_start, &mut list_items, &mut out);
+    Ok(out.join("\n"))
 }
 
 fn render_heading(trimmed: &str, h1_offset: usize) -> Option<String> {
@@ -121,8 +176,8 @@ pub fn render_page(source: &str) -> Result<String, String> {
         .and_then(|l| l.strip_prefix("# "))
         .ok_or_else(|| format!("{SOURCE_REL}: missing leading '# ' title"))?;
     let intro_html = format_inline(&intro_lines.collect::<Vec<_>>().join(" "));
-    let fsl_html = render_blocks(parts[1], 1);
-    let attribution_html = render_blocks(parts[2], 0);
+    let fsl_html = render_blocks(parts[1], 1)?;
+    let attribution_html = render_blocks(parts[2], 0)?;
     Ok(wrap_html(
         &format_inline(h1),
         &intro_html,
