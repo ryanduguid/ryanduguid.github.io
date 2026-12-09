@@ -122,6 +122,9 @@
     "tools/accounting-questions/payroll-super/index.html": [
       "302ec0c5c7cd038edc97b2577e014d6b517bcafd8d8f65754d089001924a1971"
     ],
+    "tools/ai-governance-accounting-firms/index.html": [
+      "45bc19d213e46496e75b5cf92a34ab018693c83029942608a1955732b9786156"
+    ],
     "tools/ato-benchmarks/index.html": [
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
@@ -605,7 +608,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "c981d49c6a1ff351a44f4a92ed0e008f6b8859dae0c093a49c24055a5109add6"
+    "sitemap.xml": "878c6366d09c2f53a2f25ced67cefe52895c0ab246eb1b5f87ca90e002be7993"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -671,7 +674,7 @@
     "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7871,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7872,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

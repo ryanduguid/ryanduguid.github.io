@@ -219,7 +219,7 @@ Try an example Source code Last commit 8 December 2026
 
 Delivery ranges from browser tools to Python packages, an MCP server and agent skills. An MCP server is a standard way to hand an AI assistant a fixed set of tools. Start with fictional data and keep the stated boundary in view.
 
-Three of the tools carry reproducible evaluations against fixed releases, so a sceptical reviewer can rerun the checks before adopting anything. What these tools refuse lists each send-back and refusal with its exact output, and Known limitations lists the cases where a released tool returns a result you should not take at face value.
+Three tools carry reproducible evaluations against fixed releases. See what these tools refuse, known limitations and AI governance for accounting firms before adopting a workflow.
 
 ## Workbooks and source
 
@@ -287,8 +287,9 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Try an example: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Source code: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
 - reproducible evaluations: https://duguid.com.au/evaluate/
-- What these tools refuse: https://duguid.com.au/tools/refusals/
-- Known limitations: https://duguid.com.au/tools/limitations/
+- what these tools refuse: https://duguid.com.au/tools/refusals/
+- known limitations: https://duguid.com.au/tools/limitations/
+- AI governance for accounting firms: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Download Ozzit (Excel workbook): https://duguid.com.au/tools/ozzit/#download
 - Power Query and VBA ledger toolkit: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/adapters/accounting-excel-toolkit
 - Power BI accounting project: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/apps/australian-accounting-power-bi
@@ -674,6 +675,98 @@ The page is a register of limitations found and confirmed, not a proof that none
 
 ---
 
+# AI governance for Australian accounting firms (2026-27)
+
+Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
+
+> Australian AI governance for accounting firms (2026-27): APP 1.7-1.9 from 10 December 2026, APES 110/320, TPB(GS) 55/2026 and a 12-point vendor checklist.
+
+# AI governance for Australian accounting firms (2026-27)
+
+Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
+
+Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026 and TPB(GS) 55/2026 (issued 22 July 2026).
+
+## Four levels of authority
+
+Australian AI governance for accounting practices sits across 4 distinct tiers that carry different legal force. Separating binding law from standards, regulator guidance and voluntary frameworks prevents practices from mistaking voluntary checklists for statutory rules.
+
+Tier | Status | Instruments and provisions
+1. Legislation and legislative instruments | Binding law | Privacy Act 1988 (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 6, APP 8, APP 11.1 and APP 11.2(c)/(d); Privacy (Tax File Number) Rule 2015; Tax Agent Services Act 2009 (Cth) s 30-10 and Tax Agent Services (Code of Professional Conduct) Determination 2024 ss 30, 35, 40 and 45; Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) Part 10 (including s 111) and ss 119 and 123.
+2. Professional standards | Mandatory for members | APES 110 Code of Ethics for Professional Accountants (including Independence Standards) R114 (confidentiality) and APES 320 Quality Management for Firms that provide Non-Assurance Services.
+3. Regulatory guidance | Supervisory expectation | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets.
+4. Voluntary governance practices | Voluntary baseline | National AI Centre Guidance for AI Adoption (6 essential practices for scoping, testing, monitoring and human accountability).
+
+Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations, whilst neither this guide nor any software tool guarantees compliance or replaces independent legal advice.
+
+## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
+
+Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. Under APP 1.7(a), APP 1.7-1.9 applies only when an APP entity has arranged for a computer program (including an outsourced or third-party vendor AI arrangement) to use personal information about an individual to make, or do a thing substantially and directly related to making, a decision that could reasonably be expected to significantly affect that same individual’s rights or interests.
+
+Gate | Question to test | Statutory boundary and carve-outs
+1. APP entity status | Is the practice an APP entity under ss 6D and 6EA? | Small business operators under the annual turnover threshold are generally exempt unless an exception applies, including opt-in under s 6EA or a statutory carve-in.
+2. AML/CTF carve-in | Does s 6E(1A) bring a Tranche 2 reporting entity into the Privacy Act? | Section 6E(1A) applies only where there is a factual connection between the particular automated decision and the firm’s AML/CTF activities, rather than automatically sweeping in unrelated tax work.
+3. Employee records | Does the s 7B(3) employee-records exemption exclude the act or practice? | Section 7B(3) applies only to current or former employee records directly related to the employment relationship. Prospective employees, client employee records handled as an adviser and Privacy (Tax File Number) Rule 2015 duties remain outside the exemption.
+4. Personal information | Does the computer program use personal information about the same individual? | Under APP 1.7(c), the program must use personal information about the same individual whose rights or interests could be significantly affected. Workflows operating solely on de-identified data, fictional test data or information about a different person do not satisfy this gate.
+5. Individual impact | Does the decision affect an individual rather than solely a corporate entity? | Purely corporate decisions without impact on an identifiable individual fall outside APP 1.7-1.9, whereas decisions affecting sole traders, directors, employees or individual clients can fall within scope.
+6. Significance | Could the decision reasonably be expected to significantly affect the individual’s rights or interests? | Significant effects can include client onboarding refusal, credit or fee-term denials, AML/CTF risk escalation or adverse employment outcomes.
+7. Substantial and direct influence | Has the entity arranged for a computer program to make the decision or do a thing substantially and directly related to making it? | Under APP 1.7(a), arranging for a program includes outsourced or third-party vendor AI services. Scoring, triage, eligibility screening or automated red-flag generation that materially drives the outcome can satisfy this threshold even when a partner signs off.
+
+Neither human-in-the-loop review nor deterministic software is an automatic exemption from APP 1.7-1.9. APP 1.7-1.9 imposes a privacy-policy transparency obligation from 10 December 2026 rather than a general ban on automated tools or a universal statutory right to human review.
+
+APP 1.8 applies when 3 conditions hold together: Privacy Act coverage applies under Gate 1 (APP entity under ss 6D and 6EA) or Gate 2 (s 6E(1A) AML/CTF carve-in with a factual connection); Gate 3 does not exclude the act or practice under the s 7B(3) employee-records exemption; and all 4 cumulative criteria in Gates 4 to 7 are satisfied.
+
+Where those conditions hold, APP 1.8 requires the privacy policy to state 3 items: the kinds of personal information used in the computer program, the kinds of decisions made solely by the program and the kinds of decisions where the program does something substantially and directly related to making the decision. Under APP 1.9, covered decisions include refusals, failures to decide and beneficial outcomes, and under APP 1.9(b) making a decision also covers refusing or failing to do a thing that is substantially and directly related to making a decision.
+
+## Confidentiality, privacy, retention and TFN guardrails
+
+Confidentiality permission under TASA s 30-10(6) (Code item 6) and APES 110 R114 is legally distinct from privacy consent under the Privacy Act 1988 (Cth). TASA s 30-10(6) binds registered tax practitioners not to disclose client information to a third party without the client’s prior permission unless there is a legal duty to do so; that binding obligation is distinct from TPB(GS) 55/2026 paragraph 23, which sets out recommended disclosure particulars (including overseas storage notice), and paragraph 25 on tool due diligence.
+
+Privacy Act use and disclosure rules apply separately to APP entities. APP 6 restricts using or disclosing personal information for a secondary purpose outside the primary purpose of collection unless an exception applies, whilst APP 3.3 and APP 3.4 tighten collection of sensitive information (with APP 3.4(a) permitting collection required or authorised by or under an Australian law, such as AML/CTF customer due diligence). Under OAIC APP 8 guidance, overseas processing or storage does not invariably constitute an overseas disclosure where the APP entity retains effective control over the personal information, though cross-border transfers outside that control engage APP 8.
+
+Retention obligations must be reconciled against APP 11.2, which requires an APP entity to take reasonable steps to destroy or de-identify unneeded personal information unless it is a Commonwealth record under APP 11.2(c) or the entity is required by or under an Australian law or a court or tribunal order to retain it under APP 11.2(d). Mere legal authorisation is insufficient under APP 11.2(d). Mandatory retention duties arise under provisions such as AML/CTF Act Part 10 (including s 111) and Code Determination s 30 (5-year client records); by contrast, AML/CTF Act s 119 preserves other record-keeping obligations rather than imposing its own retention period, and the Privacy (Tax File Number) Rule 2015 principally governs TFN handling, security and disposal rather than setting a standalone retention period.
+
+Practices should enforce a default prohibition on submitting tax file numbers, identity documents, unredacted AML/CTF records or confidential client workpapers to unapproved AI services. Ground AI tool approval, quality management and workpaper record-keeping controls principally in Code Determination ss 30 and 40 alongside APES 320, whilst keeping Code Determination s 45 scoped to its statutory role of prescribed client disclosures.
+
+## 12-point vendor due-diligence checklist
+
+The 12 vendor due-diligence controls below are recommended, risk-based governance practices supporting APP 8, APP 11, Code Determination ss 30 and 40, APES 320 and TPB(GS) 55/2026 paragraph 25, rather than individually prescribed statutory or regulatory requirements. Document written vendor answers across all 12 controls before approving an AI tool for practice use; Australian hosting, open source licensing or local execution alone is insufficient if prompts, logs, telemetry or backups leave the controlled environment.
+
+Control | What to verify and record
+1. Data retention | Exact retention periods for prompts, uploaded files, outputs, abuse-monitoring logs and backups across all tiers.
+2. Model training | Contractual zero-training guarantee confirming inputs, outputs and feedback are excluded from foundation or fine-tuned model training.
+3. Subprocessors | Current list of subprocessors, model hosts and inference providers, plus advance notice rights before new subprocessors are added.
+4. Overseas processing | Countries where inference, support access, logging or disaster-recovery backups occur for APP 8 and TPB(GS) 55/2026 paragraph 23 notice.
+5. Administrative access | Whether vendor staff can inspect prompts or logs for support or safety review, and whether customer-controlled access approvals exist.
+6. Encryption | Encryption in transit and at rest, key management ownership and whether customer-managed keys are available on the contracted plan.
+7. Telemetry | What client diagnostics, crash reports, IDE hooks or extension events transmit outside the firm’s device or network boundary.
+8. Deletion | Self-service and contractual deletion timelines covering primary storage, caches, vector stores and backup rotation windows.
+9. Incident notification | Breach notification deadlines and cooperation obligations supporting Notifiable Data Breaches assessment and AML/CTF or TPB reporting.
+10. Model changes | Advance notice and version pinning when underlying models, system prompts or safety filters change.
+11. Contractual protections | Binding data processing agreement, confidentiality undertakings, liability allocation and governing law rather than consumer click-through terms.
+12. Portability | Export formats for workpapers, audit logs and prompt templates so the practice can exit without losing 5-year statutory records.
+
+## Tools, skills and verification
+
+Deterministic local tools separate statutory arithmetic from language-model drafting so reviewers can inspect inputs, assumptions and refusals independently. Start with fictional data and verify each tool’s stated scope before using it in a practice workflow.
+
+- Aus Accounting MCP: local deterministic tax and superannuation worksheets with explicit scope refusals and calculator SHA-256 verification.
+- Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
+- Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
+- Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
+- au-ai-governance-tpb-privacy skill: structured governance workflow on the main branch of australian-accounting-skills (ahead of tagged release v0.10.0).
+
+## Links
+
+- Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Reproducible evaluations: https://duguid.com.au/evaluate/
+- Evidence and Assurance: https://duguid.com.au/evidence/
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/main/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
+
+---
+
 # Coal LSL levy calculator and section 3B eligible wages
 
 Source: https://duguid.com.au/tools/coal-lsl-levy/
@@ -993,141 +1086,3 @@ Reproduction record
 - Australian Taxation Office, LCR 2026/2: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20262%2FNAT%2FATO%2F00001
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - Reproduction record: https://duguid.com.au/tools/payday-super/example-provenance.json
-
----
-
-# Payday Super business days to 31 August 2027
-
-Source: https://duguid.com.au/tools/payday-super/business-days/
-
-> Weekday public holidays that are not Payday Super business days, 1 July 2026 to 31 August 2027, with sources checked 14 November 2026 and a CSV.
-
-# Payday Super business days
-
-Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
-
-Published 14 November 2026. Last reviewed 7 December 2026. Calendar sources checked 14 November 2026.
-
-## Weekday public holidays to 31 August 2027
-
-A weekday in this table is not a business day anywhere in Australia. The 4 holidays under ‘Holidays with unresolved status’ below may or may not be business days. The other weekdays in the coverage period are business days.
-
-Weekdays that are not Payday Super business days, 1 July 2026 to 31 August 2027
-
-Date | Holiday | Public holiday in
-Mon 3 Aug 2026 | Picnic Day | NT
-Fri 25 Sep 2026 | Friday before the AFL Grand Final | VIC
-Mon 5 Oct 2026 | King's Birthday; Labour Day | ACT, NSW, QLD, SA
-Fri 25 Dec 2026 | Christmas Day | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Mon 28 Dec 2026 | Boxing Day; Boxing Day (observed); Proclamation Day (observed) | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Fri 1 Jan 2027 | New Year's Day | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Tue 26 Jan 2027 | Australia Day | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Mon 1 Mar 2027 | Labour Day | WA
-Mon 8 Mar 2027 | Adelaide Cup Day; Canberra Day; Eight Hours Day; Labour Day | ACT, SA, TAS, VIC
-Fri 26 Mar 2027 | Good Friday | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Mon 29 Mar 2027 | Easter Monday | ACT, NSW, NT, QLD, SA, TAS, VIC, WA
-Mon 26 Apr 2027 | ANZAC Day; ANZAC Day (observed) | ACT, NSW, NT, QLD, WA
-Mon 3 May 2027 | Labour Day; May Day | NT, QLD
-Mon 31 May 2027 | Reconciliation Day | ACT
-Mon 7 Jun 2027 | Western Australia Day | WA
-Mon 14 Jun 2027 | King's Birthday | ACT, NSW, NT, SA, TAS, VIC
-Mon 2 Aug 2027 | Picnic Day | NT
-
-Holidays that fall on a Saturday or Sunday are left out, because a weekend day is never a business day.
-
-Download the daily calendar as CSV. Each date has a BUSINESS, NON_BUSINESS or UNKNOWN status, its reason where applicable and a checked_at date. Treat UNKNOWN as requiring review for any definitive deadline that depends on it. This file supersedes the earlier holiday-only download.
-
-## What counts as a business day
-
-Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 defines a business day as a day other than a Saturday, a Sunday or ‘a day which is a public holiday for the whole of’ any State, the ACT or the NT.
-
-One national calendar applies to every employer. The ATO says a state or territory-wide public holiday is not a business day ‘even if you are not in that state or territory’, so Western Australia Day on 7 June 2027 stops the clock for an employer in Sydney.
-
-A public holiday for only part of a state or territory does not count; the ATO’s example is Royal Hobart Show Day. For the same reason, these days are business days and are not in the table:
-
-- regional show days and other local holidays, such as Royal Hobart Regatta in southern Tasmania (8 February 2027) and the Royal Queensland Show day for the Brisbane area (12 August 2026 and 11 August 2027)
-- Recreation Day in Tasmania (2 November 2026), observed only where Royal Hobart Regatta is not
-- Easter Tuesday in Tasmania (30 March 2027), which section 6 of the Statutory Holidays Act 2000 gives only to certain employees
-
-The bank holiday on the first Monday in August in NSW and the ACT does not count either: NSW says it is not a declared public holiday. In 2026 and 2027 that Monday is NT Picnic Day, so it is in the table anyway.
-
-## Holidays with unresolved status
-
-The calendar marks these 4 weekdays as UNKNOWN. Melbourne Cup Day and the WA King’s Birthday apply across their state except where a local holiday replaces them: some non-metropolitan Victorian councils replaced Melbourne Cup Day, and Karratha and Port Hedland observed King’s Birthday on 3 August 2026 instead. The Christmas Eve and New Year’s Eve holidays cover only the evening.
-
-Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes from business days only ‘a day which is a public holiday for the whole of’ a state, the ACT or the NT. Two statutory questions are open: whether a statewide holiday replaced locally in part of a state is a public holiday ‘for the whole of’ that state, and whether an evening part-day holiday is ‘a day which is a public holiday’. On the narrow reading, none of the 4 satisfies the definition, so all 4 are business days. On the reading the ATO applies in its lodgment table, using the same words, all 4 are public holidays and not business days. The ATO’s Payday Super page states the same definition and lists no dates, leaving all 4 UNKNOWN.
-
-- 28 September 2026 (King’s Birthday, WA)
-- 3 November 2026 (Melbourne Cup Day, VIC)
-- 24 December 2026 (Christmas Eve evening, NT, QLD, SA)
-- 31 December 2026 (New Year’s Eve evening, NT, SA)
-
-For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The SGC and Payday Super calculator tries every combination of the 4 days and withholds the deadline and charge when they give different dates.
-
-Sources for these readings:
-
-- Superannuation Guarantee (Administration) Act 1992 s 6(1), Federal Register of Legislation (wording checked against the AustLII consolidation), read 7 December 2026
-- ATO, Payment deadlines for Payday Super (last updated 29 September 2026), read 7 December 2026
-- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026), read 7 December 2026
-
-## Counting a due date
-
-A contribution is on time if the fund receives it, with the information needed to allocate it, within 7 business days after payday. Payday itself does not count.
-
-Due date: Tuesday 11 August 2026 for a 30 July 2026 payday. In the ATO’s own worked example, earnings paid on Thursday 30 July 2026 would fall due on Monday 10 August without holidays; NT Picnic Day on Monday 3 August 2026 is not a business day, moving the seventh business day after payday to Tuesday 11 August 2026.
-
-Period: 2026-27 income year (Payday Super from 1 July 2026; calendar coverage 1 July 2026 to 31 August 2027). Basis: standard 7-business-day contribution due date after payday under Superannuation Guarantee (Administration) Act 1992 s 6(1), skipping weekends and confirmed whole-of-state weekday holidays. Primary source: ATO payment deadlines for Payday Super and NT Government public holidays (checked 14 November 2026; unresolved 2026 dates reviewed 7 December 2026).
-
-The ATO allows longer in 4 situations: the first contribution for a new employee or to a new fund (20 business days after payday), out-of-cycle payments, exceptional circumstances affecting multiple employers and its bunching rule for overlapping due dates. The Payday Super checker uses the confirmed calendar at commit 701b3d4, so it still treats the 4 unresolved 2026 dates as business days until updated.
-
-## What the calendar covers
-
-The calendar covers 1 July 2026, when Payday Super began, to 31 August 2027, for all 6 states, the ACT and the NT in one national list. It holds the weekday public holidays for the whole of a state or territory that each official page below listed on 14 November 2026.
-
-It does not cover:
-
-- paydays before 1 July 2026, which follow the quarterly super guarantee rules
-- dates after 31 August 2027. The general business days calculator includes Victoria’s confirmed 1 October 2027 holiday. It counts full-day holidays for general use. A Payday Super deadline after August needs a verified calendar under the Payday Super rules.
-- a public holiday declared or moved after 14 November 2026, such as a one-off holiday, which would change the due dates around it; check the jurisdiction’s page before relying on a date
-- an earlier deadline in a fund’s rules, an award or an enterprise agreement, or the time a clearing house or fund takes to process a payment
-
-The full-day holiday table uses the confirmed weekday rows inside that period of data/business_days.json in payday-super-checker, copied from australian-accounting commit 701b3d4. Release v0.2.3 ships the same file. That file records its own source check on 15 August 2026; each full-day holiday row was checked again against the sources below on 14 November 2026. The part-day holiday review on 23 November used the Queensland Holidays Act 1983, the South Australian Public Holidays Act 2023 and the Northern Territory Public Holidays Act 1981.
-
-## Sources
-
-Each source below was read on 14 November 2026.
-
-- ATO, Payment deadlines for Payday Super, last updated 29 September 2026: the business day definition, the 7 and 20 business day timeframes and the Picnic Day examples.
-- Superannuation Guarantee (Administration) Act 1992, compilation 78 of 1 July 2026, section 6(1): the definition of business day.
-- ACT: ACT Government, Public holidays, school terms and daylight saving.
-- NSW: NSW Government, NSW public holidays.
-- NT: Northern Territory Government, NT public and regional holidays.
-- QLD: Queensland Government, Public holidays in Queensland, last updated 16 January 2026.
-- SA: SafeWork SA, Public holidays in South Australia.
-- TAS: WorkSafe Tasmania, Public holidays in Tasmania, last updated 23 January 2026, and the Statutory Holidays Act 2000 for Easter Tuesday.
-- VIC: Business Victoria, public holidays for 2026, last updated 21 May 2026, and 2027, last updated 2 December 2025.
-- WA: WA Government, Public holidays in Western Australia, last updated 5 November 2026.
-
-## Links
-
-- Download the daily calendar as CSV: https://duguid.com.au/tools/payday-super/business-days/payday-super-business-days-v2.csv
-- Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
-- Statutory Holidays Act 2000: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-096
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
-- ATO, Payment deadlines for Payday Super (last updated 29 September 2026): https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
-- ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026): https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
-- Payday Super checker: https://duguid.com.au/tools/payday-super/
-- general business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
-- australian-accounting commit 701b3d4: https://github.com/ryanduguid/australian-accounting/blob/701b3d4425b62c1e2e707d46b754aee68470626e/packages/payday-super-checker/data/business_days.json
-- Queensland Holidays Act 1983: https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1983-018
-- South Australian Public Holidays Act 2023: https://www.legislation.sa.gov.au/lz?path=/c/a/public%20holidays%20act%202023
-- Northern Territory Public Holidays Act 1981: https://legislation.nt.gov.au/en/Legislation/PUBLIC-HOLIDAYS-ACT-1981
-- Public holidays, school terms and daylight saving: https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving
-- NSW public holidays: https://www.nsw.gov.au/about-nsw/public-holidays
-- NT public and regional holidays: https://nt.gov.au/nt-public-holidays
-- Public holidays in Queensland: https://www.qld.gov.au/recreation/travel/holidays/public
-- Public holidays in South Australia: https://safework.sa.gov.au/resources/public-holidays
-- Public holidays in Tasmania: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
-- 2026: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
-- 2027: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
-- Public holidays in Western Australia: https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia

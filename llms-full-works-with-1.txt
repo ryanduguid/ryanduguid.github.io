@@ -58,7 +58,7 @@ See Claude setup and access
 
 The Works with guides list existing tools and their supported routes.
 
-Read the data and privacy boundary before supplying information. Installation may download packages, and an AI host may send supplied figures and tool results to its model provider. Posting, payment, lodgement, approval and period lock require human review.
+Read the data and privacy boundary and the AI governance guide for Australian accounting firms (2026-27) before supplying information. Installation may download packages, and an AI host may send supplied figures and tool results to its model provider. Posting, payment, lodgement, approval and period lock require human review.
 
 For other delivery forms, browse the full tool register. For fixed inputs and expected results, open the reproducible evaluations.
 
@@ -70,6 +70,7 @@ For other delivery forms, browse the full tool register. For fixed inputs and ex
 - accounting skills: https://duguid.com.au/tools/subcontractor-ledgers/
 - See Claude setup and access: https://duguid.com.au/works-with/claude/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
+- AI governance guide for Australian accounting firms (2026-27): https://duguid.com.au/tools/ai-governance-accounting-firms/
 - full tool register: https://duguid.com.au/tools/
 - reproducible evaluations: https://duguid.com.au/evaluate/
 
