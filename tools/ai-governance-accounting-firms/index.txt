@@ -1,0 +1,85 @@
+# AI governance for Australian accounting firms (2026-27)
+
+Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
+
+> Australian AI governance for accounting firms (2026-27): APP 1.7-1.9 from 10 December 2026, APES 110/320, TPB(GS) 55/2026 and a 12-point vendor checklist.
+
+# AI governance for Australian accounting firms (2026-27)
+
+Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
+
+Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026 and TPB(GS) 55/2026 (issued 22 July 2026).
+
+## Four levels of authority
+
+Australian AI governance for accounting practices sits across 4 distinct tiers that carry different legal force. Separating binding law from standards, regulator guidance and voluntary frameworks prevents practices from mistaking voluntary checklists for statutory rules.
+
+Tier | Status | Instruments and provisions
+1. Legislation and legislative instruments | Binding law | Privacy Act 1988 (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 8, APP 11.1 and APP 11.2(c)/(d); Privacy (Tax File Number) Rule 2015; Tax Agent Services Act 2009 (Cth) s 30-10 and Tax Agent Services (Code of Professional Conduct) Determination 2024 ss 30, 35, 40 and 45; Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) ss 111, 119 and 123.
+2. Professional standards | Mandatory for members | APES 110 Code of Ethics for Professional Accountants (including Independence Standards) R114 (confidentiality) and APES 320 Quality Management for Firms that provide Non-Assurance Services.
+3. Regulatory guidance | Supervisory expectation | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets.
+4. Voluntary governance practices | Voluntary baseline | National AI Centre Guidance for AI Adoption (6 essential practices for scoping, testing, monitoring and human accountability).
+
+Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations, whilst neither this guide nor any software tool guarantees compliance or replaces independent legal advice.
+
+## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
+
+Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. APP 1.7-1.9 applies only when an APP entity uses personal information in a computer program that makes, or does something substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual’s rights or interests.
+
+Gate | Question to test | Statutory boundary and carve-outs
+1. APP entity status | Is the practice an APP entity under ss 6D and 6EA? | Small business operators under the annual turnover threshold are generally exempt unless an exception applies, including opt-in under s 6EA or a statutory carve-in.
+2. AML/CTF carve-in | Does s 6E(1A) bring a Tranche 2 reporting entity into the Privacy Act? | Section 6E(1A) applies only where there is a factual connection between the particular automated decision and the firm’s AML/CTF activities, rather than automatically sweeping in unrelated tax work.
+3. Employee records | Does the s 7B(3) employee-records exemption exclude the act or practice? | Section 7B(3) applies only to current or former employee records directly related to the employment relationship. Prospective employees, client employee records handled as an adviser and Privacy (Tax File Number) Rule 2015 duties remain outside the exemption.
+4. Personal information | Does the computer program use personal information? | Workflows operating solely on de-identified or fictional test data do not trigger APP 1.7-1.9.
+5. Individual impact | Does the decision affect an individual rather than solely a corporate entity? | Purely corporate decisions without impact on an identifiable individual fall outside APP 1.7-1.9, whereas decisions affecting sole traders, directors, employees or individual clients can fall within scope.
+6. Significance | Could the decision reasonably be expected to significantly affect the individual’s rights or interests? | Significant effects can include client onboarding refusal, credit or fee-term denials, AML/CTF risk escalation or adverse employment outcomes.
+7. Substantial and direct influence | Does the computer program make the decision or do something substantially and directly related to making it? | Scoring, triage, eligibility screening or automated red-flag generation that materially drives the outcome can satisfy this threshold even when a partner signs off.
+
+Neither human-in-the-loop review nor deterministic software is an automatic exemption from APP 1.7-1.9. APP 1.7-1.9 imposes a privacy-policy transparency obligation from 10 December 2026 rather than a general ban on automated tools or a universal statutory right to human review.
+
+## Confidentiality, privacy, retention and TFN guardrails
+
+Confidentiality permission under TASA Code item 6 and APES 110 R114 is legally distinct from privacy consent under the Privacy Act 1988 (Cth). Disclosing client information to a third-party AI vendor requires checking both professional confidentiality duties and applicable APPs before any upload occurs.
+
+Sensitive information attracts stricter collection limits under APP 3.3 and APP 3.4, with APP 3.4(a) permitting collection where required or authorised by or under an Australian law, such as AML/CTF customer due diligence. Sending personal information to an overseas AI recipient also engages APP 8 cross-border disclosure duties, alongside TPB(GS) 55/2026 paragraph 23 on client disclosure and storage notice and paragraph 25 on tool due diligence.
+
+Retention obligations must be reconciled carefully against APP 11.2. Where an APP entity no longer needs personal information for a permitted purpose, APP 11.2 requires the entity to take reasonable steps to destroy or de-identify that information unless it is contained in a Commonwealth record under APP 11.2(c) or the entity is required by or under an Australian law or a court or tribunal order to retain it under APP 11.2(d). Mere legal authorisation is not enough under APP 11.2(d); mandatory retention duties such as AML/CTF Act ss 111 and 119, Code Determination s 30 (5-year client records) and the Privacy (Tax File Number) Rule 2015 govern how long regulated records must be kept.
+
+Practices should enforce a default prohibition on submitting tax file numbers, identity documents, unredacted AML/CTF records or confidential client workpapers to unapproved AI services. Under Code Determination ss 35, 40 and 45 and APES 320, firms should document which tools are approved, what inputs are barred and how workpaper review records are preserved.
+
+## 12-point vendor due-diligence checklist
+
+Before approving an AI tool for practice use under TPB(GS) 55/2026 paragraph 25, APES 320 and OAIC guidance, document written vendor answers across all 12 controls below. Australian hosting, open source licensing or local execution alone is insufficient if prompts, logs, telemetry or backups leave the controlled environment.
+
+Control | What to verify and record
+1. Data retention | Exact retention periods for prompts, uploaded files, outputs, abuse-monitoring logs and backups across all tiers.
+2. Model training | Contractual zero-training guarantee confirming inputs, outputs and feedback are excluded from foundation or fine-tuned model training.
+3. Subprocessors | Current list of subprocessors, model hosts and inference providers, plus advance notice rights before new subprocessors are added.
+4. Overseas processing | Countries where inference, support access, logging or disaster-recovery backups occur for APP 8 and TPB(GS) 55/2026 paragraph 23 notice.
+5. Administrative access | Whether vendor staff can inspect prompts or logs for support or safety review, and whether customer-controlled access approvals exist.
+6. Encryption | Encryption in transit and at rest, key management ownership and whether customer-managed keys are available on the contracted plan.
+7. Telemetry | What client diagnostics, crash reports, IDE hooks or extension events transmit outside the firm’s device or network boundary.
+8. Deletion | Self-service and contractual deletion timelines covering primary storage, caches, vector stores and backup rotation windows.
+9. Incident notification | Breach notification deadlines and cooperation obligations supporting Notifiable Data Breaches assessment and AML/CTF or TPB reporting.
+10. Model changes | Advance notice and version pinning when underlying models, system prompts or safety filters change.
+11. Contractual protections | Binding data processing agreement, confidentiality undertakings, liability allocation and governing law rather than consumer click-through terms.
+12. Portability | Export formats for workpapers, audit logs and prompt templates so the practice can exit without losing 5-year statutory records.
+
+## Tools, skills and verification
+
+Deterministic local tools separate statutory arithmetic from language-model drafting so reviewers can inspect inputs, assumptions and refusals independently. Start with fictional data and verify each tool’s stated scope before using it in a practice workflow.
+
+- Aus Accounting MCP: local deterministic tax and superannuation worksheets with explicit scope refusals and calculator SHA-256 verification.
+- Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
+- Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
+- Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
+- au-ai-governance-tpb-privacy skill: structured governance workflow on the main branch of australian-accounting-skills (ahead of tagged release v0.10.0).
+
+## Links
+
+- Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Reproducible evaluations: https://duguid.com.au/evaluate/
+- Evidence and Assurance: https://duguid.com.au/evidence/
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/main/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
