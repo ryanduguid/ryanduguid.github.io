@@ -1,14 +1,14 @@
-# …pumps … effective life: 10 years, Petroleum product wholesaling
+# Bulk fuel regional depot assets (excluding LPG assets): Single or multi product gasoline and diesoline pumps (incorporating pump units, meter, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles, steel cabinets and, where applicable, vapour recovery monitoring and collection systems), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/single-or-multi-product-gasoline-and-diesoline-pumps/
 
-> …pumps … effective life: 10 years, Petroleum product wholesaling. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006.
+> Single or multi product gasoline and diesoline pumps …. Prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006.
 
-# Bulk fuel regional depot assets …: Single or multi product gasoline and diesoline pumps …
+# Bulk fuel regional depot assets (excluding LPG assets): Single or multi product gasoline and diesoline pumps (incorporating pump units, meter, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles, steel cabinets and, where applicable, vapour recovery monitoring and collection systems)
 
 ‘Bulk fuel regional depot assets …: Single or multi product gasoline and diesoline pumps …’, for an asset used in Petroleum product wholesaling, has an effective life of 10 years (F2025L01097), last reviewed and determined on 1 July 2010.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -38,12 +38,12 @@ Other rows under Bulk fuel regional depot assets (excluding LPG assets). Effecti
 Row | Life | Prime cost | Diminishing value
 Effluent treatment system (incorporating pumps, motors and electronic circuitry) | 15 years | 6.67% | 13.33%
 Electric pumps | 10 years | 10.00% | 20.00%
-Hoses (Bulk fuel regional depot assets …) | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel regional depot assets (excluding LPG assets)) | 2 years | 50.00% | 100.00%
 Loading gantries and racks (incorporating meters and metering systems) | 15 years | 6.67% | 13.33%
 Petroleum product storage tanks – fibreglass and steel | 20 years | 5.00% | 10.00%
 Single or multi product gasoline and diesoline dispensers (incorporating meters, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles and steel cabinets and, where applicable, vapour recovery monitoring and collection systems) | 10 years | 10.00% | 20.00%
 Single or multi product gasoline and diesoline pumps (incorporating pump units, meter, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles, steel cabinets and, where applicable, vapour recovery monitoring and collection systems) (this page) | 10 years | 10.00% | 20.00%
-Submersible turbine pumps (Bulk fuel regional depot assets …) | 8 years | 12.50% | 25.00%
+Submersible turbine pumps (Bulk fuel regional depot assets (excluding LPG assets)) | 8 years | 12.50% | 25.00%
 Underground distribution piping systems (incorporating pipes, fittings and manholes) fibreglass and steel | 20 years | 5.00% | 10.00%
 
 ## Similarly named rows
@@ -73,11 +73,11 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Effluent treatment system (incorporating pumps, motors and electronic circuitry): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/effluent-treatment-system/
 - Electric pumps: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/electric-pumps/
-- Hoses (Bulk fuel regional depot assets …): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-52c4d5/
+- Hoses (Bulk fuel regional depot assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-52c4d5/
 - Loading gantries and racks (incorporating meters and metering systems): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/loading-gantries-and-racks/
 - Petroleum product storage tanks – fibreglass and steel: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/petroleum-product-storage-tanks-fibreglass-and-steel/
 - Single or multi product gasoline and diesoline dispensers (incorporating meters, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles and steel cabinets and, where applicable, vapour recovery monitoring and collection systems): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/single-or-multi-product-gasoline-and-diesoline-dispensers/
-- Submersible turbine pumps (Bulk fuel regional depot assets …): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/submersible-turbine-pumps/
+- Submersible turbine pumps (Bulk fuel regional depot assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/submersible-turbine-pumps/
 - Underground distribution piping systems (incorporating pipes, fittings and manholes) fibreglass and steel: https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/underground-distribution-piping-systems-fibreglass-and-steel/
 - Single or multi product gasoline and diesoline pumps (incorporating pump units, meters, electronic circuitry, LCD displays, cash presets, hoses, automatic nozzles, steel cabinets and, where applicable, vapour recovery monitoring and collection systems: https://duguid.com.au/tools/depreciation-rates/industry/fuel-retailing/single-or-multi-product-gasoline-and-diesoline-pumps/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

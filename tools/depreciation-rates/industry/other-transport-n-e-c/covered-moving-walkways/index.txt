@@ -1,14 +1,14 @@
-# Covered moving walkways effective life: 10 years
+# Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts): Covered moving walkways (including covered walkways and carpets), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/covered-moving-walkways/
 
 > Covered moving walkways …: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2009.
 
-# Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …: Covered moving walkways …
+# Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts): Covered moving walkways (including covered walkways and carpets)
 
 ‘Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …: Covered moving walkways …’, for an asset used in Other transport n.e.c., has an effective life of 10 years (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -41,9 +41,9 @@ Row | Life | Prime cost | Diminishing value
 Chair head grips | 15 years | 6.67% | 13.33%
 Chairs, T-bars and pomas | 25 years | 4.00% | 8.00%
 Covered moving walkways (including covered walkways and carpets) (this page) | 10 years | 10.00% | 20.00%
-Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …) | 20 years | 5.00% | 10.00%
+Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)) | 20 years | 5.00% | 10.00%
 Snow grooming assets (including free groomers, snow blowers and winches) | 8 years | 12.50% | 25.00%
-Standby power drives (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …) | 25 years | 4.00% | 8.00%
+Standby power drives (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)) | 25 years | 4.00% | 8.00%
 Tower heads and structures | 30 years | 3.33% | 6.67%
 
 ## Work out a deduction
@@ -64,9 +64,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Chair head grips: https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/chair-head-grips/
 - Chairs, T-bars and pomas: https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/chairs-t-bars-and-pomas/
-- Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/drive-and-return-station-assets/
+- Drive and return station assets (including braking systems, drive systems, gear boxes, motors, variable speed drives (VSDs) and tensioning systems) (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/drive-and-return-station-assets/
 - Snow grooming assets (including free groomers, snow blowers and winches): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/snow-grooming-assets/
-- Standby power drives (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas …): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/standby-power-drives/
+- Standby power drives (Monocable circulating fixed grip and detachable ropeway assets operated in snowfield areas (including double, triple and quad chair lifts, T-bar, poma and surface lifts)): https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/standby-power-drives/
 - Tower heads and structures: https://duguid.com.au/tools/depreciation-rates/industry/other-transport-n-e-c/tower-heads-and-structures/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

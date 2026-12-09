@@ -1,4 +1,4 @@
-# Beef cattle feedlots effective lives and depreciation rates
+# Beef cattle feedlots: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feed
 
 33 effective lives in Table A of the Commissioner’s 2025 effective life determination for Beef cattle feedlots.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 

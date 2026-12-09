@@ -1,4 +1,4 @@
-# Extruders effective life: 15 years, Dry process assets
+# Dry process assets: Extruders, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-and-bird-feed/dry-process-assets-extruders/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/prepared-animal-
 
 ‘Dry process assets: Extruders’, for an asset used in Prepared animal and bird feed manufacturing, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2013.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -59,7 +59,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Extruders (Assets for cheese manufacturing) | Dairy product manufacturing | 15 years | 6.67% | 13.33%
 Extruders (including screw presses) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
 Extruders (including expellers and screw presses) | Oil and fat manufacturing | 15 years | 6.67% | 13.33%
-Extruders (Ready-to-eat cereal manufacturing assets …) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
+Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | Cereal and pasta product manufacturing | 20 years | 5.00% | 10.00%
 Extruders (Clay brick and paver manufacturing assets) | Ceramic product manufacturing | 15 years | 6.67% | 13.33%
 Extruders (Concrete roof tile manufacturing assets) | Concrete product manufacturing | 15 years | 6.67% | 13.33%
 
@@ -94,7 +94,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Extruders (Assets for cheese manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/extruders/
 - Extruders (including screw presses): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-extruders/
 - Extruders (including expellers and screw presses): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/linseed-or-flaxseed-and-other-extruders/
-- Extruders (Ready-to-eat cereal manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
+- Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
 - Extruders (Clay brick and paver manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/extruders/
 - Extruders (Concrete roof tile manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/extruders/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

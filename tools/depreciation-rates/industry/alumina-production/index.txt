@@ -1,4 +1,4 @@
-# Alumina production effective lives and depreciation rates
+# Alumina production: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/alumina-producti
 
 18 effective lives in Table A of the Commissioner’s 2025 effective life determination for Alumina production.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -29,13 +29,13 @@ Asset group · Alumina manufacturing (including bauxite refining and calcined al
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Calcination assets: / Calciners and kilns | 25 years | 4.00% | 8.00% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Calcination assets: / Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets) | 30 years | 3.33% | 6.67% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels) | 30 years | 3.33% | 6.67% | 1 January 2003
-Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Control systems assets (Alumina manufacturing …) | 10 years | 10.00% | 20.00% | 1 January 2003
+Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | 10 years | 10.00% | 20.00% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets) | 30 years | 3.33% | 6.67% | 1 January 2003
-Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing …) | 20 years | 5.00% | 10.00% | 1 January 2003
+Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | 20 years | 5.00% | 10.00% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate) | 15 years | 6.67% | 13.33% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Pipework (including slurry pipes) | 30 years | 3.33% | 6.67% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels) | 30 years | 3.33% | 6.67% | 1 January 2003
-Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Pumps (Alumina manufacturing …) | 20 years | 5.00% | 10.00% | 1 January 2003
+Pumps (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | 20 years | 5.00% | 10.00% | 1 January 2003
 Alumina manufacturing (including bauxite refining and calcined alumina manufacturing): / Steam raising and electrical infrastructure assets (including switchgear and transformers) | 30 years | 3.33% | 6.67% | 1 January 2003
 
 ## Source
@@ -59,13 +59,13 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Calciners and kilns: https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/calciners-and-kilns/
 - Generally (including alumina cooling assets, hydrate storage tanks and hydrate washing assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/generally/
 - Clarification of liquor stream assets (including counter current washing tanks, flash tanks, lime burning assets, lime handling assets, lime slaking assets, settling tanks and other tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/clarification-of-liquor-stream-assets/
-- Control systems assets (Alumina manufacturing …): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/control-systems-assets/
+- Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/control-systems-assets/
 - Digestion assets (including desilication tanks, digester vessels, flash tanks, heat exchangers, heaters, mills and trihydrate bauxite treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/digestion-assets/
-- Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing …): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/emissions-control-assets/
+- Emissions control assets (including baghouse filters and electrostatic precipitators) (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/emissions-control-assets/
 - Filtration assets for hydrate and slurry (including filters used for clarification of liquor and filters used for coarse hydrate): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/filtration-assets-for-hydrate-and-slurry/
 - Pipework (including slurry pipes): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/pipework/
 - Precipitation assets (including classification assets, cooling towers, crystallisation assets, heat exchangers, tanks and vessels): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/precipitation-assets/
-- Pumps (Alumina manufacturing …): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/pumps/
+- Pumps (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/pumps/
 - Steam raising and electrical infrastructure assets (including switchgear and transformers): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/steam-raising-and-electrical-infrastructure-assets/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

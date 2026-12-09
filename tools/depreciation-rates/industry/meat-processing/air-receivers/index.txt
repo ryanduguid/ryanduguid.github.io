@@ -1,4 +1,4 @@
-# Air receivers effective life: 20 years, Compressed air assets
+# Compressed air assets: Air receivers, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/air-receivers/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/
 
 ‘Compressed air assets: Air receivers’, for an asset used in Meat processing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2013.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,7 +51,7 @@ Air receivers (Other food product manufacturing n.e.c.) | Other food product man
 Air receivers (Support assets) | Wine and other alcoholic beverage manufacturing | 20 years | 5.00% | 10.00%
 Air receivers (Compressor assets) | Industrial gas manufacturing | 20 years | 5.00% | 10.00%
 Air receivers (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
-Air receivers (Air compression assets …) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
+Air receivers (Air compression assets (for industrial air and instrument air)) | Basic inorganic chemical manufacturing | 20 years | 5.00% | 10.00%
 Air receivers (Steel coil roll forming assets / Support assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
 Air receivers (Steel coil slitting assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 15 years | 6.67% | 13.33%
 Air receivers (Motor vehicle tyre or tube retailing) | Motor vehicle tyre or tube retailing | 10 years | 10.00% | 20.00%
@@ -81,7 +81,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air receivers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/air-receivers/
 - Air receivers (Compressor assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/air-receivers/
 - Air receivers (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/air-receivers/
-- Air receivers (Air compression assets …): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-receivers/
+- Air receivers (Air compression assets (for industrial air and instrument air)): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-receivers/
 - Air receivers (Steel coil roll forming assets / Support assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-roll-forming-assets-air-receivers/
 - Air receivers (Steel coil slitting assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-slitting-assets-air-receivers/
 - Air receivers (Motor vehicle tyre or tube retailing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-tyre-or-tube-retailing/air-receivers/

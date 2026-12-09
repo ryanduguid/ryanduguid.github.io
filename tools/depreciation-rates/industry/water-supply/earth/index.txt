@@ -1,14 +1,14 @@
-# Earth effective life: 80 years
+# Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator: Earth, effective life: 80 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/earth/
 
 > Earth: effective life 80 years, prime cost 1.25%, diminishing value 2.50% if first held from 10 May 2006. Updated 1 January 2005 (Table A, 2025).
 
-# Irrigation channels … measured from offtake or regulator to regulator: Earth
+# Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator: Earth
 
 ‘Irrigation channels … measured from offtake or regulator to regulator: Earth’, for an asset used in Water supply, has an effective life of 80 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2005.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -36,7 +36,7 @@ This life was last determined on 1 January 2005. An earlier determination may ap
 Other rows under Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator. Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-Concrete (Irrigation channels … measured from offtake or regulator to regulator) | 50 years | 2.00% | 4.00%
+Concrete (Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator) | 50 years | 2.00% | 4.00%
 Earth (this page) | 80 years | 1.25% | 2.50%
 
 ## Work out a deduction
@@ -55,7 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/water-supply/earth/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Concrete (Irrigation channels … measured from offtake or regulator to regulator): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/concrete/
+- Concrete (Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/concrete/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

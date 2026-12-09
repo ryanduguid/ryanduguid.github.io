@@ -1,14 +1,14 @@
-# Foam sandwich effective life: 10 years
+# Curing bays: Foam sandwich (incorporating insulated panel walls, roof and doors), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/foam-sandwich/
 
-> Curing bays: Foam sandwich …: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
+> Foam sandwich …: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 July 2012.
 
-# Curing bays: Foam sandwich …
+# Curing bays: Foam sandwich (incorporating insulated panel walls, roof and doors)
 
 ‘Curing bays: Foam sandwich …’, for an asset used in Concrete product manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

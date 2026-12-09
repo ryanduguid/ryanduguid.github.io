@@ -2,35 +2,20 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! The page for one row with a life.
-use super::address::shown_core;
 use super::figures::{date, diminishing_value, prime_cost, years};
 use super::group::{ending, opening, trail_to_group, trail_to_index};
-use super::head::{TITLE_MAX, cut, esc, fit_end, titled};
+use super::head::{cut, esc, fit_end};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{RowRef, Site, group_name, key};
 use super::{Trail, notes};
 use crate::effective_life::Life;
 
-/// The longest row wording a heading, trail or description shows whole; a longer row is
-/// shown without its bracketed asides.
-const NAME_MAX: usize = 60;
 /// The longest description the site's checks allow without a warning, in characters.
 pub const DESCRIPTION_MAX: usize = 160;
 /// The most words in a page's lead (`passages::LEAD_WORDS`).
 const LEAD_WORDS: usize = crate::passages::LEAD_WORDS;
 
-/// The row's wording, or without its asides when it is long.
-fn name(entry: &Entry) -> String {
-    let text = entry.text();
-    let short = shown_core(text);
-    if text.chars().count() <= NAME_MAX || short.is_empty() {
-        text.to_owned()
-    } else {
-        short
-    }
-}
-
-/// The headings above the row, nearest last, without asides or colons.
+/// The headings above the row, nearest last, with trailing colons trimmed.
 fn headings(group: &Group, entry: &Entry) -> Vec<String> {
     let above = &entry.path[..entry.path.len() - 1];
     let mut out: Vec<&String> = Vec::new();
@@ -39,7 +24,7 @@ fn headings(group: &Group, entry: &Entry) -> Vec<String> {
     }
     out.extend(above);
     out.iter()
-        .map(|heading| shown_core(heading))
+        .map(|heading| heading.trim_end_matches(':').trim().to_owned())
         .filter(|heading| !heading.is_empty())
         .collect()
 }
@@ -55,12 +40,12 @@ fn redundant_heading(heading: &str, text: &str) -> bool {
 
 /// The page's plainest label: the nearest heading and the row, as the instrument sets them.
 fn label(group: &Group, entry: &Entry) -> String {
-    let entry_name = name(entry);
+    let entry_name = entry.text();
     match headings(group, entry).last() {
-        Some(heading) if !redundant_heading(heading, &entry_name) => {
+        Some(heading) if !redundant_heading(heading, entry_name) => {
             format!("{heading}: {entry_name}")
         }
-        _ => entry_name,
+        _ => entry_name.to_owned(),
     }
 }
 
@@ -72,26 +57,25 @@ fn place(group: &Group) -> String {
     }
 }
 
-/// Labels from plainest to most specific: then with the industry or 'Table B', then with
-/// every heading, then with the row's whole wording. The last is unique, as a row's
-/// table, group, headings and wording are.
-pub fn h1_candidates(group: &Group, entry: &Entry) -> [String; 4] {
+/// Labels from plainest to most specific: plain statutory label, then with the industry
+/// or 'Table B', then with every heading above the row.
+pub fn h1_candidates(group: &Group, entry: &Entry) -> Vec<String> {
     let plain = label(group, entry);
     let place = place(group);
     let all = headings(group, entry);
-    let path = |text: &str| {
-        if all.is_empty() {
-            text.to_owned()
-        } else {
-            format!("{}: {text}", all.join(" / "))
-        }
+    let full = if all.is_empty() {
+        entry.text().to_owned()
+    } else {
+        format!("{}: {}", all.join(" / "), entry.text())
     };
-    [
-        plain.clone(),
-        format!("{plain} ({place})"),
-        format!("{} ({place})", path(&name(entry))),
-        format!("{} ({place})", path(entry.text())),
-    ]
+    let mut out = vec![plain.clone(), format!("{plain} ({place})")];
+    if all.len() > 1 {
+        out.push(format!("{full} ({place})"));
+    }
+    if let Some(codes) = &group.anzsic {
+        out.push(format!("{full} ({place}, ANZSIC {codes})"));
+    }
+    out
 }
 
 /// What sets a row apart beyond its wording: its headings, nearest first, its industry
@@ -129,62 +113,34 @@ pub(super) fn link_candidates(group: &Group, entry: &Entry) -> Vec<String> {
     options
 }
 
-/// Context-qualified and end-fitted fallback title candidates when simpler forms collide.
-fn push_context_titles(group: &Group, entry: &Entry, tail: &str, out: &mut Vec<String>) {
-    let context = context(group, entry);
-    let row = name(entry);
-    for (i, first) in context.iter().enumerate() {
-        out.extend(titled(&row, tail, &format!(", {first}"), false));
-        for second in &context[i + 1..] {
-            out.extend(titled(&row, tail, &format!(", {first}, {second}"), false));
-        }
-    }
-    for part in &context {
-        let extra = format!(", {part}");
-        let room = TITLE_MAX.saturating_sub(tail.chars().count() + extra.chars().count());
-        let end = fit_end(&row, room);
-        if end.chars().any(char::is_alphanumeric) {
-            out.push(format!("{end}{tail}{extra}"));
-        }
-    }
-}
-
-/// Titles from plainest to most specific, each at most 65 characters.
+/// Titles from plainest to most specific, preserving full statutory wording and parent-before-child
+/// hierarchy with no truncation or ellipses.
 pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String> {
-    let tail = format!(" effective life: {}", years(life));
-    let row = entry.text();
-    let place = format!(", {}", place(group));
+    let tail = format!(", effective life: {}", years(life));
+    let plain = label(group, entry);
+    let place = place(group);
     let all = headings(group, entry);
-    let mut out = Vec::new();
-    if let Some(heading) = all.last() {
-        let redundant = redundant_heading(heading, row);
-        let too_long = row.chars().count() + heading.chars().count() + 2
-            > TITLE_MAX.saturating_sub(tail.chars().count());
-        out.extend(titled(
-            row,
-            &tail,
-            &format!(", {heading}"),
-            redundant || too_long,
-        ));
-        if !redundant {
-            out.extend(titled(&format!("{heading}: {row}"), &tail, &place, false));
-        }
-    }
-    out.extend(titled(row, &tail, &place, all.is_empty()));
+    let full = if all.is_empty() {
+        entry.text().to_owned()
+    } else {
+        format!("{}: {}", all.join(" / "), entry.text())
+    };
+    let mut out = vec![format!("{plain}{tail}"), format!("{plain}{tail} ({place})")];
     if all.len() > 1 {
-        let joined = format!("{}: {row}", all.join(" / "));
-        out.extend(titled(&joined, &tail, &place, false));
+        out.push(format!("{full}{tail} ({place})"));
     }
-    push_context_titles(group, entry, &tail, &mut out);
+    if let Some(codes) = &group.anzsic {
+        out.push(format!("{full}{tail} ({place}, ANZSIC {codes})"));
+    }
     let mut seen = std::collections::HashSet::new();
-    out.retain(|title| title.chars().count() <= TITLE_MAX && seen.insert(title.clone()));
+    out.retain(|title| seen.insert(title.clone()));
     out
 }
 
 /// The row's name, then 1 or 2 parts of its context.
 fn row_first(group: &Group, entry: &Entry) -> Vec<String> {
     let context = context(group, entry);
-    let row = name(entry);
+    let row = entry.text();
     let mut out = Vec::new();
     for (i, first) in context.iter().enumerate() {
         out.push(format!("{row}, {first}"));
@@ -212,15 +168,23 @@ fn updated(entry: &Entry) -> String {
         .map_or_else(|| "not stated".to_owned(), date)
 }
 
-/// The settled title distinguishes rows whose names differ only in the middle.
-pub fn description_from_title(title: &str, entry: &Entry) -> String {
+/// The settled title distinguishes rows whose names differ at either the start or the end.
+pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
     let life = entry.life.as_ref().expect("asset row with a life");
-    let rates = format!("{title}. Prime cost {}.", rate_pair(life));
+    let suffix = format!(". Prime cost {}.", rate_pair(life));
+    let rates = format!("{title}{suffix}");
     let dated = format!("{rates} Updated {}.", updated(entry));
     if dated.chars().count() <= DESCRIPTION_MAX {
-        dated
+        vec![dated]
+    } else if rates.chars().count() <= DESCRIPTION_MAX {
+        vec![rates]
     } else {
-        rates
+        let room = DESCRIPTION_MAX.saturating_sub(suffix.chars().count());
+        vec![
+            format!("{}{suffix}", cut(title, room)),
+            format!("{}{suffix}", cut(entry.text(), room)),
+            format!("{}{suffix}", fit_end(title, room)),
+        ]
     }
 }
 
@@ -245,7 +209,7 @@ pub fn description_candidates(
     );
     let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
     let labels = h1_candidates(group, entry);
-    let row = name(entry);
+    let row = entry.text().to_owned();
     let row_first = row_first(group, entry);
     // Keep both rates and the row date in every candidate. Prefer a whole label and
     // spend the remaining space on the industry or group before cutting a long label.
@@ -262,7 +226,7 @@ pub fn description_candidates(
             out.push(format!("{}{tail}", cut(label, room)));
         }
     }
-    let [.., full_label] = &labels;
+    let full_label = labels.last().expect("at least one H1 candidate");
     for tail in [&compact, &full] {
         let room = DESCRIPTION_MAX.saturating_sub(tail.chars().count());
         out.push(format!("{}{tail}", fit_end(full_label, room)));
@@ -272,6 +236,68 @@ pub fn description_candidates(
     out
 }
 
+/// Compact quoted wording for `<p class="lead-note">` only, keeping leads within the
+/// 45-word passage budget without affecting `<h1>` or `<title>`.
+fn lead_excerpt(text: &str) -> String {
+    let mut depth = 0usize;
+    let mut out = String::new();
+    let mark = |out: &mut String| {
+        if !out.trim_end().ends_with('\u{2026}') {
+            out.push_str(" \u{2026} ");
+        }
+    };
+    for (at, c) in text.char_indices() {
+        match c {
+            '(' => {
+                if depth == 0 {
+                    mark(&mut out);
+                }
+                depth += 1;
+            }
+            ')' if depth > 0 => depth -= 1,
+            ':' if depth == 0 => {
+                if !text[at + 1..].trim().is_empty() {
+                    mark(&mut out);
+                }
+                break;
+            }
+            _ if depth == 0 => out.push(c),
+            _ => {}
+        }
+    }
+    let mut shown = out.split_whitespace().collect::<Vec<_>>().join(" ");
+    for p in [',', ';', '.', ')'] {
+        shown = shown.replace(&format!("\u{2026} {p}"), &format!("\u{2026}{p}"));
+    }
+    shown
+}
+
+fn lead_label(group: &Group, entry: &Entry) -> String {
+    let text = entry.text();
+    let short = lead_excerpt(text);
+    let entry_name = if text.chars().count() <= 60 || short.is_empty() {
+        text.to_owned()
+    } else {
+        short
+    };
+    let above = &entry.path[..entry.path.len() - 1];
+    let mut parents: Vec<&String> = Vec::new();
+    if group.table == Table::B && group.top.as_ref() != Some(entry) {
+        parents.push(&group.heading);
+    }
+    parents.extend(above);
+    let nearest = parents
+        .iter()
+        .map(|h| lead_excerpt(h))
+        .rfind(|h| !h.is_empty());
+    match nearest {
+        Some(heading) if !redundant_heading(&heading, &entry_name) => {
+            format!("{heading}: {entry_name}")
+        }
+        _ => entry_name,
+    }
+}
+
 /// The opening sentence, which answers alone: the row, its industry or table, its life,
 /// the determination and the date the life was last set. Over the lead limit, it drops
 /// template words first, never the instrument's.
@@ -279,12 +305,12 @@ fn lead(source: &Source, group: &Group, entry: &Entry, life: &Life) -> String {
     let subject = match group.table {
         Table::A => format!(
             "‘{}’, for an asset used in {},",
-            label(group, entry),
+            lead_label(group, entry),
             group_name(group)
         ),
         Table::B => format!(
             "‘{}’ in Table B, which applies where no Table A row applies to the asset in its industry,",
-            label(group, entry)
+            lead_label(group, entry)
         ),
     };
     let updated = entry.last_updated.as_deref().map(date);
@@ -520,4 +546,37 @@ fn elsewhere(site: &Site, row: RowRef) -> String {
         "        <section id=\"elsewhere\">\n        <h2>Similarly named rows</h2>\n        <p>Compare the full row description and industry. Similar names can cover different equipment or effective lives under section 6 of the determination.{note}</p>\n{}        </section>\n",
         rows_table(site, "Similarly named rows", shown, None, true)
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn description_from_title_stays_within_limit_across_all_branches() {
+        let entry = Entry {
+            path: vec!["Pumps".to_owned()],
+            life: Some(Life {
+                years: "10".to_owned(),
+                months: 120,
+            }),
+            flags: String::new(),
+            last_updated: Some("2025-07-01".to_owned()),
+        };
+        let short = description_from_title("Pumps, effective life: 10 years", &entry);
+        assert_eq!(short.len(), 1);
+        assert!(short[0].contains("Updated 1 July 2025."));
+        assert!(short[0].chars().count() <= DESCRIPTION_MAX);
+
+        let medium_title = "A".repeat(82);
+        let medium = description_from_title(&medium_title, &entry);
+        assert_eq!(medium.len(), 1);
+        assert!(!medium[0].contains("Updated"));
+        assert!(medium[0].chars().count() <= DESCRIPTION_MAX);
+
+        let long_title = "Very long statutory asset title ".repeat(6);
+        let long = description_from_title(&long_title, &entry);
+        assert_eq!(long.len(), 3);
+        assert!(long.iter().all(|d| d.chars().count() <= DESCRIPTION_MAX));
+    }
 }

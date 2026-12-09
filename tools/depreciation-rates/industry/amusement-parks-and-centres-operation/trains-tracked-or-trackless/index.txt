@@ -1,14 +1,14 @@
-# Trains, tracked or trackless effective life: 10 years
+# Rides and devices (fixed or mobile): Trains, tracked or trackless (including tractor trains and miniature railways), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/trains-tracked-or-trackless/
 
 > Trains, tracked or trackless …: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2002.
 
-# Rides and devices …: Trains, tracked or trackless …
+# Rides and devices (fixed or mobile): Trains, tracked or trackless (including tractor trains and miniature railways)
 
 ‘Rides and devices …: Trains, tracked or trackless …’, for an asset used in Amusement parks and centres operation and amusement and other recreational activities n.e.c., has an effective life of 10 years (F2025L01097), last reviewed and determined on 1 January 2002.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -42,7 +42,7 @@ Free falls (including giant drop and tower of terror) | 25 years | 4.00% | 8.00%
 Inflatables (including jumping castles) | 5 years | 20.00% | 40.00%
 Overhead transit devices (including chair lifts and cabin lifts) | 25 years | 4.00% | 8.00%
 Round rides with or without additional motions (including merry-go-rounds) | 15 years | 6.67% | 13.33%
-Simulators (Rides and devices …) | 10 years | 10.00% | 20.00%
+Simulators (Rides and devices (fixed or mobile)) | 10 years | 10.00% | 20.00%
 Swinging rides (including pirate ship, spaceloop, and rainbow) | 15 years | 6.67% | 13.33%
 Trains, tracked or trackless (including tractor trains and miniature railways) (this page) | 10 years | 10.00% | 20.00%
 Water rides | 20 years | 5.00% | 10.00%
@@ -70,7 +70,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Inflatables (including jumping castles): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/inflatables/
 - Overhead transit devices (including chair lifts and cabin lifts): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/overhead-transit-devices/
 - Round rides with or without additional motions (including merry-go-rounds): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/round-rides-with-or-without-additional-motions/
-- Simulators (Rides and devices …): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/simulators/
+- Simulators (Rides and devices (fixed or mobile)): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/simulators/
 - Swinging rides (including pirate ship, spaceloop, and rainbow): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/swinging-rides/
 - Water rides: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/water-rides/
 - Water slides (gravity powered): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/water-slides/

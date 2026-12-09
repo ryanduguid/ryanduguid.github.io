@@ -1,14 +1,14 @@
-# Screening assets effective life: 15 years, Anode … pasting assets
+# Anode (green) pasting assets: Screening assets, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/screening-assets/
 
-> Anode … pasting assets: Screening assets: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 January 2003.
+> Screening assets, Aluminium smelting: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 January 2003.
 
-# Anode … pasting assets: Screening assets
+# Anode (green) pasting assets: Screening assets
 
 ‘Anode … pasting assets: Screening assets’, for an asset used in Aluminium smelting, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2003.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -34,7 +34,7 @@ This life was last determined on 1 January 2003. An earlier determination may ap
 Other rows under Anode (green) pasting assets. Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-Crushing assets (Anode … pasting assets) | 30 years | 3.33% | 6.67%
+Crushing assets (Anode (green) pasting assets) | 30 years | 3.33% | 6.67%
 Mixing and forming assets | 15 years | 6.67% | 13.33%
 Screening assets (this page) | 15 years | 6.67% | 13.33%
 
@@ -67,7 +67,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/screening-assets/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Crushing assets (Anode … pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/crushing-assets/
+- Crushing assets (Anode (green) pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/crushing-assets/
 - Mixing and forming assets: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/mixing-and-forming-assets/
 - Screening assets (MINING): https://duguid.com.au/tools/depreciation-rates/industry/mining/screening-assets/
 - Screening assets (Iron ore mining): https://duguid.com.au/tools/depreciation-rates/industry/iron-ore-mining/screening-assets/

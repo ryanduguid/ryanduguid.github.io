@@ -1,14 +1,14 @@
-# Service cables, underground effective life: 50 years
+# Private electricity line assets (where used for a specified purpose): Service cables, underground, effective life: 50 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/service-cables-underground/
 
 > Service cables, underground: life 50 years, prime cost 2.00%, diminishing value 4.00% if first held from 10 May 2006. Updated 1 July 2014.
 
-# Private electricity line assets …: Service cables, underground
+# Private electricity line assets (where used for a specified purpose): Service cables, underground
 
 ‘Private electricity line assets …: Service cables, underground’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 50 years (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

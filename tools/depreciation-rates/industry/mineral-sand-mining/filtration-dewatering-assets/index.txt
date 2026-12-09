@@ -1,14 +1,14 @@
-# Filtration/dewatering assets effective life: 15 years
+# Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/filtration-dewatering-assets/
 
 > Filtration/dewatering assets …: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 January 2003.
 
-# Filtration/dewatering assets …
+# Filtration/dewatering assets (including candle filter presses, dewatering towers, horizontal belt filters and hydrocyclones)
 
 ‘Filtration/dewatering assets …’, for an asset used in Mineral sand mining, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2003.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

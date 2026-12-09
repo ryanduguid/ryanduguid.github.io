@@ -1,4 +1,4 @@
-# Flash tanks effective life: 20 years, Cane juice filtration …
+# Cane juice filtration and clarification assets: Flash tanks, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/flash-tanks/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufactur
 
 ‘Cane juice filtration and clarification assets: Flash tanks’, for an asset used in Sugar manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,7 +49,7 @@ Compare the full row description and industry. Similar names can cover different
 Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
-Flash tanks (Trunkline onshore terminal … assets) | Oil and gas extraction | 20 years | 5.00% | 10.00%
+Flash tanks (Trunkline onshore terminal (TOT) assets) | Oil and gas extraction | 20 years | 5.00% | 10.00%
 Flash tanks (Cooking assets) | Basic organic chemical manufacturing | 20 years | 5.00% | 10.00%
 
 ## Work out a deduction
@@ -74,7 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Lime slakers: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/lime-slakers/
 - Mud mixers/minglers: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/mud-mixers-minglers/
 - Rotary vacuum mud filters: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/rotary-vacuum-mud-filters/
-- Flash tanks (Trunkline onshore terminal … assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flash-tanks/
+- Flash tanks (Trunkline onshore terminal (TOT) assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flash-tanks/
 - Flash tanks (Cooking assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/flash-tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

@@ -1,4 +1,4 @@
-# Aquaculture effective lives and depreciation rates
+# Aquaculture: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/
 
 43 effective lives in Table A of the Commissioner’s 2025 effective life determination for Aquaculture.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -17,8 +17,8 @@ Rows of Aquaculture. Effective lives and rates from the source determination.
 Row | Life | Prime cost | Diminishing value | Last updated
 Asset group · Aeration assets: | | | |
 Asset group · Aeration assets: / Direct supply systems (including paddlewheels and aspirators): | | | |
-Aeration assets: / Direct supply systems (including paddlewheels and aspirators): / Fresh water (Direct supply systems …) | 6 years | 16.67% | 33.33% | 1 July 2007
-Aeration assets: / Direct supply systems (including paddlewheels and aspirators): / Salt water (Direct supply systems …) | 3 years | 33.33% | 66.67% | 1 July 2007
+Aeration assets: / Fresh water (Direct supply systems (including paddlewheels and aspirators)) | 6 years | 16.67% | 33.33% | 1 July 2007
+Aeration assets: / Salt water (Direct supply systems (including paddlewheels and aspirators)) | 3 years | 33.33% | 66.67% | 1 July 2007
 Aeration assets: / Remote or indirect supply systems (incorporating blowers, diaphragm pumps, diffusers, upwellers and pipelines) | 10 years | 10.00% | 20.00% | 1 July 2007
 Asset group · Aquaculture tanks: | | | |
 Concrete (Aquaculture tanks) | 20 years | 5.00% | 10.00% | 1 July 2007
@@ -37,8 +37,8 @@ Harvesting nets | 4 years | 25.00% | 50.00% | 1 July 2007
 Hatching assets (including hatching containers) | 10 years | 10.00% | 20.00% | 1 July 2007
 Asset group · Heating assets: | | | |
 Asset group · Heating assets: / Direct heating system (including immersion heaters): | | | |
-Heating assets: / Direct heating system (including immersion heaters): / Fresh water (Direct heating system …) | 10 years | 10.00% | 20.00% | 1 July 2007
-Heating assets: / Direct heating system (including immersion heaters): / Salt water (Direct heating system …) | 5 years | 20.00% | 40.00% | 1 July 2007
+Heating assets: / Fresh water (Direct heating system (including immersion heaters)) | 10 years | 10.00% | 20.00% | 1 July 2007
+Heating assets: / Salt water (Direct heating system (including immersion heaters)) | 5 years | 20.00% | 40.00% | 1 July 2007
 Heating assets: / Indirect heating system (including heat exchangers and passive heating) | 10 years | 10.00% | 20.00% | 1 July 2007
 Instruments (including sensors and water quality meters) | 5 years | 20.00% | 40.00% | 1 July 2007
 Asset group · Oyster farming assets: | | | |
@@ -86,8 +86,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 ## Links
 
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/#source
-- Fresh water (Direct supply systems …): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/aeration-assets-fresh-water/
-- Salt water (Direct supply systems …): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/aeration-assets-salt-water/
+- Fresh water (Direct supply systems (including paddlewheels and aspirators)): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/aeration-assets-fresh-water/
+- Salt water (Direct supply systems (including paddlewheels and aspirators)): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/aeration-assets-salt-water/
 - Remote or indirect supply systems (incorporating blowers, diaphragm pumps, diffusers, upwellers and pipelines): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/remote-or-indirect-supply-systems/
 - Concrete (Aquaculture tanks): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/concrete/
 - Fibreglass (Aquaculture tanks): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/fibreglass/
@@ -103,8 +103,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Graders (Aquaculture): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/graders/
 - Harvesting nets: https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/harvesting-nets/
 - Hatching assets (including hatching containers): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/hatching-assets/
-- Fresh water (Direct heating system …): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/heating-assets-fresh-water/
-- Salt water (Direct heating system …): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/heating-assets-salt-water/
+- Fresh water (Direct heating system (including immersion heaters)): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/heating-assets-fresh-water/
+- Salt water (Direct heating system (including immersion heaters)): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/heating-assets-salt-water/
 - Indirect heating system (including heat exchangers and passive heating): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/indirect-heating-system/
 - Instruments (including sensors and water quality meters): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/instruments/
 - Baskets (Oyster farming assets): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/baskets/

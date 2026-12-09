@@ -1,14 +1,14 @@
-# Woodwind instruments effective life: 10 years
+# Musical instruments and associated equipment: Woodwind instruments (including bagpipes, bassoons, clarinets, flutes, oboes, pan pipes, piccolos and recorders), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/woodwind-instruments/
 
 > Woodwind instruments …: life 10 years, prime cost 10.00%, diminishing value 20.00% if first held from 10 May 2006. Updated 1 January 2001.
 
-# Musical instruments and associated equipment: Woodwind instruments …
+# Musical instruments and associated equipment: Woodwind instruments (including bagpipes, bassoons, clarinets, flutes, oboes, pan pipes, piccolos and recorders)
 
 ‘Musical instruments and associated equipment: Woodwind instruments …’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 10 years (F2025L01097), last reviewed and determined on 1 January 2001.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
