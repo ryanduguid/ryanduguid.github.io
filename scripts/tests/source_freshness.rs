@@ -690,6 +690,29 @@ fn graph(html: &str) -> Vec<Value> {
 }
 
 #[test]
+fn release_licences_follow_the_tag_or_source_commit() {
+    let html = r#"<script type="application/ld+json">{"@graph":[{"@type":"SoftwareApplication","license":"stale"}]}</script>"#;
+    for (prefix, path, tag, expected) in [
+        (
+            Some("tool/v"),
+            "packages/tool",
+            Some("tool/v2"),
+            "tool/v2/packages/tool/LICENSE",
+        ),
+        (Some("v"), "", Some("v2"), "v2/LICENSE"),
+        (None, "assets", None, "abc123/LICENSE"),
+    ] {
+        let tool = json!({"repository": "owner/repo", "tagPrefix": prefix, "path": path});
+        let release = json!({"version": if tag.is_some() { "2" } else { "abc123" }, "tag": tag});
+        let stamped = stamp_tool_metadata(html, &tool, Some(&release)).unwrap();
+        assert_eq!(
+            graph(&stamped)[0]["license"],
+            format!("https://github.com/owner/repo/blob/{expected}")
+        );
+    }
+}
+
+#[test]
 fn metadata_stamping_preserves_pinned_examples_whilst_replacing_current_product_metadata() {
     let source = format!(
         r#"<p>Worked example v0.1.3</p><script type="application/ld+json">{}</script>"#,

@@ -611,6 +611,24 @@ pub fn stamp_tool_metadata(
                     }
                 }
             }
+            // Match the release licence linked by the page header. Untagged tools
+            // use the repository licence at the documented source commit.
+            if let (Some(repo), Some(reference)) = (
+                tool["repository"].as_str(),
+                release["tag"]
+                    .as_str()
+                    .or_else(|| release["version"].as_str()),
+            ) {
+                let mut url = format!("https://github.com/{repo}/blob/{reference}/");
+                if tool["tagPrefix"].is_string()
+                    && let Some(path) = tool["path"].as_str().filter(|p| !p.is_empty())
+                {
+                    url.push_str(path);
+                    url.push('/');
+                }
+                url.push_str("LICENSE");
+                fields.insert("license".into(), Value::String(url));
+            }
             match tool.get("sameAs") {
                 Some(Value::Array(items)) if !items.is_empty() => {
                     fields.insert("sameAs".into(), Value::Array(items.clone()));
