@@ -226,3 +226,38 @@ pub fn render(site: &site::Site, page: &Page) -> String {
         Kind::Asset(entry) => asset::render(site, (page.group, entry)),
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::asset::{DESCRIPTION_MAX, description_from_title};
+    use super::load::Entry;
+    use crate::effective_life::Life;
+
+    #[test]
+    fn description_from_title_stays_within_limit_across_all_branches() {
+        let entry = Entry {
+            path: vec!["Pumps".to_owned()],
+            life: Some(Life {
+                years: "10".to_owned(),
+                months: 120,
+            }),
+            flags: String::new(),
+            last_updated: Some("2025-07-01".to_owned()),
+        };
+        let short = description_from_title("Pumps, effective life: 10 years", &entry);
+        assert_eq!(short.len(), 1);
+        assert!(short[0].contains("Updated 1 July 2025."));
+        assert!(short[0].chars().count() <= DESCRIPTION_MAX);
+
+        let medium_title = "A".repeat(82);
+        let medium = description_from_title(&medium_title, &entry);
+        assert_eq!(medium.len(), 1);
+        assert!(!medium[0].contains("Updated"));
+        assert!(medium[0].chars().count() <= DESCRIPTION_MAX);
+
+        let long_title = "Very long statutory asset title ".repeat(6);
+        let long = description_from_title(&long_title, &entry);
+        assert_eq!(long.len(), 3);
+        assert!(long.iter().all(|d| d.chars().count() <= DESCRIPTION_MAX));
+    }
+}

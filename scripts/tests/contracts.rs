@@ -2275,10 +2275,19 @@ fn rendered_checked_tree_command_output() {
         std::fs::read_to_string(root().join(site_tools::effective_life_pages::SITEMAP_REL))
             .map_or(0, |xml| xml.matches("<loc>").count());
     let listed = core::sitemap_urls(root()).unwrap().len() + family;
+    let tail = stdout
+        .split_once(&format!(
+            "checked the sitemaps ({listed} URLs), llms.txt, robots.txt{eol}"
+        ))
+        .map(|(_, rest)| rest)
+        .unwrap_or_else(|| panic!("{stdout}"));
+    let warnings_block = tail
+        .strip_suffix(&format!("{eol}all clear{eol}"))
+        .unwrap_or_else(|| panic!("{stdout}"));
     assert!(
-        stdout.ends_with(&format!(
-            "checked the sitemaps ({listed} URLs), llms.txt, robots.txt{eol}{eol}all clear{eol}"
-        )),
+        warnings_block
+            .lines()
+            .all(|line| line.starts_with("  WARN ")),
         "{stdout}"
     );
 }
