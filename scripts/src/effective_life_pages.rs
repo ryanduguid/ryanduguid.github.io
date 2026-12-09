@@ -230,7 +230,10 @@ pub fn render(site: &site::Site, page: &Page) -> String {
 #[cfg(test)]
 mod tests {
     use super::asset::{DESCRIPTION_MAX, description_from_title};
-    use super::load::Entry;
+    use super::head::cut;
+    use super::load::{Data, Entry, Group, Source, Table};
+    use super::site::Site;
+    use super::{Kind, plan};
     use crate::effective_life::Life;
 
     #[test]
@@ -259,5 +262,51 @@ mod tests {
         let long = description_from_title(&long_title, &entry);
         assert_eq!(long.len(), 3);
         assert!(long.iter().all(|d| d.chars().count() <= DESCRIPTION_MAX));
+    }
+
+    #[test]
+    fn cut_preserves_existing_ellipsis_and_short_titles_include_register_id() {
+        assert_eq!(cut("alpha\u{2026} beta gamma", 8), "alpha\u{2026}");
+
+        let data = Data {
+            source: Source {
+                title: "Income Tax (Effective Life of Depreciating Assets) Determination 2025"
+                    .to_owned(),
+                register_id: "F2025L00741".to_owned(),
+                registered: "2025-07-01".to_owned(),
+                url: "https://www.legislation.gov.au/F2025L00741/latest/text".to_owned(),
+                read: "2025-07-01".to_owned(),
+                attribution: "ATO".to_owned(),
+                licence_url: "https://creativecommons.org/licenses/by/4.0/".to_owned(),
+            },
+            groups: vec![Group {
+                table: Table::B,
+                heading: "X".to_owned(),
+                parent: "X".to_owned(),
+                anzsic: None,
+                note: None,
+                general: false,
+                top: None,
+                entries: vec![Entry {
+                    path: vec!["X".to_owned()],
+                    life: Some(Life {
+                        years: "5".to_owned(),
+                        months: 60,
+                    }),
+                    flags: String::new(),
+                    last_updated: None,
+                }],
+            }],
+        };
+        let plan = plan(&data).expect("plan builds");
+        let asset_url = plan
+            .pages
+            .iter()
+            .find(|page| matches!(page.kind, Kind::Asset(_)))
+            .expect("asset page exists")
+            .url
+            .clone();
+        let site = Site::new(&data, &plan).expect("site builds");
+        assert!(site.head(&asset_url).title.contains("(F2025L00741)"));
     }
 }
