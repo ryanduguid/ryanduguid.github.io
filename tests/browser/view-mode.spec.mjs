@@ -56,13 +56,12 @@ test('mobile view switch stays inside the header and clear of its links', async 
     const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
     const header = await page.locator('.site-header').boundingBox();
     const identity = await page.locator('.site-identity').boundingBox();
-    // The first link, not the nav box: the nav keeps transparent room around
-    // its links for focus rings.
-    const firstLink = await page.getByRole('navigation', { name: 'Primary' }).getByRole('link').first().boundingBox();
     expect(toggle.y).toBeGreaterThanOrEqual(header.y);
-    expect(toggle.y + toggle.height).toBeLessThanOrEqual(firstLink.y);
     expect(identity.x + identity.width).toBeLessThan(toggle.x);
     expect(toggle.x + toggle.width).toBeLessThanOrEqual(width);
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    const firstLink = await page.getByRole('navigation', { name: 'Primary' }).getByRole('link').first().boundingBox();
+    expect(toggle.y + toggle.height).toBeLessThanOrEqual(firstLink.y);
   }
 });
 
@@ -99,6 +98,9 @@ test('view mode defaults to Human and preserves the page when switching back', a
   await expect(view).not.toContainText(/fide fiducia/i);
   await expect(page.locator('#main')).toBeHidden();
   await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden();
+  await expect(page.locator('.site-header')).toBeVisible();
+  expect(await page.locator('.site-header').evaluate((el) => el.inert)).toBe(false);
+  await expect(page.getByRole('group', { name: 'Colour theme' })).toBeVisible();
   await human.check();
   await expect(page.locator('main, [role="main"]')).toHaveCount(1);
   await expect(page.locator('#machine-view')).toHaveCount(1);
@@ -135,8 +137,11 @@ test('enlarged header text keeps navigation clear of the view switch', async ({ 
     await page.goto('/about/');
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await page.evaluate(() => document.fonts.ready);
+    if (width <= 640) {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    }
     const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
-    const themeToggle = await page.getByRole('radiogroup', { name: 'Colour theme' }).boundingBox();
+    const themeToggle = await page.getByRole('group', { name: 'Colour theme' }).boundingBox();
     const links = await page.locator('.site-header a').evaluateAll(elements => elements.map(element => {
       const rect = element.getBoundingClientRect();
       return { label: element.textContent, x: rect.x, y: rect.y, width: rect.width, height: rect.height };
@@ -153,6 +158,9 @@ test('enlarged header text keeps navigation clear of the view switch', async ({ 
     await page.getByRole('radio', { name: 'Machine', exact: true }).check();
     await expect(page.getByRole('main', { name: 'Machine view' })).toBeVisible();
     await page.getByRole('radio', { name: 'Human', exact: true }).check();
+    if (width <= 640) {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    }
     await expect(nav).toBeVisible();
     await page.getByRole('link', { name: 'See my accounting work samples' }).click();
     await expect.poll(() => page.evaluate(() => {
@@ -199,7 +207,7 @@ test('view mode works with keyboard, narrow screens and forced colours', async (
   expect(await view.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await view.focus();
   await page.keyboard.press('PageDown');
-  await expect.poll(() => view.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   const scan = await new AxeBuilder({ page }).analyze();
   expect(scan.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical')).toEqual([]);
   await page.emulateMedia({ forcedColors: 'active' });
@@ -287,21 +295,23 @@ test('machine-view status text stays out of ordinary extraction but loads at run
   await expect(view).toContainText('Source: https://duguid.com.au/');
 });
 
-test('the floating switch leaves the last footer link unobscured', async ({ page }) => {
+test('the view switch stays in the header and leaves footer links unobscured', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   const index = await page.getByRole('link', { name: 'Machine-readable index', exact: true }).boundingBox();
   const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
   expect(index.y + index.height < toggle.y || toggle.y + toggle.height < index.y).toBe(true);
+  await expect(page.locator('.view-mode')).not.toHaveCSS('position', 'fixed');
 });
 
 test('colour theme defaults to pure black regardless of OS preference and switches to Light Mode', async ({ page, context }) => {
   const health = observePageHealth(page);
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  const light = page.getByRole('radio', { name: 'Light', exact: true });
-  const dark = page.getByRole('radio', { name: 'Dark', exact: true });
-  await expect(dark).toBeChecked();
+  const light = page.getByRole('button', { name: 'Light', exact: true });
+  const dark = page.getByRole('button', { name: 'Dark', exact: true });
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await expect(light).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
@@ -322,8 +332,10 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   expect(['', '#e7162f']).toContain(darkChart.chartSecondary);
   expect(['', '#e7162f']).toContain(darkChart.chart2);
 
-  await light.check();
+  await light.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await expect(dark).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await expect(page.locator('body')).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#e5e4e2');
@@ -372,22 +384,22 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   });
 
   await page.reload();
-  await expect(light).toBeChecked();
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
   await page.goto('/about/');
-  await expect(light).toBeChecked();
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.about-portrait')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 
   const other = await context.newPage();
   await other.goto('/tools/');
-  await expect(other.getByRole('radio', { name: 'Light', exact: true })).toBeChecked();
-  await other.getByRole('radio', { name: 'Dark', exact: true }).check();
-  await expect(dark).toBeChecked();
+  await expect(other.getByRole('button', { name: 'Light', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await other.getByRole('button', { name: 'Dark', exact: true }).click();
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   health.assertHealthy();
 });
 
-test('a stored Light Mode choice paints before the view script runs and the switch never shifts the header', async ({ page }) => {
+test('a stored Light Mode choice paints before the view script runs and the switch never shifts the header', async ({ page }, testInfo) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
   let release;
   const pending = new Promise(resolve => { release = resolve; });
@@ -396,25 +408,27 @@ test('a stored Light Mode choice paints before the view script runs and the swit
     await route.continue();
   });
   await page.goto('/privacy/', { waitUntil: 'commit' });
-  const tools = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true });
+  const stableTarget = projectKind(testInfo) === 'mobile'
+    ? page.locator('.site-identity')
+    : page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true });
   let before;
   try {
     await expect(page.getByRole('heading', { name: 'Privacy and site use', exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
-    await expect(page.getByRole('radiogroup', { name: 'Colour theme' })).toBeVisible();
-    before = await tools.boundingBox();
+    await expect(page.getByRole('group', { name: 'Colour theme' })).toBeVisible();
+    before = await stableTarget.boundingBox();
   } finally {
     release();
   }
-  await expect(page.getByRole('radio', { name: 'Light', exact: true })).toBeChecked();
-  expect(await tools.boundingBox()).toEqual(before);
+  await expect(page.getByRole('button', { name: 'Light', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await stableTarget.boundingBox()).toEqual(before);
 });
 
 test('Light and Dark switch sits left of Tools, matches View mode height, and fits all widths', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const themeBox = await page.getByRole('radiogroup', { name: 'Colour theme' }).boundingBox();
+  const themeBox = await page.getByRole('group', { name: 'Colour theme' }).boundingBox();
   const viewBox = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
   const toolsBox = await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true }).boundingBox();
   const headerBox = await page.locator('.site-header').boundingBox();
@@ -422,13 +436,14 @@ test('Light and Dark switch sits left of Tools, matches View mode height, and fi
   expect(themeBox.height).toBeCloseTo(viewBox.height, 0);
   expect(headerBox.height).toBeLessThanOrEqual(73);
 
-  const dark = page.getByRole('radio', { name: 'Dark', exact: true });
+  const dark = page.getByRole('button', { name: 'Dark', exact: true });
   await page.emulateMedia({ forcedColors: 'active' });
   await dark.focus();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
-  await expect(page.locator('.theme-mode__option:has(:focus-visible)')).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('.theme-mode__option:has(:focus-visible)')).toHaveCSS('outline-width', '3px');
+  await expect(dark).toBeFocused();
+  await expect(page.locator('.theme-mode__option:focus-visible')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('.theme-mode__option:focus-visible')).toHaveCSS('outline-width', '3px');
   await page.emulateMedia({ forcedColors: 'none' });
 
   for (const width of [288, 320, 360, 390, 480, 481, 640, 768, 896, 960, 1280, 1440]) {
@@ -445,7 +460,7 @@ test('Light and Dark switch sits left of Tools, matches View mode height, and fi
     const overlap = await page.evaluate(() => {
       const themeRect = document.querySelector('.theme-mode').getBoundingClientRect();
       const viewRect = document.querySelector('.view-mode').getBoundingClientRect();
-      const links = [...document.querySelectorAll('.site-header a')].map(el => el.getBoundingClientRect());
+      const links = [...document.querySelectorAll('.site-header a, .site-nav-toggle')].filter((el) => el.getClientRects().length).map(el => el.getBoundingClientRect());
       const hits = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
       return hits(themeRect, viewRect) || links.some(link => hits(themeRect, link));
     });
@@ -456,11 +471,10 @@ test('Light and Dark switch sits left of Tools, matches View mode height, and fi
 test('Light Mode works with keyboard, storage denial, JS disabled, print, and passes axe across key routes', async ({ page, browser, baseURL }, testInfo) => {
   test.setTimeout(60_000);
   await page.goto('/');
-  const dark = page.getByRole('radio', { name: 'Dark', exact: true });
-  const light = page.getByRole('radio', { name: 'Light', exact: true });
-  await dark.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(light).toBeChecked();
+  const light = page.getByRole('button', { name: 'Light', exact: true });
+  await light.focus();
+  await page.keyboard.press('Enter');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
 
   // A calculator's submit button fades from its disabled colours as the form enables;
   // without motion the scan cannot sample a blend of the two.
@@ -496,13 +510,135 @@ test('Light Mode works with keyboard, storage denial, JS disabled, print, and pa
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
   });
   await page.goto('/');
-  await page.getByRole('radio', { name: 'Light', exact: true }).check();
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
 
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const noJsPage = await context.newPage();
   await noJsPage.goto('/');
-  await expect(noJsPage.getByRole('radiogroup', { name: 'Colour theme' })).toBeHidden();
+  await expect(noJsPage.getByRole('group', { name: 'Colour theme' })).toBeHidden();
   await expect(noJsPage.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await context.close();
+});
+
+test('theme toggle causes zero scroll displacement on click, Enter and Space when scrolled down', async ({ page }, testInfo) => {
+  test.skip(projectKind(testInfo) !== 'desktop', 'sticky header stays on screen during scroll');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/evidence/');
+  await page.evaluate(() => window.scrollTo({ top: 640, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(640);
+
+  const settleScroll = () => page.evaluate(() => new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => resolve(window.scrollY), 80)));
+  }));
+
+  const light = page.getByRole('button', { name: 'Light', exact: true });
+  const dark = page.getByRole('button', { name: 'Dark', exact: true });
+
+  await light.click();
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  expect(await settleScroll()).toBe(640);
+
+  await dark.focus();
+  await page.keyboard.press('Enter');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  expect(await settleScroll()).toBe(640);
+
+  await light.focus();
+  await page.keyboard.press('Space');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  expect(await settleScroll()).toBe(640);
+});
+
+test('compact mobile navigation expands, closes with Escape, and back-to-top returns to top', async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/evidence/');
+    const header = page.locator('.site-header');
+    const toggle = page.getByRole('button', { name: 'Menu', exact: true });
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+    const collapsedHeight = await header.evaluate((el) => el.getBoundingClientRect().height);
+    expect(collapsedHeight, `${width}px collapsed mobile header`).toBeLessThanOrEqual(112);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+    await expect(toggle).toBeFocused();
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  const backToTop = page.locator('.site-footer__nav a[href="#top"]');
+  await expect(backToTop).toBeVisible();
+  await backToTop.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/evidence/');
+    const links = await page.locator('.article-toc a[href^="#"]').evaluateAll((all) => all.map((el) => el.getAttribute('href')));
+    const lastHref = links.at(-1);
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(page.locator(`.article-toc a[href="${lastHref}"]`)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('IntersectionObserver scroll-spy tracks active sections deterministically without URL or live-region churn', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const route of ['/evidence/', '/tools/ozzit/', '/tools/ai-governance-accounting-firms/', '/tools/payday-super/']) {
+    await page.goto(route);
+    await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+
+    await page.evaluate(() => {
+      window.__s3PushCalls = 0;
+      window.__s3LiveMutations = 0;
+      const origPush = history.pushState.bind(history);
+      const origReplace = history.replaceState.bind(history);
+      history.pushState = (...args) => { window.__s3PushCalls += 1; return origPush(...args); };
+      history.replaceState = (...args) => { window.__s3PushCalls += 1; return origReplace(...args); };
+      const observer = new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.target instanceof Element && r.target.closest('[aria-live]')) window.__s3LiveMutations += 1;
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+
+    const initialUrl = page.url();
+    const localLinks = await page.locator('.article-toc a[href^="#"]').evaluateAll((links) =>
+      links.map((el) => ({ href: el.getAttribute('href'), text: el.textContent.trim() })));
+    expect(localLinks.length, route).toBeGreaterThan(2);
+
+    const midHref = localLinks[Math.floor(localLinks.length / 2)].href;
+    await page.evaluate((id) => {
+      const target = document.getElementById(id.slice(1));
+      const y = target.getBoundingClientRect().top + window.scrollY - 85;
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }, midHref);
+    await expect(page.locator(`.article-toc a[href="${midHref}"]`)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+
+    const lastHref = localLinks.at(-1).href;
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(page.locator(`.article-toc a[href="${lastHref}"]`)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+
+    if (route === '/tools/payday-super/') {
+      await expect(page.locator('.article-toc a[href="/evaluate/payday-super-evidence/"]')).not.toHaveAttribute('aria-current', 'location');
+    }
+
+    expect(page.url()).toBe(initialUrl);
+    expect(await page.evaluate(() => ({ push: window.__s3PushCalls, live: window.__s3LiveMutations }))).toEqual({ push: 0, live: 0 });
+  }
 });

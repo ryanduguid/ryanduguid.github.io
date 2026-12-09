@@ -1,0 +1,527 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  THEME_KEY,
+  VIEW_MODE_KEY,
+  collectTocEntries,
+  decodeFragment,
+  initTocDisclosure,
+  initTocScrollSpy,
+  initViewMode,
+  measureHeaderThreshold,
+  normalizeMode,
+  normalizeTheme,
+  selectActiveTocTarget,
+} from '../assets/view-mode.mjs';
+
+class FakeElement {
+  constructor(tag, doc, attrs = {}) {
+    this.tag = tag;
+    this.doc = doc;
+    this.attrs = new Map(Object.entries(attrs));
+    this.children = [];
+    this.parent = null;
+    this.classList = new Set(String(attrs.class ?? '').split(/\s+/).filter(Boolean));
+    this.dataset = {};
+    this.style = { setProperty: (k, v) => { this.styles.set(k, v); } };
+    this.styles = new Map();
+    this.listeners = new Map();
+    this.textContent = '';
+    this.hidden = false;
+    this.inert = false;
+    this.checked = false;
+    this.open = false;
+    this.value = attrs.value ?? '';
+    this.href = attrs.href ?? '';
+    this.id = attrs.id ?? '';
+    this.focused = false;
+    this.rect = { top: 0, bottom: 72, height: 72 };
+  }
+
+  set className(value) {
+    this.attrs.set('class', value);
+    this.classList = new Set(String(value).split(/\s+/).filter(Boolean));
+  }
+
+  get className() {
+    return [...this.classList].join(' ');
+  }
+
+  getAttribute(name) {
+    return this.attrs.has(name) ? this.attrs.get(name) : null;
+  }
+
+  setAttribute(name, value) {
+    this.attrs.set(name, String(value));
+    if (name === 'id') this.id = String(value);
+  }
+
+  removeAttribute(name) {
+    this.attrs.delete(name);
+  }
+
+  append(...nodes) {
+    for (const node of nodes) {
+      if (node.parent) {
+        const index = node.parent.children.indexOf(node);
+        if (index >= 0) node.parent.children.splice(index, 1);
+      }
+      node.parent = this;
+      this.children.push(node);
+    }
+  }
+
+  remove() {
+    if (!this.parent) return;
+    const index = this.parent.children.indexOf(this);
+    if (index >= 0) this.parent.children.splice(index, 1);
+    this.parent = null;
+  }
+
+  focus() {
+    this.focused = true;
+    this.doc.activeElement = this;
+  }
+
+  getBoundingClientRect() {
+    return this.rect;
+  }
+
+  addEventListener(type, fn) {
+    if (!this.listeners.has(type)) this.listeners.set(type, []);
+    this.listeners.get(type).push(fn);
+  }
+
+  dispatch(type, event = {}) {
+    event.target ??= this;
+    for (const fn of this.listeners.get(type) ?? []) fn(event);
+  }
+
+  matches(selector) {
+    return selector.split(',').map((s) => s.trim()).some((part) => {
+      if (part.startsWith(':scope > ')) {
+        return this.parent !== null && this.matches(part.slice(9));
+      }
+      if (part === 'meta[name="theme-color"]') return this.tag === 'meta' && this.getAttribute('name') === 'theme-color';
+      if (part === 'meta[name="color-scheme"]') return this.tag === 'meta' && this.getAttribute('name') === 'color-scheme';
+      if (part === 'link[rel="canonical"]') return this.tag === 'link' && this.getAttribute('rel') === 'canonical';
+      if (part === '.site-footer__inner > p:not(.site-footer__motto)') {
+        return this.tag === 'p' && this.parent?.classList.has('site-footer__inner') && !this.classList.has('site-footer__motto');
+      }
+      if (part === '[data-theme-value]') return Boolean(this.dataset.themeValue);
+      if (part.startsWith('#')) return this.id === part.slice(1);
+      if (part.startsWith('.')) return this.classList.has(part.slice(1));
+      return this.tag === part;
+    });
+  }
+
+  closest(selector) {
+    for (let node = this; node; node = node.parent) {
+      if (node.matches(selector)) return node;
+    }
+    return null;
+  }
+
+  querySelectorAll(selector) {
+    const out = [];
+    const walk = (node) => {
+      for (const child of node.children) {
+        if (child.matches(selector)) out.push(child);
+        walk(child);
+      }
+    };
+    if (selector.includes(':scope >')) {
+      return this.children.filter((child) => selector.split(',').map((s) => s.trim().slice(9)).some((p) => child.matches(p)));
+    }
+    walk(this);
+    return out;
+  }
+
+  querySelector(selector) {
+    return this.querySelectorAll(selector)[0] ?? null;
+  }
+}
+
+class FakeDocument extends FakeElement {
+  constructor() {
+    super('#document', null);
+    this.doc = this;
+    this.title = 'Test Page';
+    this.readyState = 'complete';
+    this.documentElement = new FakeElement('html', this);
+    this.documentElement.scrollHeight = 2000;
+    this.children.push(this.documentElement);
+    this.documentElement.parent = this;
+  }
+
+  createElement(tag) {
+    return new FakeElement(tag, this);
+  }
+
+  getElementById(id) {
+    return this.querySelector(`#${id}`);
+  }
+}
+
+function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = {}, readyState = 'complete', hasObservers = true } = {}) {
+  const doc = new FakeDocument();
+  doc.readyState = readyState;
+  const themeMeta = new FakeElement('meta', doc, { name: 'theme-color' });
+  const schemeMeta = new FakeElement('meta', doc, { name: 'color-scheme' });
+  doc.documentElement.append(themeMeta, schemeMeta);
+  if (canonical) {
+    doc.documentElement.append(new FakeElement('link', doc, { rel: 'canonical', href: canonical }));
+  }
+
+  const skip = new FakeElement('a', doc, { class: 'skip-link', href: '#main' });
+  const header = new FakeElement('header', doc, { class: 'site-header' });
+  const themeMode = new FakeElement('div', doc, { class: 'theme-mode' });
+  const lightBtn = new FakeElement('button', doc, { class: 'theme-mode__option' });
+  lightBtn.dataset.themeValue = 'light';
+  const darkBtn = new FakeElement('button', doc, { class: 'theme-mode__option' });
+  darkBtn.dataset.themeValue = 'dark';
+  themeMode.append(lightBtn, darkBtn);
+
+  const navToggle = new FakeElement('button', doc, { class: 'site-nav-toggle' });
+  const nav = new FakeElement('nav', doc, { class: 'site-nav' });
+  const navLink = new FakeElement('a', doc, { href: '#sec-1' });
+  nav.append(navLink);
+
+  const viewMode = new FakeElement('div', doc, { class: 'view-mode' });
+  const humanRadio = new FakeElement('input', doc, { value: 'human' });
+  const machineRadio = new FakeElement('input', doc, { value: 'machine' });
+  viewMode.append(humanRadio, machineRadio);
+  header.append(themeMode, navToggle, nav, viewMode);
+
+  const main = new FakeElement('main', doc, { id: 'main' });
+  main.textContent = 'Human body copy';
+  const sec1 = new FakeElement('section', doc, { id: 'sec-1' });
+  sec1.rect = { top: 200, bottom: 500, height: 300 };
+  const sec2 = new FakeElement('section', doc, { id: 'sec-2' });
+  sec2.rect = { top: 700, bottom: 1100, height: 400 };
+  const toc = new FakeElement('nav', doc, { class: 'article-toc' });
+  const tocHeading = new FakeElement('p', doc);
+  tocHeading.textContent = 'On this page';
+  const tocLink1 = new FakeElement('a', doc, { href: '#sec-1' });
+  const tocLink2 = new FakeElement('a', doc, { href: '#sec-2' });
+  const tocExternal = new FakeElement('a', doc, { href: '/evaluate/payday-super-evidence/' });
+  const tocMissing = new FakeElement('a', doc, { href: '#missing' });
+  toc.append(tocHeading, tocLink1, tocLink2, tocExternal, tocMissing);
+  main.append(toc, sec1, sec2);
+
+  const footer = new FakeElement('footer', doc, { class: 'site-footer' });
+  const footerInner = new FakeElement('div', doc, { class: 'site-footer__inner' });
+  const legal = new FakeElement('p', doc, { class: 'site-footer__legal' });
+  legal.textContent = 'Advice notice';
+  const motto = new FakeElement('p', doc, { class: 'site-footer__motto' });
+  motto.textContent = 'Ex fide fiducia';
+  const abn = new FakeElement('p', doc);
+  abn.textContent = 'ABN 59 834 031 764';
+  footerInner.append(legal, motto, abn);
+  footer.append(footerInner);
+
+  const machineView = new FakeElement('section', doc, { id: 'machine-view' });
+  const machineText = new FakeElement('pre', doc, { class: 'machine-view__text' });
+  const machineError = new FakeElement('p', doc, { class: 'machine-view__error' });
+  machineView.append(machineText, machineError);
+
+  doc.documentElement.append(skip, header, main, footer, machineView);
+
+  const winListeners = new Map();
+  const scrollCalls = [];
+  const ioInstances = [];
+  const roCallbacks = [];
+  const mediaListeners = [];
+  const rafQueue = [];
+  const store = new Map(Object.entries(storage));
+
+  const win = {
+    location: { href: 'https://duguid.com.au/evidence/', pathname: '/evidence/' },
+    scrollY: 0,
+    innerHeight: 800,
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, v),
+    },
+    scrollTo: ({ top }) => {
+      win.scrollY = top;
+      scrollCalls.push(top);
+    },
+    addEventListener: (type, fn) => {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
+    dispatch: (type, event = {}) => {
+      for (const fn of winListeners.get(type) ?? []) fn(event);
+    },
+    matchMedia: (query) => {
+      const mql = {
+        matches: query.includes('56.0625rem'),
+        addEventListener: (_type, fn) => mediaListeners.push({ query, fn }),
+      };
+      return mql;
+    },
+    fetch: async () => ({ ok: true, text: async () => '# Evidence\r\nLine two' }),
+    ...(hasObservers ? {
+      requestAnimationFrame: (fn) => {
+        rafQueue.push(fn);
+        return rafQueue.length;
+      },
+      ResizeObserver: class {
+        constructor(cb) { roCallbacks.push(cb); }
+        observe() {}
+      },
+      IntersectionObserver: class {
+        constructor(cb, options) {
+          this.cb = cb;
+          this.options = options;
+          this.observed = [];
+          this.disconnected = false;
+          ioInstances.push(this);
+        }
+        observe(el) { this.observed.push(el); }
+        disconnect() { this.disconnected = true; }
+      },
+    } : {}),
+  };
+
+  return {
+    doc,
+    win,
+    themeMeta,
+    schemeMeta,
+    skip,
+    header,
+    themeMode,
+    lightBtn,
+    darkBtn,
+    navToggle,
+    nav,
+    navLink,
+    viewMode,
+    humanRadio,
+    machineRadio,
+    main,
+    sec1,
+    sec2,
+    toc,
+    tocLink1,
+    tocLink2,
+    footer,
+    machineView,
+    machineText,
+    machineError,
+    store,
+    scrollCalls,
+    ioInstances,
+    roCallbacks,
+    mediaListeners,
+    flushRaf: () => {
+      while (rafQueue.length) rafQueue.shift()();
+    },
+  };
+}
+
+test('pure normalisation, fragment decoding and scroll-spy helpers', () => {
+  assert.equal(normalizeTheme('light'), 'light');
+  assert.equal(normalizeTheme('sepia'), 'dark');
+  assert.equal(normalizeMode('machine'), 'machine');
+  assert.equal(normalizeMode('other'), 'human');
+
+  assert.equal(decodeFragment(null), null);
+  assert.equal(decodeFragment('/evidence/'), null);
+  assert.equal(decodeFragment('#'), null);
+  assert.equal(decodeFragment('#sec-1'), 'sec-1');
+  assert.equal(decodeFragment('#a%20b'), 'a b');
+  assert.equal(decodeFragment('#%E0%A4%A'), '%E0%A4%A');
+
+  assert.equal(measureHeaderThreshold(null), 32);
+  assert.equal(measureHeaderThreshold({ getBoundingClientRect: () => ({ bottom: 72 }) }), 104);
+  assert.equal(measureHeaderThreshold({ getBoundingClientRect: () => ({ bottom: -20 }) }), 32);
+
+  assert.equal(selectActiveTocTarget([], { scrollY: 0, innerHeight: 800, scrollHeight: 2000 }, 104), -1);
+  assert.equal(selectActiveTocTarget([{ top: 300 }, { top: 700 }], { scrollY: 0, innerHeight: 800, scrollHeight: 2000 }, 104), 0);
+  assert.equal(selectActiveTocTarget([{ top: -200 }, { top: 90 }, { top: 400 }], { scrollY: 400, innerHeight: 800, scrollHeight: 2000 }, 104), 1);
+  assert.equal(selectActiveTocTarget([{ top: -500 }, { top: -100 }, { top: 450 }], { scrollY: 1200, innerHeight: 800, scrollHeight: 2000 }, 104), 2);
+  assert.equal(selectActiveTocTarget([{ top: 200 }, { top: 500 }], { scrollY: 0, innerHeight: 800, scrollHeight: 800 }, 104), 0);
+});
+
+test('collectTocEntries and initTocDisclosure handle empty, pre-wrapped and no-heading lists', () => {
+  const h = makeHarness();
+  const emptyEntries = collectTocEntries(new FakeElement('nav', h.doc), h.doc);
+  assert.deepEqual(emptyEntries, []);
+  const spyNoop = initTocScrollSpy(new FakeElement('nav', h.doc), h.win, h.doc, h.header);
+  spyNoop.refresh();
+  assert.equal(spyNoop.sync(), -1);
+
+  const headingOnlyToc = new FakeElement('nav', h.doc);
+  headingOnlyToc.append(new FakeElement('p', h.doc));
+  initTocDisclosure(headingOnlyToc, h.win, h.doc);
+  assert.equal(headingOnlyToc.querySelector('details'), null);
+
+  const noHeadingToc = new FakeElement('nav', h.doc);
+  noHeadingToc.append(new FakeElement('a', h.doc, { href: '#sec-1' }));
+  initTocDisclosure(noHeadingToc, { matchMedia: null }, h.doc);
+  const details = noHeadingToc.querySelector('details');
+  assert.equal(details.open, true);
+  assert.equal(details.querySelector('summary').textContent, 'On this page');
+  initTocDisclosure(noHeadingToc, h.win, h.doc);
+});
+
+test('initViewMode coordinates persistent header, button theme toggle, mobile nav and Machine flow', async () => {
+  const h = makeHarness({ readyState: 'loading' });
+  initViewMode(h.win, h.doc);
+  assert.equal(h.doc.documentElement.dataset.viewMode, 'human');
+  assert.equal(h.doc.documentElement.dataset.theme, 'dark');
+
+  h.doc.dispatch('DOMContentLoaded');
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+  assert.equal(h.ioInstances.length, 1);
+
+  // Desktop-to-mobile TOC disclosure media query toggle.
+  h.mediaListeners.find((m) => m.query.includes('56.0625rem')).fn({ matches: false });
+  assert.equal(h.toc.querySelector('details').open, false);
+
+  // Clicking non-button element inside .theme-mode is ignored; clicking Light switches theme cleanly with 0 scrollTo calls.
+  h.themeMode.dispatch('click', { target: h.themeMode });
+  h.themeMode.dispatch('click', { target: h.lightBtn });
+  assert.equal(h.doc.documentElement.dataset.theme, 'light');
+  assert.equal(h.lightBtn.getAttribute('aria-pressed'), 'true');
+  assert.equal(h.darkBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(h.themeMeta.getAttribute('content'), '#e5e4e2');
+  assert.equal(h.schemeMeta.getAttribute('content'), 'light');
+  assert.deepEqual(h.scrollCalls, []);
+
+  // Mobile nav open, link click close, Escape close and viewport expansion reset.
+  h.navToggle.dispatch('click');
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(h.doc.documentElement.dataset.navOpen, 'true');
+  h.nav.dispatch('click', { target: h.nav });
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
+  h.nav.dispatch('click', { target: h.navLink });
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
+
+  h.navToggle.dispatch('click');
+  h.header.dispatch('keydown', { key: 'Enter' });
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
+  h.header.dispatch('keydown', { key: 'Escape' });
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(h.navToggle.focused, true);
+
+  h.navToggle.dispatch('click');
+  h.mediaListeners.find((m) => m.query.includes('40.0625rem')).fn({ matches: true });
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
+
+  // Switch Human -> Machine whilst scrolled: header stays unhidden and non-inert!
+  h.win.scrollY = 460;
+  h.viewMode.dispatch('change', { target: { value: 'machine' } });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(h.header.hidden, false);
+  assert.equal(h.header.inert, false);
+  assert.equal(h.main.hidden, true);
+  assert.equal(h.main.inert, true);
+  assert.equal(h.nav.hidden, true);
+  assert.equal(h.nav.inert, true);
+  assert.equal(h.navToggle.hidden, true);
+  assert.equal(h.navToggle.inert, true);
+  assert.equal(h.machineView.getAttribute('role'), 'main');
+  assert.equal(h.machineView.focused, true);
+  assert.equal(h.machineText.textContent, '# Evidence\nLine two\n\nAdvice notice\n\nABN 59 834 031 764');
+  assert.deepEqual(h.scrollCalls, [0]);
+
+  // Repeated Machine enter skips duplicate fetch; switch back restores Human scrollY.
+  h.viewMode.dispatch('change', { target: { value: 'human' } });
+  assert.equal(h.main.hidden, false);
+  assert.equal(h.main.inert, false);
+  assert.equal(h.machineView.getAttribute('role'), null);
+  assert.deepEqual(h.scrollCalls, [0, 460]);
+
+  // Storage event cross-tab sync + storage.clear() null key reset.
+  h.win.dispatch('storage', { key: THEME_KEY, newValue: 'dark' });
+  assert.equal(h.doc.documentElement.dataset.theme, 'dark');
+  h.win.dispatch('storage', { key: VIEW_MODE_KEY, newValue: 'machine' });
+  assert.equal(h.doc.documentElement.dataset.viewMode, 'machine');
+  h.win.dispatch('storage', { key: null, newValue: null });
+  assert.equal(h.doc.documentElement.dataset.viewMode, 'human');
+  assert.equal(h.doc.documentElement.dataset.theme, 'dark');
+
+  // Scroll-spy rAF coalescing + resize observer observer refresh when header height changes.
+  h.sec1.rect = { top: -300, bottom: 0, height: 300 };
+  h.sec2.rect = { top: 80, bottom: 480, height: 400 };
+  h.win.dispatch('scroll');
+  h.win.dispatch('scroll');
+  h.flushRaf();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  assert.equal(h.tocLink1.getAttribute('aria-current'), null);
+
+  h.roCallbacks[0]();
+  assert.equal(h.ioInstances.length, 1);
+  h.header.rect = { top: 0, bottom: 96, height: 96 };
+  h.roCallbacks[0]();
+  assert.equal(h.ioInstances.length, 2);
+  assert.equal(h.ioInstances[0].disconnected, true);
+  h.win.dispatch('resize');
+  h.flushRaf();
+});
+
+test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage errors and no observers', async () => {
+  const errHarness = makeHarness({ canonical: '', hasObservers: false });
+  errHarness.win.localStorage = {
+    getItem: () => { throw new Error('denied'); },
+    setItem: () => { throw new Error('denied'); },
+  };
+  errHarness.themeMode.remove();
+  errHarness.footer.remove();
+  errHarness.win.matchMedia = null;
+  initViewMode(errHarness.win, errHarness.doc);
+  errHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
+  await Promise.resolve();
+  assert.equal(errHarness.machineText.textContent, '# Test Page\n\nSource: https://duguid.com.au/evidence/\n\nHuman body copy');
+  // Calling setMode('machine') again when loaded skips refetch.
+  errHarness.win.dispatch('storage', { key: VIEW_MODE_KEY, newValue: 'machine' });
+  errHarness.win.dispatch('scroll');
+  errHarness.navToggle.dispatch('click');
+  errHarness.win.dispatch('resize');
+  assert.equal(errHarness.doc.documentElement.styles.get('--measured-header-height'), '72px');
+
+  // Fetch 503 failure path + retry without win.fetch override (uses global fetch fallback).
+  const failHarness = makeHarness({ hasObservers: false });
+  delete failHarness.win.fetch;
+  const savedFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false, text: async () => '' });
+  try {
+    initViewMode(failHarness.win, failHarness.doc);
+    failHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(failHarness.machineError.hidden, false);
+    assert.equal(failHarness.machineText.hidden, true);
+    globalThis.fetch = async () => ({ ok: true, text: async () => 'Recovered text' });
+    failHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(failHarness.machineError.hidden, true);
+    assert.equal(failHarness.machineText.textContent, 'Recovered text\n\nAdvice notice\n\nABN 59 834 031 764');
+  } finally {
+    globalThis.fetch = savedFetch;
+  }
+
+  // Missing DOM shell guard + direct window/document auto-bootstrap guard.
+  const sparseDoc = new FakeDocument();
+  initViewMode(failHarness.win, sparseDoc);
+
+  const saved = { window: globalThis.window, document: globalThis.document };
+  globalThis.window = makeHarness().win;
+  globalThis.document = new FakeDocument();
+  try {
+    await import('../assets/view-mode.mjs?boot=1');
+  } finally {
+    globalThis.window = saved.window;
+    globalThis.document = saved.document;
+  }
+});

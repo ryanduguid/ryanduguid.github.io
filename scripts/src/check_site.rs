@@ -88,6 +88,7 @@ pub const CHECKS: &[Check] = &[
     Check::External(&["node", "--test", "scripts/page-dom.test.mjs"]),
     Check::External(&["node", "--test", "scripts/cash-chart.test.mjs"]),
     Check::External(&["node", "--test", "scripts/theme-boot.test.mjs"]),
+    Check::External(&["node", "--test", "scripts/view-mode.test.mjs"]),
     Check::External(&["node", "--test", "scripts/webmcp-branches.test.mjs"]),
     Check::External(&[
         "node",
