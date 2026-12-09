@@ -119,10 +119,7 @@ class FakeElement {
   }
 
   closest(selector) {
-    for (let node = this; node; node = node.parent) {
-      if (node.matches(selector)) return node;
-    }
-    return null;
+    return this.matches(selector) ? this : (this.parent?.closest(selector) ?? null);
   }
 
   querySelectorAll(selector) {
@@ -271,8 +268,8 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
         return rafQueue.length;
       },
       ResizeObserver: class {
-        constructor(cb) { roCallbacks.push(cb); }
-        observe() {}
+        constructor(cb) { roCallbacks.push(cb); this.observed = []; }
+        observe(el) { this.observed.push(el); }
       },
       IntersectionObserver: class {
         constructor(cb, options) {
@@ -354,8 +351,7 @@ test('collectTocEntries and initTocDisclosure handle empty, pre-wrapped and no-h
   const emptyEntries = collectTocEntries(new FakeElement('nav', h.doc), h.doc);
   assert.deepEqual(emptyEntries, []);
   const spyNoop = initTocScrollSpy(new FakeElement('nav', h.doc), h.win, h.doc, h.header);
-  spyNoop.refresh();
-  assert.equal(spyNoop.sync(), -1);
+  assert.equal(spyNoop, null);
 
   const headingOnlyToc = new FakeElement('nav', h.doc);
   headingOnlyToc.append(new FakeElement('p', h.doc));
@@ -477,6 +473,7 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   };
   errHarness.themeMode.remove();
   errHarness.footer.remove();
+  errHarness.navToggle.remove();
   errHarness.win.matchMedia = null;
   initViewMode(errHarness.win, errHarness.doc);
   errHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
@@ -489,13 +486,22 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   errHarness.win.dispatch('resize');
   assert.equal(errHarness.doc.documentElement.styles.get('--measured-header-height'), '72px');
 
-  // Fetch 503 failure path + retry without win.fetch override (uses global fetch fallback).
+  // Fetch 503 failure path + retry without win.fetch override, plus storage error on theme click and sparse scroll state.
   const failHarness = makeHarness({ hasObservers: false });
   delete failHarness.win.fetch;
+  failHarness.win.localStorage = {
+    getItem: () => null,
+    setItem: () => { throw new Error('denied'); },
+  };
+  delete failHarness.win.scrollY;
+  delete failHarness.win.innerHeight;
+  delete failHarness.doc.documentElement.scrollHeight;
   const savedFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ ok: false, text: async () => '' });
   try {
     initViewMode(failHarness.win, failHarness.doc);
+    failHarness.themeMode.dispatch('click', { target: failHarness.lightBtn });
+    assert.equal(failHarness.doc.documentElement.dataset.theme, 'light');
     failHarness.viewMode.dispatch('change', { target: { value: 'machine' } });
     await Promise.resolve();
     await Promise.resolve();
@@ -510,6 +516,11 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   } finally {
     globalThis.fetch = savedFetch;
   }
+
+  // Sparse documentElement absent branch in sync.
+  const emptyDocTocHarness = makeHarness({ hasObservers: false });
+  emptyDocTocHarness.doc.documentElement = null;
+  initTocScrollSpy(emptyDocTocHarness.toc, { addEventListener: () => 0, matchMedia: null }, emptyDocTocHarness.doc, null);
 
   // Missing DOM shell guard + direct window/document auto-bootstrap guard.
   const sparseDoc = new FakeDocument();
