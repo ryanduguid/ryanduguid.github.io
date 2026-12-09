@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://duguid.com.au/rates/rates.schema.json",
   "title": "Maintained Australian accounting rates",
-  "description": "Every row of the 11 rate CSVs and the tracked announced and enacted tax measures under https://duguid.com.au/rates/, each with an explicit status ('announced' or 'legislated').",
+  "description": "Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) under https://duguid.com.au/rates/, each with an explicit status ('announced' or 'legislated').",
   "type": "object",
   "required": [
     "schema_version",

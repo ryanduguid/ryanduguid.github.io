@@ -45,7 +45,7 @@ where something needs action. Its rules:
   Excel steps and feed link follow the register. Each rate page repeats that
   value above its `h1`, then its short answer, then its dates: Published,
   Last reviewed for the page's editorial check and Source checked for the CSV's
-  `checked_at`, each in `<time>`. `_layouts/rate.html` renders all 11.
+  `checked_at`, each in `<time>`. `_layouts/rate.html` renders all 11 enacted rate tables (out of 12 CSVs: 11 enacted rate tables and 1 announced-measures table).
 - Actions and wayfinding leave mono: navigation, breadcrumbs, contents, notes,
   links and buttons use Public Sans, and buttons set at body size. Spline Sans
   Mono keeps values, commands and the short labels of fact lists and stamps.

@@ -26,6 +26,7 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
         "about/index.html",
         "contact/index.html",
         "changelog/index.html",
+        "licence/index.html",
         "privacy/index.html",
     ]
     .contains(&rel)

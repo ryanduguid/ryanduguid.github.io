@@ -3,7 +3,7 @@
 
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_llms_full, build_ozzit_reference, build_rates_json, build_site, check_agent_files, check_ato_sources, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, extract_xero_badge, favicon_render, merge_driver, minify_site, mutation_check, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
+const USAGE: &str = "usage: site-tools <command> [arguments]\n\ncommands: build_agent_skills_manifest, build_calculator_examples, build_effective_life, build_effective_life_pages, build_feed, build_licence_page, build_llms_full, build_ozzit_reference, build_rates_json, build_site, check_agent_files, check_ato_sources, check_design, check_links, check_passages, check_production, check_publication, check_rates_register, check_seo, check_site, extract_xero_badge, favicon_render, merge_driver, minify_site, mutation_check, pin_rates_dataset, release_record, render_about_portrait, search_console, serve_site, stamp_source_freshness, visibility_benchmark\n";
 
 /// Commands that write files whatever their arguments, besides the `build_*` commands.
 const WRITING_COMMANDS: [&str; 5] = [
@@ -82,6 +82,7 @@ fn main() -> ExitCode {
             "build_effective_life" => site_tools::effective_life::run(&root, rest),
             "build_effective_life_pages" => site_tools::effective_life_pages::run(&root, rest),
             "build_feed" => site_tools::feed::run(&root, rest),
+            "build_licence_page" => site_tools::licence_page::run(&root, rest),
             "build_llms_full" => site_tools::llms_full::run(&root, rest),
             "build_ozzit_reference" => site_tools::ozzit_reference::run(&root, rest),
             "build_rates_json" => site_tools::rates_json::run(&root, rest),

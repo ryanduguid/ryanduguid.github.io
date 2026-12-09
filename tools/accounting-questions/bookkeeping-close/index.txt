@@ -30,8 +30,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Reconcile the bank statement and Xero at the same date before posting a correction.
 
-- Compare statement lines with ledger transactions, outstanding payments and deposits.
-- Investigate missing feeds, duplicates, opening balances and items dated outside the period.
+1. Compare statement lines with ledger transactions, outstanding payments and deposits.
+2. Investigate missing feeds, duplicates, opening balances and items dated outside the period.
 
 Do not post a balancing journal while the cause remains unknown.
 
@@ -45,8 +45,8 @@ Link to question 51
 
 Identify whether the duplicate is a statement line, an accounting transaction or both.
 
-- Match date, amount, bank reference and source document; distinguish repeated genuine payments.
-- Use the appropriate Xero correction after review, then rerun the bank reconciliation.
+1. Match date, amount, bank reference and source document; distinguish repeated genuine payments.
+2. Use the appropriate Xero correction after review, then rerun the bank reconciliation.
 
 Removing the wrong item can remove a real transaction; retain the correction trail.
 
@@ -60,8 +60,8 @@ Link to question 52
 
 Trace the payment and both customer invoices before changing the match.
 
-- Save the original allocation details and check whether the invoice or period is locked.
-- Correct the allocation through Xero’s supported workflow and recheck both customer balances and the bank reconciliation.
+1. Save the original allocation details and check whether the invoice or period is locked.
+2. Correct the allocation through Xero’s supported workflow and recheck both customer balances and the bank reconciliation.
 
 A different bank receipt should not be created merely to fix an allocation.
 
@@ -75,8 +75,8 @@ Link to question 53
 
 Code the private payment according to the entity and the person’s relationship to it.
 
-- Keep the receipt, purpose and repayment evidence, and separate any business portion.
-- For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
+1. Keep the receipt, purpose and repayment evidence, and separate any business portion.
+2. For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
 
 A company payment cannot automatically be treated as sole-trader drawings.
 
@@ -90,8 +90,8 @@ Link to question 54
 
 Keep most business records for 5 years. Keep records for depreciating assets and CGT assets until 5 years after you dispose of the asset. Keep records that let someone trace transactions, calculations and decisions for the required retention period.
 
-- Create a register covering tax, payroll, assets, loans, contracts and entity records.
-- Assign retention dates using the relevant ATO and other legal requirements, including longer periods for continuing assets or disputes.
+1. Create a register covering tax, payroll, assets, loans, contracts and entity records.
+2. Assign retention dates using the relevant ATO and other legal requirements, including longer periods for continuing assets or disputes.
 
 Do not apply one blanket retention date to every document.
 
@@ -107,8 +107,8 @@ Link to question 55
 
 Use a chart of accounts that supports reporting and reconciliations at a manageable level of detail.
 
-- Separate assets, liabilities, equity, revenue and expenses; keep control accounts identifiable.
-- Use consistent account mappings and tracking categories for the dimensions you need to report.
+1. Separate assets, liabilities, equity, revenue and expenses; keep control accounts identifiable.
+2. Use consistent account mappings and tracking categories for the dimensions you need to report.
 
 Do not create a new account for every customer or supplier when the subledger already tracks them.
 
@@ -122,8 +122,8 @@ Link to question 56
 
 Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.
 
-- Reconcile opening principal, advances, principal repayments and closing principal.
-- Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
+1. Reconcile opening principal, advances, principal repayments and closing principal.
+2. Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
 
 Fees, daily interest, variable rates and balloons need the actual lender schedule.
 
@@ -137,8 +137,8 @@ Link to question 57
 
 Apply your accounting policy to the nature, use and expected benefit of the purchase, then assess tax separately.
 
-- Record what was acquired, cost, useful life and when it became available for use.
-- If capitalised, update the asset register and depreciation; document any tax difference.
+1. Record what was acquired, cost, useful life and when it became available for use.
+2. If capitalised, update the asset register and depreciation; document any tax difference.
 
 An accounting asset policy and an immediate tax deduction rule can give different treatments.
 
@@ -152,8 +152,8 @@ Link to question 58
 
 Compare the aged report and ledger on the same date with the same filters.
 
-- Trace journals to control accounts, prepayments, credits, foreign-currency adjustments and excluded contacts.
-- Prepare a bridge to the ledger and resolve unexplained items before closing.
+1. Trace journals to control accounts, prepayments, credits, foreign-currency adjustments and excluded contacts.
+2. Prepare a bridge to the ledger and resolve unexplained items before closing.
 
 A matching total alone does not establish that individual balances are collectible or payable.
 
@@ -167,8 +167,8 @@ Link to question 59
 
 Close from reconciled balances and documented review decisions.
 
-- Reconcile bank, receivables, payables, GST, payroll, super, loans, fixed assets and key accruals.
-- Review cut-off, unusual journals and variances, then retain the pack and approval before locking the period.
+1. Reconcile bank, receivables, payables, GST, payroll, super, loans, fixed assets and key accruals.
+2. Review cut-off, unusual journals and variances, then retain the pack and approval before locking the period.
 
 Fictional worked example
 

@@ -25,6 +25,8 @@ fn llms_full_extraction() {
     <pre><code><span>pip install thing</span>
 <span>    thing --as-at 2026-09-10</span></code></pre>
     <ul><li>one</li><li>two</li></ul>
+    <ol><li>alpha</li><li>beta</li></ol>
+    <ol start="4"><li>fourth</li><li>fifth</li></ol>
     </main>"##;
     let text = main_text(html, SITE).unwrap();
     assert!(
@@ -38,6 +40,8 @@ fn llms_full_extraction() {
         "{text}"
     );
     assert!(text.contains("- one\n- two"), "{text}");
+    assert!(text.contains("1. alpha\n2. beta"), "{text}");
+    assert!(text.contains("4. fourth\n5. fifth"), "{text}");
     let card = main_text(
         concat!(
             "<main><a href=\"/e/\"><strong>Payday Super timing</strong>\n",

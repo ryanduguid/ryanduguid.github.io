@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026 and TPB(GS) 55/2026 (issued 22 July 2026).
+Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -17,10 +17,21 @@ Australian AI governance for accounting practices sits across 4 distinct tiers t
 Tier | Status | Instruments and provisions
 1. Legislation and legislative instruments | Binding law | Privacy Act 1988 (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 6, APP 8, APP 11.1 and APP 11.2(c)/(d); Privacy (Tax File Number) Rule 2015; Tax Agent Services Act 2009 (Cth) s 30-10 and Tax Agent Services (Code of Professional Conduct) Determination 2024 ss 30, 35, 40 and 45; Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) Part 10 (including s 111) and ss 119 and 123.
 2. Professional standards | Mandatory for members | APES 110 Code of Ethics for Professional Accountants (including Independence Standards) R114 (confidentiality) and APES 320 Quality Management for Firms that provide Non-Assurance Services.
-3. Regulatory guidance | Supervisory expectation | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets.
+3. Regulatory guidance | Supervisory expectation (and draft consultation views where labelled) | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets; ATO 25 November 2026 draft AI guidance package (Draft / Commissioner’s preliminary view, public consultation closing 15 January 2027): Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001, Draft MT 2008/1DC and Draft MT 2008/2DC.
 4. Voluntary governance practices | Voluntary baseline | National AI Centre Guidance for AI Adoption (6 essential practices for scoping, testing, monitoring and human accountability).
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations, whilst neither this guide nor any software tool guarantees compliance or replaces independent legal advice.
+
+### ATO 25 November 2026 draft AI guidance (Draft / Commissioner’s preliminary view)
+
+On 25 November 2026, the ATO released 3 consultation drafts on using AI in tax affairs, with public consultation closing on 15 January 2027. All 3 documents are Draft / Commissioner’s preliminary view only: proposed draft amendments are not operative final rulings and may change before finalisation.
+
+Document (Draft / Commissioner’s preliminary view) | Proposed scope and cited provisions
+Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001 | Draft / Commissioner’s preliminary view on using AI in tax affairs (public consultation closing 15 January 2027). Applies the OECD AI system definition (including generative, agentic and embedded AI) and confirms AI creates no new AI-specific obligations whilst taxpayers remain responsible for true, accurate and complete statements. Recommends verifying links, citations and authorities against primary sources (checking 1 AI tool against another is insufficient), warns large volumes of unverified AI material may delay processing, and prohibits creating false records.
+Draft MT 2008/1DC (proposed draft update to MT 2008/1) | Draft / Commissioner’s preliminary view (public consultation closing 15 January 2027): paras 12B-12C on excluding the registered agent safe harbour (s 284-75(6)(b)) where information supplied by the taxpayer is falsified or altered so that it misrepresents relevant transactions, expenses or other circumstances (including through AI), whilst agents must make reasonable enquiries where information appears incorrect or incomplete; paras 29A-29D and Examples 2A, 3A, 3B and 3C on taking reasonable care (s 284-75(5)) and proportionate controls for custom-built tax AI models; paras 104A-104G noting recklessness (s 284-90(1) item 2, 50% base penalty amount of the relevant shortfall amount) is assessed on all circumstances rather than automatically established (with para 104C noting failure to keep contemporaneous records of AI inputs, outputs and verification may be relevant evidence); and paras 116A-116D on intentional disregard (s 284-90(1) item 1, 75% base penalty amount of the relevant shortfall amount).
+Draft MT 2008/2DC (proposed draft update to MT 2008/2) | Draft / Commissioner’s preliminary view on the reasonably arguable position (RAP) test under s 284-15(1) (public consultation closing 15 January 2027): para 51AA and paras 84A-84B (applying the OECD AI system definition). Distinguishes the objective RAP legal test (whether a position is objectively reasonably arguable having regard to relevant authorities, to which AI use is irrelevant, though it may affect reasonable care) from recommended verification practices. Non-existent or misquoted citations cannot support a position, whilst independently verifying AI-cited authorities against original primary sources is recommended as good practice rather than an additional statutory condition of the objective test.
+
+Treat these 3 documents as consultation drafts signalling the ATO’s preliminary view rather than settled rulings. Check the ATO legal database after 15 January 2027 for any finalised fact sheet or ruling addenda before relying on them in penalty assessments.
 
 ## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
 
@@ -81,6 +92,9 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 
 ## Links
 
+- Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001: https://www.ato.gov.au/law/view/document?docid=AFS/using-ai-in-tax-affairs/00001
+- Draft MT 2008/1DC: https://www.ato.gov.au/law/view/document?docid=DMC/MT20081DC1/NAT/ATO/00001
+- Draft MT 2008/2DC: https://www.ato.gov.au/law/view/document?docid=DMC/MT20082DC1/NAT/ATO/00001
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
