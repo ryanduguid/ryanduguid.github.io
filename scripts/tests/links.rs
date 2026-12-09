@@ -858,6 +858,10 @@ fn a_missing_or_moved_page_still_fails_beside_refusals() {
         assert_eq!(failures, [format!("page.html: {href} -> HTTP {code}")]);
         assert!(refusals.is_empty(), "{refusals:?}");
     }
+    assert!(refused_the_runner(
+        "https://www.legislation.act.gov.au/a/1999-7/",
+        999
+    ));
     assert!(!refused_the_runner(ato, 429) && !refused_the_runner(ato, 404));
 }
 
