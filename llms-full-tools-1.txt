@@ -701,7 +701,7 @@ Deterministic calculations, documented human oversight and reproducible evidence
 
 ## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
 
-Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. APP 1.7-1.9 applies only when an APP entity uses personal information about an individual in a computer program that makes, or does something substantially and directly related to making, a decision that could reasonably be expected to significantly affect that same individual’s rights or interests.
+Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. Under APP 1.7(a), APP 1.7-1.9 applies only when an APP entity has arranged for a computer program (including an outsourced or third-party vendor AI arrangement) to use personal information about an individual to make, or do a thing substantially and directly related to making, a decision that could reasonably be expected to significantly affect that same individual’s rights or interests.
 
 Gate | Question to test | Statutory boundary and carve-outs
 1. APP entity status | Is the practice an APP entity under ss 6D and 6EA? | Small business operators under the annual turnover threshold are generally exempt unless an exception applies, including opt-in under s 6EA or a statutory carve-in.
@@ -710,11 +710,13 @@ Gate | Question to test | Statutory boundary and carve-outs
 4. Personal information | Does the computer program use personal information about the same individual? | Under APP 1.7(c), the program must use personal information about the same individual whose rights or interests could be significantly affected. Workflows operating solely on de-identified data, fictional test data or information about a different person do not satisfy this gate.
 5. Individual impact | Does the decision affect an individual rather than solely a corporate entity? | Purely corporate decisions without impact on an identifiable individual fall outside APP 1.7-1.9, whereas decisions affecting sole traders, directors, employees or individual clients can fall within scope.
 6. Significance | Could the decision reasonably be expected to significantly affect the individual’s rights or interests? | Significant effects can include client onboarding refusal, credit or fee-term denials, AML/CTF risk escalation or adverse employment outcomes.
-7. Substantial and direct influence | Does the computer program make the decision or do something substantially and directly related to making it? | Scoring, triage, eligibility screening or automated red-flag generation that materially drives the outcome can satisfy this threshold even when a partner signs off.
+7. Substantial and direct influence | Has the entity arranged for a computer program to make the decision or do a thing substantially and directly related to making it? | Under APP 1.7(a), arranging for a program includes outsourced or third-party vendor AI services. Scoring, triage, eligibility screening or automated red-flag generation that materially drives the outcome can satisfy this threshold even when a partner signs off.
 
 Neither human-in-the-loop review nor deterministic software is an automatic exemption from APP 1.7-1.9. APP 1.7-1.9 imposes a privacy-policy transparency obligation from 10 December 2026 rather than a general ban on automated tools or a universal statutory right to human review.
 
-Where all gates are met, APP 1.8 requires the privacy policy to state 3 items: the kinds of personal information used in the computer program, the kinds of decisions made solely by the program and the kinds of decisions where the program does something substantially and directly related to making the decision. Under APP 1.9, covered decisions include refusals, failures to decide and beneficial outcomes, not only adverse determinations.
+APP 1.8 applies when 3 conditions hold together: Privacy Act coverage applies under Gate 1 (APP entity under ss 6D and 6EA) or Gate 2 (s 6E(1A) AML/CTF carve-in with a factual connection); Gate 3 does not exclude the act or practice under the s 7B(3) employee-records exemption; and all 4 cumulative criteria in Gates 4 to 7 are satisfied.
+
+Where those conditions hold, APP 1.8 requires the privacy policy to state 3 items: the kinds of personal information used in the computer program, the kinds of decisions made solely by the program and the kinds of decisions where the program does something substantially and directly related to making the decision. Under APP 1.9, covered decisions include refusals, failures to decide and beneficial outcomes, and under APP 1.9(b) making a decision also covers refusing or failing to do a thing that is substantially and directly related to making a decision.
 
 ## Confidentiality, privacy, retention and TFN guardrails
 
@@ -728,7 +730,7 @@ Practices should enforce a default prohibition on submitting tax file numbers, i
 
 ## 12-point vendor due-diligence checklist
 
-Before approving an AI tool for practice use under TPB(GS) 55/2026 paragraph 25, APES 320 and OAIC guidance, document written vendor answers across all 12 controls below. Australian hosting, open source licensing or local execution alone is insufficient if prompts, logs, telemetry or backups leave the controlled environment.
+The 12 vendor due-diligence controls below are recommended, risk-based governance practices supporting APP 8, APP 11, Code Determination ss 30 and 40, APES 320 and TPB(GS) 55/2026 paragraph 25, rather than individually prescribed statutory or regulatory requirements. Document written vendor answers across all 12 controls before approving an AI tool for practice use; Australian hosting, open source licensing or local execution alone is insufficient if prompts, logs, telemetry or backups leave the controlled environment.
 
 Control | What to verify and record
 1. Data retention | Exact retention periods for prompts, uploaded files, outputs, abuse-monitoring logs and backups across all tiers.
