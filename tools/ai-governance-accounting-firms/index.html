@@ -84,7 +84,7 @@
                 <tr>
                   <th scope="row">1. Legislation and legislative instruments</th>
                   <td>Binding law</td>
-                  <td><em>Privacy Act 1988</em> (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 8, APP 11.1 and APP 11.2(c)/(d); <em>Privacy (Tax File Number) Rule 2015</em>; <em>Tax Agent Services Act 2009</em> (Cth) s 30-10 and <em>Tax Agent Services (Code of Professional Conduct) Determination 2024</em> ss 30, 35, 40 and 45; <em>Anti-Money Laundering and Counter-Terrorism Financing Act 2006</em> (Cth) ss 111, 119 and 123.</td>
+                  <td><em>Privacy Act 1988</em> (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 6, APP 8, APP 11.1 and APP 11.2(c)/(d); <em>Privacy (Tax File Number) Rule 2015</em>; <em>Tax Agent Services Act 2009</em> (Cth) s 30-10 and <em>Tax Agent Services (Code of Professional Conduct) Determination 2024</em> ss 30, 35, 40 and 45; <em>Anti-Money Laundering and Counter-Terrorism Financing Act 2006</em> (Cth) Part 10 (including s 111) and ss 119 and 123.</td>
                 </tr>
                 <tr>
                   <th scope="row">2. Professional standards</th>
@@ -109,7 +109,7 @@
 
           <section id="app-decision-tree">
             <h2>APP 1.7-1.9 applicability decision tree (from 10 December 2026)</h2>
-            <p>Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. APP 1.7-1.9 applies only when an APP entity uses personal information in a computer program that makes, or does something substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual’s rights or interests.</p>
+            <p>Not every Australian accounting firm using AI must amend its privacy policy from 10 December 2026. APP 1.7-1.9 applies only when an APP entity uses personal information about an individual in a computer program that makes, or does something substantially and directly related to making, a decision that could reasonably be expected to significantly affect that same individual’s rights or interests.</p>
             <div class="table-scroll" role="region" aria-label="APP 1.7-1.9 applicability decision tree" tabindex="0">
             <table aria-label="APP 1.7-1.9 applicability decision tree" class="facts">
               <thead>
@@ -137,8 +137,8 @@
                 </tr>
                 <tr>
                   <th scope="row">4. Personal information</th>
-                  <td>Does the computer program use personal information?</td>
-                  <td>Workflows operating solely on de-identified or fictional test data do not trigger APP 1.7-1.9.</td>
+                  <td>Does the computer program use personal information about the same individual?</td>
+                  <td>Under APP 1.7(c), the program must use personal information about the same individual whose rights or interests could be significantly affected. Workflows operating solely on de-identified data, fictional test data or information about a different person do not satisfy this gate.</td>
                 </tr>
                 <tr>
                   <th scope="row">5. Individual impact</th>
@@ -159,14 +159,15 @@
             </table>
             </div>
             <p>Neither human-in-the-loop review nor deterministic software is an automatic exemption from APP 1.7-1.9. APP 1.7-1.9 imposes a privacy-policy transparency obligation from 10 December 2026 rather than a general ban on automated tools or a universal statutory right to human review.</p>
+            <p>Where all gates are met, APP 1.8 requires the privacy policy to state 3 items: the kinds of personal information used in the computer program, the kinds of decisions made solely by the program and the kinds of decisions where the program does something substantially and directly related to making the decision. Under APP 1.9, covered decisions include refusals, failures to decide and beneficial outcomes, not only adverse determinations.</p>
           </section>
 
           <section id="confidentiality-privacy-retention">
             <h2>Confidentiality, privacy, retention and TFN guardrails</h2>
-            <p>Confidentiality permission under TASA Code item 6 and APES 110 R114 is legally distinct from privacy consent under the <em>Privacy Act 1988</em> (Cth). Disclosing client information to a third-party AI vendor requires checking both professional confidentiality duties and applicable APPs before any upload occurs.</p>
-            <p>Sensitive information attracts stricter collection limits under APP 3.3 and APP 3.4, with APP 3.4(a) permitting collection where required or authorised by or under an Australian law, such as AML/CTF customer due diligence. Sending personal information to an overseas AI recipient also engages APP 8 cross-border disclosure duties, alongside TPB(GS) 55/2026 paragraph 23 on client disclosure and storage notice and paragraph 25 on tool due diligence.</p>
-            <p>Retention obligations must be reconciled carefully against APP 11.2. Where an APP entity no longer needs personal information for a permitted purpose, APP 11.2 requires the entity to take reasonable steps to destroy or de-identify that information unless it is contained in a Commonwealth record under APP 11.2(c) or the entity is required by or under an Australian law or a court or tribunal order to retain it under APP 11.2(d). Mere legal authorisation is not enough under APP 11.2(d); mandatory retention duties such as AML/CTF Act ss 111 and 119, Code Determination s 30 (5-year client records) and the <em>Privacy (Tax File Number) Rule 2015</em> govern how long regulated records must be kept.</p>
-            <p>Practices should enforce a default prohibition on submitting tax file numbers, identity documents, unredacted AML/CTF records or confidential client workpapers to unapproved AI services. Under Code Determination ss 35, 40 and 45 and APES 320, firms should document which tools are approved, what inputs are barred and how workpaper review records are preserved.</p>
+            <p>Confidentiality permission under TASA s 30-10(6) (Code item 6) and APES 110 R114 is legally distinct from privacy consent under the <em>Privacy Act 1988</em> (Cth). TASA s 30-10(6) binds registered tax practitioners not to disclose client information to a third party without the client’s prior permission unless there is a legal duty to do so; that binding obligation is distinct from TPB(GS) 55/2026 paragraph 23, which sets out recommended disclosure particulars (including overseas storage notice), and paragraph 25 on tool due diligence.</p>
+            <p>Privacy Act use and disclosure rules apply separately to APP entities. APP 6 restricts using or disclosing personal information for a secondary purpose outside the primary purpose of collection unless an exception applies, whilst APP 3.3 and APP 3.4 tighten collection of sensitive information (with APP 3.4(a) permitting collection required or authorised by or under an Australian law, such as AML/CTF customer due diligence). Under OAIC APP 8 guidance, overseas processing or storage does not invariably constitute an overseas disclosure where the APP entity retains effective control over the personal information, though cross-border transfers outside that control engage APP 8.</p>
+            <p>Retention obligations must be reconciled against APP 11.2, which requires an APP entity to take reasonable steps to destroy or de-identify unneeded personal information unless it is a Commonwealth record under APP 11.2(c) or the entity is required by or under an Australian law or a court or tribunal order to retain it under APP 11.2(d). Mere legal authorisation is insufficient under APP 11.2(d). Mandatory retention duties arise under provisions such as AML/CTF Act Part 10 (including s 111) and Code Determination s 30 (5-year client records); by contrast, AML/CTF Act s 119 preserves other record-keeping obligations rather than imposing its own retention period, and the <em>Privacy (Tax File Number) Rule 2015</em> principally governs TFN handling, security and disposal rather than setting a standalone retention period.</p>
+            <p>Practices should enforce a default prohibition on submitting tax file numbers, identity documents, unredacted AML/CTF records or confidential client workpapers to unapproved AI services. Ground AI tool approval, quality management and workpaper record-keeping controls principally in Code Determination ss 30 and 40 alongside APES 320, whilst keeping Code Determination s 45 scoped to its statutory role of prescribed client disclosures.</p>
           </section>
 
           <section id="vendor-due-diligence">
