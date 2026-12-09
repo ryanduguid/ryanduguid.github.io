@@ -757,7 +757,7 @@ fn public_contracts_install_and_adoption_routes() {
     replace_file(
         site.path(),
         contracts::MCP_REL,
-        "checkout --detach v0.4.0",
+        "checkout --detach v0.10.0",
         "checkout v0.2.1",
     );
     expect_failure(
