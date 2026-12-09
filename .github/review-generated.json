@@ -15,6 +15,8 @@
     "evidence/index.txt",
     "examples/profit-vs-cash-flow/index.txt",
     "index.txt",
+    "licence/index.html",
+    "licence/index.txt",
     "llms-full-about-1.txt",
     "llms-full-calculators-business-1.txt",
     "llms-full-calculators-business-2.txt",
@@ -41,6 +43,7 @@
     "llms-full-evidence-1.txt",
     "llms-full-examples-1.txt",
     "llms-full-home-1.txt",
+    "llms-full-licence-1.txt",
     "llms-full-ozzit-1.txt",
     "llms-full-ozzit-2.txt",
     "llms-full-ozzit-3.txt",
@@ -282,6 +285,19 @@
       "site-tools",
       "--",
       "build_effective_life_pages",
+      "--write"
+    ],
+    [
+      "cargo",
+      "run",
+      "--locked",
+      "--quiet",
+      "--manifest-path",
+      "scripts/Cargo.toml",
+      "--bin",
+      "site-tools",
+      "--",
+      "build_licence_page",
       "--write"
     ],
     [

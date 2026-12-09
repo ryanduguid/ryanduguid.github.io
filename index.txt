@@ -30,6 +30,8 @@ Lowest daily cash
 
 6 Nov · 16 days below $0
 
+Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.
+
 Receipt delay (days) 45 days (28 Nov receipt)
 
 Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.

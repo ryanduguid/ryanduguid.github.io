@@ -41,8 +41,11 @@
     "index.html": [
       "e8170de4663062d9942eba4e884e734cc402ef87c1bbb15f35e3c34239106e43"
     ],
+    "licence/index.html": [
+      "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
+    ],
     "privacy/index.html": [
-      "ce9aa577b2be0b437d39b322c02f347edf317884ce1de45de918d4cf003688b8"
+      "b46d5e0a21c95b36b003d274b0139c33e58a1a7e8da68ad697140ccec32964fd"
     ],
     "rates/announced-not-yet-law/index.html": [
       "5b107f4661a2197470b31cf0239ac379fd2ca848774b4ef37924e0200422d158"
@@ -54,7 +57,7 @@
       "8b22dbb513134443d5bfe93b0e82877afe568483a68f06ce6e9acc08dcf5a99f"
     ],
     "rates/changelog/index.html": [
-      "1c8cb4410eec3a65d959a54f5eb8e31050cb1d9af8e0c8ff1c57ca152aae9a38"
+      "8c1e0b3fd6d9146643e0431b91eeb891f62ec77d9b3f962cf9764c8af4cea702"
     ],
     "rates/div7a-benchmark-rate/index.html": [
       "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
@@ -66,7 +69,7 @@
       "e176b07ef887c056c08d98b843d5fc2bf21c371191d8643a7e8fb3dae8d9de3c"
     ],
     "rates/index.html": [
-      "39b0dd02a5ea9564df9c2195bfca4185159a07111d4b2080ef59a0edc874c4a2"
+      "da71630006717a084ce3d17503abc898b7338fd95a005215892e0fc1bfca6a76"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -462,7 +465,7 @@
       "7f0c019d09119b340082bbbb3ab3fb0b2729b7d3255c1aa5dd6e969c29c0112d"
     ],
     "tools/depreciation-rates/index.html": [
-      "0becea0f1514d119ba8ae21cfa2c8672cb308bc2807b954223c74c52957b8205"
+      "68b7906dfe344d5dcd01a4953dd484ae7a870c5673e80af958adfbb7bb3de155"
     ],
     "tools/index.html": [
       "cc9e61fe9980c966511c84a2c7ddb926df5db96916375849c173e1f73e45788a"
@@ -608,7 +611,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "878c6366d09c2f53a2f25ced67cefe52895c0ab246eb1b5f87ca90e002be7993"
+    "sitemap.xml": "bd1c16c78f18436f41e0225f811118ae7aab347fca0a37a947c89aaa22c70fe3"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -674,7 +677,7 @@
     "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7872,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7873,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

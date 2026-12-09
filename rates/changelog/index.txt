@@ -6,9 +6,9 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 7 December 2026. Latest rate-table source check 17 November 2026.
+Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 17 November 2026.
 
 ## Enacted rate and threshold changes
 

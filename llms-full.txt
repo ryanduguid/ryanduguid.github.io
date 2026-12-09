@@ -38,6 +38,8 @@ Lowest daily cash
 
 6 Nov · 16 days below $0
 
+Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.
+
 Receipt delay (days) 45 days (28 Nov receipt)
 
 Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.
@@ -1810,9 +1812,9 @@ Source: https://duguid.com.au/rates/
 
 # Rates
 
-Twelve maintained Australian reference tables with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
+Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 7 December 2026.
+Last reviewed 9 December 2026.
 
 ## Super guarantee rate history
 
@@ -2008,9 +2010,9 @@ Primary source Download CSV
 
 Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s checked_at; last reviewed is this page’s editorial check.
 
-Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 11 rate CSVs names the source it was checked against in source_url and the date of that check in checked_at.
+Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: source_url and checked_at in the 11 enacted rate CSVs, and ato_measure_url, status_source_url, stage_source_url and checked_at in the announced-measures CSV.
 
-All 11 rate tables and the announced measures as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. For a chronological before-and-after view of enacted rate and threshold steps, see the rates changelog. Published under the Ryan Duguid Public Attribution Licence 1.0.
+All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. For a chronological before-and-after view of enacted rate and threshold steps, see the rates changelog. Published under the Ryan Duguid Public Attribution Licence 1.0 (plain text).
 
 ## Use these tables in Excel
 
@@ -2043,7 +2045,7 @@ This imports the full SG history. A rate of 12.00 means 12%; divide by 100 if a 
 
 Use Data, Refresh All to fetch the current CSV again. A successful refresh confirms retrieval, not a source check. Check the linked rate page’s Source checked date and primary source. For a completed workpaper, keep a dated values-only copy of the table and its Source checked date; a live query can change on refresh.
 
-The other 11 tables use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.
+The other 11 CSVs (10 other enacted rate tables and 1 announced-measures table) use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.
 
 Division 7A benchmark rates:
 
@@ -2340,9 +2342,10 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Transfer duty (stamp duty) rates by state and territory: https://duguid.com.au/rates/transfer-duty/
 - Primary source: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - Download CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
-- All 11 rate tables and the announced measures as one JSON file: https://duguid.com.au/rates/rates.json
+- All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: https://duguid.com.au/rates/rates.json
 - rates JSON schema: https://duguid.com.au/rates/rates.schema.json
-- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - Microsoft’s Text/CSV guide: https://learn.microsoft.com/en-us/power-query/connectors/text-csv
 - Follow updates with the Atom feed: https://duguid.com.au/feed.xml
 
@@ -2356,9 +2359,9 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 7 December 2026. Latest rate-table source check 17 November 2026.
+Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 17 November 2026.
 
 ## Enacted rate and threshold changes
 
@@ -4642,7 +4645,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026 and TPB(GS) 55/2026 (issued 22 July 2026).
+Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -4651,10 +4654,21 @@ Australian AI governance for accounting practices sits across 4 distinct tiers t
 Tier | Status | Instruments and provisions
 1. Legislation and legislative instruments | Binding law | Privacy Act 1988 (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 6, APP 8, APP 11.1 and APP 11.2(c)/(d); Privacy (Tax File Number) Rule 2015; Tax Agent Services Act 2009 (Cth) s 30-10 and Tax Agent Services (Code of Professional Conduct) Determination 2024 ss 30, 35, 40 and 45; Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) Part 10 (including s 111) and ss 119 and 123.
 2. Professional standards | Mandatory for members | APES 110 Code of Ethics for Professional Accountants (including Independence Standards) R114 (confidentiality) and APES 320 Quality Management for Firms that provide Non-Assurance Services.
-3. Regulatory guidance | Supervisory expectation | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets.
+3. Regulatory guidance | Supervisory expectation (and draft consultation views where labelled) | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets; ATO 25 November 2026 draft AI guidance package (Draft / Commissioner’s preliminary view, public consultation closing 15 January 2027): Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001, Draft MT 2008/1DC and Draft MT 2008/2DC.
 4. Voluntary governance practices | Voluntary baseline | National AI Centre Guidance for AI Adoption (6 essential practices for scoping, testing, monitoring and human accountability).
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations, whilst neither this guide nor any software tool guarantees compliance or replaces independent legal advice.
+
+### ATO 25 November 2026 draft AI guidance (Draft / Commissioner’s preliminary view)
+
+On 25 November 2026, the ATO released 3 consultation drafts on using AI in tax affairs, with public consultation closing on 15 January 2027. All 3 documents are Draft / Commissioner’s preliminary view only: proposed draft amendments are not operative final rulings and may change before finalisation.
+
+Document (Draft / Commissioner’s preliminary view) | Proposed scope and cited provisions
+Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001 | Draft / Commissioner’s preliminary view on using AI in tax affairs (public consultation closing 15 January 2027). Applies the OECD AI system definition (including generative, agentic and embedded AI), confirms AI creates no new AI-specific obligations whilst taxpayers remain responsible for true, accurate and complete statements, requires verifying links, citations and authorities against primary sources (checking 1 AI tool against another is insufficient), warns large volumes of unverified AI material may delay processing, and prohibits creating false records.
+Draft MT 2008/1DC (proposed draft update to MT 2008/1) | Draft / Commissioner’s preliminary view (public consultation closing 15 January 2027): paras 12B-12C on excluding the registered agent safe harbour (s 284-75(6)) where information is falsified or altered (including through AI); paras 29A-29D and Examples 2A, 3A, 3B and 3C on taking reasonable care (s 284-75(5)) and proportionate controls for custom-built tax AI models; paras 104A-104G noting recklessness (s 284-90(1) item 2, 50% base penalty amount of the relevant shortfall amount) is assessed on all circumstances rather than automatically established (with para 104C noting failure to keep contemporaneous records of AI inputs, outputs and verification may be relevant evidence); and paras 116A-116D on intentional disregard (s 284-90(1) item 1, 75% base penalty amount of the relevant shortfall amount).
+Draft MT 2008/2DC (proposed draft update to MT 2008/2) | Draft / Commissioner’s preliminary view on the reasonably arguable position test under s 284-15(1) (public consultation closing 15 January 2027): para 51AA and paras 84A-84B (applying the OECD AI system definition), stating AI use is irrelevant to the objective test and a position must be supported by independently verified authorities rather than unverified or non-existent AI-generated citations.
+
+Treat these 3 documents as consultation drafts signalling the ATO’s preliminary view rather than settled rulings. Check the ATO legal database after 15 January 2027 for any finalised fact sheet or ruling addenda before relying on them in penalty assessments.
 
 ## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
 
@@ -7871,7 +7885,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/
 
 The Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (LI 2025/20, F2025L01097), registered on 15 September 2025 and unamended on 13 November 2026, sets the 7,430 effective lives this page searches, each with both rates and the date it was last set.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Last reviewed 9 December 2026. Sources checked 13 November 2026.
 
 ## Find an asset
 
@@ -8388,7 +8402,7 @@ Based on content from the Federal Register of Legislation at 13 November 2026. F
 
 The determination is reused under the Creative Commons Attribution 4.0 International licence. Changes made here: Schedule 2 only, set out as data with each row’s nesting as a number, each life also in months and as 2 rates, dates in one form, plain spaces and hyphens, and 3 rows recorded one level shallower than the EPUB’s text sets them.
 
-Ryan Duguid’s arrangement of the data file retains the Public Attribution 1.0 terms.
+Ryan Duguid’s arrangement of the data file retains the Public Attribution 1.0 terms (plain text).
 
 The rules beyond the tables were read on 13 November 2026 in the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026), the Income Tax (Transitional Provisions) Act 1997 (Compilation No. 104) and in ATO guidance: the Guide to depreciating assets 2026, Rental properties 2026 and its pages on the 2 methods, the low-value pool and the car limit. The dates from which the capped lives and the labour income exclusion apply were read on 14 November 2026 in the amending Acts as made, as were the ATO’s legal database entries for LI 2025/20 and the withdrawal of TR 2022/1, and the guide’s example of an asset used partly for a taxable purpose. The ATO’s own depreciation and capital allowances tool works out deductions with more of an asset’s history.
 
@@ -8676,7 +8690,8 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - https://www.legislation.gov.au: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
-- Public Attribution 1.0 terms: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Public Attribution 1.0 terms: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - depreciation and capital allowances tool: https://www.ato.gov.au/calculators-and-tools/depreciation-and-capital-allowances-tool
 - changelog: https://duguid.com.au/changelog/
 - Atom feed: https://duguid.com.au/feed.xml
@@ -23421,7 +23436,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 27 November 2026.
+Published 12 September 2026. Last reviewed 9 December 2026.
 
 ## Browser calculations
 
@@ -23465,7 +23480,7 @@ If an AI answer misquotes this site, email ryan@duguid.com.au with the page addr
 
 Read the advice and review boundary before relying on a tool or example. Check each page’s assumptions, source links and review date, and have a qualified professional review outputs before acting on them.
 
-The code Ryan Duguid wrote for this website uses the Apache License 2.0 and his original page text uses CC BY 4.0. His original data compilations and artwork use the Ryan Duguid Public Attribution Licence 1.0. Third-party material keeps its own terms.
+The code Ryan Duguid wrote for this website uses the Apache License 2.0 and his original page text uses CC BY 4.0. His original data compilations and artwork use the Ryan Duguid Public Attribution Licence 1.0 (plain text). Third-party material keeps its own terms.
 
 Each tool page links to the licence for its release or source revision. For example, Ozzit v3.8.0 uses the Apache License 2.0. Earlier releases keep the terms they shipped with. When copying a formula or integrating a package, use the licence supplied with the version you take.
 
@@ -23488,9 +23503,125 @@ Automated checks find only some barriers. I have not tested the site with screen
 - advice and review boundary: https://duguid.com.au/about/#advice-boundary
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - tool page: https://duguid.com.au/tools/
 - Ozzit v3.8.0: https://duguid.com.au/tools/ozzit/#download
+
+---
+
+# Ryan Duguid Public Attribution Licence 1.0
+
+Source: https://duguid.com.au/licence/
+
+> Full text of the Ryan Duguid Public Attribution Licence 1.0 (FSL-1.1-ALv2 plus Public Attribution Condition) for duguid.com.au data and artwork.
+
+# Ryan Duguid Public Attribution Licence, Version 1.0
+
+Ryan Duguid Public Attribution Licence 1.0 (LicenseRef-Duguid-Public-Attribution-1.0) combines Functional Source License 1.1 (FSL-1.1-ALv2) with the Public Attribution Condition for duguid.com.au data compilations and artwork.
+
+Generated from LICENSE-DATA-AND-ARTWORK. Published 9 December 2026. Last reviewed 9 December 2026.
+
+## Licence scope and identifier
+
+Ryan Duguid licences original data compilations and artwork on this site under the full terms reproduced verbatim below from LICENSE-DATA-AND-ARTWORK.
+
+This software is licensed under the Ryan Duguid Public Attribution Licence, Version 1.0. It comprises the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2), reproduced without change below, and the Public Attribution Condition at the end of this file. It is not the standard FSL. Its identifier is LicenseRef-Duguid-Public-Attribution-1.0.
+
+## Functional Source License, Version 1.1, ALv2 Future License
+
+### Abbreviation
+
+FSL-1.1-ALv2
+
+### Notice
+
+Copyright 2026 Ryan Duguid
+
+### Terms and Conditions
+
+#### Licensor ("We")
+
+The party offering the Software under these Terms and Conditions.
+
+#### The Software
+
+The "Software" is each version of the software that we make available under these Terms and Conditions, as indicated by our inclusion of these Terms and Conditions with the Software.
+
+#### License Grant
+
+Subject to your compliance with this License Grant and the Patents, Redistribution and Trademark clauses below, we hereby grant you the right to use, copy, modify, create derivative works, publicly perform, publicly display and redistribute the Software for any Permitted Purpose identified below.
+
+#### Permitted Purpose
+
+A Permitted Purpose is any purpose other than a Competing Use. A Competing Use means making the Software available to others in a commercial product or service that:
+
+- substitutes for the Software;
+- substitutes for any other product or service we offer using the Software that exists as of the date we make the Software available; or
+- offers the same or substantially similar functionality as the Software.
+
+Permitted Purposes specifically include using the Software:
+
+- for your internal use and access;
+- for non-commercial education;
+- for non-commercial research; and
+- in connection with professional services that you provide to a licensee using the Software in accordance with these Terms and Conditions.
+
+#### Patents
+
+To the extent your use for a Permitted Purpose would necessarily infringe our patents, the license grant above includes a license under our patents. If you make a claim against any party that the Software infringes or contributes to the infringement of any patent, then your patent license to the Software ends immediately.
+
+#### Redistribution
+
+The Terms and Conditions apply to all copies, modifications and derivatives of the Software.
+
+If you redistribute any copies, modifications or derivatives of the Software, you must include a copy of or a link to these Terms and Conditions and not remove any copyright notices provided in or with the Software.
+
+#### Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, TITLE OR NON-INFRINGEMENT.
+
+IN NO EVENT WILL WE HAVE ANY LIABILITY TO YOU ARISING OUT OF OR RELATED TO THE SOFTWARE, INCLUDING INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES, EVEN IF WE HAVE BEEN INFORMED OF THEIR POSSIBILITY IN ADVANCE.
+
+#### Trademarks
+
+Except for displaying the License Details and identifying us as the origin of the Software, you have no right under these Terms and Conditions to use our trademarks, trade names, service marks or product names.
+
+### Grant of Future License
+
+We hereby irrevocably grant you an additional license to use the Software under the Apache License, Version 2.0 that is effective on the second anniversary of the date we make the Software available. On or after that date, you may use the Software under the Apache License, Version 2.0, in which case the following will apply:
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+## Public Attribution Condition
+
+Version 1.0, 4 November 2026. Ryan Duguid licenses the Software under the Functional Source License above subject to this condition.
+
+If you redistribute, or make available to others, any copy, modification or derivative of the Software or of a substantial part of it, including a port or translation into another programming language, you must credit Ryan Duguid publicly:
+
+- in the README or equivalent main documentation of what you make available, and in its about, credits or legal notices screen if it has one;
+- with a credit that names Ryan Duguid and links to the Software's source repository, for example "Includes work by Ryan Duguid (https://github.com/ryanduguid/ryanduguid.github.io)"; and
+- that stays legible and readily discoverable, is at least as prominent as any other third-party credit in the same place, and is not hidden, removed or reworded so that it no longer identifies Ryan Duguid as an author.
+
+Giving users outside your organisation access to functionality implemented by the Software, for example as a hosted service, counts as making it available. Use and access solely for your own internal purposes, including by your employees and contractors acting for you, are exempt. Giving others the results of your own use, such as a report prepared with the Software, is not making the Software available.
+
+This condition applies however the copy, modification or derivative is made, including when it is made by or with the help of an AI system.
+
+The License Grant above is subject to this condition in the same way as it is subject to the Redistribution clause.
+
+This condition applies to the Functional Source License grant only. It does not apply to or limit the additional license under the Apache License, Version 2.0 that takes effect on the second anniversary of the date we make the Software available; that license's own attribution requirements, including those for the NOTICE file, then apply.
+
+## Links
+
+- LICENSE-DATA-AND-ARTWORK: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- http://www.apache.org/licenses/LICENSE-2.0: http://www.apache.org/licenses/LICENSE-2.0
+- https://github.com/ryanduguid/ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io
 
 ---
 
@@ -23527,6 +23658,8 @@ Lowest daily cash
 ($25,160)
 
 6 Nov · 16 days below $0
+
+Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.
 
 Receipt delay (days) 45 days (28 Nov receipt)
 

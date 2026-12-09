@@ -54,8 +54,8 @@
           </ol>
         </nav>
         <h1>Rates</h1>
-        <p class="short-answer">Twelve maintained Australian reference tables with the current value, source-checked date and primary material kept together. See also the <a href="/rates/changelog/">unified rates changelog</a>, <a href="/tools/depreciation-rates/">depreciation effective lives (LI 2025/20)</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>.</p>
-        <p class="page-meta">Last reviewed 7 December 2026.</p>
+        <p class="short-answer">Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the <a href="/rates/changelog/">unified rates changelog</a>, <a href="/tools/depreciation-rates/">depreciation effective lives (LI 2025/20)</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>.</p>
+        <p class="page-meta">Last reviewed 9 December 2026.</p>
       </header>
       <div class="site-shell collection-layout">
         <div class="collection-register">
@@ -207,8 +207,8 @@
       </div>
       <div class="site-shell rates-notes">
         <p class="byline">Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s <code>checked_at</code>; last reviewed is this page’s editorial check.</p>
-        <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 11 rate CSVs names the source it was checked against in <code>source_url</code> and the date of that check in <code>checked_at</code>.</p>
-        <p class="field-note"><a href="/rates/rates.json">All 11 rate tables and the announced measures as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">Ryan Duguid Public Attribution Licence 1.0</a>.</p>
+        <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: <code>source_url</code> and <code>checked_at</code> in the 11 enacted rate CSVs, and <code>ato_measure_url</code>, <code>status_source_url</code>, <code>stage_source_url</code> and <code>checked_at</code> in the announced-measures CSV.</p>
+        <p class="field-note"><a href="/rates/rates.json">All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="/licence/">Ryan Duguid Public Attribution Licence 1.0</a> (<a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">plain text</a>).</p>
         <h2>Use these tables in Excel</h2>
         <details id="excel">
           <summary>Show the Power Query steps</summary>
@@ -233,7 +233,7 @@ in
             <p class="field-note">Checked in Excel for Windows 16.0, build 20527, on 17 October 2026: 8 data rows, 4 columns and the open-ended period retained. The <code>source_url</code> and <code>checked_at</code> columns were added on 3 November 2026 and loaded in build 20625 on 14 November 2026.</p>
             <p>This imports the full SG history. A rate of <code>12.00</code> means 12%; divide by 100 if a formula needs a fraction. A blank end date remains blank. Select the period that applies to your work; the latest row does not apply to every year.</p>
             <p>Use Data, Refresh All to fetch the current CSV again. A successful refresh confirms retrieval, not a source check. Check the linked rate page’s Source checked date and primary source. For a completed workpaper, keep a dated values-only copy of the table and its Source checked date; a live query can change on refresh.</p>
-            <p>The other 11 tables use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.</p>
+            <p>The other 11 CSVs (10 other enacted rate tables and 1 announced-measures table) use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.</p>
             <p>Division 7A benchmark rates:</p>
             <pre class="copyable" tabindex="0" role="region" aria-label="Power Query import for Division 7A benchmark rates"><code>let
     Source = Csv.Document(
@@ -462,7 +462,7 @@ in
         "description": "Maintained Australian income tax, study loan, PAYG withholding, super guarantee, Division 7A, GIC, car and FBT rates with source-checked dates and primary sources.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-29",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-09",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },

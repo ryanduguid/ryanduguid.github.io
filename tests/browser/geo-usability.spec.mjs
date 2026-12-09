@@ -207,6 +207,15 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   await expect(chart.locator('.cash-chart__kpi dt').first()).toHaveText('Quarterly profit before tax');
   await expect(chart).toContainText('$35,957.55');
   await expect(chart.locator('svg')).toContainText('$67,320');
+  const svg = chart.locator('svg');
+  await expect(svg).toHaveAttribute('aria-labelledby', 'cash-chart-title');
+  await expect(svg).toHaveAttribute('aria-describedby', 'cash-chart-desc');
+  await expect(svg.locator('[data-cash-svg-title]')).toHaveText(
+    'Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt)',
+  );
+  await expect(svg.locator('[data-cash-svg-desc]')).toContainText(
+    'Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.',
+  );
   await expect(group.getByRole('radio', { name: '45 days', exact: true })).toBeChecked();
   await expect(receiptSr).not.toHaveAttribute('hidden', '');
   await expect(receiptSr).toHaveText('OPEN-V receipt: 28 Nov.');
@@ -261,6 +270,10 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
     await expect(status).toContainText(`${delay} days (${shortDate(row.receipt_date)} receipt)`);
     await expect(status).toContainText(formatCash(row.minimum_daily_cash));
     await expect(status).toContainText('Quarterly profit before tax remains $35,957.55.');
+    await expect(svg.locator('[data-cash-svg-title]')).toHaveText(
+      `Daily closing cash balance, ${delay}-day OPEN-V receipt delay (${shortDate(row.receipt_date)} receipt)`,
+    );
+    await expect(svg.locator('[data-cash-svg-desc]')).toContainText(formatCash(row.minimum_daily_cash));
     if (meta.negPeriods > 1) {
       await expect(status).toContainText(`across ${meta.negPeriods} separate periods`);
     }
@@ -306,23 +319,34 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   // Narrowest 320px viewport keeps KPIs single-line, SVG labels unclipped, and controls >= 44px.
   const initialViewport = page.viewportSize();
   try {
-    await page.setViewportSize({ width: 320, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-    for (const kpi of await chart.locator('.cash-chart__kpi-value').all()) {
-      const box = await kpi.boundingBox();
-      expect(box.height).toBeLessThanOrEqual(28);
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      for (const kpi of await chart.locator('.cash-chart__kpi-value').all()) {
+        const box = await kpi.boundingBox();
+        expect(box.height).toBeLessThanOrEqual(28);
+      }
+      for (const radio of ['0 days', '15 days', '30 days', '45 days', '60 days']) {
+        await group.getByRole('radio', { name: radio, exact: true }).check();
+        const svgCheck = await svg.evaluate((node) => {
+          const s = node.getBoundingClientRect();
+          const vb = node.viewBox.baseVal;
+          const scale = s.width / vb.width;
+          return [...node.querySelectorAll('text')].map((textNode) => {
+            const r = textNode.getBoundingClientRect();
+            const fontSize = Number.parseFloat(getComputedStyle(textNode).fontSize);
+            return {
+              text: textNode.textContent,
+              renderedPx: Number((fontSize * scale).toFixed(2)),
+              clipped: r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1,
+            };
+          });
+        });
+        expect(svgCheck.filter((item) => item.clipped)).toEqual([]);
+        expect(svgCheck.filter((item) => item.renderedPx < 12)).toEqual([]);
+      }
     }
-    const svgCheck = await chart.locator('svg').evaluate((svg) => {
-      const s = svg.getBoundingClientRect();
-      return [...svg.querySelectorAll('text')].map((node) => {
-        const r = node.getBoundingClientRect();
-        return {
-          text: node.textContent,
-          clipped: r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1,
-        };
-      });
-    });
-    expect(svgCheck.filter((item) => item.clipped)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 844 });
     for (const option of await group.locator('.cash-chart__option').all()) {
       const box = await option.boundingBox();
       expect(box.height).toBeGreaterThanOrEqual(44);
