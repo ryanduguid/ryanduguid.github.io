@@ -46,6 +46,10 @@ fn render_page_preserves_list_numbering_and_rejects_broken_sequences() {
         "# T\n\nI.\n\n---\n\n# S\n\n1. First\n3. Skipped\n\n---\n\n## C\n\nEnd.\n",
         "# T\n\nI.\n\n---\n\n# S\n\n1. First\n\n3. Skipped across blank\n\n---\n\n## C\n\nEnd.\n",
         "# T\n\nI.\n\n---\n\n# S\n\n1. First\n1. Duplicate without blank\n\n---\n\n## C\n\nEnd.\n",
+        &format!(
+            "# T\n\nI.\n\n---\n\n# S\n\n{}. Max\n1. Next\n\n---\n\n## C\n\nEnd.\n",
+            usize::MAX
+        ),
     ] {
         assert!(render_page(bad).is_err(), "expected error for: {bad}");
     }
@@ -167,6 +171,37 @@ fn committed_licence_page_preserves_every_clause_number_and_text_line() {
             rendered_text.contains(&norm),
             "missing licence source text in rendered HTML: {norm}"
         );
+    }
+}
+
+#[test]
+fn committed_licence_text_files_preserve_numbered_clauses() {
+    let index_txt = include_str!("../../licence/index.txt");
+    let full_txt = include_str!("../../llms-full-licence-1.txt");
+    let expected_clauses = [
+        "1. substitutes for the Software;",
+        "2. substitutes for any other product or service we offer using the Software",
+        "3. offers the same or substantially similar functionality as the Software.",
+        "1. for your internal use and access;",
+        "2. for non-commercial education;",
+        "3. for non-commercial research; and",
+        "4. in connection with professional services that you provide to a licensee",
+        "1. in the README or equivalent main documentation of what you make available,",
+        "2. with a credit that names Ryan Duguid and links to the Software's source",
+        "3. that stays legible and readily discoverable, is at least as prominent as",
+    ];
+    let unexpected_bullets = [
+        "- substitutes for the Software;",
+        "- for your internal use and access;",
+        "- in the README or equivalent main documentation",
+    ];
+    for text in [index_txt, full_txt] {
+        for clause in expected_clauses {
+            assert!(text.contains(clause), "missing numbered clause: {clause}");
+        }
+        for bullet in unexpected_bullets {
+            assert!(!text.contains(bullet), "unexpected bullet: {bullet}");
+        }
     }
 }
 

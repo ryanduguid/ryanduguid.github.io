@@ -125,9 +125,9 @@ Needs desktop Excel with automatic calculation. No Xero login, add-in, macro or 
 - Download the fictional Excel forecast (23,506 bytes).
 - Download the sample pack: the same workbook, the 6 source files, model notes, the management briefing, the trial guide, the fixed CSV exports and the MIT License from revision 386c7ff.
 - Read the sample record for the source commit, hash and verification.
-- Open the Model and Cash 13 weeks sheets and find quarterly profit and December closing cash.
-- Change Assumptions!B2 from 0 to 45. Trace invoice OPEN-V and watch the lowest daily balance and its date.
-- Restore 0, then save a copy and reopen it to confirm the original figures return.
+1. Open the Model and Cash 13 weeks sheets and find quarterly profit and December closing cash.
+2. Change Assumptions!B2 from 0 to 45. Trace invoice OPEN-V and watch the lowest daily balance and its date.
+3. Restore 0, then save a copy and reopen it to confirm the original figures return.
 
 Only the workbook recalculates. The briefing, the CSV exports and the JSON summary in the sample pack are fixed exports taken at a 0-day delay: editing the workbook does not rewrite them. Rebuild from source with the matching delay when you need an export and a workbook that agree.
 

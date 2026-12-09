@@ -44,16 +44,16 @@ Subject to your compliance with this License Grant and the Patents, Redistributi
 
 A Permitted Purpose is any purpose other than a Competing Use. A Competing Use means making the Software available to others in a commercial product or service that:
 
-- substitutes for the Software;
-- substitutes for any other product or service we offer using the Software that exists as of the date we make the Software available; or
-- offers the same or substantially similar functionality as the Software.
+1. substitutes for the Software;
+2. substitutes for any other product or service we offer using the Software that exists as of the date we make the Software available; or
+3. offers the same or substantially similar functionality as the Software.
 
 Permitted Purposes specifically include using the Software:
 
-- for your internal use and access;
-- for non-commercial education;
-- for non-commercial research; and
-- in connection with professional services that you provide to a licensee using the Software in accordance with these Terms and Conditions.
+1. for your internal use and access;
+2. for non-commercial education;
+3. for non-commercial research; and
+4. in connection with professional services that you provide to a licensee using the Software in accordance with these Terms and Conditions.
 
 #### Patents
 
@@ -93,9 +93,9 @@ Version 1.0, 4 November 2026. Ryan Duguid licenses the Software under the Functi
 
 If you redistribute, or make available to others, any copy, modification or derivative of the Software or of a substantial part of it, including a port or translation into another programming language, you must credit Ryan Duguid publicly:
 
-- in the README or equivalent main documentation of what you make available, and in its about, credits or legal notices screen if it has one;
-- with a credit that names Ryan Duguid and links to the Software's source repository, for example "Includes work by Ryan Duguid (https://github.com/ryanduguid/ryanduguid.github.io)"; and
-- that stays legible and readily discoverable, is at least as prominent as any other third-party credit in the same place, and is not hidden, removed or reworded so that it no longer identifies Ryan Duguid as an author.
+1. in the README or equivalent main documentation of what you make available, and in its about, credits or legal notices screen if it has one;
+2. with a credit that names Ryan Duguid and links to the Software's source repository, for example "Includes work by Ryan Duguid (https://github.com/ryanduguid/ryanduguid.github.io)"; and
+3. that stays legible and readily discoverable, is at least as prominent as any other third-party credit in the same place, and is not hidden, removed or reworded so that it no longer identifies Ryan Duguid as an author.
 
 Giving users outside your organisation access to functionality implemented by the Software, for example as a hosted service, counts as making it available. Use and access solely for your own internal purposes, including by your employees and contractors acting for you, are exempt. Giving others the results of your own use, such as a report prepared with the Software, is not making the Software available.
 

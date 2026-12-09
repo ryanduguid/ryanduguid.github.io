@@ -30,8 +30,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 The super guarantee rate is 12%, as it has been since 1 July 2025. From 1 July 2026 it is worked out on qualifying earnings, up to a maximum contribution base of $270,830 for 2026-27. Identify the applicable super regime and eligible earnings for the pay date before calculating a contribution.
 
-- From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
-- Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
+1. From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
+2. Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
 
 Fictional worked example
 
@@ -51,8 +51,8 @@ Link to question 41
 
 Since 1 July 2026, the fund must receive the contribution within 7 business days after payday, or within 20 business days for the first contribution for a new employee or to a new fund. Test receipt at the employee’s fund against the applicable deadline.
 
-- Record payday, pathway, amount, remittance date and confirmed fund receipt date.
-- Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
+1. Record payday, pathway, amount, remittance date and confirmed fund receipt date.
+2. Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
 
 The timing tool needs the contribution amount supplied and the correct pathway selected.
 
@@ -68,8 +68,8 @@ Link to question 42
 
 Since 1 July 2026, super that is unpaid, late, short or paid to the wrong fund makes you liable to the super guarantee charge, which the ATO assesses. The charge includes notional earnings and may include an administrative uplift of up to 60%; paying the fund what you owe as soon as possible, even in part, reduces it. Investigate the payment trail and apply the current late-payment process.
 
-- Reconcile payroll, clearing house status, rejections and fund receipt for each affected employee.
-- Resolve the cause, record any replacement payment and review the ATO’s reporting and charge requirements.
+1. Reconcile payroll, clearing house status, rejections and fund receipt for each affected employee.
+2. Resolve the cause, record any replacement payment and review the ATO’s reporting and charge requirements.
 
 Sending a replacement does not automatically remove a late-payment consequence.
 
@@ -85,8 +85,8 @@ Link to question 43
 
 If you pay a contractor under a contract that is mainly for their labour, meaning more than half its dollar value, they are an employee for super guarantee purposes and you may need to pay super for them. An ABN makes no difference. Review the actual contract and working arrangement against the ATO’s super eligibility guidance.
 
-- Record who performs the work, how they are paid and whether the contract is for their labour.
-- Retain the eligibility conclusion separately from the supplier’s ABN and invoice.
+1. Record who performs the work, how they are paid and whether the contract is for their labour.
+2. Retain the eligibility conclusion separately from the supplier’s ABN and invoice.
 
 An ABN is not proof that super is unnecessary.
 
@@ -102,8 +102,8 @@ Link to question 44
 
 Use the ATO tax withheld calculator or tax tables for the pay period, whether weekly, fortnightly or monthly. The employee’s TFN declaration or withholding declaration tells you whether to withhold extra for a study or training support loan. Use the ATO withholding calculation for the payment type and pay period.
 
-- Check the declaration, residency, tax-free threshold choice, study loan information and any variation.
-- Apply the current schedule or calculator and reconcile payroll totals to the withholding liability.
+1. Check the declaration, residency, tax-free threshold choice, study loan information and any variation.
+2. Apply the current schedule or calculator and reconcile payroll totals to the withholding liability.
 
 A resident annual income tax worksheet is not a payroll withholding calculator.
 
@@ -119,8 +119,8 @@ Link to question 45
 
 Make the STP finalisation declaration by 14 July each year. Reconcile payroll to the ledger and ATO reporting before making the STP finalisation declaration.
 
-- Check year-to-date wages, withholding, super and adjustments by employee.
-- Resolve discrepancies, confirm the applicable deadline and retain the finalisation evidence.
+1. Check year-to-date wages, withholding, super and adjustments by employee.
+2. Resolve discrepancies, confirm the applicable deadline and retain the finalisation evidence.
 
 An ordinary payroll submission and a finalisation declaration are different steps.
 
@@ -136,8 +136,8 @@ Link to question 46
 
 Final pay is the wages owing, including penalty rates and allowances, plus any unused annual leave with loading if it would have been paid during employment; it can also include accrued or pro rata long service leave. Sick and carer’s leave isn’t paid out, and most awards require final pay within 7 days after the last day of employment. Build final pay from the employee’s entitlements and the circumstances of departure.
 
-- Gather the award or agreement, termination date, unpaid hours, leave balances and notice details.
-- Check leave loading, redundancy and long service leave where applicable, then apply the relevant tax treatment.
+1. Gather the award or agreement, termination date, unpaid hours, leave balances and notice details.
+2. Check leave loading, redundancy and long service leave where applicable, then apply the relevant tax treatment.
 
 The generic staff cost calculator cannot determine final pay entitlements.
 
@@ -153,8 +153,8 @@ Link to question 47
 
 For 2026-27, NSW payroll tax applies to taxable wages above $1,200,000 a year, at a rate of 5.45%. Review Australian taxable wages, NSW connection, grouping and the applicable threshold.
 
-- Prepare a wages reconciliation that includes the categories Revenue NSW requires.
-- Check the monthly registration trigger and annual reconciliation requirements for the relevant year.
+1. Prepare a wages reconciliation that includes the categories Revenue NSW requires.
+2. Check the monthly registration trigger and annual reconciliation requirements for the relevant year.
 
 Book payroll expense alone can omit taxable benefits, super or grouped wages.
 
@@ -170,8 +170,8 @@ Link to question 48
 
 Payments to a contractor who provides the services of a worker under a relevant contract are liable for NSW payroll tax unless an exemption applies. Exemptions include some services provided for 90 days or less in a financial year and services the contractor provides to the public. Contractor payments need a separate payroll tax review under the NSW relevant-contract rules.
 
-- Keep the contract, services, days worked and evidence for any exclusion claimed.
-- Reconcile reviewed contractor amounts to the payroll tax workpaper.
+1. Keep the contract, services, days worked and evidence for any exclusion claimed.
+2. Reconcile reviewed contractor amounts to the payroll tax workpaper.
 
 An invoice, ABN or GST registration alone does not establish an exclusion.
 
@@ -187,8 +187,8 @@ Link to question 49
 
 Start with wages plus the 12% super guarantee, then add leave, workers compensation, any payroll tax and other on-costs. Add annual wages, super and the other costs you expect to pay, then consider productive capacity separately.
 
-- Enter the annual super amount and other costs such as insurance, payroll tax, recruitment and equipment.
-- Allow for paid leave when estimating productive hours, and add relief staff costs only where expected.
+1. Enter the annual super amount and other costs such as insurance, payroll tax, recruitment and equipment.
+2. Allow for paid leave when estimating productive hours, and add relief staff costs only where expected.
 
 Do not add ordinary paid leave again if it is already included in the annual salary.
 

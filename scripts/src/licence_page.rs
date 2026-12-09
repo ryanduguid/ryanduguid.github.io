@@ -90,7 +90,9 @@ fn push_list_item(
     item: &str,
 ) -> Result<(), String> {
     if let Some(start) = *list_start {
-        let expected = start + list_items.len();
+        let expected = start
+            .checked_add(list_items.len())
+            .ok_or_else(|| format!("{SOURCE_REL}: ordered list number overflow from '{start}.'"))?;
         if num == expected {
             *saw_blank = false;
         } else if *saw_blank && num == 1 {
