@@ -166,7 +166,7 @@ test('time-series calculators preview defaults, mark stale on edit, and refresh 
   await expect.poll(() => collectSvgStrokes(fig)).toEqual(
     expect.arrayContaining(['rgb(229, 228, 226)', 'rgb(231, 22, 47)']),
   );
-  await page.locator('input[name="theme-mode"][value="light"]').check();
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect.poll(() => collectSvgStrokes(fig)).toEqual(
     expect.arrayContaining(['rgb(15, 75, 50)', 'rgb(0, 0, 0)']),

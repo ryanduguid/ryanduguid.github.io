@@ -434,6 +434,69 @@ fn layouts_share_the_base_stylesheet_and_keep_their_cascade() {
 }
 
 #[test]
+fn view_mode_modulepreload_hoists_before_font_preloads_when_loaded() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let assets = root.join("assets");
+    fs::create_dir(&assets).unwrap();
+    fs::write(assets.join("tokens.css"), ":root { --ink: black; }").unwrap();
+    fs::write(assets.join("site.css"), "body { color: var(--ink); }").unwrap();
+    let font = r#"<link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2" as="font" />"#;
+    let css = concat!(
+        r#"<link rel="stylesheet" href="/assets/tokens.css?v=a" />"#,
+        "\n",
+        r#"<link rel="stylesheet" href="/assets/site.css?v=b" />"#,
+    );
+    let view = r#"<script type="module" src="/assets/view-mode.mjs"></script>"#;
+    let page_module = r#"<script type="module" src="/assets/accounting-pages.mjs"></script>"#;
+    let preload = r#"<link rel="modulepreload" href="/assets/view-mode.mjs" />"#;
+    let versioned = view.replace(".mjs", ".mjs?v=9b80");
+
+    fs::write(
+        root.join("with-fonts.html"),
+        format!("<head>{font}{css}{page_module}</head><body>{versioned}<main>a</main></body>"),
+    )
+    .unwrap();
+    fs::write(
+        root.join("no-fonts.html"),
+        format!("<head>{css}{page_module}</head><body>{view}<main>b</main></body>"),
+    )
+    .unwrap();
+    fs::write(
+        root.join("embed.html"),
+        format!("<head>{font}{css}</head><body><main>c</main></body>"),
+    )
+    .unwrap();
+
+    minify_tree(root).unwrap();
+
+    let bundle = fs::read_dir(&assets)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .find(|name| name.starts_with("screen-"))
+        .unwrap();
+    let bundled_link = format!(r#"<link rel="stylesheet" href="/assets/{bundle}" />"#);
+
+    assert_eq!(
+        fs::read_to_string(root.join("with-fonts.html")).unwrap(),
+        format!(
+            "<head>{}{versioned}{font}{bundled_link}{page_module}</head><body><main>a</main></body>",
+            preload.replace(".mjs", ".mjs?v=9b80")
+        )
+    );
+    assert_eq!(
+        fs::read_to_string(root.join("no-fonts.html")).unwrap(),
+        format!(
+            "<head>{preload}{view}{bundled_link}{page_module}</head><body><main>b</main></body>"
+        )
+    );
+    assert_eq!(
+        fs::read_to_string(root.join("embed.html")).unwrap(),
+        format!("<head>{font}{bundled_link}</head><body><main>c</main></body>")
+    );
+}
+
+#[test]
 fn a_missing_referenced_stylesheet_fails_publication() {
     let dir = tempfile::tempdir().unwrap();
     let assets = dir.path().join("assets");
