@@ -604,7 +604,7 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
   }
 });
 
-test('partial JS failure keeps mobile primary navigation visible when view-mode.mjs fails', async ({ page }) => {
+test('partial JS failure keeps mobile primary navigation visible and unclipped when view-mode.mjs fails', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
   await page.route('**/assets/view-mode.mjs', (route) => route.abort());
   for (const width of [320, 390]) {
@@ -612,11 +612,24 @@ test('partial JS failure keeps mobile primary navigation visible when view-mode.
     await page.goto('/evidence/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     expect(await page.evaluate(() => document.documentElement.dataset.navReady)).toBeUndefined();
+    expect(await page.evaluate(() => document.documentElement.dataset.navFailed)).toBe('true');
     await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await expect(nav).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'Tools', exact: true })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'About', exact: true })).toBeVisible();
+    const links = nav.locator('a');
+    const count = await links.count();
+    expect(count).toBeGreaterThanOrEqual(5);
+    for (let i = 0; i < count; i += 1) {
+      const link = links.nth(i);
+      await expect(link).toBeVisible();
+      const box = await link.boundingBox();
+      expect(box, `${width}px nav link ${i} box`).not.toBeNull();
+      expect(box.x, `${width}px nav link ${i} x`).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, `${width}px nav link ${i} right`).toBeLessThanOrEqual(width);
+      expect(box.height, `${width}px nav link ${i} height`).toBeGreaterThan(0);
+    }
+    expect(await nav.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
 
@@ -700,4 +713,44 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
     header: document.querySelector('.site-header').getBoundingClientRect().height,
     scrolls: window.__s3ReflowScrolls,
   }))).toEqual({ ...beforeReflow, scrolls: 0 });
+
+  // Height-neutral internal reflow (#main height unchanged) updates aria-current on heading-targeted sections.
+  await page.goto('/evidence/');
+  const evidenceLinks = await page.locator('.article-toc a[href^="#"]').evaluateAll((all) => all.map((el) => el.getAttribute('href')));
+  const evFirst = evidenceLinks[0];
+  const evSecond = evidenceLinks[1];
+  const evThird = evidenceLinks[2];
+  await page.evaluate((thirdId) => {
+    const thirdSection = document.getElementById(thirdId.slice(1)).closest('section');
+    const pad = document.createElement('div');
+    pad.id = 's3-neutral-pad';
+    pad.style.height = '300px';
+    thirdSection.append(pad);
+  }, evThird);
+  await page.evaluate((secondId) => {
+    const second = document.getElementById(secondId.slice(1));
+    const y = second.getBoundingClientRect().top + window.scrollY - 85;
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }, evSecond);
+  await expect(page.locator(`.article-toc a[href="${evSecond}"]`)).toHaveAttribute('aria-current', 'location');
+  const beforeNeutral = await page.evaluate(() => ({
+    y: window.scrollY,
+    mainHeight: document.querySelector('#main').getBoundingClientRect().height,
+  }));
+  await page.evaluate((firstId) => {
+    window.__s3NeutralScrolls = 0;
+    window.addEventListener('scroll', () => { window.__s3NeutralScrolls += 1; }, { passive: true });
+    document.documentElement.style.overflowAnchor = 'none';
+    const firstSection = document.getElementById(firstId.slice(1)).closest('section');
+    const growth = document.createElement('div');
+    growth.style.height = '300px';
+    firstSection.append(growth);
+    document.getElementById('s3-neutral-pad').style.height = '0px';
+  }, evFirst);
+  await expect(page.locator(`.article-toc a[href="${evFirst}"]`)).toHaveAttribute('aria-current', 'location');
+  expect(await page.evaluate(() => ({
+    y: window.scrollY,
+    mainHeight: document.querySelector('#main').getBoundingClientRect().height,
+    scrolls: window.__s3NeutralScrolls,
+  }))).toEqual({ ...beforeNeutral, scrolls: 0 });
 });

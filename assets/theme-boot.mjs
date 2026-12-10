@@ -9,5 +9,14 @@
   try {
     if (localStorage.getItem('duguid-theme') === 'light') theme = 'light';
   } catch { /* Keep the pure-black default when storage is unavailable. */ }
-  document.documentElement.dataset.theme = theme;
+  const doc = document;
+  const root = doc.documentElement;
+  root.dataset.theme = theme;
+  if (typeof doc.addEventListener === 'function') {
+    doc.addEventListener('DOMContentLoaded', () => {
+      if (doc.querySelector('script[src^="/assets/view-mode.mjs"]') && root.dataset.navReady !== 'true') {
+        root.dataset.navFailed = 'true';
+      }
+    }, { once: true });
+  }
 }

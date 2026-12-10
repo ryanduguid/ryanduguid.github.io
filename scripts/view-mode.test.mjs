@@ -41,6 +41,10 @@ class FakeElement {
     this.rect = { top: 0, bottom: 72, height: 72 };
   }
 
+  get parentElement() {
+    return this.parent;
+  }
+
   set className(value) {
     this.attrs.set('class', value);
     this.classList = new Set(String(value).split(/\s+/).filter(Boolean));
@@ -230,7 +234,9 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   const winListeners = new Map();
   const scrollCalls = [];
   const ioInstances = [];
+  const roInstances = [];
   const roCallbacks = [];
+  const moInstances = [];
   const mediaListeners = [];
   const rafQueue = [];
   const store = new Map(Object.entries(storage));
@@ -268,8 +274,21 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
         return rafQueue.length;
       },
       ResizeObserver: class {
-        constructor(cb) { roCallbacks.push(cb); this.observed = []; }
+        constructor(cb) {
+          this.cb = cb;
+          this.observed = [];
+          roCallbacks.push(cb);
+          roInstances.push(this);
+        }
         observe(el) { this.observed.push(el); }
+      },
+      MutationObserver: class {
+        constructor(cb) {
+          this.cb = cb;
+          this.observed = [];
+          moInstances.push(this);
+        }
+        observe(el, options) { this.observed.push({ el, options }); }
       },
       IntersectionObserver: class {
         constructor(cb, options) {
@@ -314,7 +333,9 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
     store,
     scrollCalls,
     ioInstances,
+    roInstances,
     roCallbacks,
+    moInstances,
     mediaListeners,
     flushRaf: () => {
       while (rafQueue.length) rafQueue.shift()();
@@ -537,6 +558,57 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   const noMainTocHarness = makeHarness({ hasObservers: true });
   noMainTocHarness.main.remove();
   initTocScrollSpy(noMainTocHarness.toc, noMainTocHarness.win, noMainTocHarness.doc, noMainTocHarness.header);
+
+  // Height-neutral internal reflow updates heading-targeted TOC without scrolling or changing #main height.
+  const neutralHarness = makeHarness({ hasObservers: true });
+  neutralHarness.sec1.remove();
+  neutralHarness.sec2.remove();
+  const wrap1 = new FakeElement('section', neutralHarness.doc);
+  const heading1 = new FakeElement('h2', neutralHarness.doc, { id: 'sec-1' });
+  heading1.rect = { top: -40, bottom: 0, height: 40 };
+  wrap1.append(heading1);
+  const wrap2 = new FakeElement('section', neutralHarness.doc);
+  const heading2 = new FakeElement('h2', neutralHarness.doc, { id: 'sec-2' });
+  heading2.rect = { top: 80, bottom: 120, height: 40 };
+  wrap2.append(heading2);
+  neutralHarness.main.rect = { top: 0, bottom: 1200, height: 1200 };
+  neutralHarness.main.append(wrap1, wrap2);
+  initTocScrollSpy(neutralHarness.toc, neutralHarness.win, neutralHarness.doc, neutralHarness.header);
+  assert.deepEqual(
+    neutralHarness.roInstances[0].observed,
+    [neutralHarness.main, heading1, wrap1, heading2, wrap2],
+  );
+  assert.equal(neutralHarness.moInstances[0].observed[0].el, neutralHarness.main);
+  assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), 'location');
+  heading2.rect = { top: 380, bottom: 420, height: 40 };
+  neutralHarness.roInstances[0].cb();
+  assert.equal(neutralHarness.main.getBoundingClientRect().height, 1200);
+  assert.equal(neutralHarness.tocLink1.getAttribute('aria-current'), 'location');
+  assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), null);
+  heading2.rect = { top: 80, bottom: 120, height: 40 };
+  neutralHarness.moInstances[0].cb();
+  neutralHarness.flushRaf();
+  assert.equal(neutralHarness.tocLink2.getAttribute('aria-current'), 'location');
+  assert.deepEqual(neutralHarness.scrollCalls, []);
+
+  // Targets present when #main is absent (null layoutTarget + null parentElement) still observe targets safely.
+  const detachedTargetHarness = makeHarness({ hasObservers: true });
+  detachedTargetHarness.main.remove();
+  const orphanTarget = new FakeElement('section', detachedTargetHarness.doc, { id: 'sec-1' });
+  orphanTarget.parent = null;
+  detachedTargetHarness.doc.documentElement.append(orphanTarget);
+  initTocScrollSpy(detachedTargetHarness.toc, detachedTargetHarness.win, detachedTargetHarness.doc, detachedTargetHarness.header);
+  assert.deepEqual(
+    detachedTargetHarness.roInstances[0].observed,
+    [orphanTarget, detachedTargetHarness.doc.documentElement],
+  );
+  assert.equal(detachedTargetHarness.moInstances.length, 0);
+
+  // navReady stays unset if listener registration throws mid-bind.
+  const partialNavHarness = makeHarness();
+  partialNavHarness.header.addEventListener = () => { throw new Error('listener failure'); };
+  assert.throws(() => initViewMode(partialNavHarness.win, partialNavHarness.doc), /listener failure/);
+  assert.equal(partialNavHarness.doc.documentElement.dataset.navReady, undefined);
 
   // Missing DOM shell guard + direct window/document auto-bootstrap guard.
   const sparseDoc = new FakeDocument();

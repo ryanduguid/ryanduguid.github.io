@@ -73,6 +73,24 @@ export function initTocDisclosure(toc, win, doc) {
   toc.append(details);
 }
 
+function observeScrollSpyLayout(doc, win, entries, sync, scheduleSync) {
+  const layoutTarget = doc.querySelector('#main');
+  if (typeof win.ResizeObserver === 'function') {
+    const resizeObserver = new win.ResizeObserver(sync);
+    for (const node of new Set([layoutTarget, ...entries.flatMap((entry) => [entry.target, entry.target.parentElement])])) {
+      if (node) resizeObserver.observe(node);
+    }
+  }
+  if (typeof win.MutationObserver === 'function' && layoutTarget) {
+    new win.MutationObserver(scheduleSync).observe(layoutTarget, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['open', 'hidden', 'style', 'class'],
+    });
+  }
+}
+
 export function initTocScrollSpy(toc, win, doc, header) {
   const entries = collectTocEntries(toc, doc);
   if (!entries.length) return null;
@@ -138,10 +156,7 @@ export function initTocScrollSpy(toc, win, doc, header) {
   win.addEventListener('hashchange', scheduleSync);
   win.addEventListener('resize', refresh, { passive: true });
   toc.addEventListener('toggle', sync, true);
-  const layoutTarget = doc.querySelector('#main');
-  if (typeof win.ResizeObserver === 'function' && layoutTarget) {
-    new win.ResizeObserver(sync).observe(layoutTarget);
-  }
+  observeScrollSpyLayout(doc, win, entries, sync, scheduleSync);
 
   return { refresh, sync };
 }
@@ -191,7 +206,6 @@ function createMachineTextLoader({ win, doc, main, view, canonical }) {
 
 function bindNavControls({ root, header, nav, navToggle, win, isNavOpen, setNavOpen }) {
   if (!navToggle || !nav) return;
-  root.dataset.navReady = 'true';
   navToggle.addEventListener('click', () => { setNavOpen(!isNavOpen()); });
   nav.addEventListener('click', (event) => {
     if (isNavOpen() && event.target?.closest?.('a')) setNavOpen(false);
@@ -208,6 +222,7 @@ function bindNavControls({ root, header, nav, navToggle, win, isNavOpen, setNavO
       tabletOrUp.addEventListener('change', (event) => { if (event.matches) setNavOpen(false); });
     }
   }
+  root.dataset.navReady = 'true';
 }
 
 function setupHeaderAndTocs(win, doc, header, root) {
