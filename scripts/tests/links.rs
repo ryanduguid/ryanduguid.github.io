@@ -976,10 +976,11 @@ fn archived_targets() {
     assert_eq!(other.len(), 2);
 
     // The default allowlist lets the about page and llms.txt cite the finished,
-    // archived planning-analytics-model, and only those pages; other archived
-    // repositories still fail there.
+    // archived planning-analytics-model and au-accounting-hotkeys repositories,
+    // and only those pages; other archived repositories still fail there.
     let hrefs = strings(&[
         "https://github.com/ryanduguid/planning-analytics-model",
+        "https://github.com/ryanduguid/au-accounting-hotkeys",
         "https://github.com/ryanduguid/hardhat-ledger",
     ]);
     let harness = Harness::new(vec![]);
@@ -995,7 +996,7 @@ fn archived_targets() {
         assert_eq!(failures.len(), 1);
         assert!(failures[0].contains("hardhat-ledger is archived"));
     }
-    assert_eq!(home.len(), 2);
+    assert_eq!(home.len(), 3);
 }
 
 /// One repository costs one lookup, and a failed lookup is cached as a failure.
