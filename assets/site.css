@@ -4275,6 +4275,20 @@ button.site-nav-toggle:focus-visible {
   min-height: 1.25em;
 }
 
+.calc-share-fallback {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+}
+
 .calc-refinements {
   margin-block: var(--space-4);
   border: var(--rule-thin) solid var(--colour-rule);

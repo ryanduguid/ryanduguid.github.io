@@ -10,6 +10,7 @@ import {
   buildScenarioJson,
   buildShareFragment,
   extractFormSchema,
+  getSafeLocalStorage,
   isEmbeddedContext,
   parseScenarioJson,
   parseShareFragment,
@@ -371,7 +372,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         syncYearButtons(newYear);
         if (persist) {
           delete form.dataset.scenarioYearLocked;
-          writeStoredIncomeYear(window.localStorage, newYear);
+          writeStoredIncomeYear(getSafeLocalStorage(), newYear);
         }
         if (form.dataset.calculated === 'true') {
           form.requestSubmit();
@@ -411,7 +412,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           syncYearButtons(chosen);
           if (GLOBAL_INCOME_YEARS.includes(chosen)) {
             delete form.dataset.scenarioYearLocked;
-            writeStoredIncomeYear(window.localStorage, chosen);
+            writeStoredIncomeYear(getSafeLocalStorage(), chosen);
           }
         });
 
@@ -424,33 +425,57 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         });
       }
 
-      const shareBtn = document.createElement('button');
-      shareBtn.type = 'button';
-      shareBtn.className = 'calc-utility-btn';
-      shareBtn.textContent = 'Copy share link';
-      shareBtn.addEventListener('click', async () => {
-        if (!fieldErrors.reportFirstInvalid(form)) return;
-        try {
-          const { fragment, omittedCount } = buildShareFragment(schema, readFormValues(form, schema));
-          const shareUrl = new URL(window.location.href);
-          shareUrl.search = '';
-          shareUrl.hash = fragment;
-          const note = omittedCount
-            ? ' Excluded identifier or free-text fields were omitted.'
-            : '';
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(shareUrl.toString());
-            statusEl.textContent = `Share link copied. Client inputs stay in the link fragment and are not sent to a server.${note}`;
-          } else {
-            statusEl.textContent = `Share link ready in fragment format; clipboard access is unavailable in this browser.${note}`;
-          }
-        } catch (error) {
-          statusEl.textContent = error.message;
+      /** @type {HTMLInputElement | null} */
+      let shareFallbackInput = null;
+      const showShareFallback = (urlText, note) => {
+        if (!shareFallbackInput) {
+          shareFallbackInput = document.createElement('input');
+          shareFallbackInput.type = 'text';
+          shareFallbackInput.readOnly = true;
+          shareFallbackInput.className = 'calc-share-fallback';
+          shareFallbackInput.setAttribute('aria-label', 'Share link');
+          shareFallbackInput.addEventListener('focus', () => shareFallbackInput?.select());
+          statusEl.after(shareFallbackInput);
         }
-      });
-      actionsRow.append(shareBtn);
+        shareFallbackInput.value = urlText;
+        shareFallbackInput.hidden = false;
+        statusEl.textContent = `Clipboard unavailable. Copy the share link below.${note}`;
+        shareFallbackInput.focus();
+        shareFallbackInput.select();
+      };
 
       if (!cashDownload) {
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'calc-utility-btn';
+        shareBtn.textContent = 'Copy share link';
+        shareBtn.addEventListener('click', async () => {
+          if (!fieldErrors.reportFirstInvalid(form)) return;
+          try {
+            const { fragment, omittedCount } = buildShareFragment(schema, readFormValues(form, schema));
+            const shareUrl = new URL(window.location.href);
+            shareUrl.search = '';
+            shareUrl.hash = fragment;
+            const urlText = shareUrl.toString();
+            const note = omittedCount
+              ? ' Excluded identifier or free-text fields were omitted.'
+              : '';
+            if (navigator.clipboard?.writeText) {
+              try {
+                await navigator.clipboard.writeText(urlText);
+                if (shareFallbackInput) shareFallbackInput.hidden = true;
+                statusEl.textContent = `Share link copied. Client inputs stay in the link fragment and are not sent to a server.${note}`;
+              } catch {
+                showShareFallback(urlText, note);
+              }
+            } else {
+              showShareFallback(urlText, note);
+            }
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        });
+
         const exportBtn = document.createElement('button');
         exportBtn.type = 'button';
         exportBtn.className = 'calc-utility-btn';
@@ -480,7 +505,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           if (!file) return;
           try {
             if (file.size > MAX_JSON_BYTES) throw new Error('Choose a scenario file under 64 KB.');
-            const staged = parseScenarioJson(schema, await file.text());
+            const staged = parseScenarioJson(schema, await file.text(), readFormValues(form, schema));
             applyFormValues(form, schema, staged);
             if (conditionalFields.length) showFields();
             if (solveFields.length) markSolved();
@@ -497,35 +522,37 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
         });
         importLabel.append(importInput);
-        actionsRow.append(exportBtn, importLabel);
+        actionsRow.append(shareBtn, exportBtn, importLabel);
       }
 
-      utilityBar.append(actionsRow, statusEl);
-      output.before(utilityBar);
+      if (actionsRow.childElementCount > 0) {
+        utilityBar.append(actionsRow, statusEl);
+        output.before(utilityBar);
+      }
 
       // Deterministic initialisation precedence:
-      // 1. Valid explicit fragment share state
+      // 1. Valid explicit fragment share year (if supplied)
       // 2. Supported persisted localStorage income year (when multi-year)
       // 3. Calculator default
-      let loadedFromFragment = false;
-      if (window.location.hash) {
+      let yearLoadedFromFragment = false;
+      if (!cashDownload && window.location.hash) {
         const hashParams = new URLSearchParams(window.location.hash.slice(1));
         const targetCalc = hashParams.get('calc');
         const forThisForm = targetCalc === schema.calculator
           || (targetCalc !== null && !pageCalculators.has(targetCalc) && form === forms[0]);
         if (forThisForm) {
           try {
-            const staged = parseShareFragment(schema, window.location.hash);
+            const staged = parseShareFragment(schema, window.location.hash, readFormValues(form, schema));
             if (staged) {
               applyFormValues(form, schema, staged);
               if (conditionalFields.length) showFields();
               if (solveFields.length) markSolved();
               if (schema.yearField && staged.has(schema.yearField)) {
                 form.dataset.scenarioYearLocked = 'true';
+                yearLoadedFromFragment = true;
                 syncYearButtons(String(staged.get(schema.yearField)));
               }
               invalidate();
-              loadedFromFragment = true;
               statusEl.textContent = 'Shared scenario loaded from link fragment. Calculate to view results.';
             }
           } catch (error) {
@@ -534,9 +561,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         }
       }
 
-      if (schema.yearField && !loadedFromFragment) {
+      if (schema.yearField && !yearLoadedFromFragment) {
         const defaultYear = String(schema.fields.get(schema.yearField)?.defaultValue ?? '');
-        const storedYear = readStoredIncomeYear(window.localStorage);
+        const storedYear = readStoredIncomeYear(getSafeLocalStorage());
         const resolved = resolveIncomeYear({
           supportedYears: schema.supportedGlobalYears,
           storedYear,

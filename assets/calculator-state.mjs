@@ -23,11 +23,28 @@ const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
 const NUMBER_TEXT_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
 
-// Static literal regexes for the structured text patterns used by calculator forms.
-const ALLOWED_PATTERNS = new Map([
-  ['[A-Za-z]{3}', /^[A-Za-z]{3}$/],
-  ['[0-9]{4}-[0-9]{2}', /^[0-9]{4}-[0-9]{2}$/],
-  ['\\d+(\\.\\d+)?', /^\d+(?:\.\d+)?$/],
+/** @param {string} str */
+function isUnsignedDecimal(str) {
+  if (!str) return false;
+  let seenDot = false;
+  for (let i = 0; i < str.length; i += 1) {
+    const ch = str.charCodeAt(i);
+    if (ch === 46) {
+      if (seenDot || i === 0 || i === str.length - 1) return false;
+      seenDot = true;
+    } else if (ch < 48 || ch > 57) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Static literal validators for the structured text patterns used by calculator forms.
+/** @type {Map<string, (str: string) => boolean>} */
+const ALLOWED_PATTERN_VALIDATORS = new Map([
+  ['[A-Za-z]{3}', (str) => /^[A-Za-z]{3}$/.test(str)],
+  ['[0-9]{4}-[0-9]{2}', (str) => /^[0-9]{4}-[0-9]{2}$/.test(str)],
+  ['\\d+(\\.\\d+)?', isUnsignedDecimal],
 ]);
 
 /**
@@ -122,8 +139,10 @@ function assertSafeJsonTree(value, depth = 0) {
 }
 
 /**
- * Inspects raw JSON text before JSON.parse so even duplicate/prototype keys
- * that JSON.parse might drop or overwrite are caught deterministically.
+ * Inspects raw JSON text before JSON.parse to enforce the byte limit, reject
+ * invalid characters and catch forbidden prototype keys even if JSON.parse
+ * would otherwise drop or shadow them. Ordinary duplicate keys follow standard
+ * JSON.parse last-write-wins semantics.
  * @param {string} text
  */
 function assertRawJsonSafe(text) {
@@ -136,12 +155,36 @@ function assertRawJsonSafe(text) {
   }
 }
 
+/** @param {string} text */
+function decimalPlaces(text) {
+  const dot = text.indexOf('.');
+  return dot === -1 ? 0 : text.length - dot - 1;
+}
+
+/**
+ * Checks HTML numeric step alignment relative to the step base (min ?? 0)
+ * using scaled integer arithmetic to avoid binary floating-point drift.
+ * @param {string} trimmed
+ * @param {number} step
+ * @param {number | undefined} min
+ */
+function isStepAligned(trimmed, step, min) {
+  const base = min !== undefined ? min : 0;
+  const scale = 10 ** Math.min(8, Math.max(decimalPlaces(trimmed), decimalPlaces(String(step)), decimalPlaces(String(base))));
+  const diffScaled = Math.round((Number(trimmed) - base) * scale);
+  const stepScaled = Math.round(step * scale);
+  return stepScaled > 0 && diffScaled % stepScaled === 0;
+}
+
 /** @param {FieldSpec} spec @param {string} str */
 function validateNumberField(spec, str) {
   const trimmed = str.trim();
   if (trimmed === '') {
     if (spec.defaultValue === '') return '';
     throw new Error(`Missing number for ${spec.name}.`);
+  }
+  if (spec.maxLength !== undefined && trimmed.length > spec.maxLength) {
+    throw new Error(`Value for ${spec.name} is too long.`);
   }
   if (!NUMBER_TEXT_RE.test(trimmed)) {
     throw new Error(`Invalid number for ${spec.name}.`);
@@ -153,6 +196,9 @@ function validateNumberField(spec, str) {
   }
   if (spec.max !== undefined && num > spec.max) {
     throw new Error(`Value for ${spec.name} exceeds the allowed maximum (${spec.max}).`);
+  }
+  if (spec.step !== undefined && !isStepAligned(trimmed, spec.step, spec.min)) {
+    throw new Error(`Value for ${spec.name} must align with step ${spec.step}.`);
   }
   return trimmed;
 }
@@ -202,8 +248,8 @@ export function validateFieldValue(spec, raw) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
   if (spec.pattern && str !== '') {
-    const patternRe = ALLOWED_PATTERNS.get(spec.pattern);
-    if (!patternRe || !patternRe.test(str)) {
+    const validator = ALLOWED_PATTERN_VALIDATORS.get(spec.pattern);
+    if (!validator || !validator(str)) {
       throw new Error(`Value for ${spec.name} does not match the required format.`);
     }
   }
@@ -227,15 +273,32 @@ export function validateCrossFieldConstraints(calculator, staged) {
     const start = staged.get('start');
     const end = staged.get('end');
     const mode = staged.get('mode');
-    if (mode === 'between' && typeof start === 'string' && typeof end === 'string' && start && end && end < start) {
+    if (mode === 'count' && typeof start === 'string' && typeof end === 'string' && start && end && end < start) {
       throw new Error('End date must not be before start date.');
     }
   }
 }
 
+/**
+ * Builds the effective field map by combining existing/default values with
+ * staged updates so partial imports cannot bypass cross-field validation.
+ * @param {FormSchema} schema
+ * @param {Map<string, string | boolean>} staged
+ * @param {Map<string, string | boolean>} [existing]
+ */
+function buildEffectiveValues(schema, staged, existing) {
+  /** @type {Map<string, string | boolean>} */
+  const effective = new Map();
+  for (const [name, spec] of schema.fields) {
+    effective.set(name, existing && existing.has(name) ? /** @type {string | boolean} */ (existing.get(name)) : spec.defaultValue);
+  }
+  for (const [name, val] of staged) effective.set(name, val);
+  return effective;
+}
+
 /** @param {HTMLInputElement} el @param {string} name @returns {FieldSpec} */
 function extractInputSpec(el, name) {
-  const shareable = !isSensitiveFieldName(name);
+  const shareable = !el.hasAttribute('data-no-share') && !isSensitiveFieldName(name);
   if (el.type === 'checkbox') {
     return { name, kind: 'checkbox', defaultValue: el.defaultChecked, shareable };
   }
@@ -264,7 +327,7 @@ function extractInputSpec(el, name) {
     };
   }
   const structured = el.inputMode === 'numeric' || el.inputMode === 'decimal'
-    || ALLOWED_PATTERNS.has(el.pattern);
+    || ALLOWED_PATTERN_VALIDATORS.has(el.pattern);
   const kind = el.inputMode === 'numeric' || el.inputMode === 'decimal'
     ? (el.pattern === '[0-9]{4}-[0-9]{2}' ? 'text' : 'number')
     : 'text';
@@ -354,6 +417,8 @@ export function buildShareFragment(schema, values) {
   const params = new URLSearchParams();
   params.set('v', String(SCENARIO_SCHEMA_VERSION));
   params.set('calc', schema.calculator);
+  /** @type {Map<string, string | boolean>} */
+  const validatedMap = new Map();
   let omittedCount = 0;
 
   for (const [name, spec] of schema.fields) {
@@ -363,9 +428,11 @@ export function buildShareFragment(schema, values) {
     }
     if (!values.has(name)) continue;
     const validated = validateFieldValue(spec, values.get(name));
+    validatedMap.set(name, validated);
     params.set(`f.${name}`, typeof validated === 'boolean' ? (validated ? '1' : '0') : validated);
   }
 
+  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, validatedMap));
   const fragment = `#${params.toString()}`;
   if (fragment.length > MAX_FRAGMENT_CHARS) {
     throw new Error('Scenario is too large for a share link. Use Export JSON instead.');
@@ -380,9 +447,10 @@ export function buildShareFragment(schema, values) {
  * Throws an Error if it IS a state fragment but fails any validation check.
  * @param {FormSchema} schema
  * @param {string} hash
+ * @param {Map<string, string | boolean>} [existingValues]
  * @returns {Map<string, string | boolean> | null}
  */
-export function parseShareFragment(schema, hash) {
+export function parseShareFragment(schema, hash, existingValues) {
   if (typeof hash !== 'string' || !hash.startsWith('#')) return null;
   const raw = hash.slice(1);
   if (!raw || !/(?:^|&)calc=/.test(raw)) return null;
@@ -425,7 +493,7 @@ export function parseShareFragment(schema, hash) {
     staged.set(fieldName, validateFieldValue(spec, val));
   }
 
-  validateCrossFieldConstraints(schema.calculator, staged);
+  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, staged, existingValues));
   return staged;
 }
 
@@ -437,6 +505,8 @@ export function parseShareFragment(schema, hash) {
 export function buildScenarioJson(schema, values) {
   /** @type {Array<[string, string | boolean]>} */
   const entries = [];
+  /** @type {Map<string, string | boolean>} */
+  const validatedMap = new Map();
   let omittedCount = 0;
 
   for (const [name, spec] of schema.fields) {
@@ -445,9 +515,12 @@ export function buildScenarioJson(schema, values) {
       continue;
     }
     if (!values.has(name)) continue;
-    entries.push([name, validateFieldValue(spec, values.get(name))]);
+    const validated = validateFieldValue(spec, values.get(name));
+    validatedMap.set(name, validated);
+    entries.push([name, validated]);
   }
 
+  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, validatedMap));
   return {
     json: JSON.stringify({
       schemaVersion: SCENARIO_SCHEMA_VERSION,
@@ -463,9 +536,10 @@ export function buildScenarioJson(schema, values) {
  * Atomic: returns a fresh Map only if every check passes; throws otherwise.
  * @param {FormSchema} schema
  * @param {string} text
+ * @param {Map<string, string | boolean>} [existingValues]
  * @returns {Map<string, string | boolean>}
  */
-export function parseScenarioJson(schema, text) {
+export function parseScenarioJson(schema, text, existingValues) {
   assertRawJsonSafe(text);
   let parsed;
   try {
@@ -509,7 +583,7 @@ export function parseScenarioJson(schema, text) {
     staged.set(fieldName, validateFieldValue(spec, rawValue));
   }
 
-  validateCrossFieldConstraints(schema.calculator, staged);
+  validateCrossFieldConstraints(schema.calculator, buildEffectiveValues(schema, staged, existingValues));
   return staged;
 }
 
@@ -535,6 +609,20 @@ export function resolveIncomeYear({ supportedYears, scenarioYear, storedYear, de
     return { year: storedYear, source: 'storage' };
   }
   return { year: defaultYear, source: 'default' };
+}
+
+/**
+ * Returns window.localStorage safely, catching SecurityError if property access
+ * itself throws in a restricted browser or iframe context.
+ * @param {{ localStorage?: Storage }} [win]
+ * @returns {Storage | null}
+ */
+export function getSafeLocalStorage(win = window) {
+  try {
+    return win?.localStorage ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**

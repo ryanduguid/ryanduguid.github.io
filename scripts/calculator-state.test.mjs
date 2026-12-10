@@ -12,6 +12,7 @@ import {
   SCENARIO_SCHEMA_VERSION,
   buildScenarioJson,
   buildShareFragment,
+  getSafeLocalStorage,
   isSensitiveFieldName,
   isValidIsoDate,
   parseScenarioJson,
@@ -72,9 +73,10 @@ function makeBusinessDaysSchema() {
     yearField: null,
     supportedGlobalYears: [],
     fields: new Map([
-      ['mode', { name: 'mode', kind: 'radio', options: ['between', 'add'], defaultValue: 'between', shareable: true }],
-      ['start', { name: 'start', kind: 'date', minDate: '2026-01-01', maxDate: '2027-12-31', defaultValue: '2026-07-01', shareable: true }],
-      ['end', { name: 'end', kind: 'date', minDate: '2026-01-01', maxDate: '2027-12-31', defaultValue: '2026-07-10', shareable: true }],
+      ['mode', { name: 'mode', kind: 'radio', options: ['count', 'add', 'subtract'], defaultValue: 'count', shareable: true }],
+      ['start', { name: 'start', kind: 'date', minDate: '2026-01-01', maxDate: '2027-12-31', defaultValue: '2026-12-21', shareable: true }],
+      ['end', { name: 'end', kind: 'date', minDate: '2026-01-01', maxDate: '2027-12-31', defaultValue: '2027-01-04', shareable: true }],
+      ['count', { name: 'count', kind: 'number', min: 1, max: 500, step: 1, defaultValue: '10', shareable: true }],
     ]),
   };
 }
@@ -181,7 +183,7 @@ test('parseShareFragment rejects duplicate parameters, oversized hashes, bad ver
   assert.throws(() => parseShareFragment(schema, '#v=1&calc=income-tax&__proto__=1'), /forbidden key/);
 });
 
-test('cross-field constraints and ISO calendar date validation', () => {
+test('cross-field constraints, step alignment, maxLength and ISO calendar date validation', () => {
   assert.equal(isValidIsoDate('2026-02-28'), true);
   assert.equal(isValidIsoDate('2026-02-29'), false);
   assert.equal(isValidIsoDate('2024-02-29'), true);
@@ -191,14 +193,59 @@ test('cross-field constraints and ISO calendar date validation', () => {
     () => parseScenarioJson(superSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'super-projection', inputs: { age: '65', retire: '60' } })),
     /Retirement age must be greater than current age/,
   );
+  // Partial import with only age > default retire (67) must also reject.
+  assert.throws(
+    () => parseScenarioJson(superSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'super-projection', inputs: { age: '70' } })),
+    /Retirement age must be greater than current age/,
+  );
+  // Serialisation must also enforce cross-field constraints.
+  assert.throws(
+    () => buildShareFragment(superSchema, new Map([['age', '70'], ['retire', '65']])),
+    /Retirement age must be greater than current age/,
+  );
+  assert.throws(
+    () => buildScenarioJson(superSchema, new Map([['age', '70'], ['retire', '65']])),
+    /Retirement age must be greater than current age/,
+  );
+  // Step alignment rejects fractional whole-year age and out-of-step monetary values.
+  assert.throws(
+    () => parseScenarioJson(superSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'super-projection', inputs: { age: '30.5' } })),
+    /must align with step 1/,
+  );
+  const gstSchema = makeGstSchema();
+  assert.throws(
+    () => parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '10.123' } })),
+    /must align with step 0\.01/,
+  );
+  // maxLength enforced on numeric-text fields.
+  const limitedSchema = {
+    calculator: 'limited',
+    yearField: null,
+    supportedGlobalYears: [],
+    fields: new Map([['code', { name: 'code', kind: 'number', min: 0, max: 999999, maxLength: 4, defaultValue: '10', shareable: true }]]),
+  };
+  assert.throws(
+    () => parseScenarioJson(limitedSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'limited', inputs: { code: '12345' } })),
+    /too long/,
+  );
 
   const daysSchema = makeBusinessDaysSchema();
   assert.throws(
-    () => parseScenarioJson(daysSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'business-days', inputs: { mode: 'between', start: '2026-07-10', end: '2026-07-01' } })),
+    () => parseScenarioJson(daysSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'business-days', inputs: { mode: 'count', start: '2026-07-10', end: '2026-07-01' } })),
+    /End date must not be before start date/,
+  );
+  // Partial import supplying only end before default start (2026-12-21) rejects in count mode.
+  assert.throws(
+    () => parseScenarioJson(daysSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'business-days', inputs: { end: '2026-07-01' } })),
+    /End date must not be before start date/,
+  );
+  // Serialisation also rejects reversed count dates.
+  assert.throws(
+    () => buildShareFragment(daysSchema, new Map([['mode', 'count'], ['start', '2026-07-10'], ['end', '2026-07-01']])),
     /End date must not be before start date/,
   );
   assert.throws(
-    () => parseScenarioJson(daysSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'business-days', inputs: { mode: 'between', start: '2026-02-30', end: '2026-07-01' } })),
+    () => parseScenarioJson(daysSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'business-days', inputs: { mode: 'count', start: '2026-02-30', end: '2026-07-01' } })),
     /Invalid date/,
   );
 });
@@ -250,4 +297,11 @@ test('TO-3 storage helpers survive blocked storage and reject corrupted values',
   // Corrupted storage entry is ignored
   mem.set(INCOME_YEAR_STORAGE_KEY, '2018-19');
   assert.equal(readStoredIncomeYear(mockStorage), null);
+
+  // Throwing localStorage property getter is caught safely
+  const throwingWin = {};
+  Object.defineProperty(throwingWin, 'localStorage', {
+    get() { throw new Error('SecurityError: access denied'); },
+  });
+  assert.equal(getSafeLocalStorage(throwingWin), null);
 });

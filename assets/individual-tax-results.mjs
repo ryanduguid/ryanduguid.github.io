@@ -5,7 +5,7 @@
 // renders them as it does the business calculators' results.
 import { STUDY_LOAN_YEARS, studyLoanRepayment } from './study-loan.mjs';
 import { SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
-import { INCOME_TAX_YEARS } from './income-tax.mjs';
+import { INCOME_TAX_YEARS, daysInYear } from './income-tax.mjs';
 import { taxEstimate } from './tax-estimate.mjs';
 import { incomeTaxOptions, optionInputs, optionNotes, optionRows } from './income-tax-options.mjs';
 import { netMedicalResult } from './net-medical-expenses.mjs';
@@ -67,10 +67,18 @@ function incomeTaxResult(value, aud) {
     + `against a ${spouse || children ? 'family' : 'singles'} threshold of ${whole(r.surchargeThreshold)}: `
     + (r.surchargeRate ? `${r.surchargeRate}% for the days without cover` : 'no surcharge') : NOT_RESIDENT[value('residency')],
   ...(offsets ? optionNotes(r, spouse) : [])].join('. ');
-  const monthlyMls = resident && r.surcharge > 0 ? Math.round((r.surcharge / 12) * 100) / 100 : 0;
-  const callout = monthlyMls > 0
-    ? `MLS break-even: private hospital cover under ${aud(monthlyMls)} a month (${aud(r.surcharge)} a year) costs less than this surcharge before any rebate or excess`
-    : undefined;
+  const uncoveredDays = Number(value('uncovered'));
+  const yearDays = daysInYear(value('year'));
+  let callout;
+  if (resident && r.surcharge > 0 && uncoveredDays > 0) {
+    const fullYearSurcharge = uncoveredDays === yearDays
+      ? r.surcharge
+      : Math.round((r.surcharge * yearDays / uncoveredDays) * 100) / 100;
+    const monthlyMls = Math.round((fullYearSurcharge / 12) * 100) / 100;
+    callout = uncoveredDays === yearDays
+      ? `MLS break-even: private hospital cover under ${aud(monthlyMls)} a month (${aud(r.surcharge)} a year) costs less than this surcharge before any rebate or excess`
+      : `MLS break-even: for ${count(uncoveredDays, 'uncovered day')}, this ${aud(r.surcharge)} surcharge equals ${aud(monthlyMls)} a month (${aud(fullYearSurcharge)} a year annualised) before any rebate or excess`;
+  }
   return {
     inputs: `${value('year')}, ${RESIDENCY[value('residency')]}, taxable income ${aud(Number(value('income')))}, `
       + `reportable fringe benefits ${aud(Number(value('fringe')))}, reportable super contributions ${aud(Number(value('super')))}, `
