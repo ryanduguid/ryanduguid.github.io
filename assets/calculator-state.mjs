@@ -20,8 +20,15 @@ const GLOBAL_YEAR_SET = new Set(GLOBAL_INCOME_YEARS);
 // shareable state so accidental client PII never enters a share link or export.
 const SENSITIVE_NAME_RE = /(?:^|[-_])(tfn|abn|acn|name|client|entity|email|phone|address|supplier|customer|seller|buyer-name|invoice|reference|note|notes|comment|description|source)(?:$|[-_])/i;
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const CONTROL_CHAR_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+const NUMBER_TEXT_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+
+// Static literal regexes for the structured text patterns used by calculator forms.
+const ALLOWED_PATTERNS = new Map([
+  ['[A-Za-z]{3}', /^[A-Za-z]{3}$/],
+  ['[0-9]{4}-[0-9]{2}', /^[0-9]{4}-[0-9]{2}$/],
+  ['\\d+(\\.\\d+)?', /^\d+(?:\.\d+)?$/],
+]);
 
 /**
  * @typedef {{
@@ -48,8 +55,19 @@ const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF
  */
 
 /** @param {string} text */
+function hasControlChar(text) {
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code <= 0x08 || code === 0x0B || code === 0x0C || (code >= 0x0E && code <= 0x1F) || code === 0x7F) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** @param {string} text */
 export function hasInvalidText(text) {
-  return typeof text !== 'string' || CONTROL_CHAR_RE.test(text) || LONE_SURROGATE_RE.test(text);
+  return typeof text !== 'string' || hasControlChar(text) || LONE_SURROGATE_RE.test(text);
 }
 
 /** @param {string} name */
@@ -97,7 +115,9 @@ function assertSafeJsonTree(value, depth = 0) {
       throw new Error(`Scenario contains a forbidden key (${key}).`);
     }
     if (hasInvalidText(key)) throw new Error('Scenario contains an invalid key.');
-    assertSafeJsonTree(/** @type {Record<string, unknown>} */ (value)[key], depth + 1);
+  }
+  for (const [, child] of Object.entries(value)) {
+    assertSafeJsonTree(child, depth + 1);
   }
 }
 
@@ -114,6 +134,40 @@ function assertRawJsonSafe(text) {
   if (/"(?:__proto__|constructor|prototype)"\s*:/.test(text)) {
     throw new Error('Scenario contains a forbidden key.');
   }
+}
+
+/** @param {FieldSpec} spec @param {string} str */
+function validateNumberField(spec, str) {
+  const trimmed = str.trim();
+  if (trimmed === '') {
+    if (spec.defaultValue === '') return '';
+    throw new Error(`Missing number for ${spec.name}.`);
+  }
+  if (!NUMBER_TEXT_RE.test(trimmed)) {
+    throw new Error(`Invalid number for ${spec.name}.`);
+  }
+  const num = Number(trimmed);
+  if (!Number.isFinite(num)) throw new Error(`Non-finite number for ${spec.name}.`);
+  if (spec.min !== undefined && num < spec.min) {
+    throw new Error(`Value for ${spec.name} is below the allowed minimum (${spec.min}).`);
+  }
+  if (spec.max !== undefined && num > spec.max) {
+    throw new Error(`Value for ${spec.name} exceeds the allowed maximum (${spec.max}).`);
+  }
+  return trimmed;
+}
+
+/** @param {FieldSpec} spec @param {string} str */
+function validateDateField(spec, str) {
+  if (str === '' && spec.defaultValue === '') return '';
+  if (!isValidIsoDate(str)) throw new Error(`Invalid date for ${spec.name}.`);
+  if (spec.minDate && str < spec.minDate) {
+    throw new Error(`Date for ${spec.name} is before ${spec.minDate}.`);
+  }
+  if (spec.maxDate && str > spec.maxDate) {
+    throw new Error(`Date for ${spec.name} is after ${spec.maxDate}.`);
+  }
+  return str;
 }
 
 /**
@@ -135,54 +189,23 @@ export function validateFieldValue(spec, raw) {
   }
   const str = String(raw);
   if (hasInvalidText(str)) throw new Error(`Invalid characters in ${spec.name}.`);
-
   if (spec.kind === 'radio' || spec.kind === 'select') {
     if (!spec.options || !spec.options.includes(str)) {
       throw new Error(`Unsupported option for ${spec.name}.`);
     }
     return str;
   }
+  if (spec.kind === 'number') return validateNumberField(spec, str);
+  if (spec.kind === 'date') return validateDateField(spec, str);
 
-  if (spec.kind === 'number') {
-    const trimmed = str.trim();
-    if (trimmed === '') {
-      // Optional numeric fields may be blank only if default is blank.
-      if (spec.defaultValue === '') return '';
-      throw new Error(`Missing number for ${spec.name}.`);
-    }
-    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(trimmed)) {
-      throw new Error(`Invalid number for ${spec.name}.`);
-    }
-    const num = Number(trimmed);
-    if (!Number.isFinite(num)) throw new Error(`Non-finite number for ${spec.name}.`);
-    if (spec.min !== undefined && num < spec.min) {
-      throw new Error(`Value for ${spec.name} is below the allowed minimum (${spec.min}).`);
-    }
-    if (spec.max !== undefined && num > spec.max) {
-      throw new Error(`Value for ${spec.name} exceeds the allowed maximum (${spec.max}).`);
-    }
-    return trimmed;
-  }
-
-  if (spec.kind === 'date') {
-    if (str === '' && spec.defaultValue === '') return '';
-    if (!isValidIsoDate(str)) throw new Error(`Invalid date for ${spec.name}.`);
-    if (spec.minDate && str < spec.minDate) {
-      throw new Error(`Date for ${spec.name} is before ${spec.minDate}.`);
-    }
-    if (spec.maxDate && str > spec.maxDate) {
-      throw new Error(`Date for ${spec.name} is after ${spec.maxDate}.`);
-    }
-    return str;
-  }
-
-  // Structured text fields (e.g. 3-letter currency code or YYYY-YY income year).
   if (spec.maxLength !== undefined && str.length > spec.maxLength) {
     throw new Error(`Value for ${spec.name} is too long.`);
   }
   if (spec.pattern && str !== '') {
-    const re = new RegExp(`^(?:${spec.pattern})$`);
-    if (!re.test(str)) throw new Error(`Value for ${spec.name} does not match the required format.`);
+    const patternRe = ALLOWED_PATTERNS.get(spec.pattern);
+    if (!patternRe || !patternRe.test(str)) {
+      throw new Error(`Value for ${spec.name} does not match the required format.`);
+    }
   }
   return str;
 }
@@ -210,6 +233,65 @@ export function validateCrossFieldConstraints(calculator, staged) {
   }
 }
 
+/** @param {HTMLInputElement} el @param {string} name @returns {FieldSpec} */
+function extractInputSpec(el, name) {
+  const shareable = !isSensitiveFieldName(name);
+  if (el.type === 'checkbox') {
+    return { name, kind: 'checkbox', defaultValue: el.defaultChecked, shareable };
+  }
+  if (el.type === 'number') {
+    const min = el.min !== '' ? Number(el.min) : undefined;
+    const max = el.max !== '' ? Number(el.max) : undefined;
+    const step = el.step !== '' && el.step !== 'any' ? Number(el.step) : undefined;
+    return {
+      name,
+      kind: 'number',
+      min: Number.isFinite(min) ? min : undefined,
+      max: Number.isFinite(max) ? max : undefined,
+      step: Number.isFinite(step) ? step : undefined,
+      defaultValue: el.defaultValue,
+      shareable,
+    };
+  }
+  if (el.type === 'date') {
+    return {
+      name,
+      kind: 'date',
+      minDate: el.min || undefined,
+      maxDate: el.max || undefined,
+      defaultValue: el.defaultValue,
+      shareable,
+    };
+  }
+  const structured = el.inputMode === 'numeric' || el.inputMode === 'decimal'
+    || ALLOWED_PATTERNS.has(el.pattern);
+  const kind = el.inputMode === 'numeric' || el.inputMode === 'decimal'
+    ? (el.pattern === '[0-9]{4}-[0-9]{2}' ? 'text' : 'number')
+    : 'text';
+  return {
+    name,
+    kind,
+    pattern: el.pattern || undefined,
+    maxLength: el.maxLength > 0 ? el.maxLength : 200,
+    defaultValue: el.defaultValue,
+    shareable: structured && shareable,
+  };
+}
+
+/** @param {Map<string, FieldSpec>} fields */
+function findPrimaryYearField(fields) {
+  for (const [name, spec] of fields) {
+    if ((spec.kind === 'radio' || spec.kind === 'select')
+      && (name === 'year' || (name.endsWith('-year') && !name.includes('prior') && !name.includes('other')))) {
+      const opts = spec.options ?? [];
+      if (GLOBAL_INCOME_YEARS.every((y) => opts.includes(y))) {
+        return { yearField: name, supportedGlobalYears: [...GLOBAL_INCOME_YEARS] };
+      }
+    }
+  }
+  return { yearField: null, supportedGlobalYears: [] };
+}
+
 /**
  * Builds a strict FormSchema directly from a calculator's HTMLFormElement.
  * @param {HTMLFormElement} form
@@ -231,56 +313,9 @@ export function extractFormSchema(form) {
         const list = radioGroups.get(name) ?? [];
         list.push(el);
         radioGroups.set(name, list);
-        continue;
+      } else {
+        fields.set(name, extractInputSpec(el, name));
       }
-      if (el.type === 'checkbox') {
-        fields.set(name, {
-          name,
-          kind: 'checkbox',
-          defaultValue: el.defaultChecked,
-          shareable: !isSensitiveFieldName(name),
-        });
-        continue;
-      }
-      if (el.type === 'number') {
-        const min = el.min !== '' ? Number(el.min) : undefined;
-        const max = el.max !== '' ? Number(el.max) : undefined;
-        const step = el.step !== '' && el.step !== 'any' ? Number(el.step) : undefined;
-        fields.set(name, {
-          name,
-          kind: 'number',
-          min: Number.isFinite(min) ? min : undefined,
-          max: Number.isFinite(max) ? max : undefined,
-          step: Number.isFinite(step) ? step : undefined,
-          defaultValue: el.defaultValue,
-          shareable: !isSensitiveFieldName(name),
-        });
-        continue;
-      }
-      if (el.type === 'date') {
-        fields.set(name, {
-          name,
-          kind: 'date',
-          minDate: el.min || undefined,
-          maxDate: el.max || undefined,
-          defaultValue: el.defaultValue,
-          shareable: !isSensitiveFieldName(name),
-        });
-        continue;
-      }
-      // Text inputs: only structured non-identifying codes/numbers are shareable.
-      const structured = el.inputMode === 'numeric' || el.inputMode === 'decimal'
-        || el.pattern === '[A-Za-z]{3}' || el.pattern === '[0-9]{4}-[0-9]{2}';
-      fields.set(name, {
-        name,
-        kind: el.inputMode === 'numeric' || el.inputMode === 'decimal'
-          ? (el.pattern === '[0-9]{4}-[0-9]{2}' ? 'text' : 'number')
-          : 'text',
-        pattern: el.pattern || undefined,
-        maxLength: el.maxLength > 0 ? el.maxLength : 200,
-        defaultValue: el.defaultValue,
-        shareable: structured && !isSensitiveFieldName(name),
-      });
     } else if (el instanceof HTMLSelectElement) {
       const options = [...el.options].map((opt) => opt.value);
       const defaultOpt = [...el.options].find((opt) => opt.defaultSelected) ?? el.options[0];
@@ -292,8 +327,6 @@ export function extractFormSchema(form) {
         shareable: !isSensitiveFieldName(name),
       });
     }
-    // Textareas are intentionally excluded from share links and generic JSON
-    // state because they can contain free-text client details.
   }
 
   for (const [name, radios] of radioGroups) {
@@ -308,23 +341,7 @@ export function extractFormSchema(form) {
     });
   }
 
-  // Locate primary income-year control (supporting both 2025-26 and 2026-27).
-  let yearField = null;
-  /** @type {string[]} */
-  let supportedGlobalYears = [];
-  for (const [name, spec] of fields) {
-    if ((spec.kind === 'radio' || spec.kind === 'select')
-      && (name === 'year' || (name.endsWith('-year') && !name.includes('prior') && !name.includes('other')))) {
-      const opts = spec.options ?? [];
-      if (GLOBAL_INCOME_YEARS.every((y) => opts.includes(y))) {
-        yearField = name;
-        supportedGlobalYears = [...GLOBAL_INCOME_YEARS];
-        break;
-      }
-    }
-  }
-
-  return { calculator, fields, yearField, supportedGlobalYears };
+  return { calculator, fields, ...findPrimaryYearField(fields) };
 }
 
 /**
@@ -418,8 +435,8 @@ export function parseShareFragment(schema, hash) {
  * @param {Map<string, string | boolean>} values
  */
 export function buildScenarioJson(schema, values) {
-  /** @type {Record<string, string | boolean>} */
-  const inputs = Object.create(null);
+  /** @type {Array<[string, string | boolean]>} */
+  const entries = [];
   let omittedCount = 0;
 
   for (const [name, spec] of schema.fields) {
@@ -428,14 +445,14 @@ export function buildScenarioJson(schema, values) {
       continue;
     }
     if (!values.has(name)) continue;
-    inputs[name] = validateFieldValue(spec, values.get(name));
+    entries.push([name, validateFieldValue(spec, values.get(name))]);
   }
 
   return {
     json: JSON.stringify({
       schemaVersion: SCENARIO_SCHEMA_VERSION,
       calculator: schema.calculator,
-      inputs,
+      inputs: Object.fromEntries(entries),
     }, null, 2),
     omittedCount,
   };
@@ -483,11 +500,13 @@ export function parseScenarioJson(schema, text) {
   const staged = new Map();
   for (const fieldName of Object.getOwnPropertyNames(parsed.inputs)) {
     if (FORBIDDEN_KEYS.has(fieldName)) throw new Error('Scenario contains a forbidden field.');
+  }
+  for (const [fieldName, rawValue] of Object.entries(parsed.inputs)) {
     const spec = schema.fields.get(fieldName);
     if (!spec || !spec.shareable) {
       throw new Error(`Unsupported or excluded field in scenario (${fieldName}).`);
     }
-    staged.set(fieldName, validateFieldValue(spec, parsed.inputs[fieldName]));
+    staged.set(fieldName, validateFieldValue(spec, rawValue));
   }
 
   validateCrossFieldConstraints(schema.calculator, staged);
