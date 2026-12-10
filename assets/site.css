@@ -461,7 +461,7 @@ main p {
 }
 
 .accounting-content > .verified-meta,
-#boundary-cases > .verified-meta {
+section[aria-labelledby="boundary-cases"] > .verified-meta {
   margin-block: var(--space-3) var(--space-4);
 }
 
