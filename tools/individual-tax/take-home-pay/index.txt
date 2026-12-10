@@ -26,7 +26,7 @@ Salary sacrificed to super each pay period (dollars and cents) Do you have a stu
 
 Did you have private patient hospital cover all year? Yes No
 
-## Withholding under another schedule
+## Withholding under another schedule (optional)
 
 For 2024-25 to 2026-27, the calculator can also work the amount to withhold from one payment under another schedule, beside the year’s result.
 

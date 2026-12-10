@@ -23,7 +23,6 @@
 <label><input type="radio" name="study-loan" value="no" checked /> No</label>
 <label><input type="radio" name="study-loan" value="yes" /> Yes</label>
 </fieldset>
-<label class="field" for="income-tax-foreign">Exempt foreign employment income, for a study loan (whole dollars)<input enterkeyhint="next" id="income-tax-foreign" name="foreign" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required /></label>
 <label class="field" for="income-tax-uncovered">Days without private patient hospital cover, for you or, in a family, your spouse or a dependant<input enterkeyhint="next" id="income-tax-uncovered" name="uncovered" type="number" inputmode="numeric" min="0" max="366" step="1" value="365" required /></label>
 <fieldset><legend>Did you have a spouse all year?</legend>
 <label><input type="radio" name="spouse" value="no" checked /> No</label>
@@ -32,6 +31,23 @@
 <label class="field" for="income-tax-spouse-income">Spouse’s income for surcharge purposes, if you had one (whole dollars)<input enterkeyhint="next" id="income-tax-spouse-income" name="spouse-income" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required /></label>
 <label class="field" for="income-tax-children">Dependent children<input enterkeyhint="next" id="income-tax-children" name="children" type="number" inputmode="numeric" min="0" max="20" step="1" value="0" required /></label>
 <label class="field" for="income-tax-withheld">Tax withheld, from your income statements (dollars and cents)<input enterkeyhint="next" id="income-tax-withheld" name="withheld" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="21000" required /></label>
+</div>
+<fieldset data-show-field="residency" data-show-values="part-year" hidden disabled><legend>Part-year residence</legend>
+<p class="field-note" id="income-tax-part-year-help">Count each month with at least 1 day of residence, such as 3 for an arrival on 17 April, and the days you were not a resident. The surcharge and a study loan repayment are not worked out.</p>
+<div class="form-grid">
+<label class="field" for="income-tax-part-year-months">Months in which you were a resident (1 to 12)<input enterkeyhint="next" id="income-tax-part-year-months" name="part-year-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="6" required aria-describedby="income-tax-part-year-help" /></label>
+<label class="field" for="income-tax-non-resident-days">Days in the year you were not a resident<input enterkeyhint="next" id="income-tax-non-resident-days" name="non-resident-days" type="number" inputmode="numeric" min="0" max="365" step="1" value="181" required /></label>
+<fieldset><legend>Were you an eligible pensioner for the year (Income Tax Rates Act 1986 section 16)?</legend>
+<label><input type="radio" name="eligible-pensioner" value="no" checked /> No</label>
+<label><input type="radio" name="eligible-pensioner" value="yes" /> Yes</label>
+</fieldset>
+</div>
+</fieldset>
+<details class="calc-refinements">
+<summary><h2>Offsets and other refinements (optional)</h2></summary>
+<div class="calc-refinements__body">
+<div class="form-grid">
+<label class="field" for="income-tax-foreign">Exempt foreign employment income, for a study loan (whole dollars)<input enterkeyhint="next" id="income-tax-foreign" name="foreign" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required /></label>
 <label class="field" for="income-tax-benefit">Rebatable benefits, such as JobSeeker Payment, for the beneficiary tax offset (dollars and cents)<input enterkeyhint="next" id="income-tax-benefit" name="rebatable-benefit" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="0" required /></label>
 <fieldset><legend>Claim the private health insurance rebate?</legend>
 <label><input type="radio" name="phi" value="no" checked /> No</label>
@@ -53,17 +69,6 @@
 <label><input type="radio" name="fito" value="yes" /> Yes</label>
 </fieldset>
 </div>
-<fieldset data-show-field="residency" data-show-values="part-year" hidden disabled><legend>Part-year residence</legend>
-<p class="field-note" id="income-tax-part-year-help">Count each month with at least 1 day of residence, such as 3 for an arrival on 17 April, and the days you were not a resident. The surcharge and a study loan repayment are not worked out.</p>
-<div class="form-grid">
-<label class="field" for="income-tax-part-year-months">Months in which you were a resident (1 to 12)<input enterkeyhint="next" id="income-tax-part-year-months" name="part-year-months" type="number" inputmode="numeric" min="1" max="12" step="1" value="6" required aria-describedby="income-tax-part-year-help" /></label>
-<label class="field" for="income-tax-non-resident-days">Days in the year you were not a resident<input enterkeyhint="next" id="income-tax-non-resident-days" name="non-resident-days" type="number" inputmode="numeric" min="0" max="365" step="1" value="181" required /></label>
-<fieldset><legend>Were you an eligible pensioner for the year (Income Tax Rates Act 1986 section 16)?</legend>
-<label><input type="radio" name="eligible-pensioner" value="no" checked /> No</label>
-<label><input type="radio" name="eligible-pensioner" value="yes" /> Yes</label>
-</fieldset>
-</div>
-</fieldset>
 <fieldset data-show-field="phi" data-show-values="yes" hidden disabled><legend>Private health insurance statement</legend>
 <p class="field-note" id="income-tax-phi-help">Enter each statement line on its own line: the benefit code, premiums eligible for Australian Government rebate and Australian Government rebate received, separated by spaces, for example <code>30 900.00 146.00</code>. Codes 30 and 31 are for an oldest person insured under 65, 35 and 36 for 65 to 69, and 40 and 41 for 70 or over; 30, 35 and 40 cover premiums paid from 1 July to 31 March, and 31, 36 and 41 those paid from 1 April.</p>
 <div class="form-grid">
@@ -150,9 +155,11 @@
 </div>
 </fieldset>
 </fieldset>
+</div>
+</details>
 <p class="field-note" id="income-tax-income-note">Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. For a person who is not entitled to the seniors and pensioners tax offset. Enter 0 for any amount you do not have.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
-{% include calculator-example.html inputs="2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00" rows="Tax on taxable income|$17,520.00;Low income tax offset|$0.00;Medicare levy|$1,800.00;Medicare levy surcharge|$1,170.00;Total tax, levies and repayment|$20,490.00;Tax withheld|$21,000.00;Refund estimate|$510.00" principal="6" note="Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover" %}
+{% include calculator-example.html inputs="2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00" rows="Tax on taxable income|$17,520.00;Low income tax offset|$0.00;Medicare levy|$1,800.00;Medicare levy surcharge|$1,170.00;Total tax, levies and repayment|$20,490.00;Tax withheld|$21,000.00;Refund estimate|$510.00" principal="6" callout="MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess" note="Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover" %}
 <div class="sources-applied" hidden>
 <h2>Sources applied</h2>
 <ul class="sources">

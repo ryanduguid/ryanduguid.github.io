@@ -4114,11 +4114,215 @@ button.site-nav-toggle:focus-visible {
   }
 }
 
+/* S5-B: /tools/ 5-collection spotlight, calculator category jump bar,
+   utility bar (global income-year switcher, fragment share, JSON scenario),
+   progressive disclosure drawers and MLS break-even callout. */
+.tools-spotlight {
+  margin-block: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.tools-spotlight > h2 {
+  margin-block: var(--space-2) var(--space-4);
+}
+
+.tools-spotlight__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+
+.tools-spotlight__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-height: 44px;
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  text-decoration: none;
+  transition: border-color var(--motion-standard) var(--ease-standard);
+}
+
+.tools-spotlight__card:hover,
+.tools-spotlight__card:focus-visible {
+  border-color: var(--colour-stroke);
+}
+
+.tools-spotlight__card strong {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--colour-ink);
+}
+
+.tools-spotlight__card span:last-child {
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--colour-ink-mid);
+}
+
+.tools-spotlight__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--colour-ink-soft);
+}
+
+.tools-spotlight__more {
+  margin-block: var(--space-4) 0;
+  font-size: var(--text-small);
+  color: var(--colour-ink-mid);
+}
+
+.calc-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.calc-category-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.calc-category-bar a:hover,
+.calc-category-bar a:focus-visible {
+  border-color: var(--colour-stroke);
+}
+
+.accounting-content h2[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.calc-utility-bar {
+  margin-block: var(--space-4) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.calc-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.calc-year-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: var(--space-2);
+}
+
+.calc-year-switcher__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--colour-ink-soft);
+}
+
+.calc-year-switcher__btn,
+.calc-utility-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.calc-year-switcher__btn[aria-pressed="true"] {
+  border-color: var(--colour-stroke);
+  background: var(--colour-stamp-wash);
+  font-weight: 600;
+}
+
+.calc-year-switcher__btn:hover,
+.calc-year-switcher__btn:focus-visible,
+.calc-utility-btn:hover,
+.calc-utility-btn:focus-visible,
+.calc-utility-file:focus-within {
+  border-color: var(--colour-stroke);
+}
+
+.calc-utility-file:focus-within {
+  outline: 2px solid var(--colour-ink);
+  outline-offset: 2px;
+}
+
+.calc-utility-status {
+  margin-block: var(--space-2) 0;
+  min-height: 1.25em;
+}
+
+.calc-refinements {
+  margin-block: var(--space-4);
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+}
+
+.calc-refinements > summary {
+  display: list-item;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  color: var(--colour-ink);
+  cursor: pointer;
+}
+
+.calc-refinements > summary h2 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.calc-refinements__body {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.result-callout {
+  display: block;
+  margin-block: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--rule-strong) solid var(--colour-stroke);
+  background: var(--colour-stamp-wash);
+  color: var(--colour-ink);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
 @media print {
   .view-mode,
   .theme-mode,
   .site-nav-toggle,
   .cash-chart__controls,
+  .calc-utility-bar,
   .machine-view {
     display: none !important;
   }

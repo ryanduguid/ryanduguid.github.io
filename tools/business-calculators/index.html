@@ -58,10 +58,24 @@
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search 106 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+          <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
-        <h2>Pricing, planning and loans</h2>
+        <nav class="calc-category-bar" aria-label="Calculator categories">
+          <a href="#cat-pricing-loans">Pricing &amp; loans</a>
+          <a href="#cat-fbt">FBT</a>
+          <a href="#cat-div7a-gic">Div 7A &amp; GIC</a>
+          <a href="#cat-company-tax">Company tax</a>
+          <a href="#cat-trusts-investors">Trusts &amp; investors</a>
+          <a href="#cat-cgt">CGT &amp; assets</a>
+          <a href="#cat-payroll">Payroll &amp; leave</a>
+          <a href="#cat-retirement">Retirement</a>
+          <a href="#cat-state-property">State &amp; property</a>
+          <a href="#cat-payroll-tax">Payroll tax &amp; duties</a>
+          <a href="#cat-abn-invoices">ABNs &amp; invoices</a>
+          <a href="#cat-indirect-ato">Indirect &amp; ATO</a>
+        </nav>
+        <h2 id="cat-pricing-loans">Pricing, planning and loans</h2>
         <ul class="calculator-list">
           <li id="gst"><a class="collection-entry__title" href="/tools/business-calculators/gst/">GST calculator</a> Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly taxable supply at 10%, rounded once to cents.</li>
           <li id="gst-margin-scheme"><a class="collection-entry__title" href="/tools/business-calculators/gst-margin-scheme/">GST margin scheme calculator</a> Whether the margin scheme can apply to a sale of land, a stratum unit or a long-term lease, the margin and its GST, and the GST it saves.</li>
@@ -79,7 +93,7 @@
           <li id="depreciation-pools"><a class="collection-entry__title" href="/tools/business-calculators/depreciation-pools/">Depreciation pools and capital works calculator</a> A low-value pool at 18.75% and 37.5%, a general small business pool at 15% and 30% with the low pool value write-off, or a capital works deduction at 2.5% or 4%, for 2020-21 to 2026-27.</li>
           <li id="rental-property"><a class="collection-entry__title" href="/tools/business-calculators/rental-property/">Rental property calculator</a> One owner’s rental income and deductions for a year: expenses by days let, interest on a mixed-use loan, capital works and second-hand assets, the net rent and its effect on tax.</li>
         </ul>
-        <h2>Fringe benefits tax</h2>
+        <h2 id="cat-fbt">Fringe benefits tax</h2>
         <ul class="calculator-list">
           <li id="fbt-car"><a class="collection-entry__title" href="/tools/business-calculators/fbt-car/">FBT car calculator</a> Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or operating cost method.</li>
           <li id="fbt-car-parking"><a class="collection-entry__title" href="/tools/business-calculators/fbt-car-parking/">FBT car parking calculator</a> Whether car parking fringe benefits arise against the $11.48 threshold, and their taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.</li>
@@ -90,7 +104,7 @@
           <li id="fbt-property"><a class="collection-entry__title" href="/tools/business-calculators/fbt-property/">FBT property calculator</a> Taxable value of a property fringe benefit by the in-house or external rules, with the otherwise deductible rule and the $1,000 in-house reduction, for the FBT year ending 31 March 2027.</li>
           <li id="vehicle-class"><a class="collection-entry__title" href="/tools/business-calculators/vehicle-class/">Vehicle classifier</a> Whether a vehicle is a car, and what follows for the car limit, the GST credit, luxury car tax, FBT and records.</li>
         </ul>
-        <h2>Division 7A, professional firms and GIC</h2>
+        <h2 id="cat-div7a-gic">Division 7A, professional firms and GIC</h2>
         <ul class="calculator-list">
           <li id="div7a"><a class="collection-entry__title" href="/tools/business-calculators/div7a/">Check this year’s Division 7A minimum repayment</a> Division 7A loan calculator: interest and principal on one amalgamated loan.</li>
           <li id="pcg-2021-4"><a class="collection-entry__title" href="/tools/business-calculators/pcg-2021-4/">Score a profit allocation’s risk zone</a> PCG 2021/4 risk scorer: the ATO’s zone after both gateways.</li>
@@ -101,7 +115,7 @@
           <li id="division-296"><a class="collection-entry__title" href="/tools/business-calculators/division-296/">Division 296 tax calculator</a> One person’s Division 296 tax on superannuation earnings for 2026-27, above $3 million and above $10 million.</li>
           <li id="psi-determination"><a class="collection-entry__title" href="/tools/business-calculators/psi-determination/">PSI rules checker</a> Whether the personal services income rules apply, step by step through Divisions 84 to 87.</li>
         </ul>
-        <h2>Company tax</h2>
+        <h2 id="cat-company-tax">Company tax</h2>
         <ul class="calculator-list">
           <li id="franking-account"><a class="collection-entry__title" href="/tools/business-calculators/franking-account/">Franking account calculator</a> A company’s franking account for 2025-26 or 2026-27: franking deficit tax and its offset, the benchmark rule and the franking return’s labels and due date.</li>
           <li id="company-tax"><a class="collection-entry__title" href="/tools/business-calculators/company-tax/">Company tax and franking calculator</a> A company’s 25% or 30% rate from the base rate entity test, its rate for franking dividends, the maximum franking credit and a shareholder’s tax or refund.</li>
@@ -116,7 +130,7 @@
           <li id="salary-dividend"><a class="collection-entry__title" href="/tools/business-calculators/salary-dividend/">Salary against dividends calculator</a> A company owner’s salary and super guarantee against fully franked dividends for 2021-22 to 2026-27: the cash and super kept after tax, and the split that keeps the most.</li>
           <li id="sole-trader-company"><a class="collection-entry__title" href="/tools/business-calculators/sole-trader-company/">Sole trader against company calculator</a> One business profit taxed as a sole trader, with the small business income tax offset, and through a company paying a salary, super guarantee and fully franked dividends, for 2021-22 to 2026-27: each structure’s total tax.</li>
         </ul>
-        <h2>Partnerships, trusts, investors and foreign residents</h2>
+        <h2 id="cat-trusts-investors">Partnerships, trusts, investors and foreign residents</h2>
         <ul class="calculator-list">
           <li id="partnership-net-income"><a class="collection-entry__title" href="/tools/business-calculators/partnership-net-income/">Partnership net income calculator</a> A partnership’s net income or loss under section 90 for 2024-25 to 2026-27 and each partner’s share of it and of exempt and non-assessable non-exempt income under section 92.</li>
           <li id="trust-streaming"><a class="collection-entry__title" href="/tools/business-calculators/trust-streaming/">Trust streaming calculator</a> A discretionary trust’s net income shared by present entitlement, with capital gains and franked distributions streamed to the beneficiaries specifically entitled, and the trustee’s 45% tax under section 99A.</li>
@@ -125,7 +139,7 @@
           <li id="foreign-resident-withholding"><a class="collection-entry__title" href="/tools/business-calculators/foreign-resident-withholding/">Foreign resident capital gains withholding calculator</a> Foreign resident capital gains withholding at settlement for a contract from 1 July 2017 to 30 June 2027: 12.5% or 15% of the purchase price, each vendor’s share, clearance certificates and notices of variation.</li>
           <li id="non-resident-withholding"><a class="collection-entry__title" href="/tools/business-calculators/non-resident-withholding/">Non-resident withholding calculator</a> The amount withheld from a dividend, interest or royalty paid to a foreign resident in 2024-25 to 2026-27: 30%, 10% for interest or a treaty rate, in whole dollars, capped by section 12-300.</li>
         </ul>
-        <h2>Capital gains tax and capital assets</h2>
+        <h2 id="cat-cgt">Capital gains tax and capital assets</h2>
         <ul class="calculator-list">
           <li id="cgt"><a class="collection-entry__title" href="/tools/business-calculators/cgt/">Capital gains tax calculator</a> The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.</li>
           <li id="crypto-cgt"><a class="collection-entry__title" href="/tools/business-calculators/crypto-cgt/">Crypto CGT calculator</a> The capital gain or loss when crypto is sold, swapped, lost or stolen in 2025-26 or 2026-27: parcels first in, first out or as selected, the 12-month discount and losses, each step cited.</li>
@@ -138,7 +152,7 @@
           <li id="impairment-test"><a class="collection-entry__title" href="/tools/business-calculators/impairment-test/">Impairment test calculator</a> For one asset or cash-generating unit under AASB 136 in 2020-21 to 2026-27: value in use from pre-tax cash flows, the recoverable amount, the impairment loss and its allocation to goodwill first, then pro rata, no asset below its floor.</li>
           <li id="deferred-revenue"><a class="collection-entry__title" href="/tools/business-calculators/deferred-revenue/">Deferred revenue calculator</a> For one AASB 15 performance obligation satisfied over time in 2020-21 to 2026-27: revenue recognised to each period end by days elapsed, whole months or milestones reached, with the contract liability, contract asset and receivable.</li>
         </ul>
-        <h2>Staff, payroll and termination</h2>
+        <h2 id="cat-payroll">Staff, payroll and termination</h2>
         <ul class="calculator-list">
           <li id="staff"><a class="collection-entry__title" href="/tools/business-calculators/staff/">Staff cost calculator</a> Annual and monthly cost of a staff member from wages, the supplied super amount and other annual costs.</li>
           <li id="casual-overtime"><a class="collection-entry__title" href="/tools/business-calculators/casual-overtime/">Casual and overtime pay calculator</a> Gross pay from the base rate, casual loading and penalty and overtime rates you enter, and the super guarantee on ordinary time earnings.</li>
@@ -153,7 +167,7 @@
           <li id="termination-payment"><a class="collection-entry__title" href="/tools/business-calculators/termination-payment/">Redundancy and ETP withholding</a> The tax-free part of a genuine redundancy payment and the amount to withhold from an ETP under Schedule 11, for 2026-27.</li>
           <li id="unused-leave"><a class="collection-entry__title" href="/tools/business-calculators/unused-leave/">Unused leave on termination</a> Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.</li>
         </ul>
-        <h2>Retirement income</h2>
+        <h2 id="cat-retirement">Retirement income</h2>
         <ul class="calculator-list">
           <li id="age-pension"><a class="collection-entry__title" href="/tools/business-calculators/age-pension/">Age pension calculator</a> One fortnight’s age pension for a single person or each member of a couple from 20 September 2025 to 19 March 2027, with the income and assets tests, deeming and each rate’s source.</li>
           <li id="jobseeker-payment"><a class="collection-entry__title" href="/tools/business-calculators/jobseeker-payment/">JobSeeker payment calculator</a> One fortnight’s JobSeeker payment from 1 July 2026 to 19 March 2027 under Benefit Rate Calculator B, with personal and partner income tests and each rate’s source.</li>
@@ -163,7 +177,7 @@
           <li id="super-benefit-tax"><a class="collection-entry__title" href="/tools/business-calculators/super-benefit-tax/">Super lump sum tax</a> The components of a super lump sum and the most tax each part can bear, for members and death benefits, 2020-21 to 2026-27.</li>
           <li id="smsf-tax"><a class="collection-entry__title" href="/tools/business-calculators/smsf-tax/">SMSF tax calculator</a> A complying SMSF’s income tax calculation statement (item 13) for 2020-21 to 2026-27: exempt current pension income, the low tax and non-arm’s length components, offsets, the supervisory levy and the amount due or refundable.</li>
         </ul>
-        <h2>State taxes, property and first home buyers</h2>
+        <h2 id="cat-state-property">State taxes, property and first home buyers</h2>
         <ul class="calculator-list">
           <li id="transfer-duty"><a class="collection-entry__title" href="/tools/business-calculators/transfer-duty/">Transfer duty calculator</a> General transfer (stamp) duty on a residential purchase in each of the 8 states and territories, and the duty for an eligible first home buyer of a home.</li>
           <li id="first-home-owner-grant"><a class="collection-entry__title" href="/tools/business-calculators/first-home-owner-grant/">First home owner grant calculator</a> The grant in each of the 8 states and territories for a new home, by contract date and value cap, beside the first home buyer transfer duty.</li>
@@ -174,7 +188,7 @@
           <li id="vic-property-taxes"><a class="collection-entry__title" href="/tools/business-calculators/vic-property-taxes/">Victorian property taxes calculator</a> One of 3 Victorian taxes on land for 2025 or 2026: vacant residential land tax at 1%, 2% or 3% of the capital improved value, the commercial and industrial property tax (nil in both years, with the earliest tax year the land can be liable) and windfall gains tax on a rezoning’s value uplift.</li>
           <li id="residential-vacancy-fee"><a class="collection-entry__title" href="/tools/business-calculators/residential-vacancy-fee/">Residential vacancy fee calculator</a> A foreign owner’s annual vacancy fee on a residential dwelling for vacancy years from 2020-21 to 2026-27: the 183-day test, exemptions, the application fee schedule, the doubling from 9 April 2024 and the return’s due date.</li>
         </ul>
-        <h2>Payroll tax, motor vehicle duty and insurance duty</h2>
+        <h2 id="cat-payroll-tax">Payroll tax, motor vehicle duty and insurance duty</h2>
         <ul class="calculator-list">
           <li id="payroll-tax"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax/">Payroll tax calculator</a> One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.</li>
           <li id="payroll-tax-group"><a class="collection-entry__title" href="/tools/business-calculators/payroll-tax-group/">Payroll tax grouping calculator</a> The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.</li>
@@ -183,13 +197,13 @@
           <li id="motor-vehicle-duty"><a class="collection-entry__title" href="/tools/business-calculators/motor-vehicle-duty/">Motor vehicle duty calculator</a> One passenger vehicle’s registration duty in any state or territory for 2026-27, from each Act’s scale, with Victoria’s green and primary producer cars, Queensland’s engine rows, Tasmania’s fleet discount, the ACT’s emissions categories and the Northern Territory’s electric vehicle exemption.</li>
           <li id="insurance-duty"><a class="collection-entry__title" href="/tools/business-calculators/insurance-duty/">Insurance duty calculator</a> The duty on one general insurance premium for a contract effected or renewed in 2026-27, at each state’s rate for the class: New South Wales Types A to C, Victoria’s business insurance, Queensland CTP, and nil in the ACT.</li>
         </ul>
-        <h2>ABNs, tax invoices and charity endorsement</h2>
+        <h2 id="cat-abn-invoices">ABNs, tax invoices and charity endorsement</h2>
         <ul class="calculator-list">
           <li id="abn-acn-check"><a class="collection-entry__title" href="/tools/business-calculators/abn-acn-check/">ABN and ACN check digit checker</a> Whether an ABN or ACN passes its published check digit test, as arithmetic on the page: nothing is looked up, and a pass does not show the number is registered.</li>
           <li id="tax-invoice"><a class="collection-entry__title" href="/tools/business-calculators/tax-invoice/">Tax invoice generator</a> A printable tax invoice or RCTI made in your browser and checked against section 29-70 of the GST Act: GST at one-eleventh with the rounding rules, the ABN check digit and the $1,000 recipient rule.</li>
           <li id="endorsement-review"><a class="collection-entry__title" href="/tools/business-calculators/endorsement-review/">DGR and charity endorsement review</a> The ATO’s endorsement review worksheets for a deductible gift recipient or an income tax exempt charity: still entitled, action needed or not entitled, with the notice the law requires.</li>
         </ul>
-        <h2>Indirect taxes, ATO deadlines and ASIC</h2>
+        <h2 id="cat-indirect-ato">Indirect taxes, ATO deadlines and ASIC</h2>
         <ul class="calculator-list">
           <li id="gst-corrections"><a class="collection-entry__title" href="/tools/business-calculators/gst-corrections/">GST corrections calculator</a> Whether an earlier GST error can be corrected in a later return, and whether an input tax credit can still be claimed.</li>
           <li id="payg-instalments"><a class="collection-entry__title" href="/tools/business-calculators/payg-instalments/">PAYG instalments calculator</a> The quarterly PAYG instalment from the notified amount, a varied amount, instalment income times the rate, or a varied rate with its credit.</li>
@@ -219,7 +233,7 @@
       "description": "Calculate GST, margins, loans, Division 7A, FBT, payroll tax, land tax, transfer duty, PAYG instalments, fixed fees and 13-week cash flow in your browser.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-10",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

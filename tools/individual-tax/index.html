@@ -58,10 +58,15 @@
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter individual tax calculators">
-          <label class="field" for="calc-search">Search 25 calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
+          <label class="field" for="calc-search">Search {{ site.data.individual_tax_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
-        <h2>Tax, pay and study loans</h2>
+        <nav class="calc-category-bar" aria-label="Calculator categories">
+          <a href="#cat-tax-pay">Tax, pay and study loans</a>
+          <a href="#cat-super-retirement">Super contributions and retirement</a>
+          <a href="#cat-pensions-scholarships">Pensions, scholarships and crystallisation</a>
+        </nav>
+        <h2 id="cat-tax-pay">Tax, pay and study loans</h2>
         <ul class="calculator-list">
           <li id="income-tax"><a class="collection-entry__title" href="/tools/individual-tax/income-tax/">Income tax calculator</a> Tax on taxable income, the offsets, the Medicare levy and surcharge and any study loan repayment, less the tax withheld, for an Australian resident, a foreign resident or a working holiday maker.</li>
           <li id="take-home-pay"><a class="collection-entry__title" href="/tools/individual-tax/take-home-pay/">Take-home pay calculator</a> What is left of a salary each year, month, fortnight and week after salary sacrifice to super, tax, levies and any study loan repayment, with the employer’s super guarantee and the PAYG withheld from each pay under that year’s schedules.</li>
@@ -75,7 +80,7 @@
           <li id="work-expenses"><a class="collection-entry__title" href="/tools/individual-tax/work-expenses/">Work expenses calculator</a> Working from home by the fixed rate against actual cost, car expenses by cents per kilometre or log book, and self-education expenses, 2020-21 to 2026-27.</li>
           <li id="lodgment-required"><a class="collection-entry__title" href="/tools/individual-tax/lodgment-required/">Do I need to lodge a tax return?</a> Whether you must lodge for 2020-21 to 2025-26 under that year’s lodgment instrument: the $18,200 threshold, the other conditions, the exceptions and the due date.</li>
         </ul>
-        <h2>Super contributions and retirement</h2>
+        <h2 id="cat-super-retirement">Super contributions and retirement</h2>
         <ul class="calculator-list">
           <li id="division-293"><a class="collection-entry__title" href="/tools/individual-tax/division-293/">Division 293 tax calculator</a> The extra 15% tax on concessional super contributions above the $250,000 threshold, after excess contributions and unused cap carried forward, with the room left under it.</li>
           <li id="concessional-catch-up"><a class="collection-entry__title" href="/tools/individual-tax/concessional-catch-up/">Concessional catch-up calculator</a> The concessional contributions cap with unused cap carried forward from the previous 5 years, earliest year first, and the year each amount lapses.</li>
@@ -88,7 +93,7 @@
           <li id="help-indexation"><a class="collection-entry__title" href="/tools/individual-tax/help-indexation/">HELP indexation calculator</a> Your HELP debt after indexation on 1 June from 2020 to 2026, with the 20% reduction of 2025 and what a voluntary repayment before 1 June saves.</li>
           <li id="ess-discount"><a class="collection-entry__title" href="/tools/individual-tax/ess-discount/">Employee share scheme discount calculator</a> The taxable discount on employee share scheme shares and rights for 2020-21 to 2026-27, taxed upfront or at the deferred taxing point, with the $1,000 reduction, the start-up concession and question 12’s labels.</li>
         </ul>
-        <h2>Pensions, scholarships and crystallisation</h2>
+        <h2 id="cat-pensions-scholarships">Pensions, scholarships and crystallisation</h2>
         <ul class="calculator-list">
           <li id="defined-benefit-income-cap"><a class="collection-entry__title" href="/tools/individual-tax/defined-benefit-income-cap/">Defined benefit income cap calculator</a> The defined benefit income cap for 2017-18 to 2026-27, the half of the excess that is assessable and the reduced untaxed element offset.</li>
           <li id="foreign-pension-upp"><a class="collection-entry__title" href="/tools/individual-tax/foreign-pension-upp/">Foreign pension deductible amount</a> The undeducted purchase price of a foreign pension or annuity excluded each year under s 27H, or the ATO’s UK and Dutch pension rates for 2025-26.</li>
@@ -111,7 +116,7 @@
       "description": "Income tax, refund estimates and study loan repayments from 2020-21, and take-home pay with salary sacrifice and PAYG withholding from 2021-22, each step cited.",
       "inLanguage": "en-AU",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-10",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

@@ -12,6 +12,8 @@ Published 17 November 2026. Last checked 27 November 2026, the newest of the cal
 
 Search 25 calculators
 
+Tax, pay and study loans Super contributions and retirement Pensions, scholarships and crystallisation
+
 ## Tax, pay and study loans
 
 - Income tax calculator Tax on taxable income, the offsets, the Medicare levy and surcharge and any study loan repayment, less the tax withheld, for an Australian resident, a foreign resident or a working holiday maker.
@@ -52,6 +54,9 @@ Estimates in AUD for one person’s full income year: income tax and study loans
 
 ## Links
 
+- Tax, pay and study loans: https://duguid.com.au/tools/individual-tax/#cat-tax-pay
+- Super contributions and retirement: https://duguid.com.au/tools/individual-tax/#cat-super-retirement
+- Pensions, scholarships and crystallisation: https://duguid.com.au/tools/individual-tax/#cat-pensions-scholarships
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Study and training loan calculator: https://duguid.com.au/tools/individual-tax/study-loan/

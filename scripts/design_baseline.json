@@ -300,7 +300,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "d2f0b07a71e4ab654390572e03a9f99f086eb2a69a59a869cbcd6eb57572434a"
+      "6ce8f56786d62c1b2c0e0cba2f14692ae7519b2d7a0490a2979f45d33274b6a0"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -468,7 +468,7 @@
       "68b7906dfe344d5dcd01a4953dd484ae7a870c5673e80af958adfbb7bb3de155"
     ],
     "tools/index.html": [
-      "cc9e61fe9980c966511c84a2c7ddb926df5db96916375849c173e1f73e45788a"
+      "a5d050ed2664a501eec4f14c7015fd86704b8211da009e77ad006b60a19d9ca3"
     ],
     "tools/individual-tax/bonus-withholding/index.html": [
       "b9df4db5301569a7670b2e05d60629d8d2f8f07a23cbe05a7052c3d5d40304a6"
@@ -498,13 +498,13 @@
       "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "b3aa07550f26ff4da3544c729203392390613afb4a9e37f0dd8cf2dfefefe744"
+      "958488941291486b273c1db5c069f94636e6f06cf02d009ea92433d4deece0dd"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
     ],
     "tools/individual-tax/index.html": [
-      "bdd75779a1bf4f84e9bde55999e5bad2ad361f2e01576fd254d090ccaf1ee78d"
+      "6565fe4d6a2a29672aef4d7b93a60d64e6b6d4e29849a7fcfd0f96dedd0c332b"
     ],
     "tools/individual-tax/lodgment-required/index.html": [
       "15b5c457fd293da62bf918cef7a29c9dae7b7bfe355ee3ee070401821ccfbbd7"
@@ -540,7 +540,7 @@
       "8512735fc9a9099b8c86203f9ce9bbc263c09534ac8f869c4d9a97b433c8e02a"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "5101015f298c302f02526a3da27818f3696aae27fba7f52ff749e0191f25b7c7"
+      "0f9d69c73e6f9df88d1464c36e71f9aad07fb9e41b8d5f8a45670ffc53b560ae"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "86f319f0e1517405a60f0ea061da7fdf0430ddbd5336e690a70d25a89b25b316"
@@ -611,7 +611,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "f11609a4edffd5abb5ff8b55c53dfd5cbcdea59112f5f4aaea3ebb6072138261"
+    "sitemap.xml": "cafc2cbb93b9475c935cc208c1b990204b98f92a5e3b7ac6ecd5c9e3ca1a5b2f"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

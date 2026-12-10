@@ -204,6 +204,7 @@ test('the private health insurance rebate refunds at nil income, the zone questi
   await form.locator('input[name=year][value="2025-26"]').check();
   await form.getByLabel('Taxable income (whole dollars)').fill('0');
   await form.getByLabel('Reportable fringe benefits total (whole dollars)').fill('0');
+  await form.locator('details.calc-refinements > summary').click();
   await expect(form.locator('#income-tax-phi-lines')).toBeHidden();
   await form.locator('input[name=phi][value=yes]').check();
   await form.locator('#income-tax-phi-lines').fill('30 1000 0');
@@ -256,6 +257,7 @@ test('foreign income converts beside the income tax calculator, and the offset a
   await expect(fx.getByLabel('Date derived')).toBeHidden();
   await expect(fx.getByLabel('Date it became deductible')).toBeVisible();
   const form = page.locator('#income-tax form');
+  await form.locator('details.calc-refinements > summary').click();
   await expect(form.locator('#income-tax-fito-paid')).toBeHidden();
   await form.locator('input[name=fito][value=yes]').check();
   await expect(form.locator('#income-tax-fito-income')).toBeHidden();
@@ -363,6 +365,7 @@ test('take-home pay shows only the chosen schedule’s questions and works Sched
   await context.setOffline(true);
   await form.getByLabel('2026-27').check();
   await form.getByLabel('A fortnight').check();
+  await form.locator('details.calc-refinements > summary').click();
   await form.locator('input[name="withholding-schedule"][value="sch14"]').check();
   await expect(agreed).toBeVisible();
   await expect(form.locator('fieldset[data-show-values="sch6"]')).toBeHidden();

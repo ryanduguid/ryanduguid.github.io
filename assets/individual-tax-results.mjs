@@ -26,7 +26,7 @@ import { superProjection, superProjectionSchedule } from './super-projection.mjs
 import { scheduleResult } from './take-home-schedules.mjs';
 import { WITHHOLDING_COMMANDS, withholdingSchedule } from './withholding-schedules.mjs';
 
-/** @typedef {{inputs: string, rows: string[][], principal: number, note?: string}} Result */
+/** @typedef {{inputs: string, rows: string[][], principal: number, callout?: string, note?: string}} Result */
 
 const RESIDENCY = /** @type {Record<string, string>} */ ({ resident: 'Australian resident', foreign: 'foreign resident',
   'working-holiday': 'working holiday maker', 'part-year': 'Australian resident for part of the year' });
@@ -67,6 +67,10 @@ function incomeTaxResult(value, aud) {
     + `against a ${spouse || children ? 'family' : 'singles'} threshold of ${whole(r.surchargeThreshold)}: `
     + (r.surchargeRate ? `${r.surchargeRate}% for the days without cover` : 'no surcharge') : NOT_RESIDENT[value('residency')],
   ...(offsets ? optionNotes(r, spouse) : [])].join('. ');
+  const monthlyMls = resident && r.surcharge > 0 ? Math.round((r.surcharge / 12) * 100) / 100 : 0;
+  const callout = monthlyMls > 0
+    ? `MLS break-even: private hospital cover under ${aud(monthlyMls)} a month (${aud(r.surcharge)} a year) costs less than this surcharge before any rebate or excess`
+    : undefined;
   return {
     inputs: `${value('year')}, ${RESIDENCY[value('residency')]}, taxable income ${aud(Number(value('income')))}, `
       + `reportable fringe benefits ${aud(Number(value('fringe')))}, reportable super contributions ${aud(Number(value('super')))}, `
@@ -78,7 +82,7 @@ function incomeTaxResult(value, aud) {
       + (partYear ? `, ${count(partYear.months, 'month')} as a resident and ${count(partYear.nonResidentDays, 'day')} not, `
         + `${partYear.eligiblePensioner ? 'an' : 'not an'} eligible pensioner` : '')
       + (offsets ? optionInputs(value, offsets, aud) : ''),
-    principal: rows.length - 1, rows, note: surcharge };
+    principal: rows.length - 1, rows, callout, note: surcharge };
 }
 
 /** @param {string} text */
@@ -535,12 +539,12 @@ function incomeTestsResult(value, aud) {
       + 'defines it; the ATO’s surcharge page adds it where taxable income is $1 or more' : undefined };
 }
 
-const RESULTS = new Map([['income-tax', incomeTaxResult], ['take-home-pay', takeHomeResult], ['study-loan', studyLoanResult],
+const RESULTS = new Map(/** @type {Array<[string, (value: (name: string) => string, aud: (amount: number) => string) => Result]>} */ ([['income-tax', incomeTaxResult], ['take-home-pay', takeHomeResult], ['study-loan', studyLoanResult],
   ['sole-trader', soleTraderResult], ['lump-sum-arrears', lumpSumArrearsResult], ['division-293', division293Result], ['income-tests', incomeTestsResult], ['concessional-catch-up', catchUpResult],
   ['bonus-withholding', bonusResult], ['salary-packaging', salaryPackagingResult], ['novated-lease', novatedLeaseResult],
   ['super-projection', superProjectionResult], ['net-medical-expenses', netMedicalResult],
   ['foreign-income-conversion', foreignIncomeConversionResult], ['minors-income', minorsIncomeResult],
-  ['non-commercial-losses', nonCommercialLossesResult]]);
+  ['non-commercial-losses', nonCommercialLossesResult]]));
 
 /** The result of the individual tax calculator `kind`, or undefined for any other form.
  * @param {string} kind the form's data-calculator @param {(name: string) => string} value a field's value
