@@ -12,7 +12,7 @@ Explore the cash flow example Check a BAS pack
 
 Built by Ryan Duguid, a senior accountant in Newcastle, NSW.
 
-Last reviewed 2 December 2026.
+Last reviewed 10 December 2026.
 
 ## Compare profit with cash flow
 
@@ -35,6 +35,28 @@ Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarter
 Receipt delay (days) 45 days (28 Nov receipt)
 
 Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.
+
+Business calculators
+
+106
+
+Ozzit LAMBDA functions
+
+183
+
+Accounting questions
+
+100
+
+Maintained rate tables
+
+12
+
+Depreciation effective lives
+
+7,430
+
+01 · Choose a route
 
 ## Choose a route
 
@@ -66,10 +88,25 @@ Read my background and credentials, then check the releases, source reviews and 
 - About Ryan Duguid
 - Evidence behind the tools
 
+### What accountants run into
+
+- Stale statutory rates: Check 12 maintained reference tables with primary source dates. Rate tables
+- Unchecked BAS packs: Flag missing reconciliations before manager review. Workpaper Review Gate
+- AI privacy and TPB(GS) 55/2026: Set firm guardrails before staff use AI on client work. Firm AI governance
+- Fragile Excel models: Replace copy-pasted formulas with audited LAMBDA functions. Ozzit for Excel
+
+### Start at your practice pace
+
+1. Browser · no install Zero-install calculators: Run 106 business and 25 individual calculators locally in your browser. Business calculators Individual tax
+2. Excel and skills · desktop Desktop workbooks and workflows: Add 183 native LAMBDA functions in Excel or copy released ledger skills. Ozzit Ledger skills
+3. Local MCP and review gate · practice Repeatable practice controls: Run deterministic BAS checks, close controls and local MCP tools. MCP setup Review gate
+
 ## Contributions to other projects
 
 - Lodgeit lists the Coal LSL levy calculator I built and host as its first external calculation engine. Revision 53ba9b8 is conformance-passed, awaiting practitioner review.
 - OpenAccountants credits me as the author of its Australian capital gains tax guide. The guide’s approval record names me as the approver on 3 November 2026.
+
+02 · Adopt in practice
 
 ## Try each tool with fictional data first
 
@@ -82,6 +119,13 @@ Browse reproducible evaluations Set up AI tools
 - Subcontractor ledger skills for construction and mining v0.11.0 10 December 2026
 - Monthly Close Controls v1.5.1 10 December 2026
 - Workpaper Review Gate v1.2.1 8 December 2026
+
+### Four-step adoption ladder
+
+1. First · Verify Check the numbers: Verify tax, payroll and depreciation working first. Calculators Ozzit
+2. Second · Govern Set governance guardrails: Align staff AI use and pre-review packs. Governance Review gate
+3. Third · Close Tighten month-end close: Run repeatable trial-balance controls. Close controls
+4. Fourth · Maintain Keep statutory data current: Track enacted ATO rates and effective lives. Rate tables Depreciation
 
 ## Links
 
@@ -100,10 +144,12 @@ Browse reproducible evaluations Set up AI tools
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - About Ryan Duguid: https://duguid.com.au/about/
 - Evidence behind the tools: https://duguid.com.au/evidence/
+- Firm AI governance: https://duguid.com.au/tools/ai-governance-accounting-firms/
+- Ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
+- MCP setup: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html
 - OpenAccountants: https://www.openaccountants.com/
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Subcontractor ledger skills for construction and mining v0.11.0: https://duguid.com.au/tools/subcontractor-ledgers/

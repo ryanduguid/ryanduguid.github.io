@@ -2224,6 +2224,37 @@ body:not(.page-home) .site-footer__motto {
   grid-column: 1 / -1;
 }
 
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.home-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.home-stats dt {
+  color: var(--colour-ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.35;
+}
+
+.home-stats dd {
+  margin: 0;
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
 /* Above the collapse the hero is two columns: the masthead spans both, the
    proposition, actions and case text stack on the left and the chart sits
    on the right from the first viewport. The copy and case wrappers dissolve
@@ -2263,6 +2294,10 @@ body:not(.page-home) .site-footer__motto {
     grid-column: 2;
     grid-row: 2 / span 5;
     align-self: start;
+  }
+
+  .home-stats {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2372,6 +2407,74 @@ body:not(.page-home) .site-footer__motto {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-6);
+}
+
+/* Compact ruled editorial bands for friction, progressive start tiers and adoption ladder. */
+.home-band {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+.home-ladder {
+  grid-column: 1 / -1;
+  padding-block: var(--space-5) 0;
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
+  border-bottom: 0;
+}
+
+.home-band > h3 {
+  font-size: var(--text-lead);
+}
+
+.home-band__grid {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-band__grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-band__grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-band__grid > li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+  font-size: var(--text-small);
+}
+
+.home-band__grid > li > strong {
+  color: var(--colour-ink);
+  font-weight: 600;
+}
+
+.home-band__grid > li > span:not(.home-band__step, .home-band__links) {
+  color: var(--colour-ink-soft);
+}
+
+.home-band__step {
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-band__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
 }
 
 .adoption-links > a {
@@ -3187,6 +3290,14 @@ button.bonus-remove {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-band__grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-band__grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .more-index__links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3345,6 +3456,11 @@ button.bonus-remove {
     padding-block: var(--space-6);
   }
 
+  .home-band__grid--4,
+  .home-band__grid--3 {
+    grid-template-columns: 1fr;
+  }
+
   .article-header {
     padding-block: var(--space-7) var(--space-6);
   }
@@ -3434,6 +3550,7 @@ button.bonus-remove {
 @media (max-width: 40rem), (pointer: coarse) {
   .home-hero__actions a,
   .home-tool-preview__entry a,
+  .home-band a,
   .home-register a,
   .collection-entry__title,
   .collection-entry__links a,

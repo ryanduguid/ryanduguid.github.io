@@ -74,10 +74,10 @@ const homepagePreviewRoutes = [
 
 const homeHeightBaseline = {
   // Ceilings = latest measured height + allowance.
-  // 4,293px mobile + 234px guard + 56px action wrap (30 Nov 2026) = 4,583px;
-  // 2,515px desktop + 234px guard (23 Nov 2026) = 2,749px.
-  mobile: 4583,
-  desktop: 2749,
+  // 6,643px mobile + 234px guard (10 Dec 2026, S5-A homepage bands) = 6,877px;
+  // 3,522px desktop + 234px guard (10 Dec 2026, S5-A homepage bands) = 3,756px.
+  mobile: 6877,
+  desktop: 3756,
 };
 
 const representativeHeightBaseline = {
