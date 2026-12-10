@@ -179,11 +179,15 @@ pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
     } else if rates.chars().count() <= DESCRIPTION_MAX {
         vec![rates]
     } else {
+        // Shorten only the label. Every fallback must still give the life and both rates.
+        let life_text = format!(", effective life: {}", years(life));
+        let label = title.replace(&life_text, "");
+        let suffix = format!("{life_text}{suffix}");
         let room = DESCRIPTION_MAX.saturating_sub(suffix.chars().count());
         vec![
-            format!("{}{suffix}", cut(title, room)),
+            format!("{}{suffix}", cut(&label, room)),
             format!("{}{suffix}", cut(entry.text(), room)),
-            format!("{}{suffix}", fit_end(title, room)),
+            format!("{}{suffix}", fit_end(&label, room)),
         ]
     }
 }

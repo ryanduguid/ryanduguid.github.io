@@ -258,10 +258,19 @@ mod tests {
         assert!(!medium[0].contains("Updated"));
         assert!(medium[0].chars().count() <= DESCRIPTION_MAX);
 
-        let long_title = "Very long statutory asset title ".repeat(6);
+        let long_title = format!(
+            "{}, effective life: 10 years (manufacturing)",
+            "Very long statutory asset title".repeat(6)
+        );
         let long = description_from_title(&long_title, &entry);
         assert_eq!(long.len(), 3);
-        assert!(long.iter().all(|d| d.chars().count() <= DESCRIPTION_MAX));
+        for description in &long {
+            assert!(description.chars().count() <= DESCRIPTION_MAX);
+            assert_eq!(description.matches("effective life: 10 years").count(), 1);
+            assert!(description.contains("Prime cost"));
+            assert!(description.contains("diminishing value"));
+        }
+        assert!(long[2].contains("(manufacturing)"));
     }
 
     #[test]
