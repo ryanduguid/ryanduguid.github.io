@@ -155,25 +155,57 @@ function assertRawJsonSafe(text) {
   }
 }
 
-/** @param {string} text */
-function decimalPlaces(text) {
-  const dot = text.indexOf('.');
-  return dot === -1 ? 0 : text.length - dot - 1;
+/**
+ * Parses a decimal string (including JS scientific notation such as 1e-6) into
+ * an exact { int: bigint, scale: number } where value === int / 10^scale.
+ * @param {string} raw
+ */
+function parseDecimalParts(raw) {
+  let s = raw.trim();
+  let sign = 1n;
+  if (s.startsWith('-')) {
+    sign = -1n;
+    s = s.slice(1);
+  } else if (s.startsWith('+')) {
+    s = s.slice(1);
+  }
+  let exp = 0;
+  const eIdx = s.search(/[eE]/);
+  if (eIdx !== -1) {
+    exp = Number(s.slice(eIdx + 1));
+    s = s.slice(0, eIdx);
+  }
+  const dot = s.indexOf('.');
+  const intPart = dot === -1 ? s : s.slice(0, dot);
+  const fracPart = dot === -1 ? '' : s.slice(dot + 1);
+  const digits = `${intPart}${fracPart}` || '0';
+  let scale = fracPart.length - exp;
+  let intVal = BigInt(digits) * sign;
+  if (scale < 0) {
+    intVal *= 10n ** BigInt(-scale);
+    scale = 0;
+  }
+  return { int: intVal, scale };
 }
 
 /**
  * Checks HTML numeric step alignment relative to the step base (min ?? 0)
- * using scaled integer arithmetic to avoid binary floating-point drift.
+ * using exact BigInt decimal arithmetic without floating-point rounding or
+ * safe-integer overflow.
  * @param {string} trimmed
  * @param {number} step
  * @param {number | undefined} min
  */
 function isStepAligned(trimmed, step, min) {
-  const base = min !== undefined ? min : 0;
-  const scale = 10 ** Math.min(8, Math.max(decimalPlaces(trimmed), decimalPlaces(String(step)), decimalPlaces(String(base))));
-  const diffScaled = Math.round((Number(trimmed) - base) * scale);
-  const stepScaled = Math.round(step * scale);
-  return stepScaled > 0 && diffScaled % stepScaled === 0;
+  const val = parseDecimalParts(trimmed);
+  const base = parseDecimalParts(String(min !== undefined ? min : 0));
+  const st = parseDecimalParts(String(step));
+  if (st.int <= 0n) return false;
+  const scale = Math.max(val.scale, base.scale, st.scale);
+  const v = val.int * (10n ** BigInt(scale - val.scale));
+  const b = base.int * (10n ** BigInt(scale - base.scale));
+  const s = st.int * (10n ** BigInt(scale - st.scale));
+  return (v - b) % s === 0n;
 }
 
 /** @param {FieldSpec} spec @param {string} str */

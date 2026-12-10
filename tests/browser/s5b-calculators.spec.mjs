@@ -175,8 +175,7 @@ test('TO-2: ABN/ACN checker excludes identifier digits from share links and JSON
   expect(exported).not.toContain('"number"');
 });
 
-test('TO-2: clipboard unavailable and rejected both show selectable read-only share URL', async ({ page }) => {
-  // Unavailable clipboard
+test('TO-2: unavailable clipboard shows selectable read-only share URL', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
   });
@@ -188,31 +187,42 @@ test('TO-2: clipboard unavailable and rejected both show selectable read-only sh
   await expect(fallback).toBeVisible();
   await expect(fallback).toHaveAttribute('readonly', '');
   expect(await fallback.inputValue()).toContain('#v=1&calc=gst');
+});
 
-  // Rejected clipboard writeText
+test('TO-2: rejected clipboard writeText shows selectable read-only share URL', async ({ page }) => {
   await page.addInitScript(() => {
+    window.__clipboardCalls = 0;
     Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText: () => Promise.reject(new Error('NotAllowedError')) },
+      value: {
+        writeText: () => {
+          window.__clipboardCalls += 1;
+          return Promise.reject(new Error('NotAllowedError'));
+        },
+      },
       configurable: true,
     });
   });
   await page.goto('/tools/business-calculators/gst/');
-  const form2 = page.locator('form[data-calculator="gst"]');
-  await waitForCalculator(form2);
-  await form2.getByRole('button', { name: 'Copy share link', exact: true }).click();
-  const fallback2 = form2.locator('input.calc-share-fallback');
-  await expect(fallback2).toBeVisible();
-  expect(await fallback2.inputValue()).toContain('#v=1&calc=gst');
+  const form = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  const fallback = form.locator('input.calc-share-fallback');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute('readonly', '');
+  expect(await fallback.inputValue()).toContain('#v=1&calc=gst');
+  expect(await page.evaluate(() => window.__clipboardCalls)).toBe(1);
 });
 
-test('TO-3: partial fragment without year still honours persisted localStorage year', async ({ page }) => {
+test('TO-3: partial fragment without year still honours persisted localStorage year on fresh load', async ({ page, context }) => {
   await page.goto('/tools/individual-tax/income-tax/');
   await page.evaluate(() => localStorage.setItem('duguid:income-year', '2025-26'));
-  await page.goto('/tools/individual-tax/income-tax/#v=1&calc=income-tax&f.income=145000');
-  const form = page.locator('#income-tax form');
+  const freshPage = await context.newPage();
+  await freshPage.goto('/tools/individual-tax/income-tax/#v=1&calc=income-tax&f.income=145000');
+  const form = freshPage.locator('#income-tax form');
   await waitForCalculator(form);
   await expect(form.locator('#income-tax-income')).toHaveValue('145000');
   await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  await freshPage.close();
 });
 
 test('TO-3: throwing localStorage getter does not interrupt year switching or calculation', async ({ page }) => {

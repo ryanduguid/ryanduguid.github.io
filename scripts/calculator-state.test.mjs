@@ -217,6 +217,23 @@ test('cross-field constraints, step alignment, maxLength and ISO calendar date v
     () => parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '10.123' } })),
     /must align with step 0\.01/,
   );
+  // Exact BigInt decimal step checks: reject sub-cent fractional tail, accept large & trailing-zero decimals.
+  assert.throws(
+    () => parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '10.120000001' } })),
+    /must align with step 0\.01/,
+  );
+  assert.equal(
+    parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '536880368.80000000' } })).get('amount'),
+    '536880368.80000000',
+  );
+  assert.equal(
+    parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '999999999.99' } })).get('amount'),
+    '999999999.99',
+  );
+  assert.equal(
+    parseScenarioJson(gstSchema, JSON.stringify({ schemaVersion: SCENARIO_SCHEMA_VERSION, calculator: 'gst', inputs: { amount: '10.1000' } })).get('amount'),
+    '10.1000',
+  );
   // maxLength enforced on numeric-text fields.
   const limitedSchema = {
     calculator: 'limited',
