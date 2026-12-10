@@ -498,7 +498,7 @@
       "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "958488941291486b273c1db5c069f94636e6f06cf02d009ea92433d4deece0dd"
+      "fc1b11246dc188e4e7a6ce8a3da4b71713b3863bd5c51f0a70877653f4f1bcf3"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
@@ -611,7 +611,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "cafc2cbb93b9475c935cc208c1b990204b98f92a5e3b7ac6ecd5c9e3ca1a5b2f"
+    "sitemap.xml": "8871a760cbfd0ef1d7f0ad195ae59e91a443c80091c90afe822465b1ac506cad"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

@@ -1,8 +1,8 @@
-# Pending edge transform rule for the income tax embed route
+# Live edge transform rule for the income tax embed route
 
-Status: staged deployment (PR commits the embed route and checks; Cloudflare dashboard configuration is still pending before public framing works).
+Status: live and verified (11 December 2026). Cloudflare Response Header Transform Rules are deployed, live headers pass verification and the third-party `<iframe>` embed snippet is published on `/tools/individual-tax/income-tax/`.
 
-`/tools/individual-tax/income-tax/embed/` is served in the repository as an unindexed (`noindex, follow`) embed view of the income tax calculator, excluded from `sitemap.xml`, `llms.txt` and `llms-full*`. Because GitHub Pages sets no response headers and Cloudflare applies `Content-Security-Policy: frame-ancestors 'none'` across the site, browsers will continue to block third-party framing on `/tools/individual-tax/income-tax/embed/` until the Cloudflare Transform Rules below are updated.
+`/tools/individual-tax/income-tax/embed/` is served in the repository as an unindexed (`noindex, follow`) embed view of the income tax calculator, excluded from `sitemap.xml`, `llms.txt` and `llms-full*`. Because GitHub Pages does not let repositories configure custom security response headers, Cloudflare enforces the Transform Rules below so `/tools/individual-tax/income-tax/embed/` allows `https:` framing whilst every other route keeps `Content-Security-Policy: frame-ancestors 'none'`.
 
 ## 1. Update Cloudflare Response Header Transform Rules
 
@@ -22,7 +22,7 @@ In the Cloudflare dashboard for `duguid.com.au` (**Rules > Transform Rules > Mod
      - `Permissions-Policy`: `camera=(), microphone=(), geolocation=()`
      - `Content-Security-Policy`: `frame-ancestors https:`
 
-Do not widen `frame-ancestors` to `*` and do not publish a third-party `<iframe>` snippet on `/tools/individual-tax/income-tax/` until verification passes.
+Do not widen `frame-ancestors` to `*`.
 
 ## 2. Verify live headers in PowerShell 7
 
@@ -39,3 +39,10 @@ Expected headers:
 
 - `https://duguid.com.au/tools/individual-tax/income-tax/embed/` returns `content-security-policy: frame-ancestors https:` and all 4 remaining required headers unchanged.
 - `https://duguid.com.au/tools/individual-tax/income-tax/` and every other route continue returning `content-security-policy: frame-ancestors 'none'`.
+
+## 3. Verification record (11 December 2026)
+
+Verified against live `duguid.com.au`:
+
+- `https://duguid.com.au/tools/individual-tax/income-tax/embed/`: `HTTP/1.1 200 OK`, `Content-Security-Policy: frame-ancestors https:`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- `https://duguid.com.au/tools/individual-tax/income-tax/`: `HTTP/1.1 200 OK`, `Content-Security-Policy: frame-ancestors 'none'`, plus all 4 remaining required headers unchanged.
