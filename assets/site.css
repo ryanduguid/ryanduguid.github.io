@@ -420,6 +420,9 @@ main p {
 .article-header h1,
 .calculator-header h1 {
   font-size: var(--text-heading);
+}
+
+.article-header h1 {
   line-height: var(--leading-article-h1);
   letter-spacing: var(--tracking-article-h1);
 }
@@ -854,7 +857,7 @@ output,
 
 .article-body section,
 .article-body + .article-body {
-  margin-top: clamp(var(--space-8), 6vw, var(--space-9));
+  margin-top: clamp(var(--space-7), 6vw, var(--space-9));
   padding-top: var(--space-5);
   border-top: var(--rule-thin) solid var(--colour-rule-strong);
 }
