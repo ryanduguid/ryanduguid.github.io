@@ -21,11 +21,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.0"
   },
   "monthly-close-controls": {
-    "version": "1.3.0",
-    "tag": "monthly-close-control-plane/v1.3.0",
-    "date": "2026-12-08",
-    "dateLabel": "8 December 2026",
-    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0"
+    "version": "1.5.1",
+    "tag": "monthly-close-control-plane/v1.5.1",
+    "date": "2026-12-10",
+    "dateLabel": "10 December 2026",
+    "url": "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1"
   },
   "ozzit": {
     "version": "3.11.0",
@@ -42,11 +42,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.2.3"
   },
   "subcontractor-ledgers": {
-    "version": "0.10.0",
-    "tag": "v0.10.0",
-    "date": "2026-12-08",
-    "dateLabel": "8 December 2026",
-    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0"
+    "version": "0.11.0",
+    "tag": "v0.11.0",
+    "date": "2026-12-10",
+    "dateLabel": "10 December 2026",
+    "url": "https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0"
   },
   "trust-distributions": {
     "version": "1.0.0",

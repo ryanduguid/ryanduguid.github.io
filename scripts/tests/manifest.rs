@@ -192,6 +192,13 @@ fn pin_needs_exactly_one_checkout() {
     );
 }
 
+const SKILLS_INDEX: &[&str] = &[
+    "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
+    "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): the installation guide pins v0.10.0 (8 December 2026, commit b37b6b96), which contains 118 workflows under the Apache License 2.0",
+    "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
+    "Release v0.11.0 (10 December 2026, commit b5bbd763) contains 125 skills and 271 validation cards.",
+];
+
 const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [
     (
         "tools/australian-tax-ai-agents/index.html",
@@ -199,7 +206,7 @@ const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [
             r#"<a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/README.md#install">Skills v0.10.0</a> (commit <code>b37b6b96</code>) starts server 0.14.2"#,
             r#"This installs the 118 workflows in v0.10.0 (commit <code>b37b6b96</code>) under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE">Apache License 2.0</a>."#,
             "git -C accounting-skills-release checkout --detach v0.10.0",
-            r#"The primary Skills installation uses the Apache-licensed current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026, with 118 workflows under the Apache License 2.0."#,
+            r#"The installation above pins <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026, with 118 workflows under the Apache License 2.0."#,
         ],
         &["checkout --detach v0.4.0"],
     ),
@@ -209,58 +216,63 @@ const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [
             "The Claude Code plugin in Skills v0.10.0 (commit b37b6b96) starts server 0.14.2",
             "This installs the 118 workflows in v0.10.0 (commit b37b6b96) under the Apache License 2.0.",
             "git -C accounting-skills-release checkout --detach v0.10.0",
-            "The primary Skills installation uses the Apache-licensed current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0.",
+            "The installation above pins v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0.",
         ],
         &["checkout --detach v0.4.0"],
     ),
     (
         "tools/subcontractor-ledgers/index.html",
         &[
-            r#"The current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026, has 118 skills, still including these 10 workflows, under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE">Apache License 2.0</a>, with 252 validation cards; its Claude Code plugin pins Aus Accounting MCP 0.14.2"#,
+            r#"The installation guide pins <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0">v0.10.0</a> (commit <code>b37b6b96</code>), published on 8 December 2026. It has 118 skills, including these 10 workflows, under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE">Apache License 2.0</a>, with 252 validation cards. Its Claude Code plugin pins Aus Accounting MCP 0.14.2"#,
             r#"Use <a href="/tools/australian-tax-ai-agents/#install">Adopt</a> for the v0.10.0 installation under the Apache License 2.0"#,
-            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE""#,
         ],
         &[
-            r#"The current release, <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0">v0.9.0</a>"#,
+            r#"The installation guide pins <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0">v0.9.0</a>"#,
         ],
     ),
     (
         "tools/subcontractor-ledgers/index.txt",
         &[
-            "Current release australian-accounting-skills v0.10.0, 8 December 2026",
-            "The current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, has 118 skills, still including these 10 workflows, under the Apache License 2.0, with 252 validation cards; its Claude Code plugin pins Aus Accounting MCP 0.14.2",
+            "The installation guide pins v0.10.0 (commit b37b6b96), published on 8 December 2026. It has 118 skills, including these 10 workflows, under the Apache License 2.0, with 252 validation cards. Its Claude Code plugin pins Aus Accounting MCP 0.14.2",
             "Use Adopt for the v0.10.0 installation under the Apache License 2.0",
         ],
-        &["The current release, v0.9.0"],
+        &["The installation guide pins v0.9.0"],
     ),
     (
         "llms.txt",
-        &[
-            "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
-            "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): current release v0.10.0 (8 December 2026, commit b37b6b96) contains 118 workflows under the Apache License 2.0",
-            "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
-        ],
+        SKILLS_INDEX,
         &["australian-accounting-skills v0.4.0"],
     ),
     (
         ".well-known/llms.txt",
-        &[
-            "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
-            "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): current release v0.10.0 (8 December 2026, commit b37b6b96) contains 118 workflows under the Apache License 2.0",
-            "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
-        ],
+        SKILLS_INDEX,
         &["australian-accounting-skills v0.4.0"],
     ),
 ];
 
 fn check_skills_release_surfaces(root: &Path) -> Vec<String> {
     let mut errors = Vec::new();
+    // The published release can advance independently of the tested installation.
+    let releases: serde_json::Value =
+        serde_json::from_str(include_str!("../../_data/tool_releases.json")).unwrap();
+    let current = &releases["subcontractor-ledgers"];
+    let tag = current["tag"].as_str().unwrap();
+    let date = current["dateLabel"].as_str().unwrap();
     for (rel, required, forbidden) in SKILLS_SURFACES {
         let Ok(text) = std::fs::read_to_string(root.join(rel)) else {
             errors.push(format!("{rel}: unreadable"));
             continue;
         };
-        for needle in required {
+        let release = match rel {
+            "tools/subcontractor-ledgers/index.html" => Some(format!(
+                r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/{tag}/LICENSE""#
+            )),
+            "tools/subcontractor-ledgers/index.txt" => Some(format!(
+                "Current release australian-accounting-skills {tag}, {date}"
+            )),
+            _ => None,
+        };
+        for needle in required.iter().copied().chain(release.as_deref()) {
             if !text.contains(needle) {
                 errors.push(format!("{rel}: missing '{needle}'"));
             }
@@ -327,7 +339,13 @@ fn skills_release_named_surfaces_catch_drift_on_every_surface() {
         std::fs::copy(repository().join(MANIFEST), manifest_dest).unwrap();
     };
 
-    let text_mutations: [(&str, &str, &str); 27] = [
+    let text_mutations = [
+        ("llms.txt", "125 skills", "124 skills"),
+        (
+            ".well-known/llms.txt",
+            "271 validation cards",
+            "270 validation cards",
+        ),
         // tools/subcontractor-ledgers/index.html: single-claim mutations
         (
             "tools/subcontractor-ledgers/index.html",
@@ -351,14 +369,19 @@ fn skills_release_named_surfaces_catch_drift_on_every_surface() {
         ),
         (
             "tools/subcontractor-ledgers/index.html",
-            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE""#,
-            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/v0.9.0/LICENSE""#,
+            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/"#,
+            r#""license": "https://github.com/ryanduguid/australian-accounting-skills/blob/old/"#,
         ),
         // tools/subcontractor-ledgers/index.txt: single-claim mutations
         (
             "tools/subcontractor-ledgers/index.txt",
-            "The current release, v0.10.0",
-            "The current release, v0.9.0",
+            "Current release australian-accounting-skills ",
+            "Current release australian-accounting-skills old-",
+        ),
+        (
+            "tools/subcontractor-ledgers/index.txt",
+            "The installation guide pins v0.10.0",
+            "The installation guide pins v0.9.0",
         ),
         (
             "tools/subcontractor-ledgers/index.txt",
@@ -447,8 +470,8 @@ fn skills_release_named_surfaces_catch_drift_on_every_surface() {
         // .well-known/llms.txt: single-claim mutations
         (
             ".well-known/llms.txt",
-            "current release v0.10.0",
-            "current release v0.9.0",
+            "the installation guide pins v0.10.0",
+            "the installation guide pins v0.9.0",
         ),
         (
             ".well-known/llms.txt",
