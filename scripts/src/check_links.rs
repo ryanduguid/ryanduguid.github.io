@@ -38,10 +38,17 @@ const OWN_REPO: &str = r"^https://github\.com/ryanduguid/([A-Za-z0-9._-]+)";
 const MARKDOWN_LINK: &str = r"\]\((https?://[^)\s]+)\)";
 const USAGE: &str = include_str!("help/check_links.usage");
 /// Archived repositories each page may cite: finished projects archived as
-/// their own maintained home (planning-analytics-model 1.0.0, 26 October 2026).
+/// their own maintained home (planning-analytics-model 1.0.0, 26 October 2026;
+/// au-accounting-hotkeys 1.4.1, 10 December 2026).
 pub const ARCHIVED_TARGET_ALLOWLIST: &[(&str, &[&str])] = &[
-    ("about/index.html", &["planning-analytics-model"]),
-    ("llms.txt", &["planning-analytics-model"]),
+    (
+        "about/index.html",
+        &["planning-analytics-model", "au-accounting-hotkeys"],
+    ),
+    (
+        "llms.txt",
+        &["planning-analytics-model", "au-accounting-hotkeys"],
+    ),
 ];
 
 /// A failed request, rendered as urllib's exception text.
