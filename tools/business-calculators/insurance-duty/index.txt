@@ -10,8 +10,6 @@ Duty on one general insurance premium in any state or territory, for 2026-27.
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Duty on one general insurance premium
@@ -45,6 +43,8 @@ The calculator does not decide which class a policy falls in, what the premium i
 In Victoria, a general insurance premium of $1,000 on a contract effected on 1 September 2026 carries $100 of insurance duty in 2026-27. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

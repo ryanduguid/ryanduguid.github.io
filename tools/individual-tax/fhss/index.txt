@@ -10,8 +10,6 @@ Use your ATO determination or contribution history to work out the release, with
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 First home super saver release Calculation basis ATO determination Contribution ledger estimate
@@ -78,6 +76,8 @@ A first home super saver determination stating $8,500 of concessional contributi
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: First home super saver calculator
@@ -98,12 +98,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Follow the ATO’s steps to check your contributions and request a determination: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-1-request-a-fhss-determination
 - ATO’s published shortfall interest charge rates: https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
 - GN 2024/1, example 6: https://www.ato.gov.au/law/view/print?DocID=GDN%2FGDN20241%2FNAT%2FATO%2F00001
 - First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
 - Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/

@@ -10,8 +10,6 @@ Co-contribution, LISTO and spouse offset for 2020-21 to 2026-27.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Amounts for one income year
@@ -68,6 +66,8 @@ For 2023-24, a resident has $35,000 of assessable income, no reportable fringe b
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Super co-contribution, LISTO and spouse offset calculator
@@ -100,8 +100,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Super projection calculator: https://duguid.com.au/tools/individual-tax/super-projection/

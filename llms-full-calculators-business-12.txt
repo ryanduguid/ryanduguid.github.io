@@ -18,8 +18,6 @@ The CGT on a crypto sale or swap in 2025-26 or 2026-27, by parcel, with each ste
 
 Published 29 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 A resident individual’s sale or swap of one crypto asset
@@ -61,6 +59,8 @@ On this page the calculator works one sale or swap by a resident individual from
 An individual who bought 100 Coin A on 5 July 2025 for $15,000 and swapped 20 of them on 15 November 2025 for 100 Coin B worth $6,000 makes a $3,000 capital gain in 2025-26. There is no discount, as the coins were held for less than twelve months, and the Coin B received has a $6,000 cost base: the market value of the Coin A given, taken as equal to the value received. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -114,8 +114,6 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-resident-withho
 What a purchaser pays the ATO at settlement, 1 July 2017 to 30 June 2027.
 
 Published 27 November 2026. Last checked 27 November 2026.
-
-Last verified 2026-11-27 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -177,6 +175,8 @@ When taxable Australian real property is bought on 15 March 2026 for $1,200,000,
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Foreign resident CGT withholding calculator
@@ -212,8 +212,6 @@ Source: https://duguid.com.au/tools/business-calculators/partnership-net-income/
 A partnership’s net income or loss and each partner’s share, 2024-25 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
-
-Last verified 2026-11-27 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -267,6 +265,8 @@ A partnership with $250,000 of assessable income and $130,000 of deductions, $10
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Partnership net income calculator
@@ -298,8 +298,6 @@ Source: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
 The Schedule 2F tests a trust must pass to deduct a prior-year tax loss, 2024-25 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
-
-Last verified 2026-11-27 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -361,6 +359,8 @@ In the 2026 income year, a non-fixed trust that passes the pattern of distributi
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Trust loss tests checker
@@ -394,8 +394,6 @@ Source: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 Foreign purchaser duty and land tax surcharges in each state and territory, with its own test of who is foreign.
 
 Published 18 November 2026. Last checked 30 November 2026.
-
-Last verified 2026-11-30 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -455,6 +453,8 @@ As at 30 November 2026, a foreign individual holding a temporary visa, or none, 
 
 ## Boundary cases
 
+Last verified 2026-11-30 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Foreign buyer surcharge calculator
@@ -496,11 +496,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -516,8 +516,6 @@ Source: https://duguid.com.au/tools/business-calculators/gst-corrections/
 Correcting an earlier GST error in a later return, and the time limit on an input tax credit, 2024-25 to 2026-27.
 
 Published 29 November 2026. Last checked 29 November 2026.
-
-Last verified 2026-11-29 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -571,6 +569,8 @@ A $4,000 net debit error from the tax period starting 1 October 2024, whose retu
 
 ## Boundary cases
 
+Last verified 2026-11-29 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: GST corrections calculator
@@ -610,8 +610,6 @@ Source: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee
 A foreign owner’s annual vacancy fee on a residential dwelling.
 
 Published 27 November 2026. Last checked 24 November 2026.
-
-Last verified 2026-11-24 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -663,6 +661,8 @@ A new or near-new dwelling bought for $1,500,000 by a foreign person who applied
 
 ## Boundary cases
 
+Last verified 2026-11-24 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Residential vacancy fee calculator
@@ -695,8 +695,6 @@ Source: https://duguid.com.au/tools/business-calculators/asic-fees/
 ASIC’s 2026-27 fees and late fee tiers.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -748,6 +746,8 @@ Not covered: due dates and received dates before 1 July 2026 or after 30 June 20
 An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -816,8 +816,6 @@ Business days between 2 dates, or the date a number of business days after or be
 
 Published 18 November 2026. Last checked 6 December 2026.
 
-Last verified 2026-12-06 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Business days inputs, 2026 and 2027
@@ -845,6 +843,8 @@ ATO tax lodgment and payment due dates follow a separate national rule from gene
 Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has 7 business days once weekends and its public holidays are left out. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-06 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -876,10 +876,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

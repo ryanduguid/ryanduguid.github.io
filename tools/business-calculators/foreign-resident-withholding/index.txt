@@ -10,8 +10,6 @@ What a purchaser pays the ATO at settlement, 1 July 2017 to 30 June 2027.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Foreign resident capital gains withholding on one purchase
@@ -71,6 +69,8 @@ The calculator does not decide whether a vendor is a foreign resident, whether a
 When taxable Australian real property is bought on 15 March 2026 for $1,200,000, the purchaser pays the ATO $120,000 at settlement on a withholding base of $1,200,000. The vendors hold 50% and 50% interests, one with no clearance certificate or variation and the other with a variation to 5%. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

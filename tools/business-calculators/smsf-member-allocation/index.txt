@@ -10,8 +10,6 @@ Allocate SMSF net earnings and tax by daily weighted member balance.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-Last verified 2026-12-01 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Fund totals, accounts and transactions
@@ -45,6 +43,8 @@ The SMSF member allocation calculator accepts the fund’s net earnings and tota
 In 2025-26, a self-managed super fund opens with $400,000 in Member A (an account-based pension for a member aged 70) and $200,000 in Member B (accumulation). It pays $20,000 of pension payments, receives $20,000 of concessional contributions, earns $30,000 net earnings and pays $4,500 total income tax. Contributions tax takes $3,000, the pension stays exempt from earnings tax as the minimum standard is met, $1,500 of earnings tax falls on the accumulation account and $625,500 remains across both accounts. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-01 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

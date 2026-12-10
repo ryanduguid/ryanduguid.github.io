@@ -10,8 +10,6 @@ Whether a vehicle is a car, and what follows for the car limit, the GST credit, 
 
 Published 16 November 2026. Last checked 17 November 2026.
 
-Last verified 2026-11-17 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Vehicle classifier inputs
@@ -45,6 +43,8 @@ The classifier does not decide whether private use was minor, infrequent and irr
 As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-17 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -83,8 +83,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/

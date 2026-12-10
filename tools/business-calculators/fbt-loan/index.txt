@@ -10,8 +10,6 @@ A loan fringe benefit’s taxable value: interest at 8.27% less interest accrued
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-Last verified 2026-11-17 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 FBT loan inputs for the FBT year 1 April 2026 to 31 March 2027
@@ -40,6 +38,8 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT loan calculator
@@ -64,8 +64,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00009
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/

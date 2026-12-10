@@ -10,8 +10,6 @@ The early stage investor tax offset on shares in an early stage innovation compa
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One investor’s new shares in one company
@@ -69,6 +67,8 @@ The calculator does not decide whether the principles-based test is met or which
 In 2025-26, an individual who pays $100,000 for new shares in a company incorporated in 2024-25 has an early stage investor tax offset of $20,000 on an offset base of $100,000. In the year before, the company had $300,000 of expenses and $20,000 of assessable income, and it scores 125 points on the innovation test. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

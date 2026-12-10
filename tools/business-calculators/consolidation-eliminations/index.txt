@@ -10,8 +10,6 @@ Consolidate a parent and its subsidiary under AASB 10, with each elimination jou
 
 Published 30 November 2026. Last checked 1 December 2026.
 
-Last verified 2026-12-01 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The group’s trial balances
@@ -61,6 +59,8 @@ The calculator does accounting consolidation under AASB 10, not tax consolidatio
 P Ltd bought 80% of S Ltd before this year for $80,000, with a non-controlling interest of $20,000 and equity at acquisition of $60,000 share capital and $20,000 retained earnings, all at carrying amounts. Goodwill is $20,000. After eliminating a $10,000 intra-group balance, $40,000 of intra-group sales and $5,000 of unrealised profit on goods S Ltd sold to P Ltd, with deferred tax at 30%, consolidated profit is $40,500: $35,600 to the owners and $4,900 to the non-controlling interest, with no earlier holding, no change in the share and no intra-group dividends. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-01 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

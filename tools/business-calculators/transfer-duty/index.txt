@@ -10,8 +10,6 @@ General transfer (stamp) duty on a residential purchase in any Australian state 
 
 Published 15 November 2026. Last checked 16 November 2026.
 
-Last verified 2026-11-16 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Transfer duty inputs
@@ -69,6 +67,8 @@ As at 16 November 2026, general transfer duty on a $1,350,000 residential purcha
 
 ## Boundary cases
 
+Last verified 2026-11-16 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Transfer duty calculator
@@ -118,7 +118,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - New South Wales: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
@@ -130,4 +129,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - HomeGrown Territory Grant: https://nt.gov.au/property/home-owner-assistance/buy-build-new-home
 - First Home Owner Grant: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant
 - foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

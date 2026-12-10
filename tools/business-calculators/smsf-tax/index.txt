@@ -10,8 +10,6 @@ A complying SMSF’s income tax calculation statement, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 A complying SMSF’s item 13 for one income year
@@ -51,6 +49,8 @@ The calculator takes a complying Australian superannuation fund only: a non-comp
 For 2025-26, a complying self-managed super fund has $60,000 of assessable contributions and $120,000 of other income, of which an actuary's certificate makes 25% exempt current pension income, and $8,000 of deductions, no non-arm's length income and no contributions without a tax file number. Its taxable income of $142,000 is taxed at the complying fund rate. After $3,000 of refundable offsets, tax payable is $18,300; adding the supervisory levy for a fund neither newly registered nor wound up and taking off $2,000 of PAYG instalments leaves $16,559 due. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

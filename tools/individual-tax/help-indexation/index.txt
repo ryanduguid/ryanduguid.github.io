@@ -10,8 +10,6 @@ Your HELP debt after indexation on 1 June, 2020 to 2026.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Your HELP debt for one indexation day
@@ -47,6 +45,8 @@ The calculator does not take a location-preferred HELP debtor’s reduced factor
 A HELP debt of $30,000 at the previous indexation, with no new debts, voluntary repayments or compulsory repayments since, is indexed by $840 in 2025-26, to an accumulated debt of $30,840. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -293,8 +293,6 @@ Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-Last verified 2026-11-13 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 GST inputs
@@ -319,6 +317,8 @@ A $110 price including GST holds $10 of GST, so the GST-exclusive amount is $100
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: GST calculator
@@ -342,9 +342,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO: How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - A New Tax System (Goods and Services Tax) Act 1999: https://www.legislation.gov.au/C2004A00446/latest/text
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Moneysmart GST calculator: https://moneysmart.gov.au/work-and-tax/gst-calculator
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -364,8 +364,6 @@ Source: https://duguid.com.au/tools/business-calculators/business-use/
 Apportion an eligible cost by its business use share. It does not decide deductibility, depreciation or records.
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
-
-Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -393,6 +391,8 @@ At 50% business use, the business share of a $20.15 expense is $10.08, with the 
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Business use share calculator
@@ -414,9 +414,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/
@@ -434,8 +434,6 @@ Source: https://duguid.com.au/tools/business-calculators/margin/
 Gross profit, margin and markup from sales and direct cost, on a consistent GST basis and matching period.
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
-
-Last verified 2026-11-13 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -461,6 +459,8 @@ Selling for $100 something that cost $80 makes $20 of profit: a 20% margin on sa
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Margin and markup calculator
@@ -484,9 +484,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Break-even sales calculator: https://duguid.com.au/tools/business-calculators/break-even/
 - Budget variance calculator: https://duguid.com.au/tools/business-calculators/variance/
@@ -505,8 +505,6 @@ Source: https://duguid.com.au/tools/business-calculators/break-even/
 Whole units and sales required to cover fixed costs from price and variable cost per unit.
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
-
-Last verified 2026-11-13 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -532,6 +530,8 @@ With $1,000 of fixed costs, a $30 price and $18 of variable cost a unit, each un
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Break-even sales calculator
@@ -554,8 +554,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - Hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
@@ -574,8 +574,6 @@ Source: https://duguid.com.au/tools/business-calculators/hourly/
 Required hourly rate before GST from annual costs, target profit and billable hours.
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
-
-Last verified 2026-11-13 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -601,6 +599,8 @@ Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.0
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Hourly pricing calculator
@@ -621,8 +621,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Fixed fee pricing calculator: https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
@@ -641,8 +641,6 @@ Source: https://duguid.com.au/tools/business-calculators/fixed-fee/
 A fixed fee from estimated hours at a rate or a cost and margin, with GST, monthly instalments that add up to the cent and the effective hourly rate.
 
 Published 15 November 2026. Last checked 15 November 2026.
-
-Last verified 2026-11-15 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -672,6 +670,8 @@ A fixed fee for 18.5 hours at $95.00 an hour with a 40% margin, rounded up to th
 
 ## Boundary cases
 
+Last verified 2026-11-15 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Fixed fee pricing calculator
@@ -694,8 +694,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
@@ -713,8 +713,6 @@ Source: https://duguid.com.au/tools/business-calculators/variance/
 Actual minus budget, the percentage of absolute budget and whether the difference is favourable or unfavourable.
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
-
-Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -746,6 +744,8 @@ Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Budget variance calculator
@@ -767,9 +767,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Budget explanation checklist: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
@@ -788,8 +788,6 @@ Source: https://duguid.com.au/tools/business-calculators/loan/
 A loan payment by payment, weekly to yearly, in arrears or in advance, with an optional balloon: work out the payment, the amount, the term or the rate.
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
-
-Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -831,6 +829,8 @@ A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Loan repayment schedule calculator
@@ -862,10 +862,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - car limit: https://duguid.com.au/rates/car-limit/
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Moneysmart mortgage calculator: https://moneysmart.gov.au/home-loans/mortgage-calculator
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
@@ -884,8 +884,6 @@ Source: https://duguid.com.au/tools/business-calculators/hire-purchase/
 Interest by income year and a journal for each payment, weekly to yearly, with the sources cited.
 
 Published 18 November 2026. Last checked 18 November 2026.
-
-Last verified 2026-11-18 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -919,6 +917,8 @@ A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arre
 
 ## Boundary cases
 
+Last verified 2026-11-18 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Hire purchase and chattel mortgage schedule
@@ -942,8 +942,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/
@@ -962,8 +962,6 @@ Source: https://duguid.com.au/tools/business-calculators/lease/
 Lease liability and right-of-use asset by income year, beside hire purchase and buying, after GST and tax.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -1001,6 +999,8 @@ A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: AASB 16 lease calculator
@@ -1027,8 +1027,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/

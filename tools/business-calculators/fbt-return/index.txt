@@ -10,8 +10,6 @@ An employer’s FBT return from its benefits: items 14 to 23, the rebate and cap
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 FBT return inputs
@@ -169,6 +167,8 @@ Calculate Enter the inputs and calculate.
 In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 that carry a GST credit, type 1, and $6,000.00 and $3,000.00 that do not, type 2, gross up to a fringe benefits taxable amount of $39,863.00, so the FBT payable is $18,735.61. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

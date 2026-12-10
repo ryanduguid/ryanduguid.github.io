@@ -10,8 +10,6 @@ The ATO’s risk zone for a professional firm profit allocation, after both gate
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-Last verified 2026-11-15 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 risk assessment inputs for one IPP and one year
@@ -40,6 +38,8 @@ A firm principal who passes both gateways, is entitled to $600,000 of firm incom
 
 ## Boundary cases
 
+Last verified 2026-11-15 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: PCG 2021/4 risk scorer
@@ -65,8 +65,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - PCG 2021/4 allocation calculator: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/

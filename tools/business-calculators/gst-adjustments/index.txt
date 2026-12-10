@@ -10,8 +10,6 @@ Six GST adjustments and tests, condition by condition, 2020-21 to 2026-27.
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One GST adjustment or test for a tax period
@@ -55,6 +53,8 @@ The calculator does not decide the facts. You enter each fact, amount and percen
 For 2021-22, an acquisition with a $300 full input tax credit, an intended creditable use of 90% and an actual creditable use of 60% needs a $90 increasing adjustment. It cost $3,000 before GST, does not relate to business finance and was attributed to the quarterly tax period ending 31 March 2021. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

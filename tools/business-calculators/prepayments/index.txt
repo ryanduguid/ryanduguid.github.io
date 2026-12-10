@@ -10,8 +10,6 @@ When a prepaid amount is deductible, for expenditure incurred 2020-21 to 2026-27
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One prepaid amount and when it is deductible
@@ -51,6 +49,8 @@ The calculator does not decide whether the expenditure is deductible at all, whe
 For 2025-26, a taxpayer that is neither a small business entity nor covered by subsection 82KZMA(2A) incurs $24,000.00 of business expenditure on 1 March 2026 for services from 1 March 2026 to 28 February 2027. None of it is excluded expenditure and none is under a tax shelter arrangement. Under section 82KZMD it is spread by days over the eligible service period, so $8,021.92 is deductible in that year and $15,978.08 in the next. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -18,8 +18,6 @@ Income, deductions and net rent for one rental property, one owner and one year.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One rental property, one owner, one income year
@@ -112,6 +110,8 @@ For 2025-26, a wholly owned rental property held from 20 July 2025 and let or av
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Rental property calculator
@@ -144,8 +144,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
@@ -163,8 +163,6 @@ Source: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 Section 25-25 borrowing expenses by income year for up to 3 loans, with the $100 rule and an optional AASB 9 column.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -222,6 +220,8 @@ Borrowing expenses of $1,600.00 and $1,670.00 were incurred on loans taken out o
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Borrowing expenses calculator
@@ -248,9 +248,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Section 26-102: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
 - Borrowing expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/borrowing-expenses
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
@@ -269,8 +269,6 @@ Source: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 Low-value and small business pools and capital works, 2020-21 to 2026-27.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -307,6 +305,8 @@ The calculator does not decide which assets may go into a pool, whether you are 
 For 2025-26, a low-value pool that closed the previous year at $5,000.00 takes in $594.00 of low-cost assets, counted at the taxable use percentage of their cost, with no low-value assets, no second element costs and no termination values. It declines in value by $1,986.38 under section 40-440 and closes at $3,607.62. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -365,8 +365,6 @@ Whether one asset is written off in full, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-Last verified 2026-11-26 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One depreciating asset
@@ -405,6 +403,8 @@ A small business entity using simplified depreciation that first used a $6,800 c
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Instant asset write-off calculator
@@ -426,8 +426,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -443,8 +443,6 @@ Source: https://duguid.com.au/tools/business-calculators/div7a/
 Minimum yearly repayment, interest and principal on one amalgamated loan.
 
 Published 13 November 2026. Last checked 13 November 2026.
-
-Last verified 2026-11-13 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -478,6 +476,8 @@ As at 13 November 2026, a $1,000.00 Division 7A loan at the 8.77% benchmark rate
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Division 7A loan calculator
@@ -509,10 +509,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
@@ -530,8 +530,6 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car/
 Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the statutory formula or the operating cost method.
 
 Published 15 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -569,6 +567,8 @@ A $60,000.00 car, not an exempt electric car, with its base value not yet reduce
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT car calculator
@@ -602,12 +602,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - subsection 5B(1B) of the Act: https://www.ato.gov.au/law/view/document?docid=PAC/19860039/5B
 - guide’s chapter 2: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00003
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00008
 - announced, not yet law: https://duguid.com.au/rates/announced-not-yet-law/
 - ATO’s FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
@@ -626,8 +626,6 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 The $11.48 threshold test, then the taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.
 
 Published 17 November 2026. Last checked 17 November 2026.
-
-Last verified 2026-11-17 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -659,6 +657,8 @@ Under the commercial parking station method, 22 car parking benefits valued at $
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT car parking calculator
@@ -686,8 +686,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00017
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
@@ -706,8 +706,6 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 An expense payment fringe benefit’s taxable value, by the otherwise deductible rule or the in-house rules.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -737,6 +735,8 @@ An employer that reimburses $250 of an employee's $500 expense, 80% of it for wo
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT expense payment calculator
@@ -764,8 +764,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00010
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

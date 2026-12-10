@@ -10,8 +10,6 @@ GIC, SIC, penalties and credit interest.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 ATO interest or penalty
@@ -45,6 +43,8 @@ Every amount is before remission: the Commissioner can remit GIC, SIC and penalt
 A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 June 2026 attracts $676.86 of general interest charge, so $10,676.86 is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

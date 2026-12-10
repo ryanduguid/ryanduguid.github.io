@@ -10,8 +10,6 @@ Tax saved by salary packaging with a charity, hospital or ambulance service, wit
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Salary packaging inputs for one year
@@ -58,6 +56,8 @@ A resident employee of a public benevolent institution or health promotion chari
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Salary packaging calculator
@@ -88,8 +88,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/

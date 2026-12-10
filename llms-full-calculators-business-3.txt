@@ -18,8 +18,6 @@ A loan fringe benefit’s taxable value: interest at 8.27% less interest accrued
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-Last verified 2026-11-17 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 FBT loan inputs for the FBT year 1 April 2026 to 31 March 2027
@@ -48,6 +46,8 @@ A loan whose daily balances over 365 days total $18,250,000, at the 8.27% statut
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT loan calculator
@@ -72,8 +72,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00009
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -92,8 +92,6 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 Meal entertainment’s taxable value for the FBT year ending 31 March 2027, by the 50/50 split or the 12-week register.
 
 Published 17 November 2026. Last checked 17 November 2026.
-
-Last verified 2026-11-17 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -125,6 +123,8 @@ Under the split method, $4,000 of meal entertainment expenses has a $2,000 taxab
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Meal entertainment calculator
@@ -150,8 +150,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Salary packaging calculator: https://duguid.com.au/tools/individual-tax/salary-packaging/
@@ -170,8 +170,6 @@ Source: https://duguid.com.au/tools/business-calculators/fbt-return/
 An employer’s FBT return from its benefits: items 14 to 23, the rebate and caps, and the instalment.
 
 Published 27 November 2026. Last checked 27 November 2026.
-
-Last verified 2026-11-27 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -331,6 +329,8 @@ In the 2026 FBT year, benefits with taxable values of $10,000.00 and $1,000.00 t
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: FBT return calculator
@@ -365,8 +365,6 @@ A property fringe benefit’s taxable value by the in-house or external rules, t
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one property fringe benefit, FBT year ending 31 March 2027
@@ -394,6 +392,8 @@ The calculator does not decide whether a property fringe benefit arises or wheth
 A desk identical to those the employer makes and sells to the public, not the trade, at a lowest price of $900 with GST, given for private use outside salary packaging to an employee who pays $500, is an in-house property benefit valued at $675. The employee has no in-house benefit reduction left for the FBT year, so the taxable value after the contribution is $175. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -425,8 +425,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00018
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
@@ -445,8 +445,6 @@ Source: https://duguid.com.au/tools/business-calculators/vehicle-class/
 Whether a vehicle is a car, and what follows for the car limit, the GST credit, luxury car tax, FBT and records.
 
 Published 16 November 2026. Last checked 17 November 2026.
-
-Last verified 2026-11-17 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -481,6 +479,8 @@ The classifier does not decide whether private use was minor, infrequent and irr
 As at 17 November 2026, a 5-seat passenger car with a load capacity of 865 kg, costing $75,000 with GST for a fully creditable purpose, is designed mainly to carry passengers, so the 2026-27 car limit of $69,883 caps its GST credit at $6,353. Its cost after that credit, $68,647, is under the limit, so section 40-230 leaves it as it is. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-17 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -519,8 +519,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
@@ -538,8 +538,6 @@ Source: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 The ATO’s risk zone for a professional firm profit allocation, after both gateways.
 
 Published 15 November 2026. Last checked 15 November 2026.
-
-Last verified 2026-11-15 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -569,6 +567,8 @@ A firm principal who passes both gateways, is entitled to $600,000 of firm incom
 
 ## Boundary cases
 
+Last verified 2026-11-15 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: PCG 2021/4 risk scorer
@@ -594,8 +594,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - PCG 2021/4 allocation calculator: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
@@ -613,8 +613,6 @@ Source: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
 Each recipient’s tax on a professional firm’s profit, the effective tax rate and the ATO’s risk zone.
 
 Published 17 November 2026. Last checked 17 November 2026.
-
-Last verified 2026-11-17 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -653,6 +651,8 @@ It offers 2022-23 to 2026-27, the years since the guideline applied from 1 July 
 At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm income, with no deductions or other income, and an associated base rate company takes $270,000. That returns 55% of the $600,000 to the principal, at a 31.56% effective tax rate on $189,367 of tax. Where it is impractical to accurately determine an appropriate commercial remuneration to benchmark against, only those factors are scored, and the arrangement is in the green risk zone. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-17 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -701,8 +701,6 @@ What a tax debt costs by equal instalments, against paying it now, with GIC comp
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-Last verified 2026-11-15 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 GIC payment plan inputs
@@ -728,6 +726,8 @@ The calculator does not work out the debt, its due date or any GIC that accrued 
 A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalments from that day costs $336.56 an instalment and $9.68 of general interest charge, $1,009.68 in all, with the last instalment on 1 December 2026. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-15 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -758,8 +758,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
@@ -777,8 +777,6 @@ Source: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 GIC, SIC, penalties and credit interest.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -813,6 +811,8 @@ Every amount is before remission: the Commissioner can remit GIC, SIC and penalt
 A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 June 2026 attracts $676.86 of general interest charge, so $10,676.86 is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

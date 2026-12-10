@@ -10,8 +10,6 @@ Section 40-880 deductions: a fifth a year or at once, 2020-21 to 2027-28.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-Last verified 2026-11-26 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Deductions for an income year Item 1
@@ -87,6 +85,8 @@ The calculator does not decide whether an outlay is capital, whether an exclusio
 In 2025-26, a current business's $10,000 of capital expenditure from 2023-24, 80% for a taxable purpose, and $2,500 of start-up advice for a proposed business by a small business entity give a $4,100 deduction under section 40-880. That is a fifth of the taxable purpose share of the first and all of the second at once, out of $10,500 deductible in all, leaving $3,200 for later years. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-26 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

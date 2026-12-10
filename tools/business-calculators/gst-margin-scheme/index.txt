@@ -10,8 +10,6 @@ Whether the margin scheme can apply to a sale of land, a stratum unit or a long-
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 GST margin scheme inputs for one sale of real property
@@ -65,6 +63,8 @@ Not covered: adjustments for bad debts and for consideration paid later (section
 A freehold lot whose share of a $400,000.00 margin scheme purchase is $40,000.00, sold for $190,000.00 including GST, has a $150,000.00 margin and $13,636.36 of GST under the margin scheme, $3,636.37 less than the $17,272.73 on the whole price. The parties agreed in writing to use the margin scheme, and the seller did not acquire the lot from an associate. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

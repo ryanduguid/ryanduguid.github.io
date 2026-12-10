@@ -10,8 +10,6 @@ How a forgiven commercial debt reduces a debtor’s tax losses, capital losses, 
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One debtor, one forgiveness income year
@@ -77,6 +75,8 @@ The calculator does not decide whether a debt is a commercial debt or is forgive
 A creditor accepts $60 in full settlement of a $100 commercial debt that section 245-40 does not exclude, owed by the debtor alone, not a partnership, so the net forgiven amount for 2025-26 is $40. In the order Subdivision 245-E sets, it reduces the 2023-24 tax loss of $25 by $25, the 2022-23 net capital loss of $10 by $10, Division 40 expenditure on Plant of $3 by $3, and the cost base of the Shares, not an investment in an associate, by $2, leaving nothing for section 245-195 to disregard. With a single item in each class, the choice Subdivision 245-E gives the taxpayer of the order and of the amount applied to each cannot change these figures; with more, the calculator applies each in full in the order entered. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

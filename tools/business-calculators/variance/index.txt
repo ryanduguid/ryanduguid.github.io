@@ -10,8 +10,6 @@ Actual minus budget, the percentage of absolute budget and whether the differenc
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Budget variance inputs
@@ -42,6 +40,8 @@ Actual income of $110 against a $100 budget is a $10 variance, 10% of the budget
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Budget variance calculator
@@ -63,9 +63,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Budget explanation checklist: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/

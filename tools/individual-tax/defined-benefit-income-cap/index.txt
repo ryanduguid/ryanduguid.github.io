@@ -10,8 +10,6 @@ Work the defined benefit income cap for 2017-18 to 2026-27 and what is assessabl
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Defined benefit income for one income year
@@ -45,6 +43,8 @@ The calculator does not decide which of your income is defined benefit income or
 In 2025-26, $140,000 of defined benefit income from tax-free and taxed elements exceeds the $125,000 defined benefit income cap by $15,000, and half of that, $7,500, is assessable income. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

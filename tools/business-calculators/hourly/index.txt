@@ -10,8 +10,6 @@ Required hourly rate before GST from annual costs, target profit and billable ho
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-Last verified 2026-11-13 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Hourly pricing inputs
@@ -36,6 +34,8 @@ Costs of $20.15 over 2 hours, with no profit added, need an hourly rate of $10.0
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Hourly pricing calculator
@@ -56,8 +56,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Fixed fee pricing calculator: https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/

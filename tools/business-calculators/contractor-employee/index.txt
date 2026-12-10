@@ -10,8 +10,6 @@ The cost and take-home pay of the same person as an employee or a contractor, 20
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-Last verified 2026-11-26 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One person, the same hours, two ways
@@ -88,6 +86,8 @@ For 2026-27, an employee on a $100,000.00 salary for 38 hours a week with 4 week
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Contractor against employee calculator
@@ -112,9 +112,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Employee or independent contractor: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/employee-or-independent-contractor
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - workers compensation calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

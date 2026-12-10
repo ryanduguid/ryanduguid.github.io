@@ -10,8 +10,6 @@ The R&D tax incentive offset and its clawback, 2021-22 to 2026-27.
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One company’s R&D tax offset for an income year
@@ -55,6 +53,8 @@ The calculator does not decide whether activities are core or supporting R&D act
 For 2021-22, an R&D entity that is not a base rate entity, with $60,000,000 of aggregated turnover, $3,600,000 of notional R&D deductions and $15,000,000 of total expenses, gets a non-refundable R&D tax offset of $1,650,000 under section 355-100. The offset is its corporate tax rate on the notional deductions plus a premium that is higher on the part above the R&D intensity threshold. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

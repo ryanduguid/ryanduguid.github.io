@@ -10,8 +10,6 @@ One quarter’s PAYG instalment by the instalment amount or the instalment rate,
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-Last verified 2026-11-15 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 PAYG instalment inputs for one quarter
@@ -39,6 +37,8 @@ The calculator does not work out instalment income, the tax on it or whether you
 Instalment income of $20,100.00 at a 1.7% instalment rate gives a $341.00 PAYG instalment, with the cents dropped from $341.70. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-15 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

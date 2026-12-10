@@ -10,8 +10,6 @@ Vacant residential land tax, the commercial and industrial property tax and wind
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One Victorian tax on land
@@ -51,6 +49,8 @@ The calculator does not decide whether land is vacant, residential, exempt or re
 For the 2026 tax year, vacant residential land tax on a vacant home with a capital improved value of $800,000, not liable in the previous tax year or the one before, is $8,000. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

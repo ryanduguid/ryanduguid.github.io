@@ -10,8 +10,6 @@ Section 25-25 borrowing expenses by income year for up to 3 loans, with the $100
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Borrowing expenses inputs
@@ -68,6 +66,8 @@ Borrowing expenses of $1,600.00 and $1,670.00 were incurred on loans taken out o
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Borrowing expenses calculator
@@ -94,9 +94,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Section 26-102: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
 - Borrowing expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/borrowing-expenses
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/

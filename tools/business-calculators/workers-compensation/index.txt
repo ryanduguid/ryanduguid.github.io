@@ -10,8 +10,6 @@ A 2026-27 workers compensation premium in any state or territory, from your wage
 
 Published 19 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Premium inputs for a 2026-27 policy
@@ -47,6 +45,8 @@ Confirm the premium with your insurer before relying on it.
 In the Northern Territory, an employer estimating $400,000 of wages at the insurer's 3.5% premium rate pays $14,000 plus $1,400 of GST, $15,400. Recalculated on actual wages of $500,000, the premium for the period becomes $19,250 with GST, an adjustment of $3,850. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -457,8 +457,8 @@ main p {
   line-height: 1.35;
 }
 
-.accounting-page .article-header .verified-meta {
-  margin-top: calc(-1 * var(--space-2));
+.accounting-content > .verified-meta {
+  margin-block: var(--space-4);
 }
 
 .verified-chip {
@@ -500,12 +500,11 @@ output,
   font-variant-numeric: tabular-nums;
 }
 
-section[id],
-h2[id],
-h3[id],
+/* Root scroll-padding-top owns header clearance; add a small breathing offset
+   only for grouped question anchors below the sticky topic index. */
 .question-group[id],
 .question-concern-group[id] {
-  scroll-margin-top: calc(var(--measured-header-height, var(--header-height)) + var(--space-5));
+  scroll-margin-top: var(--space-4);
 }
 
 .article-header > p {

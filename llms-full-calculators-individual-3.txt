@@ -18,8 +18,6 @@ The taxable discount on employee shares and rights, 2020-21 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One employee share scheme interest
@@ -70,6 +68,8 @@ An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,50
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Employee share scheme discount calculator
@@ -102,8 +102,6 @@ Source: https://duguid.com.au/tools/individual-tax/fhss/
 Use your ATO determination or contribution history to work out the release, withholding and tax offset.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -171,6 +169,8 @@ A first home super saver determination stating $8,500 of concessional contributi
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: First home super saver calculator
@@ -191,12 +191,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Follow the ATO’s steps to check your contributions and request a determination: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/when-you-want-to-release-your-fhss-amount/step-1-request-a-fhss-determination
 - ATO’s published shortfall interest charge rates: https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
 - GN 2024/1, example 6: https://www.ato.gov.au/law/view/print?DocID=GDN%2FGDN20241%2FNAT%2FATO%2F00001
 - First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
 - Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
@@ -215,8 +215,6 @@ Source: https://duguid.com.au/tools/individual-tax/work-expenses/
 Work out working from home, car or self-education expenses for 2020-21 to 2026-27.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -263,6 +261,8 @@ The calculator refuses an expense reimbursed or paid by an employer or anyone el
 In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -322,8 +322,6 @@ PAYG withheld from a 2026-27 pay that includes a bonus, commission or back payme
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Bonus and back payment withholding inputs for one 2026-27 pay
@@ -379,6 +377,8 @@ As at 19 November 2026, under the withholding schedules for 2026-27, a resident 
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Bonus withholding calculator
@@ -411,9 +411,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - tax withheld calculator: https://www.ato.gov.au/calculators-and-tools/tax-withheld-calculator
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/
 - Redundancy and ETP withholding: https://duguid.com.au/tools/business-calculators/termination-payment/
@@ -431,8 +431,6 @@ Source: https://duguid.com.au/tools/individual-tax/salary-packaging/
 Tax saved by salary packaging with a charity, hospital or ambulance service, with the FBT cap and reportable amount, 2022-23 to 2026-27.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -480,6 +478,8 @@ A resident employee of a public benevolent institution or health promotion chari
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Salary packaging calculator
@@ -510,8 +510,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - novated lease calculator: https://duguid.com.au/tools/individual-tax/novated-lease/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
@@ -529,8 +529,6 @@ Source: https://duguid.com.au/tools/individual-tax/novated-lease/
 A year of a novated car lease against paying its costs from after-tax pay, and whether the electric car FBT exemption applies.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -596,6 +594,8 @@ Confirm the figures with your employer, your lease provider or a registered tax 
 A resident with no study loan on $100,000.00 who novates an FBT-exempt $60,000.00 battery electric car, first held and used on 1 April 2026 and first sold in 2025-26 under that year's $91,387.00 luxury car tax threshold, saves $6,047.48 in 2026-27. The saving is against paying its $16,000.00 of costs after tax, with private hospital cover and the car available for private use every day of the FBT year. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -10,8 +10,6 @@ A foreign owner’s annual vacancy fee on a residential dwelling.
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One foreign owner’s dwelling for one vacancy year
@@ -61,6 +59,8 @@ The calculator does not decide whether you are a foreign person, when the vacanc
 A new or near-new dwelling bought for $1,500,000 by a foreign person who applied on 1 May 2025, and occupied for 100 days in the vacancy year from 1 August 2025, owes a vacancy fee of $59,000, against an application fee base of $29,500. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

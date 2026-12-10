@@ -10,8 +10,6 @@ An AASB 15 schedule of revenue, contract liability and contract asset at each pe
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One performance obligation
@@ -63,6 +61,8 @@ The calculator does not judge whether an obligation is satisfied over time or wh
 A $12,000.00 contract performed from 1 July 2025 to 30 June 2026 in 2025-26, its progress measured by days elapsed, at a fixed price with no significant financing component and no change in that measure. The customer was billed $12,000.00 on 1 July 2025 and paid $12,000.00 on 1 July 2025. With period ends on 30 September 2025, 31 December 2025 and 31 March 2026, revenue recognised to 31 March 2026 is $9,008.22, with a contract liability of $2,991.78 and a contract asset of $0.00. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

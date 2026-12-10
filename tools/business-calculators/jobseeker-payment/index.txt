@@ -10,8 +10,6 @@ One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rate
 
 Published 2 December 2026. Last checked 4 December 2026.
 
-Last verified 2026-12-04 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The person, their income and their partner
@@ -61,6 +59,8 @@ The JobSeeker payment calculator does not establish qualification, age, Australi
 On 1 October 2026, a single claimant with $400.00 of own ordinary income a fortnight and no pharmaceutical allowance can receive $694.30 of JobSeeker payment a fortnight. That is the maximum rate of $833.70 less the ordinary income reduction of $139.40. That assumes the claimant qualifies on the ordinary adult Benefit Rate Calculator B rate, reduces no employment income by a working credit, gets no rent assistance, holds assets within the limit with no waiting period or compensation, takes no pension supplement, advance deduction or remote area allowance and resides in Australia under pension age with energy supplement paid fortnightly, and has no partner. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-04 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

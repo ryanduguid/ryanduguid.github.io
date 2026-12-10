@@ -18,8 +18,6 @@ One person’s Division 296 tax on superannuation earnings for 2026-27, above $3
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-Last verified 2026-11-17 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Division 296 inputs for one person and the 2026-27 income year
@@ -47,6 +45,8 @@ It does not work out the total superannuation balance, a fund’s Division 296 f
 In 2026-27, a member with a $4,000,000 total super balance at the end of the year, $100,000 of total super earnings and no exception applying has 25% of the balance above the $3,000,000 threshold. So $25,000 of earnings is taxed at an extra 15%, $3,750 of Division 296 tax, and as the balance is under the $10,000,000 very large threshold, no further component applies. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-17 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -95,8 +95,6 @@ A complying Division 7A loan year by year: each minimum yearly repayment, the in
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-Last verified 2026-11-17 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Division 7A loan schedule inputs
@@ -135,6 +133,8 @@ A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assume
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Division 7A loan schedule calculator
@@ -166,10 +166,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 
@@ -186,8 +186,6 @@ Source: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 Which Division 152 CGT concessions are open for one capital gain.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -244,6 +242,8 @@ The checker says which concessions are open, and gives no advice. It does not wo
 An individual carrying on a business, with aggregated turnover of $2,150,000 the year before a CGT event on 2 February 2026, $2,100,000 likely for the event's year and $1,950,000 at its end, is a CGT small business entity under subsection 152-10(1AA) through subsection 328-110(4). With no earlier choices made, the retirement exemption limit is $500,000. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -315,8 +315,6 @@ Whether the personal services income rules apply, step by step through Divisions
 
 Published 17 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 PSI inputs for one individual and one income year
@@ -363,6 +361,8 @@ The checker does not apply the agent rules when they could apply (section 87-40)
 A sole trader whose income is mainly a reward for their personal skills, with no determination in force, is paid $18,000 by a single payer to produce a result, supplying their own tools and liable to fix defects. That is 100% of their personal services income, so they meet the results test in subsection 87-18(1). The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -425,8 +425,6 @@ Gross pay and super guarantee from the rates you enter.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-Last verified 2026-11-26 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One pay period at the rates you enter
@@ -479,6 +477,8 @@ A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more or
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Casual and overtime pay calculator
@@ -502,10 +502,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -521,8 +521,6 @@ Source: https://duguid.com.au/tools/business-calculators/staff/
 Annual and monthly cost of a staff member from wages, the supplied super amount and other annual costs.
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
-
-Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -550,6 +548,8 @@ Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year,
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Staff cost calculator
@@ -570,9 +570,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - Staff cost checklist: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
@@ -590,8 +590,6 @@ Source: https://duguid.com.au/tools/business-calculators/consolidation-eliminati
 Consolidate a parent and its subsidiary under AASB 10, with each elimination journal.
 
 Published 30 November 2026. Last checked 1 December 2026.
-
-Last verified 2026-12-01 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -643,6 +641,8 @@ P Ltd bought 80% of S Ltd before this year for $80,000, with a non-controlling i
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Consolidation eliminations calculator
@@ -680,8 +680,6 @@ Withholding from dividends, interest and royalties paid to foreign residents.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Withholding from one payment to a foreign resident
@@ -717,6 +715,8 @@ The calculator does not decide whether the payee is a foreign resident, which tr
 A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franked and none of it conduit foreign income, has $5,000 subject to withholding; at a 15% treaty rate, $750 is withheld and $9,250 paid. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

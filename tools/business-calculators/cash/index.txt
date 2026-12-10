@@ -10,8 +10,6 @@ Weekly closing cash from opening cash, receipts and payments, with one delayed r
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-Last verified 2026-11-13 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 13-week cash forecast inputs
@@ -71,6 +69,8 @@ A cash flow forecast that opens at ($50), overdrawn, with no cash in or out unti
 
 ## Boundary cases
 
+Last verified 2026-11-13 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: 13-week cash forecast
@@ -91,9 +91,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - business.gov.au: cash flow: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Lumbridge cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Cash flow questions: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

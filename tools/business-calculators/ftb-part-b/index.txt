@@ -10,8 +10,6 @@ Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under S
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-Last verified 2026-12-02 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Family details
@@ -61,6 +59,8 @@ The calculator does not work shared care percentages, days overlapping parental 
 For a single individual in 2026-27 whose youngest FTB child is 4, with an adjusted taxable income of $80,000.00, no income support, not a grandparent and no energy supplement, the annual FTB Part B rate is $5,701.30. The maximum rate is $5,701.30 (standard rate $5,223.15 plus $478.15 supplement), assuming full-time care all year with no shared care, no parental leave pay and the general method. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-02 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

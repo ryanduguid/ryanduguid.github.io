@@ -10,8 +10,6 @@ Test a loan against the price cap, loan-to-value ratio and borrower rules for a 
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-Last verified 2026-12-02 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The property, loan and borrowers
@@ -61,6 +59,8 @@ The calculator does not assess eligibility, reserve a guarantee place or replace
 On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New South Wales capital city or regional centre for 2 borrowers on a $1,500,000 home gives a 95.00% loan-to-value ratio and $75,000 deposit. It sits within the $1,500,000 price cap, assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-02 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -10,8 +10,6 @@ The minimum annual payment from an account-based pension for 2024-25 to 2027-28,
 
 Published 24 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 An account-based pension for one income year
@@ -43,6 +41,8 @@ The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does n
 For 2026-27, a super income stream whose account balance at the start of the year is $600,000, paid to a member aged 67 on that day for the whole year, must pay at least $30,000 in the year. That is the percentage factor for that age, applied to the balance and rounded. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

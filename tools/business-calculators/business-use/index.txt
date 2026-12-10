@@ -10,8 +10,6 @@ Apportion an eligible cost by its business use share. It does not decide deducti
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Business use share inputs
@@ -38,6 +36,8 @@ At 50% business use, the business share of a $20.15 expense is $10.08, with the 
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Business use share calculator
@@ -59,9 +59,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
 - Work expenses calculator: https://duguid.com.au/tools/individual-tax/work-expenses/

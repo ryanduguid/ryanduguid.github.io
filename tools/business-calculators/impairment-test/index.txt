@@ -10,8 +10,6 @@ An AASB 136 impairment test: value in use, recoverable amount and the loss alloc
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One asset or cash-generating unit
@@ -51,6 +49,8 @@ The calculator does not estimate cash flows, a terminal value, a discount rate o
 A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 10%, with a fair value less costs of disposal of $700. It carries goodwill of $200, Plant of $600 that cannot go below $550 and Building of $400, all at cost with no non-controlling interest, in 2025-26. The recoverable amount is $700 and the impairment loss $500: $200 to goodwill and $300 to the other assets. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

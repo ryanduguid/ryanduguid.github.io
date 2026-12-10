@@ -10,8 +10,6 @@ Income tax, offsets, Medicare levy and surcharge, the private health insurance r
 
 Published 17 November 2026. Last checked 18 November 2026.
 
-Last verified 2026-11-18 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Income tax inputs for one full income year
@@ -130,6 +128,8 @@ A single resident with no children, $90,000 of taxable income and $27,000 of rep
 
 ## Boundary cases
 
+Last verified 2026-11-18 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Income tax calculator
@@ -183,9 +183,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/

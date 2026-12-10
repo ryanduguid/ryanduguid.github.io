@@ -103,8 +103,6 @@ The concessional cap with the previous 5 years' unused cap carried forward, and 
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Concessional contributions for one income year
@@ -153,6 +151,8 @@ In 2024-25, a member whose total super balance was $450,000 at the end of the pr
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Concessional catch-up calculator
@@ -198,8 +198,6 @@ Source: https://duguid.com.au/tools/individual-tax/income-tax/
 Income tax, offsets, Medicare levy and surcharge, the private health insurance rebate and any study loan repayment for 2020-21 to 2026-27, and the refund or amount owing on the tax withheld.
 
 Published 17 November 2026. Last checked 18 November 2026.
-
-Last verified 2026-11-18 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -319,6 +317,8 @@ A single resident with no children, $90,000 of taxable income and $27,000 of rep
 
 ## Boundary cases
 
+Last verified 2026-11-18 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Income tax calculator
@@ -372,9 +372,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
@@ -393,8 +393,6 @@ Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
 Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
 
 Published 17 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -461,6 +459,8 @@ A resident with no study loan or salary sacrifice, paid $75,000 a year plus supe
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Take-home pay calculator
@@ -505,10 +505,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - What is the Medicare levy: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
@@ -526,8 +526,6 @@ Source: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
 The tax offset on back pay received as a lump sum, for 2024-25 to 2026-27.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -568,6 +566,8 @@ It does not work out the Medicare levy or surcharge on the arrears, which have t
 In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -616,8 +616,6 @@ The compulsory HELP or other study loan repayment for 2020-21 to 2026-27, margin
 
 Published 17 November 2026. Last checked 18 November 2026.
 
-Last verified 2026-11-18 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Study and training loan repayment inputs for one income year
@@ -656,6 +654,8 @@ In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, giv
 
 ## Boundary cases
 
+Last verified 2026-11-18 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Study and training loan calculator
@@ -689,9 +689,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Study and training loan repayment calculator: https://www.ato.gov.au/calculators-and-tools/study-and-training-loan-repayment-calculator
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
@@ -709,8 +709,6 @@ Source: https://duguid.com.au/tools/individual-tax/sole-trader/
 How much of each invoice a sole trader keeps for tax, Medicare levy, study loan and GST from 2021-22, after the small business income tax offset.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -783,6 +781,8 @@ An Australian resident sole trader claiming the small business income tax offset
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Sole trader tax set-aside calculator
@@ -808,9 +808,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - calculators and tools: https://www.ato.gov.au/calculators-and-tools
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
@@ -829,8 +829,6 @@ Source: https://duguid.com.au/tools/individual-tax/division-293/
 The extra 15% tax on concessional super contributions when income and contributions exceed $250,000, for 2021-22 to 2026-27, each step shown.
 
 Published 19 November 2026. Last checked 19 November 2026.
-
-Last verified 2026-11-19 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -870,6 +868,8 @@ Confirm the figures with your Division 293 notice from the ATO or a registered t
 In 2026-27, $240,000 of Division 293 income and $15,000 of low tax contributions go $5,000 over the threshold, so Division 293 tax is $750. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -10,8 +10,6 @@ ASIC’s 2026-27 fees and late fee tiers.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 ASIC fee and late fee tier for 2026-27
@@ -62,6 +60,8 @@ Not covered: due dates and received dates before 1 July 2026 or after 30 June 20
 An annual review fee due 15 September 2026 and received by ASIC on 15 October 2026 arrives within one month after the due date, so the late payment fee is $102. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

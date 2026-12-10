@@ -10,8 +10,6 @@ Work out working from home, car or self-education expenses for 2020-21 to 2026-2
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Work expenses for one income year
@@ -57,6 +55,8 @@ The calculator refuses an expense reimbursed or paid by an employer or anyone el
 In 2025-26, 843 hours of working from home, with the running expenses borne by the worker and not reimbursed, at the $0.70 an hour fixed rate give a $590.10 deduction, claimed as $590.00 with the cents disregarded. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

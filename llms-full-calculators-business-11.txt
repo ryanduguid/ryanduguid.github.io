@@ -18,8 +18,6 @@ Pay a company owner by salary, dividends or both, and see what is kept after tax
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Salary against dividends inputs for one owner
@@ -50,6 +48,8 @@ For 2026-27, a company with $200,000.00 of profit, a base rate entity this year 
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Salary against dividends calculator
@@ -78,12 +78,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 293 calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax: https://duguid.com.au/tools/business-calculators/payroll-tax/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
@@ -101,8 +101,6 @@ Source: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 Put one business profit through a sole trader and through a company, and compare the total tax.
 
 Published 26 November 2026. Last checked 26 November 2026.
-
-Last verified 2026-11-26 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -134,6 +132,8 @@ For 2026-27, a resident sole trader with $150,000.00 of business profit that qua
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Sole trader against company calculator
@@ -159,10 +159,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/
@@ -180,8 +180,6 @@ Source: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 Section 40-880 deductions: a fifth a year or at once, 2020-21 to 2027-28.
 
 Published 26 November 2026. Last checked 26 November 2026.
-
-Last verified 2026-11-26 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -259,6 +257,8 @@ In 2025-26, a current business's $10,000 of capital expenditure from 2023-24, 80
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Blackhole expenditure
@@ -293,8 +293,6 @@ Source: https://duguid.com.au/tools/business-calculators/smsf-tax/
 A complying SMSF’s income tax calculation statement, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -336,6 +334,8 @@ For 2025-26, a complying self-managed super fund has $60,000 of assessable contr
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: SMSF tax calculator
@@ -367,8 +367,6 @@ Source: https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 Allocate SMSF net earnings and tax by daily weighted member balance.
 
 Published 1 December 2026. Last checked 1 December 2026.
-
-Last verified 2026-12-01 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -404,6 +402,8 @@ In 2025-26, a self-managed super fund opens with $400,000 in Member A (an accoun
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: SMSF member allocation calculator
@@ -436,8 +436,6 @@ Source: https://duguid.com.au/tools/business-calculators/trading-stock/
 The change in value of trading stock and the simplified rules, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -483,6 +481,8 @@ For 2025-26, a small business entity whose trading stock was worth $40,000 at th
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Trading stock calculator
@@ -514,8 +514,6 @@ Source: https://duguid.com.au/tools/business-calculators/prepayments/
 When a prepaid amount is deductible, for expenditure incurred 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -557,6 +555,8 @@ For 2025-26, a taxpayer that is neither a small business entity nor covered by s
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Prepaid expenses calculator
@@ -588,8 +588,6 @@ Source: https://duguid.com.au/tools/business-calculators/alcohol-excise/
 Excise duty on beer and spirits entered from 1 July 2022, with the manufacturer remission.
 
 Published 26 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -633,6 +631,8 @@ In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Alcohol excise calculator
@@ -664,8 +664,6 @@ Source: https://duguid.com.au/tools/business-calculators/deferred-revenue/
 An AASB 15 schedule of revenue, contract liability and contract asset at each period end.
 
 Published 30 November 2026. Last checked 30 November 2026.
-
-Last verified 2026-11-30 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -719,6 +717,8 @@ A $12,000.00 contract performed from 1 July 2025 to 30 June 2026 in 2025-26, its
 
 ## Boundary cases
 
+Last verified 2026-11-30 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Deferred revenue calculator
@@ -760,8 +760,6 @@ An AASB 136 impairment test: value in use, recoverable amount and the loss alloc
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One asset or cash-generating unit
@@ -801,6 +799,8 @@ The calculator does not estimate cash flows, a terminal value, a discount rate o
 A cash-generating unit expected to earn $100 next year, discounted at a pre-tax 10%, with a fair value less costs of disposal of $700. It carries goodwill of $200, Plant of $600 that cannot go below $550 and Building of $400, all at cost with no non-controlling interest, in 2025-26. The recoverable amount is $700 and the impairment loss $500: $200 to goodwill and $300 to the other assets. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

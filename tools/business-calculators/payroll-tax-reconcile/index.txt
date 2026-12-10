@@ -10,8 +10,6 @@ Reconcile 2026-27 payroll tax paid on periodic returns against each state or ter
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-Last verified 2026-12-02 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Annual wages and periodic tax paid (2026-27)
@@ -58,6 +56,8 @@ In 2026-27, a non-regional Victorian employer (ungrouped, employing all year) wi
 
 ## Boundary cases
 
+Last verified 2026-12-02 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Annual payroll tax reconciliation calculator
@@ -82,8 +82,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/

@@ -10,8 +10,6 @@ Count your days in Australia in an income year from 2020-21 to 2026-27 and check
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-Last verified 2026-11-26 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Your days in Australia in one income year
@@ -50,6 +48,8 @@ In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: 183-day residency day count
@@ -69,6 +69,6 @@ Planning estimate. Confirm residency and the dates you count separately.
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

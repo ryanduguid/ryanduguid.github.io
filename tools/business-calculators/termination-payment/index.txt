@@ -10,8 +10,6 @@ The tax-free part of a genuine redundancy payment and the amount to withhold fro
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-Last verified 2026-11-15 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one life benefit ETP paid in 2026-27
@@ -42,6 +40,8 @@ For the year ending 30 June 2027, a $48,000 genuine redundancy payment after 5 y
 
 ## Boundary cases
 
+Last verified 2026-11-15 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Redundancy and ETP withholding
@@ -67,8 +67,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Schedule 11: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
 - Bonus withholding calculator: https://duguid.com.au/tools/individual-tax/bonus-withholding/

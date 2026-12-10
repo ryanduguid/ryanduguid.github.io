@@ -18,8 +18,6 @@ WET on a tax period’s dealings in wine, the producer rebate within the year’
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 WET and the producer rebate for one tax period
@@ -80,6 +78,8 @@ For 2026-27, a wine producer with no associated producer reports $11,890 of wine
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Wine equalisation tax calculator
@@ -134,8 +134,6 @@ Fuel tax credits at the ATO’s rate for each day from 1 July 2022, with label 7
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Fuel tax credit inputs for one income year
@@ -188,6 +186,8 @@ In 2026-27, 10000 litres of diesel acquired on 15 September 2026 for a heavy veh
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Fuel tax credit calculator
@@ -218,9 +218,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Australian Institute of Petroleum’s weekly average retail (pump) prices: https://aip.com.au/pricing/pump-prices-retail/
 - fuel tax credit tools: https://www.ato.gov.au/calculators-and-tools/fuel-tax-credit-tools
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -239,8 +239,6 @@ Source: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 Luxury car tax, its adjustments and refunds, and BAS labels 1E and 1F.
 
 Published 22 November 2026. Last checked 22 November 2026.
-
-Last verified 2026-11-22 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -298,6 +296,8 @@ In 2026-27, a dealer's sale of a car that is not a fuel-efficient vehicle with a
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Luxury car tax calculator
@@ -323,9 +323,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
@@ -343,8 +343,6 @@ Source: https://duguid.com.au/tools/business-calculators/unused-leave/
 Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave paid on termination, for 2026-27.
 
 Published 19 November 2026. Last checked 4 December 2026.
-
-Last verified 2026-12-04 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -381,6 +379,8 @@ Confirm the figures with Schedule 7 or a registered tax agent before relying on 
 On a normal termination, $22,020 of unused long service leave accrued from 1 January 1977, with no unused annual leave, is $780 for the period before the first cut-off date in section 83-80, $6,420 for the period up to the second and $14,820 after it. That section makes only a twentieth of the first part assessable and all of the others, $21,279 in all, and section 83-85 caps the tax rate on the middle part. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-04 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -419,10 +419,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Schedule 7: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-7-tax-table-for-unused-leave-payments-on-termination-of-employment
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/
@@ -440,8 +440,6 @@ Source: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 The levy an employer or project owner pays to a state or territory portable long service leave scheme.
 
 Published 27 November 2026. Last checked 24 November 2026.
-
-Last verified 2026-11-24 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -479,6 +477,8 @@ In Victoria, an employer in the community services scheme paying $500,000 of ord
 
 ## Boundary cases
 
+Last verified 2026-11-24 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Portable long service leave levy calculator
@@ -495,8 +495,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -512,8 +512,6 @@ Source: https://duguid.com.au/tools/business-calculators/workers-compensation/
 A 2026-27 workers compensation premium in any state or territory, from your wages and your insurer’s rate.
 
 Published 19 November 2026. Last checked 30 November 2026.
-
-Last verified 2026-11-30 Sources & method
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -550,6 +548,8 @@ Confirm the premium with your insurer before relying on it.
 In the Northern Territory, an employer estimating $400,000 of wages at the insurer's 3.5% premium rate pays $14,000 plus $1,400 of GST, $15,400. Recalculated on actual wages of $500,000, the premium for the period becomes $19,250 with GST, an adjustment of $3,850. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

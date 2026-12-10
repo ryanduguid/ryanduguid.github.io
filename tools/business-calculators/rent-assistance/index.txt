@@ -10,8 +10,6 @@ One fortnight’s rent assistance without dependent children under Part 3.7 of t
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-Last verified 2026-12-02 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The person and their rent
@@ -51,6 +49,8 @@ Services Australia decides qualification, what counts as rent (such as lodging r
 On 1 October 2026, a single person paying $400.00 of fortnightly rent receives $181.65 of rent assistance a fortnight (Rate A of $181.65 capped at the $223.80 maximum). That assumes a payment under Pension Rate Calculator A or Benefit Rate Calculator B, private rent in Australia, no dependent children and no partner receiving a veteran payment. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-02 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

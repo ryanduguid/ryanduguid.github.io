@@ -10,8 +10,6 @@ One fortnight’s age pension under the income and assets tests, at the rates in
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The person, their income and their assets
@@ -73,6 +71,8 @@ The calculator does not decide whether someone qualifies for the age pension: ag
 On 1 October 2026, a single homeowner with $300.00 of ordinary income a fortnight, $100,000.00 of financial assets and $400,000.00 of assets in all can receive $1,036.70 of age pension a fortnight. That is the maximum rate of $1,237.70 less the assets test reduction of $201.00, which is larger than the income test reduction of $83.42. That assumes the person lives in Australia and is here, is not permanently blind, is not paid a transitional rate and gets no rent assistance, and that no under-age de facto relationship, advance deduction, armed services pension, remote area residence, minimum pension supplement election or quarterly energy supplement applies. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

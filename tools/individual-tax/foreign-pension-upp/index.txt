@@ -10,8 +10,6 @@ The undeducted purchase price of a foreign pension or annuity, excluded each yea
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 A foreign pension or annuity for one income year
@@ -55,6 +53,8 @@ The calculator does not work out the purchase price, residual value or life expe
 In 2025-26, a foreign pension of $20,000.00 for the whole year has a deductible amount of $11,217.05 under section 27H(2), leaving $8,782.95 assessable. Its undeducted purchase price is $200,000.00, with no residual capital value, and its relevant number is 17.83 years from the life expectation factor. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

@@ -10,8 +10,6 @@ The Schedule 2F tests a trust must pass to deduct a prior-year tax loss, 2024-25
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The Schedule 2F tests for a trust deducting a prior-year tax loss
@@ -71,6 +69,8 @@ The checker does not decide the facts: whether a family trust election is in for
 In the 2026 income year, a non-fixed trust that passes the pattern of distributions test can deduct a tax loss of the 2023 income year. No individuals hold more than half the stake, no group began to control it and no income injection scheme applies. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

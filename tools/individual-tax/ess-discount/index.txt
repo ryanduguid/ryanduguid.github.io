@@ -10,8 +10,6 @@ The taxable discount on employee shares and rights, 2020-21 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One employee share scheme interest
@@ -61,6 +59,8 @@ The calculator does not take interests acquired before 1 July 2015, foreign empl
 An employee who pays $0 on 1 September 2025 for a share worth $2,500 has a $2,500 discount, less a $1,000 reduction, so $1,500 is assessable in 2025-26. The share has no real risk of forfeiture, the scheme qualifies for the upfront reduction and the employee's income for the test is $90,000. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

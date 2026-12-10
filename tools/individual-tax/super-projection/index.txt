@@ -10,8 +10,6 @@ Your super balance at retirement from 2026-27, in future dollars and today’s d
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-Last verified 2026-11-19 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Super projection inputs, from 2026-27 to retirement
@@ -60,6 +58,8 @@ Use your fund’s own retirement estimate or a financial adviser for a forecast 
 A 30-year-old has $50,000.00 in super and earns $80,000.00 with employer contributions of 12% and no salary sacrifice or after-tax contributions. Assuming a 6.1% yearly return, fees of 0.11% of the balance plus $59.00 a year, insurance of $599.00 a year and wage growth of 3.7%, they are projected a year at a time from 2026-27, with the fund's contributions tax and its deduction for fees and premiums, to retire at 67 with $2,068,319.69, or $539,266.80 after deflating to today's dollars at 3.7% a year, the rate ASIC's calculator instrument assumes. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

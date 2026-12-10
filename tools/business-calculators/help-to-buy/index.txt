@@ -10,8 +10,6 @@ The Commonwealth’s Help to Buy contribution and the entry conditions for an ap
 
 Published 29 November 2026. Last checked 30 November 2026.
 
-Last verified 2026-11-30 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The purchase and the applicants
@@ -67,6 +65,8 @@ The calculator does not apply for the scheme or decide eligibility. Housing Aust
 A single applicant buying an existing home in a Victorian capital city or regional centre for $700,000 at an agreed share of 30 per cent can receive a $210,000 Commonwealth contribution. That assumes $95,000 of taxable income, an application on 3 August 2026, a lender’s valuation of $700,000 and a $14,000 deposit, and that every eligibility fact of the Help to Buy Program Directions holds. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-30 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

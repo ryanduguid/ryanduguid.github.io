@@ -10,8 +10,6 @@ Excise duty on beer and spirits entered from 1 July 2022, with the manufacturer 
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-Last verified 2026-11-22 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Alcohol excise for one financial year
@@ -53,6 +51,8 @@ The calculator does not cover wine, which bears wine equalisation tax, imported 
 In 2026-27, a manufacturer eligible for the alcohol remission scheme enters 5000 litres of beer at 4.8% alcohol in 50-litre containers on 1 September 2026 and 400 litres of spirits at 40% on 15 October 2026. At the rates in force on those dates, with beer taxed only on its alcohol above the threshold strength, the excise duty is $25,542.67; claiming the full remission on the spirits, with none of the year's remission cap used, leaves $7,918.67 to pay. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-22 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

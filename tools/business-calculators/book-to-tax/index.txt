@@ -10,8 +10,6 @@ Reconcile a company’s accounting profit to taxable income.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-Last verified 2026-12-01 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 The company’s profit, differences and losses
@@ -53,6 +51,8 @@ The calculator does not decide whether an item is assessable, deductible or exem
 A company with an accounting profit of $100,000 for 2025-26 adds back Entertainment of $4,000, a permanent difference, and nets its temporary differences to reach net income of $100,000 before tax losses. It chooses to deduct $30,000 of earlier tax losses under section 36-17(2), so its taxable income is $70,000. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-01 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

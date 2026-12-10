@@ -10,8 +10,6 @@ Duty on registering one passenger vehicle in any state or territory, for 2026-27
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-Last verified 2026-11-24 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One passenger vehicle’s registration duty
@@ -55,6 +53,8 @@ The calculator covers passenger vehicles only: it refuses motorcycles, goods and
 In New South Wales, a passenger vehicle with a dutiable value of $50,000 and duty arising on 1 September 2026 carries $1,600 of motor vehicle duty on the 2026-27 scale. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-24 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

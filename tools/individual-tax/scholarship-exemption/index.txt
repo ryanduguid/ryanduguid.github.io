@@ -10,8 +10,6 @@ Check whether a scholarship or bursary is exempt income, 2017-18 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-Last verified 2026-11-27 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One scholarship or educational payment Are you a full-time student at a school, college or university? Yes No
@@ -49,6 +47,8 @@ The check refuses the Commonwealth payments s 51-35 excludes (assistance for sec
 In 2025-26, a scholarship paid to a full-time student, with no condition that they become or remain an employee or work under a contract and paid principally for education, is exempt income under section 51-10. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-27 Sources & method
 
 Each row is a test: scripts/individual-tax.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

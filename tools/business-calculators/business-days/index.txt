@@ -10,8 +10,6 @@ Business days between 2 dates, or the date a number of business days after or be
 
 Published 18 November 2026. Last checked 6 December 2026.
 
-Last verified 2026-12-06 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 Business days inputs, 2026 and 2027
@@ -39,6 +37,8 @@ ATO tax lodgment and payment due dates follow a separate national rule from gene
 Counting from the day after 21 December 2026 up to and including 4 January 2027, New South Wales has 7 business days once weekends and its public holidays are left out. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-06 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -70,10 +70,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

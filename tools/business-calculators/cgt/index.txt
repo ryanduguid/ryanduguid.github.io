@@ -10,8 +10,6 @@ The capital gain or loss on one sale to 30 June 2027: discount or indexation, lo
 
 Published 19 November 2026. Last checked 4 December 2026.
 
-Last verified 2026-12-04 Sources & method
-
 JavaScript runs the calculator; formulas and sources follow below.
 
 One CGT event: a sale contract from 1 July 2020 to 30 June 2027
@@ -91,6 +89,8 @@ The form leaves out parcels bought at or before 21 September 1999. It also leave
 A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000.00, with a $206,245.00 cost base, gives a resident individual a $289,755.00 capital gain and, after the discount, a $144,877.50 net capital gain. The individual has no capital losses in the year or carried forward. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-04 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
