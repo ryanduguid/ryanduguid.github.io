@@ -6,45 +6,24 @@ import assert from 'node:assert/strict';
 
 let run = 0;
 
-/** Runs theme-boot.mjs afresh against a stub document and storage; returns { root, dispatchDomReady }. */
-async function bootWithDoc(storage, { withEvents = false, hasViewScript = true } = {}) {
-  const saved = { document: globalThis.document, localStorage: globalThis.localStorage };
-  const root = { dataset: {} };
-  const listeners = new Map();
-  globalThis.document = withEvents
-    ? {
-        documentElement: root,
-        querySelector: (selector) => (hasViewScript && selector.includes('view-mode.mjs') ? {} : null),
-        addEventListener: (type, fn) => {
-          if (!listeners.has(type)) listeners.set(type, []);
-          listeners.get(type).push(fn);
-        },
-      }
-    : { documentElement: root };
+async function bootWithDoc(storage, doc = {}, win = {}) {
+  const saved = { document: globalThis.document, window: globalThis.window, localStorage: globalThis.localStorage };
+  globalThis.document = { documentElement: { dataset: {} }, addEventListener() {}, ...doc };
+  globalThis.window = win;
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => storage() });
-  const restore = () => {
-    globalThis.document = saved.document;
-    Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: saved.localStorage });
-  };
   try {
     run += 1;
     await import(`../assets/theme-boot.mjs?run=${run}`); // eslint-disable-line no-unsanitized/method -- a fixed same-origin module path with this run's cache suffix
-  } catch (error) {
-    restore();
-    throw error;
+    return globalThis.document.documentElement.dataset;
+  } finally {
+    globalThis.document = saved.document;
+    globalThis.window = saved.window;
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: saved.localStorage });
   }
-  restore();
-  return {
-    root,
-    dispatchDomReady: () => {
-      for (const fn of listeners.get('DOMContentLoaded') ?? []) fn();
-    },
-  };
 }
 
-/** Runs theme-boot.mjs afresh against a stub document and storage; returns the theme it set. */
 async function boot(storage) {
-  return (await bootWithDoc(storage)).root.dataset.theme;
+  return (await bootWithDoc(storage)).theme;
 }
 
 const stored = (value) => () => ({ getItem: (key) => (key === 'duguid-theme' ? value : null) });
@@ -63,18 +42,54 @@ test('theme boot keeps pure black when storage access throws', async () => {
   assert.equal(await boot(() => { throw new Error('SecurityError'); }), 'dark');
 });
 
-test('theme boot sets data-nav-failed on DOMContentLoaded only when view-mode.mjs failed to initialise', async () => {
-  const failed = await bootWithDoc(stored('light'), { withEvents: true, hasViewScript: true });
-  assert.equal(failed.root.dataset.navFailed, undefined);
-  failed.dispatchDomReady();
-  assert.equal(failed.root.dataset.navFailed, 'true');
+test('Menu works as the header parses, before the view module runs', async () => {
+  const events = {};
+  let button;
+  let expanded = 'false';
+  let focused = false;
+  const doc = {
+    addEventListener(type, fn) { events[type] = fn; },
+    querySelector(selector) { return selector === '.site-nav-toggle' ? button : null; },
+  };
+  const win = { matchMedia: () => ({ addEventListener(type, fn) { events[type] = fn; } }) };
+  const root = await bootWithDoc(stored(null), doc, win);
+  assert.equal(root.navReady, 'true');
+  events.change({ matches: true });
+  button = {
+    closest: (selector) => selector === '.site-nav-toggle' || selector === '.site-header' ? button : null,
+    getAttribute: () => expanded,
+    setAttribute(name, value) { assert.equal(name, 'aria-expanded'); expanded = value; },
+    focus() { focused = true; },
+  };
+  const link = { closest: (selector) => selector === '.site-nav a' || selector === '.site-header' ? link : null };
+  events.click({ target: button });
+  events.change({ matches: false });
+  events.keydown({ target: link, key: 'Enter' });
+  assert.equal(expanded, 'true');
+  events.keydown({ target: link, key: 'Escape' });
+  assert.equal(expanded, 'false');
+  assert.equal(focused, true);
+  focused = false;
+  events.keydown({ target: button, key: 'Escape' });
+  assert.equal(focused, false);
+  events.click({ target: button });
+  events.click({ target: link });
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
+  events.click({ target: button });
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
+  events.click({ target: { closest: () => null } });
+  assert.equal(expanded, 'true');
+  events.change({ matches: true });
+  assert.equal(expanded, 'false');
+});
 
-  const ready = await bootWithDoc(stored('dark'), { withEvents: true, hasViewScript: true });
-  ready.root.dataset.navReady = 'true';
-  ready.dispatchDomReady();
-  assert.equal(ready.root.dataset.navFailed, undefined);
-
-  const embed = await bootWithDoc(stored('dark'), { withEvents: true, hasViewScript: false });
-  embed.dispatchDomReady();
-  assert.equal(embed.root.dataset.navFailed, undefined);
+test('Menu stays unenhanced when listener registration fails', async () => {
+  const root = { dataset: {} };
+  await assert.rejects(bootWithDoc(stored(null), {
+    documentElement: root,
+    addEventListener(type) { if (type === 'keydown') throw new Error('listener failure'); },
+  }), /listener failure/);
+  assert.equal(root.dataset.navReady, undefined);
 });

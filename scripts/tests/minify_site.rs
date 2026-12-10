@@ -450,10 +450,11 @@ fn view_mode_modulepreload_hoists_before_font_preloads_when_loaded() {
     let view = r#"<script type="module" src="/assets/view-mode.mjs"></script>"#;
     let page_module = r#"<script type="module" src="/assets/accounting-pages.mjs"></script>"#;
     let preload = r#"<link rel="modulepreload" href="/assets/view-mode.mjs" />"#;
+    let versioned = view.replace(".mjs", ".mjs?v=9b80");
 
     fs::write(
         root.join("with-fonts.html"),
-        format!("<head>{font}{css}{page_module}</head><body>{view}<main>a</main></body>"),
+        format!("<head>{font}{css}{page_module}</head><body>{versioned}<main>a</main></body>"),
     )
     .unwrap();
     fs::write(
@@ -479,7 +480,8 @@ fn view_mode_modulepreload_hoists_before_font_preloads_when_loaded() {
     assert_eq!(
         fs::read_to_string(root.join("with-fonts.html")).unwrap(),
         format!(
-            "<head>{preload}{view}{font}{bundled_link}{page_module}</head><body><main>a</main></body>"
+            "<head>{}{versioned}{font}{bundled_link}{page_module}</head><body><main>a</main></body>",
+            preload.replace(".mjs", ".mjs?v=9b80")
         )
     );
     assert_eq!(

@@ -90,6 +90,10 @@ class FakeElement {
     this.doc.activeElement = this;
   }
 
+  getClientRects() {
+    return this.hidden ? [] : [this.rect];
+  }
+
   getBoundingClientRect() {
     return this.rect;
   }
@@ -413,25 +417,7 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.schemeMeta.getAttribute('content'), 'light');
   assert.deepEqual(h.scrollCalls, []);
 
-  // Mobile nav open, link click close, Escape close and viewport expansion reset.
-  h.navToggle.dispatch('click');
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
-  assert.equal(h.doc.documentElement.dataset.navOpen, 'true');
-  h.nav.dispatch('click', { target: h.nav });
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
-  h.nav.dispatch('click', { target: h.navLink });
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
-
-  h.navToggle.dispatch('click');
-  h.header.dispatch('keydown', { key: 'Enter' });
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'true');
-  h.header.dispatch('keydown', { key: 'Escape' });
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
-  assert.equal(h.navToggle.focused, true);
-
-  h.navToggle.dispatch('click');
-  h.mediaListeners.find((m) => m.query.includes('40.0625rem')).fn({ matches: true });
-  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
+  h.navToggle.setAttribute('aria-expanded', 'true');
 
   // Switch Human -> Machine whilst scrolled: header stays unhidden and non-inert!
   h.win.scrollY = 460;
@@ -444,6 +430,7 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.main.inert, true);
   assert.equal(h.nav.hidden, true);
   assert.equal(h.nav.inert, true);
+  assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
   assert.equal(h.navToggle.hidden, true);
   assert.equal(h.navToggle.inert, true);
   assert.equal(h.machineView.getAttribute('role'), 'main');
@@ -485,13 +472,24 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.ioInstances[0].disconnected, true);
 
   // Stationary-viewport reflow: #main ResizeObserver updates aria-current without any scroll event.
-  assert.equal(h.doc.documentElement.dataset.navReady, 'true');
+  assert.equal(h.doc.documentElement.dataset.controlsReady, 'true');
   h.sec1.rect = { top: 40, bottom: 600, height: 560 };
   h.sec2.rect = { top: 620, bottom: 1020, height: 400 };
   h.roCallbacks[1]();
   h.flushRaf();
   assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
   assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+
+  h.sec1.hidden = true;
+  h.roCallbacks[1]();
+  assert.equal(h.tocLink2.getAttribute('aria-current'), 'location');
+  h.sec2.hidden = true;
+  h.roCallbacks[1]();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), null);
+  assert.equal(h.tocLink2.getAttribute('aria-current'), null);
+  h.sec1.hidden = false;
+  h.roCallbacks[1]();
+  assert.equal(h.tocLink1.getAttribute('aria-current'), 'location');
 
   h.win.dispatch('resize');
   h.flushRaf();
@@ -514,10 +512,9 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   // Calling setMode('machine') again when loaded skips refetch.
   errHarness.win.dispatch('storage', { key: VIEW_MODE_KEY, newValue: 'machine' });
   errHarness.win.dispatch('scroll');
-  errHarness.navToggle.dispatch('click');
   errHarness.win.dispatch('resize');
   assert.equal(errHarness.doc.documentElement.styles.get('--measured-header-height'), '72px');
-  assert.equal(errHarness.doc.documentElement.dataset.navReady, undefined);
+  assert.equal(errHarness.doc.documentElement.dataset.controlsReady, 'true');
 
   // Fetch 503 failure path + retry without win.fetch override, plus storage error on theme click and sparse scroll state.
   const failHarness = makeHarness({ hasObservers: false });
@@ -604,11 +601,17 @@ test('initViewMode handles 404 unindexed fallback, fetch failure retry, storage 
   );
   assert.equal(detachedTargetHarness.moInstances.length, 0);
 
-  // navReady stays unset if listener registration throws mid-bind.
-  const partialNavHarness = makeHarness();
-  partialNavHarness.header.addEventListener = () => { throw new Error('listener failure'); };
-  assert.throws(() => initViewMode(partialNavHarness.win, partialNavHarness.doc), /listener failure/);
-  assert.equal(partialNavHarness.doc.documentElement.dataset.navReady, undefined);
+  const partialHarness = makeHarness();
+  partialHarness.viewMode.addEventListener = () => { throw new Error('listener failure'); };
+  assert.throws(() => initViewMode(partialHarness.win, partialHarness.doc), /listener failure/);
+  assert.equal(partialHarness.doc.documentElement.dataset.controlsReady, undefined);
+
+  const fallback = makeHarness();
+  delete fallback.win.ResizeObserver;
+  initViewMode(fallback.win, fallback.doc);
+  fallback.header.rect.height = 120;
+  fallback.moInstances.at(-1).cb([]);
+  assert.equal(fallback.doc.documentElement.styles.get('--measured-header-height'), '120px');
 
   // Missing DOM shell guard + direct window/document auto-bootstrap guard.
   const sparseDoc = new FakeDocument();

@@ -34,7 +34,7 @@ test('page content renders while the view script loads and then restores Machine
   await page.addInitScript(() => localStorage.setItem('duguid-view-mode', 'machine'));
   let release;
   const pending = new Promise(resolve => { release = resolve; });
-  await page.route('**/assets/view-mode.mjs', async route => {
+  await page.route('**/assets/view-mode.mjs?*', async route => {
     await pending;
     await route.continue();
   });
@@ -244,12 +244,23 @@ test('text download failures offer a working way back and can be retried', async
 });
 
 test('Human content stays usable when JavaScript is disabled', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 844 } });
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('#main')).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'View mode' })).toBeHidden();
   await expect(page.getByRole('link', { name: 'Machine-readable index', exact: true })).toBeVisible();
+  const links = page.locator('.site-nav a');
+  await expect(page.locator('.site-nav-toggle')).toBeHidden();
+  await expect(links).toHaveCount(5);
+  await page.locator('.site-identity').focus();
+  for (const link of await links.all()) {
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const box = await link.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
   await context.close();
 });
 
@@ -399,30 +410,86 @@ test('colour theme defaults to pure black regardless of OS preference and switch
   health.assertHealthy();
 });
 
+async function headerLayout(page) {
+  return page.locator('.site-header, .site-identity, .site-nav-toggle, .site-nav a, .theme-mode, .view-mode, #main')
+    .evaluateAll((nodes) => nodes.map((node) => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+}
+
 test('a stored Light Mode choice paints before the view script runs and the switch never shifts the header', async ({ page }, testInfo) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
   let release;
   const pending = new Promise(resolve => { release = resolve; });
-  await page.route('**/assets/view-mode.mjs', async route => {
+  await page.route('**/assets/view-mode.mjs?*', async route => {
     await pending;
     await route.continue();
   });
   await page.goto('/privacy/', { waitUntil: 'commit' });
-  const stableTarget = projectKind(testInfo) === 'mobile'
-    ? page.locator('.site-identity')
-    : page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Tools', exact: true });
+  const mobile = projectKind(testInfo) === 'mobile';
+  const menu = page.locator('.site-nav-toggle');
+  const first = page.locator('.site-nav a').first();
   let before;
   try {
     await expect(page.getByRole('heading', { name: 'Privacy and site use', exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(229, 228, 226)');
-    await expect(page.getByRole('group', { name: 'Colour theme' })).toBeVisible();
-    before = await stableTarget.boundingBox();
+    await expect(page.locator('.theme-mode')).toBeHidden();
+    await expect(page.locator('.view-mode')).toBeHidden();
+    await page.evaluate(() => document.fonts.ready);
+    if (mobile) {
+      await page.locator('.site-identity').focus();
+      await page.keyboard.press('Tab');
+      await expect(menu).toBeFocused();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(first).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeFocused();
+      await expect(first).toBeHidden();
+      await page.keyboard.press('Space');
+      await expect(first).toBeVisible();
+    }
+    before = await headerLayout(page);
   } finally {
     release();
   }
   await expect(page.getByRole('button', { name: 'Light', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  expect(await stableTarget.boundingBox()).toEqual(before);
+  await expect(page.locator('.view-mode')).toBeVisible();
+  expect(await headerLayout(page)).toEqual(before);
+  if (mobile) {
+    await expect(first).toBeVisible();
+    await menu.click();
+    await expect(first).toBeHidden();
+  }
+});
+
+test('another tab can change and clear preferences without reopening Menu or taking focus', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/privacy/');
+  const other = await context.newPage();
+  await other.goto('/privacy/');
+  const menu = page.locator('.site-nav-toggle');
+  const identity = page.locator('.site-identity');
+  await page.bringToFront();
+  await menu.click();
+  await identity.focus();
+  await other.evaluate(() => {
+    localStorage.setItem('duguid-theme', 'light');
+    localStorage.setItem('duguid-view-mode', 'machine');
+  });
+  await expect(page.locator('[data-theme-value="light"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#machine-view')).toBeVisible();
+  await expect(menu).toBeHidden();
+  await expect(identity).toBeFocused();
+  await other.evaluate(() => localStorage.clear());
+  await expect(page.locator('[data-theme-value="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#main')).toBeVisible();
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(identity).toBeFocused();
+  await other.close();
 });
 
 test('Light and Dark switch sits left of Tools, matches View mode height, and fits all widths', async ({ page }) => {
@@ -604,16 +671,32 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
   }
 });
 
-test('partial JS failure keeps mobile primary navigation visible and unclipped when view-mode.mjs fails', async ({ page }) => {
+test('mobile primary navigation remains operable and unclipped when view-mode.mjs fails', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
-  await page.route('**/assets/view-mode.mjs', (route) => route.abort());
   for (const width of [320, 390]) {
+    let abort;
+    const pending = new Promise(resolve => { abort = resolve; });
+    await page.route('**/assets/view-mode.mjs?*', async (route) => {
+      await pending;
+      await route.abort();
+    }, { times: 1 });
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/evidence/');
+    await page.goto('/evidence/', { waitUntil: 'commit' });
+    const menu = page.locator('.site-nav-toggle');
+    let before;
+    try {
+      await expect(page.locator('#main')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      before = await headerLayout(page);
+    } finally {
+      abort();
+    }
+    await page.waitForLoadState('load');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    expect(await page.evaluate(() => document.documentElement.dataset.navReady)).toBeUndefined();
-    expect(await page.evaluate(() => document.documentElement.dataset.navFailed)).toBe('true');
-    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
+    await expect(page.locator('.theme-mode')).toBeHidden();
+    await expect(page.locator('.view-mode')).toBeHidden();
+    expect(await headerLayout(page)).toEqual(before);
+    await menu.press('Enter');
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await expect(nav).toBeVisible();
     const links = nav.locator('a');
@@ -630,6 +713,16 @@ test('partial JS failure keeps mobile primary navigation visible and unclipped w
     }
     expect(await nav.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await links.first().press('Escape');
+    await expect(menu).toBeFocused();
+    await menu.press('Space');
+    await page.setViewportSize({ width: 960, height: 844 });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await page.setViewportSize({ width, height: 844 });
+    await menu.click();
+    await links.first().evaluate((link) => link.addEventListener('click', (event) => event.preventDefault(), { once: true }));
+    await links.first().click();
+    await expect(nav).toBeHidden();
   }
 });
 
@@ -672,6 +765,15 @@ test('IntersectionObserver scroll-spy tracks active sections deterministically w
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await expect(page.locator(`.article-toc a[href="${lastHref}"]`)).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveCount(1);
+
+    for (const hidden of [true, false]) {
+      await page.evaluate(({ href, hidden }) => {
+        document.getElementById(href.slice(1)).hidden = hidden;
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+      }, { href: lastHref, hidden });
+      const expected = hidden ? localLinks.at(-2).href : lastHref;
+      await expect(page.locator('.article-toc a[aria-current="location"]')).toHaveAttribute('href', expected);
+    }
 
     if (route === '/tools/payday-super/') {
       await expect(page.locator('.article-toc a[href="/evaluate/payday-super-evidence/"]')).not.toHaveAttribute('aria-current', 'location');

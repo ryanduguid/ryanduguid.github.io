@@ -3084,7 +3084,7 @@ button.bonus-remove {
     }
   }
 
-  :root[data-theme]:not([data-nav-failed="true"], [data-nav-open="true"]) .site-nav {
+  :root[data-nav-ready="true"] .site-nav-toggle[aria-expanded="false"] + .site-nav {
     display: none;
   }
 
@@ -3516,6 +3516,10 @@ button.bonus-remove {
 .machine-view[hidden],
 .machine-view [hidden] {
   display: none !important;
+}
+
+:root:not([data-controls-ready]) :is(.theme-mode, .view-mode) {
+  visibility: hidden;
 }
 
 @media (min-width: 40.0625rem) {

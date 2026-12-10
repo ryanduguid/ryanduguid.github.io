@@ -102,8 +102,9 @@ export function initTocScrollSpy(toc, win, doc, header) {
   const sync = () => {
     rafId = 0;
     const threshold = measureHeaderThreshold(header);
-    const nextIndex = selectActiveTocTarget(
-      entries.map((entry) => ({ top: entry.target.getBoundingClientRect().top })),
+    const visible = entries.filter((entry) => entry.target.getClientRects().length);
+    const current = selectActiveTocTarget(
+      visible.map((entry) => ({ top: entry.target.getBoundingClientRect().top })),
       {
         scrollY: win.scrollY ?? 0,
         innerHeight: win.innerHeight ?? 0,
@@ -111,6 +112,7 @@ export function initTocScrollSpy(toc, win, doc, header) {
       },
       threshold,
     );
+    const nextIndex = entries.indexOf(visible[current]);
     if (nextIndex !== activeIndex) {
       activeIndex = nextIndex;
       for (const [index, entry] of entries.entries()) {
@@ -204,27 +206,6 @@ function createMachineTextLoader({ win, doc, main, view, canonical }) {
   };
 }
 
-function bindNavControls({ root, header, nav, navToggle, win, isNavOpen, setNavOpen }) {
-  if (!navToggle || !nav) return;
-  navToggle.addEventListener('click', () => { setNavOpen(!isNavOpen()); });
-  nav.addEventListener('click', (event) => {
-    if (isNavOpen() && event.target?.closest?.('a')) setNavOpen(false);
-  });
-  header.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isNavOpen()) {
-      setNavOpen(false);
-      navToggle.focus();
-    }
-  });
-  if (typeof win.matchMedia === 'function') {
-    const tabletOrUp = win.matchMedia('(min-width: 40.0625rem)');
-    if (typeof tabletOrUp.addEventListener === 'function') {
-      tabletOrUp.addEventListener('change', (event) => { if (event.matches) setNavOpen(false); });
-    }
-  }
-  root.dataset.navReady = 'true';
-}
-
 function setupHeaderAndTocs(win, doc, header, root) {
   const tocSpyList = [];
   const hasResizeObserver = typeof win.ResizeObserver === 'function';
@@ -270,7 +251,7 @@ function createThemeSetter(win, state, themeToggle) {
   return setTheme;
 }
 
-function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, setNavOpen, measureHeader, hasResizeObserver }) {
+function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, measureHeader, hasResizeObserver }) {
   let savedHumanScroll = null;
   const setMode = (next, options = {}) => {
     const prevMode = state.mode;
@@ -286,7 +267,7 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
       if (element.inert !== isMachine) element.inert = isMachine;
     }
     if (state.mode === 'machine') {
-      setNavOpen(false);
+      navToggle?.setAttribute('aria-expanded', 'false');
       view.setAttribute('role', 'main');
       // loadText reports its own failures in the error element.
       void loadText();
@@ -294,7 +275,7 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
       view.removeAttribute('role');
     }
     for (const radio of toggle.querySelectorAll('input')) radio.checked = radio.value === state.mode;
-    if (options.syncHeader) measureHeader();
+    if (!hasResizeObserver) measureHeader();
     if (options.userSwitch && prevMode !== state.mode) {
       if (state.mode === 'machine' && savedHumanScroll) {
         win.scrollTo?.({ top: 0, behavior: 'instant' });
@@ -306,7 +287,7 @@ function createModeSetter({ win, state, toggle, view, inactiveRegions, loadText,
   };
 
   toggle.addEventListener('change', (event) => {
-    setMode(event.target.value, { syncHeader: !hasResizeObserver, userSwitch: true });
+    setMode(event.target.value, { userSwitch: true });
     // Only a user switch moves focus; the load and storage paths must not steal it.
     if (state.mode === 'machine') view.focus();
     try { win.localStorage.setItem(VIEW_MODE_KEY, state.mode); } catch { /* Keep the current view usable. */ }
@@ -326,18 +307,12 @@ function setupPageView(win, doc, state) {
   const inactiveRegions = [main, doc.querySelector('.site-footer'), doc.querySelector('.skip-link'), nav, navToggle].filter(Boolean);
   const loadText = createMachineTextLoader({ win, doc, main, view, canonical: doc.querySelector('link[rel="canonical"]')?.href });
   const { hasResizeObserver, measureHeader } = setupHeaderAndTocs(win, doc, header, state.root);
-  let navOpen = false;
-  const setNavOpen = (next) => {
-    navOpen = Boolean(next);
-    if (navOpen) state.root.dataset.navOpen = 'true';
-    else delete state.root.dataset.navOpen;
-    if (navToggle) navToggle.setAttribute('aria-expanded', String(navOpen));
-    if (!hasResizeObserver) measureHeader();
-  };
+  if (!hasResizeObserver && navToggle && typeof win.MutationObserver === 'function') {
+    new win.MutationObserver(measureHeader).observe(navToggle, { attributeFilter: ['aria-expanded'] });
+  }
 
   const setTheme = createThemeSetter(win, state, doc.querySelector('.theme-mode'));
-  const setMode = createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, setNavOpen, measureHeader, hasResizeObserver });
-  bindNavControls({ root: state.root, header, nav, navToggle, win, isNavOpen: () => navOpen, setNavOpen });
+  const setMode = createModeSetter({ win, state, toggle, view, inactiveRegions, loadText, navToggle, measureHeader, hasResizeObserver });
   win.addEventListener('storage', (event) => {
     if (event.key === VIEW_MODE_KEY || event.key === null) setMode(event.newValue);
     if (event.key === THEME_KEY || event.key === null) setTheme(event.newValue);
@@ -345,7 +320,7 @@ function setupPageView(win, doc, state) {
 
   setTheme(state.theme);
   setMode(state.mode);
-  if (!hasResizeObserver) measureHeader();
+  state.root.dataset.controlsReady = 'true';
 }
 
 export function initViewMode(win, doc) {

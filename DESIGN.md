@@ -180,7 +180,9 @@ The page behaves like a public workpaper register.
 
 All colour values live in `assets/tokens.css`. Component CSS consumes semantic tokens only.
 
-Pure-black OLED (`#000000`) is the default on load and when JavaScript is disabled. Native controls use `color-scheme: dark` by default and `color-scheme: light` when Light Mode is chosen via the header switch (`data-theme="light"`). No `prefers-color-scheme` query overrides the default. `theme-boot.mjs` loads without `defer` at the top of the body, before the header, so a stored Light Mode choice is set before any content is parsed and the switch is laid out from the start (no layout shift); `view-mode.mjs` stays deferred and syncs the switch and `theme-color` once the page has parsed. Without JavaScript the switch stays hidden. A script in the body cannot block rendering the way one in the head can, so a cold load on a slow link may show the black canvas for a frame before platinum; moving the script into every page's head would close that gap.
+Pure-black OLED (`#000000`) is the default, including when JavaScript is disabled. Native controls follow the selected `color-scheme`. A stored Light choice sets `data-theme="light"` before the header appears. The browser `prefers-color-scheme` setting does not override the choice. On a slow cold load, the black canvas may appear briefly before `theme-boot.mjs` runs at the top of the body.
+
+The same script makes Menu usable before the header loads. Without that script the links stay expanded. The header reserves space for the theme and view switches until `view-mode.mjs` has set their values, updated `theme-color` and connected the controls. If the module fails, both switches stay hidden and navigation still works.
 
 | Token role | Value | Use | Contrast on canvas |
 | --- | --- | --- | ---: |
