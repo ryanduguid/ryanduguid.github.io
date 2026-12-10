@@ -10,7 +10,9 @@ The cost and take-home pay of the same person as an employee or a contractor, 20
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One person, the same hours, two ways
 
@@ -110,6 +112,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Employee or independent contractor: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/employee-or-independent-contractor
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/

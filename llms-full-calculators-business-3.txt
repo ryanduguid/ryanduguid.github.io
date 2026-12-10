@@ -18,7 +18,9 @@ A loan fringe benefit’s taxable value: interest at 8.27% less interest accrued
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 FBT loan inputs for the FBT year 1 April 2026 to 31 March 2027
 
@@ -70,6 +72,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00009
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
@@ -90,7 +93,9 @@ Meal entertainment’s taxable value for the FBT year ending 31 March 2027, by t
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for the FBT year ending 31 March 2027
 
@@ -145,6 +150,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00015
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
@@ -165,7 +171,9 @@ An employer’s FBT return from its benefits: items 14 to 23, the rebate and cap
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 FBT return inputs
 
@@ -340,6 +348,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -356,7 +365,9 @@ A property fringe benefit’s taxable value by the in-house or external rules, t
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one property fringe benefit, FBT year ending 31 March 2027
 
@@ -414,6 +425,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00018
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
@@ -434,7 +446,9 @@ Whether a vehicle is a car, and what follows for the car limit, the GST credit, 
 
 Published 16 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Vehicle classifier inputs
 
@@ -505,6 +519,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
@@ -524,7 +539,9 @@ The ATO’s risk zone for a professional firm profit allocation, after both gate
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 risk assessment inputs for one IPP and one year
 
@@ -577,6 +594,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - PCG 2021/4 allocation calculator: https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
@@ -596,7 +614,9 @@ Each recipient’s tax on a professional firm’s profit, the effective tax rate
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 allocation inputs for one IPP, up to 5 associates and one income year
 
@@ -661,6 +681,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
@@ -680,7 +701,9 @@ What a tax debt costs by equal instalments, against paying it now, with GIC comp
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 GIC payment plan inputs
 
@@ -735,6 +758,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
@@ -754,7 +778,9 @@ GIC, SIC, penalties and credit interest.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 ATO interest or penalty
 
@@ -815,6 +841,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - General interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/

@@ -10,7 +10,9 @@ Annual and monthly cost of a staff member from wages, the supplied super amount 
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Staff cost inputs
 
@@ -56,6 +58,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - Staff cost checklist: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

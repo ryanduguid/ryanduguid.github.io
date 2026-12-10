@@ -18,7 +18,9 @@ How a forgiven commercial debt reduces a debtor’s tax losses, capital losses, 
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One debtor, one forgiveness income year
 
@@ -106,6 +108,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -122,7 +125,9 @@ Consequences of marriage breakdown, small business or wholly-owned company CGT r
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-01 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One CGT roll-over in 2020-21 to 2026-27
 
@@ -204,6 +209,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
@@ -224,7 +230,9 @@ Reconcile a company’s accounting profit to taxable income.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-01 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The company’s profit, differences and losses
 
@@ -282,6 +290,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -298,7 +307,9 @@ Spread a sufficiently certain TOFA gain or loss under Division 230.
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The arrangement and its benefits
 
@@ -375,6 +386,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -391,7 +403,9 @@ Whether a traveller can claim back the GST and wine tax on goods taken out of Au
 
 Published 29 November 2026. Last checked 29 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-29 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A traveller’s claim
 
@@ -461,6 +475,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -477,7 +492,9 @@ The early stage investor tax offset on shares in an early stage innovation compa
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One investor’s new shares in one company
 
@@ -551,6 +568,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -567,7 +585,9 @@ Shares of a discretionary trust’s net income.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The trust’s income for the year Other income
 
@@ -660,6 +680,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -676,7 +697,9 @@ An AASB 112 tax effect worksheet for a company, 2020-21 to 2026-27.
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One company’s tax effect worksheet for an income year Profit, taxable income and offsets
 
@@ -778,4 +801,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

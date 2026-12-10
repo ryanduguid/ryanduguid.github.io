@@ -10,7 +10,9 @@ The tax offset on back pay received as a lump sum, for 2024-25 to 2026-27.
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Lump sum payments in arrears received in one income year
 
@@ -77,6 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Bonus withholding calculator: https://duguid.com.au/tools/individual-tax/bonus-withholding/

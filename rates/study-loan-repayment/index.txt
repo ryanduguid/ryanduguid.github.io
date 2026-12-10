@@ -14,6 +14,8 @@ From 2025-26 the rates apply only to repayment income above each threshold, unti
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
 
+Last verified 2026-11-14 Sources & method
+
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
 
 Interactive chart loads from the published table below.
@@ -100,6 +102,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download the table as CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
 - study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/

@@ -18,7 +18,9 @@ Pay a company owner by salary, dividends or both, and see what is kept after tax
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Salary against dividends inputs for one owner
 
@@ -76,6 +78,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 293 calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -99,7 +102,9 @@ Put one business profit through a sole trader and through a company, and compare
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Sole trader against company inputs for one owner
 
@@ -154,6 +159,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - PSI rules checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/
@@ -175,7 +181,9 @@ Section 40-880 deductions: a fifth a year or at once, 2020-21 to 2027-28.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Deductions for an income year Item 1
 
@@ -269,6 +277,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -285,7 +294,9 @@ A complying SMSF’s income tax calculation statement, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A complying SMSF’s item 13 for one income year
 
@@ -340,6 +351,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -356,7 +368,9 @@ Allocate SMSF net earnings and tax by daily weighted member balance.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-01 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Fund totals, accounts and transactions
 
@@ -406,6 +420,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -422,7 +437,9 @@ The change in value of trading stock and the simplified rules, 2020-21 to 2026-2
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One entity’s trading stock for an income year
 
@@ -481,6 +498,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -497,7 +515,9 @@ When a prepaid amount is deductible, for expenditure incurred 2020-21 to 2026-27
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One prepaid amount and when it is deductible
 
@@ -552,6 +572,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -568,7 +589,9 @@ Excise duty on beer and spirits entered from 1 July 2022, with the manufacturer 
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Alcohol excise for one financial year
 
@@ -625,6 +648,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -641,7 +665,9 @@ An AASB 15 schedule of revenue, contract liability and contract asset at each pe
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One performance obligation
 
@@ -717,6 +743,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -733,7 +760,9 @@ An AASB 136 impairment test: value in use, recoverable amount and the loss alloc
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One asset or cash-generating unit
 
@@ -797,4 +826,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

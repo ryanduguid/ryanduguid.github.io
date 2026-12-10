@@ -10,7 +10,9 @@ Pay a company owner by salary, dividends or both, and see what is kept after tax
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Salary against dividends inputs for one owner
 
@@ -68,6 +70,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 293 calculator: https://duguid.com.au/tools/individual-tax/division-293/
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Division 7A calculator: https://duguid.com.au/tools/business-calculators/div7a/

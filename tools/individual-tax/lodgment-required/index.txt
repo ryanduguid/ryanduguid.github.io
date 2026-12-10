@@ -10,7 +10,9 @@ Whether you must lodge a tax return for 2020-21 to 2025-26 under that year’s i
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Your income year and income
 
@@ -72,5 +74,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

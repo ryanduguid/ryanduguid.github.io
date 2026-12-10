@@ -10,7 +10,9 @@ Required hourly rate before GST from annual costs, target profit and billable ho
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Hourly pricing inputs
 
@@ -54,6 +56,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Fixed fee pricing calculator: https://duguid.com.au/tools/business-calculators/fixed-fee/

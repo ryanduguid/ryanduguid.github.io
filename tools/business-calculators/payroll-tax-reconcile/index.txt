@@ -10,7 +10,9 @@ Reconcile 2026-27 payroll tax paid on periodic returns against each state or ter
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Annual wages and periodic tax paid (2026-27)
 
@@ -80,6 +82,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

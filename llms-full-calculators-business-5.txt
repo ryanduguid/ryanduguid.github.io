@@ -18,7 +18,9 @@ The cost and take-home pay of the same person as an employee or a contractor, 20
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One person, the same hours, two ways
 
@@ -118,6 +120,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Employee or independent contractor: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/employee-or-independent-contractor
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
@@ -138,7 +141,9 @@ The ATO’s endorsement review worksheets, answered online, with the provision b
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The ATO’s review worksheet
 
@@ -194,6 +199,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ABN Lookup deductible gift recipient listing: https://abr.business.gov.au/Tools/DgrListing
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
@@ -211,7 +217,9 @@ Whether an ABN or ACN passes its published check digit test. Format only: nothin
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One number to check
 
@@ -262,6 +270,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ABN Lookup: https://abr.business.gov.au
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
@@ -279,7 +288,9 @@ Weekly closing cash from opening cash, receipts and payments, with one delayed r
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 13-week cash forecast inputs
 
@@ -358,6 +369,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - business.gov.au: cash flow: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement
 - Lumbridge cash flow case: https://duguid.com.au/examples/profit-vs-cash-flow/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -378,7 +390,9 @@ The last day to object to an income tax or FBT assessment, an amended assessment
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Objection deadline inputs
 
@@ -434,6 +448,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - Business days calculator: https://duguid.com.au/tools/business-calculators/business-days/
@@ -453,7 +468,9 @@ One quarter’s PAYG instalment by the instalment amount or the instalment rate,
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 PAYG instalment inputs for one quarter
 
@@ -513,6 +530,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -532,7 +550,9 @@ The components of a super lump sum and the most income tax each part can bear.
 
 Published 22 November 2026. Last checked 23 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-23 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One super lump sum from a complying fund
 
@@ -632,6 +652,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -652,7 +673,9 @@ The tax-free part of a genuine redundancy payment and the amount to withhold fro
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one life benefit ETP paid in 2026-27
 
@@ -707,6 +730,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Schedule 11: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-11-tax-table-for-employment-termination-payments
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Unused leave on termination: https://duguid.com.au/tools/business-calculators/unused-leave/
@@ -727,7 +751,9 @@ Duty on registering one passenger vehicle in any state or territory, for 2026-27
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One passenger vehicle’s registration duty
 
@@ -786,6 +812,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -802,7 +829,9 @@ Duty on one general insurance premium in any state or territory, for 2026-27.
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Duty on one general insurance premium
 
@@ -851,6 +880,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -867,7 +897,9 @@ Vacant residential land tax, the commercial and industrial property tax and wind
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One Victorian tax on land
 
@@ -922,4 +954,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

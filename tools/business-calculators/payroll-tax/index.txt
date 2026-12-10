@@ -10,7 +10,9 @@ One employer’s annual payroll tax for 2026-27 in any Australian state or terri
 
 Published 17 November 2026. Last checked 20 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-20 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Payroll tax inputs for 2026-27
 
@@ -79,6 +81,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - data file: https://duguid.com.au/tools/business-calculators/payroll-tax/payroll-tax-rates.csv
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/

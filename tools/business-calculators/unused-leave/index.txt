@@ -10,7 +10,9 @@ Schedule 7 withholding and the lump sum A, B and type U amounts for unused leave
 
 Published 19 November 2026. Last checked 4 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-04 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Unused leave paid to one employee on termination
 
@@ -83,6 +85,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Schedule 7: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-7-tax-table-for-unused-leave-payments-on-termination-of-employment

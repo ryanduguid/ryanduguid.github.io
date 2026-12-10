@@ -14,6 +14,8 @@ These are the general scales only, before any concession, exemption, first home 
 
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
 
+Last verified 2026-11-15 Sources & method
+
 Read on 15 November 2026 from Revenue NSW, the State Revenue Office Victoria, the Queensland Revenue Office, the Western Australian Department of Treasury and Finance, RevenueSA, the State Revenue Office Tasmania, the ACT duty determination DI2026-155 and the Northern Territory Stamp Duty Act 1978. Each table names its source.
 
 ## Scales by state and territory
@@ -155,6 +157,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Revenue NSW, How to calculate transfer duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - State Revenue Office Victoria, non-principal place of residence current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates

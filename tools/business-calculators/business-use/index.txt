@@ -10,7 +10,9 @@ Apportion an eligible cost by its business use share. It does not decide deducti
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Business use share inputs
 
@@ -57,6 +59,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

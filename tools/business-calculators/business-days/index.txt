@@ -10,7 +10,9 @@ Business days between 2 dates, or the date a number of business days after or be
 
 Published 18 November 2026. Last checked 6 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-06 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Business days inputs, 2026 and 2027
 
@@ -68,6 +70,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/

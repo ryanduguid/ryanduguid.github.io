@@ -10,7 +10,9 @@ The Commonwealth’s Help to Buy contribution and the entry conditions for an ap
 
 Published 29 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The purchase and the applicants
 
@@ -90,4 +92,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

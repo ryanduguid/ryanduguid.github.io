@@ -10,7 +10,9 @@ Monthly or periodic 2026-27 payroll tax payable in any Australian state or terri
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Monthly return wages and state
 
@@ -81,6 +83,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

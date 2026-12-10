@@ -18,7 +18,9 @@ Whether the margin scheme can apply to a sale of land, a stratum unit or a long-
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 GST margin scheme inputs for one sale of real property
 
@@ -108,6 +110,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
@@ -127,7 +130,9 @@ One fortnight’s age pension under the income and assets tests, at the rates in
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The person, their income and their assets
 
@@ -213,6 +218,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -229,7 +235,9 @@ One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rate
 
 Published 2 December 2026. Last checked 4 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-04 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The person, their income and their partner
 
@@ -303,6 +311,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
@@ -322,7 +331,9 @@ One fortnight’s rent assistance without dependent children under Part 3.7 of t
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The person and their rent
 
@@ -385,6 +396,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -401,7 +413,9 @@ Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under S
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Family details
 
@@ -471,6 +485,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -487,7 +502,9 @@ Six GST adjustments and tests, condition by condition, 2020-21 to 2026-27.
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One GST adjustment or test for a tax period
 
@@ -561,6 +578,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -577,7 +595,9 @@ A food retailer’s GST-free sales and purchases for one tax period.
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Tax period starts Tax period ends
 
@@ -645,6 +665,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -661,7 +682,9 @@ A printable tax invoice, checked against the GST Act, made in your browser.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One tax invoice, made and checked in this browser
 
@@ -767,5 +790,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ABN Lookup: https://abr.business.gov.au/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

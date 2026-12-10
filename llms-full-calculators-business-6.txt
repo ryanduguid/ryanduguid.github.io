@@ -18,7 +18,9 @@ Land tax for a year in each Australian state and territory that levies it, at th
 
 Published 16 November 2026. Last checked 16 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-16 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Land tax inputs
 
@@ -111,6 +113,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - New South Wales land tax exemptions and concessions: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/exemptions-and-concessions
 - exemptions from surcharge land tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/surcharge-land-tax
@@ -143,7 +146,9 @@ General transfer (stamp) duty on a residential purchase in any Australian state 
 
 Published 15 November 2026. Last checked 16 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-16 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Transfer duty inputs
 
@@ -249,6 +254,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - New South Wales: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
@@ -276,7 +282,9 @@ The first home owner grant in each Australian state and territory for a new home
 
 Published 22 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Grant inputs
 
@@ -400,6 +408,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
@@ -420,7 +429,9 @@ The Commonwealth’s Help to Buy contribution and the entry conditions for an ap
 
 Published 29 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The purchase and the applicants
 
@@ -500,6 +511,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -516,7 +528,9 @@ Test a loan against the price cap, loan-to-value ratio and borrower rules for a 
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The property, loan and borrowers
 
@@ -594,6 +608,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/
@@ -613,7 +628,9 @@ One employer’s annual payroll tax for 2026-27 in any Australian state or terri
 
 Published 17 November 2026. Last checked 20 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-20 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Payroll tax inputs for 2026-27
 
@@ -682,6 +699,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - data file: https://duguid.com.au/tools/business-calculators/payroll-tax/payroll-tax-rates.csv
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/

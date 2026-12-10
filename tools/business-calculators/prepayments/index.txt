@@ -10,7 +10,9 @@ When a prepaid amount is deductible, for expenditure incurred 2020-21 to 2026-27
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One prepaid amount and when it is deductible
 
@@ -65,4 +67,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

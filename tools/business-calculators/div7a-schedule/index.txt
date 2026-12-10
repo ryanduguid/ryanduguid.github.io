@@ -10,7 +10,9 @@ A complying Division 7A loan year by year: each minimum yearly repayment, the in
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Division 7A loan schedule inputs
 
@@ -79,6 +81,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool

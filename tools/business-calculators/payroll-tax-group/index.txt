@@ -10,7 +10,9 @@ Which businesses form a payroll tax group, and the single deduction the group sh
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A payroll tax group for 2026-27, wages paid all year Person A Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
 
@@ -108,5 +110,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

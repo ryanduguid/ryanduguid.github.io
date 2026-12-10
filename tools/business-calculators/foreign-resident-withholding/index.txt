@@ -10,7 +10,9 @@ What a purchaser pays the ATO at settlement, 1 July 2017 to 30 June 2027.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Foreign resident capital gains withholding on one purchase
 
@@ -89,4 +91,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

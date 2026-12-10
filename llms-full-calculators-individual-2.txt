@@ -18,7 +18,9 @@ The 6 income measures one resident's tax return feeds, for 2024-25 to 2026-27.
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Income test amounts for one income year
 
@@ -82,6 +84,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - When you must repay your loan: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/when-must-you-repay-your-loan
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
@@ -102,7 +105,9 @@ Your super balance at retirement from 2026-27, in future dollars and today’s d
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Super projection inputs, from 2026-27 to retirement
 
@@ -182,6 +187,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
@@ -201,7 +207,9 @@ Co-contribution, LISTO and spouse offset for 2020-21 to 2026-27.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Amounts for one income year
 
@@ -289,6 +297,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - Concessional catch-up calculator: https://duguid.com.au/tools/individual-tax/concessional-catch-up/
@@ -308,7 +317,9 @@ Your transfer balance account and excess tax from 2017-18, and excess contributi
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Your transfer balance account or excess contributions
 
@@ -394,6 +405,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -410,7 +422,9 @@ The minimum annual payment from an account-based pension for 2024-25 to 2027-28,
 
 Published 24 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 An account-based pension for one income year
 
@@ -462,6 +476,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -478,7 +493,9 @@ Whether you must lodge a tax return for 2020-21 to 2025-26 under that year’s i
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Your income year and income
 
@@ -540,6 +557,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
@@ -557,7 +575,9 @@ Count your days in Australia in an income year from 2020-21 to 2026-27 and check
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Your days in Australia in one income year
 
@@ -614,6 +634,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
@@ -631,7 +652,9 @@ Work the defined benefit income cap for 2017-18 to 2026-27 and what is assessabl
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Defined benefit income for one income year
 
@@ -683,6 +706,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -699,7 +723,9 @@ The undeducted purchase price of a foreign pension or annuity, excluded each yea
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A foreign pension or annuity for one income year
 
@@ -763,6 +789,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -779,7 +806,9 @@ Check whether a scholarship or bursary is exempt income, 2017-18 to 2026-27.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One scholarship or educational payment Are you a full-time student at a school, college or university? Yes No
 
@@ -834,6 +863,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -850,7 +880,9 @@ The crystallised segment of a super interest at 30 June 2007.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A super interest just before 1 July 2007
 
@@ -899,6 +931,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 
 ---
@@ -915,7 +948,9 @@ Your HELP debt after indexation on 1 June, 2020 to 2026.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Your HELP debt for one indexation day
 
@@ -969,4 +1004,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/

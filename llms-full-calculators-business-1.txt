@@ -293,7 +293,9 @@ Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 GST inputs
 
@@ -340,6 +342,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - ATO: How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
 - A New Tax System (Goods and Services Tax) Act 1999: https://www.legislation.gov.au/C2004A00446/latest/text
 - Moneysmart GST calculator: https://moneysmart.gov.au/work-and-tax/gst-calculator
@@ -362,7 +365,9 @@ Apportion an eligible cost by its business use share. It does not decide deducti
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Business use share inputs
 
@@ -409,6 +414,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -429,7 +435,9 @@ Gross profit, margin and markup from sales and direct cost, on a consistent GST 
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Margin and markup inputs
 
@@ -476,6 +484,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -497,7 +506,9 @@ Whole units and sales required to cover fixed costs from price and variable cost
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Break-even sales inputs
 
@@ -543,6 +554,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: break-even and profit: https://www.business.qld.gov.au/running-business/finance/essentials/break-even-profit
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
@@ -563,7 +575,9 @@ Required hourly rate before GST from annual costs, target profit and billable ho
 
 Published 20 September 2026. Last checked 13 November 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-13 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Hourly pricing inputs
 
@@ -607,6 +621,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Business Queensland: pricing products and services: https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/pricing-products-services
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Fixed fee pricing calculator: https://duguid.com.au/tools/business-calculators/fixed-fee/
@@ -627,7 +642,9 @@ A fixed fee from estimated hours at a rate or a cost and margin, with GST, month
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-15 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Fixed fee pricing inputs
 
@@ -677,6 +694,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Margin and markup calculator: https://duguid.com.au/tools/business-calculators/margin/
@@ -696,7 +714,9 @@ Actual minus budget, the percentage of absolute budget and whether the differenc
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Budget variance inputs
 
@@ -747,6 +767,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Budget explanation checklist: https://duguid.com.au/tools/accounting-questions/management-reporting/#q75
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -768,7 +789,9 @@ A loan payment by payment, weekly to yearly, in arrears or in advance, with an o
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Loan repayment schedule inputs
 
@@ -839,6 +862,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - car limit: https://duguid.com.au/rates/car-limit/
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
@@ -861,7 +885,9 @@ Interest by income year and a journal for each payment, weekly to yearly, with t
 
 Published 18 November 2026. Last checked 18 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-18 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Hire purchase and chattel mortgage inputs
 
@@ -916,6 +942,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
@@ -936,7 +963,9 @@ Lease liability and right-of-use asset by income year, beside hire purchase and 
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 AASB 16 lease inputs
 
@@ -998,6 +1027,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/

@@ -10,7 +10,9 @@ A loan payment by payment, weekly to yearly, in arrears or in advance, with an o
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Loan repayment schedule inputs
 
@@ -81,6 +83,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - car limit: https://duguid.com.au/rates/car-limit/
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57

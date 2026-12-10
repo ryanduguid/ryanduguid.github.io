@@ -10,7 +10,9 @@ Vacant residential land tax, the commercial and industrial property tax and wind
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One Victorian tax on land
 
@@ -65,4 +67,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

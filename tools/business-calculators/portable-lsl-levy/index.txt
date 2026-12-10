@@ -10,7 +10,9 @@ The levy an employer or project owner pays to a state or territory portable long
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One return or one project
 
@@ -62,5 +64,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

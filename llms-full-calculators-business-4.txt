@@ -18,7 +18,9 @@ One person’s Division 296 tax on superannuation earnings for 2026-27, above $3
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Division 296 inputs for one person and the 2026-27 income year
 
@@ -73,6 +75,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
@@ -92,7 +95,9 @@ A complying Division 7A loan year by year: each minimum yearly repayment, the in
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-17 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Division 7A loan schedule inputs
 
@@ -161,6 +166,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
@@ -181,7 +187,9 @@ Which Division 152 CGT concessions are open for one capital gain.
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One capital gain: a sale contract from 1 July 2020 to 30 June 2027
 
@@ -287,6 +295,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
@@ -306,7 +315,9 @@ Whether the personal services income rules apply, step by step through Divisions
 
 Published 17 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-22 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 PSI inputs for one individual and one income year
 
@@ -394,6 +405,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
@@ -413,7 +425,9 @@ Gross pay and super guarantee from the rates you enter.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One pay period at the rates you enter
 
@@ -488,6 +502,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
@@ -507,7 +522,9 @@ Annual and monthly cost of a staff member from wages, the supplied super amount 
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Staff cost inputs
 
@@ -553,6 +570,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - Staff cost checklist: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -573,7 +591,9 @@ Consolidate a parent and its subsidiary under AASB 10, with each elimination jou
 
 Published 30 November 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-01 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 The group’s trial balances
 
@@ -643,6 +663,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -659,7 +680,9 @@ Withholding from dividends, interest and royalties paid to foreign residents.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-27 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Withholding from one payment to a foreign resident
 
@@ -711,4 +734,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

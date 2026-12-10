@@ -22,6 +22,8 @@ These are the ATO’s rates for someone who was an Australian resident for tax p
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026. Source checked 17 November 2026 for the 2026-27 Medicare levy thresholds.
 
+Last verified 2026-11-17 Sources & method
+
 Read on 14 November 2026 from the ATO’s Tax rates: Australian resident page (last updated 13 August 2026), its Medicare levy reduction for low-income earners page (last updated 30 June 2026) and its myTax Medicare levy reduction or exemption instructions for 2020-21 to 2024-25. The 2026-27 Medicare levy thresholds were read from the Medicare Levy Act 1986 on 17 November 2026.
 
 Interactive chart loads from the published table below.
@@ -118,6 +120,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Tax rates: Australian resident: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - Medicare Levy Act 1986: https://www.legislation.gov.au/C2004A03351/latest/text
@@ -146,6 +149,8 @@ $69,528 for 2026-27. No compulsory repayment is due on repayment income up to th
 From 2025-26 the rates apply only to repayment income above each threshold, until repayment income reaches the top threshold, when the repayment is 10% of all of it. For 2024-25 and earlier one rate applied to the whole repayment income. The same thresholds cover HELP, VET Student Loans, SFSS, Student Start-up Loans, ABSTUDY SSL and Australian Apprenticeship Support Loans.
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
+
+Last verified 2026-11-14 Sources & method
 
 Read on 14 November 2026 from the ATO’s Study and training loan repayment thresholds and rates page (Tables 1 to 7, last updated 30 June 2026).
 
@@ -233,6 +238,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Study and training loan repayment thresholds and rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download the table as CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
 - study loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
@@ -258,6 +264,8 @@ $362 a week. For a payee who claims the tax-free threshold (scale 2), the ATO gi
 Schedule 1 applies to payments made from 1 July 2026. Withholding is y = ax − b, where x is the whole dollars of weekly earnings plus 99 cents and a and b come from the row whose range holds x. The result is rounded to the nearest dollar, with 50 cents rounding up.
 
 Published 14 November 2026. Last reviewed 23 November 2026. Source checked 14 November 2026.
+
+Last verified 2026-11-14 Sources & method
 
 Read on 14 November 2026 from the ATO’s Schedule 1 coefficients page and its About this schedule (applies to payments made from 1 July 2026), Using a formula, Working out the weekly earnings and Withholding amounts sample data pages (each published 17 June 2026). The sample data shows nil scale 2 withholding on weekly earnings of $361.
 
@@ -334,6 +342,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Schedule 1 coefficients: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments
 - About this schedule: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/about-this-schedule
 - Using a formula: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula
@@ -364,6 +373,8 @@ Source: https://duguid.com.au/rates/general-interest-charge/
 The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
+
+Last verified 2026-11-15 Sources & method
 
 Read on 15 November 2026 from the ATO’s General interest charge (GIC) rates page (last updated 4 September 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read the same day.
 
@@ -532,6 +543,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
@@ -559,6 +571,8 @@ Source: https://duguid.com.au/rates/transfer-duty/
 These are the general scales only, before any concession, exemption, first home buyer scheme or foreign purchaser surcharge. Each revenue office decides what is dutiable and the dutiable value.
 
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
+
+Last verified 2026-11-15 Sources & method
 
 Read on 15 November 2026 from Revenue NSW, the State Revenue Office Victoria, the Queensland Revenue Office, the Western Australian Department of Treasury and Finance, RevenueSA, the State Revenue Office Tasmania, the ACT duty determination DI2026-155 and the Northern Territory Stamp Duty Act 1978. Each table names its source.
 
@@ -701,6 +715,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - Revenue NSW, How to calculate transfer duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - State Revenue Office Victoria, non-principal place of residence current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates

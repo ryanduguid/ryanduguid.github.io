@@ -18,7 +18,9 @@ Which businesses form a payroll tax group, and the single deduction the group sh
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-30 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 A payroll tax group for 2026-27, wages paid all year Person A Taxable wages in the state or territory (AUD) Taxable wages in other states and territories (AUD) Carries on a businessNot stated Yes No
 
@@ -116,6 +118,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
@@ -133,7 +136,9 @@ Monthly or periodic 2026-27 payroll tax payable in any Australian state or terri
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Monthly return wages and state
 
@@ -204,6 +209,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -222,7 +228,9 @@ Reconcile 2026-27 payroll tax paid on periodic returns against each state or ter
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-02 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Annual wages and periodic tax paid (2026-27)
 
@@ -292,6 +300,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -311,7 +320,9 @@ Payday Super due dates in business days, and the super guarantee charge for one 
 
 Published 18 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-19 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Super guarantee charge inputs for one employee
 
@@ -394,6 +405,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
@@ -415,7 +427,9 @@ How much sooner super guarantee leaves the business under Payday Super than unde
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Super guarantee cash timing for one quarter of 2026-27
 
@@ -477,6 +491,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -495,7 +510,9 @@ Long service leave under the Act of any Australian state or territory: the leave
 
 Published 19 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-24 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Long service leave inputs for one employee
 
@@ -585,6 +602,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - termination payment calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - black coal mining industry: https://duguid.com.au/tools/coal-lsl-levy/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
@@ -605,7 +623,9 @@ Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-26 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Leave at one reporting date Line 1
 
@@ -701,5 +721,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

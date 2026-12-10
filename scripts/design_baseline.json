@@ -615,6 +615,7 @@
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/F2026L00785/asmade",
       "https://www.legislation.gov.au/F2024L00697/asmade",
       "#rate-by-income-year",
@@ -632,6 +633,7 @@
       "/about/"
     ],
     "rates/div7a-benchmark-rate/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/C1936A00027/latest/text",
       "https://www.rba.gov.au/statistics/tables/",
       "https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate",
@@ -651,6 +653,7 @@
       "/about/"
     ],
     "rates/super-guarantee/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
       "https://www.legislation.gov.au/C2025A00057/asmade",
       "https://www.legislation.gov.au/C2004A04402/latest/text",
@@ -672,9 +675,9 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "4e27d01b054ee8c85d56462c985ac8e052af5a34d4176d4420e9afbd22a0de76",
-    "rates/div7a-benchmark-rate/index.html": "0b756a67377c670ac020292cad79782df530fe3770c12bfbf74147983aec86ab",
-    "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
+    "rates/cents-per-kilometre/index.html": "bf9450acaa8400f48a4605ae0f591d3071a51026554e62e1b7207d6029289acb",
+    "rates/div7a-benchmark-rate/index.html": "0496fbf606d827bf84297a3c192e426ad62e5a899ca577bc148f7fbaf07fbe23",
+    "rates/super-guarantee/index.html": "da767836f5edee27a6fc9ba6d74715db383d4b1328cef0c3888807ad712ed1fa"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7873,

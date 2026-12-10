@@ -10,7 +10,9 @@ The components of a super lump sum and the most income tax each part can bear.
 
 Published 22 November 2026. Last checked 23 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-23 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One super lump sum from a complying fund
 
@@ -110,6 +112,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - redundancy and ETP withholding calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

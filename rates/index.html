@@ -206,9 +206,13 @@
         </div>
       </div>
       <div class="site-shell rates-notes">
-        <p class="byline">Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s <code>checked_at</code>; last reviewed is this page’s editorial check.</p>
-        <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: <code>source_url</code> and <code>checked_at</code> in the 11 enacted rate CSVs, and <code>ato_measure_url</code>, <code>status_source_url</code>, <code>stage_source_url</code> and <code>checked_at</code> in the announced-measures CSV.</p>
-        <p class="field-note"><a href="/rates/rates.json">All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="/licence/">Ryan Duguid Public Attribution Licence 1.0</a> (<a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">plain text</a>).</p>
+        <div class="rates-notes__grid">
+          <p class="byline">Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s <code>checked_at</code>; last reviewed is this page’s editorial check.</p>
+          <div>
+            <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: <code>source_url</code> and <code>checked_at</code> in the 11 enacted rate CSVs, and <code>ato_measure_url</code>, <code>status_source_url</code>, <code>stage_source_url</code> and <code>checked_at</code> in the announced-measures CSV.</p>
+            <p class="field-note"><a href="/rates/rates.json">All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="/licence/">Ryan Duguid Public Attribution Licence 1.0</a> (<a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">plain text</a>).</p>
+          </div>
+        </div>
         <h2>Use these tables in Excel</h2>
         <details id="excel">
           <summary>Show the Power Query steps</summary>

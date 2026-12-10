@@ -22,6 +22,8 @@ The questions are grouped by topic, not ranked by search volume. Tax guidance mu
 
 Editorial review: 11 September 2026. Last reviewed 26 September 2026.
 
+01 · Getting started
+
 ## Tax returns
 
 Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared.
@@ -82,6 +84,8 @@ Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account
 9. Why does my BAS GST figure differ from the GST balance in Xero?
 10. How do I correct a mistake in a BAS I have already lodged?
 
+02 · Safety, privacy and TPB governance
+
 ## Payroll and super
 
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026.
@@ -112,6 +116,23 @@ Reviewed 11 September 2026. Use the same reporting date and accounting basis for
 9. Why do my aged receivables or payables differ from the general ledger?
 10. What should I reconcile and check before closing the month or financial year?
 
+## Companies and trusts
+
+Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods.
+
+1. Does my company qualify for the lower company tax rate?
+2. How should I record money paid to a director as wages, dividends or a loan?
+3. Does taking money out of my company create a Division 7A problem?
+4. How do I calculate the minimum yearly repayment on a complying Division 7A loan?
+5. Which payments count as repayments of a Division 7A loan?
+6. What must a family trust document before distributing income at year-end?
+7. How do dividends and franking credits affect my tax return?
+8. Does providing a company car or paying an employee’s private expenses create FBT?
+9. What information do I need to prepare an ATO payment plan proposal?
+10. Could my related businesses be grouped together for NSW payroll tax?
+
+03 · Scope and limits
+
 ## Cash flow
 
 Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks.
@@ -141,21 +162,6 @@ Reviewed 11 September 2026. Compare the same reporting period and basis; histori
 8. How do I value and report work in progress and unbilled work?
 9. Why has my gross margin fallen even though sales have increased?
 10. How do I turn Xero data into a useful Excel or Power BI management dashboard?
-
-## Companies and trusts
-
-Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods.
-
-1. Does my company qualify for the lower company tax rate?
-2. How should I record money paid to a director as wages, dividends or a loan?
-3. Does taking money out of my company create a Division 7A problem?
-4. How do I calculate the minimum yearly repayment on a complying Division 7A loan?
-5. Which payments count as repayments of a Division 7A loan?
-6. What must a family trust document before distributing income at year-end?
-7. How do dividends and franking credits affect my tax return?
-8. Does providing a company car or paying an employee’s private expenses create FBT?
-9. What information do I need to prepare an ATO payment plan proposal?
-10. Could my related businesses be grouped together for NSW payroll tax?
 
 ## Investments and NSW
 
@@ -244,6 +250,17 @@ The linked repositories have different scopes and supported periods. A preparati
 - Should a purchase be recorded as an asset or an expense?: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q58
 - Why do my aged receivables or payables differ from the general ledger?: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q59
 - What should I reconcile and check before closing the month or financial year?: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q60
+- Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Does my company qualify for the lower company tax rate?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q81
+- How should I record money paid to a director as wages, dividends or a loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q82
+- Does taking money out of my company create a Division 7A problem?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q83
+- How do I calculate the minimum yearly repayment on a complying Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q84
+- Which payments count as repayments of a Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q85
+- What must a family trust document before distributing income at year-end?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q86
+- How do dividends and franking credits affect my tax return?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q87
+- Does providing a company car or paying an employee’s private expenses create FBT?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q88
+- What information do I need to prepare an ATO payment plan proposal?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q89
+- Could my related businesses be grouped together for NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
 - Cash flow: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - How do I build a 13-week cash flow forecast?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q61
 - Why is my business profitable but short of cash?: https://duguid.com.au/tools/accounting-questions/cash-flow/#q62
@@ -266,17 +283,6 @@ The linked repositories have different scopes and supported periods. A preparati
 - How do I value and report work in progress and unbilled work?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q78
 - Why has my gross margin fallen even though sales have increased?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q79
 - How do I turn Xero data into a useful Excel or Power BI management dashboard?: https://duguid.com.au/tools/accounting-questions/management-reporting/#q80
-- Companies and trusts: https://duguid.com.au/tools/accounting-questions/company-compliance/
-- Does my company qualify for the lower company tax rate?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q81
-- How should I record money paid to a director as wages, dividends or a loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q82
-- Does taking money out of my company create a Division 7A problem?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q83
-- How do I calculate the minimum yearly repayment on a complying Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q84
-- Which payments count as repayments of a Division 7A loan?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q85
-- What must a family trust document before distributing income at year-end?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q86
-- How do dividends and franking credits affect my tax return?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q87
-- Does providing a company car or paying an employee’s private expenses create FBT?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q88
-- What information do I need to prepare an ATO payment plan proposal?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q89
-- Could my related businesses be grouped together for NSW payroll tax?: https://duguid.com.au/tools/accounting-questions/company-compliance/#q90
 - Investments and NSW: https://duguid.com.au/tools/accounting-questions/investments-local/
 - Which expenses can I claim for a rental property?: https://duguid.com.au/tools/accounting-questions/investments-local/#q91
 - Is work on my rental property a repair, an improvement or a depreciating asset?: https://duguid.com.au/tools/accounting-questions/investments-local/#q92

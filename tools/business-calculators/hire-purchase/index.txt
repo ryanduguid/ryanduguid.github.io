@@ -10,7 +10,9 @@ Interest by income year and a journal for each payment, weekly to yearly, with t
 
 Published 18 November 2026. Last checked 18 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-11-18 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 Hire purchase and chattel mortgage inputs
 
@@ -65,6 +67,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/

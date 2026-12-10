@@ -10,7 +10,9 @@ Consequences of marriage breakdown, small business or wholly-owned company CGT r
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+Last verified 2026-12-01 Sources & method
+
+JavaScript runs the calculator; formulas and sources follow below.
 
 One CGT roll-over in 2020-21 to 2026-27
 
@@ -92,6 +94,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
