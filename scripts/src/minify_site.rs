@@ -401,8 +401,8 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
         .expect("site stylesheet tags")
     });
     const FONT_PRELOAD: &str = r#"<link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2""#;
-    static VIEW_MODULE: LazyLock<fancy_regex::Regex> = LazyLock::new(|| {
-        fancy_regex::Regex::new(
+    static VIEW_MODULE: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
             r#"<script type="module" src="(/assets/view-mode\.mjs(?:\?v=[a-z0-9]+)?)"></script>"#,
         )
         .expect("view module tag")
@@ -431,10 +431,7 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
             link = screen_bundle(&assets, has_accounting.then_some(accounting.as_path()))?;
         }
         // Preload the exact module URL, including its cache version.
-        let hoist = if let Some(captures) = VIEW_MODULE
-            .captures(&html[head_len..])
-            .map_err(|e| e.to_string())?
-        {
+        let hoist = if let Some(captures) = VIEW_MODULE.captures(&html[head_len..]) {
             let tag = captures.get(0).expect("matched view module");
             let preload = format!(
                 r#"<link rel="modulepreload" href="{}" />{}"#,
