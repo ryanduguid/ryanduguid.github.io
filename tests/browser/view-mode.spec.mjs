@@ -671,6 +671,25 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
   }
 });
 
+test('mobile links and view controls work when the theme bootstrap fails', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.route('**/assets/theme-boot.mjs?*', route => route.abort());
+  await page.goto('/evidence/');
+  await expect(page.locator('.site-nav-toggle')).toBeHidden();
+  const links = page.locator('#primary-nav a');
+  await expect(links.first()).toBeVisible();
+  await links.first().focus();
+  await page.keyboard.press('Tab');
+  await expect(links.nth(1)).toBeFocused();
+  for (const theme of ['light', 'dark']) {
+    const button = page.locator(`[data-theme-value="${theme}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.getByRole('radio', { name: 'Machine', exact: true }).check();
+  await expect(page.getByRole('main', { name: 'Machine view' })).toBeVisible();
+});
+
 test('mobile primary navigation remains operable and unclipped when view-mode.mjs fails', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
   for (const width of [320, 390]) {

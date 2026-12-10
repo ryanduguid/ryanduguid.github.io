@@ -112,7 +112,7 @@ export function initTocScrollSpy(toc, win, doc, header) {
       },
       threshold,
     );
-    const nextIndex = entries.indexOf(visible[current]);
+    const nextIndex = entries.indexOf(visible.at(current));
     if (nextIndex !== activeIndex) {
       activeIndex = nextIndex;
       for (const [index, entry] of entries.entries()) {
