@@ -1,8 +1,8 @@
-# Pending edge transform rule for the income tax embed route
+# Live edge transform rule for the income tax embed route
 
 Status: live and verified (11 December 2026). Cloudflare Response Header Transform Rules are deployed, live headers pass verification and the third-party `<iframe>` embed snippet is published on `/tools/individual-tax/income-tax/`.
 
-`/tools/individual-tax/income-tax/embed/` is served in the repository as an unindexed (`noindex, follow`) embed view of the income tax calculator, excluded from `sitemap.xml`, `llms.txt` and `llms-full*`. Because GitHub Pages sets no response headers, Cloudflare enforces the Transform Rules below so `/tools/individual-tax/income-tax/embed/` allows `https:` framing whilst every other route keeps `Content-Security-Policy: frame-ancestors 'none'`.
+`/tools/individual-tax/income-tax/embed/` is served in the repository as an unindexed (`noindex, follow`) embed view of the income tax calculator, excluded from `sitemap.xml`, `llms.txt` and `llms-full*`. Because GitHub Pages does not let repositories configure custom security response headers, Cloudflare enforces the Transform Rules below so `/tools/individual-tax/income-tax/embed/` allows `https:` framing whilst every other route keeps `Content-Security-Policy: frame-ancestors 'none'`.
 
 ## 1. Update Cloudflare Response Header Transform Rules
 

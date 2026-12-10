@@ -795,6 +795,17 @@ test('the income tax embed route computes the same tax, stays unindexed, omits s
 });
 
 test('the income tax calculator page publishes a copyable https-only iframe embed snippet with zero axe violations', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copiedEmbedTexts = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          window.__copiedEmbedTexts.push(text);
+        },
+      },
+    });
+  });
   const health = observePageHealth(page);
   await page.goto('/tools/individual-tax/income-tax/');
   await waitForCalculator(page.locator('#income-tax form'));
@@ -815,6 +826,15 @@ test('the income tax calculator page publishes a copyable https-only iframe embe
   expect(snippet).toContain('height="920"');
   expect(snippet).toContain('loading="lazy"');
   expect(snippet).toContain('</iframe>');
+
+  const copyButton = section.locator('.copy-wrap button.copy-button');
+  await expect(copyButton).toBeVisible();
+  await expect(copyButton).toHaveText('Copy');
+  await expect(copyButton).toHaveAttribute('aria-label', 'Copy: income tax calculator iframe embed snippet');
+  await copyButton.click();
+  await expect(section.locator('.copy-wrap .copy-status')).toHaveText('Copied to clipboard.');
+  const copied = await page.evaluate(() => window.__copiedEmbedTexts);
+  expect(copied).toEqual([snippet.trim()]);
 
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);

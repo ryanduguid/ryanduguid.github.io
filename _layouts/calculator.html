@@ -49,7 +49,7 @@
   <link rel="modulepreload" href="/assets/charts/loader.mjs?v={{ site.asset_version }}" />
 {% endif %}  <script type="module" src="/assets/accounting-pages.mjs"></script>
 {% if page.chart %}  <script type="module" src="/assets/charts/loader.mjs?v={{ site.asset_version }}"></script>
-{% endif %}{% if page.embed_url %}  <script type="module" src="/assets/copy-commands.mjs"></script>
+{% endif %}{% assign embed_url_prefix = page.embed_url | slice: 0, 22 %}{% assign embed_allowed = false %}{% if page.embed_url and embed_url_prefix == "https://duguid.com.au/" %}{% assign embed_allowed = true %}{% endif %}{% if embed_allowed %}  <script type="module" src="/assets/copy-commands.mjs"></script>
 {% endif %}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -90,12 +90,12 @@
 {% if boundary.peer %}          <p>Official comparison on {{ boundary.peer.checked }}, on one fictional input: for {{ boundary.peer.input }}, the <a href="{{ boundary.peer.url }}">{{ boundary.peer.name }}</a> gave {{ boundary.peer.peer_result }}, and this calculator gave {{ boundary.peer.output }}. {{ boundary.peer.verdict }}. This records that date only and is not a standing match.</p>
 {% endif %}        </section>
         <p>One of the <a href="{{ hub_url }}">{{ hub_cases | size }} {{ hub_noun }}</a>. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.{% if page.calculator == "cash" %} Use Save inputs to download a local scenario file, then Load inputs to resume it.{% endif %}</p>
-{% if page.embed_url %}        <section aria-labelledby="embed-calculator">
+{% if embed_allowed %}        <section aria-labelledby="embed-calculator">
           <h2 id="embed-calculator">Embed this calculator</h2>
-          <p>Paste the snippet below into an <code>https:</code> page to embed the standalone {{ page.heading | downcase }}. Framing is allowed on <code>https:</code> origins only (<code>Content-Security-Policy: frame-ancestors https:</code>); non-embed pages on this site remain unframeable.</p>
-          <pre class="copyable" tabindex="0" role="region" aria-label="{{ page.heading }} iframe embed snippet"><code>&lt;iframe
-  src="{{ page.embed_url }}"
-  title="{{ page.heading }}"
+          <p>Paste the snippet below into an <code>https:</code> page to embed the standalone {{ page.heading | downcase | escape }}. Framing is allowed on <code>https:</code> origins only (<code>Content-Security-Policy: frame-ancestors https:</code>); non-embed pages on this site remain unframeable.</p>
+          <pre class="copyable" tabindex="0" role="region" aria-label="{{ page.heading | escape }} iframe embed snippet"><code>&lt;iframe
+  src="{{ page.embed_url | escape }}"
+  title="{{ page.heading | escape }}"
   width="100%"
   height="920"
   loading="lazy"

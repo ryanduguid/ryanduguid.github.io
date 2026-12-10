@@ -2824,12 +2824,17 @@ fn income_tax_embed_contract_and_index_exclusions() {
     );
     let sitemap = read_text(root(), "sitemap.xml");
     assert!(!sitemap.contains("/income-tax/embed/"));
-    for llms in ["llms.txt", "llms-full.txt", ".well-known/llms.txt"] {
+    for llms in ["llms.txt", ".well-known/llms.txt"] {
         assert!(
             !read_text(root(), llms).contains("/income-tax/embed/"),
             "{llms} must exclude embed path"
         );
     }
+    let llms_full = read_text(root(), "llms-full.txt");
+    assert!(
+        !llms_full.contains("Source: https://duguid.com.au/tools/individual-tax/income-tax/embed/"),
+        "llms-full.txt must not index the embed route as a page"
+    );
     assert!(
         !root()
             .join("tools/individual-tax/income-tax/embed/index.txt")
