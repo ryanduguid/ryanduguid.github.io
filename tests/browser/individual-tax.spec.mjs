@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 
@@ -790,5 +791,32 @@ test('the income tax embed route computes the same tax, stays unindexed, omits s
   await expect(frame.locator('#income-tax input').first()).toBeEnabled();
   await frame.locator('#income-tax form').getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(frame.locator('#income-tax output .result-row--principal strong')).toHaveText('$510.00');
+  health.assertHealthy();
+});
+
+test('the income tax calculator page publishes a copyable https-only iframe embed snippet with zero axe violations', async ({ page }) => {
+  const health = observePageHealth(page);
+  await page.goto('/tools/individual-tax/income-tax/');
+  await waitForCalculator(page.locator('#income-tax form'));
+
+  const section = page.locator('section[aria-labelledby="embed-calculator"]');
+  await expect(section).toBeVisible();
+  await expect(section.locator('#embed-calculator')).toHaveText('Embed this calculator');
+  await expect(section).toContainText('https:');
+  await expect(section).toContainText('frame-ancestors https:');
+
+  const pre = section.locator('pre.copyable');
+  await expect(pre).toBeVisible();
+  const snippet = await pre.locator('code').textContent();
+  expect(snippet).toContain('<iframe');
+  expect(snippet).toContain('src="https://duguid.com.au/tools/individual-tax/income-tax/embed/"');
+  expect(snippet).toContain('title="Income tax calculator"');
+  expect(snippet).toContain('width="100%"');
+  expect(snippet).toContain('height="920"');
+  expect(snippet).toContain('loading="lazy"');
+  expect(snippet).toContain('</iframe>');
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
   health.assertHealthy();
 });
