@@ -2224,6 +2224,37 @@ body:not(.page-home) .site-footer__motto {
   grid-column: 1 / -1;
 }
 
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.home-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.home-stats dt {
+  color: var(--colour-ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.35;
+}
+
+.home-stats dd {
+  margin: 0;
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
 /* Above the collapse the hero is two columns: the masthead spans both, the
    proposition, actions and case text stack on the left and the chart sits
    on the right from the first viewport. The copy and case wrappers dissolve
@@ -2268,37 +2299,6 @@ body:not(.page-home) .site-footer__motto {
   .home-stats {
     grid-column: 1 / -1;
   }
-}
-
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: var(--space-3) var(--space-5);
-  margin: var(--space-4) 0 0;
-  padding-top: var(--space-4);
-  border-top: var(--rule-thin) solid var(--colour-rule);
-}
-
-.home-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-1);
-}
-
-.home-stats dt {
-  color: var(--colour-ink-soft);
-  font-size: var(--text-caption);
-  line-height: 1.35;
-}
-
-.home-stats dd {
-  margin: 0;
-  color: var(--colour-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-lead);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
 }
 
 /* Below the two-column hero the chart takes the full width under the case
@@ -2419,8 +2419,7 @@ body:not(.page-home) .site-footer__motto {
 
 .home-ladder {
   grid-column: 1 / -1;
-  padding-top: var(--space-5);
-  padding-bottom: 0;
+  padding-block: var(--space-5) 0;
   border-top: var(--rule-thin) solid var(--colour-rule-strong);
   border-bottom: 0;
 }

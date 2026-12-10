@@ -72,7 +72,7 @@
         <div><dt>Business calculators</dt><dd>{{ site.data.calculator_cases | size }}</dd></div>
         <div><dt>Ozzit LAMBDA functions</dt><dd>183</dd></div>
         <div><dt>Accounting questions</dt><dd>{{ site.data.accounting_questions.questions | size }}</dd></div>
-        <div><dt>ATO rate tables</dt><dd>12</dd></div>
+        <div><dt>Maintained rate tables</dt><dd>12</dd></div>
         <div><dt>Depreciation effective lives</dt><dd>7,430</dd></div>
       </dl>
     </section>
@@ -115,18 +115,18 @@
           </ul>
         </div>
       </nav>
-      <div class="home-band home-friction" aria-labelledby="friction-title">
+      <div class="home-band home-friction">
         <h3 id="friction-title">What accountants run into</h3>
-        <ul class="home-band__grid home-band__grid--4">
-          <li><strong>Stale statutory rates</strong> <span>Check 12 maintained ATO tables with primary source dates.</span> <a href="/rates/">Rate tables</a></li>
+        <ul class="home-band__grid home-band__grid--4" role="list">
+          <li><strong>Stale statutory rates</strong> <span>Check 12 maintained reference tables with primary source dates.</span> <a href="/rates/">Rate tables</a></li>
           <li><strong>Unchecked BAS packs</strong> <span>Flag missing reconciliations before manager review.</span> <a href="/tools/workpaper-review-gate/">Workpaper Review Gate</a></li>
           <li><strong>AI privacy and TPB(GS) 55/2026</strong> <span>Set firm guardrails before staff use AI on client work.</span> <a href="/tools/ai-governance-accounting-firms/">Firm AI governance</a></li>
           <li><strong>Fragile Excel models</strong> <span>Replace copy-pasted formulas with audited LAMBDA functions.</span> <a href="/tools/ozzit/">Ozzit for Excel</a></li>
         </ul>
       </div>
-      <div class="home-band home-tiers" aria-labelledby="tiers-title">
+      <div class="home-band home-tiers">
         <h3 id="tiers-title">Start at your practice pace</h3>
-        <ol class="home-band__grid home-band__grid--3">
+        <ol class="home-band__grid home-band__grid--3" role="list">
           <li><span class="home-band__step">Browser · no install</span> <strong>Zero-install calculators</strong> <span>Run {{ site.data.calculator_cases | size }} business and {{ site.data.individual_tax_cases | size }} individual calculators locally in your browser.</span> <span class="home-band__links"><a href="/tools/business-calculators/">Business calculators</a> <a href="/tools/individual-tax/">Individual tax</a></span></li>
           <li><span class="home-band__step">Excel and skills · desktop</span> <strong>Desktop workbooks and workflows</strong> <span>Add 183 native LAMBDA functions in Excel or copy released ledger skills.</span> <span class="home-band__links"><a href="/tools/ozzit/">Ozzit</a> <a href="/tools/subcontractor-ledgers/">Ledger skills</a></span></li>
           <li><span class="home-band__step">Local MCP and review gate · practice</span> <strong>Repeatable practice controls</strong> <span>Run deterministic BAS checks, close controls and local MCP tools.</span> <span class="home-band__links"><a href="/tools/australian-tax-ai-agents/">MCP setup</a> <a href="/tools/workpaper-review-gate/">Review gate</a></span></li>
@@ -152,9 +152,9 @@
             <li><a href="/tools/workpaper-review-gate/">Workpaper Review Gate v1.2.1</a> <time datetime="2026-12-08">8 December 2026</time></li>
         </ul>
       </div>
-      <div class="home-band home-ladder" aria-labelledby="ladder-title">
+      <div class="home-band home-ladder">
         <h3 id="ladder-title">Four-step adoption ladder</h3>
-        <ol class="home-band__grid home-band__grid--4">
+        <ol class="home-band__grid home-band__grid--4" role="list">
           <li><span class="home-band__step">First · Verify</span> <strong>Check the numbers</strong> <span>Verify tax, payroll and depreciation working first.</span> <span class="home-band__links"><a href="/tools/business-calculators/">Calculators</a> <a href="/tools/ozzit/">Ozzit</a></span></li>
           <li><span class="home-band__step">Second · Govern</span> <strong>Set governance guardrails</strong> <span>Align staff AI use and pre-review packs.</span> <span class="home-band__links"><a href="/tools/ai-governance-accounting-firms/">Governance</a> <a href="/tools/workpaper-review-gate/">Review gate</a></span></li>
           <li><span class="home-band__step">Third · Close</span> <strong>Tighten month-end close</strong> <span>Run repeatable trial-balance controls.</span> <span class="home-band__links"><a href="/tools/monthly-close-controls/">Close controls</a></span></li>

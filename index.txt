@@ -48,7 +48,7 @@ Accounting questions
 
 100
 
-ATO rate tables
+Maintained rate tables
 
 12
 
@@ -90,7 +90,7 @@ Read my background and credentials, then check the releases, source reviews and 
 
 ### What accountants run into
 
-- Stale statutory rates: Check 12 maintained ATO tables with primary source dates. Rate tables
+- Stale statutory rates: Check 12 maintained reference tables with primary source dates. Rate tables
 - Unchecked BAS packs: Flag missing reconciliations before manager review. Workpaper Review Gate
 - AI privacy and TPB(GS) 55/2026: Set firm guardrails before staff use AI on client work. Firm AI governance
 - Fragile Excel models: Replace copy-pasted formulas with audited LAMBDA functions. Ozzit for Excel
