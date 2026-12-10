@@ -10,7 +10,7 @@ Interest by income year and a journal for each payment, weekly to yearly, with t
 
 Published 18 November 2026. Last checked 18 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Hire purchase and chattel mortgage inputs
 
@@ -42,6 +42,8 @@ A $60,000.00 hire purchase at 7.5% a year, repaid by 60 monthly payments in arre
 
 ## Boundary cases
 
+Last verified 2026-11-18 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Hire purchase and chattel mortgage schedule
@@ -66,6 +68,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/

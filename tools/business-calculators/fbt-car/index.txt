@@ -10,7 +10,7 @@ Taxable value and FBT on one car for the FBT year ending 31 March 2027, by the s
 
 Published 15 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 FBT car inputs for the FBT year 1 April 2026 to 31 March 2027
 
@@ -45,6 +45,8 @@ The calculator does not decide whether a vehicle is a car, whether a benefit ari
 A $60,000.00 car, not an exempt electric car, with its base value not yet reduced by a third for age, available for private use on 182 of 365 days, with $1,000.00 of employee contributions and no accessories, has a $4,983.56 statutory formula taxable value. At the type 1 gross-up rate and 47% FBT rate as at 19 November 2026, it carries $4,872.43 of FBT. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -84,6 +86,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00008
 - announced, not yet law: https://duguid.com.au/rates/announced-not-yet-law/
 - ATO’s FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/

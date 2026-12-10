@@ -10,7 +10,7 @@ Debt deductions disallowed for financial entities and ADIs.
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The entity and the income year
 
@@ -76,6 +76,8 @@ In 2025-26, an outward investing financial entity that is not an inward investme
 
 ## Boundary cases
 
+Last verified 2026-12-02 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Financial and ADI thin capitalisation
@@ -98,4 +100,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

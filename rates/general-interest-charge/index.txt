@@ -14,6 +14,8 @@ The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1
 
 Published 15 November 2026. Last reviewed 23 November 2026. Source checked 15 November 2026.
 
+Last verified 2026-11-15 Sources & method
+
 Read on 15 November 2026 from the ATO’s General interest charge (GIC) rates page (last updated 4 September 2026), which lists every quarter from July 1999. The method is in sections 8AAC and 8AAD of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read the same day.
 
 Interactive chart loads from the published table below.
@@ -181,6 +183,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv

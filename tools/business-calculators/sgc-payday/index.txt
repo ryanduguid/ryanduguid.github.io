@@ -10,7 +10,7 @@ Payday Super due dates in business days, and the super guarantee charge for one 
 
 Published 18 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Super guarantee charge inputs for one employee
 
@@ -49,6 +49,8 @@ Confirm the figure with the ATO or a registered tax agent before relying on it.
 A $120.00 super guarantee contribution for the 30 July 2026 payday, due 11 August 2026 and received 25 August 2026, attracts a $0.74 super guarantee charge: $0.53 of notional earnings and a 40% uplift of $0.21. Notional earnings use the published general interest charge rates for those days, and the uplift is for an employer with no disqualifying ATO assessment or estimate and no approved voluntary disclosure. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -96,6 +98,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/

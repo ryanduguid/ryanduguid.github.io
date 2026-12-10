@@ -10,7 +10,7 @@ The change in value of trading stock and the simplified rules, 2020-21 to 2026-2
 
 Published 26 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One entity’s trading stock for an income year
 
@@ -54,6 +54,8 @@ For 2025-26, a small business entity whose trading stock was worth $40,000 at th
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Trading stock calculator
@@ -69,4 +71,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

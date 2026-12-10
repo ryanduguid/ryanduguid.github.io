@@ -10,7 +10,7 @@ What a tax debt costs by equal instalments, against paying it now, with GIC comp
 
 Published 15 November 2026. Last checked 15 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 GIC payment plan inputs
 
@@ -35,6 +35,8 @@ The calculator does not work out the debt, its due date or any GIC that accrued 
 A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalments from that day costs $336.56 an instalment and $9.68 of general interest charge, $1,009.68 in all, with the last instalment on 1 December 2026. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-15 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -66,6 +68,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/

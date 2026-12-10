@@ -10,7 +10,7 @@ Allocate SMSF net earnings and tax by daily weighted member balance.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Fund totals, accounts and transactions
 
@@ -44,6 +44,8 @@ In 2025-26, a self-managed super fund opens with $400,000 in Member A (an accoun
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: SMSF member allocation calculator
@@ -60,4 +62,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -58,21 +58,56 @@
         <p class="field-note">The questions are grouped by topic, not ranked by search volume. Tax guidance must match your year and circumstances.</p>
         <p class="page-meta">Editorial review: {{ site.data.accounting_questions.reviewed | date: "%e %B %Y" | strip }}. Last reviewed 26 September 2026.</p>
       </header>
-      <div class="site-shell accounting-content">
-        <p id="question-search-context" class="field-note" hidden></p>
-        {% for topic in site.data.accounting_questions.topics %}
-        <section class="question-group" id="{{ topic.id }}">
-          <h2><a href="/tools/accounting-questions/{{ topic.id }}/">{{ topic.label | escape }}</a></h2>
-          <p class="topic-review field-note">Reviewed {{ topic.reviewed | date: "%e %B %Y" | strip }}. {{ topic.period | escape }}</p>
-          {% assign questions = site.data.accounting_questions.questions | where: "topic", topic.id %}
-          <ol class="question-index">{% for question in questions %}
-            <li id="q{{ question.id }}" value="{{ question.id }}"><a href="/tools/accounting-questions/{{ topic.id }}/#q{{ question.id }}">{{ question.question | escape }}</a></li>{% endfor %}
-          </ol>
-        </section>
-        {% endfor %}
-      </div>
-      <div class="byline">
-        <p>The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.</p>
+      <div class="article-layout site-shell">
+        <nav class="article-toc question-sticky-index" aria-label="Question topics">
+          <p>On this page</p>
+          <p class="question-sticky-index__group"><a href="#getting-started" class="link-neutral">01 · Getting started</a></p>
+          <ul class="question-sticky-index__list">
+            <li><a href="#general-tax" class="link-neutral">Tax returns</a></li>
+            <li><a href="#deductions" class="link-neutral">Deductions</a></li>
+            <li><a href="#business-setup" class="link-neutral">Starting a business</a></li>
+            <li><a href="#gst-bas" class="link-neutral">GST and BAS</a></li>
+          </ul>
+          <p class="question-sticky-index__group"><a href="#safety-privacy-tpb" class="link-neutral">02 · Safety, privacy and TPB governance</a></p>
+          <ul class="question-sticky-index__list">
+            <li><a href="#payroll-super" class="link-neutral">Payroll and super</a></li>
+            <li><a href="#bookkeeping-close" class="link-neutral">Bookkeeping and close</a></li>
+            <li><a href="#company-compliance" class="link-neutral">Companies and trusts</a></li>
+          </ul>
+          <p class="question-sticky-index__group"><a href="#scope-and-limits" class="link-neutral">03 · Scope and limits</a></p>
+          <ul class="question-sticky-index__list">
+            <li><a href="#cash-flow" class="link-neutral">Cash flow</a></li>
+            <li><a href="#management-reporting" class="link-neutral">Management reporting</a></li>
+            <li><a href="#investments-local" class="link-neutral">Investments and NSW</a></li>
+          </ul>
+        </nav>
+        <div class="article-body accounting-content">
+          <p id="question-search-context" class="field-note" hidden></p>
+          {% assign concern_groups = "getting-started|01|Getting started|general-tax,deductions,business-setup,gst-bas||safety-privacy-tpb|02|Safety, privacy and TPB governance|payroll-super,bookkeeping-close,company-compliance||scope-and-limits|03|Scope and limits|cash-flow,management-reporting,investments-local" | split: "||" %}
+          {% for group_spec in concern_groups %}
+          {% assign parts = group_spec | split: "|" %}
+          {% assign group_id = parts[0] %}{% assign group_num = parts[1] %}{% assign group_title = parts[2] %}{% assign group_topics = parts[3] | split: "," %}
+          <div class="question-concern-group" id="{{ group_id }}">
+            <p class="section-eyebrow"><span class="section-eyebrow__num">{{ group_num }}</span> · {{ group_title }}</p>
+            {% for topic_id in group_topics %}
+            {% assign topic = site.data.accounting_questions.topics | where: "id", topic_id | first %}
+            {% if topic %}
+            <section class="question-group" id="{{ topic.id }}">
+              <h2><a href="/tools/accounting-questions/{{ topic.id }}/">{{ topic.label | escape }}</a></h2>
+              <p class="topic-review field-note">Reviewed {{ topic.reviewed | date: "%e %B %Y" | strip }}. {{ topic.period | escape }}</p>
+              {% assign questions = site.data.accounting_questions.questions | where: "topic", topic.id %}
+              <ol class="question-index">{% for question in questions %}
+                <li id="q{{ question.id }}" value="{{ question.id }}"><a href="/tools/accounting-questions/{{ topic.id }}/#q{{ question.id }}">{{ question.question | escape }}</a></li>{% endfor %}
+              </ol>
+            </section>
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <div class="byline">
+            <p>The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.</p>
+          </div>
+        </div>
       </div>
     </article>
   </main>

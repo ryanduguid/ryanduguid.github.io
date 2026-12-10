@@ -10,7 +10,7 @@ How much of a general class investor’s debt deductions the thin capitalisation
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The entity and the income year
 
@@ -66,6 +66,8 @@ In 2025-26, a general class investor that is not a special purpose entity, does 
 
 ## Boundary cases
 
+Last verified 2026-11-30 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Thin capitalisation calculator
@@ -88,4 +90,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

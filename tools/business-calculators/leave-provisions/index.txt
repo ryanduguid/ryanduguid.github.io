@@ -10,7 +10,7 @@ Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Leave at one reporting date Line 1
 
@@ -84,6 +84,8 @@ For 2025-26, 152 hours of annual leave at $45.50 an hour, all expected to be tak
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Leave provisions calculator
@@ -107,4 +109,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

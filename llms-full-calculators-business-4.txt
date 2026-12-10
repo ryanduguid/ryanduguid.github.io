@@ -18,7 +18,7 @@ One person’s Division 296 tax on superannuation earnings for 2026-27, above $3
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Division 296 inputs for one person and the 2026-27 income year
 
@@ -45,6 +45,8 @@ It does not work out the total superannuation balance, a fund’s Division 296 f
 In 2026-27, a member with a $4,000,000 total super balance at the end of the year, $100,000 of total super earnings and no exception applying has 25% of the balance above the $3,000,000 threshold. So $25,000 of earnings is taxed at an extra 15%, $3,750 of Division 296 tax, and as the balance is under the $10,000,000 very large threshold, no further component applies. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-17 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -73,6 +75,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Announced tax measures and enacted law: https://duguid.com.au/rates/announced-not-yet-law/
 - Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
@@ -92,7 +95,7 @@ A complying Division 7A loan year by year: each minimum yearly repayment, the in
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Division 7A loan schedule inputs
 
@@ -130,6 +133,8 @@ A $100,000.00 Division 7A loan made on 1 October 2022 over 7 years, at an assume
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Division 7A loan schedule calculator
@@ -164,6 +169,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 
@@ -181,7 +187,7 @@ Which Division 152 CGT concessions are open for one capital gain.
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One capital gain: a sale contract from 1 July 2020 to 30 June 2027
 
@@ -237,6 +243,8 @@ An individual carrying on a business, with aggregated turnover of $2,150,000 the
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Small business CGT concessions checker
@@ -287,6 +295,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
@@ -306,7 +315,7 @@ Whether the personal services income rules apply, step by step through Divisions
 
 Published 17 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 PSI inputs for one individual and one income year
 
@@ -353,6 +362,8 @@ A sole trader whose income is mainly a reward for their personal skills, with no
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: PSI rules checker
@@ -394,6 +405,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
@@ -413,7 +425,7 @@ Gross pay and super guarantee from the rates you enter.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One pay period at the rates you enter
 
@@ -465,6 +477,8 @@ A casual on $30.00 an hour with a 25% loading works 30 ordinary hours, 5 more or
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Casual and overtime pay calculator
@@ -491,6 +505,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -507,7 +522,7 @@ Annual and monthly cost of a staff member from wages, the supplied super amount 
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Staff cost inputs
 
@@ -533,6 +548,8 @@ Wages of $51.30 a year, with no super and no other costs, come to $51.30 a year,
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Staff cost calculator
@@ -555,6 +572,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - Staff cost checklist: https://duguid.com.au/tools/accounting-questions/payroll-super/#q50
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
@@ -573,7 +591,7 @@ Consolidate a parent and its subsidiary under AASB 10, with each elimination jou
 
 Published 30 November 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The group’s trial balances
 
@@ -623,6 +641,8 @@ P Ltd bought 80% of S Ltd before this year for $80,000, with a non-controlling i
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Consolidation eliminations calculator
@@ -643,6 +663,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -659,7 +680,7 @@ Withholding from dividends, interest and royalties paid to foreign residents.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Withholding from one payment to a foreign resident
 
@@ -695,6 +716,8 @@ A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franke
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Non-resident withholding calculator
@@ -711,4 +734,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

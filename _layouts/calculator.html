@@ -64,7 +64,7 @@
         <p class="page-meta">Published {{ published | date: "%-d %B %Y" }}. {% if boundary.checked %}Last checked <time datetime="{{ boundary.checked }}">{{ boundary.checked | date: "%-d %B %Y" }}</time>{% else %}Last reviewed 27 September 2026{% endif %}.{% unless page.date_published %} Boundary cases added 5 November 2026.{% endunless %}</p>
       </header>
       <div class="site-shell accounting-content">
-        <noscript><p>JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.</p></noscript>
+        <noscript><p>JavaScript runs the calculator; formulas and sources follow below.</p></noscript>
 {% include calculators/{{ page.calculator }}.html %}
 {% assign worked = site.data.calculator_examples[page.calculator] %}{% if worked %}        <section aria-labelledby="worked-example">
           <h2 id="worked-example">Worked example</h2>
@@ -72,6 +72,10 @@
         </section>
 {% endif %}        <section aria-labelledby="boundary-cases">
           <h2 id="boundary-cases">Boundary cases</h2>
+          <div class="verified-meta" aria-label="Verification and sources">
+            {% if boundary.checked %}<span class="verified-chip">Last verified <time datetime="{{ boundary.checked }}">{{ boundary.checked }}</time></span>{% endif %}
+            <a class="verified-chip verified-chip--link link-neutral" href="/evidence/#sources-and-review-dates">Sources &amp; method</a>
+          </div>
           <p>Each row is a test: <code>scripts/{{ hub_test }}.test.mjs</code> runs this calculator on these fictional inputs and fails if the result differs from the one shown.</p>
           <div class="table-scroll" role="region" aria-label="Boundary cases: {{ page.heading }}" tabindex="0">
             <table class="facts">

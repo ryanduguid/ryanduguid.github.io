@@ -18,7 +18,7 @@ How a forgiven commercial debt reduces a debtor’s tax losses, capital losses, 
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One debtor, one forgiveness income year
 
@@ -84,6 +84,8 @@ A creditor accepts $60 in full settlement of a $100 commercial debt that section
 
 ## Boundary cases
 
+Last verified 2026-11-30 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Commercial debt forgiveness calculator
@@ -106,6 +108,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -122,7 +125,7 @@ Consequences of marriage breakdown, small business or wholly-owned company CGT r
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One CGT roll-over in 2020-21 to 2026-27
 
@@ -180,6 +183,8 @@ On 3 November 2025 in 2025-26, an individual transfers an ordinary asset acquire
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: CGT roll-overs calculator
@@ -205,6 +210,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
@@ -224,7 +230,7 @@ Reconcile a company’s accounting profit to taxable income.
 
 Published 1 December 2026. Last checked 1 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The company’s profit, differences and losses
 
@@ -266,6 +272,8 @@ A company with an accounting profit of $100,000 for 2025-26 adds back Entertainm
 
 ## Boundary cases
 
+Last verified 2026-12-01 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Book-to-tax calculator
@@ -282,6 +290,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -298,7 +307,7 @@ Spread a sufficiently certain TOFA gain or loss under Division 230.
 
 Published 30 November 2026. Last checked 30 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The arrangement and its benefits
 
@@ -355,6 +364,8 @@ An entity with aggregated turnover of $150,000,000 lends $10,000 on 1 July 2021 
 
 ## Boundary cases
 
+Last verified 2026-11-30 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: TOFA accruals calculator
@@ -375,6 +386,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -391,7 +403,7 @@ Whether a traveller can claim back the GST and wine tax on goods taken out of Au
 
 Published 29 November 2026. Last checked 29 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 A traveller’s claim
 
@@ -441,6 +453,8 @@ A traveller leaving a scheme airport by air on 20 March 2026, not as crew, bough
 
 ## Boundary cases
 
+Last verified 2026-11-29 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Tourist refund calculator
@@ -461,6 +475,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -477,7 +492,7 @@ The early stage investor tax offset on shares in an early stage innovation compa
 
 Published 27 November 2026. Last checked 24 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One investor’s new shares in one company
 
@@ -535,6 +550,8 @@ In 2025-26, an individual who pays $100,000 for new shares in a company incorpor
 
 ## Boundary cases
 
+Last verified 2026-11-24 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: ESIC tax offset calculator
@@ -551,6 +568,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -567,7 +585,7 @@ Shares of a discretionary trust’s net income.
 
 Published 26 November 2026. Last checked 26 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The trust’s income for the year Other income
 
@@ -637,6 +655,8 @@ For 2026-27, a resident discretionary trust with a $100,000.00 capital gain, $70
 
 ## Boundary cases
 
+Last verified 2026-11-26 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Trust streaming calculator
@@ -660,6 +680,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
@@ -676,7 +697,7 @@ An AASB 112 tax effect worksheet for a company, 2020-21 to 2026-27.
 
 Published 24 November 2026. Last checked 22 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One company’s tax effect worksheet for an income year Profit, taxable income and offsets
 
@@ -758,6 +779,8 @@ For 2025-26, a company that is not a base rate entity with $100,000 of accountin
 
 ## Boundary cases
 
+Last verified 2026-11-22 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Deferred tax calculator
@@ -778,4 +801,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

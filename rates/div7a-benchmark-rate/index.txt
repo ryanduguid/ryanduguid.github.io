@@ -14,6 +14,8 @@ Section 109N(2) of the Income Tax Assessment Act 1936 does not name a figure: it
 
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
 
+Last verified 2026-11-13 Sources & method
+
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
 
 Interactive chart loads from the published table below.
@@ -92,6 +94,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - section 109N(2) of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate

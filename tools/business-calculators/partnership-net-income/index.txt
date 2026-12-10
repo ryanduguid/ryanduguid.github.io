@@ -10,7 +10,7 @@ A partnership’s net income or loss and each partner’s share, 2024-25 to 2026
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 A partnership’s net income or loss and each partner’s share
 
@@ -62,6 +62,8 @@ A partnership with $250,000 of assessable income and $130,000 of deductions, $10
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Partnership net income calculator
@@ -77,4 +79,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

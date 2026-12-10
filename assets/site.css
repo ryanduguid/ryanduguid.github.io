@@ -422,6 +422,95 @@ main p {
   font-size: var(--text-heading);
 }
 
+.article-header h1 {
+  line-height: var(--leading-article-h1);
+  letter-spacing: var(--tracking-article-h1);
+}
+
+.link-neutral {
+  text-decoration-color: var(--colour-link-underline-neutral);
+}
+
+/* Numbered editorial section eyebrow (e.g. 01 · Getting started). */
+.section-eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.section-eyebrow__num {
+  color: var(--colour-ink);
+}
+
+/* Per-page verification date and sources chip strip (TO-4). */
+.verified-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.accounting-content > .verified-meta,
+section[aria-labelledby="boundary-cases"] > .verified-meta {
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--colour-ink-soft);
+  background: var(--colour-paper-raised);
+}
+
+.verified-chip time {
+  color: var(--colour-ink);
+}
+
+.verified-chip--link {
+  color: var(--colour-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-link-underline-neutral);
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: var(--link-underline-offset);
+}
+
+.verified-chip--link:hover,
+.verified-chip--link:active {
+  color: var(--colour-on-stamp);
+  background: var(--colour-stamp);
+  border-color: var(--colour-stamp);
+  text-decoration-color: currentColor;
+}
+
+table,
+output,
+.facts,
+.tool-table,
+.rate-entry__value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Root scroll-padding-top owns header clearance; add a small breathing offset
+   only for grouped question anchors below the sticky topic index. */
+.question-group[id],
+.question-concern-group[id] {
+  scroll-margin-top: var(--space-4);
+}
+
 .article-header > p {
   max-width: var(--reading-width);
 }
@@ -709,6 +798,12 @@ main p {
   max-width: var(--reading-width);
 }
 
+/* Widened readable content column on /evidence/ for wide verification tables
+   whilst keeping prose paragraphs within --reading-width. */
+.evidence-page .article-body {
+  max-width: min(100%, 54rem);
+}
+
 .article-body > p,
 .article-body > ul,
 .article-body > ol,
@@ -763,9 +858,21 @@ main p {
 
 .article-body section,
 .article-body + .article-body {
-  margin-top: var(--space-7);
+  margin-top: clamp(var(--space-7), 6vw, var(--space-9));
   padding-top: var(--space-5);
   border-top: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+/* Prune redundant top divider when the article header rule sits directly above. */
+.article-body > section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Prune redundant decorative horizontal rules; section rhythm supplies separation. */
+.article-body hr {
+  display: none;
 }
 
 .article-body section > h2,
@@ -1339,8 +1446,76 @@ caption {
 
 .rates-notes {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
   padding-block: var(--space-6) var(--space-7);
+}
+
+.rates-notes__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-7);
+  align-items: start;
+}
+
+@media screen and (min-width: 56.0625rem) {
+  .rates-notes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Grouped practitioner concerns and sticky topic index on /tools/accounting-questions/. */
+.question-concern-group + .question-concern-group {
+  margin-top: clamp(var(--space-8), 6vw, var(--space-9));
+  padding-top: var(--space-5);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+.question-concern-group > .question-group:first-of-type {
+  margin-top: var(--space-4);
+}
+
+.question-sticky-index__group {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-1);
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-sticky-index__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-sticky-index__list li + li {
+  margin-top: 0;
+}
+
+.question-sticky-index__list a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-link-underline-neutral);
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: var(--link-underline-offset);
+}
+
+/* Compact footer polish on inner routes (preserves homepage visual baseline). */
+body:not(.page-home) .site-footer__inner {
+  padding-block: var(--space-3) var(--space-5);
+}
+
+body:not(.page-home) .site-footer__nav {
+  padding-bottom: var(--space-3);
+}
+
+body:not(.page-home) .site-footer__motto {
+  margin-top: var(--space-3);
 }
 
 .collection-entry dl div {
@@ -2951,6 +3126,17 @@ button.bonus-remove {
 
   .article-toc > :not(p, h2, details) {
     display: none;
+  }
+
+  .article-toc.question-sticky-index > :not(p, h2, details) {
+    display: grid;
+    width: 100%;
+  }
+
+  .article-toc.question-sticky-index .question-sticky-index__list {
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-1) var(--space-4);
   }
 
   .toc-disclosure__list {
