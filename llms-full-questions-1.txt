@@ -26,151 +26,151 @@ Editorial review: 11 September 2026. Last reviewed 26 September 2026.
 
 Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared.
 
-- What will my income tax bill be?
-- Which expenses reduce my taxable income?
-- What steps are involved in completing a return?
-- Where can I obtain or recover my TFN?
-- What dates govern the annual tax cycle?
-- Which methods can I use to settle my tax bill?
-- Which earnings are taxable?
-- How long will the tax return process take?
-- Where can I submit a completed return?
-- Which tax rules changed from 1 July 2026?
+1. What will my income tax bill be?
+2. Which expenses reduce my taxable income?
+3. What steps are involved in completing a return?
+4. Where can I obtain or recover my TFN?
+5. What dates govern the annual tax cycle?
+6. Which methods can I use to settle my tax bill?
+7. Which earnings are taxable?
+8. How long will the tax return process take?
+9. Where can I submit a completed return?
+10. Which tax rules changed from 1 July 2026?
 
 ## Deductions
 
 Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense.
 
-- How do I calculate my working-from-home deduction?
-- What records do I need to support my working-from-home claim?
-- Should I use the cents-per-kilometre or logbook method for car expenses?
-- How do I keep a valid vehicle logbook?
-- How do I calculate the work-related share of phone and internet expenses?
-- Can I deduct a laptop or tools immediately, or must I depreciate them?
-- Which work clothing, uniforms and laundry expenses can I claim?
-- Can I claim course fees, professional memberships and self-education expenses?
-- What can I claim if I have lost the receipt?
-- Does my business qualify for the instant asset write-off this financial year?
+1. How do I calculate my working-from-home deduction?
+2. What records do I need to support my working-from-home claim?
+3. Should I use the cents-per-kilometre or logbook method for car expenses?
+4. How do I keep a valid vehicle logbook?
+5. How do I calculate the work-related share of phone and internet expenses?
+6. Can I deduct a laptop or tools immediately, or must I depreciate them?
+7. Which work clothing, uniforms and laundry expenses can I claim?
+8. Can I claim course fees, professional memberships and self-education expenses?
+9. What can I claim if I have lost the receipt?
+10. Does my business qualify for the instant asset write-off this financial year?
 
 ## Starting a business
 
 Reviewed 11 September 2026. Use the entity, activity and income year being assessed.
 
-- Do I need an ABN for freelance or contracting work?
-- How do I apply for an ABN, and what information do I need?
-- Is my activity a hobby or a business for tax purposes?
-- Should I operate as a sole trader or a company?
-- How much should I set aside for income tax as a sole trader?
-- Do I need a separate business bank account?
-- How do I pay myself and record drawings as a sole trader?
-- Do the personal services income rules apply to my contracting income?
-- How do I report income from a side hustle, delivery work or online sales?
-- Can I offset a business loss against my salary or other income?
+1. Do I need an ABN for freelance or contracting work?
+2. How do I apply for an ABN, and what information do I need?
+3. Is my activity a hobby or a business for tax purposes?
+4. Should I operate as a sole trader or a company?
+5. How much should I set aside for income tax as a sole trader?
+6. Do I need a separate business bank account?
+7. How do I pay myself and record drawings as a sole trader?
+8. Do the personal services income rules apply to my contracting income?
+9. How do I report income from a side hustle, delivery work or online sales?
+10. Can I offset a business loss against my salary or other income?
 
 ## GST and BAS
 
 Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account due date being reviewed.
 
-- How do I add GST to a price or extract GST from an inclusive amount?
-- When must my business register for GST?
-- What is the difference between GST-free and input-taxed sales?
-- Do I charge GST when selling to overseas customers?
-- What information must appear on a valid tax invoice?
-- How do I prepare a BAS from my accounting records?
-- When is my BAS due, and when must I pay it?
-- Should I account for GST on a cash or accrual basis?
-- Why does my BAS GST figure differ from the GST balance in Xero?
-- How do I correct a mistake in a BAS I have already lodged?
+1. How do I add GST to a price or extract GST from an inclusive amount?
+2. When must my business register for GST?
+3. What is the difference between GST-free and input-taxed sales?
+4. Do I charge GST when selling to overseas customers?
+5. What information must appear on a valid tax invoice?
+6. How do I prepare a BAS from my accounting records?
+7. When is my BAS due, and when must I pay it?
+8. Should I account for GST on a cash or accrual basis?
+9. Why does my BAS GST figure differ from the GST balance in Xero?
+10. How do I correct a mistake in a BAS I have already lodged?
 
 ## Payroll and super
 
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026.
 
-- How much super must I pay, and which earnings count towards it?
-- By what date must a super contribution reach the employee’s fund?
-- What should I do if a super payment is late, rejected or missing?
-- Do I have to pay super for a contractor who invoices through an ABN?
-- How much PAYG tax should I withhold from an employee’s pay?
-- How do I finalise Single Touch Payroll at year-end?
-- How do I calculate an employee’s final pay, including unused leave?
-- When does my business become liable for payroll tax in NSW?
-- Do contractor payments count towards NSW payroll tax?
-- What does an employee cost after super, leave, insurance and other on-costs?
+1. How much super must I pay, and which earnings count towards it?
+2. By what date must a super contribution reach the employee’s fund?
+3. What should I do if a super payment is late, rejected or missing?
+4. Do I have to pay super for a contractor who invoices through an ABN?
+5. How much PAYG tax should I withhold from an employee’s pay?
+6. How do I finalise Single Touch Payroll at year-end?
+7. How do I calculate an employee’s final pay, including unused leave?
+8. When does my business become liable for payroll tax in NSW?
+9. Do contractor payments count towards NSW payroll tax?
+10. What does an employee cost after super, leave, insurance and other on-costs?
 
 ## Bookkeeping and close
 
 Reviewed 11 September 2026. Use the same reporting date and accounting basis for all reconciliations.
 
-- Why does my Xero bank balance differ from my bank statement?
-- How do I identify and fix duplicate bank transactions in Xero?
-- How do I correct a customer payment matched to the wrong invoice?
-- How do I record a personal purchase paid from the business account?
-- Which business records should I keep, and for how long?
-- How should I organise my chart of accounts?
-- How do I split a loan repayment between principal and interest?
-- Should a purchase be recorded as an asset or an expense?
-- Why do my aged receivables or payables differ from the general ledger?
-- What should I reconcile and check before closing the month or financial year?
+1. Why does my Xero bank balance differ from my bank statement?
+2. How do I identify and fix duplicate bank transactions in Xero?
+3. How do I correct a customer payment matched to the wrong invoice?
+4. How do I record a personal purchase paid from the business account?
+5. Which business records should I keep, and for how long?
+6. How should I organise my chart of accounts?
+7. How do I split a loan repayment between principal and interest?
+8. Should a purchase be recorded as an asset or an expense?
+9. Why do my aged receivables or payables differ from the general ledger?
+10. What should I reconcile and check before closing the month or financial year?
 
 ## Cash flow
 
 Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks.
 
-- How do I build a 13-week cash flow forecast?
-- Why is my business profitable but short of cash?
-- How much cash should I reserve for BAS, payroll and super payments?
-- What happens to my cash balance if a major customer pays 30 or 60 days late?
-- Can my business afford another employee?
-- What would buying equipment outright versus financing it do to my cash flow?
-- How much working capital or overdraft capacity will I need next quarter?
-- How can I reduce overdue customer balances and get paid sooner?
-- How do I plan for seasonal cash shortages?
-- How do I update my forecast each month using actual results?
+1. How do I build a 13-week cash flow forecast?
+2. Why is my business profitable but short of cash?
+3. How much cash should I reserve for BAS, payroll and super payments?
+4. What happens to my cash balance if a major customer pays 30 or 60 days late?
+5. Can my business afford another employee?
+6. What would buying equipment outright versus financing it do to my cash flow?
+7. How much working capital or overdraft capacity will I need next quarter?
+8. How can I reduce overdue customer balances and get paid sooner?
+9. How do I plan for seasonal cash shortages?
+10. How do I update my forecast each month using actual results?
 
 ## Management reporting
 
 Reviewed 11 September 2026. Compare the same reporting period and basis; historical benchmarks retain their published years.
 
-- How much must I sell each month to break even?
-- What is the difference between gross margin and markup?
-- What hourly rate should I charge to cover costs and earn a target profit?
-- Which customers, jobs or service lines are making money?
-- Why are my actual results different from my budget?
-- Which financial reports should a small business owner review each month?
-- How do my business expenses compare with ATO small business benchmarks?
-- How do I value and report work in progress and unbilled work?
-- Why has my gross margin fallen even though sales have increased?
-- How do I turn Xero data into a useful Excel or Power BI management dashboard?
+1. How much must I sell each month to break even?
+2. What is the difference between gross margin and markup?
+3. What hourly rate should I charge to cover costs and earn a target profit?
+4. Which customers, jobs or service lines are making money?
+5. Why are my actual results different from my budget?
+6. Which financial reports should a small business owner review each month?
+7. How do my business expenses compare with ATO small business benchmarks?
+8. How do I value and report work in progress and unbilled work?
+9. Why has my gross margin fallen even though sales have increased?
+10. How do I turn Xero data into a useful Excel or Power BI management dashboard?
 
 ## Companies and trusts
 
 Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods.
 
-- Does my company qualify for the lower company tax rate?
-- How should I record money paid to a director as wages, dividends or a loan?
-- Does taking money out of my company create a Division 7A problem?
-- How do I calculate the minimum yearly repayment on a complying Division 7A loan?
-- Which payments count as repayments of a Division 7A loan?
-- What must a family trust document before distributing income at year-end?
-- How do dividends and franking credits affect my tax return?
-- Does providing a company car or paying an employee’s private expenses create FBT?
-- What information do I need to prepare an ATO payment plan proposal?
-- Could my related businesses be grouped together for NSW payroll tax?
+1. Does my company qualify for the lower company tax rate?
+2. How should I record money paid to a director as wages, dividends or a loan?
+3. Does taking money out of my company create a Division 7A problem?
+4. How do I calculate the minimum yearly repayment on a complying Division 7A loan?
+5. Which payments count as repayments of a Division 7A loan?
+6. What must a family trust document before distributing income at year-end?
+7. How do dividends and franking credits affect my tax return?
+8. Does providing a company car or paying an employee’s private expenses create FBT?
+9. What information do I need to prepare an ATO payment plan proposal?
+10. Could my related businesses be grouped together for NSW payroll tax?
 
 ## Investments and NSW
 
 Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment year.
 
-- Which expenses can I claim for a rental property?
-- Is work on my rental property a repair, an improvement or a depreciating asset?
-- How do I work out the capital gain when I sell an investment property?
-- How do capital losses and the CGT discount affect tax on shares I sell?
-- Do I owe tax when I sell, swap or spend cryptocurrency?
-- How do I report ETF distributions and their tax adjustments?
-- What records does my accountant need for an SMSF annual return and audit?
-- When does an investment property become liable for land tax in NSW?
-- Does a Hunter Valley coal mining employer pay the Coal LSL levy?
-- How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?
+1. Which expenses can I claim for a rental property?
+2. Is work on my rental property a repair, an improvement or a depreciating asset?
+3. How do I work out the capital gain when I sell an investment property?
+4. How do capital losses and the CGT discount affect tax on shares I sell?
+5. Do I owe tax when I sell, swap or spend cryptocurrency?
+6. How do I report ETF distributions and their tax adjustments?
+7. What records does my accountant need for an SMSF annual return and audit?
+8. When does an investment property become liable for land tax in NSW?
+9. Does a Hunter Valley coal mining employer pay the Coal LSL levy?
+10. How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -323,8 +323,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above that, plus the 2% Medicare levy. Start with taxable income for the correct income year, then account for levies, offsets, study loans and tax already withheld. A basic tax bracket result alone is incomplete.
 
-- Gather income statements, investment statements, deductible expenses and PAYG credits.
-- Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
+1. Gather income statements, investment statements, deductible expenses and PAYG credits.
+2. Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
 
 Fictional worked example
 
@@ -344,8 +344,8 @@ Link to question 1
 
 To claim a work-related expense, you must have paid it yourself without reimbursement, it must directly relate to earning your income, and you need a record to prove it, usually a receipt. From 2026-27, eligible taxpayers can claim a standard deduction of up to $1,000 for work-related expenses without records; it is reduced by any work-related expenses they claim that it covers. Most deductible expenses need a connection to earning assessable income and the evidence required for that type of claim; a few, such as gifts and donations, do not need that connection. Private spending and reimbursed amounts need separate treatment.
 
-- List each expense, its purpose, date, amount and reimbursement.
-- Record your work use calculation and check the ATO category before claiming.
+1. List each expense, its purpose, date, amount and reimbursement.
+2. Record your work use calculation and check the ATO category before claiming.
 
 A receipt proves spending, but does not by itself establish deductibility.
 
@@ -361,8 +361,8 @@ Link to question 2
 
 Most pre-fill data from employers, banks, health funds and government agencies is finalised by the end of July; check that it includes all your income before you lodge. If you lodge your own return, it is due by 31 October; to use a registered tax agent’s later dates, engage them before then. Collect the year’s records, reconcile them with pre-fill information, calculate supported claims, then review and lodge through an authorised channel.
 
-- Check income statements are ready and account for income missing from pre-fill.
-- Keep a copy of the reviewed return, declaration and lodgement receipt.
+1. Check income statements are ready and account for income missing from pre-fill.
+2. Keep a copy of the reviewed return, declaration and lodgement receipt.
 
 The checklist prepares your records; lodgement happens with the ATO or your registered agent.
 
@@ -378,8 +378,8 @@ Link to question 3
 
 Applying for a TFN is free, online or on paper depending on your residency and circumstances. If you have a TFN but can’t remember it, find it in ATO online services through myGov, or phone the ATO. Use the ATO’s TFN application or lost-TFN route. The right application process depends on residency and circumstances.
 
-- If you already have a TFN, use the ATO recovery instructions before applying again.
-- Complete any identity checks directly with the official service.
+1. If you already have a TFN, use the ATO recovery instructions before applying again.
+2. Complete any identity checks directly with the official service.
 
 Do not put a TFN or identity documents into this website or a public issue.
 
@@ -395,8 +395,8 @@ Link to question 4
 
 The income year runs from 1 July to 30 June. A return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
 
-- Record the period, lodgement date, payment date and responsible person for each obligation.
-- Confirm the dates in your ATO account or with your registered agent; record any approved extension.
+1. Record the period, lodgement date, payment date and responsible person for each obligation.
+2. Confirm the dates in your ATO account or with your registered agent; record any approved extension.
 
 An agent’s program or a particular account can have different dates from a general calendar.
 
@@ -412,8 +412,8 @@ Link to question 5
 
 You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in person at Australia Post or through an international money remitter. Credit card payments are accepted until 30 June 2027. Use the ATO payment instructions for the relevant account and payment reference.
 
-- Check the amount owing and available payment methods in the official service.
-- Allow for processing time and keep the receipt; reconcile the payment when it appears.
+1. Check the amount owing and available payment methods in the official service.
+2. Allow for processing time and keep the receipt; reconcile the payment when it appears.
 
 This website does not collect payments or supply bank details.
 
@@ -429,8 +429,8 @@ Link to question 6
 
 You must declare employment income, government payments and allowances, investment income such as interest, dividends, rent and capital gains, business, partnership and trust income, super pensions and annuities, and foreign income. Some compensation and insurance payments, scholarships, prizes and awards are also taxable. Check each source of income against the ATO’s categories. Amounts missing from pre-fill still need review.
 
-- Reconcile employment, business, investment, government and foreign income records.
-- List unusual receipts separately and record why they are included or excluded.
+1. Reconcile employment, business, investment, government and foreign income records.
+2. List unusual receipts separately and record why they are included or excluded.
 
 A bank deposit is not automatically taxable income, and taxable income is not limited to deposits.
 
@@ -446,8 +446,8 @@ Link to question 7
 
 The ATO says most returns lodged online are processed within 10 business days. For a paper return, most refunds are issued within 50 business days. Separate your preparation time from the ATO’s processing time. Missing records, amendments and reviews can extend the overall process.
 
-- Complete the record checklist before setting a preparation deadline.
-- After lodgement, use the official progress service and respond to any information request.
+1. Complete the record checklist before setting a preparation deadline.
+2. After lodgement, use the official progress service and respond to any information request.
 
 No refund date or processing outcome is guaranteed here.
 
@@ -463,8 +463,8 @@ Link to question 8
 
 You can lodge online with myTax, through a registered tax agent or on paper by mail. Registered tax agents are the only people who can charge a fee to prepare and lodge your return. Individuals can use the lodgement options on the ATO’s tax return page, including myTax where eligible, a registered agent or paper.
 
-- Choose the route for your circumstances and confirm the income year.
-- Review the declaration and save the lodgement receipt after submission.
+1. Choose the route for your circumstances and confirm the income year.
+2. Review the declaration and save the lodgement receipt after submission.
 
 The site supplies preparation guidance and does not submit returns.
 
@@ -480,8 +480,8 @@ Link to question 9
 
 From 1 July 2026, the 16% personal tax rate fell to 15% and the cents per kilometre rate rose to 91 cents. From the same date, Payday Super generally requires contributions to reach the fund within 7 business days of payday, and the $20,000 instant asset write-off became permanent for small businesses. Most changes start on 1 July, so compare 2025-26 with 2026-27 rather than calendar years.
 
-- Use the ATO 'Before you prepare your tax return' guidance for each year.
-- Record each changed rate or rule, effective date, source and affected calculation in a change log.
+1. Use the ATO 'Before you prepare your tax return' guidance for each year.
+2. Record each changed rate or rule, effective date, source and affected calculation in a change log.
 
 An announcement is not evidence that a measure applied to your transaction. This is a review procedure, not an exhaustive legislative history.
 
@@ -589,8 +589,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25 and 2025-26. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
 
-- Record actual hours worked at home and the costs or rate that the chosen method covers.
-- Keep separately claimed costs out of any category already included in the chosen method.
+1. Record actual hours worked at home and the costs or rate that the chosen method covers.
+2. Keep separately claimed costs out of any category already included in the chosen method.
 
 Fictional worked example
 
@@ -610,8 +610,8 @@ Link to question 11
 
 For the fixed rate method, keep a record of the actual hours you work from home for the whole year, such as a timesheet, roster or diary, because estimates are not accepted. Also keep at least one record, such as a bill, for each running expense the rate covers. Keep evidence of hours and costs that supports the particular working-from-home method you use.
 
-- Record dates and hours throughout the required period and retain bills or receipts.
-- Keep a note of the method, year, work use basis and costs excluded to prevent double claims.
+1. Record dates and hours throughout the required period and retain bills or receipts.
+2. Keep a note of the method, year, work use basis and costs excluded to prevent double claims.
 
 A reconstructed estimate may not meet the ATO’s requirements for your method.
 
@@ -627,8 +627,8 @@ Link to question 12
 
 The cents per kilometre rate is 91 cents for 2026-27 (88 cents for 2024-25 and 2025-26), capped at 5,000 business kilometres per car. The logbook method has no kilometre cap but needs a valid logbook. Compare the methods you are eligible to use, using the same car and income year.
 
-- For cents per kilometre, document eligible kilometres and check the year’s rate and cap.
-- For the logbook method, gather a valid logbook, odometer readings and actual running costs.
+1. For cents per kilometre, document eligible kilometres and check the year’s rate and cap.
+2. For the logbook method, gather a valid logbook, odometer readings and actual running costs.
 
 Vehicle type, ownership and entity structure can change which methods are available.
 
@@ -644,8 +644,8 @@ Link to question 13
 
 A logbook must cover at least 12 continuous weeks and be broadly representative of your travel. It stays valid for 5 years, but you need a new 12-week logbook if your circumstances change. A useful logbook records each business trip and lets another person check the business use percentage.
 
-- Record the required trip dates, odometer readings, distance and business purpose.
-- Keep opening and closing odometer readings and review whether changed use requires a new logbook.
+1. Record the required trip dates, odometer readings, distance and business purpose.
+2. Keep opening and closing odometer readings and review whether changed use requires a new logbook.
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
@@ -661,8 +661,8 @@ Link to question 14
 
 Work out your work use percentage on a reasonable basis over a continuous 4-week period, using an itemised bill or your own record of work and private calls and internet use, then apply it to the whole income year. Apply a supported work use percentage to eligible phone and internet costs.
 
-- Gather bills and a representative usage record that distinguishes private from work use.
-- Use the business use calculator and retain the usage calculation with the result.
+1. Gather bills and a representative usage record that distinguishes private from work use.
+2. Use the business use calculator and retain the usage calculation with the result.
 
 Do not separately claim costs already covered by your chosen working-from-home method.
 
@@ -678,8 +678,8 @@ Link to question 15
 
 An employee can deduct the work-related share of an item costing $300 or less straight away, unless it is part of a set costing more than $300; a dearer item is depreciated over its effective life. A small business with aggregated turnover under $10 million that uses the simplified depreciation rules can write off each eligible asset costing less than $20,000 that is first used or installed ready for use on or after 1 July 2023. Separate employee deductions from business asset rules, then identify whether immediate deduction or decline in value applies.
 
-- Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
-- Check the applicable year’s asset rules and retain the calculation in an asset register.
+1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
+2. Check the applicable year’s asset rules and retain the calculation in an asset register.
 
 The depreciation worksheet covers a bounded ordinary first-year method; it does not decide immediate-deduction eligibility.
 
@@ -695,8 +695,8 @@ Link to question 16
 
 You can claim clothing that is protective, a compulsory uniform, a registered non-compulsory uniform, or occupation-specific and not conventional. Laundry can be worked out at $1 a load of work clothing only, or 50 cents a load if mixed, and, for 2025-26 and earlier years, a laundry claim of $150 or less needs no written evidence; from 2026-27 that exception no longer applies. Work clothing claims depend on the type of clothing and its connection to your work. Wearing ordinary clothes at work does not establish a claim.
 
-- Separate protective clothing, qualifying uniforms, occupation-specific clothing and ordinary items.
-- Retain purchases and a supportable laundry calculation, with any reimbursement recorded.
+1. Separate protective clothing, qualifying uniforms, occupation-specific clothing and ordinary items.
+2. Retain purchases and a supportable laundry calculation, with any reimbursement recorded.
 
 Check the ATO category and evidence requirements before adding an amount to the return.
 
@@ -712,8 +712,8 @@ Link to question 17
 
 Self-education is deductible when it maintains or improves the specific skills or knowledge you need for your current employment, or is likely to increase your income from it. Check how the course or membership relates to your current income-earning activities.
 
-- Keep invoices, course details, the work connection and any employer reimbursement.
-- Split private components and costs of gaining a new occupation from costs relevant to current work for review.
+1. Keep invoices, course details, the work connection and any employer reimbursement.
+2. Split private components and costs of gaining a new occupation from costs relevant to current work for review.
 
 A professional label or employer recommendation alone does not settle the tax treatment.
 
@@ -729,8 +729,8 @@ Link to question 18
 
 For 2025-26 and earlier years, if your total work-related expense claim is $300 or less, you can claim it without written evidence, but you must be able to show how you worked it out. From 2026-27 that exception no longer applies. Eligible taxpayers get a standard deduction of up to $1,000, or their labour income if less, without records. Work-related expenses claimed in the return generally need written evidence, although the travel and overtime meal allowance exceptions remain, and most of them reduce the standard deduction; union and professional association fees do not. Keep any written evidence for 5 years from your return's due date, or from the date you lodge it if that is later, and longer while a dispute with the ATO about the claim is unresolved. Try to replace missing evidence before deciding whether a claim can be supported.
 
-- Request duplicate invoices or download supplier records and match them to payment evidence.
-- Write down the expense, work purpose, missing record and the ATO evidence rule you relied on.
+1. Request duplicate invoices or download supplier records and match them to payment evidence.
+2. Write down the expense, work purpose, missing record and the ATO evidence rule you relied on.
 
 A bank statement or a general receipt exception does not automatically support every claim.
 
@@ -746,8 +746,8 @@ Link to question 19
 
 Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the full cost of each eligible asset costing less than $20,000 that is first used or installed ready for use in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026. Test eligibility against the rules enacted for the asset’s relevant year and circumstances.
 
-- Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
-- Check the current ATO small business depreciation rules, including exclusions and any applicable election.
+1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
+2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
 The ordinary depreciation worksheet does not determine instant asset write-off eligibility.
 
@@ -845,8 +845,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 You’re entitled to an ABN if you’re carrying on or starting an enterprise in Australia. You’re not entitled to one for work you do as an employee, even if you or your employer calls it contracting. ABN entitlement depends on carrying on or starting an enterprise. An invoice or a client’s request alone does not establish it.
 
-- Record the work arrangement, independence, activity and evidence that the enterprise has started.
-- Read the ABR entitlement guidance before applying.
+1. Record the work arrangement, independence, activity and evidence that the enterprise has started.
+2. Read the ABR entitlement guidance before applying.
 
 An ABN does not decide whether a worker is an employee for tax, super or workplace law.
 
@@ -862,8 +862,8 @@ Link to question 21
 
 Apply online through the ABR. Details such as your TFN help the ABR identify you and process the application faster; if it needs to check details, it aims to review the application within 20 business days. Apply through the official ABR route after checking entitlement.
 
-- Gather the entity structure, business activity, start date and contact information required by the ABR.
-- Enter identity information directly into the official application and save its confirmation.
+1. Gather the entity structure, business activity, start date and contact information required by the ABR.
+2. Enter identity information directly into the official application and save its confirmation.
 
 This site neither applies for an ABN nor handles identity documents.
 
@@ -879,8 +879,8 @@ Link to question 22
 
 Generally, a business involves continuous and repeated activities done to make a profit. The ATO asks whether you intend to and have a prospect of making a profit, whether the scale is enough to make one, and whether the activities are repeated and continuous; a hobby you don’t seek to profit from is not a business. Assess the pattern of activity, commercial purpose and how the activity is organised.
 
-- Document your intention, pricing, repetition, scale, records and plan to make a profit.
-- Keep the conclusion and supporting facts, and reassess when the activity changes.
+1. Document your intention, pricing, repetition, scale, records and plan to make a profit.
+2. Keep the conclusion and supporting facts, and reassess when the activity changes.
 
 There is no single revenue figure in this guide that classifies every activity.
 
@@ -896,8 +896,8 @@ Link to question 23
 
 A sole trader reports business income as their own and is personally liable for the business’s debts. A company is a separate legal entity with higher set-up and running costs and an annual ASIC review; it pays tax at 25% or 30%, and it pays directors wages or fees rather than drawings. Compare liability, ownership, administration, tax and how profits will reach the owners.
 
-- Prepare the same forecast under each structure, including compliance costs and money taken out.
-- Discuss asset protection, existing contracts and restructuring costs with the relevant advisers before choosing.
+1. Prepare the same forecast under each structure, including compliance costs and money taken out.
+2. Discuss asset protection, existing contracts and restructuring costs with the relevant advisers before choosing.
 
 A lower company tax rate alone does not establish a lower total cost or a suitable structure.
 
@@ -913,8 +913,8 @@ Link to question 24
 
 The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily. Reserve cash against an estimate of your annual personal tax position and instalments already paid.
 
-- Forecast business profit alongside salary and other personal income, deductions and credits.
-- Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
+1. Forecast business profit alongside salary and other personal income, deductions and credits.
+2. Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
 
 Fictional worked example
 
@@ -934,8 +934,8 @@ Link to question 25
 
 A sole trader doesn’t have to have a business bank account, although it’s a good idea. A partnership, company or trust must have a separate bank account for tax purposes. A separate account makes business transactions easier to trace. The requirements also depend on the entity.
 
-- Record which accounts hold business money and reconcile each to its statement.
-- For a company or trust, keep entity funds and private funds clearly identified and correctly recorded.
+1. Record which accounts hold business money and reconcile each to its statement.
+2. For a company or trust, keep entity funds and private funds clearly identified and correctly recorded.
 
 Check the account requirements for your structure before opening or changing banking arrangements.
 
@@ -951,8 +951,8 @@ Link to question 26
 
 What you draw doesn’t change what a sole trader reports: all your business income goes in your individual tax return, whatever amounts you transfer to your personal account. Sole-trader drawings transfer the owner’s money out of the business; they are recorded separately from operating expenses.
 
-- Record the transfer against drawings or the owner’s equity account in your agreed chart.
-- Keep drawings visible in the cash forecast so the business can meet upcoming obligations.
+1. Record the transfer against drawings or the owner’s equity account in your agreed chart.
+2. Keep drawings visible in the cash forecast so the business can meet upcoming obligations.
 
 A sole trader’s drawings do not set the amount of taxable business profit.
 
@@ -968,8 +968,8 @@ Link to question 27
 
 For income that is mainly a reward for your personal effort or skill, the PSI rules apply when 80% or more of it comes from one client and its associates, unless you pass the results test or hold a personal services business determination. Review whether the income is mainly a reward for personal effort or skill, then work through the applicable PSI tests.
 
-- Keep contracts, invoices, working arrangements and evidence for any test relied on.
-- Record the income streams separately and review personal-services-business conditions with your adviser.
+1. Keep contracts, invoices, working arrangements and evidence for any test relied on.
+2. Record the income streams separately and review personal-services-business conditions with your adviser.
 
 An ABN or company structure does not by itself switch off the PSI rules.
 
@@ -985,8 +985,8 @@ Link to question 28
 
 Income from providing services or assets for a fee through a sharing economy platform, such as ride-sourcing, renting out a room or sharing assets, is taxable, and GST can apply. Platform operators report these transactions to the ATO. Reconcile gross platform activity to payouts before deciding how to report it.
 
-- Export sales, fees, refunds and activity records for the income year.
-- Document whether the activity is business, employment or another income category and check GST separately.
+1. Export sales, fees, refunds and activity records for the income year.
+2. Document whether the activity is business, employment or another income category and check GST separately.
 
 Net bank deposits can omit fees and gross receipts that need separate reporting.
 
@@ -1002,8 +1002,8 @@ Link to question 29
 
 Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
-- Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
-- Record whether an exception, test or discretion applies, or whether the loss must be deferred.
+1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
+2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
@@ -1100,8 +1100,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 GST is 10% of the GST-exclusive price. To find the GST included in a GST-inclusive price, divide it by 11: $110 includes $10 of GST. The calculation applies to a wholly taxable sale; classify GST-free, input-taxed and mixed sales first.
 
-- Choose whether your amount already includes GST, then calculate the components.
-- Keep the source invoice and confirm that the whole amount is subject to GST.
+1. Choose whether your amount already includes GST, then calculate the components.
+2. Keep the source invoice and confirm that the whole amount is subject to GST.
 
 The calculator does not classify GST-free, input-taxed or mixed supplies.
 
@@ -1117,8 +1117,8 @@ Link to question 31
 
 Register within 21 days once your GST turnover reaches $75,000 ($150,000 for a non-profit). Taxi and ride-sourcing drivers must register whatever their turnover. Check current and projected GST turnover and any compulsory-registration rule for your activity.
 
-- Build a monthly turnover schedule and review what counts towards GST turnover.
-- Use the ATO registration guidance to determine the trigger and registration date.
+1. Build a monthly turnover schedule and review what counts towards GST turnover.
+2. Use the ATO registration guidance to determine the trigger and registration date.
 
 Taxi and ride-sourcing rules and other exceptions mean a general turnover threshold is not enough.
 
@@ -1134,8 +1134,8 @@ Link to question 32
 
 Neither includes GST in the price. You can claim GST credits for purchases you use to make GST-free sales, but not for purchases that relate to input-taxed sales, such as financial supplies and selling or renting out residential premises. Classify each sale before coding it, because the category decides whether GST credits on related purchases can be claimed.
 
-- Classify each income stream using the ATO guidance and retain the basis for the classification.
-- Review purchase credits and any apportionment separately for input-taxed activities.
+1. Classify each income stream using the ATO guidance and retain the basis for the classification.
+2. Review purchase credits and any apportionment separately for input-taxed activities.
 
 Do not give both categories the same purchase-credit treatment just because no GST appears on the sale.
 
@@ -1151,8 +1151,8 @@ Link to question 33
 
 Exported goods are GST-free if they are exported within 60 days of the earlier of receiving any payment or issuing an invoice for them. Some other supplies for consumption outside Australia, such as certain services, can also be GST-free. An overseas customer does not automatically make a sale GST-free.
 
-- Record what you sold, where it is supplied or used, customer circumstances and any export evidence.
-- Check the relevant goods or services rule before choosing the GST code.
+1. Record what you sold, where it is supplied or used, customer circumstances and any export evidence.
+2. Check the relevant goods or services rule before choosing the GST code.
 
 Export conditions and evidence requirements differ between goods and services.
 
@@ -1168,8 +1168,8 @@ Link to question 34
 
 If a customer asks, you must issue a tax invoice within 28 days for any sale over $82.50 including GST. It must show that it is a tax invoice, your identity and ABN, the date, what was sold with quantity and price, the GST amount and how much of each sale is taxable. Sales of $1,000 or more must also show the buyer’s identity or ABN. Use an invoice checklist matched to the sale and the ATO’s tax invoice requirements.
 
-- Check supplier identity and ABN, date, description, price and how the GST amount is shown.
-- Check any buyer-identification requirement and clearly separate taxable and non-taxable items.
+1. Check supplier identity and ABN, date, description, price and how the GST amount is shown.
+2. Check any buyer-identification requirement and clearly separate taxable and non-taxable items.
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
@@ -1185,8 +1185,8 @@ Link to question 35
 
 If your GST turnover is under $10 million, you generally report GST using Simpler BAS: total sales at G1, GST on sales at 1A and GST on purchases at 1B. Reconcile source records to each BAS label before approval.
 
-- Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.
-- Reconcile PAYG and other labels, retain the workpaper and obtain approval before lodgement.
+1. Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.
+2. Reconcile PAYG and other labels, retain the workpaper and obtain approval before lodgement.
 
 Fictional worked example
 
@@ -1206,8 +1206,8 @@ Link to question 36
 
 Quarterly BAS is due on 28 October, 28 February, 28 April and 28 July. Monthly BAS is due on the 21st day of the following month. Payment is due by the same date. Use the period and due date shown for your BAS account.
 
-- Record both lodgement and payment deadlines and any approved concession.
-- Put the cash payment in the forecast and assign someone to retain the receipt.
+1. Record both lodgement and payment deadlines and any approved concession.
+2. Put the cash payment in the forecast and assign someone to retain the receipt.
 
 General quarterly dates can differ from the dates that apply to your account.
 
@@ -1223,8 +1223,8 @@ Link to question 37
 
 A business with aggregated turnover under $10 million can choose either the cash or the accrual basis for GST. Compare the timing of receipts and payments under the methods your business is allowed to use.
 
-- Check eligibility and the method currently recorded with the ATO.
-- Model the effect on unpaid invoices and bills before changing method, and document transition adjustments.
+1. Check eligibility and the method currently recorded with the ATO.
+2. Model the effect on unpaid invoices and bills before changing method, and document transition adjustments.
 
 Changing a report setting in Xero does not by itself change the ATO accounting method.
 
@@ -1240,8 +1240,8 @@ Link to question 38
 
 On the cash basis, you account for GST on the BAS covering the period in which you receive or make payment for your sales and purchases. Bridge the BAS calculation to the GST control account at the same date and on the same basis.
 
-- Separate opening balances, payments to the ATO, cash-basis timing and journals.
-- List each reconciling item and clear unexplained differences before signing off.
+1. Separate opening balances, payments to the ATO, cash-basis timing and journals.
+2. List each reconciling item and clear unexplained differences before signing off.
 
 A control account balance is not automatically the GST payable for one BAS period. The linked gate tests supplied tie-outs; it does not investigate reconciling items.
 
@@ -1257,8 +1257,8 @@ Link to question 39
 
 You can generally correct a GST error on a later BAS lodged within the period of review for the period of the error, but not to claim GST credits after the 4-year time limit, and not more than once. Revising the earlier BAS instead can attract penalties or general interest charge. Work out whether the error can be corrected on a later BAS or requires a revision.
 
-- Record the original period, error type, amount, discovery date and supporting transactions.
-- Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
+1. Record the original period, error type, amount, discovery date and supporting transactions.
+2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
 Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
 

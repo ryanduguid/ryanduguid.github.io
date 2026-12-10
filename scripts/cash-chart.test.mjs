@@ -91,6 +91,8 @@ function buildChartRoot(initialDelay, { includeOptional = true } = {}) {
     nodes['[data-cash-static-delay]'] = new MockHtml();
     nodes['[data-cash-receipt-sr]'] = Object.assign(new MockHtml(), { hidden: true });
     nodes['[data-cash-status]'] = new MockHtml();
+    nodes['[data-cash-svg-title]'] = new MockNode();
+    nodes['[data-cash-svg-desc]'] = new MockNode();
   }
   return {
     nodes,
@@ -123,6 +125,8 @@ test('initCashChart handles missing nodes, initial delay restore, scenario chang
     assert.equal(first.nodes['[data-cash-static-delay]'].hidden, true);
     assert.equal(first.nodes['[data-cash-receipt-sr]'].hidden, false);
     assert.equal(first.nodes['[data-cash-receipt-sr]'].textContent, 'OPEN-V receipt: 13 Dec.');
+    assert.match(first.nodes['[data-cash-svg-title]'].textContent, /60-day OPEN-V receipt delay \(13 Dec receipt\)/);
+    assert.match(first.nodes['[data-cash-svg-desc]'].textContent, /across 2 separate periods/);
     assert.equal(first.nodes['[data-cash-status]'].textContent, '');
     assert.equal(first.nodes['[data-cash-receipt-label]'].getAttribute('text-anchor'), 'end');
     assert.equal(second.nodes['[data-cash-receipt-label]'].getAttribute('text-anchor'), 'start');
@@ -133,6 +137,8 @@ test('initCashChart handles missing nodes, initial delay restore, scenario chang
     assert.match(first.nodes['[data-cash-status]'].textContent, /across 2 separate periods/);
     change({ target: new MockInput('15') });
     assert.match(first.nodes['[data-cash-status]'].textContent, /15 days \(29 Oct receipt\): lowest daily cash \(\$11,960\)/);
+    assert.match(first.nodes['[data-cash-svg-title]'].textContent, /15-day OPEN-V receipt delay \(29 Oct receipt\)/);
+    assert.match(first.nodes['[data-cash-svg-desc]'].textContent, /lowest daily cash is \(\$11,960\) on 28 Oct, 1 day below \$0/);
     change({ target: new MockInput('invalid') });
     change({ target: {} });
     assert.match(first.nodes['[data-cash-receipt-sr]'].textContent, /29 Oct/);

@@ -28,7 +28,6 @@ const BLOCK_PATTERN: &str = concat!(
     r"</?(?:p|div|section|article|header|footer|ul|ol|dl|dt|dd|blockquote|table|",
     r"thead|tbody|tr|figure|figcaption|details|summary|br|hr)\b[^>]*>"
 );
-const LI_PATTERN: &str = r"<li\b[^>]*>";
 const CELL_PATTERN: &str = r"</t[dh]>\s*<t[dh]\b[^>]*>";
 const TAG_PATTERN: &str = r"<[^>]+>";
 const HEADER: &str = concat!(
@@ -51,14 +50,63 @@ pub(crate) fn page_path(url: &str, content_root: &Path, name: &str) -> PathBuf {
     }
 }
 
+fn is_numbered_item(block: &str) -> bool {
+    let Some((digits, _)) = block.split_once(". ") else {
+        return false;
+    };
+    !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit())
+}
+
 pub(crate) fn block_kind(block: &str) -> &'static str {
     if block.starts_with("- ") {
         "item"
     } else if block.contains(" | ") {
         "row"
+    } else if is_numbered_item(block) {
+        "item"
     } else {
         "text"
     }
+}
+
+#[derive(Clone, Copy)]
+enum ListKind {
+    Ordered(usize),
+    Unordered,
+}
+
+fn list_start_attr(tag: &str) -> usize {
+    re(r"\bstart\s*=\s*[\x22\x27]?([0-9]+)", I)
+        .search(tag)
+        .and_then(|m| m[1].parse::<usize>().ok())
+        .unwrap_or(1)
+}
+
+fn expand_list_items(body: &str) -> String {
+    let mut stack: Vec<ListKind> = Vec::new();
+    re(r"</?(?:ol|ul)\b[^>]*>|<li\b[^>]*>", I).sub_with(body, |tag| {
+        let raw = &tag[0];
+        let lower = raw.to_ascii_lowercase();
+        if lower.starts_with("<ol") {
+            stack.push(ListKind::Ordered(list_start_attr(raw)));
+            "\n\n".to_owned()
+        } else if lower.starts_with("<ul") {
+            stack.push(ListKind::Unordered);
+            "\n\n".to_owned()
+        } else if lower.starts_with("</ol") || lower.starts_with("</ul") {
+            stack.pop();
+            "\n\n".to_owned()
+        } else {
+            match stack.last_mut() {
+                Some(ListKind::Ordered(next)) => {
+                    let n = *next;
+                    *next = next.saturating_add(1);
+                    format!("\n\n{n}. ")
+                }
+                _ => "\n\n- ".to_owned(),
+            }
+        }
+    })
 }
 
 /// Keep dates and other values under their column headings in the plain-text edition.
@@ -129,7 +177,7 @@ fn block_text(body: &str) -> String {
         let level: usize = m[1].parse().expect("one ASCII digit");
         format!("\n\n{} {}\n\n", "#".repeat(level), &m[2])
     });
-    let body = re(LI_PATTERN, I).sub("\n\n- ", &body);
+    let body = expand_list_items(&body);
     let body = expand_colspans(&body);
     let body = re(CELL_PATTERN, S | I).sub(" | ", &body);
     let body = re(BLOCK_PATTERN, I).sub("\n\n", &body);

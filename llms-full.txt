@@ -38,6 +38,8 @@ Lowest daily cash
 
 6 Nov · 16 days below $0
 
+Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.
+
 Receipt delay (days) 45 days (28 Nov receipt)
 
 Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. Source data.
@@ -85,9 +87,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
+- Subcontractor ledger skills for construction and mining v0.11.0 10 December 2026
+- Monthly Close Controls v1.5.1 10 December 2026
 - Workpaper Review Gate v1.2.1 8 December 2026
-- Subcontractor ledger skills for construction and mining v0.10.0 8 December 2026
-- Monthly Close Controls v1.3.0 8 December 2026
 
 ## Links
 
@@ -112,7 +114,7 @@ Browse reproducible evaluations Set up AI tools
 - guide’s approval record: https://www.openaccountants.com/skills/au-capital-gains-2
 - Browse reproducible evaluations: https://duguid.com.au/evaluate/
 - Set up AI tools: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- Subcontractor ledger skills for construction and mining v0.10.0: https://duguid.com.au/tools/subcontractor-ledgers/
+- Subcontractor ledger skills for construction and mining v0.11.0: https://duguid.com.au/tools/subcontractor-ledgers/
 
 ---
 
@@ -801,10 +803,10 @@ Open the Xero installation and first run guide
 
 ## What you need
 
-- Python 3.11 or later, Git and a local working directory for the released exporter.
-- A Xero developer app with the local callback configured as the installation guide specifies. Keep its client secret and token files on your own machine. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation. Core allows up to 50 for A$35 a month excluding tax, including 10 GB of API data egress, then A$2.40 a GB. An integration an accountant or bookkeeper builds solely for their own practice or a single client is exempt from this pricing, as Xero determines.
-- A Xero user able to grant the requested access to the organisation. Start with the Demo Company before using a live organisation.
-- An as-at date, the intended organisation and a decision about accrual or cash basis. Check those choices against the report you expect.
+1. Python 3.11 or later, Git and a local working directory for the released exporter.
+2. A Xero developer app with the local callback configured as the installation guide specifies. Keep its client secret and token files on your own machine. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation. Core allows up to 50 for A$35 a month excluding tax, including 10 GB of API data egress, then A$2.40 a GB. An integration an accountant or bookkeeper builds solely for their own practice or a single client is exempt from this pricing, as Xero determines.
+3. A Xero user able to grant the requested access to the organisation. Start with the Demo Company before using a live organisation.
+4. An as-at date, the intended organisation and a decision about accrual or cash basis. Check those choices against the report you expect.
 
 To try the balance gate without credentials, reproduce the trial balance integrity evaluation. It uses 3 fictional CSV fixtures at its declared historical release and makes no connection to Xero.
 
@@ -882,7 +884,7 @@ For Claude’s web app or quick stateless checks without installing Python, a li
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.10.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.11.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -890,16 +892,16 @@ Skills are instructions used by the agent. They do not disable the agent’s oth
 
 Verify the live hosted connector with a fictional, non-confidential GST check before connecting any practice workflow. Never send confidential client records to the hosted endpoint.
 
-- Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
-- Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
-- Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
-- Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2026-12-31); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
+1. Add the remote connector: in Claude’s custom connector settings, add https://duguid.com.au/mcp (Streamable HTTP, no API key required).
+2. Inspect scope first: ask Claude to call describe_tax_worksheet for kind gst and confirm the supported period, required inputs and caveats.
+3. Run the pinned fictional 2025-26 GST fixture: ask Claude to call calculate_tax_worksheet with the facts argument (arguments.facts) set to {"kind":"gst","scope_confirmed":true,"year":"2025-26","amount":"1100.00","gst_inclusive":true} and check that it returns GST A$100.00, GST-exclusive A$1,000.00 and its ATO GST Fast Facts source link (sources). Sending the identical arguments.facts payload with "year":"2026-27" returns a validation refusal rather than guessing an unsupported year.
+4. Verify release metadata: direct HTTP inspection or a diagnostic client can read the x-connector-release HTTP response header (serve-until=2026-12-31); Claude’s ordinary connector interface does not expose raw HTTP response headers to users or the model. The endpoint serves until 31 December 2026 00:00 UTC (11 am AEDT), and from 31 December 2026 00:00 UTC (11 am AEDT), it stops serving rather than returning stale rates.
 
 ## Set up and try
 
-- For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-- For MCP in Claude Desktop: use the manual pinned stdio setup in the released v0.14.2 README with Python 3.14 or later and uv. GitHub Releases currently ships a .mcpb bundle and SHA256SUMS only for v0.14.0 (none for v0.14.1 or v0.14.2), and the hosted connector Worker tarball is not an MCPB bundle.
-- For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
+1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
+2. For MCP in Claude Desktop: use the manual pinned stdio setup in the released v0.14.2 README with Python 3.14 or later and uv. GitHub Releases currently ships a .mcpb bundle and SHA256SUMS only for v0.14.0 (none for v0.14.1 or v0.14.2), and the hosted connector Worker tarball is not an MCPB bundle.
+3. For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
 
@@ -945,7 +947,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - aus-accounting-connector/v0.1.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0
 - released v0.14.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
+- Australian Accounting Skills v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
@@ -1810,9 +1812,9 @@ Source: https://duguid.com.au/rates/
 
 # Rates
 
-Twelve maintained Australian reference tables with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
+Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 7 December 2026.
+Last reviewed 9 December 2026.
 
 ## Super guarantee rate history
 
@@ -2008,9 +2010,9 @@ Primary source Download CSV
 
 Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s checked_at; last reviewed is this page’s editorial check.
 
-Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 11 rate CSVs names the source it was checked against in source_url and the date of that check in checked_at.
+Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: source_url and checked_at in the 11 enacted rate CSVs, and ato_measure_url, status_source_url, stage_source_url and checked_at in the announced-measures CSV.
 
-All 11 rate tables and the announced measures as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. For a chronological before-and-after view of enacted rate and threshold steps, see the rates changelog. Published under the Ryan Duguid Public Attribution Licence 1.0.
+All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: every CSV row with its status (announced or legislated), primary source_url and checked_at, checked against the rates JSON schema. For a chronological before-and-after view of enacted rate and threshold steps, see the rates changelog. Published under the Ryan Duguid Public Attribution Licence 1.0 (plain text).
 
 ## Use these tables in Excel
 
@@ -2043,7 +2045,7 @@ This imports the full SG history. A rate of 12.00 means 12%; divide by 100 if a 
 
 Use Data, Refresh All to fetch the current CSV again. A successful refresh confirms retrieval, not a source check. Check the linked rate page’s Source checked date and primary source. For a completed workpaper, keep a dated values-only copy of the table and its Source checked date; a live query can change on refresh.
 
-The other 11 tables use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.
+The other 11 CSVs (10 other enacted rate tables and 1 announced-measures table) use the same steps with their own column types. Percentage columns hold whole percentages, as in the SG table. Each query keeps effective periods and notes, and an announced measure’s status stays text: it is not an enacted rate.
 
 Division 7A benchmark rates:
 
@@ -2340,9 +2342,10 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Transfer duty (stamp duty) rates by state and territory: https://duguid.com.au/rates/transfer-duty/
 - Primary source: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - Download CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
-- All 11 rate tables and the announced measures as one JSON file: https://duguid.com.au/rates/rates.json
+- All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: https://duguid.com.au/rates/rates.json
 - rates JSON schema: https://duguid.com.au/rates/rates.schema.json
-- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - Microsoft’s Text/CSV guide: https://learn.microsoft.com/en-us/power-query/connectors/text-csv
 - Follow updates with the Atom feed: https://duguid.com.au/feed.xml
 
@@ -2356,9 +2359,9 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 7 December 2026. Latest rate-table source check 17 November 2026.
+Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 17 November 2026.
 
 ## Enacted rate and threshold changes
 
@@ -4642,7 +4645,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026 and TPB(GS) 55/2026 (issued 22 July 2026).
+Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -4651,10 +4654,21 @@ Australian AI governance for accounting practices sits across 4 distinct tiers t
 Tier | Status | Instruments and provisions
 1. Legislation and legislative instruments | Binding law | Privacy Act 1988 (Cth), including APP 1.7-1.9 commencing from 10 December 2026 (inclusive of that date), APP 3.3, APP 3.4, APP 6, APP 8, APP 11.1 and APP 11.2(c)/(d); Privacy (Tax File Number) Rule 2015; Tax Agent Services Act 2009 (Cth) s 30-10 and Tax Agent Services (Code of Professional Conduct) Determination 2024 ss 30, 35, 40 and 45; Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (Cth) Part 10 (including s 111) and ss 119 and 123.
 2. Professional standards | Mandatory for members | APES 110 Code of Ethics for Professional Accountants (including Independence Standards) R114 (confidentiality) and APES 320 Quality Management for Firms that provide Non-Assurance Services.
-3. Regulatory guidance | Supervisory expectation | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets.
+3. Regulatory guidance | Supervisory expectation (and draft consultation views where labelled) | TPB(GS) 55/2026 (issued 22 July 2026), separating paragraph 23 (client disclosure and storage notice) from paragraph 25 (tool due diligence); OAIC Guidance on privacy and the use of commercially available AI products and APP 1.7-1.9 fact sheets; ATO 25 November 2026 draft AI guidance package (Draft / Commissioner’s preliminary view, public consultation closing 15 January 2027): Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001, Draft MT 2008/1DC and Draft MT 2008/2DC.
 4. Voluntary governance practices | Voluntary baseline | National AI Centre Guidance for AI Adoption (6 essential practices for scoping, testing, monitoring and human accountability).
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations, whilst neither this guide nor any software tool guarantees compliance or replaces independent legal advice.
+
+### ATO 25 November 2026 draft AI guidance (Draft / Commissioner’s preliminary view)
+
+On 25 November 2026, the ATO released 3 consultation drafts on using AI in tax affairs, with public consultation closing on 15 January 2027. All 3 documents are Draft / Commissioner’s preliminary view only: proposed draft amendments are not operative final rulings and may change before finalisation.
+
+Document (Draft / Commissioner’s preliminary view) | Proposed scope and cited provisions
+Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001 | Draft / Commissioner’s preliminary view on using AI in tax affairs (public consultation closing 15 January 2027). Applies the OECD AI system definition (including generative, agentic and embedded AI) and confirms AI creates no new AI-specific obligations whilst taxpayers remain responsible for true, accurate and complete statements. Recommends verifying links, citations and authorities against primary sources (checking 1 AI tool against another is insufficient), warns large volumes of unverified AI material may delay processing, and prohibits creating false records.
+Draft MT 2008/1DC (proposed draft update to MT 2008/1) | Draft / Commissioner’s preliminary view (public consultation closing 15 January 2027): paras 12B-12C on excluding the registered agent safe harbour (s 284-75(6)(b)) where information supplied by the taxpayer is falsified or altered so that it misrepresents relevant transactions, expenses or other circumstances (including through AI), whilst agents must make reasonable enquiries where information appears incorrect or incomplete; paras 29A-29D and Examples 2A, 3A, 3B and 3C on taking reasonable care (s 284-75(5)) and proportionate controls for custom-built tax AI models; paras 104A-104G noting recklessness (s 284-90(1) item 2, 50% base penalty amount of the relevant shortfall amount) is assessed on all circumstances rather than automatically established (with para 104C noting failure to keep contemporaneous records of AI inputs, outputs and verification may be relevant evidence); and paras 116A-116D on intentional disregard (s 284-90(1) item 1, 75% base penalty amount of the relevant shortfall amount).
+Draft MT 2008/2DC (proposed draft update to MT 2008/2) | Draft / Commissioner’s preliminary view on the reasonably arguable position (RAP) test under s 284-15(1) (public consultation closing 15 January 2027): para 51AA and paras 84A-84B (applying the OECD AI system definition). Distinguishes the objective RAP legal test (whether a position is objectively reasonably arguable having regard to relevant authorities, to which AI use is irrelevant, though it may affect reasonable care) from recommended verification practices. Non-existent or misquoted citations cannot support a position, whilst independently verifying AI-cited authorities against original primary sources is recommended as good practice rather than an additional statutory condition of the objective test.
+
+Treat these 3 documents as consultation drafts signalling the ATO’s preliminary view rather than settled rulings. Check the ATO legal database after 15 January 2027 for any finalised fact sheet or ruling addenda before relying on them in penalty assessments.
 
 ## APP 1.7-1.9 applicability decision tree (from 10 December 2026)
 
@@ -4715,6 +4729,9 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 
 ## Links
 
+- Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001: https://www.ato.gov.au/law/view/document?docid=AFS/using-ai-in-tax-affairs/00001
+- Draft MT 2008/1DC: https://www.ato.gov.au/law/view/document?docid=DMC/MT20081DC1/NAT/ATO/00001
+- Draft MT 2008/2DC: https://www.ato.gov.au/law/view/document?docid=DMC/MT20082DC1/NAT/ATO/00001
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Works with Claude: https://duguid.com.au/works-with/claude/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
@@ -5766,7 +5783,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.10.0, 8 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 4 December 2026.
+Current release australian-accounting-skills v0.11.0, 10 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 10 December 2026.
 
 Delivery
 
@@ -5821,7 +5838,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, has 118 skills, still including these 10 workflows, under the Apache License 2.0, with 252 validation cards; its Claude Code plugin pins Aus Accounting MCP 0.14.2, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.10.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.10.0 (commit b37b6b96), published on 8 December 2026. It has 118 skills, including these 10 workflows, under the Apache License 2.0, with 252 validation cards. Its Claude Code plugin pins Aus Accounting MCP 0.14.2, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.10.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -5852,13 +5869,15 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 
 ## Links
 
-- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
+- v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
 - australian-accounting-skills: https://github.com/ryanduguid/australian-accounting-skills/tree/main
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.11.0/LICENSE
 - Get the skill pack: https://duguid.com.au/tools/subcontractor-ledgers/#get-it
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -6177,7 +6196,7 @@ Source: https://duguid.com.au/tools/australian-tax-ai-agents/
 
 Aus Accounting MCP is a local Model Context Protocol server for Australian accounting checks: ATO small business benchmarks, Payday Super timing, limited Division 7A review, GST coding and BAS reconciliation review, and tax and super worksheets from the calculators executable.
 
-Current release aus-accounting-mcp v0.14.2, 8 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 7 December 2026.
+Current release aus-accounting-mcp v0.14.2, 8 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 10 December 2026.
 
 Delivery
 
@@ -6332,7 +6351,7 @@ npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 
 The MCP install commands above are unpinned. uvx may reuse a cached environment or an already installed tool, so an unpinned command does not guarantee the latest release on every run. Upgrade deliberately, and check which version you are running before you compare a result with anything. The pinned command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
-The Skills commands pin the installer to version 1.5.22. The primary Skills installation uses the Apache-licensed current release, v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
+The Skills commands pin the installer to version 1.5.22. The installation above pins v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
 aus-accounting-mcp is published on PyPI and from its source repository. Source on GitHub, PyPI and registry record. payday-super-checker is already on PyPI. The official Model Context Protocol registry lists this server as io.github.ryanduguid/aus-accounting.
 
@@ -6855,6 +6874,9 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+10 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.5.1
+10 December 2026 | Subcontract ledger skills | v0.11.0
+9 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.4.0
 8 December 2026 | Subcontract ledger skills | v0.10.0
 8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
 8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
@@ -7022,6 +7044,9 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1
+- v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
+- monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.4.0
 - v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
 - aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
@@ -7120,13 +7145,13 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 
 Source: https://duguid.com.au/tools/monthly-close-controls/
 
-> Current release monthly-close-control-plane v1.3.0. Compare Xero trial balance CSVs locally and flag exceptions for human review.
+> Current release monthly-close-control-plane v1.5.1. Compare Xero trial balance CSVs locally and flag exceptions for human review.
 
 # Monthly Close Controls
 
 Monthly Close Controls compares current and prior Xero-shaped trial balance CSVs and writes an exception report for a human reviewer.
 
-Current release monthly-close-control-plane v1.3.0, 8 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 23 November 2026.
+Current release monthly-close-control-plane v1.5.1, 10 December 2026, from the accounting-review-pipeline repository. Release licence: GNU Affero General Public License v3.0 or later. Published 11 September 2026. Last reviewed 10 December 2026.
 
 Delivery
 
@@ -7231,7 +7256,7 @@ cargo run --locked --release --bin close-control -- review --current examples/cu
 
 After Cargo’s build messages, expect exit code 2 and close-control: REVIEW; 8 exception(s); 6 client query(ies) drafted, followed by the absolute path of each of the 4 pack files. The output directory is beside the checkout. Keep review packs outside version control; the command refuses an output directory inside a checkout.
 
-The current release, monthly-close-control-plane/v1.3.0, published on 8 December 2026, ships close-control as an executable for Linux, macOS and Windows on x86_64 and aarch64, with signed provenance, that needs no Rust toolchain, under the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
+The 10 December 2026 release (v1.5.1) adds close-control signoff. It records review decisions locally and flags workpapers that have changed since review or approval. Use close-control clearing-tieout for quarterly and year-end clearing account checks. You can download close-control for Linux, macOS and Windows on x86_64 and aarch64. The executables include signed provenance and run without a Rust toolchain. The release uses the GNU Affero General Public License v3.0 or later. Its release guide shows how to verify a download.
 
 Source on GitHub
 
@@ -7279,9 +7304,9 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 
 ## Links
 
-- v1.3.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.3.0
+- v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1
 - accounting-review-pipeline: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.3.0/packages/monthly-close-control-plane/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.5.1/packages/monthly-close-control-plane/LICENSE
 - Inspect the eight exceptions: https://duguid.com.au/tools/monthly-close-controls/#worked-example
 - Run the example: https://duguid.com.au/tools/monthly-close-controls/#get-it
 - Download the generated exceptions.csv: https://duguid.com.au/assets/examples/monthly-close/exceptions.csv
@@ -7291,7 +7316,7 @@ No. PASS means the configured checks passed on the supplied inputs. A human stil
 - Xero trial balance exporter: https://duguid.com.au/tools/xero-trial-balance/
 - pinned source documentation: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/README.md
 - FSL-1.1-ALv2: https://github.com/ryanduguid/accounting-review-pipeline/blob/1ce98d50f1c81d9f9873d47986a33a42f40f4e96/packages/monthly-close-control-plane/LICENSE
-- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.3.0/packages/monthly-close-control-plane/RELEASING.md
+- release guide: https://github.com/ryanduguid/accounting-review-pipeline/blob/monthly-close-control-plane/v1.5.1/packages/monthly-close-control-plane/RELEASING.md
 - Open an issue: https://github.com/ryanduguid/accounting-review-pipeline/issues
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Check a workpaper pack before manager review: https://duguid.com.au/tools/workpaper-review-gate/
@@ -7321,151 +7346,151 @@ Editorial review: 11 September 2026. Last reviewed 26 September 2026.
 
 Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared.
 
-- What will my income tax bill be?
-- Which expenses reduce my taxable income?
-- What steps are involved in completing a return?
-- Where can I obtain or recover my TFN?
-- What dates govern the annual tax cycle?
-- Which methods can I use to settle my tax bill?
-- Which earnings are taxable?
-- How long will the tax return process take?
-- Where can I submit a completed return?
-- Which tax rules changed from 1 July 2026?
+1. What will my income tax bill be?
+2. Which expenses reduce my taxable income?
+3. What steps are involved in completing a return?
+4. Where can I obtain or recover my TFN?
+5. What dates govern the annual tax cycle?
+6. Which methods can I use to settle my tax bill?
+7. Which earnings are taxable?
+8. How long will the tax return process take?
+9. Where can I submit a completed return?
+10. Which tax rules changed from 1 July 2026?
 
 ## Deductions
 
 Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense.
 
-- How do I calculate my working-from-home deduction?
-- What records do I need to support my working-from-home claim?
-- Should I use the cents-per-kilometre or logbook method for car expenses?
-- How do I keep a valid vehicle logbook?
-- How do I calculate the work-related share of phone and internet expenses?
-- Can I deduct a laptop or tools immediately, or must I depreciate them?
-- Which work clothing, uniforms and laundry expenses can I claim?
-- Can I claim course fees, professional memberships and self-education expenses?
-- What can I claim if I have lost the receipt?
-- Does my business qualify for the instant asset write-off this financial year?
+1. How do I calculate my working-from-home deduction?
+2. What records do I need to support my working-from-home claim?
+3. Should I use the cents-per-kilometre or logbook method for car expenses?
+4. How do I keep a valid vehicle logbook?
+5. How do I calculate the work-related share of phone and internet expenses?
+6. Can I deduct a laptop or tools immediately, or must I depreciate them?
+7. Which work clothing, uniforms and laundry expenses can I claim?
+8. Can I claim course fees, professional memberships and self-education expenses?
+9. What can I claim if I have lost the receipt?
+10. Does my business qualify for the instant asset write-off this financial year?
 
 ## Starting a business
 
 Reviewed 11 September 2026. Use the entity, activity and income year being assessed.
 
-- Do I need an ABN for freelance or contracting work?
-- How do I apply for an ABN, and what information do I need?
-- Is my activity a hobby or a business for tax purposes?
-- Should I operate as a sole trader or a company?
-- How much should I set aside for income tax as a sole trader?
-- Do I need a separate business bank account?
-- How do I pay myself and record drawings as a sole trader?
-- Do the personal services income rules apply to my contracting income?
-- How do I report income from a side hustle, delivery work or online sales?
-- Can I offset a business loss against my salary or other income?
+1. Do I need an ABN for freelance or contracting work?
+2. How do I apply for an ABN, and what information do I need?
+3. Is my activity a hobby or a business for tax purposes?
+4. Should I operate as a sole trader or a company?
+5. How much should I set aside for income tax as a sole trader?
+6. Do I need a separate business bank account?
+7. How do I pay myself and record drawings as a sole trader?
+8. Do the personal services income rules apply to my contracting income?
+9. How do I report income from a side hustle, delivery work or online sales?
+10. Can I offset a business loss against my salary or other income?
 
 ## GST and BAS
 
 Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account due date being reviewed.
 
-- How do I add GST to a price or extract GST from an inclusive amount?
-- When must my business register for GST?
-- What is the difference between GST-free and input-taxed sales?
-- Do I charge GST when selling to overseas customers?
-- What information must appear on a valid tax invoice?
-- How do I prepare a BAS from my accounting records?
-- When is my BAS due, and when must I pay it?
-- Should I account for GST on a cash or accrual basis?
-- Why does my BAS GST figure differ from the GST balance in Xero?
-- How do I correct a mistake in a BAS I have already lodged?
+1. How do I add GST to a price or extract GST from an inclusive amount?
+2. When must my business register for GST?
+3. What is the difference between GST-free and input-taxed sales?
+4. Do I charge GST when selling to overseas customers?
+5. What information must appear on a valid tax invoice?
+6. How do I prepare a BAS from my accounting records?
+7. When is my BAS due, and when must I pay it?
+8. Should I account for GST on a cash or accrual basis?
+9. Why does my BAS GST figure differ from the GST balance in Xero?
+10. How do I correct a mistake in a BAS I have already lodged?
 
 ## Payroll and super
 
 Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026.
 
-- How much super must I pay, and which earnings count towards it?
-- By what date must a super contribution reach the employee’s fund?
-- What should I do if a super payment is late, rejected or missing?
-- Do I have to pay super for a contractor who invoices through an ABN?
-- How much PAYG tax should I withhold from an employee’s pay?
-- How do I finalise Single Touch Payroll at year-end?
-- How do I calculate an employee’s final pay, including unused leave?
-- When does my business become liable for payroll tax in NSW?
-- Do contractor payments count towards NSW payroll tax?
-- What does an employee cost after super, leave, insurance and other on-costs?
+1. How much super must I pay, and which earnings count towards it?
+2. By what date must a super contribution reach the employee’s fund?
+3. What should I do if a super payment is late, rejected or missing?
+4. Do I have to pay super for a contractor who invoices through an ABN?
+5. How much PAYG tax should I withhold from an employee’s pay?
+6. How do I finalise Single Touch Payroll at year-end?
+7. How do I calculate an employee’s final pay, including unused leave?
+8. When does my business become liable for payroll tax in NSW?
+9. Do contractor payments count towards NSW payroll tax?
+10. What does an employee cost after super, leave, insurance and other on-costs?
 
 ## Bookkeeping and close
 
 Reviewed 11 September 2026. Use the same reporting date and accounting basis for all reconciliations.
 
-- Why does my Xero bank balance differ from my bank statement?
-- How do I identify and fix duplicate bank transactions in Xero?
-- How do I correct a customer payment matched to the wrong invoice?
-- How do I record a personal purchase paid from the business account?
-- Which business records should I keep, and for how long?
-- How should I organise my chart of accounts?
-- How do I split a loan repayment between principal and interest?
-- Should a purchase be recorded as an asset or an expense?
-- Why do my aged receivables or payables differ from the general ledger?
-- What should I reconcile and check before closing the month or financial year?
+1. Why does my Xero bank balance differ from my bank statement?
+2. How do I identify and fix duplicate bank transactions in Xero?
+3. How do I correct a customer payment matched to the wrong invoice?
+4. How do I record a personal purchase paid from the business account?
+5. Which business records should I keep, and for how long?
+6. How should I organise my chart of accounts?
+7. How do I split a loan repayment between principal and interest?
+8. Should a purchase be recorded as an asset or an expense?
+9. Why do my aged receivables or payables differ from the general ledger?
+10. What should I reconcile and check before closing the month or financial year?
 
 ## Cash flow
 
 Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks.
 
-- How do I build a 13-week cash flow forecast?
-- Why is my business profitable but short of cash?
-- How much cash should I reserve for BAS, payroll and super payments?
-- What happens to my cash balance if a major customer pays 30 or 60 days late?
-- Can my business afford another employee?
-- What would buying equipment outright versus financing it do to my cash flow?
-- How much working capital or overdraft capacity will I need next quarter?
-- How can I reduce overdue customer balances and get paid sooner?
-- How do I plan for seasonal cash shortages?
-- How do I update my forecast each month using actual results?
+1. How do I build a 13-week cash flow forecast?
+2. Why is my business profitable but short of cash?
+3. How much cash should I reserve for BAS, payroll and super payments?
+4. What happens to my cash balance if a major customer pays 30 or 60 days late?
+5. Can my business afford another employee?
+6. What would buying equipment outright versus financing it do to my cash flow?
+7. How much working capital or overdraft capacity will I need next quarter?
+8. How can I reduce overdue customer balances and get paid sooner?
+9. How do I plan for seasonal cash shortages?
+10. How do I update my forecast each month using actual results?
 
 ## Management reporting
 
 Reviewed 11 September 2026. Compare the same reporting period and basis; historical benchmarks retain their published years.
 
-- How much must I sell each month to break even?
-- What is the difference between gross margin and markup?
-- What hourly rate should I charge to cover costs and earn a target profit?
-- Which customers, jobs or service lines are making money?
-- Why are my actual results different from my budget?
-- Which financial reports should a small business owner review each month?
-- How do my business expenses compare with ATO small business benchmarks?
-- How do I value and report work in progress and unbilled work?
-- Why has my gross margin fallen even though sales have increased?
-- How do I turn Xero data into a useful Excel or Power BI management dashboard?
+1. How much must I sell each month to break even?
+2. What is the difference between gross margin and markup?
+3. What hourly rate should I charge to cover costs and earn a target profit?
+4. Which customers, jobs or service lines are making money?
+5. Why are my actual results different from my budget?
+6. Which financial reports should a small business owner review each month?
+7. How do my business expenses compare with ATO small business benchmarks?
+8. How do I value and report work in progress and unbilled work?
+9. Why has my gross margin fallen even though sales have increased?
+10. How do I turn Xero data into a useful Excel or Power BI management dashboard?
 
 ## Companies and trusts
 
 Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods.
 
-- Does my company qualify for the lower company tax rate?
-- How should I record money paid to a director as wages, dividends or a loan?
-- Does taking money out of my company create a Division 7A problem?
-- How do I calculate the minimum yearly repayment on a complying Division 7A loan?
-- Which payments count as repayments of a Division 7A loan?
-- What must a family trust document before distributing income at year-end?
-- How do dividends and franking credits affect my tax return?
-- Does providing a company car or paying an employee’s private expenses create FBT?
-- What information do I need to prepare an ATO payment plan proposal?
-- Could my related businesses be grouped together for NSW payroll tax?
+1. Does my company qualify for the lower company tax rate?
+2. How should I record money paid to a director as wages, dividends or a loan?
+3. Does taking money out of my company create a Division 7A problem?
+4. How do I calculate the minimum yearly repayment on a complying Division 7A loan?
+5. Which payments count as repayments of a Division 7A loan?
+6. What must a family trust document before distributing income at year-end?
+7. How do dividends and franking credits affect my tax return?
+8. Does providing a company car or paying an employee’s private expenses create FBT?
+9. What information do I need to prepare an ATO payment plan proposal?
+10. Could my related businesses be grouped together for NSW payroll tax?
 
 ## Investments and NSW
 
 Reviewed 11 September 2026. Use the relevant disposal, income or NSW assessment year.
 
-- Which expenses can I claim for a rental property?
-- Is work on my rental property a repair, an improvement or a depreciating asset?
-- How do I work out the capital gain when I sell an investment property?
-- How do capital losses and the CGT discount affect tax on shares I sell?
-- Do I owe tax when I sell, swap or spend cryptocurrency?
-- How do I report ETF distributions and their tax adjustments?
-- What records does my accountant need for an SMSF annual return and audit?
-- When does an investment property become liable for land tax in NSW?
-- Does a Hunter Valley coal mining employer pay the Coal LSL levy?
-- How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?
+1. Which expenses can I claim for a rental property?
+2. Is work on my rental property a repair, an improvement or a depreciating asset?
+3. How do I work out the capital gain when I sell an investment property?
+4. How do capital losses and the CGT discount affect tax on shares I sell?
+5. Do I owe tax when I sell, swap or spend cryptocurrency?
+6. How do I report ETF distributions and their tax adjustments?
+7. What records does my accountant need for an SMSF annual return and audit?
+8. When does an investment property become liable for land tax in NSW?
+9. Does a Hunter Valley coal mining employer pay the Coal LSL levy?
+10. How do I choose a Newcastle accountant who can help with Xero and cash flow reporting?
 
 The linked repositories have different scopes and supported periods. A preparation checklist or an unevaluated agent workflow does not establish a tax conclusion.
 
@@ -7871,7 +7896,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/
 
 The Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025 (LI 2025/20, F2025L01097), registered on 15 September 2025 and unamended on 13 November 2026, sets the 7,430 effective lives this page searches, each with both rates and the date it was last set.
 
-Published 14 November 2026. Last reviewed 23 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Last reviewed 9 December 2026. Sources checked 13 November 2026.
 
 ## Find an asset
 
@@ -8388,7 +8413,7 @@ Based on content from the Federal Register of Legislation at 13 November 2026. F
 
 The determination is reused under the Creative Commons Attribution 4.0 International licence. Changes made here: Schedule 2 only, set out as data with each row’s nesting as a number, each life also in months and as 2 rates, dates in one form, plain spaces and hyphens, and 3 rows recorded one level shallower than the EPUB’s text sets them.
 
-Ryan Duguid’s arrangement of the data file retains the Public Attribution 1.0 terms.
+Ryan Duguid’s arrangement of the data file retains the Public Attribution 1.0 terms (plain text).
 
 The rules beyond the tables were read on 13 November 2026 in the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026), the Income Tax (Transitional Provisions) Act 1997 (Compilation No. 104) and in ATO guidance: the Guide to depreciating assets 2026, Rental properties 2026 and its pages on the 2 methods, the low-value pool and the car limit. The dates from which the capped lives and the labour income exclusion apply were read on 14 November 2026 in the amending Acts as made, as were the ATO’s legal database entries for LI 2025/20 and the withdrawal of TR 2022/1, and the guide’s example of an asset used partly for a taxable purpose. The ATO’s own depreciation and capital allowances tool works out deductions with more of an asset’s history.
 
@@ -8676,7 +8701,8 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - https://www.legislation.gov.au: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
-- Public Attribution 1.0 terms: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Public Attribution 1.0 terms: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - depreciation and capital allowances tool: https://www.ato.gov.au/calculators-and-tools/depreciation-and-capital-allowances-tool
 - changelog: https://duguid.com.au/changelog/
 - Atom feed: https://duguid.com.au/feed.xml
@@ -8717,8 +8743,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 For 2026-27, a resident pays no tax on the first $18,200, 15% from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above that, plus the 2% Medicare levy. Start with taxable income for the correct income year, then account for levies, offsets, study loans and tax already withheld. A basic tax bracket result alone is incomplete.
 
-- Gather income statements, investment statements, deductible expenses and PAYG credits.
-- Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
+1. Gather income statements, investment statements, deductible expenses and PAYG credits.
+2. Use the ATO return estimate and reconcile each adjustment before treating it as a budget.
 
 Fictional worked example
 
@@ -8738,8 +8764,8 @@ Link to question 1
 
 To claim a work-related expense, you must have paid it yourself without reimbursement, it must directly relate to earning your income, and you need a record to prove it, usually a receipt. From 2026-27, eligible taxpayers can claim a standard deduction of up to $1,000 for work-related expenses without records; it is reduced by any work-related expenses they claim that it covers. Most deductible expenses need a connection to earning assessable income and the evidence required for that type of claim; a few, such as gifts and donations, do not need that connection. Private spending and reimbursed amounts need separate treatment.
 
-- List each expense, its purpose, date, amount and reimbursement.
-- Record your work use calculation and check the ATO category before claiming.
+1. List each expense, its purpose, date, amount and reimbursement.
+2. Record your work use calculation and check the ATO category before claiming.
 
 A receipt proves spending, but does not by itself establish deductibility.
 
@@ -8755,8 +8781,8 @@ Link to question 2
 
 Most pre-fill data from employers, banks, health funds and government agencies is finalised by the end of July; check that it includes all your income before you lodge. If you lodge your own return, it is due by 31 October; to use a registered tax agent’s later dates, engage them before then. Collect the year’s records, reconcile them with pre-fill information, calculate supported claims, then review and lodge through an authorised channel.
 
-- Check income statements are ready and account for income missing from pre-fill.
-- Keep a copy of the reviewed return, declaration and lodgement receipt.
+1. Check income statements are ready and account for income missing from pre-fill.
+2. Keep a copy of the reviewed return, declaration and lodgement receipt.
 
 The checklist prepares your records; lodgement happens with the ATO or your registered agent.
 
@@ -8772,8 +8798,8 @@ Link to question 3
 
 Applying for a TFN is free, online or on paper depending on your residency and circumstances. If you have a TFN but can’t remember it, find it in ATO online services through myGov, or phone the ATO. Use the ATO’s TFN application or lost-TFN route. The right application process depends on residency and circumstances.
 
-- If you already have a TFN, use the ATO recovery instructions before applying again.
-- Complete any identity checks directly with the official service.
+1. If you already have a TFN, use the ATO recovery instructions before applying again.
+2. Complete any identity checks directly with the official service.
 
 Do not put a TFN or identity documents into this website or a public issue.
 
@@ -8789,8 +8815,8 @@ Link to question 4
 
 The income year runs from 1 July to 30 June. A return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
 
-- Record the period, lodgement date, payment date and responsible person for each obligation.
-- Confirm the dates in your ATO account or with your registered agent; record any approved extension.
+1. Record the period, lodgement date, payment date and responsible person for each obligation.
+2. Confirm the dates in your ATO account or with your registered agent; record any approved extension.
 
 An agent’s program or a particular account can have different dates from a general calendar.
 
@@ -8806,8 +8832,8 @@ Link to question 5
 
 You can pay the ATO by BPAY, direct deposit, debit card, Government EasyPay, in person at Australia Post or through an international money remitter. Credit card payments are accepted until 30 June 2027. Use the ATO payment instructions for the relevant account and payment reference.
 
-- Check the amount owing and available payment methods in the official service.
-- Allow for processing time and keep the receipt; reconcile the payment when it appears.
+1. Check the amount owing and available payment methods in the official service.
+2. Allow for processing time and keep the receipt; reconcile the payment when it appears.
 
 This website does not collect payments or supply bank details.
 
@@ -8823,8 +8849,8 @@ Link to question 6
 
 You must declare employment income, government payments and allowances, investment income such as interest, dividends, rent and capital gains, business, partnership and trust income, super pensions and annuities, and foreign income. Some compensation and insurance payments, scholarships, prizes and awards are also taxable. Check each source of income against the ATO’s categories. Amounts missing from pre-fill still need review.
 
-- Reconcile employment, business, investment, government and foreign income records.
-- List unusual receipts separately and record why they are included or excluded.
+1. Reconcile employment, business, investment, government and foreign income records.
+2. List unusual receipts separately and record why they are included or excluded.
 
 A bank deposit is not automatically taxable income, and taxable income is not limited to deposits.
 
@@ -8840,8 +8866,8 @@ Link to question 7
 
 The ATO says most returns lodged online are processed within 10 business days. For a paper return, most refunds are issued within 50 business days. Separate your preparation time from the ATO’s processing time. Missing records, amendments and reviews can extend the overall process.
 
-- Complete the record checklist before setting a preparation deadline.
-- After lodgement, use the official progress service and respond to any information request.
+1. Complete the record checklist before setting a preparation deadline.
+2. After lodgement, use the official progress service and respond to any information request.
 
 No refund date or processing outcome is guaranteed here.
 
@@ -8857,8 +8883,8 @@ Link to question 8
 
 You can lodge online with myTax, through a registered tax agent or on paper by mail. Registered tax agents are the only people who can charge a fee to prepare and lodge your return. Individuals can use the lodgement options on the ATO’s tax return page, including myTax where eligible, a registered agent or paper.
 
-- Choose the route for your circumstances and confirm the income year.
-- Review the declaration and save the lodgement receipt after submission.
+1. Choose the route for your circumstances and confirm the income year.
+2. Review the declaration and save the lodgement receipt after submission.
 
 The site supplies preparation guidance and does not submit returns.
 
@@ -8874,8 +8900,8 @@ Link to question 9
 
 From 1 July 2026, the 16% personal tax rate fell to 15% and the cents per kilometre rate rose to 91 cents. From the same date, Payday Super generally requires contributions to reach the fund within 7 business days of payday, and the $20,000 instant asset write-off became permanent for small businesses. Most changes start on 1 July, so compare 2025-26 with 2026-27 rather than calendar years.
 
-- Use the ATO 'Before you prepare your tax return' guidance for each year.
-- Record each changed rate or rule, effective date, source and affected calculation in a change log.
+1. Use the ATO 'Before you prepare your tax return' guidance for each year.
+2. Record each changed rate or rule, effective date, source and affected calculation in a change log.
 
 An announcement is not evidence that a measure applied to your transaction. This is a review procedure, not an exhaustive legislative history.
 
@@ -8983,8 +9009,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Under the fixed rate method, you claim 70 cents for each hour you work from home in 2024-25 and 2025-26. The actual cost method is the alternative. Compare the eligible working-from-home methods for the income year using the required evidence for each.
 
-- Record actual hours worked at home and the costs or rate that the chosen method covers.
-- Keep separately claimed costs out of any category already included in the chosen method.
+1. Record actual hours worked at home and the costs or rate that the chosen method covers.
+2. Keep separately claimed costs out of any category already included in the chosen method.
 
 Fictional worked example
 
@@ -9004,8 +9030,8 @@ Link to question 11
 
 For the fixed rate method, keep a record of the actual hours you work from home for the whole year, such as a timesheet, roster or diary, because estimates are not accepted. Also keep at least one record, such as a bill, for each running expense the rate covers. Keep evidence of hours and costs that supports the particular working-from-home method you use.
 
-- Record dates and hours throughout the required period and retain bills or receipts.
-- Keep a note of the method, year, work use basis and costs excluded to prevent double claims.
+1. Record dates and hours throughout the required period and retain bills or receipts.
+2. Keep a note of the method, year, work use basis and costs excluded to prevent double claims.
 
 A reconstructed estimate may not meet the ATO’s requirements for your method.
 
@@ -9021,8 +9047,8 @@ Link to question 12
 
 The cents per kilometre rate is 91 cents for 2026-27 (88 cents for 2024-25 and 2025-26), capped at 5,000 business kilometres per car. The logbook method has no kilometre cap but needs a valid logbook. Compare the methods you are eligible to use, using the same car and income year.
 
-- For cents per kilometre, document eligible kilometres and check the year’s rate and cap.
-- For the logbook method, gather a valid logbook, odometer readings and actual running costs.
+1. For cents per kilometre, document eligible kilometres and check the year’s rate and cap.
+2. For the logbook method, gather a valid logbook, odometer readings and actual running costs.
 
 Vehicle type, ownership and entity structure can change which methods are available.
 
@@ -9038,8 +9064,8 @@ Link to question 13
 
 A logbook must cover at least 12 continuous weeks and be broadly representative of your travel. It stays valid for 5 years, but you need a new 12-week logbook if your circumstances change. A useful logbook records each business trip and lets another person check the business use percentage.
 
-- Record the required trip dates, odometer readings, distance and business purpose.
-- Keep opening and closing odometer readings and review whether changed use requires a new logbook.
+1. Record the required trip dates, odometer readings, distance and business purpose.
+2. Keep opening and closing odometer readings and review whether changed use requires a new logbook.
 
 Check the ATO’s required recording period and validity conditions before relying on the logbook.
 
@@ -9055,8 +9081,8 @@ Link to question 14
 
 Work out your work use percentage on a reasonable basis over a continuous 4-week period, using an itemised bill or your own record of work and private calls and internet use, then apply it to the whole income year. Apply a supported work use percentage to eligible phone and internet costs.
 
-- Gather bills and a representative usage record that distinguishes private from work use.
-- Use the business use calculator and retain the usage calculation with the result.
+1. Gather bills and a representative usage record that distinguishes private from work use.
+2. Use the business use calculator and retain the usage calculation with the result.
 
 Do not separately claim costs already covered by your chosen working-from-home method.
 
@@ -9072,8 +9098,8 @@ Link to question 15
 
 An employee can deduct the work-related share of an item costing $300 or less straight away, unless it is part of a set costing more than $300; a dearer item is depreciated over its effective life. A small business with aggregated turnover under $10 million that uses the simplified depreciation rules can write off each eligible asset costing less than $20,000 that is first used or installed ready for use on or after 1 July 2023. Separate employee deductions from business asset rules, then identify whether immediate deduction or decline in value applies.
 
-- Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
-- Check the applicable year’s asset rules and retain the calculation in an asset register.
+1. Record cost, acquisition date, first use, work use share and whether the item forms part of a set.
+2. Check the applicable year’s asset rules and retain the calculation in an asset register.
 
 The depreciation worksheet covers a bounded ordinary first-year method; it does not decide immediate-deduction eligibility.
 
@@ -9089,8 +9115,8 @@ Link to question 16
 
 You can claim clothing that is protective, a compulsory uniform, a registered non-compulsory uniform, or occupation-specific and not conventional. Laundry can be worked out at $1 a load of work clothing only, or 50 cents a load if mixed, and, for 2025-26 and earlier years, a laundry claim of $150 or less needs no written evidence; from 2026-27 that exception no longer applies. Work clothing claims depend on the type of clothing and its connection to your work. Wearing ordinary clothes at work does not establish a claim.
 
-- Separate protective clothing, qualifying uniforms, occupation-specific clothing and ordinary items.
-- Retain purchases and a supportable laundry calculation, with any reimbursement recorded.
+1. Separate protective clothing, qualifying uniforms, occupation-specific clothing and ordinary items.
+2. Retain purchases and a supportable laundry calculation, with any reimbursement recorded.
 
 Check the ATO category and evidence requirements before adding an amount to the return.
 
@@ -9106,8 +9132,8 @@ Link to question 17
 
 Self-education is deductible when it maintains or improves the specific skills or knowledge you need for your current employment, or is likely to increase your income from it. Check how the course or membership relates to your current income-earning activities.
 
-- Keep invoices, course details, the work connection and any employer reimbursement.
-- Split private components and costs of gaining a new occupation from costs relevant to current work for review.
+1. Keep invoices, course details, the work connection and any employer reimbursement.
+2. Split private components and costs of gaining a new occupation from costs relevant to current work for review.
 
 A professional label or employer recommendation alone does not settle the tax treatment.
 
@@ -9123,8 +9149,8 @@ Link to question 18
 
 For 2025-26 and earlier years, if your total work-related expense claim is $300 or less, you can claim it without written evidence, but you must be able to show how you worked it out. From 2026-27 that exception no longer applies. Eligible taxpayers get a standard deduction of up to $1,000, or their labour income if less, without records. Work-related expenses claimed in the return generally need written evidence, although the travel and overtime meal allowance exceptions remain, and most of them reduce the standard deduction; union and professional association fees do not. Keep any written evidence for 5 years from your return's due date, or from the date you lodge it if that is later, and longer while a dispute with the ATO about the claim is unresolved. Try to replace missing evidence before deciding whether a claim can be supported.
 
-- Request duplicate invoices or download supplier records and match them to payment evidence.
-- Write down the expense, work purpose, missing record and the ATO evidence rule you relied on.
+1. Request duplicate invoices or download supplier records and match them to payment evidence.
+2. Write down the expense, work purpose, missing record and the ATO evidence rule you relied on.
 
 A bank statement or a general receipt exception does not automatically support every claim.
 
@@ -9140,8 +9166,8 @@ Link to question 19
 
 Yes, if your aggregated turnover is under $10 million and you use the simplified depreciation rules. You can deduct the full cost of each eligible asset costing less than $20,000 that is first used or installed ready for use in the year. The $20,000 limit applied in 2025-26 and is permanent from 1 July 2026. Test eligibility against the rules enacted for the asset’s relevant year and circumstances.
 
-- Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
-- Check the current ATO small business depreciation rules, including exclusions and any applicable election.
+1. Record aggregated turnover, asset cost, acquisition and first use dates, and business use share.
+2. Check the current ATO small business depreciation rules, including exclusions and any applicable election.
 
 The ordinary depreciation worksheet does not determine instant asset write-off eligibility.
 
@@ -9239,8 +9265,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 You’re entitled to an ABN if you’re carrying on or starting an enterprise in Australia. You’re not entitled to one for work you do as an employee, even if you or your employer calls it contracting. ABN entitlement depends on carrying on or starting an enterprise. An invoice or a client’s request alone does not establish it.
 
-- Record the work arrangement, independence, activity and evidence that the enterprise has started.
-- Read the ABR entitlement guidance before applying.
+1. Record the work arrangement, independence, activity and evidence that the enterprise has started.
+2. Read the ABR entitlement guidance before applying.
 
 An ABN does not decide whether a worker is an employee for tax, super or workplace law.
 
@@ -9256,8 +9282,8 @@ Link to question 21
 
 Apply online through the ABR. Details such as your TFN help the ABR identify you and process the application faster; if it needs to check details, it aims to review the application within 20 business days. Apply through the official ABR route after checking entitlement.
 
-- Gather the entity structure, business activity, start date and contact information required by the ABR.
-- Enter identity information directly into the official application and save its confirmation.
+1. Gather the entity structure, business activity, start date and contact information required by the ABR.
+2. Enter identity information directly into the official application and save its confirmation.
 
 This site neither applies for an ABN nor handles identity documents.
 
@@ -9273,8 +9299,8 @@ Link to question 22
 
 Generally, a business involves continuous and repeated activities done to make a profit. The ATO asks whether you intend to and have a prospect of making a profit, whether the scale is enough to make one, and whether the activities are repeated and continuous; a hobby you don’t seek to profit from is not a business. Assess the pattern of activity, commercial purpose and how the activity is organised.
 
-- Document your intention, pricing, repetition, scale, records and plan to make a profit.
-- Keep the conclusion and supporting facts, and reassess when the activity changes.
+1. Document your intention, pricing, repetition, scale, records and plan to make a profit.
+2. Keep the conclusion and supporting facts, and reassess when the activity changes.
 
 There is no single revenue figure in this guide that classifies every activity.
 
@@ -9290,8 +9316,8 @@ Link to question 23
 
 A sole trader reports business income as their own and is personally liable for the business’s debts. A company is a separate legal entity with higher set-up and running costs and an annual ASIC review; it pays tax at 25% or 30%, and it pays directors wages or fees rather than drawings. Compare liability, ownership, administration, tax and how profits will reach the owners.
 
-- Prepare the same forecast under each structure, including compliance costs and money taken out.
-- Discuss asset protection, existing contracts and restructuring costs with the relevant advisers before choosing.
+1. Prepare the same forecast under each structure, including compliance costs and money taken out.
+2. Discuss asset protection, existing contracts and restructuring costs with the relevant advisers before choosing.
 
 A lower company tax rate alone does not establish a lower total cost or a suitable structure.
 
@@ -9307,8 +9333,8 @@ Link to question 24
 
 The ATO automatically enters an individual, including a sole trader, into PAYG instalments when their latest return shows instalment income of $4,000 or more, tax payable of $1,000 or more and estimated tax of $500 or more. You can also enter voluntarily. Reserve cash against an estimate of your annual personal tax position and instalments already paid.
 
-- Forecast business profit alongside salary and other personal income, deductions and credits.
-- Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
+1. Forecast business profit alongside salary and other personal income, deductions and credits.
+2. Place expected instalments and the remaining tax payment into the cash forecast on their due dates.
 
 Fictional worked example
 
@@ -9328,8 +9354,8 @@ Link to question 25
 
 A sole trader doesn’t have to have a business bank account, although it’s a good idea. A partnership, company or trust must have a separate bank account for tax purposes. A separate account makes business transactions easier to trace. The requirements also depend on the entity.
 
-- Record which accounts hold business money and reconcile each to its statement.
-- For a company or trust, keep entity funds and private funds clearly identified and correctly recorded.
+1. Record which accounts hold business money and reconcile each to its statement.
+2. For a company or trust, keep entity funds and private funds clearly identified and correctly recorded.
 
 Check the account requirements for your structure before opening or changing banking arrangements.
 
@@ -9345,8 +9371,8 @@ Link to question 26
 
 What you draw doesn’t change what a sole trader reports: all your business income goes in your individual tax return, whatever amounts you transfer to your personal account. Sole-trader drawings transfer the owner’s money out of the business; they are recorded separately from operating expenses.
 
-- Record the transfer against drawings or the owner’s equity account in your agreed chart.
-- Keep drawings visible in the cash forecast so the business can meet upcoming obligations.
+1. Record the transfer against drawings or the owner’s equity account in your agreed chart.
+2. Keep drawings visible in the cash forecast so the business can meet upcoming obligations.
 
 A sole trader’s drawings do not set the amount of taxable business profit.
 
@@ -9362,8 +9388,8 @@ Link to question 27
 
 For income that is mainly a reward for your personal effort or skill, the PSI rules apply when 80% or more of it comes from one client and its associates, unless you pass the results test or hold a personal services business determination. Review whether the income is mainly a reward for personal effort or skill, then work through the applicable PSI tests.
 
-- Keep contracts, invoices, working arrangements and evidence for any test relied on.
-- Record the income streams separately and review personal-services-business conditions with your adviser.
+1. Keep contracts, invoices, working arrangements and evidence for any test relied on.
+2. Record the income streams separately and review personal-services-business conditions with your adviser.
 
 An ABN or company structure does not by itself switch off the PSI rules.
 
@@ -9379,8 +9405,8 @@ Link to question 28
 
 Income from providing services or assets for a fee through a sharing economy platform, such as ride-sourcing, renting out a room or sharing assets, is taxable, and GST can apply. Platform operators report these transactions to the ATO. Reconcile gross platform activity to payouts before deciding how to report it.
 
-- Export sales, fees, refunds and activity records for the income year.
-- Document whether the activity is business, employment or another income category and check GST separately.
+1. Export sales, fees, refunds and activity records for the income year.
+2. Document whether the activity is business, employment or another income category and check GST separately.
 
 Net bank deposits can omit fees and gross receipts that need separate reporting.
 
@@ -9396,8 +9422,8 @@ Link to question 29
 
 Only if you meet the non-commercial loss rules: your income for the income requirement must be under $250,000 and you must pass one of 4 tests, such as earning at least $20,000 of assessable income from the business. Otherwise the loss is deferred. A business loss needs a separate review before it can reduce other income.
 
-- Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
-- Record whether an exception, test or discretion applies, or whether the loss must be deferred.
+1. Keep the loss calculation, activity history and records relevant to the non-commercial loss tests.
+2. Record whether an exception, test or discretion applies, or whether the loss must be deferred.
 
 A loss in the accounts does not automatically offset salary in the tax return.
 
@@ -9494,8 +9520,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 GST is 10% of the GST-exclusive price. To find the GST included in a GST-inclusive price, divide it by 11: $110 includes $10 of GST. The calculation applies to a wholly taxable sale; classify GST-free, input-taxed and mixed sales first.
 
-- Choose whether your amount already includes GST, then calculate the components.
-- Keep the source invoice and confirm that the whole amount is subject to GST.
+1. Choose whether your amount already includes GST, then calculate the components.
+2. Keep the source invoice and confirm that the whole amount is subject to GST.
 
 The calculator does not classify GST-free, input-taxed or mixed supplies.
 
@@ -9511,8 +9537,8 @@ Link to question 31
 
 Register within 21 days once your GST turnover reaches $75,000 ($150,000 for a non-profit). Taxi and ride-sourcing drivers must register whatever their turnover. Check current and projected GST turnover and any compulsory-registration rule for your activity.
 
-- Build a monthly turnover schedule and review what counts towards GST turnover.
-- Use the ATO registration guidance to determine the trigger and registration date.
+1. Build a monthly turnover schedule and review what counts towards GST turnover.
+2. Use the ATO registration guidance to determine the trigger and registration date.
 
 Taxi and ride-sourcing rules and other exceptions mean a general turnover threshold is not enough.
 
@@ -9528,8 +9554,8 @@ Link to question 32
 
 Neither includes GST in the price. You can claim GST credits for purchases you use to make GST-free sales, but not for purchases that relate to input-taxed sales, such as financial supplies and selling or renting out residential premises. Classify each sale before coding it, because the category decides whether GST credits on related purchases can be claimed.
 
-- Classify each income stream using the ATO guidance and retain the basis for the classification.
-- Review purchase credits and any apportionment separately for input-taxed activities.
+1. Classify each income stream using the ATO guidance and retain the basis for the classification.
+2. Review purchase credits and any apportionment separately for input-taxed activities.
 
 Do not give both categories the same purchase-credit treatment just because no GST appears on the sale.
 
@@ -9545,8 +9571,8 @@ Link to question 33
 
 Exported goods are GST-free if they are exported within 60 days of the earlier of receiving any payment or issuing an invoice for them. Some other supplies for consumption outside Australia, such as certain services, can also be GST-free. An overseas customer does not automatically make a sale GST-free.
 
-- Record what you sold, where it is supplied or used, customer circumstances and any export evidence.
-- Check the relevant goods or services rule before choosing the GST code.
+1. Record what you sold, where it is supplied or used, customer circumstances and any export evidence.
+2. Check the relevant goods or services rule before choosing the GST code.
 
 Export conditions and evidence requirements differ between goods and services.
 
@@ -9562,8 +9588,8 @@ Link to question 34
 
 If a customer asks, you must issue a tax invoice within 28 days for any sale over $82.50 including GST. It must show that it is a tax invoice, your identity and ABN, the date, what was sold with quantity and price, the GST amount and how much of each sale is taxable. Sales of $1,000 or more must also show the buyer’s identity or ABN. Use an invoice checklist matched to the sale and the ATO’s tax invoice requirements.
 
-- Check supplier identity and ABN, date, description, price and how the GST amount is shown.
-- Check any buyer-identification requirement and clearly separate taxable and non-taxable items.
+1. Check supplier identity and ABN, date, description, price and how the GST amount is shown.
+2. Check any buyer-identification requirement and clearly separate taxable and non-taxable items.
 
 Requirements depend on the amount and nature of the sale; a heading alone does not make an invoice valid.
 
@@ -9579,8 +9605,8 @@ Link to question 35
 
 If your GST turnover is under $10 million, you generally report GST using Simpler BAS: total sales at G1, GST on sales at 1A and GST on purchases at 1B. Reconcile source records to each BAS label before approval.
 
-- Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.
-- Reconcile PAYG and other labels, retain the workpaper and obtain approval before lodgement.
+1. Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.
+2. Reconcile PAYG and other labels, retain the workpaper and obtain approval before lodgement.
 
 Fictional worked example
 
@@ -9600,8 +9626,8 @@ Link to question 36
 
 Quarterly BAS is due on 28 October, 28 February, 28 April and 28 July. Monthly BAS is due on the 21st day of the following month. Payment is due by the same date. Use the period and due date shown for your BAS account.
 
-- Record both lodgement and payment deadlines and any approved concession.
-- Put the cash payment in the forecast and assign someone to retain the receipt.
+1. Record both lodgement and payment deadlines and any approved concession.
+2. Put the cash payment in the forecast and assign someone to retain the receipt.
 
 General quarterly dates can differ from the dates that apply to your account.
 
@@ -9617,8 +9643,8 @@ Link to question 37
 
 A business with aggregated turnover under $10 million can choose either the cash or the accrual basis for GST. Compare the timing of receipts and payments under the methods your business is allowed to use.
 
-- Check eligibility and the method currently recorded with the ATO.
-- Model the effect on unpaid invoices and bills before changing method, and document transition adjustments.
+1. Check eligibility and the method currently recorded with the ATO.
+2. Model the effect on unpaid invoices and bills before changing method, and document transition adjustments.
 
 Changing a report setting in Xero does not by itself change the ATO accounting method.
 
@@ -9634,8 +9660,8 @@ Link to question 38
 
 On the cash basis, you account for GST on the BAS covering the period in which you receive or make payment for your sales and purchases. Bridge the BAS calculation to the GST control account at the same date and on the same basis.
 
-- Separate opening balances, payments to the ATO, cash-basis timing and journals.
-- List each reconciling item and clear unexplained differences before signing off.
+1. Separate opening balances, payments to the ATO, cash-basis timing and journals.
+2. List each reconciling item and clear unexplained differences before signing off.
 
 A control account balance is not automatically the GST payable for one BAS period. The linked gate tests supplied tie-outs; it does not investigate reconciling items.
 
@@ -9651,8 +9677,8 @@ Link to question 39
 
 You can generally correct a GST error on a later BAS lodged within the period of review for the period of the error, but not to claim GST credits after the 4-year time limit, and not more than once. Revising the earlier BAS instead can attract penalties or general interest charge. Work out whether the error can be corrected on a later BAS or requires a revision.
 
-- Record the original period, error type, amount, discovery date and supporting transactions.
-- Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
+1. Record the original period, error type, amount, discovery date and supporting transactions.
+2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
 Do not choose a later-period correction without checking the period of review and the 4-year credit time limit.
 
@@ -9752,8 +9778,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 The super guarantee rate is 12%, as it has been since 1 July 2025. From 1 July 2026 it is worked out on qualifying earnings, up to a maximum contribution base of $270,830 for 2026-27. Identify the applicable super regime and eligible earnings for the pay date before calculating a contribution.
 
-- From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
-- Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
+1. From July 2026, use the ATO Payday Super guidance and map each pay component to the relevant earnings definition.
+2. Check worker eligibility, limits and payroll settings; retain the calculation and contribution evidence.
 
 Fictional worked example
 
@@ -9773,8 +9799,8 @@ Link to question 41
 
 Since 1 July 2026, the fund must receive the contribution within 7 business days after payday, or within 20 business days for the first contribution for a new employee or to a new fund. Test receipt at the employee’s fund against the applicable deadline.
 
-- Record payday, pathway, amount, remittance date and confirmed fund receipt date.
-- Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
+1. Record payday, pathway, amount, remittance date and confirmed fund receipt date.
+2. Use the existing timing example to distinguish timely remittance from evidence of timely receipt.
 
 The timing tool needs the contribution amount supplied and the correct pathway selected.
 
@@ -9790,8 +9816,8 @@ Link to question 42
 
 Since 1 July 2026, super that is unpaid, late, short or paid to the wrong fund makes you liable to the super guarantee charge, which the ATO assesses. The charge includes notional earnings and may include an administrative uplift of up to 60%; paying the fund what you owe as soon as possible, even in part, reduces it. Investigate the payment trail and apply the current late-payment process.
 
-- Reconcile payroll, clearing house status, rejections and fund receipt for each affected employee.
-- Resolve the cause, record any replacement payment and review the ATO’s reporting and charge requirements.
+1. Reconcile payroll, clearing house status, rejections and fund receipt for each affected employee.
+2. Resolve the cause, record any replacement payment and review the ATO’s reporting and charge requirements.
 
 Sending a replacement does not automatically remove a late-payment consequence.
 
@@ -9807,8 +9833,8 @@ Link to question 43
 
 If you pay a contractor under a contract that is mainly for their labour, meaning more than half its dollar value, they are an employee for super guarantee purposes and you may need to pay super for them. An ABN makes no difference. Review the actual contract and working arrangement against the ATO’s super eligibility guidance.
 
-- Record who performs the work, how they are paid and whether the contract is for their labour.
-- Retain the eligibility conclusion separately from the supplier’s ABN and invoice.
+1. Record who performs the work, how they are paid and whether the contract is for their labour.
+2. Retain the eligibility conclusion separately from the supplier’s ABN and invoice.
 
 An ABN is not proof that super is unnecessary.
 
@@ -9824,8 +9850,8 @@ Link to question 44
 
 Use the ATO tax withheld calculator or tax tables for the pay period, whether weekly, fortnightly or monthly. The employee’s TFN declaration or withholding declaration tells you whether to withhold extra for a study or training support loan. Use the ATO withholding calculation for the payment type and pay period.
 
-- Check the declaration, residency, tax-free threshold choice, study loan information and any variation.
-- Apply the current schedule or calculator and reconcile payroll totals to the withholding liability.
+1. Check the declaration, residency, tax-free threshold choice, study loan information and any variation.
+2. Apply the current schedule or calculator and reconcile payroll totals to the withholding liability.
 
 A resident annual income tax worksheet is not a payroll withholding calculator.
 
@@ -9841,8 +9867,8 @@ Link to question 45
 
 Make the STP finalisation declaration by 14 July each year. Reconcile payroll to the ledger and ATO reporting before making the STP finalisation declaration.
 
-- Check year-to-date wages, withholding, super and adjustments by employee.
-- Resolve discrepancies, confirm the applicable deadline and retain the finalisation evidence.
+1. Check year-to-date wages, withholding, super and adjustments by employee.
+2. Resolve discrepancies, confirm the applicable deadline and retain the finalisation evidence.
 
 An ordinary payroll submission and a finalisation declaration are different steps.
 
@@ -9858,8 +9884,8 @@ Link to question 46
 
 Final pay is the wages owing, including penalty rates and allowances, plus any unused annual leave with loading if it would have been paid during employment; it can also include accrued or pro rata long service leave. Sick and carer’s leave isn’t paid out, and most awards require final pay within 7 days after the last day of employment. Build final pay from the employee’s entitlements and the circumstances of departure.
 
-- Gather the award or agreement, termination date, unpaid hours, leave balances and notice details.
-- Check leave loading, redundancy and long service leave where applicable, then apply the relevant tax treatment.
+1. Gather the award or agreement, termination date, unpaid hours, leave balances and notice details.
+2. Check leave loading, redundancy and long service leave where applicable, then apply the relevant tax treatment.
 
 The generic staff cost calculator cannot determine final pay entitlements.
 
@@ -9875,8 +9901,8 @@ Link to question 47
 
 For 2026-27, NSW payroll tax applies to taxable wages above $1,200,000 a year, at a rate of 5.45%. Review Australian taxable wages, NSW connection, grouping and the applicable threshold.
 
-- Prepare a wages reconciliation that includes the categories Revenue NSW requires.
-- Check the monthly registration trigger and annual reconciliation requirements for the relevant year.
+1. Prepare a wages reconciliation that includes the categories Revenue NSW requires.
+2. Check the monthly registration trigger and annual reconciliation requirements for the relevant year.
 
 Book payroll expense alone can omit taxable benefits, super or grouped wages.
 
@@ -9892,8 +9918,8 @@ Link to question 48
 
 Payments to a contractor who provides the services of a worker under a relevant contract are liable for NSW payroll tax unless an exemption applies. Exemptions include some services provided for 90 days or less in a financial year and services the contractor provides to the public. Contractor payments need a separate payroll tax review under the NSW relevant-contract rules.
 
-- Keep the contract, services, days worked and evidence for any exclusion claimed.
-- Reconcile reviewed contractor amounts to the payroll tax workpaper.
+1. Keep the contract, services, days worked and evidence for any exclusion claimed.
+2. Reconcile reviewed contractor amounts to the payroll tax workpaper.
 
 An invoice, ABN or GST registration alone does not establish an exclusion.
 
@@ -9909,8 +9935,8 @@ Link to question 49
 
 Start with wages plus the 12% super guarantee, then add leave, workers compensation, any payroll tax and other on-costs. Add annual wages, super and the other costs you expect to pay, then consider productive capacity separately.
 
-- Enter the annual super amount and other costs such as insurance, payroll tax, recruitment and equipment.
-- Allow for paid leave when estimating productive hours, and add relief staff costs only where expected.
+1. Enter the annual super amount and other costs such as insurance, payroll tax, recruitment and equipment.
+2. Allow for paid leave when estimating productive hours, and add relief staff costs only where expected.
 
 Do not add ordinary paid leave again if it is already included in the annual salary.
 
@@ -10012,8 +10038,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Reconcile the bank statement and Xero at the same date before posting a correction.
 
-- Compare statement lines with ledger transactions, outstanding payments and deposits.
-- Investigate missing feeds, duplicates, opening balances and items dated outside the period.
+1. Compare statement lines with ledger transactions, outstanding payments and deposits.
+2. Investigate missing feeds, duplicates, opening balances and items dated outside the period.
 
 Do not post a balancing journal while the cause remains unknown.
 
@@ -10027,8 +10053,8 @@ Link to question 51
 
 Identify whether the duplicate is a statement line, an accounting transaction or both.
 
-- Match date, amount, bank reference and source document; distinguish repeated genuine payments.
-- Use the appropriate Xero correction after review, then rerun the bank reconciliation.
+1. Match date, amount, bank reference and source document; distinguish repeated genuine payments.
+2. Use the appropriate Xero correction after review, then rerun the bank reconciliation.
 
 Removing the wrong item can remove a real transaction; retain the correction trail.
 
@@ -10042,8 +10068,8 @@ Link to question 52
 
 Trace the payment and both customer invoices before changing the match.
 
-- Save the original allocation details and check whether the invoice or period is locked.
-- Correct the allocation through Xero’s supported workflow and recheck both customer balances and the bank reconciliation.
+1. Save the original allocation details and check whether the invoice or period is locked.
+2. Correct the allocation through Xero’s supported workflow and recheck both customer balances and the bank reconciliation.
 
 A different bank receipt should not be created merely to fix an allocation.
 
@@ -10057,8 +10083,8 @@ Link to question 53
 
 Code the private payment according to the entity and the person’s relationship to it.
 
-- Keep the receipt, purpose and repayment evidence, and separate any business portion.
-- For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
+1. Keep the receipt, purpose and repayment evidence, and separate any business portion.
+2. For a sole trader, review drawings; for a company, review the director or shareholder account and tax consequences.
 
 A company payment cannot automatically be treated as sole-trader drawings.
 
@@ -10072,8 +10098,8 @@ Link to question 54
 
 Keep most business records for 5 years. Keep records for depreciating assets and CGT assets until 5 years after you dispose of the asset. Keep records that let someone trace transactions, calculations and decisions for the required retention period.
 
-- Create a register covering tax, payroll, assets, loans, contracts and entity records.
-- Assign retention dates using the relevant ATO and other legal requirements, including longer periods for continuing assets or disputes.
+1. Create a register covering tax, payroll, assets, loans, contracts and entity records.
+2. Assign retention dates using the relevant ATO and other legal requirements, including longer periods for continuing assets or disputes.
 
 Do not apply one blanket retention date to every document.
 
@@ -10089,8 +10115,8 @@ Link to question 55
 
 Use a chart of accounts that supports reporting and reconciliations at a manageable level of detail.
 
-- Separate assets, liabilities, equity, revenue and expenses; keep control accounts identifiable.
-- Use consistent account mappings and tracking categories for the dimensions you need to report.
+1. Separate assets, liabilities, equity, revenue and expenses; keep control accounts identifiable.
+2. Use consistent account mappings and tracking categories for the dimensions you need to report.
 
 Do not create a new account for every customer or supplier when the subledger already tracks them.
 
@@ -10104,8 +10130,8 @@ Link to question 56
 
 Split each repayment using the loan statement and the agreement. Interest is a finance cost; principal reduces the loan balance.
 
-- Reconcile opening principal, advances, principal repayments and closing principal.
-- Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
+1. Reconcile opening principal, advances, principal repayments and closing principal.
+2. Use the loan calculator to sense-check a fixed-rate monthly schedule, then compare with the lender’s statement.
 
 Fees, daily interest, variable rates and balloons need the actual lender schedule.
 
@@ -10119,8 +10145,8 @@ Link to question 57
 
 Apply your accounting policy to the nature, use and expected benefit of the purchase, then assess tax separately.
 
-- Record what was acquired, cost, useful life and when it became available for use.
-- If capitalised, update the asset register and depreciation; document any tax difference.
+1. Record what was acquired, cost, useful life and when it became available for use.
+2. If capitalised, update the asset register and depreciation; document any tax difference.
 
 An accounting asset policy and an immediate tax deduction rule can give different treatments.
 
@@ -10134,8 +10160,8 @@ Link to question 58
 
 Compare the aged report and ledger on the same date with the same filters.
 
-- Trace journals to control accounts, prepayments, credits, foreign-currency adjustments and excluded contacts.
-- Prepare a bridge to the ledger and resolve unexplained items before closing.
+1. Trace journals to control accounts, prepayments, credits, foreign-currency adjustments and excluded contacts.
+2. Prepare a bridge to the ledger and resolve unexplained items before closing.
 
 A matching total alone does not establish that individual balances are collectible or payable.
 
@@ -10149,8 +10175,8 @@ Link to question 59
 
 Close from reconciled balances and documented review decisions.
 
-- Reconcile bank, receivables, payables, GST, payroll, super, loans, fixed assets and key accruals.
-- Review cut-off, unusual journals and variances, then retain the pack and approval before locking the period.
+1. Reconcile bank, receivables, payables, GST, payroll, super, loans, fixed assets and key accruals.
+2. Review cut-off, unusual journals and variances, then retain the pack and approval before locking the period.
 
 Fictional worked example
 
@@ -10243,8 +10269,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Forecast cash by the week it is expected to move through the bank.
 
-- Start with the reconciled bank balance and schedule receipts, suppliers, wages, tax, debt and drawings across 13 weeks.
-- Use the browser forecast for a short scenario, or the existing workbook for a detailed worked example.
+1. Start with the reconciled bank balance and schedule receipts, suppliers, wages, tax, debt and drawings across 13 weeks.
+2. Use the browser forecast for a short scenario, or the existing workbook for a detailed worked example.
 
 Fictional worked example
 
@@ -10262,8 +10288,8 @@ Link to question 61
 
 Profit and cash diverge because income and expenses can be recognised at different times from receipts and payments.
 
-- Bridge profit to cash using receivables, payables, inventory, tax, capital spending, debt and drawings.
-- Use the fictional Newcastle example to inspect a profitable business with a temporary cash shortage.
+1. Bridge profit to cash using receivables, payables, inventory, tax, capital spending, debt and drawings.
+2. Use the fictional Newcastle example to inspect a profitable business with a temporary cash shortage.
 
 Loan proceeds and principal repayments affect cash without being ordinary trading revenue and expense.
 
@@ -10277,8 +10303,8 @@ Link to question 62
 
 Schedule the actual expected liabilities and payment dates, then choose a buffer.
 
-- Reconcile GST, withholding and super liabilities to their supporting workpapers.
-- Enter their payment weeks in the cash forecast, including other committed cash costs.
+1. Reconcile GST, withholding and super liabilities to their supporting workpapers.
+2. Enter their payment weeks in the cash forecast, including other committed cash costs.
 
 The forecast reserves supplied amounts; it does not calculate statutory liabilities from sales.
 
@@ -10292,8 +10318,8 @@ Link to question 63
 
 Move the expected receipt to its revised date and compare the lowest cash balance.
 
-- Use the weekly forecast’s delayed-receipt controls and retain both scenarios.
-- For an exact 30- or 60-day delay, use the existing dated workbook and record any receipt outside its horizon.
+1. Use the weekly forecast’s delayed-receipt controls and retain both scenarios.
+2. For an exact 30- or 60-day delay, use the existing dated workbook and record any receipt outside its horizon.
 
 The browser scenario accepts whole weeks, so it is not an exact day-based simulation.
 
@@ -10307,8 +10333,8 @@ Link to question 64
 
 Compare the extra cash costs of hiring with conservative additional receipts and available cash.
 
-- Calculate annual staff cost, then phase wages, super, setup costs and training into the forecast.
-- Test slower sales, a delayed start and a minimum cash buffer before committing.
+1. Calculate annual staff cost, then phase wages, super, setup costs and training into the forecast.
+2. Test slower sales, a delayed start and a minimum cash buffer before committing.
 
 Annual profitability does not establish that each payroll payment will be affordable.
 
@@ -10322,8 +10348,8 @@ Link to question 65
 
 Compare the timing and total payments of outright purchase and finance.
 
-- Put the purchase price into the relevant cash week for the outright option.
-- For finance, schedule deposit, fees, repayments and any balloon; compare the cash minimum and total cost.
+1. Put the purchase price into the relevant cash week for the outright option.
+2. For finance, schedule deposit, fees, repayments and any balloon; compare the cash minimum and total cost.
 
 The loan calculator assumes fixed monthly payments with no fees or balloon. Tax and ownership effects require separate review.
 
@@ -10337,8 +10363,8 @@ Link to question 66
 
 Find the lowest forecast balance and compare it with the cash buffer you need.
 
-- Include current bank cash, committed payments, realistic receipts and stressed collection dates.
-- Use the forecast funding gap result as an initial amount to investigate, then review timing and facility terms.
+1. Include current bank cash, committed payments, realistic receipts and stressed collection dates.
+2. Use the forecast funding gap result as an initial amount to investigate, then review timing and facility terms.
 
 A calculated gap is not a credit approval or proof that borrowing is suitable.
 
@@ -10352,8 +10378,8 @@ Link to question 67
 
 Prioritise overdue balances by amount, age, dispute and likelihood of collection.
 
-- Reconcile the aged ledger, assign an owner and record the next action for each overdue account.
-- Review invoice accuracy, payment terms and billing timing; update receipt dates using what customers confirm.
+1. Reconcile the aged ledger, assign an owner and record the next action for each overdue account.
+2. Review invoice accuracy, payment terms and billing timing; update receipt dates using what customers confirm.
 
 Changing a forecast date does not improve collection evidence.
 
@@ -10367,8 +10393,8 @@ Link to question 68
 
 Plan from the seasonal payment and receipt pattern, including the costs incurred before sales arrive.
 
-- Compare prior periods with current orders, staffing and supplier commitments.
-- Stress-test the low season and put any agreed funding or cost changes into the forecast.
+1. Compare prior periods with current orders, staffing and supplier commitments.
+2. Stress-test the low season and put any agreed funding or cost changes into the forecast.
 
 A straight average month can conceal the quarter’s lowest cash balance.
 
@@ -10382,8 +10408,8 @@ Link to question 69
 
 Replace completed periods with reconciled actuals and explain the difference before rolling the forecast forward.
 
-- Save the previous forecast, match actual receipts and payments, and classify timing versus permanent changes.
-- Refresh remaining assumptions and extend the horizon with a dated version and owner.
+1. Save the previous forecast, match actual receipts and payments, and classify timing versus permanent changes.
+2. Refresh remaining assumptions and extend the horizon with a dated version and owner.
 
 Do not overwrite the old forecast if you still need it to explain accuracy and decisions.
 
@@ -10470,8 +10496,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Break-even sales cover fixed costs after variable costs. For one product, divide fixed costs by contribution per unit.
 
-- Use the same period for fixed costs and the expected selling price and variable cost per unit.
-- Round required units up and compare them with practical sales capacity.
+1. Use the same period for fixed costs and the expected selling price and variable cost per unit.
+2. Round required units up and compare them with practical sales capacity.
 
 Fictional worked example
 
@@ -10489,8 +10515,8 @@ Link to question 71
 
 Gross margin divides gross profit by revenue. Markup divides gross profit by cost.
 
-- Use sales and the directly related cost for the same goods or period.
-- Compare both percentages with the calculator and keep GST treatment consistent.
+1. Use sales and the directly related cost for the same goods or period.
+2. Compare both percentages with the calculator and keep GST treatment consistent.
 
 A zero denominator has no meaningful percentage; the calculator leaves that percentage undefined.
 
@@ -10504,8 +10530,8 @@ Link to question 72
 
 Divide annual costs plus target profit by realistic billable hours.
 
-- Include the owner’s pay target in costs if it must be covered before the stated profit.
-- Allow for leave, administration, marketing and unpaid time when estimating billable hours.
+1. Include the owner’s pay target in costs if it must be covered before the stated profit.
+2. Allow for leave, administration, marketing and unpaid time when estimating billable hours.
 
 The calculated rate is a cost recovery target before GST; customers’ willingness to pay needs separate evidence.
 
@@ -10519,8 +10545,8 @@ Link to question 73
 
 Build contribution by customer, job or service line from consistent revenue and direct cost assignments.
 
-- Allocate labour using recorded hours and identify material costs, discounts, rework and write-offs.
-- Keep shared overhead allocation visible and compare results before and after that allocation.
+1. Allocate labour using recorded hours and identify material costs, discounts, rework and write-offs.
+2. Keep shared overhead allocation visible and compare results before and after that allocation.
 
 An allocation method can change apparent profitability without changing total business profit.
 
@@ -10534,8 +10560,8 @@ Link to question 74
 
 Compare actual and budget figures for the same period and accounting basis, then explain the drivers.
 
-- Calculate the amount and percentage difference for income or costs.
-- Split the difference into price, volume, mix, timing, coding and one-off items, then quantify each supported explanation.
+1. Calculate the amount and percentage difference for income or costs.
+2. Split the difference into price, volume, mix, timing, coding and one-off items, then quantify each supported explanation.
 
 The variance calculator measures the difference; it cannot infer its cause from two numbers.
 
@@ -10549,8 +10575,8 @@ Link to question 75
 
 Review profit, financial position and cash together, with the balances that explain them.
 
-- Prepare the P&L against budget, balance sheet, cash forecast, aged debtors and creditors, and key obligation reconciliations.
-- Record exceptions, decisions, owners and dates for the next review.
+1. Prepare the P&L against budget, balance sheet, cash forecast, aged debtors and creditors, and key obligation reconciliations.
+2. Record exceptions, decisions, owners and dates for the next review.
 
 Choose detail that changes a decision; a larger dashboard does not necessarily improve the review.
 
@@ -10564,8 +10590,8 @@ Link to question 76
 
 Choose the ATO industry and turnover range that match your business and reporting period.
 
-- Map ledger accounts to the benchmark definitions and retain the mapping.
-- Compare ratios with the relevant dataset and investigate differences in business model, year or coding.
+1. Map ledger accounts to the benchmark definitions and retain the mapping.
+2. Compare ratios with the relevant dataset and investigate differences in business model, year or coding.
 
 The linked benchmark tool uses specified historical datasets; a difference is not proof of an error or non-compliance.
 
@@ -10579,8 +10605,8 @@ Link to question 77
 
 Separate the accounting basis for recognising revenue from the amount billed.
 
-- Reconcile contract value, costs incurred, estimates to complete, billings and unbilled amounts.
-- For a suitable construction contract, use the WIP schedule and review estimate changes and profit fade.
+1. Reconcile contract value, costs incurred, estimates to complete, billings and unbilled amounts.
+2. For a suitable construction contract, use the WIP schedule and review estimate changes and profit fade.
 
 The existing tool covers construction cost-to-cost schedules; it does not classify every service contract.
 
@@ -10594,8 +10620,8 @@ Link to question 78
 
 Higher sales can coincide with a lower margin when prices, product mix or costs change.
 
-- Compare revenue and direct costs by job or product; check discounts, labour efficiency, rework and cut-off.
-- Use the margin and variance calculators, and review cost-to-complete estimates for construction work.
+1. Compare revenue and direct costs by job or product; check discounts, labour efficiency, rework and cut-off.
+2. Use the margin and variance calculators, and review cost-to-complete estimates for construction work.
 
 A total sales comparison alone cannot identify which driver reduced margin.
 
@@ -10609,8 +10635,8 @@ Link to question 79
 
 Start with reconciled exports and a small set of decisions the report needs to support.
 
-- Define account mappings, periods and measures, then tie totals to Xero before adding charts.
-- Use the existing trial balance export and close pack, and document refresh and review steps.
+1. Define account mappings, periods and measures, then tie totals to Xero before adding charts.
+2. Use the existing trial balance export and close pack, and document refresh and review steps.
 
 The export tool supplies data; this guide does not install a Power BI connector or grant Xero access.
 
@@ -10702,8 +10728,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 The 25% rate applies to a base rate entity: a company with aggregated turnover under $50 million and no more than 80% of its assessable income from base rate entity passive income. Other companies pay 30%. Test the company’s income and aggregated turnover conditions for the relevant year.
 
-- Reconcile taxable income, passive income categories and connected entity information.
-- Use the existing company tax example only after the inputs and applicable conditions have been established.
+1. Reconcile taxable income, passive income categories and connected entity information.
+2. Use the existing company tax example only after the inputs and applicable conditions have been established.
 
 The example does not determine eligibility merely from accounting profit.
 
@@ -10719,8 +10745,8 @@ Link to question 81
 
 Wages and director’s fees are assessable income to you, and the company must withhold PAYG from them. A loan to a shareholder or their associate can be treated as a dividend under Division 7A unless it is repaid, or put under a complying written agreement, before the company’s lodgment day. Record a director payment according to its legal basis and supporting documents.
 
-- Gather payroll records, dividend documents or loan terms and trace each payment.
-- Review withholding, super, franking and Division 7A consequences before posting or reclassifying it.
+1. Gather payroll records, dividend documents or loan terms and trace each payment.
+2. Review withholding, super, franking and Division 7A consequences before posting or reclassifying it.
 
 Changing the ledger label does not change the underlying transaction.
 
@@ -10736,8 +10762,8 @@ Link to question 82
 
 A payment, loan or forgiven debt from a private company to a shareholder or their associate can be treated as a dividend under Division 7A, generally unfranked. A loan avoids this if it is fully repaid, or put under a complying written agreement, before the company’s lodgment day. Review company payments, loans and debt forgiveness involving shareholders or associates under Division 7A.
 
-- Reconcile the person’s account and gather agreements, dates and repayment evidence.
-- Use the existing review case to organise the evidence and identify unresolved legal questions.
+1. Reconcile the person’s account and gather agreements, dates and repayment evidence.
+2. Use the existing review case to organise the evidence and identify unresolved legal questions.
 
 The repayment worksheet does not decide whether a loan is complying or whether a deemed dividend arises.
 
@@ -10753,8 +10779,8 @@ Link to question 83
 
 The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
 
-- Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
-- Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
+1. Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
+2. Reproduce the existing Division 7A case, then retain the inputs and compare required with actual qualifying repayments.
 
 Fictional worked example
 
@@ -10774,8 +10800,8 @@ Link to question 84
 
 A repayment may not count if you reborrow a similar or larger amount from the company afterwards, or use money borrowed from the company to make it. A dividend can be set off against a minimum yearly repayment only if both exist and the offset is agreed by the end of the income year, usually 30 June. Review the source, timing and surrounding arrangements for each proposed repayment.
 
-- Trace the payment through bank and loan records and identify any reborrowing or circular movement.
-- Document the section 109R review and qualifying amount before using the minimum repayment worksheet.
+1. Trace the payment through bank and loan records and identify any reborrowing or circular movement.
+2. Document the section 109R review and qualifying amount before using the minimum repayment worksheet.
 
 A credit to a director loan account is not automatically a qualifying Division 7A repayment.
 
@@ -10791,8 +10817,8 @@ Link to question 85
 
 A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate. Build the distribution file from the deed, beneficiary position, income calculation and trustee decision.
 
-- Check the deed and timing requirements, prepare the relevant income and distribution schedules, and retain resolutions.
-- Use the existing trust example to separate arithmetic from missing documents and unresolved entitlement.
+1. Check the deed and timing requirements, prepare the relevant income and distribution schedules, and retain resolutions.
+2. Use the existing trust example to separate arithmetic from missing documents and unresolved entitlement.
 
 The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
@@ -10808,8 +10834,8 @@ Link to question 86
 
 A franking credit is tax the company has already paid on the dividend. Include the dividend and franking credit in your return; the credit reduces your tax, and an eligible individual gets any excess refunded. If your franking credits for the year total $5,000 or more, you must have held the shares at risk for at least 45 days (90 for preference shares). Reconcile the dividend statement to cash received, the franked or unfranked amount and franking credits.
 
-- Record any foreign, trust or other adjustments and the relevant holding period evidence.
-- Use the ATO investment and imputation guidance to determine what appears in the return.
+1. Record any foreign, trust or other adjustments and the relevant holding period evidence.
+2. Use the ATO investment and imputation guidance to determine what appears in the return.
 
 A stated franking credit does not automatically establish entitlement to use the offset.
 
@@ -10825,8 +10851,8 @@ Link to question 87
 
 FBT applies if a company car is used or available for an employee’s private use, and reimbursing or paying for an expense an employee incurs can be an expense payment fringe benefit. FBT is 47% of the grossed-up taxable value for FBT years ending 31 March. Identify the benefit, recipient, private use and FBT year before valuing anything.
 
-- Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.
-- Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper.
+1. Gather vehicle records or expense invoices, employee contributions and any claimed exemption evidence.
+2. Apply the appropriate valuation method and reconcile the resulting taxable value to the FBT workpaper.
 
 The existing worksheet grosses up supplied taxable values; it does not decide whether a benefit or exemption exists.
 
@@ -10842,8 +10868,8 @@ Link to question 88
 
 A payment plan must clear the debt in the shortest possible fixed period, with weekly, fortnightly or monthly instalments. General interest charge keeps accruing daily, you must pay new tax debts on time, and each account with an overdue debt, such as income tax and activity statement accounts, must be paid in full or have its own plan. Prepare a proposal that shows how the debt and ongoing obligations could be paid.
 
-- Reconcile the ATO debt, outstanding lodgements and available cash, and prepare a realistic payment forecast.
-- Use the ATO support route to discuss terms and retain any accepted arrangement.
+1. Reconcile the ATO debt, outstanding lodgements and available cash, and prepare a realistic payment forecast.
+2. Use the ATO support route to discuss terms and retain any accepted arrangement.
 
 A forecast does not establish acceptance, interest relief or removal of other obligations.
 
@@ -10859,8 +10885,8 @@ Link to question 89
 
 Businesses can be grouped for NSW payroll tax through related corporations, common employees, common control, tracing of interests, phoenix operators or subsuming smaller groups. Only one group member claims the tax-free threshold, against the group’s combined wages. Assess the relationships between businesses against the NSW grouping rules.
 
-- Prepare an ownership and control diagram, shared-employee details and financial relationships.
-- Document each grouping test and any exclusion application, then reconcile group wages.
+1. Prepare an ownership and control diagram, shared-employee details and financial relationships.
+2. Document each grouping test and any exclusion application, then reconcile group wages.
 
 Separate company names or accounts do not by themselves prevent payroll tax grouping.
 
@@ -10968,8 +10994,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Loan interest, council rates and qualifying repairs and maintenance may be deductible for income-producing use. A depreciating asset costing $300 or less may qualify for an immediate deduction only if used predominantly to produce non-business assessable income and the set and identical or substantially identical asset cost tests are met. Check the second-hand residential asset restrictions before claiming. Other depreciating assets, eligible capital works and borrowing expenses have separate deduction rules. Apportion private use. Separate rental income, private use, borrowing costs, repairs and capital items before claiming expenses.
 
-- Gather agent statements, invoices, loan interest, ownership details and rental availability records.
-- Apportion costs where required and reconcile the deduction schedule to the supporting documents.
+1. Gather agent statements, invoices, loan interest, ownership details and rental availability records.
+2. Apportion costs where required and reconcile the deduction schedule to the supporting documents.
 
 The treatment depends on the expense and property use; a rental label alone does not establish deductibility.
 
@@ -10985,8 +11011,8 @@ Link to question 91
 
 Qualifying repairs and maintenance for income-producing use may be immediately deductible. Initial repairs for defects that existed when you acquired the property, improvements and replacements of an entire unit of property are capital. Assess any deduction under the depreciating asset or capital works rules separately. Eligible expenditure may form part of the CGT cost base. For property acquired after 7.30 pm (ACT time) on 13 May 1997, and for expenditure after 30 June 1999 on property acquired earlier, the cost base is reduced by capital works deductions claimed or claimable. Capital expenditure does not automatically produce a deduction over several years. Review what the work did to the property and when the relevant damage or condition arose.
 
-- Keep invoices, scope of work, purchase condition and dates; split distinct components where supported.
-- Assess repair, capital works and depreciating asset treatment separately and update the relevant schedules.
+1. Keep invoices, scope of work, purchase condition and dates; split distinct components where supported.
+2. Assess repair, capital works and depreciating asset treatment separately and update the relevant schedules.
 
 Cost alone does not distinguish a repair from an improvement or initial repair.
 
@@ -11002,8 +11028,8 @@ Link to question 92
 
 The capital gain is the capital proceeds less the cost base. An Australian resident individual who owned the property for at least 12 months can usually reduce the gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. An owner can choose to keep the current rules for an eligible new residential dwelling or affordable housing. Build the capital gains calculation from the relevant event, proceeds and adjusted cost base.
 
-- Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
-- Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
+1. Gather purchase and sale contracts, costs, ownership and occupancy history, and capital works records, and for a property acquired before 1 July 2027 and sold on or after that date, its market value immediately before that date, where required.
+2. Review any exemptions, adjustments, residency and discount conditions before calculating the net result.
 
 Fictional worked example
 
@@ -11023,8 +11049,8 @@ Link to question 93
 
 Apply capital losses first. An Australian resident individual who owned the shares for at least 12 months can then reduce the remaining gain by the 50% CGT discount. For a CGT event on or after 1 July 2027, the first enacted stage of reform treats gains that accrue from that date differently: cost base indexation replaces the discount for assets held at least 12 months, and a minimum 30% tax can apply to certain net capital gains of individuals. Gains accrued before then keep their existing treatment, such as the discount, but the pre-CGT exemption does not cover gains accruing from that date. Calculate each gain or loss, apply eligible capital losses, then consider any available discount.
 
-- Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
-- Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
+1. Retain trade records, cost base adjustments, holding periods and carried-forward loss balances, and for shares acquired before 1 July 2027 and sold on or after that date, each holding’s market value immediately before that date, where required.
+2. Reconcile the final calculation to the year’s CGT schedule and keep the remaining loss record.
 
 The bounded worksheet assumes the gains, losses and discount eligibility have already been established.
 
@@ -11040,8 +11066,8 @@ Link to question 94
 
 Often, yes. Selling crypto or swapping one crypto asset for another is a CGT event, so a gain can be taxable. Review each crypto disposal and income event, including swaps and spending, rather than only withdrawals to cash.
 
-- Export exchange and wallet activity, fees and Australian dollar values with dates.
-- Reconcile transfers between your own wallets separately from transactions that require tax review.
+1. Export exchange and wallet activity, fees and Australian dollar values with dates.
+2. Reconcile transfers between your own wallets separately from transactions that require tax review.
 
 The tax treatment depends on the activity and event; this site does not import wallets or classify transactions.
 
@@ -11057,8 +11083,8 @@ Link to question 95
 
 Declare ETF distributions, including amounts reinvested through a distribution reinvestment plan. Your ETF tax statement, such as an AMMA statement, shows the amounts to report and where, and non-assessable amounts mostly adjust the cost base of your units. Use the fund’s annual tax statement and any AMMA statement to reconcile the distribution components.
 
-- Match cash, reinvestments, capital gains, foreign income and credits to the statement.
-- Record cost base increases or decreases and carry them into the investment register.
+1. Match cash, reinvestments, capital gains, foreign income and credits to the statement.
+2. Record cost base increases or decreases and carry them into the investment register.
 
 Cash received alone can differ from the amount and components that belong in the tax return.
 
@@ -11074,8 +11100,8 @@ Link to question 96
 
 Trustees must appoint an approved SMSF auditor each year, at least 45 days before the SMSF annual return is due. The auditor needs a statement of financial position and an operating statement before starting, and any requested information within 14 days; the audit must be finished before the return is lodged. Prepare the financial records and trustee evidence needed for both the return and the independent audit.
 
-- Gather bank and investment records, valuations, contributions, pensions, minutes, member balances and supporting agreements.
-- Reconcile opening and closing balances and resolve the auditor’s record requests before finalising the return.
+1. Gather bank and investment records, valuations, contributions, pensions, minutes, member balances and supporting agreements.
+2. Reconcile opening and closing balances and resolve the auditor’s record requests before finalising the return.
 
 This checklist does not perform an SMSF audit or certify compliance.
 
@@ -11091,8 +11117,8 @@ Link to question 97
 
 For owners entitled to the general threshold, NSW land tax for the 2026 land tax year applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold. Check ownership, land values, exemptions and any surcharge conditions for the relevant NSW land tax year.
 
-- Reconcile all relevant NSW landholdings, ownership interests and valuation notices.
-- Use Revenue NSW’s current assessment guidance and retain the calculation and exemption evidence.
+1. Reconcile all relevant NSW landholdings, ownership interests and valuation notices.
+2. Use Revenue NSW’s current assessment guidance and retain the calculation and exemption evidence.
 
 Purchase price and one property’s value alone do not establish the full land tax position.
 
@@ -11108,8 +11134,8 @@ Link to question 98
 
 Yes, for eligible employees in the black coal mining industry. The employer reports and pays the levy monthly, currently 2.7% of each eligible employee’s eligible wages. The levy depends on whether each employee is an eligible employee in the black coal mining industry, then on that employee’s eligible wages for the month.
 
-- List each employee’s role and check it against the Coal LSL eligible employee guidance.
-- Work out each eligible employee’s eligible wages for the month using the section 3B formula that applies.
+1. List each employee’s role and check it against the Coal LSL eligible employee guidance.
+2. Work out each eligible employee’s eligible wages for the month using the section 3B formula that applies.
 
 The calculator does not decide whether an employee is eligible; it calculates the levy on the wages you supply.
 
@@ -11125,8 +11151,8 @@ Link to question 99
 
 Before engaging anyone for tax work, check that they are listed on the Tax Practitioners Board register. Shortlist providers against the work you need and verify the relevant registrations.
 
-- Check the TPB register for tax or BAS services, and ask who prepares and reviews the work.
-- Request a sample reporting pack, Xero experience, cash forecast process, responsibilities and a written scope.
+1. Check the TPB register for tax or BAS services, and ask who prepares and reviews the work.
+2. Request a sample reporting pack, Xero experience, cash forecast process, responsibilities and a written scope.
 
 Location or software certification alone does not demonstrate the quality of advice or forecasting.
 
@@ -23421,7 +23447,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 27 November 2026.
+Published 12 September 2026. Last reviewed 9 December 2026.
 
 ## Browser calculations
 
@@ -23465,7 +23491,7 @@ If an AI answer misquotes this site, email ryan@duguid.com.au with the page addr
 
 Read the advice and review boundary before relying on a tool or example. Check each page’s assumptions, source links and review date, and have a qualified professional review outputs before acting on them.
 
-The code Ryan Duguid wrote for this website uses the Apache License 2.0 and his original page text uses CC BY 4.0. His original data compilations and artwork use the Ryan Duguid Public Attribution Licence 1.0. Third-party material keeps its own terms.
+The code Ryan Duguid wrote for this website uses the Apache License 2.0 and his original page text uses CC BY 4.0. His original data compilations and artwork use the Ryan Duguid Public Attribution Licence 1.0 (plain text). Third-party material keeps its own terms.
 
 Each tool page links to the licence for its release or source revision. For example, Ozzit v3.8.0 uses the Apache License 2.0. Earlier releases keep the terms they shipped with. When copying a formula or integrating a package, use the licence supplied with the version you take.
 
@@ -23488,9 +23514,125 @@ Automated checks find only some barriers. I have not tested the site with screen
 - advice and review boundary: https://duguid.com.au/about/#advice-boundary
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
+- plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - tool page: https://duguid.com.au/tools/
 - Ozzit v3.8.0: https://duguid.com.au/tools/ozzit/#download
+
+---
+
+# Ryan Duguid Public Attribution Licence 1.0
+
+Source: https://duguid.com.au/licence/
+
+> Full text of the Ryan Duguid Public Attribution Licence 1.0 (FSL-1.1-ALv2 plus Public Attribution Condition) for duguid.com.au data and artwork.
+
+# Ryan Duguid Public Attribution Licence, Version 1.0
+
+Ryan Duguid Public Attribution Licence 1.0 (LicenseRef-Duguid-Public-Attribution-1.0) combines Functional Source License 1.1 (FSL-1.1-ALv2) with the Public Attribution Condition for duguid.com.au data compilations and artwork.
+
+Generated from LICENSE-DATA-AND-ARTWORK. Published 9 December 2026. Last reviewed 9 December 2026.
+
+## Licence scope and identifier
+
+Ryan Duguid licences original data compilations and artwork on this site under the full terms reproduced verbatim below from LICENSE-DATA-AND-ARTWORK.
+
+This software is licensed under the Ryan Duguid Public Attribution Licence, Version 1.0. It comprises the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2), reproduced without change below, and the Public Attribution Condition at the end of this file. It is not the standard FSL. Its identifier is LicenseRef-Duguid-Public-Attribution-1.0.
+
+## Functional Source License, Version 1.1, ALv2 Future License
+
+### Abbreviation
+
+FSL-1.1-ALv2
+
+### Notice
+
+Copyright 2026 Ryan Duguid
+
+### Terms and Conditions
+
+#### Licensor ("We")
+
+The party offering the Software under these Terms and Conditions.
+
+#### The Software
+
+The "Software" is each version of the software that we make available under these Terms and Conditions, as indicated by our inclusion of these Terms and Conditions with the Software.
+
+#### License Grant
+
+Subject to your compliance with this License Grant and the Patents, Redistribution and Trademark clauses below, we hereby grant you the right to use, copy, modify, create derivative works, publicly perform, publicly display and redistribute the Software for any Permitted Purpose identified below.
+
+#### Permitted Purpose
+
+A Permitted Purpose is any purpose other than a Competing Use. A Competing Use means making the Software available to others in a commercial product or service that:
+
+1. substitutes for the Software;
+2. substitutes for any other product or service we offer using the Software that exists as of the date we make the Software available; or
+3. offers the same or substantially similar functionality as the Software.
+
+Permitted Purposes specifically include using the Software:
+
+1. for your internal use and access;
+2. for non-commercial education;
+3. for non-commercial research; and
+4. in connection with professional services that you provide to a licensee using the Software in accordance with these Terms and Conditions.
+
+#### Patents
+
+To the extent your use for a Permitted Purpose would necessarily infringe our patents, the license grant above includes a license under our patents. If you make a claim against any party that the Software infringes or contributes to the infringement of any patent, then your patent license to the Software ends immediately.
+
+#### Redistribution
+
+The Terms and Conditions apply to all copies, modifications and derivatives of the Software.
+
+If you redistribute any copies, modifications or derivatives of the Software, you must include a copy of or a link to these Terms and Conditions and not remove any copyright notices provided in or with the Software.
+
+#### Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, TITLE OR NON-INFRINGEMENT.
+
+IN NO EVENT WILL WE HAVE ANY LIABILITY TO YOU ARISING OUT OF OR RELATED TO THE SOFTWARE, INCLUDING INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES, EVEN IF WE HAVE BEEN INFORMED OF THEIR POSSIBILITY IN ADVANCE.
+
+#### Trademarks
+
+Except for displaying the License Details and identifying us as the origin of the Software, you have no right under these Terms and Conditions to use our trademarks, trade names, service marks or product names.
+
+### Grant of Future License
+
+We hereby irrevocably grant you an additional license to use the Software under the Apache License, Version 2.0 that is effective on the second anniversary of the date we make the Software available. On or after that date, you may use the Software under the Apache License, Version 2.0, in which case the following will apply:
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+## Public Attribution Condition
+
+Version 1.0, 4 November 2026. Ryan Duguid licenses the Software under the Functional Source License above subject to this condition.
+
+If you redistribute, or make available to others, any copy, modification or derivative of the Software or of a substantial part of it, including a port or translation into another programming language, you must credit Ryan Duguid publicly:
+
+1. in the README or equivalent main documentation of what you make available, and in its about, credits or legal notices screen if it has one;
+2. with a credit that names Ryan Duguid and links to the Software's source repository, for example "Includes work by Ryan Duguid (https://github.com/ryanduguid/ryanduguid.github.io)"; and
+3. that stays legible and readily discoverable, is at least as prominent as any other third-party credit in the same place, and is not hidden, removed or reworded so that it no longer identifies Ryan Duguid as an author.
+
+Giving users outside your organisation access to functionality implemented by the Software, for example as a hosted service, counts as making it available. Use and access solely for your own internal purposes, including by your employees and contractors acting for you, are exempt. Giving others the results of your own use, such as a report prepared with the Software, is not making the Software available.
+
+This condition applies however the copy, modification or derivative is made, including when it is made by or with the help of an AI system.
+
+The License Grant above is subject to this condition in the same way as it is subject to the Redistribution clause.
+
+This condition applies to the Functional Source License grant only. It does not apply to or limit the additional license under the Apache License, Version 2.0 that takes effect on the second anniversary of the date we make the Software available; that license's own attribution requirements, including those for the NOTICE file, then apply.
+
+## Links
+
+- LICENSE-DATA-AND-ARTWORK: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
+- http://www.apache.org/licenses/LICENSE-2.0: http://www.apache.org/licenses/LICENSE-2.0
+- https://github.com/ryanduguid/ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io
 
 ---
 
@@ -23527,6 +23669,8 @@ Lowest daily cash
 ($25,160)
 
 6 Nov · 16 days below $0
+
+Daily closing cash balance, 45-day OPEN-V receipt delay (28 Nov receipt) Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a 45-day delay (OPEN-V receipt on 28 Nov), lowest daily cash is ($25,160) on 6 Nov, 16 days below $0, compared with an on-time low of $16,800 on 7 Oct.
 
 Receipt delay (days) 45 days (28 Nov receipt)
 
@@ -23611,9 +23755,9 @@ Needs desktop Excel with automatic calculation. No Xero login, add-in, macro or 
 - Download the fictional Excel forecast (23,506 bytes).
 - Download the sample pack: the same workbook, the 6 source files, model notes, the management briefing, the trial guide, the fixed CSV exports and the MIT License from revision 386c7ff.
 - Read the sample record for the source commit, hash and verification.
-- Open the Model and Cash 13 weeks sheets and find quarterly profit and December closing cash.
-- Change Assumptions!B2 from 0 to 45. Trace invoice OPEN-V and watch the lowest daily balance and its date.
-- Restore 0, then save a copy and reopen it to confirm the original figures return.
+1. Open the Model and Cash 13 weeks sheets and find quarterly profit and December closing cash.
+2. Change Assumptions!B2 from 0 to 45. Trace invoice OPEN-V and watch the lowest daily balance and its date.
+3. Restore 0, then save a copy and reopen it to confirm the original figures return.
 
 Only the workbook recalculates. The briefing, the CSV exports and the JSON summary in the sample pack are fixed exports taken at a 0-day delay: editing the workbook does not rewrite them. Rebuild from source with the matching delay when you need an export and a workbook that agree.
 

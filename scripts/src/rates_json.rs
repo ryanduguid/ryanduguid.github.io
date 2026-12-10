@@ -557,7 +557,7 @@ fn build_document(root: &Path) -> Result<(Json, String)> {
         (
             "description".into(),
             text(
-                "Every row of the 11 rate tables and the announced tax measures under https://duguid.com.au/rates/, built from their CSVs. Each row carries status ('announced' or 'legislated'), its source_url and checked_at. checks lists the dates each table's current rows were last checked, newest first; it is not a history of changes.",
+                "Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) under https://duguid.com.au/rates/, built from their CSVs. Each row carries status ('announced' or 'legislated'), its source_url and checked_at. checks lists the dates each table's current rows were last checked, newest first; it is not a history of changes.",
             ),
         ),
         ("licence".into(), text(LICENCE)),

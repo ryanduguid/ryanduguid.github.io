@@ -84,7 +84,7 @@ function renderJsonLdHtml() {
         "description": "Chronological before-and-after record of enacted Australian tax, super, GIC, car limit and threshold changes generated from the verified rate tables.",
         "inLanguage": "en-AU",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-09",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -142,8 +142,8 @@ function renderHeaderSectionHtml(count, latestChecked) {
           </ol>
         </nav>
         <h1>Australian tax and duty rates changelog</h1>
-        <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> and the 11 verified rate CSVs. Every figure matches its published table; announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
-        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-07">7 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
+        <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
+        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-09">9 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">

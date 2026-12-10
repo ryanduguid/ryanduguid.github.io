@@ -30,8 +30,8 @@ All 10 answers are available below. JavaScript adds search, selection and checkl
 
 Break-even sales cover fixed costs after variable costs. For one product, divide fixed costs by contribution per unit.
 
-- Use the same period for fixed costs and the expected selling price and variable cost per unit.
-- Round required units up and compare them with practical sales capacity.
+1. Use the same period for fixed costs and the expected selling price and variable cost per unit.
+2. Round required units up and compare them with practical sales capacity.
 
 Fictional worked example
 
@@ -49,8 +49,8 @@ Link to question 71
 
 Gross margin divides gross profit by revenue. Markup divides gross profit by cost.
 
-- Use sales and the directly related cost for the same goods or period.
-- Compare both percentages with the calculator and keep GST treatment consistent.
+1. Use sales and the directly related cost for the same goods or period.
+2. Compare both percentages with the calculator and keep GST treatment consistent.
 
 A zero denominator has no meaningful percentage; the calculator leaves that percentage undefined.
 
@@ -64,8 +64,8 @@ Link to question 72
 
 Divide annual costs plus target profit by realistic billable hours.
 
-- Include the owner’s pay target in costs if it must be covered before the stated profit.
-- Allow for leave, administration, marketing and unpaid time when estimating billable hours.
+1. Include the owner’s pay target in costs if it must be covered before the stated profit.
+2. Allow for leave, administration, marketing and unpaid time when estimating billable hours.
 
 The calculated rate is a cost recovery target before GST; customers’ willingness to pay needs separate evidence.
 
@@ -79,8 +79,8 @@ Link to question 73
 
 Build contribution by customer, job or service line from consistent revenue and direct cost assignments.
 
-- Allocate labour using recorded hours and identify material costs, discounts, rework and write-offs.
-- Keep shared overhead allocation visible and compare results before and after that allocation.
+1. Allocate labour using recorded hours and identify material costs, discounts, rework and write-offs.
+2. Keep shared overhead allocation visible and compare results before and after that allocation.
 
 An allocation method can change apparent profitability without changing total business profit.
 
@@ -94,8 +94,8 @@ Link to question 74
 
 Compare actual and budget figures for the same period and accounting basis, then explain the drivers.
 
-- Calculate the amount and percentage difference for income or costs.
-- Split the difference into price, volume, mix, timing, coding and one-off items, then quantify each supported explanation.
+1. Calculate the amount and percentage difference for income or costs.
+2. Split the difference into price, volume, mix, timing, coding and one-off items, then quantify each supported explanation.
 
 The variance calculator measures the difference; it cannot infer its cause from two numbers.
 
@@ -109,8 +109,8 @@ Link to question 75
 
 Review profit, financial position and cash together, with the balances that explain them.
 
-- Prepare the P&L against budget, balance sheet, cash forecast, aged debtors and creditors, and key obligation reconciliations.
-- Record exceptions, decisions, owners and dates for the next review.
+1. Prepare the P&L against budget, balance sheet, cash forecast, aged debtors and creditors, and key obligation reconciliations.
+2. Record exceptions, decisions, owners and dates for the next review.
 
 Choose detail that changes a decision; a larger dashboard does not necessarily improve the review.
 
@@ -124,8 +124,8 @@ Link to question 76
 
 Choose the ATO industry and turnover range that match your business and reporting period.
 
-- Map ledger accounts to the benchmark definitions and retain the mapping.
-- Compare ratios with the relevant dataset and investigate differences in business model, year or coding.
+1. Map ledger accounts to the benchmark definitions and retain the mapping.
+2. Compare ratios with the relevant dataset and investigate differences in business model, year or coding.
 
 The linked benchmark tool uses specified historical datasets; a difference is not proof of an error or non-compliance.
 
@@ -139,8 +139,8 @@ Link to question 77
 
 Separate the accounting basis for recognising revenue from the amount billed.
 
-- Reconcile contract value, costs incurred, estimates to complete, billings and unbilled amounts.
-- For a suitable construction contract, use the WIP schedule and review estimate changes and profit fade.
+1. Reconcile contract value, costs incurred, estimates to complete, billings and unbilled amounts.
+2. For a suitable construction contract, use the WIP schedule and review estimate changes and profit fade.
 
 The existing tool covers construction cost-to-cost schedules; it does not classify every service contract.
 
@@ -154,8 +154,8 @@ Link to question 78
 
 Higher sales can coincide with a lower margin when prices, product mix or costs change.
 
-- Compare revenue and direct costs by job or product; check discounts, labour efficiency, rework and cut-off.
-- Use the margin and variance calculators, and review cost-to-complete estimates for construction work.
+1. Compare revenue and direct costs by job or product; check discounts, labour efficiency, rework and cut-off.
+2. Use the margin and variance calculators, and review cost-to-complete estimates for construction work.
 
 A total sales comparison alone cannot identify which driver reduced margin.
 
@@ -169,8 +169,8 @@ Link to question 79
 
 Start with reconciled exports and a small set of decisions the report needs to support.
 
-- Define account mappings, periods and measures, then tie totals to Xero before adding charts.
-- Use the existing trial balance export and close pack, and document refresh and review steps.
+1. Define account mappings, periods and measures, then tie totals to Xero before adding charts.
+2. Use the existing trial balance export and close pack, and document refresh and review steps.
 
 The export tool supplies data; this guide does not install a Power BI connector or grant Xero access.
 

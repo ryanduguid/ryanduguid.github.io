@@ -46,7 +46,7 @@ export const SCENARIOS = {
     lowValue: 16800,
     lowDisplay: '$16,800',
     lowNote: '7 Oct \u00b7 0 days below $0',
-    lowLabelX: 44,
+    lowLabelX: 50,
     lowLabelY: 176,
     lowLabelAnchor: 'start',
     isAlert: false,
@@ -66,9 +66,9 @@ export const SCENARIOS = {
     lowValue: -11960,
     lowDisplay: '($11,960)',
     lowNote: '28 Oct \u00b7 1 day below $0',
-    lowLabelX: 121.8,
+    lowLabelX: 132,
     lowLabelY: 217,
-    lowLabelAnchor: 'middle',
+    lowLabelAnchor: 'start',
     isAlert: true,
     states: [
       [0, 30000], [6, 16800], [14, 15600], [19, 8520], [20, 25520],
@@ -227,6 +227,8 @@ export function buildNegativeStrokePath(states) {
  * @property {HTMLElement | null} staticDelay
  * @property {HTMLElement | null} receiptSr
  * @property {HTMLElement | null} status
+ * @property {Element | null} svgTitle
+ * @property {Element | null} svgDesc
  */
 
 /** @param {Element} root @returns {ChartElements | null} */
@@ -260,7 +262,28 @@ function queryChartElements(root) {
     staticDelay: staticDelay instanceof HTMLElement ? staticDelay : null,
     receiptSr: receiptSr instanceof HTMLElement ? receiptSr : null,
     status: status instanceof HTMLElement ? status : null,
+    svgTitle: root.querySelector('[data-cash-svg-title]'),
+    svgDesc: root.querySelector('[data-cash-svg-desc]'),
   };
+}
+
+/** @param {Scenario} scenario @returns {string} */
+function formatLowNote(scenario) {
+  const negPeriods = negativeRuns(scenario.states).length;
+  let note = scenario.lowNote.replace(' \u00b7 ', ', ');
+  if (negPeriods > 1) note = note.replace(/ \(\d+ periods\)$/, ` across ${negPeriods} separate periods`);
+  return note;
+}
+
+/** @param {ChartElements} els @param {Scenario} scenario @param {string} note */
+function updateSvgLabels(els, scenario, note) {
+  if (els.svgTitle) {
+    els.svgTitle.textContent = `Daily closing cash balance, ${scenario.delay}-day OPEN-V receipt delay (${scenario.receiptDateShort} receipt)`;
+  }
+  if (els.svgDesc) {
+    els.svgDesc.textContent =
+      `Quarterly profit before tax is $35,957.55 (unchanged across delays). Opening cash is $30,000 on 1 Oct, closing cash is $67,320 on 31 Dec, target buffer is $15,000. With a ${scenario.delay}-day delay (OPEN-V receipt on ${scenario.receiptDateShort}), lowest daily cash is ${scenario.lowDisplay} on ${note}, compared with an on-time low of $16,800 on 7 Oct.`;
+  }
 }
 
 /** @param {Element} root @param {ChartElements} els @param {DelayKey} key @param {boolean} announce */
@@ -294,12 +317,11 @@ function applyChartScenario(root, els, key, announce) {
 
   els.minValue.textContent = scenario.lowDisplay;
   els.minNote.textContent = scenario.lowNote;
+  const note = formatLowNote(scenario);
+  updateSvgLabels(els, scenario, note);
   if (els.staticDelay) els.staticDelay.textContent = `${scenario.buttonLabel} (${scenario.receiptDateShort} receipt)`;
   if (els.receiptSr) els.receiptSr.textContent = `OPEN-V receipt: ${scenario.receiptDateShort}.`;
   if (announce && els.status) {
-    const negPeriods = negativeRuns(scenario.states).length;
-    let note = scenario.lowNote.replace(' \u00b7 ', ', ');
-    if (negPeriods > 1) note = note.replace(/ \(\d+ periods\)$/, ` across ${negPeriods} separate periods`);
     els.status.textContent =
       `${scenario.buttonLabel} (${scenario.receiptDateShort} receipt): lowest daily cash ${scenario.lowDisplay}, ${note}. Quarterly profit before tax remains $35,957.55.`;
   }

@@ -1758,6 +1758,7 @@ caption {
 
 /* Interactive 5-delay Lumbridge cash-flow step chart on the homepage and the worked example. */
 .cash-chart {
+  container-type: inline-size;
   border: var(--rule-thin) solid var(--colour-rule-strong);
   border-radius: var(--radius-control);
   background: var(--colour-paper);
@@ -1816,7 +1817,7 @@ caption {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 456 / 266;
+  aspect-ratio: 484 / 274;
 }
 
 .cash-chart__grid {
@@ -1899,8 +1900,24 @@ caption {
   color: var(--colour-ink-soft);
   fill: var(--colour-ink-soft);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
+}
+
+@container (max-width: 488px) {
+  .cash-chart__axis,
+  .cash-chart__label,
+  .cash-chart__receipt-label {
+    font-size: 15px;
+  }
+}
+
+@container (max-width: 392px) {
+  .cash-chart__axis,
+  .cash-chart__label,
+  .cash-chart__receipt-label {
+    font-size: 21px;
+  }
 }
 
 .cash-chart__label--strong {
@@ -3747,17 +3764,6 @@ html[data-view-mode="machine"] body {
 
   .cash-chart__kpi-value {
     font-size: clamp(1rem, 5.2vw, 1.25rem);
-  }
-
-  .cash-chart__axis,
-  .cash-chart__label,
-  .cash-chart__receipt-label {
-    font-size: 13.5px;
-  }
-
-  /* At 13.5px this label would run into the first receipt marker. */
-  .cash-chart__axis--baseline {
-    font-size: 12px;
   }
 
   .cash-chart__bar {

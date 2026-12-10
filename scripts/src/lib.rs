@@ -22,6 +22,7 @@ pub mod feed;
 pub mod fetch;
 pub mod html;
 pub mod htmlparser;
+pub mod licence_page;
 pub mod llms_full;
 pub mod merge_driver;
 pub mod mimetypes;
