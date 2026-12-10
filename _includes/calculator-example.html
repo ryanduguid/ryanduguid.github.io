@@ -57,4 +57,4 @@ to emphasise. The browser suite checks that Calculate gives the same text.
 {%- assign row_index = row_index | plus: 1 -%}
 {%- endif -%}
 {%- endfor -%}
-</span>{% if include.note %} <span class="result-note">{{ include.note }}.</span>{% endif %}</output>
+</span>{% if include.callout %} <span class="result-callout">{{ include.callout }}.</span>{% endif %}{% if include.note %} <span class="result-note">{{ include.note }}.</span>{% endif %}</output>

@@ -307,3 +307,32 @@ test('the zone tax offset refuses malformed dependants, areas and earlier years'
   // A full year of overseas forces service takes the Zone A fixed amount, $338 (s 79B).
   assert.equal(zoneOffset({ year: '2025-26', area: 'overseas_forces', days: 365, prior_year: undefined }).offset, 338);
 });
+
+test('MLS break-even callout annualises partial-year uncovered days in 365-day and 366-day years', () => {
+  // 2026-27 (365 days), $90,000 taxable + $27,000 fringe = $117,000 -> 1% ($1,170 full year, $97.50/month)
+  const full365 = result('income-tax', { year: '2026-27', uncovered: '365' });
+  assert.equal(full365.callout,
+    'MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess');
+
+  const part180 = result('income-tax', { year: '2026-27', uncovered: '180' });
+  assert.match(part180.callout, /180 uncovered days/);
+  assert.match(part180.callout, /\$576\.99 surcharge/);
+  assert.match(part180.callout, /\$97\.50 a month/);
+  assert.match(part180.callout, /\$1,170\.01 a year annualised/);
+
+  const part1 = result('income-tax', { year: '2026-27', uncovered: '1' });
+  assert.match(part1.callout, /1 uncovered day/);
+  assert.match(part1.callout, /\$3\.21 surcharge/);
+  assert.match(part1.callout, /\$97\.64 a month/);
+
+  // 2023-24 (366 leap year), $100,000 taxable + $0 fringe -> 1% ($1,000 full year, $83.33/month)
+  const full366 = result('income-tax', { year: '2023-24', income: '100000', fringe: '0', uncovered: '366' });
+  assert.equal(full366.callout,
+    'MLS break-even: private hospital cover under $83.33 a month ($1,000.00 a year) costs less than this surcharge before any rebate or excess');
+
+  const halfLeap = result('income-tax', { year: '2023-24', income: '100000', fringe: '0', uncovered: '183' });
+  assert.match(halfLeap.callout, /183 uncovered days/);
+  assert.match(halfLeap.callout, /\$500\.00 surcharge/);
+  assert.match(halfLeap.callout, /\$83\.33 a month/);
+  assert.match(halfLeap.callout, /\$1,000\.00 a year annualised/);
+});

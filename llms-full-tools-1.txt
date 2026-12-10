@@ -16,13 +16,27 @@ Source: https://duguid.com.au/tools/
 
 Choose a task below to find an example, browser calculator or accounting workflow. Each tool page links to the licence for the version it describes.
 
-Last reviewed 2 December 2026.
+Last reviewed 10 December 2026.
 
 ## Start with what you came to do
 
 Understand why profit and cash differ: A delayed receipt creates a cash shortfall. Read in your browser; Excel optional. Use accounting functions in Excel: Download Ozzit and try ten worked formulas. Microsoft 365 or Excel 2024 or later. Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun. Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install. Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.
 
-Browser: Coal LSL levy calculator, 106 business planning calculators, 25 individual tax calculators, depreciation rates and effective lives or 2026-27 BAS due dates. Review prompts: 100 accounting questions. Software: Works with Xero and Claude.
+01 · Collections
+
+## Browse by collection
+
+106 business planning calculators Business calculators: GST, margins, cash flow, Division 7A, FBT, payroll tax, land tax, transfer duty and company tax.
+
+25 calculators Individual tax calculators: Income tax, take-home pay, study loans, super contributions, salary packaging and offsets.
+
+7,430 assets Depreciation effective lives: Schedule 2 effective lives by industry and asset, with diminishing value and prime cost.
+
+100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.
+
+183 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
+
+Also in your browser: Coal LSL levy calculator and 2026-27 BAS due dates. Software: Works with Xero and Claude.
 
 ## Contributions to other projects
 
@@ -244,11 +258,11 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Review a month-end close: Inspect eight exceptions in a fictional close. Read in your browser; Git and Rust to rerun.: https://duguid.com.au/tools/monthly-close-controls/
 - Calculate a Coal LSL levy: Calculate eligible wages with the formula visible. Browser; nothing to install.: https://duguid.com.au/tools/coal-lsl-levy/
 - Check a BAS pack before manager review: See missing work and unresolved items in a sample pack. Executable runs without Python or Rust.: https://duguid.com.au/tools/workpaper-review-gate/
-- 106 business planning calculators: https://duguid.com.au/tools/business-calculators/
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
+- 106 business planning calculators Business calculators: GST, margins, cash flow, Division 7A, FBT, payroll tax, land tax, transfer duty and company tax.: https://duguid.com.au/tools/business-calculators/
+- 25 calculators Individual tax calculators: Income tax, take-home pay, study loans, super contributions, salary packaging and offsets.: https://duguid.com.au/tools/individual-tax/
+- 7,430 assets Depreciation effective lives: Schedule 2 effective lives by industry and asset, with diminishing value and prime cost.: https://duguid.com.au/tools/depreciation-rates/
+- 100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.: https://duguid.com.au/tools/accounting-questions/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
-- 100 accounting questions: https://duguid.com.au/tools/accounting-questions/
 - Works with Xero and Claude: https://duguid.com.au/works-with/
 - Lodgeit: https://lodgeit.net.au/ai-that-calculates/
 - conformance-passed: https://lodgeit.org/coal-lsl.html

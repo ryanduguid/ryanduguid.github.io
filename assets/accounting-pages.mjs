@@ -2,6 +2,23 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { BODY_NAMES, kg, vehicleRows } from './vehicle-rows.mjs';
+import {
+  GLOBAL_INCOME_YEARS,
+  INCOME_YEAR_STORAGE_KEY,
+  MAX_JSON_BYTES,
+  applyFormValues,
+  buildScenarioJson,
+  buildShareFragment,
+  extractFormSchema,
+  getSafeLocalStorage,
+  isEmbeddedContext,
+  parseScenarioJson,
+  parseShareFragment,
+  readFormValues,
+  readStoredIncomeYear,
+  resolveIncomeYear,
+  writeStoredIncomeYear,
+} from './calculator-state.mjs';
 
 /** Saves text as a file. @param {string} text @param {string} name @param {string} type */
 export function download(text, name, type) {
@@ -52,6 +69,7 @@ function renderResult(output, result) {
     rows.append(' ', row);
   });
   const parts = [span('result-inputs', `Inputs: ${result.inputs}.`), rows];
+  if (result.callout) parts.push(' ', span('result-callout', `${result.callout}.`));
   if (result.note) parts.push(' ', span('result-note', `${result.note}.`));
   output.replaceChildren(...parts);
 }
@@ -108,6 +126,8 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       if (tool) await modelContext.registerTool(tool);
     }
   }).catch(error => console.warn('WebMCP tool registration failed:', error));
+  const embedded = isEmbeddedContext();
+  const pageCalculators = new Set(forms.map(f => f.dataset.calculator ?? ''));
   for (const form of forms) {
     for (const fieldset of form.querySelectorAll('fieldset')) fieldset.disabled = false;
     // Submit and Save inputs validate the same way: the first invalid field
@@ -320,6 +340,244 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
       output.focus({ preventScroll: true });
       output.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     });
+
+    if (!embedded) {
+      const schema = extractFormSchema(form);
+      const utilityBar = document.createElement('div');
+      utilityBar.className = 'calc-utility-bar';
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'calc-utility-actions';
+      const statusEl = document.createElement('p');
+      statusEl.className = 'field-note calc-utility-status';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-live', 'polite');
+
+      /** @type {HTMLButtonElement[]} */
+      const yearButtons = [];
+      const syncYearButtons = (activeYear) => {
+        for (const btn of yearButtons) {
+          btn.setAttribute('aria-pressed', btn.dataset.globalYear === activeYear ? 'true' : 'false');
+        }
+      };
+
+      const applyYearChange = (newYear, { persist, fromStorage }) => {
+        if (!schema.yearField) return;
+        const currentYear = String(readFormValues(form, schema).get(schema.yearField) ?? '');
+        if (currentYear === newYear) {
+          syncYearButtons(newYear);
+          return;
+        }
+        applyFormValues(form, schema, new Map([[schema.yearField, newYear]]));
+        if (conditionalFields.length) showFields();
+        syncYearButtons(newYear);
+        if (persist) {
+          delete form.dataset.scenarioYearLocked;
+          writeStoredIncomeYear(getSafeLocalStorage(), newYear);
+        }
+        if (form.dataset.calculated === 'true') {
+          form.requestSubmit();
+        } else {
+          invalidate();
+        }
+        statusEl.textContent = fromStorage
+          ? `Income year updated to ${newYear} from another tab.`
+          : `Income year set to ${newYear}.`;
+      };
+
+      if (schema.yearField) {
+        const yearGroup = document.createElement('div');
+        yearGroup.className = 'calc-year-switcher';
+        yearGroup.setAttribute('role', 'group');
+        yearGroup.setAttribute('aria-label', 'Global income year');
+        const yearLabel = document.createElement('span');
+        yearLabel.className = 'calc-year-switcher__label';
+        yearLabel.textContent = 'Income year';
+        yearGroup.append(yearLabel);
+        for (const yr of GLOBAL_INCOME_YEARS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'calc-year-switcher__btn';
+          btn.dataset.globalYear = yr;
+          btn.textContent = yr;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.addEventListener('click', () => applyYearChange(yr, { persist: true, fromStorage: false }));
+          yearButtons.push(btn);
+          yearGroup.append(btn);
+        }
+        actionsRow.append(yearGroup);
+
+        form.addEventListener('change', event => {
+          if (event.target?.name !== schema.yearField) return;
+          const chosen = String(readFormValues(form, schema).get(schema.yearField) ?? '');
+          syncYearButtons(chosen);
+          if (GLOBAL_INCOME_YEARS.includes(chosen)) {
+            delete form.dataset.scenarioYearLocked;
+            writeStoredIncomeYear(getSafeLocalStorage(), chosen);
+          }
+        });
+
+        window.addEventListener('storage', event => {
+          if (event.key !== INCOME_YEAR_STORAGE_KEY || !event.newValue) return;
+          if (!GLOBAL_INCOME_YEARS.includes(event.newValue)) return;
+          // An explicitly loaded historical scenario must not silently change on cross-tab events.
+          if (form.dataset.scenarioYearLocked === 'true') return;
+          applyYearChange(event.newValue, { persist: false, fromStorage: true });
+        });
+      }
+
+      /** @type {HTMLInputElement | null} */
+      let shareFallbackInput = null;
+      const showShareFallback = (urlText, note) => {
+        if (!shareFallbackInput) {
+          shareFallbackInput = document.createElement('input');
+          shareFallbackInput.type = 'text';
+          shareFallbackInput.readOnly = true;
+          shareFallbackInput.className = 'calc-share-fallback';
+          shareFallbackInput.setAttribute('aria-label', 'Share link');
+          shareFallbackInput.addEventListener('focus', () => shareFallbackInput?.select());
+          statusEl.after(shareFallbackInput);
+        }
+        shareFallbackInput.value = urlText;
+        shareFallbackInput.hidden = false;
+        statusEl.textContent = `Clipboard unavailable. Copy the share link below.${note}`;
+        shareFallbackInput.focus();
+        shareFallbackInput.select();
+      };
+
+      if (!cashDownload) {
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'calc-utility-btn';
+        shareBtn.textContent = 'Copy share link';
+        shareBtn.addEventListener('click', async () => {
+          if (!fieldErrors.reportFirstInvalid(form)) return;
+          try {
+            const { fragment, omittedCount } = buildShareFragment(schema, readFormValues(form, schema));
+            const shareUrl = new URL(window.location.href);
+            shareUrl.search = '';
+            shareUrl.hash = fragment;
+            const urlText = shareUrl.toString();
+            const note = omittedCount
+              ? ' Excluded identifier or free-text fields were omitted.'
+              : '';
+            if (navigator.clipboard?.writeText) {
+              try {
+                await navigator.clipboard.writeText(urlText);
+                if (shareFallbackInput) shareFallbackInput.hidden = true;
+                statusEl.textContent = `Share link copied. Client inputs stay in the link fragment and are not sent to a server.${note}`;
+              } catch {
+                showShareFallback(urlText, note);
+              }
+            } else {
+              showShareFallback(urlText, note);
+            }
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        });
+
+        const exportBtn = document.createElement('button');
+        exportBtn.type = 'button';
+        exportBtn.className = 'calc-utility-btn';
+        exportBtn.textContent = 'Export JSON';
+        exportBtn.addEventListener('click', () => {
+          if (!fieldErrors.reportFirstInvalid(form)) return;
+          try {
+            const { json, omittedCount } = buildScenarioJson(schema, readFormValues(form, schema));
+            download(json, `${schema.calculator}-scenario.json`, 'application/json');
+            statusEl.textContent = omittedCount
+              ? 'Scenario exported as JSON. Excluded identifier or free-text fields were omitted.'
+              : 'Scenario exported as JSON.';
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        });
+
+        const importLabel = document.createElement('label');
+        importLabel.className = 'calc-utility-btn calc-utility-file';
+        importLabel.textContent = 'Import JSON';
+        const importInput = document.createElement('input');
+        importInput.type = 'file';
+        importInput.accept = '.json,application/json';
+        importInput.className = 'visually-hidden';
+        importInput.addEventListener('change', async event => {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          try {
+            if (file.size > MAX_JSON_BYTES) throw new Error('Choose a scenario file under 64 KB.');
+            const staged = parseScenarioJson(schema, await file.text(), readFormValues(form, schema));
+            applyFormValues(form, schema, staged);
+            if (conditionalFields.length) showFields();
+            if (solveFields.length) markSolved();
+            if (schema.yearField && staged.has(schema.yearField)) {
+              form.dataset.scenarioYearLocked = 'true';
+              syncYearButtons(String(staged.get(schema.yearField)));
+            }
+            invalidate();
+            statusEl.textContent = 'Scenario loaded. Calculate to refresh the results.';
+          } catch (error) {
+            statusEl.textContent = error.message;
+          } finally {
+            event.target.value = '';
+          }
+        });
+        importLabel.append(importInput);
+        actionsRow.append(shareBtn, exportBtn, importLabel);
+      }
+
+      if (actionsRow.childElementCount > 0) {
+        utilityBar.append(actionsRow, statusEl);
+        output.before(utilityBar);
+      }
+
+      // Deterministic initialisation precedence:
+      // 1. Valid explicit fragment share year (if supplied)
+      // 2. Supported persisted localStorage income year (when multi-year)
+      // 3. Calculator default
+      let yearLoadedFromFragment = false;
+      if (!cashDownload && window.location.hash) {
+        const hashParams = new URLSearchParams(window.location.hash.slice(1));
+        const targetCalc = hashParams.get('calc');
+        const forThisForm = targetCalc === schema.calculator
+          || (targetCalc !== null && !pageCalculators.has(targetCalc) && form === forms[0]);
+        if (forThisForm) {
+          try {
+            const staged = parseShareFragment(schema, window.location.hash, readFormValues(form, schema));
+            if (staged) {
+              applyFormValues(form, schema, staged);
+              if (conditionalFields.length) showFields();
+              if (solveFields.length) markSolved();
+              if (schema.yearField && staged.has(schema.yearField)) {
+                form.dataset.scenarioYearLocked = 'true';
+                yearLoadedFromFragment = true;
+                syncYearButtons(String(staged.get(schema.yearField)));
+              }
+              invalidate();
+              statusEl.textContent = 'Shared scenario loaded from link fragment. Calculate to view results.';
+            }
+          } catch (error) {
+            statusEl.textContent = error.message;
+          }
+        }
+      }
+
+      if (schema.yearField && !yearLoadedFromFragment) {
+        const defaultYear = String(schema.fields.get(schema.yearField)?.defaultValue ?? '');
+        const storedYear = readStoredIncomeYear(getSafeLocalStorage());
+        const resolved = resolveIncomeYear({
+          supportedYears: schema.supportedGlobalYears,
+          storedYear,
+          defaultYear,
+          embedded,
+        });
+        if (resolved.source === 'storage' && resolved.year !== defaultYear) {
+          applyFormValues(form, schema, new Map([[schema.yearField, resolved.year]]));
+          if (conditionalFields.length) showFields();
+          invalidate();
+        }
+        syncYearButtons(resolved.year);
+      }
+    }
   }
 }
 

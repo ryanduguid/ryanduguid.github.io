@@ -34,7 +34,9 @@
 <label><input type="radio" name="cover" value="no" /> No</label>
 </fieldset>
 </div>
-<h2>Withholding under another schedule</h2>
+<details class="calc-refinements">
+<summary><h2>Withholding under another schedule (optional)</h2></summary>
+<div class="calc-refinements__body">
 <p class="field-note">For 2024-25 to 2026-27, the calculator can also work the amount to withhold from one payment under another schedule, beside the year’s result.</p>
 <div class="form-grid">
 <fieldset><legend>Also work out withholding under another schedule?</legend>
@@ -143,6 +145,8 @@
 <label class="field" for="take-home-ws-supply">All payments for the supply, excluding GST (dollars and cents)<input enterkeyhint="done" id="take-home-ws-supply" name="ws-supply" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" value="1000" required /></label>
 </div>
 </fieldset>
+</div>
+</details>
 <details>
 <summary>Use dated earnings for super</summary>
 <p id="take-home-dated-help">For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example <code>2026-06-25 3000.00 2500.00</code>. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.</p>

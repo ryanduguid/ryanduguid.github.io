@@ -1,0 +1,242 @@
+// Copyright 2026 Ryan Duguid
+// SPDX-License-Identifier: Apache-2.0
+
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+import { waitForCalculator } from './calculator-ready.mjs';
+
+test('/tools/ renders the 5-collection spotlight without JS and passes axe', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('/tools/');
+  const cards = page.locator('.tools-spotlight__card');
+  await expect(cards).toHaveCount(5);
+  await expect(cards.nth(0)).toContainText('106 business planning calculators');
+  await expect(cards.nth(1)).toContainText('25 calculators');
+  await expect(cards.nth(2)).toContainText('7,430 assets');
+  await expect(cards.nth(3)).toContainText('100 prompts');
+  await expect(cards.nth(4)).toContainText('183 functions');
+  await ctx.close();
+});
+
+test('/tools/ and /tools/business-calculators/ pass axe with spotlight and category jump bar', async ({ page }) => {
+  for (const path of ['/tools/', '/tools/business-calculators/', '/tools/individual-tax/']) {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations, path).toEqual([]);
+  }
+  await page.goto('/tools/business-calculators/');
+  await expect(page.locator('.calc-category-bar a')).toHaveCount(12);
+  await page.locator('#calc-search').fill('division 7a');
+  await expect(page.locator('#calc-count')).toContainText('Showing');
+});
+
+test('TO-2: fragment share link stays strictly in hash, round-trips state and auto-opens details', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+
+  await form.locator('#income-tax-income').fill('135000');
+  await form.locator('details.calc-refinements > summary').click();
+  await form.locator('#income-tax-benefit').fill('1200');
+  // Financial inputs must NEVER auto-populate the address bar before explicit user action.
+  expect(page.url()).not.toContain('135000');
+  expect(page.url()).not.toContain('?');
+
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  await expect(form.locator('.calc-utility-status')).toContainText('Share link copied');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const parsedUrl = new URL(copied);
+  expect(parsedUrl.search).toBe('');
+  expect(parsedUrl.hash).toContain('calc=income-tax');
+  expect(parsedUrl.hash).toContain('f.income=135000');
+  expect(parsedUrl.hash).toContain('f.rebatable-benefit=1200');
+
+  // Open the copied link in a fresh page: state restores and <details> auto-opens.
+  const page2 = await context.newPage();
+  await page2.goto(copied);
+  const form2 = page2.locator('#income-tax form');
+  await waitForCalculator(form2);
+  await expect(form2.locator('#income-tax-income')).toHaveValue('135000');
+  await expect(form2.locator('details.calc-refinements')).toHaveAttribute('open', '');
+  await expect(form2.locator('#income-tax-benefit')).toHaveValue('1200');
+  await page2.close();
+});
+
+test('TO-2: invalid JSON import is atomic and leaves existing calculator state unchanged', async ({ page }) => {
+  await page.goto('/tools/business-calculators/gst/');
+  const form = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(form);
+  await form.locator('#gst-amount').fill('777.00');
+
+  const fileInput = form.locator('input[type="file"]');
+  await fileInput.setInputFiles({
+    name: 'bad.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"schemaVersion":1,"calculator":"gst","inputs":{"__proto__":"1","amount":"999"}}'),
+  });
+  await expect(form.locator('.calc-utility-status')).toContainText('forbidden key');
+  await expect(form.locator('#gst-amount')).toHaveValue('777.00');
+
+  await fileInput.setInputFiles({
+    name: 'good.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"schemaVersion":1,"calculator":"gst","inputs":{"amount":"440","inclusive":false}}'),
+  });
+  await expect(form.locator('.calc-utility-status')).toContainText('Scenario loaded');
+  await expect(form.locator('#gst-amount')).toHaveValue('440');
+});
+
+test('TO-3: global income-year switcher persists across multi-year calculators, syncs tabs and skips single-year/embed', async ({ page, context }) => {
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+
+  const switcher = form.locator('.calc-year-switcher');
+  await expect(switcher).toBeVisible();
+  await switcher.getByRole('button', { name: '2025-26', exact: true }).click();
+  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  expect(await page.evaluate(() => localStorage.getItem('duguid:income-year'))).toBe('2025-26');
+
+  // Second multi-year calculator picks up persisted preference.
+  const tab2 = await context.newPage();
+  await tab2.goto('/tools/individual-tax/take-home-pay/');
+  const form2 = tab2.locator('#take-home-pay form');
+  await waitForCalculator(form2);
+  await expect(form2.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+
+  // Switch back to 2026-27 on tab 1: tab 2 syncs via storage event while preserving entered salary.
+  await form2.locator('#take-home-salary').fill('88000');
+  await switcher.getByRole('button', { name: '2026-27', exact: true }).click();
+  await expect(form2.locator('input[name="year"][value="2026-27"]')).toBeChecked();
+  await expect(form2.locator('#take-home-salary')).toHaveValue('88000');
+  await tab2.close();
+
+  // Single-year calculator has NO global year switcher.
+  await page.goto('/tools/business-calculators/gst/');
+  const gstForm = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(gstForm);
+  await expect(gstForm.locator('.calc-year-switcher')).toHaveCount(0);
+
+  // Embedded calculator stays isolated (no utility bar, keeps default year).
+  await page.goto('/tools/individual-tax/income-tax/embed/');
+  const embedForm = page.locator('#income-tax form');
+  await waitForCalculator(embedForm);
+  await expect(embedForm.locator('.calc-utility-bar')).toHaveCount(0);
+});
+
+test('TC-2: MLS break-even callout shows on surcharge and hides when covered', async ({ page }) => {
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  await expect(form.locator('output .result-callout')).toContainText('$97.50 a month');
+
+  await form.locator('#income-tax-uncovered').fill('180');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-callout')).toContainText('180 uncovered days');
+  await expect(form.locator('output .result-callout')).toContainText('$97.50 a month');
+
+  await form.locator('#income-tax-uncovered').fill('0');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-callout')).toHaveCount(0);
+});
+
+test('TO-2: cash calculator excludes both Copy share link and generic JSON controls', async ({ page }) => {
+  await page.goto('/tools/business-calculators/cash/');
+  const form = page.locator('form[data-calculator="cash"]');
+  await waitForCalculator(form);
+  await expect(form.getByRole('button', { name: 'Copy share link' })).toHaveCount(0);
+  await expect(form.getByRole('button', { name: 'Export JSON' })).toHaveCount(0);
+  await expect(form.locator('.calc-utility-bar')).toHaveCount(0);
+});
+
+test('TO-2: ABN/ACN checker excludes identifier digits from share links and JSON exports', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/tools/business-calculators/abn-acn-check/');
+  const form = page.locator('form[data-calculator="abn-acn-check"]');
+  await waitForCalculator(form);
+  await form.locator('#abn-acn-check-number').fill('51824753556');
+
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).not.toContain('51824753556');
+  expect(copied).not.toContain('f.number=');
+
+  const downloadPromise = page.waitForEvent('download');
+  await form.getByRole('button', { name: 'Export JSON', exact: true }).click();
+  const dl = await downloadPromise;
+  const stream = await dl.createReadStream();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const exported = Buffer.concat(chunks).toString('utf8');
+  expect(exported).not.toContain('51824753556');
+  expect(exported).not.toContain('"number"');
+});
+
+test('TO-2: unavailable clipboard shows selectable read-only share URL', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+  });
+  await page.goto('/tools/business-calculators/gst/');
+  const form = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  const fallback = form.locator('input.calc-share-fallback');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute('readonly', '');
+  expect(await fallback.inputValue()).toContain('#v=1&calc=gst');
+});
+
+test('TO-2: rejected clipboard writeText shows selectable read-only share URL', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__clipboardCalls = 0;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: () => {
+          window.__clipboardCalls += 1;
+          return Promise.reject(new Error('NotAllowedError'));
+        },
+      },
+      configurable: true,
+    });
+  });
+  await page.goto('/tools/business-calculators/gst/');
+  const form = page.locator('form[data-calculator="gst"]');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  const fallback = form.locator('input.calc-share-fallback');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toHaveAttribute('readonly', '');
+  expect(await fallback.inputValue()).toContain('#v=1&calc=gst');
+  expect(await page.evaluate(() => window.__clipboardCalls)).toBe(1);
+});
+
+test('TO-3: partial fragment without year still honours persisted localStorage year on fresh load', async ({ page, context }) => {
+  await page.goto('/tools/individual-tax/income-tax/');
+  await page.evaluate(() => localStorage.setItem('duguid:income-year', '2025-26'));
+  const freshPage = await context.newPage();
+  await freshPage.goto('/tools/individual-tax/income-tax/#v=1&calc=income-tax&f.income=145000');
+  const form = freshPage.locator('#income-tax form');
+  await waitForCalculator(form);
+  await expect(form.locator('#income-tax-income')).toHaveValue('145000');
+  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  await freshPage.close();
+});
+
+test('TO-3: throwing localStorage getter does not interrupt year switching or calculation', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('Blocked', 'SecurityError'); },
+      configurable: true,
+    });
+  });
+  await page.goto('/tools/individual-tax/income-tax/');
+  const form = page.locator('#income-tax form');
+  await waitForCalculator(form);
+  await form.locator('.calc-year-switcher').getByRole('button', { name: '2025-26', exact: true }).click();
+  await expect(form.locator('input[name="year"][value="2025-26"]')).toBeChecked();
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-inputs')).toContainText('2025-26');
+});
