@@ -2459,7 +2459,7 @@ body:not(.page-home) .site-footer__motto {
   font-weight: 600;
 }
 
-.home-band__grid > li > span:not(.home-band__step):not(.home-band__links) {
+.home-band__grid > li > span:not(.home-band__step, .home-band__links) {
   color: var(--colour-ink-soft);
 }
 
