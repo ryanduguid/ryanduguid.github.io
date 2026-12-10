@@ -3084,7 +3084,7 @@ button.bonus-remove {
     }
   }
 
-  :root[data-theme]:not([data-nav-failed="true"]):not([data-nav-open="true"]) .site-nav {
+  :root[data-theme]:not([data-nav-failed="true"], [data-nav-open="true"]) .site-nav {
     display: none;
   }
 
