@@ -561,7 +561,7 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 69 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
 Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 17 November 2026.
 
@@ -570,6 +570,7 @@ Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table sour
 Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the study loan repayment page.
 
 Effective from | Rate or threshold | Before | After | Primary source
+1 January 2027 | General interest charge (GIC) annual rate | 11.51% | 11.93% | ATO (checked 12 December 2026)
 1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 15 November 2026)
 1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Cents per kilometre car expense rate | 88 cents (2025-26) | 91 cents (2026-27) | Federal Register of Legislation (F2026L00785) (checked 13 November 2026)

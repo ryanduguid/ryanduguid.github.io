@@ -12,11 +12,11 @@ import { GIC_QUARTERS } from './business-calculators.mjs';
 //   ITAA 1997 s 5-15; Taxation (Interest on Overpayments and Early Payments) Act 1983 ss 8A to 8C, 9,
 //   10, 12D and 12E; Crimes Act 1914 s 4AA.
 // - The ATO's 'General interest charge (GIC) rates' and 'Shortfall interest charge (SIC) rates' (last
-//   updated 4 September 2026), 'Credit interest rates and calculation' (QC58284, last updated 19 June
+//   updated 7 December 2026), 'Credit interest rates and calculation' (QC58284, last updated 19 June
 //   2026) and 'Penalty units' (QC71196, last updated 26 June 2026); PS LA 2006/8, 2011/19, 2011/23 and
 //   2012/5; MT 2008/2 and MT 2012/3.
 // One rate table serves every charge: GIC_QUARTERS. The SIC rate is the GIC rate less 4 points
-// (base + 3 against base + 7, ss 280-105(2) and 8AAD(1)), which holds for all 87 quarters the ATO's
+// (base + 3 against base + 7, ss 280-105(2) and 8AAD(1)), which holds for all 88 quarters the ATO's
 // SIC table lists from April 2005; the base interest rate is the GIC rate less 7 points.
 
 const DAY = 86400000;
@@ -28,7 +28,7 @@ export const ATO_QUESTIONS = ['gic', 'sic', 'failure_to_lodge', 'statement_penal
  * first row, $110 to 27 December 2012, has no start, so earlier days are not taken. */
 export const PENALTY_UNITS = [['2012-12-28', 170], ['2015-07-31', 180], ['2017-07-01', 210], ['2020-07-01', 222],
   ['2023-01-01', 275], ['2023-07-01', 313], ['2024-11-07', 330], ['2026-07-01', 364]];
-const TABLE_END = '2026-12-31';
+const TABLE_END = '2027-03-31';
 const SIC_FROM = '2005-04-01';
 const REMISSION = 'Before remission: the Commissioner may remit GIC (TAA 1953 s 8AAG), SIC (TAA Sch 1 s 280-160) and administrative '
   + 'penalties (s 298-20), which this calculator does not estimate';
@@ -240,13 +240,13 @@ function gic(f, year) {
     const rate = gicOn(day);
     if (rate !== null) return [rate, false];
     if (assumed !== null && day > end) return [assumed, true];
-    return unpublished(`The ATO has published GIC rates to 31 December 2026; enter an assumed rate to project ${longDay(isoOf(day))} and later.`);
+    return unpublished(`The ATO has published GIC rates to 31 March 2027; enter an assumed rate to project ${longDay(isoOf(day))} and later.`);
   };
   const { numerator, denominator, stretches } = compound(rateOf, owed, due, to, payments);
   const balance = halfUp(numerator, denominator);
   const paid = payments.reduce((sum, [, c]) => sum + c, 0n);
   const assumedDays = stretches.filter((s) => s.assumed).reduce((sum, s) => sum + s.to - s.from + 1, 0);
-  const warnings = assumedDays ? [`${assumedDays} days after 31 December 2026 use the assumed rate: the GIC for them is an estimate, not a published rate`] : [];
+  const warnings = assumedDays ? [`${assumedDays} days after 31 March 2027 use the assumed rate: the GIC for them is an estimate, not a published rate`] : [];
   return { question: 'gic', year, gic: dollars(balance + paid - owed), paid: dollars(paid), balance: dollars(balance), days: to - due + 1,
     assumedDays, assumedRate: assumed === null ? null : percent(assumed), stretches: shownStretches(stretches), warnings };
 }
@@ -261,7 +261,7 @@ function sic(f, year) {
   /** @param {number} day @returns {[number, boolean]} */
   const rateOf = (day) => {
     const rate = sicOn(day);
-    return rate === null ? unpublished(`The ATO has published SIC rates to 31 December 2026; ${longDay(isoOf(day))} is later.`) : [rate, false];
+    return rate === null ? unpublished(`The ATO has published SIC rates to 31 March 2027; ${longDay(isoOf(day))} is later.`) : [rate, false];
   };
   const { numerator, denominator, stretches } = compound(rateOf, owed, due, notice - 1, []);
   const days = Math.max(notice - due, 0);
@@ -398,7 +398,7 @@ function simple(owed, first, last) {
   const stretches = [];
   for (let day = first; day <= last; day += 1) {
     const rate = baseOn(day);
-    if (rate === null) return unpublished(`No base interest rate is published for ${longDay(isoOf(day))}: the rates run from 1 July 1999 to 31 December 2026.`);
+    if (rate === null) return unpublished(`No base interest rate is published for ${longDay(isoOf(day))}: the rates run from 1 July 1999 to 31 March 2027.`);
     sum += BigInt(rate) * (yearDays(day) === 365 ? 366n : 365n);
     addDay(stretches, day, rate, false);
   }
@@ -583,7 +583,7 @@ function paymentsText(x, money, key) {
 /** How the page writes each question's input. @type {Record<string, (x: Record<string, any>, money: (value: number) => string) => string>} */
 const INPUT_TEXT = {
   gic: (x, m) => [`GIC on ${m(Number(x.amount))} due ${longDay(x.due_date)}, to ${longDay(x.to)}`, paymentsText(x, m, 'date'),
-    x.assumed_annual_rate === undefined ? '' : `${x.assumed_annual_rate}% a year assumed after December 2026`].filter(Boolean).join('; '),
+    x.assumed_annual_rate === undefined ? '' : `${x.assumed_annual_rate}% a year assumed after March 2027`].filter(Boolean).join('; '),
   sic: (x, m) => `SIC on ${m(Number(x.amount))} of additional tax first due ${longDay(x.due_date)}, amended assessment notice ${longDay(x.notice_date)}`,
   failure_to_lodge: (x) => `Failure to lodge, due ${longDay(x.due_date)}, lodged ${longDay(x.given_on)}, ${named(SIZE_NAMES, x.size)}`,
   statement_penalty: (x, m) => [`Statement penalty, statement made ${longDay(x.statement_date)}${x.significant_global_entity ? ', a significant global entity' : ''}`,

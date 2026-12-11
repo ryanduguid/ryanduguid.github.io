@@ -367,6 +367,15 @@
       "csv": "https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv",
       "rows": [
         {
+          "quarter_start": "2027-01-01",
+          "quarter_end": "2027-03-31",
+          "annual_rate_percent": "11.93",
+          "daily_rate_percent": "0.03268493",
+          "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
+          "checked_at": "2026-12-12",
+          "status": "legislated"
+        },
+        {
           "quarter_start": "2026-10-01",
           "quarter_end": "2026-12-31",
           "annual_rate_percent": "11.51",

@@ -996,12 +996,12 @@ const CUSTOM_HANDLERS = new Map([
       assumedRate: value('assumedRate') };
     const r = calculate.gicPaymentPlan(plan);
     const result = { inputs: `debt ${money('debt')}, first instalment ${calendarDate(plan.start)}, ${count(plan.count, `${plan.frequency} instalment`)}, `
-      + `${plan.assumedRate}% a year assumed after December 2026`,
+      + `${plan.assumedRate}% a year assumed after March 2027`,
     rows: [['Paid in full now', money('debt')],
       ...(Number(plan.count) === 1 ? [] : [['Each instalment but the last', aud(r.instalment)]]),
       [`Final instalment, ${calendarDate(r.lastDate)}`, aud(r.final)], ['Total paid on the plan', aud(r.totalPaid)],
       ['GIC on the plan, over paying now', aud(r.gic)]],
-    note: r.assumedDays ? `${count(String(r.assumedDays), 'day')} after December 2026 use the assumed rate` : undefined };
+    note: r.assumedDays ? `${count(String(r.assumedDays), 'day')} after March 2027 use the assumed rate` : undefined };
     result.principal = result.rows.length - 1;
     return { result };
   }],

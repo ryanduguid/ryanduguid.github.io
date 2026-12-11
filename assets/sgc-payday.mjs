@@ -362,5 +362,5 @@ export function sgcPaydayResult(value, aud) {
   return { inputs: `${stated}, late ${money('late')}, assessment ${plainDay(dayOf(inputs.assessment))}, `
     + `${inputs.assessed === 'no' ? 'no' : 'a'} disqualifying ATO assessment or estimate, ${lodged}`,
   rows, principal: rows.length - 1,
-  note: r.assumedDays ? `${count(r.assumedDays, 'day')} after December 2026 use the assumed GIC rate of ${value('assumed-rate')}%` : undefined };
+  note: r.assumedDays ? `${count(r.assumedDays, 'day')} after March 2027 use the assumed GIC rate of ${value('assumed-rate')}%` : undefined };
 }
