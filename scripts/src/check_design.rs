@@ -51,6 +51,16 @@ const SCRIPT_OPEN_PATTERN: &str = r"<script\b([^>]*)>";
 const JSON_LD_TYPE_PATTERN: &str = r#"\btype\s*=\s*["\']application/ld\+json["\']"#;
 pub const SECURITY_TXT: &str = ".well-known/security.txt";
 const SECURITY_TXT_CANONICAL: &str = "https://duguid.com.au/.well-known/security.txt";
+pub const CANARY_TXT: &str = ".well-known/canary.txt";
+const CANARY_TXT_FALLBACK: &str = "canary.txt";
+const CANARY_PGP_KEY: &str = ".well-known/pgp-key.txt";
+const CANARY_DATA: &str = "_data/canary.yml";
+const CANARY_ALIVE_ART: &str = "_includes/canary-alive.txt";
+const CANARY_DEAD_ART: &str = "_includes/canary-dead.txt";
+const CANARY_CANONICAL_PRIMARY: &str = "https://duguid.com.au/.well-known/canary.txt";
+const CANARY_CANONICAL_FALLBACK: &str = "https://duguid.com.au/canary.txt";
+const CANARY_SIGNING_KEY: &str = "https://duguid.com.au/.well-known/pgp-key.txt";
+const CANARY_POLICY: &str = "https://duguid.com.au/canary/";
 const JEKYLL_CONFIG: &str = "_config.yml";
 const MAX_PROOF_BYTES: usize = 80_000;
 pub const PROOF_ASSET: &str = "assets/coal-lsl-calculator.webp";
@@ -1726,6 +1736,175 @@ pub fn check_security_txt(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
+fn yaml_scalar(text: &str, key: &str) -> Option<String> {
+    let pattern = format!(r#"^{key}:\s*["']?([^"'\r\n]+?)["']?\s*$"#);
+    re(&pattern, M).search(text).map(|m| m[1].trim().to_owned())
+}
+
+fn check_ascii_art(root: &Path, rel: &str, failures: &mut Vec<String>) -> Result<String, String> {
+    let path = site_path(root, rel);
+    if !path.is_file() {
+        failures.push(format!("{rel}: canary ASCII art missing"));
+        return Ok(String::new());
+    }
+    let text = crate::read(&path)?;
+    if text.trim().is_empty()
+        || !text
+            .bytes()
+            .all(|b| b == b'\n' || (0x20..=0x7e).contains(&b))
+    {
+        failures.push(format!(
+            "{rel}: must contain non-empty printable ASCII only"
+        ));
+    }
+    Ok(text)
+}
+
+/// Keep the OpenPGP-signed ATO correspondence canary, fallback copy, public key and source metadata valid and aligned.
+pub fn check_canary_txt(root: &Path) -> Result<Vec<String>, String> {
+    let mut failures = Vec::new();
+    let primary = site_path(root, CANARY_TXT);
+    let fallback = site_path(root, CANARY_TXT_FALLBACK);
+    let pgp_key = site_path(root, CANARY_PGP_KEY);
+
+    if !pgp_key.is_file() {
+        failures.push(format!("{CANARY_PGP_KEY}: signing public key missing"));
+    } else {
+        let key_text = crate::read(&pgp_key)?;
+        if !key_text.contains("-----BEGIN PGP PUBLIC KEY BLOCK-----")
+            || !key_text.contains("-----END PGP PUBLIC KEY BLOCK-----")
+            || key_text.contains("PRIVATE KEY")
+        {
+            failures.push(format!(
+                "{CANARY_PGP_KEY}: must contain only an ASCII-armored PGP public key block"
+            ));
+        }
+    }
+
+    if !primary.is_file() {
+        failures.push(format!("{CANARY_TXT}: canary.txt missing"));
+        return Ok(failures);
+    }
+    let text = crate::read(&primary)?;
+    if !fallback.is_file() || crate::read(&fallback)? != text {
+        failures.push(format!(
+            "{CANARY_TXT_FALLBACK}: must exist and match {CANARY_TXT} byte for byte"
+        ));
+    }
+    for marker in [
+        "-----BEGIN PGP SIGNED MESSAGE-----",
+        "-----BEGIN PGP SIGNATURE-----",
+        "-----END PGP SIGNATURE-----",
+    ] {
+        if !text.contains(marker) {
+            failures.push(format!("{CANARY_TXT}: missing OpenPGP marker {marker}"));
+        }
+    }
+    for required in [
+        format!("Canonical: {CANARY_CANONICAL_PRIMARY}"),
+        format!("Canonical: {CANARY_CANONICAL_FALLBACK}"),
+        format!("Signing-Key: {CANARY_SIGNING_KEY}"),
+        format!("Policy: {CANARY_POLICY}"),
+        "Preferred-Languages: en".to_owned(),
+        "Scope: ato-initiated-correspondence".to_owned(),
+    ] {
+        if !text.contains(&required) {
+            failures.push(format!("{CANARY_TXT}: missing required field {required}"));
+        }
+    }
+    if !re(r"^Contact:\s*\S+", M).is_match(&text) {
+        failures.push(format!("{CANARY_TXT}: must name at least one Contact"));
+    }
+    let fpr = re(r"^Signing-Fingerprint:\s*openpgp4fpr:([0-9A-F]{40})\s*$", M)
+        .search(&text)
+        .map(|m| m[1].to_owned());
+    if fpr.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry a 40-hex Signing-Fingerprint openpgp4fpr URI"
+        ));
+    }
+    let status = re(r"^Status:\s*(\S+)\s*$", M).findall(&text);
+    let status_val = if status.len() == 1 && (status[0] == "alive" || status[0] == "triggered") {
+        status[0].as_str()
+    } else {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry exactly one Status of alive or triggered"
+        ));
+        ""
+    };
+    let coverage_start = re(r"^Coverage-Start:\s*(\d{4}-\d{2}-\d{2})\s*$", M)
+        .search(&text)
+        .map(|m| m[1].to_owned());
+    let statement_date = re(r"^Statement-Date:\s*(\d{4}-\d{2}-\d{2})\s*$", M)
+        .search(&text)
+        .map(|m| m[1].to_owned());
+    if statement_date.is_none() || coverage_start.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry Coverage-Start and Statement-Date in YYYY-MM-DD"
+        ));
+    }
+    let triggered_date = re(r"^Triggered-Date:\s*(\d{4}-\d{2}-\d{2})\s*$", M)
+        .search(&text)
+        .map(|m| m[1].to_owned());
+    if status_val == "triggered" && triggered_date.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: triggered canary must carry Triggered-Date"
+        ));
+    }
+    let expires = re(r"^Expires:\s*(\S+)", M).findall(&text);
+    if expires.len() != 1 {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry exactly one Expires field"
+        ));
+    } else {
+        match pytime::datetime_fromisoformat(&expires[0].replace('Z', "+00:00")) {
+            None => failures.push(format!(
+                "{CANARY_TXT}: Expires must be an RFC 3339 timestamp"
+            )),
+            Some(when) => match when.utc_micros() {
+                None => failures.push(format!("{CANARY_TXT}: Expires must carry a timezone")),
+                Some(instant) if status_val == "alive" && instant <= pytime::now_utc_micros() => {
+                    failures.push(format!(
+                        "{CANARY_TXT}: Expires has passed; refresh the canary"
+                    ));
+                }
+                Some(_) => {}
+            },
+        }
+    }
+
+    let data_path = site_path(root, CANARY_DATA);
+    if data_path.is_file() {
+        let yaml = crate::read(&data_path)?;
+        let y_status = yaml_scalar(&yaml, "status");
+        let y_cov = yaml_scalar(&yaml, "coverage_start");
+        let y_date = yaml_scalar(&yaml, "statement_date");
+        let y_expires = yaml_scalar(&yaml, "expires");
+        let y_fpr = yaml_scalar(&yaml, "signing_fingerprint_compact");
+        let y_trig = yaml_scalar(&yaml, "triggered_date");
+        let trig_mismatch = status_val == "triggered" && y_trig != triggered_date;
+        if y_status.as_deref() != Some(status_val)
+            || y_cov != coverage_start
+            || y_date != statement_date
+            || y_expires.as_deref() != expires.first().map(String::as_str)
+            || y_fpr != fpr
+            || trig_mismatch
+        {
+            failures.push(format!(
+                "{CANARY_DATA}: metadata diverges from signed {CANARY_TXT}"
+            ));
+        }
+        let alive_art = check_ascii_art(root, CANARY_ALIVE_ART, &mut failures)?;
+        let dead_art = check_ascii_art(root, CANARY_DEAD_ART, &mut failures)?;
+        if !alive_art.is_empty() && alive_art == dead_art {
+            failures.push(format!(
+                "{CANARY_DEAD_ART}: dead canary art must differ from {CANARY_ALIVE_ART}"
+            ));
+        }
+    }
+    Ok(failures)
+}
+
 fn load_baseline(root: &Path) -> Result<Option<Json>, String> {
     let path = root.join("scripts").join("design_baseline.json");
     if !path.is_file() {
@@ -1825,6 +2004,7 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
     }
     failures.extend(check_document_delivery(root, &baseline)?);
     failures.extend(check_security_txt(root)?);
+    failures.extend(check_canary_txt(root)?);
     failures.extend(check_favicon(root)?);
     failures.extend(check_favicon_assets(root)?);
     failures.extend(check_stylesheets(root, &baseline)?);

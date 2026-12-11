@@ -26,10 +26,11 @@ Corrections | Report a wrong rate, date or rule. The form is public: leave out t
 GitHub | github.com/ryanduguid
 Based in | Newcastle, NSW, Australia
 LinkedIn | linkedin.com/in/ryan-duguid
+ATO canary | ATO correspondence canary (/.well-known/canary.txt)
 
 I build these accounting tools in my own time, on my own equipment. This is not a practice: I do not accept professional engagements through this site or take requests for advice, return preparation or lodgement.
 
-Published 30 August 2026. Last reviewed 23 November 2026.
+Published 30 August 2026. Last reviewed 11 December 2026.
 
 ## Links
 
@@ -39,3 +40,5 @@ Published 30 August 2026. Last reviewed 23 November 2026.
 - Report a website issue on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues
 - Report a wrong rate, date or rule: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - github.com/ryanduguid: https://github.com/ryanduguid
+- ATO correspondence canary: https://duguid.com.au/canary/
+- /.well-known/canary.txt: https://duguid.com.au/.well-known/canary.txt

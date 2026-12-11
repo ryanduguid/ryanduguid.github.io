@@ -8,7 +8,7 @@ Source: https://duguid.com.au/privacy/
 
 The duguid.com.au privacy notice explains how the site handles browser calculations, hosting and feedback.
 
-Published 12 September 2026. Last reviewed 9 December 2026.
+Published 12 September 2026. Last reviewed 11 December 2026.
 
 ## Browser calculations
 
@@ -56,6 +56,10 @@ The code Ryan Duguid wrote for this website uses the Apache License 2.0 and his 
 
 Each tool page links to the licence for its release or source revision. For example, Ozzit v3.8.0 uses the Apache License 2.0. Earlier releases keep the terms they shipped with. When copying a formula or integrating a package, use the licence supplied with the version you take.
 
+## ATO correspondence canary
+
+Ryan Duguid publishes a voluntary, OpenPGP-signed ATO correspondence transparency canary alongside machine-readable copies at /.well-known/canary.txt and /canary.txt. The canary records whether he has received ATO-initiated correspondence concerning duguid.com.au or his open source accounting tools, and is renewed or withdrawn manually on his explicit instruction.
+
 ## Accessibility
 
 I aim for this site to meet WCAG 2.2 level AA. Automated checks run on every change: axe scans each page at phone and desktop widths, and other tests cover the skip link, keyboard focus, one main heading per page and pages that fit those widths without scrolling sideways.
@@ -79,3 +83,6 @@ Automated checks find only some barriers. I have not tested the site with screen
 - plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK
 - tool page: https://duguid.com.au/tools/
 - Ozzit v3.8.0: https://duguid.com.au/tools/ozzit/#download
+- ATO correspondence transparency canary: https://duguid.com.au/canary/
+- /.well-known/canary.txt: https://duguid.com.au/.well-known/canary.txt
+- /canary.txt: https://duguid.com.au/canary.txt
