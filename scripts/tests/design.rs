@@ -2240,6 +2240,17 @@ fn canary_txt_contract_checks_all_branches() {
                 "2026-08-30",
                 "2026-12-11",
                 alive_prose_2026,
+                "2099-03-11T13:00:00.000Z",
+                "Expires: 2099-04-01T00:00:00Z\n",
+            ),
+            "must carry exactly one Expires field",
+        ),
+        (
+            valid_canary(
+                "alive",
+                "2026-08-30",
+                "2026-12-11",
+                alive_prose_2026,
                 "2099-03-11T13:00:00",
                 "",
             ),
