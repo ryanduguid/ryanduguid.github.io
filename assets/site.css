@@ -3643,7 +3643,8 @@ button.bonus-remove {
   /* The portrait's light ink would vanish on paper; print it in dark
      characters. Its rows are sized to fit, so they keep their own lines
      where other printed code wraps. */
-  .about-portrait pre {
+  .about-portrait pre,
+  .canary-art__frame pre {
     color: var(--colour-print-ink);
     white-space: pre;
   }
@@ -4426,9 +4427,9 @@ button.site-nav-toggle:focus-visible {
   background: transparent;
   color: var(--colour-ink);
   font-family: var(--font-mono);
-  font-size: clamp(0.45rem, calc(100cqi / 28), 0.875rem);
+  font-size: clamp(0.42rem, calc(100cqi / 36), 0.875rem);
   line-height: 1.15;
-  overflow: hidden;
+  overflow-x: auto;
   white-space: pre;
 }
 

@@ -10,6 +10,19 @@ import { join, resolve } from 'node:path';
 
 const sourceRoot = resolve(import.meta.dirname, '..');
 const root = resolve(process.env.SITE_ROOT || process.cwd());
+const EXPECTED_FPR = 'F4021E4B0F82127A15D41CA5110A2F92B7E132B0';
+
+function readUtf8(filePath) {
+  return readFileSync(filePath, 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed repo or temp test path
+}
+
+function writeUtf8(filePath, content) {
+  writeFileSync(filePath, content, 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed temp test path
+}
+
+function fileExists(filePath) {
+  return existsSync(filePath); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed repo or _site test path
+}
 
 function findGpg() {
   const candidates = process.platform === 'win32'
@@ -29,9 +42,67 @@ function gpgPath(p, gpgBin) {
   return p;
 }
 
+function extractSignedBody(raw) {
+  const start = '-----BEGIN PGP SIGNED MESSAGE-----\n';
+  const sigStart = '\n-----BEGIN PGP SIGNATURE-----\n';
+  const sigEnd = '\n-----END PGP SIGNATURE-----';
+  assert.ok(raw.startsWith(start), 'canary.txt must start with OpenPGP cleartext header');
+  const afterStart = raw.slice(start.length);
+  const blankIdx = afterStart.indexOf('\n\n');
+  assert.ok(blankIdx >= 0, 'missing blank line after OpenPGP armor header');
+  const header = afterStart.slice(0, blankIdx);
+  assert.ok(
+    header.split('\n').some((line) => line.trim() === 'Hash: SHA512'),
+    'OpenPGP armor header must declare Hash: SHA512',
+  );
+  const rest = afterStart.slice(blankIdx + 2);
+  const sigIdx = rest.indexOf(sigStart);
+  assert.ok(sigIdx >= 0, 'missing OpenPGP signature block');
+  const sigTail = rest.slice(sigIdx + sigStart.length);
+  const endIdx = sigTail.indexOf(sigEnd);
+  assert.ok(endIdx >= 0, 'missing OpenPGP signature end marker');
+  const trailing = sigTail.slice(endIdx + sigEnd.length);
+  assert.equal(trailing.trim(), '', 'canary.txt must not contain trailing unsigned text');
+  return rest.slice(0, sigIdx);
+}
+
+function readCanaryYaml() {
+  const yaml = readUtf8(join(sourceRoot, '_data', 'canary.yml'));
+  const fields = {};
+  for (const line of yaml.split(/\r?\n/)) {
+    const match = /^([a-z_]+):\s*(.*)$/.exec(line);
+    if (!match) continue;
+    fields[match[1]] = match[2].trim().replace(/^["']|["']$/g, '');
+  }
+  return fields;
+}
+
+function hasFieldLine(body, line) {
+  return body.split(/\r?\n/).includes(line);
+}
+
+function countFieldLines(body, prefix) {
+  return body.split(/\r?\n/).filter((line) => line.startsWith(prefix)).length;
+}
+
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function mutateCanaryStatus(raw, currentStatus) {
+  const mutated = raw.replace(`Status: ${currentStatus}`, 'Status: tampered');
+  assert.notEqual(mutated, raw, `tamper fixture must mutate Status: ${currentStatus}`);
+  return mutated;
+}
+
 test('canary ASCII art files are distinct, rectangular printable ASCII within 56 columns', () => {
-  const alive = readFileSync(join(sourceRoot, '_includes', 'canary-alive.txt'), 'utf8');
-  const dead = readFileSync(join(sourceRoot, '_includes', 'canary-dead.txt'), 'utf8');
+  const alive = readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt'));
+  const dead = readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt'));
   assert.notEqual(alive, dead, 'alive and dead canary art must differ');
   for (const [label, text] of [['alive', alive], ['dead', dead]]) {
     assert.ok(text.trim().length > 0, `${label} art must be non-empty`);
@@ -44,55 +115,91 @@ test('canary ASCII art files are distinct, rectangular printable ASCII within 56
   }
 });
 
-test('canary.txt endpoints are byte-identical and match _data/canary.yml', () => {
-  const primary = readFileSync(join(sourceRoot, '.well-known', 'canary.txt'), 'utf8');
-  const fallback = readFileSync(join(sourceRoot, 'canary.txt'), 'utf8');
-  const pubKey = readFileSync(join(sourceRoot, '.well-known', 'pgp-key.txt'), 'utf8');
-  const yaml = readFileSync(join(sourceRoot, '_data', 'canary.yml'), 'utf8');
+test('canary.txt endpoints are byte-identical, strictly enveloped and match _data/canary.yml', () => {
+  const primary = readUtf8(join(sourceRoot, '.well-known', 'canary.txt'));
+  const fallback = readUtf8(join(sourceRoot, 'canary.txt'));
+  const pubKey = readUtf8(join(sourceRoot, '.well-known', 'pgp-key.txt'));
+  const meta = readCanaryYaml();
 
   assert.equal(primary, fallback, 'fallback /canary.txt must match /.well-known/canary.txt');
   assert.match(pubKey, /-----BEGIN PGP PUBLIC KEY BLOCK-----/);
   assert.match(pubKey, /-----END PGP PUBLIC KEY BLOCK-----/);
   assert.doesNotMatch(pubKey, /PRIVATE KEY/);
 
-  const status = /^status:\s*(\S+)/m.exec(yaml)?.[1];
-  const statementDate = /^statement_date:\s*"([^"]+)"/m.exec(yaml)?.[1];
-  const expires = /^expires:\s*"([^"]+)"/m.exec(yaml)?.[1];
-  const fpr = /^signing_fingerprint_compact:\s*"([0-9A-F]{40})"/m.exec(yaml)?.[1];
-
-  assert.ok(status === 'alive' || status === 'triggered');
-  assert.ok(statementDate && expires && fpr);
-  assert.match(primary, new RegExp(`^Status: ${status}$`, 'm'));
-  assert.match(primary, new RegExp(`^Statement-Date: ${statementDate}$`, 'm'));
-  assert.match(primary, new RegExp(`^Expires: ${expires.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'));
-  assert.match(primary, new RegExp(`^Signing-Fingerprint: openpgp4fpr:${fpr}$`, 'm'));
-  assert.match(primary, /^Hash: SHA512$/m);
+  const body = extractSignedBody(primary);
+  assert.ok(meta.status === 'alive' || meta.status === 'triggered');
+  assert.equal(meta.signing_fingerprint_compact, EXPECTED_FPR);
+  assert.ok(hasFieldLine(body, `Status: ${meta.status}`), 'signed Status mismatch');
+  assert.ok(hasFieldLine(body, `Scope: ${meta.scope}`), 'signed Scope mismatch');
+  assert.ok(hasFieldLine(body, `Coverage-Start: ${meta.coverage_start}`), 'signed Coverage-Start mismatch');
+  assert.ok(hasFieldLine(body, `Statement-Date: ${meta.statement_date}`), 'signed Statement-Date mismatch');
+  assert.ok(hasFieldLine(body, `Expires: ${meta.expires}`), 'signed Expires mismatch');
+  assert.ok(
+    hasFieldLine(body, `Signing-Fingerprint: openpgp4fpr:${meta.signing_fingerprint_compact}`),
+    'signed Signing-Fingerprint mismatch',
+  );
+  if (meta.status === 'triggered') {
+    assert.ok(hasFieldLine(body, `Triggered-Date: ${meta.triggered_date}`), 'signed Triggered-Date mismatch');
+  }
+  assert.throws(
+    () => extractSignedBody(`Status: tampered\n${primary}`),
+    /must start with OpenPGP cleartext header/,
+    'envelope parser must reject prepended unsigned lines',
+  );
+  assert.throws(
+    () => extractSignedBody(`${primary}Coverage-Start: 1999-01-01\nSigning-Key: https://example.invalid/key.txt\n`),
+    /trailing unsigned text/,
+    'envelope parser must reject appended unsigned lines',
+  );
 });
 
-test('OpenPGP cleartext signature verifies in an isolated keyring and rejects tampering', (t) => {
+test('OpenPGP cleartext signature verifies with SHA-512 in an isolated keyring and rejects tampering', (t) => {
   const gpg = findGpg();
   if (!gpg) {
-    t.skip('gpg binary not installed');
+    if (process.env.CI === 'true') {
+      assert.fail('gpg binary must be installed in CI to verify canary.txt');
+    }
+    t.skip('gpg binary not installed locally');
     return;
   }
+  const meta = readCanaryYaml();
   const home = mkdtempSync(join(tmpdir(), 'canary-gpg-'));
   try {
     const homeArg = gpgPath(home, gpg);
     const keyPath = gpgPath(join(sourceRoot, '.well-known', 'pgp-key.txt'), gpg);
     const canaryPath = gpgPath(join(sourceRoot, '.well-known', 'canary.txt'), gpg);
+    const verifiedOut = join(home, 'verified.txt');
 
     execFileSync(gpg, ['--homedir', homeArg, '--batch', '--import', keyPath], { stdio: 'pipe' });
-    const verify = spawnSync(gpg, ['--homedir', homeArg, '--batch', '--status-fd', '1', '--verify', canaryPath], {
-      encoding: 'utf8',
-    });
-    assert.equal(verify.status, 0, `gpg --verify failed: ${verify.stderr}`);
-    assert.match(verify.stdout, /GOODSIG /);
-    assert.match(verify.stdout, /VALIDSIG F4021E4B0F82127A15D41CA5110A2F92B7E132B0 /);
+    const decrypt = spawnSync(
+      gpg,
+      ['--homedir', homeArg, '--batch', '--status-fd', '1', '--output', gpgPath(verifiedOut, gpg), '--decrypt', canaryPath],
+      { encoding: 'utf8' },
+    );
+    assert.equal(decrypt.status, 0, `gpg --decrypt failed: ${decrypt.stderr}`);
+    assert.match(decrypt.stdout, /GOODSIG /);
+    const validSigLine = decrypt.stdout
+      .split(/\r?\n/)
+      .find((line) => line.startsWith('[GNUPG:] VALIDSIG '));
+    assert.ok(validSigLine, 'missing VALIDSIG status line');
+    const parts = validSigLine.trim().split(/\s+/);
+    assert.equal(parts[2], EXPECTED_FPR, 'VALIDSIG fingerprint must match pinned key');
+    assert.equal(parts[9], '10', 'VALIDSIG digest algorithm must be 10 (SHA-512)');
+    assert.equal(parts[11], EXPECTED_FPR, 'VALIDSIG primary key fingerprint must match pinned key');
 
-    // Tampered copy must fail verification.
+    const verifiedBody = readUtf8(verifiedOut);
+    const primaryRaw = readUtf8(join(sourceRoot, '.well-known', 'canary.txt'));
+    assert.equal(verifiedBody.trim(), extractSignedBody(primaryRaw).trim(), 'verified plaintext must match enveloped body');
+    for (const prefix of ['Status:', 'Expires:', 'Coverage-Start:', 'Statement-Date:', 'Signing-Key:', 'Signing-Fingerprint:']) {
+      assert.equal(countFieldLines(verifiedBody, prefix), 1, `verified plaintext must carry exactly one ${prefix} field`);
+    }
+    assert.ok(hasFieldLine(verifiedBody, `Status: ${meta.status}`), 'verified plaintext missing Status');
+    assert.ok(hasFieldLine(verifiedBody, `Expires: ${meta.expires}`), 'verified plaintext missing Expires');
+
+    // Status-aware tamper check must fail verification.
     const tampered = join(home, 'tampered.txt');
-    const raw = readFileSync(join(sourceRoot, '.well-known', 'canary.txt'), 'utf8');
-    writeFileSync(tampered, raw.replace('Status: alive', 'Status: tampered'), 'utf8');
+    const mutated = mutateCanaryStatus(primaryRaw, meta.status);
+    writeUtf8(tampered, mutated);
     const badVerify = spawnSync(gpg, ['--homedir', homeArg, '--batch', '--verify', gpgPath(tampered, gpg)], {
       encoding: 'utf8',
     });
@@ -115,20 +222,51 @@ test('OpenPGP cleartext signature verifies in an isolated keyring and rejects ta
   }
 });
 
-test('canary page template separates alive and triggered states and _site does not leak _includes', () => {
-  const template = readFileSync(join(sourceRoot, 'canary', 'index.html'), 'utf8');
+test('canary page template separates alive and triggered states and _site publishes verified endpoints', () => {
+  const template = readUtf8(join(sourceRoot, 'canary', 'index.html'));
+  const meta = readCanaryYaml();
   assert.match(template, /\{%\s*if site\.data\.canary\.status == "alive"\s*%\}/);
   assert.match(template, /\{%\s*include canary-alive\.txt\s*%\}/);
   assert.match(template, /\{%\s*include canary-dead\.txt\s*%\}/);
   assert.match(template, /withdrawn the previous positive attestation/);
 
-  const builtPage = join(root, 'canary', 'index.html');
-  if (existsSync(builtPage) && root !== sourceRoot) {
-    const html = readFileSync(builtPage, 'utf8');
-    const alive = readFileSync(join(sourceRoot, '_includes', 'canary-alive.txt'), 'utf8').trim();
-    const dead = readFileSync(join(sourceRoot, '_includes', 'canary-dead.txt'), 'utf8').trim();
-    assert.ok(html.includes(alive), 'built /canary/ page must include alive canary art');
-    assert.ok(!html.includes(dead), 'built /canary/ page must not leak dead canary art when alive');
-    assert.ok(!existsSync(join(root, '_includes')), '_site must not publish _includes/');
+  if (process.env.SITE_ROOT || root !== sourceRoot) {
+    const builtPage = join(root, 'canary', 'index.html');
+    const builtPrimary = join(root, '.well-known', 'canary.txt');
+    const builtFallback = join(root, 'canary.txt');
+    const builtKey = join(root, '.well-known', 'pgp-key.txt');
+
+    assert.ok(fileExists(builtPage), '_site/canary/index.html must exist');
+    assert.ok(fileExists(builtPrimary), '_site/.well-known/canary.txt must exist');
+    assert.ok(fileExists(builtFallback), '_site/canary.txt must exist');
+    assert.ok(fileExists(builtKey), '_site/.well-known/pgp-key.txt must exist');
+    assert.equal(readUtf8(builtPrimary), readUtf8(join(sourceRoot, '.well-known', 'canary.txt')));
+    assert.equal(readUtf8(builtFallback), readUtf8(join(sourceRoot, 'canary.txt')));
+    assert.equal(readUtf8(builtKey), readUtf8(join(sourceRoot, '.well-known', 'pgp-key.txt')));
+
+    const renderedPage = readUtf8(builtPage);
+    const alive = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt')).trim());
+    const dead = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt')).trim());
+    const activeArt = meta.status === 'alive' ? alive : dead;
+    const inactiveArt = meta.status === 'alive' ? dead : alive;
+    assert.ok(renderedPage.includes(activeArt), `built /canary/ page must include ${meta.status} canary art`);
+    assert.ok(!renderedPage.includes(inactiveArt), 'built /canary/ page must not leak inactive canary art');
+    assert.ok(!fileExists(join(root, '_includes')), '_site must not publish _includes/');
   }
+});
+
+test('alive and triggered state paths are exercised independently', () => {
+  const aliveSample = 'Status: alive\nExpires: 2027-03-11T13:00:00.000Z\n';
+  const triggeredSample = 'Status: triggered\nTriggered-Date: 2026-12-12\n';
+  assert.ok(mutateCanaryStatus(aliveSample, 'alive').includes('Status: tampered'));
+  assert.ok(mutateCanaryStatus(triggeredSample, 'triggered').includes('Status: tampered'));
+
+  const template = readUtf8(join(sourceRoot, 'canary', 'index.html'));
+  const parts = template.split('{% else %}');
+  assert.equal(parts.length, 5, 'template must separate alive and triggered branches across status, metadata and statement');
+  assert.ok(parts[0].includes('canary-alive.txt') && !parts[0].includes('canary-dead.txt'));
+  assert.ok(parts[1].includes('canary-dead.txt') && !parts[1].includes('canary-alive.txt'));
+  assert.ok(parts[2].includes('Triggered (withdrawn)'));
+  assert.ok(parts[3].includes('Triggered date'));
+  assert.ok(parts[4].includes('withdrawn the previous positive attestation'));
 });

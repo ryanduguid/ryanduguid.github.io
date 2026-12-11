@@ -7,14 +7,15 @@ Hash: SHA512
 # Signed with an OpenPGP cleartext signature (RFC 9580 section 7).
 #
 # Attestation (2026-08-30 to 2026-12-11):
-# From the Coverage-Start date to the Statement-Date below, to the best
-# of my knowledge, I, Ryan Duguid, have not received any ATO-initiated
-# written or oral communication (including telephone calls), informal
-# information request or formal notice, including a notice under section
-# 353-10 of Schedule 1 to the Taxation Administration Act 1953,
-# specifically concerning the operation of duguid.com.au, the open source
-# tools I publish under github.com/ryanduguid, or AI prompts, chat logs
-# or interactions relating to their development, operation or use.
+# From 30 August 2026 to 11 December 2026, to the best of my knowledge,
+# I, Ryan Duguid, have not received any ATO-initiated written or oral
+# communication, informal request or formal notice concerning
+# duguid.com.au, my open source tools or associated AI interactions.
+# That covered scope includes telephone calls and notices under section
+# 353-10 of Schedule 1 to the Taxation Administration Act 1953 relating
+# to the operation of duguid.com.au, the open source tools I publish
+# under github.com/ryanduguid, or AI prompts, chat logs or interactions
+# relating to their development, operation or use.
 #
 # Scope exclusions:
 # This statement excludes routine personal tax administration unrelated
@@ -55,17 +56,17 @@ Statement-Date: 2026-12-11
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEE9AIeSw+CEnoV1BylEQovkrfhMrAFAmsbr5cACgkQEQovkrfh
-MrAT5A/+It79axGgRv3wP6DwSTpc4ZoEfYrjGML6YV+7oc7Xmwq0YTS5aYbkg55p
-fQdPYxM3MrZlTL1Glqot7tzDPaDvcy/HH/pIBcMrbpJ1xoxJRWIg0yZMsdB5ob3b
-T6KvLu31nrUjtibq2IL8ww956Y3BowlztWt5P5QBecUIL6j94L+mg3ff0ViYXOi6
-LNv6mKA8TUXFIWizC7b/iBp5Z2DPCmkMCQ4gbe4TM5rOPB83pjpuc5I/tGx6Ju0x
-QDpknVopatzmoJM8xRu9NfO6V5hX8NMGxixb4xJlaa6iPKNGLR9l4LVE+pZQkt9+
-PDdjNIIUPYiCe2tvvZFDimUDAkEyLliGsQLgiYMjXgY+Q+B8vEOTNi9IgVGUYFBJ
-20tfVtPuc929aWGjA+KfRqQldB9s+z97TpM8NVZgDwi+BW57EpePTJjHEWqwmIbo
-Je+TeWdTDzrNvDuY35b82Ne+dPPyKigxG7ablkq/KV0dHBmzp/b5IjwqxLoX6llt
-XAgLXH9CLGvpXWyJ6rzKa0kzCSaDjJKDI32z93/VFJkc0rdgQKvdbWtYwjv91Nai
-XMO9fZ8/XiHC8YMYYvRhijs4OUoAzqTo+SBdJk0P3NLIQscgG/hfAy13A5OeyDoa
-vxRLksYJMrZLm5ZqlZl8ySNt6wAR1Ro7weRLSHnu94P2An6K/Ck=
-=qUNQ
+iQIzBAEBCgAdFiEE9AIeSw+CEnoV1BylEQovkrfhMrAFAmsbuxgACgkQEQovkrfh
+MrC7FRAArDebwxJorICJLvfSDBNhm1QMJ9WYV68AMH08yKFbfe2ke6rCxeZqD5kC
++EK/atYzpj/vFU8XKcHsPJAF60d/2MEx/MqJmUbXGDK3TwePc+P2nW80v70Oda8C
+1xYtPUdwcTy41XNcPXxkwie3KWxBNJP4NgmL900a9nedciilKZiIM4kW0tvXMVp4
++uPpgmtDo8LyRXhavHv74BbtWkt333jr5pQ33al93E6kYrPyi7ffmYGO5chlVcDH
+j3HFToNk64WsRilrmfqH627g8wwoNhjptLitOR7Nvyr8B8l0kUiFVtSDCzdmWDAR
+HQBG9T+NaQx/VeZFiMF9EaqsOYml5+mggt8EPh0T9Kxn8CXbp/Yz8O45qFx68gzF
+4wv1Bdb/vR8S+3w7cxv418Op9SXHErINHbHxhU5tv6Gy1xPqz95lGz8Rj4pUxhhq
+GdrZmc9NXk1lzdqXMjUN38uHWM6ZUW8IOvcIE2dTKA/piTEjMtmVel2Qz4qt/oUm
+nJjYV1Wl85PifXVw6OMoup68sGGhsb8B43LtC+ngaorEtGnI4bxHcUyLz+/Nhk03
+UzdgnI2iQ9tngxW4JC81fkFjUdYYiFqBkOCC/9vRtqHg2NNDouW/GE5k3k45o6CV
+/bxRkNo5a0+3QuK5EP2DcJ/lDIHOl8aa53bTFrQPuUlMIKnrf04=
+=s+Pg
 -----END PGP SIGNATURE-----

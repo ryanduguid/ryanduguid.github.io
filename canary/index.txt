@@ -10,16 +10,16 @@ Ryan Duguid publishes a voluntary, OpenPGP-signed transparency canary recording 
 
 Published 11 December 2026. Last reviewed 11 December 2026.
 
-## Current status
+## Last signed status
 
-Ryan Duguid’s ATO correspondence transparency canary is alive as at 11 December 2026, with a 90-day renewal window expiring on 11 March 2027.
+Ryan Duguid’s last signed ATO correspondence transparency canary status is alive as at 11 December 2026, with a 90-day renewal window ending on 11 March 2027 (end of day AEDT).
 
-Status: alive as at 11 December 2026. ASCII art generated with ApollinaireASCII.
+Last signed status: alive as at 11 December 2026. ASCII art generated with ApollinaireASCII.
 
-Status | Alive
+Last signed status | Alive
 Coverage start | 30 August 2026
 Statement date | 11 December 2026
-Expires | 11 March 2027 (2027-03-11T13:00:00.000Z)
+Expires | 11 March 2027 (end of day AEDT) (2027-03-11T13:00:00.000Z)
 Primary file | /.well-known/canary.txt
 Fallback file | /canary.txt (byte-identical copy)
 Signing key | /.well-known/pgp-key.txt
@@ -27,7 +27,7 @@ Key fingerprint | F402 1E4B 0F82 127A 15D4 1CA5 110A 2F92 B7E1 32B0
 
 ## Statement and scope
 
-From 30 August 2026 to 11 December 2026, to the best of my knowledge, I, Ryan Duguid, have not received any ATO-initiated written or oral communication (including telephone calls), informal information request or formal notice. That attestation covers notices under section 353-10 of Schedule 1 to the Taxation Administration Act 1953 specifically concerning the operation of duguid.com.au, the open source tools I publish under github.com/ryanduguid, or AI prompts, chat logs or interactions relating to their development, operation or use.
+From 30 August 2026 to 11 December 2026, to the best of my knowledge, I, Ryan Duguid, have not received any ATO-initiated written or oral communication, informal request or formal notice concerning duguid.com.au, my open source tools or associated AI interactions. That covered scope includes telephone calls and notices under section 353-10 of Schedule 1 to the Taxation Administration Act 1953 relating to the operation of duguid.com.au, the open source tools I publish under github.com/ryanduguid, or AI prompts, chat logs or interactions relating to their development, operation or use.
 
 Scope exclusions apply to routine personal tax administration unrelated to those covered activities, communications initiated by me and routine responses to those communications, and ATO publications or announcements addressed to the public generally. Those exclusions do not extend to substantive information requests initiated by the ATO arising from an otherwise excluded communication.
 
@@ -37,23 +37,26 @@ Voluntary transparency notice: this canary is a voluntary, manually maintained p
 
 ## Verify the signature
 
-Both /.well-known/canary.txt and /canary.txt carry an OpenPGP cleartext signature (RFC 9580 section 7, SHA-512) made with Ryan Duguid’s offline RSA-4096 signing key. Check the downloaded key’s fingerprint against the pinned value above before trusting a verification result.
+Both /.well-known/canary.txt and /canary.txt carry an OpenPGP cleartext signature (RFC 9580 section 7, SHA-512) made with Ryan Duguid’s offline RSA-4096 signing key. Verify the file inside an isolated temporary GnuPG keyring and check the signing fingerprint against an independent source (such as signed Git tags on github.com/ryanduguid) before trusting any result.
 
-Verify the signed canary file in a clean GnuPG keyring
+Verify both canary endpoints in an isolated GnuPG keyring
 
 ```
+GNUPGHOME="$(mktemp -d)"
+export GNUPGHOME
 curl -fsSLO https://duguid.com.au/.well-known/pgp-key.txt
 curl -fsSLO https://duguid.com.au/.well-known/canary.txt
-gpg --show-keys --with-fingerprint pgp-key.txt
-gpg --import pgp-key.txt
-gpg --verify canary.txt
+curl -fsSL https://duguid.com.au/canary.txt -o canary-root.txt
+cmp -s canary.txt canary-root.txt
+gpg --batch --import pgp-key.txt
+gpg --batch --status-fd 1 --output verified.txt --decrypt canary.txt
 ```
 
-Confirm that gpg --show-keys --with-fingerprint prints F402 1E4B 0F82 127A 15D4 1CA5 110A 2F92 B7E1 32B0 and that gpg --verify reports a good signature from Ryan Duguid <ryan@duguid.com.au> covering the exact file retrieved from either canonical address.
+Confirm that cmp -s exits 0 and that gpg --decrypt emits VALIDSIG F4021E4B0F82127A15D41CA5110A2F92B7E132B0 with digest algorithm 10 (SHA-512), then read verified.txt (authenticated plaintext only) and remove $GNUPGHOME. A valid signature proves authenticity of a signed copy but cannot by itself prevent replay of an older copy, so always check Statement-Date and Expires against the current date.
 
 ## Why this exists
 
-On 25 November 2026 the Australian Taxation Office published Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001 (Using artificial intelligence in your tax affairs) for public comment, explaining how existing tax obligations apply when taxpayers and advisers use AI. Under section 353-10 of Schedule 1 to the Taxation Administration Act 1953, the Commissioner may issue a written notice requiring information or documents in a person’s custody or control where relevant to administering taxation laws.
+On 25 November 2026 the Australian Taxation Office published Draft Fact Sheet AFS/using-ai-in-tax-affairs/00001 (Using artificial intelligence in your tax affairs) for public comment, explaining how existing tax obligations apply when taxpayers and advisers use AI. Under section 353-10 of Schedule 1 to the Taxation Administration Act 1953, the Commissioner may issue a written notice requiring a person to give information, attend and give evidence, or produce documents in their custody or control where relevant to administering taxation laws.
 
 Section 353-10 is an existing information-gathering power rather than a new AI-specific law or a gag order. Readers evaluating how duguid.com.au handles data can inspect Privacy and site use, which explains that browser calculators run locally without storing visitor inputs or chat logs whilst GitHub Pages and Cloudflare process standard hosting access logs. For firm-level controls under the ATO’s draft guidance, see AI governance for Australian accounting firms.
 
@@ -68,7 +71,7 @@ When triggered on Ryan Duguid’s instruction, the canary is replaced with a sig
 Observed condition | Interpretation
 Valid, unexpired signed alive statement | Positive attestation as at the statement date
 Valid signed triggered statement | Intentional withdrawal of the prior positive attestation
-Expired statement | Unknown (stale; not evidence of a trigger)
+Expired alive statement | Unknown (stale; distinct from a signed withdrawal and not evidence of a trigger)
 Missing file | Unknown (not evidence of a trigger)
 Invalid OpenPGP signature | Untrusted
 Conflicting endpoints or metadata | Inconsistent; untrusted
