@@ -499,8 +499,8 @@ test('alive and triggered state paths render independently and reject contradict
     assert.throws(() => assertRenderedCanaryPage(leakedPositiveWithInlineTag, triggeredMeta), /omit positive attestation everywhere/);
   } else {
     const contradictory = meta.get('status') === 'alive'
-      ? pageText.replace(meta.get('coverage_start_long'), '1 January 1999')
-      : pageText.replace(WITHDRAWAL_PHRASE, POSITIVE_ATTESTATION_PHRASE);
+      ? pageText.replaceAll(meta.get('coverage_start_long'), '1 January 1999')
+      : pageText.replaceAll(WITHDRAWAL_PHRASE, POSITIVE_ATTESTATION_PHRASE);
     assert.throws(() => assertRenderedCanaryPage(contradictory, meta));
   }
 });
