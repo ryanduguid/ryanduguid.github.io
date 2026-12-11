@@ -122,15 +122,18 @@
             <h2>Verify the signature</h2>
             <p>Both <a href="/.well-known/canary.txt">/.well-known/canary.txt</a> and <a href="/canary.txt">/canary.txt</a> carry an OpenPGP cleartext signature (RFC 9580 section 7, SHA-512) made with Ryan Duguid’s offline RSA-4096 signing key. Verify the file inside an isolated temporary GnuPG keyring and check the signing fingerprint against an independent source (such as signed Git tags on <a href="https://github.com/ryanduguid">github.com/ryanduguid</a>) before trusting any result.</p>
             <p id="verify-cmd-caption" class="code-caption">Verify both canary endpoints in an isolated GnuPG keyring</p>
-            <pre role="region" aria-labelledby="verify-cmd-caption" tabindex="0"><code>GNUPGHOME="$(mktemp -d)"
+            <pre role="region" aria-labelledby="verify-cmd-caption" tabindex="0"><code>set -eu
+WORKDIR="$(mktemp -d)"
+GNUPGHOME="$WORKDIR/gnupg"
 export GNUPGHOME
-curl -fsSLO https://duguid.com.au/.well-known/pgp-key.txt
-curl -fsSLO https://duguid.com.au/.well-known/canary.txt
-curl -fsSL https://duguid.com.au/canary.txt -o canary-root.txt
-cmp -s canary.txt canary-root.txt
-gpg --batch --import pgp-key.txt
-gpg --batch --status-fd 1 --output verified.txt --decrypt canary.txt</code></pre>
-            <p>Confirm that <code>cmp -s</code> exits 0 and that <code>gpg --decrypt</code> emits <code>VALIDSIG {{ site.data.canary.signing_fingerprint_compact }}</code> with digest algorithm <code>10</code> (SHA-512), then read <code>verified.txt</code> (authenticated plaintext only) and remove <code>$GNUPGHOME</code>. A valid signature proves authenticity of a signed copy but cannot by itself prevent replay of an older copy, so always check <code>Statement-Date</code> and <code>Expires</code> against the current date.</p>
+mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+curl -fsSL https://duguid.com.au/.well-known/pgp-key.txt -o "$WORKDIR/pgp-key.txt"
+curl -fsSL https://duguid.com.au/.well-known/canary.txt -o "$WORKDIR/canary.txt"
+curl -fsSL https://duguid.com.au/canary.txt -o "$WORKDIR/canary-root.txt"
+cmp -s "$WORKDIR/canary.txt" "$WORKDIR/canary-root.txt"
+gpg --batch --import "$WORKDIR/pgp-key.txt"
+gpg --batch --status-fd 1 --output "$WORKDIR/verified.txt" --decrypt "$WORKDIR/canary.txt"</code></pre>
+            <p>Confirm that every command exits 0 (including <code>cmp -s</code> and <code>gpg --decrypt</code>, which exits non-zero if trailing OpenPGP packets are appended) and that GnuPG emits <code>VALIDSIG {{ site.data.canary.signing_fingerprint_compact }}</code> with digest algorithm <code>10</code> (SHA-512). Read <code>"$WORKDIR/verified.txt"</code> rather than the raw file, because GnuPG can ignore ordinary unsigned text outside the signed envelope while still exiting 0; also inspect <code>"$WORKDIR/canary.txt"</code> to confirm no text appears before <code>-----BEGIN PGP SIGNED MESSAGE-----</code> or after <code>-----END PGP SIGNATURE-----</code>. Remove <code>"$WORKDIR"</code> when finished, and check <code>Statement-Date</code> and <code>Expires</code> against the current date to guard against replay of an older signed copy.</p>
           </section>
 
           <section id="background">

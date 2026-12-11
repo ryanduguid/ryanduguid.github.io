@@ -42,17 +42,20 @@ Both /.well-known/canary.txt and /canary.txt carry an OpenPGP cleartext signatur
 Verify both canary endpoints in an isolated GnuPG keyring
 
 ```
-GNUPGHOME="$(mktemp -d)"
+set -eu
+WORKDIR="$(mktemp -d)"
+GNUPGHOME="$WORKDIR/gnupg"
 export GNUPGHOME
-curl -fsSLO https://duguid.com.au/.well-known/pgp-key.txt
-curl -fsSLO https://duguid.com.au/.well-known/canary.txt
-curl -fsSL https://duguid.com.au/canary.txt -o canary-root.txt
-cmp -s canary.txt canary-root.txt
-gpg --batch --import pgp-key.txt
-gpg --batch --status-fd 1 --output verified.txt --decrypt canary.txt
+mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+curl -fsSL https://duguid.com.au/.well-known/pgp-key.txt -o "$WORKDIR/pgp-key.txt"
+curl -fsSL https://duguid.com.au/.well-known/canary.txt -o "$WORKDIR/canary.txt"
+curl -fsSL https://duguid.com.au/canary.txt -o "$WORKDIR/canary-root.txt"
+cmp -s "$WORKDIR/canary.txt" "$WORKDIR/canary-root.txt"
+gpg --batch --import "$WORKDIR/pgp-key.txt"
+gpg --batch --status-fd 1 --output "$WORKDIR/verified.txt" --decrypt "$WORKDIR/canary.txt"
 ```
 
-Confirm that cmp -s exits 0 and that gpg --decrypt emits VALIDSIG F4021E4B0F82127A15D41CA5110A2F92B7E132B0 with digest algorithm 10 (SHA-512), then read verified.txt (authenticated plaintext only) and remove $GNUPGHOME. A valid signature proves authenticity of a signed copy but cannot by itself prevent replay of an older copy, so always check Statement-Date and Expires against the current date.
+Confirm that every command exits 0 (including cmp -s and gpg --decrypt, which exits non-zero if trailing OpenPGP packets are appended) and that GnuPG emits VALIDSIG F4021E4B0F82127A15D41CA5110A2F92B7E132B0 with digest algorithm 10 (SHA-512). Read "$WORKDIR/verified.txt" rather than the raw file, because GnuPG can ignore ordinary unsigned text outside the signed envelope while still exiting 0; also inspect "$WORKDIR/canary.txt" to confirm no text appears before -----BEGIN PGP SIGNED MESSAGE----- or after -----END PGP SIGNATURE-----. Remove "$WORKDIR" when finished, and check Statement-Date and Expires against the current date to guard against replay of an older signed copy.
 
 ## Why this exists
 

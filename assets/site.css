@@ -3643,8 +3643,7 @@ button.bonus-remove {
   /* The portrait's light ink would vanish on paper; print it in dark
      characters. Its rows are sized to fit, so they keep their own lines
      where other printed code wraps. */
-  .about-portrait pre,
-  .canary-art__frame pre {
+  .about-portrait pre {
     color: var(--colour-print-ink);
     white-space: pre;
   }
@@ -4456,4 +4455,11 @@ button.site-nav-toggle:focus-visible {
 .canary-status--triggered {
   background: var(--colour-stamp);
   color: var(--colour-on-stamp);
+}
+
+@media print {
+  .canary-art__frame pre {
+    color: var(--colour-print-ink);
+    white-space: pre;
+  }
 }

@@ -1896,44 +1896,56 @@ fn reformed_agent_stylesheet_rejects_imports_and_raw_colours() {
 
 #[test]
 fn canary_txt_contract_checks_all_branches() {
-    let valid_canary = |status: &str, cov: &str, stmt: &str, expires: &str, extra: &str| {
+    let valid_canary =
+        |status: &str, cov: &str, stmt: &str, prose: &str, expires: &str, extra: &str| {
+            format!(
+                concat!(
+                    "-----BEGIN PGP SIGNED MESSAGE-----\n",
+                    "Hash: SHA512\n\n",
+                    "{prose}",
+                    "Canonical: https://duguid.com.au/.well-known/canary.txt\n",
+                    "Canonical: https://duguid.com.au/canary.txt\n",
+                    "Contact: mailto:ryan@duguid.com.au\n",
+                    "Signing-Key: https://duguid.com.au/.well-known/pgp-key.txt\n",
+                    "Signing-Fingerprint: openpgp4fpr:F4021E4B0F82127A15D41CA5110A2F92B7E132B0\n",
+                    "Expires: {expires}\n",
+                    "Policy: https://duguid.com.au/canary/\n",
+                    "Preferred-Languages: en\n",
+                    "Status: {status}\n",
+                    "Scope: ato-initiated-correspondence\n",
+                    "Coverage-Start: {cov}\n",
+                    "Statement-Date: {stmt}\n",
+                    "{extra}",
+                    "-----BEGIN PGP SIGNATURE-----\n",
+                    "fake-sig\n",
+                    "-----END PGP SIGNATURE-----\n",
+                ),
+                prose = prose,
+                status = status,
+                cov = cov,
+                stmt = stmt,
+                expires = expires,
+                extra = extra,
+            )
+        };
+    let valid_yaml = |status: &str,
+                      cov: &str,
+                      cov_long: &str,
+                      stmt: &str,
+                      stmt_long: &str,
+                      expires: &str,
+                      exp_long: &str,
+                      trig: &str,
+                      trig_long: &str| {
         format!(
             concat!(
-                "-----BEGIN PGP SIGNED MESSAGE-----\n",
-                "Hash: SHA512\n\n",
-                "Canonical: https://duguid.com.au/.well-known/canary.txt\n",
-                "Canonical: https://duguid.com.au/canary.txt\n",
-                "Contact: mailto:ryan@duguid.com.au\n",
-                "Signing-Key: https://duguid.com.au/.well-known/pgp-key.txt\n",
-                "Signing-Fingerprint: openpgp4fpr:F4021E4B0F82127A15D41CA5110A2F92B7E132B0\n",
-                "Expires: {expires}\n",
-                "Policy: https://duguid.com.au/canary/\n",
-                "Preferred-Languages: en\n",
-                "Status: {status}\n",
-                "Scope: ato-initiated-correspondence\n",
-                "Coverage-Start: {cov}\n",
-                "Statement-Date: {stmt}\n",
-                "{extra}",
-                "-----BEGIN PGP SIGNATURE-----\n",
-                "fake-sig\n",
-                "-----END PGP SIGNATURE-----\n",
-            ),
-            status = status,
-            cov = cov,
-            stmt = stmt,
-            expires = expires,
-            extra = extra,
-        )
-    };
-    let valid_yaml = |status: &str, expires: &str, exp_long: &str, trig: &str, trig_long: &str| {
-        format!(
-            concat!(
+                "# canary metadata\n",
                 "status: {status}\n",
                 "scope: ato-initiated-correspondence\n",
-                "coverage_start: \"2026-08-30\"\n",
-                "coverage_start_long: \"30 August 2026\"\n",
-                "statement_date: \"2026-12-11\"\n",
-                "statement_date_long: \"11 December 2026\"\n",
+                "coverage_start: \"{cov}\"\n",
+                "coverage_start_long: \"{cov_long}\"\n",
+                "statement_date: \"{stmt}\"\n",
+                "statement_date_long: \"{stmt_long}\"\n",
                 "expires: \"{expires}\"\n",
                 "expires_long: \"{exp_long}\"\n",
                 "signing_key_url: \"https://duguid.com.au/.well-known/pgp-key.txt\"\n",
@@ -1943,12 +1955,18 @@ fn canary_txt_contract_checks_all_branches() {
                 "triggered_date_long: \"{trig_long}\"\n",
             ),
             status = status,
+            cov = cov,
+            cov_long = cov_long,
+            stmt = stmt,
+            stmt_long = stmt_long,
             expires = expires,
             exp_long = exp_long,
             trig = trig,
             trig_long = trig_long,
         )
     };
+    let alive_prose_2026 = "# Attestation (2026-08-30 to 2026-12-11):\n# From 30 August 2026 to 11 December 2026, test.\n";
+    let alive_prose_2020 = "# Attestation (2020-01-01 to 2020-01-01):\n# From 1 January 2020 to 1 January 2020, test.\n";
 
     // Empty tree: missing key and canary.txt
     let empty = tempfile::tempdir().unwrap();
@@ -1960,7 +1978,7 @@ fn canary_txt_contract_checks_all_branches() {
     );
     assert!(f_empty.iter().any(|m| m.contains("canary.txt missing")));
 
-    // Full valid alive tree passes cleanly (and past Expires does not break unrelated builds)
+    // Valid alive trees pass: AEDT, AEST, and coherent historical expired UTC statement
     let ok = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(ok.path().join(".well-known")).unwrap();
     std::fs::create_dir_all(ok.path().join("_data")).unwrap();
@@ -1980,19 +1998,41 @@ fn canary_txt_contract_checks_all_branches() {
         "\\  /\n \\/ \n",
     )
     .unwrap();
-    for (exp, exp_long) in [
+    for (cov, cov_l, stmt, stmt_l, prose, exp, exp_l) in [
         (
+            "2026-08-30",
+            "30 August 2026",
+            "2026-12-11",
+            "11 December 2026",
+            alive_prose_2026,
             "2099-03-11T13:00:00.000Z",
             "11 March 2099 (end of day AEDT)",
         ),
-        ("2020-01-01T00:00:00Z", "1 January 2020 (UTC)"),
+        (
+            "2026-08-30",
+            "30 August 2026",
+            "2026-12-11",
+            "11 December 2026",
+            alive_prose_2026,
+            "2099-06-11T14:00:00.000Z",
+            "11 June 2099 (end of day AEST)",
+        ),
+        (
+            "2020-01-01",
+            "1 January 2020",
+            "2020-01-01",
+            "1 January 2020",
+            alive_prose_2020,
+            "2020-04-01T00:00:00Z",
+            "1 April 2020 (UTC)",
+        ),
     ] {
-        let alive_text = valid_canary("alive", "2026-08-30", "2026-12-11", exp, "");
+        let alive_text = valid_canary("alive", cov, stmt, prose, exp, "");
         std::fs::write(ok.path().join(".well-known/canary.txt"), &alive_text).unwrap();
         std::fs::write(ok.path().join("canary.txt"), &alive_text).unwrap();
         std::fs::write(
             ok.path().join("_data/canary.yml"),
-            valid_yaml("alive", exp, exp_long, "", ""),
+            valid_yaml("alive", cov, cov_l, stmt, stmt_l, exp, exp_l, "", ""),
         )
         .unwrap();
         assert_eq!(
@@ -2001,12 +2041,57 @@ fn canary_txt_contract_checks_all_branches() {
         );
     }
 
-    // Valid triggered state passes when Triggered-Date >= Statement-Date and triggered_date_long matches
+    // Wrong expires_long date for valid timestamp and duplicate YAML key both fail
+    std::fs::write(
+        ok.path().join("_data/canary.yml"),
+        valid_yaml(
+            "alive",
+            "2020-01-01",
+            "1 January 2020",
+            "2020-01-01",
+            "1 January 2020",
+            "2020-04-01T00:00:00Z",
+            "1 January 2099 (UTC)",
+            "",
+            "",
+        ),
+    )
+    .unwrap();
+    assert!(
+        design::check_canary_txt(ok.path())
+            .unwrap()
+            .iter()
+            .any(|m| m.contains("metadata diverges"))
+    );
+    let dup_yaml = format!(
+        "{}status: triggered\n",
+        valid_yaml(
+            "alive",
+            "2020-01-01",
+            "1 January 2020",
+            "2020-01-01",
+            "1 January 2020",
+            "2020-04-01T00:00:00Z",
+            "1 April 2020 (UTC)",
+            "",
+            "",
+        )
+    );
+    std::fs::write(ok.path().join("_data/canary.yml"), dup_yaml).unwrap();
+    assert!(
+        design::check_canary_txt(ok.path())
+            .unwrap()
+            .iter()
+            .any(|m| m.contains("metadata diverges"))
+    );
+
+    // Valid triggered state (without positive attestation prose) passes
     let trig_text = valid_canary(
         "triggered",
         "2026-08-30",
         "2026-12-11",
-        "2020-01-01T00:00:00Z",
+        "# Withdrawal notice\n",
+        "2027-03-11T13:00:00.000Z",
         "Triggered-Date: 2026-12-12\n",
     );
     std::fs::write(ok.path().join(".well-known/canary.txt"), &trig_text).unwrap();
@@ -2015,8 +2100,12 @@ fn canary_txt_contract_checks_all_branches() {
         ok.path().join("_data/canary.yml"),
         valid_yaml(
             "triggered",
-            "2020-01-01T00:00:00Z",
-            "1 January 2020 (AEST)",
+            "2026-08-30",
+            "30 August 2026",
+            "2026-12-11",
+            "11 December 2026",
+            "2027-03-11T13:00:00.000Z",
+            "11 March 2027 (end of day AEDT)",
             "2026-12-12",
             "12 December 2026",
         ),
@@ -2027,33 +2116,14 @@ fn canary_txt_contract_checks_all_branches() {
         Vec::<String>::new()
     );
 
-    // YAML divergence on expires_long missing timezone and triggered_date_long mismatch
-    std::fs::write(
-        ok.path().join("_data/canary.yml"),
-        valid_yaml(
-            "triggered",
-            "2020-01-01T00:00:00Z",
-            "1 January 2020",
-            "2026-12-12",
-            "13 December 2026",
-        ),
-    )
-    .unwrap();
-    assert!(
-        design::check_canary_txt(ok.path())
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("metadata diverges"))
-    );
-
-    // Date & cardinality errors: missing Triggered-Date, Triggered-Date < Statement-Date,
-    // Triggered-Date on alive, Coverage-Start > Statement-Date, impossible date, bad Expires
+    // Date, prose, chronology and empty-duplicate cardinality errors
     for (text, expected) in [
         (
             valid_canary(
                 "triggered",
                 "2026-08-30",
                 "2026-12-11",
+                "",
                 "2099-03-11T13:00:00.000Z",
                 "",
             ),
@@ -2064,6 +2134,18 @@ fn canary_txt_contract_checks_all_branches() {
                 "triggered",
                 "2026-08-30",
                 "2026-12-11",
+                alive_prose_2026,
+                "2099-03-11T13:00:00.000Z",
+                "Triggered-Date: 2026-12-12\n",
+            ),
+            "triggered canary must remove the positive attestation prose",
+        ),
+        (
+            valid_canary(
+                "triggered",
+                "2026-08-30",
+                "2026-12-11",
+                "",
                 "2099-03-11T13:00:00.000Z",
                 "Triggered-Date: 2026-12-10\n",
             ),
@@ -2074,16 +2156,40 @@ fn canary_txt_contract_checks_all_branches() {
                 "alive",
                 "2026-08-30",
                 "2026-12-11",
+                alive_prose_2026,
                 "2099-03-11T13:00:00.000Z",
-                "Triggered-Date: 2026-12-12\n",
+                "Triggered-Date:\n",
             ),
             "alive canary must not carry Triggered-Date",
         ),
         (
             valid_canary(
                 "alive",
+                "2026-08-30",
+                "2026-12-11",
+                alive_prose_2026,
+                "2099-03-11T13:00:00.000Z",
+                "Scope:\n",
+            ),
+            "must carry exactly one Scope",
+        ),
+        (
+            valid_canary(
+                "alive",
+                "2026-08-30",
+                "2026-12-11",
+                "# stale prose\n",
+                "2099-03-11T13:00:00.000Z",
+                "",
+            ),
+            "alive attestation prose dates must match",
+        ),
+        (
+            valid_canary(
+                "alive",
                 "2026-12-12",
                 "2026-12-11",
+                "",
                 "2099-03-11T13:00:00.000Z",
                 "",
             ),
@@ -2094,13 +2200,32 @@ fn canary_txt_contract_checks_all_branches() {
                 "alive",
                 "2026-02-30",
                 "2026-12-11",
+                "",
                 "2099-03-11T13:00:00.000Z",
                 "",
             ),
             "valid YYYY-MM-DD Coverage-Start and Statement-Date",
         ),
         (
-            valid_canary("alive", "2026-08-30", "2026-12-11", "not-a-timestamp", ""),
+            valid_canary(
+                "alive",
+                "2026-08-30",
+                "2026-12-11",
+                alive_prose_2026,
+                "2026-12-10T00:00:00Z",
+                "",
+            ),
+            "Expires must not precede Statement-Date",
+        ),
+        (
+            valid_canary(
+                "alive",
+                "2026-08-30",
+                "2026-12-11",
+                alive_prose_2026,
+                "not-a-timestamp",
+                "",
+            ),
             "Expires must be an RFC 3339 timestamp",
         ),
         (
@@ -2108,6 +2233,7 @@ fn canary_txt_contract_checks_all_branches() {
                 "alive",
                 "2026-08-30",
                 "2026-12-11",
+                alive_prose_2026,
                 "2099-03-11T13:00:00",
                 "",
             ),
@@ -2123,7 +2249,7 @@ fn canary_txt_contract_checks_all_branches() {
         );
     }
 
-    // Envelope boundary checks: leading text, missing blank line, wrong hash, missing sig markers, trailing unsigned text
+    // Envelope boundary checks
     for (envelope, expected) in [
         (
             "prefix\n-----BEGIN PGP SIGNED MESSAGE-----\n",
@@ -2163,11 +2289,12 @@ fn canary_txt_contract_checks_all_branches() {
         );
     }
 
-    // Missing _data/canary.yml when _config.yml exists fails; without _config.yml it is skipped (built _site)
+    // Missing _data/canary.yml when _config.yml + Gemfile exist fails; without Gemfile it is skipped
     let alive_text = valid_canary(
         "alive",
         "2026-08-30",
         "2026-12-11",
+        alive_prose_2026,
         "2099-03-11T13:00:00.000Z",
         "",
     );
@@ -2187,7 +2314,7 @@ fn canary_txt_contract_checks_all_branches() {
             .any(|m| m.contains("canary metadata missing in source tree"))
     );
 
-    // Private key leak, mismatched fallback, empty signed body, YAML divergence, bad/identical/missing art
+    // Private key leak, mismatched fallback, invalid fields, YAML divergence, bad/identical/missing art
     std::fs::write(
         ok.path().join(".well-known/pgp-key.txt"),
         "-----BEGIN PGP PRIVATE KEY BLOCK-----\n",
@@ -2195,7 +2322,7 @@ fn canary_txt_contract_checks_all_branches() {
     .unwrap();
     std::fs::write(
         ok.path().join(".well-known/canary.txt"),
-        "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA512\n\nStatus: unknown\nCoverage-Start: not-a-date\n-----BEGIN PGP SIGNATURE-----\nsig\n-----END PGP SIGNATURE-----\n",
+        "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA512\n\nStatus: unknown\nCoverage-Start: not-a-date\nExpires: bad\n-----BEGIN PGP SIGNATURE-----\nsig\n-----END PGP SIGNATURE-----\n",
     )
     .unwrap();
     std::fs::write(ok.path().join("canary.txt"), "different\n").unwrap();
@@ -2203,8 +2330,12 @@ fn canary_txt_contract_checks_all_branches() {
         ok.path().join("_data/canary.yml"),
         valid_yaml(
             "alive",
-            "2099-03-11T13:00:00.000Z",
-            "11 March 2099 (AEDT)",
+            "2026-08-30",
+            "30 August 2026",
+            "2026-12-11",
+            "11 December 2026",
+            "bad",
+            "11 March 2099 (end of day AEDT)",
             "2026-12-12",
             "12 December 2026",
         ),
@@ -2222,7 +2353,7 @@ fn canary_txt_contract_checks_all_branches() {
         "40-hex Signing-Fingerprint",
         "exactly one Status of alive or triggered",
         "valid YYYY-MM-DD Coverage-Start and Statement-Date",
-        "exactly one Expires field",
+        "Expires must be an RFC 3339 timestamp",
         "metadata diverges",
         "non-empty printable ASCII only",
         "dead canary art must differ",

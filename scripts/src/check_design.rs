@@ -1764,13 +1764,12 @@ fn field_values<'a>(body: &'a str, name: &str) -> Vec<&'a str> {
     let prefix = format!("{name}:");
     body.lines()
         .filter_map(|line| line.strip_prefix(&prefix).map(str::trim))
-        .filter(|v| !v.is_empty())
         .collect()
 }
 
 fn single_field(body: &str, name: &str) -> Option<String> {
     let vals = field_values(body, name);
-    (vals.len() == 1).then(|| vals[0].to_owned())
+    (vals.len() == 1 && !vals[0].is_empty()).then(|| vals[0].to_owned())
 }
 
 fn parse_calendar_date(value: &str) -> Option<i128> {
@@ -1781,8 +1780,7 @@ fn parse_calendar_date(value: &str) -> Option<i128> {
         .and_then(|when| when.utc_micros())
 }
 
-fn format_au_long_date(iso: &str) -> Option<String> {
-    parse_calendar_date(iso)?;
+fn month_name(month: u32) -> Option<&'static str> {
     const MONTHS: [&str; 12] = [
         "January",
         "February",
@@ -1797,11 +1795,70 @@ fn format_au_long_date(iso: &str) -> Option<String> {
         "November",
         "December",
     ];
+    MONTHS.get(month.checked_sub(1)? as usize).copied()
+}
+
+fn format_au_long_date(iso: &str) -> Option<String> {
+    parse_calendar_date(iso)?;
     let year: u32 = iso[0..4].parse().ok()?;
-    let month: usize = iso[5..7].parse().ok()?;
+    let month: u32 = iso[5..7].parse().ok()?;
     let day: u32 = iso[8..10].parse().ok()?;
-    let month_name = MONTHS.get(month.checked_sub(1)?)?;
-    Some(format!("{day} {month_name} {year}"))
+    Some(format!("{day} {} {year}", month_name(month)?))
+}
+
+fn days_to_ymd(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
+    let y = (yoe as i64) + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = (if mp < 10 { mp + 3 } else { mp - 9 }) as u32;
+    (y + i64::from(m <= 2), m, d)
+}
+
+fn format_day_au(days: i64) -> Option<String> {
+    let (year, month, day) = days_to_ymd(days);
+    Some(format!("{day} {} {year}", month_name(month)?))
+}
+
+fn expires_long_matches(expires_iso: &str, expires_long: &str) -> bool {
+    let Some(utc_us) = pytime::datetime_fromisoformat(&expires_iso.replace('Z', "+00:00"))
+        .and_then(|when| when.utc_micros())
+    else {
+        return false;
+    };
+    const DAY_US: i128 = 86_400_000_000;
+    const HOUR_US: i128 = 3_600_000_000;
+    let utc_match = format_day_au(utc_us.div_euclid(DAY_US) as i64)
+        .is_some_and(|d| expires_long == format!("{d} (UTC)"));
+    let aedt_us = utc_us + 11 * HOUR_US;
+    let aedt_match = aedt_us.rem_euclid(DAY_US) == 0
+        && format_day_au((aedt_us.div_euclid(DAY_US) - 1) as i64)
+            .is_some_and(|d| expires_long == format!("{d} (end of day AEDT)"));
+    let aest_us = utc_us + 10 * HOUR_US;
+    let aest_match = aest_us.rem_euclid(DAY_US) == 0
+        && format_day_au((aest_us.div_euclid(DAY_US) - 1) as i64)
+            .is_some_and(|d| expires_long == format!("{d} (end of day AEST)"));
+    utc_match || aedt_match || aest_match
+}
+
+fn has_duplicate_yaml_keys(yaml: &str) -> bool {
+    let mut seen = BTreeSet::new();
+    for line in yaml.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        if let Some((key, _)) = trimmed.split_once(':')
+            && !seen.insert(key.trim().to_owned())
+        {
+            return true;
+        }
+    }
+    false
 }
 
 fn format_fingerprint(compact: &str) -> String {
@@ -1890,7 +1947,7 @@ fn check_triggered_date(
         }
         return None;
     }
-    let val = (trig_vals.len() == 1).then(|| trig_vals[0].to_owned());
+    let val = (trig_vals.len() == 1 && !trig_vals[0].is_empty()).then(|| trig_vals[0].to_owned());
     let ts = val.as_deref().and_then(parse_calendar_date);
     if ts.is_none() {
         failures.push(format!(
@@ -1904,7 +1961,12 @@ fn check_triggered_date(
     val
 }
 
-fn check_canary_expires(body: &str, failures: &mut Vec<String>) -> Option<String> {
+fn check_canary_expires(
+    body: &str,
+    status: &str,
+    stmt_ts: Option<i128>,
+    failures: &mut Vec<String>,
+) -> Option<String> {
     let expires = single_field(body, "Expires");
     match expires.as_deref() {
         None => failures.push(format!(
@@ -1914,13 +1976,44 @@ fn check_canary_expires(body: &str, failures: &mut Vec<String>) -> Option<String
             None => failures.push(format!(
                 "{CANARY_TXT}: Expires must be an RFC 3339 timestamp"
             )),
-            Some(when) if when.utc_micros().is_none() => {
-                failures.push(format!("{CANARY_TXT}: Expires must carry a timezone"));
-            }
-            Some(_) => {}
+            Some(when) => match when.utc_micros() {
+                None => failures.push(format!("{CANARY_TXT}: Expires must carry a timezone")),
+                Some(exp_ts) if status == "alive" && stmt_ts.is_some_and(|s| exp_ts < s) => {
+                    failures.push(format!(
+                        "{CANARY_TXT}: Expires must not precede Statement-Date"
+                    ));
+                }
+                Some(_) => {}
+            },
         },
     }
     expires
+}
+
+fn check_canary_prose_dates(
+    body: &str,
+    status: &str,
+    cov: Option<&str>,
+    stmt: Option<&str>,
+    failures: &mut Vec<String>,
+) {
+    let (Some(c), Some(s)) = (cov, stmt) else {
+        return;
+    };
+    let (Some(c_long), Some(s_long)) = (format_au_long_date(c), format_au_long_date(s)) else {
+        return;
+    };
+    let header = format!("# Attestation ({c} to {s}):");
+    let prose = format!("From {c_long} to {s_long}");
+    if status == "alive" && (!body.contains(&header) || !body.contains(&prose)) {
+        failures.push(format!(
+            "{CANARY_TXT}: alive attestation prose dates must match Coverage-Start and Statement-Date"
+        ));
+    } else if status == "triggered" && body.contains(&prose) {
+        failures.push(format!(
+            "{CANARY_TXT}: triggered canary must remove the positive attestation prose"
+        ));
+    }
 }
 
 fn check_canary_dates(
@@ -1946,8 +2039,9 @@ fn check_canary_dates(
             "{CANARY_TXT}: Coverage-Start must not be after Statement-Date"
         ));
     }
+    check_canary_prose_dates(body, status, cov.as_deref(), stmt.as_deref(), failures);
     let trig = check_triggered_date(body, status, stmt_ts, failures);
-    let expires = check_canary_expires(body, failures);
+    let expires = check_canary_expires(body, status, stmt_ts, failures);
     (cov, stmt, trig, expires)
 }
 
@@ -1984,7 +2078,8 @@ fn check_canary_fields(body: &str, failures: &mut Vec<String>) -> CanaryFields {
             "{CANARY_TXT}: must declare exactly the two canonical URLs"
         ));
     }
-    if field_values(body, "Contact").is_empty() {
+    let contacts = field_values(body, "Contact");
+    if contacts.is_empty() || contacts.iter().any(|v| v.is_empty()) {
         failures.push(format!("{CANARY_TXT}: must name at least one Contact"));
     }
     let (signing_key, scope) = check_canary_required_scalars(body, failures);
@@ -2023,6 +2118,9 @@ fn check_canary_fields(body: &str, failures: &mut Vec<String>) -> CanaryFields {
 }
 
 fn canary_yaml_matches(yaml: &str, fields: &CanaryFields) -> bool {
+    if has_duplicate_yaml_keys(yaml) {
+        return false;
+    }
     let y_trig = yaml_scalar(yaml, "triggered_date").filter(|s| !s.is_empty());
     let y_trig_long = yaml_scalar(yaml, "triggered_date_long").filter(|s| !s.is_empty());
     let trig_ok = if fields.status == "triggered" {
@@ -2035,8 +2133,11 @@ fn canary_yaml_matches(yaml: &str, fields: &CanaryFields) -> bool {
     } else {
         y_trig.is_none() && y_trig_long.is_none()
     };
-    let expires_long_ok = yaml_scalar(yaml, "expires_long")
-        .is_some_and(|s| s.contains("AEDT") || s.contains("AEST") || s.contains("UTC"));
+    let expires_long_ok = fields
+        .expires
+        .as_deref()
+        .zip(yaml_scalar(yaml, "expires_long").as_deref())
+        .is_some_and(|(iso, long)| expires_long_matches(iso, long));
     yaml_scalar(yaml, "status").as_deref() == Some(fields.status.as_str())
         && yaml_scalar(yaml, "scope") == fields.scope
         && yaml_scalar(yaml, "coverage_start") == fields.coverage_start
@@ -2090,7 +2191,7 @@ fn check_canary_source_parity(
     Ok(())
 }
 
-/// Keep the OpenPGP-signed ATO correspondence canary, fallback copy, public key and source metadata valid and aligned.
+/// Structurally validate the ATO correspondence canary endpoints, public key and source metadata parity (cryptographic signature verification runs via GnuPG in canary.test.mjs).
 pub fn check_canary_txt(root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     check_canary_pgp_key(root, &mut failures)?;
