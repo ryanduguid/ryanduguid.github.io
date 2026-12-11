@@ -70,6 +70,8 @@ The 20% FHSS tax and minimum recontribution figures apply conditionally under th
 
 Confirm eligibility, contribution classification, any transitional treatment and the amount to report with the ATO or a registered tax agent. This calculator works the release figures you enter.
 
+Working out what you’ll need upfront? HomeReady Australia’s NSW stamp duty calculator estimates the duty and any first home buyer concessions.
+
 ## Worked example
 
 A first home super saver determination stating $8,500 of concessional contributions, $5,000 of non-concessional contributions and $850 of associated earnings allows a release of up to $14,350. Requesting $14,350 adds the concessional contributions and earnings, $9,350, to assessable income under section 313-20 and gives a tax offset of $2,805 under section 313-25. The calculator above opens on this case.
@@ -93,6 +95,7 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 - First home owner grant calculator
 - Transfer duty calculator
 - Concessional catch-up calculator
+- NSW stamp duty calculator (HomeReady Australia)
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -103,6 +106,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - GN 2024/1, example 6: https://www.ato.gov.au/law/view/print?DocID=GDN%2FGDN20241%2FNAT%2FATO%2F00001
 - First Home Super Saver Tax Act 2017: https://www.legislation.gov.au/C2017A00133/asmade
 - Treasury Laws Amendment (2023 Measures No. 3) Act 2023, Schedule 4, items 28 and 30: https://www.legislation.gov.au/C2023A00075
+- NSW stamp duty calculator: https://homereadyaustralia.com.au/stamp-duty-calculator-nsw.html
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
