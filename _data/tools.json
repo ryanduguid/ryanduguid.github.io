@@ -131,7 +131,8 @@
       "3.8.0": "Apache License 2.0",
       "3.9.0": "Apache License 2.0",
       "3.10.0": "Apache License 2.0",
-      "3.11.0": "Apache License 2.0"
+      "3.11.0": "Apache License 2.0",
+      "3.12.0": "Apache License 2.0"
     }
   },
   "payday-super": {
@@ -174,7 +175,8 @@
     "licences": {
       "0.9.0": "Apache License 2.0",
       "0.10.0": "Apache License 2.0",
-      "0.11.0": "Apache License 2.0"
+      "0.11.0": "Apache License 2.0",
+      "0.12.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {

@@ -20,7 +20,7 @@ For Claude’s web app or quick stateless checks without installing Python, a li
 
 ### Preparation through accounting skills
 
-The released Australian Accounting Skills v0.11.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
+The released Australian Accounting Skills v0.12.0 gives Claude Code workflows for preparing and checking workpapers. The subcontract ledger guide covers progress claims, retentions and WIP preparation.
 
 Skills are instructions used by the agent. They do not disable the agent’s other tools or enforce its permissions. Review the agent’s file, command and external-service access separately.
 
@@ -83,7 +83,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 - v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - aus-accounting-connector/v0.1.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0
 - released v0.14.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/README.md#client-integration
-- Australian Accounting Skills v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
+- Australian Accounting Skills v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - fictional MCP demonstration: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example

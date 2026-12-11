@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/ozzit/functions/financial/
 
-> Parameters and worked examples for 82 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.
+> Parameters and worked examples for 84 Ozzit Financial Excel LAMBDA functions: amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases.
 
 # Ozzit Financial functions
 
-The 82 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
+The 84 Financial formulas cover amortisation, depreciation, corkscrews, IRR, rolling sums, GST and AASB 16 leases. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.11.0. Read from the released Financial formula source, which the workbook compiles.
+Release v3.12.0. Read from the released Financial formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -16,9 +16,9 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.11.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.12.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
-## All 82 functions
+## All 84 functions
 
 - oz.AboutFinancialλ
 - oz.Corkscrewλ
@@ -85,6 +85,8 @@ The text below is the help each function carries in the v3.11.0 workbook. The wo
 - oz.FBTCarCostλ
 - oz.RedundancyTaxFreeλ
 - oz.ETPTaxλ
+- oz.FBTMealSplitλ
+- oz.FBTMealActualλ
 - oz.MarginSchemeGSTλ
 - oz.Div7AMinRepaymentλ
 - oz.Div7AScheduleλ
@@ -1115,6 +1117,8 @@ oz.PrimeCostλ(Cost, Life)
 
 Straight-line depreciation schedule for one asset or asset class, in whole years. A modelling schedule, not a tax calculation.
 
+Straight-line depreciation schedule for one asset or class, in whole years. A modelling schedule, not a tax calculation.
+
 Parameters:
 
 Cost (required)
@@ -2102,6 +2106,78 @@ The workbook help shows 260000; 40000; 57000.
 
 Part of this function’s help text is not reproduced here. Read it in the released source.
 
+### oz.FBTMealSplitλ
+
+oz.FBTMealSplitλ(Expense, ExpenseGST)
+
+Meal entertainment under the 50/50 split method: the FBT taxable value, the amount with no income tax deduction and the GST credit lost, FBTAA s 37BA, ITAA 1936 s 51AEA, GST Act s 69-5(3A), unrounded
+
+Meal entertainment under the 50/50 split method: FBT taxable value, non-deductible amount and GST credit lost.
+
+Note: Use the 50/50 election for an FBT year in which a meal entertainment fringe benefit arose. Include qualifying purchased meal entertainment for everyone, including clients and qualifying seminar meals. Use GST-inclusive expenditure and the GST otherwise creditable to the employer. Include GST-free costs with zero GST. Use this comparison only where the employer receives no employee or associate contributions. The three separate outputs are half the spending as FBT taxable value before gross-up, half as GST-inclusive spending denied by the entertainment rules and half the otherwise available GST credit lost. Do not add the last two amounts. The minor benefits exemption does not apply to the elected pool. Handle GST timing adjustments separately. Salary packaging, tax-exempt body entertainment, facility leasing and the register method are outside this calculation.
+
+Parameters:
+
+Expense (required)
+
+The total expenses of the FBT year on meal entertainment, GST included, one number from 0 to under 10,000,000,000,000.
+
+ExpenseGST (required)
+
+Otherwise creditable GST in Expense, one number from 0 to Expense.
+
+```
+=oz.FBTMealSplitλ(5500, 500)
+```
+
+The workbook help shows 2750; 2750; 250.
+
+```
+=oz.FBTMealSplitλ(9900, 900)
+```
+
+The workbook help shows 4950; 4950; 450.
+
+### oz.FBTMealActualλ
+
+oz.FBTMealActualλ(FBTExpense, FBTGST, OtherExpense, OtherGST)
+
+Meal entertainment on actual cost: the FBT taxable value, the amount with no income tax deduction and the GST credit lost, ITAA 1997 ss 32-5 and 32-20, GST Act s 69-5(3)(f), unrounded
+
+Meal entertainment on actual cost: FBT taxable value, non-deductible amount and GST credit lost.
+
+Note: Use actual cost for purchased business meals where there is no Division 9A election or employee or associate contribution. The employer could otherwise deduct the cost and claim any GST entered. Enter the GST-inclusive cost of taxable employee or associate benefits in FBTExpense only when cost equals taxable value. OtherExpense is only spending denied a deduction by the entertainment rules. Keep independently deductible non-FBT meals outside both buckets. Enter zero GST on GST-free costs. FBTGST is checked against FBTExpense. Only OtherGST is lost. Outputs are taxable value before gross-up, GST-inclusive spending denied by the entertainment rules and otherwise available GST credit lost. Do not add the last two amounts. Handle GST timing adjustments separately. Salary packaging, tax-exempt body entertainment, facility leasing and the register method are outside this calculation.
+
+Parameters:
+
+FBTExpense (required)
+
+The cost, GST included, of meal entertainment that is a fringe benefit, one number from 0 to under 10,000,000,000,000.
+
+FBTGST (required)
+
+Otherwise creditable GST in FBTExpense, one number from 0 to FBTExpense.
+
+OtherExpense (required)
+
+GST-inclusive spending denied a deduction by Division 32, one number from 0 to under 10,000,000,000,000.
+
+OtherGST (required)
+
+Otherwise creditable GST in OtherExpense, one number from 0 to OtherExpense.
+
+```
+=oz.FBTMealActualλ(5500, 500, 4400, 400)
+```
+
+The workbook help shows 5500; 4400; 400.
+
+```
+=oz.FBTMealActualλ(0, 0, 1100, 100)
+```
+
+The workbook help shows 0; 1100; 100.
+
 ### oz.MarginSchemeGSTλ
 
 oz.MarginSchemeGSTλ(Consideration, MarginBase)
@@ -2673,7 +2749,7 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 
 ## Links
 
-- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.11.0/src/Financial.txt
+- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.12.0/src/Financial.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
@@ -2741,6 +2817,8 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 - oz.FBTCarCost λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-fbtcarcost
 - oz.RedundancyTaxFree λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-redundancytaxfree
 - oz.ETPTax λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-etptax
+- oz.FBTMealSplit λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-fbtmealsplit
+- oz.FBTMealActual λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-fbtmealactual
 - oz.MarginSchemeGST λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-marginschemegst
 - oz.Div7AMinRepayment λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aminrepayment
 - oz.Div7ASchedule λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-div7aschedule

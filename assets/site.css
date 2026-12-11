@@ -4403,3 +4403,63 @@ button.site-nav-toggle:focus-visible {
     padding-block: var(--space-2);
   }
 }
+
+.canary-art {
+  margin: var(--space-4) 0;
+}
+
+.canary-art__frame {
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  container-type: inline-size;
+}
+
+.canary-art__frame pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.42rem, calc(100cqi / 36), 0.875rem);
+  line-height: 1.15;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.canary-art figcaption {
+  margin-top: var(--space-2);
+  color: var(--colour-ink-soft);
+  font-size: var(--text-small);
+}
+
+.canary-status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.canary-status--alive {
+  background: var(--colour-pass);
+  color: var(--colour-on-stamp);
+}
+
+.canary-status--triggered {
+  background: var(--colour-stamp);
+  color: var(--colour-on-stamp);
+}
+
+@media print {
+  .canary-art__frame pre {
+    color: var(--colour-print-ink);
+    white-space: pre;
+  }
+}

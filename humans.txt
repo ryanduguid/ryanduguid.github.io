@@ -8,7 +8,7 @@ Source: https://github.com/ryanduguid/ryanduguid.github.io
 
 /* SITE */
 
-Last update: 2026-11-16
+Last update: 2026-12-11
 Language: Australian English
 Build: Jekyll static files, hosted on GitHub Pages and delivered through Cloudflare
 Scripts: the site's own modules only; no analytics script is delivered (https://duguid.com.au/privacy/)
@@ -20,3 +20,5 @@ Design record: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/DESI
 /* FOR MACHINES */
 
 Index: https://duguid.com.au/llms.txt
+Canary: https://duguid.com.au/.well-known/canary.txt
+Canary page: https://duguid.com.au/canary/
