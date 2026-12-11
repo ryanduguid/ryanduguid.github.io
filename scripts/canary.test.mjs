@@ -160,6 +160,14 @@ function assertSignedBodyCardinalityAndProse(body, meta) {
   }
 }
 
+function visibleText(markup) {
+  return markup
+    .split(/[<>]/)
+    .filter((_, idx) => idx % 2 === 0)
+    .join('')
+    .replace(/\s+/g, ' ');
+}
+
 function assertRenderedCanaryPage(renderedPage, meta) {
   assert.doesNotMatch(renderedPage, /\{%/, 'rendered /canary/ page must not leak raw Liquid tags');
   const alive = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt')).trim());
@@ -178,13 +186,9 @@ function assertRenderedCanaryPage(renderedPage, meta) {
     statementMarkup.matchAll(/<time\s+datetime="([^"]+)">([^<]+)<\/time>/g),
     (m) => `${m[1]}=${m[2]}`,
   );
-  const statementText = statementMarkup
-    .split(/[<>]/)
-    .filter((_, idx) => idx % 2 === 0)
-    .join('')
-    .replace(/\s+/g, ' ');
+  const statementText = visibleText(statementMarkup);
   const statementLower = statementText.toLowerCase();
-  const pageLower = renderedPage.toLowerCase();
+  const pageLower = visibleText(renderedPage).toLowerCase();
 
   if (status === 'alive') {
     const covIso = meta.get('coverage_start');
@@ -449,6 +453,10 @@ test('alive and triggered state paths render independently and reject contradict
   if (pageText.startsWith('---')) {
     const aliveMeta = new Map(meta);
     aliveMeta.set('status', 'alive');
+    aliveMeta.set('coverage_start', '2026-08-30');
+    aliveMeta.set('coverage_start_long', '30 August 2026');
+    aliveMeta.set('statement_date', '2026-12-11');
+    aliveMeta.set('statement_date_long', '11 December 2026');
     aliveMeta.set('triggered_date', '');
     aliveMeta.set('triggered_date_long', '');
 
@@ -484,6 +492,11 @@ test('alive and triggered state paths render independently and reject contradict
 
     const leakedPositiveOutsideStatement = `${renderedTriggered}\n${POSITIVE_ATTESTATION_PHRASE}\n`;
     assert.throws(() => assertRenderedCanaryPage(leakedPositiveOutsideStatement, triggeredMeta), /omit positive attestation everywhere/);
+
+    const lt = String.fromCharCode(60);
+    const gt = String.fromCharCode(62);
+    const leakedPositiveWithInlineTag = `${renderedTriggered}\n${POSITIVE_ATTESTATION_PHRASE.replace('written', `${lt}em${gt}written${lt}/em${gt}`)}\n`;
+    assert.throws(() => assertRenderedCanaryPage(leakedPositiveWithInlineTag, triggeredMeta), /omit positive attestation everywhere/);
   } else {
     const contradictory = meta.get('status') === 'alive'
       ? pageText.replace(meta.get('coverage_start_long'), '1 January 1999')
