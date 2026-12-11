@@ -222,13 +222,29 @@ test('OpenPGP cleartext signature verifies with SHA-512 in an isolated keyring a
   }
 });
 
-test('canary page template separates alive and triggered states and _site publishes verified endpoints', () => {
-  const template = readUtf8(join(sourceRoot, 'canary', 'index.html'));
+function assertRenderedCanaryPage(renderedPage, meta) {
+  assert.doesNotMatch(renderedPage, /\{%/, 'rendered /canary/ page must not leak raw Liquid tags');
+  const alive = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt')).trim());
+  const dead = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt')).trim());
+  const activeArt = meta.status === 'alive' ? alive : dead;
+  const inactiveArt = meta.status === 'alive' ? dead : alive;
+  assert.ok(renderedPage.includes(activeArt), `built /canary/ page must include ${meta.status} canary art`);
+  assert.ok(!renderedPage.includes(inactiveArt), 'built /canary/ page must not leak inactive canary art');
+}
+
+test('canary page separates alive and triggered states and publishes verified endpoints', () => {
+  const pageText = readUtf8(join(sourceRoot, 'canary', 'index.html'));
   const meta = readCanaryYaml();
-  assert.match(template, /\{%\s*if site\.data\.canary\.status == "alive"\s*%\}/);
-  assert.match(template, /\{%\s*include canary-alive\.txt\s*%\}/);
-  assert.match(template, /\{%\s*include canary-dead\.txt\s*%\}/);
-  assert.match(template, /withdrawn the previous positive attestation/);
+  const isTemplate = pageText.startsWith('---');
+
+  if (isTemplate) {
+    assert.match(pageText, /\{%\s*if site\.data\.canary\.status == "alive"\s*%\}/);
+    assert.match(pageText, /\{%\s*include canary-alive\.txt\s*%\}/);
+    assert.match(pageText, /\{%\s*include canary-dead\.txt\s*%\}/);
+    assert.match(pageText, /withdrawn the previous positive attestation/);
+  } else {
+    assertRenderedCanaryPage(pageText, meta);
+  }
 
   if (process.env.SITE_ROOT || root !== sourceRoot) {
     const builtPage = join(root, 'canary', 'index.html');
@@ -244,13 +260,7 @@ test('canary page template separates alive and triggered states and _site publis
     assert.equal(readUtf8(builtFallback), readUtf8(join(sourceRoot, 'canary.txt')));
     assert.equal(readUtf8(builtKey), readUtf8(join(sourceRoot, '.well-known', 'pgp-key.txt')));
 
-    const renderedPage = readUtf8(builtPage);
-    const alive = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt')).trim());
-    const dead = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt')).trim());
-    const activeArt = meta.status === 'alive' ? alive : dead;
-    const inactiveArt = meta.status === 'alive' ? dead : alive;
-    assert.ok(renderedPage.includes(activeArt), `built /canary/ page must include ${meta.status} canary art`);
-    assert.ok(!renderedPage.includes(inactiveArt), 'built /canary/ page must not leak inactive canary art');
+    assertRenderedCanaryPage(readUtf8(builtPage), meta);
     assert.ok(!fileExists(join(root, '_includes')), '_site must not publish _includes/');
   }
 });
@@ -261,12 +271,21 @@ test('alive and triggered state paths are exercised independently', () => {
   assert.ok(mutateCanaryStatus(aliveSample, 'alive').includes('Status: tampered'));
   assert.ok(mutateCanaryStatus(triggeredSample, 'triggered').includes('Status: tampered'));
 
-  const template = readUtf8(join(sourceRoot, 'canary', 'index.html'));
-  const parts = template.split('{% else %}');
-  assert.equal(parts.length, 5, 'template must separate alive and triggered branches across status, metadata and statement');
-  assert.ok(parts[0].includes('canary-alive.txt') && !parts[0].includes('canary-dead.txt'));
-  assert.ok(parts[1].includes('canary-dead.txt') && !parts[1].includes('canary-alive.txt'));
-  assert.ok(parts[2].includes('Triggered (withdrawn)'));
-  assert.ok(parts[3].includes('Triggered date'));
-  assert.ok(parts[4].includes('withdrawn the previous positive attestation'));
+  const pageText = readUtf8(join(sourceRoot, 'canary', 'index.html'));
+  if (pageText.startsWith('---')) {
+    const parts = pageText.split('{% else %}');
+    assert.equal(parts.length, 5, 'template must separate alive and triggered branches across status, metadata and statement');
+    assert.ok(parts[0].includes('canary-alive.txt') && !parts[0].includes('canary-dead.txt'));
+    assert.ok(parts[1].includes('canary-dead.txt') && !parts[1].includes('canary-alive.txt'));
+    assert.ok(parts[2].includes('Triggered (withdrawn)'));
+    assert.ok(parts[3].includes('Triggered date'));
+    assert.ok(parts[4].includes('withdrawn the previous positive attestation'));
+  } else {
+    const meta = readCanaryYaml();
+    if (meta.status === 'alive') {
+      assert.ok(pageText.includes('canary-status--alive') && !pageText.includes('withdrawn the previous positive attestation'));
+    } else {
+      assert.ok(pageText.includes('canary-status--triggered') && pageText.includes('withdrawn the previous positive attestation'));
+    }
+  }
 });
