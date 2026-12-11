@@ -42,7 +42,7 @@ Business calculators
 
 Ozzit LAMBDA functions
 
-183
+185
 
 Accounting questions
 
@@ -98,7 +98,7 @@ Read my background and credentials, then check the releases, source reviews and 
 ### Start at your practice pace
 
 1. Browser · no install Zero-install calculators: Run 106 business and 25 individual calculators locally in your browser. Business calculators Individual tax
-2. Excel and skills · desktop Desktop workbooks and workflows: Add 183 native LAMBDA functions in Excel or copy released ledger skills. Ozzit Ledger skills
+2. Excel and skills · desktop Desktop workbooks and workflows: Add 185 native LAMBDA functions in Excel or copy released ledger skills. Ozzit Ledger skills
 3. Local MCP and review gate · practice Repeatable practice controls: Run deterministic BAS checks, close controls and local MCP tools. MCP setup Review gate
 
 ## Contributions to other projects
@@ -116,9 +116,9 @@ Browse reproducible evaluations Set up AI tools
 
 ### Latest tool releases
 
-- Subcontractor ledger skills for construction and mining v0.11.0 10 December 2026
+- Subcontractor ledger skills for construction and mining v0.12.0 11 December 2026
+- Ozzit v3.12.0 10 December 2026
 - Monthly Close Controls v1.5.1 10 December 2026
-- Workpaper Review Gate v1.2.1 8 December 2026
 
 ### Four-step adoption ladder
 
