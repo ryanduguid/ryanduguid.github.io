@@ -174,12 +174,17 @@ function assertRenderedCanaryPage(renderedPage, meta) {
   const statementMatch = /<section id="statement">([\s\S]*?)<\/section>/.exec(renderedPage);
   assert.ok(statementMatch, 'rendered /canary/ page must contain #statement section');
   const statementMarkup = statementMatch[1];
+  const statementTimePairs = Array.from(
+    statementMarkup.matchAll(/<time\s+datetime="([^"]+)">([^<]+)<\/time>/g),
+    (m) => `${m[1]}=${m[2]}`,
+  );
   const statementText = statementMarkup
     .split(/[<>]/)
     .filter((_, idx) => idx % 2 === 0)
     .join('')
     .replace(/\s+/g, ' ');
   const statementLower = statementText.toLowerCase();
+  const pageLower = renderedPage.toLowerCase();
 
   if (status === 'alive') {
     const covIso = meta.get('coverage_start');
@@ -190,8 +195,14 @@ function assertRenderedCanaryPage(renderedPage, meta) {
     assert.match(renderedPage, /Last signed status<\/th><td>Alive<\/td>/, 'alive page table must display Alive status');
     assert.ok(renderedPage.includes(meta.get('expires')), 'alive page must display exact Expires UTC timestamp');
     assert.ok(renderedPage.includes(meta.get('expires_long')), 'alive page must display formatted Expires date');
-    assert.ok(statementMarkup.includes(`datetime="${covIso}"`), 'statement must carry Coverage-Start datetime attribute');
-    assert.ok(statementMarkup.includes(`datetime="${stmtIso}"`), 'statement must carry Statement-Date datetime attribute');
+    assert.ok(
+      statementTimePairs.includes(`${covIso}=${covLong}`),
+      'statement Coverage-Start datetime attribute must match its visible text',
+    );
+    assert.ok(
+      statementTimePairs.includes(`${stmtIso}=${stmtLong}`),
+      'statement Statement-Date datetime attribute must match its visible text',
+    );
     assert.ok(
       statementText.includes(`From ${covLong} to ${stmtLong}, to the best of my knowledge`),
       'statement attestation dates must match signed Coverage-Start and Statement-Date',
@@ -199,19 +210,22 @@ function assertRenderedCanaryPage(renderedPage, meta) {
     assert.ok(statementLower.includes(POSITIVE_ATTESTATION_PHRASE), 'alive statement must include positive attestation');
     assert.ok(!renderedPage.includes('canary-status--triggered'), 'alive page must not display triggered badge');
     assert.ok(!renderedPage.includes('Triggered (withdrawn)'), 'alive page must not display triggered table status');
-    assert.ok(!statementLower.includes(WITHDRAWAL_PHRASE), 'alive statement must not display withdrawal text');
+    assert.ok(!pageLower.includes(WITHDRAWAL_PHRASE), 'alive page must not display withdrawal text');
   } else {
     const trigIso = meta.get('triggered_date');
     const trigLong = meta.get('triggered_date_long');
     assert.ok(renderedPage.includes('canary-status--triggered'), 'triggered page must display triggered badge');
     assert.ok(renderedPage.includes('Triggered (withdrawn)'), 'triggered page table must display Triggered status');
-    assert.ok(statementMarkup.includes(`datetime="${trigIso}"`), 'withdrawal statement must carry Triggered-Date datetime');
+    assert.ok(
+      statementTimePairs.includes(`${trigIso}=${trigLong}`),
+      'withdrawal Triggered-Date datetime attribute must match its visible text',
+    );
     assert.ok(
       statementText.includes(`withdrawn the previous positive attestation on ${trigLong}`),
       'withdrawal statement must display formatted Triggered-Date',
     );
     assert.ok(!renderedPage.includes('canary-status--alive'), 'triggered page must not display alive badge');
-    assert.ok(!statementLower.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered statement must omit positive attestation');
+    assert.ok(!pageLower.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered page must omit positive attestation everywhere');
   }
 }
 
@@ -305,7 +319,25 @@ test('canary.txt endpoints are byte-identical, strictly enveloped and match _dat
   const trigMeta = new Map(meta);
   trigMeta.set('status', 'triggered');
   trigMeta.set('triggered_date', '2026-12-12');
-  const staleWrappedTriggeredBody = `${body.replace('Status: alive', 'Status: triggered\nTriggered-Date: 2026-12-12')}`;
+  const staleWrappedTriggeredBody = [
+    '# Attestation (2020-01-01 to 2020-02-01):',
+    '# From 1 January 2020 to 1 February 2020, I have not received any',
+    '# ATO-initiated written or oral',
+    '# communication.',
+    'Canonical: https://duguid.com.au/.well-known/canary.txt',
+    'Canonical: https://duguid.com.au/canary.txt',
+    'Contact: mailto:ryan@duguid.com.au',
+    'Signing-Key: https://duguid.com.au/.well-known/pgp-key.txt',
+    `Signing-Fingerprint: openpgp4fpr:${EXPECTED_FPR}`,
+    'Expires: 2027-03-11T13:00:00.000Z',
+    'Policy: https://duguid.com.au/canary/',
+    'Preferred-Languages: en',
+    'Status: triggered',
+    'Scope: ato-initiated-correspondence',
+    'Coverage-Start: 2026-08-30',
+    'Statement-Date: 2026-12-11',
+    'Triggered-Date: 2026-12-12',
+  ].join('\n');
   assert.throws(
     () => assertSignedBodyCardinalityAndProse(staleWrappedTriggeredBody, trigMeta),
     /must remove positive attestation/,
@@ -440,6 +472,18 @@ test('alive and triggered state paths render independently and reject contradict
         .replace(aliveMeta.get('coverage_start_long'), '1 January 1999'),
     );
     assert.throws(() => assertRenderedCanaryPage(wrongStatementDates, aliveMeta), /statement|Coverage-Start/);
+
+    const swappedDatetimeAttrs = renderedAlive.replace(
+      /<section id="statement">([\s\S]*?)<\/section>/,
+      (sec) => sec
+        .replace(`datetime="${aliveMeta.get('coverage_start')}"`, 'datetime="__SWAP__"')
+        .replace(`datetime="${aliveMeta.get('statement_date')}"`, `datetime="${aliveMeta.get('coverage_start')}"`)
+        .replace('datetime="__SWAP__"', `datetime="${aliveMeta.get('statement_date')}"`),
+    );
+    assert.throws(() => assertRenderedCanaryPage(swappedDatetimeAttrs, aliveMeta), /datetime attribute must match/);
+
+    const leakedPositiveOutsideStatement = `${renderedTriggered}\n${POSITIVE_ATTESTATION_PHRASE}\n`;
+    assert.throws(() => assertRenderedCanaryPage(leakedPositiveOutsideStatement, triggeredMeta), /omit positive attestation everywhere/);
   } else {
     const contradictory = meta.get('status') === 'alive'
       ? pageText.replace(meta.get('coverage_start_long'), '1 January 1999')
