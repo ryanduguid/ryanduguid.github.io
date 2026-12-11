@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 const sourceRoot = resolve(import.meta.dirname, '..');
 const root = resolve(process.env.SITE_ROOT || process.cwd());
 const EXPECTED_FPR = 'F4021E4B0F82127A15D41CA5110A2F92B7E132B0';
-const POSITIVE_ATTESTATION_PHRASE = 'have not received any ATO-initiated written or oral communication';
+const POSITIVE_ATTESTATION_PHRASE = 'have not received any ato-initiated written or oral communication';
 const WITHDRAWAL_PHRASE = 'withdrawn the previous positive attestation';
 
 function readUtf8(filePath) {
@@ -72,15 +72,15 @@ function extractSignedBody(raw) {
 }
 
 function parseCanaryYaml(yamlText) {
-  const fields = {};
+  const fields = new Map();
   for (const line of yamlText.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
-    const match = /^([a-z_]+):\s*(.*)$/.exec(trimmed);
-    if (!match) continue;
+    const match = /^([a-z_]+):\s*(.*)$/.exec(line);
+    assert.ok(match, `unsupported YAML syntax in _data/canary.yml: ${line}`);
     const key = match[1];
-    assert.ok(!(key in fields), `duplicate YAML key in _data/canary.yml: ${key}`);
-    fields[key] = match[2].trim().replace(/^["']|["']$/g, '');
+    assert.ok(!fields.has(key), `duplicate YAML key in _data/canary.yml: ${key}`);
+    fields.set(key, match[2].trim().replace(/^["']|["']$/g, ''));
   }
   return fields;
 }
@@ -95,6 +95,16 @@ function hasFieldLine(body, line) {
 
 function countFieldLines(body, prefix) {
   return body.split(/\r?\n/).filter((line) => line.startsWith(prefix)).length;
+}
+
+function normaliseCommentProse(body) {
+  return body
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('#'))
+    .map((line) => line.slice(1).trim())
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ');
 }
 
 function escapeHtml(text) {
@@ -129,20 +139,24 @@ function assertSignedBodyCardinalityAndProse(body, meta) {
   for (const prefix of singlePrefixes) {
     assert.equal(countFieldLines(body, prefix), 1, `signed body must carry exactly one ${prefix} field`);
   }
-  const expectedTrigCount = meta.status === 'triggered' ? 1 : 0;
+  const status = meta.get('status');
+  const expectedTrigCount = status === 'triggered' ? 1 : 0;
   assert.equal(countFieldLines(body, 'Triggered-Date:'), expectedTrigCount, 'Triggered-Date cardinality mismatch');
 
-  if (meta.status === 'alive') {
+  const prose = normaliseCommentProse(body);
+  const proseLower = prose.toLowerCase();
+  if (status === 'alive') {
     assert.ok(
-      body.includes(`# Attestation (${meta.coverage_start} to ${meta.statement_date}):`),
+      prose.includes(`Attestation (${meta.get('coverage_start')} to ${meta.get('statement_date')}):`),
       'alive signed prose header dates must match Coverage-Start and Statement-Date',
     );
     assert.ok(
-      body.includes(`From ${meta.coverage_start_long} to ${meta.statement_date_long}`),
+      prose.includes(`From ${meta.get('coverage_start_long')} to ${meta.get('statement_date_long')}`),
       'alive signed prose long dates must match YAML metadata',
     );
+    assert.ok(proseLower.includes(POSITIVE_ATTESTATION_PHRASE), 'alive signed prose must carry positive attestation');
   } else {
-    assert.ok(!body.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered signed body must remove positive attestation');
+    assert.ok(!proseLower.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered signed body must remove positive attestation');
   }
 }
 
@@ -150,31 +164,50 @@ function assertRenderedCanaryPage(renderedPage, meta) {
   assert.doesNotMatch(renderedPage, /\{%/, 'rendered /canary/ page must not leak raw Liquid tags');
   const alive = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-alive.txt')).trim());
   const dead = escapeHtml(readUtf8(join(sourceRoot, '_includes', 'canary-dead.txt')).trim());
-  const activeArt = meta.status === 'alive' ? alive : dead;
-  const inactiveArt = meta.status === 'alive' ? dead : alive;
-  assert.ok(renderedPage.includes(activeArt), `rendered /canary/ page must include ${meta.status} canary art`);
+  const status = meta.get('status');
+  const activeArt = status === 'alive' ? alive : dead;
+  const inactiveArt = status === 'alive' ? dead : alive;
+  assert.ok(renderedPage.includes(activeArt), `rendered /canary/ page must include ${status} canary art`);
   assert.ok(!renderedPage.includes(inactiveArt), 'rendered /canary/ page must not leak inactive canary art');
-  assert.ok(renderedPage.includes(meta.signing_fingerprint), 'rendered /canary/ page must display signing fingerprint');
-  assert.ok(renderedPage.includes(meta.coverage_start_long), 'rendered /canary/ page must display coverage start date');
-  assert.ok(renderedPage.includes(meta.statement_date_long), 'rendered /canary/ page must display statement date');
+  assert.ok(renderedPage.includes(meta.get('signing_fingerprint')), 'rendered /canary/ page must display signing fingerprint');
 
-  if (meta.status === 'alive') {
+  const statementMatch = /<section id="statement">([\s\S]*?)<\/section>/.exec(renderedPage);
+  assert.ok(statementMatch, 'rendered /canary/ page must contain #statement section');
+  const statementMarkup = statementMatch[1];
+  const statementText = statementMarkup.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  const statementLower = statementText.toLowerCase();
+
+  if (status === 'alive') {
+    const covIso = meta.get('coverage_start');
+    const covLong = meta.get('coverage_start_long');
+    const stmtIso = meta.get('statement_date');
+    const stmtLong = meta.get('statement_date_long');
     assert.ok(renderedPage.includes('canary-status--alive'), 'alive page must display alive status badge');
-    assert.ok(renderedPage.includes('<td>Alive</td>'), 'alive page table must display Alive status');
-    assert.ok(renderedPage.includes(meta.expires), 'alive page must display exact Expires UTC timestamp');
-    assert.ok(renderedPage.includes(meta.expires_long), 'alive page must display formatted Expires date');
-    assert.ok(renderedPage.includes(POSITIVE_ATTESTATION_PHRASE), 'alive page must include positive attestation');
+    assert.match(renderedPage, /Last signed status<\/th><td>Alive<\/td>/, 'alive page table must display Alive status');
+    assert.ok(renderedPage.includes(meta.get('expires')), 'alive page must display exact Expires UTC timestamp');
+    assert.ok(renderedPage.includes(meta.get('expires_long')), 'alive page must display formatted Expires date');
+    assert.ok(statementMarkup.includes(`datetime="${covIso}"`), 'statement must carry Coverage-Start datetime attribute');
+    assert.ok(statementMarkup.includes(`datetime="${stmtIso}"`), 'statement must carry Statement-Date datetime attribute');
+    assert.ok(
+      statementText.includes(`From ${covLong} to ${stmtLong}, to the best of my knowledge`),
+      'statement attestation dates must match signed Coverage-Start and Statement-Date',
+    );
+    assert.ok(statementLower.includes(POSITIVE_ATTESTATION_PHRASE), 'alive statement must include positive attestation');
     assert.ok(!renderedPage.includes('canary-status--triggered'), 'alive page must not display triggered badge');
     assert.ok(!renderedPage.includes('Triggered (withdrawn)'), 'alive page must not display triggered table status');
-    assert.ok(!renderedPage.includes(WITHDRAWAL_PHRASE), 'alive page must not display withdrawal statement');
+    assert.ok(!statementLower.includes(WITHDRAWAL_PHRASE), 'alive statement must not display withdrawal text');
   } else {
+    const trigIso = meta.get('triggered_date');
+    const trigLong = meta.get('triggered_date_long');
     assert.ok(renderedPage.includes('canary-status--triggered'), 'triggered page must display triggered badge');
     assert.ok(renderedPage.includes('Triggered (withdrawn)'), 'triggered page table must display Triggered status');
-    assert.ok(renderedPage.includes(meta.triggered_date), 'triggered page must display ISO Triggered-Date');
-    assert.ok(renderedPage.includes(meta.triggered_date_long), 'triggered page must display formatted Triggered-Date');
-    assert.ok(renderedPage.includes(WITHDRAWAL_PHRASE), 'triggered page must display withdrawal statement');
+    assert.ok(statementMarkup.includes(`datetime="${trigIso}"`), 'withdrawal statement must carry Triggered-Date datetime');
+    assert.ok(
+      statementText.includes(`withdrawn the previous positive attestation on ${trigLong}`),
+      'withdrawal statement must display formatted Triggered-Date',
+    );
     assert.ok(!renderedPage.includes('canary-status--alive'), 'triggered page must not display alive badge');
-    assert.ok(!renderedPage.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered page must omit positive attestation');
+    assert.ok(!statementLower.includes(POSITIVE_ATTESTATION_PHRASE), 'triggered statement must omit positive attestation');
   }
 }
 
@@ -186,7 +219,7 @@ function renderCanaryTemplate(template, meta) {
   out = out.replace(/\{%\s*include site-footer\.html\s*%\}/g, '');
   out = out.replace(
     /\{%\s*if site\.data\.canary\.status == "alive"\s*%\}([\s\S]*?)\{%\s*else\s*%\}([\s\S]*?)\{%\s*endif\s*%\}/g,
-    (_, aliveBlock, triggeredBlock) => (meta.status === 'alive' ? aliveBlock : triggeredBlock),
+    (_, aliveBlock, triggeredBlock) => (meta.get('status') === 'alive' ? aliveBlock : triggeredBlock),
   );
   out = out.replace(
     /\{%\s*capture canary_art\s*%\}\{%\s*include canary-alive\.txt\s*%\}\{%\s*endcapture\s*%\}\{\{\s*canary_art \| escape\s*\}\}/g,
@@ -196,7 +229,7 @@ function renderCanaryTemplate(template, meta) {
     /\{%\s*capture canary_art\s*%\}\{%\s*include canary-dead\.txt\s*%\}\{%\s*endcapture\s*%\}\{\{\s*canary_art \| escape\s*\}\}/g,
     () => escapeHtml(deadArt),
   );
-  out = out.replace(/\{\{\s*site\.data\.canary\.([a-z_]+)\s*\}\}/g, (_, key) => meta[key] ?? '');
+  out = out.replace(/\{\{\s*site\.data\.canary\.([a-z_]+)\s*\}\}/g, (_, key) => meta.get(key) ?? '');
   return out;
 }
 
@@ -227,23 +260,24 @@ test('canary.txt endpoints are byte-identical, strictly enveloped and match _dat
   assert.doesNotMatch(pubKey, /PRIVATE KEY/);
 
   const body = extractSignedBody(primary);
-  assert.ok(meta.status === 'alive' || meta.status === 'triggered');
-  assert.equal(meta.signing_fingerprint_compact, EXPECTED_FPR);
+  const status = meta.get('status');
+  assert.ok(status === 'alive' || status === 'triggered');
+  assert.equal(meta.get('signing_fingerprint_compact'), EXPECTED_FPR);
   assertSignedBodyCardinalityAndProse(body, meta);
-  assert.ok(hasFieldLine(body, `Status: ${meta.status}`), 'signed Status mismatch');
-  assert.ok(hasFieldLine(body, `Scope: ${meta.scope}`), 'signed Scope mismatch');
-  assert.ok(hasFieldLine(body, `Coverage-Start: ${meta.coverage_start}`), 'signed Coverage-Start mismatch');
-  assert.ok(hasFieldLine(body, `Statement-Date: ${meta.statement_date}`), 'signed Statement-Date mismatch');
-  assert.ok(hasFieldLine(body, `Expires: ${meta.expires}`), 'signed Expires mismatch');
+  assert.ok(hasFieldLine(body, `Status: ${status}`), 'signed Status mismatch');
+  assert.ok(hasFieldLine(body, `Scope: ${meta.get('scope')}`), 'signed Scope mismatch');
+  assert.ok(hasFieldLine(body, `Coverage-Start: ${meta.get('coverage_start')}`), 'signed Coverage-Start mismatch');
+  assert.ok(hasFieldLine(body, `Statement-Date: ${meta.get('statement_date')}`), 'signed Statement-Date mismatch');
+  assert.ok(hasFieldLine(body, `Expires: ${meta.get('expires')}`), 'signed Expires mismatch');
   assert.ok(
-    hasFieldLine(body, `Signing-Fingerprint: openpgp4fpr:${meta.signing_fingerprint_compact}`),
+    hasFieldLine(body, `Signing-Fingerprint: openpgp4fpr:${meta.get('signing_fingerprint_compact')}`),
     'signed Signing-Fingerprint mismatch',
   );
-  if (meta.status === 'triggered') {
-    assert.ok(hasFieldLine(body, `Triggered-Date: ${meta.triggered_date}`), 'signed Triggered-Date mismatch');
+  if (status === 'triggered') {
+    assert.ok(hasFieldLine(body, `Triggered-Date: ${meta.get('triggered_date')}`), 'signed Triggered-Date mismatch');
   }
 
-  // Negative envelope and YAML fixtures.
+  // Negative envelope, YAML and stale wrapped attestation fixtures.
   assert.throws(() => extractSignedBody(`Status: tampered\n${primary}`), /must start with OpenPGP cleartext header/);
   assert.throws(
     () => extractSignedBody(primary.replace('Hash: SHA512\n', 'Hash: SHA512\nHash: SHA256\n')),
@@ -262,6 +296,16 @@ test('canary.txt endpoints are byte-identical, strictly enveloped and match _dat
     /trailing unsigned text/,
   );
   assert.throws(() => parseCanaryYaml('status: alive\nstatus: triggered\n'), /duplicate YAML key/);
+  assert.throws(() => parseCanaryYaml('scope: ato-initiated-correspondence\n"scope": unrelated\n'), /unsupported YAML syntax/);
+
+  const trigMeta = new Map(meta);
+  trigMeta.set('status', 'triggered');
+  trigMeta.set('triggered_date', '2026-12-12');
+  const staleWrappedTriggeredBody = `${body.replace('Status: alive', 'Status: triggered\nTriggered-Date: 2026-12-12')}`;
+  assert.throws(
+    () => assertSignedBodyCardinalityAndProse(staleWrappedTriggeredBody, trigMeta),
+    /must remove positive attestation/,
+  );
 });
 
 test('OpenPGP cleartext signature verifies with SHA-512 in an isolated keyring and rejects tampering', (t) => {
@@ -305,7 +349,7 @@ test('OpenPGP cleartext signature verifies with SHA-512 in an isolated keyring a
 
     // Status-aware tamper check must fail verification.
     const tampered = join(home, 'tampered.txt');
-    writeUtf8(tampered, mutateCanaryStatus(primaryRaw, meta.status));
+    writeUtf8(tampered, mutateCanaryStatus(primaryRaw, meta.get('status')));
     const badVerify = spawnSync(gpg, ['--homedir', homeArg, '--batch', '--verify', gpgPath(tampered, gpg)], {
       encoding: 'utf8',
     });
@@ -367,24 +411,34 @@ test('alive and triggered state paths render independently and reject contradict
   const meta = readCanaryYaml();
   const pageText = readUtf8(join(sourceRoot, 'canary', 'index.html'));
   if (pageText.startsWith('---')) {
-    const aliveMeta = { ...meta, status: 'alive', triggered_date: '', triggered_date_long: '' };
-    const triggeredMeta = {
-      ...meta,
-      status: 'triggered',
-      triggered_date: '2026-12-12',
-      triggered_date_long: '12 December 2026',
-    };
+    const aliveMeta = new Map(meta);
+    aliveMeta.set('status', 'alive');
+    aliveMeta.set('triggered_date', '');
+    aliveMeta.set('triggered_date_long', '');
+
+    const triggeredMeta = new Map(meta);
+    triggeredMeta.set('status', 'triggered');
+    triggeredMeta.set('triggered_date', '2026-12-12');
+    triggeredMeta.set('triggered_date_long', '12 December 2026');
+
     const renderedAlive = renderCanaryTemplate(pageText, aliveMeta);
     const renderedTriggered = renderCanaryTemplate(pageText, triggeredMeta);
     assertRenderedCanaryPage(renderedAlive, aliveMeta);
     assertRenderedCanaryPage(renderedTriggered, triggeredMeta);
 
-    // Contradictory page (alive art + triggered text) must be rejected.
-    const contradictory = renderedAlive.replace('canary-status--alive', 'canary-status--triggered');
-    assert.throws(() => assertRenderedCanaryPage(contradictory, aliveMeta), /alive status badge|triggered badge/);
+    // Contradictory page (alive art + triggered badge, or altered attestation dates in #statement) must fail.
+    const wrongBadge = renderedAlive.replace('canary-status--alive', 'canary-status--triggered');
+    assert.throws(() => assertRenderedCanaryPage(wrongBadge, aliveMeta));
+    const wrongStatementDates = renderedAlive.replace(
+      /<section id="statement">([\s\S]*?)<\/section>/,
+      (sec) => sec
+        .replace(aliveMeta.get('coverage_start'), '1999-01-01')
+        .replace(aliveMeta.get('coverage_start_long'), '1 January 1999'),
+    );
+    assert.throws(() => assertRenderedCanaryPage(wrongStatementDates, aliveMeta), /statement|Coverage-Start/);
   } else {
-    const contradictory = meta.status === 'alive'
-      ? pageText.replace(POSITIVE_ATTESTATION_PHRASE, WITHDRAWAL_PHRASE)
+    const contradictory = meta.get('status') === 'alive'
+      ? pageText.replace(meta.get('coverage_start_long'), '1 January 1999')
       : pageText.replace(WITHDRAWAL_PHRASE, POSITIVE_ATTESTATION_PHRASE);
     assert.throws(() => assertRenderedCanaryPage(contradictory, meta));
   }

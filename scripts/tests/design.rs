@@ -1965,8 +1965,8 @@ fn canary_txt_contract_checks_all_branches() {
             trig_long = trig_long,
         )
     };
-    let alive_prose_2026 = "# Attestation (2026-08-30 to 2026-12-11):\n# From 30 August 2026 to 11 December 2026, test.\n";
-    let alive_prose_2020 = "# Attestation (2020-01-01 to 2020-01-01):\n# From 1 January 2020 to 1 January 2020, test.\n";
+    let alive_prose_2026 = "# Attestation (2026-08-30 to 2026-12-11):\n# From 30 August 2026 to 11 December 2026, I have not received any ATO-initiated\n# written or oral communication.\n";
+    let alive_prose_2020 = "# Attestation (2020-01-01 to 2020-01-01):\n# From 1 January 2020 to 1 January 2020, I have not received any ATO-initiated\n# written or oral communication.\n";
 
     // Empty tree: missing key and canary.txt
     let empty = tempfile::tempdir().unwrap();
@@ -2063,27 +2063,33 @@ fn canary_txt_contract_checks_all_branches() {
             .iter()
             .any(|m| m.contains("metadata diverges"))
     );
-    let dup_yaml = format!(
-        "{}status: triggered\n",
-        valid_yaml(
-            "alive",
-            "2020-01-01",
-            "1 January 2020",
-            "2020-01-01",
-            "1 January 2020",
-            "2020-04-01T00:00:00Z",
-            "1 April 2020 (UTC)",
-            "",
-            "",
-        )
-    );
-    std::fs::write(ok.path().join("_data/canary.yml"), dup_yaml).unwrap();
-    assert!(
-        design::check_canary_txt(ok.path())
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("metadata diverges"))
-    );
+    for bad_yaml_line in [
+        "status: triggered\n",
+        "\"scope\": unrelated-scope\n",
+        "no-colon-line\n",
+    ] {
+        let bad_yaml = format!(
+            "{}{bad_yaml_line}",
+            valid_yaml(
+                "alive",
+                "2020-01-01",
+                "1 January 2020",
+                "2020-01-01",
+                "1 January 2020",
+                "2020-04-01T00:00:00Z",
+                "1 April 2020 (UTC)",
+                "",
+                "",
+            )
+        );
+        std::fs::write(ok.path().join("_data/canary.yml"), bad_yaml).unwrap();
+        assert!(
+            design::check_canary_txt(ok.path())
+                .unwrap()
+                .iter()
+                .any(|m| m.contains("metadata diverges"))
+        );
+    }
 
     // Valid triggered state (without positive attestation prose) passes
     let trig_text = valid_canary(
@@ -2134,7 +2140,7 @@ fn canary_txt_contract_checks_all_branches() {
                 "triggered",
                 "2026-08-30",
                 "2026-12-11",
-                alive_prose_2026,
+                "# From 1 January 2020 to 1 February 2020, I have not received any\n# ATO-initiated written or oral\n# communication.\n",
                 "2099-03-11T13:00:00.000Z",
                 "Triggered-Date: 2026-12-12\n",
             ),

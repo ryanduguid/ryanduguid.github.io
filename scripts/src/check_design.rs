@@ -1845,20 +1845,32 @@ fn expires_long_matches(expires_iso: &str, expires_long: &str) -> bool {
     utc_match || aedt_match || aest_match
 }
 
-fn has_duplicate_yaml_keys(yaml: &str) -> bool {
+fn has_invalid_or_duplicate_yaml_keys(yaml: &str) -> bool {
     let mut seen = BTreeSet::new();
     for line in yaml.lines() {
         let trimmed = line.trim();
         if trimmed.is_empty() || trimmed.starts_with('#') {
             continue;
         }
-        if let Some((key, _)) = trimmed.split_once(':')
-            && !seen.insert(key.trim().to_owned())
+        let Some((key, _)) = line.split_once(':') else {
+            return true;
+        };
+        if key.is_empty()
+            || !key.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+            || !seen.insert(key.to_owned())
         {
             return true;
         }
     }
     false
+}
+
+fn normalised_comment_prose(body: &str) -> String {
+    body.lines()
+        .filter_map(|line| line.strip_prefix('#'))
+        .flat_map(str::split_whitespace)
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 fn format_fingerprint(compact: &str) -> String {
@@ -1997,21 +2009,31 @@ fn check_canary_prose_dates(
     stmt: Option<&str>,
     failures: &mut Vec<String>,
 ) {
+    let prose_text = normalised_comment_prose(body);
+    let positive_phrase = "have not received any ato-initiated written or oral communication";
+    if status == "triggered" {
+        if prose_text.to_ascii_lowercase().contains(positive_phrase) {
+            failures.push(format!(
+                "{CANARY_TXT}: triggered canary must remove the positive attestation prose"
+            ));
+        }
+        return;
+    }
     let (Some(c), Some(s)) = (cov, stmt) else {
         return;
     };
     let (Some(c_long), Some(s_long)) = (format_au_long_date(c), format_au_long_date(s)) else {
         return;
     };
-    let header = format!("# Attestation ({c} to {s}):");
-    let prose = format!("From {c_long} to {s_long}");
-    if status == "alive" && (!body.contains(&header) || !body.contains(&prose)) {
+    let header = format!("Attestation ({c} to {s}):");
+    let range = format!("From {c_long} to {s_long}");
+    if status == "alive"
+        && (!prose_text.contains(&header)
+            || !prose_text.contains(&range)
+            || !prose_text.to_ascii_lowercase().contains(positive_phrase))
+    {
         failures.push(format!(
             "{CANARY_TXT}: alive attestation prose dates must match Coverage-Start and Statement-Date"
-        ));
-    } else if status == "triggered" && body.contains(&prose) {
-        failures.push(format!(
-            "{CANARY_TXT}: triggered canary must remove the positive attestation prose"
         ));
     }
 }
@@ -2118,7 +2140,7 @@ fn check_canary_fields(body: &str, failures: &mut Vec<String>) -> CanaryFields {
 }
 
 fn canary_yaml_matches(yaml: &str, fields: &CanaryFields) -> bool {
-    if has_duplicate_yaml_keys(yaml) {
+    if has_invalid_or_duplicate_yaml_keys(yaml) {
         return false;
     }
     let y_trig = yaml_scalar(yaml, "triggered_date").filter(|s| !s.is_empty());
