@@ -196,7 +196,7 @@ const SKILLS_INDEX: &[&str] = &[
     "the 118 released SKILL.md files of australian-accounting-skills v0.10.0 (commit b37b6b96)",
     "[Australian Accounting Skills](https://github.com/ryanduguid/australian-accounting-skills): the installation guide pins v0.10.0 (8 December 2026, commit b37b6b96), which contains 118 workflows under the Apache License 2.0",
     "Its Claude Code plugin pins aus-accounting-mcp 0.14.2",
-    "Release v0.11.0 (10 December 2026, commit b5bbd763) contains 125 skills and 271 validation cards.",
+    "Release v0.12.0 (11 December 2026, commit dd964375) contains 125 skills and 271 validation cards, with Python behavioural tests covering all 125 skills.",
 ];
 
 const SKILLS_SURFACES: [(&str, &[&str], &[&str]); 6] = [

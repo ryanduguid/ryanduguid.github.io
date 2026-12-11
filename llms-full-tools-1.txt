@@ -34,7 +34,7 @@ Understand why profit and cash differ: A delayed receipt creates a cash shortfal
 
 100 prompts Accounting questions: Review prompts across 10 topics with legislative citations and explicit refusal boundaries.
 
-183 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
+185 functions Ozzit Excel LAMBDA library: Native Excel LAMBDA functions for GST, financial years, depreciation, loans and AASB 16 leases.
 
 Also in your browser: Coal LSL levy calculator and 2026-27 BAS due dates. Software: Works with Xero and Claude.
 
@@ -167,7 +167,7 @@ Try an example Source code Last commit 8 December 2026
 
 ### Ozzit
 
-183 native Excel LAMBDA functions and 6 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
+185 native Excel LAMBDA functions and 6 help tables for GST, financial years, depreciation, amortisation and AASB 16 lessee schedules.
 
 Delivery
 

@@ -132,7 +132,7 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
         "Ozzit",
         "ozzit",
         "https://github.com/ryanduguid/Ozzit",
-        "183 native Excel LAMBDA functions plus 6 help tables for AU modelling and GST arithmetic.",
+        "185 native Excel LAMBDA functions plus 6 help tables for AU modelling and GST arithmetic.",
     ),
     (
         "accounting-excel-toolkit",
@@ -731,7 +731,7 @@ pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     ("Review my work", &["/about/", "/evidence/"]),
 ];
 pub const HOMEPAGE_ANCHORS: [&str; 2] = ["adopt", "verify"];
-pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 133 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (183 LAMBDA functions, 6 help tables) and Aus Accounting MCP, with primary sources visible.";
+pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 133 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (185 LAMBDA functions, 6 help tables) and Aus Accounting MCP, with primary sources visible.";
 pub const EVIDENCE_HEADING: &str = "Evidence behind the tools";
 pub const EVIDENCE_OPENING: &str = "Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.";
 pub const HOMEPAGE_REQUIRED_TEXT: [&str; 3] = [
