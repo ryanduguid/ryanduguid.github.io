@@ -174,7 +174,11 @@ function assertRenderedCanaryPage(renderedPage, meta) {
   const statementMatch = /<section id="statement">([\s\S]*?)<\/section>/.exec(renderedPage);
   assert.ok(statementMatch, 'rendered /canary/ page must contain #statement section');
   const statementMarkup = statementMatch[1];
-  const statementText = statementMarkup.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  const statementText = statementMarkup
+    .split(/[<>]/)
+    .filter((_, idx) => idx % 2 === 0)
+    .join('')
+    .replace(/\s+/g, ' ');
   const statementLower = statementText.toLowerCase();
 
   if (status === 'alive') {
