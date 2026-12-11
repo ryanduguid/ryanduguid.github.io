@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "64849bc78ebda49d01d4ba33942b98385dd3cb7484b8d164c41eb43c41582052"
+      "dca70b844e90eee3353a2657014e9bb8dd6b0a5ea593568c3cf6dbd6c0819674"
     ],
     "changelog/index.html": [
       "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
@@ -39,7 +39,7 @@
       "eda11fd53572ad4824c8855356971015aa113ff30379c7e324e3778a64193c96"
     ],
     "index.html": [
-      "0a9fbd694b39146b3457bcb1113303499546526c60b0f7bdf59fc3753ca2f21e"
+      "8545ece498e2a120e5212b38eefd8cff766c6d49e51f0b33952e149c5f562da0"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -564,7 +564,7 @@
       "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "a18646ea9fcade5b2a4a084b541b2c29363e95bda8cfe37093a6c05759eefcbe"
+      "b3179f33bf6821f6f1f3a75ec0c86d5150319768c4c4282058a4e6aa43074824"
     ],
     "tools/ozzit/functions/ratios/index.html": [
       "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
@@ -573,7 +573,7 @@
       "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
     ],
     "tools/ozzit/index.html": [
-      "07feef86993fa300df8db5609f1011c893e92155d356fb77f56f0e8c80829366"
+      "9faccd9808b0ee7032c327bac63b768c1b4f22df97d5210d75e8f388f08e651f"
     ],
     "tools/payday-super/business-days/index.html": [
       "b9da96b2ba35c7e230a2d1c2cc2afe37e44a35784d68ba72f5f29c03a39cd04e"
@@ -585,7 +585,7 @@
       "ea39f4ba2c2513d647a0a93301edb13f57d2c31e761489202cd2b07478ea44c0"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "3abcc1dd267d4b379500357af34e59c746d4c7e060aeecb737cfc12bda7aed5e"
+      "cdf94cef07db387ab589c4ef32af0bff4774bd41b42545d1aadd2789f1b76f60"
     ],
     "tools/trust-distributions/index.html": [
       "ba0a863acb3e2e2dcfbf5f0362f62daf77e016bfed16f25fd2cba11ecd1c6138"
@@ -611,7 +611,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "8871a760cbfd0ef1d7f0ad195ae59e91a443c80091c90afe822465b1ac506cad"
+    "sitemap.xml": "77e24a1102a00ea8c8a66db97052592c74f09659f9dae1686b611cd03dd452c1"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

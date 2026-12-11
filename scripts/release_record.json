@@ -22,15 +22,11 @@
       "published": {
         "version": "0.14.2",
         "released_utc": "2026-12-07T23:39:47Z",
-        "verified": "2026-12-08",
+        "verified": "2026-12-11",
         "release_url": "https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2",
         "pypi_url": "https://pypi.org/project/aus-accounting-mcp/",
         "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest",
-        "registry_status": "active, latest",
-        "registry_lag": {
-          "version": "0.14.0",
-          "sentence": "the MCP Registry still lists 0.14.0"
-        }
+        "registry_status": "active, latest"
       },
       "documented": {
         "page": "tools/australian-tax-ai-agents/index.html",
@@ -68,7 +64,7 @@
         }
       ],
       "notes": [
-        "GitHub and PyPI list 0.14.2 (the MCP Registry still lists 0.14.0), verified on 8 December 2026. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
+        "GitHub, PyPI and the official MCP Registry list 0.14.2, verified on 11 December 2026. It requires Python 3.14 or later; 0.3.0 remains available for Python 3.11 to 3.13 and 0.2.12 for Python 3.10.",
         "0.6.0 adds GST coding review and BAS reconciliation through gst-review 0.1.0 and pins the Apache-2.0 releases of the payday, benchmark and Division 7A engines, which change no check, comparison or review.",
         "The guide retains the 0.9.0 release history and the demonstration pinned to 0.2.8. The published 0.14.2 overview records the separately verified calculator requirements.",
         "0.7.0 adds lodgment due-date lookup through lodgment-calendar 0.1.0 and a bundled-data freshness report. Missing facts or recorded periods remain UNKNOWN.",
@@ -88,27 +84,27 @@
       "distribution": "ozzit.xlsx",
       "repository": "https://github.com/ryanduguid/Ozzit",
       "published": {
-        "version": "3.11.0",
-        "released_utc": "2026-12-04T15:08:54Z",
-        "verified": "2026-12-05",
-        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0",
-        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.11.0/ozzit.xlsx",
-        "asset_sha256": "2c50fd3412f6a5ec6c49f47499d0602e9d39156c09ab7877b2c61157af7a4f02",
-        "asset_bytes": 643096
+        "version": "3.12.0",
+        "released_utc": "2026-12-10T09:48:54Z",
+        "verified": "2026-12-11",
+        "release_url": "https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0",
+        "download_url": "https://github.com/ryanduguid/Ozzit/releases/download/v3.12.0/ozzit.xlsx",
+        "asset_sha256": "876c0740e56c2044a50cdcbcfb2025ced4fb232726dce71a4e6eacaef194ab82",
+        "asset_bytes": 651491
       },
       "documented": {
         "page": "tools/ozzit/index.html",
-        "version": "3.11.0",
-        "visible_label": "Current release Ozzit v3.11.0",
-        "software_version": "3.11.0",
-        "tag": "v3.11.0",
+        "version": "3.12.0",
+        "visible_label": "Current release Ozzit v3.12.0",
+        "software_version": "3.12.0",
+        "tag": "v3.12.0",
         "supporting_files": [
           "CITATION.cff",
           "functions.csv",
           "docs/workbook-use.md"
         ],
-        "asset_sha256": "2c50fd3412f6a5ec6c49f47499d0602e9d39156c09ab7877b2c61157af7a4f02",
-        "asset_bytes": 643096
+        "asset_sha256": "876c0740e56c2044a50cdcbcfb2025ced4fb232726dce71a4e6eacaef194ab82",
+        "asset_bytes": 651491
       }
     },
     "au-fpa-pack": {
@@ -116,10 +112,10 @@
       "distribution": "au-fpa-pack",
       "repository": "https://github.com/ryanduguid/OzFPA",
       "published": {
-        "version": "0.11.0",
-        "released_utc": "2026-12-08T05:13:13Z",
-        "verified": "2026-12-08",
-        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.11.0",
+        "version": "0.12.0",
+        "released_utc": "2026-12-10T22:35:02Z",
+        "verified": "2026-12-11",
+        "release_url": "https://github.com/ryanduguid/OzFPA/releases/tag/v0.12.0",
         "pypi_url": "https://pypi.org/project/au-fpa-pack/"
       },
       "documented": {
