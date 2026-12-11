@@ -6,6 +6,11 @@
   "advice_status": "Not advice. Verify each figure against its primary source at the time of use.",
   "checks": [
     {
+      "checked_at": "2026-12-12",
+      "table": "general-interest-charge",
+      "row_count": 1
+    },
+    {
       "checked_at": "2026-11-17",
       "table": "individual-income-tax",
       "row_count": 1
