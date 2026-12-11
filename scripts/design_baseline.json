@@ -14,11 +14,14 @@
     "about/index.html": [
       "dca70b844e90eee3353a2657014e9bb8dd6b0a5ea593568c3cf6dbd6c0819674"
     ],
+    "canary/index.html": [
+      "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
+    ],
     "changelog/index.html": [
       "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
     ],
     "contact/index.html": [
-      "3416fc8fdbc480008ad7489b8d62879e0a6fb5e51be6237d0d3fc8205b8b0c25"
+      "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
     ],
     "evaluate/index.html": [
       "3881776ef6692ba2ff9e3dc2a1cee99844c7ed904f47d85f19c683182c6dc349"
@@ -45,7 +48,7 @@
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
     ],
     "privacy/index.html": [
-      "b46d5e0a21c95b36b003d274b0139c33e58a1a7e8da68ad697140ccec32964fd"
+      "626baf218cb99eba03b164a2880930b899d3e944bec0bb34bc24f0f95b65badd"
     ],
     "rates/announced-not-yet-law/index.html": [
       "5b107f4661a2197470b31cf0239ac379fd2ca848774b4ef37924e0200422d158"
@@ -611,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "77e24a1102a00ea8c8a66db97052592c74f09659f9dae1686b611cd03dd452c1"
+    "sitemap.xml": "154bd95e9c2f90629d7eb90221b5b54a569996242e6a3c0d5cfeb7f1cfb6706e"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -680,7 +683,7 @@
     "rates/super-guarantee/index.html": "da767836f5edee27a6fc9ba6d74715db383d4b1328cef0c3888807ad712ed1fa"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7873,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7874,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

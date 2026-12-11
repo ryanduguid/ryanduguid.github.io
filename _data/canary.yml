@@ -1,0 +1,28 @@
+# Single source of truth for /canary/ (ATO correspondence transparency canary).
+# Keep aligned with the OpenPGP cleartext-signed /.well-known/canary.txt and /canary.txt.
+#
+# Manual renewal (every 90 days, on Ryan Duguid's explicit confirmation only):
+#   1. Update statement_date, statement_date_long, expires and expires_long below.
+#   2. Re-sign /.well-known/canary.txt with gpg --clearsign --digest-algo SHA512
+#      and copy byte-identically to /canary.txt.
+#   3. Run site-tools build_llms_full --write and site-tools check_design --update-baseline.
+#
+# Manual trigger / withdrawal (ONLY on Ryan Duguid's explicit instruction):
+#   1. Set status to "triggered" and set triggered_date / triggered_date_long to the
+#      public withdrawal date.
+#   2. Replace /.well-known/canary.txt with a signed Status: triggered withdrawal notice
+#      (removing the positive attestation) and copy byte-identically to /canary.txt.
+#   3. Run site-tools build_llms_full --write and site-tools check_design --update-baseline.
+status: alive
+scope: ato-initiated-correspondence
+coverage_start: "2026-08-30"
+coverage_start_long: "30 August 2026"
+statement_date: "2026-12-11"
+statement_date_long: "11 December 2026"
+expires: "2027-03-11T13:00:00.000Z"
+expires_long: "11 March 2027 (end of day AEDT)"
+signing_key_url: "https://duguid.com.au/.well-known/pgp-key.txt"
+signing_fingerprint: "F402 1E4B 0F82 127A 15D4 1CA5 110A 2F92 B7E1 32B0"
+signing_fingerprint_compact: "F4021E4B0F82127A15D41CA5110A2F92B7E132B0"
+triggered_date: ""
+triggered_date_long: ""

@@ -24,6 +24,7 @@ pub fn social_metadata_for_page(rel: &str) -> (Option<String>, Option<String>) {
     let context = if [
         "index.html",
         "about/index.html",
+        "canary/index.html",
         "contact/index.html",
         "changelog/index.html",
         "licence/index.html",
