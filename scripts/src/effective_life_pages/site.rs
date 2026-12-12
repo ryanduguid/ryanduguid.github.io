@@ -41,7 +41,7 @@ fn candidates(data: &Data, plan: &Plan) -> [Vec<Vec<String>>; 3] {
                     .as_ref()
                     .expect("an asset page is for a row with a life");
                 [
-                    asset::h1_candidates(group, entry).into(),
+                    asset::h1_candidates(group, entry),
                     asset::title_candidates(group, entry, life),
                     asset::description_candidates(&data.source, group, entry, life),
                 ]
@@ -104,7 +104,7 @@ impl<'a> Site<'a> {
         for ((page, title), options) in plan.pages.iter().zip(&titles).zip(&mut descriptions) {
             if let Kind::Asset(at) = page.kind {
                 let entry = self_entry(data, (page.group, at));
-                options.push(asset::description_from_title(title, entry));
+                options.extend(asset::description_from_title(title, entry));
             }
         }
         let descriptions = unique::settle("description", &descriptions)?;

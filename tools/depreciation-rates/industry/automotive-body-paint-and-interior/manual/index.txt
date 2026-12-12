@@ -1,4 +1,4 @@
-# Manual effective life: 10 years, Chassis measuring assets
+# Chassis measuring assets: Manual, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/manual/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-
 
 ‘Chassis measuring assets: Manual’, for an asset used in Automotive body, paint and interior repair n.e.c., has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -52,9 +52,9 @@ Manual (Bottle fillers) | Spirit manufacturing | 7 years | 14.29% | 28.57%
 Manual (Plate punch benders) | Printing support services | 10 years | 10.00% | 20.00%
 Manual (Lensmeters) | Photographic, optical and ophthalmic equipment manufacturing | 10 years | 10.00% | 20.00%
 Manual (Aircraft stairs) | Airport operations and other air transport support services | 20 years | 5.00% | 10.00%
-Manual (Keratometers …) | Optometry and optical dispensing | 12 years | 8.33% | 16.67%
+Manual (Keratometers (Ophthalmometers)) | Optometry and optical dispensing | 12 years | 8.33% | 16.67%
 Manual (Engravers) | Funeral, crematorium and cemetery services | 20 years | 5.00% | 10.00%
-Manual (Presses …) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
+Manual (Presses (including flat, utility and scissor legger presses)) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
 
 ## Work out a deduction
 
@@ -81,9 +81,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Manual (Plate punch benders): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/manual/
 - Manual (Lensmeters): https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/manual/
 - Manual (Aircraft stairs): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/manual/
-- Manual (Keratometers …): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
+- Manual (Keratometers (Ophthalmometers)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
 - Manual (Engravers): https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/manual/
-- Manual (Presses …): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
+- Manual (Presses (including flat, utility and scissor legger presses)): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,14 +1,14 @@
-# Manual effective life: 12 years, Keratometers …
+# Keratometers (Ophthalmometers): Manual, effective life: 12 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
 
-> Keratometers …: Manual: life 12 years, prime cost 8.33%, diminishing value 16.67% if first held from 10 May 2006. Updated 1 January 2004.
+> Keratometers (Ophthalmometers): Manual: life 12 years, prime cost 8.33%, diminishing value 16.67% if first held from 10 May 2006. Updated 1 January 2004.
 
-# Keratometers …: Manual
+# Keratometers (Ophthalmometers): Manual
 
 ‘Keratometers …: Manual’, for an asset used in Optometry and optical dispensing, has an effective life of 12 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -34,7 +34,7 @@ This life was last determined on 1 January 2004. An earlier determination may ap
 Other rows under Keratometers (Ophthalmometers). Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-Automated (Keratometers …) | 5 years | 20.00% | 40.00%
+Automated (Keratometers (Ophthalmometers)) | 5 years | 20.00% | 40.00%
 Manual (this page) | 12 years | 8.33% | 16.67%
 
 ## Similarly named rows
@@ -54,7 +54,7 @@ Manual (Lensmeters) | Photographic, optical and ophthalmic equipment manufacturi
 Manual (Aircraft stairs) | Airport operations and other air transport support services | 20 years | 5.00% | 10.00%
 Manual (Chassis measuring assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
 Manual (Engravers) | Funeral, crematorium and cemetery services | 20 years | 5.00% | 10.00%
-Manual (Presses …) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
+Manual (Presses (including flat, utility and scissor legger presses)) | Laundry and dry cleaning services | 20 years | 5.00% | 10.00%
 
 ## Work out a deduction
 
@@ -72,7 +72,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Automated (Keratometers …): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/automated/
+- Automated (Keratometers (Ophthalmometers)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/automated/
 - Manual (Transplanters): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/manual/
 - Manual (Teat spraying systems): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/cattle-handling-assets-manual/
 - Manual (Milk line washing systems): https://duguid.com.au/tools/depreciation-rates/industry/dairy-cattle-farming/clean-up-assets-manual/
@@ -83,7 +83,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Manual (Aircraft stairs): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/manual/
 - Manual (Chassis measuring assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/manual/
 - Manual (Engravers): https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/manual/
-- Manual (Presses …): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
+- Manual (Presses (including flat, utility and scissor legger presses)): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

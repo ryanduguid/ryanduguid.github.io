@@ -1,4 +1,4 @@
-# Hoses effective life: 5 years, Tank truck assets
+# Tank truck assets: Hoses, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/hoses/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-m
 
 ‘Tank truck assets: Hoses’, for an asset used in Industrial gas manufacturing, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,9 +49,9 @@ Similarly named rows. Effective lives and rates from the source determination.
 Row | Industry or table | Life | Prime cost | Diminishing value
 Hoses (Support assets) | Wine and other alcoholic beverage manufacturing | 5 years | 20.00% | 40.00%
 Hoses (Tanker filling assets) | Basic organic chemical manufacturing | 2 years | 50.00% | 100.00%
-Hoses (Bulk fuel regional depot assets …) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel regional depot assets (excluding LPG assets)) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
 Hoses (Bulk fuel regional depot assets (excluding LPG assets) / Rigid fuel tank truck assets / Pumping systems / Petroleum product wholesaling) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
-Hoses (Bulk fuel terminal assets …) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
+Hoses (Bulk fuel terminal assets (excluding LPG assets)) | Petroleum product wholesaling | 2 years | 50.00% | 100.00%
 Hoses (LPG depot and terminal assets) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
 Hoses (LPG fleet refuelling facility) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
 Hoses (LPG depot and terminal assets / LPG tank truck assets / Pumping systems / Petroleum product wholesaling) | Petroleum product wholesaling | 5 years | 20.00% | 40.00%
@@ -79,9 +79,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pumps (Tank truck assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/pumps/
 - Hoses (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/hoses/
 - Hoses (Tanker filling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/hoses/
-- Hoses (Bulk fuel regional depot assets …): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-52c4d5/
+- Hoses (Bulk fuel regional depot assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-52c4d5/
 - Hoses (Bulk fuel regional depot assets (excluding LPG assets) / Rigid fuel tank truck assets / Pumping systems / Petroleum product wholesaling): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/bulk-fuel-regional-depot-assets-pumping-systems-hoses/
-- Hoses (Bulk fuel terminal assets …): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/bulk-fuel-terminal-assets-hoses/
+- Hoses (Bulk fuel terminal assets (excluding LPG assets)): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/bulk-fuel-terminal-assets-hoses/
 - Hoses (LPG depot and terminal assets): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/hoses-29bf2f/
 - Hoses (LPG fleet refuelling facility): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-fleet-refuelling-facility-hoses/
 - Hoses (LPG depot and terminal assets / LPG tank truck assets / Pumping systems / Petroleum product wholesaling): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-product-wholesaling/lpg-depot-and-terminal-assets-pumping-systems-hoses/

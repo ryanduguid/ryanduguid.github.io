@@ -1,14 +1,14 @@
-# Carpets (excluding fixed carpet tiles) effective life: 8 years
+# Floor coverings (removable without damage): Carpets (excluding fixed carpet tiles), effective life: 8 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/floor-coverings/carpets/
 
 > Carpets (excluding fixed carpet tiles): life 8 years, prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 July 2016.
 
-# Floor coverings …: Carpets (excluding fixed carpet tiles)
+# Floor coverings (removable without damage): Carpets (excluding fixed carpet tiles)
 
 ‘Floor coverings …: Carpets (excluding fixed carpet tiles)’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 8 years (F2025L01097), last reviewed and determined on 1 July 2016.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -50,7 +50,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Carpets (Accommodation) | Accommodation | 7 years | 14.29% | 28.57%
 Carpets (Motion picture exhibition) | Motion picture exhibition | 5 years | 20.00% | 40.00%
 Carpets (Commercial office building assets) | Non-residential property operators | 8 years | 12.50% | 25.00%
-Carpets (Bowling centres …) | Sports and physical recreation venues, grounds and facilities operations n.e.c. | 4 years | 25.00% | 50.00%
+Carpets (Bowling centres (plant and equipment)) | Sports and physical recreation venues, grounds and facilities operations n.e.c. | 4 years | 25.00% | 50.00%
 Carpets (Casino operations) | Casino operations | 8 years | 12.50% | 25.00%
 
 ## Work out a deduction
@@ -74,7 +74,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Carpets (Accommodation): https://duguid.com.au/tools/depreciation-rates/industry/accommodation/carpets/
 - Carpets (Motion picture exhibition): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-exhibition/carpets/
 - Carpets (Commercial office building assets): https://duguid.com.au/tools/depreciation-rates/industry/non-residential-property-operators/carpets/
-- Carpets (Bowling centres …): https://duguid.com.au/tools/depreciation-rates/industry/sports-and-physical-recreation-venues/carpets/
+- Carpets (Bowling centres (plant and equipment)): https://duguid.com.au/tools/depreciation-rates/industry/sports-and-physical-recreation-venues/carpets/
 - Carpets (Casino operations): https://duguid.com.au/tools/depreciation-rates/industry/casino-operations/carpets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

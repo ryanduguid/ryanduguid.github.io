@@ -1,14 +1,14 @@
-# Milling machines effective life: 20 years, Ready-to-eat cereal …
+# Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): Milling machines (including flaking mills, pellet mills and shredding mills), effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/milling-machines/
 
-> Milling machines …: effective life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2008 (Table A, 2025).
+> Milling machines …: life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2008.
 
-# Ready-to-eat cereal manufacturing assets …: Milling machines …
+# Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): Milling machines (including flaking mills, pellet mills and shredding mills)
 
 ‘Ready-to-eat cereal manufacturing assets …: Milling machines …’, for an asset used in Cereal and pasta product manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -37,9 +37,9 @@ Other rows under Ready-to-eat cereal manufacturing assets (including extruded, c
 
 Row | Life | Prime cost | Diminishing value
 Coating assets (including coating applicators and drum coaters) | 15 years | 6.67% | 13.33%
-Cookers (Ready-to-eat cereal manufacturing assets …) | 15 years | 6.67% | 13.33%
+Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | 15 years | 6.67% | 13.33%
 Delumpers (lump breakers) | 10 years | 10.00% | 20.00%
-Extruders (Ready-to-eat cereal manufacturing assets …) | 20 years | 5.00% | 10.00%
+Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | 20 years | 5.00% | 10.00%
 Feeders (including loss-in-weight and screwtype feeders) | 10 years | 10.00% | 20.00%
 Milling machines (including flaking mills, pellet mills and shredding mills) (this page) | 20 years | 5.00% | 10.00%
 Steam preconditioners | 10 years | 10.00% | 20.00%
@@ -73,9 +73,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/milling-machines/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Coating assets (including coating applicators and drum coaters): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/coating-assets/
-- Cookers (Ready-to-eat cereal manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
+- Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
 - Delumpers (lump breakers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/delumpers/
-- Extruders (Ready-to-eat cereal manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
+- Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
 - Feeders (including loss-in-weight and screwtype feeders): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/feeders/
 - Steam preconditioners: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/steam-preconditioners/
 - Milling machines (including hammer and roller mills): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/milling-machines/

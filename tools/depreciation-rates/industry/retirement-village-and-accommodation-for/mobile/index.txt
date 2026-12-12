@@ -1,4 +1,4 @@
-# Mobile (floor, full, standing) effective life: 10 years, Hoists
+# Hoists: Mobile (floor, full, standing), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/retirement-village-and-accommodation-for/mobile/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/retirement-villa
 
 ‘Hoists: Mobile (floor, full, standing)’, for an asset used in Retirement village and accommodation for the aged operation, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2019.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -47,7 +47,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Mobile (Saws) | Forestry and logging | 8 years | 12.50% | 25.00%
 Mobile (track or wheel mounted machinery including screening and conveying components) | Construction material mining | 15 years | 6.67% | 13.33%
 Mobile (Cement silos) | Other mining support services | 10 years | 10.00% | 20.00%
-Mobile (Roll formers …) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
+Mobile (Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit)) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
 Mobile (Dust and fume extraction assets) | Motor vehicle manufacturing | 7 years | 14.29% | 28.57%
 Mobile (Weighers) | Motor vehicle manufacturing | 10 years | 10.00% | 20.00%
 Mobile (over 15.24 tonnes lift) | Water transport and support services | 20 years | 5.00% | 10.00%
@@ -73,7 +73,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Mobile (Saws): https://duguid.com.au/tools/depreciation-rates/industry/forestry-and-logging/mobile/
 - Mobile (track or wheel mounted machinery including screening and conveying components): https://duguid.com.au/tools/depreciation-rates/industry/construction-material-mining/mobile/
 - Mobile (Cement silos): https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/mobile/
-- Mobile (Roll formers …): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/mobile/
+- Mobile (Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit)): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/mobile/
 - Mobile (Dust and fume extraction assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/dust-and-fume-extraction-assets-mobile/
 - Mobile (Weighers): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/weighers-mobile/
 - Mobile (over 15.24 tonnes lift): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/mobile/

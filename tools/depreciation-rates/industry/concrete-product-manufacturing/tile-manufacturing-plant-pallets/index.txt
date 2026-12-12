@@ -1,14 +1,14 @@
-# Pallets effective life: 5 years
+# Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles): Pallets (aluminium used in extrusion process), effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/tile-manufacturing-plant-pallets/
 
 > Pallets (aluminium used in extrusion process): life 5 years, prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2001.
 
-# Tile manufacturing plant …: Pallets (aluminium used in extrusion process)
+# Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles): Pallets (aluminium used in extrusion process)
 
 ‘Tile manufacturing plant …: Pallets (aluminium used in extrusion process)’, for an asset used in Concrete product manufacturing, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2001.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -34,7 +34,7 @@ This life was last determined on 1 January 2001. An earlier determination may ap
 Other rows under Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles). Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-General plant (Tile manufacturing plant …) | 10 years | 10.00% | 20.00%
+General plant (Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles)) | 10 years | 10.00% | 20.00%
 Pallets (aluminium used in extrusion process) (this page) | 5 years | 20.00% | 40.00%
 
 ## Similarly named rows
@@ -62,7 +62,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/tile-manufacturing-plant-pallets/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- General plant (Tile manufacturing plant …): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/general-plant/
+- General plant (Tile manufacturing plant (cement and concrete, but excluding concrete roof tiles)): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/general-plant/
 - Pallets (Metal stamping and blanking assets): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/pallets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

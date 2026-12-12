@@ -1,4 +1,4 @@
-# Basic inorganic chemical … effective lives and depreciation rates
+# Basic inorganic chemical manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-
 
 146 effective lives in Table A of the Commissioner’s 2025 effective life determination for Basic inorganic chemical manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -61,7 +61,7 @@ Ammonia manufacturing assets: / Heat exchangers: / Waste heat boilers (Ammonia m
 Asset group · Ammonia manufacturing assets: / Support assets: | | | |
 Asset group · Ammonia manufacturing assets: / Support assets: / Air compression assets (for industrial air and instrument air): | | | |
 Ammonia manufacturing assets: / Support assets: / Air compression assets (for industrial air and instrument air): / Air compressors (incorporating air drying and filtering assets) | 15 years | 6.67% | 13.33% | 1 July 2013
-Ammonia manufacturing assets: / Support assets: / Air compression assets (for industrial air and instrument air): / Air receivers (Air compression assets …) | 20 years | 5.00% | 10.00% | 1 July 2013
+Ammonia manufacturing assets: / Support assets: / Air receivers (Air compression assets (for industrial air and instrument air)) | 20 years | 5.00% | 10.00% | 1 July 2013
 Ammonia manufacturing assets: / Support assets: / Blowers and fans (generally) | 20 years | 5.00% | 10.00% | 1 July 2013
 Asset group · Ammonia manufacturing assets: / Support assets: / Boiler assets: | | | |
 Ammonia manufacturing assets: / Support assets: / Boilers (Boiler assets) | 25 years | 4.00% | 8.00% | 1 July 2013
@@ -262,7 +262,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Process gas: https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/process-gas/
 - Waste heat boilers (Ammonia manufacturing assets / Heat exchangers / Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/ammonia-manufacturing-assets-waste-heat-boilers/
 - Air compressors (incorporating air drying and filtering assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-compressors/
-- Air receivers (Air compression assets …): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-receivers/
+- Air receivers (Air compression assets (for industrial air and instrument air)): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/air-receivers/
 - Blowers and fans (generally): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/blowers-and-fans/
 - Boilers (Boiler assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/boilers/
 - Deaerators (Boiler assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/deaerators/

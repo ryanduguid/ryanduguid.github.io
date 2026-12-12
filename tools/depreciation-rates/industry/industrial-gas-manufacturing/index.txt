@@ -1,4 +1,4 @@
-# Industrial gas … effective lives and depreciation rates
+# Industrial gas manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-m
 
 91 effective lives in Table A of the Commissioner’s 2025 effective life determination for Industrial gas manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -39,7 +39,7 @@ Industrial gas – manufacturing assets for specific gases: / Acetylene manufact
 Industrial gas – manufacturing assets for specific gases: / Acetylene manufacturing assets (carbide process): / Acetylene purification assets (including cooling condensers, driers, purifier vessels and scrubbers) | 20 years | 5.00% | 10.00% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Acetylene manufacturing assets (carbide process): / Calcium hydroxide settling ponds and tanks | 20 years | 5.00% | 10.00% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Acetylene manufacturing assets (carbide process): / Carbide handling assets (including carry skips, drum conveyor system and drum opening, lifting and tipping apparatus) | 12 years | 8.33% | 16.67% | 1 July 2011
-Industrial gas – manufacturing assets for specific gases: / Acetylene manufacturing assets (carbide process): / Dust collection systems (Acetylene manufacturing assets …) | 20 years | 5.00% | 10.00% | 1 July 2011
+Industrial gas – manufacturing assets for specific gases: / Dust collection systems (Acetylene manufacturing assets (carbide process)) | 20 years | 5.00% | 10.00% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Acetylene manufacturing assets (carbide process): / Flashback arrestors | 10 years | 10.00% | 20.00% | 1 July 2011
 Register note · Industrial gas – manufacturing assets for specific gases: / Ammonia manufacturing assets – see Table A Basic inorganic chemical manufacturing (18130) | | | |
 Asset group · Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen and oxygen manufacturing assets (cryogenic process): | | | |
@@ -47,7 +47,7 @@ Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen an
 Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen and oxygen manufacturing assets (cryogenic process): / Cold boxes (incorporating distillation columns, expansion valves, heat exchangers, piping, separators and vacuum insulated enclosures) | 30 years | 3.33% | 6.67% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen and oxygen manufacturing assets (cryogenic process): / Evaporative coolers (nitrogen cooled) and spray coolers | 20 years | 5.00% | 10.00% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen and oxygen manufacturing assets (cryogenic process): / Nitrogen liquefiers (incorporating, expansion valves, heat exchangers, piping, separators and vacuum insulated enclosures) | 30 years | 3.33% | 6.67% | 1 July 2011
-Industrial gas – manufacturing assets for specific gases: / Argon, nitrogen and oxygen manufacturing assets (cryogenic process): / Turbine expansion engines (Argon, nitrogen and oxygen manufacturing assets …) | 25 years | 4.00% | 8.00% | 1 July 2011
+Industrial gas – manufacturing assets for specific gases: / Turbine expansion engines (Argon, nitrogen and oxygen manufacturing assets (cryogenic process)) | 25 years | 4.00% | 8.00% | 1 July 2011
 Asset group · Industrial gas – manufacturing assets for specific gases: / Carbon dioxide (CO2) manufacturing assets: | | | |
 Industrial gas – manufacturing assets for specific gases: / Carbon dioxide (CO2) manufacturing assets: / Amine based absorption/desorption systems | 20 years | 5.00% | 10.00% | 1 July 2011
 Industrial gas – manufacturing assets for specific gases: / Carbon dioxide (CO2) manufacturing assets: / Liquefaction assets (including condensers, condensate receivers and separators) | 25 years | 4.00% | 8.00% | 1 July 2011
@@ -126,7 +126,7 @@ Support and other assets: / Chromatographs (Gas analysis assets) | 15 years | 6.
 Support and other assets: / Gas analysis assets: / Other analysers | 10 years | 10.00% | 20.00% | 1 July 2011
 Asset group · Support and other assets: / Gas storage assets: | | | |
 Asset group · Support and other assets: / Gas storage assets: / Liquid carbon dioxide (CO2) storage assets: | | | |
-Support and other assets: / Gas storage assets: / Liquid carbon dioxide (CO2) storage assets: / Tanks (Liquid carbon dioxide … storage assets) | 30 years | 3.33% | 6.67% | 1 July 2011
+Support and other assets: / Gas storage assets: / Tanks (Liquid carbon dioxide (CO2) storage assets) | 30 years | 3.33% | 6.67% | 1 July 2011
 Support and other assets: / Gas storage assets: / Liquid carbon dioxide (CO2) storage assets: / Tank refrigeration units | 10 years | 10.00% | 20.00% | 1 July 2011
 Support and other assets: / Gas storage assets: / Vacuum insulated tanks | 30 years | 3.33% | 6.67% | 1 July 2011
 Asset group · Support and other assets: / Piping assets: | | | |
@@ -177,14 +177,14 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Acetylene purification assets (including cooling condensers, driers, purifier vessels and scrubbers): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/acetylene-purification-assets/
 - Calcium hydroxide settling ponds and tanks: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/calcium-hydroxide-settling-ponds-and-tanks/
 - Carbide handling assets (including carry skips, drum conveyor system and drum opening, lifting and tipping apparatus): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/carbide-handling-assets/
-- Dust collection systems (Acetylene manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/dust-collection-systems/
+- Dust collection systems (Acetylene manufacturing assets (carbide process)): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/dust-collection-systems/
 - Flashback arrestors: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/flashback-arrestors/
 - Ammonia manufacturing assets – see Table A Basic inorganic chemical manufacturing (18130): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/
 - Air filtering units for process air (incorporating housing and filters): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/air-filtering-units-for-process-air/
 - Cold boxes (incorporating distillation columns, expansion valves, heat exchangers, piping, separators and vacuum insulated enclosures): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/cold-boxes/
 - Evaporative coolers (nitrogen cooled) and spray coolers: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/evaporative-coolers-and-spray-coolers/
 - Nitrogen liquefiers (incorporating, expansion valves, heat exchangers, piping, separators and vacuum insulated enclosures): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/nitrogen-liquefiers/
-- Turbine expansion engines (Argon, nitrogen and oxygen manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/argon-nitrogen-and-oxygen-turbine-expansion-engines/
+- Turbine expansion engines (Argon, nitrogen and oxygen manufacturing assets (cryogenic process)): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/argon-nitrogen-and-oxygen-turbine-expansion-engines/
 - Amine based absorption/desorption systems: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/amine-based-absorption-desorption-systems/
 - Liquefaction assets (including condensers, condensate receivers and separators): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/liquefaction-assets/
 - Dry ice cutting machines: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/dry-ice-cutting-machines/
@@ -240,7 +240,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Gas supply metering, monitoring and control systems (incorporating meters, telemetry assets, sensors, transmitters and supply switching devices): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/gas-supply-metering-monitoring-and-control-systems/
 - Chromatographs (Gas analysis assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/chromatographs/
 - Other analysers: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/other-analysers/
-- Tanks (Liquid carbon dioxide … storage assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/tanks/
+- Tanks (Liquid carbon dioxide (CO2) storage assets): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/tanks/
 - Tank refrigeration units: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/tank-refrigeration-units/
 - Vacuum insulated tanks: https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/vacuum-insulated-tanks/
 - Flow meters (Industrial gas manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/flow-meters/

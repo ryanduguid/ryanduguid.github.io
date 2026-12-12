@@ -1,14 +1,14 @@
-# Manual effective life: 20 years, Presses …
+# Presses (including flat, utility and scissor legger presses): Manual, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
 
-> Presses …: Manual: effective life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2011 (Table A, 2025).
+> Manual: effective life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2011 (Table A, 2025).
 
-# Presses …: Manual
+# Presses (including flat, utility and scissor legger presses): Manual
 
 ‘Presses …: Manual’, for an asset used in Laundry and dry cleaning services, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -54,7 +54,7 @@ Manual (Bottle fillers) | Spirit manufacturing | 7 years | 14.29% | 28.57%
 Manual (Plate punch benders) | Printing support services | 10 years | 10.00% | 20.00%
 Manual (Lensmeters) | Photographic, optical and ophthalmic equipment manufacturing | 10 years | 10.00% | 20.00%
 Manual (Aircraft stairs) | Airport operations and other air transport support services | 20 years | 5.00% | 10.00%
-Manual (Keratometers …) | Optometry and optical dispensing | 12 years | 8.33% | 16.67%
+Manual (Keratometers (Ophthalmometers)) | Optometry and optical dispensing | 12 years | 8.33% | 16.67%
 Manual (Chassis measuring assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
 Manual (Engravers) | Funeral, crematorium and cemetery services | 20 years | 5.00% | 10.00%
 
@@ -83,7 +83,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Manual (Plate punch benders): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/manual/
 - Manual (Lensmeters): https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/manual/
 - Manual (Aircraft stairs): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/manual/
-- Manual (Keratometers …): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
+- Manual (Keratometers (Ophthalmometers)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
 - Manual (Chassis measuring assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/manual/
 - Manual (Engravers): https://duguid.com.au/tools/depreciation-rates/industry/funeral-crematorium-and-cemetery/manual/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
