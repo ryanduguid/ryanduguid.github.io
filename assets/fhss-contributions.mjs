@@ -6,10 +6,10 @@ import { number } from './money.mjs';
 const DAY = 86400000;
 const START = '2017-07-01';
 export const FIRST_DETERMINATION = '2018-07-01';
-export const LAST_SIC_DAY = '2026-12-31';
+export const LAST_SIC_DAY = '2027-03-31';
 const ANNUAL_CAP_CENTS = 1500000n;
 
-// ATO shortfall interest charge rates, annual basis points, checked 22 November 2026:
+// ATO shortfall interest charge rates, annual basis points, checked 12 December 2026:
 // https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
 const SIC_BPS = [
   [null, null, 473, 470], // 2017
@@ -22,6 +22,7 @@ const SIC_BPS = [
   [738, 734, 736, 738], // 2024
   [742, 717, 678, 661], // 2025
   [665, 696, 743, 751], // 2026
+  [793, null, null, null], // 2027
 ];
 
 /** @param {string} code @param {string} message @returns {never} */
@@ -175,7 +176,7 @@ function growthByStart(starts, end) {
   for (let date = Date.parse(end); factors.size < starts.size; date -= DAY) {
     const day = new Date(date);
     const year = day.getUTCFullYear();
-    // Every earnings start is from 1 July 2017 and the determination is by 31 December 2026, so each day read has a rate.
+    // Every earnings start is from 1 July 2017 and the determination is by 31 March 2027, so each day read has a rate.
     const rate = /** @type {number} */ (SIC_BPS[year - 2017][Math.floor(day.getUTCMonth() / 3)]);
     const daysInYear = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / DAY;
     const divisor = BigInt(10000 * daysInYear);
@@ -216,7 +217,7 @@ function assignEarnings(rows, determined) {
 /** @param {unknown} contributions @param {unknown} deductions @param {unknown} requestedDate @param {string} determined */
 export function fhssContributionEstimate(contributions, deductions, requestedDate, determined) {
   if (determined > LAST_SIC_DAY) {
-    return refuseFhss('fhss.rate_unpublished', 'This estimate can use determination dates through 31 December 2026, the last verified SIC quarter.');
+    return refuseFhss('fhss.rate_unpublished', 'This estimate can use determination dates through 31 March 2027, the last verified SIC quarter.');
   }
   const requested = fhssDate(requestedDate, 'Determination request date');
   if (requested < FIRST_DETERMINATION || requested > determined) {

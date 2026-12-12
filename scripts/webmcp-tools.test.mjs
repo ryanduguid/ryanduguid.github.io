@@ -1053,8 +1053,8 @@ test('GIC payment plan tool returns the page worked example and requires assumed
   assert.doesNotThrow(() => JSON.stringify(r));
   const noAssumed = await tool.execute({ debt: '1000', startDate: '2026-10-01', instalments: 3, frequency: 'monthly' });
   assert.equal(noAssumed.gic, '9.68');
-  await assert.rejects(tool.execute({ debt: '1000', startDate: '2026-11-01', instalments: 4, frequency: 'monthly' }),
-    /assumedAnnualRate is required when the plan runs after 2026-12-31/);
+  await assert.rejects(tool.execute({ debt: '1000', startDate: '2027-02-01', instalments: 4, frequency: 'monthly' }),
+    /assumedAnnualRate is required when the plan runs after 2027-03-31/);
   await assert.rejects(tool.execute({ debt: '1000', startDate: '2026-10-01', instalments: 3, frequency: 'quarterly' }),
     /frequency does not match/);
   await assert.rejects(tool.execute({ debt: '1000', startDate: '2026-10-01', instalments: 3, frequency: 'monthly', fee: '10' }),
@@ -1473,7 +1473,7 @@ test('SGC and Payday Super tool returns the page worked example, supports quarte
     regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', nextPayday: '2026-08-13',
   }), /nextPayday applies only to out-of-cycle/);
   await assert.rejects(tool.execute({
-    regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', assessmentDate: '2027-02-01',
+    regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', assessmentDate: '2027-05-01',
   }), /assumedGicRate is required/);
   await assert.rejects(tool.execute({
     regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', extra: 1,

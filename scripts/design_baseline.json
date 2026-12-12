@@ -69,10 +69,10 @@
       "9fe8084133466570662ac62a22e83048a331aa928b2d84ec9fe9b8a8997a326b"
     ],
     "rates/general-interest-charge/index.html": [
-      "e176b07ef887c056c08d98b843d5fc2bf21c371191d8643a7e8fb3dae8d9de3c"
+      "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "da71630006717a084ce3d17503abc898b7338fd95a005215892e0fc1bfca6a76"
+      "23b8f83047fe075c713218da81da15bc421b333ba6d96bf3a6294f872b72162f"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -153,7 +153,7 @@
       "1695328325c3bd061d256303275f3872f33eaa53076df801b420bfcb01529583"
     ],
     "tools/business-calculators/ato-penalties-interest/index.html": [
-      "892efdd5ea320226486c58b8aed143dc2499974c64df11e0337d52ec327cc8c3"
+      "570d3e2b4caa032fcf0343d09dfcf483afcd35fde65c33070b8cbb655cd5552b"
     ],
     "tools/business-calculators/blackhole-expenditure/index.html": [
       "d6820124752e772e68dc76f1fd1c98a157b0051c0cf6256e0766c481671b53f3"
@@ -270,7 +270,7 @@
       "b4257e7a89847ff25b96ec5560a0f833658d95c1f7cc446d99893c943d709e25"
     ],
     "tools/business-calculators/gic-payment-plan/index.html": [
-      "d17f601564a0be1ac4f0694b8e231a204a9ca54296fa4a55e5effe5f998dacfe"
+      "8a549988369104314f7e95af17836a6be79dadc6fc81d80e7881107de30e20ed"
     ],
     "tools/business-calculators/gst-adjustments/index.html": [
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
@@ -303,7 +303,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "6ce8f56786d62c1b2c0e0cba2f14692ae7519b2d7a0490a2979f45d33274b6a0"
+      "0e3c0534d12b3dd3a03c4330a60179334f0483c5df9adabc176d68ef7b871fc7"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "41d7736aa725376dccc79564aa2e2a3c468997e9a4201b84595e343b719fea18"
+    "sitemap.xml": "557e8ba9a2556beb7f0c84052d16bd7525a24753b88914a616e27fd3f9d397a1"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

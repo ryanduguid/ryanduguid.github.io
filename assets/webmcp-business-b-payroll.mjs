@@ -251,10 +251,10 @@ function runSgcPayday(input, paydaySuperCharge, dollars, source) {
     assessed: input.disqualifyingAssessment ? 'yes' : 'no',
     disclosure: input.voluntaryDisclosureDate ? 'lodged' : 'none',
     lodged: input.voluntaryDisclosureDate ?? '',
-    assumedRate: input.assumedGicRate ?? '11.51',
+    assumedRate: input.assumedGicRate ?? '11.93',
   });
   if (r.assumedDays > 0 && input.assumedGicRate === undefined) {
-    throw new Error('assumedGicRate is required when notional earnings accrue after 2026-12-31.');
+    throw new Error('assumedGicRate is required when notional earnings accrue after 2027-03-31.');
   }
   return {
     regime: 'payday',
@@ -339,7 +339,7 @@ export function sgcPaydayTool(kit, calculate) {
       assessmentDate: text('date', 'Payday regime with a base shortfall: assessment date as YYYY-MM-DD (after due date, to 2031-06-30).'),
       disqualifyingAssessment: { type: 'boolean', description: 'Payday regime: true if a disqualifying ATO assessment or estimate applies (removes 20-point uplift reduction); false when omitted.' },
       voluntaryDisclosureDate: text('date', 'Payday regime: date an approved voluntary disclosure statement was lodged before assessmentDate, YYYY-MM-DD; omit when none.'),
-      assumedGicRate: text('percent', 'Payday regime: assumed annual GIC rate in per cent (0.01 to 100) for days after 2026-12-31; required when notional earnings accrue after 2026-12-31.'),
+      assumedGicRate: text('percent', 'Payday regime: assumed annual GIC rate in per cent (0.01 to 100) for days after 2027-03-31; required when notional earnings accrue after 2027-03-31.'),
       incomeYear: choice(['2022-23', '2023-24', '2024-25', '2025-26'], 'Quarter regime: income year of the quarter.'),
       quarter: choice(['1', '2', '3', '4'], 'Quarter regime: "1" (Jul-Sep), "2" (Oct-Dec), "3" (Jan-Mar) or "4" (Apr-Jun).'),
       salaryOrWages: text('cost', 'Quarter regime: salary or wages for the quarter in AUD.'),

@@ -38,7 +38,7 @@ const ARREARS_DESCRIPTION = 'Lump sum payment in arrears tax offset in AUD for a
 const FHSS_DESCRIPTION = 'First home super saver (FHSS) release, PAYG withholding, 30% non-refundable tax offset, conditional '
   + '20% FHSS tax and minimum recontribution in AUD under Taxation Administration Act 1953 Schedule 1 ss 138-30 to 138-40, '
   + 'ITAA 1997 Division 313 and Taxation Administration Regulations 2017 regs 26 and 53A. Supports confirmed ATO determination '
-  + 'amounts ("stated") or a voluntary contribution ledger estimate ("estimate", verified SIC rates through 31 December 2026; '
+  + 'amounts ("stated") or a voluntary contribution ledger estimate ("estimate", verified SIC rates through 31 March 2027; '
   + 'the ledger estimate gives $7,859 vs ATO GN 2024/1 example 6\'s $5,190, an unresolved difference). Requires scopeConfirmed '
   + 'true (eligible Australian resident, eligible accumulation funds, single release). Does not check scheme eligibility, '
   + 'contribution classification or contract deadlines. Sources on ';

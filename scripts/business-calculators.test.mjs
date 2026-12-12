@@ -2515,7 +2515,7 @@ test('GIC rate CSV: contiguous quarters from July 1999, each daily rate from its
     const [annual, daily] = [Math.round(Number(row.annual_rate_percent) * 100), Number(row.daily_rate_percent.slice(2))];
     assert.ok(Math.abs(daily * days - annual * 1000000) < 1.5 * days, row.quarter_start);
     assert.equal(row.source_url, GIC_SOURCE);
-    assert.equal(row.checked_at, '2026-11-15');
+    assert.equal(row.checked_at, '2026-12-12');
   });
   // The rate page says 13 quarters differ from the nearest rounding.
   assert.equal(gicRows.filter((row) => {
@@ -2525,7 +2525,7 @@ test('GIC rate CSV: contiguous quarters from July 1999, each daily rate from its
   }).length, 13);
   // The latest 2 quarters, as the ATO page states them.
   assert.deepEqual(gicRows.slice(0, 2).map((row) => [row.quarter_start, row.annual_rate_percent, row.daily_rate_percent]),
-    [['2026-10-01', '11.51', '0.03153425'], ['2026-07-01', '11.43', '0.03131507']]);
+    [['2027-01-01', '11.93', '0.03268493'], ['2026-10-01', '11.51', '0.03153425']]);
 });
 
 test('the GIC engine uses the CSV rates, and the pages name the month its table ends', () => {
@@ -2554,7 +2554,8 @@ test('GIC instalments fall on the same day each month, or the last day of a shor
   assert.equal(plan('2026-01-31', '3', 'monthly').lastDate, '2026-03-31');
   assert.equal(plan('2026-08-31', '5', 'monthly').lastDate, '2026-12-31');
   assert.equal(plan('2026-12-31', '2', 'fortnightly').lastDate, '2027-01-14');
-  assert.equal(plan('2026-12-31', '2', 'fortnightly').assumedDays, 13);
+  assert.equal(plan('2026-12-31', '2', 'fortnightly').assumedDays, 0);
+  assert.equal(plan('2027-03-31', '2', 'fortnightly').assumedDays, 13);
 });
 
 test('GIC payment plan refuses inputs it cannot work', () => {
@@ -4025,7 +4026,7 @@ Object.assign(INPUTS, {
       ...(x.late === '0' ? [] : [`late ${dollars(Number(x.late))} received ${plainDate(x.received)}`]),
       `assessed ${plainDate(x.assessment)}`, `${x.assessed === 'yes' ? 'an' : 'no'} earlier ATO-initiated assessment`,
       x.disclosure === 'lodged' ? `disclosure lodged ${plainDate(x.lodged)}` : 'no disclosure',
-      ...(x.assessment > '2027-01-01' ? [`GIC ${x.assumedRate}% assumed after 2026`] : [])];
+      ...(x.assessment > '2027-04-01' ? [`GIC ${x.assumedRate}% assumed after March 2027`] : [])];
     return [`Payday ${plainDate(x.payday)}`, timing, `earnings ${dollars(Number(x.earnings))}`,
       ...(x.earlier === '0' ? [] : [`${dollars(Number(x.earlier))} earlier in 2026-27`]),
       `on time ${dollars(Number(x.onTime))}`, ...charge].join('; ');
@@ -7353,7 +7354,7 @@ test('the ATO penalties page opens on spec G9 and dates its sources', () => {
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
     ['1 January 2026 to 31 March 2026', '90 days', '10.65% a year'], ['1 April 2026 to 30 June 2026', '91 days', '10.96% a year']]);
-  for (const cited of ['General interest charge (GIC) rates</a> (last updated 4 September 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
+  for (const cited of ['General interest charge (GIC) rates</a> (last updated 7 December 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
     'Credit interest rates and calculation</a> (last updated 19 June 2026), read 22 November 2026', 'each the GIC rate less 4 percentage points']) {
     assert.ok(atoHtml.includes(cited), cited);
   }
@@ -7361,7 +7362,7 @@ test('the ATO penalties page opens on spec G9 and dates its sources', () => {
 
 test('ATO penalties and interest agree with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./ato-penalties-interest-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /89dd76fb54f9057f317323c723e209082ad35dfb/);
+  assert.match(engine, /7800633db709/);
   assert.ok(cases.length > 650);
   const f = (v) => v.toFixed(2);
   const stretches = (xs) => xs.map((s) => ({ from: s.from, to: s.to, days: s.days, annual_rate_percent: f(s.rate), ...(s.assumed ? { assumed: true } : {}) }));
@@ -7432,11 +7433,11 @@ test('the year is the financial year of the last date, from 2020-21 to 2027-28',
 });
 
 test('SIC and the base interest rate come from the GIC table less 4 and 7 points', () => {
-  const sicDay = (day) => ato({ question: 'sic', year: '2026-27', amount: '100', due_date: day, notice_date: '2027-01-01' }).stretches[0].rate;
-  // The ATO's SIC page: 7.51% for October to December 2026, 6.65% for January to March 2026 and 8.63% for April to June 2005.
-  assert.deepEqual([sicDay('2026-10-01'), sicDay('2026-01-01'), sicDay('2005-04-01')], [7.51, 6.65, 8.63]);
+  const sicDay = (day) => ato({ question: 'sic', year: '2026-27', amount: '100', due_date: day, notice_date: '2027-04-01' }).stretches[0].rate;
+  // The ATO's SIC page: 7.93% for January to March 2027, 7.51% for October to December 2026, 6.65% for January to March 2026 and 8.63% for April to June 2005.
+  assert.deepEqual([sicDay('2027-01-01'), sicDay('2026-10-01'), sicDay('2026-01-01'), sicDay('2005-04-01')], [7.93, 7.51, 6.65, 8.63]);
   assert.equal(atoCode({ question: 'sic', year: '2026-27', amount: '100', due_date: '2005-03-31', notice_date: '2026-07-01' }), 'ato_interest_penalties.rate_unpublished');
-  assert.equal(atoCode({ question: 'sic', year: '2026-27', amount: '100', due_date: '2026-12-31', notice_date: '2027-01-02' }), 'ato_interest_penalties.rate_unpublished');
+  assert.equal(atoCode({ question: 'sic', year: '2026-27', amount: '100', due_date: '2027-03-31', notice_date: '2027-04-02' }), 'ato_interest_penalties.rate_unpublished');
   const base = ato({ question: 'early_payment_interest', year: '2026-27', amount: '100', liability: 'income_tax', paid_on: '2026-09-01',
     due_date: '2026-10-31', full_self_assessment: true }).stretches.map((s) => s.rate);
   // The ATO's credit interest page: 4.43% for July to September 2026; October to December is the GIC rate 11.51% less 7.

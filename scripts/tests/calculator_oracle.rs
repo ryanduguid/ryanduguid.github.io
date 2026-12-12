@@ -3385,10 +3385,10 @@ fn gic_case(rng: &mut Seeded, quarters: &[(i64, i64, u64)]) -> (Value, Value) {
 #[test]
 fn the_gic_oracle_works_the_hand_worked_plan() {
     let quarters = gic_quarters();
-    assert_eq!(quarters.len(), 110);
+    assert_eq!(quarters.len(), 111);
     assert_eq!(
         (iso_day(quarters[0].0), quarters[0].2),
-        ("2026-10-01".to_owned(), 1151)
+        ("2027-01-01".to_owned(), 1193)
     );
     let days = gic_instalment_days(day_number(2026, 10, 1), 3, "monthly");
     let shown_days: Vec<String> = days.iter().map(|day| iso_day(*day)).collect();
