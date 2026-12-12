@@ -121,9 +121,9 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   await expect(form.locator('output')).toBeVisible();
   await expect(working).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
-  await form.locator('#fhss-determined').fill('2027-01-01');
+  await form.locator('#fhss-determined').fill('2027-04-01');
   await calculate.click();
-  await expect(form.locator('output')).toContainText('through 31 December 2026');
+  await expect(form.locator('output')).toContainText('through 31 March 2027');
   await expect(form.locator('table[data-results]')).toBeHidden();
 });
 
