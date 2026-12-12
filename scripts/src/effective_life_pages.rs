@@ -289,10 +289,12 @@ mod tests {
     }
 
     #[test]
-    fn cut_preserves_existing_ellipsis_and_short_titles_include_register_id() {
+    fn cut_preserves_existing_ellipsis() {
         assert_eq!(cut("alpha\u{2026} beta gamma", 8), "alpha\u{2026}");
+    }
 
-        let data = Data {
+    fn short_title_fixture() -> Data {
+        Data {
             source: Source {
                 title: "Income Tax (Effective Life of Depreciating Assets) Determination 2025"
                     .to_owned(),
@@ -321,7 +323,12 @@ mod tests {
                     last_updated: None,
                 }],
             }],
-        };
+        }
+    }
+
+    #[test]
+    fn redundant_heading_remains_available_to_distinguish_rows() {
+        let data = short_title_fixture();
         let group = &data.groups[0];
         let entry = &group.entries[0];
         let life = entry.life.as_ref().unwrap();
@@ -330,6 +337,11 @@ mod tests {
             super::asset::title_candidates(group, entry, life)
                 .contains(&"X: X, effective life: 5 years (Table B)".to_owned())
         );
+    }
+
+    #[test]
+    fn short_titles_include_register_id() {
+        let data = short_title_fixture();
         let plan = plan(&data).expect("plan builds");
         let asset_url = plan
             .pages
