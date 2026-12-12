@@ -1,4 +1,4 @@
-# Trailers effective life: 10 years, Salt harvesting assets
+# Salt harvesting assets: Trailers, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-non-metallic-mineral-mining-and/trailers/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-non-metall
 
 ‘Salt harvesting assets: Trailers’, for an asset used in Other non-metallic mineral mining and quarrying n.e.c., has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2021.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -58,7 +58,7 @@ Trailers (Harvesting assets) | Vegetable growing (outdoors) and sugar cane growi
 Trailers (Harvesters) | Fruit and tree nut growing | 15 years | 6.67% | 13.33%
 Trailers (including grape chaser bins) | Fruit and tree nut growing | 15 years | 6.67% | 13.33%
 Trailers (incorporating batch mixing unit and trailer) | Other mining support services | 10 years | 10.00% | 20.00%
-Trailers (Support assets …) | Water transport and support services | 8 years | 12.50% | 25.00%
+Trailers (Support assets (acquired separately from the vessel)) | Water transport and support services | 8 years | 12.50% | 25.00%
 
 ## Work out a deduction
 
@@ -90,7 +90,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Trailers (Harvesters): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-trailers/
 - Trailers (including grape chaser bins): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-tree-nut-growing/fruit-growing-assets-trailers/
 - Trailers (incorporating batch mixing unit and trailer): https://duguid.com.au/tools/depreciation-rates/industry/other-mining-support-services/trailers/
-- Trailers (Support assets …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/trailers/
+- Trailers (Support assets (acquired separately from the vessel)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/trailers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

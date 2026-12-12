@@ -233,8 +233,14 @@ fn every_page_has_its_own_short_title_description_and_heading() {
     let (mut titles, mut descriptions, mut headings) =
         (HashSet::new(), HashSet::new(), HashSet::new());
     for (rel, html) in pages(built()) {
-        let title = site_tools::html::unescape(between(html, "<title>", "</title>"));
-        assert!(title.chars().count() <= 65, "{rel}: {title}");
+        let raw_title = between(html, "<title>", "</title>");
+        let title = site_tools::html::unescape(raw_title);
+        for forbidden in ["\u{2026}", "&hellip;", "&#8230;", "\u{2014}"] {
+            assert!(
+                !raw_title.contains(forbidden) && !title.contains(forbidden),
+                "{rel}: title contains forbidden token {forbidden:?}: {title}"
+            );
+        }
         assert!(
             !other_titles.contains(&title),
             "{rel}: another page has the title {title}"
@@ -251,6 +257,13 @@ fn every_page_has_its_own_short_title_description_and_heading() {
         );
         assert_eq!(html.matches("<h1>").count(), 1, "{rel}");
         let heading = between(html, "<h1>", "</h1>").to_owned();
+        let unescaped_heading = site_tools::html::unescape(&heading);
+        for forbidden in ["\u{2026}", "&hellip;", "&#8230;", "\u{2014}"] {
+            assert!(
+                !heading.contains(forbidden) && !unescaped_heading.contains(forbidden),
+                "{rel}: heading contains forbidden token {forbidden:?}: {unescaped_heading}"
+            );
+        }
         assert!(
             !other_descriptions.contains(&description),
             "{rel}: another page has the description {description}"
@@ -457,6 +470,11 @@ fn every_asset_page_opens_with_a_sentence_that_answers_alone() {
         };
         assert!(lead.contains(&place), "{}: no {place}: {lead}", page.url);
         if let Some(day) = &entry.last_updated {
+            assert!(
+                description.contains(&format!("updated {}", written(day).to_lowercase())),
+                "{}: no {day}: {description}",
+                page.url
+            );
             assert!(
                 lead.contains(&written(day)),
                 "{}: no {day}: {lead}",
@@ -1266,13 +1284,13 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
     for (rel, title_has, description_has) in [
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
-            "Accumulators and loopers effective life",
+            "Accumulators and loopers, effective life:",
             "Accumulators and loopers:",
         ),
         (
             "asset/accommodation-units-in-caravan-tourist/other-accommodation-units",
-            "Other accommodation units effective life",
-            "Other accommodation units \u{2026}:",
+            "Other accommodation units",
+            "Other accommodation units",
         ),
     ] {
         let path = root().join(format!("tools/depreciation-rates/{rel}/index.html"));
@@ -1288,44 +1306,32 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
             description.contains(description_has),
             "{rel}: {description}"
         );
+        assert!(!title.contains('\u{2026}'), "{rel}: {title}");
     }
-}
-
-/// The text before its closing bracketed aside, if it ends in one.
-fn without_closing_aside(text: &str) -> Option<&str> {
-    let mut depth = 0usize;
-    for (at, c) in text.char_indices().rev() {
-        match c {
-            ')' => depth += 1,
-            '(' if depth > 0 => {
-                depth -= 1;
-                if depth == 0 {
-                    return Some(text[..at].trim_end());
-                }
-            }
-            _ if depth == 0 => return None,
-            _ => {}
-        }
-    }
-    None
-}
-
-/// Whether a part of a head is one of `whole` as printed, or a cut of one shown by an
-/// ellipsis.
-fn whole_or_marked(part: &str, whole: &[String]) -> bool {
-    let kept = part.trim_end_matches([' ', '\u{2026}']);
-    whole.iter().any(|text| text == part)
-        || (part.ends_with('\u{2026}') && whole.iter().any(|text| text.starts_with(kept)))
 }
 
 #[test]
-fn every_title_and_group_description_shows_its_cuts() {
+fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
     let data = load(&committed()).unwrap();
     let plan = plan(&data).unwrap();
     let mut wrong = Vec::new();
     for page in &plan.pages {
         let html = &built().files[&format!("{}index.html", page.url.trim_start_matches('/'))];
-        let title = site_tools::html::unescape(between(html, "<title>", "</title>"));
+        let raw_title = between(html, "<title>", "</title>");
+        let title = site_tools::html::unescape(raw_title);
+        let raw_h1 = between(html, "<h1>", "</h1>");
+        let h1 = site_tools::html::unescape(raw_h1)
+            .replace("<span class=\"function-symbol\">", "")
+            .replace("</span>", "");
+        for token in ["\u{2026}", "&hellip;", "&#8230;", "\u{2014}"] {
+            if raw_title.contains(token)
+                || title.contains(token)
+                || raw_h1.contains(token)
+                || h1.contains(token)
+            {
+                wrong.push(format!("{}: forbidden {token:?} in head", page.url));
+            }
+        }
         let group = &data.groups[page.group];
         let name = group.heading.trim_end_matches(':').to_owned();
         match page.kind {
@@ -1334,53 +1340,15 @@ fn every_title_and_group_description_shows_its_cuts() {
                     Some(at) => &group.entries[at],
                     None => group.top.as_ref().unwrap(),
                 };
-                let (subject, rest) = title.split_once(" effective life: ").unwrap();
-                let subject = subject.replace(" / ", ": ");
-                let words = instrument_words(group, entry);
-                let quoted = misquotes(&subject, &words).is_none()
-                    || without_closing_aside(&words)
-                        .is_some_and(|words| misquotes(&subject, words).is_none());
-                // The headings, nearest first, the industry or 'Table B' and the ANZSIC
-                // codes; a title adds 1 or 2 of them.
-                let mut parts: Vec<String> = Vec::new();
-                if group.table == Table::B && group.top.as_ref() != Some(entry) {
-                    parts.push(address::shown_core(&group.heading));
-                }
-                parts.extend(
-                    entry.path[..entry.path.len() - 1]
-                        .iter()
-                        .map(|h| address::shown_core(h)),
-                );
-                parts.retain(|part| !part.is_empty());
-                parts.reverse();
-                parts.push(match group.table {
-                    Table::A => name.clone(),
-                    Table::B => "Table B".to_owned(),
-                });
-                parts.extend(group.anzsic.iter().map(|codes| format!("ANZSIC {codes}")));
-                let mut whole = parts.clone();
-                for (i, first) in parts.iter().enumerate() {
-                    whole.extend(
-                        parts[i + 1..]
-                            .iter()
-                            .map(|second| format!("{first}, {second}")),
-                    );
-                }
-                let extra = rest.split_once(", ").map(|(_, extra)| extra);
-                if !quoted || extra.is_some_and(|extra| !whole_or_marked(extra, &whole)) {
+                if !title.contains(entry.text()) || !title.contains(", effective life: ") {
                     wrong.push(format!("{}: {title}", page.url));
+                }
+                if !h1.contains(entry.text()) {
+                    wrong.push(format!("{}: H1 missing row wording: {h1}", page.url));
                 }
             }
             Kind::Group => {
-                let core = address::shown_core(&name);
-                let shown = ["Table A: ", "Table B: "]
-                    .iter()
-                    .find_map(|prefix| title.strip_prefix(prefix))
-                    .unwrap_or(&title)
-                    .split(" effective lives")
-                    .next()
-                    .unwrap();
-                if !whole_or_marked(shown, &[name.clone(), core]) {
+                if !title.contains(&name) || !title.contains("effective lives") {
                     wrong.push(format!("{}: {title}", page.url));
                 }
                 let description = site_tools::html::unescape(between(
@@ -1412,21 +1380,9 @@ fn every_title_and_group_description_shows_its_cuts() {
     }
     assert!(
         wrong.is_empty(),
-        "{} unmarked cuts: {:#?}",
+        "{} invalid heads: {:#?}",
         wrong.len(),
         &wrong[..wrong.len().min(12)]
-    );
-}
-
-#[test]
-fn a_shown_cut_keeps_the_instrument_s_punctuation_and_stray_brackets() {
-    assert_eq!(
-        address::shown_core("Teller cash recyclers (including notes), teller assist units"),
-        "Teller cash recyclers \u{2026}, teller assist units"
-    );
-    assert_eq!(
-        address::shown_core("openers, vent cutters etc)"),
-        "openers, vent cutters etc)"
     );
 }
 

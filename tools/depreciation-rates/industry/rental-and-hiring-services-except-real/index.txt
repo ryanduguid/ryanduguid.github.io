@@ -1,4 +1,4 @@
-# Rental and hiring … effective lives and depreciation rates
+# Rental and hiring services (except real estate): effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hirin
 
 70 effective lives in Table A of the Commissioner’s 2025 effective life determination for Rental and hiring services (except real estate).
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: If the asset is hired or leased to and used predominantly by a particular industry and not listed below, see the entry under Table A for that industry
 
@@ -40,8 +40,8 @@ Concreting assets: / Concrete vibrators: / Vibrating shafts (Rental and hiring s
 Concreting assets: / Concrete wheeled saws (Rental and hiring services (except real estate)) | 6 years | 16.67% | 33.33% | 1 July 2005
 Asset group · Elevating work platforms (EWPs): | | | |
 Elevating work platforms (EWPs): / Boom lifts (including knuckle and telescopic boom lifts) | 15 years | 6.67% | 13.33% | 1 July 2015
-Elevating work platforms (EWPs): / Personnel lifts (Elevating work platforms …) | 10 years | 10.00% | 20.00% | 1 July 2015
-Elevating work platforms (EWPs): / Scissor lifts (Elevating work platforms …) | 10 years | 10.00% | 20.00% | 1 July 2015
+Personnel lifts (Elevating work platforms (EWPs)) | 10 years | 10.00% | 20.00% | 1 July 2015
+Scissor lifts (Elevating work platforms (EWPs)) | 10 years | 10.00% | 20.00% | 1 July 2015
 Asset group · Generators: | | | |
 Cables (Generators) | 5 years | 20.00% | 40.00% | 1 July 2005
 Generators: / Distribution boards | 10 years | 10.00% | 20.00% | 1 July 2005
@@ -63,8 +63,8 @@ Household assets: / Vacuum cleaners, portable | 5 years | 20.00% | 40.00% | 1 Ja
 Household assets: / Video cassette recorder systems (VCR) | 5 years | 20.00% | 40.00% | 1 January 2006
 Washing machines (Household assets) | 6 years | 16.67% | 33.33% | 1 January 2006
 Asset group · Ladders (including stepladders, work platforms extension ladders, trestles and planks): | | | |
-Ladders (including stepladders, work platforms extension ladders, trestles and planks): / Aluminium (Ladders …) | 4 years | 25.00% | 50.00% | 1 July 2015
-Ladders (including stepladders, work platforms extension ladders, trestles and planks): / Fibreglass (Ladders …) | 4 years | 25.00% | 50.00% | 1 July 2015
+Aluminium (Ladders (including stepladders, work platforms extension ladders, trestles and planks)) | 4 years | 25.00% | 50.00% | 1 July 2015
+Fibreglass (Ladders (including stepladders, work platforms extension ladders, trestles and planks)) | 4 years | 25.00% | 50.00% | 1 July 2015
 Portable structures (sheds, site office trailers, portable toilets and washrooms etc) used for a temporary period in offsite locations (e.g. construction sites) (Rental and hiring services (except real estate)) | 10 years | 10.00% | 20.00% | 1 July 2014
 Asset group · Power tools: | | | |
 Chainsaws (Power tools) | 3 years | 33.33% | 66.67% | 1 July 2005
@@ -135,8 +135,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vibrating shafts (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/vibrating-shafts/
 - Concrete wheeled saws (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/concrete-wheeled-saws/
 - Boom lifts (including knuckle and telescopic boom lifts): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/boom-lifts/
-- Personnel lifts (Elevating work platforms …): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/personnel-lifts/
-- Scissor lifts (Elevating work platforms …): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/scissor-lifts/
+- Personnel lifts (Elevating work platforms (EWPs)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/personnel-lifts/
+- Scissor lifts (Elevating work platforms (EWPs)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/scissor-lifts/
 - Cables (Generators): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/cables/
 - Distribution boards: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/distribution-boards/
 - Diesel (Generators): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/generators-diesel/
@@ -155,8 +155,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Vacuum cleaners, portable: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/vacuum-cleaners-portable/
 - Video cassette recorder systems (VCR): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/video-cassette-recorder-systems/
 - Washing machines (Household assets): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/washing-machines/
-- Aluminium (Ladders …): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-aluminium/
-- Fibreglass (Ladders …): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-fibreglass/
+- Aluminium (Ladders (including stepladders, work platforms extension ladders, trestles and planks)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-aluminium/
+- Fibreglass (Ladders (including stepladders, work platforms extension ladders, trestles and planks)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-fibreglass/
 - Portable structures (sheds, site office trailers, portable toilets and washrooms etc) used for a temporary period in offsite locations (e.g. construction sites) (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/portable-structures-used-for-a-temporary-period-in-offsite/
 - Chainsaws (Power tools): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/chainsaws/
 - Hand tools – air: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/hand-tools-air/

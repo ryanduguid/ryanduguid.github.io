@@ -1,4 +1,4 @@
-# Tanks: Water storage tanks effective life: 20 years, Dairy …
+# Tanks: Water storage tanks, effective life: 20 years (Dairy product manufacturing)
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-manufacturing/water-storage-tanks/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/dairy-product-ma
 
 ‘Tanks: Water storage tanks’, for an asset used in Dairy product manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2016.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -47,9 +47,9 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Water storage tanks (Materials handling assets) | MINING | 30 years | 3.33% | 6.67%
 Water storage tanks (Infrastructure support assets) | Coal mining | 30 years | 3.33% | 6.67%
 Water storage tanks (Water assets) | Meat processing | 20 years | 5.00% | 10.00%
-Water storage tanks (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
-Water storage tanks (Sugar refining assets / Support assets / Tanks / Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
-Water storage tanks (Wine and other alcoholic beverage manufacturing) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
+Water storage tanks (Tanks (excluding molasses storage tanks)) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Water storage tanks (Sugar manufacturing) | Sugar manufacturing | 25 years | 4.00% | 8.00%
+Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)) | Wine and other alcoholic beverage manufacturing | 30 years | 3.33% | 6.67%
 Water storage tanks (Sewage treatment assets) | Sewerage and drainage services | 80 years | 1.25% | 2.50%
 Water storage tanks (WHOLESALE TRADE) | WHOLESALE TRADE | 20 years | 5.00% | 10.00%
 
@@ -73,9 +73,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Water storage tanks (Materials handling assets): https://duguid.com.au/tools/depreciation-rates/industry/mining/water-storage-tanks/
 - Water storage tanks (Infrastructure support assets): https://duguid.com.au/tools/depreciation-rates/industry/coal-mining/water-storage-tanks/
 - Water storage tanks (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/water-storage-tanks/
-- Water storage tanks (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
-- Water storage tanks (Sugar refining assets / Support assets / Tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
-- Water storage tanks (Wine and other alcoholic beverage manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/water-storage-tanks/
+- Water storage tanks (Tanks (excluding molasses storage tanks)): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
+- Water storage tanks (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
+- Water storage tanks (Tanks (including insulation, agitators, pump over systems and monitoring instrumentation)): https://duguid.com.au/tools/depreciation-rates/industry/wine-and-other-alcoholic-beverage/water-storage-tanks/
 - Water storage tanks (Sewage treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/water-storage-tanks/
 - Water storage tanks (WHOLESALE TRADE): https://duguid.com.au/tools/depreciation-rates/industry/wholesale-trade/water-storage-tanks/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

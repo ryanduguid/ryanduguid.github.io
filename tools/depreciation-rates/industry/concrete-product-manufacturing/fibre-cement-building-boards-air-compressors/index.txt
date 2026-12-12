@@ -1,4 +1,4 @@
-# Air compressors effective life: 10 years, General assets
+# General assets: Air compressors (rotary screw), effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/fibre-cement-building-boards-air-compressors/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product
 
 ‘General assets: Air compressors (rotary screw)’, for an asset used in Concrete product manufacturing, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -65,7 +65,7 @@ Air compressors (Ready-mixed concrete manufacturing) | Ready-mixed concrete manu
 Air compressors (Steel coil roll forming assets / Support assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 7 years | 14.29% | 28.57%
 Air compressors (Steel coil slitting assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming) | Steel coil roll forming, slitting and blanking and sheet metal forming | 7 years | 14.29% | 28.57%
 Air compressors (Bus and truck manufacturing assets (including bus vehicle body assembling assets and truck body manufacturing assets) / Ancillary and support assets / Motor vehicle manufacturing) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
-Air compressors (Ancillary assets …) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
+Air compressors (Ancillary assets (including building and services assets)) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
 Air compressors (Motor car engine assembly and manufacturing assets / Ancillary and support assets / Motor vehicle manufacturing) | Motor vehicle manufacturing | 15 years | 6.67% | 13.33%
 Air compressors (Dentists’ assets) | Dental services | 10 years | 10.00% | 20.00%
 Air compressors (Smash repair assets) | Automotive body, paint and interior repair n.e.c. | 10 years | 10.00% | 20.00%
@@ -108,7 +108,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Air compressors (Steel coil roll forming assets / Support assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-roll-forming-assets-air-compressors/
 - Air compressors (Steel coil slitting assets / Pneumatic systems assets / Steel coil roll forming, slitting and blanking and sheet metal forming): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/steel-coil-slitting-assets-air-compressors/
 - Air compressors (Bus and truck manufacturing assets (including bus vehicle body assembling assets and truck body manufacturing assets) / Ancillary and support assets / Motor vehicle manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/bus-and-truck-manufacturing-air-compressors/
-- Air compressors (Ancillary assets …): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-air-compressors/
+- Air compressors (Ancillary assets (including building and services assets)): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/metal-stamping-and-blanking-air-compressors/
 - Air compressors (Motor car engine assembly and manufacturing assets / Ancillary and support assets / Motor vehicle manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-air-compressors/
 - Air compressors (Dentists’ assets): https://duguid.com.au/tools/depreciation-rates/industry/dental-services/air-compressors/
 - Air compressors (Smash repair assets): https://duguid.com.au/tools/depreciation-rates/industry/automotive-body-paint-and-interior/air-compressors/

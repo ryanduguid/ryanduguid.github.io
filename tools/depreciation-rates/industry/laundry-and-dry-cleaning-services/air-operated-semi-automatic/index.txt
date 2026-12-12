@@ -1,14 +1,14 @@
-# Air operated, semi automatic effective life: 15 years, Presses …
+# Presses (including flat, utility and scissor legger presses): Air operated, semi automatic, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/air-operated-semi-automatic/
 
-> Presses …: Air operated, semi automatic: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2011.
+> Air operated, semi automatic: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2011.
 
-# Presses …: Air operated, semi automatic
+# Presses (including flat, utility and scissor legger presses): Air operated, semi automatic
 
 ‘Presses …: Air operated, semi automatic’, for an asset used in Laundry and dry cleaning services, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -37,7 +37,7 @@ Other rows under Presses (including flat, utility and scissor legger presses). E
 
 Row | Life | Prime cost | Diminishing value
 Air operated, semi automatic (this page) | 15 years | 6.67% | 13.33%
-Manual (Presses …) | 20 years | 5.00% | 10.00%
+Manual (Presses (including flat, utility and scissor legger presses)) | 20 years | 5.00% | 10.00%
 
 ## Work out a deduction
 
@@ -55,7 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/air-operated-semi-automatic/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Manual (Presses …): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
+- Manual (Presses (including flat, utility and scissor legger presses)): https://duguid.com.au/tools/depreciation-rates/industry/laundry-and-dry-cleaning-services/manual/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

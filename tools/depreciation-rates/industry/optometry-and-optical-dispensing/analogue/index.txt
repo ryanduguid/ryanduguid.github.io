@@ -1,14 +1,14 @@
-# Analogue effective life: 8 years, Cameras …
+# Cameras (including anterior segment cameras, retinal cameras, fundus cameras): Analogue, effective life: 8 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/analogue/
 
-> Cameras …: Analogue: effective life 8 years, prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 January 2004 (Table A, 2025).
+> Analogue: effective life 8 years, prime cost 12.50%, diminishing value 25.00% if first held from 10 May 2006. Updated 1 January 2004 (Table A, 2025).
 
-# Cameras …: Analogue
+# Cameras (including anterior segment cameras, retinal cameras, fundus cameras): Analogue
 
 ‘Cameras …: Analogue’, for an asset used in Optometry and optical dispensing, has an effective life of 8 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -37,7 +37,7 @@ Other rows under Cameras (including anterior segment cameras, retinal cameras, f
 
 Row | Life | Prime cost | Diminishing value
 Analogue (this page) | 8 years | 12.50% | 25.00%
-Digital (Cameras …) | 4 years | 25.00% | 50.00%
+Digital (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)) | 4 years | 25.00% | 50.00%
 
 ## Work out a deduction
 
@@ -55,7 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/analogue/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Digital (Cameras …): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/digital/
+- Digital (Cameras (including anterior segment cameras, retinal cameras, fundus cameras)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/digital/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,4 +1,4 @@
-# Residential property … effective lives and depreciation rates
+# Residential property operators: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/residential-prop
 
 167 effective lives in Table A of the Commissioner’s 2025 effective life determination for Residential property operators.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: where the terms ‘freestanding’ and ‘fixed’ are used in entries for residential property operators, they have the following meaning. Freestanding – items designed to be portable or movable. Any attachment to the premises is only for the item’s temporary stability. Fixed – annexed or attached by any means, for example screws, nails, bolts, glue, adhesive, grout or cement, but not merely for temporary stability.
 
@@ -23,21 +23,21 @@ Rows of Residential property operators. Effective lives and rates from the sourc
 Row | Life | Prime cost | Diminishing value | Last updated
 Asset group · Assets generally: | | | |
 Asset group · Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): | | | |
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Air handling units (Air conditioning assets …) | 20 years | 5.00% | 10.00% | 1 July 2003
+Assets generally: / Air handling units (Air conditioning assets (excluding ducting, pipes and vents)) | 20 years | 5.00% | 10.00% | 1 July 2003
 Asset group · Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: | | | |
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: / Absorption (Residential property operators) | 25 years | 4.00% | 8.00% | 1 July 2003
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: / Centrifugal (Residential property operators) | 20 years | 5.00% | 10.00% | 1 July 2003
 Asset group · Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: / Volumetrics (including reciprocating, rotary, screw, scroll): | | | |
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: / Volumetrics (including reciprocating, rotary, screw, scroll): / Air-cooled (Residential property operators) | 15 years | 6.67% | 13.33% | 1 July 2003
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Chillers: / Volumetrics (including reciprocating, rotary, screw, scroll): / Water-cooled (Residential property operators) | 20 years | 5.00% | 10.00% | 1 July 2003
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Condensing sets (Air conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Cooling towers (Air conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
+Assets generally: / Condensing sets (Air conditioning assets (excluding ducting, pipes and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
+Assets generally: / Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Damper motors (including variable air volume box controller) | 10 years | 10.00% | 20.00% | 1 July 2003
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Fan coil units (connected to condensing set) | 15 years | 6.67% | 13.33% | 1 July 2003
 Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Mini split systems up to 20 KW (including ceiling, floor and high wall split system) | 10 years | 10.00% | 20.00% | 1 July 2003
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Packaged air conditioning units (Air conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Pumps (Air conditioning assets …) | 20 years | 5.00% | 10.00% | 1 July 2003
-Assets generally: / Air conditioning assets (excluding ducting, pipes and vents): / Room units (Air conditioning assets …) | 10 years | 10.00% | 20.00% | 1 July 2003
+Assets generally: / Packaged air conditioning units (Air conditioning assets (excluding ducting, pipes and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
+Assets generally: / Pumps (Air conditioning assets (excluding ducting, pipes and vents)) | 20 years | 5.00% | 10.00% | 1 July 2003
+Assets generally: / Room units (Air conditioning assets (excluding ducting, pipes and vents)) | 10 years | 10.00% | 20.00% | 1 July 2003
 Ceiling fans (Assets generally) | 5 years | 20.00% | 40.00% | 1 July 2004
 Assets generally: / Clocks, electric | 10 years | 10.00% | 20.00% | 1 July 2004
 Assets generally: / Digital peep holes | 10 years | 10.00% | 20.00% | 1 July 2019
@@ -70,9 +70,9 @@ Assets generally: / Heaters: / Fixed: / Other (Gas) | 15 years | 6.67% | 13.33% 
 Assets generally: / Freestanding (Heaters) | 15 years | 6.67% | 13.33% | 1 July 2004
 Assets generally: / Home automation control assets | 10 years | 10.00% | 20.00% | 1 July 2019
 Asset group · Assets generally: / Hot water systems (excluding piping): | | | |
-Assets generally: / Hot water systems (excluding piping): / Electric (Hot water systems …) | 12 years | 8.33% | 16.67% | 1 July 2004
-Assets generally: / Hot water systems (excluding piping): / Gas (Hot water systems …) | 12 years | 8.33% | 16.67% | 1 July 2004
-Assets generally: / Hot water systems (excluding piping): / Solar (Hot water systems …) | 15 years | 6.67% | 13.33% | 1 July 2004
+Assets generally: / Electric (Hot water systems (excluding piping)) | 12 years | 8.33% | 16.67% | 1 July 2004
+Assets generally: / Gas (Hot water systems (excluding piping)) | 12 years | 8.33% | 16.67% | 1 July 2004
+Assets generally: / Solar (Hot water systems (excluding piping)) | 15 years | 6.67% | 13.33% | 1 July 2004
 Asset group · Assets generally: / Hydronic assets: | | | |
 Assets generally: / Controls (Hydronic assets) | 10 years | 10.00% | 20.00% | 1 July 2019
 Assets generally: / Hydronic assets: / Water heaters | 15 years | 6.67% | 13.33% | 1 July 2019
@@ -84,8 +84,8 @@ Assets generally: / Freestanding (Lights) | 5 years | 20.00% | 40.00% | 1 July 2
 Assets generally: / Lights: / Shades, removable | 5 years | 20.00% | 40.00% | 1 July 2004
 Linen (Assets generally) | 5 years | 20.00% | 40.00% | 1 July 2004
 Asset group · Assets generally: / Master antenna television (MATV) assets: | | | |
-Assets generally: / Master antenna television (MATV) assets: / Amplifiers (Master antenna television … assets) | 10 years | 10.00% | 20.00% | 1 July 2004
-Assets generally: / Master antenna television (MATV) assets: / Modulators (Master antenna television … assets) | 10 years | 10.00% | 20.00% | 1 July 2004
+Assets generally: / Amplifiers (Master antenna television (MATV) assets) | 10 years | 10.00% | 20.00% | 1 July 2004
+Assets generally: / Modulators (Master antenna television (MATV) assets) | 10 years | 10.00% | 20.00% | 1 July 2004
 Assets generally: / Master antenna television (MATV) assets: / Power sources | 10 years | 10.00% | 20.00% | 1 July 2004
 Assets generally: / Mirrors, freestanding | 15 years | 6.67% | 13.33% | 1 July 2004
 Radios (Assets generally) | 10 years | 10.00% | 20.00% | 1 January 2001
@@ -134,9 +134,9 @@ Fire control assets: / Detection and alarm systems: / Alarm bells (Residential p
 Fire control assets: / Detection and alarm systems: / Detectors (including addressable manual call points, heat, multi type and smoke) | 20 years | 5.00% | 10.00% | 1 July 2004
 Fire control assets: / Detection and alarm systems: / Fire indicator panels (Residential property operators) | 12 years | 8.33% | 16.67% | 1 July 2004
 Asset group · Fire control assets: / Emergency warning and intercommunication systems (EWIS): | | | |
-Fire control assets: / Emergency warning and intercommunication systems (EWIS): / Master emergency control panels (Emergency warning and intercommunication systems …) | 12 years | 8.33% | 16.67% | 1 July 2004
-Fire control assets: / Emergency warning and intercommunication systems (EWIS): / Speakers (Emergency warning and intercommunication systems …) | 12 years | 8.33% | 16.67% | 1 July 2004
-Fire control assets: / Emergency warning and intercommunication systems (EWIS): / Strobe lights (Emergency warning and intercommunication systems …) | 12 years | 8.33% | 16.67% | 1 July 2004
+Fire control assets: / Master emergency control panels (Emergency warning and intercommunication systems (EWIS)) | 12 years | 8.33% | 16.67% | 1 July 2004
+Fire control assets: / Speakers (Emergency warning and intercommunication systems (EWIS)) | 12 years | 8.33% | 16.67% | 1 July 2004
+Fire control assets: / Strobe lights (Emergency warning and intercommunication systems (EWIS)) | 12 years | 8.33% | 16.67% | 1 July 2004
 Fire control assets: / Emergency warning and intercommunication systems (EWIS): / Warden intercom phones (WIPs) | 12 years | 8.33% | 16.67% | 1 July 2004
 Extinguishers (Fire control assets) | 15 years | 6.67% | 13.33% | 1 July 2004
 Hoses and nozzles (Fire control assets) | 10 years | 10.00% | 20.00% | 1 July 2004
@@ -258,19 +258,19 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Outdoor assets: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/#asset-group-143
 - Security and monitoring assets: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/#asset-group-199
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/#source
-- Air handling units (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/air-handling-units/
+- Air handling units (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/air-handling-units/
 - Absorption (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/absorption/
 - Centrifugal (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/centrifugal/
 - Air-cooled (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/air-cooled/
 - Water-cooled (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/water-cooled/
-- Condensing sets (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/condensing-sets/
-- Cooling towers (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cooling-towers/
+- Condensing sets (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/condensing-sets/
+- Cooling towers (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/cooling-towers/
 - Damper motors (including variable air volume box controller): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/damper-motors/
 - Fan coil units (connected to condensing set): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fan-coil-units/
 - Mini split systems up to 20 KW (including ceiling, floor and high wall split system): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/mini-split-systems-up-to-20-kw/
-- Packaged air conditioning units (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/packaged-air-conditioning-units/
-- Pumps (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-pumps/
-- Room units (Air conditioning assets …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/room-units/
+- Packaged air conditioning units (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/packaged-air-conditioning-units/
+- Pumps (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-pumps/
+- Room units (Air conditioning assets (excluding ducting, pipes and vents)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/room-units/
 - Ceiling fans (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/ceiling-fans/
 - Clocks, electric: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/clocks-electric/
 - Digital peep holes: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/digital-peep-holes/
@@ -296,9 +296,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Other (Gas): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/other/
 - Freestanding (Heaters): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/heaters-freestanding/
 - Home automation control assets: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/home-automation-control-assets/
-- Electric (Hot water systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hot-water-systems-electric/
-- Gas (Hot water systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-gas/
-- Solar (Hot water systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-solar/
+- Electric (Hot water systems (excluding piping)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hot-water-systems-electric/
+- Gas (Hot water systems (excluding piping)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-gas/
+- Solar (Hot water systems (excluding piping)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/assets-generally-solar/
 - Controls (Hydronic assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hydronic-assets-controls/
 - Water heaters: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/water-heaters/
 - Intercom system assets: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/intercom-system-assets/
@@ -307,8 +307,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Freestanding (Lights): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/lights-freestanding/
 - Shades, removable: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/shades-removable/
 - Linen (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/linen/
-- Amplifiers (Master antenna television … assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/amplifiers/
-- Modulators (Master antenna television … assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/modulators/
+- Amplifiers (Master antenna television (MATV) assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/amplifiers/
+- Modulators (Master antenna television (MATV) assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/modulators/
 - Power sources: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/power-sources/
 - Mirrors, freestanding: https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/mirrors-freestanding/
 - Radios (Assets generally): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/radios/
@@ -346,9 +346,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Alarm bells (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/alarm-bells/
 - Detectors (including addressable manual call points, heat, multi type and smoke): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fire-control-assets-detectors/
 - Fire indicator panels (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fire-indicator-panels/
-- Master emergency control panels (Emergency warning and intercommunication systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/master-emergency-control-panels/
-- Speakers (Emergency warning and intercommunication systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/speakers/
-- Strobe lights (Emergency warning and intercommunication systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/strobe-lights/
+- Master emergency control panels (Emergency warning and intercommunication systems (EWIS)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/master-emergency-control-panels/
+- Speakers (Emergency warning and intercommunication systems (EWIS)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/speakers/
+- Strobe lights (Emergency warning and intercommunication systems (EWIS)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/strobe-lights/
 - Warden intercom phones (WIPs): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/warden-intercom-phones/
 - Extinguishers (Fire control assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/extinguishers/
 - Hoses and nozzles (Fire control assets): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hoses-and-nozzles/

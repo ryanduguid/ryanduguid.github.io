@@ -1,4 +1,4 @@
-# Concrete effective life: 25 years, Water troughs
+# Water troughs: Concrete, effective life: 25 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-troughs-concrete/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-fore
 
 ‘Water troughs: Concrete’, for an asset used in AGRICULTURE, FORESTRY AND FISHING, has an effective life of 25 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -46,7 +46,7 @@ Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Concrete (Silos and bins used for storing dry grain) | Beef cattle feedlots | 50 years | 2.00% | 4.00%
-Concrete (Floors …) | Pig farming | 10 years | 10.00% | 20.00%
+Concrete (Floors (suspended types)) | Pig farming | 10 years | 10.00% | 20.00%
 Concrete (Aquaculture tanks) | Aquaculture | 20 years | 5.00% | 10.00%
 Concrete (Silos) | Grain mill product manufacturing | 50 years | 2.00% | 4.00%
 Concrete (Vessels) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
@@ -54,9 +54,9 @@ Concrete (Kilns) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
 Concrete (Steeping vessels) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
 Concrete (used for gypsum or wetslag, or at port facilities) | Cement manufacturing | 40 years | 2.50% | 5.00%
 Concrete (Curing bays) | Concrete product manufacturing | 25 years | 4.00% | 8.00%
-Concrete (Irrigation channels … measured from offtake or regulator to regulator) | Water supply | 50 years | 2.00% | 4.00%
+Concrete (Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator) | Water supply | 50 years | 2.00% | 4.00%
 Concrete (Barriers) | Rental and hiring services (except real estate) | 30 years | 3.33% | 6.67%
-Concrete (Swimming pools …) | Table B, Swimming pool assets | 50 years | 2.00% | 4.00%
+Concrete (Swimming pools (used as plant in a business)) | Table B, Swimming pool assets | 50 years | 2.00% | 4.00%
 
 ## Work out a deduction
 
@@ -77,7 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Galvanised steel (Water troughs): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-troughs-galvanised-steel/
 - Polyethylene (PE) (Water troughs): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-troughs-polyethylene/
 - Concrete (Silos and bins used for storing dry grain): https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/concrete/
-- Concrete (Floors …): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/concrete/
+- Concrete (Floors (suspended types)): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/concrete/
 - Concrete (Aquaculture tanks): https://duguid.com.au/tools/depreciation-rates/industry/aquaculture/concrete/
 - Concrete (Silos): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/flour-milling-assets-concrete/
 - Concrete (Vessels): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/vessels-concrete/
@@ -85,9 +85,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Concrete (Steeping vessels): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/steeping-vessels-concrete/
 - Concrete (used for gypsum or wetslag, or at port facilities): https://duguid.com.au/tools/depreciation-rates/industry/cement-manufacturing/concrete/
 - Concrete (Curing bays): https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/concrete/
-- Concrete (Irrigation channels … measured from offtake or regulator to regulator): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/concrete/
+- Concrete (Irrigation channels (incorporating siphons and subways) measured from offtake or regulator to regulator): https://duguid.com.au/tools/depreciation-rates/industry/water-supply/concrete/
 - Concrete (Barriers): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/concrete/
-- Concrete (Swimming pools …): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/concrete/
+- Concrete (Swimming pools (used as plant in a business)): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/concrete/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

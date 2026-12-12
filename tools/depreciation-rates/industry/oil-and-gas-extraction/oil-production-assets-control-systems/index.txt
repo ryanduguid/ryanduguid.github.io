@@ -1,4 +1,4 @@
-# Control systems effective life: 10 years, Oil production assets
+# Oil production assets: Control systems, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-control-systems/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extr
 
 ‘Oil production assets: Control systems’, for an asset used in Oil and gas extraction, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2002.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -68,7 +68,7 @@ Control systems (including batching systems) | Prepared animal and bird feed man
 Control systems (Air handling system assets used in potato storage structures) | Other food product manufacturing n.e.c. | 15 years | 6.67% | 13.33%
 Control systems (Peanut processing assets) | Other food product manufacturing n.e.c. | 10 years | 10.00% | 20.00%
 Control systems (Electrical and instrumentation assets) | Pulp, paper and converted paper product manufacturing | 10 years | 10.00% | 20.00%
-Control systems (excluding personal computers) (Container glass and flat … glass manufacturing assets) | Glass and glass product manufacturing | 10 years | 10.00% | 20.00%
+Control systems (excluding personal computers) (Container glass and flat (float) glass manufacturing assets) | Glass and glass product manufacturing | 10 years | 10.00% | 20.00%
 Control systems (excluding personal computers) (Glass product manufacturing assets) | Glass and glass product manufacturing | 10 years | 10.00% | 20.00%
 Control systems (Clay brick and paver manufacturing assets) | Ceramic product manufacturing | 10 years | 10.00% | 20.00%
 
@@ -112,7 +112,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Control systems (Air handling system assets used in potato storage structures): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/frozen-pre-prepared-food-control-systems/
 - Control systems (Peanut processing assets): https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-control-systems/
 - Control systems (Electrical and instrumentation assets): https://duguid.com.au/tools/depreciation-rates/industry/pulp-paper-and-converted-paper-product/control-systems/
-- Control systems (excluding personal computers) (Container glass and flat … glass manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/container-glass-and-flat-glass-control-systems/
+- Control systems (excluding personal computers) (Container glass and flat (float) glass manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/container-glass-and-flat-glass-control-systems/
 - Control systems (excluding personal computers) (Glass product manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/glass-and-glass-product-manufacturing/glass-product-manufacturing-control-systems/
 - Control systems (Clay brick and paver manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/ceramic-product-manufacturing/control-systems/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

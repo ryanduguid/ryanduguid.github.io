@@ -124,3 +124,39 @@ fn an_faq_answer_that_is_not_an_object_has_no_text() {
         ["f.html: FAQPage item 1 answer does not match the visible FAQ"]
     );
 }
+
+#[test]
+fn depreciation_title_over_advisory_length_warns_without_failing() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let long_title = "A".repeat(site_tools::effective_life_pages::TITLE_WARN + 5);
+    let html = format!(
+        r#"<!DOCTYPE html><html lang="en-AU"><head><title>{long_title}</title><meta name="description" content="A description of at least fifty characters for a depreciation page." /></head><body><h1>H</h1></body></html>"#
+    );
+    let rel = "tools/depreciation-rates/asset/a/index.html";
+    write(root, rel, &html);
+    let mut warnings = Vec::new();
+    let vocab = site_tools::schema_vocab::Vocabulary::load(std::path::Path::new(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/.."
+    )))
+    .unwrap();
+    let failures = core::check_file_metadata(
+        &root.join(rel),
+        SITE,
+        &HashSet::new(),
+        &mut warnings,
+        &core::MetadataContext::default(),
+        &vocab,
+        root,
+    )
+    .unwrap();
+    assert!(
+        !failures.iter().any(|f| f.contains("title is")),
+        "long depreciation title should not fail: {failures:?}"
+    );
+    assert!(
+        warnings.iter().any(|w| w.contains("advisory length")),
+        "expected advisory warning: {warnings:?}"
+    );
+}

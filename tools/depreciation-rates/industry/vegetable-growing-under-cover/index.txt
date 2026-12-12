@@ -1,4 +1,4 @@
-# Table A: Vegetable growing … effective lives
+# Vegetable growing (under cover): effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-under-cover/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growin
 
 2 effective lives in Table A of the Commissioner’s 2025 effective life determination for Vegetable growing (under cover).
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -17,7 +17,7 @@ Rows of Vegetable growing (under cover). Effective lives and rates from the sour
 Row | Life | Prime cost | Diminishing value | Last updated
 Asset group · Hydroponic growing assets (including cut flower growing): | | | |
 Hydroponic growing assets (including cut flower growing): / Hanging gutters | 10 years | 10.00% | 20.00% | 1 July 2007
-Hydroponic growing assets (including cut flower growing): / Troughs (Hydroponic growing assets …) | 10 years | 10.00% | 20.00% | 1 July 2007
+Troughs (Hydroponic growing assets (including cut flower growing)) | 10 years | 10.00% | 20.00% | 1 July 2007
 Register note · Hydroponics growers may also use the effective life for relevant assets shown in Nursery and floriculture production (01110 to 01150) | | | |
 
 ## Source
@@ -32,7 +32,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-under-cover/#source
 - Hanging gutters: https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-under-cover/hanging-gutters/
-- Troughs (Hydroponic growing assets …): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-under-cover/troughs/
+- Troughs (Hydroponic growing assets (including cut flower growing)): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-under-cover/troughs/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

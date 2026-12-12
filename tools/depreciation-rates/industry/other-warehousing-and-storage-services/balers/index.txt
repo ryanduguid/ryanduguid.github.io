@@ -1,4 +1,4 @@
-# Balers effective life: 15 years, Other warehousing and storage …
+# Warehouse and distribution centre equipment and machines: Balers, effective life: 15 years (Other warehousing and storage services)
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/balers/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-warehousin
 
 ‘Warehouse and distribution centre equipment and machines: Balers’, for an asset used in Other warehousing and storage services, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2011.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -55,7 +55,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Balers (Hay and foraging assets) | Agriculture | 10 years | 10.00% | 20.00%
 Balers | Solid waste collection services | 7 years | 14.29% | 28.57%
 Balers (Transfer stations and landfill operation assets) | Waste treatment and disposal services | 7 years | 14.29% | 28.57%
-Balers (Materials recovery facility … assets) | Waste remediation and materials recovery services | 7 years | 14.29% | 28.57%
+Balers (Materials recovery facility (MRF) assets) | Waste remediation and materials recovery services | 7 years | 14.29% | 28.57%
 Balers (Table B) | Table B, Warehouse and distribution centre equipment and machines | 15 years | 6.67% | 13.33%
 
 ## Work out a deduction
@@ -85,7 +85,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Balers (Hay and foraging assets): https://duguid.com.au/tools/depreciation-rates/industry/agriculture/balers/
 - Balers: https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/balers/
 - Balers (Transfer stations and landfill operation assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-treatment-and-disposal-services/balers/
-- Balers (Materials recovery facility … assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/balers/
+- Balers (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/balers/
 - Balers (Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/balers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text

@@ -1,14 +1,14 @@
-# Overhead effective life: 45 years
+# Distribution lines: Overhead (incorporating poles - concrete, wood, steel or stobie - and electrical equipment the responsibility of the private landholder such as conductors, cross arms etc), effective life: 45 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/power-supply-assets/overhead/
 
-> Distribution lines: Overhead …: life 45 years, prime cost 2.22%, diminishing value 4.44% if first held from 10 May 2006. Updated 1 July 2014.
+> Overhead …: life 45 years, prime cost 2.22%, diminishing value 4.44% if first held from 10 May 2006. Updated 1 July 2014.
 
-# Distribution lines: Overhead …
+# Distribution lines: Overhead (incorporating poles - concrete, wood, steel or stobie - and electrical equipment the responsibility of the private landholder such as conductors, cross arms etc)
 
 ‘Distribution lines: Overhead …’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 45 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

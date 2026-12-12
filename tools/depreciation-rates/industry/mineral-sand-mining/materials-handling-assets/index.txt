@@ -1,14 +1,14 @@
-# Materials handling assets effective life: 30 years
+# Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers), effective life: 30 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mineral-sand-mining/materials-handling-assets/
 
 > Materials handling assets …: life 30 years, prime cost 3.33%, diminishing value 6.67% if first held from 10 May 2006. Updated 1 January 2003.
 
-# Materials handling assets … (Mineral sand mining)
+# Materials handling assets (including bins, bucket and conveying elevators, conveyors, feeders, hoppers, loading systems, paddle mixers and tailings stackers)
 
 ‘Materials handling assets …’, for an asset used in Mineral sand mining, has an effective life of 30 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2003.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

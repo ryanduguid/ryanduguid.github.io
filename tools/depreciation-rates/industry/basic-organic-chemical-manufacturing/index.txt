@@ -1,4 +1,4 @@
-# Basic organic chemical … effective lives and depreciation rates
+# Basic organic chemical manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-ch
 
 86 effective lives in Table A of the Commissioner’s 2025 effective life determination for Basic organic chemical manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -72,14 +72,14 @@ Ethanol manufacturing assets: / Stillage assets: / Distillers grain assets: / Ro
 Ethanol manufacturing assets: / Stillage assets: / Distillers grain assets: / Stillage and syrup tanks | 25 years | 4.00% | 8.00% | 1 July 2012
 Asset group · Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): | | | |
 Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): / Conveyors and hoppers for fertiliser additives | 15 years | 6.67% | 13.33% | 1 July 2012
-Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): / Dam covers (Dunder and stillage assets …) | 12 years | 8.33% | 16.67% | 1 July 2012
-Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): / Dams (Dunder and stillage assets …) | 40 years | 2.50% | 5.00% | 1 July 2012
-Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): / Pipelines (incorporating fittings and valves) (Dunder and stillage assets …) | 25 years | 4.00% | 8.00% | 1 July 2012
+Ethanol manufacturing assets: / Stillage assets: / Dam covers (Dunder and stillage assets (molasses feedstock)) | 12 years | 8.33% | 16.67% | 1 July 2012
+Ethanol manufacturing assets: / Stillage assets: / Dams (Dunder and stillage assets (molasses feedstock)) | 40 years | 2.50% | 5.00% | 1 July 2012
+Ethanol manufacturing assets: / Stillage assets: / Pipelines (incorporating fittings and valves) (Dunder and stillage assets (molasses feedstock)) | 25 years | 4.00% | 8.00% | 1 July 2012
 Ethanol manufacturing assets: / Stillage assets: / Dunder and stillage assets (molasses feedstock): / Tanks (including fertiliser additive mixing and buffer tanks) | 20 years | 5.00% | 10.00% | 1 July 2012
 Asset group · Ethanol manufacturing assets: / Support and other assets: | | | |
 Asset group · Ethanol manufacturing assets: / Support and other assets: / Additive dosing systems (including pipes, pumps and tanks): | | | |
-Ethanol manufacturing assets: / Support and other assets: / Additive dosing systems (including pipes, pumps and tanks): / Plastic (Additive dosing systems …) | 5 years | 20.00% | 40.00% | 1 July 2012
-Ethanol manufacturing assets: / Support and other assets: / Additive dosing systems (including pipes, pumps and tanks): / Other (Additive dosing systems …) | 20 years | 5.00% | 10.00% | 1 July 2012
+Ethanol manufacturing assets: / Support and other assets: / Plastic (Additive dosing systems (including pipes, pumps and tanks)) | 5 years | 20.00% | 40.00% | 1 July 2012
+Ethanol manufacturing assets: / Support and other assets: / Other (Additive dosing systems (including pipes, pumps and tanks)) | 20 years | 5.00% | 10.00% | 1 July 2012
 Asset group · Ethanol manufacturing assets: / Support and other assets: / Air compression assets: | | | |
 Ethanol manufacturing assets: / Support and other assets: / Air compressors (Air compression assets) | 15 years | 6.67% | 13.33% | 1 July 2012
 Ethanol manufacturing assets: / Support and other assets: / Air compression assets: / Air drying and filtering systems | 12 years | 8.33% | 16.67% | 1 July 2012
@@ -115,8 +115,8 @@ Ethanol manufacturing assets: / Support and other assets: / Meters and metering 
 Ethanol manufacturing assets: / Support and other assets: / Overfill protection systems (Tanker filling assets) | 10 years | 10.00% | 20.00% | 1 July 2012
 Asset group · Ethanol manufacturing assets: / Support and other assets: / Tanks: | | | |
 Asset group · Ethanol manufacturing assets: / Support and other assets: / Tanks: / Chemical tanks (including clean–in-place (CIP) tanks): | | | |
-Ethanol manufacturing assets: / Support and other assets: / Tanks: / Chemical tanks (including clean–in-place (CIP) tanks): / Plastic (Chemical tanks …) | 15 years | 6.67% | 13.33% | 1 July 2012
-Ethanol manufacturing assets: / Support and other assets: / Tanks: / Chemical tanks (including clean–in-place (CIP) tanks): / Other (Chemical tanks …) | 20 years | 5.00% | 10.00% | 1 July 2012
+Ethanol manufacturing assets: / Support and other assets: / Tanks: / Plastic (Chemical tanks (including clean–in-place (CIP) tanks)) | 15 years | 6.67% | 13.33% | 1 July 2012
+Ethanol manufacturing assets: / Support and other assets: / Tanks: / Other (Chemical tanks (including clean–in-place (CIP) tanks)) | 20 years | 5.00% | 10.00% | 1 July 2012
 Asset group · Ethanol manufacturing assets: / Support and other assets: / Tanks: / Ethanol and petroleum tanks: | | | |
 Ethanol manufacturing assets: / Support and other assets: / Tanks: / Stainless steel (Ethanol and petroleum tanks) | 30 years | 3.33% | 6.67% | 1 July 2012
 Ethanol manufacturing assets: / Support and other assets: / Tanks: / Other (Ethanol and petroleum tanks) | 25 years | 4.00% | 8.00% | 1 July 2012
@@ -186,12 +186,12 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Rotary drum dryers: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/rotary-drum-dryers/
 - Stillage and syrup tanks: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/stillage-and-syrup-tanks/
 - Conveyors and hoppers for fertiliser additives: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/conveyors-and-hoppers-for-fertiliser-additives/
-- Dam covers (Dunder and stillage assets …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-dam-covers/
-- Dams (Dunder and stillage assets …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-dams/
-- Pipelines (incorporating fittings and valves) (Dunder and stillage assets …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-pipelines/
+- Dam covers (Dunder and stillage assets (molasses feedstock)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-dam-covers/
+- Dams (Dunder and stillage assets (molasses feedstock)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-dams/
+- Pipelines (incorporating fittings and valves) (Dunder and stillage assets (molasses feedstock)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-pipelines/
 - Tanks (including fertiliser additive mixing and buffer tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/dunder-and-stillage-assets-tanks/
-- Plastic (Additive dosing systems …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/additive-dosing-systems-plastic/
-- Other (Additive dosing systems …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/additive-dosing-systems-other/
+- Plastic (Additive dosing systems (including pipes, pumps and tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/additive-dosing-systems-plastic/
+- Other (Additive dosing systems (including pipes, pumps and tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/additive-dosing-systems-other/
 - Air compressors (Air compression assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/air-compressors/
 - Air drying and filtering systems: https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/air-drying-and-filtering-systems/
 - Air receivers (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/air-receivers/
@@ -217,8 +217,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Loading and unloading arms (incorporating balance mechanisms, couplers, drop hoses and swivels) (Tanker filling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/loading-and-unloading-arms/
 - Meters and metering systems (Tanker filling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/meters-and-metering-systems/
 - Overfill protection systems (Tanker filling assets): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/overfill-protection-systems/
-- Plastic (Chemical tanks …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-plastic/
-- Other (Chemical tanks …): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-other/
+- Plastic (Chemical tanks (including clean–in-place (CIP) tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-plastic/
+- Other (Chemical tanks (including clean–in-place (CIP) tanks)): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/chemical-tanks-other/
 - Stainless steel (Ethanol and petroleum tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/stainless-steel/
 - Other (Ethanol and petroleum tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/ethanol-and-petroleum-tanks-other/
 - Water tanks (including condensate collection tanks): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/water-tanks/

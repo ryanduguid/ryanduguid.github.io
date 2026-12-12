@@ -1,14 +1,14 @@
-# Vehicle effective life: 5 years
+# Self-drive non-powered gravity rides (including toboggans and bob-sleds): Vehicle, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/self-drive-non-powered-gravity-vehicle/
 
-> Vehicle: effective life 5 years, prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2002 (Table A, 2025).
+> Vehicle, Self-drive non-powered gravity …: life 5 years, prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2002.
 
-# Self-drive non-powered gravity rides …: Vehicle
+# Self-drive non-powered gravity rides (including toboggans and bob-sleds): Vehicle
 
 ‘Self-drive non-powered gravity rides …: Vehicle’, for an asset used in Amusement parks and centres operation and amusement and other recreational activities n.e.c., has an effective life of 5 years (F2025L01097), last reviewed and determined on 1 January 2002.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -38,7 +38,7 @@ This life was last determined on 1 January 2002. An earlier determination may ap
 Other rows under Self-drive non-powered gravity rides (including toboggans and bob-sleds). Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-Track (Self-drive non-powered gravity rides …) | 20 years | 5.00% | 10.00%
+Track (Self-drive non-powered gravity rides (including toboggans and bob-sleds)) | 20 years | 5.00% | 10.00%
 Vehicle (this page) | 5 years | 20.00% | 40.00%
 
 ## Work out a deduction
@@ -57,7 +57,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/self-drive-non-powered-gravity-vehicle/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Track (Self-drive non-powered gravity rides …): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/self-drive-non-powered-gravity-track/
+- Track (Self-drive non-powered gravity rides (including toboggans and bob-sleds)): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/self-drive-non-powered-gravity-track/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

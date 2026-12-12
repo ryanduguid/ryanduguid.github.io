@@ -1,4 +1,4 @@
-# Folders effective life: 15 years, Bending machines
+# Bending machines: Folders, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/folders/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-
 
 ‘Bending machines: Folders’, for an asset used in Other machinery and equipment repair and maintenance, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2015.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -45,7 +45,7 @@ Compare the full row description and industry. Similar names can cover different
 Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
-Folders (Post-press … trade services assets) | Printing support services | 12 1/2 years | 8.00% | 16.00%
+Folders (Post-press (finishing) trade services assets) | Printing support services | 12 1/2 years | 8.00% | 16.00%
 Folders (Steel sheet metal forming assets) | Steel coil roll forming, slitting and blanking and sheet metal forming | 10 years | 10.00% | 20.00%
 Folders (including pan brakes) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
 Folders (Mail house assets) | Postal services | 12 1/2 years | 8.00% | 16.00%
@@ -68,7 +68,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Pipe and tube benders (Bending machines): https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/pipe-and-tube-benders/
 - Press brakes: https://duguid.com.au/tools/depreciation-rates/industry/other-machinery-and-equipment-repair-and/press-brakes/
-- Folders (Post-press … trade services assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/folders/
+- Folders (Post-press (finishing) trade services assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/folders/
 - Folders (Steel sheet metal forming assets): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/folders/
 - Folders (including pan brakes): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/folders/
 - Folders (Mail house assets): https://duguid.com.au/tools/depreciation-rates/industry/postal-services/folders/

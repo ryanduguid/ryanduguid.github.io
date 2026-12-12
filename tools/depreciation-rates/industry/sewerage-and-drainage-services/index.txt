@@ -1,4 +1,4 @@
-# Sewerage and drainage … effective lives and depreciation rates
+# Sewerage and drainage services: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-dra
 
 61 effective lives in Table A of the Commissioner’s 2025 effective life determination for Sewerage and drainage services.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -64,7 +64,7 @@ Sewage treatment assets: / Treatment assets: / Primary treatment assets: / Prima
 Sewage treatment assets: / Treatment assets: / Primary treatment assets: / Scum collection and transfer systems | 25 years | 4.00% | 8.00% | 1 January 2005
 Asset group · Sewage treatment assets: / Treatment assets: / Secondary treatment assets: | | | |
 Asset group · Sewage treatment assets: / Treatment assets: / Secondary treatment assets: / Biological nutrient removal (BNR) assets: | | | |
-Sewage treatment assets: / Treatment assets: / Secondary treatment assets: / Biological nutrient removal (BNR) assets: / Aerators and blowers (Biological nutrient removal … assets) | 20 years | 5.00% | 10.00% | 1 January 2005
+Sewage treatment assets: / Treatment assets: / Secondary treatment assets: / Aerators and blowers (Biological nutrient removal (BNR) assets) | 20 years | 5.00% | 10.00% | 1 January 2005
 Sewage treatment assets: / Treatment assets: / Secondary treatment assets: / Biological nutrient removal (BNR) assets: / BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers) | 80 years | 1.25% | 2.50% | 1 January 2005
 Sewage treatment assets: / Treatment assets: / Mixers (Secondary treatment assets) | 25 years | 4.00% | 8.00% | 1 January 2005
 Sewage treatment assets: / Treatment assets: / Secondary treatment assets: / Secondary clarifiers (incorporating scrapers) | 80 years | 1.25% | 2.50% | 1 January 2005
@@ -142,7 +142,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Primary sedimentation lagoons: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/primary-sedimentation-lagoons/
 - Primary sedimentation tanks (incorporating scrapers and weirs): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/primary-sedimentation-tanks/
 - Scum collection and transfer systems: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/scum-collection-and-transfer-systems/
-- Aerators and blowers (Biological nutrient removal … assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
+- Aerators and blowers (Biological nutrient removal (BNR) assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
 - BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/bnr-tanks/
 - Mixers (Secondary treatment assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/mixers/
 - Secondary clarifiers (incorporating scrapers): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/secondary-clarifiers/
