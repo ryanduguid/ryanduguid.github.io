@@ -69,7 +69,7 @@ pub fn h1_candidates(group: &Group, entry: &Entry) -> Vec<String> {
         format!("{}: {}", all.join(" / "), entry.text())
     };
     let mut out = vec![plain.clone(), format!("{plain} ({place})")];
-    if all.len() > 1 {
+    if full != plain {
         out.push(format!("{full} ({place})"));
     }
     if let Some(codes) = &group.anzsic {
@@ -126,7 +126,7 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
         format!("{}: {}", all.join(" / "), entry.text())
     };
     let mut out = vec![format!("{plain}{tail}"), format!("{plain}{tail} ({place})")];
-    if all.len() > 1 {
+    if full != plain {
         out.push(format!("{full}{tail} ({place})"));
     }
     if let Some(codes) = &group.anzsic {
@@ -171,24 +171,31 @@ fn updated(entry: &Entry) -> String {
 /// The settled title distinguishes rows whose names differ at either the start or the end.
 pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
     let life = entry.life.as_ref().expect("asset row with a life");
-    let suffix = format!(". Prime cost {}.", rate_pair(life));
-    let rates = format!("{title}{suffix}");
-    let dated = format!("{rates} Updated {}.", updated(entry));
+    let suffix = format!(
+        ". Prime cost {}. Updated {}.",
+        rate_pair(life),
+        updated(entry)
+    );
+    let dated = format!("{title}{suffix}");
     if dated.chars().count() <= DESCRIPTION_MAX {
         vec![dated]
-    } else if rates.chars().count() <= DESCRIPTION_MAX {
-        vec![rates]
     } else {
-        // Shorten only the label. Every fallback must still give the life and both rates.
+        // Shorten only the label. Keep the life, both rates and the update date.
         let life_text = format!(", effective life: {}", years(life));
         let label = title.replace(&life_text, "");
         let suffix = format!("{life_text}{suffix}");
         let room = DESCRIPTION_MAX.saturating_sub(suffix.chars().count());
-        vec![
-            format!("{}{suffix}", cut(&label, room)),
+        let mut options = vec![
             format!("{}{suffix}", cut(entry.text(), room)),
-            format!("{}{suffix}", fit_end(&label, room)),
-        ]
+            format!("{}{suffix}", cut(&label, room)),
+        ];
+        // Similar rows can differ just before a shared parenthetical list.
+        let core = super::address::core(entry.text());
+        if !core.trim().is_empty() {
+            options.push(format!("{}{suffix}", fit_end(&core, room)));
+        }
+        options.push(format!("{}{suffix}", fit_end(&label, room)));
+        options
     }
 }
 

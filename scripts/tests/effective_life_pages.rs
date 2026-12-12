@@ -471,6 +471,11 @@ fn every_asset_page_opens_with_a_sentence_that_answers_alone() {
         assert!(lead.contains(&place), "{}: no {place}: {lead}", page.url);
         if let Some(day) = &entry.last_updated {
             assert!(
+                description.contains(&format!("updated {}.", written(day).to_lowercase())),
+                "{}: no {day}: {description}",
+                page.url
+            );
+            assert!(
                 lead.contains(&written(day)),
                 "{}: no {day}: {lead}",
                 page.url

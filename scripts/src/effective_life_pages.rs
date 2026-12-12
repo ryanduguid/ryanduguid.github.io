@@ -252,25 +252,40 @@ mod tests {
         assert!(short[0].contains("Updated 1 July 2025."));
         assert!(short[0].chars().count() <= DESCRIPTION_MAX);
 
-        let medium_title = "A".repeat(82);
-        let medium = description_from_title(&medium_title, &entry);
-        assert_eq!(medium.len(), 1);
-        assert!(!medium[0].contains("Updated"));
-        assert!(medium[0].chars().count() <= DESCRIPTION_MAX);
+        let medium_title = format!(
+            "{}, effective life: 10 years",
+            "Industrial pumps ".repeat(3)
+        );
+        for description in description_from_title(&medium_title, &entry) {
+            assert!(description.contains("Updated 1 July 2025."));
+            assert!(description.chars().count() <= DESCRIPTION_MAX);
+        }
 
         let long_title = format!(
             "{}, effective life: 10 years (manufacturing)",
             "Very long statutory asset title".repeat(6)
         );
         let long = description_from_title(&long_title, &entry);
-        assert_eq!(long.len(), 3);
+        assert_eq!(long.len(), 4);
+        assert!(long[0].starts_with("Pumps, effective life"));
         for description in &long {
             assert!(description.chars().count() <= DESCRIPTION_MAX);
             assert_eq!(description.matches("effective life: 10 years").count(), 1);
             assert!(description.contains("Prime cost"));
             assert!(description.contains("diminishing value"));
+            assert!(description.contains("Updated 1 July 2025."));
         }
-        assert!(long[2].contains("(manufacturing)"));
+        assert!(long[3].contains("(manufacturing)"));
+        let mut pump = entry;
+        pump.path = vec!["Single or multi product gasoline and diesoline pumps (incorporating meters and electronic circuitry)".to_owned()];
+        let candidates = description_from_title(pump.text(), &pump);
+        assert!(
+            candidates
+                .iter()
+                .any(|text| text.contains("pumps, effective life"))
+        );
+        pump.path = vec!["(no label)".to_owned()];
+        assert_eq!(description_from_title(&long_title, &pump).len(), 3);
     }
 
     #[test]
@@ -307,6 +322,14 @@ mod tests {
                 }],
             }],
         };
+        let group = &data.groups[0];
+        let entry = &group.entries[0];
+        let life = entry.life.as_ref().unwrap();
+        assert!(super::asset::h1_candidates(group, entry).contains(&"X: X (Table B)".to_owned()));
+        assert!(
+            super::asset::title_candidates(group, entry, life)
+                .contains(&"X: X, effective life: 5 years (Table B)".to_owned())
+        );
         let plan = plan(&data).expect("plan builds");
         let asset_url = plan
             .pages
