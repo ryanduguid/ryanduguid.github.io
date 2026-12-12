@@ -206,7 +206,7 @@
     ]
   },
   "gic-payment-plan": {
-    "checked": "2026-11-15",
+    "checked": "2026-12-12",
     "function": "gicPaymentPlan",
     "example": "A {call.0.debt} tax debt due on {call.0.start} and paid by {call.0.count|n} equal {call.0.frequency} instalments from that day costs {result.instalment} an instalment and {result.gic} of general interest charge, {result.totalPaid} in all, with the last instalment on {result.lastDate}. The charge compounds daily on the unpaid debt and earlier charge, at the rate the ATO publishes for each quarter.",
     "rows": [
@@ -224,7 +224,7 @@
     ]
   },
   "ato-penalties-interest": {
-    "checked": "2026-11-22",
+    "checked": "2026-12-12",
     "function": "atoPenaltiesInterest",
     "example": "A {call.0.amount} tax debt due on {call.0.due_date} and still unpaid at the end of {call.0.to} attracts {result.gic} of general interest charge, so {result.balance} is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter.",
     "rows": [

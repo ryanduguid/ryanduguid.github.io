@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 
 GIC, SIC, penalties and credit interest.
 
-Published 22 November 2026. Last checked 22 November 2026.
+Published 22 November 2026. Last checked 12 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -44,7 +44,7 @@ A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 
 
 ## Boundary cases
 
-Last verified 2026-11-22 Sources & method
+Last verified 2026-12-12 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 

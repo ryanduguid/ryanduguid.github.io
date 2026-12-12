@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 
 What a tax debt costs by equal instalments, against paying it now, with GIC compounding daily.
 
-Published 15 November 2026. Last checked 15 November 2026.
+Published 15 November 2026. Last checked 12 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -36,7 +36,7 @@ A $1,000.00 tax debt due on 1 October 2026 and paid by 3 equal monthly instalmen
 
 ## Boundary cases
 
-Last verified 2026-11-15 Sources & method
+Last verified 2026-12-12 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
