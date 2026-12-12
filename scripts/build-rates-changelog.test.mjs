@@ -42,7 +42,7 @@ test('formatting helpers handle dates, dollars, entities and source hosts', () =
 
 test('extractChanges produces verified newest-first transitions from rates.json', () => {
   const changes = extractChanges(ratesData);
-  assert.equal(changes.length, 68);
+  assert.equal(changes.length, 69);
   let previous = null;
   for (const item of changes) {
     if (previous !== null) assert.ok(previous.effectiveIso >= item.effectiveIso);
@@ -67,6 +67,9 @@ test('extractChanges produces verified newest-first transitions from rates.json'
   const gic = changes.find((c) => c.table === 'general-interest-charge' && c.effectiveIso === '2026-10-01');
   assert.equal(gic.before, '11.43%');
   assert.equal(gic.after, '11.51%');
+  const gic2027 = changes.find((c) => c.table === 'general-interest-charge' && c.effectiveIso === '2027-01-01');
+  assert.equal(gic2027.before, '11.51%');
+  assert.equal(gic2027.after, '11.93%');
 });
 
 test('extractSingleSchedules covers FBT, PAYG and all 8 transfer duty jurisdictions', () => {

@@ -8,9 +8,11 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 One hundred and six free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
 
-Published 11 September 2026. Last checked 6 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 12 December 2026, the newest of the calculators’ source checks.
 
 Search 106 calculators
+
+Pricing & loans FBT Div 7A & GIC Company tax Trusts & investors CGT & assets Payroll & leave Retirement State & property Payroll tax & duties ABNs & invoices Indirect & ATO
 
 ## Pricing, planning and loans
 
@@ -160,6 +162,18 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Pricing & loans: https://duguid.com.au/tools/business-calculators/#cat-pricing-loans
+- FBT: https://duguid.com.au/tools/business-calculators/#cat-fbt
+- Div 7A & GIC: https://duguid.com.au/tools/business-calculators/#cat-div7a-gic
+- Company tax: https://duguid.com.au/tools/business-calculators/#cat-company-tax
+- Trusts & investors: https://duguid.com.au/tools/business-calculators/#cat-trusts-investors
+- CGT & assets: https://duguid.com.au/tools/business-calculators/#cat-cgt
+- Payroll & leave: https://duguid.com.au/tools/business-calculators/#cat-payroll
+- Retirement: https://duguid.com.au/tools/business-calculators/#cat-retirement
+- State & property: https://duguid.com.au/tools/business-calculators/#cat-state-property
+- Payroll tax & duties: https://duguid.com.au/tools/business-calculators/#cat-payroll-tax
+- ABNs & invoices: https://duguid.com.au/tools/business-calculators/#cat-abn-invoices
+- Indirect & ATO: https://duguid.com.au/tools/business-calculators/#cat-indirect-ato
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - GST margin scheme calculator: https://duguid.com.au/tools/business-calculators/gst-margin-scheme/
 - GST adjustments calculator: https://duguid.com.au/tools/business-calculators/gst-adjustments/

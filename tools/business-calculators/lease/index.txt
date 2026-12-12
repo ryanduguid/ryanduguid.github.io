@@ -10,7 +10,7 @@ Lease liability and right-of-use asset by income year, beside hire purchase and 
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 AASB 16 lease inputs
 
@@ -46,6 +46,8 @@ A lease of 60 monthly payments of $1,000.00 in arrears from 1 July 2026, with no
 
 ## Boundary cases
 
+Last verified 2026-11-19 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: AASB 16 lease calculator
@@ -73,6 +75,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - depreciation rates page: https://duguid.com.au/tools/depreciation-rates/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/

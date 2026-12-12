@@ -115,9 +115,11 @@
   --text-display: clamp(2.25rem, 1.45rem + 5.2vw, 5.5rem);
 
   --leading-tight: 0.98;
+  --leading-article-h1: 1.04;
   --leading-heading: 1.08;
   --leading-body: 1.62;
   --tracking-display: -0.035em;
+  --tracking-article-h1: -0.024em;
   --tracking-heading: -0.018em;
 
   --space-1: 0.25rem;
@@ -144,6 +146,8 @@
   /* Ordinary text links: the accent underline is thick enough to read at rest. */
   --link-underline-thickness: max(2px, 0.12em);
   --link-underline-offset: 0.2em;
+  /* Neutral link underline token for secondary, metadata and index links. */
+  --colour-link-underline-neutral: var(--colour-rule-strong);
 
   --motion-fast: 120ms;
   --motion-standard: 160ms;

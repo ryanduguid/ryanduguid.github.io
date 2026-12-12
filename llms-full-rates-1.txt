@@ -16,7 +16,7 @@ Source: https://duguid.com.au/rates/
 
 Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 9 December 2026.
+Last reviewed 12 December 2026.
 
 ## Super guarantee rate history
 
@@ -164,13 +164,13 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.
 
 Source checked
 
-15 November 2026
+12 December 2026
 
 Scope
 
@@ -561,81 +561,82 @@ Source: https://duguid.com.au/rates/changelog/
 
 # Australian tax and duty rates changelog
 
-Chronological before-and-after record of 68 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
+Chronological before-and-after record of 69 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 17 November 2026.
+Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 12 December 2026.
 
 ## Enacted rate and threshold changes
 
 Each row records a step where a verified figure changed between consecutive periods in its CSV, newest effective date first. General interest charge (GIC) transitions start from 1 July 2019 to match the annual tables’ horizon; earlier quarterly GIC rates back to July 1999 remain in the full GIC table. For study and training loans, this table tracks the minimum repayment threshold and calculation basis, whilst upper marginal repayment thresholds also indexed in 2026-27 on the study loan repayment page.
 
 Effective from | Rate or threshold | Before | After | Primary source
-1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 15 November 2026)
+1 January 2027 | General interest charge (GIC) annual rate | 11.51% | 11.93% | ATO (checked 12 December 2026)
+1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 12 December 2026)
 1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Cents per kilometre car expense rate | 88 cents (2025-26) | 91 cents (2026-27) | Federal Register of Legislation (F2026L00785) (checked 13 November 2026)
 1 July 2026 | Division 7A benchmark interest rate | 8.37% (2025-26) | 8.77% (2026-27) | RBA (checked 13 November 2026)
-1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 15 November 2026)
+1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 12 December 2026)
 1 July 2026 | Individual income tax rates (residents) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 0% ($0 to $18,200); 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2026 | Maximum super contribution base | $62,500 per quarter (2025-26) | $270,830 per year (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Study and training loan minimum threshold | $67,000 (marginal system) (2025-26) | $69,528 (marginal system) (2026-27) | ATO (checked 14 November 2026)
-1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 15 November 2026)
-1 January 2026 | General interest charge (GIC) annual rate | 10.61% | 10.65% | ATO (checked 15 November 2026)
-1 October 2025 | General interest charge (GIC) annual rate | 10.78% | 10.61% | ATO (checked 15 November 2026)
+1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 12 December 2026)
+1 January 2026 | General interest charge (GIC) annual rate | 10.61% | 10.65% | ATO (checked 12 December 2026)
+1 October 2025 | General interest charge (GIC) annual rate | 10.78% | 10.61% | ATO (checked 12 December 2026)
 1 July 2025 | Division 7A benchmark interest rate | 8.77% (2024-25) | 8.37% (2025-26) | RBA (checked 13 November 2026)
-1 July 2025 | General interest charge (GIC) annual rate | 11.17% | 10.78% | ATO (checked 15 November 2026)
+1 July 2025 | General interest charge (GIC) annual rate | 11.17% | 10.78% | ATO (checked 12 December 2026)
 1 July 2025 | Medicare levy low-income threshold (single) | $27,222 to $34,027 (2024-25) | $28,011 to $35,013 (2025-26) | ATO (checked 14 November 2026)
 1 July 2025 | Maximum super contribution base | $65,070 per quarter (2024-25) | $62,500 per quarter (2025-26) | ATO (checked 13 November 2026)
 1 July 2025 | Study and training loan minimum threshold | $54,434 (whole-income system) (2024-25) | $67,000 (marginal system) (2025-26) | ATO (checked 14 November 2026)
 1 July 2025 | Super guarantee rate | 11.50% | 12.00% | ATO (checked 13 November 2026)
-1 April 2025 | General interest charge (GIC) annual rate | 11.42% | 11.17% | ATO (checked 15 November 2026)
-1 January 2025 | General interest charge (GIC) annual rate | 11.38% | 11.42% | ATO (checked 15 November 2026)
-1 October 2024 | General interest charge (GIC) annual rate | 11.36% | 11.38% | ATO (checked 15 November 2026)
+1 April 2025 | General interest charge (GIC) annual rate | 11.42% | 11.17% | ATO (checked 12 December 2026)
+1 January 2025 | General interest charge (GIC) annual rate | 11.38% | 11.42% | ATO (checked 12 December 2026)
+1 October 2024 | General interest charge (GIC) annual rate | 11.36% | 11.38% | ATO (checked 12 December 2026)
 1 July 2024 | Car limit for depreciation | $68,108 (2023-24) | $69,674 (2024-25) | ATO (checked 13 November 2026)
 1 July 2024 | Division 7A benchmark interest rate | 8.27% (2023-24) | 8.77% (2024-25) | RBA (checked 13 November 2026)
-1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 15 November 2026)
+1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 12 December 2026)
 1 July 2024 | Medicare levy low-income threshold (single) | $26,000 to $32,500 (2023-24) | $27,222 to $34,027 (2024-25) | ATO (checked 14 November 2026)
 1 July 2024 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2024 | Maximum super contribution base | $62,270 per quarter (2023-24) | $65,070 per quarter (2024-25) | ATO (checked 13 November 2026)
 1 July 2024 | Study and training loan minimum threshold | $51,549 (whole-income system) (2023-24) | $54,434 (whole-income system) (2024-25) | ATO (checked 14 November 2026)
 1 July 2024 | Super guarantee rate | 11.00% | 11.50% | ATO (checked 13 November 2026)
-1 April 2024 | General interest charge (GIC) annual rate | 11.38% | 11.34% | ATO (checked 15 November 2026)
-1 January 2024 | General interest charge (GIC) annual rate | 11.15% | 11.38% | ATO (checked 15 November 2026)
-1 October 2023 | General interest charge (GIC) annual rate | 10.90% | 11.15% | ATO (checked 15 November 2026)
+1 April 2024 | General interest charge (GIC) annual rate | 11.38% | 11.34% | ATO (checked 12 December 2026)
+1 January 2024 | General interest charge (GIC) annual rate | 11.15% | 11.38% | ATO (checked 12 December 2026)
+1 October 2023 | General interest charge (GIC) annual rate | 10.90% | 11.15% | ATO (checked 12 December 2026)
 1 July 2023 | Car limit for depreciation | $64,741 (2022-23) | $68,108 (2023-24) | ATO (checked 13 November 2026)
 1 July 2023 | Division 7A benchmark interest rate | 4.77% (2022-23) | 8.27% (2023-24) | RBA (checked 13 November 2026)
-1 July 2023 | General interest charge (GIC) annual rate | 10.46% | 10.90% | ATO (checked 15 November 2026)
+1 July 2023 | General interest charge (GIC) annual rate | 10.46% | 10.90% | ATO (checked 12 December 2026)
 1 July 2023 | Medicare levy low-income threshold (single) | $24,276 to $30,345 (2022-23) | $26,000 to $32,500 (2023-24) | ATO (checked 14 November 2026)
 1 July 2023 | Maximum super contribution base | $60,220 per quarter (2022-23) | $62,270 per quarter (2023-24) | ATO (checked 13 November 2026)
 1 July 2023 | Study and training loan minimum threshold | $48,360 (whole-income system) (2022-23) | $51,549 (whole-income system) (2023-24) | ATO (checked 14 November 2026)
 1 July 2023 | Super guarantee rate | 10.50% | 11.00% | ATO (checked 13 November 2026)
-1 April 2023 | General interest charge (GIC) annual rate | 10.06% | 10.46% | ATO (checked 15 November 2026)
-1 January 2023 | General interest charge (GIC) annual rate | 9.31% | 10.06% | ATO (checked 15 November 2026)
-1 October 2022 | General interest charge (GIC) annual rate | 8.00% | 9.31% | ATO (checked 15 November 2026)
+1 April 2023 | General interest charge (GIC) annual rate | 10.06% | 10.46% | ATO (checked 12 December 2026)
+1 January 2023 | General interest charge (GIC) annual rate | 9.31% | 10.06% | ATO (checked 12 December 2026)
+1 October 2022 | General interest charge (GIC) annual rate | 8.00% | 9.31% | ATO (checked 12 December 2026)
 1 July 2022 | Car limit for depreciation | $60,733 (2021-22) | $64,741 (2022-23) | ATO (checked 13 November 2026)
 1 July 2022 | Division 7A benchmark interest rate | 4.52% (2021-22) | 4.77% (2022-23) | RBA (checked 13 November 2026)
-1 July 2022 | General interest charge (GIC) annual rate | 7.07% | 8.00% | ATO (checked 15 November 2026)
+1 July 2022 | General interest charge (GIC) annual rate | 7.07% | 8.00% | ATO (checked 12 December 2026)
 1 July 2022 | Medicare levy low-income threshold (single) | $23,365 to $29,206 (2021-22) | $24,276 to $30,345 (2022-23) | ATO (checked 14 November 2026)
 1 July 2022 | Maximum super contribution base | $58,920 per quarter (2021-22) | $60,220 per quarter (2022-23) | ATO (checked 13 November 2026)
 1 July 2022 | Study and training loan minimum threshold | $47,013 (whole-income system) (2021-22) | $48,360 (whole-income system) (2022-23) | ATO (checked 14 November 2026)
 1 July 2022 | Super guarantee rate | 10.00% | 10.50% | ATO (checked 13 November 2026)
-1 April 2022 | General interest charge (GIC) annual rate | 7.04% | 7.07% | ATO (checked 15 November 2026)
-1 January 2022 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
-1 October 2021 | General interest charge (GIC) annual rate | 7.04% | 7.01% | ATO (checked 15 November 2026)
+1 April 2022 | General interest charge (GIC) annual rate | 7.04% | 7.07% | ATO (checked 12 December 2026)
+1 January 2022 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 12 December 2026)
+1 October 2021 | General interest charge (GIC) annual rate | 7.04% | 7.01% | ATO (checked 12 December 2026)
 1 July 2021 | Car limit for depreciation | $59,136 (2020-21) | $60,733 (2021-22) | ATO (checked 13 November 2026)
-1 July 2021 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
+1 July 2021 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 12 December 2026)
 1 July 2021 | Medicare levy low-income threshold (single) | $23,226 to $29,032 (2020-21) | $23,365 to $29,206 (2021-22) | ATO (checked 14 November 2026)
 1 July 2021 | Study and training loan minimum threshold | $46,619 (whole-income system) (2020-21) | $47,013 (whole-income system) (2021-22) | ATO (checked 14 November 2026)
 1 July 2021 | Super guarantee rate | 9.50% | 10.00% | ATO (checked 13 November 2026)
-1 April 2021 | General interest charge (GIC) annual rate | 7.02% | 7.01% | ATO (checked 15 November 2026)
-1 January 2021 | General interest charge (GIC) annual rate | 7.10% | 7.02% | ATO (checked 15 November 2026)
+1 April 2021 | General interest charge (GIC) annual rate | 7.02% | 7.01% | ATO (checked 12 December 2026)
+1 January 2021 | General interest charge (GIC) annual rate | 7.10% | 7.02% | ATO (checked 12 December 2026)
 1 July 2020 | Car limit for depreciation | $57,581 (2019-20) | $59,136 (2020-21) | ATO (checked 13 November 2026)
 1 July 2020 | Division 7A benchmark interest rate | 5.37% (2019-20) | 4.52% (2020-21) | RBA (checked 13 November 2026)
-1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 15 November 2026)
+1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 12 December 2026)
 1 July 2020 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $37,000); 32.5% ($37,001 to $90,000); 37% ($90,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | ATO (checked 14 November 2026)
-1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 15 November 2026)
-1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 15 November 2026)
-1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 15 November 2026)
-1 July 2019 | General interest charge (GIC) annual rate | 8.96% | 8.54% | ATO (checked 15 November 2026)
+1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 12 December 2026)
+1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 12 December 2026)
+1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 12 December 2026)
+1 July 2019 | General interest charge (GIC) annual rate | 8.96% | 8.54% | ATO (checked 12 December 2026)
 1 July 2014 | Super guarantee rate | 9.25% | 9.50% | ATO (checked 13 November 2026)
 1 July 2013 | Super guarantee rate | 9.00% | 9.25% | ATO (checked 13 November 2026)
 
@@ -725,6 +726,8 @@ Of the 27 selected Budget and MYEFO measures below, the ATO summary shows 8 TBD 
 TBD and Various are source-reported categories, not a finding that no draft, bill or instrument exists. Check application and transition rules before using a measure.
 
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026 for legislated measures. Source checked 20 November 2026 for pending measures. Reform provisions reviewed 22 September 2026.
+
+Last verified 2026-11-20 Sources & method
 
 Read from the ATO’s latest news on tax and superannuation law and policy (QC43473): the pending measures on 20 November 2026 and the legislated measures on 13 November 2026, both after the ATO’s 9 November 2026 update. The status column repeats the ATO summary. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
@@ -834,6 +837,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - latest news on tax and superannuation law and policy: https://www.ato.gov.au/about-ato/new-legislation/latest-news-on-tax-law-and-policy
 - guidance on announced measures: https://www.ato.gov.au/about-ato/new-legislation/guidance-on-tax-and-superannuation-measures
 - Treasury consultation index (archived 6 October 2026): https://web.archive.org/web/20261006045904/https://treasury.gov.au/consultation
@@ -877,6 +881,8 @@ Source: https://duguid.com.au/rates/super-guarantee/
 The general super guarantee rate is 12%. It reached 12% on 1 July 2025 and no further increases are scheduled. Payday super, from 1 July 2026, changed when contributions must be paid, generally within 7 business days of each payday, and left the rate alone.
 
 Published 24 August 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 
@@ -945,6 +951,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rate table: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Treasury Laws Amendment (Payday Superannuation) Act 2025: https://www.legislation.gov.au/C2025A00057/asmade
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
@@ -977,6 +984,8 @@ The benchmark interest rate for the 2026-27 income year is 8.77% for companies w
 Section 109N(2) of the Income Tax Assessment Act 1936 does not name a figure: it points at the Reserve Bank’s indicator lending rate for bank variable housing loans, the last one published before the income year starts. That makes the rate something you can derive and check yourself.
 
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Rates below are derived from section 109N(2) of the Income Tax Assessment Act 1936 and the Reserve Bank of Australia statistical table F5, Indicator Lending Rates, series FILRHLBVS, Lending rates; Housing loans; Banks; Variable; Standard; Owner-occupier, read 28 August 2026. The May 2026 series value is 8.77% and the May 2025 value is 8.37%. The rates for 2021-22 to 2026-27 were rechecked against the ATO benchmark rate table on 14 September 2026.
 
@@ -1056,6 +1065,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - section 109N(2) of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - statistical table F5: https://www.rba.gov.au/statistics/tables/
 - ATO benchmark rate table: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
@@ -1084,6 +1094,8 @@ The rate is 91 cents per kilometre for the income year commencing 1 July 2026, s
 One rate applies to every car, whatever its engine size, and no receipts have to be kept for the car expenses themselves. This is the rate for the cents per kilometre method, one of the car expense methods: it is a rate table, not a determination that a particular taxpayer, car or business kilometre is eligible, and the choice between methods is not made here.
 
 Published 24 August 2026. Last reviewed 3 November 2026. Source checked 13 November 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Each rate below is taken from the determination that sets it, last checked on 13 November 2026: the 2026 determination (F2026L00785) and the 2024 determination (F2024L00697), both made under section 28-25 of the Income Tax Assessment Act 1997.
 
@@ -1162,6 +1174,7 @@ Rates here were read from the determinations on the date above. Check the curren
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 2026 determination (F2026L00785): https://www.legislation.gov.au/F2026L00785/asmade
 - 2024 determination (F2024L00697): https://www.legislation.gov.au/F2024L00697/asmade
 - Download the table as CSV: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-rates.csv
@@ -1189,6 +1202,8 @@ The maximum contribution base is $270,830 for 2026-27, now an annual figure that
 Once the qualifying earnings an employer has paid an employee for the year pass the base, that employer can stop paying super guarantee for that employee for the rest of the year. For quarters up to 30 June 2026 the base was set per quarter, $62,500 for 2025-26.
 
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Last checked on 13 November 2026 against the ATO’s super guarantee rates and thresholds page (Tables 23 and 24, last updated 17 April 2026), with the Superannuation Guarantee (Administration) Act 1992 as amended by the Treasury Laws Amendment (Payday Superannuation) Act 2025.
 
@@ -1256,6 +1271,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - super guarantee rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
@@ -1284,6 +1300,8 @@ The car limit is $69,883 for a car first used or leased in 2026-27. It was $69,6
 The limit caps the cost you can depreciate for a passenger car designed to carry fewer than nine passengers and a load under one tonne, whatever was paid.
 
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Each figure below was last checked on 13 November 2026 against its ATO page: the 2026-27 car thresholds notice, the car limit list for 2021-22 to 2025-26 and the accelerated depreciation page for 2019-20 and 2020-21. The limit itself is section 40-230 of the Income Tax Assessment Act 1997.
 
@@ -1349,6 +1367,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 2026-27 car thresholds notice: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/car-thresholds-from-1-july
 - car limit list for 2021-22 to 2025-26: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tradies-be-certain-about-what-you-can-claim
 - accelerated depreciation page: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/backing-business-investment-accelerated-depreciation
@@ -1380,6 +1399,8 @@ The fringe benefits tax rate is 47% for the FBT year ending 31 March 2027, as it
 The FBT year runs from 1 April to 31 March.
 
 Published 20 September 2026. Last reviewed 23 November 2026. Source checked 13 November 2026. The rate-setting Act citation was corrected on 22 September 2026.
+
+Last verified 2026-11-13 Sources & method
 
 Read on 20 September 2026 from the ATO’s FBT rates and thresholds page (last updated 20 May 2026) for the years ending 31 March 2023 to 2027, and its historical rates and thresholds page (last updated 1 April 2026) for the years ending 31 March 2018 to 2022. The 47% rate is set by section 6 of the Fringe Benefits Tax Act 1986, checked 22 September 2026. This citation check does not renew the historical table review. Current table rows were rechecked on 13 November 2026.
 
@@ -1443,6 +1464,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
 - historical rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-historical-rates-and-thresholds
 - Fringe Benefits Tax Act 1986: https://www.legislation.gov.au/C2004A03281/latest/text

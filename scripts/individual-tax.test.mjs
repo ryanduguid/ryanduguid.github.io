@@ -777,7 +777,7 @@ test('the take-home page says the amounts are not the PAYG withholding schedules
 for (const page of Object.keys(shownCases)) {
   test(`the ${page} page opens on the result its calculation gives for the form’s inputs`, () => {
     const html = readInclude(page);
-    const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+    const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: callout="([^"]*)")? note="([^"]*)" %\}/);
     const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
     const defaults = formDefaults(html);
     const fields = page === 'fhss' ? fhssExampleFields(defaults) : page === 'work-expenses' || page === 'government-super' ? { ...defaults, scope: 'yes' } : defaults;
@@ -802,7 +802,8 @@ for (const page of Object.keys(shownCases)) {
     assert.equal(result.inputs, example[1]);
     assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
     assert.equal(String(result.principal), example[3]);
-    assert.equal(result.note, example[4]);
+    assert.equal(result.callout, example[4]);
+    assert.equal(result.note, example[5]);
   });
 }
 

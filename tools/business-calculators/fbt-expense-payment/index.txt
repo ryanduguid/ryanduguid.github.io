@@ -10,7 +10,7 @@ An expense payment fringe benefit’s taxable value, by the otherwise deductible
 
 Published 19 November 2026. Last checked 19 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Inputs for one expense payment fringe benefit, FBT year ending 31 March 2027
 
@@ -37,6 +37,8 @@ The calculator does not decide whether an expense payment fringe benefit arises 
 An employer that reimburses $250 of an employee's $500 expense, 80% of it for work, without regard to which part was for work, has a $250 gross value and, after the $200 otherwise deductible reduction, a $50 taxable value. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-11-19 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -66,6 +68,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - ATO’s guide for employers: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00010
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

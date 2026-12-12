@@ -51,6 +51,16 @@ const SCRIPT_OPEN_PATTERN: &str = r"<script\b([^>]*)>";
 const JSON_LD_TYPE_PATTERN: &str = r#"\btype\s*=\s*["\']application/ld\+json["\']"#;
 pub const SECURITY_TXT: &str = ".well-known/security.txt";
 const SECURITY_TXT_CANONICAL: &str = "https://duguid.com.au/.well-known/security.txt";
+pub const CANARY_TXT: &str = ".well-known/canary.txt";
+const CANARY_TXT_FALLBACK: &str = "canary.txt";
+const CANARY_PGP_KEY: &str = ".well-known/pgp-key.txt";
+const CANARY_DATA: &str = "_data/canary.yml";
+const CANARY_ALIVE_ART: &str = "_includes/canary-alive.txt";
+const CANARY_DEAD_ART: &str = "_includes/canary-dead.txt";
+const CANARY_CANONICAL_PRIMARY: &str = "https://duguid.com.au/.well-known/canary.txt";
+const CANARY_CANONICAL_FALLBACK: &str = "https://duguid.com.au/canary.txt";
+const CANARY_SIGNING_KEY: &str = "https://duguid.com.au/.well-known/pgp-key.txt";
+const CANARY_POLICY: &str = "https://duguid.com.au/canary/";
 const JEKYLL_CONFIG: &str = "_config.yml";
 const MAX_PROOF_BYTES: usize = 80_000;
 pub const PROOF_ASSET: &str = "assets/coal-lsl-calculator.webp";
@@ -1726,6 +1736,509 @@ pub fn check_security_txt(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
+fn yaml_scalar(text: &str, key: &str) -> Option<String> {
+    let pattern = format!(r#"^{key}:\s*["']?([^"'\r\n]+?)["']?\s*$"#);
+    re(&pattern, M).search(text).map(|m| m[1].trim().to_owned())
+}
+
+fn check_ascii_art(root: &Path, rel: &str, failures: &mut Vec<String>) -> Result<String, String> {
+    let path = site_path(root, rel);
+    if !path.is_file() {
+        failures.push(format!("{rel}: canary ASCII art missing"));
+        return Ok(String::new());
+    }
+    let text = crate::read(&path)?;
+    if text.trim().is_empty()
+        || !text
+            .bytes()
+            .all(|b| b == b'\n' || (0x20..=0x7e).contains(&b))
+    {
+        failures.push(format!(
+            "{rel}: must contain non-empty printable ASCII only"
+        ));
+    }
+    Ok(text)
+}
+
+fn field_values<'a>(body: &'a str, name: &str) -> Vec<&'a str> {
+    let prefix = format!("{name}:");
+    body.lines()
+        .filter_map(|line| line.strip_prefix(&prefix).map(str::trim))
+        .collect()
+}
+
+fn single_field(body: &str, name: &str) -> Option<String> {
+    let vals = field_values(body, name);
+    (vals.len() == 1 && !vals[0].is_empty()).then(|| vals[0].to_owned())
+}
+
+fn parse_calendar_date(value: &str) -> Option<i128> {
+    if !re(r"^\d{4}-\d{2}-\d{2}$", 0).is_match(value) {
+        return None;
+    }
+    pytime::datetime_fromisoformat(&format!("{value}T00:00:00+00:00"))
+        .and_then(|when| when.utc_micros())
+}
+
+fn month_name(month: u32) -> Option<&'static str> {
+    const MONTHS: [&str; 12] = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+    MONTHS.get(month.checked_sub(1)? as usize).copied()
+}
+
+fn format_au_long_date(iso: &str) -> Option<String> {
+    parse_calendar_date(iso)?;
+    let year: u32 = iso[0..4].parse().ok()?;
+    let month: u32 = iso[5..7].parse().ok()?;
+    let day: u32 = iso[8..10].parse().ok()?;
+    Some(format!("{day} {} {year}", month_name(month)?))
+}
+
+fn days_to_ymd(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
+    let y = (yoe as i64) + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = (if mp < 10 { mp + 3 } else { mp - 9 }) as u32;
+    (y + i64::from(m <= 2), m, d)
+}
+
+fn format_day_au(days: i64) -> Option<String> {
+    let (year, month, day) = days_to_ymd(days);
+    Some(format!("{day} {} {year}", month_name(month)?))
+}
+
+fn expires_long_matches(expires_iso: &str, expires_long: &str) -> bool {
+    let Some(utc_us) = pytime::datetime_fromisoformat(&expires_iso.replace('Z', "+00:00"))
+        .and_then(|when| when.utc_micros())
+    else {
+        return false;
+    };
+    const DAY_US: i128 = 86_400_000_000;
+    const HOUR_US: i128 = 3_600_000_000;
+    let utc_match = format_day_au(utc_us.div_euclid(DAY_US) as i64)
+        .is_some_and(|d| expires_long == format!("{d} (UTC)"));
+    let aedt_us = utc_us + 11 * HOUR_US;
+    let aedt_match = aedt_us.rem_euclid(DAY_US) == 0
+        && format_day_au((aedt_us.div_euclid(DAY_US) - 1) as i64)
+            .is_some_and(|d| expires_long == format!("{d} (end of day AEDT)"));
+    let aest_us = utc_us + 10 * HOUR_US;
+    let aest_match = aest_us.rem_euclid(DAY_US) == 0
+        && format_day_au((aest_us.div_euclid(DAY_US) - 1) as i64)
+            .is_some_and(|d| expires_long == format!("{d} (end of day AEST)"));
+    utc_match || aedt_match || aest_match
+}
+
+fn has_invalid_or_duplicate_yaml_keys(yaml: &str) -> bool {
+    let mut seen = BTreeSet::new();
+    for line in yaml.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        let Some((key, _)) = line.split_once(':') else {
+            return true;
+        };
+        if key.is_empty()
+            || !key.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+            || !seen.insert(key.to_owned())
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn normalised_comment_prose(body: &str) -> String {
+    body.lines()
+        .filter_map(|line| line.strip_prefix('#'))
+        .flat_map(str::split_whitespace)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn format_fingerprint(compact: &str) -> String {
+    compact
+        .as_bytes()
+        .chunks(4)
+        .filter_map(|c| std::str::from_utf8(c).ok())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn extract_cleartext_body(text: &str) -> Result<&str, &'static str> {
+    let start = "-----BEGIN PGP SIGNED MESSAGE-----\n";
+    let sig_start = "\n-----BEGIN PGP SIGNATURE-----\n";
+    let sig_end = "\n-----END PGP SIGNATURE-----";
+    if text.trim_start().len() != text.len() || !text.starts_with(start) {
+        return Err("must begin with OpenPGP cleartext header with no leading text");
+    }
+    let Some((header, rest)) = text[start.len()..].split_once("\n\n") else {
+        return Err("missing blank line after OpenPGP armor header");
+    };
+    let header_lines: Vec<&str> = header
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty())
+        .collect();
+    if header_lines != ["Hash: SHA512"] {
+        return Err("OpenPGP armor header must declare only Hash: SHA512");
+    }
+    let Some((body, sig_tail)) = rest.split_once(sig_start) else {
+        return Err("missing OpenPGP signature block");
+    };
+    if body.contains("-----BEGIN PGP") {
+        return Err("signed body must not contain nested OpenPGP armor markers");
+    }
+    let Some((_, trailing)) = sig_tail.split_once(sig_end) else {
+        return Err("missing OpenPGP signature end marker");
+    };
+    if !trailing.trim().is_empty() {
+        return Err("must not contain unsigned text after OpenPGP signature");
+    }
+    Ok(body)
+}
+
+fn check_canary_pgp_key(root: &Path, failures: &mut Vec<String>) -> Result<(), String> {
+    let pgp_key = site_path(root, CANARY_PGP_KEY);
+    if !pgp_key.is_file() {
+        failures.push(format!("{CANARY_PGP_KEY}: signing public key missing"));
+        return Ok(());
+    }
+    let key_text = crate::read(&pgp_key)?;
+    if !key_text.contains("-----BEGIN PGP PUBLIC KEY BLOCK-----")
+        || !key_text.contains("-----END PGP PUBLIC KEY BLOCK-----")
+        || key_text.contains("PRIVATE KEY")
+    {
+        failures.push(format!(
+            "{CANARY_PGP_KEY}: must contain only an ASCII-armored PGP public key block"
+        ));
+    }
+    Ok(())
+}
+
+struct CanaryFields {
+    status: String,
+    scope: Option<String>,
+    coverage_start: Option<String>,
+    statement_date: Option<String>,
+    expires: Option<String>,
+    signing_key: Option<String>,
+    fingerprint: Option<String>,
+    triggered_date: Option<String>,
+}
+
+fn check_triggered_date(
+    body: &str,
+    status: &str,
+    stmt_ts: Option<i128>,
+    failures: &mut Vec<String>,
+) -> Option<String> {
+    let trig_vals = field_values(body, "Triggered-Date");
+    if status != "triggered" {
+        if !trig_vals.is_empty() {
+            failures.push(format!(
+                "{CANARY_TXT}: alive canary must not carry Triggered-Date"
+            ));
+        }
+        return None;
+    }
+    let val = (trig_vals.len() == 1 && !trig_vals[0].is_empty()).then(|| trig_vals[0].to_owned());
+    let ts = val.as_deref().and_then(parse_calendar_date);
+    if ts.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: triggered canary must carry one valid Triggered-Date"
+        ));
+    } else if stmt_ts.is_some() && ts < stmt_ts {
+        failures.push(format!(
+            "{CANARY_TXT}: Triggered-Date must not precede Statement-Date"
+        ));
+    }
+    val
+}
+
+fn check_canary_expires(
+    body: &str,
+    status: &str,
+    stmt_ts: Option<i128>,
+    failures: &mut Vec<String>,
+) -> Option<String> {
+    let expires = single_field(body, "Expires");
+    match expires.as_deref() {
+        None => failures.push(format!(
+            "{CANARY_TXT}: must carry exactly one Expires field"
+        )),
+        Some(exp) => match pytime::datetime_fromisoformat(&exp.replace('Z', "+00:00")) {
+            None => failures.push(format!(
+                "{CANARY_TXT}: Expires must be an RFC 3339 timestamp"
+            )),
+            Some(when) => match when.utc_micros() {
+                None => failures.push(format!("{CANARY_TXT}: Expires must carry a timezone")),
+                Some(exp_ts) if status == "alive" && stmt_ts.is_some_and(|s| exp_ts < s) => {
+                    failures.push(format!(
+                        "{CANARY_TXT}: Expires must not precede Statement-Date"
+                    ));
+                }
+                Some(_) => {}
+            },
+        },
+    }
+    expires
+}
+
+fn check_canary_prose_dates(
+    body: &str,
+    status: &str,
+    cov: Option<&str>,
+    stmt: Option<&str>,
+    failures: &mut Vec<String>,
+) {
+    let prose_text = normalised_comment_prose(body);
+    let positive_phrase = "have not received any ato-initiated written or oral communication";
+    if status == "triggered" {
+        if prose_text.to_ascii_lowercase().contains(positive_phrase) {
+            failures.push(format!(
+                "{CANARY_TXT}: triggered canary must remove the positive attestation prose"
+            ));
+        }
+        return;
+    }
+    let (Some(c), Some(s)) = (cov, stmt) else {
+        return;
+    };
+    let (Some(c_long), Some(s_long)) = (format_au_long_date(c), format_au_long_date(s)) else {
+        return;
+    };
+    let header = format!("Attestation ({c} to {s}):");
+    let range = format!("From {c_long} to {s_long}");
+    if status == "alive"
+        && (!prose_text.contains(&header)
+            || !prose_text.contains(&range)
+            || !prose_text.to_ascii_lowercase().contains(positive_phrase))
+    {
+        failures.push(format!(
+            "{CANARY_TXT}: alive attestation prose dates must match Coverage-Start and Statement-Date"
+        ));
+    }
+}
+
+fn check_canary_dates(
+    body: &str,
+    status: &str,
+    failures: &mut Vec<String>,
+) -> (
+    Option<String>,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+) {
+    let cov = single_field(body, "Coverage-Start");
+    let stmt = single_field(body, "Statement-Date");
+    let cov_ts = cov.as_deref().and_then(parse_calendar_date);
+    let stmt_ts = stmt.as_deref().and_then(parse_calendar_date);
+    if cov_ts.is_none() || stmt_ts.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry valid YYYY-MM-DD Coverage-Start and Statement-Date"
+        ));
+    } else if cov_ts > stmt_ts {
+        failures.push(format!(
+            "{CANARY_TXT}: Coverage-Start must not be after Statement-Date"
+        ));
+    }
+    check_canary_prose_dates(body, status, cov.as_deref(), stmt.as_deref(), failures);
+    let trig = check_triggered_date(body, status, stmt_ts, failures);
+    let expires = check_canary_expires(body, status, stmt_ts, failures);
+    (cov, stmt, trig, expires)
+}
+
+fn check_canary_required_scalars(
+    body: &str,
+    failures: &mut Vec<String>,
+) -> (Option<String>, Option<String>) {
+    let signing_key = single_field(body, "Signing-Key");
+    let scope = single_field(body, "Scope");
+    let policy = single_field(body, "Policy");
+    let lang = single_field(body, "Preferred-Languages");
+    for (name, actual, expected) in [
+        ("Signing-Key", signing_key.as_deref(), CANARY_SIGNING_KEY),
+        ("Policy", policy.as_deref(), CANARY_POLICY),
+        ("Preferred-Languages", lang.as_deref(), "en"),
+        ("Scope", scope.as_deref(), "ato-initiated-correspondence"),
+    ] {
+        if actual != Some(expected) {
+            failures.push(format!(
+                "{CANARY_TXT}: must carry exactly one {name}: {expected}"
+            ));
+        }
+    }
+    (signing_key, scope)
+}
+
+fn check_canary_fields(body: &str, failures: &mut Vec<String>) -> CanaryFields {
+    let canonical = field_values(body, "Canonical");
+    if canonical.len() != 2
+        || !canonical.contains(&CANARY_CANONICAL_PRIMARY)
+        || !canonical.contains(&CANARY_CANONICAL_FALLBACK)
+    {
+        failures.push(format!(
+            "{CANARY_TXT}: must declare exactly the two canonical URLs"
+        ));
+    }
+    let contacts = field_values(body, "Contact");
+    if contacts.is_empty() || contacts.iter().any(|v| v.is_empty()) {
+        failures.push(format!("{CANARY_TXT}: must name at least one Contact"));
+    }
+    let (signing_key, scope) = check_canary_required_scalars(body, failures);
+    let fingerprint = single_field(body, "Signing-Fingerprint").and_then(|v| {
+        re(r"^openpgp4fpr:([0-9A-F]{40})$", 0)
+            .search(&v)
+            .map(|m| m[1].to_owned())
+    });
+    if fingerprint.is_none() {
+        failures.push(format!(
+            "{CANARY_TXT}: must carry one 40-hex Signing-Fingerprint openpgp4fpr URI"
+        ));
+    }
+    let status = match single_field(body, "Status").as_deref() {
+        Some("alive") => "alive".to_owned(),
+        Some("triggered") => "triggered".to_owned(),
+        _ => {
+            failures.push(format!(
+                "{CANARY_TXT}: must carry exactly one Status of alive or triggered"
+            ));
+            String::new()
+        }
+    };
+    let (coverage_start, statement_date, triggered_date, expires) =
+        check_canary_dates(body, &status, failures);
+    CanaryFields {
+        status,
+        scope,
+        coverage_start,
+        statement_date,
+        expires,
+        signing_key,
+        fingerprint,
+        triggered_date,
+    }
+}
+
+fn canary_yaml_matches(yaml: &str, fields: &CanaryFields) -> bool {
+    if has_invalid_or_duplicate_yaml_keys(yaml) {
+        return false;
+    }
+    let y_trig = yaml_scalar(yaml, "triggered_date").filter(|s| !s.is_empty());
+    let y_trig_long = yaml_scalar(yaml, "triggered_date_long").filter(|s| !s.is_empty());
+    let trig_ok = if fields.status == "triggered" {
+        y_trig == fields.triggered_date
+            && y_trig_long
+                == fields
+                    .triggered_date
+                    .as_deref()
+                    .and_then(format_au_long_date)
+    } else {
+        y_trig.is_none() && y_trig_long.is_none()
+    };
+    let expires_long_ok = fields
+        .expires
+        .as_deref()
+        .zip(yaml_scalar(yaml, "expires_long").as_deref())
+        .is_some_and(|(iso, long)| expires_long_matches(iso, long));
+    yaml_scalar(yaml, "status").as_deref() == Some(fields.status.as_str())
+        && yaml_scalar(yaml, "scope") == fields.scope
+        && yaml_scalar(yaml, "coverage_start") == fields.coverage_start
+        && yaml_scalar(yaml, "coverage_start_long")
+            == fields
+                .coverage_start
+                .as_deref()
+                .and_then(format_au_long_date)
+        && yaml_scalar(yaml, "statement_date") == fields.statement_date
+        && yaml_scalar(yaml, "statement_date_long")
+            == fields
+                .statement_date
+                .as_deref()
+                .and_then(format_au_long_date)
+        && yaml_scalar(yaml, "expires") == fields.expires
+        && expires_long_ok
+        && yaml_scalar(yaml, "signing_key_url") == fields.signing_key
+        && yaml_scalar(yaml, "signing_fingerprint_compact") == fields.fingerprint
+        && yaml_scalar(yaml, "signing_fingerprint")
+            == fields.fingerprint.as_deref().map(format_fingerprint)
+        && trig_ok
+}
+
+fn check_canary_source_parity(
+    root: &Path,
+    fields: &CanaryFields,
+    failures: &mut Vec<String>,
+) -> Result<(), String> {
+    let data_path = site_path(root, CANARY_DATA);
+    if !data_path.is_file() {
+        if root.join(JEKYLL_CONFIG).is_file() && root.join("Gemfile").is_file() {
+            failures.push(format!(
+                "{CANARY_DATA}: canary metadata missing in source tree"
+            ));
+        }
+        return Ok(());
+    }
+    let yaml = crate::read(&data_path)?;
+    if !canary_yaml_matches(&yaml, fields) {
+        failures.push(format!(
+            "{CANARY_DATA}: metadata diverges from signed {CANARY_TXT}"
+        ));
+    }
+    let alive_art = check_ascii_art(root, CANARY_ALIVE_ART, failures)?;
+    let dead_art = check_ascii_art(root, CANARY_DEAD_ART, failures)?;
+    if !alive_art.is_empty() && alive_art == dead_art {
+        failures.push(format!(
+            "{CANARY_DEAD_ART}: dead canary art must differ from {CANARY_ALIVE_ART}"
+        ));
+    }
+    Ok(())
+}
+
+/// Structurally validate the ATO correspondence canary endpoints, public key and source metadata parity (cryptographic signature verification runs via GnuPG in canary.test.mjs).
+pub fn check_canary_txt(root: &Path) -> Result<Vec<String>, String> {
+    let mut failures = Vec::new();
+    check_canary_pgp_key(root, &mut failures)?;
+    let primary = site_path(root, CANARY_TXT);
+    let fallback = site_path(root, CANARY_TXT_FALLBACK);
+    if !primary.is_file() {
+        failures.push(format!("{CANARY_TXT}: canary.txt missing"));
+        return Ok(failures);
+    }
+    let text = crate::read(&primary)?;
+    if !fallback.is_file() || crate::read(&fallback)? != text {
+        failures.push(format!(
+            "{CANARY_TXT_FALLBACK}: must exist and match {CANARY_TXT} byte for byte"
+        ));
+    }
+    match extract_cleartext_body(&text) {
+        Err(reason) => failures.push(format!("{CANARY_TXT}: {reason}")),
+        Ok(body) => {
+            let fields = check_canary_fields(body, &mut failures);
+            check_canary_source_parity(root, &fields, &mut failures)?;
+        }
+    }
+    Ok(failures)
+}
+
 fn load_baseline(root: &Path) -> Result<Option<Json>, String> {
     let path = root.join("scripts").join("design_baseline.json");
     if !path.is_file() {
@@ -1825,6 +2338,7 @@ pub fn check_repository(root: &Path) -> Result<Vec<String>, String> {
     }
     failures.extend(check_document_delivery(root, &baseline)?);
     failures.extend(check_security_txt(root)?);
+    failures.extend(check_canary_txt(root)?);
     failures.extend(check_favicon(root)?);
     failures.extend(check_favicon_assets(root)?);
     failures.extend(check_stylesheets(root, &baseline)?);

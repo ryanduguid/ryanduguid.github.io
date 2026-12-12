@@ -29,6 +29,7 @@ test('narrow pages reflow inside a traditional scrollbar gutter', async ({ page 
         expect(['hidden', 'clip']).not.toContain(overflow);
       }
       expect(geometry.content, `${route} at ${size}`).toBeLessThanOrEqual(geometry.available);
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
       const links = await page.locator('.site-nav a').evaluateAll((elements) => elements.map((link) => {
         const rect = link.getBoundingClientRect();
         const text = document.createRange();

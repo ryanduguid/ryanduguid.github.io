@@ -204,22 +204,22 @@ export function gicPaymentPlanTool(kit, gicPaymentPlan) {
     title: 'GIC payment plan calculator',
     description: 'Cost in AUD of paying an ATO tax debt by equal weekly, fortnightly or monthly instalments against paying in '
       + 'full on the first instalment day, with general interest charge compounding daily under TAA 1953 ss 8AAC and 8AAD. '
-      + 'Uses published ATO GIC rates from 1 July 1999 to 31 December 2026 and requires assumedAnnualRate for later days. '
+      + 'Uses published ATO GIC rates from 1 July 1999 to 31 March 2027 and requires assumedAnnualRate for later days. '
       + 'Does not model missed instalments, remission, refund offsets or deductibility.',
     inputSchema: record({
       debt: text('amount', 'Tax debt on the plan\'s first day in AUD (above zero), with at most 2 decimal places.'),
       startDate: text('date', 'Date of the first instalment as YYYY-MM-DD, from 1999-07-01 to 2099-12-31.'),
       instalments: whole(1, 120, 'Number of equal instalments, from 1 to 120.'),
       frequency: choice(['weekly', 'fortnightly', 'monthly'], 'How often instalments fall.'),
-      assumedAnnualRate: text('percent', 'Assumed annual GIC rate in per cent (0.01 to 100) for days after 2026-12-31; required if the plan extends past 2026-12-31.'),
+      assumedAnnualRate: text('percent', 'Assumed annual GIC rate in per cent (0.01 to 100) for days after 2027-03-31; required if the plan extends past 2027-03-31.'),
     }, ['debt', 'startDate', 'instalments', 'frequency']),
     run({ debt, startDate, instalments, frequency, assumedAnnualRate }) {
       const r = gicPaymentPlan({
         debt, start: startDate, count: String(instalments), frequency,
-        assumedRate: assumedAnnualRate ?? '11.51',
+        assumedRate: assumedAnnualRate ?? '11.93',
       });
       if (r.assumedDays > 0 && assumedAnnualRate === undefined) {
-        throw new Error('assumedAnnualRate is required when the plan runs after 2026-12-31.');
+        throw new Error('assumedAnnualRate is required when the plan runs after 2027-03-31.');
       }
       return {
         instalment: instalments === 1 ? null : dollars(r.instalment),

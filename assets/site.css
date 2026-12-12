@@ -256,12 +256,17 @@ pre code {
 
 .site-identity {
   flex: 0 0 auto;
+  margin-inline-end: auto;
   color: var(--colour-ink);
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: var(--tracking-heading);
   text-decoration: none;
+}
+
+.site-nav-toggle {
+  display: none;
 }
 
 .site-identity::after {
@@ -415,6 +420,95 @@ main p {
 .article-header h1,
 .calculator-header h1 {
   font-size: var(--text-heading);
+}
+
+.article-header h1 {
+  line-height: var(--leading-article-h1);
+  letter-spacing: var(--tracking-article-h1);
+}
+
+.link-neutral {
+  text-decoration-color: var(--colour-link-underline-neutral);
+}
+
+/* Numbered editorial section eyebrow (e.g. 01 · Getting started). */
+.section-eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.section-eyebrow__num {
+  color: var(--colour-ink);
+}
+
+/* Per-page verification date and sources chip strip (TO-4). */
+.verified-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.accounting-content > .verified-meta,
+section[aria-labelledby="boundary-cases"] > .verified-meta {
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--colour-ink-soft);
+  background: var(--colour-paper-raised);
+}
+
+.verified-chip time {
+  color: var(--colour-ink);
+}
+
+.verified-chip--link {
+  color: var(--colour-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-link-underline-neutral);
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: var(--link-underline-offset);
+}
+
+.verified-chip--link:hover,
+.verified-chip--link:active {
+  color: var(--colour-on-stamp);
+  background: var(--colour-stamp);
+  border-color: var(--colour-stamp);
+  text-decoration-color: currentColor;
+}
+
+table,
+output,
+.facts,
+.tool-table,
+.rate-entry__value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Root scroll-padding-top owns header clearance; add a small breathing offset
+   only for grouped question anchors below the sticky topic index. */
+.question-group[id],
+.question-concern-group[id] {
+  scroll-margin-top: var(--space-4);
 }
 
 .article-header > p {
@@ -619,7 +713,7 @@ main p {
 
 .article-toc {
   position: sticky;
-  top: calc(var(--header-height) + var(--space-5));
+  top: calc(var(--measured-header-height, var(--header-height)) + var(--space-5));
   display: grid;
   gap: var(--space-2);
   padding-top: var(--space-3);
@@ -683,9 +777,31 @@ main p {
   text-decoration: underline;
 }
 
+.article-toc a[aria-current="location"] {
+  color: var(--colour-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--colour-stamp);
+  text-decoration-thickness: var(--rule-strong);
+  text-decoration-style: dotted;
+  text-underline-offset: var(--space-1);
+}
+
+.article-toc a[aria-current="location"]:hover,
+.article-toc a[aria-current="location"]:active {
+  color: var(--colour-on-stamp);
+  text-decoration-color: currentColor;
+}
+
 .article-body {
   min-width: 0;
   max-width: var(--reading-width);
+}
+
+/* Widened readable content column on /evidence/ for wide verification tables
+   whilst keeping prose paragraphs within --reading-width. */
+.evidence-page .article-body {
+  max-width: min(100%, 54rem);
 }
 
 .article-body > p,
@@ -742,9 +858,21 @@ main p {
 
 .article-body section,
 .article-body + .article-body {
-  margin-top: var(--space-7);
+  margin-top: clamp(var(--space-7), 6vw, var(--space-9));
   padding-top: var(--space-5);
   border-top: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+/* Prune redundant top divider when the article header rule sits directly above. */
+.article-body > section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Prune redundant decorative horizontal rules; section rhythm supplies separation. */
+.article-body hr {
+  display: none;
 }
 
 .article-body section > h2,
@@ -1318,8 +1446,76 @@ caption {
 
 .rates-notes {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
   padding-block: var(--space-6) var(--space-7);
+}
+
+.rates-notes__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-7);
+  align-items: start;
+}
+
+@media screen and (min-width: 56.0625rem) {
+  .rates-notes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Grouped practitioner concerns and sticky topic index on /tools/accounting-questions/. */
+.question-concern-group + .question-concern-group {
+  margin-top: clamp(var(--space-8), 6vw, var(--space-9));
+  padding-top: var(--space-5);
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+.question-concern-group > .question-group:first-of-type {
+  margin-top: var(--space-4);
+}
+
+.question-sticky-index__group {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-1);
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-sticky-index__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-sticky-index__list li + li {
+  margin-top: 0;
+}
+
+.question-sticky-index__list a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  text-decoration: underline;
+  text-decoration-color: var(--colour-link-underline-neutral);
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: var(--link-underline-offset);
+}
+
+/* Compact footer polish on inner routes (preserves homepage visual baseline). */
+body:not(.page-home) .site-footer__inner {
+  padding-block: var(--space-3) var(--space-5);
+}
+
+body:not(.page-home) .site-footer__nav {
+  padding-bottom: var(--space-3);
+}
+
+body:not(.page-home) .site-footer__motto {
+  margin-top: var(--space-3);
 }
 
 .collection-entry dl div {
@@ -1638,6 +1834,10 @@ caption {
 .site-footer__nav a:active {
   color: var(--colour-on-stamp);
   text-decoration: underline;
+}
+
+.site-footer__nav .back-to-top {
+  margin-inline-start: auto;
 }
 
 .site-footer__inner > p {
@@ -2024,6 +2224,37 @@ caption {
   grid-column: 1 / -1;
 }
 
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.home-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.home-stats dt {
+  color: var(--colour-ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.35;
+}
+
+.home-stats dd {
+  margin: 0;
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
 /* Above the collapse the hero is two columns: the masthead spans both, the
    proposition, actions and case text stack on the left and the chart sits
    on the right from the first viewport. The copy and case wrappers dissolve
@@ -2063,6 +2294,10 @@ caption {
     grid-column: 2;
     grid-row: 2 / span 5;
     align-self: start;
+  }
+
+  .home-stats {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2172,6 +2407,74 @@ caption {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-6);
+}
+
+/* Compact ruled editorial bands for friction, progressive start tiers and adoption ladder. */
+.home-band {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-thin) solid var(--colour-rule-strong);
+}
+
+.home-ladder {
+  grid-column: 1 / -1;
+  padding-block: var(--space-5) 0;
+  border-top: var(--rule-thin) solid var(--colour-rule-strong);
+  border-bottom: 0;
+}
+
+.home-band > h3 {
+  font-size: var(--text-lead);
+}
+
+.home-band__grid {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-band__grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-band__grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-band__grid > li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+  font-size: var(--text-small);
+}
+
+.home-band__grid > li > strong {
+  color: var(--colour-ink);
+  font-weight: 600;
+}
+
+.home-band__grid > li > span:not(.home-band__step, .home-band__links) {
+  color: var(--colour-ink-soft);
+}
+
+.home-band__step {
+  color: var(--colour-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-band__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
 }
 
 .adoption-links > a {
@@ -2861,10 +3164,11 @@ button.bonus-remove {
 
   .site-header__inner {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: minmax(2.75rem, auto) auto;
-    gap: var(--space-1);
+    gap: var(--space-1) var(--space-3);
     align-content: center;
+    align-items: center;
     padding-block: var(--space-2);
   }
 
@@ -2872,7 +3176,10 @@ button.bonus-remove {
      sits over its target. Its line height makes the 44px target; flex would
      drop the space before its suffix. */
   .site-identity {
+    grid-column: 1 / 3;
+    grid-row: 1;
     width: fit-content;
+    margin-inline-end: 0;
     line-height: 2.75rem;
   }
 
@@ -2882,6 +3189,8 @@ button.bonus-remove {
      its box, so it keeps room for a link's 3px focus ring at its 3px offset;
      the matching negative margin leaves the links where they were. */
   .site-nav {
+    grid-column: 2 / -1;
+    grid-row: 2;
     max-width: calc(100% + 0.75rem);
     margin: -0.375rem;
     padding: 0.375rem;
@@ -2920,6 +3229,17 @@ button.bonus-remove {
 
   .article-toc > :not(p, h2, details) {
     display: none;
+  }
+
+  .article-toc.question-sticky-index > :not(p, h2, details) {
+    display: grid;
+    width: 100%;
+  }
+
+  .article-toc.question-sticky-index .question-sticky-index__list {
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--space-1) var(--space-4);
   }
 
   .toc-disclosure__list {
@@ -2970,6 +3290,14 @@ button.bonus-remove {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-band__grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-band__grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .more-index__links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2977,7 +3305,7 @@ button.bonus-remove {
 
 @media (max-width: 40rem) {
   :root {
-    --header-height: 5.5rem;
+    --header-height: 6.75rem;
   }
 
   html {
@@ -2992,19 +3320,18 @@ button.bonus-remove {
   }
 
   .site-header__inner {
-    min-height: calc(var(--header-height) - 1px);
-    grid-template-rows: minmax(2.75rem, auto) minmax(2.75rem, auto);
-    gap: 0;
-    padding-block: 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    gap: var(--space-1) var(--space-2);
+    padding-block: var(--space-2);
   }
 
   .site-identity {
+    grid-column: 1;
+    grid-row: 1;
     width: fit-content;
-    /* The view switch keeps a fixed pixel size when the page text grows. It is
-       placed against the viewport, and below about 19rem the nav grid makes
-       the header wider than the viewport, so the room left for the home link
-       is measured from the viewport too. */
-    max-width: min(50%, calc(100vw - (2 * var(--gutter)) - 160px));
+    max-width: 100%;
     line-height: var(--leading-heading);
   }
 
@@ -3020,11 +3347,55 @@ button.bonus-remove {
     align-items: center;
   }
 
+  button.site-nav-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 12px;
+    border: var(--rule-thin) solid var(--colour-rule-strong);
+    border-radius: var(--radius-control);
+    color: var(--colour-ink);
+    background: var(--colour-canvas);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  button.site-nav-toggle[aria-expanded="true"] {
+    color: var(--colour-ink);
+    background: var(--colour-stamp-wash);
+  }
+
+  @media (hover: hover) {
+    button.site-nav-toggle:hover {
+      border-color: var(--colour-ink);
+      color: var(--colour-ink);
+      background: var(--colour-stamp-wash);
+    }
+  }
+
+  :root[data-nav-ready="true"] .site-nav-toggle[aria-expanded="false"] + .site-nav {
+    display: none;
+  }
+
   .site-nav {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 var(--space-2);
-    overflow-x: auto;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr));
+    max-width: 100%;
+    margin: 0;
+    padding: var(--space-1) 0 0;
+    border-top: var(--rule-thin) solid var(--colour-rule);
+    gap: var(--space-1) var(--space-2);
+    overflow: visible;
     font-size: 0.875rem;
     letter-spacing: 0;
   }
@@ -3037,6 +3408,8 @@ button.bonus-remove {
     flex: 0 0 auto;
     align-items: center;
     padding-inline: var(--space-1);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .site-footer__links a {
@@ -3081,6 +3454,11 @@ button.bonus-remove {
 
   .home-register {
     padding-block: var(--space-6);
+  }
+
+  .home-band__grid--4,
+  .home-band__grid--3 {
+    grid-template-columns: 1fr;
   }
 
   .article-header {
@@ -3139,6 +3517,10 @@ button.bonus-remove {
     text-align: left;
   }
 
+  .site-footer__nav .back-to-top {
+    margin-inline-start: 0;
+  }
+
   .employee-section .field,
   .bonus-row {
     grid-template-columns: 1fr;
@@ -3168,6 +3550,7 @@ button.bonus-remove {
 @media (max-width: 40rem), (pointer: coarse) {
   .home-hero__actions a,
   .home-tool-preview__entry a,
+  .home-band a,
   .home-register a,
   .collection-entry__title,
   .collection-entry__links a,
@@ -3422,23 +3805,40 @@ button.bonus-remove {
   font-size: var(--text-body);
 }
 
-/* Human/Machine view switch and Light/Dark theme switch. The view switch sits
-   in the sticky header at every width, on the shell's right edge, so it never
-   covers page text whilst scrolling. Both use the site's control shape, strong
-   rule and inks: no pill, blur or shadow. */
+/* Human/Machine view switch and Light/Dark theme switch. Both sit inside the
+   shared header in ordinary document flow. Both use the site's control shape,
+   strong rule and inks: no pill, blur or shadow. */
 .view-mode[hidden],
-:root:not([data-theme]) .theme-mode,
+.site-nav[hidden],
+.site-nav-toggle[hidden],
+#main[hidden],
+.site-footer[hidden],
+.skip-link[hidden],
+:root:not([data-theme]) :is(.theme-mode, .view-mode),
+:root:not([data-nav-ready="true"]) .site-nav-toggle,
 .machine-view[hidden],
 .machine-view [hidden] {
   display: none !important;
 }
 
+:root:not([data-controls-ready]) :is(.theme-mode, .view-mode) {
+  visibility: hidden;
+}
+
+@media (min-width: 40.0625rem) {
+  .site-header,
+  .site-header * {
+    scroll-margin-top: calc(-1 * (var(--measured-header-height, var(--header-height)) + var(--space-4)));
+  }
+}
+
+:root:not([data-view-mode]) .view-mode {
+  visibility: hidden;
+}
+
 .view-mode {
-  position: fixed;
-  top: calc((var(--header-height) - 52px) / 2);
-  right: max(var(--gutter), calc((100% - var(--site-width)) / 2));
-  z-index: 60;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 2px;
   padding: 3px;
@@ -3463,8 +3863,7 @@ button.bonus-remove {
   line-height: 1;
 }
 
-.view-mode__option,
-.theme-mode__option {
+.view-mode__option {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -3480,27 +3879,52 @@ button.bonus-remove {
     color var(--motion-standard) var(--ease-standard);
 }
 
+.theme-mode > button.theme-mode__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--colour-ink-soft);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-standard) var(--ease-standard),
+    color var(--motion-standard) var(--ease-standard);
+}
+
 @media (hover: hover) {
   .view-mode__option:hover,
-  .theme-mode__option:hover {
+  .theme-mode > button.theme-mode__option:hover {
     color: var(--colour-ink);
+    background: transparent;
   }
 }
 
 .view-mode__option:has(:checked),
-.theme-mode__option:has(:checked) {
+.theme-mode > button.theme-mode__option[aria-pressed="true"],
+.theme-mode > button.theme-mode__option[aria-pressed="true"]:hover {
   color: var(--colour-ink);
   background: var(--colour-stamp-wash);
 }
 
 .view-mode__option:has(:focus-visible),
-.theme-mode__option:has(:focus-visible) {
-  outline: 2px solid var(--colour-ink);
+.theme-mode > button.theme-mode__option:focus-visible,
+button.site-nav-toggle:focus-visible {
+  outline: 0.1875rem solid var(--colour-ink);
   outline-offset: 3px;
 }
 
-.view-mode__option input,
-.theme-mode__option input {
+.view-mode__option input {
   appearance: none;
   flex: 0 0 6px;
   width: 6px;
@@ -3515,42 +3939,35 @@ button.bonus-remove {
   cursor: inherit;
 }
 
+.theme-mode > button.theme-mode__option::before {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--colour-rule-strong);
+}
+
 .view-mode__option input:checked,
-.theme-mode__option input:checked {
+.theme-mode > button.theme-mode__option[aria-pressed="true"]::before {
   background: var(--colour-stamp);
   outline: 1px solid var(--colour-ink);
 }
 
 @supports selector(:has(*)) {
-  .view-mode__option input:focus-visible,
-  .theme-mode__option input:focus-visible {
+  .view-mode__option input:focus-visible {
     outline: none;
   }
 }
 
-html[data-view-mode="machine"],
-html[data-view-mode="machine"] body {
-  overflow: hidden;
-}
-
-[data-view-mode="machine"] :is(.site-header, #main, .site-footer, .skip-link) {
-  visibility: hidden;
-  pointer-events: none;
-}
-
 .machine-view {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  overflow: auto;
-  overscroll-behavior: contain;
+  min-height: calc(100dvh - var(--measured-header-height, var(--header-height)));
   color: var(--colour-machine-ink);
   background: var(--colour-machine-canvas);
   font: 0.8125rem / 1.7 var(--font-mono);
 }
 
-/* The view fills the window, so its focus ring is drawn inside the edge
-   rather than off screen. */
+/* The view keeps its focus ring visible inside its container edge. */
 .machine-view:focus-visible {
   outline-offset: -0.1875rem;
 }
@@ -3580,11 +3997,9 @@ html[data-view-mode="machine"] body {
   overflow-wrap: anywhere;
 }
 
-/* The 52px switch leaves the nav room beside it in the one-row header. */
 @media (min-width: 56.0625rem) {
   .site-header__inner {
     gap: clamp(var(--space-3), 1.5vw, var(--space-5));
-    padding-inline-end: calc(168px + clamp(var(--space-3), 1.5vw, var(--space-5)));
   }
 
   .site-nav {
@@ -3598,12 +4013,12 @@ html[data-view-mode="machine"] body {
 }
 
 @media (min-width: 56.0625rem) and (max-width: 64rem) {
-  .theme-mode__option {
+  .theme-mode > button.theme-mode__option {
     padding-inline: 8px;
   }
 }
 
-/* The two-row header holds a flat 44px switch on the identity row. */
+/* The two-row header holds flat 44px switches on its control rows. */
 @media (max-width: 56rem) {
   .view-mode,
   .theme-mode {
@@ -3614,11 +4029,19 @@ html[data-view-mode="machine"] body {
   }
 
   .view-mode {
-    top: var(--space-2);
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .theme-mode {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
   }
 
   .view-mode__option,
-  .theme-mode__option {
+  .theme-mode > button.theme-mode__option {
     padding-inline: 8px;
   }
 
@@ -3628,15 +4051,10 @@ html[data-view-mode="machine"] body {
 }
 
 @media (max-width: 40rem) {
-  /* The header scrolls away on phones, so the switch scrolls with it. Machine
-     view fills the viewport, so there the switch is pinned again. */
   .view-mode {
-    position: absolute;
-    top: 0;
-  }
-
-  [data-view-mode="machine"] .view-mode {
-    position: fixed;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
 }
 
@@ -3658,29 +4076,27 @@ html[data-view-mode="machine"] body {
     position: static;
   }
 
-  .view-mode {
-    position: absolute;
-  }
-
-  [data-view-mode="machine"] .view-mode {
-    position: fixed;
+  .site-header,
+  .site-header * {
+    scroll-margin-top: 0;
   }
 }
 
 @media (forced-colors: active) {
   .view-mode__option input,
-  .theme-mode__option input {
+  .theme-mode > button.theme-mode__option::before {
     forced-color-adjust: none;
     background: Canvas;
     border: 1px solid CanvasText;
   }
   .view-mode__option input:checked,
-  .theme-mode__option input:checked {
+  .theme-mode > button.theme-mode__option[aria-pressed="true"]::before {
     background: Highlight;
     border-color: Highlight;
   }
   .view-mode__option:has(:checked),
-  .theme-mode__option:has(:checked) {
+  .theme-mode > button.theme-mode__option[aria-pressed="true"],
+  button.site-nav-toggle[aria-expanded="true"] {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }
@@ -3690,17 +4106,237 @@ html[data-view-mode="machine"] body {
     background: Highlight;
   }
   .view-mode__option:has(:focus-visible),
-  .theme-mode__option:has(:focus-visible),
+  .theme-mode > button.theme-mode__option:focus-visible,
+  button.site-nav-toggle:focus-visible,
   .cash-chart__option:has(:focus-visible) {
     outline: 3px solid Highlight;
     outline-offset: 3px;
   }
 }
 
+/* S5-B: /tools/ 5-collection spotlight, calculator category jump bar,
+   utility bar (global income-year switcher, fragment share, JSON scenario),
+   progressive disclosure drawers and MLS break-even callout. */
+.tools-spotlight {
+  margin-block: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.tools-spotlight > h2 {
+  margin-block: var(--space-2) var(--space-4);
+}
+
+.tools-spotlight__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+
+.tools-spotlight__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-height: 44px;
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  text-decoration: none;
+  transition: border-color var(--motion-standard) var(--ease-standard);
+}
+
+.tools-spotlight__card:hover,
+.tools-spotlight__card:focus-visible {
+  border-color: var(--colour-stroke);
+}
+
+.tools-spotlight__card strong {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--colour-ink);
+}
+
+.tools-spotlight__card span:last-child {
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--colour-ink-mid);
+}
+
+.tools-spotlight__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--colour-ink-soft);
+}
+
+.tools-spotlight__more {
+  margin-block: var(--space-4) 0;
+  font-size: var(--text-small);
+  color: var(--colour-ink-mid);
+}
+
+.calc-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.calc-category-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.calc-category-bar a:hover,
+.calc-category-bar a:focus-visible {
+  border-color: var(--colour-stroke);
+}
+
+.accounting-content h2[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.calc-utility-bar {
+  margin-block: var(--space-4) var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--rule-thin) solid var(--colour-rule);
+}
+
+.calc-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.calc-year-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: var(--space-2);
+}
+
+.calc-year-switcher__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--colour-ink-soft);
+}
+
+.calc-year-switcher__btn,
+.calc-utility-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.calc-year-switcher__btn[aria-pressed="true"] {
+  border-color: var(--colour-stroke);
+  background: var(--colour-stamp-wash);
+  font-weight: 600;
+}
+
+.calc-year-switcher__btn:hover,
+.calc-year-switcher__btn:focus-visible,
+.calc-utility-btn:hover,
+.calc-utility-btn:focus-visible,
+.calc-utility-file:focus-within {
+  border-color: var(--colour-stroke);
+}
+
+.calc-utility-file:focus-within {
+  outline: 2px solid var(--colour-ink);
+  outline-offset: 2px;
+}
+
+.calc-utility-status {
+  margin-block: var(--space-2) 0;
+  min-height: 1.25em;
+}
+
+.calc-share-fallback {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-thin) solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+}
+
+.calc-refinements {
+  margin-block: var(--space-4);
+  border: var(--rule-thin) solid var(--colour-rule);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+}
+
+.calc-refinements > summary {
+  display: list-item;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  color: var(--colour-ink);
+  cursor: pointer;
+}
+
+.calc-refinements > summary h2 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.calc-refinements__body {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.result-callout {
+  display: block;
+  margin-block: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--rule-strong) solid var(--colour-stroke);
+  background: var(--colour-stamp-wash);
+  color: var(--colour-ink);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
 @media print {
   .view-mode,
   .theme-mode,
+  .site-nav-toggle,
   .cash-chart__controls,
+  .calc-utility-bar,
   .machine-view {
     display: none !important;
   }
@@ -3714,44 +4350,17 @@ html[data-view-mode="machine"] body {
   .cash-chart__deficit {
     fill-opacity: 0.12;
   }
-  html[data-view-mode="machine"],
-  html[data-view-mode="machine"] body {
-    overflow: visible;
-  }
-  [data-view-mode="machine"] :is(.site-header, #main, .site-footer, .skip-link) {
-    visibility: visible;
+  [data-view-mode="machine"] :is(#main, .site-footer) {
+    display: block !important;
   }
 }
 
-/* Let narrow navigation trade columns for rows as text grows. */
+/* Keep the control rows narrow enough at 288px and let small grids stack. */
 @media (max-width: 30rem) {
-  :root {
-    --header-height: 8.25rem;
-  }
-
-  .site-header__inner {
-    grid-template-rows: minmax(2.75rem, auto) auto;
-  }
-
-  .site-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr));
-  }
-
-  .theme-mode {
-    justify-self: start;
-    align-self: center;
-  }
-
-  .theme-mode__option {
+  .view-mode__option,
+  .theme-mode > button.theme-mode__option {
     gap: 4px;
     padding-inline: 6px;
-  }
-
-  .site-nav a {
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .latest-releases li {
@@ -3792,5 +4401,65 @@ html[data-view-mode="machine"] body {
 
   .payday-example .article-header {
     padding-block: var(--space-2);
+  }
+}
+
+.canary-art {
+  margin: var(--space-4) 0;
+}
+
+.canary-art__frame {
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-3);
+  border: 1px solid var(--colour-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-paper-raised);
+  container-type: inline-size;
+}
+
+.canary-art__frame pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--colour-ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.42rem, calc(100cqi / 36), 0.875rem);
+  line-height: 1.15;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.canary-art figcaption {
+  margin-top: var(--space-2);
+  color: var(--colour-ink-soft);
+  font-size: var(--text-small);
+}
+
+.canary-status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.canary-status--alive {
+  background: var(--colour-pass);
+  color: var(--colour-on-stamp);
+}
+
+.canary-status--triggered {
+  background: var(--colour-stamp);
+  color: var(--colour-on-stamp);
+}
+
+@media print {
+  .canary-art__frame pre {
+    color: var(--colour-print-ink);
+    white-space: pre;
   }
 }

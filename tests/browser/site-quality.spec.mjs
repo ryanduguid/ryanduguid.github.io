@@ -74,31 +74,31 @@ const homepagePreviewRoutes = [
 
 const homeHeightBaseline = {
   // Ceilings = latest measured height + allowance.
-  // 4,293px mobile + 234px guard + 56px action wrap (30 Nov 2026) = 4,583px;
-  // 2,515px desktop + 234px guard (23 Nov 2026) = 2,749px.
-  mobile: 4583,
-  desktop: 2749,
+  // 6,643px mobile + 234px guard (10 Dec 2026, S5-A homepage bands) = 6,877px;
+  // 3,522px desktop + 234px guard (10 Dec 2026, S5-A homepage bands) = 3,756px.
+  mobile: 6877,
+  desktop: 3756,
 };
 
 const representativeHeightBaseline = {
   mobile: new Map([
     ['/', homeHeightBaseline.mobile],
-    // 9,650px at 390px + 234px guard = 9,884px.
-    ['/tools/', 9884],
+    // 10,549px at 390px (10 Dec 2026, S5-B 5-collection spotlight) + 234px guard = 10,783px.
+    ['/tools/', 10783],
     // 20,818px at 390px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 21,052px.
     ['/evidence/', 21052],
   ]),
   desktop: new Map([
     ['/', homeHeightBaseline.desktop],
-    // 5,872px at 1440px + 9px allowance = 5,881px.
-    ['/tools/', 5881],
+    // 5,977px at 1440px (10 Dec 2026, S5-B 5-collection spotlight) + 234px guard = 6,211px.
+    ['/tools/', 6211],
     // 17,684px at 1440px (7 Dec 2026, with worked-example verification matrix) + 234px guard = 17,918px.
     ['/evidence/', 17918],
   ]),
 };
 
 for (const [label, route] of routes) {
-  test(`${label} has a healthy, accessible page shell`, async ({ page }) => {
+  test(`${label} has a healthy, accessible page shell`, async ({ page }, testInfo) => {
     const health = observePageHealth(page);
 
     await page.goto(route);
@@ -107,7 +107,11 @@ for (const [label, route] of routes) {
     await expect(headings).toHaveCount(1);
     await expect(headings).toBeVisible();
     await expect(page.locator('main#main')).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+    if (projectKind(testInfo) === 'mobile') {
+      await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeVisible();
+    } else {
+      await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+    }
 
     const viewport = await page.evaluate(() => ({
       clientWidth: document.documentElement.clientWidth,
@@ -437,10 +441,13 @@ test('printed pages keep every visible text colour readable on white paper', asy
   expect(failures).toEqual([]);
 });
 
-test('primary navigation order and current states match the collection hierarchy', async ({ page }) => {
+test('primary navigation order and current states match the collection hierarchy', async ({ page }, testInfo) => {
   const health = observePageHealth(page);
   for (const [route, currentLabel, currentValue] of currentNavigationCases) {
     await page.goto(route);
+    if (projectKind(testInfo) === 'mobile') {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    }
     const primary = page.getByRole('navigation', { name: 'Primary' });
     const links = primary.getByRole('link');
     await expect(links).toHaveText(primaryNavigation.map(([, label]) => label));
@@ -454,6 +461,9 @@ test('primary navigation order and current states match the collection hierarchy
   }
   for (const route of noCurrentNavigationRoutes) {
     await page.goto(route);
+    if (projectKind(testInfo) === 'mobile') {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    }
     const primary = page.getByRole('navigation', { name: 'Primary' });
     await expect(primary.locator('[aria-current]')).toHaveCount(0);
   }
@@ -465,6 +475,7 @@ test('all five primary navigation links fit the smallest mobile width', async ({
   const health = observePageHealth(page);
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
   const primary = page.getByRole('navigation', { name: 'Primary' });
   // Every link, About included, must be visible without horizontal
   // scrolling: a clipped nav item with no scroll cue is an invisible route.
@@ -510,9 +521,11 @@ test('mobile sticky header gives readable navigation two rows', async ({ page },
   const height = await page.locator('.site-header').evaluate((header) => (
     Math.round(header.getBoundingClientRect().height)
   ));
-  expect(height).toBeLessThanOrEqual(132);
+  expect(height).toBeLessThanOrEqual(112);
   for (const width of [320, 360, 390, 480, 481, 640]) {
     await page.setViewportSize({ width, height: 844 });
+    const toggle = page.getByRole('button', { name: 'Menu', exact: true });
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
     const sizes = await page.locator('.site-nav a').evaluateAll(links => links.map(link => {
       const rect = link.getBoundingClientRect();
       return { width: rect.width, height: rect.height, font: parseFloat(getComputedStyle(link).fontSize) };
@@ -922,17 +935,15 @@ test('on a landscape phone the header and view switch scroll away', async ({ pag
       expect(geometry.rail, label).toBe('static');
     }
   }
-  // Machine view fills the viewport, so there the switch stays pinned in view
-  // even when the page underneath was left scrolled.
+  // Machine view keeps the persistent header and switch in ordinary document flow, never fixed.
   await page.addInitScript(() => localStorage.setItem('duguid-view-mode', 'machine'));
   for (const viewport of [{ width: 812, height: 375 }, { width: 932, height: 430 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/about/');
     await expect(page.getByRole('main', { name: 'Machine view' })).toBeVisible();
-    await page.evaluate(() => scrollTo({ top: 600, behavior: 'instant' }));
-    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    await expect(page.locator('.site-header')).toBeVisible();
     const toggle = page.locator('.view-mode');
-    await expect(toggle).toHaveCSS('position', 'fixed');
+    await expect(toggle).not.toHaveCSS('position', 'fixed');
     await expect(toggle).toBeInViewport({ ratio: 1 });
   }
 });

@@ -10,7 +10,7 @@ Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under S
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Family details
 
@@ -60,6 +60,8 @@ For a single individual in 2026-27 whose youngest FTB child is 4, with an adjust
 
 ## Boundary cases
 
+Last verified 2026-12-02 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Family Tax Benefit Part B calculator
@@ -80,4 +82,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

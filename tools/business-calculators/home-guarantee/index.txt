@@ -10,7 +10,7 @@ Test a loan against the price cap, loan-to-value ratio and borrower rules for a 
 
 Published 2 December 2026. Last checked 2 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 The property, loan and borrowers
 
@@ -60,6 +60,8 @@ On 3 August 2026 in 2026-27, a First Home Guarantee loan of $1,425,000 in a New 
 
 ## Boundary cases
 
+Last verified 2026-12-02 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Home Guarantee Scheme calculator
@@ -88,6 +90,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - First home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Help to Buy calculator: https://duguid.com.au/tools/business-calculators/help-to-buy/

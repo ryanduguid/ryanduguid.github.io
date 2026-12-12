@@ -10,7 +10,7 @@ Each recipient’s tax on a professional firm’s profit, the effective tax rate
 
 Published 17 November 2026. Last checked 17 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 PCG 2021/4 allocation inputs for one IPP, up to 5 associates and one income year
 
@@ -48,6 +48,8 @@ At 2020-21 rates, a principal who passes both gateways takes $330,000 of firm in
 
 ## Boundary cases
 
+Last verified 2026-11-17 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: PCG 2021/4 allocation
@@ -75,6 +77,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/

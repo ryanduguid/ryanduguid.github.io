@@ -10,7 +10,7 @@ The capital gain or loss on one sale to 30 June 2027: discount or indexation, lo
 
 Published 19 November 2026. Last checked 4 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 One CGT event: a sale contract from 1 July 2020 to 30 June 2027
 
@@ -90,6 +90,8 @@ A rental property bought on 1 July 1997 and sold on 1 February 2026 for $496,000
 
 ## Boundary cases
 
+Last verified 2026-12-04 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Capital gains tax calculator
@@ -154,6 +156,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - Crypto CGT calculator: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/

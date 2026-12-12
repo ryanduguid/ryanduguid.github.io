@@ -12,13 +12,16 @@
   },
   "json_ld": {
     "about/index.html": [
-      "64849bc78ebda49d01d4ba33942b98385dd3cb7484b8d164c41eb43c41582052"
+      "dca70b844e90eee3353a2657014e9bb8dd6b0a5ea593568c3cf6dbd6c0819674"
+    ],
+    "canary/index.html": [
+      "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
       "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
     ],
     "contact/index.html": [
-      "3416fc8fdbc480008ad7489b8d62879e0a6fb5e51be6237d0d3fc8205b8b0c25"
+      "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
     ],
     "evaluate/index.html": [
       "3881776ef6692ba2ff9e3dc2a1cee99844c7ed904f47d85f19c683182c6dc349"
@@ -39,13 +42,13 @@
       "eda11fd53572ad4824c8855356971015aa113ff30379c7e324e3778a64193c96"
     ],
     "index.html": [
-      "e8170de4663062d9942eba4e884e734cc402ef87c1bbb15f35e3c34239106e43"
+      "8545ece498e2a120e5212b38eefd8cff766c6d49e51f0b33952e149c5f562da0"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
     ],
     "privacy/index.html": [
-      "b46d5e0a21c95b36b003d274b0139c33e58a1a7e8da68ad697140ccec32964fd"
+      "626baf218cb99eba03b164a2880930b899d3e944bec0bb34bc24f0f95b65badd"
     ],
     "rates/announced-not-yet-law/index.html": [
       "5b107f4661a2197470b31cf0239ac379fd2ca848774b4ef37924e0200422d158"
@@ -66,10 +69,10 @@
       "9fe8084133466570662ac62a22e83048a331aa928b2d84ec9fe9b8a8997a326b"
     ],
     "rates/general-interest-charge/index.html": [
-      "e176b07ef887c056c08d98b843d5fc2bf21c371191d8643a7e8fb3dae8d9de3c"
+      "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "da71630006717a084ce3d17503abc898b7338fd95a005215892e0fc1bfca6a76"
+      "23b8f83047fe075c713218da81da15bc421b333ba6d96bf3a6294f872b72162f"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -150,7 +153,7 @@
       "1695328325c3bd061d256303275f3872f33eaa53076df801b420bfcb01529583"
     ],
     "tools/business-calculators/ato-penalties-interest/index.html": [
-      "892efdd5ea320226486c58b8aed143dc2499974c64df11e0337d52ec327cc8c3"
+      "570d3e2b4caa032fcf0343d09dfcf483afcd35fde65c33070b8cbb655cd5552b"
     ],
     "tools/business-calculators/blackhole-expenditure/index.html": [
       "d6820124752e772e68dc76f1fd1c98a157b0051c0cf6256e0766c481671b53f3"
@@ -267,7 +270,7 @@
       "b4257e7a89847ff25b96ec5560a0f833658d95c1f7cc446d99893c943d709e25"
     ],
     "tools/business-calculators/gic-payment-plan/index.html": [
-      "d17f601564a0be1ac4f0694b8e231a204a9ca54296fa4a55e5effe5f998dacfe"
+      "8a549988369104314f7e95af17836a6be79dadc6fc81d80e7881107de30e20ed"
     ],
     "tools/business-calculators/gst-adjustments/index.html": [
       "b2e447b651b47e0d70992137ebbc8d4be3b6ab3cbc514878c01ed53a126db4fa"
@@ -300,7 +303,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "d2f0b07a71e4ab654390572e03a9f99f086eb2a69a59a869cbcd6eb57572434a"
+      "0e3c0534d12b3dd3a03c4330a60179334f0483c5df9adabc176d68ef7b871fc7"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -468,7 +471,7 @@
       "68b7906dfe344d5dcd01a4953dd484ae7a870c5673e80af958adfbb7bb3de155"
     ],
     "tools/index.html": [
-      "cc9e61fe9980c966511c84a2c7ddb926df5db96916375849c173e1f73e45788a"
+      "a5d050ed2664a501eec4f14c7015fd86704b8211da009e77ad006b60a19d9ca3"
     ],
     "tools/individual-tax/bonus-withholding/index.html": [
       "b9df4db5301569a7670b2e05d60629d8d2f8f07a23cbe05a7052c3d5d40304a6"
@@ -486,7 +489,7 @@
       "2b1fb44394e64231c0fa395a756c00ada97594ee89efd28173373b08ad706a1f"
     ],
     "tools/individual-tax/fhss/index.html": [
-      "17dcd0204b9a84a38aab7dcd7e1270022b2fa898ce850c32dfa56c1e31723c07"
+      "ea08a6462e5b93f831694a69d6b502511fc4fe137a03b80f11bf26f77e7f4dc3"
     ],
     "tools/individual-tax/foreign-pension-upp/index.html": [
       "edb994f20307296ac021e29055ea0e596117864a41cbadd512f1e9b28a1106ff"
@@ -498,13 +501,13 @@
       "251da169c8971dfbc468574ae1579ea758b4ce95d27830b79d9d659baee29ccb"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "b3aa07550f26ff4da3544c729203392390613afb4a9e37f0dd8cf2dfefefe744"
+      "fc1b11246dc188e4e7a6ce8a3da4b71713b3863bd5c51f0a70877653f4f1bcf3"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "059533df889c6b9692655ac27555927c1e20d392ad12b8b670235c930b8ffc41"
     ],
     "tools/individual-tax/index.html": [
-      "bdd75779a1bf4f84e9bde55999e5bad2ad361f2e01576fd254d090ccaf1ee78d"
+      "6565fe4d6a2a29672aef4d7b93a60d64e6b6d4e29849a7fcfd0f96dedd0c332b"
     ],
     "tools/individual-tax/lodgment-required/index.html": [
       "15b5c457fd293da62bf918cef7a29c9dae7b7bfe355ee3ee070401821ccfbbd7"
@@ -540,7 +543,7 @@
       "8512735fc9a9099b8c86203f9ce9bbc263c09534ac8f869c4d9a97b433c8e02a"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "5101015f298c302f02526a3da27818f3696aae27fba7f52ff749e0191f25b7c7"
+      "0f9d69c73e6f9df88d1464c36e71f9aad07fb9e41b8d5f8a45670ffc53b560ae"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "86f319f0e1517405a60f0ea061da7fdf0430ddbd5336e690a70d25a89b25b316"
@@ -564,7 +567,7 @@
       "9ea4f92d3fa17cad8776f1112b2370c13c3540c510dbc09b6890f37fe161a70c"
     ],
     "tools/ozzit/functions/financial/index.html": [
-      "a18646ea9fcade5b2a4a084b541b2c29363e95bda8cfe37093a6c05759eefcbe"
+      "b3179f33bf6821f6f1f3a75ec0c86d5150319768c4c4282058a4e6aa43074824"
     ],
     "tools/ozzit/functions/ratios/index.html": [
       "c4712ffbf55840fbae10f50c32f0a7f416508332fefa4faf630920570e3158de"
@@ -573,7 +576,7 @@
       "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
     ],
     "tools/ozzit/index.html": [
-      "07feef86993fa300df8db5609f1011c893e92155d356fb77f56f0e8c80829366"
+      "9faccd9808b0ee7032c327bac63b768c1b4f22df97d5210d75e8f388f08e651f"
     ],
     "tools/payday-super/business-days/index.html": [
       "b9da96b2ba35c7e230a2d1c2cc2afe37e44a35784d68ba72f5f29c03a39cd04e"
@@ -585,7 +588,7 @@
       "ea39f4ba2c2513d647a0a93301edb13f57d2c31e761489202cd2b07478ea44c0"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "3abcc1dd267d4b379500357af34e59c746d4c7e060aeecb737cfc12bda7aed5e"
+      "cdf94cef07db387ab589c4ef32af0bff4774bd41b42545d1aadd2789f1b76f60"
     ],
     "tools/trust-distributions/index.html": [
       "ba0a863acb3e2e2dcfbf5f0362f62daf77e016bfed16f25fd2cba11ecd1c6138"
@@ -611,10 +614,11 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "2dfd2c9c55aeb129db2b006aeb427ef8d639e58108f62b4541bbabd8d3cd68fa"
+    "sitemap.xml": "557e8ba9a2556beb7f0c84052d16bd7525a24753b88914a616e27fd3f9d397a1"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/F2026L00785/asmade",
       "https://www.legislation.gov.au/F2024L00697/asmade",
       "#rate-by-income-year",
@@ -632,6 +636,7 @@
       "/about/"
     ],
     "rates/div7a-benchmark-rate/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.legislation.gov.au/C1936A00027/latest/text",
       "https://www.rba.gov.au/statistics/tables/",
       "https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate",
@@ -651,6 +656,7 @@
       "/about/"
     ],
     "rates/super-guarantee/index.html": [
+      "/evidence/#sources-and-review-dates",
       "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
       "https://www.legislation.gov.au/C2025A00057/asmade",
       "https://www.legislation.gov.au/C2004A04402/latest/text",
@@ -672,12 +678,12 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "4e27d01b054ee8c85d56462c985ac8e052af5a34d4176d4420e9afbd22a0de76",
-    "rates/div7a-benchmark-rate/index.html": "0b756a67377c670ac020292cad79782df530fe3770c12bfbf74147983aec86ab",
-    "rates/super-guarantee/index.html": "dac24d5236e91d7aa95ac2191e70a2cdcc7cb8956a616f5e91cc9c22d437e9c9"
+    "rates/cents-per-kilometre/index.html": "bf9450acaa8400f48a4605ae0f591d3071a51026554e62e1b7207d6029289acb",
+    "rates/div7a-benchmark-rate/index.html": "0496fbf606d827bf84297a3c192e426ad62e5a899ca577bc148f7fbaf07fbe23",
+    "rates/super-guarantee/index.html": "da767836f5edee27a6fc9ba6d74715db383d4b1328cef0c3888807ad712ed1fa"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7873,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7874,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

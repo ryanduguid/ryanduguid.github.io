@@ -848,17 +848,17 @@ test('GIC payment plan works a weekly plan and one past the published rates offl
   await form.getByLabel('Weekly').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   expect(await form.locator('output').evaluate((element) => element.textContent)).toBe(
-    'Inputs: debt $1,000,000.00, first instalment 30 Sept 2026, 2 weekly instalments, 11.51% a year assumed after December 2026. '
+    'Inputs: debt $1,000,000.00, first instalment 30 Sept 2026, 2 weekly instalments, 11.93% a year assumed after March 2027. '
     + 'Paid in full now: $1,000,000.00. Each instalment but the last: $500,551.21. Final instalment, 7 Oct 2026: $500,551.22. '
     + 'Total paid on the plan: $1,001,102.43. GIC on the plan, over paying now: $1,102.43.');
   await form.getByLabel('Tax debt on the plan’s first day (AUD)').fill('20000');
   await form.getByLabel('Date of the first instalment').fill('2026-11-15');
   await form.getByLabel('Number of equal instalments').fill('12');
   await form.getByLabel('Monthly, on the same day of the month').check();
-  await form.getByLabel('Annual GIC rate to assume after December 2026 (%)').fill('9');
+  await form.getByLabel('Annual GIC rate to assume after March 2027 (%)').fill('9');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('GIC on the plan, over paying now: $891.43.');
-  await expect(form.locator('output .result-note')).toHaveText('287 days after December 2026 use the assumed rate.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('GIC on the plan, over paying now: $996.66.');
+  await expect(form.locator('output .result-note')).toHaveText('197 days after March 2027 use the assumed rate.');
   await form.getByLabel('Number of equal instalments').fill('121');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('.field-error')).toHaveText('Enter 120 or less.');

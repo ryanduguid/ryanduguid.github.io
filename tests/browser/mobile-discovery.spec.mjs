@@ -62,6 +62,7 @@ for (const width of [320, 390]) {
       await page.evaluate(() => document.documentElement.style.setProperty('font-size', '200%', 'important'));
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(width);
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
       const last = page.locator('.site-nav').getByRole('link', { name: 'About', exact: true });
       await last.evaluate((link) => link.scrollIntoView({ block: 'nearest', inline: 'end', behavior: 'instant' }));
       await expect.poll(async () => {

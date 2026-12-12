@@ -10,7 +10,7 @@ A loan payment by payment, weekly to yearly, in arrears or in advance, with an o
 
 Published 20 September 2026. Last reviewed 27 September 2026. Boundary cases added 5 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Loan repayment schedule inputs
 
@@ -50,6 +50,8 @@ A $60,000.00 loan at 7.5% a year, repaid by 60 monthly payments in arrears from 
 
 ## Boundary cases
 
+Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Loan repayment schedule calculator
@@ -84,6 +86,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - car limit: https://duguid.com.au/rates/car-limit/
 - hire purchase and chattel mortgage schedule: https://duguid.com.au/tools/business-calculators/hire-purchase/
 - Loan reconciliation checklist: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q57
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - Moneysmart mortgage calculator: https://moneysmart.gov.au/home-loans/mortgage-calculator
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - AASB 16 lease calculator: https://duguid.com.au/tools/business-calculators/lease/

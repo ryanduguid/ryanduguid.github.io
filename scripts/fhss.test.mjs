@@ -90,9 +90,9 @@ test('FHSS uses the last SIC quarter, an inclusive leap-year endpoint and the hi
   const ledger = monthly(2018, 7, 36, '1250');
   assert.equal(fhss(estimate(ledger, '2022-07-04', '2022-06-30')).amounts.concessional_component, '25500.00');
   assert.equal(fhss(estimate(ledger, '2022-07-04', '2022-07-01')).amounts.concessional_component, '38250.00');
-  assert.ok(fhss(estimate(jan, '2026-12-31')).amounts.associated_earnings);
-  assert.throws(() => fhss(estimate(jan, '2027-01-01')), { code: 'fhss.rate_unpublished' });
-  assert.equal(fhss({ ...stated, determinationDate: '2027-01-01' }).amounts.associated_earnings, '850.00');
+  assert.ok(fhss(estimate(jan, '2027-03-31')).amounts.associated_earnings);
+  assert.throws(() => fhss(estimate(jan, '2027-04-01')), { code: 'fhss.rate_unpublished' });
+  assert.equal(fhss({ ...stated, determinationDate: '2027-04-01' }).amounts.associated_earnings, '850.00');
 });
 
 test('FHSS dates, scope and transitional cases refuse or withhold unsupported results', () => {

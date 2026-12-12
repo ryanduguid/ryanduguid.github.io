@@ -400,6 +400,13 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
         ))
         .expect("site stylesheet tags")
     });
+    const FONT_PRELOAD: &str = r#"<link rel="preload" href="/assets/fonts/Besley-SemiBold.woff2""#;
+    static VIEW_MODULE: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
+            r#"<script type="module" src="(/assets/view-mode\.mjs(?:\?v=[a-z0-9]+)?)"></script>"#,
+        )
+        .expect("view module tag")
+    });
     let accounting = assets.join("accounting-pages.css");
     let has_accounting = accounting.is_file();
     let mut link = String::new();
@@ -418,11 +425,31 @@ fn bundle_stylesheets(root: &Path, pages: &[PathBuf]) -> Result<(), String> {
                 page.display()
             ));
         }
+        let head_len = head.len();
         let range = tags.start()..tags.end();
         if link.is_empty() {
             link = screen_bundle(&assets, has_accounting.then_some(accounting.as_path()))?;
         }
-        html.replace_range(range, &link);
+        // Preload the exact module URL, including its cache version.
+        let hoist = if let Some(captures) = VIEW_MODULE.captures(&html[head_len..]) {
+            let tag = captures.get(0).expect("matched view module");
+            let preload = format!(
+                r#"<link rel="modulepreload" href="{}" />{}"#,
+                &captures[1],
+                tag.as_str()
+            );
+            html.replace_range(head_len + tag.start()..head_len + tag.end(), "");
+            Some(preload)
+        } else {
+            None
+        };
+        html.replace_range(range.clone(), &link);
+        if let Some(preload) = hoist {
+            let at = html[..range.start]
+                .find(FONT_PRELOAD)
+                .unwrap_or(range.start);
+            html.insert_str(at, &preload);
+        }
         std::fs::write(page, html).map_err(|e| format!("{}: {e}", page.display()))?;
     }
     Ok(())

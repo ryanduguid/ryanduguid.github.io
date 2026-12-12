@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 
@@ -120,9 +121,9 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   await expect(form.locator('output')).toBeVisible();
   await expect(working).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
-  await form.locator('#fhss-determined').fill('2027-01-01');
+  await form.locator('#fhss-determined').fill('2027-04-01');
   await calculate.click();
-  await expect(form.locator('output')).toContainText('through 31 December 2026');
+  await expect(form.locator('output')).toContainText('through 31 March 2027');
   await expect(form.locator('table[data-results]')).toBeHidden();
 });
 
@@ -204,6 +205,7 @@ test('the private health insurance rebate refunds at nil income, the zone questi
   await form.locator('input[name=year][value="2025-26"]').check();
   await form.getByLabel('Taxable income (whole dollars)').fill('0');
   await form.getByLabel('Reportable fringe benefits total (whole dollars)').fill('0');
+  await form.locator('details.calc-refinements > summary').click();
   await expect(form.locator('#income-tax-phi-lines')).toBeHidden();
   await form.locator('input[name=phi][value=yes]').check();
   await form.locator('#income-tax-phi-lines').fill('30 1000 0');
@@ -256,6 +258,7 @@ test('foreign income converts beside the income tax calculator, and the offset a
   await expect(fx.getByLabel('Date derived')).toBeHidden();
   await expect(fx.getByLabel('Date it became deductible')).toBeVisible();
   const form = page.locator('#income-tax form');
+  await form.locator('details.calc-refinements > summary').click();
   await expect(form.locator('#income-tax-fito-paid')).toBeHidden();
   await form.locator('input[name=fito][value=yes]').check();
   await expect(form.locator('#income-tax-fito-income')).toBeHidden();
@@ -363,6 +366,7 @@ test('take-home pay shows only the chosen schedule’s questions and works Sched
   await context.setOffline(true);
   await form.getByLabel('2026-27').check();
   await form.getByLabel('A fortnight').check();
+  await form.locator('details.calc-refinements > summary').click();
   await form.locator('input[name="withholding-schedule"][value="sch14"]').check();
   await expect(agreed).toBeVisible();
   await expect(form.locator('fieldset[data-show-values="sch6"]')).toBeHidden();
@@ -787,5 +791,52 @@ test('the income tax embed route computes the same tax, stays unindexed, omits s
   await expect(frame.locator('#income-tax input').first()).toBeEnabled();
   await frame.locator('#income-tax form').getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(frame.locator('#income-tax output .result-row--principal strong')).toHaveText('$510.00');
+  health.assertHealthy();
+});
+
+test('the income tax calculator page publishes a copyable https-only iframe embed snippet with zero axe violations', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copiedEmbedTexts = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          window.__copiedEmbedTexts.push(text);
+        },
+      },
+    });
+  });
+  const health = observePageHealth(page);
+  await page.goto('/tools/individual-tax/income-tax/');
+  await waitForCalculator(page.locator('#income-tax form'));
+
+  const section = page.locator('section[aria-labelledby="embed-calculator"]');
+  await expect(section).toBeVisible();
+  await expect(section.locator('#embed-calculator')).toHaveText('Embed this calculator');
+  await expect(section).toContainText('https:');
+  await expect(section).toContainText('frame-ancestors https:');
+
+  const pre = section.locator('pre.copyable');
+  await expect(pre).toBeVisible();
+  const snippet = await pre.locator('code').textContent();
+  expect(snippet).toContain('<iframe');
+  expect(snippet).toContain('src="https://duguid.com.au/tools/individual-tax/income-tax/embed/"');
+  expect(snippet).toContain('title="Income tax calculator"');
+  expect(snippet).toContain('width="100%"');
+  expect(snippet).toContain('height="920"');
+  expect(snippet).toContain('loading="lazy"');
+  expect(snippet).toContain('</iframe>');
+
+  const copyButton = section.locator('.copy-wrap button.copy-button');
+  await expect(copyButton).toBeVisible();
+  await expect(copyButton).toHaveText('Copy');
+  await expect(copyButton).toHaveAttribute('aria-label', 'Copy: income tax calculator iframe embed snippet');
+  await copyButton.click();
+  await expect(section.locator('.copy-wrap .copy-status')).toHaveText('Copied to clipboard.');
+  const copied = await page.evaluate(() => window.__copiedEmbedTexts);
+  expect(copied).toEqual([snippet.trim()]);
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
   health.assertHealthy();
 });

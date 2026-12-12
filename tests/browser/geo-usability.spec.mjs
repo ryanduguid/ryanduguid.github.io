@@ -366,8 +366,8 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   }
 
   // Toggle theme and verify zero runtime CSP violations across all interactions.
-  await page.getByRole('radio', { name: 'Light', exact: true }).check();
-  await page.getByRole('radio', { name: 'Dark', exact: true }).check();
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
   cspViolations.push(...(await page.evaluate(() => window.__cspViolations || [])));
   expect(cspViolations).toEqual([]);
 

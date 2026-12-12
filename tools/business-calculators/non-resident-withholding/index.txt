@@ -10,7 +10,7 @@ Withholding from dividends, interest and royalties paid to foreign residents.
 
 Published 27 November 2026. Last checked 27 November 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 Withholding from one payment to a foreign resident
 
@@ -46,6 +46,8 @@ A dividend of $10,000 paid to a foreign resident in 2025-26, $5,000 of it franke
 
 ## Boundary cases
 
+Last verified 2026-11-27 Sources & method
+
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
 Boundary cases: Non-resident withholding calculator
@@ -62,4 +64,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/

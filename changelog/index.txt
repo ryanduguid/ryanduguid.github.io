@@ -220,6 +220,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+11 December 2026 | Subcontract ledger skills | v0.12.0
+10 December 2026 | Ozzit | v3.12.0
 10 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.5.1
 10 December 2026 | Subcontract ledger skills | v0.11.0
 9 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.4.0
@@ -390,6 +392,8 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
+- v3.12.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0
 - monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1
 - v0.11.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.11.0
 - monthly-close-control-plane/v1.4.0: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.4.0

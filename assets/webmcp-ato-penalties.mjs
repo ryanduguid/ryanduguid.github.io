@@ -131,7 +131,7 @@ function atoPenaltiesSchema(kit, atoPenaltyYears) {
     amount: text('cost', 'Principal amount in AUD (gic, sic, early_payment_interest).'),
     dueDate: text('date', 'Due date as YYYY-MM-DD (gic, sic, failure_to_lodge, early_payment_interest).'),
     toDate: text('date', 'Last day GIC accrues, YYYY-MM-DD (gic).'),
-    assumedAnnualRate: text('percent', 'Optional assumed annual GIC rate in per cent after 2026-12-31 (gic).'),
+    assumedAnnualRate: text('percent', 'Optional assumed annual GIC rate in per cent after 2027-03-31 (gic).'),
     payments: { type: 'array', maxItems: 1000, items: paymentSchema, description: 'Dated payments in AUD (gic optional; overpayment_interest required).' },
     noticeDate: text('date', 'Amended assessment notice date, YYYY-MM-DD (sic).'),
     givenOn: text('date', 'Lodgement date, YYYY-MM-DD (failure_to_lodge).'),
@@ -167,7 +167,7 @@ export function atoPenaltiesInterestTool(kit, atoPenaltiesInterest, atoPenaltyYe
     description: 'ATO interest and administrative penalties in AUD before remission for 2020-21 to 2027-28: general interest '
       + 'charge (TAA 1953 ss 8AAC-8AAD), shortfall interest charge (Sch 1 ss 280-100 to 280-105), failure to lodge penalty '
       + '(s 286-80 with Crimes Act s 4AA penalty units by date), false or misleading statement penalties (ss 284-85 to 284-225), '
-      + 'early payment interest and overpayment interest (T(IOEP)A 1983). Published GIC/SIC/base rates run to 31 December 2026 '
+      + 'early payment interest and overpayment interest (T(IOEP)A 1983). Published GIC/SIC/base rates run to 31 March 2027 '
       + '(GIC accepts assumedAnnualRate for later days). Refuses fields belonging to another question, discretionary remission '
       + 'estimates and Subdivision 284-C scheme penalties.',
     inputSchema: atoPenaltiesSchema(kit, atoPenaltyYears),

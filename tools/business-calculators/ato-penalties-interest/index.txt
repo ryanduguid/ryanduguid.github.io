@@ -8,19 +8,19 @@ Source: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 
 GIC, SIC, penalties and credit interest.
 
-Published 22 November 2026. Last checked 22 November 2026.
+Published 22 November 2026. Last checked 12 December 2026.
 
-JavaScript is required for interactive calculations. The formula, assumptions and source links remain available below.
+JavaScript runs the calculator; formulas and sources follow below.
 
 ATO interest or penalty
 
 What to work outGeneral interest charge (GIC) on an unpaid amount Shortfall interest charge (SIC) on an amended assessment Failure to lodge on time penalty False or misleading statement penalty Interest the ATO pays on an early payment Interest the ATO pays on an overpayment Remission of a charge or penalty (not worked) A scheme penalty (not worked)
 
-Amount unpaid at the start of the due day (AUD) Due date Work out GIC to the end of Payment 1 date (optional) Payment 1 amount (AUD) Payment 2 date (optional) Payment 2 amount (AUD) Payment 3 date (optional) Payment 3 amount (AUD) Annual GIC rate to assume after December 2026 (%), needed only for later days
+Amount unpaid at the start of the due day (AUD) Due date Work out GIC to the end of Payment 1 date (optional) Payment 1 amount (AUD) Payment 2 date (optional) Payment 2 amount (AUD) Payment 3 date (optional) Payment 3 amount (AUD) Annual GIC rate to assume after March 2027 (%), needed only for later days
 
 Calculate
 
-Each amount is before remission. Dates run to 30 June 2028; the published GIC and SIC rates end on 31 December 2026.
+Each amount is before remission. Dates run to 30 June 2028; the published GIC and SIC rates end on 31 March 2027.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: GIC on $10,000.00 due 21 November 2025, to 30 June 2026. GIC to 30 June 2026 $676.86 Paid in the period $0.00 Owing at the end of that day, with GIC $10,676.86 Days of GIC 222 days Before remission: the Commissioner may remit GIC (TAA 1953 s 8AAG), SIC (TAA Sch 1 s 280-160) and administrative penalties (s 298-20), which this calculator does not estimate.
 
@@ -36,13 +36,15 @@ In the example the page opens with, $10,000 due on 21 November 2025 and unpaid t
 
 ## What the ATO penalties and interest calculator does not cover
 
-Every amount is before remission: the Commissioner can remit GIC, SIC and penalties, and the calculator does not estimate that. It does not work scheme penalties, the trust and partnership items of section 284-90, Division 296 GIC, a payment refunded before its due day or interest on a running balance account surplus. It refuses days without a published rate: GIC after 31 December 2026 unless you assume a rate, which makes the result an estimate, and SIC and credit interest after that day. The October to December 2026 base interest rate of 4.51% is the published GIC rate less 7 points; the ATO’s credit interest page lists quarters only to September 2026. The behaviour behind a shortfall, whether a position is reasonably arguable, whether a disclosure was voluntary and the entity’s size are your facts; the calculator does not decide them. Confirm the amount with the ATO or a registered tax agent.
+Every amount is before remission: the Commissioner can remit GIC, SIC and penalties, and the calculator does not estimate that. It does not work scheme penalties, the trust and partnership items of section 284-90, Division 296 GIC, a payment refunded before its due day or interest on a running balance account surplus. It refuses days without a published rate: GIC after 31 March 2027 unless you assume a rate, which makes the result an estimate, and SIC and credit interest after that day. The October to December 2026 (4.51%) and January to March 2027 (4.93%) base interest rates are the published GIC rates less 7 points; the ATO’s credit interest page lists quarters only to September 2026. The behaviour behind a shortfall, whether a position is reasonably arguable, whether a disclosure was voluntary and the entity’s size are your facts; the calculator does not decide them. Confirm the amount with the ATO or a registered tax agent.
 
 ## Worked example
 
 A $10,000.00 tax debt due on 21 November 2025 and still unpaid at the end of 30 June 2026 attracts $676.86 of general interest charge, so $10,676.86 is owing. The charge compounds daily from the start of the due date, at the rate the ATO publishes for each quarter. The calculator above opens on this case.
 
 ## Boundary cases
+
+Last verified 2026-12-12 Sources & method
 
 Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
 
@@ -56,7 +58,7 @@ Spec F4: a medium entity, units of $330 and $364 | Failure to lodge, due 10 June
 Spec P3: PS LA 2012/5 Example 7 facts at 75% and 25% | Statement penalty, statement made 15 March 2026; part 1: shortfall $15,000.00, intentional disregard; part 2: shortfall $2,000.00, failure to take reasonable care | penalty $11,750.00
 Spec E2: the ATO’s Evan example in 2025, 19 days at 3.61% | $1,926.00 of income tax paid 3 November 2025, due 21 November 2025, notice issued 29 October 2025 | interest payable $3.62
 Spec O2: a refund taken from the later payment first | $3,000.00 paid 1 December 2024, $3,000.00 paid 1 March 2025; notice issued 15 October 2024; $4,000.00 refunded 15 August 2025 | interest payable $86.51
-Spec G10: a GIC day after December 2026 needs an assumed rate | GIC on $10,000.00 due 21 November 2025, to 1 January 2027 | Refused: the ATO has published GIC rates to 31 December 2026; enter an assumed rate to project 1 January 2027 and later
+Spec G10: a GIC day after March 2027 needs an assumed rate | GIC on $10,000.00 due 21 November 2025, to 1 April 2027 | Refused: the ATO has published GIC rates to 31 March 2027; enter an assumed rate to project 1 April 2027 and later
 Remission is the Commissioner’s discretion | Remission of a charge or penalty | Refused: remission of GIC (TAA 1953 s 8AAG), SIC (TAA Sch 1 s 280-160) and administrative penalties (s 298-20) is the Commissioner’s discretion: every amount here is before remission, and the calculator does not estimate one
 
 One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -71,6 +73,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - 106 business calculators: https://duguid.com.au/tools/business-calculators/
 - General interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - GIC payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/

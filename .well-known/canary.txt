@@ -1,0 +1,72 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+# ATO correspondence transparency canary for duguid.com.au
+# Draft-inspired canary.txt format (https://github.com/canarytxt),
+# adapted for ATO-initiated correspondence rather than a warrant.
+# Signed with an OpenPGP cleartext signature (RFC 9580 section 7).
+#
+# Attestation (2026-08-30 to 2026-12-11):
+# From 30 August 2026 to 11 December 2026, to the best of my knowledge,
+# I, Ryan Duguid, have not received any ATO-initiated written or oral
+# communication, informal request or formal notice concerning
+# duguid.com.au, my open source tools or associated AI interactions.
+# That covered scope includes telephone calls and notices under section
+# 353-10 of Schedule 1 to the Taxation Administration Act 1953 relating
+# to the operation of duguid.com.au, the open source tools I publish
+# under github.com/ryanduguid, or AI prompts, chat logs or interactions
+# relating to their development, operation or use.
+#
+# Scope exclusions:
+# This statement excludes routine personal tax administration unrelated
+# to the covered activities, communications initiated by me and routine
+# responses to those communications, and ATO publications or
+# announcements addressed to the public generally. This exclusion does
+# not extend to substantive information requests initiated by the ATO
+# arising from an otherwise excluded communication. This statement does
+# not extend to communications received by third parties (including
+# GitHub, Cloudflare, AI service providers or employers), matters outside
+# my knowledge, or activities undertaken independently by users of the
+# published tools.
+#
+# Voluntary transparency notice:
+# This canary is a voluntary, manually maintained personal transparency
+# statement by Ryan Duguid, independent of his employer and CA ANZ. It is
+# not a real-time monitoring service, a conventional warrant canary,
+# legal advice, tax agent services or a guarantee of confidentiality.
+# Renewal and withdrawal happen only on Ryan Duguid's explicit
+# instruction. An expired, missing, withdrawn or unverifiable statement
+# does not independently establish that any particular event has
+# occurred. Nothing in this policy limits or overrides applicable legal
+# obligations.
+#
+Canonical: https://duguid.com.au/.well-known/canary.txt
+Canonical: https://duguid.com.au/canary.txt
+Contact: mailto:ryan@duguid.com.au
+Contact: https://duguid.com.au/contact/
+Signing-Key: https://duguid.com.au/.well-known/pgp-key.txt
+Signing-Fingerprint: openpgp4fpr:F4021E4B0F82127A15D41CA5110A2F92B7E132B0
+Expires: 2027-03-11T13:00:00.000Z
+Policy: https://duguid.com.au/canary/
+Preferred-Languages: en
+Status: alive
+Scope: ato-initiated-correspondence
+Coverage-Start: 2026-08-30
+Statement-Date: 2026-12-11
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE9AIeSw+CEnoV1BylEQovkrfhMrAFAmsbuxgACgkQEQovkrfh
+MrC7FRAArDebwxJorICJLvfSDBNhm1QMJ9WYV68AMH08yKFbfe2ke6rCxeZqD5kC
++EK/atYzpj/vFU8XKcHsPJAF60d/2MEx/MqJmUbXGDK3TwePc+P2nW80v70Oda8C
+1xYtPUdwcTy41XNcPXxkwie3KWxBNJP4NgmL900a9nedciilKZiIM4kW0tvXMVp4
++uPpgmtDo8LyRXhavHv74BbtWkt333jr5pQ33al93E6kYrPyi7ffmYGO5chlVcDH
+j3HFToNk64WsRilrmfqH627g8wwoNhjptLitOR7Nvyr8B8l0kUiFVtSDCzdmWDAR
+HQBG9T+NaQx/VeZFiMF9EaqsOYml5+mggt8EPh0T9Kxn8CXbp/Yz8O45qFx68gzF
+4wv1Bdb/vR8S+3w7cxv418Op9SXHErINHbHxhU5tv6Gy1xPqz95lGz8Rj4pUxhhq
+GdrZmc9NXk1lzdqXMjUN38uHWM6ZUW8IOvcIE2dTKA/piTEjMtmVel2Qz4qt/oUm
+nJjYV1Wl85PifXVw6OMoup68sGGhsb8B43LtC+ngaorEtGnI4bxHcUyLz+/Nhk03
+UzdgnI2iQ9tngxW4JC81fkFjUdYYiFqBkOCC/9vRtqHg2NNDouW/GE5k3k45o6CV
+/bxRkNo5a0+3QuK5EP2DcJ/lDIHOl8aa53bTFrQPuUlMIKnrf04=
+=s+Pg
+-----END PGP SIGNATURE-----

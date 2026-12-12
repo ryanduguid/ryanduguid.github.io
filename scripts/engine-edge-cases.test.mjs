@@ -125,13 +125,13 @@ const sgcPage = (changes) => sgcPaydayResult(formReader(readFileSync('_includes/
 
 test('an SGC payday past the interest table, with a determination, a disclosure and an assessment that disqualifies', () => {
   const r = sgcPage({ timing: 'out-of-cycle-exceptional', 'next-payday': '2026-08-06', determination: '2026-08-03', late: '0',
-    assessment: '2027-03-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-08-20' });
+    assessment: '2027-06-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-08-20' });
   assert.equal(r.inputs, 'payday 30 July 2026, out-of-cycle earnings and an exceptional circumstances determination, regular qualifying '
     + 'earnings paid 6 August 2026, determination made 3 August 2026, qualifying earnings $1,000.00, on time $0.00, late $0.00, '
-    + 'assessment 1 March 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 20 August 2026');
+    + 'assessment 1 June 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 20 August 2026');
   // 60% less 40 points for a disclosure lodged 21 days after the payday.
   assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 20%'));
-  assert.equal(r.note, '59 days after December 2026 use the assumed GIC rate of 11.51%');
+  assert.equal(r.note, '61 days after March 2027 use the assumed GIC rate of 11.93%');
 });
 
 test('an SGC payday assessed the day after the due date has no notional earnings, and a day late is 1 day', () => {
@@ -162,9 +162,9 @@ test('a day of Payday Super notional earnings in 2028 accrues over 366 days, and
   const pay = { payday: '2026-07-30', timing: 'standard', nextPayday: '', determination: '', earnings: '270830', earlier: '0',
     onTime: '0', late: '0', received: '', assessed: 'no', disclosure: 'none', lodged: '', assumedRate: '11.51' };
   const notional = (assessment) => Math.round(paydaySuperCharge({ ...pay, assessment }).notional * 100);
-  // The base shortfall of $32,499.60 has grown to $38,128.87 by 31 December 2027; 11.51% / 366 of it is $11.99.
-  assert.equal(notional('2028-01-02') - notional('2028-01-01'), 1199);
-  assert.equal(notional('2028-01-01') - notional('2027-12-31'), 1202);
+  // The base shortfall of $32,499.60 has grown by 11.93% through Q1 2027 and 11.51% thereafter; 11.51% / 366 of it on 1 Jan 2028 is $12.00 vs 11.51% / 365 on 31 Dec 2027 ($12.03).
+  assert.equal(notional('2028-01-02') - notional('2028-01-01'), 1200);
+  assert.equal(notional('2028-01-01') - notional('2027-12-31'), 1203);
 });
 
 // ABN Lookup's worked example in 'Format of the ABN', and ASIC's example ACN 004 085 616 with an ABN's check digits.

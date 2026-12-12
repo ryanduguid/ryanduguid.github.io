@@ -55,7 +55,7 @@
         </nav>
         <h1>Rates</h1>
         <p class="short-answer">Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the <a href="/rates/changelog/">unified rates changelog</a>, <a href="/tools/depreciation-rates/">depreciation effective lives (LI 2025/20)</a> and <a href="/tools/bas-due-dates/">2026-27 BAS due dates</a>.</p>
-        <p class="page-meta">Last reviewed 9 December 2026.</p>
+        <p class="page-meta">Last reviewed 12 December 2026.</p>
       </header>
       <div class="site-shell collection-layout">
         <div class="collection-register">
@@ -170,11 +170,11 @@
           <section class="collection-entry rate-entry">
             <div class="rate-entry__head">
               <h2><a class="collection-entry__title" href="/rates/general-interest-charge/">General interest charge rate</a></h2>
-              <p class="rate-entry__value">11.51%</p>
+              <p class="rate-entry__value">11.93%</p>
             </div>
-            <p>11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax.</p>
+            <p>11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.</p>
             <dl>
-              <div><dt>Source checked</dt><dd><time datetime="2026-11-15">15 November 2026</time></dd></div>
+              <div><dt>Source checked</dt><dd><time datetime="2026-12-12">12 December 2026</time></dd></div>
               <div><dt>Scope</dt><dd>Annual and daily GIC rates for every quarter from July 1999.</dd></div>
             </dl>
             <p class="collection-entry__links"><a href="https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates">Primary source<span class="visually-hidden">, general interest charge rate</span></a><a href="/rates/general-interest-charge/general-interest-charge-rates.csv">Download CSV<span class="visually-hidden">, general interest charge rate</span></a></p>
@@ -206,9 +206,13 @@
         </div>
       </div>
       <div class="site-shell rates-notes">
-        <p class="byline">Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s <code>checked_at</code>; last reviewed is this page’s editorial check.</p>
-        <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: <code>source_url</code> and <code>checked_at</code> in the 11 enacted rate CSVs, and <code>ato_measure_url</code>, <code>status_source_url</code>, <code>stage_source_url</code> and <code>checked_at</code> in the announced-measures CSV.</p>
-        <p class="field-note"><a href="/rates/rates.json">All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="/licence/">Ryan Duguid Public Attribution Licence 1.0</a> (<a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">plain text</a>).</p>
+        <div class="rates-notes__grid">
+          <p class="byline">Verify a figure against current guidance before relying on it. Historical and current values remain on the linked HTML pages. Source checked is the date a table was last checked against its primary source, from the CSV’s <code>checked_at</code>; last reviewed is this page’s editorial check.</p>
+          <div>
+            <p class="field-note">Each rate page shows its own Source checked date. The Excel instructions below do not renew those checks. Every row of the 12 CSVs (11 enacted rate tables and 1 announced-measures table) records its primary source URL and check date: <code>source_url</code> and <code>checked_at</code> in the 11 enacted rate CSVs, and <code>ato_measure_url</code>, <code>status_source_url</code>, <code>stage_source_url</code> and <code>checked_at</code> in the announced-measures CSV.</p>
+            <p class="field-note"><a href="/rates/rates.json">All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file</a>: every CSV row with its <code>status</code> (<code>announced</code> or <code>legislated</code>), primary <code>source_url</code> and <code>checked_at</code>, checked against the <a href="/rates/rates.schema.json">rates JSON schema</a>. For a chronological before-and-after view of enacted rate and threshold steps, see the <a href="/rates/changelog/">rates changelog</a>. Published under the <a href="/licence/">Ryan Duguid Public Attribution Licence 1.0</a> (<a href="https://duguid.com.au/LICENSE-DATA-AND-ARTWORK">plain text</a>).</p>
+          </div>
+        </div>
         <h2>Use these tables in Excel</h2>
         <details id="excel">
           <summary>Show the Power Query steps</summary>
@@ -462,7 +466,7 @@ in
         "description": "Maintained Australian income tax, study loan, PAYG withholding, super guarantee, Division 7A, GIC, car and FBT rates with source-checked dates and primary sources.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-29",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-12",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
