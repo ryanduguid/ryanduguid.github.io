@@ -202,7 +202,7 @@ test('early payment and overpayment interest refuse a day before the base intere
   const { cases } = JSON.parse(readFileSync('scripts/ato-penalties-interest-engine-differential.json', 'utf8'));
   const call = (question) => cases.find((c) => !c.refused && c.call.question === question).call;
   const refusal = { code: 'ato_interest_penalties.rate_unpublished',
-    message: 'No base interest rate is published for 1 January 1998: the rates run from 1 July 1999 to 31 December 2026.' };
+    message: 'No base interest rate is published for 1 January 1998: the rates run from 1 July 1999 to 31 March 2027.' };
   assert.throws(() => calculations.atoPenaltiesInterest({ ...call('early_payment_interest'), paid_on: '1998-01-01', notice_issued: '1998-01-01' }), refusal);
   assert.throws(() => calculations.atoPenaltiesInterest({ ...call('overpayment_interest'), payments: [{ paid_on: '1998-01-01', amount: '5000' }],
     notice_issued: '1998-01-01' }), refusal);
