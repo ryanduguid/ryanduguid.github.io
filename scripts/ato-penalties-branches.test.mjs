@@ -121,6 +121,6 @@ test('the penalties tool applies a GIC payment on its day and an assumed rate af
   // applies the payment on its day before that day's charge (s 8AAC(3)).
   const r = await tools['ato-penalties-interest'].execute({ question: 'gic', incomeYear: '2026-27', amount: '10000', dueDate: '2027-02-01',
     toDate: '2027-04-30', assumedAnnualRate: '10.00', payments: [{ date: '2027-03-01', amount: '5000' }] });
-  assert.deepEqual([r.paid, r.days, r.assumedDays, r.assumedRatePercent], ['5000.00', 89, 30, '10.00']);
+  assert.deepEqual([r.gic, r.paid, r.balance, r.days, r.assumedDays, r.assumedRatePercent], ['186.22', '5000.00', '5186.22', 89, 30, '10.00']);
   assert.deepEqual(r.stretches.map((s) => [s.from, s.to, s.assumed]), [['2027-02-01', '2027-03-31', false], ['2027-04-01', '2027-04-30', true]]);
 });

@@ -69,10 +69,10 @@
       "9fe8084133466570662ac62a22e83048a331aa928b2d84ec9fe9b8a8997a326b"
     ],
     "rates/general-interest-charge/index.html": [
-      "3f5511781bfd8d060987f038da047046c5279b66e9c8769ba8e82f5bc5866fe5"
+      "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "da71630006717a084ce3d17503abc898b7338fd95a005215892e0fc1bfca6a76"
+      "23b8f83047fe075c713218da81da15bc421b333ba6d96bf3a6294f872b72162f"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "6a750b909f3d4a5cd8cbb2ba9fce717ee9fe723a7b8ed65f5811af621302ed7a"
+    "sitemap.xml": "557e8ba9a2556beb7f0c84052d16bd7525a24753b88914a616e27fd3f9d397a1"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

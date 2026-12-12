@@ -8,7 +8,7 @@ Source: https://duguid.com.au/rates/
 
 Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 9 December 2026.
+Last reviewed 12 December 2026.
 
 ## Super guarantee rate history
 
@@ -156,13 +156,13 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.
 
 Source checked
 
-15 November 2026
+12 December 2026
 
 Scope
 

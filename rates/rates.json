@@ -8,17 +8,12 @@
     {
       "checked_at": "2026-12-12",
       "table": "general-interest-charge",
-      "row_count": 1
+      "row_count": 111
     },
     {
       "checked_at": "2026-11-17",
       "table": "individual-income-tax",
       "row_count": 1
-    },
-    {
-      "checked_at": "2026-11-15",
-      "table": "general-interest-charge",
-      "row_count": 110
     },
     {
       "checked_at": "2026-11-15",
@@ -386,7 +381,7 @@
           "annual_rate_percent": "11.51",
           "daily_rate_percent": "0.03153425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -395,7 +390,7 @@
           "annual_rate_percent": "11.43",
           "daily_rate_percent": "0.03131507",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -404,7 +399,7 @@
           "annual_rate_percent": "10.96",
           "daily_rate_percent": "0.03002740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -413,7 +408,7 @@
           "annual_rate_percent": "10.65",
           "daily_rate_percent": "0.02917808",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -422,7 +417,7 @@
           "annual_rate_percent": "10.61",
           "daily_rate_percent": "0.02906849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -431,7 +426,7 @@
           "annual_rate_percent": "10.78",
           "daily_rate_percent": "0.02953425",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -440,7 +435,7 @@
           "annual_rate_percent": "11.17",
           "daily_rate_percent": "0.03060274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -449,7 +444,7 @@
           "annual_rate_percent": "11.42",
           "daily_rate_percent": "0.03128767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -458,7 +453,7 @@
           "annual_rate_percent": "11.38",
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -467,7 +462,7 @@
           "annual_rate_percent": "11.36",
           "daily_rate_percent": "0.03103825",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -476,7 +471,7 @@
           "annual_rate_percent": "11.34",
           "daily_rate_percent": "0.03098361",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -485,7 +480,7 @@
           "annual_rate_percent": "11.38",
           "daily_rate_percent": "0.03109290",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -494,7 +489,7 @@
           "annual_rate_percent": "11.15",
           "daily_rate_percent": "0.03054794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -503,7 +498,7 @@
           "annual_rate_percent": "10.90",
           "daily_rate_percent": "0.02986301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -512,7 +507,7 @@
           "annual_rate_percent": "10.46",
           "daily_rate_percent": "0.02865753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -521,7 +516,7 @@
           "annual_rate_percent": "10.06",
           "daily_rate_percent": "0.02756164",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -530,7 +525,7 @@
           "annual_rate_percent": "9.31",
           "daily_rate_percent": "0.02550685",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -539,7 +534,7 @@
           "annual_rate_percent": "8.00",
           "daily_rate_percent": "0.02191781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -548,7 +543,7 @@
           "annual_rate_percent": "7.07",
           "daily_rate_percent": "0.01936986",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -557,7 +552,7 @@
           "annual_rate_percent": "7.04",
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -566,7 +561,7 @@
           "annual_rate_percent": "7.01",
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -575,7 +570,7 @@
           "annual_rate_percent": "7.04",
           "daily_rate_percent": "0.01928767",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -584,7 +579,7 @@
           "annual_rate_percent": "7.01",
           "daily_rate_percent": "0.01920548",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -593,7 +588,7 @@
           "annual_rate_percent": "7.02",
           "daily_rate_percent": "0.01923288",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -602,7 +597,7 @@
           "annual_rate_percent": "7.10",
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -611,7 +606,7 @@
           "annual_rate_percent": "7.10",
           "daily_rate_percent": "0.01939891",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -620,7 +615,7 @@
           "annual_rate_percent": "7.89",
           "daily_rate_percent": "0.02155738",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -629,7 +624,7 @@
           "annual_rate_percent": "7.91",
           "daily_rate_percent": "0.02161202",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -638,7 +633,7 @@
           "annual_rate_percent": "7.98",
           "daily_rate_percent": "0.02186301",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -647,7 +642,7 @@
           "annual_rate_percent": "8.54",
           "daily_rate_percent": "0.02339726",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -656,7 +651,7 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -665,7 +660,7 @@
           "annual_rate_percent": "8.94",
           "daily_rate_percent": "0.02449315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -674,7 +669,7 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -683,7 +678,7 @@
           "annual_rate_percent": "8.96",
           "daily_rate_percent": "0.02454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -692,7 +687,7 @@
           "annual_rate_percent": "8.77",
           "daily_rate_percent": "0.02402740",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -701,7 +696,7 @@
           "annual_rate_percent": "8.72",
           "daily_rate_percent": "0.02389041",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -710,7 +705,7 @@
           "annual_rate_percent": "8.70",
           "daily_rate_percent": "0.02383562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -719,7 +714,7 @@
           "annual_rate_percent": "8.73",
           "daily_rate_percent": "0.02391781",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -728,7 +723,7 @@
           "annual_rate_percent": "8.78",
           "daily_rate_percent": "0.02405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -737,7 +732,7 @@
           "annual_rate_percent": "8.76",
           "daily_rate_percent": "0.02400000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -746,7 +741,7 @@
           "annual_rate_percent": "8.76",
           "daily_rate_percent": "0.02393443",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -755,7 +750,7 @@
           "annual_rate_percent": "9.01",
           "daily_rate_percent": "0.02461749",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -764,7 +759,7 @@
           "annual_rate_percent": "9.28",
           "daily_rate_percent": "0.02535519",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -773,7 +768,7 @@
           "annual_rate_percent": "9.22",
           "daily_rate_percent": "0.02519126",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -782,7 +777,7 @@
           "annual_rate_percent": "9.14",
           "daily_rate_percent": "0.02504109",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -791,7 +786,7 @@
           "annual_rate_percent": "9.15",
           "daily_rate_percent": "0.02506849",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -800,7 +795,7 @@
           "annual_rate_percent": "9.36",
           "daily_rate_percent": "0.02564383",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -809,7 +804,7 @@
           "annual_rate_percent": "9.75",
           "daily_rate_percent": "0.02671233",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -818,7 +813,7 @@
           "annual_rate_percent": "9.63",
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -827,7 +822,7 @@
           "annual_rate_percent": "9.69",
           "daily_rate_percent": "0.02654794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -836,7 +831,7 @@
           "annual_rate_percent": "9.63",
           "daily_rate_percent": "0.02638356",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -845,7 +840,7 @@
           "annual_rate_percent": "9.59",
           "daily_rate_percent": "0.02627397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -854,7 +849,7 @@
           "annual_rate_percent": "9.60",
           "daily_rate_percent": "0.02630137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -863,7 +858,7 @@
           "annual_rate_percent": "9.82",
           "daily_rate_percent": "0.02690411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -872,7 +867,7 @@
           "annual_rate_percent": "9.95",
           "daily_rate_percent": "0.02726027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -881,7 +876,7 @@
           "annual_rate_percent": "10.24",
           "daily_rate_percent": "0.02805479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -890,7 +885,7 @@
           "annual_rate_percent": "10.62",
           "daily_rate_percent": "0.02901639",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -899,7 +894,7 @@
           "annual_rate_percent": "10.66",
           "daily_rate_percent": "0.02912568",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -908,7 +903,7 @@
           "annual_rate_percent": "11.37",
           "daily_rate_percent": "0.03106557",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -917,7 +912,7 @@
           "annual_rate_percent": "11.62",
           "daily_rate_percent": "0.03174863",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -926,7 +921,7 @@
           "annual_rate_percent": "11.86",
           "daily_rate_percent": "0.03249315",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -935,7 +930,7 @@
           "annual_rate_percent": "12.00",
           "daily_rate_percent": "0.03287671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -944,7 +939,7 @@
           "annual_rate_percent": "11.92",
           "daily_rate_percent": "0.03265753",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -953,7 +948,7 @@
           "annual_rate_percent": "12.02",
           "daily_rate_percent": "0.03293151",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -962,7 +957,7 @@
           "annual_rate_percent": "11.74",
           "daily_rate_percent": "0.03216438",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -971,7 +966,7 @@
           "annual_rate_percent": "11.80",
           "daily_rate_percent": "0.03232877",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -980,7 +975,7 @@
           "annual_rate_percent": "11.16",
           "daily_rate_percent": "0.03057534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -989,7 +984,7 @@
           "annual_rate_percent": "10.95",
           "daily_rate_percent": "0.03000000",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -998,7 +993,7 @@
           "annual_rate_percent": "10.30",
           "daily_rate_percent": "0.02821918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1007,7 +1002,7 @@
           "annual_rate_percent": "10.13",
           "daily_rate_percent": "0.02775342",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1016,7 +1011,7 @@
           "annual_rate_percent": "10.16",
           "daily_rate_percent": "0.02783562",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1025,7 +1020,7 @@
           "annual_rate_percent": "11.76",
           "daily_rate_percent": "0.03221918",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1034,7 +1029,7 @@
           "annual_rate_percent": "14.31",
           "daily_rate_percent": "0.03909836",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1043,7 +1038,7 @@
           "annual_rate_percent": "14.75",
           "daily_rate_percent": "0.04030054",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1052,7 +1047,7 @@
           "annual_rate_percent": "14.69",
           "daily_rate_percent": "0.04013661",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1061,7 +1056,7 @@
           "annual_rate_percent": "14.15",
           "daily_rate_percent": "0.03866120",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1070,7 +1065,7 @@
           "annual_rate_percent": "13.75",
           "daily_rate_percent": "0.03767123",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1079,7 +1074,7 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1088,7 +1083,7 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1097,7 +1092,7 @@
           "annual_rate_percent": "13.37",
           "daily_rate_percent": "0.03663014",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1106,7 +1101,7 @@
           "annual_rate_percent": "13.19",
           "daily_rate_percent": "0.03613699",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1115,7 +1110,7 @@
           "annual_rate_percent": "12.87",
           "daily_rate_percent": "0.03526027",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1124,7 +1119,7 @@
           "annual_rate_percent": "12.61",
           "daily_rate_percent": "0.03454794",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1133,7 +1128,7 @@
           "annual_rate_percent": "12.63",
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1142,7 +1137,7 @@
           "annual_rate_percent": "12.62",
           "daily_rate_percent": "0.03457534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1151,7 +1146,7 @@
           "annual_rate_percent": "12.68",
           "daily_rate_percent": "0.03473973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1160,7 +1155,7 @@
           "annual_rate_percent": "12.63",
           "daily_rate_percent": "0.03460274",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1169,7 +1164,7 @@
           "annual_rate_percent": "12.43",
           "daily_rate_percent": "0.03405479",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1178,7 +1173,7 @@
           "annual_rate_percent": "12.44",
           "daily_rate_percent": "0.03398907",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1187,7 +1182,7 @@
           "annual_rate_percent": "12.51",
           "daily_rate_percent": "0.03418033",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1196,7 +1191,7 @@
           "annual_rate_percent": "12.57",
           "daily_rate_percent": "0.03434426",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1205,7 +1200,7 @@
           "annual_rate_percent": "12.31",
           "daily_rate_percent": "0.03363388",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1214,7 +1209,7 @@
           "annual_rate_percent": "11.82",
           "daily_rate_percent": "0.03238357",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1223,7 +1218,7 @@
           "annual_rate_percent": "11.78",
           "daily_rate_percent": "0.03227397",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1232,7 +1227,7 @@
           "annual_rate_percent": "11.75",
           "daily_rate_percent": "0.03219178",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1241,7 +1236,7 @@
           "annual_rate_percent": "11.84",
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1250,7 +1245,7 @@
           "annual_rate_percent": "11.96",
           "daily_rate_percent": "0.03276712",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1259,7 +1254,7 @@
           "annual_rate_percent": "11.84",
           "daily_rate_percent": "0.03243835",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1268,7 +1263,7 @@
           "annual_rate_percent": "11.31",
           "daily_rate_percent": "0.03098630",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1277,7 +1272,7 @@
           "annual_rate_percent": "11.28",
           "daily_rate_percent": "0.03090411",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1286,7 +1281,7 @@
           "annual_rate_percent": "11.95",
           "daily_rate_percent": "0.03273973",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1295,7 +1290,7 @@
           "annual_rate_percent": "11.89",
           "daily_rate_percent": "0.03257534",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1304,7 +1299,7 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1313,7 +1308,7 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03797260",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1322,7 +1317,7 @@
           "annual_rate_percent": "13.86",
           "daily_rate_percent": "0.03786885",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1331,7 +1326,7 @@
           "annual_rate_percent": "14.00",
           "daily_rate_percent": "0.03825137",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1340,7 +1335,7 @@
           "annual_rate_percent": "13.65",
           "daily_rate_percent": "0.03729508",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1349,7 +1344,7 @@
           "annual_rate_percent": "13.08",
           "daily_rate_percent": "0.03573770",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1358,7 +1353,7 @@
           "annual_rate_percent": "12.73",
           "daily_rate_percent": "0.03487671",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         },
         {
@@ -1367,7 +1362,7 @@
           "annual_rate_percent": "12.72",
           "daily_rate_percent": "0.03484931",
           "source_url": "https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates",
-          "checked_at": "2026-11-15",
+          "checked_at": "2026-12-12",
           "status": "legislated"
         }
       ]

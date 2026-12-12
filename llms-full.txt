@@ -1860,7 +1860,7 @@ Source: https://duguid.com.au/rates/
 
 Twelve maintained Australian reference tables (12 CSVs: 11 enacted rate tables and 1 announced-measures table) with the current value, source-checked date and primary material kept together. See also the unified rates changelog, depreciation effective lives (LI 2025/20) and 2026-27 BAS due dates.
 
-Last reviewed 9 December 2026.
+Last reviewed 12 December 2026.
 
 ## Super guarantee rate history
 
@@ -2008,13 +2008,13 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.51%
+11.93%
 
-11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax.
 
 Source checked
 
-15 November 2026
+12 December 2026
 
 Scope
 
@@ -2415,72 +2415,72 @@ Each row records a step where a verified figure changed between consecutive peri
 
 Effective from | Rate or threshold | Before | After | Primary source
 1 January 2027 | General interest charge (GIC) annual rate | 11.51% | 11.93% | ATO (checked 12 December 2026)
-1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 15 November 2026)
+1 October 2026 | General interest charge (GIC) annual rate | 11.43% | 11.51% | ATO (checked 12 December 2026)
 1 July 2026 | Car limit for depreciation | $69,674 (2025-26) | $69,883 (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Cents per kilometre car expense rate | 88 cents (2025-26) | 91 cents (2026-27) | Federal Register of Legislation (F2026L00785) (checked 13 November 2026)
 1 July 2026 | Division 7A benchmark interest rate | 8.37% (2025-26) | 8.77% (2026-27) | RBA (checked 13 November 2026)
-1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 15 November 2026)
+1 July 2026 | General interest charge (GIC) annual rate | 10.96% | 11.43% | ATO (checked 12 December 2026)
 1 July 2026 | Individual income tax rates (residents) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | 0% ($0 to $18,200); 15% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2026 | Maximum super contribution base | $62,500 per quarter (2025-26) | $270,830 per year (2026-27) | ATO (checked 13 November 2026)
 1 July 2026 | Study and training loan minimum threshold | $67,000 (marginal system) (2025-26) | $69,528 (marginal system) (2026-27) | ATO (checked 14 November 2026)
-1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 15 November 2026)
-1 January 2026 | General interest charge (GIC) annual rate | 10.61% | 10.65% | ATO (checked 15 November 2026)
-1 October 2025 | General interest charge (GIC) annual rate | 10.78% | 10.61% | ATO (checked 15 November 2026)
+1 April 2026 | General interest charge (GIC) annual rate | 10.65% | 10.96% | ATO (checked 12 December 2026)
+1 January 2026 | General interest charge (GIC) annual rate | 10.61% | 10.65% | ATO (checked 12 December 2026)
+1 October 2025 | General interest charge (GIC) annual rate | 10.78% | 10.61% | ATO (checked 12 December 2026)
 1 July 2025 | Division 7A benchmark interest rate | 8.77% (2024-25) | 8.37% (2025-26) | RBA (checked 13 November 2026)
-1 July 2025 | General interest charge (GIC) annual rate | 11.17% | 10.78% | ATO (checked 15 November 2026)
+1 July 2025 | General interest charge (GIC) annual rate | 11.17% | 10.78% | ATO (checked 12 December 2026)
 1 July 2025 | Medicare levy low-income threshold (single) | $27,222 to $34,027 (2024-25) | $28,011 to $35,013 (2025-26) | ATO (checked 14 November 2026)
 1 July 2025 | Maximum super contribution base | $65,070 per quarter (2024-25) | $62,500 per quarter (2025-26) | ATO (checked 13 November 2026)
 1 July 2025 | Study and training loan minimum threshold | $54,434 (whole-income system) (2024-25) | $67,000 (marginal system) (2025-26) | ATO (checked 14 November 2026)
 1 July 2025 | Super guarantee rate | 11.50% | 12.00% | ATO (checked 13 November 2026)
-1 April 2025 | General interest charge (GIC) annual rate | 11.42% | 11.17% | ATO (checked 15 November 2026)
-1 January 2025 | General interest charge (GIC) annual rate | 11.38% | 11.42% | ATO (checked 15 November 2026)
-1 October 2024 | General interest charge (GIC) annual rate | 11.36% | 11.38% | ATO (checked 15 November 2026)
+1 April 2025 | General interest charge (GIC) annual rate | 11.42% | 11.17% | ATO (checked 12 December 2026)
+1 January 2025 | General interest charge (GIC) annual rate | 11.38% | 11.42% | ATO (checked 12 December 2026)
+1 October 2024 | General interest charge (GIC) annual rate | 11.36% | 11.38% | ATO (checked 12 December 2026)
 1 July 2024 | Car limit for depreciation | $68,108 (2023-24) | $69,674 (2024-25) | ATO (checked 13 November 2026)
 1 July 2024 | Division 7A benchmark interest rate | 8.27% (2023-24) | 8.77% (2024-25) | RBA (checked 13 November 2026)
-1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 15 November 2026)
+1 July 2024 | General interest charge (GIC) annual rate | 11.34% | 11.36% | ATO (checked 12 December 2026)
 1 July 2024 | Medicare levy low-income threshold (single) | $26,000 to $32,500 (2023-24) | $27,222 to $34,027 (2024-25) | ATO (checked 14 November 2026)
 1 July 2024 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 16% ($18,201 to $45,000); 30% ($45,001 to $135,000); 37% ($135,001 to $190,000); 45% (over $190,000) | ATO (checked 14 November 2026)
 1 July 2024 | Maximum super contribution base | $62,270 per quarter (2023-24) | $65,070 per quarter (2024-25) | ATO (checked 13 November 2026)
 1 July 2024 | Study and training loan minimum threshold | $51,549 (whole-income system) (2023-24) | $54,434 (whole-income system) (2024-25) | ATO (checked 14 November 2026)
 1 July 2024 | Super guarantee rate | 11.00% | 11.50% | ATO (checked 13 November 2026)
-1 April 2024 | General interest charge (GIC) annual rate | 11.38% | 11.34% | ATO (checked 15 November 2026)
-1 January 2024 | General interest charge (GIC) annual rate | 11.15% | 11.38% | ATO (checked 15 November 2026)
-1 October 2023 | General interest charge (GIC) annual rate | 10.90% | 11.15% | ATO (checked 15 November 2026)
+1 April 2024 | General interest charge (GIC) annual rate | 11.38% | 11.34% | ATO (checked 12 December 2026)
+1 January 2024 | General interest charge (GIC) annual rate | 11.15% | 11.38% | ATO (checked 12 December 2026)
+1 October 2023 | General interest charge (GIC) annual rate | 10.90% | 11.15% | ATO (checked 12 December 2026)
 1 July 2023 | Car limit for depreciation | $64,741 (2022-23) | $68,108 (2023-24) | ATO (checked 13 November 2026)
 1 July 2023 | Division 7A benchmark interest rate | 4.77% (2022-23) | 8.27% (2023-24) | RBA (checked 13 November 2026)
-1 July 2023 | General interest charge (GIC) annual rate | 10.46% | 10.90% | ATO (checked 15 November 2026)
+1 July 2023 | General interest charge (GIC) annual rate | 10.46% | 10.90% | ATO (checked 12 December 2026)
 1 July 2023 | Medicare levy low-income threshold (single) | $24,276 to $30,345 (2022-23) | $26,000 to $32,500 (2023-24) | ATO (checked 14 November 2026)
 1 July 2023 | Maximum super contribution base | $60,220 per quarter (2022-23) | $62,270 per quarter (2023-24) | ATO (checked 13 November 2026)
 1 July 2023 | Study and training loan minimum threshold | $48,360 (whole-income system) (2022-23) | $51,549 (whole-income system) (2023-24) | ATO (checked 14 November 2026)
 1 July 2023 | Super guarantee rate | 10.50% | 11.00% | ATO (checked 13 November 2026)
-1 April 2023 | General interest charge (GIC) annual rate | 10.06% | 10.46% | ATO (checked 15 November 2026)
-1 January 2023 | General interest charge (GIC) annual rate | 9.31% | 10.06% | ATO (checked 15 November 2026)
-1 October 2022 | General interest charge (GIC) annual rate | 8.00% | 9.31% | ATO (checked 15 November 2026)
+1 April 2023 | General interest charge (GIC) annual rate | 10.06% | 10.46% | ATO (checked 12 December 2026)
+1 January 2023 | General interest charge (GIC) annual rate | 9.31% | 10.06% | ATO (checked 12 December 2026)
+1 October 2022 | General interest charge (GIC) annual rate | 8.00% | 9.31% | ATO (checked 12 December 2026)
 1 July 2022 | Car limit for depreciation | $60,733 (2021-22) | $64,741 (2022-23) | ATO (checked 13 November 2026)
 1 July 2022 | Division 7A benchmark interest rate | 4.52% (2021-22) | 4.77% (2022-23) | RBA (checked 13 November 2026)
-1 July 2022 | General interest charge (GIC) annual rate | 7.07% | 8.00% | ATO (checked 15 November 2026)
+1 July 2022 | General interest charge (GIC) annual rate | 7.07% | 8.00% | ATO (checked 12 December 2026)
 1 July 2022 | Medicare levy low-income threshold (single) | $23,365 to $29,206 (2021-22) | $24,276 to $30,345 (2022-23) | ATO (checked 14 November 2026)
 1 July 2022 | Maximum super contribution base | $58,920 per quarter (2021-22) | $60,220 per quarter (2022-23) | ATO (checked 13 November 2026)
 1 July 2022 | Study and training loan minimum threshold | $47,013 (whole-income system) (2021-22) | $48,360 (whole-income system) (2022-23) | ATO (checked 14 November 2026)
 1 July 2022 | Super guarantee rate | 10.00% | 10.50% | ATO (checked 13 November 2026)
-1 April 2022 | General interest charge (GIC) annual rate | 7.04% | 7.07% | ATO (checked 15 November 2026)
-1 January 2022 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
-1 October 2021 | General interest charge (GIC) annual rate | 7.04% | 7.01% | ATO (checked 15 November 2026)
+1 April 2022 | General interest charge (GIC) annual rate | 7.04% | 7.07% | ATO (checked 12 December 2026)
+1 January 2022 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 12 December 2026)
+1 October 2021 | General interest charge (GIC) annual rate | 7.04% | 7.01% | ATO (checked 12 December 2026)
 1 July 2021 | Car limit for depreciation | $59,136 (2020-21) | $60,733 (2021-22) | ATO (checked 13 November 2026)
-1 July 2021 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 15 November 2026)
+1 July 2021 | General interest charge (GIC) annual rate | 7.01% | 7.04% | ATO (checked 12 December 2026)
 1 July 2021 | Medicare levy low-income threshold (single) | $23,226 to $29,032 (2020-21) | $23,365 to $29,206 (2021-22) | ATO (checked 14 November 2026)
 1 July 2021 | Study and training loan minimum threshold | $46,619 (whole-income system) (2020-21) | $47,013 (whole-income system) (2021-22) | ATO (checked 14 November 2026)
 1 July 2021 | Super guarantee rate | 9.50% | 10.00% | ATO (checked 13 November 2026)
-1 April 2021 | General interest charge (GIC) annual rate | 7.02% | 7.01% | ATO (checked 15 November 2026)
-1 January 2021 | General interest charge (GIC) annual rate | 7.10% | 7.02% | ATO (checked 15 November 2026)
+1 April 2021 | General interest charge (GIC) annual rate | 7.02% | 7.01% | ATO (checked 12 December 2026)
+1 January 2021 | General interest charge (GIC) annual rate | 7.10% | 7.02% | ATO (checked 12 December 2026)
 1 July 2020 | Car limit for depreciation | $57,581 (2019-20) | $59,136 (2020-21) | ATO (checked 13 November 2026)
 1 July 2020 | Division 7A benchmark interest rate | 5.37% (2019-20) | 4.52% (2020-21) | RBA (checked 13 November 2026)
-1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 15 November 2026)
+1 July 2020 | General interest charge (GIC) annual rate | 7.89% | 7.10% | ATO (checked 12 December 2026)
 1 July 2020 | Individual income tax rates (residents) | 0% ($0 to $18,200); 19% ($18,201 to $37,000); 32.5% ($37,001 to $90,000); 37% ($90,001 to $180,000); 45% (over $180,000) | 0% ($0 to $18,200); 19% ($18,201 to $45,000); 32.5% ($45,001 to $120,000); 37% ($120,001 to $180,000); 45% (over $180,000) | ATO (checked 14 November 2026)
-1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 15 November 2026)
-1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 15 November 2026)
-1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 15 November 2026)
-1 July 2019 | General interest charge (GIC) annual rate | 8.96% | 8.54% | ATO (checked 15 November 2026)
+1 April 2020 | General interest charge (GIC) annual rate | 7.91% | 7.89% | ATO (checked 12 December 2026)
+1 January 2020 | General interest charge (GIC) annual rate | 7.98% | 7.91% | ATO (checked 12 December 2026)
+1 October 2019 | General interest charge (GIC) annual rate | 8.54% | 7.98% | ATO (checked 12 December 2026)
+1 July 2019 | General interest charge (GIC) annual rate | 8.96% | 8.54% | ATO (checked 12 December 2026)
 1 July 2014 | Super guarantee rate | 9.25% | 9.50% | ATO (checked 13 November 2026)
 1 July 2013 | Super guarantee rate | 9.00% | 9.25% | ATO (checked 13 November 2026)
 
@@ -3675,17 +3675,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ---
 
-# What is the GIC rate for October to December 2026? 11.51%
+# What is the GIC rate for January to March 2027? 11.93%
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.51% a year, 0.03153425% a day, for October to December 2026. Every quarter’s GIC rate since July 1999 from the ATO, and how section 8AAD sets it.
+> 11.93% a year, 0.03268493% a day, for January to March 2027. Every quarter’s GIC rate since July 1999 from the ATO, and how section 8AAD sets it.
 
-11.51%
+11.93%
 
 # General interest charge rate
 
-11.51% a year for October to December 2026 (0.03153425% a day). The ATO has published 11.93% a year (0.03268493% a day) for January to March 2027.
+11.93% a year for January to March 2027 (0.03268493% a day). For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
 
 The rate changes each quarter. Section 8AAD of the Taxation Administration Act 1953 sets it at the Reserve Bank’s monthly average yield of 90-day Bank Accepted Bills for a month before the quarter, plus 7 percentage points, and the rate for a day is that annual rate divided by the days in the calendar year.
 
@@ -3816,7 +3816,7 @@ July to September 1999 | 12.72% | 0.03484931%
 
 Each quarter runs from its first day to its last: January to March, April to June, July to September and October to December. The ATO generally announces the next quarter’s rate 2 weeks before it starts.
 
-Download the table as CSV. Each row of the CSV gives the quarter’s first and last days, the annual and daily rates, the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 15 November 2026. Cite as Duguid, R. (2026). General interest charge rates by quarter [Data set]. https://duguid.com.au/rates/general-interest-charge/. Verify against current ATO guidance before relying on a figure.
+Download the table as CSV. Each row of the CSV gives the quarter’s first and last days, the annual and daily rates, the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 12 December 2026. Cite as Duguid, R. (2026). General interest charge rates by quarter [Data set]. https://duguid.com.au/rates/general-interest-charge/. Verify against current ATO guidance before relying on a figure.
 
 ## How GIC is worked out
 
@@ -3828,13 +3828,13 @@ The GIC payment plan calculator applies these rates day by day to a debt paid by
 
 $294.32 of GIC and a $10,294.32 closing balance over 92 days. In a fictional example, an unpaid $10,000.00 tax debt accruing GIC across all 92 days from 1 October to 31 December 2026 at 11.51% divided by 365 (0.03153425% a day) grows to $10,294.32: $294.32 of GIC before remission.
 
-Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or GIC payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 15 November 2026).
+Period: October to December 2026 quarter (92 days in a 365-day calendar year). Basis: daily compounding under section 8AAC of the Taxation Administration Act 1953 with no payments and before any Commissioner remission under section 8AAG; model debts on the ATO penalties and interest calculator or GIC payment plan calculator. Primary source: ATO GIC rates, QC16145 (checked 12 December 2026).
 
 ## Common questions
 
-### What is the GIC rate for October to December 2026?
+### What is the GIC rate for January to March 2027?
 
-11.51% a year, or 0.03153425% a day, as the ATO lists it. For July to September 2026 it was 11.43%.
+11.93% a year, or 0.03268493% a day, as the ATO lists it. For October to December 2026 the rate is 11.51% a year (0.03153425% a day).
 
 ### How is the general interest charge rate set?
 

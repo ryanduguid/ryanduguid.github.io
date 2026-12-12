@@ -2515,7 +2515,7 @@ test('GIC rate CSV: contiguous quarters from July 1999, each daily rate from its
     const [annual, daily] = [Math.round(Number(row.annual_rate_percent) * 100), Number(row.daily_rate_percent.slice(2))];
     assert.ok(Math.abs(daily * days - annual * 1000000) < 1.5 * days, row.quarter_start);
     assert.equal(row.source_url, GIC_SOURCE);
-    assert.equal(row.checked_at, row.quarter_start === '2027-01-01' ? '2026-12-12' : '2026-11-15');
+    assert.equal(row.checked_at, '2026-12-12');
   });
   // The rate page says 13 quarters differ from the nearest rounding.
   assert.equal(gicRows.filter((row) => {
@@ -7354,7 +7354,7 @@ test('the ATO penalties page opens on spec G9 and dates its sources', () => {
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
     ['1 January 2026 to 31 March 2026', '90 days', '10.65% a year'], ['1 April 2026 to 30 June 2026', '91 days', '10.96% a year']]);
-  for (const cited of ['General interest charge (GIC) rates</a> (last updated 4 September 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
+  for (const cited of ['General interest charge (GIC) rates</a> (last updated 7 December 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
     'Credit interest rates and calculation</a> (last updated 19 June 2026), read 22 November 2026', 'each the GIC rate less 4 percentage points']) {
     assert.ok(atoHtml.includes(cited), cited);
   }
@@ -7362,7 +7362,7 @@ test('the ATO penalties page opens on spec G9 and dates its sources', () => {
 
 test('ATO penalties and interest agree with the australian-accounting command on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./ato-penalties-interest-engine-differential.json', import.meta.url), 'utf8'));
-  assert.match(engine, /89dd76fb54f9057f317323c723e209082ad35dfb/);
+  assert.match(engine, /7800633db709/);
   assert.ok(cases.length > 650);
   const f = (v) => v.toFixed(2);
   const stretches = (xs) => xs.map((s) => ({ from: s.from, to: s.to, days: s.days, annual_rate_percent: f(s.rate), ...(s.assumed ? { assumed: true } : {}) }));
