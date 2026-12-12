@@ -173,9 +173,9 @@ Published 25 October 2026. Last reviewed 9 December 2026.
 
 ### Calculations through Aus Accounting MCP
 
-Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. The current GitHub and PyPI release is v0.14.2; the official MCP Registry listing update is still pending and currently lists 0.14.0 (local stdio only).
+Aus Accounting MCP gives a compatible Claude client bounded calculation and review tools, including ATO benchmark comparison, Payday Super timing and tax worksheets. The current GitHub and PyPI release is v0.15.0; the official MCP Registry listing update is still pending and currently lists 0.14.0 (local stdio only).
 
-For Claude’s web app or quick stateless checks without installing Python, a live hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) runs at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve-until=2026-12-31 cutoff: it serves until 31 December 2026 00:00 UTC (11 am AEDT) and stops serving from 31 December 2026 00:00 UTC (11 am AEDT). Its release tarball is a Cloudflare Worker build, not a Claude Desktop .mcpb bundle. For the full local tool set (aus-accounting-mcp v0.14.2), run the local stdio server in Claude Code or Claude Desktop; the released v0.14.2 client integration guide shows the manual pinned stdio configuration.
+For Claude’s web app or quick stateless checks without installing Python, a live hosted Streamable HTTP connector (aus-accounting-connector/v0.1.0) runs at https://duguid.com.au/mcp with 7 stateless tools, keyless access and a serve-until=2026-12-31 cutoff: it serves until 31 December 2026 00:00 UTC (11 am AEDT) and stops serving from 31 December 2026 00:00 UTC (11 am AEDT). Its release tarball is a Cloudflare Worker build, not a Claude Desktop .mcpb bundle. For the full local tool set (aus-accounting-mcp v0.15.0), run the local stdio server in Claude Code or Claude Desktop; the released v0.14.2 client integration guide shows the manual pinned stdio configuration.
 
 ### Preparation through accounting skills
 
@@ -239,7 +239,7 @@ For Xero report access, use the separate Xero exporter guide. Return to Works wi
 ## Links
 
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
-- v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
+- v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
 - aus-accounting-connector/v0.1.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.1.0
 - released v0.14.2 client integration guide: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.14.2/apps/aus-accounting-mcp/README.md#client-integration
 - Australian Accounting Skills v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
