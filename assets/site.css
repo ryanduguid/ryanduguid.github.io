@@ -3350,7 +3350,7 @@ button.bonus-remove {
 
   /* Keep the topic links scrollable if the disclosure script fails to load. */
   @media screen and (scripting: enabled) {
-    .article-toc.question-sticky-index:not(:has(> details), :focus-within) {
+    .article-toc.question-sticky-index:not(:has(> details)) {
       box-sizing: content-box;
       max-block-size: 2.75rem;
       overflow-y: auto;

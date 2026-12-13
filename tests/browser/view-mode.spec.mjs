@@ -54,37 +54,56 @@ test('page content renders while the view script loads and then restores Machine
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Browser calculations');
 });
 
-test('the mobile question index keeps its height while the view script loads', async ({ page }) => {
-  await page.setViewportSize({ width: 412, height: 823 });
-  let release;
-  const pending = new Promise(resolve => { release = resolve; });
-  await page.route('**/assets/view-mode.mjs?*', async route => {
-    await pending;
-    await route.continue();
+for (const mode of ['idle', 'keyboard']) {
+  test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 823 });
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/assets/view-mode.mjs?*', async route => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto('/tools/accounting-questions/', { waitUntil: 'commit' });
+    const index = page.getByRole('navigation', { name: 'Question topics' });
+    const tax = index.getByRole('link', { name: 'Tax returns' });
+    const articleTop = () => page.locator('.article-body').evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+    let initial;
+    try {
+      await expect(index).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(index.locator('details')).toHaveCount(0);
+      initial = await articleTop();
+      if (mode === 'keyboard') {
+        await index.getByRole('link').first().focus();
+        await page.keyboard.press('Tab');
+        await expect(tax).toBeFocused();
+        await expect(tax).toBeInViewport();
+        expect(await articleTop()).toBe(initial);
+      }
+    } finally {
+      release();
+    }
+    await page.waitForLoadState('load');
+    expect(await articleTop()).toBe(initial);
+    if (mode === 'keyboard') {
+      await expect(tax).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(index.getByRole('link', { name: 'Deductions' })).toBeFocused();
+    } else {
+      await index.locator('summary').press('Enter');
+      await expect(tax).toBeVisible();
+    }
   });
-  await page.goto('/tools/accounting-questions/', { waitUntil: 'commit' });
-  const index = page.getByRole('navigation', { name: 'Question topics' });
-  const articleTop = () => page.locator('.article-body').evaluate(el => el.getBoundingClientRect().top);
-  let initial;
-  try {
-    await expect(index).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
-    initial = await articleTop();
-  } finally {
-    release();
-  }
-  const summary = index.locator('summary');
-  await expect(summary).toBeVisible();
-  expect(await articleTop()).toBe(initial);
-  await summary.press('Enter');
-  await expect(index.getByRole('link', { name: 'Tax returns' })).toBeVisible();
-});
+}
 
 test('question topics stay reachable if the view script fails', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/assets/view-mode.mjs?*', route => route.abort());
   await page.goto('/tools/accounting-questions/');
   const topics = page.getByRole('navigation', { name: 'Question topics' });
+  await topics.hover();
+  await page.mouse.wheel(0, 800);
+  await expect(topics.getByRole('link').last()).toBeInViewport();
   const link = topics.getByRole('link', { name: 'Tax returns' });
   await link.focus();
   await expect(link).toBeFocused();
