@@ -208,6 +208,32 @@ const noDuty = (law) => (!law.duty ? `${theName(law)} charges no foreign purchas
 const noLand = (law) => (!law.land ? `${theName(law)} charges no foreign owner land tax surcharge${law.name === 'Northern Territory' ? ', and no land tax' : ''}`
   : `No surcharge: ${law.name} charges it on residential land only`);
 
+/** @param {number} share whole dollars @param {string} rate per cent */
+const purchaseSurcharge = (share, rate) => ratioCents(BigInt(share) * hundredths(rate), 100n);
+
+/** Alternative sole buyers of the same residential property. The individual uses the selected
+ * duty scale. Each investor pays general duty, plus a surcharge only when the user selects it.
+ * @param {{place: string, value: string, general: number, individual: number}} purchase
+ * @param {(name: string) => boolean} checked
+ * @param {(amount: number) => string} aud */
+export function buyerDutyRows({ place, value, general, individual }, checked, aud) {
+  const law = new Map(Object.entries(FOREIGN_SURCHARGES)).get(place);
+  if (!law) throw new Error('Choose a state or territory.');
+  const whole = number(value, { min: 1, max: 1e9, integer: true, money: true });
+  const extra = law.duty ? purchaseSurcharge(whole, law.duty) : 0n;
+  const base = BigInt(Math.round(general * 100));
+  const investor = (/** @type {string} */ name, /** @type {string} */ field) => {
+    const surcharge = checked(field) ? extra : 0n;
+    return [name, aud(general), aud(Number(surcharge) / 100), aud(Number(base + surcharge) / 100)];
+  };
+  return [
+    ['Individual', aud(individual), aud(0), aud(individual)],
+    investor('Company', 'foreign-company'),
+    investor('Trustee of a trust', 'foreign-trust'),
+    investor('SMSF trustee', 'foreign-smsf'),
+  ];
+}
+
 /** One buyer's foreign purchaser duty surcharge on its share of one property, and the foreign owner
  * land tax surcharge for a full year on the land value entered, in the chosen jurisdiction. A
  * surcharge is the rate times the value, exact until it rounds half up to the cent; Victoria's
@@ -226,7 +252,7 @@ export function foreignSurcharge(buyer, purchase) {
     TESTS[/** @type {keyof typeof TESTS} */ (purchase.place)]);
   const rate = { residential: law.duty, primary: law.primary, other: undefined }[purchase.use];
   const dutyTest = rate && tests.duty ? tests.duty(buyer) : null;
-  const duty = dutyTest?.foreign ? ratioCents(BigInt(share) * hundredths(/** @type {string} */ (rate)), 100n) : 0n;
+  const duty = dutyTest?.foreign ? purchaseSurcharge(share, /** @type {string} */ (rate)) : 0n;
   const landTest = tests.land && (law.landOn === 'all' || purchase.use === 'residential') ? tests.land(buyer) : null;
   let surcharge = 0n;
   if (landTest?.foreign) {

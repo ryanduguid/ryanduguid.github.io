@@ -303,7 +303,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "0e37c0d1ad08089b8145d4c17bdae554c0bfa83a70d6c20526dcc81121e3917f"
+      "967f9a69b8dfd31b85179d9fb26921fb836d9a3ac505a8a43d43f6400e7ca329"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -435,7 +435,7 @@
       "8f2bd4318a3504efe95bb25da56ba8fbe96ec773dfda1a70ef3a49a84566a634"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "c868e04100902a2addc3c4481999fc36a8e8022dc7a688b129349623f0068140"
+      "2b91f7345f8bf2735f6b17f664004a60197ab3f595e443dd1d2c6dca6363f094"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "69bde47a8c41db778d0261534575510d0bf1d84a83a5e88fb2ef5a6ce83d5892"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "bfbd8f19b2c671c42e38617d43b502f3c59a9b19061249281364a598fbe1b8a8"
+    "sitemap.xml": "b44345267cf32acbcfcebafa8eb2dae7944040466f47998ae8a2fb8fcf12a2d1"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

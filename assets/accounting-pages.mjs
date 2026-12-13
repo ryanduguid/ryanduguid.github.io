@@ -613,7 +613,7 @@ const OBJECTION_KINDS = new Map([
 
 const BODY_NAME_MAP = new Map(Object.entries(BODY_NAMES));
 
-function transferDutyHandler({ form, calculate, value, money }) {
+function transferDutyHandler({ form, calculate, value, money, showTables }) {
   // The chosen jurisdiction's radio carries its rows of the site's rate table:
   // over,to,base,rate,rule for each bracket, separated by semicolons.
   const place = form.querySelector('input[name="jurisdiction"]:checked');
@@ -634,12 +634,16 @@ function transferDutyHandler({ form, calculate, value, money }) {
     result.note = 'Premium duty applies to residential land only; other land continues at $5.50 for every $100 over $1,290,000';
   }
   const home = form.querySelector('input[name="buyer"]:checked').value;
+  let individual = r.duty;
   if (home !== 'general') {
     const f = calculate.firstHomeDuty(value('value'), scale, place.value, home);
+    individual = f.duty;
     result.inputs += `, eligible first home buyer, ${home} home`;
     result.rows.unshift(['Duty for an eligible first home buyer',
       f.concession ? aud(f.duty) : 'none for this home, so general duty applies']);
   }
+  showTables({ buyers: calculate.buyerDutyRows({ place: place.value, value: value('value'), general: r.duty, individual },
+    name => form.elements.namedItem(name).checked, aud) });
   return { result };
 }
 
