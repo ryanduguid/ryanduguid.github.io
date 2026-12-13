@@ -1733,6 +1733,10 @@ test('transfer duty compares sole buyers and clears results on a change of buyer
   await form.getByRole('checkbox', { name: 'SMSF trustee' }).check();
   await compute.click();
   await expect(compare).toBeVisible();
+  await form.getByLabel('General rates', { exact: true }).check();
+  await expect(compare).toBeHidden();
+  await compute.click();
+  await expect(compare).toBeVisible();
   await form.getByLabel('New South Wales').check();
   await expect(compare).toBeHidden();
   await amount.fill('450050');

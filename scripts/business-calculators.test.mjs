@@ -1154,7 +1154,7 @@ test('the buyer comparison charges the selected investor only, including cents a
 test('buyer comparisons reject unsupported jurisdictions and fractional dollar property values', () => {
   const compare = (place, value) => calculations.buyerDutyRows({ place, value, general: 20, individual: 20 }, () => false, aud);
   assert.throws(() => compare('toString', '1'), /Choose a state or territory/);
-  assert.throws(() => compare('AU-NSW', '450050.50'), /whole|integer/);
+  assert.throws(() => compare('AU-NSW', '450050.50'), /whole number/);
 });
 
 // Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band

@@ -22,7 +22,7 @@ Dutiable value (whole dollars)
 
 Each revenue office decides what the dutiable value is. Revenue NSW, for example, uses the higher of the price you agreed to pay and the market value. The rates are those in the transfer duty rate table.
 
-Compare investment buyers
+Foreign purchaser surcharge applies to
 
 Tick each buyer to include a foreign purchaser surcharge on the whole value where it applies. Leave all 3 unticked to compare general duty with the individual’s duty. Check the assumptions.
 
@@ -62,7 +62,7 @@ The comparison excludes grants, refunds, other relief, land tax and federal appl
 
 ## What the transfer duty calculator does not compute
 
-The revenue office determines whether a transaction is dutiable and what value to use. The calculator leaves out the following items.
+The revenue office determines whether a transaction is dutiable and what value to use. Beyond first home buyer duty and each surcharge you tick, the calculator applies no concession, exemption or surcharge, and it does not test whether a buyer is eligible. It leaves out the following items.
 
 - New South Wales: duty on land other than residential land over $3,870,000, which the premium rate does not reach (the calculator applies it and says so in its result), the First Home Buyers Assistance Scheme on vacant land and landholder duty.
 - Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the City of Melbourne new residential property concession and exemption and the pensioner exemption and concession.
@@ -73,7 +73,7 @@ The revenue office determines whether a transaction is dutiable and what value t
 - Australian Capital Territory: the lower rate for an eligible owner occupier transaction (Table 1 of the determination), the Home Buyer Concession Scheme on vacant land, and the rates for commercial property.
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
-The calculator covers a trustee buying the property directly. It excludes acquisitions of interests in trusts, landholder and corporate trustee acquisitions, lease premiums and business sales. Confirm the figure with the revenue office or a conveyancer before relying on it.
+The calculator covers a trustee buying the property directly. It excludes acquisitions of interests in trusts, landholders or corporate trustees, lease premiums and business sales. Confirm the figure with the revenue office or a conveyancer before relying on it.
 
 ## Worked example
 
