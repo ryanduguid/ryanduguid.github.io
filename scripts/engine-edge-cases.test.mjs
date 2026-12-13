@@ -60,7 +60,7 @@ test('a non-concessional release for a year the base interest rates do not cover
     determination_date: `${year.slice(0, 4)}-09-15` }, [...RELEASE_YEARS, '2026-27', '2012-13']);
   // 2026-27 runs to 30 June 2027, past the GIC table; 2012-13 is before the proxy rate's first year.
   for (const year of ['2026-27', '2012-13']) {
-    assert.throws(() => release(year), { code: 'excess_contributions.rate_unpublished', message: /the ATO’s GIC rates run to 2026-12-31/ });
+    assert.throws(() => release(year), { code: 'excess_contributions.rate_unpublished', message: /the ATO’s GIC rates run to 2027-03-31/ });
   }
   assert.equal(release('2025-26').year, '2025-26');
   assert.throws(() => excessContributions({ question: 'non_concessional_release', year: '2026-27', scope_confirmed: true }), { code: 'period.unsupported' });

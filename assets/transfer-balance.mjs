@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // GIC_QUARTERS is read inside functions only: business-calculators.mjs is a large module.
-import { GIC_QUARTERS } from './business-calculators.mjs';
+import { GIC_PUBLISHED_THROUGH as GIC_TABLE_END, GIC_QUARTERS } from './business-calculators.mjs';
 
 // One person's transfer balance account from its credit and debit events to a day, as the
 // `transfer-balance` command of ryanduguid/australian-accounting works it, from the same input, with
@@ -16,7 +16,7 @@ import { GIC_QUARTERS } from './business-calculators.mjs';
 // - Superannuation (Excess Transfer Balance Tax) Imposition Act 2016 s 5.
 // - The ATO's 'Calculating your personal transfer balance cap' (last updated 31 March 2026), 'Transfer
 //   balance account' (18 June 2025), 'Excess transfer balance' (7 February 2025) and 'General interest
-//   charge (GIC) rates' (4 September 2026).
+//   charge (GIC) rates' (updated 7 December 2026, checked 13 December 2026).
 // The balance is carried exactly as a ratio of cents; each amount shows rounded half up to the cent.
 
 const DAY = 86400000;
@@ -51,7 +51,6 @@ const REFUSED = new Map([
   ['non_commutable_notice', 'A notice of non-commutable excess transfer balance (ITAA 1997 s 294-80(1) item 7) is the Commissioner’s; this calculator does not take it.'],
 ]);
 const INPUTS = ['events', 'to', 'previously_liable', 'year', 'scope_confirmed'];
-const GIC_TABLE_END = '2026-12-31';
 
 /** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
 export function refuse(code, message) {

@@ -546,7 +546,7 @@
       "0f9d69c73e6f9df88d1464c36e71f9aad07fb9e41b8d5f8a45670ffc53b560ae"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
-      "86f319f0e1517405a60f0ea061da7fdf0430ddbd5336e690a70d25a89b25b316"
+      "01f654ac0756f085c7fead43ad0a2953488bba7eae6ec3ddfd8633896bcab7e8"
     ],
     "tools/individual-tax/work-expenses/index.html": [
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "c73576b510c6943e2144fe666c596591dacda501ed72b3c847c3b9b48a098c41"
+    "sitemap.xml": "355f1ffe742d52ab9bd4d7fcd67e9c6ad56802b3c945eb98c04d95b957bf8c2d"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

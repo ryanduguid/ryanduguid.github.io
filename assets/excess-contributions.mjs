@@ -14,7 +14,7 @@ import { ABOVE_NIL, GIC_TABLE_END, dayOf, dollarsText, gicOn, isoOf, knownKeys, 
 //   Amendment (More Flexible Superannuation) Act 2021 (No. 45, 2021) Sch 2 item 14.
 // - ITAA 1997 ss 292-20, 292-25 and 292-30.
 // - The ATO's 'Contributions caps' (last updated 11 September 2026), Tables 3 and 5, and 'General
-//   interest charge (GIC) rates' (4 September 2026).
+//   interest charge (GIC) rates' (updated 7 December 2026, checked 13 December 2026).
 // The charge's rate is the base interest rate plus 3 points, which equals the shortfall interest
 // charge rate, the GIC rate less 4 points, in every quarter from April 2005; the base interest rate is
 // the GIC rate less 7 points.

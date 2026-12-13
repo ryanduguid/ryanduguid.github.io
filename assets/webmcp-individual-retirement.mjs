@@ -10,7 +10,7 @@ import { checkModeFields } from './webmcp-business-b-payroll.mjs';
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {{PENSION_MINIMUM_YEARS: string[], pensionMinimum: typeof import('./pension-minimum.mjs').pensionMinimum}} PensionEngine */
 /** @typedef {{ATO_TABLE_5: ReadonlyMap<string, string[]>, CHARGE_YEARS: string[], RELEASE_YEARS: string[],
- *   TBA_KINDS: ReadonlyArray<readonly [string, boolean, string]>, TBA_YEARS: string[],
+ *   GIC_TABLE_END: string, TBA_KINDS: ReadonlyArray<readonly [string, boolean, string]>, TBA_YEARS: string[],
  *   dayOf: typeof import('./transfer-balance.mjs').dayOf, excessContributions: typeof import('./excess-contributions.mjs').excessContributions,
  *   label: typeof import('./transfer-balance.mjs').label, transferBalance: typeof import('./transfer-balance.mjs').transferBalance,
  *   yearOf: typeof import('./transfer-balance.mjs').yearOf}} TransferBalanceEngine */
@@ -85,7 +85,7 @@ export function pensionMinimumTool(kit, { pensionMinimum, PENSION_MINIMUM_YEARS 
 }
 
 /** @param {ToolKit} kit @param {TransferBalanceEngine} engine */
-function tbaSchema(kit, { RELEASE_YEARS, TBA_KINDS }) {
+function tbaSchema(kit, { GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS }) {
   const { text, choice, record } = kit;
   const eventSchema = record({
     date: text('date', 'Event date as YYYY-MM-DD, on or after 2017-07-01.'),
@@ -97,7 +97,7 @@ function tbaSchema(kit, { RELEASE_YEARS, TBA_KINDS }) {
       '"transfer" (transfer balance account), "concessional_charge" (2013-14 to 2020-21) or "non_concessional_release" (2013-14 to 2025-26).'),
     scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
     events: { type: 'array', maxItems: 1000, items: eventSchema, description: 'transfer: 1 to 1,000 credit and debit events.' },
-    toDate: text('date', 'transfer: work the account to the end of this YYYY-MM-DD day (2017-07-01 to 2027-06-30; earnings published to 2026-12-31).'),
+    toDate: text('date', `transfer: account balance at the end of this day (YYYY-MM-DD, 2017-07-01 to 2027-06-30). Each day in excess needs a published rate. Rates run to ${GIC_TABLE_END}.`),
     previouslyLiable: { type: 'boolean', description: 'transfer optional: true if liable for excess transfer balance tax for an earlier period from 1 July 2018; false when omitted.' },
     incomeYear: choice(RELEASE_YEARS, `concessional_charge (2013-14 to 2020-21) or non_concessional_release (${RELEASE_YEARS[0]} to ${RELEASE_YEARS.at(-1)}).`),
     additionalTax: text('trillionCost', 'concessional_charge: additional income tax from excess concessional contributions in AUD.'),
@@ -155,7 +155,7 @@ export function transferBalanceTool(kit, engine) {
     name: 'calculate_transfer_balance',
     title: 'Transfer balance and excess contributions calculator',
     description: 'Retirement transfer balance account in AUD from 1 July 2017 to 30 June 2027 (general and indexed '
-      + 'personal cap, excess earnings at published GIC rates to 2026-12-31 and 15% or 30% tax), excess concessional '
+      + `personal cap, excess earnings at published GIC rates to ${engine.GIC_TABLE_END} and 15% or 30% tax), excess concessional `
       + 'contributions charge (2013-14 to 2020-21) or release of excess non-concessional contributions (2013-14 to '
       + '2025-26). Refuses reversionary, child, defined benefit and structured settlement events and Commissioner notices.',
     inputSchema: tbaSchema(kit, engine),

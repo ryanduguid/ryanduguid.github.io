@@ -64,7 +64,9 @@ The excess concessional contributions charge applied to the extra income tax fro
 
 ## What the transfer balance calculator does not cover
 
-The calculator refuses reversionary income streams, a child recipient’s cap, capped defined benefit income streams, structured settlement contributions, credits and debits under regulations, and the ATO’s determinations, commutation authorities and notices. It takes no determination, so it credits every day’s earnings; the ATO’s own figures stop at its determination and can differ by cents. It works days to 31 December 2026, the last GIC rate the ATO has published, and no day from 1 July 2027.
+Published GIC rates cover excess transfer balance earnings to 31 March 2027. If an excess continues into April, the calculator stops at the first day without a rate. You can work out a balance without an excess to 30 June 2027. For the excess concessional contributions charge, the last day charged is the day before the tax due date, so you can enter a due date up to 1 April 2027.
+
+The calculator refuses reversionary income streams, a child recipient’s cap, capped defined benefit income streams, structured settlement contributions, credits and debits under regulations and the ATO’s determinations, commutation authorities and notices. It credits every day’s earnings. The ATO stops at its determination and its figures can differ by cents.
 
 The charge ended for 2021-22 and later years; the release needs every base rate of the contributions year, so 2026-27 is not yet worked. A partial release, ENCC tax on amounts not released and the interest on unpaid amounts are not covered. Confirm the result with your fund, the ATO or a registered tax agent before relying on it.
 

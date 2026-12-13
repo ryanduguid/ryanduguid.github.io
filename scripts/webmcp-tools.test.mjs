@@ -24,7 +24,7 @@ import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../assets/lodgment-req
 import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../assets/help-indexation.mjs';
 import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../assets/ess-discount.mjs';
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
-import { TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from '../assets/transfer-balance.mjs';
+import { GIC_TABLE_END, TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from '../assets/transfer-balance.mjs';
 import * as depreciation from '../assets/depreciation-rates.mjs';
 import { computeEntry } from '../assets/levy-form.mjs';
 import { levyCents } from '../assets/levy.mjs';
@@ -497,7 +497,7 @@ const individual = {
   ...workExpensesTools({ workExpenses, workExpensesYears }),
   ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }),
   ...pensionMinimumTools({ pensionMinimum, PENSION_MINIMUM_YEARS }),
-  ...transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf }),
+  ...transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf }),
   ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays }),
   ...lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired }),
   ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }),
@@ -2542,6 +2542,12 @@ test('residency day count tool counts broken periods, leap years and the excepti
 
 test('transfer balance tool runs transfer, charge and release modes and refuses mismatched or invalid inputs', async () => {
   const tool = individual['transfer-balance'];
+  assert.match(tool.description, /2027-03-31/);
+  assert.match(tool.inputSchema.properties.toDate.description, /2027-03-31/);
+  const march = await tool.execute({
+    calculation: 'transfer', events: [{ date: '2027-03-31', kind: 'new_income_stream', amount: '2200000' }], toDate: '2027-03-31',
+  });
+  assert.equal(march.notionalEarnings, '32.68');
   const elisabeth = await tool.execute({
     calculation: 'transfer',
     events: [

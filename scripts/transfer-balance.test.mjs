@@ -97,12 +97,28 @@ test('excess transfer balance earnings and tax: Simon, Elisabeth, Paolo and IT(T
   assert.deepEqual([held('50000').periods.length, held('40000').periods[0].from], [0, '2017-07-01']);
   assert.equal(code(() => account([['2017-07-01', 'existing_income_stream', '1650000']], '2017-12-30')), 'transfer_balance.transition_undecided');
   assert.equal(code(() => account([['2017-07-01', 'reversionary_income_stream', '100']], '2017-12-30')), 'transfer_balance.event_refused');
-  assert.equal(code(() => account([['2026-12-31', 'new_income_stream', '2200000']], '2027-01-01')), 'transfer_balance.rate_unpublished');
+});
+
+test('excess earnings use each published quarter and stop at the first missing day', () => {
+  const excess = (from, to) => account([[from, 'new_income_stream', '2200000']], to);
+  // $100,000 excess, 11.51% on 31 December then 11.93% on the balance plus the first day’s earnings.
+  const crossing = excess('2026-12-31', '2027-01-01').amounts;
+  assert.deepEqual([crossing.transfer_balance, crossing.notional_earnings], ['2200031.53', '64.23']);
+  const march = excess('2027-01-01', '2027-03-31').amounts;
+  assert.deepEqual([march.notional_earnings, march.excess_transfer_balance_tax], ['2984.84', '447.73']);
+  assert.equal(code(() => excess('2027-03-31', '2027-04-01')), 'transfer_balance.rate_unpublished');
+  assert.equal(account([['2027-04-01', 'new_income_stream', '2000000']], '2027-06-30').inExcess, false);
+  const cleared = account([['2027-03-31', 'new_income_stream', '2200000'], ['2027-04-01', 'commutation', '110000']], '2027-06-30');
+  assert.deepEqual([cleared.inExcess, cleared.amounts.notional_earnings, cleared.amounts.transfer_balance], [false, '32.68', '2090032.68']);
 });
 
 test('the excess concessional contributions charge and the release of excess non-concessional contributions', () => {
   const charge = (year, tax, due) => excessContributions({ question: 'concessional_charge', year, scope_confirmed: true, additional_tax: tax, tax_due_date: due });
   assert.equal(charge('2020-21', '1000', '2021-12-01').amounts.excess_concessional_contributions_charge, '44.17');
+  const last = charge('2020-21', '1000', '2027-04-01');
+  assert.deepEqual([last.lastDay, last.amounts.excess_concessional_contributions_charge], ['2027-03-31', '470.15']);
+  assert.match(page, /name="due-date"[^>]*max="2027-04-01"/);
+  assert.equal(code(() => charge('2020-21', '1000', '2027-04-02')), 'excess_contributions.rate_unpublished');
   assert.equal(charge('2013-14', '2500.50', '2014-11-21').amounts.excess_concessional_contributions_charge, '205.03');
   assert.equal(code(() => charge('2021-22', '1000', '2022-12-01')), 'excess_contributions.charge_abolished');
   const release = (year, excess, date) => excessContributions({ question: 'non_concessional_release', year, scope_confirmed: true, excess, determination_date: date });
