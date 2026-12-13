@@ -103,6 +103,14 @@ One of the 25 individual tax calculators. Calculations run in this browser. The 
 
 ## Common questions
 
+### How do I enter an hourly rate?
+
+Multiply your hourly rate before tax by your usual paid hours each week. At $32 an hour for 25 hours, enter $800 as the salary and select ‘A week’. If your employer pays super on top, choose ‘No, super is paid on top’. The annual estimate assumes the same pay each week.
+
+### Why did my weekly gross pay rise by $200?
+
+Sam’s weekly gross pay rose from $600 (20 hours at $30) to $800 (25 hours at $32). The extra 5 hours at the old rate added $150. The $2 pay rise added $40 for the original 20 hours and $10 for the extra 5. That accounts for the full $200 before tax.
+
 ### Does the take-home pay calculator include the 12% super guarantee rate?
 
 Yes. From 1 July 2025 the general super guarantee rate is 12%, and earlier years from 2021-22 use each income year’s published statutory rate.

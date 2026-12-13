@@ -543,7 +543,7 @@
       "8512735fc9a9099b8c86203f9ce9bbc263c09534ac8f869c4d9a97b433c8e02a"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "0f9d69c73e6f9df88d1464c36e71f9aad07fb9e41b8d5f8a45670ffc53b560ae"
+      "ca19ab204859886e73f2b408855ccbb648ec372844784562e2a845d6e923847c"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "01f654ac0756f085c7fead43ad0a2953488bba7eae6ec3ddfd8633896bcab7e8"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "355f1ffe742d52ab9bd4d7fcd67e9c6ad56802b3c945eb98c04d95b957bf8c2d"
+    "sitemap.xml": "bfbd8f19b2c671c42e38617d43b502f3c59a9b19061249281364a598fbe1b8a8"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
