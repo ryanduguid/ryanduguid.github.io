@@ -79,11 +79,11 @@ if (calcForm && calcInput && calcCount) {
     clearTimeout(timer);
     timer = setTimeout(() => { count.textContent = describe(shown); }, 180);
   };
-  // Keep only the directory search on this history entry. No calculator inputs
+  // Keep the directory search and position on this history entry. No calculator inputs
   // or search terms go into a URL, a cookie or shared browser storage.
-  const remember = () => {
+  const remember = calculatorScroll => {
     try {
-      history.replaceState({ ...history.state, calculatorSearch: input.value }, '');
+      history.replaceState({ ...history.state, calculatorSearch: input.value, calculatorScroll }, '');
     } catch { /* Filtering also works when history updates are unavailable. */ }
   };
   const restore = () => {
@@ -95,10 +95,15 @@ if (calcForm && calcInput && calcCount) {
     filter();
     remember();
   });
-  // Category links traverse history within this document, without a new pageshow.
-  const afterNavigation = () => setTimeout(restore, 0);
-  window.addEventListener('pageshow', afterNavigation);
-  window.addEventListener('popstate', afterNavigation);
+  // WebKit can restore the scroll position before filtering has settled.
+  window.addEventListener('pagehide', () => remember(window.scrollY));
+  window.addEventListener('pageshow', () => setTimeout(() => {
+    restore();
+    const top = history.state?.calculatorScroll;
+    if (Number.isFinite(top)) window.scrollTo({ top, behavior: 'instant' });
+  }, 0));
+  // Same-page category links keep their own scroll targets.
+  window.addEventListener('popstate', () => setTimeout(restore, 0));
   calcForm.addEventListener('submit', event => event.preventDefault());
   count.textContent = describe(items.length);
   restore();

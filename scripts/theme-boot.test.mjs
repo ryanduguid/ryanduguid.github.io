@@ -92,10 +92,13 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: button });
   events.click({ target: outside });
   assert.equal(expanded, 'false');
-  events.click({ target: button });
-  events.change({ matches: true });
-  assert.equal(expanded, 'false');
-  assert.equal(focused, true);
+  for (const matches of [true, false]) {
+    focused = false;
+    events.click({ target: button });
+    events.change({ matches });
+    assert.equal(expanded, 'false');
+    assert.equal(focused, true);
+  }
 });
 
 test('Menu stays unenhanced when listener registration fails', async () => {
