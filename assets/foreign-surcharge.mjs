@@ -217,8 +217,8 @@ const purchaseSurcharge = (share, rate) => ratioCents(BigInt(share) * hundredths
  * @param {(name: string) => boolean} checked
  * @param {(amount: number) => string} aud */
 export function buyerDutyRows({ place, value, general, individual }, checked, aud) {
-  const law = FOREIGN_SURCHARGES[place];
-  if (!Object.hasOwn(FOREIGN_SURCHARGES, place)) throw new Error('Choose a state or territory.');
+  const law = new Map(Object.entries(FOREIGN_SURCHARGES)).get(place);
+  if (!law) throw new Error('Choose a state or territory.');
   const whole = number(value, { min: 1, max: 1e9, integer: true, money: true });
   const extra = law.duty ? purchaseSurcharge(whole, law.duty) : 0n;
   const base = BigInt(Math.round(general * 100));

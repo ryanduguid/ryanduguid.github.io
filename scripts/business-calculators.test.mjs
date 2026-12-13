@@ -1114,8 +1114,6 @@ test('transfer duty and foreign surcharge radios carry the rate table rows for a
   }
 });
 
-// Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band
-// applies, so WA $725,000 is $11,115 + 3,650 x $4.75 and NSW $103,000 is $525 + 650 x $1.75.
 // One buyer acquires the whole property. Only the individual claims first home relief.
 // The NSW scale gives $34,687 less half of $30,187. Victoria charges half of $35,570.
 // Qld charges $18,700 less $12,145 on the established home and nil on the new home.
@@ -1159,6 +1157,8 @@ test('buyer comparisons reject unsupported jurisdictions and fractional dollar p
   assert.throws(() => compare('AU-NSW', '450050.50'), /whole|integer/);
 });
 
+// Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band
+// applies, so WA $725,000 is $11,115 + 3,650 x $4.75 and NSW $103,000 is $525 + 650 x $1.75.
 test('transfer duty at the top of a band uses that band and rejects a broken table', () => {
   assert.equal(transferDuty('725000', transferDutyScales['AU-WA']).duty, 28452.5);
   assert.equal(transferDuty('725001', transferDutyScales['AU-WA']).duty, 28458.15);
