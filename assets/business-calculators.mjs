@@ -584,6 +584,7 @@ const GIC_TABLE_END = (() => {
   const last = new Date(GIC_FROM[GIC_FROM.length - 1].from * DAY);
   return Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 3, 1) / DAY;
 })();
+export const GIC_PUBLISHED_THROUGH = isoDayNumber(GIC_TABLE_END - 1);
 
 /** Instalment days: every 7 or 14 days, or the same day of each month, or the month's last day.
  * @param {number} start @param {number} count @param {'weekly' | 'fortnightly' | 'monthly'} frequency */

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from './excess-contributions.mjs';
-import { TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from './transfer-balance.mjs';
+import { GIC_TABLE_END, TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from './transfer-balance.mjs';
 
-export { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf };
+export { ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf };
 
 // The transfer balance page's form and results: the account, the excess concessional contributions
 // charge, or the release of excess non-concessional contributions, each from the input the

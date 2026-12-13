@@ -17,8 +17,8 @@ import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../../assets/ess-
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../../assets/pension-minimum.mjs';
 import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../../assets/lodgment-required.mjs';
 import {
-  ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance,
-  yearOf,
+  ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions,
+  label, transferBalance, yearOf,
 } from '../../assets/transfer-balance-result.mjs';
 import { fhss } from '../../assets/fhss.mjs';
 import { WORK_EXPENSES_YEARS, workExpenses } from '../../assets/work-expenses.mjs';
@@ -598,7 +598,7 @@ void businessSet['deferred-tax'].execute({ incomeYear: '2025-26', items: [{ labe
 void businessSet['payday-cashflow'].execute({ quarter: '1', payCycle: 'fortnightly', firstPayday: '2026-07-02', earningsPerPayday: '10000' });
 void businessSet['trust-streaming'].execute({ otherTrustIncome: '80000', otherNetIncome: '80000', beneficiaries: [{ kind: 'individual', presentEntitlement: '80000' }] });
 void pensionMinimumTools({ pensionMinimum, PENSION_MINIMUM_YEARS })['pension-minimum'].execute({ incomeYear: '2026-27', accountBalance: '600000', age: 67 });
-void transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf })['transfer-balance'].execute({ calculation: 'concessional_charge', incomeYear: '2020-21', additionalTax: '1000', taxDueDate: '2021-12-01' });
+void transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf })['transfer-balance'].execute({ calculation: 'concessional_charge', incomeYear: '2020-21', additionalTax: '1000', taxDueDate: '2021-12-01' });
 // @ts-expect-error pensionMinimumTools requires PENSION_MINIMUM_YEARS alongside pensionMinimum.
 pensionMinimumTools({ pensionMinimum });
 void residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays })['residency-days'].execute({ incomeYear: '2025-26', periods: [{ arrival: '2025-07-01', departure: '2025-09-30' }], usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false });
