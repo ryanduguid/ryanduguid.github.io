@@ -141,7 +141,7 @@ The workbook help shows 0.0062, 0.0062, 0.0060.
 
 ## Links
 
-- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.12.0/src/Financial.txt
+- Financial formula source: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Financial.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutFinancial λ: https://duguid.com.au/tools/ozzit/functions/financial/#oz-aboutfinancial
@@ -247,7 +247,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/ratios/
 
 The 48 Ratios formulas cover liquidity, gearing, margin, return, market and working capital ratios. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.12.0. Read from the released Ratios formula source, which the workbook compiles.
+Release v3.13.0. Read from the released Ratios formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -255,7 +255,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.12.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.13.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 48 functions
 
@@ -1672,7 +1672,7 @@ The workbook help shows 48.967.
 
 ## Links
 
-- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.12.0/src/Ratios.txt
+- Ratios formula source: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Ratios.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutRatios λ: https://duguid.com.au/tools/ozzit/functions/ratios/#oz-aboutratios
@@ -1742,7 +1742,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/utilities/
 
 The 18 Utilities formulas cover standalone copies of the Essentials functions, each with a U suffix. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.12.0. Read from the released Utilities formula source, which the workbook compiles.
+Release v3.13.0. Read from the released Utilities formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -1750,7 +1750,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.12.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.13.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 18 functions
 
@@ -2186,7 +2186,7 @@ Previous name: nabla.u.RangeToDAλ.
 
 ## Links
 
-- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.12.0/src/Utilities.txt
+- Utilities formula source: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Utilities.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutUtilities λ: https://duguid.com.au/tools/ozzit/functions/utilities/#oz-aboututilities
@@ -2226,7 +2226,7 @@ Source: https://duguid.com.au/tools/ozzit/functions/debt/
 
 The 6 Debt formulas cover debt amortisation and fixed or variable DSCR debt sculpting. Each entry gives what the workbook’s own help supplies: the signature, parameters, notes and worked examples.
 
-Release v3.12.0. Read from the released Debt formula source, which the workbook compiles.
+Release v3.13.0. Read from the released Debt formula source, which the workbook compiles.
 
 By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
@@ -2234,7 +2234,7 @@ By Ryan Duguid. Published 20 October 2026. Last reviewed 20 October 2026.
 
 Each named formula is a native Excel LAMBDA in the free Ozzit workbook, or one of its 5 help tables. It needs Microsoft 365 or Excel 2024 or later. Enter a call in a cell of the workbook, or copy the definition from its name manager into your own model. Leave room for any spilled result.
 
-The text below is the help each function carries in the v3.12.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
+The text below is the help each function carries in the v3.13.0 workbook. The workbook remains the authority, and a calculation does not decide an accounting treatment. Download the workbook and check its hash.
 
 ## All 6 functions
 
@@ -2499,7 +2499,7 @@ Previous name: nabla.debt.InterestLRVλ.
 
 ## Links
 
-- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.12.0/src/Debt.txt
+- Debt formula source: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/src/Debt.txt
 - Ryan Duguid: https://duguid.com.au/about/
 - Download the workbook and check its hash: https://duguid.com.au/tools/ozzit/#download
 - oz.AboutDebt λ: https://duguid.com.au/tools/ozzit/functions/debt/#oz-aboutdebt
