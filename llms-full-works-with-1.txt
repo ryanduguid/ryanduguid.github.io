@@ -195,7 +195,7 @@ Verify the live hosted connector with a fictional, non-confidential GST check be
 ## Set up and try
 
 1. For MCP in Claude Code: install Python 3.14 or later and uv, then open the installation guide and choose the Claude Code tab. Check the installed version; the unpinned command may reuse a cached package.
-2. For MCP in Claude Desktop: open the v0.15.0 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. On other platforms, follow the manual setup guide.
+2. For MCP in Claude Desktop: open the v0.15.0 bundle after checking its SHA256SUMS. It includes the calculators executable for x86-64 Linux and Windows. For manual pinned stdio setup, use the v0.15.0 guide. The hosted connector download is a Worker archive, not an MCPB bundle.
 3. For skills in Claude Code: use Git, Node and a working Claude Code installation. Choose Skills in the installation guide to copy the tagged release into a project. This route does not start the MCP server.
 
 Try the fictional MCP demonstration before supplying your own figures. It runs a pinned historical release outside Claude, so you can inspect the expected tool output separately from an assistant’s explanation. Retain the version and caveats with the result.
