@@ -715,7 +715,13 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('node_modules/playwright-core/browsers.json') }}
       - name: Install Chromium and system dependencies
         if: ${{ steps.metadata.outputs.metadata_only == 'false' }}
-        run: ./node_modules/.bin/playwright install --with-deps chromium
+        # apt-get update fails when a runner package source returns a transient 403.
+        run: |
+          for _ in 1 2 3; do
+            ./node_modules/.bin/playwright install --with-deps chromium && exit 0
+            sleep 20
+          done
+          exit 1
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ steps.metadata.outputs.metadata_only == 'false' && github.ref == 'refs/heads/main' && steps.playwright-cache.outputs.cache-hit != 'true' }}
         with:
