@@ -1,0 +1,50 @@
+name: Mutation score (ABN and ACN cases)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-score
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare Rust
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Measure ABN and ACN cases
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" == "$(git rev-parse HEAD)" ]]
+          git diff --quiet HEAD -- :/
+          out="$RUNNER_TEMP/measurement/public-summary"
+          mkdir -p "$RUNNER_TEMP/measurement"
+          export RUSTUP_TOOLCHAIN=1.100.1
+          cargo test --locked --manifest-path scripts/Cargo.toml --lib mutation_check::
+          cargo build --locked --manifest-path scripts/Cargo.toml --bin site-tools
+          code=0
+          scripts/target/debug/site-tools mutation_check > "$RUNNER_TEMP/outcomes.txt" || code=$?
+          node .github/mutation-score/report.mjs "$RUNNER_TEMP/outcomes.txt" "$code" "$out"
+          echo >> "$out/report.md"
+          echo "[Run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT)" >> "$out/report.md"
+          cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the review copy
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-score-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/measurement/public-summary/
+          if-no-files-found: error
+          retention-days: 14
