@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 # Transfer duty calculator
 
-General transfer (stamp) duty on a residential purchase in any Australian state or territory, from each revenue office’s current rates, and the duty for an eligible first home buyer.
+Calculate residential transfer duty in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
 Published 15 November 2026. Last checked 16 November 2026.
 
@@ -16,11 +16,17 @@ Transfer duty inputs
 
 State or territory New South Wales Victoria Queensland Western Australia South Australia Tasmania Australian Capital Territory Northern Territory
 
-Buyer General rates Eligible first home buyer, established home Eligible first home buyer, new home
+Individual buyer General rates Eligible first home buyer, established home Eligible first home buyer, new home
 
 Dutiable value (whole dollars)
 
 Each revenue office decides what the dutiable value is. Revenue NSW, for example, uses the higher of the price you agreed to pay and the market value. The rates are those in the transfer duty rate table.
+
+Compare investment buyers
+
+Tick each buyer to include a foreign purchaser surcharge on the whole value where it applies. Leave all 3 unticked to compare general duty with the individual’s duty. Check the assumptions.
+
+Company Trustee of a trust SMSF trustee
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, dutiable value $1,350,000.00. General transfer duty $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
 
@@ -46,20 +52,28 @@ The NSW Government’s 2026-27 table gives $9,796.75 on $850,000, $19,593.50 on 
 
 First home owner grants are payments to the buyer, not duty concessions; the first home owner grant calculator works them out beside this duty. The sources: New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the Northern Territory’s HomeGrown Territory Grant, and the Australian Capital Territory’s First Home Owner Grant, which stopped on 1 July 2019.
 
+## How to compare buyers
+
+Each row assumes a separate purchase of the whole residential property. The individual pays the duty for the buyer you chose, with no foreign surcharge. The company buys for itself. The other 2 investors buy as trustees for a trust or a self-managed super fund (SMSF). All 3 investors pay general duty in this comparison. None claims a home concession.
+
+Tick a buyer to model a foreign purchaser surcharge on the full value. An unticked box assumes no surcharge. Check the buyer’s status again when you change jurisdiction. A company’s ownership and control or a trust’s terms can change the result. For a part interest or a foreign individual, use the foreign purchaser surcharge calculator.
+
+The comparison excludes grants, refunds, other relief, land tax and federal application fees. It cannot tell you whether a purchase is permitted or whether a buyer qualifies for a concession.
+
 ## What the transfer duty calculator does not compute
 
-The transfer duty calculator gives general transfer duty, and duty for an eligible first home buyer of a home. It applies no other concession, exemption or surcharge, does not test whether a buyer is eligible, and does not decide whether a transaction is dutiable or what its dutiable value is; the foreign purchaser surcharge calculator works out the foreign purchaser duty surcharge. These are not computed:
+The revenue office determines whether a transaction is dutiable and what value to use. The calculator leaves out the following items.
 
-- New South Wales: duty on land other than residential land over $3,870,000, which the premium rate does not reach (the calculator applies it and says so in its result), the First Home Buyers Assistance Scheme on vacant land, surcharge purchaser duty for foreign persons, including foreign trusts and companies, and landholder duty.
-- Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the City of Melbourne new residential property concession and exemption, the pensioner exemption and concession, and foreign purchaser additional duty.
-- Queensland: the home concession for a buyer who is not a first home buyer, the first home vacant land concession, and additional foreign acquirer duty, which also reaches companies and trusts.
-- Western Australia: the concessional rate for a principal place of residence or WA business asset up to $200,000, the first home owner rate on vacant land, the off-the-plan concession or rebate, and foreign transfer duty.
-- South Australia: stamp duty relief for eligible first home buyers on vacant land, seniors downsizing stamp duty relief, home buyer ex gratia relief for victim-survivors of family, domestic or sexual violence, and the foreign ownership surcharge.
-- Tasmania: concessions and exemptions, and the foreign investor duty surcharge.
+- New South Wales: duty on land other than residential land over $3,870,000, which the premium rate does not reach (the calculator applies it and says so in its result), the First Home Buyers Assistance Scheme on vacant land and landholder duty.
+- Victoria: the principal place of residence concession, the first home buyer concession on vacant land, the off-the-plan concession, the City of Melbourne new residential property concession and exemption and the pensioner exemption and concession.
+- Queensland: the home concession for a buyer who is not a first home buyer and the first home vacant land concession.
+- Western Australia: the concessional rate for a principal place of residence or WA business asset up to $200,000, the first home owner rate on vacant land and the off-the-plan concession or rebate.
+- South Australia: stamp duty relief for eligible first home buyers on vacant land, seniors downsizing stamp duty relief and home buyer ex gratia relief for victim-survivors of family, domestic or sexual violence.
+- Tasmania: concessions and exemptions.
 - Australian Capital Territory: the lower rate for an eligible owner occupier transaction (Table 1 of the determination), the Home Buyer Concession Scheme on vacant land, and the rates for commercial property.
 - Northern Territory: the house and land package exemption and the home incentive schemes in Part 5 of the Act.
 
-Duty on a trust acquisition, a landholder or corporate trustee acquisition, a lease premium or a business sale, and the land tax that follows a purchase, are not computed either. Confirm the figure with the revenue office’s own calculator or a conveyancer before relying on it.
+The calculator covers a trustee buying the property directly. It excludes acquisitions of interests in trusts, landholder and corporate trustee acquisitions, lease premiums and business sales. Confirm the figure with the revenue office or a conveyancer before relying on it.
 
 ## Worked example
 
@@ -106,7 +120,11 @@ Yes. It covers NSW, Victoria, Queensland, Western Australia, South Australia, Ta
 
 ### Are foreign purchaser surcharges included in the general stamp duty result?
 
-No. Foreign purchaser additional duty is calculated separately on the foreign purchaser surcharge calculator page.
+No. The comparison table adds the surcharge separately for each investment buyer you tick. Check foreign status with the revenue office. A company or trust does not automatically pay a surcharge.
+
+### How much duty would different buyers pay on a $730,000 new home in Queensland?
+
+An eligible first home buyer pays no duty. A company, trust or SMSF buying as an investor pays $25,875 at general rates. If the company owes the 8% foreign acquirer duty on the whole property, add $58,400 for a total of $84,275. The example assumes no other relief or fees.
 
 ## Related
 
@@ -119,6 +137,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
+- Check the assumptions: https://duguid.com.au/tools/business-calculators/transfer-duty/#compare-buyers
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - New South Wales: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
 - Victoria: https://www.sro.vic.gov.au/first-home-owner

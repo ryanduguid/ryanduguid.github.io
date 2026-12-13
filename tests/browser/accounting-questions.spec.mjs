@@ -1705,6 +1705,46 @@ test('vehicle classifier works LCTD 2023/1’s dual cab and the 2025-26 car limi
     + 'without them this page cannot classify it.');
 });
 
+test('transfer duty compares sole buyers and clears results on a change of buyer, jurisdiction or value', async ({ page }) => {
+  await page.goto('/tools/business-calculators/transfer-duty/');
+  const form = page.locator('#transfer-duty form');
+  await waitForCalculator(form);
+  const compare = form.getByRole('region', { name: 'Duty by buyer' });
+  const compute = form.getByRole('button', { name: 'Calculate', exact: true });
+  const amount = form.getByLabel('Dutiable value (whole dollars)');
+  const company = form.getByRole('checkbox', { name: 'Company' });
+  for (const box of await form.getByRole('checkbox').all()) {
+    await expect(box).toHaveAccessibleDescription(/foreign purchaser surcharge on the whole value/);
+  }
+  await expect(compare).toBeHidden();
+  await form.getByLabel('Queensland').check();
+  await form.getByLabel('Eligible first home buyer, new home').check();
+  await amount.fill('730000');
+  await company.focus();
+  await page.keyboard.press('Space');
+  await compute.click();
+  const row = name => compare.getByRole('row', { name }).getByRole('cell');
+  await expect(row('Individual')).toHaveText(['$0.00', '$0.00', '$0.00']);
+  await expect(row('Company')).toHaveText(['$25,875.00', '$58,400.00', '$84,275.00']);
+  await expect(row('Trustee of a trust')).toHaveText(['$25,875.00', '$0.00', '$25,875.00']);
+  await expect(row('SMSF trustee')).toHaveText(['$25,875.00', '$0.00', '$25,875.00']);
+  await company.uncheck();
+  await expect(compare).toBeHidden();
+  await form.getByRole('checkbox', { name: 'SMSF trustee' }).check();
+  await compute.click();
+  await expect(compare).toBeVisible();
+  await form.getByLabel('New South Wales').check();
+  await expect(compare).toBeHidden();
+  await amount.fill('450050');
+  await compute.click();
+  await expect(row('Company')).toHaveText(['$14,441.50', '$0.00', '$14,441.50']);
+  await expect(row('SMSF trustee')).toHaveText(['$14,441.50', '$40,504.50', '$54,946.00']);
+  await amount.fill('0');
+  await expect(compare).toBeHidden();
+  await compute.click();
+  await expect(compare).toBeHidden();
+});
+
 test('transfer duty takes a first home buyer chosen by keyboard and says where there is no concession', async ({ page }) => {
   await page.goto('/tools/business-calculators/transfer-duty/');
   const form = page.locator('#transfer-duty form');

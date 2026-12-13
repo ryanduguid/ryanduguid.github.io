@@ -435,7 +435,7 @@
       "8f2bd4318a3504efe95bb25da56ba8fbe96ec773dfda1a70ef3a49a84566a634"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "c868e04100902a2addc3c4481999fc36a8e8022dc7a688b129349623f0068140"
+      "2b91f7345f8bf2735f6b17f664004a60197ab3f595e443dd1d2c6dca6363f094"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "69bde47a8c41db778d0261534575510d0bf1d84a83a5e88fb2ef5a6ce83d5892"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "bfbd8f19b2c671c42e38617d43b502f3c59a9b19061249281364a598fbe1b8a8"
+    "sitemap.xml": "64429df1c07470b624a3e36ef733f829a978f09176ee6b3f8c69328dc9b90b00"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

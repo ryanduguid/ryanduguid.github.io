@@ -1116,6 +1116,49 @@ test('transfer duty and foreign surcharge radios carry the rate table rows for a
 
 // Worked by hand from the scales read on 15 November 2026: at the top of a band the lower band
 // applies, so WA $725,000 is $11,115 + 3,650 x $4.75 and NSW $103,000 is $525 + 650 x $1.75.
+// One buyer acquires the whole property. Only the individual claims first home relief.
+// The NSW scale gives $34,687 less half of $30,187. Victoria charges half of $35,570.
+// Qld charges $18,700 less $12,145 on the established home and nil on the new home.
+test('whole-property comparisons keep first home relief separate from each investor’s foreign surcharge', () => {
+  for (const [place, value, home, individual, general, extra, total] of [
+    ['AU-NSW', '900000', 'established', 19593.50, 34687, 81000, 115687],
+    ['AU-VIC', '675000', 'new', 17785, 35570, 54000, 89570],
+    ['AU-QLD', '730000', 'established', 6555, 25875, 58400, 84275],
+    ['AU-QLD', '730000', 'new', 0, 25875, 58400, 84275],
+  ]) {
+    const f = firstHomeDuty(value, transferDutyScales[place], place, home);
+    const rows = calculations.buyerDutyRows({ place, value, general: f.general, individual: f.duty },
+      name => name !== 'foreign-trust', aud);
+    assert.deepEqual(rows, [
+      ['Individual', aud(individual), aud(0), aud(individual)],
+      ['Company', aud(general), aud(extra), aud(total)],
+      ['Trustee of a trust', aud(general), aud(0), aud(general)],
+      ['SMSF trustee', aud(general), aud(extra), aud(total)],
+    ]);
+  }
+});
+
+test('the buyer comparison charges the selected investor only, including cents and both territories', () => {
+  for (const [place, extra] of Object.entries({
+    'AU-NSW': 40504.50, 'AU-VIC': 36004, 'AU-QLD': 36004, 'AU-WA': 31503.50,
+    'AU-SA': 31503.50, 'AU-TAS': 36004, 'AU-ACT': 0, 'AU-NT': 0,
+  })) {
+    const value = '450050';
+    const { duty } = transferDuty(value, transferDutyScales[place]);
+    const rows = calculations.buyerDutyRows({ place, value, general: duty, individual: duty },
+      name => name === 'foreign-trust', aud);
+    assert.deepEqual(rows.map(row => row[2]), [aud(0), aud(0), aud(extra), aud(0)]);
+    assert.equal(rows[2][3], aud(duty + extra));
+    if (place === 'AU-NSW') assert.equal(rows[2][3], '$54,946.00');
+  }
+});
+
+test('buyer comparisons reject unsupported jurisdictions and fractional dollar property values', () => {
+  const compare = (place, value) => calculations.buyerDutyRows({ place, value, general: 20, individual: 20 }, () => false, aud);
+  assert.throws(() => compare('toString', '1'), /Choose a state or territory/);
+  assert.throws(() => compare('AU-NSW', '450050.50'), /whole|integer/);
+});
+
 test('transfer duty at the top of a band uses that band and rejects a broken table', () => {
   assert.equal(transferDuty('725000', transferDutyScales['AU-WA']).duty, 28452.5);
   assert.equal(transferDuty('725001', transferDutyScales['AU-WA']).duty, 28458.15);
