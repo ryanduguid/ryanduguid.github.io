@@ -1419,7 +1419,7 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "homepage primary action",
-            "Explore the cash flow example",
+            "Browse all tools",
             "Browse every tool",
             "index.html: homepage actions are",
         ),
@@ -1539,8 +1539,8 @@ fn public_contracts_homepage_and_metadata_mutations() {
     contract_mutation(
         "questions dropped from primary navigation",
         &home,
-        "<a href=\"/tools/accounting-questions/\">Questions</a>",
-        "<a href=\"/tools/accounting-questions-old/\">Questions</a>",
+        "href=\"/tools/accounting-questions/\">Questions</a>",
+        "href=\"/tools/accounting-questions-old/\">Questions</a>",
         |html, found| contracts::check_shared_shell(html, "index.html", found),
         "index.html: primary navigation is",
     );

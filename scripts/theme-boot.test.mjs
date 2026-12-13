@@ -47,23 +47,33 @@ test('Menu works as the header parses, before the view module runs', async () =>
   let button;
   let expanded = 'false';
   let focused = false;
+  const activeElement = { closest: () => null, getClientRects: () => [] };
+  let target;
   const doc = {
     addEventListener(type, fn) { events[type] = fn; },
-    querySelector(selector) { return selector === '.site-nav-toggle' ? button : null; },
+    activeElement,
+    querySelector(selector) {
+      if (selector !== '.site-header [aria-expanded="true"]') {
+        target = selector;
+        return button;
+      }
+      return expanded === 'true' ? button : null;
+    },
   };
   const win = { matchMedia: () => ({ addEventListener(type, fn) { events[type] = fn; } }) };
   const root = await bootWithDoc(stored(null), doc, win);
-  assert.equal(root.navReady, 'true');
+  assert.equal(root.navReady, 'wide');
   events.change({ matches: true });
+  assert.equal(root.navReady, 'compact');
   button = {
-    closest: (selector) => selector === '.site-nav-toggle' || selector === '.site-header' ? button : null,
+    closest: (selector) => selector === '.site-nav-toggle, .site-display-toggle' || selector === '.site-header' ? button : null,
     getAttribute: () => expanded,
     setAttribute(name, value) { assert.equal(name, 'aria-expanded'); expanded = value; },
     focus() { focused = true; },
   };
   const link = { closest: (selector) => selector === '.site-nav a' || selector === '.site-header' ? link : null };
   events.click({ target: button });
-  events.change({ matches: false });
+  events.focusin({ target: link });
   events.keydown({ target: link, key: 'Enter' });
   assert.equal(expanded, 'true');
   events.keydown({ target: link, key: 'Escape' });
@@ -79,10 +89,31 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: button });
   assert.equal(expanded, 'false');
   events.click({ target: button });
-  events.click({ target: { closest: () => null } });
+  const controls = { closest: selector => selector === '.display-options' };
+  events.click({ target: controls });
   assert.equal(expanded, 'true');
-  events.change({ matches: true });
+  const outside = { closest: () => null };
+  events.focusin({ target: outside });
   assert.equal(expanded, 'false');
+  events.click({ target: button });
+  events.click({ target: outside });
+  assert.equal(expanded, 'false');
+  activeElement.closest = selector => selector === '.site-header';
+  events.change({ matches: false });
+  assert.equal(target, '.site-nav a');
+  root.controlsReady = 'true';
+  for (const matches of [true, false]) {
+    focused = false;
+    events.click({ target: button });
+    events.change({ matches });
+    assert.equal(expanded, 'false');
+    assert.equal(focused, true);
+    assert.equal(target, matches ? '.site-nav-toggle' : '.site-display-toggle');
+  }
+  focused = false;
+  activeElement.getClientRects = () => [{}];
+  events.change({ matches: true });
+  assert.equal(focused, false);
 });
 
 test('Menu stays unenhanced when listener registration fails', async () => {

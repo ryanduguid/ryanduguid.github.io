@@ -110,8 +110,9 @@ compression verified on GitHub Pages. Lighthouse uses this same server.
 - every page carries a title, a meta description in the length band, a canonical matching its own path, Open Graph tags and parseable JSON-LD; ItemList counts and positions must match their entries
 - every question marked up as an FAQ is visible on the page that claims it
 - every indexable page has one `main#main`, one skip link and the exact shared primary navigation
-- `sitemap.xml` and `llms.txt` between them cover every indexable page, and nothing else
-- `llms-full.txt` matches a fresh build from the visible main text of every indexable page, with each page's link destinations retained for citation; each page's `index.txt` is its own entry from that file, and `.well-known/llms.txt` is an identical copy of the canonical `llms.txt` (`site-tools build_llms_full --write` regenerates all of them)
+- the [main sitemap](https://duguid.com.au/sitemap.xml) and the [effective life sitemap](https://duguid.com.au/tools/depreciation-rates/sitemap.xml) cover all indexable pages
+- `site-tools build_llms_full --write` builds [llms-full.txt](https://duguid.com.au/llms-full.txt) from the visible main content of pages in the main sitemap, keeps their links for citation, writes each page’s `index.txt` and copies `llms.txt` to `.well-known/llms.txt`
+- the [effective life index](https://duguid.com.au/tools/depreciation-rates/llms.txt) leads to separate industry and asset pages, each with its own `index.txt`
 - every styled page discovers design tokens before component CSS, and every indexable page links to its own plain-text alternate and the machine-readable index
 - every styled page carries the Content Security Policy meta tag and the 4 font preloads ahead of its stylesheets, and no page carries inline script other than JSON-LD data
 - `.well-known/security.txt` names a contact, has not expired and is published through `_config.yml`

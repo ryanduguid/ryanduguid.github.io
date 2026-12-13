@@ -8,6 +8,10 @@ Source: https://duguid.com.au/tools/ozzit/
 
 The Ozzit workbook holds 185 functions and 6 help tables for GST, financial years, depreciation, loans and leases, and every definition is visible in Excel.
 
+Download Ozzit v3.13.0 Browse worked formulas
+
+XLSX, 651,491 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
+
 Current release Ozzit v3.13.0, 12 December 2026, from the Ozzit repository. Release licence: Apache License 2.0. Published 18 September 2026. Last reviewed 13 December 2026.
 
 Delivery
@@ -21,10 +25,6 @@ Microsoft 365 or Excel 2024 or later
 Boundary
 
 Calculates only. The reviewer decides the accounting treatment and the tax position.
-
-Download Ozzit v3.13.0 Browse worked formulas
-
-XLSX, 651,491 bytes. Needs Microsoft 365 or Excel 2024 or later. No add-in or macro.
 
 ## Extract GST from $1,100
 
@@ -532,11 +532,11 @@ Download Ozzit v3.13.0 from the GitHub release page or the Homebrew tap (publish
 
 ## Links
 
+- Download Ozzit v3.13.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.13.0/ozzit.xlsx
+- Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
 - v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
 - Ozzit: https://github.com/ryanduguid/Ozzit/tree/main
 - Apache License 2.0: https://github.com/ryanduguid/Ozzit/blob/v3.13.0/LICENSE
-- Download Ozzit v3.13.0: https://github.com/ryanduguid/Ozzit/releases/download/v3.13.0/ozzit.xlsx
-- Browse worked formulas: https://duguid.com.au/tools/ozzit/#functions
 - Read the workings, the Excel check and the limits: https://duguid.com.au/tools/ozzit/#worked-example
 - Ryan Duguid Public Attribution Licence 1.0: https://github.com/ryanduguid/Ozzit/blob/v3.7.0/LICENSE
 - MIT License: https://github.com/ryanduguid/Ozzit/blob/v3.4.2/LICENCE

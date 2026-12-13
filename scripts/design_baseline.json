@@ -42,7 +42,7 @@
       "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
-      "8545ece498e2a120e5212b38eefd8cff766c6d49e51f0b33952e149c5f562da0"
+      "71a9c81ed12e14a34163cc40cefeb35d8169931571de27b8ece184b81f10d18d"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -72,7 +72,7 @@
       "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "23b8f83047fe075c713218da81da15bc421b333ba6d96bf3a6294f872b72162f"
+      "f3d8894c5a863acfdc779236132ac5cd3d5debe7406b1cbfeab81fd0ddb66dd9"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -87,7 +87,7 @@
       "4abc0af9f02f04a12a194334a7c0650bad319a3d3dc539bd9036a8b52498a9b0"
     ],
     "rates/super-guarantee/index.html": [
-      "27317862acebaaf604ee89f5d0e5a2fbd78f8ac734c26a4a88fad8e5d50b5234"
+      "c2d63b40c942e2275679e42340512c90821d20c061e0783ed7f47ecf83192de8"
     ],
     "rates/transfer-duty/index.html": [
       "8fd211ab8ae23beb0bc328fc6a6345e225ef58f37a3c2d4fc4479add1ff30c8a"
@@ -117,7 +117,7 @@
       "a6a3a7704fb5d4bb0396eafbbf34461f8b1ef0a3438d2c8b19a3468632df266b"
     ],
     "tools/accounting-questions/index.html": [
-      "46037b9a3192cf259b3916f15f5a707803ab21304456e4e8a56348e6d83a6d73"
+      "c3bcce1fa6dc09a07ca7d266e1059579e8996c15074dbe535a1de5618974998d"
     ],
     "tools/accounting-questions/investments-local/index.html": [
       "d2fc8bb6b33449e509c4b7bef2a45ed4e78228ccb4979f78701fc9123784989c"
@@ -303,7 +303,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "0e3c0534d12b3dd3a03c4330a60179334f0483c5df9adabc176d68ef7b871fc7"
+      "0e37c0d1ad08089b8145d4c17bdae554c0bfa83a70d6c20526dcc81121e3917f"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -468,10 +468,10 @@
       "7f0c019d09119b340082bbbb3ab3fb0b2729b7d3255c1aa5dd6e969c29c0112d"
     ],
     "tools/depreciation-rates/index.html": [
-      "68b7906dfe344d5dcd01a4953dd484ae7a870c5673e80af958adfbb7bb3de155"
+      "6243c385ad9eda917c866d713207f682f29f4ef0ee926a35b5c43698f76fa061"
     ],
     "tools/index.html": [
-      "a5d050ed2664a501eec4f14c7015fd86704b8211da009e77ad006b60a19d9ca3"
+      "ddd03c7956a43ed24cc621cb079360d30b561054b3cb351804b412a977ac9482"
     ],
     "tools/individual-tax/bonus-withholding/index.html": [
       "b9df4db5301569a7670b2e05d60629d8d2f8f07a23cbe05a7052c3d5d40304a6"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "bae2cf39f2e0cac19544365b5587bfb9f8e6453b8b2821ee37a84f5d6c0f5963"
+    "sitemap.xml": "c73576b510c6943e2144fe666c596591dacda501ed72b3c847c3b9b48a098c41"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -661,6 +661,7 @@
       "https://www.legislation.gov.au/C2025A00057/asmade",
       "https://www.legislation.gov.au/C2004A04402/latest/text",
       "#current-rate",
+      "#rate-history",
       "#worked-example",
       "#common-questions",
       "#related",
@@ -678,9 +679,9 @@
     ]
   },
   "protected_main_text": {
-    "rates/cents-per-kilometre/index.html": "bf9450acaa8400f48a4605ae0f591d3071a51026554e62e1b7207d6029289acb",
-    "rates/div7a-benchmark-rate/index.html": "0496fbf606d827bf84297a3c192e426ad62e5a899ca577bc148f7fbaf07fbe23",
-    "rates/super-guarantee/index.html": "da767836f5edee27a6fc9ba6d74715db383d4b1328cef0c3888807ad712ed1fa"
+    "rates/cents-per-kilometre/index.html": "b8a0079e3daed08717e53f5fff7d22cb9a9adae642751001ad2415ad1b906601",
+    "rates/div7a-benchmark-rate/index.html": "ca12d0466684a1d4d47808a5d15959b304fd9b523f00a22079ad7dd1cdfb9686",
+    "rates/super-guarantee/index.html": "d0dc51473a251a9fc8b4fe11605fd72a451eaa1e34c81dc4cf543a5de88dda31"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7874,

@@ -31,7 +31,7 @@ const startingRoutes = [
 test('starting routes lead to the promised activity on both pages', async ({ page }) => {
   for (const [source, container, routes] of [
     ['/', 'Starting routes', startingRoutes.slice(1)],
-    ['/tools/', 'Start with what you came to do', startingRoutes],
+    ['/tools/', 'Try a worked example', startingRoutes],
   ]) {
     await page.goto(source);
     const nav = page.getByRole('navigation', { name: container });

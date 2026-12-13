@@ -286,9 +286,11 @@ function updateSvgLabels(els, scenario, note) {
   }
 }
 
-/** @param {Element} root @param {ChartElements} els @param {DelayKey} key @param {boolean} announce */
-function applyChartScenario(root, els, key, announce) {
-  const scenario = SCENARIOS[key];
+/** @param {Element} root @param {ChartElements} els @param {Event} [event] */
+function applyChartScenario(root, els, event) {
+  const input = event ? event.target : els.controls.querySelector('input:checked');
+  if (!(input instanceof HTMLInputElement) || !Object.hasOwn(SCENARIOS, input.value)) return;
+  const scenario = SCENARIOS[/** @type {DelayKey} */ (input.value)];
   root.setAttribute('data-state', scenario.isAlert ? 'alert' : 'ok');
   els.line.setAttribute('d', buildStepPath(scenario.states));
   els.deficit.setAttribute('d', buildDeficitPath(scenario.states));
@@ -321,9 +323,10 @@ function applyChartScenario(root, els, key, announce) {
   updateSvgLabels(els, scenario, note);
   if (els.staticDelay) els.staticDelay.textContent = `${scenario.buttonLabel} (${scenario.receiptDateShort} receipt)`;
   if (els.receiptSr) els.receiptSr.textContent = `OPEN-V receipt: ${scenario.receiptDateShort}.`;
-  if (announce && els.status) {
-    els.status.textContent =
-      `${scenario.buttonLabel} (${scenario.receiptDateShort} receipt): lowest daily cash ${scenario.lowDisplay}, ${note}. Quarterly profit before tax remains $35,957.55.`;
+  if (els.status) {
+    els.status.textContent = event
+      ? `${scenario.buttonLabel} (${scenario.receiptDateShort} receipt): lowest daily cash ${scenario.lowDisplay}, ${note}. Quarterly profit before tax remains $35,957.55.`
+      : '';
   }
 }
 
@@ -335,16 +338,12 @@ function initCashChart(root) {
   if (els.receiptSr) els.receiptSr.hidden = false;
   els.controls.hidden = false;
 
-  const initialChecked = els.controls.querySelector('input:checked');
-  if (initialChecked instanceof HTMLInputElement && initialChecked.value in SCENARIOS && initialChecked.value !== '45') {
-    applyChartScenario(root, els, /** @type {DelayKey} */ (initialChecked.value), false);
-  }
-  els.controls.addEventListener('change', event => {
-    const target = event.target;
-    if (target instanceof HTMLInputElement && target.value in SCENARIOS) {
-      applyChartScenario(root, els, /** @type {DelayKey} */ (target.value), true);
-    }
-  });
+  applyChartScenario(root, els);
+  // Form restoration can follow pageshow or a same-page history traversal.
+  const restore = () => { setTimeout(applyChartScenario, 0, root, els); };
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('popstate', restore);
+  els.controls.addEventListener('change', event => applyChartScenario(root, els, event));
 }
 
 if (typeof document !== 'undefined') {

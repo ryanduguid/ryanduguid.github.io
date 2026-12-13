@@ -174,8 +174,9 @@ fn machine_index_copy() {
     assert_eq!(run(root, &["--write"]).0, Some(0));
     let (code, stdout) = run(root, &["--check"]);
     assert_eq!(code, Some(0), "{stdout}");
+    let pages = site_tools::seo_core::sitemap_urls(root).unwrap().len();
     assert!(
-        stdout.contains("llms-full.txt matches its pages ("),
+        stdout.contains(&format!("llms-full.txt matches its pages ({pages} pages)")),
         "{stdout}"
     );
 }
@@ -285,6 +286,13 @@ fn part_index_lists_each_parts_pages() {
         "{built}"
     );
     assert!(!built.contains("Old list."), "{built}");
+    assert!(built.contains("all pages in the main sitemap"));
+    for part in &parts {
+        assert!(
+            part.text
+                .contains("https://duguid.com.au/tools/depreciation-rates/llms.txt")
+        );
+    }
     assert!(
         built.contains(
             "- [llms-full-about-1.txt](https://duguid.com.au/llms-full-about-1.txt): About\n"

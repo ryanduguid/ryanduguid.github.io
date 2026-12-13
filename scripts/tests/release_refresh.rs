@@ -334,7 +334,9 @@ fn the_generators_own_refresh_passes() {
     // which the same job runs: this command reads none of them.
     let llms = root.path().join("llms.txt");
     let text = std::fs::read_to_string(&llms).unwrap();
-    std::fs::write(&llms, text.replacen("every indexable page", "all pages", 1)).unwrap();
+    let edited = text.replacen("all pages in the main sitemap", "all pages", 1);
+    assert_ne!(text, edited);
+    std::fs::write(&llms, edited).unwrap();
     assert_eq!(
         refresh_failures(root.path(), base.path(), &paths).unwrap(),
         Vec::<String>::new()

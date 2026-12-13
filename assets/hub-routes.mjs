@@ -45,6 +45,10 @@ if (calcForm && calcInput && calcCount) {
   const input = calcInput;
   const count = calcCount;
   const lists = [...document.querySelectorAll('.calculator-list')];
+  const categoryLinks = [...document.querySelectorAll('.calc-category-bar a')];
+  const categories = categoryLinks[0]?.closest('details');
+  const summary = categories?.querySelector('summary');
+  const allCategories = summary?.textContent;
   const items = lists.flatMap(list => [...list.querySelectorAll(':scope > li')]);
   const normalise = text => text.toLocaleLowerCase('en-AU').replace(/[^a-z0-9]+/g, ' ');
   const haystack = new Map(items.map(item => {
@@ -67,12 +71,41 @@ if (calcForm && calcInput && calcCount) {
       if (list.previousElementSibling?.tagName === 'H2') list.previousElementSibling.hidden = empty;
     }
     const shown = items.filter(item => !item.hidden).length;
+    for (const link of categoryLinks) link.hidden = Boolean(document.getElementById(link.hash.slice(1))?.hidden);
+    if (categories && summary) {
+      categories.hidden = !shown;
+      summary.textContent = shown === items.length ? allCategories : 'Browse matching categories';
+    }
     clearTimeout(timer);
     timer = setTimeout(() => { count.textContent = describe(shown); }, 180);
   };
-  input.addEventListener('input', filter);
+  // Keep the directory search and position on this history entry. No calculator inputs
+  // or search terms go into a URL, a cookie or shared browser storage.
+  const remember = calculatorScroll => {
+    try {
+      history.replaceState({ ...history.state, calculatorSearch: input.value, calculatorScroll }, '');
+    } catch { /* Filtering also works when history updates are unavailable. */ }
+  };
+  const restore = () => {
+    if (typeof history.state?.calculatorSearch === 'string') input.value = history.state.calculatorSearch;
+    else remember();
+    filter();
+  };
+  input.addEventListener('input', () => {
+    filter();
+    remember();
+  });
+  // WebKit can restore the scroll position before filtering has settled.
+  window.addEventListener('pagehide', () => remember(window.scrollY));
+  window.addEventListener('pageshow', () => setTimeout(() => {
+    restore();
+    const top = history.state?.calculatorScroll;
+    if (Number.isFinite(top)) window.scrollTo({ top, behavior: 'instant' });
+  }, 0));
+  // Same-page category links keep their own scroll targets.
+  window.addEventListener('popstate', () => setTimeout(restore, 0));
   calcForm.addEventListener('submit', event => event.preventDefault());
   count.textContent = describe(items.length);
-  if (input.value) filter();
+  restore();
   calcForm.hidden = false;
 }

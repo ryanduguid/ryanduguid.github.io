@@ -14,23 +14,37 @@
   root.dataset.theme = theme;
 
   // The header has yet to parse. Keep Menu usable even if the view module stalls.
-  const menu = () => doc.querySelector('.site-nav-toggle');
-  const close = () => menu()?.setAttribute('aria-expanded', 'false');
+  const toggles = '.site-nav-toggle, .site-display-toggle';
+  const expanded = () => doc.querySelector('.site-header [aria-expanded="true"]');
+  const close = () => expanded()?.setAttribute('aria-expanded', 'false');
   doc.addEventListener('click', (event) => {
-    const button = event.target.closest('.site-nav-toggle');
-    if (button) button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
-    else if (event.target.closest('.site-nav a')) close();
+    const button = event.target.closest(toggles);
+    if (button) button.setAttribute('aria-expanded', String(button !== expanded()));
+    else if (!event.target.closest('.display-options')) close();
+  });
+  doc.addEventListener('focusin', (event) => {
+    if (!event.target.closest('.site-header')) close();
   });
   doc.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !event.target.closest('.site-header')) return;
-    const button = menu();
-    if (button?.getAttribute('aria-expanded') === 'true') {
+    const button = expanded();
+    if (button) {
       close();
       button.focus();
     }
   });
-  window.matchMedia?.('(min-width: 40.0625rem)').addEventListener?.('change', (event) => {
-    if (event.matches) close();
-  });
-  root.dataset.navReady = 'true';
+  // Capture focus before the new layout can hide a button or navigation link.
+  const layout = window.matchMedia?.('(max-width: 56rem)');
+  if (layout?.addEventListener) {
+    const applyLayout = compact => { root.dataset.navReady = compact ? 'compact' : 'wide'; };
+    layout.addEventListener('change', ({ matches }) => {
+      const active = doc.activeElement;
+      close();
+      applyLayout(matches);
+      if (!active?.closest('.site-header') || active.getClientRects().length) return;
+      const wideTarget = root.dataset.controlsReady ? '.site-display-toggle' : '.site-nav a';
+      doc.querySelector(matches ? '.site-nav-toggle' : wideTarget).focus();
+    });
+    applyLayout(layout.matches);
+  }
 }

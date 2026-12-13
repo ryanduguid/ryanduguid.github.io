@@ -6,7 +6,9 @@ Source: https://duguid.com.au/evidence/
 
 # Evidence behind the tools
 
-Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.
+Check the records behind each tool, from its published release to the tests you can reproduce. Each result covers only the version and inputs shown.
+
+Verify a release Inspect a source Reproduce a result
 
 Last reviewed 13 December 2026.
 
@@ -215,6 +217,9 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 
 ## Links
 
+- Verify a release: https://duguid.com.au/evidence/#packages-releases-and-repositories
+- Inspect a source: https://duguid.com.au/evidence/#sources-and-review-dates
+- Reproduce a result: https://duguid.com.au/evidence/#results-you-can-check
 - repository README: https://github.com/ryanduguid/australian-accounting#readme
 - Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - record and limits: https://github.com/ryanduguid/australian-accounting/blob/main/packages/div7a-loan-review/docs/ato-calculator-comparison-2026-10-07.md

@@ -31,9 +31,9 @@ The pass treats each page as a reviewer's working file: content first, one
 metadata line per item, the answer before its explanation and crimson only
 where something needs action. Its rules:
 
-- The homepage routes readers and demonstrates no tool. After the hero and the
-  cash case, one router offers 3 routes, then one register lists the 3 latest
-  tool releases. The Coal LSL calculator and its scripts stay on the calculator page.
+- The homepage links directly to common tasks and shows the cash case.
+  The 3 routes and latest releases follow. The Coal LSL calculator and its
+  scripts stay on the calculator page.
 - A tool page opens with a one-sentence lead and one metadata line from
   `_includes/tool-meta.html`: the current release and its date (or, for the
   Coal LSL calculator, its source revision), the repository and the page's
@@ -346,7 +346,18 @@ Motion communicates feedback and location only.
 
 ### Header
 
-At the default desktop text size, the header is sticky, one line and at most 72px tall. It reflows when enlarged text or a narrow viewport needs more room. Up to 40rem it is not sticky, so its 2 or 3 rows scroll away with the page. Ryan Duguid appears as a text identity at left. The primary navigation begins with the `Light / Dark` colour theme switch immediately to the left of Tools, Questions, Rates, Evidence and About. The Human and Machine view switch sits at the right end of the header at every width; both switches share the same square control shape, thin strong rule, fixed 12px type, 44px option height and stamp-wash selection fill. The header uses paper transparency only if contrast remains solid; no blur or glass treatment is allowed.
+On wide screens the sticky header fits on one line at the default text size.
+Ryan Duguid appears at left, followed by Tools, Questions, Rates, Evidence,
+About and Display. Display groups the colour theme and Human or Machine view.
+Up to 56rem, Menu opens both the navigation and the display controls. At those
+widths the header scrolls with the page. Keep each control at least 44px tall.
+
+Escape returns focus to the trigger. Leaving the header or crossing the layout
+breakpoint closes the open panel. Machine view keeps the controls in reach.
+Returning to Human view restores the reading position and focuses the trigger.
+With JavaScript off, all navigation links remain available. The 5 primary
+links use an explicit zero tab index so WebKit keeps them in document order
+between Menu and the display controls when tabbing.
 
 ### Footer
 
@@ -400,37 +411,31 @@ Mono labels and rules bind those parts without turning them into rounded cards. 
 
 ## Homepage architecture
 
-The homepage routes readers to the work; it demonstrates no tool and does not
-use scroll snapping.
+The homepage gives readers direct access to the tools and an interactive
+example of the work.
 
 ### Hero and cash case
 
-The hero states 'Tools for Australian accountants' with one
-supporting line, one action ('Explore the cash flow example'), the byline and
-the review date. The cash case follows: 'Compare profit with cash flow' with the
-interactive inline SVG daily cash chart (5 reconciled delay scenarios from `0` to
-`60` days), which sits beside it on wide screens (`0.92fr` / `1.08fr`, aligned
-from row 2 beside the summary) and below it on mobile. The `"Choose a route"` columns give the route
-links wider room (`0.55fr` / `0.85fr` / `1.15fr`), the `"Contributions to other
-projects"` band shares that ruled register grammar, `"Try each tool with fictional
-data first"` opens with a top datum rule matching `Latest tool releases`, and
-release rows align titles and dates in a 2-column grid (collapsing below `30rem`).
-Site-wide polish on 27 November 2026 also themes browser form controls (`caret-color`,
-`accent-color`), animates link hover fills alongside link colour and applies
-`tabular-nums` to date stamps and fact lists.
-About states that the site is a personal open source index, not a
-practice, and does not accept professional engagements; the hero does not
-repeat it.
+'Tools for Australian accountants' introduces the collection, how to use it
+and where calculator inputs stay. Browse all tools and View rates lead to the
+2 directories. The next 4 links open business calculators, GST, depreciation
+and the BAS pack. Keep the byline and review date together.
+
+'When profit hides a cash shortfall' sits above its cash chart, beside the
+introduction on wide screens and below it on small screens. The inline SVG
+compares 5 reconciled receipt delays from 0 to 60 days. Its text alternative,
+balances and paths follow the selected delay, including after Back. The
+workbook opens at 45 days. Label that link with its starting delay. Chart
+notes and source data stay available in a native disclosure.
 
 ### Choose a route
 
-One router offers 3 reader routes, each a heading, one sentence and its links:
+Give each of the 3 routes a heading, one sentence and its links.
 
-- 'Check a pack or calculate': Ozzit, Monthly Close Controls, the Coal LSL
-  calculator, the manager review gate evaluation and all tools by task.
-- 'Answer a tax or payroll question': the 100 accounting questions and the rate
-  tables.
-- 'Review my work': About and Evidence.
+- 'Check a pack or calculate' covers business and personal calculations,
+  depreciation, Excel, month-end close, Coal LSL and BAS pack review.
+- 'Answer a tax or payroll question' covers the 100 accounting questions and rate tables.
+- 'Review my work' leads to About and Evidence.
 
 One label maps to one intent.
 
@@ -464,14 +469,26 @@ About, Evidence, tool guides, evaluation packs and rate pages share one article 
 
 On mobile, the contents rail becomes a compact in-flow index. No body copy falls below 16px, except the footer disclaimer line, which uses `--text-caption` (13 to 14px) as a dated exception of 4 November 2026. Lines do not exceed the viewport. Shared head and footer delivery chrome may evolve across styled pages; rate main text, evidence facts and structured data remain untouched.
 
+### Search and results
+
+Place search before the supporting notes on directory pages. With JavaScript
+off, category links and the complete calculator list remain usable. With it,
+the calculator directory restores its filter and matching categories on Back.
+Keep searches local to the history entry. Never save calculator inputs there.
+
+On calculator forms keep Calculate and the result together. Put sharing and
+export after the figures. Keep the calculation basis, limits and sources
+within reach. A rate entry groups the value, period, scope, source check,
+primary link and CSV. A single source check needs only one date.
+
 ## Copy standard
 
 Every changed visible sentence must pass these 5 principles:
 
 1. One reading pass. A visitor can finish the claim without rereading it.
 2. Pain first. Name the incomplete pack, late contribution, unbalanced trial balance or unsupported AI answer before the solution.
-3. One ask per screen. The hero opens the cash flow case; the 3 routes and the release register follow.
-4. One viewport, one thought. Hero identifies; each route explains one action; catalogue indexes.
+3. Name the destination. Distinguish a sample, a download and a local installation.
+4. Put the answer or next step first. Keep the conditions and primary source close to it.
 5. Visualise in the line. Prefer `READY is not sign-off` and `fund receipt within seven business days` to abstract quality claims.
 
 Banned visible language includes: revolutionise, seamless, cutting-edge, leverage, unlock, delves, landscape, tapestry, in today's fast-paced, decorative AI-powered language, generic `Get started`, emojis, em dashes and en dashes.
@@ -545,6 +562,11 @@ Division 7A refusal. Grammar edits must preserve their meaning.
 Canonical routes, `#adopt`, `/evidence/`, sitemap coverage, robots policy, calculator arithmetic, evaluation fixtures and supported install commands remain unchanged. The retired `/engage/` path and `#engage` hash resolve quietly to the homepage.
 
 ## GEO and crawler policy
+
+Make answers useful when read in isolation. Name the subject, period, scope
+and units. Link the source beside the claim. Keep the visible answer, page
+text, structured data and machine index consistent. A change to a page's
+layout or wording never renews a source check.
 
 GEO here means truthful answerability, explicit entity context and nearby
 evidence. It does not mean keyword stuffing or a Google ranking campaign.
