@@ -61,8 +61,8 @@ function renderResult(output, result) {
   const rows = span('result-rows');
   result.rows.forEach(([label, value], index) => {
     const row = span(index === result.principal ? 'result-row result-row--principal' : 'result-row');
-    // A figure that reads as a phrase sits under its label.
-    if (/\s/.test(value)) row.classList.add('result-row--stacked');
+    // Keep long figures and phrases on a line of their own.
+    if (/\s/.test(value) || value.length > 12) row.classList.add('result-row--stacked');
     const figure = document.createElement('strong');
     figure.textContent = value;
     row.append(span('result-label', label), span('visually-hidden', ':'), ' ', figure, span('visually-hidden', '.'));
@@ -404,7 +404,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           yearButtons.push(btn);
           yearGroup.append(btn);
         }
-        actionsRow.append(yearGroup);
+        form.querySelector('legend').after(yearGroup);
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
@@ -522,12 +522,13 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
         });
         importLabel.append(importInput);
-        actionsRow.append(shareBtn, exportBtn, importLabel);
+        form.querySelector('legend').after(importLabel);
+        actionsRow.append(shareBtn, exportBtn);
       }
 
-      if (actionsRow.childElementCount > 0) {
+      if (actionsRow.childElementCount > 0 || yearButtons.length) {
         utilityBar.append(actionsRow, statusEl);
-        output.before(utilityBar);
+        output.after(utilityBar);
       }
 
       // Deterministic initialisation precedence:

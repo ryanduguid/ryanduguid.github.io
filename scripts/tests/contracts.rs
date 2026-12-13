@@ -1419,7 +1419,7 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "homepage primary action",
-            "Explore the cash flow example",
+            "Browse all tools",
             "Browse every tool",
             "index.html: homepage actions are",
         ),

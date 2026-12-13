@@ -50,7 +50,7 @@ test('task shortcuts work with keyboard and touch', async ({ page }, testInfo) =
   else await excel.click();
   await expect(page).toHaveURL(/\/tools\/ozzit\/$/);
   await page.goBack();
-  await expect(page.getByRole('navigation', { name: 'Start with what you came to do' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Try a worked example' })).toBeVisible();
 });
 
 for (const width of [320, 390]) {

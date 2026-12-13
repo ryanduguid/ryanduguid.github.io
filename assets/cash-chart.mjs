@@ -335,10 +335,16 @@ function initCashChart(root) {
   if (els.receiptSr) els.receiptSr.hidden = false;
   els.controls.hidden = false;
 
-  const initialChecked = els.controls.querySelector('input:checked');
-  if (initialChecked instanceof HTMLInputElement && initialChecked.value in SCENARIOS && initialChecked.value !== '45') {
-    applyChartScenario(root, els, /** @type {DelayKey} */ (initialChecked.value), false);
-  }
+  const syncSelection = () => {
+    const selected = els.controls.querySelector('input:checked');
+    if (selected instanceof HTMLInputElement && Object.hasOwn(SCENARIOS, selected.value)) {
+      applyChartScenario(root, els, /** @type {DelayKey} */ (selected.value), false);
+      if (els.status) els.status.textContent = '';
+    }
+  };
+  syncSelection();
+  // Form state may be restored after pageshow, including the original 45-day choice.
+  window.addEventListener('pageshow', () => setTimeout(syncSelection, 0));
   els.controls.addEventListener('change', event => {
     const target = event.target;
     if (target instanceof HTMLInputElement && target.value in SCENARIOS) {

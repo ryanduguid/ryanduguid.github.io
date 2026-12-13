@@ -54,7 +54,7 @@ class MockCircle extends MockNode {}
 class MockText extends MockNode {}
 
 async function withDom(run) {
-  const keys = ['document', 'HTMLElement', 'HTMLInputElement', 'SVGPathElement', 'SVGLineElement', 'SVGCircleElement', 'SVGTextElement'];
+  const keys = ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'SVGPathElement', 'SVGLineElement', 'SVGCircleElement', 'SVGTextElement'];
   const saved = Object.fromEntries(keys.map((key) => [key, globalThis[key]]));
   const restore = () => {
     for (const key of keys) {
@@ -106,6 +106,11 @@ function buildChartRoot(initialDelay, { includeOptional = true } = {}) {
 
 test('initCashChart handles missing nodes, initial delay restore, scenario changes and ignores unknown values', async () => {
   await withDom(async () => {
+    const restore = [];
+    globalThis.window = { addEventListener(name, fn) {
+      assert.equal(name, 'pageshow');
+      restore.push(fn);
+    } };
     globalThis.HTMLElement = MockHtml;
     globalThis.HTMLInputElement = MockInput;
     globalThis.SVGPathElement = MockPath;
@@ -142,6 +147,16 @@ test('initCashChart handles missing nodes, initial delay restore, scenario chang
     change({ target: new MockInput('invalid') });
     change({ target: {} });
     assert.match(first.nodes['[data-cash-receipt-sr]'].textContent, /29 Oct/);
+
+    // Browsers can restore the form after dispatching pageshow.
+    for (const [delay, scenario] of Object.entries(SCENARIOS)) {
+      restore[0]();
+      first.nodes['[data-cash-controls]'].checkedInput = new MockInput(delay);
+      await new Promise(resolve => setTimeout(resolve, 0));
+      assert.equal(first.nodes['[data-cash-min-value]'].textContent, scenario.lowDisplay);
+      assert.equal(first.nodes['[data-cash-status]'].textContent, '');
+      assert.ok(first.nodes['[data-cash-svg-desc]'].textContent.includes(scenario.lowDisplay));
+    }
 
     const secondChange = second.nodes['[data-cash-controls]'].listeners.get('change');
     secondChange({ target: new MockInput('45') });

@@ -49,21 +49,21 @@ test('Menu works as the header parses, before the view module runs', async () =>
   let focused = false;
   const doc = {
     addEventListener(type, fn) { events[type] = fn; },
-    querySelector(selector) { return selector === '.site-nav-toggle' ? button : null; },
+    querySelector(selector) { return selector === '.site-header [aria-expanded="true"]' && expanded === 'true' ? button : null; },
   };
   const win = { matchMedia: () => ({ addEventListener(type, fn) { events[type] = fn; } }) };
   const root = await bootWithDoc(stored(null), doc, win);
   assert.equal(root.navReady, 'true');
   events.change({ matches: true });
   button = {
-    closest: (selector) => selector === '.site-nav-toggle' || selector === '.site-header' ? button : null,
+    closest: (selector) => selector === '.site-nav-toggle, .site-display-toggle' || selector === '.site-header' ? button : null,
     getAttribute: () => expanded,
     setAttribute(name, value) { assert.equal(name, 'aria-expanded'); expanded = value; },
     focus() { focused = true; },
   };
   const link = { closest: (selector) => selector === '.site-nav a' || selector === '.site-header' ? link : null };
   events.click({ target: button });
-  events.change({ matches: false });
+  events.focusin({ target: link });
   events.keydown({ target: link, key: 'Enter' });
   assert.equal(expanded, 'true');
   events.keydown({ target: link, key: 'Escape' });
@@ -79,8 +79,16 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: button });
   assert.equal(expanded, 'false');
   events.click({ target: button });
-  events.click({ target: { closest: () => null } });
+  const controls = { closest: selector => selector === '.display-options' };
+  events.click({ target: controls });
   assert.equal(expanded, 'true');
+  const outside = { closest: () => null };
+  events.focusin({ target: outside });
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
+  events.click({ target: outside });
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
   events.change({ matches: true });
   assert.equal(expanded, 'false');
 });
