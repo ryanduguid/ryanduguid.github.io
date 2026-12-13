@@ -50,22 +50,38 @@
     <section class="home-hero site-shell" aria-labelledby="home-title">
       <div class="home-hero__copy">
         <h1 id="home-title">Tools for Australian accountants</h1>
-        <p class="home-hero__summary short-answer">Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.</p>
+        <p class="home-hero__summary short-answer">Free calculators, ATO rate tables and open source review tools. No sign-up. Calculator inputs stay in your browser.</p>
         <nav class="home-hero__actions" aria-label="Homepage actions">
-          <a class="button" href="/examples/profit-vs-cash-flow/">Explore the cash flow example</a>
+          <a class="button" href="/tools/">Browse all tools</a>
+          <a href="/rates/">View rates</a>
+        </nav>
+        <nav class="home-shortcuts" aria-label="Common tasks">
+          <a href="/tools/business-calculators/">Business calculators <small>{{ site.data.calculator_cases | size }} tools</small></a>
+          <a href="/tools/business-calculators/gst/">Calculate GST</a>
+          <a href="/tools/depreciation-rates/">Find an asset <small>7,430 entries</small></a>
           <a href="/tools/workpaper-review-gate/">Check a BAS pack</a>
         </nav>
         <p class="home-hero__note">Built by Ryan Duguid, a senior accountant in Newcastle, NSW.</p>
-        <p class="page-meta">Last reviewed 10 December 2026.</p>
+        <p class="page-meta">Last reviewed 13 December 2026.</p>
       </div>
       <section class="home-case" aria-labelledby="cash-case-title">
         <div>
-          <h2 id="cash-case-title">Compare profit with cash flow</h2>
-          <p>Lumbridge Services is a fictional Newcastle maintenance business. Delay one customer receipt by up to 60 days and inspect the cash gap in its forecast. The quarter’s profit before tax stays the same.</p>
+          <h2 id="cash-case-title">When profit hides a cash shortfall</h2>
+          <p>Change the receipt delay for Lumbridge Services, a fictional Newcastle business. Watch the lowest cash balance change whilst profit stays fixed.</p>
         </div>
         <figure class="case-preview">
 {% include cash-chart.html %}
-          <figcaption>Daily closing cash, Oct to Dec 2026 (AUD; intraday not measured), fictional Lumbridge Services. Thin line: the receipt paid on time. Dashed $15,000 buffer; red below $0. Delaying one $44,000 receipt leaves the $35,957.55 profit before tax and $67,320 close unchanged. <a href="/assets/examples/lumbridge/sensitivity.json">Source data</a>.</figcaption>
+          <figcaption>
+            <div class="case-key">
+              <span>Daily closing cash · AUD</span>
+              <a href="/examples/profit-vs-cash-flow/">Open the 45-day example</a>
+            </div>
+            <details class="case-notes">
+              <summary>Chart notes and source data</summary>
+              <p>October to December 2026. The thin line shows cash with the receipt paid on time. The dashed line marks the $15,000 buffer. Red shows days below $0. The chart excludes intraday movements.</p>
+              <p>Delaying one $44,000 receipt by up to 60 days leaves profit before tax at $35,957.55 and closing cash at $67,320. <a href="/assets/examples/lumbridge/sensitivity.json">Source data</a>.</p>
+            </details>
+          </figcaption>
         </figure>
       </section>
       <dl class="home-stats" aria-label="Verified toolkit figures">
@@ -79,7 +95,7 @@
 
     <section class="home-tool-preview site-shell" aria-labelledby="preview-title">
       <header>
-        <p class="section-eyebrow"><span class="section-eyebrow__num">01</span> · Choose a route</p>
+        <p class="section-eyebrow"><span class="section-eyebrow__num">01</span> · Tools and evidence</p>
         <h2 id="preview-title">Choose a route</h2>
       </header>
       <nav class="home-tool-preview__list" aria-label="Starting routes">
@@ -94,7 +110,6 @@
             <li><a href="/tools/monthly-close-controls/">Review a month-end close</a></li>
             <li><a href="/tools/coal-lsl-levy/">Calculate a Coal LSL levy</a></li>
             <li><a href="/tools/workpaper-review-gate/">Check a BAS pack before manager review</a></li>
-            <li><a href="/tools/">All tools by accounting task</a></li>
           </ul>
         </div>
         <div class="home-tool-preview__entry">
@@ -147,9 +162,9 @@
       <div class="home-register__list">
         <h3 class="latest-releases__title" id="latest-releases-title">Latest tool releases</h3>
         <ul class="latest-releases" aria-labelledby="latest-releases-title">
-            <li><a href="/tools/subcontractor-ledgers/">Subcontractor ledger skills for construction and mining v0.12.0</a> <time datetime="2026-12-11">11 December 2026</time></li>
-            <li><a href="/tools/ozzit/">Ozzit v3.12.0</a> <time datetime="2026-12-10">10 December 2026</time></li>
-            <li><a href="/tools/monthly-close-controls/">Monthly Close Controls v1.5.1</a> <time datetime="2026-12-10">10 December 2026</time></li>
+            <li><a href="/tools/workpaper-review-gate/">Workpaper Review Gate v1.3.1</a> <time datetime="2026-12-12">12 December 2026</time></li>
+            <li><a href="/tools/ozzit/">Ozzit v3.13.0</a> <time datetime="2026-12-12">12 December 2026</time></li>
+            <li><a href="/tools/monthly-close-controls/">Monthly Close Controls v1.6.1</a> <time datetime="2026-12-12">12 December 2026</time></li>
         </ul>
       </div>
       <div class="home-band home-ladder">
@@ -196,7 +211,7 @@
         "description": "Ryan Duguid’s 133 free Australian tax and business calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit and open source tools.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-22",
-        "dateModified": "2026-12-10",
+        "dateModified": "2026-12-13",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "about": { "@id": "https://duguid.com.au/about/#person" },

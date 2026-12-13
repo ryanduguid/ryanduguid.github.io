@@ -1,4 +1,4 @@
-# Steel effective life: 15 years, Scaffolding
+# Scaffolding: Steel, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/steel/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hirin
 
 ‘Scaffolding: Steel’, for an asset used in Rental and hiring services (except real estate), has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2015.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -46,7 +46,7 @@ Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Steel (Silos and bins used for storing dry grain) | Beef cattle feedlots | 20 years | 5.00% | 10.00%
-Steel (Floors …) | Pig farming | 5 years | 20.00% | 40.00%
+Steel (Floors (suspended types)) | Pig farming | 5 years | 20.00% | 40.00%
 Steel (Other) | Oil and fat manufacturing | 20 years | 5.00% | 10.00%
 Steel (Grain mill product manufacturing) | Grain mill product manufacturing | 40 years | 2.50% | 5.00%
 Steel (Cereal and pasta product manufacturing) | Cereal and pasta product manufacturing | 30 years | 3.33% | 6.67%
@@ -77,7 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Aluminium (Scaffolding): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/scaffolding-aluminium/
 - Fibreglass (Scaffolding): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/scaffolding-fibreglass/
 - Steel (Silos and bins used for storing dry grain): https://duguid.com.au/tools/depreciation-rates/industry/beef-cattle-feedlots/steel/
-- Steel (Floors …): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/steel/
+- Steel (Floors (suspended types)): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/steel/
 - Steel (Other): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-fat-manufacturing/steel/
 - Steel (Grain mill product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/grain-mill-product-manufacturing/steel/
 - Steel (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/steel/

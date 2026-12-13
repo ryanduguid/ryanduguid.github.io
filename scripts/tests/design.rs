@@ -607,15 +607,15 @@ fn design_contracts_text_mutations() {
         (
             "Tools browse link drift",
             "index.html",
-            "href=\"/tools/\">All tools by accounting task",
-            "href=\"/missing-tools/\">All tools by accounting task",
+            "href=\"/tools/\">Browse all tools",
+            "href=\"/missing-tools/\">Browse all tools",
             "index.html: expected exactly one /tools/ homepage action",
         ),
         (
             "third hero action returns",
             "index.html",
-            "<a class=\"button\" href=\"/examples/profit-vs-cash-flow/\">Explore the cash flow example</a>",
-            "<a class=\"button\" href=\"/examples/profit-vs-cash-flow/\">Explore the cash flow example</a><a href=\"/evaluate/\">Evaluations</a>",
+            "<a class=\"button\" href=\"/tools/\">Browse all tools</a>",
+            "<a class=\"button\" href=\"/tools/\">Browse all tools</a><a href=\"/evaluate/\">Evaluations</a>",
             "index.html: expected exactly 2 actions in home-hero__actions",
         ),
         (

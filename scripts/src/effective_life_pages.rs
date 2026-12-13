@@ -22,7 +22,7 @@ mod site;
 mod unique;
 
 pub use command::{Build, LLMS_REL, SITEMAP_REL, files, run};
-pub use head::{CARD as SOCIAL_CARD, DANGLING_WORDS, SYMBOLS, TITLE_MAX};
+pub use head::{CARD as SOCIAL_CARD, DANGLING_WORDS, SYMBOLS, TITLE_WARN};
 use load::{Data, Group, Table};
 use map::AddressMap;
 pub use notes::guide_terms;
@@ -225,4 +225,132 @@ pub fn render(site: &site::Site, page: &Page) -> String {
         Kind::Group => group::render(site, page.group),
         Kind::Asset(entry) => asset::render(site, (page.group, entry)),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::asset::{DESCRIPTION_MAX, description_from_title};
+    use super::head::cut;
+    use super::load::{Data, Entry, Group, Source, Table};
+    use super::site::Site;
+    use super::{Kind, plan};
+    use crate::effective_life::Life;
+
+    #[test]
+    fn description_from_title_stays_within_limit_across_all_branches() {
+        let entry = Entry {
+            path: vec!["Pumps".to_owned()],
+            life: Some(Life {
+                years: "10".to_owned(),
+                months: 120,
+            }),
+            flags: String::new(),
+            last_updated: Some("2025-07-01".to_owned()),
+        };
+        let short = description_from_title("Pumps, effective life: 10 years", &entry);
+        assert_eq!(short.len(), 1);
+        assert!(short[0].contains("Updated 1 July 2025."));
+        assert!(short[0].chars().count() <= DESCRIPTION_MAX);
+
+        let medium_title = format!(
+            "{}, effective life: 10 years",
+            "Industrial pumps ".repeat(3)
+        );
+        for description in description_from_title(&medium_title, &entry) {
+            assert!(description.contains("Updated 1 July 2025."));
+            assert!(description.chars().count() <= DESCRIPTION_MAX);
+        }
+
+        let long_title = format!(
+            "{}, effective life: 10 years (manufacturing)",
+            "Very long statutory asset title".repeat(6)
+        );
+        let long = description_from_title(&long_title, &entry);
+        assert_eq!(long.len(), 4);
+        assert!(long[0].starts_with("Pumps, effective life"));
+        for description in &long {
+            assert!(description.chars().count() <= DESCRIPTION_MAX);
+            assert_eq!(description.matches("effective life: 10 years").count(), 1);
+            assert!(description.contains("Prime cost"));
+            assert!(description.contains("diminishing value"));
+            assert!(description.contains("Updated 1 July 2025."));
+        }
+        assert!(long[3].contains("(manufacturing)"));
+        let mut pump = entry;
+        pump.path = vec!["Single or multi product gasoline and diesoline pumps (incorporating meters and electronic circuitry)".to_owned()];
+        let candidates = description_from_title(pump.text(), &pump);
+        assert!(
+            candidates
+                .iter()
+                .any(|text| text.contains("pumps, effective life"))
+        );
+        pump.path = vec!["(no label)".to_owned()];
+        assert_eq!(description_from_title(&long_title, &pump).len(), 3);
+    }
+
+    #[test]
+    fn cut_preserves_existing_ellipsis() {
+        assert_eq!(cut("alpha\u{2026} beta gamma", 8), "alpha\u{2026}");
+    }
+
+    fn short_title_fixture() -> Data {
+        Data {
+            source: Source {
+                title: "Income Tax (Effective Life of Depreciating Assets) Determination 2025"
+                    .to_owned(),
+                register_id: "F2025L00741".to_owned(),
+                registered: "2025-07-01".to_owned(),
+                url: "https://www.legislation.gov.au/F2025L00741/latest/text".to_owned(),
+                read: "2025-07-01".to_owned(),
+                attribution: "ATO".to_owned(),
+                licence_url: "https://creativecommons.org/licenses/by/4.0/".to_owned(),
+            },
+            groups: vec![Group {
+                table: Table::B,
+                heading: "X".to_owned(),
+                parent: "X".to_owned(),
+                anzsic: None,
+                note: None,
+                general: false,
+                top: None,
+                entries: vec![Entry {
+                    path: vec!["X".to_owned()],
+                    life: Some(Life {
+                        years: "5".to_owned(),
+                        months: 60,
+                    }),
+                    flags: String::new(),
+                    last_updated: None,
+                }],
+            }],
+        }
+    }
+
+    #[test]
+    fn redundant_heading_remains_available_to_distinguish_rows() {
+        let data = short_title_fixture();
+        let group = &data.groups[0];
+        let entry = &group.entries[0];
+        let life = entry.life.as_ref().unwrap();
+        assert!(super::asset::h1_candidates(group, entry).contains(&"X: X (Table B)".to_owned()));
+        assert!(
+            super::asset::title_candidates(group, entry, life)
+                .contains(&"X: X, effective life: 5 years (Table B)".to_owned())
+        );
+    }
+
+    #[test]
+    fn short_titles_include_register_id() {
+        let data = short_title_fixture();
+        let plan = plan(&data).expect("plan builds");
+        let asset_url = plan
+            .pages
+            .iter()
+            .find(|page| matches!(page.kind, Kind::Asset(_)))
+            .expect("asset page exists")
+            .url
+            .clone();
+        let site = Site::new(&data, &plan).expect("site builds");
+        assert!(site.head(&asset_url).title.contains("(F2025L00741)"));
+    }
 }

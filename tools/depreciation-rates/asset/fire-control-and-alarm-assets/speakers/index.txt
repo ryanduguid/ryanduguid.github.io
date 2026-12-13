@@ -1,4 +1,4 @@
-# Speakers effective life: 12 years, Table B
+# Emergency warning and intercommunication systems: Speakers, effective life: 12 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-alarm-assets/speakers/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/fire-control-and-al
 
 ‘Emergency warning and intercommunication systems: Speakers’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 12 years (F2025L01097), last reviewed and determined on 1 July 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,7 +49,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Speakers (Post production sound assets) | Motion picture and video activities | 7 years | 14.29% | 28.57%
 Speakers (Screening theatre assets) | Motion picture and video activities | 10 years | 10.00% | 20.00%
 Speakers (Sound recording assets) | Motion picture and video activities | 5 years | 20.00% | 40.00%
-Speakers (Emergency warning and intercommunication systems …) | Residential property operators | 12 years | 8.33% | 16.67%
+Speakers (Emergency warning and intercommunication systems (EWIS)) | Residential property operators | 12 years | 8.33% | 16.67%
 
 ## Work out a deduction
 
@@ -73,7 +73,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Speakers (Post production sound assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/post-production-sound-assets-speakers/
 - Speakers (Screening theatre assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/screening-theatre-assets-speakers/
 - Speakers (Sound recording assets): https://duguid.com.au/tools/depreciation-rates/industry/motion-picture-and-video-activities/sound-recording-assets-speakers/
-- Speakers (Emergency warning and intercommunication systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/speakers/
+- Speakers (Emergency warning and intercommunication systems (EWIS)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/speakers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,14 +1,14 @@
-# Fixed effective life: 15 years, Roll formers …
+# Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit): Fixed, effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/fixed/
 
-> Roll formers …: Fixed: effective life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2012 (Table A, 2025).
+> Fixed: effective life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2012 (Table A, 2025).
 
-# Roll formers …: Fixed
+# Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit): Fixed
 
 ‘Roll formers …: Fixed’, for an asset used in Steel coil roll forming, slitting and blanking and sheet metal forming, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -39,7 +39,7 @@ Other rows under Roll formers (incorporating entry guides, fixed and height adju
 
 Row | Life | Prime cost | Diminishing value
 Fixed (this page) | 15 years | 6.67% | 13.33%
-Mobile (Roll formers …) | 10 years | 10.00% | 20.00%
+Mobile (Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit)) | 10 years | 10.00% | 20.00%
 
 ## Similarly named rows
 
@@ -52,7 +52,7 @@ Fixed (Gas leakage monitors) | Industrial gas manufacturing | 10 years | 10.00% 
 Fixed (Basic organic chemical manufacturing) | Basic organic chemical manufacturing | 10 years | 10.00% | 20.00%
 Fixed (Basic inorganic chemical manufacturing) | Basic inorganic chemical manufacturing | 10 years | 10.00% | 20.00%
 Fixed (weighbridges) | Motor vehicle manufacturing | 20 years | 5.00% | 10.00%
-Fixed (Trommels …) | Waste remediation and materials recovery services | 7 years | 14.29% | 28.57%
+Fixed (Trommels (incorporating wheels, motors and gearboxes)) | Waste remediation and materials recovery services | 7 years | 14.29% | 28.57%
 Fixed (Cranes) | Water transport and support services | 25 years | 4.00% | 8.00%
 Fixed (excluding ducting and vents) | Residential property operators | 15 years | 6.67% | 13.33%
 Fixed (Ventilators) | Hospitals | 7 years | 14.29% | 28.57%
@@ -74,12 +74,12 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/fixed/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Mobile (Roll formers …): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/mobile/
+- Mobile (Roll formers (incorporating entry guides, fixed and height adjustable pinch rollers, drive motor and gearboxes, base and power supply unit)): https://duguid.com.au/tools/depreciation-rates/industry/steel-coil-roll-forming-slitting-and/mobile/
 - Fixed (Gas leakage monitors): https://duguid.com.au/tools/depreciation-rates/industry/industrial-gas-manufacturing/fixed/
 - Fixed (Basic organic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-organic-chemical-manufacturing/fixed/
 - Fixed (Basic inorganic chemical manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/basic-inorganic-chemical-manufacturing/fixed/
 - Fixed (weighbridges): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-manufacturing/fixed/
-- Fixed (Trommels …): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/fixed/
+- Fixed (Trommels (incorporating wheels, motors and gearboxes)): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/fixed/
 - Fixed (Cranes): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fixed/
 - Fixed (excluding ducting and vents): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fixed/
 - Fixed (Ventilators): https://duguid.com.au/tools/depreciation-rates/industry/hospitals/fixed/

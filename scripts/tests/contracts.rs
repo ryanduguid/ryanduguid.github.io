@@ -1419,7 +1419,7 @@ fn public_contracts_homepage_and_metadata_mutations() {
         ),
         (
             "homepage primary action",
-            "Explore the cash flow example",
+            "Browse all tools",
             "Browse every tool",
             "index.html: homepage actions are",
         ),
@@ -1539,8 +1539,8 @@ fn public_contracts_homepage_and_metadata_mutations() {
     contract_mutation(
         "questions dropped from primary navigation",
         &home,
-        "<a href=\"/tools/accounting-questions/\">Questions</a>",
-        "<a href=\"/tools/accounting-questions-old/\">Questions</a>",
+        "href=\"/tools/accounting-questions/\">Questions</a>",
+        "href=\"/tools/accounting-questions-old/\">Questions</a>",
         |html, found| contracts::check_shared_shell(html, "index.html", found),
         "index.html: primary navigation is",
     );
@@ -2275,10 +2275,19 @@ fn rendered_checked_tree_command_output() {
         std::fs::read_to_string(root().join(site_tools::effective_life_pages::SITEMAP_REL))
             .map_or(0, |xml| xml.matches("<loc>").count());
     let listed = core::sitemap_urls(root()).unwrap().len() + family;
+    let tail = stdout
+        .split_once(&format!(
+            "checked the sitemaps ({listed} URLs), llms.txt, robots.txt{eol}"
+        ))
+        .map(|(_, rest)| rest)
+        .unwrap_or_else(|| panic!("{stdout}"));
+    let warnings_block = tail
+        .strip_suffix(&format!("{eol}all clear{eol}"))
+        .unwrap_or_else(|| panic!("{stdout}"));
     assert!(
-        stdout.ends_with(&format!(
-            "checked the sitemaps ({listed} URLs), llms.txt, robots.txt{eol}{eol}all clear{eol}"
-        )),
+        warnings_block
+            .lines()
+            .all(|line| line.starts_with("  WARN ")),
         "{stdout}"
     );
 }

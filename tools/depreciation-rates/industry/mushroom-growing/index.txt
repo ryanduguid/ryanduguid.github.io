@@ -1,4 +1,4 @@
-# Mushroom growing effective lives and depreciation rates
+# Mushroom growing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing
 
 21 effective lives in Table A of the Commissioner’s 2025 effective life determination for Mushroom growing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -37,7 +37,7 @@ Slicing machines | 5 years | 20.00% | 40.00% | 1 July 2008
 Spawning machines (including supplement machines) | 12 years | 8.33% | 16.67% | 1 July 2008
 Trolleys (Mushroom growing) | 10 years | 10.00% | 20.00% | 1 July 2008
 Asset group · Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting, roofs and walls): | | | |
-Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting, roofs and walls): / Growing (Tunnels/rooms …) | 15 years | 6.67% | 13.33% | 1 July 2008
+Growing (Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting, roofs and walls)) | 15 years | 6.67% | 13.33% | 1 July 2008
 Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting, roofs and walls): / Peak heat and spawn running | 10 years | 10.00% | 20.00% | 1 July 2008
 Vacuum coolers | 10 years | 10.00% | 20.00% | 1 July 2008
 Weighing machines (Mushroom growing) | 10 years | 10.00% | 20.00% | 1 July 2008
@@ -70,7 +70,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Slicing machines: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/slicing-machines/
 - Spawning machines (including supplement machines): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/spawning-machines/
 - Trolleys (Mushroom growing): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/trolleys/
-- Growing (Tunnels/rooms …): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/growing/
+- Growing (Tunnels/rooms (incorporating doors, floors, drains, frames, insulation, lighting, roofs and walls)): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/growing/
 - Peak heat and spawn running: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/peak-heat-and-spawn-running/
 - Vacuum coolers: https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/vacuum-coolers/
 - Weighing machines (Mushroom growing): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/weighing-machines/

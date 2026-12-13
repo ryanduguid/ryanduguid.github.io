@@ -1,4 +1,4 @@
-# Aluminium effective life: 20 years, Water mains
+# Water mains: Aluminium, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/aluminium/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-fore
 
 ‘Water mains: Aluminium’, for an asset used in AGRICULTURE, FORESTRY AND FISHING, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2008.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -49,7 +49,7 @@ Row | Industry or table | Life | Prime cost | Diminishing value
 Aluminium (Shelves) | Mushroom growing | 15 years | 6.67% | 13.33%
 Aluminium (Motor vehicle tyre or tube retailing) | Motor vehicle tyre or tube retailing | 15 years | 6.67% | 13.33%
 Aluminium (Rescue boats) | Airport operations and other air transport support services | 20 years | 5.00% | 10.00%
-Aluminium (Ladders …) | Rental and hiring services (except real estate) | 4 years | 25.00% | 50.00%
+Aluminium (Ladders (including stepladders, work platforms extension ladders, trestles and planks)) | Rental and hiring services (except real estate) | 4 years | 25.00% | 50.00%
 Aluminium (Scaffolding) | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
 Aluminium (Automotive repair and maintenance) | Automotive repair and maintenance | 15 years | 6.67% | 13.33%
 
@@ -75,7 +75,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Aluminium (Shelves): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/aluminium/
 - Aluminium (Motor vehicle tyre or tube retailing): https://duguid.com.au/tools/depreciation-rates/industry/motor-vehicle-tyre-or-tube-retailing/aluminium/
 - Aluminium (Rescue boats): https://duguid.com.au/tools/depreciation-rates/industry/airport-operations-and-other-air/aluminium/
-- Aluminium (Ladders …): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-aluminium/
+- Aluminium (Ladders (including stepladders, work platforms extension ladders, trestles and planks)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/ladders-aluminium/
 - Aluminium (Scaffolding): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/scaffolding-aluminium/
 - Aluminium (Automotive repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/aluminium/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

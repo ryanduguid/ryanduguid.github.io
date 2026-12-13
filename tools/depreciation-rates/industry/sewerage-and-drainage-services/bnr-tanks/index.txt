@@ -1,14 +1,14 @@
-# BNR tanks effective life: 80 years
+# Biological nutrient removal (BNR) assets: BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers), effective life: 80 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/bnr-tanks/
 
-> BNR tanks …: effective life 80 years, prime cost 1.25%, diminishing value 2.50% if first held from 10 May 2006. Updated 1 January 2005 (Table A, 2025).
+> BNR tanks …: life 80 years, prime cost 1.25%, diminishing value 2.50% if first held from 10 May 2006. Updated 1 January 2005.
 
-# Biological nutrient removal … assets: BNR tanks …
+# Biological nutrient removal (BNR) assets: BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers)
 
 ‘Biological nutrient removal … assets: BNR tanks …’, for an asset used in Sewerage and drainage services, has an effective life of 80 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2005.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -36,7 +36,7 @@ This life was last determined on 1 January 2005. An earlier determination may ap
 Other rows under Biological nutrient removal (BNR) assets. Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value
-Aerators and blowers (Biological nutrient removal … assets) | 20 years | 5.00% | 10.00%
+Aerators and blowers (Biological nutrient removal (BNR) assets) | 20 years | 5.00% | 10.00%
 BNR tanks (incorporating mixed liquor stream, anoxic, anaerobic and swing zones and diffusers) (this page) | 80 years | 1.25% | 2.50%
 
 ## Work out a deduction
@@ -55,7 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/bnr-tanks/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Aerators and blowers (Biological nutrient removal … assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
+- Aerators and blowers (Biological nutrient removal (BNR) assets): https://duguid.com.au/tools/depreciation-rates/industry/sewerage-and-drainage-services/aerators-and-blowers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

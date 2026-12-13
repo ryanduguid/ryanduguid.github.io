@@ -67,9 +67,8 @@ test('header links keep their whole focus ring where the nav scrolls', async ({ 
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/about/');
-    if (width <= 640) {
-      await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    }
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    if (await menu.isVisible()) await menu.click();
     await page.keyboard.press('Tab');
     const links = page.locator('.site-nav a');
     for (let index = 0; index < await links.count(); index += 1) {

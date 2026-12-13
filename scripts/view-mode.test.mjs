@@ -190,6 +190,7 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   darkBtn.dataset.themeValue = 'dark';
   themeMode.append(lightBtn, darkBtn);
 
+  const displayToggle = new FakeElement('button', doc, { class: 'site-display-toggle' });
   const navToggle = new FakeElement('button', doc, { class: 'site-nav-toggle' });
   const nav = new FakeElement('nav', doc, { class: 'site-nav' });
   const navLink = new FakeElement('a', doc, { href: '#sec-1' });
@@ -199,7 +200,7 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   const humanRadio = new FakeElement('input', doc, { value: 'human' });
   const machineRadio = new FakeElement('input', doc, { value: 'machine' });
   viewMode.append(humanRadio, machineRadio);
-  header.append(themeMode, navToggle, nav, viewMode);
+  header.append(themeMode, navToggle, nav, displayToggle, viewMode);
 
   const main = new FakeElement('main', doc, { id: 'main' });
   main.textContent = 'Human body copy';
@@ -319,6 +320,7 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
     lightBtn,
     darkBtn,
     navToggle,
+    displayToggle,
     nav,
     navLink,
     viewMode,
@@ -369,6 +371,18 @@ test('pure normalisation, fragment decoding and scroll-spy helpers', () => {
   assert.equal(selectActiveTocTarget([{ top: -200 }, { top: 90 }, { top: 400 }], { scrollY: 400, innerHeight: 800, scrollHeight: 2000 }, 104), 1);
   assert.equal(selectActiveTocTarget([{ top: -500 }, { top: -100 }, { top: 450 }], { scrollY: 1200, innerHeight: 800, scrollHeight: 2000 }, 104), 2);
   assert.equal(selectActiveTocTarget([{ top: 200 }, { top: 500 }], { scrollY: 0, innerHeight: 800, scrollHeight: 800 }, 104), 0);
+});
+
+test('a late disclosure leaves an active question index in place', () => {
+  const { toc, tocLink1, win, doc } = makeHarness();
+  toc.classList.add('question-sticky-index');
+  toc.scrollTop = 100;
+  initTocDisclosure(toc, win, doc);
+  assert.equal(toc.querySelector('details'), null);
+  toc.scrollTop = 0;
+  tocLink1.focus();
+  initTocDisclosure(toc, win, doc);
+  assert.equal(toc.querySelector('details'), null);
 });
 
 test('collectTocEntries and initTocDisclosure handle empty, pre-wrapped and no-heading lists', () => {
@@ -433,6 +447,8 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
   assert.equal(h.navToggle.hidden, true);
   assert.equal(h.navToggle.inert, true);
+  assert.equal(h.displayToggle.hidden, true);
+  assert.equal(h.displayToggle.inert, true);
   assert.equal(h.machineView.getAttribute('role'), 'main');
   assert.equal(h.machineView.focused, true);
   assert.equal(h.machineText.textContent, '# Evidence\nLine two\n\nAdvice notice\n\nABN 59 834 031 764');
@@ -444,6 +460,12 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.main.inert, false);
   assert.equal(h.machineView.getAttribute('role'), null);
   assert.deepEqual(h.scrollCalls, [0, 460]);
+  assert.equal(h.displayToggle.focused, true);
+  assert.equal(h.displayToggle.inert, false);
+  h.win.matchMedia = () => ({ matches: true });
+  h.viewMode.dispatch('change', { target: { value: 'machine' } });
+  h.viewMode.dispatch('change', { target: { value: 'human' } });
+  assert.equal(h.navToggle.focused, true);
 
   // Storage event cross-tab sync + storage.clear() null key reset.
   h.win.dispatch('storage', { key: THEME_KEY, newValue: 'dark' });

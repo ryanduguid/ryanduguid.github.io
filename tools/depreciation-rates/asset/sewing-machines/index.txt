@@ -1,4 +1,4 @@
-# Sewing machines effective life: 10 years
+# Sewing machines, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/sewing-machines/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/sewing-machines/
 
 ‘Sewing machines’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2014.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -35,7 +35,7 @@ Compare the full row description and industry. Similar names can cover different
 Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
-Sewing machines (Post-press … trade services assets) | Printing support services | 15 years | 6.67% | 13.33%
+Sewing machines (Post-press (finishing) trade services assets) | Printing support services | 15 years | 6.67% | 13.33%
 Sewing machines (Upholstery assets) | Wooden furniture and upholstered seat manufacturing | 10 years | 10.00% | 20.00%
 Sewing machines (Binding assets) | Photographic film processing | 5 years | 20.00% | 40.00%
 
@@ -55,7 +55,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/asset/sewing-machines/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Sewing machines (Post-press … trade services assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/sewing-machines/
+- Sewing machines (Post-press (finishing) trade services assets): https://duguid.com.au/tools/depreciation-rates/industry/printing-support-services/sewing-machines/
 - Sewing machines (Upholstery assets): https://duguid.com.au/tools/depreciation-rates/industry/wooden-furniture-and-upholstered-seat/sewing-machines/
 - Sewing machines (Binding assets): https://duguid.com.au/tools/depreciation-rates/industry/photographic-film-processing/sewing-machines/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction

@@ -47,45 +47,6 @@ pub fn core(text: &str) -> String {
     out
 }
 
-/// `core` as a page shows it, with single spaces and an ellipsis wherever words were
-/// left out: a bracketed aside, or what follows the first colon. So a quotation of it
-/// shows each cut.
-pub fn shown_core(text: &str) -> String {
-    let mut depth = 0usize;
-    let mut out = String::new();
-    let cut = |out: &mut String| {
-        if !out.trim_end().ends_with('\u{2026}') {
-            out.push_str(" \u{2026} ");
-        }
-    };
-    for (at, c) in text.char_indices() {
-        match c {
-            '(' => {
-                if depth == 0 {
-                    cut(&mut out);
-                }
-                depth += 1;
-            }
-            // The instrument has a ')' with no '(' ('vent cutters etc)'): kept as printed.
-            ')' if depth > 0 => depth -= 1,
-            ':' if depth == 0 => {
-                if !text[at + 1..].trim().is_empty() {
-                    cut(&mut out);
-                }
-                break;
-            }
-            _ if depth == 0 => out.push(c),
-            _ => {}
-        }
-    }
-    // Punctuation after a cut closes up to its ellipsis: 'recyclers …, teller'.
-    let mut shown = out.split_whitespace().collect::<Vec<_>>().join(" ");
-    for mark in [',', ';', '.', ')'] {
-        shown = shown.replace(&format!("\u{2026} {mark}"), &format!("\u{2026}{mark}"));
-    }
-    shown
-}
-
 /// The leading words that fit in `max` characters joined by hyphens; at least one word.
 fn cap(words: Vec<String>, max: usize) -> Vec<String> {
     let mut size = 0;

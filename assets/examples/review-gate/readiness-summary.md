@@ -12,7 +12,7 @@ This pack is a review aid. It does not approve a file, lodge a return, or replac
 - Tie-out tolerance: $0.01
 - Findings: 0 total; 0 blocked; 0 not ready; 0 repeats.
 - Controls not run: 2.
-- Produced by: review-ready-gate 1.2.1, commit ee88fb8325f7eb92ec81220d6158b0292b3da629, pack contract 2.
+- Produced by: review-ready-gate 1.3.1, commit 0bdbc97e88be17a0f4c9b94a4e5f399d9a838763, pack contract 2.
 
 ## Source evidence
 

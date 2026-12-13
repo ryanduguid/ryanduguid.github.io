@@ -1,4 +1,4 @@
-# Fibre cement … effective life: 20 years, Concrete product …
+# Fibre cement building boards manufacturing assets / Curing assets: Boilers, effective life: 20 years (Concrete product manufacturing)
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product-manufacturing/fibre-cement-building-boards-boilers/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/concrete-product
 
 ‘Curing assets: Boilers’, for an asset used in Concrete product manufacturing, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2012.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -56,7 +56,7 @@ Boilers (including piping) | Nursery and floriculture production | 20 years | 5.
 Boilers (used for humidification and pasteurisation) | Mushroom growing | 10 years | 10.00% | 20.00%
 Boilers (Poultry hatcheries) | Poultry hatcheries | 20 years | 5.00% | 10.00%
 Boilers (Central production facility assets) | Oil and gas extraction | 10 years | 10.00% | 20.00%
-Boilers (Central production facility assets …) | Oil and gas extraction | 10 years | 10.00% | 20.00%
+Boilers (Central production facility assets (excluding FPSOs)) | Oil and gas extraction | 10 years | 10.00% | 20.00%
 Boilers (Water assets) | Meat processing | 20 years | 5.00% | 10.00%
 Boilers (Fruit and vegetable processing) | Fruit and vegetable processing | 20 years | 5.00% | 10.00%
 Boilers (packaged type only) | Sugar manufacturing | 20 years | 5.00% | 10.00%
@@ -101,7 +101,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Boilers (used for humidification and pasteurisation): https://duguid.com.au/tools/depreciation-rates/industry/mushroom-growing/boilers/
 - Boilers (Poultry hatcheries): https://duguid.com.au/tools/depreciation-rates/industry/poultry-hatcheries/boilers/
 - Boilers (Central production facility assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-boilers/
-- Boilers (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-boilers/
+- Boilers (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-boilers/
 - Boilers (Water assets): https://duguid.com.au/tools/depreciation-rates/industry/meat-processing/boilers/
 - Boilers (Fruit and vegetable processing): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/boilers/
 - Boilers (packaged type only): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/boilers/

@@ -1,4 +1,4 @@
-# Control systems assets effective life: 10 years, Aluminium …
+# Control systems assets, effective life: 10 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/control-systems-assets/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelti
 
 ‘Control systems assets’, for an asset used in Aluminium smelting, has an effective life of 10 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2003.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -51,7 +51,7 @@ Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Control systems assets (excluding computers) | Petroleum refining | 10 years | 10.00% | 20.00%
-Control systems assets (Alumina manufacturing …) | Alumina production | 10 years | 10.00% | 20.00%
+Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)) | Alumina production | 10 years | 10.00% | 20.00%
 
 ## Work out a deduction
 
@@ -78,7 +78,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pot line/reduction line assets (excluding cell tending machines, cranes and gantries): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/pot-line-reduction-line-assets/
 - Pumps (Aluminium smelting): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/pumps/
 - Control systems assets (excluding computers): https://duguid.com.au/tools/depreciation-rates/industry/petroleum-refining/control-systems-assets/
-- Control systems assets (Alumina manufacturing …): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/control-systems-assets/
+- Control systems assets (Alumina manufacturing (including bauxite refining and calcined alumina manufacturing)): https://duguid.com.au/tools/depreciation-rates/industry/alumina-production/control-systems-assets/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

@@ -1,4 +1,4 @@
-# Heaters: Electric effective life: 15 years, Table B
+# Heaters: Electric, effective life: 15 years (Table B)
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/electric/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-asset
 
 ‘Heaters: Electric’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -45,7 +45,7 @@ Compare the full row description and industry. Similar names can cover different
 Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
-Electric (Fences …) | AGRICULTURE, FORESTRY AND FISHING | 20 years | 5.00% | 10.00%
+Electric (Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair) | AGRICULTURE, FORESTRY AND FISHING | 20 years | 5.00% | 10.00%
 Electric (Hoists) | Boiler, tank and other heavy gauge metal container manufacturing | 5 years | 20.00% | 40.00%
 Electric (Hand tools, powered) | Aircraft manufacturing and repair services | 5 years | 20.00% | 40.00%
 Electric (Power tools / Hand tools / CONSTRUCTION) | CONSTRUCTION | 5 years | 20.00% | 40.00%
@@ -55,10 +55,10 @@ Electric (Hoists and winches) | Water transport and support services | 5 years |
 Electric (Other warehousing and storage services) | Other warehousing and storage services | 15 years | 6.67% | 13.33%
 Electric (Rental and hiring services (except real estate)) | Rental and hiring services (except real estate) | 5 years | 20.00% | 40.00%
 Electric (Fixed) | Residential property operators | 15 years | 6.67% | 13.33%
-Electric (Hot water systems …) | Residential property operators | 12 years | 8.33% | 16.67%
+Electric (Hot water systems (excluding piping)) | Residential property operators | 12 years | 8.33% | 16.67%
 Electric (Residential property operators) | Residential property operators | 15 years | 6.67% | 13.33%
 Electric (Automotive repair and maintenance) | Automotive repair and maintenance | 10 years | 10.00% | 20.00%
-Electric (Keyboard instruments …) | Table B, Musical instruments and associated equipment | 5 years | 20.00% | 40.00%
+Electric (Keyboard instruments (including accordions, concertinas, organs, pianolas and pianos)) | Table B, Musical instruments and associated equipment | 5 years | 20.00% | 40.00%
 Electric (Power tools / Hand tools / Table B) | Table B, Power tools | 5 years | 20.00% | 40.00%
 Electric (Power tools / Jack hammers / Table B) | Table B, Power tools | 3 years | 33.33% | 66.67%
 Electric (Warehouse and distribution centre equipment and machines / Waste compactors (used for cardboard and plastic) / Table B) | Table B, Warehouse and distribution centre equipment and machines | 15 years | 6.67% | 13.33%
@@ -82,7 +82,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Gas (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/gas/
 - Solar (Table B): https://duguid.com.au/tools/depreciation-rates/asset/swimming-pool-assets/solar/
-- Electric (Fences …): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/electric/
+- Electric (Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/electric/
 - Electric (Hoists): https://duguid.com.au/tools/depreciation-rates/industry/boiler-tank-and-other-heavy-gauge-metal/electric/
 - Electric (Hand tools, powered): https://duguid.com.au/tools/depreciation-rates/industry/aircraft-manufacturing-and-repair/electric/
 - Electric (Power tools / Hand tools / CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/hand-tools-electric/
@@ -92,10 +92,10 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Electric (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/electric/
 - Electric (Rental and hiring services (except real estate)): https://duguid.com.au/tools/depreciation-rates/industry/rental-and-hiring-services-except-real/electric/
 - Electric (Fixed): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/fixed-electric/
-- Electric (Hot water systems …): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hot-water-systems-electric/
+- Electric (Hot water systems (excluding piping)): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/hot-water-systems-electric/
 - Electric (Residential property operators): https://duguid.com.au/tools/depreciation-rates/industry/residential-property-operators/outdoor-assets-electric/
 - Electric (Automotive repair and maintenance): https://duguid.com.au/tools/depreciation-rates/industry/automotive-repair-and-maintenance/electric/
-- Electric (Keyboard instruments …): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/electric/
+- Electric (Keyboard instruments (including accordions, concertinas, organs, pianolas and pianos)): https://duguid.com.au/tools/depreciation-rates/asset/musical-instruments-and-associated/electric/
 - Electric (Power tools / Hand tools / Table B): https://duguid.com.au/tools/depreciation-rates/asset/power-tools/hand-tools-electric/
 - Electric (Power tools / Jack hammers / Table B): https://duguid.com.au/tools/depreciation-rates/asset/power-tools/jack-hammers-electric/
 - Electric (Warehouse and distribution centre equipment and machines / Waste compactors (used for cardboard and plastic) / Table B): https://duguid.com.au/tools/depreciation-rates/asset/warehouse-and-distribution-centre/electric/
