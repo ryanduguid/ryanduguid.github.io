@@ -1,14 +1,14 @@
-# Bins and hoppers effective life: 15 years
+# Peanut processing assets: Bins and hoppers (including gravity bins, holding bins, shell bins, surge bins etc), effective life: 15 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/other-food-product-manufacturing-n-e-c/peanut-processing-assets-bins-and-hoppers/
 
-> Peanut processing assets: Bins and hoppers …: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2009.
+> Bins and hoppers …: life 15 years, prime cost 6.67%, diminishing value 13.33% if first held from 10 May 2006. Updated 1 July 2009.
 
-# Peanut processing assets: Bins and hoppers …
+# Peanut processing assets: Bins and hoppers (including gravity bins, holding bins, shell bins, surge bins etc)
 
 ‘Peanut processing assets: Bins and hoppers …’, for an asset used in Other food product manufacturing n.e.c., has an effective life of 15 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2009.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

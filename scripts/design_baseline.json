@@ -12,13 +12,13 @@
   },
   "json_ld": {
     "about/index.html": [
-      "dca70b844e90eee3353a2657014e9bb8dd6b0a5ea593568c3cf6dbd6c0819674"
+      "8f03e5c81b817e0105e260c82360ae0aa4fb620089df44690abbef4ccad5c58d"
     ],
     "canary/index.html": [
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
     ],
     "changelog/index.html": [
-      "62443e623cff934eb8acf46b5d324e9160c75635af390ab03508f4dc13ccc2d8"
+      "b40ffe19b755cf951dfc97239594eeb20759c51d4954c21f9d18ae2ed755fdd9"
     ],
     "contact/index.html": [
       "42f19d9deb91c027b0c9c2a50b4501e42ac317d3a6069c7f98d4281aa31b0112"
@@ -39,7 +39,7 @@
       "3038ad8820cb2c650d9bc3a1a83a10cacd702af71770d9d759eee522c704942d"
     ],
     "examples/profit-vs-cash-flow/index.html": [
-      "eda11fd53572ad4824c8855356971015aa113ff30379c7e324e3778a64193c96"
+      "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
       "8545ece498e2a120e5212b38eefd8cff766c6d49e51f0b33952e149c5f562da0"
@@ -135,7 +135,7 @@
       "d3bb32f91ccb8dcecbc8c94df472198daef269f401c2f98dc1a88dc8347a1be5"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "ae12713aad72288cad6127e6f2686bc67931f410c95dba2dfe89baf199364af6"
+      "90b4f8eb5ecca6479b6a06728bef8a5a8522e77b14f2a45bdf247866dd9a1eda"
     ],
     "tools/bas-due-dates/index.html": [
       "22c00b7a1d69829e31700622468a9dbceb14f9410f587def0345fc7a634f1348"
@@ -552,10 +552,10 @@
       "ac4e088b6dedf098a1162a2e64589e14a67fa7b53e48e12109df18e199741b6b"
     ],
     "tools/limitations/index.html": [
-      "b6f5b8477f8716d98f7dab7a6aeaba9185748879bba54b654fb35efe13600fb8"
+      "c5eedbc865361d7994677149937229595cbaed934e0f7ae361f3f39a36ae9145"
     ],
     "tools/monthly-close-controls/index.html": [
-      "9d29da008e6af981829ea34c3bf096f082ba5f6b84d9b77538186f8f2cecca67"
+      "ae85fba676be06fbf0936ccfd35e46526af8cd23f863c79381e9f040eb12ef85"
     ],
     "tools/ozzit/functions/dates/index.html": [
       "5537d607cb25ce9b8bcfcf42f4ce0bdd7d0eb96f7ad50b8b211243e3b4b59069"
@@ -576,7 +576,7 @@
       "690d1aac511039178d318da3fc97dc759354d24bee14cb996f4b2ce25f36bfff"
     ],
     "tools/ozzit/index.html": [
-      "9faccd9808b0ee7032c327bac63b768c1b4f22df97d5210d75e8f388f08e651f"
+      "6cc340ac65ba900b6abd78ec3a6c1c1f4ba945bb3e447dfe0602097f57b77d93"
     ],
     "tools/payday-super/business-days/index.html": [
       "b9da96b2ba35c7e230a2d1c2cc2afe37e44a35784d68ba72f5f29c03a39cd04e"
@@ -597,13 +597,13 @@
       "41503c666e06b658cb23cf9bee82d9b570549de5be2c35fc4627f6797e06d303"
     ],
     "tools/workpaper-review-gate/index.html": [
-      "d7762a2186517de64191d15a98082f39562d0edc23b1e7204e472422fbd57e03"
+      "335bb302198a625c65edc986a7d9861d5b024ab0ccc718afc071efd239a3f56a"
     ],
     "tools/xero-trial-balance/index.html": [
       "387943ac9a8d6081a5fcb9176c65ceeb5820c439589df7b81f019236a1031881"
     ],
     "works-with/claude/index.html": [
-      "6be6699e7a033ac07e581b26ce5483f2d29ad2994cd67c4b516fc83774acd2e8"
+      "e3880cd651c2ed7ccec2a140bf8246db6e52b96f4286a9b0f838913319fa9b62"
     ],
     "works-with/index.html": [
       "28b7cd582586c670b4e23cdc456e8ed862018539da4dec50523de5f6631b1bcb"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "557e8ba9a2556beb7f0c84052d16bd7525a24753b88914a616e27fd3f9d397a1"
+    "sitemap.xml": "cdaa000e121de933b9b486e37034e41b6349e41496a363be78fcfb94b92fe126"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

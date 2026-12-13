@@ -220,6 +220,10 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+12 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.15.0
+12 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.6.1
+12 December 2026 | Ozzit | v3.13.0
+12 December 2026 | Workpaper Review Gate | review-ready-gate/v1.3.1
 11 December 2026 | Subcontract ledger skills | v0.12.0
 10 December 2026 | Ozzit | v3.12.0
 10 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.5.1
@@ -320,7 +324,7 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 4 December 2026.
+Published 30 August 2026. Last reviewed 13 December 2026.
 
 ## Links
 
@@ -392,6 +396,10 @@ Published 30 August 2026. Last reviewed 4 December 2026.
 - site licence notice: https://duguid.com.au/privacy/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- aus-accounting-mcp/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.15.0
+- monthly-close-control-plane/v1.6.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.6.1
+- v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
+- review-ready-gate/v1.3.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v1.3.1
 - v0.12.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.12.0
 - v3.12.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0
 - monthly-close-control-plane/v1.5.1: https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/monthly-close-control-plane/v1.5.1

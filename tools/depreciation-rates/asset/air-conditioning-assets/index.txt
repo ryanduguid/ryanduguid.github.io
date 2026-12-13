@@ -1,4 +1,4 @@
-# Air-conditioning assets … effective lives, Table B
+# Air-conditioning assets (excluding pipes, duct work and vents): effective lives, Table B
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/
 
@@ -8,16 +8,16 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-as
 
 14 effective lives in Table B of the Commissioner’s 2025 effective life determination under Air-conditioning assets (excluding pipes, duct work and vents).
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
 Rows of Air-conditioning assets (excluding pipes, duct work and vents). Effective lives and rates from the source determination.
 
 Row | Life | Prime cost | Diminishing value | Last updated
-Air handling units (Air-conditioning assets …) | 20 years | 5.00% | 10.00% | 1 July 2003
-Cooling towers (Air-conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
-Condensing sets (Air-conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
+Air handling units (Air-conditioning assets (excluding pipes, duct work and vents)) | 20 years | 5.00% | 10.00% | 1 July 2003
+Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
+Condensing sets (Air-conditioning assets (excluding pipes, duct work and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
 Asset group · Chillers: | | | |
 Chillers: / Absorption (Table B) | 25 years | 4.00% | 8.00% | 1 July 2003
 Chillers: / Centrifugal (Table B) | 20 years | 5.00% | 10.00% | 1 July 2003
@@ -28,9 +28,9 @@ Damper motors (including variable air volume box controllers) | 10 years | 10.00
 Fan coil units (connected to a condensing set) | 15 years | 6.67% | 13.33% | 1 July 2003
 Humidifiers (steam generator) | 10 years | 10.00% | 20.00% | 1 July 2003
 Mini split systems up to 20 KW (including ceiling, floor and high wall split systems) | 10 years | 10.00% | 20.00% | 1 July 2003
-Packaged air conditioning units (Air-conditioning assets …) | 15 years | 6.67% | 13.33% | 1 July 2003
-Pumps (Air-conditioning assets …) | 20 years | 5.00% | 10.00% | 1 July 2003
-Room units (Air-conditioning assets …) | 10 years | 10.00% | 20.00% | 1 July 2003
+Packaged air conditioning units (Air-conditioning assets (excluding pipes, duct work and vents)) | 15 years | 6.67% | 13.33% | 1 July 2003
+Pumps (Air-conditioning assets (excluding pipes, duct work and vents)) | 20 years | 5.00% | 10.00% | 1 July 2003
+Room units (Air-conditioning assets (excluding pipes, duct work and vents)) | 10 years | 10.00% | 20.00% | 1 July 2003
 
 ## Source
 
@@ -43,9 +43,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 ## Links
 
 - source determination: https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/#source
-- Air handling units (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/air-handling-units/
-- Cooling towers (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/cooling-towers/
-- Condensing sets (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/condensing-sets/
+- Air handling units (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/air-handling-units/
+- Cooling towers (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/cooling-towers/
+- Condensing sets (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/condensing-sets/
 - Absorption (Table B): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/absorption/
 - Centrifugal (Table B): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/centrifugal/
 - Air-cooled (Table B): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/air-cooled/
@@ -54,9 +54,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Fan coil units (connected to a condensing set): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/fan-coil-units/
 - Humidifiers (steam generator): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/humidifiers/
 - Mini split systems up to 20 KW (including ceiling, floor and high wall split systems): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/mini-split-systems-up-to-20-kw/
-- Packaged air conditioning units (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/packaged-air-conditioning-units/
-- Pumps (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/pumps/
-- Room units (Air-conditioning assets …): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/room-units/
+- Packaged air conditioning units (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/packaged-air-conditioning-units/
+- Pumps (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/pumps/
+- Room units (Air-conditioning assets (excluding pipes, duct work and vents)): https://duguid.com.au/tools/depreciation-rates/asset/air-conditioning-assets/room-units/
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - how the data was checked: https://duguid.com.au/tools/depreciation-rates/#source

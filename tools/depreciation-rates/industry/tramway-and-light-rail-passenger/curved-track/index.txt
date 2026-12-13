@@ -1,14 +1,14 @@
-# Curved track effective life: 20 years, Trackwork …
+# Trackwork (incorporating track drainage): Curved track, effective life: 20 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/tramway-and-light-rail-passenger/curved-track/
 
-> Trackwork …: Curved track: life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010.
+> Curved track: effective life 20 years, prime cost 5.00%, diminishing value 10.00% if first held from 10 May 2006. Updated 1 July 2010 (Table A, 2025).
 
-# Trackwork …: Curved track
+# Trackwork (incorporating track drainage): Curved track
 
 ‘Trackwork …: Curved track’, for an asset used in Tramway and light rail passenger transport services, has an effective life of 20 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2010.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 

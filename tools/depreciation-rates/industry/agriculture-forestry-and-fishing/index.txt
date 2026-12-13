@@ -1,4 +1,4 @@
-# AGRICULTURE, FORESTRY … effective lives and depreciation rates
+# AGRICULTURE, FORESTRY AND FISHING: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-fore
 
 73 effective lives in Table A of the Commissioner’s 2025 effective life determination for assets used across the AGRICULTURE, FORESTRY AND FISHING division.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -19,7 +19,7 @@ All terrain vehicles (ATVs) used in primary production activities | 5 years | 20
 Environmental control structures (including glasshouses, hothouses, germination rooms, plastic clad tunnels and igloos) | 20 years | 5.00% | 10.00% | 1 July 2006
 Asset group · Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair: | | | |
 Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair: / General (incorporating anchor assemblies, intermediate posts, rails, wires, wire mesh and droppers) | 30 years | 3.33% | 6.67% | 1 July 2008
-Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair: / Electric (Fences …) | 20 years | 5.00% | 10.00% | 1 July 2008
+Electric (Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair) | 20 years | 5.00% | 10.00% | 1 July 2008
 Asset group · Fence energisers for electric fences: | | | |
 Fence energisers for electric fences: / Mains power | 10 years | 10.00% | 20.00% | 1 July 2008
 Portable (Fence energisers for electric fences) | 5 years | 20.00% | 40.00% | 1 July 2008
@@ -87,8 +87,8 @@ Water assets: / Irrigation assets: / Pumps (Drip, micro spray or mini sprinkler 
 Water assets: / Irrigation assets: / Variable speed drives (VSDs) (Drip, micro spray or mini sprinkler systems) | 15 years | 6.67% | 13.33% | 1 July 2008
 Water assets: / Irrigation assets: / Irrigation earth channels | 40 years | 2.50% | 5.00% | 1 July 2008
 Asset group · Water assets: / Irrigation assets: / Irrigators (including centre pivot, lateral and travelling guns): | | | |
-Water assets: / Irrigation assets: / Irrigators (including centre pivot, lateral and travelling guns): / Fresh water (Irrigators …) | 20 years | 5.00% | 10.00% | 1 July 2008
-Water assets: / Irrigation assets: / Irrigators (including centre pivot, lateral and travelling guns): / Effluent (Irrigators …) | 10 years | 10.00% | 20.00% | 1 July 2008
+Water assets: / Irrigation assets: / Fresh water (Irrigators (including centre pivot, lateral and travelling guns)) | 20 years | 5.00% | 10.00% | 1 July 2008
+Water assets: / Irrigation assets: / Effluent (Irrigators (including centre pivot, lateral and travelling guns)) | 10 years | 10.00% | 20.00% | 1 July 2008
 Asset group · Water assets: / Pumps: | | | |
 Water assets: / Pumps: / Bore pumps, effluent and manure pumps | 7 years | 14.29% | 28.57% | 1 July 2008
 Water assets: / Pumps: / Other (AGRICULTURE, FORESTRY AND FISHING) | 12 years | 8.33% | 16.67% | 1 July 2008
@@ -122,7 +122,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - All terrain vehicles (ATVs) used in primary production activities: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/all-terrain-vehicles-used-in-primary-production-activities/
 - Environmental control structures (including glasshouses, hothouses, germination rooms, plastic clad tunnels and igloos): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/environmental-control-structures/
 - General (incorporating anchor assemblies, intermediate posts, rails, wires, wire mesh and droppers): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/general/
-- Electric (Fences …): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/electric/
+- Electric (Fences (excluding stockyard, pen and portable fences): Being fencing constructed at a time for a particular function (e.g. a line of fencing forming a side of a boundary or paddock) not being in the nature of a repair): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/electric/
 - Mains power: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/mains-power/
 - Portable (Fence energisers for electric fences): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/portable/
 - Pumps (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/fertigation-systems-pumps/
@@ -177,8 +177,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pumps (Drip, micro spray or mini sprinkler systems): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/water-assets-pumps/
 - Variable speed drives (VSDs) (Drip, micro spray or mini sprinkler systems): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/variable-speed-drives/
 - Irrigation earth channels: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/irrigation-earth-channels/
-- Fresh water (Irrigators …): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/fresh-water/
-- Effluent (Irrigators …): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/effluent/
+- Fresh water (Irrigators (including centre pivot, lateral and travelling guns)): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/fresh-water/
+- Effluent (Irrigators (including centre pivot, lateral and travelling guns)): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/effluent/
 - Bore pumps, effluent and manure pumps: https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/bore-pumps-effluent-and-manure-pumps/
 - Other (AGRICULTURE, FORESTRY AND FISHING): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/other/
 - Aluminium (Water mains): https://duguid.com.au/tools/depreciation-rates/industry/agriculture-forestry-and-fishing/aluminium/

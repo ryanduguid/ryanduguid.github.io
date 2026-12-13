@@ -1,4 +1,4 @@
-# Pathology and diagnostic … effective lives and depreciation rates
+# Pathology and diagnostic imaging services: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-di
 
 30 effective lives in Table A of the Commissioner’s 2025 effective life determination for Pathology and diagnostic imaging services.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -33,7 +33,7 @@ Radiologists’ diagnostic imaging assets: / Film digitisers | 4 years | 25.00% 
 Asset group · Radiologists’ diagnostic imaging assets: / Fluoroscopy assets (excluding direct radiography assets): | | | |
 Radiologists’ diagnostic imaging assets: / Fluoroscopy assets (excluding direct radiography assets): / Fixed systems (incorporating buckies, generators, screening tables and suspensions) | 15 years | 6.67% | 13.33% | 1 July 2002
 Radiologists’ diagnostic imaging assets: / Fluoroscopy assets (excluding direct radiography assets): / Image acquisition systems (incorporating computers, digital cameras, integrated software and monitors) | 4 years | 25.00% | 50.00% | 1 July 2002
-Radiologists’ diagnostic imaging assets: / Fluoroscopy assets (excluding direct radiography assets): / Image intensifiers (Fluoroscopy assets …) | 7 years | 14.29% | 28.57% | 1 July 2002
+Radiologists’ diagnostic imaging assets: / Image intensifiers (Fluoroscopy assets (excluding direct radiography assets)) | 7 years | 14.29% | 28.57% | 1 July 2002
 Radiologists’ diagnostic imaging assets: / Fluoroscopy assets (excluding direct radiography assets): / Mobile systems (incorporating buckies, generators, screening tables and suspensions) | 10 years | 10.00% | 20.00% | 1 July 2002
 Radiologists’ diagnostic imaging assets: / Magnetic resonance imaging (MRI) systems (incorporating scanners, cooling systems, radio frequency coil accessories, integrated computer and integrated software) | 7 years | 14.29% | 28.57% | 1 July 2002
 Radiologists’ diagnostic imaging assets: / Mammography systems (incorporating either prone core biopsy scanners, quality assurance equipment, stereotaxis, integrated computers and integrated software, or conventional upright scanners, quality assurance equipment, stereotaxis, integrated computer and integrated software) | 7 years | 14.29% | 28.57% | 1 July 2002
@@ -77,7 +77,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Film digitisers: https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/film-digitisers/
 - Fixed systems (incorporating buckies, generators, screening tables and suspensions): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/fluoroscopy-assets-fixed-systems/
 - Image acquisition systems (incorporating computers, digital cameras, integrated software and monitors): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/image-acquisition-systems/
-- Image intensifiers (Fluoroscopy assets …): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/image-intensifiers/
+- Image intensifiers (Fluoroscopy assets (excluding direct radiography assets)): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/image-intensifiers/
 - Mobile systems (incorporating buckies, generators, screening tables and suspensions): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/fluoroscopy-assets-mobile-systems/
 - Magnetic resonance imaging (MRI) systems (incorporating scanners, cooling systems, radio frequency coil accessories, integrated computer and integrated software): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/magnetic-resonance-imaging-systems/
 - Mammography systems (incorporating either prone core biopsy scanners, quality assurance equipment, stereotaxis, integrated computers and integrated software, or conventional upright scanners, quality assurance equipment, stereotaxis, integrated computer and integrated software): https://duguid.com.au/tools/depreciation-rates/industry/pathology-and-diagnostic-imaging/mammography-systems/

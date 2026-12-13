@@ -1,4 +1,4 @@
-# Cereal and pasta product … effective lives and depreciation rates
+# Cereal and pasta product manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta
 
 51 effective lives in Table A of the Commissioner’s 2025 effective life determination for Cereal and pasta product manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -44,13 +44,13 @@ Cereal food manufacturing assets: / General cereal food processing assets: / Ble
 Cereal food manufacturing assets: / General cereal food processing assets: / Ovens (electric and gas-fired) | 20 years | 5.00% | 10.00% | 1 July 2008
 Asset group · Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): | | | |
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Coating assets (including coating applicators and drum coaters) | 15 years | 6.67% | 13.33% | 1 July 2008
-Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Cookers (Ready-to-eat cereal manufacturing assets …) | 15 years | 6.67% | 13.33% | 1 July 2008
+Cereal food manufacturing assets: / Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | 15 years | 6.67% | 13.33% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Delumpers (lump breakers) | 10 years | 10.00% | 20.00% | 1 July 2008
 Asset group · Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Dryers: | | | |
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Dryers: / Flite dryers | 30 years | 3.33% | 6.67% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Fluid bed dryers (Dryers) | 20 years | 5.00% | 10.00% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Dryers: / Others (including belt and coating dryers) | 15 years | 6.67% | 13.33% | 1 July 2008
-Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Extruders (Ready-to-eat cereal manufacturing assets …) | 20 years | 5.00% | 10.00% | 1 July 2008
+Cereal food manufacturing assets: / Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)) | 20 years | 5.00% | 10.00% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Feeders (including loss-in-weight and screwtype feeders) | 10 years | 10.00% | 20.00% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Milling machines (including flaking mills, pellet mills and shredding mills) | 20 years | 5.00% | 10.00% | 1 July 2008
 Cereal food manufacturing assets: / Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets): / Steam preconditioners | 10 years | 10.00% | 20.00% | 1 July 2008
@@ -68,8 +68,8 @@ Pasteurisers (Pasta manufacturing assets) | 15 years | 6.67% | 13.33% | 1 July 2
 Asset group · Product and raw material receiving and handling assets: | | | |
 Aspirators (Product and raw material receiving and handling assets) | 20 years | 5.00% | 10.00% | 1 July 2008
 Asset group · Product and raw material receiving and handling assets: / Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc): | | | |
-Product and raw material receiving and handling assets: / Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc): / Mild and stainless steel (Cereal and pasta product manufacturing) | 15 years | 6.67% | 13.33% | 1 July 2008
-Product and raw material receiving and handling assets: / Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc): / Others (including plastic and fibreglass) (Cereal and pasta product manufacturing) | 10 years | 10.00% | 20.00% | 1 July 2008
+Product and raw material receiving and handling assets: / Mild and stainless steel (Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc)) | 15 years | 6.67% | 13.33% | 1 July 2008
+Product and raw material receiving and handling assets: / Others (including plastic and fibreglass) (Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc)) | 10 years | 10.00% | 20.00% | 1 July 2008
 Product and raw material receiving and handling assets: / Bulker bag unloaders (including electric hoist, forklift and trolley based unloaders) | 15 years | 6.67% | 13.33% | 1 July 2008
 Product and raw material receiving and handling assets: / Conveyors (including belt, bucket, roller and screw conveyors) | 15 years | 6.67% | 13.33% | 1 July 2008
 Asset group · Product and raw material receiving and handling assets: / Silos: | | | |
@@ -115,12 +115,12 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Blenders and mixers (including drum mixers, paddle blenders/mixers and ribbon blenders/mixers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cereal-food-manufacturing-assets-blenders-and-mixers/
 - Ovens (electric and gas-fired): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/ovens/
 - Coating assets (including coating applicators and drum coaters): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/coating-assets/
-- Cookers (Ready-to-eat cereal manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
+- Cookers (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cookers/
 - Delumpers (lump breakers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/delumpers/
 - Flite dryers: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/flite-dryers/
 - Fluid bed dryers (Dryers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/fluid-bed-dryers/
 - Others (including belt and coating dryers): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/cereal-food-manufacturing-assets-others/
-- Extruders (Ready-to-eat cereal manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
+- Extruders (Ready-to-eat cereal manufacturing assets (including extruded, co-extruded, flaked and puffed cereal manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/extruders/
 - Feeders (including loss-in-weight and screwtype feeders): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/feeders/
 - Milling machines (including flaking mills, pellet mills and shredding mills): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/milling-machines/
 - Steam preconditioners: https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/steam-preconditioners/
@@ -134,8 +134,8 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Long goods/short goods pasta making assets (including blanchers/cookers, formers, gnocchi making machines, laminators, presses, ravioli making machines, sheeters etc): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/long-goods-short-goods-pasta-making-assets/
 - Pasteurisers (Pasta manufacturing assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/pasteurisers/
 - Aspirators (Product and raw material receiving and handling assets): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/aspirators/
-- Mild and stainless steel (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/mild-and-stainless-steel/
-- Others (including plastic and fibreglass) (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/product-and-raw-material-others/
+- Mild and stainless steel (Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/mild-and-stainless-steel/
+- Others (including plastic and fibreglass) (Bins and hoppers (including tote bins, intermediate bulk containers, scaling bins etc)): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/product-and-raw-material-others/
 - Bulker bag unloaders (including electric hoist, forklift and trolley based unloaders): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/bulker-bag-unloaders/
 - Conveyors (including belt, bucket, roller and screw conveyors): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/conveyors/
 - Steel (Cereal and pasta product manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/cereal-and-pasta-product-manufacturing/steel/

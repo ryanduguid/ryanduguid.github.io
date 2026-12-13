@@ -22,13 +22,13 @@ To send feedback on a tool or example, use the Contact page.
 
 See my accounting work samples, including a cash forecast, month-end checks and Excel functions.
 
-Last reviewed 7 December 2026.
+Last reviewed 13 December 2026.
 
 ## The short facts
 
 Name | Ryan Duguid
 Based in | Newcastle, NSW, Australia
-Flagship projects | 133 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (v3.12.0: 185 Excel LAMBDA functions and 6 help tables), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
+Flagship projects | 133 Australian tax and business calculators, 7,430 ATO depreciation effective lives, Ozzit (v3.13.0: 185 Excel LAMBDA functions and 6 help tables), Aus Accounting MCP, Workpaper Review Gate and Monthly Close Controls
 Field | Accounting, Australian taxation, payroll and statutory compliance
 Professional body | I am a Provisional CA ANZ Member.
 
@@ -109,7 +109,7 @@ I write and maintain this site in my own time and on my own equipment.
 - 133 Australian tax and business calculators: https://duguid.com.au/tools/business-calculators/
 - 7,430 ATO depreciation effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Ozzit: https://duguid.com.au/tools/ozzit/
-- v3.12.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.12.0
+- v3.13.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.13.0
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
