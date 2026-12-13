@@ -53,6 +53,8 @@ export function collectTocEntries(toc, doc) {
 
 export function initTocDisclosure(toc, win, doc) {
   if (toc.querySelector('details')) return;
+  // Moving links into a closed disclosure would interrupt a reader already using the index.
+  if (toc.scrollTop > 0 || doc.activeElement?.closest('.question-sticky-index') === toc) return;
   const heading = toc.querySelector(':scope > p, :scope > h2');
   const items = [...toc.children].filter((child) => child !== heading);
   if (!items.length) return;

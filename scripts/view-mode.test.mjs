@@ -373,6 +373,18 @@ test('pure normalisation, fragment decoding and scroll-spy helpers', () => {
   assert.equal(selectActiveTocTarget([{ top: 200 }, { top: 500 }], { scrollY: 0, innerHeight: 800, scrollHeight: 800 }, 104), 0);
 });
 
+test('a late disclosure leaves an active question index in place', () => {
+  const { toc, tocLink1, win, doc } = makeHarness();
+  toc.classList.add('question-sticky-index');
+  toc.scrollTop = 100;
+  initTocDisclosure(toc, win, doc);
+  assert.equal(toc.querySelector('details'), null);
+  toc.scrollTop = 0;
+  tocLink1.focus();
+  initTocDisclosure(toc, win, doc);
+  assert.equal(toc.querySelector('details'), null);
+});
+
 test('collectTocEntries and initTocDisclosure handle empty, pre-wrapped and no-heading lists', () => {
   const h = makeHarness();
   const emptyEntries = collectTocEntries(new FakeElement('nav', h.doc), h.doc);
