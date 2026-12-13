@@ -3348,6 +3348,15 @@ button.bonus-remove {
     width: 100%;
   }
 
+  /* Keep the topic links scrollable if the disclosure script fails to load. */
+  @media screen and (scripting: enabled) {
+    .article-toc.question-sticky-index:not(:has(> details), :focus-within) {
+      box-sizing: content-box;
+      max-block-size: 2.75rem;
+      overflow-y: auto;
+    }
+  }
+
   .article-toc.question-sticky-index .question-sticky-index__list {
     width: 100%;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));

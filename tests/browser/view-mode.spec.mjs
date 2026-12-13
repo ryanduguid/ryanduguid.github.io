@@ -54,6 +54,43 @@ test('page content renders while the view script loads and then restores Machine
   await expect(page.getByRole('main', { name: 'Machine view' })).toContainText('Browser calculations');
 });
 
+test('the mobile question index keeps its height while the view script loads', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 823 });
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/view-mode.mjs?*', async route => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto('/tools/accounting-questions/', { waitUntil: 'commit' });
+  const index = page.getByRole('navigation', { name: 'Question topics' });
+  const articleTop = () => page.locator('.article-body').evaluate(el => el.getBoundingClientRect().top);
+  let initial;
+  try {
+    await expect(index).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    initial = await articleTop();
+  } finally {
+    release();
+  }
+  const summary = index.locator('summary');
+  await expect(summary).toBeVisible();
+  expect(await articleTop()).toBe(initial);
+  await summary.press('Enter');
+  await expect(index.getByRole('link', { name: 'Tax returns' })).toBeVisible();
+});
+
+test('question topics stay reachable if the view script fails', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.route('**/assets/view-mode.mjs?*', route => route.abort());
+  await page.goto('/tools/accounting-questions/');
+  const topics = page.getByRole('navigation', { name: 'Question topics' });
+  const link = topics.getByRole('link', { name: 'Tax returns' });
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+});
+
 test('mobile view switch stays inside the header and clear of its links', async ({ page }) => {
   for (const width of [288, 320, 390]) {
     await page.setViewportSize({ width, height: 844 });
@@ -271,6 +308,9 @@ test('Human content stays usable when JavaScript is disabled', async ({ browser,
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(320);
   }
+  await page.goto('/tools/accounting-questions/');
+  const topics = page.getByRole('navigation', { name: 'Question topics' });
+  await expect(topics.getByRole('link', { name: 'Tax returns' })).toBeVisible();
   await context.close();
 });
 
