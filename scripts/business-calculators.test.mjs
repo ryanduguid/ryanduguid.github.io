@@ -578,6 +578,17 @@ const vehicleYears = Object.fromEntries([...readFileSync(new URL('../_includes/c
 const VEHICLE_BODIES = { passenger: 'Passenger body', 'single-cab': 'Single cab ute', 'dual-cab': 'Dual cab ute', van: 'Panel van',
   other: 'Another body', motorcycle: 'Motor cycle' };
 
+test('calculator forms close explicitly and contain their input legend', () => {
+  const includes = new URL('../_includes/calculators/', import.meta.url);
+  for (const file of readdirSync(includes).filter(name => name.endsWith('.html'))) {
+    const html = readFileSync(new URL(file, includes), 'utf8');
+    const start = html.indexOf('<form ');
+    const legend = html.indexOf('<legend', start);
+    const end = html.indexOf('</form>', start);
+    assert.ok(start >= 0 && legend > start && end > legend, file);
+  }
+});
+
 test('every business calculator shows its boundary cases', () => {
   const pages = readdirSync(new URL('../tools/business-calculators/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();

@@ -1,4 +1,4 @@
-# Forklifts effective life: 11 years, Table B
+# Forklifts, effective life: 11 years (Table B)
 
 Source: https://duguid.com.au/tools/depreciation-rates/asset/forklifts/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/asset/forklifts/
 
 ‘Forklifts’ in Table B, which applies where no Table A row applies to the asset in its industry, has an effective life of 11 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2002.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -36,7 +36,7 @@ Similarly named rows. Effective lives and rates from the source determination.
 
 Row | Industry or table | Life | Prime cost | Diminishing value
 Forklifts (Solid waste collection services) | Solid waste collection services | 11 years | 9.09% | 18.18%
-Forklifts (Materials recovery facility … assets) | Waste remediation and materials recovery services | 5 years | 20.00% | 40.00%
+Forklifts (Materials recovery facility (MRF) assets) | Waste remediation and materials recovery services | 5 years | 20.00% | 40.00%
 Forklifts (CONSTRUCTION) | CONSTRUCTION | 11 years | 9.09% | 18.18%
 Forklifts (Other warehousing and storage services) | Other warehousing and storage services | 11 years | 9.09% | 18.18%
 Forklifts (Marina operation) | Amusement parks and centres operation and amusement and other recreational activities n.e.c. | 11 years | 9.09% | 18.18%
@@ -60,7 +60,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/asset/forklifts/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Forklifts (Solid waste collection services): https://duguid.com.au/tools/depreciation-rates/industry/solid-waste-collection-services/forklifts/
-- Forklifts (Materials recovery facility … assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/forklifts/
+- Forklifts (Materials recovery facility (MRF) assets): https://duguid.com.au/tools/depreciation-rates/industry/waste-remediation-and-materials-recovery/forklifts/
 - Forklifts (CONSTRUCTION): https://duguid.com.au/tools/depreciation-rates/industry/construction/forklifts/
 - Forklifts (Other warehousing and storage services): https://duguid.com.au/tools/depreciation-rates/industry/other-warehousing-and-storage-services/forklifts/
 - Forklifts (Marina operation): https://duguid.com.au/tools/depreciation-rates/industry/amusement-parks-and-centres-operation/forklifts/

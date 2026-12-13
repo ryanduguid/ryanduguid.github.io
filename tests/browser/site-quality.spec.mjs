@@ -294,21 +294,25 @@ test('home leads with the cash case and a BAS pack action, then 3 reader routes 
 
   const actions = page.getByRole('navigation', { name: 'Homepage actions' });
   await expect(actions.getByRole('link')).toHaveText([
-    'Explore the cash flow example',
-    'Check a BAS pack',
+    'Browse all tools',
+    'View rates',
   ]);
-  await expect(actions.getByRole('link').nth(0)).toHaveAttribute('href', '/examples/profit-vs-cash-flow/');
-  await expect(actions.getByRole('link').nth(1)).toHaveAttribute('href', '/tools/workpaper-review-gate/');
-  // The cash case keeps the first focus stop; the BAS pack action follows it.
+  await expect(actions.getByRole('link').first()).toHaveAttribute('href', '/tools/');
+  await expect(actions.getByRole('link').nth(1)).toHaveAttribute('href', '/rates/');
   // WebKit's Tab skips links by default, so the manual WebKit pass skips this step.
   if (page.context().browser().browserType().name() !== 'webkit') {
     await actions.getByRole('link').nth(0).focus();
     await page.keyboard.press('Tab');
     await expect(actions.getByRole('link').nth(1)).toBeFocused();
   }
-  await expect(page.locator('.home-tool-preview a[href="/tools/"]')).toHaveText([
-    'All tools by accounting task',
+  const shortcuts = page.getByRole('navigation', { name: 'Common tasks' }).getByRole('link');
+  expect(await shortcuts.evaluateAll(links => links.map(link => link.pathname))).toEqual([
+    '/tools/business-calculators/', '/tools/business-calculators/gst/',
+    '/tools/depreciation-rates/', '/tools/workpaper-review-gate/',
   ]);
+  expect((await shortcuts.first().boundingBox()).y).toBeLessThan(page.viewportSize().height);
+  await expect(page.getByRole('link', { name: 'Open the 45-day example' }))
+    .toHaveAttribute('href', '/examples/profit-vs-cash-flow/');
 
   await expect(page.locator('main > section, main > aside').first()).toHaveClass(/home-hero/);
   await expect(page.locator('.home-hero + section')).toHaveClass(/home-tool-preview/);
@@ -513,7 +517,7 @@ test('all five primary navigation links fit the smallest mobile width', async ({
   health.assertHealthy();
 });
 
-test('mobile sticky header gives readable navigation two rows', async ({ page }, testInfo) => {
+test('compact mobile header opens readable navigation', async ({ page }, testInfo) => {
   test.skip(projectKind(testInfo) !== 'mobile', 'mobile contract only');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -521,7 +525,7 @@ test('mobile sticky header gives readable navigation two rows', async ({ page },
   const height = await page.locator('.site-header').evaluate((header) => (
     Math.round(header.getBoundingClientRect().height)
   ));
-  expect(height).toBeLessThanOrEqual(112);
+  expect(height).toBeLessThanOrEqual(56);
   for (const width of [320, 360, 390, 480, 481, 640]) {
     await page.setViewportSize({ width, height: 844 });
     const toggle = page.getByRole('button', { name: 'Menu', exact: true });

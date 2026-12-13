@@ -48,8 +48,10 @@ test('the header scrolls away on phones and stays one sticky line on wide screen
   }));
   if (projectKind(testInfo) === 'mobile') {
     expect(header.position).not.toBe('sticky');
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    await expect(menu).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, 1200));
-    const toggle = await page.getByRole('radiogroup', { name: 'View mode' }).boundingBox();
+    const toggle = await menu.boundingBox();
     expect(toggle.y + toggle.height).toBeLessThanOrEqual(0);
   } else {
     expect(header.position).toBe('sticky');

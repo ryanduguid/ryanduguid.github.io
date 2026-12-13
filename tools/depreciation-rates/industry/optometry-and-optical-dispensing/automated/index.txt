@@ -1,14 +1,14 @@
-# Automated effective life: 5 years, Keratometers …
+# Keratometers (Ophthalmometers): Automated, effective life: 5 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/automated/
 
-> Keratometers …: Automated: life 5 years, prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2004.
+> Keratometers (Ophthalmometers): Automated: life 5 years, prime cost 20.00%, diminishing value 40.00% if first held from 10 May 2006. Updated 1 January 2004.
 
-# Keratometers …: Automated
+# Keratometers (Ophthalmometers): Automated
 
 ‘Keratometers …: Automated’, for an asset used in Optometry and optical dispensing, has an effective life of 5 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -35,7 +35,7 @@ Other rows under Keratometers (Ophthalmometers). Effective lives and rates from 
 
 Row | Life | Prime cost | Diminishing value
 Automated (this page) | 5 years | 20.00% | 40.00%
-Manual (Keratometers …) | 12 years | 8.33% | 16.67%
+Manual (Keratometers (Ophthalmometers)) | 12 years | 8.33% | 16.67%
 
 ## Similarly named rows
 
@@ -64,7 +64,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - determination F2025L01097: https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/automated/#source
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
-- Manual (Keratometers …): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
+- Manual (Keratometers (Ophthalmometers)): https://duguid.com.au/tools/depreciation-rates/industry/optometry-and-optical-dispensing/manual/
 - Automated (Transplanters): https://duguid.com.au/tools/depreciation-rates/industry/vegetable-growing-outdoors-and-sugar/automated/
 - Automated (including bottle rinsers/washers, cappers, capsule applicators and foilers): https://duguid.com.au/tools/depreciation-rates/industry/spirit-manufacturing/automated/
 - Automated (Lensmeters): https://duguid.com.au/tools/depreciation-rates/industry/photographic-optical-and-ophthalmic/automated/

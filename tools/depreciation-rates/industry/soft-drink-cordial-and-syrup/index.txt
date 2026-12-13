@@ -1,4 +1,4 @@
-# Soft drink, cordial … effective lives and depreciation rates
+# Soft drink, cordial and syrup manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordi
 
 60 effective lives in Table A of the Commissioner’s 2025 effective life determination for Soft drink, cordial and syrup manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -20,7 +20,7 @@ Filter assets (including bag filters, carbon filters, cartridge filters, ozone f
 Register note · Fruit juice drink manufacturing assets – see Table A Fruit and vegetable processing (11400) | | | |
 Asset group · Ice manufacturing assets (excluding dry ice manufacturing assets): | | | |
 Ice manufacturing assets (excluding dry ice manufacturing assets): / Ammonia tank liquid receivers | 20 years | 5.00% | 10.00% | 1 July 2016
-Ice manufacturing assets (excluding dry ice manufacturing assets): / Compressors (Ice manufacturing assets …) | 12 years | 8.33% | 16.67% | 1 July 2016
+Compressors (Ice manufacturing assets (excluding dry ice manufacturing assets)) | 12 years | 8.33% | 16.67% | 1 July 2016
 Ice manufacturing assets (excluding dry ice manufacturing assets): / Condensers and cooling towers | 10 years | 10.00% | 20.00% | 1 July 2016
 Asset group · Ice manufacturing assets (excluding dry ice manufacturing assets): / Ice cabinets: | | | |
 Ice manufacturing assets (excluding dry ice manufacturing assets): / Ice cabinets: / Display merchandisers | 5 years | 20.00% | 40.00% | 1 July 2016
@@ -103,7 +103,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Filter assets (including bag filters, carbon filters, cartridge filters, ozone filters and UV filters): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/filter-assets/
 - Fruit juice drink manufacturing assets – see Table A Fruit and vegetable processing (11400): https://duguid.com.au/tools/depreciation-rates/industry/fruit-and-vegetable-processing/
 - Ammonia tank liquid receivers: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/ammonia-tank-liquid-receivers/
-- Compressors (Ice manufacturing assets …): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/compressors/
+- Compressors (Ice manufacturing assets (excluding dry ice manufacturing assets)): https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/compressors/
 - Condensers and cooling towers: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/condensers-and-cooling-towers/
 - Display merchandisers: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/display-merchandisers/
 - Hydraulic lift trailers: https://duguid.com.au/tools/depreciation-rates/industry/soft-drink-cordial-and-syrup/hydraulic-lift-trailers/

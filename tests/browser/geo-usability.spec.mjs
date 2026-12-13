@@ -57,15 +57,39 @@ test('AI tool comparison keeps all four columns readable', async ({ page }) => {
   }
 });
 
-test('mobile visitors can open the cash-flow example from the first screen', async ({ page }) => {
+test('mobile visitors can browse the tool register from the first screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await waitForVisualFonts(page);
   const link = page.getByRole('navigation', { name: 'Homepage actions' }).getByRole('link', {
-    name: 'Explore the cash flow example', exact: true,
+    name: 'Browse all tools', exact: true,
   });
   const bounds = await link.boundingBox();
   expect(bounds.y + bounds.height).toBeLessThanOrEqual(844);
+});
+
+test('Back keeps the cash graph, its description and balances on the selected delay', async ({ page }) => {
+  await page.goto('/');
+  const chart = page.locator('.case-preview [data-cash-chart]');
+  await chart.getByRole('radio', { name: '0 days', exact: true }).check();
+  await page.getByRole('link', { name: 'Open the 45-day example' }).click();
+  await expect(page).toHaveURL(/\/examples\/profit-vs-cash-flow\/$/);
+  await page.goBack();
+  const checkSelection = async () => {
+    const delay = await chart.locator('input:checked').inputValue();
+    const scenario = SCENARIOS[delay];
+    await expect(chart.locator('[data-cash-min-value]')).toHaveText(scenario.lowDisplay);
+    await expect(chart.locator('[data-cash-line]')).toHaveAttribute('d', buildStepPath(scenario.states));
+    await expect(chart.locator('[data-cash-neg-line]')).toHaveAttribute('d', buildNegativeStrokePath(scenario.states));
+    await expect(chart.locator('[data-cash-svg-title]')).toContainText(delay + '-day OPEN-V receipt delay');
+    await expect(chart.locator('[data-cash-static-delay]')).toContainText(scenario.buttonLabel);
+  };
+  await checkSelection();
+  await page.locator('.site-footer__nav a[href="#top"]').click();
+  await expect(page).toHaveURL(/#top$/);
+  await chart.getByRole('radio', { name: '30 days', exact: true }).check();
+  await page.goBack();
+  await checkSelection();
 });
 
 test('cash-flow entry points reach the workbook and About reaches review evidence', async ({ page, browser, baseURL }) => {
@@ -203,7 +227,9 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   const lowDot = chart.locator('[data-cash-low-dot]');
   const status = chart.locator('[data-cash-status]');
 
+  await figure.locator('.case-notes summary').click();
   await expect(figure.locator('a[href="/assets/examples/lumbridge/sensitivity.json"]')).toHaveText('Source data');
+  await figure.locator('.case-notes summary').click();
   await expect(chart.locator('.cash-chart__kpi dt').first()).toHaveText('Quarterly profit before tax');
   await expect(chart).toContainText('$35,957.55');
   await expect(chart.locator('svg')).toContainText('$67,320');
@@ -280,6 +306,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   }
 
   // Keyboard ArrowLeft from 60d moves back to 45d and restores the 16-day negative state.
+  await group.getByRole('radio', { name: '60 days', exact: true }).focus();
   await page.keyboard.press('ArrowLeft');
   await expect(group.getByRole('radio', { name: '45 days', exact: true })).toBeChecked();
   await expect(minNote).toHaveText('6 Nov · 16 days below $0');
@@ -295,6 +322,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   for (const duration of durations) {
     for (const part of duration.split(',')) expect(Number.parseFloat(part)).toBeLessThan(0.001);
   }
+  await group.getByRole('radio', { name: '60 days', exact: true }).focus();
   await page.keyboard.press('ArrowLeft');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
@@ -366,6 +394,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   }
 
   // Toggle theme and verify zero runtime CSP violations across all interactions.
+  await page.locator('.site-nav-toggle:visible, .site-display-toggle:visible').click();
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   cspViolations.push(...(await page.evaluate(() => window.__cspViolations || [])));
@@ -393,7 +422,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
   await noJs.close();
 
   expect(pageErrors).toEqual([]);
-  for (const [route, name] of [['/', 'Explore the cash flow example'], ['/tools/', 'Understand why profit and cash differ']]) {
+  for (const [route, name] of [['/', 'Open the 45-day example'], ['/tools/', 'Understand why profit and cash differ']]) {
     await page.goto(route);
     await page.getByRole('link', { name, exact: false }).click();
     await expect(page).toHaveURL(/\/examples\/profit-vs-cash-flow\/$/);

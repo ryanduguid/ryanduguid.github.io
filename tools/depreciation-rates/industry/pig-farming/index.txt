@@ -1,4 +1,4 @@
-# Pig farming effective lives and depreciation rates
+# Pig farming: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/
 
 26 effective lives in Table A of the Commissioner’s 2025 effective life determination for Pig farming.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -19,9 +19,9 @@ Asset group · Animal housing assets: | | | |
 Animal housing assets: / Animal housing structures (incorporating frames, covers, walls, roof, insulation, shutters and doors) | 20 years | 5.00% | 10.00% | 1 July 2008
 Animal housing assets: / Curtains – sidewalls | 10 years | 10.00% | 20.00% | 1 July 2008
 Asset group · Animal housing assets: / Floors (suspended types): | | | |
-Animal housing assets: / Floors (suspended types): / Concrete (Floors …) | 10 years | 10.00% | 20.00% | 1 July 2008
-Animal housing assets: / Floors (suspended types): / Plastic (Floors …) | 10 years | 10.00% | 20.00% | 1 July 2008
-Animal housing assets: / Floors (suspended types): / Steel (Floors …) | 5 years | 20.00% | 40.00% | 1 July 2008
+Animal housing assets: / Concrete (Floors (suspended types)) | 10 years | 10.00% | 20.00% | 1 July 2008
+Animal housing assets: / Plastic (Floors (suspended types)) | 10 years | 10.00% | 20.00% | 1 July 2008
+Animal housing assets: / Steel (Floors (suspended types)) | 5 years | 20.00% | 40.00% | 1 July 2008
 Control systems (excluding personal computers) (Pig farming) | 10 years | 10.00% | 20.00% | 1 July 2008
 Dry feed systems (incorporating troughs, trolleys, chains, hoppers, pans, tubers with auger and drive units) | 10 years | 10.00% | 20.00% | 1 July 2008
 Effluent separators/effluent fan extractors | 10 years | 10.00% | 20.00% | 1 July 2008
@@ -60,9 +60,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/#source
 - Animal housing structures (incorporating frames, covers, walls, roof, insulation, shutters and doors): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/animal-housing-structures/
 - Curtains – sidewalls: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/curtains-sidewalls/
-- Concrete (Floors …): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/concrete/
-- Plastic (Floors …): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/plastic/
-- Steel (Floors …): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/steel/
+- Concrete (Floors (suspended types)): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/concrete/
+- Plastic (Floors (suspended types)): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/plastic/
+- Steel (Floors (suspended types)): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/steel/
 - Control systems (excluding personal computers) (Pig farming): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/control-systems/
 - Dry feed systems (incorporating troughs, trolleys, chains, hoppers, pans, tubers with auger and drive units): https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/dry-feed-systems/
 - Effluent separators/effluent fan extractors: https://duguid.com.au/tools/depreciation-rates/industry/pig-farming/effluent-separators-effluent-fan-extractors/

@@ -1,14 +1,14 @@
-# Molten metal transfer ladles effective life: 3 years
+# Metal casting assets (non-ferrous e.g. aluminium, brass and magnesium): Molten metal transfer ladles, effective life: 3 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/molten-metal-transfer-ladles/
 
 > Molten metal transfer ladles: life 3 years, prime cost 33.33%, diminishing value 66.67% if first held from 10 May 2006. Updated 1 January 2004.
 
-# Metal casting assets …: Molten metal transfer ladles
+# Metal casting assets (non-ferrous e.g. aluminium, brass and magnesium): Molten metal transfer ladles
 
 ‘Metal casting assets …: Molten metal transfer ladles’, for an asset used in Non-ferrous metal casting, has an effective life of 3 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 January 2004.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -42,7 +42,7 @@ Impregnation machines | 10 years | 10.00% | 20.00%
 Materials handling conveyors | 10 years | 10.00% | 20.00%
 Molten metal transfer ladles (this page) | 3 years | 33.33% | 66.67%
 Paint line conveyors | 15 years | 6.67% | 13.33%
-Robots (Metal casting assets …) | 10 years | 10.00% | 20.00%
+Robots (Metal casting assets (non-ferrous e.g. aluminium, brass and magnesium)) | 10 years | 10.00% | 20.00%
 
 ## Work out a deduction
 
@@ -67,7 +67,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Impregnation machines: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/impregnation-machines/
 - Materials handling conveyors: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/materials-handling-conveyors/
 - Paint line conveyors: https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/paint-line-conveyors/
-- Robots (Metal casting assets …): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/robots/
+- Robots (Metal casting assets (non-ferrous e.g. aluminium, brass and magnesium)): https://duguid.com.au/tools/depreciation-rates/industry/non-ferrous-metal-casting/robots/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

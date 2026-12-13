@@ -32,6 +32,69 @@ test('/tools/ and /tools/business-calculators/ pass axe with spotlight and categ
   await expect(page.locator('#calc-count')).toContainText('Showing');
 });
 
+test('without JavaScript every calculator and the FBT category remain reachable', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/tools/business-calculators/');
+  await expect(page.locator('#calc-filter')).toBeHidden();
+  await page.locator('.directory-options summary').first().click();
+  await page.locator('.calc-category-bar a[href="#cat-fbt"]').click();
+  await expect(page).toHaveURL(/#cat-fbt$/);
+  await expect(page.locator('#cat-fbt')).toBeInViewport();
+  await expect(page.locator('.calculator-list > li:visible')).toHaveCount(106);
+  await context.close();
+});
+
+test('Back restores this directory search and the matching calculator links together', async ({ page }) => {
+  await page.goto('/tools/business-calculators/');
+  const field = page.locator('#calc-search');
+  const count = page.locator('#calc-count');
+  const matches = page.locator('.calculator-list > li:visible');
+  const gst = page.locator('.calculator-list a[href="/tools/business-calculators/gst/"]');
+  await field.fill('GST');
+  await expect(count).toHaveText('Showing 13 of 106 calculators.');
+  await gst.click();
+  await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
+  await page.goBack();
+  await expect(field).toHaveValue('GST');
+  await expect(count).toHaveText('Showing 13 of 106 calculators.');
+  await expect(matches).toHaveCount(13);
+  const last = matches.last().locator('a').first();
+  await last.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const linkTop = () => last.evaluate(link => link.getBoundingClientRect().top);
+  const position = await linkTop();
+  await last.click();
+  await expect(page).toHaveURL(/\/business-calculators\/[a-z-]+\/$/);
+  await page.goBack();
+  await expect(last).toBeInViewport();
+  await expect.poll(linkTop).toBeCloseTo(position, 0);
+  const categories = page.locator('.directory-options summary').first();
+  await expect(categories).toHaveText('Browse matching categories');
+  await categories.click();
+  for (const link of await page.locator('.calc-category-bar a:visible').all()) {
+    await expect(page.locator(await link.getAttribute('href'))).toBeVisible();
+  }
+  await expect(page).toHaveURL(/\/business-calculators\/$/);
+  await page.locator('.calc-category-bar a:visible').first().click();
+  await expect(page).toHaveURL(/#cat-/);
+  await field.fill('FBT');
+  await expect(page.locator('#cat-fbt')).toBeVisible();
+  await page.goBack();
+  await expect(field).toHaveValue('GST');
+  await expect(matches).toHaveCount(13);
+  await field.fill('no-matching-calculator-here');
+  await expect(page.locator('.calc-category-bar')).toBeHidden();
+  await field.clear();
+  await expect(page.locator('.calc-category-bar a:visible')).toHaveCount(12);
+  await expect(matches).toHaveCount(106);
+  await gst.click();
+  await expect(page).toHaveURL(/\/business-calculators\/gst\/$/);
+  await page.goBack();
+  await expect(field).toHaveValue('');
+  await expect(count).toHaveText('Showing all 106 calculators.');
+  await expect(matches).toHaveCount(106);
+});
+
 test('TO-2: fragment share link stays strictly in hash, round-trips state and auto-opens details', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/tools/individual-tax/income-tax/');

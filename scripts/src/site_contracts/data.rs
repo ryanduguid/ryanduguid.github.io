@@ -680,14 +680,9 @@ pub const CONTACT_MAILTO_HREFS: [&str; 1] =
 pub const HOMEPAGE_HEADING: &str = "Tools for Australian accountants";
 pub const HOMEPAGE_HEADING_MARKUP: &str =
     "<h1 id=\"home-title\">Tools for Australian accountants</h1>";
-pub const HOMEPAGE_SUPPORT: &str = "Free browser calculators, maintained ATO rate tables and open source review tools. No sign-up; calculator inputs stay in your browser.";
-pub const HOMEPAGE_ACTIONS: [(&str, &str); 2] = [
-    (
-        "/examples/profit-vs-cash-flow/",
-        "Explore the cash flow example",
-    ),
-    ("/tools/workpaper-review-gate/", "Check a BAS pack"),
-];
+pub const HOMEPAGE_SUPPORT: &str = "Free calculators, ATO rate tables and open source review tools. No sign-up. Calculator inputs stay in your browser.";
+pub const HOMEPAGE_ACTIONS: [(&str, &str); 2] =
+    [("/tools/", "Browse all tools"), ("/rates/", "View rates")];
 /// The five starting routes: the homepage hero opens the first, its first
 /// reader route lists the other four, and Tools and llms.txt list all five.
 pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [
@@ -705,7 +700,7 @@ pub const TASK_ROUTE_ENTRIES: [(&str, &str); 5] = [
 ];
 /// The homepage router, one row per reader: its heading and the destinations
 /// it lists, in order. The first row lists the calculator hubs, TASK_ROUTE_ENTRIES
-/// after the cash case, then the full Tools register.
+/// after the cash case. The full register opens from the hero.
 pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     (
         "Check a pack or calculate",
@@ -717,7 +712,6 @@ pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
             "/tools/monthly-close-controls/",
             "/tools/coal-lsl-levy/",
             "/tools/workpaper-review-gate/",
-            "/tools/",
         ],
     ),
     (
@@ -731,9 +725,9 @@ pub const HOMEPAGE_ROUTES: [(&str, &[&str]); 3] = [
     ("Review my work", &["/about/", "/evidence/"]),
 ];
 pub const HOMEPAGE_ANCHORS: [&str; 2] = ["adopt", "verify"];
-pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source Australian computational accounting tools, including 133 browser calculators, 12 maintained rate tables, 7,430 depreciation effective lives, Ozzit (185 LAMBDA functions, 6 help tables) and Aus Accounting MCP, with primary sources visible.";
+pub const ABOUT_OPENING: &str = "I\u{2019}m Ryan Duguid, a senior accountant in Newcastle, NSW, Australia. I build open source tools for Australian accountants.";
 pub const EVIDENCE_HEADING: &str = "Evidence behind the tools";
-pub const EVIDENCE_OPENING: &str = "Check the records behind the tools: identity records, releases, primary source reviews, repository controls and tests you can reproduce. These records support limited software claims.";
+pub const EVIDENCE_OPENING: &str = "Check the records behind each tool, from its published release to the tests you can reproduce. Each result covers only the version and inputs shown.";
 pub const HOMEPAGE_REQUIRED_TEXT: [&str; 3] = [
     HOMEPAGE_HEADING,
     HOMEPAGE_SUPPORT,
