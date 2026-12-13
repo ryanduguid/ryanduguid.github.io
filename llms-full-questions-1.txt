@@ -14,13 +14,11 @@ Source: https://duguid.com.au/tools/accounting-questions/
 
 # 100 Australian accounting questions
 
-Find the records, calculations and steps for Australian tax and business questions. Each topic page carries 10 answers, a search box and a checklist download.
+Choose a topic to search its 10 answers and download a checklist. Check the year and circumstances before relying on an answer.
+
+Editorial review: 11 September 2026. Last reviewed 13 December 2026.
 
 Open the business calculators or try the fictional Newcastle cash flow workbook.
-
-The questions are grouped by topic, not ranked by search volume. Tax guidance must match your year and circumstances.
-
-Editorial review: 11 September 2026. Last reviewed 26 September 2026.
 
 01 · Getting started
 

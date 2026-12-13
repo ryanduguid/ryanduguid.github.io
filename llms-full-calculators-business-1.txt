@@ -14,13 +14,15 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 # Business calculators
 
-One hundred and six free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.
+See the formula, assumptions and source. Calculator inputs stay in your browser.
 
-Published 11 September 2026. Last checked 12 December 2026, the newest of the calculators’ source checks.
-
-Search 106 calculators
+Browse 12 categories
 
 Pricing & loans FBT Div 7A & GIC Company tax Trusts & investors CGT & assets Payroll & leave Retirement State & property Payroll tax & duties ABNs & invoices Indirect & ATO
+
+Checks and publication dates
+
+Published 11 September 2026. Last checked 12 December 2026, the newest of the calculators’ source checks.
 
 ## Pricing, planning and loans
 
