@@ -647,7 +647,7 @@ test('theme toggle causes zero scroll displacement on click, Enter and Space whe
   expect(await settleScroll()).toBe(640);
 });
 
-test('compact mobile navigation expands, closes with Escape, and back-to-top returns to top', async ({ page, browserName }) => {
+test('compact mobile navigation expands, closes with Escape, and back-to-top returns to top', async ({ page }) => {
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/evidence/');
@@ -665,7 +665,7 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
     await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(nav).toBeVisible();
-    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await page.keyboard.press('Tab');
     await expect(nav.getByRole('link').first()).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 
@@ -676,7 +676,7 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
 
     await page.keyboard.press('Space');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await page.keyboard.press('Tab');
     await expect(nav.getByRole('link').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(toggle).toBeFocused();
@@ -701,7 +701,7 @@ test('compact mobile navigation expands, closes with Escape, and back-to-top ret
   }
 });
 
-test('mobile links and view controls work when the theme bootstrap fails', async ({ page, browserName }) => {
+test('mobile links and view controls work when the theme bootstrap fails', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/assets/theme-boot.mjs?*', route => route.abort());
   await page.goto('/evidence/');
@@ -709,7 +709,7 @@ test('mobile links and view controls work when the theme bootstrap fails', async
   const links = page.locator('#primary-nav a');
   await expect(links.first()).toBeVisible();
   await links.first().focus();
-  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await page.keyboard.press('Tab');
   await expect(links.nth(1)).toBeFocused();
   for (const theme of ['light', 'dark']) {
     const button = page.locator(`[data-theme-value="${theme}"]`);

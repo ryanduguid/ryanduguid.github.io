@@ -355,7 +355,9 @@ widths the header scrolls with the page. Keep each control at least 44px tall.
 Escape returns focus to the trigger. Leaving the header or crossing the layout
 breakpoint closes the open panel. Machine view keeps the controls in reach.
 Returning to Human view restores the reading position and focuses the trigger.
-With JavaScript off, all navigation links remain available.
+With JavaScript off, all navigation links remain available. The 5 primary
+links use an explicit zero tab index so WebKit keeps them in document order
+between Menu and the display controls when tabbing.
 
 ### Footer
 
