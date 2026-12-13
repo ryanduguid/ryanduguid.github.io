@@ -75,13 +75,21 @@ test('Back keeps the cash graph, its description and balances on the selected de
   await page.getByRole('link', { name: 'Open the 45-day example' }).click();
   await expect(page).toHaveURL(/\/examples\/profit-vs-cash-flow\/$/);
   await page.goBack();
-  const delay = await chart.locator('input:checked').inputValue();
-  const scenario = SCENARIOS[delay];
-  await expect(chart.locator('[data-cash-min-value]')).toHaveText(scenario.lowDisplay);
-  await expect(chart.locator('[data-cash-line]')).toHaveAttribute('d', buildStepPath(scenario.states));
-  await expect(chart.locator('[data-cash-neg-line]')).toHaveAttribute('d', buildNegativeStrokePath(scenario.states));
-  await expect(chart.locator('[data-cash-svg-title]')).toContainText(delay + '-day OPEN-V receipt delay');
-  await expect(chart.locator('[data-cash-static-delay]')).toContainText(scenario.buttonLabel);
+  const checkSelection = async () => {
+    const delay = await chart.locator('input:checked').inputValue();
+    const scenario = SCENARIOS[delay];
+    await expect(chart.locator('[data-cash-min-value]')).toHaveText(scenario.lowDisplay);
+    await expect(chart.locator('[data-cash-line]')).toHaveAttribute('d', buildStepPath(scenario.states));
+    await expect(chart.locator('[data-cash-neg-line]')).toHaveAttribute('d', buildNegativeStrokePath(scenario.states));
+    await expect(chart.locator('[data-cash-svg-title]')).toContainText(delay + '-day OPEN-V receipt delay');
+    await expect(chart.locator('[data-cash-static-delay]')).toContainText(scenario.buttonLabel);
+  };
+  await checkSelection();
+  await page.locator('.site-footer__nav a[href="#top"]').click();
+  await expect(page).toHaveURL(/#top$/);
+  await chart.getByRole('radio', { name: '30 days', exact: true }).check();
+  await page.goBack();
+  await checkSelection();
 });
 
 test('cash-flow entry points reach the workbook and About reaches review evidence', async ({ page, browser, baseURL }) => {

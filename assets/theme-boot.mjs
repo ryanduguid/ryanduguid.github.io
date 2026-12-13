@@ -33,6 +33,10 @@
       button.focus();
     }
   });
-  window.matchMedia?.('(max-width: 56rem)').addEventListener?.('change', close);
+  window.matchMedia?.('(max-width: 56rem)').addEventListener?.('change', event => {
+    const restoreFocus = expanded() && doc.activeElement?.closest('.display-options');
+    close();
+    if (restoreFocus) doc.querySelector(event.matches ? '.site-nav-toggle' : '.site-display-toggle').focus();
+  });
   root.dataset.navReady = 'true';
 }

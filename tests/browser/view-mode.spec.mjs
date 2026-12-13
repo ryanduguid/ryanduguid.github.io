@@ -647,6 +647,20 @@ test('theme toggle causes zero scroll displacement on click, Enter and Space whe
   expect(await settleScroll()).toBe(640);
 });
 
+test('focus follows the visible trigger when zoom switches the header layout', async ({ page }) => {
+  await page.setViewportSize({ width: 980, height: 850 });
+  await page.goto('/tools/');
+  for (const width of [768, 980]) {
+    await showDisplay(page);
+    await page.getByRole('button', { name: 'Light', exact: true }).focus();
+    await page.setViewportSize({ width, height: 850 });
+    const next = page.locator(width < 900 ? '.site-nav-toggle' : '.site-display-toggle');
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.display-options')).toBeHidden();
+  }
+});
+
 test('compact mobile navigation expands, closes with Escape, and back-to-top returns to top', async ({ page }) => {
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });

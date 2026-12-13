@@ -32,6 +32,19 @@ test('/tools/ and /tools/business-calculators/ pass axe with spotlight and categ
   await expect(page.locator('#calc-count')).toContainText('Showing');
 });
 
+test('without JavaScript every calculator and the FBT category remain reachable', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/tools/business-calculators/');
+  await expect(page.locator('#calc-filter')).toBeHidden();
+  await page.locator('.directory-options summary').first().click();
+  await page.locator('.calc-category-bar a[href="#cat-fbt"]').click();
+  await expect(page).toHaveURL(/#cat-fbt$/);
+  await expect(page.locator('#cat-fbt')).toBeInViewport();
+  await expect(page.locator('.calculator-list > li:visible')).toHaveCount(106);
+  await context.close();
+});
+
 test('Back restores this directory search and the matching calculator links together', async ({ page }) => {
   await page.goto('/tools/business-calculators/');
   const field = page.locator('#calc-search');

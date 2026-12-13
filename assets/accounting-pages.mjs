@@ -404,7 +404,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           yearButtons.push(btn);
           yearGroup.append(btn);
         }
-        form.querySelector('legend').after(yearGroup);
+        actionsRow.append(yearGroup);
 
         form.addEventListener('change', event => {
           if (event.target?.name !== schema.yearField) return;
@@ -522,11 +522,10 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
           }
         });
         importLabel.append(importInput);
-        form.querySelector('legend').after(importLabel);
-        actionsRow.append(shareBtn, exportBtn);
+        actionsRow.append(shareBtn, exportBtn, importLabel);
       }
 
-      if (actionsRow.childElementCount > 0 || yearButtons.length) {
+      if (actionsRow.childElementCount > 0) {
         utilityBar.append(actionsRow, statusEl);
         output.after(utilityBar);
       }

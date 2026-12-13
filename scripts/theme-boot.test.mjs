@@ -49,7 +49,11 @@ test('Menu works as the header parses, before the view module runs', async () =>
   let focused = false;
   const doc = {
     addEventListener(type, fn) { events[type] = fn; },
-    querySelector(selector) { return selector === '.site-header [aria-expanded="true"]' && expanded === 'true' ? button : null; },
+    activeElement: { closest: selector => selector === '.display-options' },
+    querySelector(selector) {
+      if (selector === '.site-nav-toggle' || selector === '.site-display-toggle') return button;
+      return expanded === 'true' ? button : null;
+    },
   };
   const win = { matchMedia: () => ({ addEventListener(type, fn) { events[type] = fn; } }) };
   const root = await bootWithDoc(stored(null), doc, win);
@@ -91,6 +95,7 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: button });
   events.change({ matches: true });
   assert.equal(expanded, 'false');
+  assert.equal(focused, true);
 });
 
 test('Menu stays unenhanced when listener registration fails', async () => {
