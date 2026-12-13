@@ -114,10 +114,11 @@ not rewrite pages or evaluation pins. After it, the `tool-releases` job runs
 `automation/tool-releases` with the refreshed snapshot, pages and mirrors. Before
 it can push, `stamp_source_freshness --verify-tool-releases` refuses a snapshot
 line that changes more than a release version, date or commit, a stamped page
-that is not what `apply_tool_releases` writes from main, and any other file that
+that is not what `apply_tool_releases` writes from main, a licence name or JSON-LD
+pin it would not carry itself, and any other file that
 is not a text mirror `build_llms_full --check` regenerates. That
 pull request never auto-merges and is not overwritten whilst open: add the
-changelog row, review the prose and any licence name, then merge it. Install `gh` and sign in with `gh auth login`
+changelog row, review the prose, name any licence the refresh left unnamed, then merge it. Install `gh` and sign in with `gh auth login`
 for a local live check. Actions supplies its read-only token to `gh`; the command
 does not read or print the token. Its offline tests run through the site
 check command above. The same run reads every tool page's `release-meta` line:
@@ -743,7 +744,7 @@ they do not establish billed minutes or savings.
 
 ## Current tool releases
 
-Read the component’s licence at the new tag or source revision. Record its name against that version in `_data/tools.json` and point the product’s software JSON-LD licence to the same file. Keep install instructions that use an older version linked to that version’s licence.
+Read the component’s licence at the new tag or source revision. Record its name against that version in `_data/tools.json` and point the product’s software JSON-LD licence to the same file. `--write-tool-releases` records the name itself, and pins the page’s JSON-LD in `scripts/design_baseline.json`, only when the licence file the page links has the same Git blob at the new version as at the version it leaves and that version’s licence is named. A changed file, one it cannot read or a version nobody named is left without an entry: the page then shows ‘Licence for this version’ and the site checks fail until a person names it. Keep install instructions that use an older version linked to that version’s licence.
 
 Run `site-tools stamp_source_freshness --write-tool-releases` to read published stable GitHub release tags and refresh `_data/tool_releases.json`, the twelve tool pages' software JSON-LD, `sitemap.xml`, names in `tools/index.html` and the current MCP version in `llms.txt`. `--build` performs the same source refresh and then runs the ordinary Jekyll build. After editing `_data/tool_releases.json`, `changelog/index.html` or capability prose offline, run `site-tools stamp_source_freshness --sync-releases` to stamp the tool pages, `sitemap.xml`, `tools/index.html`, sorted `index.html` latest releases and `llms.txt`, then rebuild `feed.xml`, `llms-full*.txt` and `scripts/design_baseline.json` in one pass. Review capability prose and update each changed document's review date before committing; the refresh preserves document dates and uses them for sitemap `lastmod`, whilst software entries use the release date. Each tagged release in `_data/tool_releases.json` needs a Tool releases row in `changelog/index.html` with the same date and release link; write it by hand, since `site-tools build_feed` refuses the changelog without one. Regenerate text mirrors with `site-tools build_llms_full --write`. Offline builds use the checked snapshot. Tool identity and source paths live in `_data/tools.json`; the browser Coal LSL calculator has no release tag and records its own source revision instead. Dates use Australia/Sydney.
 

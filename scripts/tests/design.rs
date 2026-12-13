@@ -2390,3 +2390,75 @@ fn canary_txt_contract_checks_all_branches() {
             .any(|m| m.contains("canary ASCII art missing"))
     );
 }
+
+/// A build of two pages, each with one JSON-LD block naming it.
+fn two_page_build(root: &Path) -> std::path::PathBuf {
+    let build = root.join("_site");
+    for (page, name) in [("a", "A"), ("b", "B")] {
+        std::fs::create_dir_all(build.join(page)).unwrap();
+        std::fs::write(
+            build.join(page).join("index.html"),
+            format!(
+                r#"<main>{name}</main><script type="application/ld+json">{{"name":"{name}"}}</script>"#
+            ),
+        )
+        .unwrap();
+    }
+    build
+}
+
+#[test]
+fn pin_json_ld_moves_only_the_named_pins_and_agrees_with_a_full_update() {
+    let pins = r#"{"protected_text":{"A":7},"json_ld":{"a/index.html":["stale"],"b/index.html":["stale"]}}"#;
+    let site = site_with_baseline(pins);
+    let root = site.path();
+    let build = two_page_build(root);
+    // c/index.html has no pin, so naming it adds none.
+    let pages = ["a/index.html".to_owned(), "c/index.html".to_owned()];
+    let pinned = design::pin_json_ld(pins, &build, &pages).unwrap();
+    let narrow = pyjson::loads(&pinned).unwrap();
+    let pin = |baseline: &Json, page: &str| baseline.get("json_ld").unwrap().get(page).cloned();
+    let stale = Json::Array(vec![Json::Str("stale".into())]);
+    assert!(!pin(&narrow, "a/index.html").unwrap().py_eq(&stale));
+    assert!(pin(&narrow, "b/index.html").unwrap().py_eq(&stale));
+    assert!(pin(&narrow, "c/index.html").is_none());
+    assert!(
+        narrow
+            .get("protected_text")
+            .unwrap()
+            .py_eq(&pyjson::loads(r#"{"A":7}"#).unwrap())
+    );
+    // The full update pins the page the same way and lays the file out the same way.
+    design::update_published_baseline(root, &build).unwrap();
+    let full = read_text(root, "scripts/design_baseline.json");
+    assert!(
+        pin(&narrow, "a/index.html")
+            .unwrap()
+            .py_eq(&pin(&baseline(root), "a/index.html").unwrap())
+    );
+    assert_eq!(design::pin_json_ld(&full, &build, &pages).unwrap(), full);
+}
+
+#[test]
+fn pin_json_ld_refuses_what_it_cannot_read() {
+    let pins = r#"{"json_ld":{"a/index.html":["previous"]}}"#;
+    let site = tempfile::tempdir().unwrap();
+    let build = two_page_build(site.path());
+    let pages = ["a/index.html".to_owned()];
+    let page = build.join("a/index.html");
+    std::fs::write(&page, r#"<script type="application/ld+json">{</script>"#).unwrap();
+    let error = design::pin_json_ld(pins, &build, &pages).unwrap_err();
+    assert!(error.starts_with("invalid JSON-LD block 1: "), "{error}");
+    std::fs::remove_file(&page).unwrap();
+    design::pin_json_ld(pins, &build, &pages).unwrap_err();
+    let error = design::pin_json_ld("{", &build, &pages).unwrap_err();
+    assert!(
+        error.starts_with("scripts/design_baseline.json: "),
+        "{error}"
+    );
+    // A baseline with no JSON-LD section, or of another shape, has nothing to pin.
+    for other in [r#"{"fonts":{}}"#, "[]"] {
+        let pinned = pyjson::loads(&design::pin_json_ld(other, &build, &pages).unwrap());
+        assert!(pinned.unwrap().py_eq(&pyjson::loads(other).unwrap()));
+    }
+}

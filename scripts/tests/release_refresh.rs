@@ -3,13 +3,14 @@
 
 //! The publish job's content check of the tool release refresh: in each changed snapshot
 //! entry only the version and date are free and the tag, date label and URL must follow
-//! from them, every stamped page must be what apply_tool_releases writes, and anything
-//! else must be a text mirror build_llms_full --check holds.
+//! from them, every stamped page must be what apply_tool_releases writes, a licence name
+//! and its page's JSON-LD pin must be what the carry writes from the licence files, and
+//! anything else must be a text mirror build_llms_full --check holds.
 mod common;
 
 use serde_json::{Map, Value};
 use site_tools::release_refresh::{refresh_failures, snapshot_failures};
-use site_tools::source_freshness::apply_tool_releases;
+use site_tools::source_freshness::{Host, apply_tool_releases, carry_licences};
 use std::path::Path;
 
 const OLD: &str = r#"{
@@ -34,6 +35,13 @@ const TOOLS: &str = r#"{
   "ozzit": { "repository": "ryanduguid/Ozzit", "tagPrefix": "v" }
 }"#;
 const PATH: &str = "_data/tool_releases.json";
+const TOOL_DATA: &str = "_data/tools.json";
+const BASELINE: &str = "scripts/design_baseline.json";
+const OZZIT: &str = "tools/ozzit/index.html";
+const BLOB: &str = "d645695673349e3947e8e5ae42332d0ac3164cd7";
+const OTHER_BLOB: &str = "cd068a482d6594440bd1226d66c5d4243f040d6f";
+const NOT_CARRIED: &str = "_data/tools.json: not main's with the licence names carry_licences writes from the licence files";
+const NOT_PINNED: &str = "scripts/design_baseline.json: not main's with the JSON-LD of each newly named tool page pinned";
 const COMMIT: &str = "0123456789abcdef0123456789abcdef01234567";
 
 fn tools() -> Map<String, Value> {
@@ -258,7 +266,8 @@ fn site() -> tempfile::TempDir {
     let repository = common::repository();
     let dir = tempfile::tempdir().unwrap();
     let mut files: Vec<String> = [
-        "_data/tools.json",
+        TOOL_DATA,
+        BASELINE,
         PATH,
         "tools/index.html",
         "sitemap.xml",
@@ -267,7 +276,7 @@ fn site() -> tempfile::TempDir {
     ]
     .map(str::to_owned)
     .into();
-    let tools = object(&repository.join("_data/tools.json"));
+    let tools = object(&repository.join(TOOL_DATA));
     files.extend(tools.keys().map(|slug| format!("tools/{slug}/index.html")));
     for rel in files {
         let to = dir.path().join(&rel);
@@ -302,13 +311,18 @@ fn refreshed() -> (tempfile::TempDir, tempfile::TempDir) {
         ),
     )
     .unwrap();
-    let tools = object(&root.path().join("_data/tools.json"));
+    let tools = object(&root.path().join(TOOL_DATA));
     apply_tool_releases(root.path(), &tools, &data).unwrap();
     (base, root)
 }
 
 fn changed(paths: &[&str]) -> Vec<String> {
     paths.iter().map(|p| (*p).to_owned()).collect()
+}
+
+/// What the check finds when it can reach no licence file, so that no name is carried.
+fn failures(root: &Path, base: &Path, changed: &[String]) -> Vec<String> {
+    refresh_failures(root, base, changed, &mut Quiet::default()).unwrap()
 }
 
 #[test]
@@ -327,7 +341,7 @@ fn the_generators_own_refresh_passes() {
         ".well-known/llms.txt",
     ]);
     assert_eq!(
-        refresh_failures(root.path(), base.path(), &paths).unwrap(),
+        failures(root.path(), base.path(), &paths),
         Vec::<String>::new()
     );
     // The mirrors and the part index of llms.txt are left to build_llms_full --check,
@@ -338,7 +352,7 @@ fn the_generators_own_refresh_passes() {
     assert_ne!(text, edited);
     std::fs::write(&llms, edited).unwrap();
     assert_eq!(
-        refresh_failures(root.path(), base.path(), &paths).unwrap(),
+        failures(root.path(), base.path(), &paths),
         Vec::<String>::new()
     );
 }
@@ -357,7 +371,7 @@ fn foreign_bytes_in_a_stamped_page_are_refused() {
         bytes.extend_from_slice(b"<!-- foreign -->\n");
         std::fs::write(&path, bytes).unwrap();
         assert_eq!(
-            refresh_failures(root.path(), base.path(), &changed(&[rel])).unwrap(),
+            failures(root.path(), base.path(), &changed(&[rel])),
             [format!(
                 "{rel}: not what apply_tool_releases writes from main and the refreshed snapshot"
             )],
@@ -378,7 +392,7 @@ fn a_changed_llms_txt_body_is_refused() {
     .unwrap();
     // The replay compares every stamped page, listed as changed or not.
     assert_eq!(
-        refresh_failures(root.path(), base.path(), &[]).unwrap(),
+        failures(root.path(), base.path(), &[]),
         ["llms.txt: not what apply_tool_releases writes from main and the refreshed snapshot"]
     );
 }
@@ -391,7 +405,7 @@ fn a_snapshot_url_that_drifts_from_its_release_is_refused() {
     std::fs::write(&path, text.replacen("ryanduguid/Ozzit", "someone/Ozzit", 1)).unwrap();
     // The pages replayed from that snapshot pass; the snapshot itself does not.
     assert_eq!(
-        refresh_failures(root.path(), base.path(), &changed(&[PATH])).unwrap(),
+        failures(root.path(), base.path(), &changed(&[PATH])),
         [not_derived("ozzit", "url")]
     );
 }
@@ -406,20 +420,20 @@ fn a_path_the_refresh_never_writes_is_refused() {
         "docs/llms-full.txt",
     ] {
         assert_eq!(
-            refresh_failures(root.path(), base.path(), &changed(&[rel])).unwrap(),
+            failures(root.path(), base.path(), &changed(&[rel])),
             [format!("{rel}: the release refresh never writes it")],
             "{rel}"
         );
     }
 }
 
-/// A host that records what the command says and refuses any network call.
+/// A host that records what the command says, reaches no licence file and builds nothing.
 #[derive(Default)]
 struct Quiet(Vec<(String, bool)>);
 
-impl site_tools::source_freshness::Host for Quiet {
+impl Host for Quiet {
     fn gh(&mut self, _: &[&str], _: Option<std::time::Duration>) -> Result<String, String> {
-        Err("gh should not be called".into())
+        Err("gh is not reachable".into())
     }
     fn env(&self, _: &str) -> Option<String> {
         None
@@ -476,5 +490,271 @@ fn the_command_exits_on_what_it_found() {
             .0
             .ends_with("error: --verify-tool-releases needs BASE"),
         "{said:?}"
+    );
+}
+
+/// A host whose gh answers each licence listing with `blob`'s id and whose build is the
+/// `_site` the test has already written.
+struct Licensed {
+    blob: fn(&str) -> Result<String, String>,
+    built: bool,
+}
+
+impl Host for Licensed {
+    fn gh(&mut self, args: &[&str], _: Option<std::time::Duration>) -> Result<String, String> {
+        assert!(args[1].contains("/Ozzit/contents/?ref="), "{}", args[1]);
+        (self.blob)(args[1])
+    }
+    fn env(&self, _: &str) -> Option<String> {
+        None
+    }
+    fn today(&self) -> String {
+        "2026-12-14".into()
+    }
+    fn build_site(&mut self, _: &Path) -> Result<(), String> {
+        self.built = true;
+        Ok(())
+    }
+    fn say(&mut self, _: &str, _: bool) {}
+}
+
+fn same_file(_: &str) -> Result<String, String> {
+    Ok(format!("{BLOB}\n"))
+}
+
+fn changed_file(endpoint: &str) -> Result<String, String> {
+    Ok(if endpoint.ends_with("?ref=refs%2Ftags%2Fv9.9.9") {
+        OTHER_BLOB.into()
+    } else {
+        BLOB.into()
+    })
+}
+
+const CARRIED_PATHS: [&str; 4] = [PATH, TOOL_DATA, BASELINE, OZZIT];
+
+/// What the check finds when gh answers the licence listings with `blob`, and whether it
+/// built the refresh.
+fn licensed(
+    root: &Path,
+    base: &Path,
+    paths: &[&str],
+    blob: fn(&str) -> Result<String, String>,
+) -> (Vec<String>, bool) {
+    let mut host = Licensed { blob, built: false };
+    let found = refresh_failures(root, base, &changed(paths), &mut host);
+    (found.unwrap(), host.built)
+}
+
+/// `refreshed` with the licence of the release Ozzit leaves named in main and the
+/// refresh alike, so the fixture holds whatever this checkout names. Returns that
+/// release's version too.
+fn named() -> (tempfile::TempDir, tempfile::TempDir, String) {
+    let (base, root) = refreshed();
+    let old = object(&base.path().join(PATH))["ozzit"]["version"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    for dir in [&base, &root] {
+        let mut tools = object(&dir.path().join(TOOL_DATA));
+        tools["ozzit"]["licences"] = serde_json::json!({old.as_str(): "Apache License 2.0"});
+        write_tools(dir.path(), tools);
+    }
+    (base, root, old)
+}
+
+fn write_tools(root: &Path, tools: Map<String, Value>) {
+    let text = format!("{}\n", site_tools::node::stringify(&Value::Object(tools)));
+    std::fs::write(root.join(TOOL_DATA), text).unwrap();
+}
+
+/// A build of `root` holding Ozzit's page: the stamped page itself.
+fn rendered(root: &Path) -> std::path::PathBuf {
+    let build = root.join("_site");
+    std::fs::create_dir_all(build.join("tools/ozzit")).unwrap();
+    std::fs::copy(root.join(OZZIT), build.join(OZZIT)).unwrap();
+    build
+}
+
+/// `named` as the generator finishes it when Ozzit's licence file is unchanged: the name
+/// carried to the new release and the page's JSON-LD pinned from a build.
+fn carried() -> (tempfile::TempDir, tempfile::TempDir, String) {
+    let (base, root, old) = named();
+    let mut tools = object(&root.path().join(TOOL_DATA));
+    let mut host = Licensed {
+        blob: same_file,
+        built: false,
+    };
+    let (carried, left) = carry_licences(
+        &mut tools,
+        &object(&base.path().join(PATH)),
+        &object(&root.path().join(PATH)),
+        &mut host,
+    );
+    assert_eq!((carried, left), (vec!["ozzit".to_owned()], vec![]));
+    write_tools(root.path(), tools);
+    let baseline = root.path().join(BASELINE);
+    let pinned = site_tools::check_design::pin_json_ld(
+        &site_tools::read(&baseline).unwrap(),
+        &rendered(root.path()),
+        &changed(&[OZZIT]),
+    )
+    .unwrap();
+    std::fs::write(&baseline, pinned).unwrap();
+    (base, root, old)
+}
+
+fn left(why: &str) -> String {
+    format!("ozzit: the licence for 9.9.9 is left for a person to name: {why}")
+}
+
+#[test]
+fn a_carried_licence_name_passes_only_whilst_the_licence_file_is_unchanged() {
+    let (base, root, old) = carried();
+    for rel in [TOOL_DATA, BASELINE] {
+        assert_ne!(
+            std::fs::read(root.path().join(rel)).unwrap(),
+            std::fs::read(base.path().join(rel)).unwrap(),
+            "{rel}"
+        );
+    }
+    let (root, base) = (root.path(), base.path());
+    assert_eq!(
+        licensed(root, base, &CARRIED_PATHS, same_file),
+        (vec![], true)
+    );
+    // The same refresh is refused when this job finds the file changed, or cannot read
+    // it: the name and the pin are then a person's to write, and nothing is built.
+    assert_eq!(
+        licensed(root, base, &CARRIED_PATHS, changed_file),
+        (
+            vec![
+                NOT_CARRIED.to_owned(),
+                left(&format!("LICENSE changed after {old}")),
+                NOT_PINNED.to_owned()
+            ],
+            false
+        )
+    );
+    assert_eq!(
+        licensed(root, base, &CARRIED_PATHS, |_| Err("HTTP 404".into())),
+        (
+            vec![
+                NOT_CARRIED.to_owned(),
+                left("HTTP 404"),
+                NOT_PINNED.to_owned()
+            ],
+            false
+        )
+    );
+}
+
+#[test]
+fn a_refresh_that_names_nothing_passes_without_reading_a_licence_file() {
+    // Leaving the name for a person is always allowed, even where this job would carry
+    // it: a failed read in the job that wrote the refresh must not stop its pull request.
+    let (base, root, _) = named();
+    fn unasked(endpoint: &str) -> Result<String, String> {
+        panic!("read {endpoint}")
+    }
+    assert_eq!(
+        licensed(root.path(), base.path(), &[PATH, OZZIT], unasked),
+        (vec![], false)
+    );
+}
+
+#[test]
+fn a_carried_refresh_with_any_other_failure_is_not_built() {
+    // The build runs the refreshed tree, so a path the refresh never writes, such as a
+    // site plugin, is refused before anything in that tree runs.
+    let (base, root, _) = carried();
+    let mut paths = CARRIED_PATHS.to_vec();
+    paths.push("_plugins/added.rb");
+    assert_eq!(
+        licensed(root.path(), base.path(), &paths, same_file),
+        (
+            vec!["_plugins/added.rb: the release refresh never writes it".to_owned()],
+            false
+        )
+    );
+}
+
+#[test]
+fn a_licence_name_the_carry_does_not_write_is_refused() {
+    let edits: [fn(&str, &str) -> String; 4] = [
+        // Another name for the new release.
+        |text, _| text.replacen("\"9.9.9\": \"", "\"9.9.9\": \"Not the ", 1),
+        // A name for a version of a tool that did not move.
+        |text, _| {
+            let named = "\"licences\": {\n      \"0.0.1\": \"MIT License\",\n";
+            text.replacen("\"licences\": {\n", named, 1)
+        },
+        // An earlier name rewritten.
+        |text, old| {
+            text.replacen(
+                &format!("\"{old}\": \""),
+                &format!("\"{old}\": \"Not the "),
+                1,
+            )
+        },
+        // The same data laid out another way.
+        |text, _| text.replacen("{\n", "{\n\n", 1),
+    ];
+    for edit in edits {
+        let (base, root, old) = carried();
+        let path = root.path().join(TOOL_DATA);
+        let text = site_tools::read(&path).unwrap();
+        let edited = edit(&text, &old);
+        assert_ne!(edited, text);
+        std::fs::write(&path, &edited).unwrap();
+        // Refused on the tool data alone, so the refresh is not built to check its pin.
+        assert_eq!(
+            licensed(root.path(), base.path(), &CARRIED_PATHS, same_file),
+            (vec![NOT_CARRIED.to_owned()], false),
+            "{edited}"
+        );
+    }
+    // Where this job carries no name, the tool data must be main's, byte for byte.
+    let (base, root, old) = named();
+    let path = root.path().join(TOOL_DATA);
+    let text = site_tools::read(&path).unwrap();
+    std::fs::write(&path, edits[1](&text, &old)).unwrap();
+    assert_eq!(
+        failures(root.path(), base.path(), &changed(&[TOOL_DATA])),
+        [NOT_CARRIED.to_owned(), left("gh is not reachable")]
+    );
+}
+
+#[test]
+fn a_baseline_change_beyond_the_named_page_is_refused() {
+    let other_pin = |root: &Path| {
+        let path = root.join(BASELINE);
+        let text = site_tools::read(&path).unwrap();
+        let key = "\"tools/index.html\": [\n      \"";
+        assert_eq!(text.matches(key).count(), 1);
+        std::fs::write(&path, text.replacen(key, &format!("{key}0"), 1)).unwrap();
+    };
+    let (base, root, _) = carried();
+    other_pin(root.path());
+    assert_eq!(
+        licensed(root.path(), base.path(), &CARRIED_PATHS, same_file),
+        (vec![NOT_PINNED.to_owned()], true)
+    );
+    // With no name carried the baseline must be main's, and nothing is built to say so.
+    let (base, root, _) = named();
+    other_pin(root.path());
+    assert_eq!(
+        licensed(root.path(), base.path(), &[BASELINE], changed_file),
+        (vec![NOT_PINNED.to_owned()], false)
+    );
+}
+
+#[test]
+fn a_base_without_a_baseline_cannot_be_checked() {
+    let (base, root) = refreshed();
+    std::fs::remove_file(base.path().join(BASELINE)).unwrap();
+    let error = refresh_failures(root.path(), base.path(), &[], &mut Quiet::default()).unwrap_err();
+    assert!(
+        error.starts_with("scripts/design_baseline.json: "),
+        "{error}"
     );
 }

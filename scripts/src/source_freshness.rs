@@ -6,7 +6,8 @@
 //! The default mode re-checks the committed stamps offline and is safe for CI.
 //! --write refreshes them through gh, which holds its own credentials.
 //! --check-releases reads release records through gh and flags changelog drift.
-//! --write-tool-releases refreshes the tool release snapshot and the pages it feeds;
+//! --write-tool-releases refreshes the tool release snapshot and the pages it feeds, and
+//! names the licence of a version whose licence file is unchanged from the last one named;
 //! --sync-releases applies the committed snapshot offline and rebuilds feed, llms-full
 //! and design_baseline.json; --build refreshes from GitHub and then builds the site.
 //!
@@ -22,6 +23,9 @@ use std::time::Duration;
 
 pub(crate) const SITE_REPOSITORY: &str = "ryanduguid/ryanduguid.github.io";
 const GH_TIMEOUT: Duration = Duration::from_secs(15);
+/// What `_includes/tool-meta.html` shows for a version with no entry in its tool's
+/// `licences`. It names no licence, so it is never carried forward as one.
+pub const UNNAMED_LICENCE: &str = "Licence for this version";
 const RELEASE_FIELDS: &str = "map({tag_name, draft, prerelease, published_at})";
 const MONTHS: [&str; 12] = [
     "January",
@@ -544,6 +548,125 @@ pub fn build_tool_release_data(
     Ok(data)
 }
 
+/// The directory of a tool's repository that holds the licence its page links: the
+/// package of a tagged release, or the root for a tool documented at a source commit.
+fn licence_directory(tool: &Value) -> &str {
+    match tool["path"].as_str() {
+        Some(path) if tool["tagPrefix"].is_string() => path,
+        _ => "",
+    }
+}
+
+fn licence_path(tool: &Value) -> String {
+    match licence_directory(tool) {
+        "" => "LICENSE".into(),
+        directory => format!("{directory}/LICENSE"),
+    }
+}
+
+/// Whether `text` is a full Git object id, as GitHub writes one.
+pub(crate) fn is_object_id(text: &str) -> bool {
+    text.len() == 40 && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+}
+
+/// The Git blob id of the LICENSE file in `directory` of `repository` as of `reference`.
+/// Git names a blob by its bytes, so two references with one id hold the same file byte
+/// for byte. The id comes from the directory's listing, which reports a symbolic link as
+/// one instead of following it, so a link never answers for the file it points to.
+pub fn licence_blob(
+    host: &mut dyn Host,
+    repository: &str,
+    directory: &str,
+    reference: &str,
+) -> Result<String, String> {
+    let mut query = url::form_urlencoded::Serializer::new(String::new());
+    query.append_pair("ref", reference);
+    let endpoint = format!("repos/{repository}/contents/{directory}?{}", query.finish());
+    let answer = host.gh(
+        &[
+            "api",
+            &endpoint,
+            "--jq",
+            r#".[] | select(.name == "LICENSE" and .type == "file") | .sha"#,
+        ],
+        Some(GH_TIMEOUT),
+    )?;
+    let id = node::trim(&answer);
+    if is_object_id(id) {
+        Ok(id.to_owned())
+    } else {
+        Err(format!("{endpoint}: no LICENSE file with a blob id"))
+    }
+}
+
+/// The licence name `tool` gave the version in `old`, when the licence file its page
+/// links is the same file at the version in `new`; otherwise why a person must name it.
+fn unchanged_licence(
+    tool: &Value,
+    old: &Value,
+    new: &Value,
+    host: &mut dyn Host,
+) -> Result<String, String> {
+    let version = |release: &Value| node::template(release.get("version"));
+    let name = tool["licences"][version(old).as_str()]
+        .as_str()
+        .filter(|name| !name.trim().is_empty() && *name != UNNAMED_LICENCE)
+        .ok_or_else(|| format!("no licence is named for {}", version(old)))?;
+    let repository = node::template(tool.get("repository"));
+    let mut id = |release: &Value| {
+        // A release is read at its tag by full name, so no branch of that name can answer.
+        let reference = match release["tag"].as_str() {
+            Some(tag) => format!("refs/tags/{tag}"),
+            None => version(release),
+        };
+        licence_blob(host, &repository, licence_directory(tool), &reference)
+    };
+    if id(old)? != id(new)? {
+        return Err(format!(
+            "{} changed after {}",
+            licence_path(tool),
+            version(old)
+        ));
+    }
+    Ok(name.to_owned())
+}
+
+/// Name the licence of each version the refresh moves a tool to, from snapshot `was` to
+/// `now`, when that is certain: the licence file is byte for byte the one at the version
+/// it leaves, whose licence a person named. A name is a statement about a file, so
+/// nothing else carries it: a changed file, one that cannot be read and a version nobody
+/// named are each left without an entry, which the site checks then refuse until a
+/// person writes one. Returns the tools named and, for each one left, why.
+pub fn carry_licences(
+    tools: &mut Map<String, Value>,
+    was: &Map<String, Value>,
+    now: &Map<String, Value>,
+    host: &mut dyn Host,
+) -> (Vec<String>, Vec<String>) {
+    let (mut carried, mut left) = (Vec::new(), Vec::new());
+    for (slug, tool) in tools.iter_mut() {
+        let (Some(old), Some(new)) = (was.get(slug), now.get(slug)) else {
+            continue;
+        };
+        let Some(version) = new["version"].as_str() else {
+            continue;
+        };
+        if old["version"].as_str() == Some(version) || !tool["licences"][version].is_null() {
+            continue;
+        }
+        match unchanged_licence(tool, old, new, host) {
+            Ok(name) => {
+                tool["licences"][version] = name.into();
+                carried.push(slug.clone());
+            }
+            Err(why) => left.push(format!(
+                "{slug}: the licence for {version} is left for a person to name: {why}"
+            )),
+        }
+    }
+    (carried, left)
+}
+
 fn types(entry: &Value) -> Vec<&Value> {
     match entry.get("@type") {
         Some(Value::Array(items)) => items.iter().collect(),
@@ -619,14 +742,10 @@ pub fn stamp_tool_metadata(
                     .as_str()
                     .or_else(|| release["version"].as_str()),
             ) {
-                let mut url = format!("https://github.com/{repo}/blob/{reference}/");
-                if tool["tagPrefix"].is_string()
-                    && let Some(path) = tool["path"].as_str().filter(|p| !p.is_empty())
-                {
-                    url.push_str(path);
-                    url.push('/');
-                }
-                url.push_str("LICENSE");
+                let url = format!(
+                    "https://github.com/{repo}/blob/{reference}/{}",
+                    licence_path(tool)
+                );
                 fields.insert("license".into(), Value::String(url));
             }
             match tool.get("sameAs") {
@@ -880,7 +999,11 @@ pub fn apply_tool_releases(
 }
 
 fn write_tool_releases(root: &Path, host: &mut dyn Host, build: bool) -> Result<u8, String> {
-    let tools = parse_object(&root.join("_data/tools.json"))?;
+    let tools_path = root.join("_data/tools.json");
+    let snapshot_path = root.join("_data/tool_releases.json");
+    let mut tools = parse_object(&tools_path)?;
+    // The snapshot this refresh replaces records the version each tool's page documents.
+    let was = parse_object(&snapshot_path).unwrap_or_default();
     let mut data = build_tool_release_data(&tools, &mut |r| fetch_releases(host, r))?;
     let (sha, revision_date) = build_calculator_revision(host)?;
     let date = sydney_date(&revision_date)?;
@@ -894,8 +1017,18 @@ fn write_tool_releases(root: &Path, host: &mut dyn Host, build: bool) -> Result<
         format!("https://github.com/{SITE_REPOSITORY}/commit/{sha_text}").into(),
     );
     data.insert("coal-lsl-levy".into(), Value::Object(levy));
+    let (carried, left) = carry_licences(&mut tools, &was, &data, host);
+    for why in &left {
+        host.say(why, true);
+    }
+    if !carried.is_empty() {
+        node::write(
+            &tools_path,
+            &format!("{}\n", node::stringify(&Value::Object(tools.clone()))),
+        )?;
+    }
     node::write(
-        &root.join("_data/tool_releases.json"),
+        &snapshot_path,
         &format!("{}\n", node::stringify(&Value::Object(data.clone()))),
     )?;
     apply_tool_releases(root, &tools, &data)?;
@@ -903,10 +1036,35 @@ fn write_tool_releases(root: &Path, host: &mut dyn Host, build: bool) -> Result<
         "tool releases refreshed from published GitHub tags; browser levy from source revision",
         false,
     );
-    if build {
+    if build || !carried.is_empty() {
         host.build_site(root)?;
     }
+    if !carried.is_empty() {
+        // A named page is finished, so its structured data is pinned as the build renders it.
+        let baseline = root.join("scripts/design_baseline.json");
+        let pinned = crate::check_design::pin_json_ld(
+            &node::read(&baseline)?,
+            &root.join("_site"),
+            &tool_page_paths(&carried),
+        )?;
+        node::write(&baseline, &pinned)?;
+        host.say(
+            &format!(
+                "licence names carried forward from unchanged licence files: {}",
+                carried.join(", ")
+            ),
+            false,
+        );
+    }
     Ok(0)
+}
+
+/// The page of each tool in `slugs`, as the design baseline keys it.
+pub(crate) fn tool_page_paths(slugs: &[String]) -> Vec<String> {
+    slugs
+        .iter()
+        .map(|slug| format!("tools/{slug}/index.html"))
+        .collect()
 }
 
 fn sync_releases(root: &Path, host: &mut dyn Host) -> Result<u8, String> {
@@ -966,7 +1124,8 @@ fn freshness(root: &Path, args: &[String], host: &mut dyn Host) -> Result<u8, St
                 "{usage}\nsite-tools stamp_source_freshness: error: --verify-tool-releases needs BASE"
             ));
         };
-        let failures = crate::release_refresh::refresh_failures(root, Path::new(base), changed)?;
+        let failures =
+            crate::release_refresh::refresh_failures(root, Path::new(base), changed, host)?;
         for failure in &failures {
             host.say(failure, true);
         }

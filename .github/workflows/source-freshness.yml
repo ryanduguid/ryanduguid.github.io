@@ -182,8 +182,12 @@ jobs:
 
   # After the daily release check, rewrites the tool release snapshot and the
   # pages it feeds from the published tags, so a new release arrives as a pull
-  # request instead of a hand-made refresh. Capability prose, the changelog row
-  # a tagged release needs and any licence name stay editorial, so that pull
+  # request instead of a hand-made refresh. A licence name is carried to a new
+  # version only when the licence file the page links is byte for byte the one
+  # at the version it leaves (the same Git blob), and that page's JSON-LD is then
+  # pinned in the design baseline; a changed or unread file, or a version nobody
+  # named, is left for a person. Capability prose, the changelog row a tagged
+  # release needs and any other licence name stay editorial, so that pull
   # request is never set to auto-merge: its checks show what is left to write.
   # Like the stamp job, this job runs the tools read-only and hands a patch on.
   tool-releases:
@@ -269,6 +273,9 @@ jobs:
         shell: bash
         env:
           PATCH_SHA256: ${{ needs.tool-releases.outputs.patch }}
+          # Read-only: the check reads each licence file again before it accepts a
+          # carried licence name.
+          GH_TOKEN: ${{ github.token }}
         run: |
           patch="$RUNNER_TEMP/tool-releases/tool-releases.patch"
           echo "$PATCH_SHA256  $patch" | sha256sum --check --strict
@@ -277,8 +284,14 @@ jobs:
           # Paths are not content, so each changed file is held to what wrote it:
           # the snapshot may differ from main's only in release versions, dates and
           # commits; each stamped page must be what apply_tool_releases writes from
-          # main's copy and that snapshot; any other file must be a text mirror,
-          # which build_llms_full --check regenerates byte for byte.
+          # main's copy and that snapshot; the tool data may gain only the licence
+          # names this job carries itself from unchanged licence files, and the
+          # design baseline only the JSON-LD pins of those pages, which it builds
+          # the refresh to read once every other file has passed; any other file
+          # must be a text mirror, which build_llms_full --check regenerates byte
+          # for byte. A refresh that names no licence is checked without reading
+          # a licence file, so a failed read in the job that wrote it costs only
+          # the name; a failed read here refuses a carried name until the next run.
           tools="$RUNNER_TEMP/site-tools/site-tools"
           chmod +x "$tools"
           mapfile -t changed < <(git diff --cached --name-only --no-renames)
@@ -328,13 +341,16 @@ jobs:
           echo "$PATCH_SHA256  $RUNNER_TEMP/tool-releases/tool-releases.patch" | sha256sum --check --strict
           git apply --index "$RUNNER_TEMP/tool-releases/tool-releases.patch"
           # The release refresh writes only the snapshot, each tool page, the
-          # tools index, the home page, the sitemap and llms.txt; build_llms_full
-          # writes the text mirrors and copies llms.txt into .well-known. It
-          # only rewrites files main already has, so any other change (a new,
-          # deleted or retyped file) or a changed file mode is refused whatever
-          # its name; check-tool-releases has checked the content.
+          # tools index, the home page, the sitemap and llms.txt, and with a
+          # carried licence name the tool data and the design baseline;
+          # build_llms_full writes the text mirrors and copies llms.txt into
+          # .well-known. The refresh only rewrites files main already has, so
+          # any other change (a new, deleted or retyped file) or a changed file
+          # mode is refused whatever its name; check-tool-releases has checked
+          # the content.
           unexpected=$(git diff --cached --name-only --no-renames -- . \
-            ':(exclude)_data/tool_releases.json' ':(exclude)index.html' ':(exclude)sitemap.xml' \
+            ':(exclude)_data/tool_releases.json' ':(exclude)_data/tools.json' \
+            ':(exclude)scripts/design_baseline.json' ':(exclude)index.html' ':(exclude)sitemap.xml' \
             ':(exclude)llms.txt' ':(exclude).well-known/llms.txt' ':(exclude)tools/index.html' \
             ':(exclude,glob)tools/*/index.html' ':(exclude,glob)**/index.txt' ':(exclude,glob)llms-full*.txt')
           not_rewritten=$(git diff --cached --name-only --no-renames --diff-filter=m)
@@ -354,7 +370,7 @@ jobs:
             --base main \
             --head "$RELEASE_BRANCH" \
             --title "Refresh the tool release snapshot" \
-            --body "$RUN_URL rewrote _data/tool_releases.json and the pages it feeds from the published stable release tags. Before merging: add the Tool releases row each new tag needs in changelog/index.html, review the capability prose and review dates of each changed page, name any new licence in _data/tools.json, then run site-tools stamp_source_freshness --sync-releases. This pull request is not set to auto-merge."
+            --body "$RUN_URL rewrote _data/tool_releases.json and the pages it feeds from the published stable release tags. Before merging: add the Tool releases row each new tag needs in changelog/index.html, review the capability prose and review dates of each changed page, name in _data/tools.json any licence the refresh left unnamed (it carries a name forward only from an unchanged licence file), then run site-tools stamp_source_freshness --sync-releases. This pull request is not set to auto-merge."
 
   # The public site is delivered through Cloudflare, which can rewrite the
   # HTML and add headers the repository never sees. This job fetches the live

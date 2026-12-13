@@ -7,11 +7,15 @@ options:
   -h, --help             show this help message and exit
   --write                refresh the stamps from each source's last commit date on GitHub
   --check-releases       check the changelog and tool pages against the published GitHub releases
-  --write-tool-releases  refresh _data/tool_releases.json and the pages that name a release
+  --write-tool-releases  refresh _data/tool_releases.json and the pages that name a release;
+                         name a new version's licence in _data/tools.json when its licence
+                         file is unchanged, then build the site (Bundler required) and pin
+                         that page's JSON-LD in scripts/design_baseline.json
   --sync-releases        apply _data/tool_releases.json offline, rebuild feed.xml and llms-full,
                          build the site with Jekyll (Bundler required) and update
                          scripts/design_baseline.json from _site
   --build                --write-tool-releases, then build the site
   --verify-tool-releases BASE [PATH ...]
                          check a release refresh against BASE, a checkout of the commit it
-                         was made from; PATH lists the files it changes
+                         was made from; PATH lists the files it changes. Reads the licence
+                         files through gh and builds the site for a carried licence name

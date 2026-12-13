@@ -3,24 +3,31 @@
 
 //! The content check of the automatic tool release refresh. A read-only job applies the
 //! refresh patch to main and runs this before the publish job may push that patch. Each
-//! changed file must be one of 3 kinds, or the refresh is refused:
+//! changed file must be one of 5 kinds, or the refresh is refused:
 //! - `_data/tool_releases.json`, in which a changed entry may change only its version and
 //!   date, the only values the refresh reads from GitHub, and the fields that follow from
 //!   them and main's `_data/tools.json` (tag, date label and URL);
 //! - a page `apply_tool_releases` stamps, which must equal what it writes from main's
 //!   copy and the refreshed snapshot (`llms.txt` apart from its part index);
+//! - `_data/tools.json`, which must be main's, or what `carry_licences` writes from main's
+//!   copy and the two snapshots when this job reads the licence files from GitHub again;
+//! - `scripts/design_baseline.json`, which must be main's, or main's with the JSON-LD of
+//!   each page so named pinned from a build of the refresh once all else has passed;
 //! - a text mirror `build_llms_full` writes, which the same job then regenerates with
 //!   `build_llms_full --check`, as it does the part index of `llms.txt`.
 
 use crate::llms_full::{page_path, with_part_index};
 use crate::node;
 use crate::source_freshness::{
-    SITE_REPOSITORY, STABLE, apply_tool_releases, format_date, parse_object,
+    Host, SITE_REPOSITORY, STABLE, apply_tool_releases, carry_licences, format_date, is_object_id,
+    parse_object, tool_page_paths,
 };
 use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
 
 const SNAPSHOT: &str = "_data/tool_releases.json";
+const TOOLS: &str = "_data/tools.json";
+const BASELINE: &str = "scripts/design_baseline.json";
 
 /// Every way the refreshed snapshot `new` departs from main's `old`: the refresh writes
 /// it with `node::stringify`, keeps its entries and their fields in order, and in each
@@ -73,11 +80,7 @@ pub fn snapshot_failures(old: Option<&str>, new: &str, tools: &Map<String, Value
         let mut derived = vec![("dateLabel", format_date(date))];
         match tool.get("tagPrefix") {
             Some(Value::Null) => {
-                if version.len() != 40
-                    || !version
-                        .bytes()
-                        .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
-                {
+                if !is_object_id(version) {
                     failures.push(at("version is not a 40-character commit"));
                 }
                 let url = format!("https://github.com/{SITE_REPOSITORY}/commit/{version}");
@@ -136,11 +139,13 @@ fn text(dir: &Path, rel: &str) -> Result<String, String> {
 
 /// Every way the refresh in `root` departs from its contract, judged against `base`, a
 /// checkout of the commit the patch was made from. `changed` lists the files the patch
-/// changes, relative to the root and with `/` separators, as Git prints them.
+/// changes, relative to the root and with `/` separators, as Git prints them. `host`
+/// reads the licence files and builds the refresh when a licence name is carried.
 pub fn refresh_failures(
     root: &Path,
     base: &Path,
     changed: &[String],
+    host: &mut dyn Host,
 ) -> Result<Vec<String>, String> {
     let tools = parse_object(&base.join("_data/tools.json"))?;
     let old = text(base, SNAPSHOT).ok();
@@ -184,9 +189,68 @@ pub fn refresh_failures(
         let mirror = rel == ".well-known/llms.txt"
             || (rel.starts_with("llms-full") && rel.ends_with(".txt") && !rel.contains('/'))
             || pages.iter().any(|page| page == Path::new(rel));
-        if rel != SNAPSHOT && !stamped.contains(rel) && !mirror {
+        if ![SNAPSHOT, TOOLS, BASELINE].contains(&rel.as_str()) && !stamped.contains(rel) && !mirror
+        {
             failures.push(format!("{rel}: the release refresh never writes it"));
         }
+    }
+
+    licence_failures(root, base, &tools, &snapshot, failures, host)
+}
+
+/// `failures` and every way the refresh in `root` departs from main's tool data and
+/// design baseline, which it may change only to name a licence: `tools` and `snapshot`
+/// are main's tool data and the refreshed snapshot.
+fn licence_failures(
+    root: &Path,
+    base: &Path,
+    tools: &Map<String, Value>,
+    snapshot: &Map<String, Value>,
+    mut failures: Vec<String>,
+    host: &mut dyn Host,
+) -> Result<Vec<String>, String> {
+    // Leaving a name for a person is always allowed, so a refresh that names none reads
+    // no licence file here and builds nothing.
+    let (tool_data, baseline) = (bytes(root, TOOLS)?, text(root, BASELINE)?);
+    let (main_tool_data, main_baseline) = (bytes(base, TOOLS)?, text(base, BASELINE)?);
+    if tool_data == main_tool_data && baseline == main_baseline {
+        return Ok(failures);
+    }
+    // A name is accepted only where this job, reading the licence files again, carries
+    // the same one from main's tool data.
+    let mut named = tools.clone();
+    let was = parse_object(&base.join(SNAPSHOT)).unwrap_or_default();
+    let (carried, left) = carry_licences(&mut named, &was, snapshot, host);
+    let expected = if carried.is_empty() {
+        main_tool_data
+    } else {
+        format!("{}\n", node::stringify(&Value::Object(named))).into_bytes()
+    };
+    if tool_data != expected {
+        failures.push(format!(
+            "{TOOLS}: not main's with the licence names carry_licences writes from the licence files"
+        ));
+        failures.extend(left);
+    }
+    // The baseline may then move only the JSON-LD pins of the pages so named, as a build
+    // renders them. Building runs the refreshed tree, so it happens only when nothing
+    // above was refused: a path the refresh never writes is turned away unbuilt.
+    let pinned = if carried.is_empty() {
+        main_baseline
+    } else if failures.is_empty() {
+        host.build_site(root)?;
+        crate::check_design::pin_json_ld(
+            &main_baseline,
+            &root.join("_site"),
+            &tool_page_paths(&carried),
+        )?
+    } else {
+        return Ok(failures);
+    };
+    if baseline != pinned {
+        failures.push(format!(
+            "{BASELINE}: not main's with the JSON-LD of each newly named tool page pinned"
+        ));
     }
     Ok(failures)
 }
