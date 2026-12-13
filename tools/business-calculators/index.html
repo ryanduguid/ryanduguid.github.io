@@ -49,32 +49,40 @@
 {% include site-header.html %}
   <main id="main" class="site-main accounting-page">
     <article class="article">
-      <header class="article-header site-shell">
+      <header class="article-header site-shell directory-header">
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">Business calculators</li></ol></nav>
         <h1>Business calculators</h1>
-        <p class="lead-note">One hundred and six free calculators that run in your browser with the formula, assumptions and primary source beside the inputs. No sign-up; inputs stay on your device.</p>
+        <p class="lead-note">See the formula, assumptions and source. Calculator inputs stay in your browser.</p>
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
-        <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
       </header>
       <div class="site-shell accounting-content">
-        <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. stamp duty, FBT, CGT, payroll tax, GST" /></label>
+        <form class="tool-filter" id="calc-filter" hidden method="dialog" role="search" aria-label="Filter business calculators">
+          <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="Try GST, FBT or payroll tax" /></label>
           <p id="calc-count" class="field-note" role="status"></p>
         </form>
-        <nav class="calc-category-bar" aria-label="Calculator categories">
-          <a href="#cat-pricing-loans">Pricing &amp; loans</a>
-          <a href="#cat-fbt">FBT</a>
-          <a href="#cat-div7a-gic">Div 7A &amp; GIC</a>
-          <a href="#cat-company-tax">Company tax</a>
-          <a href="#cat-trusts-investors">Trusts &amp; investors</a>
-          <a href="#cat-cgt">CGT &amp; assets</a>
-          <a href="#cat-payroll">Payroll &amp; leave</a>
-          <a href="#cat-retirement">Retirement</a>
-          <a href="#cat-state-property">State &amp; property</a>
-          <a href="#cat-payroll-tax">Payroll tax &amp; duties</a>
-          <a href="#cat-abn-invoices">ABNs &amp; invoices</a>
-          <a href="#cat-indirect-ato">Indirect &amp; ATO</a>
-        </nav>
+        <div class="directory-options">
+          <details>
+            <summary>Browse 12 categories</summary>
+            <nav class="calc-category-bar" aria-label="Calculator categories">
+              <a href="#cat-pricing-loans">Pricing &amp; loans</a>
+              <a href="#cat-fbt">FBT</a>
+              <a href="#cat-div7a-gic">Div 7A &amp; GIC</a>
+              <a href="#cat-company-tax">Company tax</a>
+              <a href="#cat-trusts-investors">Trusts &amp; investors</a>
+              <a href="#cat-cgt">CGT &amp; assets</a>
+              <a href="#cat-payroll">Payroll &amp; leave</a>
+              <a href="#cat-retirement">Retirement</a>
+              <a href="#cat-state-property">State &amp; property</a>
+              <a href="#cat-payroll-tax">Payroll tax &amp; duties</a>
+              <a href="#cat-abn-invoices">ABNs &amp; invoices</a>
+              <a href="#cat-indirect-ato">Indirect &amp; ATO</a>
+            </nav>
+          </details>
+          <details>
+            <summary>Checks and publication dates</summary>
+            <p class="page-meta">Published 11 September 2026. Last checked <time datetime="{{ checked }}">{{ checked | date: "%-d %B %Y" }}</time>, the newest of the calculators’ source checks.</p>
+          </details>
+        </div>
         <h2 id="cat-pricing-loans">Pricing, planning and loans</h2>
         <ul class="calculator-list">
           <li id="gst"><a class="collection-entry__title" href="/tools/business-calculators/gst/">GST calculator</a> Work out GST, the GST-exclusive amount and the GST-inclusive amount for a wholly taxable supply at 10%, rounded once to cents.</li>
@@ -233,7 +241,7 @@
       "description": "Calculate GST, margins, loans, Division 7A, FBT, payroll tax, land tax, transfer duty, PAYG instalments, fixed fees and 13-week cash flow in your browser.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-13",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

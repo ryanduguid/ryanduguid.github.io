@@ -1,4 +1,4 @@
-# Oil and gas extraction effective lives and depreciation rates
+# Oil and gas extraction: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extr
 
 82 effective lives in Table A of the Commissioner’s 2025 effective life determination for Oil and gas extraction.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -20,19 +20,19 @@ Rows of Oil and gas extraction. Effective lives and rates from the source determ
 
 Row | Life | Prime cost | Diminishing value | Last updated
 Asset group · Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: | | | |
-Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Control systems (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas … or liquid petroleum gas … but not if the manufacture occurs in an oil refinery) | 10 years | 10.00% | 20.00% | 1 July 2002
+Control systems (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery) | 10 years | 10.00% | 20.00% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Domestic gas processing assets (including centrifugal compressor, column, gas turbine, heat exchanger, piping and turbo expander) | 30 years | 3.33% | 6.67% | 1 July 2002
 Register note · Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Electricity generation assets – see Table A Electricity supply (26110 to 26400) | | | |
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Flare towers for gas flares | 25 years | 4.00% | 8.00% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps) | 30 years | 3.33% | 6.67% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Hot water system assets | 17 1/2 years | 5.71% | 11.43% | 1 July 2002
-Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas … or liquid petroleum gas … but not if the manufacture occurs in an oil refinery) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
+Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks) | 30 years | 3.33% | 6.67% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / LNG train assets (including centrifugal compressors, columns, cryogenic heat exchangers, gas turbine drivers and other heat exchangers) | 30 years | 3.33% | 6.67% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Stabiliser process assets (including columns, heat exchangers, pumps and reciprocating compressors) | 30 years | 3.33% | 6.67% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps) | 30 years | 3.33% | 6.67% | 1 July 2002
 Asset group · Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Trunkline onshore terminal (TOT) assets: | | | |
-Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Trunkline onshore terminal (TOT) assets: / Flash tanks (Trunkline onshore terminal … assets) | 20 years | 5.00% | 10.00% | 1 July 2002
+Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Flash tanks (Trunkline onshore terminal (TOT) assets) | 20 years | 5.00% | 10.00% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Trunkline onshore terminal (TOT) assets: / Slugcatcher and associated piping | 30 years | 3.33% | 6.67% | 1 July 2002
 Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery: / Trunkline onshore terminal (TOT) assets: / Valves including control valves | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Asset group · Gas production assets: | | | |
@@ -93,17 +93,17 @@ Wells and downhole equipment (Gas production assets) | 15 years | 6.67% | 13.33%
 Wellheads and christmas trees (Gas production assets) | 30 years | 3.33% | 6.67% | 1 July 2002
 Asset group · Oil production assets: | | | |
 Asset group · Oil production assets: / Central production facility assets (excluding FPSOs): | | | |
-Oil production assets: / Central production facility assets (excluding FPSOs): / Boilers (Central production facility assets …) | 10 years | 10.00% | 20.00% | 1 July 2002
-Oil production assets: / Central production facility assets (excluding FPSOs): / Circulation pumps (Central production facility assets …) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
-Oil production assets: / Central production facility assets (excluding FPSOs): / Drill rigs (Central production facility assets …) | 10 years | 10.00% | 20.00% | 1 July 2002
-Oil production assets: / Central production facility assets (excluding FPSOs): / Flare tips (Central production facility assets …) | 5 years | 20.00% | 40.00% | 1 July 2002
+Oil production assets: / Boilers (Central production facility assets (excluding FPSOs)) | 10 years | 10.00% | 20.00% | 1 July 2002
+Oil production assets: / Circulation pumps (Central production facility assets (excluding FPSOs)) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
+Oil production assets: / Drill rigs (Central production facility assets (excluding FPSOs)) | 10 years | 10.00% | 20.00% | 1 July 2002
+Oil production assets: / Flare tips (Central production facility assets (excluding FPSOs)) | 5 years | 20.00% | 40.00% | 1 July 2002
 Asset group · Oil production assets: / Central production facility assets (excluding FPSOs): / Gas compression and reinjection assets: | | | |
 Oil production assets: / Central production facility assets (excluding FPSOs): / Gas compression and reinjection assets: / Gas compressors used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction) | 10 years | 10.00% | 20.00% | 1 July 2002
 Oil production assets: / Central production facility assets (excluding FPSOs): / Gas compression and reinjection assets: / Gas turbine drivers used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Oil production assets: / Central production facility assets (excluding FPSOs): / Gas compression and reinjection assets: / Generally (including piping, skids, vessels and assets used onshore) | 15 years | 6.67% | 13.33% | 1 July 2002
 Oil production assets: / Central production facility assets (excluding FPSOs): / Gas compression and reinjection assets: / Power turbines used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Oil production assets: / Central production facility assets (excluding FPSOs): / Generally (including offshore platforms) | 15 years | 6.67% | 13.33% | 1 July 2002
-Oil production assets: / Central production facility assets (excluding FPSOs): / Major carbon steel vessels (Central production facility assets …) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
+Oil production assets: / Major carbon steel vessels (Central production facility assets (excluding FPSOs)) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Asset group · Oil production assets: / Central production facility assets (excluding FPSOs): / Pumps: | | | |
 Oil production assets: / Central production facility assets (excluding FPSOs): / Circulation pumps (Pumps) | 12 1/2 years | 8.00% | 16.00% | 1 July 2002
 Oil production assets: / Central production facility assets (excluding FPSOs): / Pumps: / Other (Oil and gas extraction) | 15 years | 6.67% | 13.33% | 1 July 2002
@@ -138,18 +138,18 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Gas production assets: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/#asset-group-17
 - Oil production assets: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/#asset-group-73
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/#source
-- Control systems (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas … or liquid petroleum gas … but not if the manufacture occurs in an oil refinery): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/assets-used-to-manufacture-control-systems/
+- Control systems (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/assets-used-to-manufacture-control-systems/
 - Domestic gas processing assets (including centrifugal compressor, column, gas turbine, heat exchanger, piping and turbo expander): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/domestic-gas-processing-assets/
 - Electricity generation assets – see Table A Electricity supply (26110 to 26400): https://duguid.com.au/tools/depreciation-rates/industry/electricity-supply/
 - Flare towers for gas flares: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flare-towers-for-gas-flares/
 - Fractionation train assets (including air coolers, columns, compressors, heat exchangers, piping and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/fractionation-train-assets/
 - Hot water system assets: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/hot-water-system-assets/
-- Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas … or liquid petroleum gas … but not if the manufacture occurs in an oil refinery): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/assets-used-to-manufacture-instruments/
+- Instruments (Assets used to manufacture condensate, crude oil, domestic gas, liquid natural gas (LNG) or liquid petroleum gas (LPG) but not if the manufacture occurs in an oil refinery): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/assets-used-to-manufacture-instruments/
 - LNG holding facility assets (including boil off gas compressors, cryogenic storage tanks, loading arms, pumps and tanks): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/lng-holding-facility-assets/
 - LNG train assets (including centrifugal compressors, columns, cryogenic heat exchangers, gas turbine drivers and other heat exchangers): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/lng-train-assets/
 - Stabiliser process assets (including columns, heat exchangers, pumps and reciprocating compressors): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/stabiliser-process-assets/
 - Storage and loading assets (including cryogenic storage tanks, jetties, loading arms, LPG chillers and pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/storage-and-loading-assets/
-- Flash tanks (Trunkline onshore terminal … assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flash-tanks/
+- Flash tanks (Trunkline onshore terminal (TOT) assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/flash-tanks/
 - Slugcatcher and associated piping: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/slugcatcher-and-associated-piping/
 - Valves including control valves: https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/valves-including-control-valves/
 - Boilers (Central production facility assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-boilers/
@@ -196,16 +196,16 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Valves (Gas production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-valves/
 - Wells and downhole equipment (Gas production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-wells-and-downhole-equipment/
 - Wellheads and christmas trees (Gas production assets): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/gas-production-assets-wellheads-and-christmas-trees/
-- Boilers (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-boilers/
-- Circulation pumps (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/central-production-facility-circulation-pumps/
-- Drill rigs (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-drill-rigs/
-- Flare tips (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-flare-tips/
+- Boilers (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-boilers/
+- Circulation pumps (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/central-production-facility-circulation-pumps/
+- Drill rigs (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-drill-rigs/
+- Flare tips (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-flare-tips/
 - Gas compressors used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-gas-compressors-used-offshore/
 - Gas turbine drivers used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-gas-turbine-drivers-used-offshore/
 - Generally (including piping, skids, vessels and assets used onshore): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-gas-compression-and-reinjection-generally/
 - Power turbines used offshore (Oil production assets / Central production facility assets (excluding FPSOs) / Gas compression and reinjection assets / Oil and gas extraction): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-power-turbines-used-offshore/
 - Generally (including offshore platforms): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/central-production-facility-generally/
-- Major carbon steel vessels (Central production facility assets …): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-major-carbon-steel-vessels/
+- Major carbon steel vessels (Central production facility assets (excluding FPSOs)): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-major-carbon-steel-vessels/
 - Circulation pumps (Pumps): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/pumps-circulation-pumps/
 - Other (Oil and gas extraction): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/other/
 - Chemical treatment assets (Oil production assets / Central production facility assets (excluding FPSOs) / Tempered water system assets / Oil and gas extraction): https://duguid.com.au/tools/depreciation-rates/industry/oil-and-gas-extraction/oil-production-assets-chemical-treatment-assets/

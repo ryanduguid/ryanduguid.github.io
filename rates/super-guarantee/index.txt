@@ -10,9 +10,9 @@ Source: https://duguid.com.au/rates/super-guarantee/
 
 The general super guarantee rate is 12%. It reached 12% on 1 July 2025 and no further increases are scheduled. Payday super, from 1 July 2026, changed when contributions must be paid, generally within 7 business days of each payday, and left the rate alone.
 
-Published 24 August 2026. Last reviewed 23 November 2026. Source checked 13 November 2026.
+Published 24 August 2026. Last reviewed 13 December 2026. Source checked 13 November 2026.
 
-Last verified 2026-11-13 Sources & method
+Sources & method
 
 Read on 30 August 2026 from the ATO’s super guarantee rate table, the Treasury Laws Amendment (Payday Superannuation) Act 2025 and the Superannuation Guarantee (Administration) Act 1992. The general SG rate table was rechecked against the ATO on 14 September 2026. All CSV rows were rechecked on 13 November 2026.
 

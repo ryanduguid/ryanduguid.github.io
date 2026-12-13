@@ -133,7 +133,10 @@ function validateForm() {
   return reportFirstInvalid(calcForm);
 }
 
+let usingExample = false;
+
 function markResultStale() {
+  usingExample = false;
   if (!resultActions.hidden && !resultNotice.textContent) {
     resultNotice.textContent = 'Inputs changed. Calculate again.';
   }
@@ -168,6 +171,7 @@ document.getElementById('load-example').addEventListener('click', () => {
   document.getElementById('overtime').value = '3000';
   document.getElementById('allowances').value = '500';
   document.getElementById('sacrificed').value = '0';
+  usingExample = true;
   // Programmatic assignment fires no input event, so clear any stale
   // validation marks before recalculating.
   [...calcForm.querySelectorAll('input, select')].forEach((field) => clearFieldError(field));
@@ -223,6 +227,12 @@ function calculate() {
     return false;
   }
   resultNotice.textContent = '';
+  if (usingExample) {
+    const label = document.createElement('p');
+    label.className = 'field-note';
+    label.textContent = 'Fictional example for September 2026.';
+    resultEl.prepend(label);
+  }
   resultActions.hidden = false;
   return true;
 }

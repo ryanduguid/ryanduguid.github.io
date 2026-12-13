@@ -1,4 +1,4 @@
-# Sugar manufacturing effective lives and depreciation rates
+# Sugar manufacturing: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufactur
 
 134 effective lives in Table A of the Commissioner’s 2025 effective life determination for Sugar manufacturing.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -106,7 +106,7 @@ Sugar milling assets: / Support assets: / Piping and valves: / Stainless steel (
 Sugar milling assets: / Support assets: / Valves (Piping and valves) | 10 years | 10.00% | 20.00% | 1 July 2011
 Sugar milling assets: / Support assets: / Pumps (Sugar milling assets / Support assets / Sugar manufacturing) | 15 years | 6.67% | 13.33% | 1 July 2011
 Asset group · Sugar milling assets: / Support assets: / Tanks (excluding molasses storage tanks): | | | |
-Sugar milling assets: / Support assets: / Tanks (excluding molasses storage tanks): / Water storage tanks (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Sugar manufacturing) | 25 years | 4.00% | 8.00% | 1 July 2011
+Sugar milling assets: / Support assets: / Water storage tanks (Tanks (excluding molasses storage tanks)) | 25 years | 4.00% | 8.00% | 1 July 2011
 Asset group · Sugar milling assets: / Support assets: / Tanks (excluding molasses storage tanks): / Other tanks: | | | |
 Sugar milling assets: / Support assets: / Tanks (excluding molasses storage tanks): / Other tanks: / Mild steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing) | 20 years | 5.00% | 10.00% | 1 July 2011
 Sugar milling assets: / Support assets: / Tanks (excluding molasses storage tanks): / Other tanks: / Plastic (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing) | 15 years | 6.67% | 13.33% | 1 July 2011
@@ -190,7 +190,7 @@ Sugar refining assets: / Support assets: / Pumps (Sugar refining assets / Suppor
 Sugar refining assets: / Refractometers (Support assets) | 10 years | 10.00% | 20.00% | 1 July 2011
 Sugar refining assets: / Spectrometers (Support assets) | 10 years | 10.00% | 20.00% | 1 July 2011
 Asset group · Sugar refining assets: / Support assets: / Tanks: | | | |
-Sugar refining assets: / Support assets: / Tanks: / Water storage tanks (Sugar refining assets / Support assets / Tanks / Sugar manufacturing) | 25 years | 4.00% | 8.00% | 1 July 2011
+Sugar refining assets: / Support assets: / Tanks: / Water storage tanks (Sugar manufacturing) | 25 years | 4.00% | 8.00% | 1 July 2011
 Asset group · Sugar refining assets: / Support assets: / Tanks: / Other tanks: | | | |
 Sugar refining assets: / Support assets: / Tanks: / Other tanks: / Mild steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing) | 20 years | 5.00% | 10.00% | 1 July 2011
 Sugar refining assets: / Support assets: / Tanks: / Other tanks: / Plastic (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing) | 15 years | 6.67% | 13.33% | 1 July 2011
@@ -278,7 +278,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Stainless steel (Piping): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/piping-stainless-steel/
 - Valves (Piping and valves): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-valves/
 - Pumps (Sugar milling assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-pumps/
-- Water storage tanks (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
+- Water storage tanks (Tanks (excluding molasses storage tanks)): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-water-storage-tanks/
 - Mild steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-other-tanks-mild-steel/
 - Plastic (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-plastic/
 - Stainless steel (Sugar milling assets / Support assets / Tanks (excluding molasses storage tanks) / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-milling-assets-other-tanks-stainless-steel/
@@ -342,7 +342,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Pumps (Sugar refining assets / Support assets / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-pumps/
 - Refractometers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/refractometers/
 - Spectrometers (Support assets): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-spectrometers/
-- Water storage tanks (Sugar refining assets / Support assets / Tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
+- Water storage tanks (Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-water-storage-tanks/
 - Mild steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-other-tanks-mild-steel/
 - Plastic (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-plastic/
 - Stainless steel (Sugar refining assets / Support assets / Tanks / Other tanks / Sugar manufacturing): https://duguid.com.au/tools/depreciation-rates/industry/sugar-manufacturing/sugar-refining-assets-other-tanks-stainless-steel/

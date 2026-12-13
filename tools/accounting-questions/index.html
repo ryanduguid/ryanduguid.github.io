@@ -53,10 +53,8 @@
         <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">100 Australian accounting questions</li></ol></nav>
         <h1>100 Australian accounting questions</h1>
 
-        <p class="lead-note">Find the records, calculations and steps for Australian tax and business questions. Each topic page carries 10 answers, a search box and a checklist download.</p>
-        <p><a href="/tools/business-calculators/">Open the business calculators</a> or <a href="/examples/profit-vs-cash-flow/">try the fictional Newcastle cash flow workbook</a>.</p>
-        <p class="field-note">The questions are grouped by topic, not ranked by search volume. Tax guidance must match your year and circumstances.</p>
-        <p class="page-meta">Editorial review: {{ site.data.accounting_questions.reviewed | date: "%e %B %Y" | strip }}. Last reviewed 26 September 2026.</p>
+        <p class="lead-note">Choose a topic to search its 10 answers and download a checklist. Check the year and circumstances before relying on an answer.</p>
+        <p class="page-meta">Editorial review: {{ site.data.accounting_questions.reviewed | date: "%e %B %Y" | strip }}. Last reviewed 13 December 2026.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc question-sticky-index" aria-label="Question topics">
@@ -82,6 +80,7 @@
           </ul>
         </nav>
         <div class="article-body accounting-content">
+          <p><a href="/tools/business-calculators/">Open the business calculators</a> or <a href="/examples/profit-vs-cash-flow/">try the fictional Newcastle cash flow workbook</a>.</p>
           <p id="question-search-context" class="field-note" hidden></p>
           {% assign concern_groups = "getting-started|01|Getting started|general-tax,deductions,business-setup,gst-bas||safety-privacy-tpb|02|Safety, privacy and TPB governance|payroll-super,bookkeeping-close,company-compliance||scope-and-limits|03|Scope and limits|cash-flow,management-reporting,investments-local" | split: "||" %}
           {% for group_spec in concern_groups %}
@@ -124,7 +123,7 @@
       "description": "Find practical steps, record checklists, calculators and official guidance for 100 Australian accounting questions, including NSW and Newcastle topics.",
       "inLanguage": "en-AU",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-09-26",
+      "dateModified": "2026-12-13",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

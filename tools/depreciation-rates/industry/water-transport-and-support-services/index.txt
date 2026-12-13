@@ -1,4 +1,4 @@
-# Water transport … effective lives and depreciation rates
+# Water transport and support services: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-
 
 81 effective lives in Table A of the Commissioner’s 2025 effective life determination for Water transport and support services.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 The determination notes for this heading: From the 2012-13 income year, a capped life of 10 years is available for the decline in value of eligible shipping vessels but only if certain conditions are met (see table item 10 of subsection 40-102(4) and subsection 40-102(4A))
 
@@ -25,16 +25,16 @@ Asset group · Commercial vessels: | | | |
 Canoes (Commercial vessels) | 10 years | 10.00% | 20.00% | 1 July 2009
 Commercial vessels: / Dinghies and punts (not longer than 6 metres) | 12 years | 8.33% | 16.67% | 1 July 2009
 Asset group · Commercial vessels: / Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats): | | | |
-Commercial vessels: / Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats): / Longer than 10 metres (Fishing vessels …) | 20 years | 5.00% | 10.00% | 1 July 2009
-Commercial vessels: / Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats): / Not longer than 10 metres (Fishing vessels …) | 15 years | 6.67% | 13.33% | 1 July 2009
+Commercial vessels: / Longer than 10 metres (Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats)) | 20 years | 5.00% | 10.00% | 1 July 2009
+Commercial vessels: / Not longer than 10 metres (Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats)) | 15 years | 6.67% | 13.33% | 1 July 2009
 Houseboats (Commercial vessels) | 20 years | 5.00% | 10.00% | 1 July 2009
 Commercial vessels: / Inflatable boats (excluding rigid hull inflatable boats) | 7 years | 14.29% | 28.57% | 1 July 2009
 Commercial vessels: / Jet skis | 4 years | 25.00% | 50.00% | 1 July 2009
 Kayaks (Commercial vessels) | 5 years | 20.00% | 40.00% | 1 July 2009
 Commercial vessels: / Offshore supply and support vessels | 20 years | 5.00% | 10.00% | 1 July 2009
 Asset group · Commercial vessels: / Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis): | | | |
-Commercial vessels: / Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis): / Longer than 10 metres (Passenger vessels …) | 20 years | 5.00% | 10.00% | 1 July 2009
-Commercial vessels: / Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis): / Not longer than 10 metres (Passenger vessels …) | 15 years | 6.67% | 13.33% | 1 July 2009
+Commercial vessels: / Longer than 10 metres (Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis)) | 20 years | 5.00% | 10.00% | 1 July 2009
+Commercial vessels: / Not longer than 10 metres (Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis)) | 15 years | 6.67% | 13.33% | 1 July 2009
 Commercial vessels: / Pedal boats | 10 years | 10.00% | 20.00% | 1 July 2009
 Commercial vessels: / Pontoon boats (excluding pontoons or floating jetties used for storage or walkway only) | 15 years | 6.67% | 13.33% | 1 July 2009
 Commercial vessels: / Sail boats (not longer than 6 metres and including ‘off the beach’ boats) | 10 years | 10.00% | 20.00% | 1 July 2009
@@ -49,11 +49,11 @@ Asset group · Commercial vessels: / Tankers: | | | |
 Commercial vessels: / Tankers: / Oil and chemical | 20 years | 5.00% | 10.00% | 1 July 2009
 Commercial vessels: / Tankers: / LNG and LPG | 30 years | 3.33% | 6.67% | 1 July 2009
 Asset group · Commercial vessels: / Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats): | | | |
-Commercial vessels: / Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats): / Longer than 10 metres (Work vessels …) | 20 years | 5.00% | 10.00% | 1 July 2009
-Commercial vessels: / Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats): / Not longer than 10 metres (Work vessels …) | 15 years | 6.67% | 13.33% | 1 July 2009
+Commercial vessels: / Longer than 10 metres (Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats)) | 20 years | 5.00% | 10.00% | 1 July 2009
+Commercial vessels: / Not longer than 10 metres (Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats)) | 15 years | 6.67% | 13.33% | 1 July 2009
 Commercial vessels: / Yachts and motor cruisers – bare boat charter (including monohulls, catamarans and trimarans) | 15 years | 6.67% | 13.33% | 1 July 2009
 Asset group · Support assets (acquired separately from the vessel): | | | |
-Support assets (acquired separately from the vessel): / Desalinators (Support assets …) | 10 years | 10.00% | 20.00% | 1 July 2009
+Desalinators (Support assets (acquired separately from the vessel)) | 10 years | 10.00% | 20.00% | 1 July 2009
 Asset group · Support assets (acquired separately from the vessel): / Hot water units: | | | |
 Support assets (acquired separately from the vessel): / Domestic (Hot water units) | 5 years | 20.00% | 40.00% | 1 July 2009
 Support assets (acquired separately from the vessel): / Marine (Hot water units) | 10 years | 10.00% | 20.00% | 1 July 2009
@@ -70,7 +70,7 @@ Support assets (acquired separately from the vessel): / Inverters (Power supply 
 Asset group · Support assets (acquired separately from the vessel): / Safety assets: | | | |
 Support assets (acquired separately from the vessel): / Safety assets: / Emergency signalling assets (including EPIRBS) | 5 years | 20.00% | 40.00% | 1 July 2009
 Support assets (acquired separately from the vessel): / Safety assets: / Life rafts | 10 years | 10.00% | 20.00% | 1 July 2009
-Support assets (acquired separately from the vessel): / Trailers (Support assets …) | 8 years | 12.50% | 25.00% | 1 July 2009
+Trailers (Support assets (acquired separately from the vessel)) | 8 years | 12.50% | 25.00% | 1 July 2009
 Asset group · Port assets: | | | |
 Asset group · Port assets: / Cargo handling equipment: | | | |
 Port assets: / Containers, transportable (used to transport goods by road, rail and sea) (Cargo handling equipment) | 10 years | 10.00% | 20.00% | 1 January 2001
@@ -148,15 +148,15 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/#source
 - Canoes (Commercial vessels): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/canoes/
 - Dinghies and punts (not longer than 6 metres): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/dinghies-and-punts/
-- Longer than 10 metres (Fishing vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fishing-vessels-longer-than-10-metres/
-- Not longer than 10 metres (Fishing vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fishing-vessels-not-longer-than-10-metres/
+- Longer than 10 metres (Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fishing-vessels-longer-than-10-metres/
+- Not longer than 10 metres (Fishing vessels (including trawlers, long liners, seiners, fin fish boats, pearling boats, lobster boats, aquaculture and other fishing boats)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fishing-vessels-not-longer-than-10-metres/
 - Houseboats (Commercial vessels): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/houseboats/
 - Inflatable boats (excluding rigid hull inflatable boats): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/inflatable-boats/
 - Jet skis: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/jet-skis/
 - Kayaks (Commercial vessels): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/kayaks/
 - Offshore supply and support vessels: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/offshore-supply-and-support-vessels/
-- Longer than 10 metres (Passenger vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/passenger-vessels-longer-than-10-metres/
-- Not longer than 10 metres (Passenger vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/passenger-vessels-not-longer-than-10-metres/
+- Longer than 10 metres (Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/passenger-vessels-longer-than-10-metres/
+- Not longer than 10 metres (Passenger vessels (including cruise vessels, skippered charter vessels, vehicle and passenger ferries, semi submersible vessels and water taxis)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/passenger-vessels-not-longer-than-10-metres/
 - Pedal boats: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/pedal-boats/
 - Pontoon boats (excluding pontoons or floating jetties used for storage or walkway only): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/pontoon-boats/
 - Sail boats (not longer than 6 metres and including ‘off the beach’ boats): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/sail-boats/
@@ -168,10 +168,10 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Roll on/roll off ships: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/roll-on-roll-off-ships/
 - Oil and chemical: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/oil-and-chemical/
 - LNG and LPG: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/lng-and-lpg/
-- Longer than 10 metres (Work vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/work-vessels-longer-than-10-metres/
-- Not longer than 10 metres (Work vessels …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/work-vessels-not-longer-than-10-metres/
+- Longer than 10 metres (Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/work-vessels-longer-than-10-metres/
+- Not longer than 10 metres (Work vessels (including barges, coastal supply boats, dredges, general work boats, landing craft, launches, lighters, line boats, pilot boats, runabouts and tug boats)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/work-vessels-not-longer-than-10-metres/
 - Yachts and motor cruisers – bare boat charter (including monohulls, catamarans and trimarans): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/yachts-and-motor-cruisers-bare-boat-charter/
-- Desalinators (Support assets …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/desalinators/
+- Desalinators (Support assets (acquired separately from the vessel)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/desalinators/
 - Domestic (Hot water units): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/domestic/
 - Marine (Hot water units): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/marine/
 - Electric (Hoists and winches): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/electric/
@@ -183,7 +183,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - Inverters (Power supply assets): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/inverters/
 - Emergency signalling assets (including EPIRBS): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/emergency-signalling-assets/
 - Life rafts: https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/life-rafts/
-- Trailers (Support assets …): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/trailers/
+- Trailers (Support assets (acquired separately from the vessel)): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/trailers/
 - Containers, transportable (used to transport goods by road, rail and sea) (Cargo handling equipment): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/containers-transportable/
 - Container/portainer (Cranes): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/container-portainer/
 - Fixed (Cranes): https://duguid.com.au/tools/depreciation-rates/industry/water-transport-and-support-services/fixed/

@@ -820,6 +820,7 @@ test('edited results stay marked until a valid recalculation', async ({ page }) 
   await expect(notice).toBeEmpty();
   await page.locator('#load-example').click();
   await expect(notice).toBeEmpty();
+  await expect(page.locator('#result')).toContainText('Fictional example for September 2026.');
   await page.locator('#baseRate').fill('-1');
   await expect(notice).toHaveText('Inputs changed. Calculate again.');
   await page.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -833,6 +834,7 @@ test('edited results stay marked until a valid recalculation', async ({ page }) 
   await page.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(notice).toBeEmpty();
   await expect(page.locator('[data-result-kind="levy"] strong')).toHaveText('$232.88');
+  await expect(page.locator('#result')).not.toContainText('Fictional example');
   await page.locator('#baseRate').fill('9000');
   await page.locator('#load-example').click();
   await expect(notice).toBeEmpty();

@@ -1,14 +1,14 @@
-# Benchtop ultrasonic cleaners effective life: 7 years
+# Medical assets (used in common across all health care industry segments): Benchtop ultrasonic cleaners, effective life: 7 years
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/benchtop-ultrasonic-cleaners/
 
-> Medical assets …: Benchtop ultrasonic cleaners: life 7 years, prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 July 2003.
+> Benchtop ultrasonic cleaners: life 7 years, prime cost 14.29%, diminishing value 28.57% if first held from 10 May 2006. Updated 1 July 2003.
 
-# Medical assets …: Benchtop ultrasonic cleaners
+# Medical assets (used in common across all health care industry segments): Benchtop ultrasonic cleaners
 
 ‘Medical assets …: Benchtop ultrasonic cleaners’, for an asset used in HEALTH CARE AND SOCIAL ASSISTANCE, has an effective life of 7 years under the Commissioner’s 2025 effective life determination (F2025L01097), last reviewed and determined on 1 July 2003.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## Effective life and rates
 
@@ -37,7 +37,7 @@ Row | Life | Prime cost | Diminishing value
 Benchtop sterilisers | 5 years | 20.00% | 40.00%
 Benchtop ultrasonic cleaners (this page) | 7 years | 14.29% | 28.57%
 Clinical furniture | 10 years | 10.00% | 20.00%
-X-ray viewers (Medical assets …) | 10 years | 10.00% | 20.00%
+X-ray viewers (Medical assets (used in common across all health care industry segments)) | 10 years | 10.00% | 20.00%
 
 ## Work out a deduction
 
@@ -57,7 +57,7 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 - which determination applies: https://duguid.com.au/tools/depreciation-rates/#which-determination
 - Benchtop sterilisers: https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/benchtop-sterilisers/
 - Clinical furniture: https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/clinical-furniture/
-- X-ray viewers (Medical assets …): https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/x-ray-viewers/
+- X-ray viewers (Medical assets (used in common across all health care industry segments)): https://duguid.com.au/tools/depreciation-rates/industry/health-care-and-social-assistance/x-ray-viewers/
 - depreciation calculator: https://duguid.com.au/tools/depreciation-rates/#deduction
 - Income Tax Assessment (Effective Life of Depreciating Assets) Determination 2025: https://www.legislation.gov.au/F2025L01097/asmade/2025-09-15/text
 - register data (JSON): https://duguid.com.au/tools/depreciation-rates/effective-life.json

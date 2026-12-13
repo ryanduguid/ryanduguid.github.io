@@ -116,14 +116,16 @@ pub fn check_file_metadata(
         ));
     } else {
         let rendered = py::char_len(&unescape(py::strip(&titles[0])));
-        let title_limit = if crate::effective_life_pages::is_page(&rel) {
-            crate::effective_life_pages::TITLE_MAX
-        } else {
-            TITLE_MAX
-        };
-        if rendered > title_limit {
+        if crate::effective_life_pages::is_page(&rel) {
+            if rendered > crate::effective_life_pages::TITLE_WARN {
+                warnings.push(format!(
+                    "{rel}: title is {rendered} characters, over the {} advisory length",
+                    crate::effective_life_pages::TITLE_WARN
+                ));
+            }
+        } else if rendered > TITLE_MAX {
             failures.push(format!(
-                "{rel}: title is {rendered} characters, over the {title_limit} limit"
+                "{rel}: title is {rendered} characters, over the {TITLE_MAX} limit"
             ));
         }
     }

@@ -316,16 +316,26 @@
   font-weight: 600;
 }
 
-/* A phone-width panel puts each figure under its label, so a long label
-   cannot squeeze the figure beside it. */
+/* Flex wraps an amount below the label as soon as the pair no longer fits.
+   A large result can still break at the available width at high zoom. */
 @container (max-width: 26rem) {
-  .accounting-page output .result-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
+  .accounting-page output .result-row:not(.result-row--stacked) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .accounting-page output .result-row > * {
+    overflow-wrap: anywhere;
   }
 
   .accounting-page output .result-row strong {
-    text-align: left;
+    text-align: end;
+  }
+
+  .accounting-page output .result-row--stacked strong {
+    text-align: start;
   }
 }
 
@@ -344,10 +354,11 @@
 
   :where(.accounting-page) .calculator-split > fieldset {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
   }
 
   :where(.accounting-page) .calculator-split > output,
+  :where(.accounting-page) .calculator-split > .calc-utility-bar,
   :where(.accounting-page) .calculator-split > .sources-applied {
     grid-column: 2;
   }
@@ -439,7 +450,7 @@
   list-style: none;
 }
 
-.accounting-page .calculator-list li {
+.accounting-page .calculator-list li:not([hidden]) {
   display: grid;
   gap: var(--space-2);
   max-width: none;

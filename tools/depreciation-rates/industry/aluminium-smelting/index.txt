@@ -1,4 +1,4 @@
-# Aluminium smelting effective lives and depreciation rates
+# Aluminium smelting: effective lives and depreciation rates
 
 Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/
 
@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelti
 
 16 effective lives in Table A of the Commissioner’s 2025 effective life determination for Aluminium smelting.
 
-Published 14 November 2026. Page updated 27 November 2026. Sources checked 13 November 2026.
+Published 14 November 2026. Page updated 9 December 2026. Sources checked 13 November 2026.
 
 ## The rows
 
@@ -17,9 +17,9 @@ Rows of Aluminium smelting. Effective lives and rates from the source determinat
 Row | Life | Prime cost | Diminishing value | Last updated
 Anode baking assets (including crucibles and furnaces) | 20 years | 5.00% | 10.00% | 1 January 2003
 Asset group · Anode (green) pasting assets: | | | |
-Anode (green) pasting assets: / Crushing assets (Anode … pasting assets) | 30 years | 3.33% | 6.67% | 1 January 2003
+Crushing assets (Anode (green) pasting assets) | 30 years | 3.33% | 6.67% | 1 January 2003
 Anode (green) pasting assets: / Mixing and forming assets | 15 years | 6.67% | 13.33% | 1 January 2003
-Anode (green) pasting assets: / Screening assets (Anode … pasting assets) | 15 years | 6.67% | 13.33% | 1 January 2003
+Screening assets (Anode (green) pasting assets) | 15 years | 6.67% | 13.33% | 1 January 2003
 Anode rodding assets (including aluminium spray station assets, furnaces and metal casting assets) | 20 years | 5.00% | 10.00% | 1 January 2003
 Compressors | 20 years | 5.00% | 10.00% | 1 January 2003
 Control systems assets (Aluminium smelting) | 10 years | 10.00% | 20.00% | 1 January 2003
@@ -47,9 +47,9 @@ Reused under the Creative Commons Attribution 4.0 International licence. The tab
 
 - source determination: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/#source
 - Anode baking assets (including crucibles and furnaces): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/anode-baking-assets/
-- Crushing assets (Anode … pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/crushing-assets/
+- Crushing assets (Anode (green) pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/crushing-assets/
 - Mixing and forming assets: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/mixing-and-forming-assets/
-- Screening assets (Anode … pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/screening-assets/
+- Screening assets (Anode (green) pasting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/screening-assets/
 - Anode rodding assets (including aluminium spray station assets, furnaces and metal casting assets): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/anode-rodding-assets/
 - Compressors: https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/compressors/
 - Control systems assets (Aluminium smelting): https://duguid.com.au/tools/depreciation-rates/industry/aluminium-smelting/control-systems-assets/
