@@ -319,11 +319,16 @@ button:is(.site-nav-toggle, .site-display-toggle):is(:hover, [aria-expanded="tru
   flex-wrap: wrap;
 }
 
-@media (width > 56rem) {
-  :root[data-nav-ready] .site-display-toggle {
-    display: inline-flex;
-  }
+:root[data-nav-ready="compact"] .site-nav-toggle,
+:root[data-nav-ready="wide"] .site-display-toggle {
+  display: inline-flex;
+}
 
+:root[data-nav-ready="compact"] .site-nav-toggle[aria-expanded="false"] + .site-nav {
+  display: none;
+}
+
+@media (width > 56rem) {
   :root[data-nav-ready][data-view-mode="human"] .display-options {
     position: absolute;
     inset: 100% 0 auto auto;
@@ -3287,14 +3292,6 @@ button.bonus-remove {
     width: fit-content;
     max-width: 100%;
     line-height: var(--leading-heading);
-  }
-
-  :root[data-nav-ready] .site-nav-toggle {
-    display: inline-flex;
-  }
-
-  :root[data-nav-ready="true"] .site-nav-toggle[aria-expanded="false"] + .site-nav {
-    display: none;
   }
 
   .site-nav,

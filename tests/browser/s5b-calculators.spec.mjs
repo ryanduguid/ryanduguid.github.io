@@ -61,12 +61,13 @@ test('Back restores this directory search and the matching calculator links toge
   await expect(matches).toHaveCount(13);
   const last = matches.last().locator('a').first();
   await last.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  const position = await page.evaluate(() => window.scrollY);
+  const linkTop = () => last.evaluate(link => link.getBoundingClientRect().top);
+  const position = await linkTop();
   await last.click();
   await expect(page).toHaveURL(/\/business-calculators\/[a-z-]+\/$/);
   await page.goBack();
   await expect(last).toBeInViewport();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeCloseTo(position, 0);
+  await expect.poll(linkTop).toBeCloseTo(position, 0);
   const categories = page.locator('.directory-options summary').first();
   await expect(categories).toHaveText('Browse matching categories');
   await categories.click();

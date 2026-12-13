@@ -661,6 +661,30 @@ test('focus follows the visible trigger when zoom switches the header layout', a
   }
 });
 
+test('changing layout moves focus only when the header hides the active control', async ({ page }) => {
+  await page.setViewportSize({ width: 980, height: 850 });
+  await page.goto('/tools/');
+  const display = page.locator('.site-display-toggle');
+  const menu = page.locator('.site-nav-toggle');
+  const about = page.locator('.site-nav a[href="/about/"]');
+  await display.focus();
+  for (const [width, trigger] of [[768, menu], [980, display]]) {
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.display-options')).toBeVisible();
+    await page.setViewportSize({ width, height: 850 });
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  }
+  await about.focus();
+  await page.setViewportSize({ width: 768, height: 850 });
+  await expect(menu).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(about).toBeVisible();
+  await about.focus();
+  await page.setViewportSize({ width: 980, height: 850 });
+  await expect(about).toBeFocused();
+});
+
 test('compact mobile navigation expands, closes with Escape, and back-to-top returns to top', async ({ page }) => {
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });

@@ -33,10 +33,18 @@
       button.focus();
     }
   });
-  window.matchMedia?.('(max-width: 56rem)').addEventListener?.('change', event => {
-    const restoreFocus = expanded() && doc.activeElement?.closest('.display-options');
-    close();
-    if (restoreFocus) doc.querySelector(event.matches ? '.site-nav-toggle' : '.site-display-toggle').focus();
-  });
-  root.dataset.navReady = 'true';
+  // Capture focus before the new layout can hide a button or navigation link.
+  const layout = window.matchMedia?.('(max-width: 56rem)');
+  if (layout?.addEventListener) {
+    const applyLayout = compact => { root.dataset.navReady = compact ? 'compact' : 'wide'; };
+    layout.addEventListener('change', ({ matches }) => {
+      const active = doc.activeElement;
+      close();
+      applyLayout(matches);
+      if (!active?.closest('.site-header') || active.getClientRects().length) return;
+      const wideTarget = root.dataset.controlsReady ? '.site-display-toggle' : '.site-nav a';
+      doc.querySelector(matches ? '.site-nav-toggle' : wideTarget).focus();
+    });
+    applyLayout(layout.matches);
+  }
 }

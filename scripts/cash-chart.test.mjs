@@ -106,11 +106,7 @@ function buildChartRoot(initialDelay, { includeOptional = true } = {}) {
 
 test('initCashChart handles missing nodes, initial delay restore, scenario changes and ignores unknown values', async () => {
   await withDom(async () => {
-    const restore = [];
-    globalThis.window = { addEventListener(name, fn) {
-      assert.ok(['pageshow', 'popstate'].includes(name));
-      restore.push(fn);
-    } };
+    globalThis.window = new EventTarget();
     globalThis.HTMLElement = MockHtml;
     globalThis.HTMLInputElement = MockInput;
     globalThis.SVGPathElement = MockPath;
@@ -150,7 +146,7 @@ test('initCashChart handles missing nodes, initial delay restore, scenario chang
 
     // Browsers can restore the form after dispatching pageshow.
     for (const [delay, scenario] of Object.entries(SCENARIOS)) {
-      restore[delay === '30' ? 1 : 0]();
+      window.dispatchEvent(new Event(delay === '30' ? 'popstate' : 'pageshow'));
       first.nodes['[data-cash-controls]'].checkedInput = new MockInput(delay);
       await new Promise(resolve => setTimeout(resolve, 0));
       assert.equal(first.nodes['[data-cash-min-value]'].textContent, scenario.lowDisplay);
