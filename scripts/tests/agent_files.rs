@@ -187,6 +187,7 @@ fn owned_and_local_names() {
         findings("cd packages/the-wip-tally\npip install .\npip install -e \".[dev]\"\n")
             .is_empty()
     );
+    assert!(findings("python -m pip install --require-hashes -r requirements.lock\n").is_empty());
     assert!(
         findings("Each command above is unpinned. uvx may reuse a cached environment.\n")
             .is_empty()
