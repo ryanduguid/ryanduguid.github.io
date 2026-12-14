@@ -867,10 +867,9 @@ pub fn nodes(value: &Json) -> Vec<&Json> {
 
 /// Whether a JSON-LD node declares the requested type.
 pub fn has_type(node: &Json, expected: &str) -> bool {
-    let expected = Json::str_obj(expected);
     match node.get("@type") {
-        Some(Json::Array(items)) => items.iter().any(|i| i.py_eq(&expected)),
-        Some(value) => value.py_eq(&expected),
+        Some(Json::Array(items)) => items.iter().any(|i| i.as_str() == Some(expected)),
+        Some(value) => value.as_str() == Some(expected),
         None => false,
     }
 }
