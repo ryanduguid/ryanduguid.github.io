@@ -6,10 +6,9 @@
 // a zero kept), its checks on amounts, flags, income years and days, and the rendering of each step's amount to the
 // cent, half up. Used by assets/esic.mjs and assets/residential-vacancy-fee.mjs.
 
-/** @param {string} code @param {string} message @returns {never} */
-export function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
+import { refuse } from './aa-command.mjs';
+
+export { addMonths, flag, formatDay, monthsEnd, parseDate as parseDay, refuse } from './aa-command.mjs';
 
 /** A finite decimal: sign, coefficient and power of 10, as Python's Decimal keeps them (trailing zeros kept). */
 /** @typedef {{ s: boolean, c: bigint, e: number, finite?: undefined } | { finite: false }} Value */
@@ -83,12 +82,6 @@ export function money(value) {
   return v;
 }
 
-/** @param {unknown} value @param {string} name */
-export function flag(value, name) {
-  if (typeof value !== 'boolean') refuse('input.flag_invalid', `${name} must be a boolean.`);
-  return value;
-}
-
 /** 2026 for '2026-27'; null for text that is not an income year. @param {unknown} text */
 export function yearFirst(text) {
   if (typeof text !== 'string' || !/^\d{4}-\d{2}$/.test(text)) return null;
@@ -138,38 +131,4 @@ function decimalInput(key, value) {
 export function rendered(steps) {
   const shown = steps.map(({ id, authority, value }) => ({ step: id, authority, value: decText(quantize(value, -2, 'half-up')) }));
   return { amounts: Object.fromEntries(shown.map(({ step, value }) => [step, value])), steps: shown };
-}
-
-/** A YYYY-MM-DD day from 1900 to 2100 as a day number; null otherwise. @param {unknown} text */
-export function parseDay(text) {
-  const m = typeof text === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(text) : null;
-  if (!m) return null;
-  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const valid = y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= monthDays(y, mo);
-  return valid ? Date.UTC(y, mo - 1, d) / 86400000 : null;
-}
-
-/** @param {number} y @param {number} m */
-const monthDays = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
-/** @param {number} day */
-const civil = (day) => {
-  const t = new Date(day * 86400000);
-  return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()];
-};
-
-/** @param {number} day */
-export const formatDay = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
-
-/** The same day of the month `months` later, or the month's last day when it is shorter. @param {number} day @param {number} months */
-export function addMonths(day, months) {
-  const [y, m, d] = civil(day);
-  const index = y * 12 + (m - 1) + months;
-  const [ny, nm] = [Math.floor(index / 12), (index % 12) + 1];
-  return Date.UTC(ny, nm - 1, Math.min(d, monthDays(ny, nm))) / 86400000;
-}
-
-/** The last day of a period of `months` months from `day` (Acts Interpretation Act 1901 s 2G(2)). @param {number} day @param {number} months */
-export function monthsEnd(day, months) {
-  const same = addMonths(day, months);
-  return civil(same)[2] === civil(day)[2] ? same - 1 : same;
 }
