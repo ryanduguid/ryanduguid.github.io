@@ -1,0 +1,7 @@
+income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at
+2026-27,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2026-27,resident_tax,18201,45000,0,15,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2026-27,resident_tax,45001,135000,4020,30,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2026-27,resident_tax,135001,190000,31020,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2026-27,resident_tax,190001,,51370,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2026-27,medicare_levy_low_income_single,28011,35013,,,"Single, all other taxpayers; Medicare Levy Act 1986 s 3(1), compilation 53, which Act No. 58 of 2026 applies to 2025-26 and later years",https://www.legislation.gov.au/C2004A03351/latest/text,2026-11-17

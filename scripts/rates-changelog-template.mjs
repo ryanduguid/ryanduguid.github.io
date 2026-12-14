@@ -84,7 +84,7 @@ function renderJsonLdHtml() {
         "description": "Chronological before-and-after record of enacted Australian tax, super, GIC, car limit and threshold changes generated from the verified rate tables.",
         "inLanguage": "en-AU",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-15",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -143,13 +143,14 @@ function renderHeaderSectionHtml(count, latestChecked) {
         </nav>
         <h1>Australian tax and duty rates changelog</h1>
         <p class="short-answer">Chronological before-and-after record of ${count} enacted rate and threshold changes derived directly from <a href="/rates/rates.json">rates.json</a> (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on <a href="/rates/announced-not-yet-law/">announced tax measures</a>.</p>
-        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-09">9 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
+        <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Last reviewed <time datetime="2026-12-15">15 December 2026</time>. Latest rate-table source check <time datetime="${escapeText(latestChecked)}">${escapeText(formatDate(latestChecked))}</time>.</p>
       </header>
       <div class="article-layout site-shell">
         <nav class="article-toc" aria-label="On this page">
           <p>On this page</p>
           <a href="#rate-changes">Enacted rate and threshold changes</a>
           <a href="#single-schedule-tables">Unchanged and single-schedule tables</a>
+          <a href="#year-pinned-csvs">Year-pinned CSV editions</a>
           <a href="#related">Related</a>
         </nav>
         <div class="article-body">`;
@@ -196,6 +197,36 @@ ${renderDutyRowsHtml(single.transferDuty)}
           </section>`;
 }
 
+/** @param {any[]} yearPinned */
+function renderYearPinnedRowsHtml(yearPinned) {
+  return yearPinned
+    .map((entry) => {
+      const links = entry.years
+        .map((y) => `<a href="${escapeText(y.href)}">${escapeText(y.filename)}</a>`)
+        .join(', ');
+      return `                <tr><th scope="row"><a href="${escapeText(entry.pageHref)}">${escapeText(entry.label)}</a></th><td>${links}</td></tr>`;
+    })
+    .join('\n');
+}
+
+/** @param {any[]} yearPinned */
+function renderYearPinnedSectionHtml(yearPinned) {
+  return `          <section aria-labelledby="year-pinned-csvs">
+            <h2 id="year-pinned-csvs">Year-pinned CSV editions</h2>
+            <p>Each annual rate table with an income year column also publishes one CSV snapshot per financial year at <code>rates/&lt;table&gt;/&lt;table&gt;-YYYY-YY.csv</code>. Citing a year-pinned file keeps the referenced rows fixed when later years are added to the rolling CSV.</p>
+            <div class="table-scroll" role="region" aria-label="Year-pinned Australian tax and super rate CSV editions" tabindex="0">
+              <table class="rate-table--wide" aria-label="Year-pinned Australian tax and super rate CSV editions">
+                <thead>
+                  <tr><th scope="col">Rate table</th><th scope="col">Year-pinned CSV snapshots</th></tr>
+                </thead>
+                <tbody>
+${renderYearPinnedRowsHtml(yearPinned)}
+                </tbody>
+              </table>
+            </div>
+          </section>`;
+}
+
 function renderClosingSectionHtml() {
   return `          <section aria-labelledby="related">
             <h2 id="related">Related</h2>
@@ -218,13 +249,15 @@ ${renderJsonLdHtml()}
 `;
 }
 
-/** @param {any[]} changes @param {Record<string, any>} single @param {string} latestChecked */
-export function renderDocumentHtml(changes, single, latestChecked) {
+/** @param {any[]} changes @param {Record<string, any>} single @param {string} latestChecked @param {any[]} yearPinned */
+export function renderDocumentHtml(changes, single, latestChecked, yearPinned) {
   return [
     renderHeaderSectionHtml(changes.length, latestChecked),
     renderChangesSectionHtml(changes),
     '',
     renderSingleSectionHtml(single),
+    '',
+    renderYearPinnedSectionHtml(yearPinned),
     '',
     renderClosingSectionHtml(),
   ].join('\n');

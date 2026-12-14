@@ -8,7 +8,7 @@
  *   node scripts/build-rates-changelog.mjs --check
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeText, formatDate, renderDocumentHtml } from './rates-changelog-template.mjs';
@@ -18,9 +18,19 @@ export { escapeText, formatDate };
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RATES_JSON = resolve(ROOT, 'rates/rates.json');
 const OUTPUT_PATH = resolve(ROOT, 'rates/changelog/index.html');
-const DEFAULT_PATHS = { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH };
-const DEFAULT_IO = { mkdirSync, readFileSync, writeFileSync };
+const DEFAULT_PATHS = { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH, root: ROOT };
+const DEFAULT_IO = { mkdirSync, readdirSync, readFileSync, writeFileSync };
 const GIC_CUTOFF = '2019-07-01';
+const INCOME_YEAR_RE = /^\d{4}-\d{2}$/;
+const YEAR_PINNED_CSV_RE = /^[a-z0-9-]+-\d{4}-\d{2}\.csv$/;
+const TABLE_LABELS = new Map([
+  ['car-limit', 'Car limit for depreciation'],
+  ['cents-per-kilometre', 'Cents per kilometre car expense rate'],
+  ['div7a-benchmark-rate', 'Division 7A benchmark interest rate'],
+  ['individual-income-tax', 'Individual income tax rates'],
+  ['maximum-contribution-base', 'Maximum super contribution base'],
+  ['study-loan-repayment', 'Study and training loan repayment thresholds'],
+]);
 const JURISDICTION_LABELS = new Map([
   ['AU-NSW', 'New South Wales'], ['AU-VIC', 'Victoria'],
   ['AU-QLD', 'Queensland'], ['AU-WA', 'Western Australia'],
@@ -322,14 +332,98 @@ export function extractSingleSchedules(ratesData) {
 }
 
 /** @param {Record<string, any>} ratesData */
+export function extractYearPinnedSummary(ratesData) {
+  const summary = [];
+  for (const entry of ratesData.tables) {
+    const years = [...new Set(
+      entry.rows
+        .map((r) => r.income_year)
+        .filter((y) => typeof y === 'string' && INCOME_YEAR_RE.test(y)),
+    )].sort((a, b) => b.localeCompare(a));
+    if (years.length === 0) continue;
+    summary.push({
+      table: entry.table,
+      label: TABLE_LABELS.get(entry.table) ?? entry.table,
+      pageHref: `/rates/${entry.table}/`,
+      sourceRel: new URL(entry.csv).pathname.replace(/^\//, ''),
+      years: years.map((year) => ({
+        year,
+        filename: `${entry.table}-${year}.csv`,
+        relPath: `rates/${entry.table}/${entry.table}-${year}.csv`,
+        href: `/rates/${entry.table}/${entry.table}-${year}.csv`,
+      })),
+    });
+  }
+  summary.sort((a, b) => a.table.localeCompare(b.table));
+  return summary;
+}
+
+/** @param {Record<string, any>} ratesData */
+export function buildYearPinnedCsvs(ratesData, root = ROOT, io = DEFAULT_IO) {
+  const files = [];
+  for (const entry of extractYearPinnedSummary(ratesData)) {
+    const sourceText = io.readFileSync(resolve(root, entry.sourceRel), 'utf8').replaceAll('\r\n', '\n');
+    const lines = sourceText.split('\n').filter((line) => line.length > 0);
+    const header = lines.at(0);
+    /** @type {Map<string, string[]>} */
+    const byYear = new Map();
+    for (const line of lines.slice(1)) {
+      const year = line.slice(0, line.indexOf(','));
+      const list = byYear.get(year) ?? [];
+      list.push(line);
+      byYear.set(year, list);
+    }
+    for (const item of entry.years) {
+      const rows = byYear.get(item.year);
+      files.push({
+        ...item,
+        table: entry.table,
+        sourceRel: entry.sourceRel,
+        content: `${header}\n${rows.join('\n')}\n`,
+      });
+    }
+  }
+  return files;
+}
+
+/** @param {Record<string, any>} ratesData */
 export function renderRatesChangelogHtml(ratesData) {
   const changes = extractChanges(ratesData);
   const single = extractSingleSchedules(ratesData);
+  const yearPinned = extractYearPinnedSummary(ratesData);
   const latestChecked = ratesData.checks.reduce(
     (max, item) => (item.checked_at > max ? item.checked_at : max),
     '',
   );
-  return renderDocumentHtml(changes, single, latestChecked);
+  return renderDocumentHtml(changes, single, latestChecked, yearPinned);
+}
+
+/** @param {any[]} yearCsvs @param {string} root @param {typeof DEFAULT_IO} io */
+function checkYearPinnedCsvs(yearCsvs, root, io) {
+  /** @type {Map<string, Set<string>>} */
+  const expectedByTable = new Map();
+  for (const file of yearCsvs) {
+    const names = expectedByTable.get(file.table) ?? new Set();
+    names.add(file.filename);
+    expectedByTable.set(file.table, names);
+    let actual = '';
+    try {
+      actual = io.readFileSync(resolve(root, file.relPath), 'utf8');
+    } catch {
+      return { status: 1, message: `${file.relPath} is missing; run --write` };
+    }
+    if (actual !== file.content) {
+      return { status: 1, message: `${file.relPath} is out of date; run --write` };
+    }
+  }
+  for (const [table, expectedNames] of expectedByTable) {
+    for (const name of io.readdirSync(resolve(root, 'rates', table))) {
+      if (YEAR_PINNED_CSV_RE.test(name) && !expectedNames.has(name)) {
+        return { status: 1, message: `rates/${table}/${name} is stale; remove it` };
+      }
+    }
+  }
+  return null;
 }
 
 /** @param {string[]} argv */
@@ -338,12 +432,19 @@ export function runCli(argv, paths = DEFAULT_PATHS, io = DEFAULT_IO) {
   if (mode !== '--write' && mode !== '--check') {
     return { status: 2, message: 'Usage: node scripts/build-rates-changelog.mjs --write|--check' };
   }
+  const root = paths.root ?? ROOT;
   const ratesData = JSON.parse(io.readFileSync(paths.ratesJson, 'utf8'));
   const rendered = renderRatesChangelogHtml(ratesData);
+  const yearCsvs = buildYearPinnedCsvs(ratesData, root, io);
   if (mode === '--write') {
     io.mkdirSync(dirname(paths.outputPath), { recursive: true });
     io.writeFileSync(paths.outputPath, rendered, 'utf8');
-    return { status: 0, message: `Wrote ${paths.outputPath}` };
+    for (const file of yearCsvs) {
+      const target = resolve(root, file.relPath);
+      io.mkdirSync(dirname(target), { recursive: true });
+      io.writeFileSync(target, file.content, 'utf8');
+    }
+    return { status: 0, message: `Wrote ${paths.outputPath} and ${yearCsvs.length} year-pinned CSVs` };
   }
   let existing = '';
   try {
@@ -354,7 +455,9 @@ export function runCli(argv, paths = DEFAULT_PATHS, io = DEFAULT_IO) {
   if (existing !== rendered) {
     return { status: 1, message: `${paths.outputPath} is out of date; run --write` };
   }
-  return { status: 0, message: `${paths.outputPath} is up to date` };
+  const csvCheck = checkYearPinnedCsvs(yearCsvs, root, io);
+  if (csvCheck !== null) return csvCheck;
+  return { status: 0, message: `${paths.outputPath} and ${yearCsvs.length} year-pinned CSVs are up to date` };
 }
 
 /* c8 ignore next 5 */
