@@ -8,7 +8,6 @@ use site_tools::effective_life_pages::SITEMAP_REL;
 use site_tools::pyjson::{self, Json};
 use site_tools::seo_core as core;
 use std::collections::HashSet;
-use std::path::Path;
 
 const SITE: &str = "https://example.com";
 

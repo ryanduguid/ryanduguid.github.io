@@ -7,7 +7,8 @@ and hashed so a consumer can verify the bytes it read.
 This is the first cut of the proposal in
 [docs/rates-register.md](../../docs/rates-register.md). It holds one series so
 far: the Coal LSL payroll levy percentage. The other tables in that inventory
-are unmigrated.
+are unmigrated, and saying so here is more useful than a register that implies
+a portfolio-wide migration that has not happened.
 
 ## What is here
 

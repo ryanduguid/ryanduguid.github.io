@@ -7,7 +7,6 @@ use crate::common::site_tools;
 use site_tools::pyjson;
 use site_tools::pyval::Val;
 use site_tools::seo_core as core;
-use std::path::Path;
 
 #[test]
 fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {

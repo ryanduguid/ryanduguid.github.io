@@ -18,7 +18,6 @@ use site_tools::{
     about_portrait, build_site, check_design, check_seo, feed, html, rates_json, seo_core,
 };
 use std::collections::HashSet;
-use std::path::Path;
 
 fn minimal_outlineless_woff2() -> Vec<u8> {
     let mut cmap = Vec::from([

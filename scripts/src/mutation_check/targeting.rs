@@ -107,7 +107,11 @@ pub fn rank_candidate_tests(
     let stem = base.strip_suffix("-result").unwrap_or(base).to_lowercase();
     let specific = stem != "business-calculators";
     let phrase = stem.replace('-', " ");
-    let file_tokens = specific.then(|| tokenize(&stem)).unwrap_or_default();
+    let file_tokens = if specific {
+        tokenize(&stem)
+    } else {
+        Vec::new()
+    };
     let name_tokens = tokenize(&mutation.name);
     let mut find_tokens = tokenize(&mutation.find);
     find_tokens.retain(|token| token.len() >= 4);

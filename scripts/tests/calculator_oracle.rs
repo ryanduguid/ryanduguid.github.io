@@ -7147,7 +7147,7 @@ fn cgt_oracle(sale: &Sale) -> Value {
         "labelA": (net / 100).to_string(), "carried": cgt_money(carried),
         "ownershipDays": days.as_ref().map(|d| &d[0]), "nonMainDays": days.as_ref().map(|d| &d[1]),
         "partDays": days.as_ref().map(|d| &d[2]),
-        "incomeTime": income_time.map(cgt_iso),
+        "incomeTime": income_time.map(|day| day.to_string()),
     })
 }
 
