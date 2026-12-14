@@ -16,16 +16,12 @@ import { payrollTaxReconcileTool } from './webmcp-payroll-tax-reconcile.mjs';
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
 const POOL_COMMON = new Set(['worksheet', 'incomeYear', 'scopeConfirmed']);
-const POOL_ALLOWED = new Map([
-  ['low-value-pool', new Set(['previousClosingPoolBalance', 'lowCostAssets', 'lowValueAssets', 'secondElementCosts', 'terminationValues'])],
-  ['small-business-pool', new Set(['openingPoolBalance', 'additions', 'costAdditions', 'terminationValues'])],
-  ['capital-works', new Set(['constructionExpenditure', 'constructionStart', 'fourPercentManner', 'daysUsed', 'taxableUse', 'undeductedConstructionExpenditure'])],
-]);
 const POOL_REQUIRED = new Map([
   ['low-value-pool', ['previousClosingPoolBalance', 'lowCostAssets', 'lowValueAssets', 'secondElementCosts', 'terminationValues']],
   ['small-business-pool', ['openingPoolBalance', 'additions', 'costAdditions', 'terminationValues']],
   ['capital-works', ['constructionExpenditure', 'constructionStart', 'fourPercentManner', 'daysUsed', 'taxableUse', 'undeductedConstructionExpenditure']],
 ]);
+const POOL_ALLOWED = new Map([...POOL_REQUIRED].map(([mode, keys]) => [mode, new Set(keys)]));
 
 export const DUTY_SCALES = new Map([
   ['AU-NSW', '0,1600,20,0,excess-rounded-up-to-100;1600,18000,20,1.25,excess-rounded-up-to-100;18000,38000,225,1.5,excess-rounded-up-to-100;38000,103000,525,1.75,excess-rounded-up-to-100;103000,387000,1662,3.5,excess-rounded-up-to-100;387000,1290000,11602,4.5,excess-rounded-up-to-100;1290000,3870000,52237,5.5,excess-rounded-up-to-100;3870000,,194137,7,excess-rounded-up-to-100'],

@@ -81,16 +81,12 @@ export const ETP_YEAR = {
 };
 
 const BD_COMMON = new Set(['mode', 'place', 'startDate']);
-const BD_ALLOWED = new Map([
-  ['count', new Set(['endDate'])],
-  ['add', new Set(['businessDays'])],
-  ['subtract', new Set(['businessDays'])],
-]);
 const BD_REQUIRED = new Map([
   ['count', ['endDate']],
   ['add', ['businessDays']],
   ['subtract', ['businessDays']],
 ]);
+const BD_ALLOWED = new Map([...BD_REQUIRED].map(([mode, keys]) => [mode, new Set(keys)]));
 
 /** @param {ToolKit} kit @param {BusinessCalculators['businessDays']} businessDays @param {BusinessCalculators['businessDaysResult']} businessDaysResult */
 export function businessDaysTool(kit, businessDays, businessDaysResult) {
