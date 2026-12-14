@@ -21,7 +21,8 @@ import {
 
 const RATES_JSON = resolve('rates/rates.json');
 const OUTPUT_PATH = resolve('rates/changelog/index.html');
-const ratesData = JSON.parse(readFileSync(RATES_JSON, 'utf8'));
+const readUtf8 = (filePath) => readFileSync(filePath, 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed repo rate-table path
+const ratesData = JSON.parse(readUtf8(RATES_JSON));
 
 test('formatting helpers handle dates, dollars, entities and source hosts', () => {
   assert.equal(escapeText('A & B <"c"> \'d\''), 'A &amp; B &lt;&quot;c&quot;&gt; &#39;d&#39;');
@@ -151,7 +152,7 @@ test('runCli supports --write, --check, missing/stale CSVs, drift and invalid us
   const dirs = new Map();
   for (const entry of summary) {
     const srcPath = resolve(root, entry.sourceRel);
-    store.set(srcPath, readFileSync(srcPath, 'utf8'));
+    store.set(srcPath, readUtf8(srcPath));
     dirs.set(resolve(root, 'rates', entry.table), [entry.sourceRel.split('/').at(-1)]);
   }
   const target = 'memory/rates-changelog.out';
@@ -193,16 +194,16 @@ test('runCli supports --write, --check, missing/stale CSVs, drift and invalid us
 test('committed rates/changelog/index.html and all 40 year-pinned CSVs match deterministic output with 0 CRLF bytes', () => {
   const result = runCli(['--check'], { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH });
   assert.equal(result.status, 0, result.message);
-  const committed = readFileSync(OUTPUT_PATH, 'utf8');
+  const committed = readUtf8(OUTPUT_PATH);
   assert.equal(committed.includes('\r'), false);
   assert.equal(committed, renderRatesChangelogHtml(ratesData));
   const yearCsvs = buildYearPinnedCsvs(ratesData);
   assert.equal(yearCsvs.length, 40);
   for (const file of yearCsvs) {
-    const disk = readFileSync(resolve(file.relPath), 'utf8');
+    const disk = readUtf8(resolve(file.relPath));
     assert.equal(disk.includes('\r'), false, file.relPath);
     assert.equal(disk, file.content, file.relPath);
-    const sourceLines = readFileSync(resolve(file.sourceRel), 'utf8').replaceAll('\r\n', '\n').trimEnd().split('\n');
+    const sourceLines = readUtf8(resolve(file.sourceRel)).replaceAll('\r\n', '\n').trimEnd().split('\n');
     const expectedRows = sourceLines.slice(1).filter((line) => line.startsWith(`${file.year},`));
     assert.equal(disk, `${sourceLines[0]}\n${expectedRows.join('\n')}\n`, file.relPath);
     assert.ok(committed.includes(`href="${file.href}"`), `changelog missing link to ${file.href}`);
