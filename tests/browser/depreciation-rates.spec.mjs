@@ -272,10 +272,7 @@ test('without the data file the page says so and the calculator still works', as
   await expect(page.locator('#finder-status')).toHaveText(
     'The effective life tables could not be loaded. Reload the page, or open the data file linked under Source.',
   );
-  await page.getByLabel('Cost (AUD)').fill('1500');
-  await page.getByLabel('Effective life (years)').fill('5');
-  await page.getByLabel('First used or installed ready for use').fill('2025-07-01');
-  await page.getByRole('button', { name: 'Work out the deduction' }).click();
+  await fillCalculator(page, { cost: '1500', life: '5', start: '2025-07-01' });
   await expect(page.locator('#deduction-output .result-row').first()).toHaveText('Decline in value for 2025-26$600.00');
 });
 
@@ -284,10 +281,7 @@ test('figures never outlive the inputs they were worked from', async ({ page }) 
   const figures = page.locator('#deduction-output .result-row');
   const rows = page.locator('#deduction-schedule').getByRole('row');
   const submit = page.getByRole('button', { name: 'Work out the deduction' });
-  await page.getByLabel('Cost (AUD)').fill('1500');
-  await page.getByLabel('Effective life (years)').fill('5');
-  await page.getByLabel('First used or installed ready for use').fill('2025-07-01');
-  await submit.click();
+  await fillCalculator(page, { cost: '1500', life: '5', start: '2025-07-01' });
   await expect(rows).toHaveCount(2);
 
   await page.getByLabel('Cost (AUD)').fill('2500');
