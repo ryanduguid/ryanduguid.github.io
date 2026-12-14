@@ -304,10 +304,7 @@ test('figures never outlive the inputs they were worked from', async ({ page }) 
 // The address is written 150 ms after typing stops, so the tables can arrive on either side of it.
 for (const timerFirst of [false, true]) {
   test(`text typed before the tables arrive is kept and searched${timerFirst ? ', the address timer having run' : ''}`, async ({ page }) => {
-    let release = () => {};
-    const held = new Promise((resolve) => {
-      release = resolve;
-    });
+    const { promise: held, resolve: release } = Promise.withResolvers();
     await page.route('**/effective-life.json', async (route) => {
       await held;
       await route.continue();
@@ -333,10 +330,7 @@ for (const timerFirst of [false, true]) {
 }
 
 test('text typed before the page script runs is kept and searched', async ({ page }) => {
-  let release = () => {};
-  const held = new Promise((resolve) => {
-    release = resolve;
-  });
+  const { promise: held, resolve: release } = Promise.withResolvers();
   await page.route('**/assets/depreciation-rates-page.mjs', async (route) => {
     await held;
     await route.continue();
