@@ -804,20 +804,11 @@ fn registry_version(live: &mut dyn Live, published: &Json) -> LiveResult<String>
         .map_err(|e| LiveError::Error("AttributeError".into(), e))? // LCOV_EXCL_LINE: needs the network: a live registry record of the wrong shape
         .map_err(|e| LiveError::value(&e))?;
     if !claimed.is_empty() {
-        let official = match payload.get("_meta") {
-            Some(meta @ Json::Object(_)) => meta
-                .get("io.modelcontextprotocol.registry/official")
-                .cloned()
-                .unwrap_or(Json::Object(Vec::new())),
-            _ => Json::Object(Vec::new()),
-        };
-        let official = if matches!(official, Json::Object(_)) {
-            official
-        } else {
-            Json::Object(Vec::new())
-        };
+        let official = payload
+            .get("_meta")
+            .and_then(|meta| meta.get("io.modelcontextprotocol.registry/official"));
         if claimed.iter().any(|c| c == "active") {
-            match official.get("status") {
+            match official.and_then(|o| o.get("status")) {
                 Some(Json::Str(status)) if !status.is_empty() => {
                     if status != "active" {
                         return Err(LiveError::Contradiction(format!(
@@ -834,7 +825,7 @@ fn registry_version(live: &mut dyn Live, published: &Json) -> LiveResult<String>
             }
         }
         if claimed.iter().any(|c| c == "latest") {
-            match official.get("isLatest") {
+            match official.and_then(|o| o.get("isLatest")) {
                 Some(Json::Bool(true)) => {}
                 Some(Json::Bool(false)) => {
                     return Err(LiveError::Contradiction(
