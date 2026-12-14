@@ -706,13 +706,11 @@ pub fn check_font_delivery(root: &Path, tokens_css: &str) -> Result<Vec<String>,
     }
     rendered_text.extend(rglob_text(&root.join("assets"), ".mjs")?);
     let visible = rendered_text.join(" ");
-    let mut required: Vec<u32> = visible
+    let required: BTreeSet<u32> = visible
         .chars()
         .map(|c| c as u32)
         .filter(|c| *c > 31)
         .collect();
-    required.sort_unstable();
-    required.dedup();
     for (index, face) in faces.iter().enumerate() {
         let ranges = unicode_ranges(face);
         if ranges.is_empty() {
