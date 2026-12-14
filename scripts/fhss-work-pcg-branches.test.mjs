@@ -13,7 +13,8 @@ import { workExpensesResult } from '../assets/work-expenses-result.mjs';
 import { workExpenses } from '../assets/work-expenses.mjs';
 import { pcgAllocationResult } from '../assets/pcg-2021-4.mjs';
 import * as calculate from '../assets/business-calculators.mjs';
-import { calculatorTools } from '../assets/webmcp-tools.mjs';
+import { calculatorTools, fhssTools } from '../assets/webmcp-tools.mjs';
+import { LAST_SIC_DAY } from '../assets/fhss-contributions.mjs';
 import { checkModeFields } from '../assets/webmcp-business-b-payroll.mjs';
 import { aud, formReader } from './form-fields.mjs';
 
@@ -113,6 +114,26 @@ test('the FHSS estimate table orders capped, split and same-day contributions', 
 
 const statedForm = (changes) => fhssForm({ mode: 'stated', 'determination-date': '2025-06-20', concessional: '8500',
   'non-concessional': '5000', 'associated-earnings': '850', ...changes });
+
+test('the FHSS estimate request date, its help text and descriptions stop at the last verified SIC day', () => {
+  const html = readFileSync('_includes/calculators/fhss.html', 'utf8');
+  const input = (name) => html.match(new RegExp(`<input [^>]*name="${name}"[^>]*>`))[0];
+  const day = new Date(`${LAST_SIC_DAY}T00:00Z`);
+  const longDay = day.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const nextDay = new Date(day.getTime() + 86400000).toISOString().slice(0, 10);
+  assert.match(input('determination-requested'), new RegExp(` max="${LAST_SIC_DAY}" `));
+  for (const shared of ['determination-date', 'release-request-date']) assert.doesNotMatch(input(shared), / max=/);
+  assert.equal(html.split(`determinations through ${longDay}.`).length, 3);
+  assert.ok(readFileSync('llms.txt', 'utf8').includes(`SIC quarters through ${longDay}.`));
+  const tool = fhssTools({ fhss }).fhss;
+  assert.ok(tool.description.includes(`verified SIC rates through ${longDay};`));
+  assert.ok(tool.inputSchema.properties.determinationDate.description.includes(`through ${LAST_SIC_DAY} for estimate mode`));
+  const ledger = (date) => fhssForm({ contributions: '2024-01-01,7000,personal', 'determination-date': date, 'determination-requested': date });
+  assert.match(new Map(fhssResult(ledger(LAST_SIC_DAY), aud).rows).get('Estimated maximum release amount'), /^\$[\d,]+\.\d\d$/);
+  assert.throws(() => fhssResult(ledger(nextDay), aud), { code: 'fhss.rate_unpublished', message: new RegExp(`through ${longDay},`) });
+  assert.equal(new Map(fhssResult(statedForm({ 'determination-date': nextDay, 'release-request-date': nextDay }), aud).rows)
+    .get('Maximum release amount'), '$14,350.00');
+});
 
 test('the FHSS determination form reports an actual release and the actual amount withheld', () => {
   const r = fhssResult(statedForm({ 'requested-amount': '12000', 'actual-release': '10000', 'release-request-date': '2025-07-01',

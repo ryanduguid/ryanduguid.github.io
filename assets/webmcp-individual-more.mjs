@@ -260,7 +260,7 @@ export function fhssTool(kit, fhss) {
     inputSchema: record({
       mode: choice(['stated', 'estimate'], '"stated" for amounts from an ATO determination, or "estimate" for a contribution ledger estimate.'),
       scopeConfirmed: { type: 'boolean', description: 'true to confirm eligible Australian tax resident, eligible accumulation funds and single release; false refuses.' },
-      determinationDate: text('date', 'Determination date as YYYY-MM-DD, on or after 2018-07-01 (and through 2026-12-31 for estimate mode).'),
+      determinationDate: text('date', 'Determination date as YYYY-MM-DD, on or after 2018-07-01 (and through 2027-03-31 for estimate mode).'),
       concessional: text('cost', 'Stated mode: concessional component on the ATO determination (already reduced to 85%), in AUD.'),
       nonConcessional: text('cost', 'Stated mode: non-concessional component on the ATO determination, in AUD.'),
       associatedEarnings: text('cost', 'Stated mode: associated earnings on the ATO determination, in AUD.'),
