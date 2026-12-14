@@ -236,11 +236,6 @@ pub fn check_person_graph(paths: &[PathBuf], root: &Path) -> Result<Vec<String>,
     Ok(failures)
 }
 
-fn strip_non_rendered(html: &str) -> String {
-    let html = re(r"<(script|style|template)\b.*?</\1>", S | I).sub(" ", html);
-    re(r"<!--.*?-->", S).sub(" ", &html)
-}
-
 /// Keep the public evidence page linked, bounded and person-referential.
 pub fn check_evidence_page(root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
@@ -266,7 +261,7 @@ pub fn check_evidence_page(root: &Path) -> Result<Vec<String>, String> {
         ));
     }
     for rel in ["index.html", "about/index.html"] {
-        let page = strip_non_rendered(&crate::read(&site_path(root, rel))?);
+        let page = core::strip_non_rendered(&crate::read(&site_path(root, rel))?);
         if !re(r#"<a\b[^>]*href="/evidence/"[^>]*>"#, I).is_match(&page) {
             failures.push(format!("{rel}: no visible link to /evidence/"));
         }
@@ -716,7 +711,7 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
 /// Keep the three missing-receipt branches accurate without freezing prose.
 pub fn check_payday_receipt_boundary(html: &str) -> Vec<String> {
     let mut failures = Vec::new();
-    let visible = strip_non_rendered(html);
+    let visible = core::strip_non_rendered(html);
     let paragraphs: Vec<String> = re(r"<p\b[^>]*>.*?</p>", S | I)
         .findall(&visible)
         .iter()
@@ -867,7 +862,7 @@ pub fn check_worked_examples(root: &Path) -> Result<Vec<String>, String> {
     for example in &WORKED_EXAMPLES {
         let rel = example.rel;
         let html = crate::read(&site_path(root, rel))?;
-        let visible = strip_non_rendered(&html);
+        let visible = core::strip_non_rendered(&html);
         let heading = re(r"<h([1-6])\b[^>]*>(.*?)</h\1>", S | I)
             .captures_iter(&visible)
             .find(|m| {

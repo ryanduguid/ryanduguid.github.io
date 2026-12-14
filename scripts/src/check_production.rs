@@ -183,15 +183,10 @@ pub fn inspect_html(
     base: Option<&str>,
 ) -> Result<Findings, String> {
     let mut findings = Findings::default();
-    let mut mailtos: Vec<&str> = Vec::new();
+    let mut mailtos = std::collections::HashSet::new();
     for capture in MAILTO.captures_iter(source_html) {
         let href = capture.get(1).expect("group").as_str();
-        if !mailtos.contains(&href) {
-            mailtos.push(href);
-        }
-    }
-    for href in mailtos {
-        if !delivered_html.contains(&format!(r#"href="{href}""#)) {
+        if mailtos.insert(href) && !delivered_html.contains(&format!(r#"href="{href}""#)) {
             findings.failures.push(format!(
                 "{path}: a mailto link is not delivered intact (missing or obfuscated)"
             ));
@@ -331,10 +326,8 @@ fn fetch(agent: &ureq::Agent, url: &str) -> Result<Delivered, String> {
     }
 }
 
-#[expect(clippy::too_many_arguments)]
 fn inspect_live_page(
     agent: &ureq::Agent,
-    base_text: &str,
     path: &str,
     source: &str,
     source_root: &Path,
@@ -342,6 +335,7 @@ fn inspect_live_page(
     failures: &mut Vec<String>,
     notes: &mut Vec<String>,
 ) -> Result<(), String> {
+    let base_text = base.unwrap_or("undefined");
     let response = fetch(agent, &format!("{base_text}{path}"))?;
     if response.status != 200 {
         failures.push(format!("{path}: HTTP {}", response.status));
@@ -370,24 +364,13 @@ fn inspect_pages(
     failures: &mut Vec<String>,
     notes: &mut Vec<String>,
 ) -> Result<(), String> {
-    let base_text = base.unwrap_or("undefined");
     for (path, source) in pages {
-        inspect_live_page(
-            agent,
-            base_text,
-            path,
-            source,
-            source_root,
-            base,
-            failures,
-            notes,
-        )?;
+        inspect_live_page(agent, path, source, source_root, base, failures, notes)?;
     }
     if check_embed {
         let embed_source = read_source_page(source_root, EMBED_PATH, base)?;
         inspect_live_page(
             agent,
-            base_text,
             EMBED_PATH,
             &embed_source,
             source_root,

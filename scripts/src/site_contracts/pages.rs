@@ -1212,15 +1212,11 @@ fn structured_breadcrumb(
     failures: &mut Vec<String>,
 ) {
     let mut parse_failures = Vec::new();
-    let structured: Vec<Json> = core::json_ld_blocks(html, rel, &mut parse_failures)
+    let blocks = core::json_ld_blocks(html, rel, &mut parse_failures);
+    let structured: Vec<&Json> = blocks
         .iter()
-        .flat_map(|b| {
-            core::nodes(b)
-                .into_iter()
-                .filter(|n| core::has_type(n, "BreadcrumbList"))
-                .cloned()
-                .collect::<Vec<_>>()
-        })
+        .flat_map(core::nodes)
+        .filter(|n| core::has_type(n, "BreadcrumbList"))
         .collect();
     failures.extend(parse_failures);
     if structured.len() != 1 {

@@ -42,11 +42,10 @@ pub const FOLDERS: [&str; 2] = ["industry", "asset"];
 /// True for a path below the site root, such as
 /// `tools/depreciation-rates/asset/computers/index.html`, inside the generated family.
 pub fn is_page(rel: &str) -> bool {
-    FOLDERS.iter().any(|folder| {
-        rel.strip_prefix(BASE)
-            .and_then(|rest| rest.strip_prefix('/'))
-            .is_some_and(|rest| rest.starts_with(&format!("{folder}/")))
-    })
+    rel.strip_prefix(BASE)
+        .and_then(|rest| rest.strip_prefix('/'))
+        .and_then(|rest| rest.split_once('/'))
+        .is_some_and(|(folder, _)| FOLDERS.contains(&folder))
 }
 /// The dates every page is first rendered with; `command` puts each page's own dates from
 /// the address map in their place, so a page's content hash leaves its dates out.

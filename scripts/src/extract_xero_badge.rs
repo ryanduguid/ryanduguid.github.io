@@ -45,17 +45,11 @@ fn number(bytes: &[u8]) -> num_bigint::BigInt {
 }
 
 /// Every indirect object body, keyed by object number (a repeated number keeps the last).
-fn objects(pdf: &[u8]) -> BTreeMap<num_bigint::BigInt, (usize, Vec<u8>)> {
-    let mut found = BTreeMap::new();
-    for (order, c) in OBJECT.captures_iter(pdf).enumerate() {
-        let key = number(&c[1]);
-        // A dict keeps the first position of a repeated key and its last value.
-        let position = found
-            .get(&key)
-            .map_or(order, |(p, _): &(usize, Vec<u8>)| *p);
-        found.insert(key, (position, c[2].to_vec()));
-    }
-    found
+fn objects(pdf: &[u8]) -> BTreeMap<num_bigint::BigInt, Vec<u8>> {
+    OBJECT
+        .captures_iter(pdf)
+        .map(|c| (number(&c[1]), c[2].to_vec()))
+        .collect()
 }
 
 fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
@@ -117,12 +111,11 @@ fn inflate_prefix(data: &[u8]) -> Option<Vec<u8>> {
 
 /// The colour plate and soft mask object numbers for the badge.
 fn find_badge(
-    objects: &BTreeMap<num_bigint::BigInt, (usize, Vec<u8>)>,
+    objects: &BTreeMap<num_bigint::BigInt, Vec<u8>>,
 ) -> Result<(num_bigint::BigInt, num_bigint::BigInt), BadgeError> {
-    let mut ordered: Vec<(&num_bigint::BigInt, &(usize, Vec<u8>))> = objects.iter().collect();
-    ordered.sort_by_key(|(_, (position, _))| *position);
+    // Only a single match is returned, so the scan order never reaches the result.
     let mut found = Vec::new();
-    for (key, (_, body)) in ordered {
+    for (key, body) in objects {
         let header = find(body, b"stream").map_or(&body[..], |i| &body[..i]);
         if find(header, b"/Image").is_none() {
             continue;
@@ -193,7 +186,7 @@ pub fn extract(source: &Path) -> Result<Result<Vec<u8>, BadgeError>, String> {
         let body = |key: &num_bigint::BigInt| {
             objects
                 .get(key)
-                .map(|(_, b)| b.as_slice())
+                .map(Vec::as_slice)
                 .ok_or_else(|| BadgeError(format!("KeyError: {key}")))
         };
         let colour = stream(body(&colour_number)?, &colour_number)?;

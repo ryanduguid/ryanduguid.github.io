@@ -407,13 +407,11 @@ pub fn parse_int(s: &str, base: u32) -> Result<BigInt, String> {
     // An underscore may follow a digit, or a base prefix, and must precede a digit.
     let mut digits = String::new();
     let mut previous_digit = false;
-    let mut previous_underscore = false;
     for (i, c) in body.chars().enumerate() {
         if c == '_' {
-            if previous_underscore || !(previous_digit || i == 0 && after_prefix) {
+            if !(previous_digit || i == 0 && after_prefix) {
                 return Err(invalid());
             }
-            previous_underscore = true;
             previous_digit = false;
             continue;
         }
@@ -422,9 +420,8 @@ pub fn parse_int(s: &str, base: u32) -> Result<BigInt, String> {
         }
         digits.push(c);
         previous_digit = true;
-        previous_underscore = false;
     }
-    if digits.is_empty() || previous_underscore {
+    if !previous_digit {
         return Err(invalid());
     }
     if base == 10 && digits.len() > INT_MAX_STR_DIGITS {

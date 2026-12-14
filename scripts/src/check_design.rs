@@ -11,7 +11,7 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -203,7 +203,9 @@ const OPENING_REVIEW_DATE_CONTEXTS: [(&str, &str); 3] = [
     ("tools/index.html", "article-header"),
     ("evidence/index.html", "article-header"),
 ];
-const OPENING_REVIEW_DATE_PATTERN: &str = r"^Last reviewed (?P<date>\d{1,2} [A-Z][a-z]+ \d{4})\.$";
+// Pattern.fullmatch: anchored at both ends, so a final newline cannot satisfy the end.
+const OPENING_REVIEW_DATE_PATTERN: &str =
+    r"\ALast reviewed (?P<date>\d{1,2} [A-Z][a-z]+ \d{4})\.\Z";
 const EMOJI_PATTERN: &str = r"[\u2600-\u26ff\u2700-\u27bf\U0001f300-\U0001faff]";
 
 pub fn calculator_csp_meta() -> String {
@@ -430,43 +432,35 @@ fn links_in_main(main: &str) -> Vec<String> {
         .collect()
 }
 
-fn css_block_properties(block: &str) -> Vec<(String, String)> {
-    let mut properties: Vec<(String, String)> = Vec::new();
-    for groups in re(PROPERTY_PATTERN, 0).findall_groups(block) {
-        let name = groups[0].to_lowercase();
-        let value = py::strip(&groups[1]).to_lowercase();
-        match properties.iter_mut().find(|(n, _)| *n == name) {
-            Some(slot) => slot.1 = value,
-            None => properties.push((name, value)),
-        }
-    }
-    properties
+/// The block's properties by lowercased name; a repeated name keeps its last value.
+fn css_block_properties(block: &str) -> HashMap<String, String> {
+    re(PROPERTY_PATTERN, 0)
+        .findall_groups(block)
+        .iter()
+        .map(|groups| {
+            (
+                groups[0].to_lowercase(),
+                py::strip(&groups[1]).to_lowercase(),
+            )
+        })
+        .collect()
 }
 
-fn token_get<'a>(properties: &'a [(String, String)], name: &str) -> Option<&'a str> {
-    properties
-        .iter()
-        .find(|(n, _)| n == name)
-        .map(|(_, v)| v.as_str())
+fn token_get<'a>(properties: &'a HashMap<String, String>, name: &str) -> Option<&'a str> {
+    properties.get(name).map(String::as_str)
 }
 
 fn relative_luminance(colour: &str) -> f64 {
     let value = colour.strip_prefix('#').unwrap_or(colour);
-    let channels: Vec<f64> = [0, 2, 4]
-        .iter()
-        .map(|i| f64::from(u8::from_str_radix(&value[*i..*i + 2], 16).unwrap_or(0)) / 255.0)
-        .collect();
-    let linear: Vec<f64> = channels
-        .iter()
-        .map(|c| {
-            if *c <= 0.04045 {
-                c / 12.92
-            } else {
-                ((c + 0.055) / 1.055).powf(2.4)
-            }
-        })
-        .collect();
-    0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+    let [r, g, b] = [0, 2, 4].map(|i| {
+        let c = f64::from(u8::from_str_radix(&value[i..i + 2], 16).unwrap_or(0)) / 255.0;
+        if c <= 0.04045 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    });
+    0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
 fn contrast_ratio(first: &str, second: &str) -> f64 {
@@ -479,7 +473,7 @@ fn six_digit(value: &str) -> bool {
 }
 
 fn check_contrast_tokens(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     canvas: &str,
     tokens: &[&str],
     min_ratio: f64,
@@ -515,7 +509,7 @@ const LIGHT_BRAND_ACCENTS: [(&str, &str); 4] = [
 ];
 
 fn check_brand_accents(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     expected: &[(&str, &str)],
     failures: &mut Vec<String>,
 ) {
@@ -526,7 +520,7 @@ fn check_brand_accents(
     }
 }
 
-fn check_on_stamp_contrast(properties: &[(String, String)], failures: &mut Vec<String>) {
+fn check_on_stamp_contrast(properties: &HashMap<String, String>, failures: &mut Vec<String>) {
     let Some(on_stamp) = token_get(properties, "--colour-on-stamp").filter(|v| six_digit(v)) else {
         failures.push("--colour-on-stamp must be a six-digit colour".into());
         return;
@@ -588,7 +582,7 @@ pub fn check_oled_tokens(tokens_css: &str) -> Vec<String> {
 }
 
 fn check_light_code_and_home(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     tokens_css: &str,
     failures: &mut Vec<String>,
 ) {
@@ -712,13 +706,11 @@ pub fn check_font_delivery(root: &Path, tokens_css: &str) -> Result<Vec<String>,
     }
     rendered_text.extend(rglob_text(&root.join("assets"), ".mjs")?);
     let visible = rendered_text.join(" ");
-    let mut required: Vec<u32> = visible
+    let required: BTreeSet<u32> = visible
         .chars()
         .map(|c| c as u32)
         .filter(|c| *c > 31)
         .collect();
-    required.sort_unstable();
-    required.dedup();
     for (index, face) in faces.iter().enumerate() {
         let ranges = unicode_ranges(face);
         if ranges.is_empty() {
@@ -1298,16 +1290,9 @@ pub fn check_opening_review_dates(root: &Path) -> Result<Vec<String>, String> {
             continue;
         }
         let label = tree.text(dates[0]);
-        // Pattern.fullmatch: anchored at both ends, $ cannot stop before a final newline.
-        let visible = re(
-            &format!(
-                r"\A(?:{})\Z",
-                &OPENING_REVIEW_DATE_PATTERN[1..OPENING_REVIEW_DATE_PATTERN.len() - 1]
-            ),
-            0,
-        )
-        .search(&label)
-        .map(|m| m["date"].to_owned());
+        let visible = re(OPENING_REVIEW_DATE_PATTERN, 0)
+            .search(&label)
+            .map(|m| m["date"].to_owned());
         let Some(visible) = visible else {
             failures.push(format!(
                 "{rel}: opening page-meta must use 'Last reviewed D Month YYYY.'"
@@ -2676,7 +2661,7 @@ mod tests {
         let css = "--colour-ink: #111111; --COLOUR-INK: #EEEEEE ;";
         assert_eq!(
             css_block_properties(css),
-            [("--colour-ink".to_owned(), "#eeeeee".to_owned())]
+            HashMap::from([("--colour-ink".to_owned(), "#eeeeee".to_owned())])
         );
         assert!(css_block_properties("not a property").is_empty());
     }

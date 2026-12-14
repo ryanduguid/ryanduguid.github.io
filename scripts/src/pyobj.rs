@@ -71,12 +71,12 @@ pub fn subscript(value: &Json, key: &Json) -> Result<Json> {
             })
     };
     match value {
-        Json::Object(pairs) => {
+        Json::Object(_) => {
             let key = hashable(key)?;
-            pairs
-                .iter()
-                .find(|(k, _)| Json::Str(k.clone()).py_eq(key))
-                .map(|(_, v)| v.clone())
+            // Only a string key can equal an object's string keys.
+            key.as_str()
+                .and_then(|k| value.get(k))
+                .cloned()
                 .ok_or_else(|| format!("KeyError: {}", key.repr()))
         }
         Json::Array(items) => Ok(items[index(items.len())?].clone()),
