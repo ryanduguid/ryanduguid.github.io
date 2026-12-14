@@ -5,13 +5,11 @@
 //! automatic token refresh and offline OAuth/credential hygiene self-tests.
 
 use super::SCOPE;
-pub use super::oauth::{
-    ALLOWED_AUTH_HOSTS, ALLOWED_TOKEN_HOSTS, ClientSecrets, HttpResponse, INVALID_CRED_ERR,
-    MAX_CALLBACK_REQUESTS, REFRESH_THRESHOLD_SECS, SCOPE_CRED_ERR, StoredCredentials,
-    TOKEN_ENDPOINT, build_auth_url, load_client_secrets, parse_client_secrets_str,
-    parse_stored_credentials, parse_token_response, pkce_challenge, pkce_pair,
-    random_urlsafe_token, validate_google_https_url, verify_exact_scope_string,
-    wait_for_oauth_callback,
+pub use super::oauth::HttpResponse;
+use super::oauth::{
+    ClientSecrets, StoredCredentials, build_auth_url, load_client_secrets,
+    parse_client_secrets_str, parse_stored_credentials, parse_token_response, pkce_pair,
+    random_urlsafe_token, wait_for_oauth_callback,
 };
 use super::store::{CredentialStore, KEYRING_ACCOUNT, KEYRING_SERVICE, MemoryCredentialStore};
 use crate::pyjson::{self, Json};
