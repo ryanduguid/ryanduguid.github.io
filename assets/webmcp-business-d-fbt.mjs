@@ -44,11 +44,9 @@ const PARKING_REQUIRED = new Map([
 
 const MEAL_COMMON = new Set(['method', 'expenses']);
 const MEAL_ALLOWED = new Map([
-  ['split', new Set()],
   ['register', new Set(['registerBenefits', 'registerTotal', 'registerFirstValidYear', 'earlierYearExpenses'])],
 ]);
 const MEAL_REQUIRED = new Map([
-  ['split', []],
   ['register', ['registerBenefits', 'registerTotal', 'registerFirstValidYear']],
 ]);
 

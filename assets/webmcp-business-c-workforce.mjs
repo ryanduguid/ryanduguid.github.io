@@ -56,20 +56,12 @@ const WC_ALLOWED = new Map([
   ['AU-VIC', new Set(['vicEmployerType', 'vicDaysRegistered', 'vicExcessBuyout'])],
   ['AU-QLD', new Set(['apprenticeWages', 'qldPolicyStart'])],
   ['AU-SA', new Set(['apprenticeWages', 'saFirstFullYear', 'saClaimsCosts'])],
-  ['AU-WA', new Set()],
-  ['AU-TAS', new Set()],
-  ['AU-ACT', new Set()],
-  ['AU-NT', new Set()],
 ]);
 const WC_REQUIRED = new Map([
   ['AU-NSW', ['nswDustDiseasesRatePercent']],
   ['AU-VIC', ['vicEmployerType']],
   ['AU-QLD', ['qldPolicyStart']],
   ['AU-SA', ['saFirstFullYear']],
-  ['AU-WA', []],
-  ['AU-TAS', []],
-  ['AU-ACT', []],
-  ['AU-NT', []],
 ]);
 
 /**
