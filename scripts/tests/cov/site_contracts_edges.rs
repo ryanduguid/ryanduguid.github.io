@@ -138,12 +138,6 @@ fn pack_without_a_limitations_section_has_no_assurance_link() {
     );
 }
 
-fn escape(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-}
-
 #[test]
 fn evaluation_pack_recipes_ignore_trailing_blank_lines_and_need_one_code_block() {
     let tmp = tempfile::tempdir().unwrap();
@@ -151,7 +145,7 @@ fn evaluation_pack_recipes_ignore_trailing_blank_lines_and_need_one_code_block()
     write(root, "sitemap.xml", "<urlset></urlset>");
     write(root, "llms.txt", "");
     let [trailing, doubled, missing] = &contracts::EVALUATION_PACKS;
-    let recipe = escape(&trailing.reproduction_recipe.join("\n"));
+    let recipe = site_tools::html::escape(&trailing.reproduction_recipe.join("\n"), false);
     write(
         root,
         trailing.rel,

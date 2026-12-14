@@ -985,10 +985,6 @@ impl BrowserOpener for MockBrowser {
     }
 }
 
-fn cli_args(items: &[&str]) -> Vec<String> {
-    items.iter().map(|s| (*s).to_owned()).collect()
-}
-
 fn seeded_store() -> MemoryCredentialStore {
     let store = MemoryCredentialStore::new();
     let cred = json!({
@@ -1064,7 +1060,7 @@ fn cli_runtime_commands_work_with_injected_boundaries() {
 
     assert_eq!(
         sc::cli::run_with(
-            &cli_args(&["auth", "--client-secrets", secrets.to_str().unwrap()]),
+            &s(&["auth", "--client-secrets", secrets.to_str().unwrap()]),
             &deps
         )
         .unwrap(),
@@ -1078,7 +1074,7 @@ fn cli_runtime_commands_work_with_injected_boundaries() {
     );
     assert_eq!(
         sc::cli::run_with(
-            &cli_args(&["compare_search_performance", "--end-date", "2026-08-28"]),
+            &s(&["compare_search_performance", "--end-date", "2026-08-28"]),
             &deps
         )
         .unwrap(),
@@ -1086,18 +1082,15 @@ fn cli_runtime_commands_work_with_injected_boundaries() {
     );
     assert_eq!(
         sc::cli::run_with(
-            &cli_args(&["inspect_url", "https://duguid.com.au/tools/coal-lsl-levy/"]),
+            &s(&["inspect_url", "https://duguid.com.au/tools/coal-lsl-levy/"]),
             &deps
         )
         .unwrap(),
         0
     );
-    assert_eq!(
-        sc::cli::run_with(&cli_args(&["list_sitemaps"]), &deps).unwrap(),
-        0
-    );
-    assert_eq!(sc::cli::run_with(&cli_args(&["logout"]), &deps).unwrap(), 0);
-    assert_eq!(sc::cli::run_with(&cli_args(&["logout"]), &deps).unwrap(), 0);
+    assert_eq!(sc::cli::run_with(&s(&["list_sitemaps"]), &deps).unwrap(), 0);
+    assert_eq!(sc::cli::run_with(&s(&["logout"]), &deps).unwrap(), 0);
+    assert_eq!(sc::cli::run_with(&s(&["logout"]), &deps).unwrap(), 0);
     assert!(
         store
             .get(KEYRING_SERVICE, KEYRING_ACCOUNT)
@@ -1125,7 +1118,7 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
     };
     assert!(
         sc::cli::run_with(
-            &cli_args(&[
+            &s(&[
                 "compare_search_performance",
                 "--end-date",
                 "2026-08-28",
@@ -1136,12 +1129,10 @@ fn cli_validation_blocks_before_credentials_or_http_and_defaults_fail_safely() {
         )
         .is_err()
     );
-    assert!(
-        sc::cli::run_with(&cli_args(&["inspect_url", "http://duguid.com.au/"]), &deps).is_err()
-    );
+    assert!(sc::cli::run_with(&s(&["inspect_url", "http://duguid.com.au/"]), &deps).is_err());
     assert!(http.seen.borrow().is_empty());
     assert!(browser.opened.borrow().is_empty());
-    assert_eq!(sc::cli::run_with(&cli_args(&["auth"]), &deps).unwrap(), 2);
+    assert_eq!(sc::cli::run_with(&s(&["auth"]), &deps).unwrap(), 2);
 
     // Public entry points reject non-HTTPS / invalid params before contacting Windows Vault or network.
     assert!(
