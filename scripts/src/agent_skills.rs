@@ -75,13 +75,7 @@ fn raw_prefix(commit: &str) -> String {
 
 /// `value.get(key)` on a decoded value that must be a dict.
 fn get(value: &Json, key: &str) -> Result<Option<Json>> {
-    match value {
-        Json::Object(_) => Ok(value.get(key).cloned()),
-        other => Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(other)
-        )),
-    }
+    crate::pyobj::dict_get(value, key).map(|found| found.cloned())
 }
 
 fn repr(value: Option<&Json>) -> String {

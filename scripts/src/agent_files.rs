@@ -12,7 +12,7 @@
 use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Json};
-use crate::pyobj::type_name;
+use crate::pyobj::{dict_get as get, type_name};
 use crate::pyre::{fullmatch, re};
 use crate::read;
 use std::path::{Path, PathBuf};
@@ -497,16 +497,6 @@ fn installs_in(commands: &[(String, bool)]) -> Vec<Install> {
         }
     }
     found
-}
-
-fn get<'a>(value: &'a Json, key: &str) -> Result<Option<&'a Json>> {
-    match value {
-        Json::Object(_) => Ok(value.get(key)),
-        other => Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(other)
-        )),
-    }
 }
 
 fn rel_posix(path: &Path, root: &Path) -> Result<String> {

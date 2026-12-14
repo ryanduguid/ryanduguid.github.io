@@ -11,7 +11,7 @@
 use crate::py;
 use crate::pyformat::{format_value, py_str};
 use crate::pyjson::{self, Json};
-use crate::pyobj::type_name;
+use crate::pyobj::{dict_get as get_key, type_name};
 use crate::pyre::{I, S, re};
 use crate::seo_core as core;
 use std::path::{Path, PathBuf};
@@ -219,17 +219,6 @@ fn item<'a>(value: &'a Json, key: &str) -> Result<&'a Json> {
         Json::Array(_) => Err("TypeError: list indices must be integers or slices, not str".into()),
         Json::Str(_) => Err("TypeError: string indices must be integers, not 'str'".into()),
         other => Err(not_subscriptable(other)),
-    }
-}
-
-/// `value.get(key)` for a dict value.
-fn get_key<'a>(value: &'a Json, key: &str) -> Result<Option<&'a Json>> {
-    match value {
-        Json::Object(_) => Ok(value.get(key)),
-        other => Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(other)
-        )),
     }
 }
 
