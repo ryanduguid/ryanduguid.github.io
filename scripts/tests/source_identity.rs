@@ -4,9 +4,11 @@
 //! A site-tools binary built from other `scripts/` sources than the checkout it runs in
 //! refuses to write there, and `stamp_source_freshness` refuses arguments it does not know.
 
+mod common;
+
+use common::site_tools;
 use site_tools::source_identity::{self, REINSTALL};
 use std::path::Path;
-use std::process::{Command, Output};
 
 const BUILT: &str = env!("SITE_TOOLS_SOURCES");
 
@@ -25,15 +27,6 @@ fn scripts_crate(root: &Path, body: &str) {
     ] {
         std::fs::write(scripts.join(name), text).unwrap();
     }
-}
-
-fn site_tools(root: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_site-tools"))
-        .args(args)
-        .current_dir(root)
-        .env("SITE_ROOT", root)
-        .output()
-        .unwrap()
 }
 
 #[test]
