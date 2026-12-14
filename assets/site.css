@@ -900,13 +900,20 @@ output,
    takes the 32px gap the other pages have there. */
 .article-header + .site-shell > .article-body > h2:first-child,
 .article-header + .accounting-content > h2:first-child,
-.article-header + .accounting-content > #calc-filter[hidden] + h2,
 .article-header + .accounting-content > section:first-child > h2:first-child {
   margin-top: var(--space-6);
 }
 
 #calc-filter {
   margin-block: var(--space-5) var(--space-6);
+}
+
+/* The calculator search needs JavaScript. Showing it from the first paint,
+   rather than after the script runs, keeps the list below from shifting. */
+@media (scripting: none) {
+  #calc-filter {
+    display: none;
+  }
 }
 
 .evaluation-summary {

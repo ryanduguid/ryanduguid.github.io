@@ -56,9 +56,9 @@
         {% assign checked = "" %}{% for calculator in site.data.calculator_cases %}{% if calculator[1].checked and calculator[1].checked > checked %}{% assign checked = calculator[1].checked %}{% endif %}{% endfor %}
       </header>
       <div class="site-shell accounting-content">
-        <form class="tool-filter" id="calc-filter" hidden method="dialog" role="search" aria-label="Filter business calculators">
-          <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="Try GST, FBT or payroll tax" /></label>
-          <p id="calc-count" class="field-note" role="status"></p>
+        <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter business calculators">
+          <label class="field" for="calc-search">Search {{ site.data.calculator_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" disabled placeholder="Try GST, FBT or payroll tax" /></label>
+          <p id="calc-count" class="field-note" role="status">Showing all {{ site.data.calculator_cases | size }} calculators.</p>
         </form>
         <div class="directory-options">
           <details>
