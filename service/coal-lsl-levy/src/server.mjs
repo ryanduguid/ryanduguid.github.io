@@ -240,12 +240,11 @@ export function createApp(options = {}) {
     // The path the routing actually used, not the raw request target, so a
     // caller cannot make the record disagree with what ran.
     let logPath = '(unparsed)';
-    try {
-      logPath = resolvePath(request.url).pathname;
-    } catch { /* keep the placeholder */ }
     let status;
     try {
-      status = await route(request, response, cors, requestId);
+      const target = resolvePath(request.url);
+      logPath = target.pathname;
+      status = await route(request, response, cors, requestId, target);
     } catch {
       // Neither echo nor log the error: its text can carry caller input. The
       // request id links the response to the one log line every request gets.
@@ -353,9 +352,8 @@ export function createApp(options = {}) {
     }
   }
 
-  async function route(request, response, cors, requestId) {
+  async function route(request, response, cors, requestId, target) {
     const headers = { ...cors, 'X-Request-Id': requestId };
-    const target = resolvePath(request.url);
 
     // Throttle first, for every method. A preflight is a request the service
     // answers, so it spends budget like any other; skipping it left a method
