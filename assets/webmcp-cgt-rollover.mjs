@@ -94,15 +94,6 @@ function rolloverInputSchema(kit, years) {
  *   CGT_ROLLOVER_YEARS: typeof import('./cgt-rollover.mjs').CGT_ROLLOVER_YEARS}} calculate
  */
 export function cgtRolloverTool(kit, { cgtRollover, CGT_ROLLOVER_YEARS }) {
-  return toolEntry(kit, cgtRollover, CGT_ROLLOVER_YEARS);
-}
-
-/**
- * @param {import('./webmcp-tools.mjs').ToolKit} kit
- * @param {typeof import('./cgt-rollover.mjs').cgtRollover} cgtRollover
- * @param {typeof import('./cgt-rollover.mjs').CGT_ROLLOVER_YEARS} CGT_ROLLOVER_YEARS
- */
-function toolEntry(kit, cgtRollover, CGT_ROLLOVER_YEARS) {
   const { tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_cgt_rollover',
