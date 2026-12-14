@@ -223,7 +223,6 @@ test('the missing element is refused where no answer exists', () => {
     { message: 'The payment does not reach the balloon within 50 payments, 50 years.' });
   assert.throws(() => finance({ solve: 'amount', rate: '0', payment: '10', balloon: '100', balloonKind: 'percent' }),
     { message: 'At nil interest a 100% balloon leaves the payments nothing to repay, so no amount fits.' });
-  // $0.01 at 100% a year over 600 months grows past what the page can show to the cent.
   // At 4.27% a month over 498 months a half cent of rounding grows about a billionfold, so the
   // last payment cannot take it.
   assert.throws(() => finance({ amount: '893155987.49', rate: '51.2498', payments: '498', balloon: '0' }),
