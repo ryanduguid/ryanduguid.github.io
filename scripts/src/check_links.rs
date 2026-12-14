@@ -840,7 +840,7 @@ impl<'a> Checker<'a> {
         offline: bool,
     ) -> Result<Vec<String>, String> {
         let mut failures = Vec::new();
-        let mut seen: Vec<String> = Vec::new();
+        let mut seen: HashSet<String> = HashSet::new();
         let mut skipped = 0;
         let mut resolved_own = Vec::new();
         let page = crate::seo_core::site_url(rel, SELF_ORIGIN);
@@ -863,10 +863,9 @@ impl<'a> Checker<'a> {
             }
             // Relative and scheme-relative links are checked where a browser would go.
             let href = &pyurl::urljoin(&page, href).map_err(|e| format!("ValueError: {e}"))?;
-            if seen.contains(href) {
+            if !seen.insert(href.clone()) {
                 continue;
             }
-            seen.push(href.clone());
             if self.actions && CI_MANUAL_URLS.contains(&href.as_str()) {
                 self.say(&format!(
                     "manual verification {rel}: {href} (runner access unavailable; see CONTRIBUTING.md)"
