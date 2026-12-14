@@ -38,6 +38,36 @@ test('without a study loan the withholding rows and note name only Schedule 1', 
   assert.doesNotMatch(r.note, /Schedule 8|24 September 2025/);
 });
 
+test('a payslip’s tax is checked against the schedules for the pay', () => {
+  const check = (withheld) => result('take-home-pay', { year: '2021-22', period: 'fortnight', salary: '3000', 'study-loan': 'no', 'payslip-withheld': withheld });
+  const blank = check('');
+  assert.equal(row(blank, 'PAYG withheld each fortnight'), '$670.00');
+  assert.equal(row(blank, 'Payslip matches the schedules'), undefined);
+  assert.doesNotMatch(blank.inputs, /payslip tax withheld/);
+  const exact = check('670');
+  assert.equal(row(exact, 'Payslip matches the schedules'), '$0.00');
+  assert.doesNotMatch(exact.note, /A payslip can differ/);
+  assert.match(exact.inputs, /payslip tax withheld \$670\.00/);
+  const more = check('700.50');
+  assert.equal(row(more, 'Payslip withholds more than the schedules by'), '$30.50');
+  assert.match(more.note, /A payslip can differ from the schedules/);
+  const less = check('600');
+  assert.equal(row(less, 'Payslip withholds less than the schedules by'), '$70.00');
+  assert.match(less.note, /53-week or 27-fortnight year/);
+  assert.throws(() => check('-1'), { message: /between 0 and 1000000000/ });
+  assert.throws(() => check('abc'), { message: /digits only/ });
+  assert.throws(() => check('670.123'), { message: /no more than 2 decimal places/ });
+});
+
+test('a payslip check without a pay period or for a working holiday maker says why it is not worked', () => {
+  const annual = result('take-home-pay', { year: '2025-26', period: 'year', salary: '75000', 'payslip-withheld': '500' });
+  assert.match(annual.note, /The payslip check needs a weekly, fortnightly or monthly salary/);
+  assert.match(annual.inputs, /payslip tax withheld \$500\.00/);
+  const whm = result('take-home-pay', { year: '2025-26', residency: 'working-holiday', period: 'fortnight', salary: '3000', 'payslip-withheld': '500' });
+  assert.match(whm.note, /not worked for a working holiday maker/);
+  assert.doesNotMatch(result('take-home-pay', { year: '2025-26', period: 'year', salary: '75000' }).note, /payslip check/);
+});
+
 test('a salary over the cap notes the excess concessional contributions and Division 293', () => {
   const r = result('take-home-pay', { year: '2025-26', period: 'fortnight', salary: '9000', super: 'plus', sacrifice: '1000' });
   assert.match(r.note, /Concessional contributions of \$54,080\.00 exceed the year’s cap by \$24,080\.00/);

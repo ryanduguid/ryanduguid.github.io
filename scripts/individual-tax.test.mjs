@@ -635,6 +635,23 @@ test('PAYG withholding for 2026-27 matches the ATO’s sample data and Schedule 
   assert.equal(withholding(260836, 'week', 2, false, '2026-27').studyLoan, 0);
 });
 
+test('takeHomePay compares optional payslip tax withheld against the pay’s schedule withholding', () => {
+  const base = { year: '2021-22', residency: 'resident', salary: '3000', period: 'fortnight',
+    includesSuper: false, sacrifice: '0', studyLoan: false, hospitalCover: true };
+  const without = takeHomePay(base);
+  assert.equal(without.withheld?.total, 670);
+  assert.equal(Object.hasOwn(without.withheld, 'payslipDifference'), false);
+  const exact = takeHomePay({ ...base, payslipWithheld: '670' });
+  assert.equal(exact.withheld?.payslipWithheld, 670);
+  assert.equal(exact.withheld?.payslipDifference, 0);
+  const over = takeHomePay({ ...base, payslipWithheld: '700.50' });
+  assert.equal(over.withheld?.payslipDifference, 30.5);
+  const under = takeHomePay({ ...base, payslipWithheld: '600' });
+  assert.equal(under.withheld?.payslipDifference, -70);
+  assert.equal(takeHomePay({ ...base, period: 'year', payslipWithheld: '500' }).withheld, null);
+  assert.throws(() => takeHomePay({ ...base, payslipWithheld: '-1' }), /between 0 and 1000000000/);
+});
+
 // The withholding schedules instruments as made (read 19 November 2026): all 288 scale 2 and 3 amounts in
 // each one's sample data, from the 2021 instrument for 2021-22 to 2023-24 (the 2022 and 2023 instruments
 // print the same) and the 2024 one for 2024-25 and 2025-26 (as both 2025 instruments do), and each
