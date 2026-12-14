@@ -11,7 +11,7 @@ use crate::pyobj::type_name;
 use crate::pyre::{self, I, M, S, re};
 use crate::pytime;
 use crate::seo_core as core;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
@@ -432,24 +432,22 @@ fn links_in_main(main: &str) -> Vec<String> {
         .collect()
 }
 
-fn css_block_properties(block: &str) -> Vec<(String, String)> {
-    let mut properties: Vec<(String, String)> = Vec::new();
-    for groups in re(PROPERTY_PATTERN, 0).findall_groups(block) {
-        let name = groups[0].to_lowercase();
-        let value = py::strip(&groups[1]).to_lowercase();
-        match properties.iter_mut().find(|(n, _)| *n == name) {
-            Some(slot) => slot.1 = value,
-            None => properties.push((name, value)),
-        }
-    }
-    properties
+/// The block's properties by lowercased name; a repeated name keeps its last value.
+fn css_block_properties(block: &str) -> HashMap<String, String> {
+    re(PROPERTY_PATTERN, 0)
+        .findall_groups(block)
+        .iter()
+        .map(|groups| {
+            (
+                groups[0].to_lowercase(),
+                py::strip(&groups[1]).to_lowercase(),
+            )
+        })
+        .collect()
 }
 
-fn token_get<'a>(properties: &'a [(String, String)], name: &str) -> Option<&'a str> {
-    properties
-        .iter()
-        .find(|(n, _)| n == name)
-        .map(|(_, v)| v.as_str())
+fn token_get<'a>(properties: &'a HashMap<String, String>, name: &str) -> Option<&'a str> {
+    properties.get(name).map(String::as_str)
 }
 
 fn relative_luminance(colour: &str) -> f64 {
@@ -475,7 +473,7 @@ fn six_digit(value: &str) -> bool {
 }
 
 fn check_contrast_tokens(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     canvas: &str,
     tokens: &[&str],
     min_ratio: f64,
@@ -511,7 +509,7 @@ const LIGHT_BRAND_ACCENTS: [(&str, &str); 4] = [
 ];
 
 fn check_brand_accents(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     expected: &[(&str, &str)],
     failures: &mut Vec<String>,
 ) {
@@ -522,7 +520,7 @@ fn check_brand_accents(
     }
 }
 
-fn check_on_stamp_contrast(properties: &[(String, String)], failures: &mut Vec<String>) {
+fn check_on_stamp_contrast(properties: &HashMap<String, String>, failures: &mut Vec<String>) {
     let Some(on_stamp) = token_get(properties, "--colour-on-stamp").filter(|v| six_digit(v)) else {
         failures.push("--colour-on-stamp must be a six-digit colour".into());
         return;
@@ -584,7 +582,7 @@ pub fn check_oled_tokens(tokens_css: &str) -> Vec<String> {
 }
 
 fn check_light_code_and_home(
-    properties: &[(String, String)],
+    properties: &HashMap<String, String>,
     tokens_css: &str,
     failures: &mut Vec<String>,
 ) {
@@ -2665,7 +2663,7 @@ mod tests {
         let css = "--colour-ink: #111111; --COLOUR-INK: #EEEEEE ;";
         assert_eq!(
             css_block_properties(css),
-            [("--colour-ink".to_owned(), "#eeeeee".to_owned())]
+            HashMap::from([("--colour-ink".to_owned(), "#eeeeee".to_owned())])
         );
         assert!(css_block_properties("not a property").is_empty());
     }
