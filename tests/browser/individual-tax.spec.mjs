@@ -124,10 +124,25 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   await expect(form.locator('output')).toBeVisible();
   await expect(working).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
+  const requested = form.locator('#fhss-determination-requested');
+  await form.locator('#fhss-determined').fill('2027-03-31');
+  await requested.fill('2027-03-31');
+  await calculate.click();
+  await expect(form.locator('.result-row--principal strong')).toHaveText(/^\$[\d,]+\.\d\d$/);
+  await expect(working).toBeVisible();
+  await requested.fill('2027-04-01');
+  await calculate.click();
+  await expect(requested).toBeFocused();
+  await expect(requested).toHaveAttribute('aria-invalid', 'true');
+  await requested.fill('2027-03-31');
   await form.locator('#fhss-determined').fill('2027-04-01');
   await calculate.click();
   await expect(form.locator('output')).toContainText('through 31 March 2027');
   await expect(form.locator('table[data-results]')).toBeHidden();
+  await form.getByRole('radio', { name: 'ATO determination' }).check();
+  await form.locator('#fhss-release-requested').fill('2027-04-01');
+  await calculate.click();
+  await expect(form.locator('.result-row--principal strong')).toHaveText('$14,350.00');
 });
 
 test('lump sum in arrears gives no offset below the 10% test and refuses a non-resident or a termination payment offline', async ({ page, context }) => {
