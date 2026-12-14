@@ -134,17 +134,15 @@ fn extract_dimensions_arg(args: &Map<String, Value>) -> Result<Vec<String>, Stri
     let Some(value) = args.get("dimensions") else {
         return Ok(default_dimensions());
     };
-    let Value::Array(items) = value else {
-        return Err("dimensions must be a list of strings".into());
-    };
-    items
-        .iter()
-        .map(|item| {
-            item.as_str()
-                .map(str::to_owned)
-                .ok_or_else(|| "dimensions must be a list of strings".to_owned())
+    value
+        .as_array()
+        .and_then(|items| {
+            items
+                .iter()
+                .map(|i| i.as_str().map(str::to_owned))
+                .collect()
         })
-        .collect()
+        .ok_or_else(|| "dimensions must be a list of strings".to_owned())
 }
 
 fn call_compare_tool(
@@ -340,10 +338,7 @@ pub fn serve_with<R: BufRead, W: Write>(
             continue;
         }
         if let Some(response) = handle_line(trimmed, store, http) {
-            let mut serialised = serde_json::to_string(&response).map_err(|e| e.to_string())?;
-            serialised.push('\n');
-            writer
-                .write_all(serialised.as_bytes())
+            writeln!(writer, "{response}")
                 .and_then(|()| writer.flush())
                 .map_err(|e| format!("failed to write MCP stdout: {e}"))?;
         }
