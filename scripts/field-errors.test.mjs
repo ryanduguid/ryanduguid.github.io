@@ -6,15 +6,16 @@ import test from 'node:test';
 import { fieldErrorMessage } from '../assets/field-errors.mjs';
 
 // A minimal stand-in for an <input>: the message logic reads only type, the
-// inputmode attribute, min, max, step and the validity flags.
-function control({ type = 'number', inputmode, min, max, step, value = '', ...validity }) {
+// inputmode attribute, min, max, step and the validity flags. `attribute` is the type
+// attribute, which a browser without date or month inputs keeps whilst `type` reads 'text'.
+function control({ type = 'number', attribute = type, inputmode, min, max, step, value = '', ...validity }) {
   return {
     type,
     value,
     min,
     max,
     step,
-    getAttribute: name => (name === 'inputmode' ? inputmode ?? null : name === 'type' ? type : null),
+    getAttribute: name => (name === 'inputmode' ? inputmode ?? null : name === 'type' ? attribute : null),
     validity: {
       valueMissing: false,
       badInput: false,
@@ -44,8 +45,7 @@ test('a date outside its limits is a range error even when the browser calls it 
   const inside = control({ type: 'date', min: '1900-01-01', max: '9999-10-02', value: '2026-09-27' });
   assert.equal(fieldErrorMessage(inside), 'browser text');
   // The same input degraded to a text field keeps the date wording and limits.
-  const degraded = control({ type: 'text', min: '1900-01-01', max: '9999-10-02', value: '1899-12-31' });
-  degraded.getAttribute = name => (name === 'type' ? 'date' : null);
+  const degraded = control({ type: 'text', attribute: 'date', min: '1900-01-01', max: '9999-10-02', value: '1899-12-31' });
   assert.equal(fieldErrorMessage(degraded), 'Enter 1 January 1900 or later.');
 });
 
@@ -57,16 +57,13 @@ test('month limits read as a month and year', () => {
   assert.equal(fieldErrorMessage(month({ value: '2026-09' })), 'browser text');
   assert.equal(fieldErrorMessage(month({ valueMissing: true })), 'Enter a month.');
   // A browser without month inputs reports type 'text' and enforces no limit.
-  const degraded = control({ type: 'text', min: '2023-07', value: '2023-06' });
-  degraded.getAttribute = name => (name === 'type' ? 'month' : null);
+  const degraded = control({ type: 'text', attribute: 'month', min: '2023-07', value: '2023-06' });
   assert.equal(fieldErrorMessage(degraded), 'Enter July 2023 or later.');
   degraded.value = '2023-07';
   assert.equal(fieldErrorMessage(degraded), 'browser text');
-  const late = control({ type: 'text', min: '2023-07', max: '2026-12', value: '2027-01' });
-  late.getAttribute = name => (name === 'type' ? 'month' : null);
+  const late = control({ type: 'text', attribute: 'month', min: '2023-07', max: '2026-12', value: '2027-01' });
   assert.equal(fieldErrorMessage(late), 'Enter December 2026 or earlier.');
-  const blank = control({ type: 'text', valueMissing: true });
-  blank.getAttribute = name => (name === 'type' ? 'month' : null);
+  const blank = control({ type: 'text', attribute: 'month', valueMissing: true });
   assert.equal(fieldErrorMessage(blank), 'Enter a month.');
 });
 

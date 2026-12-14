@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { parseDate } from './aa-command.mjs';
 import { cents } from './money.mjs';
 import { PAYS, withholding } from './payg-withholding.mjs';
 
@@ -59,9 +60,7 @@ function amount(label, text) {
 
 /** A real ISO date from 1 January 1900 to 30 June 2027. @param {string} text */
 function accrualDate(text) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof text === 'string' ? text : '');
-  const day = match ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))) : null;
-  if (!match || !day || day.toISOString().slice(0, 10) !== text || text < '1900-01-01' || text > '2027-06-30') {
+  if (parseDate(text) === null || text > '2027-06-30') {
     throw new Error('Enter the day the leave began to accrue, from 1 January 1900 to 30 June 2027.');
   }
   return text;

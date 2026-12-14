@@ -9,9 +9,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'deferredRevenue' | 'DEFERRED_REVENUE_YEARS'>} calculate */
 export function deferredRevenueTool(kit, calculate) {
-  const { tool, text, choice, record, CALCULATORS } = kit;
+  const { tool, text, choice, record, CALCULATORS, flag: fact } = kit;
   const years = calculate.DEFERRED_REVENUE_YEARS;
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const dated = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('array'), maxItems: 500, description: what,
     items: record({ date: text('date', 'Day, YYYY-MM-DD.'), amount: text('trillionCost', 'Amount in AUD, above nil.') }, ['date', 'amount']) });
   return tool({

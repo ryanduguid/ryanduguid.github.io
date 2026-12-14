@@ -4,16 +4,13 @@
 //! Coverage tests for rates_register, check_design, agent_files and check_site.
 use crate::common;
 
+use crate::s;
 use site_tools::agent_files;
 use site_tools::check_design;
 use site_tools::check_site::{self, Git, GitError, Host};
 use site_tools::py::Date;
 use site_tools::rates_register;
 use std::path::{Path, PathBuf};
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 #[test]
 fn rates_register_covers_dst_boundaries_sha256_crlf_and_table_checks() {
@@ -255,17 +252,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
     std::fs::write(dir.path().join("AGENTS.md"), "leaked").unwrap();
     assert!(check_site::check_metadata_excluded(dir.path()).is_err());
 
-    struct FakeGit {
-        result: Result<String, GitError>,
-    }
-    impl Git for FakeGit {
-        fn run(&mut self, _args: &[&str], _timeout: bool) -> Result<String, GitError> {
-            self.result.clone()
-        }
-    }
-    let mut err_git = FakeGit {
-        result: Err(GitError::Called),
-    };
+    let mut err_git = common::ScriptedGit::new(vec![Err(GitError::Called), Err(GitError::Called)]);
     assert!(!check_site::ci_offline(Some("pull_request"), &mut err_git));
     assert!(check_site::ci_offline(Some("push"), &mut err_git));
     assert!(!check_site::ci_metadata_only(
@@ -275,7 +262,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
 
     struct FakeHost {
         event: &'static str,
-        git: FakeGit,
+        git: common::ScriptedGit,
         built: PathBuf,
         fail_at: Option<usize>,
         calls: usize,
@@ -319,9 +306,7 @@ fn check_site_covers_selection_git_and_main_with_host() {
     let clean_site = tempfile::tempdir().unwrap();
     let mut host = FakeHost {
         event: "push",
-        git: FakeGit {
-            result: Ok(String::new()),
-        },
+        git: common::ScriptedGit::new(Vec::new()),
         built: clean_site.path().to_path_buf(),
         fail_at: None,
         calls: 0,
@@ -350,7 +335,8 @@ fn check_site_covers_selection_git_and_main_with_host() {
     assert!(host.calls > 10);
 
     host.event = "pull_request";
-    host.git.result = Err(GitError::Called);
+    // 3 --ci runs below each read the merge commit and the diff once.
+    host.git = common::ScriptedGit::new(vec![Err(GitError::Called); 6]);
     host.logs.clear();
     host.calls = 0;
     assert_eq!(

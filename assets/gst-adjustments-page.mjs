@@ -147,7 +147,6 @@ export function gstInputsText(worksheet, x, aud) {
 export function gstAdjustment(worksheet, input) {
   if (!Object.hasOwn(ENGINES, worksheet)) refuse('input.field_unknown', `${worksheet} is not a worksheet of this calculator.`);
   // nosemgrep: javascript.lang.security.audit.unsafe-dynamic-method.unsafe-dynamic-method -- the worksheet is checked against ENGINES' own keys above
-  // nosemgrep: javascript.lang.security.audit.unsafe-dynamic-method.unsafe-dynamic-method -- the worksheet is checked against ENGINES' own keys above
   const r = /** @type {Record<string, any>} */ (ENGINES[/** @type {GstWorksheet} */ (worksheet)](input)); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   const amount = (/** @type {string} */ id) => (id in r.amounts ? Number(r.amounts[id]) : null); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   if (worksheet === 'creditable-purpose') {

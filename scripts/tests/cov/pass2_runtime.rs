@@ -3,6 +3,7 @@
 
 //! Pass 2 coverage tests for pyformat, serve_site, pytime, pyurl, merge_driver,
 //! extract_xero_badge, favicon_render and effective_life_pages helpers.
+use crate::{jint, s};
 use num_bigint::BigInt;
 use site_tools::effective_life_pages::{self, load as el_load, map as el_map};
 use site_tools::extract_xero_badge;
@@ -17,14 +18,6 @@ use std::ffi::OsStr;
 use std::io::{self, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::Duration;
-
-fn jint(n: i64) -> Json {
-    Json::Int(BigInt::from(n))
-}
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 #[test]
 fn pyformat_covers_remaining_repr_ascii_spec_attr_item_and_sum_branches() {

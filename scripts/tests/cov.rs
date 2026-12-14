@@ -50,6 +50,24 @@ mod validators_b;
 #[path = "cov/w12_edges.rs"]
 mod w12_edges;
 
+/// Owned command-line arguments.
+fn s(items: &[&str]) -> Vec<String> {
+    items.iter().map(|v| (*v).to_owned()).collect()
+}
+
+fn jint(n: i64) -> site_tools::pyjson::Json {
+    site_tools::pyjson::Json::Int(num_bigint::BigInt::from(n))
+}
+
+/// Writes `text` to `root/rel`, creating its parent folders.
+fn write(root: &std::path::Path, rel: &str, text: &str) {
+    let path = root.join(rel);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).unwrap();
+    }
+    std::fs::write(path, text).unwrap();
+}
+
 const ISOLATED_CHILD_ENV: &str = "SITE_TOOLS_ISOLATED_TEST_CHILD";
 const PROXY_ENV_VARS: [&str; 8] = [
     "HTTP_PROXY",

@@ -7,9 +7,9 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate */
-function inputSchema(kit, calculate) {
-  const { text, choice, record } = kit;
+/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate */
+export function smsfMemberAllocationTool(kit, calculate) {
+  const { text, choice, record, tool, CALCULATORS } = kit;
   const tx = record({
     date: text('date', 'Transaction date as YYYY-MM-DD inside the chosen income year.'),
     type: choice([...calculate.SMSF_TRANSACTION_TYPES], 'Transaction kind.'),
@@ -23,19 +23,6 @@ function inputSchema(kit, calculate) {
     minimumException: { type: 'boolean', description: 'Optional: true only if the trustee has self-assessed or received ATO approval under the minimum pension payment exception.' },
     transactions: { type: 'array', maxItems: 1000, items: tx, description: 'Optional list of transactions during the year.' },
   }, ['label', 'kind', 'openingBalance']);
-  return record({
-    incomeYear: choice([...calculate.SMSF_ALLOCATION_YEARS], 'Income year (2024-25 to 2026-27).'),
-    accounts: { type: 'array', maxItems: 30, items: account, description: 'From 1 to 30 SMSF member accounts.' },
-    netEarnings: text('signedTrillionCost', 'Fund net earnings for the year in AUD (may be negative).'),
-    incomeTax: text('signedTrillionCost', 'Fund total income tax for the year in AUD (contributions tax plus earnings tax).'),
-    allocationMethod: choice(['daily_weighted_balance'], 'Allocation method; defaults to daily_weighted_balance.'),
-    scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
-  }, ['incomeYear', 'accounts', 'netEarnings', 'incomeTax']);
-}
-
-/** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'smsfMemberAllocation' | 'SMSF_ALLOCATION_YEARS' | 'SMSF_ACCOUNT_KINDS' | 'SMSF_TRANSACTION_TYPES'>} calculate */
-export function smsfMemberAllocationTool(kit, calculate) {
-  const { tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_smsf_member_allocation',
     title: 'SMSF member allocation calculator',
@@ -43,7 +30,14 @@ export function smsfMemberAllocationTool(kit, calculate) {
       + '(SISR reg 5.03(2)) for 2024-25 to 2026-27. Checks Schedule 7 pension minimums, the 1/12th exception shortfall rule, '
       + 'reg 6.01(2) 10% TRIS maximums and s 307-80(3) retirement-phase ECPI eligibility; allocates 15% contributions tax '
       + 'on concessional contributions and shares remaining earnings tax across taxed accounts. Amounts in AUD.',
-    inputSchema: inputSchema(kit, calculate),
+    inputSchema: record({
+      incomeYear: choice([...calculate.SMSF_ALLOCATION_YEARS], 'Income year (2024-25 to 2026-27).'),
+      accounts: { type: 'array', maxItems: 30, items: account, description: 'From 1 to 30 SMSF member accounts.' },
+      netEarnings: text('signedTrillionCost', 'Fund net earnings for the year in AUD (may be negative).'),
+      incomeTax: text('signedTrillionCost', 'Fund total income tax for the year in AUD (contributions tax plus earnings tax).'),
+      allocationMethod: choice(['daily_weighted_balance'], 'Allocation method; defaults to daily_weighted_balance.'),
+      scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
+    }, ['incomeYear', 'accounts', 'netEarnings', 'incomeTax']),
     run(input) {
       const accounts = input.accounts.map((/** @type {Record<string, any>} */ a) => ({
         label: a.label,

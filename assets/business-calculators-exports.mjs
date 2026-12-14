@@ -59,7 +59,7 @@ export { leaveProvisions, leaveProvisionsResult, leaveFormInput, leaveInputsText
 export { instantAssetWriteOff, instantAssetWriteOffResult, iawoFormInput, iawoInputsText, IAWO_YEARS } from './instant-asset-write-off.mjs';
 export { rdTaxOffset, rdTaxOffsetResult, rdFormInput, rdInputsText, RD_YEARS } from './rd-tax-offset.mjs';
 export { businessCapitalExpenditure, blackholeResult, blackholeFormInput, blackholeInputsText, BLACKHOLE_YEARS, BLACKHOLE_EXCLUSIONS } from './blackhole-expenditure.mjs';
-export { companyTaxStatement, companyTaxPageResult, statementFormInput, statementRows, LOSS_TESTS, CARRY_BACK_CONDITIONS } from './company-tax-statement.mjs';
+export { companyTaxStatement, companyTaxPageResult, statementFormInput, statementRows, CARRY_BACK_CONDITIONS } from './company-tax-statement.mjs';
 export { foreignResidentWithholding, frcgwFigures, frcgwResult, frcgwFormInput, frcgwInputsText, frcgwYearOf, FRCGW_YEARS, FRCGW_EXCLUSIONS } from './foreign-resident-withholding.mjs';
 export { partnershipNetIncome, partnershipResult, partnershipFormInput, partnershipInputsText, PARTNERSHIP_YEARS } from './partnership-net-income.mjs';
 export { trustLossTests, trustLossResult, trustLossFormInput, trustLossInputsText, EXCEPTED_TRUSTS } from './trust-loss-tests.mjs';
@@ -113,7 +113,7 @@ export { thinCapitalisationFinancialAdi, thinCapitalisationFinancialAdiAmounts, 
 export { bookToTax, bookToTaxAmounts, bookToTaxFormInput, bookToTaxInputsText, bookToTaxResult, BOOK_TO_TAX_YEARS }
   from './book-to-tax.mjs';
 export { debtForgiveness, debtForgivenessAmounts, debtForgivenessFormInput, debtForgivenessInputsText, debtForgivenessResult,
-  DEBT_FORGIVENESS_ROWS, DEBT_FORGIVENESS_YEARS } from './debt-forgiveness.mjs';
+  DEBT_FORGIVENESS_YEARS } from './debt-forgiveness.mjs';
 export { touristRefund, touristRefundAmounts, touristRefundFormInput, touristRefundInputsText, touristRefundResult, TOURIST_REFUND_YEARS } from './tourist-refund.mjs';
 export { consolidationAmounts, consolidationEliminations, consolidationFormInput, consolidationInputsText, consolidationResult, CONSOLIDATION_YEARS } from './consolidation-eliminations.mjs';
 export { cgtRollover, cgtRolloverAmounts, CGT_ROLLOVER_BASES, CGT_ROLLOVER_MODES, CGT_ROLLOVER_YEARS } from './cgt-rollover.mjs';

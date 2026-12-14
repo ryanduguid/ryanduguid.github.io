@@ -51,9 +51,9 @@
   <main id="main" class="site-main accounting-page">
     <article class="article">
       <header class="article-header site-shell">
-        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="/tools/accounting-questions/">Accounting questions</a></li><li aria-current="page">{{ page.heading }}</li></ol></nav>
-        <h1>{{ page.heading }}</h1>
-        <p class="lead-note">{{ page.lead }}</p>
+        <nav class="article-crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="/tools/accounting-questions/">Accounting questions</a></li><li aria-current="page">{{ topic.label }}</li></ol></nav>
+        <h1>{{ topic.label }}</h1>
+        <p class="lead-note">{% if page.lead %}{{ page.lead }}{% else %}Practical steps, records and official guidance on {{ topic.label | downcase }}.{% endif %}</p>
         <p class="page-meta">{% if checked > 0 %}{{ checked }} of {{ questions | size }} answers checked {% if first_check == last_check %}{{ last_check | date: "%e %B %Y" | strip }}{% else %}between {{ first_check | date: "%e %B %Y" | strip }} and {{ last_check | date: "%e %B %Y" | strip }}{% endif %}. Other guidance reviewed {{ topic.reviewed | date: "%e %B %Y" | strip }}.{% else %}Source review: {{ topic.reviewed | date: "%e %B %Y" | strip }}.{% endif %} Page updated {{ page.updated | date: "%e %B %Y" | strip }}.</p>
       </header>
       <div class="site-shell accounting-content">
@@ -164,7 +164,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "{{ page.heading }}",
+          "name": "{{ topic.label }}",
           "item": "https://duguid.com.au{{ page.url }}"
         }
       ]

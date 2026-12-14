@@ -421,6 +421,10 @@ pub fn is_site_source(
 }
 
 /// `Path.write_text(text, encoding="utf-8")`: newlines become the platform's.
+pub fn json(text: &str) -> site_tools::pyjson::Json {
+    site_tools::pyjson::loads(text).unwrap()
+}
+
 pub fn write_text(path: &Path, text: &str) {
     let text = if cfg!(windows) {
         text.replace('\n', "\r\n")
@@ -481,4 +485,14 @@ impl site_tools::check_site::Git for ScriptedGit {
             .pop_front()
             .unwrap_or_else(|| panic!("unexpected git {args:?}"))
     }
+}
+
+/// Run the built `site-tools` binary in `root`, with `SITE_ROOT` set to it.
+pub fn site_tools(root: &Path, args: &[&str]) -> std::process::Output {
+    std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .args(args)
+        .current_dir(root)
+        .env("SITE_ROOT", root)
+        .output()
+        .unwrap()
 }

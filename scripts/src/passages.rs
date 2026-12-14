@@ -185,20 +185,18 @@ fn sections(entry: &str) -> Vec<Section> {
 fn passage_failures(page: &str, section: &Section, failures: &mut Vec<String>) -> (usize, usize) {
     let heading = &section.heading;
     let (mut passages, mut dangling) = (0, 0);
-    let mut first_passage = true;
     for block in &section.blocks {
         if block_kind(block) == "text" && words(block) >= MIN_PASSAGE_WORDS {
             passages += 1;
             if opens_with(block, &DANGLING) {
                 dangling += 1;
-                if first_passage {
+                if passages == 1 {
                     failures.push(format!(
                         "{page}: section {heading:?} opens on a dangling reference: {}",
                         first_sentence(block)
                     ));
                 }
             }
-            first_passage = false;
         }
     }
     (passages, dangling)

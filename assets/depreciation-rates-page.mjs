@@ -215,8 +215,7 @@ function drawBrowse(data) {
       section,
       section.heading ? `${section.heading}${section.anzsic ? `, ANZSIC ${section.anzsic}` : ''}` : `${sentence(division.heading)}: assets generally`,
     ));
-    const details = el('details', {}, el('summary', {}, `${sentence(division.heading)}, ANZSIC ${division.anzsic}`), ...sections);
-    return details;
+    return el('details', {}, el('summary', {}, `${sentence(division.heading)}, ANZSIC ${division.anzsic}`), ...sections);
   });
   const tableB = data.table_b.map((section) => sectionOf(section, `Assets beginning with ${section.heading}`));
   browse.replaceChildren(

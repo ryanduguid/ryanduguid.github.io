@@ -27,13 +27,10 @@
 </tbody></table></div>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="opening cash −$50.00, buffer $100.00, receipt of $600.00 in week 13 delayed 1 week" rows="Closing cash|$350.00;Lowest opening or weekly closing balance|−$50.00;Funding gap to the buffer|$150.00;Receipts deferred beyond week 13|$600.00" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>Formulas: weekly closing cash = opening cash + receipts − payments, each closing balance opening the next week; funding gap = minimum buffer − lowest opening or weekly closing cash, floored at zero.</li>
 <li>Figures: supplied by you. No statutory rate or threshold is applied. The layout follows <a href="https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement">business.gov.au: cash flow</a>, read 13 November 2026. A receipt delayed beyond week 13 is reported separately and does not enter the closing balance.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 <p>Receipts delayed beyond week 13 appear separately in the result and CSV. They do not enter this horizon’s closing balance. To compare scenarios, download each before changing the delay.</p>
 <div class="table-scroll cash-scroll" role="region" aria-label="Forecast results" tabindex="0" hidden><table id="cash-results"><caption>Calculated cash scenario (AUD)</caption><thead><tr><th scope="col">Week</th><th scope="col">Dates</th><th scope="col">Opening</th><th scope="col">Receipts</th><th scope="col">Payments</th><th scope="col">Closing</th></tr></thead><tbody></tbody></table></div>
 <button type="button" id="download-cash" disabled>Download forecast CSV</button>
@@ -44,11 +41,7 @@
 <p id="cash-file-status" role="status"></p>
 </fieldset>
 </form>
-<h2 id="cash-chart">Cash forecast chart</h2>
-<figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="cash">
-  <div class="bklit-chart-mount" data-bklit-mount></div>
-  <figcaption>Weekly closing cash forecast (AUD) against the target buffer.</figcaption>
-</figure>
+{% include calculator-chart.html title="Cash forecast chart" caption="Weekly closing cash forecast (AUD) against the target buffer." %}
 <h2>How the 13-week cash forecast works</h2><p>The 13-week cash forecast works out closing cash for each week and the funding gap against a buffer you set. Weekly closing cash = opening cash + receipts − payments. Each closing balance opens the next week. Funding gap = minimum buffer − lowest opening or weekly closing cash, with a floor of zero.</p><p>No statutory rate or threshold is applied. The layout follows <a href="https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement">business.gov.au: cash flow</a>.</p>
 <h2>What the 13-week cash forecast does not decide</h2><p>The funding gap is a planning gap, not a lending decision. The 13-week cash forecast does not predict receipts or payments, and weekly totals can hide a shortage within the week. A receipt delayed beyond week 13 is reported separately and does not enter the closing balance.</p>
 <p>The <a href="/examples/profit-vs-cash-flow/">Lumbridge cash flow case</a> works the same question with a 45-day receipt delay.</p>

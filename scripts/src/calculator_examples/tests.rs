@@ -739,13 +739,8 @@ fn skips_choose_a_route_and_collects_root_tool_calculators() {
 
 - [Coal LSL levy calculator](https://duguid.com.au/tools/coal-lsl-levy/): Details.
 ";
-    let dir = tempfile::tempdir().unwrap();
-    std::fs::create_dir(dir.path().join("_data")).unwrap();
-    for (rel, _) in &SECTIONS[..2] {
-        std::fs::write(dir.path().join(rel), "{}").unwrap();
-    }
+    let dir = site(&json!({}), llms);
     std::fs::write(dir.path().join(SECTIONS[2].0), cases.to_string()).unwrap();
-    std::fs::write(dir.path().join(LLMS), llms).unwrap();
 
     assert_eq!(run_with(dir.path(), "--write"), 0);
     let updated = read(dir.path(), LLMS);

@@ -1,15 +1,6 @@
 import { formatDayShort } from "./formatters";
 import { parseNumericCell } from "./parseRateTable";
 
-export type CalculatorKind =
-  | "cash"
-  | "super-projection"
-  | "div7a-schedule"
-  | "loan"
-  | "tofa-accruals"
-  | "payday-cashflow"
-  | "deferred-revenue";
-
 export interface SeriesDescriptor {
   key: string;
   label: string;

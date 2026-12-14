@@ -108,11 +108,7 @@ impl CredentialStore for MemoryCredentialStore {
 }
 
 pub fn encode_utf16_le(text: &str) -> Vec<u8> {
-    let mut out = Vec::with_capacity(text.len() * 2);
-    for unit in text.encode_utf16() {
-        out.extend_from_slice(&unit.to_le_bytes());
-    }
-    out
+    text.encode_utf16().flat_map(u16::to_le_bytes).collect()
 }
 
 pub fn decode_credential_blob(bytes: &[u8]) -> Result<String, String> {

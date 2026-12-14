@@ -10,6 +10,7 @@ import test from 'node:test';
 import { concessionalCatchUp } from '../assets/concessional-catch-up.mjs';
 import { DOWNSIZER_INPUTS, downsizer, downsizerGiven, readDownsizerInputs } from '../assets/downsizer.mjs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
+import { code as refusal } from './form-fields.mjs';
 
 const fixture = createRequire(import.meta.url)('./downsizer-engine-differential.json');
 // Every runner (check_site, mutation-check and `node --test scripts/`) starts in the site's root.
@@ -19,14 +20,7 @@ const BASE = { downsizer_contribution: '100000.01', downsizer_contribution_date:
   downsizer_capital_proceeds: '400000.00', downsizer_earlier_own: '0.00', downsizer_earlier_from_proceeds: '300000.00',
   downsizer_conditions_met: true };
 const run = (fields) => downsizer({ ...BASE, ...fields }, '2025-26');
-const code = (fields) => {
-  try {
-    run(fields);
-  } catch (error) {
-    return error.code;
-  }
-  return 'computed';
-};
+const code = (fields) => refusal(() => run(fields));
 
 test('the downsizer test agrees with the australian-accounting command on every differential case', () => {
   for (const c of fixture.cases) {

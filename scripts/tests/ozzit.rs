@@ -715,15 +715,7 @@ fn with_reference(
     edit: impl FnOnce(&mut serde_json::Value),
 ) -> Result<Vec<(String, String)>, String> {
     let root = inputs();
-    let rel = function_reference();
-    let mut document: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(root.path().join(&rel)).unwrap()).unwrap();
-    edit(&mut document);
-    std::fs::write(
-        root.path().join(&rel),
-        serde_json::to_string(&document).unwrap(),
-    )
-    .unwrap();
+    edit_reference(root.path(), edit);
     site_tools::ozzit_functions::render_pages(root.path())
 }
 

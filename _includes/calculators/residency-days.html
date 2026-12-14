@@ -37,15 +37,12 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26 (1 July 2025 to 30 June 2026); 2 periods in Australia; usual place of abode outside Australia: no; intends to take up residence: no" rows="Days in Australia in the income year|229 of 365;More than one-half of the year|183 days or more;Usual place of abode outside Australia and no intention to take up residence|No, as you answered;183-day test|Met" principal="3" note="Enough days, and the exception does not apply on your answers" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>The test: <a href="https://www.legislation.gov.au/C1936A00027/latest/text">Income Tax Assessment Act 1936 s 6(1)</a>, ‘resident or resident of Australia’ paragraph (a)(ii), compilation 193 (1 October 2026), read 26 November 2026, the source the australian-accounting <code>residency-tests</code> command cites.</li>
 <li>The count: <a href="https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001">TR 2023/1</a> paragraphs 83 to 87 and footnote 51, read 26 November 2026: days in Australia are added together whether continuous or not, part of a day counts as a whole day, the year runs from 1 July to 30 June, and 184 days are needed in a year with 29 February.</li>
 <li>The calculator agrees with the command on 667 test cases, refusals included.</li>
 <li>Supplied by you: the year, the days you arrived and left, and your answers on your usual place of abode and intention.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the 183-day residency day count works</h2>
 <p>The calculator adds up the distinct days you were in Australia between 1 July and 30 June, counting the day you arrived and the day you left as whole days. Paragraph (a)(ii) of the definition of ‘resident or resident of Australia’ in s 6(1) of the Income Tax Assessment Act 1936 includes a person ‘who has actually been in Australia, continuously or intermittently, during more than one-half of the year of income, unless the Commissioner is satisfied that the person’s usual place of abode is outside Australia and that the person does not intend to take up residence in Australia’. More than one-half is 183 days, or 184 in a year that includes 29 February.</p>

@@ -7,25 +7,13 @@
 
 import { cmp, day, incomeYear, lit, on, refuse } from './ess-core.mjs';
 import { rightValue } from './ess-valuation.mjs';
+import { stripSpace as pyStrip } from './gst-adjustments.mjs';
 
 /** @typedef {import('./ess-core.mjs').Dec} Dec */
 
 /** The most interest parcels one call takes. */
 export const MAX_INTERESTS = 50;
 export const INVALID = 'ess_discount.interests_invalid';
-
-/** The characters Python's `str.strip()` removes. */
-const SPACE = new Set([...'\t\n\v\f\r\x1c\x1d\x1e\x1f \x85\xa0\u1680\u2028\u2029\u202f\u205f\u3000'].concat(
-  Array.from({ length: 11 }, (_, i) => String.fromCodePoint(0x2000 + i))));
-
-/** Python's `str.strip()`. @param {string} text */
-function pyStrip(text) {
-  const chars = [...text];
-  let [from, to] = [0, chars.length];
-  while (from < to && SPACE.has(/** @type {string} */ (chars.at(from)))) from += 1;
-  while (to > from && SPACE.has(/** @type {string} */ (chars.at(to - 1)))) to -= 1;
-  return chars.slice(from, to).join('');
-}
 
 /** An amount as the command's `stated::amount` reads it: a decimal string of at most 32 bytes, finite, nil or more
  * (a negative zero is kept), at most 2 places and $1,000,000,000,000; null when it is not one. @param {unknown} value */

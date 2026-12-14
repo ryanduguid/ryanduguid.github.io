@@ -236,11 +236,6 @@ pub fn check_person_graph(paths: &[PathBuf], root: &Path) -> Result<Vec<String>,
     Ok(failures)
 }
 
-fn strip_non_rendered(html: &str) -> String {
-    let html = re(r"<(script|style|template)\b.*?</\1>", S | I).sub(" ", html);
-    re(r"<!--.*?-->", S).sub(" ", &html)
-}
-
 /// Keep the public evidence page linked, bounded and person-referential.
 pub fn check_evidence_page(root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
@@ -266,7 +261,7 @@ pub fn check_evidence_page(root: &Path) -> Result<Vec<String>, String> {
         ));
     }
     for rel in ["index.html", "about/index.html"] {
-        let page = strip_non_rendered(&crate::read(&site_path(root, rel))?);
+        let page = core::strip_non_rendered(&crate::read(&site_path(root, rel))?);
         if !re(r#"<a\b[^>]*href="/evidence/"[^>]*>"#, I).is_match(&page) {
             failures.push(format!("{rel}: no visible link to /evidence/"));
         }
@@ -326,28 +321,12 @@ pub fn check_evidence_page(root: &Path) -> Result<Vec<String>, String> {
     Ok(failures)
 }
 
-fn lookup<'a>(pairs: &'a [(&str, &'a str)], key: &str) -> &'a str {
-    pairs
-        .iter()
-        .find(|(k, _)| *k == key)
-        .map(|(_, v)| *v)
-        .expect("configured")
-}
-
 /// Keep machine-facing routes and the non-practice boundary aligned.
 pub fn check_llms_authority_surface(llms: &str) -> Vec<String> {
     let route_section = core::markdown_section(llms, "Choose a route");
-    let complete = AUTHORITY_PATHS.iter().all(|(identifier, label)| {
-        re(
-            &format!(
-                r"\[{}\]\({}\)",
-                pyre::escape(label),
-                pyre::escape(lookup(&AUTHORITY_URLS, identifier))
-            ),
-            0,
-        )
-        .is_match(&route_section)
-    });
+    let complete = AUTHORITIES
+        .iter()
+        .all(|(_, label, _, _, url)| route_section.contains(&format!("[{label}]({url})")));
     let boundaries = [
         "personal index of accounting tools",
         "not a practice",
@@ -510,13 +489,12 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
     let mut failures = Vec::new();
     let home = read_if_file(&root.join("index.html"))?;
     let rendered_home = core::visible_html(&home);
-    for (identifier, _) in AUTHORITY_PATHS {
-        let destination = lookup(&AUTHORITY_URLS, identifier);
+    for (identifier, _, statement, guidance, destination) in AUTHORITIES {
         failures.extend(check_authority_section(
             &home,
             identifier,
-            lookup(&AUTHORITY_STATEMENTS, identifier),
-            lookup(&AUTHORITY_GUIDANCE, identifier),
+            statement,
+            guidance,
             destination.strip_prefix(SITE).unwrap_or(destination),
         ));
     }
@@ -733,7 +711,7 @@ pub fn check_authority_surface(root: &Path) -> Result<Vec<String>, String> {
 /// Keep the three missing-receipt branches accurate without freezing prose.
 pub fn check_payday_receipt_boundary(html: &str) -> Vec<String> {
     let mut failures = Vec::new();
-    let visible = strip_non_rendered(html);
+    let visible = core::strip_non_rendered(html);
     let paragraphs: Vec<String> = re(r"<p\b[^>]*>.*?</p>", S | I)
         .findall(&visible)
         .iter()
@@ -884,7 +862,7 @@ pub fn check_worked_examples(root: &Path) -> Result<Vec<String>, String> {
     for example in &WORKED_EXAMPLES {
         let rel = example.rel;
         let html = crate::read(&site_path(root, rel))?;
-        let visible = strip_non_rendered(&html);
+        let visible = core::strip_non_rendered(&html);
         let heading = re(r"<h([1-6])\b[^>]*>(.*?)</h\1>", S | I)
             .captures_iter(&visible)
             .find(|m| {

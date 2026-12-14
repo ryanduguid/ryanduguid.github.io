@@ -1,11 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP calculator tool inputs that scripts/webmcp-tools.test.mjs does not send: conditional
-// fields given without their condition, duty cases the grant tool does not compute, plug-in hybrid
-// cars, parking by spaces, business premises, home absences and statement penalties without a shortfall;
-// a home not moved into as soon as practicable, a company's gain, the PCG 2021/4 tools' schema limits and
-// a whole entitlement returned; and the super lump sum withholding page's note for each payee.
+// WebMCP calculator tool inputs that scripts/webmcp-tools.test.mjs does not send; each test names its case.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as calculate from '../assets/business-calculators.mjs';

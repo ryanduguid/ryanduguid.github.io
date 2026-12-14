@@ -169,12 +169,6 @@ export function period(input) {
   return { year, paid };
 }
 
-/** The income year, the payment date inside it and the components.
- * @param {Record<string, unknown>} input @param {Record<string, bigint | null>} amounts */
-function components(input, amounts) {
-  return { ...period(input), ...lumpSum(amounts) };
-}
-
 /** The lump sum's components (ss 307-125 and 307-275), or with `stream` an income stream payment's, which
  * the interest's value when the stream commenced does not limit. @param {Record<string, bigint | null>} amounts */
 export function lumpSum(amounts, stream = false) {
@@ -320,7 +314,7 @@ export function superBenefitTax(given) {
   if (typeof given !== 'object' || !given || Array.isArray(given)) refuse('input.not_object', 'The input is not an object.');
   const input = /** @type {Record<string, unknown>} */ (given);
   const amounts = read(input);
-  const facts = components(input, amounts);
+  const facts = { ...period(input), ...lumpSum(amounts) };
   const { year, c } = facts;
   const t = treatment(input, facts);
   refusePre1983(input, c);

@@ -1,10 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort D (the final 11 calculators):
-// business days, Division 296 tax and redundancy/ETP withholding here, plus the 6 FBT
-// tools from webmcp-business-d-fbt.mjs and webmcp-business-d-fbt2.mjs and land tax and
-// transfer duty from webmcp-business-d-property.mjs. Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort D. Imported by assets/webmcp-tools.mjs.
 
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 import {
@@ -84,16 +81,12 @@ export const ETP_YEAR = {
 };
 
 const BD_COMMON = new Set(['mode', 'place', 'startDate']);
-const BD_ALLOWED = new Map([
-  ['count', new Set(['endDate'])],
-  ['add', new Set(['businessDays'])],
-  ['subtract', new Set(['businessDays'])],
-]);
 const BD_REQUIRED = new Map([
   ['count', ['endDate']],
   ['add', ['businessDays']],
   ['subtract', ['businessDays']],
 ]);
+const BD_ALLOWED = new Map([...BD_REQUIRED].map(([mode, keys]) => [mode, new Set(keys)]));
 
 /** @param {ToolKit} kit @param {BusinessCalculators['businessDays']} businessDays @param {BusinessCalculators['businessDaysResult']} businessDaysResult */
 export function businessDaysTool(kit, businessDays, businessDaysResult) {

@@ -35,24 +35,15 @@ fn error<T>(message: impl Into<String>) -> Result<T, FaviconError> {
 
 /// `bytes.fromhex(text)`: pairs of hex digits, ASCII whitespace skipped between pairs.
 pub fn fromhex(text: &str) -> Option<Vec<u8>> {
-    let chars: Vec<char> = text.chars().collect();
+    let digit = |c: char| c.to_digit(16).filter(|_| c.is_ascii());
+    let mut chars = text.chars();
     let mut out = Vec::new();
-    let mut i = 0;
-    loop {
-        while i < chars.len() && matches!(chars[i], ' ' | '\t' | '\n' | '\r' | '\x0b' | '\x0c') {
-            i += 1;
-        }
-        if i >= chars.len() {
-            return Some(out);
-        }
-        let high = chars[i].to_digit(16).filter(|_| chars[i].is_ascii())?;
-        let low = chars
-            .get(i + 1)?
-            .to_digit(16)
-            .filter(|_| chars[i + 1].is_ascii())?;
+    while let Some(c) = chars.find(|c| !matches!(c, ' ' | '\t' | '\n' | '\r' | '\x0b' | '\x0c')) {
+        let high = digit(c)?;
+        let low = digit(chars.next()?)?;
         out.push((high * 16 + low) as u8);
-        i += 2;
     }
+    Some(out)
 }
 
 fn colour(value: Option<&str>, label: &str) -> Result<Vec<u8>, FaviconError> {
@@ -235,28 +226,14 @@ pub fn raster(seal: &Seal, size: u32) -> Result<Vec<u8>, FaviconError> {
     Ok(pixels)
 }
 
-fn crc32(bytes: &[u8]) -> u32 {
-    let mut crc = 0xFFFF_FFFFu32;
-    for &byte in bytes {
-        crc ^= u32::from(byte);
-        for _ in 0..8 {
-            crc = if crc & 1 != 0 {
-                (crc >> 1) ^ 0xEDB8_8320
-            } else {
-                crc >> 1
-            };
-        }
-    }
-    !crc
-}
-
 pub fn chunk(tag: &[u8], payload: &[u8]) -> Vec<u8> {
     let mut out = (payload.len() as u32).to_be_bytes().to_vec();
     out.extend_from_slice(tag);
     out.extend_from_slice(payload);
-    let mut checked = tag.to_vec();
-    checked.extend_from_slice(payload);
-    out.extend_from_slice(&crc32(&checked).to_be_bytes());
+    let mut crc = flate2::Crc::new();
+    crc.update(tag);
+    crc.update(payload);
+    out.extend_from_slice(&crc.sum().to_be_bytes());
     out
 }
 

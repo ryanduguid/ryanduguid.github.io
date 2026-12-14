@@ -64,15 +64,12 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26; share acquired 2025-09-01 for $0.00, worth $2,500.00" rows="Discount on the interest|$2,500.00;Treatment|Taxed upfront, eligible for the reduction (s 83A-25);Upfront discounts eligible for the reduction (label D)|$2,500.00;Other upfront discounts (label E)|$0.00;Deferred discounts (label F)|$0.00;Less the reduction (s 83A-35)|$1,000.00;Assessable discount for 2025-26 (label B)|$1,500.00" principal="6" note="Amounts are rounded to the cent" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>The rules: <a href="https://www.legislation.gov.au/C2004A05138/latest/text">Income Tax Assessment Act 1997</a> Division 83A (ss 83A-10 to 83A-45, 83A-105 to 83A-125 and 83A-305 to 83A-315), compilation 268 (1 October 2026), and Act No. 8 of 2022 Schedule 10, which ended cessation of employment as a taxing point from 1 July 2022; read 22 November 2026, the source the australian-accounting <code>ess-discount</code> command cites.</li>
 <li>The tables for unlisted rights: Income Tax Assessment (1997 Act) Regulations 2021 ss 83A-315.01 to 83A-315.09, compilation 16 (27 June 2026), read 22 November 2026.</li>
 <li>The calculator agrees with the command on 701 test cases, refusals included.</li>
 <li>Supplied by you: the year, each value, condition and date, and the income test amounts.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the employee share scheme discount calculator works</h2>
 <p>An employee share scheme discount is the market value of the shares or rights when you acquired them less what you paid. Division 83A of the Income Tax Assessment Act 1997 includes it in your assessable income in one of 3 ways. Most discounts are taxed upfront, in the year you acquired the interest (s 83A-25). If the scheme meets the conditions for the $1,000 reduction and your income for the test is $180,000 or less, s 83A-35 takes up to $1,000 off the upfront discounts that qualify. An eligible start-up concession reduces the amount to nil (s 83A-33).</p>

@@ -9,7 +9,7 @@
 // 26 November 2026, the day it read them; on 29 November the Directions were unamended and the thresholds were published
 // for 1 July 2026 to 30 June 2027, so the page takes any day of 2025-26 or 2026-27 and states that check instead.
 
-import { field, flag, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { field, flag, longDay as day, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 
 export const HELP_TO_BUY_YEARS = ['2025-26', '2026-27'];
 
@@ -170,9 +170,6 @@ export function helpToBuy(call) {
 }
 
 const APPLICANTS = { single: 'single applicant', single_parent: 'single parent', joint: 'joint applicants' };
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function helpToBuyFormInput(value) {

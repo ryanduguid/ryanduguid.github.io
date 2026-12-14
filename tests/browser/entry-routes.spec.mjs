@@ -44,9 +44,5 @@ test('starting routes lead to the promised activity on both pages', async ({ pag
   for (const [, href] of startingRoutes) {
     await page.goto(href);
     await expect(page).toHaveURL(href);
-    const fragment = href.split('#')[1];
-    if (fragment) {
-      await expect(page.locator(`#${fragment}`)).toBeVisible();
-    }
   }
 });

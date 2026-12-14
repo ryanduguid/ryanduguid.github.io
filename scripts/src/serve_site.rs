@@ -530,6 +530,22 @@ fn control_escaped(text: &str) -> String {
 }
 
 impl<W: Write> Handler<W> {
+    fn new(directory: Arc<PathBuf>, client: String, writer: W) -> Self {
+        Handler {
+            directory,
+            client,
+            writer,
+            requestline: String::new(),
+            command: None,
+            path: String::new(),
+            request_version: String::new(),
+            headers: Vec::new(),
+            plain_headers: false,
+            close_connection: true,
+            buffer: Vec::new(),
+        }
+    }
+
     fn header(&self, name: &str) -> Option<&str> {
         let name = name.to_lowercase();
         self.headers
@@ -1018,19 +1034,7 @@ fn handle(stream: TcpStream, directory: Arc<PathBuf>) {
         .map(|a| a.ip().to_string())
         .unwrap_or_default();
     let mut reader = BufReader::new(&stream);
-    let mut handler = Handler {
-        directory,
-        client,
-        writer: &stream,
-        requestline: String::new(),
-        command: None,
-        path: String::new(),
-        request_version: String::new(),
-        headers: Vec::new(),
-        plain_headers: false,
-        close_connection: true,
-        buffer: Vec::new(),
-    };
+    let mut handler = Handler::new(directory, client, &stream);
     loop {
         if let Err(error) = handler.handle_one_request(&mut reader) {
             // Python's socketserver prints the traceback and drops the connection.
@@ -1116,19 +1120,11 @@ mod tests {
     use std::time::Duration;
 
     fn handler<W: Write>(directory: &Path, writer: W) -> Handler<W> {
-        Handler {
-            directory: Arc::new(directory.to_path_buf()),
-            client: "127.0.0.1".into(),
+        Handler::new(
+            Arc::new(directory.to_path_buf()),
+            "127.0.0.1".into(),
             writer,
-            requestline: String::new(),
-            command: None,
-            path: String::new(),
-            request_version: String::new(),
-            headers: Vec::new(),
-            plain_headers: false,
-            close_connection: true,
-            buffer: Vec::new(),
-        }
+        )
     }
 
     #[test]

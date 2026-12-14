@@ -659,38 +659,26 @@ fn public_contracts_page_and_site_checks() {
         &mut failures,
     );
     assert_clean("page contracts", &failures);
-    assert_clean(
-        "evidence surface",
-        &contracts::check_evidence_page(root()).unwrap(),
-    );
-    assert_clean(
-        "Xero evaluation summary",
-        &contracts::check_xero_evaluation_summary(root()).unwrap(),
-    );
-    assert_clean(
-        "authority surface",
-        &contracts::check_authority_surface(root()).unwrap(),
-    );
-    assert_clean(
-        "evaluation packs",
-        &contracts::check_evaluation_packs(root()).unwrap(),
-    );
-    assert_clean(
-        "task routes",
-        &contracts::check_task_routes(root()).unwrap(),
-    );
-    assert_clean(
-        "privacy delivery claims",
-        &contracts::check_privacy_delivery_claims(root()).unwrap(),
-    );
-    assert_clean(
-        "collection hubs",
-        &contracts::check_collection_hubs(root()).unwrap(),
-    );
-    assert_clean(
-        "social cards",
-        &contracts::check_social_cards(root()).unwrap(),
-    );
+    type Check = fn(&Path) -> Result<Vec<String>, String>;
+    let checks: [(&str, Check); 8] = [
+        ("evidence surface", contracts::check_evidence_page),
+        (
+            "Xero evaluation summary",
+            contracts::check_xero_evaluation_summary,
+        ),
+        ("authority surface", contracts::check_authority_surface),
+        ("evaluation packs", contracts::check_evaluation_packs),
+        ("task routes", contracts::check_task_routes),
+        (
+            "privacy delivery claims",
+            contracts::check_privacy_delivery_claims,
+        ),
+        ("collection hubs", contracts::check_collection_hubs),
+        ("social cards", contracts::check_social_cards),
+    ];
+    for (label, check) in checks {
+        assert_clean(label, &check(root()).unwrap());
+    }
     expect_failure(
         "homepage headline changed without updating its card",
         &contracts::check_social_cards_for(root(), "An updated homepage headline").unwrap(),
@@ -1278,56 +1266,40 @@ fn public_contracts_routes_privacy_and_evaluations() {
     if !rendered() {
         return;
     }
-    let site = copied_site();
-    replace_file(
-        site.path(),
-        "tools/index.html",
-        "<a href=\"/tools/workpaper-review-gate/\"><strong>Check a BAS pack before manager review</strong>",
-        "<a href=\"/evaluate/#example-routes\"><strong>Check a BAS pack before manager review</strong>",
-    );
-    expect_failure(
-        "tools task route destination",
-        &contracts::check_task_routes(site.path()).unwrap(),
-        "tools/index.html: task routes are",
-    );
-    let site = copied_site();
-    replace_file(
-        site.path(),
-        "llms.txt",
-        "- [Calculate a Coal LSL levy](https://duguid.com.au/tools/coal-lsl-levy/):",
-        "- [Calculate a Coal LSL levy](https://duguid.com.au/tools/):",
-    );
-    expect_failure(
-        "machine route destination",
-        &contracts::check_task_routes(site.path()).unwrap(),
-        "must route 'Calculate a Coal LSL levy'",
-    );
-    let site = copied_site();
-    replace_file(
-        site.path(),
-        "privacy/index.html",
-        "Email Address Obfuscation is disabled so email links work without scripts.",
-        "Neither addition reports anything to the site owner.",
-    );
-    expect_failure(
-        "provider no-reporting assurance",
-        &contracts::check_privacy_delivery_claims(site.path()).unwrap(),
-        "unsupported delivery claim",
-    );
-    let site = copied_site();
-    replace_file(
-        site.path(),
-        "evaluate/xero-trial-balance-integrity/index.html",
-        "Balance does not prove completeness, classification or approval.",
-        "Balance does not prove every accounting conclusion.",
-    );
-    expect_failure(
-        "Xero evaluation limit",
-        &contracts::check_xero_evaluation_summary(site.path()).unwrap(),
-        "evaluate/xero-trial-balance-integrity/index.html: evaluation summary is incomplete",
-    );
     type Checker = fn(&Path) -> Result<Vec<String>, String>;
     for (label, rel, old, new, checker, expected) in [
+        (
+            "tools task route destination",
+            "tools/index.html",
+            "<a href=\"/tools/workpaper-review-gate/\"><strong>Check a BAS pack before manager review</strong>",
+            "<a href=\"/evaluate/#example-routes\"><strong>Check a BAS pack before manager review</strong>",
+            contracts::check_task_routes as Checker,
+            "tools/index.html: task routes are",
+        ),
+        (
+            "machine route destination",
+            "llms.txt",
+            "- [Calculate a Coal LSL levy](https://duguid.com.au/tools/coal-lsl-levy/):",
+            "- [Calculate a Coal LSL levy](https://duguid.com.au/tools/):",
+            contracts::check_task_routes as Checker,
+            "must route 'Calculate a Coal LSL levy'",
+        ),
+        (
+            "provider no-reporting assurance",
+            "privacy/index.html",
+            "Email Address Obfuscation is disabled so email links work without scripts.",
+            "Neither addition reports anything to the site owner.",
+            contracts::check_privacy_delivery_claims as Checker,
+            "unsupported delivery claim",
+        ),
+        (
+            "Xero evaluation limit",
+            "evaluate/xero-trial-balance-integrity/index.html",
+            "Balance does not prove completeness, classification or approval.",
+            "Balance does not prove every accounting conclusion.",
+            contracts::check_xero_evaluation_summary as Checker,
+            "evaluate/xero-trial-balance-integrity/index.html: evaluation summary is incomplete",
+        ),
         (
             "whitespace-prefixed consultancy email",
             "contact/index.html",

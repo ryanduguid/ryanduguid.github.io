@@ -5,7 +5,6 @@
 //! refuses, and the committed data against the registered instrument's row counts and rows
 //! read from its authorised PDF.
 use jiff::civil::date;
-use sha2::{Digest, Sha256};
 use site_tools::effective_life::{
     Counts, DATA_REL, Division, Life, NESTING_CORRECTIONS, Row, Section, Source, parse, render,
 };
@@ -795,10 +794,7 @@ const DATA_SHA256: &str = "fa4633ad0daaa167ffa8a38fd90f8ceaf9e7d0a951f527c7f31fd
 
 #[test]
 fn committed_data_is_the_data_verified_against_the_source() {
-    let digest: String = Sha256::digest(committed_text().as_bytes())
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect();
+    let digest = site_tools::sha256(committed_text());
     assert_eq!(
         digest, DATA_SHA256,
         "{DATA_REL} has changed. Check every row of the new file against the instrument's Word \

@@ -8,9 +8,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'endorsementReview' | 'ENDORSEMENT_WORKSHEETS'>} calculate */
 export function endorsementReviewTool(kit, calculate) {
-  const { tool, choice, record, CALCULATORS } = kit;
+  const { tool, choice, record, CALCULATORS, flag: answer } = kit;
   /** @param {string} description */
-  const answer = (description) => ({ type: /** @type {const} */ ('boolean'), description });
   return tool({
     name: 'review_dgr_charity_endorsement',
     title: 'DGR and charity endorsement review',

@@ -6,7 +6,10 @@ use site_tools::check_publication::{
     AUDIT_JOB, AUDIT_WORKFLOW, CODEQL_WORKFLOW, Clock, Refusal, evaluate, items, main_with,
     stable_items,
 };
-use site_tools::pyjson::{self, Json};
+mod common;
+
+use common::json;
+use site_tools::pyjson::Json;
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::path::Path;
@@ -15,10 +18,6 @@ const REPO: &str = "example/site";
 
 fn commit() -> String {
     "a".repeat(40)
-}
-
-fn json(text: &str) -> Json {
-    pyjson::loads(text).unwrap()
 }
 
 /// `record | changes`: a copy with keys replaced or added.

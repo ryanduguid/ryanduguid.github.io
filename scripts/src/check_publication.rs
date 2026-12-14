@@ -42,10 +42,7 @@ fn int(value: Option<&Json>) -> Option<&BigInt> {
 }
 
 fn text<'a>(value: &'a Json, key: &str) -> Option<&'a str> {
-    match value.get(key) {
-        Some(Json::Str(s)) => Some(s),
-        _ => None,
-    }
+    value.get(key).and_then(Json::as_str)
 }
 
 fn is(value: &Json, key: &str, expected: &str) -> bool {
@@ -61,14 +58,14 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
         return refuse("Unreadable API pagination");
     }
     let mut found = Vec::new();
-    let mut total: Option<Option<Json>> = None;
+    let mut total: Option<Option<&Json>> = None;
     for page in pages {
         let (Json::Object(_), Some(Json::Array(values))) = (page, page.get(key)) else {
             return refuse("Unreadable API page");
         };
-        let count = page.get("total_count").cloned();
-        let total = total.get_or_insert(count.clone());
-        let consistent = match (total.as_ref(), count.as_ref()) {
+        let count = page.get("total_count");
+        let total = total.get_or_insert(count);
+        let consistent = match (*total, count) {
             (Some(t @ Json::Int(_)), Some(c)) => t.py_eq(c),
             _ => false,
         };
@@ -82,9 +79,7 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
             found.push(value.clone());
         }
     }
-    let total = int(total.as_ref().and_then(Option::as_ref))
-        .expect("checked int")
-        .clone();
+    let total = int(total.flatten()).expect("checked int").clone();
     let mut ids: Vec<&BigInt> = found.iter().filter_map(|v| int(v.get("id"))).collect();
     ids.sort();
     ids.dedup();
@@ -94,11 +89,8 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
     Ok(found)
 }
 
-fn ids(values: &[Json]) -> Vec<BigInt> {
-    values
-        .iter()
-        .filter_map(|v| int(v.get("id")).cloned())
-        .collect()
+fn ids(values: &[Json]) -> impl Iterator<Item = &BigInt> {
+    values.iter().filter_map(|v| int(v.get("id")))
 }
 
 pub type Fetch<'a> = dyn FnMut(&str, bool) -> Result<Json> + 'a;
@@ -108,7 +100,7 @@ pub fn stable_items(fetch: &mut Fetch, endpoint: &str, key: &str) -> Result<Vec<
     let mut previous = items(&fetch(endpoint, true)?, key)?;
     for _ in 0..3 {
         let current = items(&fetch(endpoint, true)?, key)?;
-        if ids(&previous) == ids(&current) {
+        if ids(&previous).eq(ids(&current)) {
             return Ok(current);
         }
         previous = current;
@@ -607,23 +599,17 @@ fn api_json(program: &str, limit: Duration, endpoint: &str, paginate: bool) -> R
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+        .stderr(Stdio::null())
         .spawn()
         .map_err(|_| Refusal::External)?;
     let mut stdout = child.stdout.take().expect("piped");
-    let mut stderr = child.stderr.take().expect("piped");
     let out = std::thread::spawn(move || {
         let mut buffer = Vec::new();
         let _ = stdout.read_to_end(&mut buffer);
         buffer
     });
-    let err = std::thread::spawn(move || {
-        let mut buffer = Vec::new();
-        let _ = stderr.read_to_end(&mut buffer);
-    });
     let status = wait_up_to(&mut child, limit)?;
     let stdout = out.join().unwrap_or_default();
-    let _ = err.join();
     if !status.success() {
         return Err(Refusal::External);
     }

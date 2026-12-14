@@ -159,12 +159,7 @@ pub fn resolve(current: &[&str], base: &[&str], incoming: &[&str]) -> Option<Str
     {
         return None;
     }
-    let newest_first = |a: &[Date], b: &[Date]| {
-        a.iter()
-            .chain(b)
-            .collect::<Vec<_>>()
-            .is_sorted_by(|x, y| x >= y)
-    };
+    let newest_first = |a: &[Date], b: &[Date]| a.iter().chain(b).is_sorted_by(|x, y| x >= y);
     let order = if newest_first(&theirs, &ours) {
         [incoming, current]
     } else if newest_first(&ours, &theirs) {

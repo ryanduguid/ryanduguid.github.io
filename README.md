@@ -168,8 +168,6 @@ npm run test:browser:firefox
 
 On Linux, Playwright can stop with 'Host system is missing dependencies' until `sudo npx playwright install-deps` has run.
 
-The Windows pass on 5 October 2026 reported 192 passed, 11 skipped and zero failures. Recovery retries the required modules directly. Its regression tests cover repeated failures, retained inputs and focus. The earlier reload failure and the repair are recorded under WebKit differences in [`docs/browser-quality-evidence.md`](docs/browser-quality-evidence.md). Physical Safari remains untested.
-
 Check the Coal LSL proof and contextual social-card renderers without changing the tracked images:
 
 ```bash
@@ -257,9 +255,7 @@ script.
 
 The remainder are response-header-only controls: a `<meta http-equiv>` copy
 either does nothing or is ignored by browsers, so none is emitted rather than
-shipping a header that looks present and is not. They are supplied at the
-Cloudflare edge as described above, which is a hosting setting, not a
-repository one.
+shipping a header that looks present and is not.
 
 ## Published files
 

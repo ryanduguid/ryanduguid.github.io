@@ -1,10 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort D FBT Division 5 and
-// Division 11 calculators: FBT expense payment and FBT property. Shares rule
-// tables and output formatting to avoid duplication. Imported by
-// assets/webmcp-business-d.mjs.
+// WebMCP tool descriptors for FBT expense payment and FBT property. Imported by assets/webmcp-business-d.mjs.
 
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 

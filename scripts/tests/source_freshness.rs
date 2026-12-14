@@ -1153,14 +1153,8 @@ const REFRESHED: [&str; 7] = [
     "llms.txt",
 ];
 
-/// A copy of the files a release refresh reads and writes, and a gh that answers with the
-/// releases the committed snapshot records, the calculator at revision `levy` and `blob`
-/// for each licence file it is asked for.
-fn refresh_site(
-    levy: Value,
-    mut blob: impl FnMut(&str) -> Result<String, String> + 'static,
-) -> (tempfile::TempDir, Fake) {
-    let repository = common::repository();
+/// A temporary copy of the REFRESHED files and every tool page, with the tool data.
+fn refreshed_copy(repository: &Path) -> (tempfile::TempDir, Map<String, Value>) {
     let root = tempfile::tempdir().unwrap();
     for rel in REFRESHED {
         let to = root.path().join(rel);
@@ -1173,6 +1167,18 @@ fn refresh_site(
         std::fs::create_dir_all(root.path().join(format!("tools/{slug}"))).unwrap();
         std::fs::copy(repository.join(&rel), root.path().join(&rel)).unwrap();
     }
+    (root, tool_data)
+}
+
+/// A copy of the files a release refresh reads and writes, and a gh that answers with the
+/// releases the committed snapshot records, the calculator at revision `levy` and `blob`
+/// for each licence file it is asked for.
+fn refresh_site(
+    levy: Value,
+    mut blob: impl FnMut(&str) -> Result<String, String> + 'static,
+) -> (tempfile::TempDir, Fake) {
+    let repository = common::repository();
+    let (root, tool_data) = refreshed_copy(&repository);
     let snapshot = object(&repository.join("_data/tool_releases.json"));
     let mut by_repository: Vec<(String, Vec<Value>)> = Vec::new();
     for (slug, entry) in &snapshot {
@@ -1232,18 +1238,7 @@ fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
 #[test]
 fn offline_release_sync_reproduces_stamped_pages_without_gh_and_reports_derived_failure() {
     let repository = common::repository();
-    let root = tempfile::tempdir().unwrap();
-    for rel in REFRESHED {
-        let to = root.path().join(rel);
-        std::fs::create_dir_all(to.parent().unwrap()).unwrap();
-        std::fs::copy(repository.join(rel), to).unwrap();
-    }
-    let tool_data = object(&repository.join("_data/tools.json"));
-    for slug in tool_data.keys() {
-        let rel = format!("tools/{slug}/index.html");
-        std::fs::create_dir_all(root.path().join(format!("tools/{slug}"))).unwrap();
-        std::fs::copy(repository.join(&rel), root.path().join(&rel)).unwrap();
-    }
+    let (root, tool_data) = refreshed_copy(&repository);
     // Perturb stamped outputs before syncing so assertions prove apply_tool_releases rewrote them.
     let home_path = root.path().join("index.html");
     let home = site_tools::read(&home_path).unwrap();

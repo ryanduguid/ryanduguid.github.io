@@ -16,6 +16,7 @@
 // carry exactly in hundred-thousandths of a dollar; each shows rounded half up to the cent, and
 // a payment rounds the unrounded amount up to 5 cents.
 
+import { refuse } from './aa-command.mjs';
 import { incomeTests } from './income-tests.mjs';
 import { number } from './money.mjs';
 
@@ -64,15 +65,10 @@ const NOT_RESIDENT = ['part_year_resident', 'working_holiday_maker', 'foreign_re
 /** @typedef {{ year: string, amounts: Record<string, string>, conditions: Condition[],
  *   rates: { lower_income_threshold: string, higher_income_threshold: string } }} GovernmentSuper */
 
-/** @param {string} code @param {string} message @returns {never} */
-export function refuseGovernmentSuper(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
-
 /** A yes or no answer. @param {GovernmentSuperFacts} facts @param {string} name */
 function flag(facts, name) {
   const value = facts[name];
-  if (typeof value !== 'boolean') return refuseGovernmentSuper('input.flag_invalid', `Answer yes or no: ${name.replace(/_/g, ' ')}.`);
+  if (typeof value !== 'boolean') return refuse('input.flag_invalid', `Answer yes or no: ${name.replace(/_/g, ' ')}.`);
   return value;
 }
 
@@ -87,7 +83,7 @@ function amount(facts, name) {
   try {
     return BigInt(Math.round(number(facts[name], { max: 1e12, money: true }) * 100)) * CENT;
   } catch {
-    return refuseGovernmentSuper('input.amount_invalid',
+    return refuse('input.amount_invalid',
       `${name.replace(/_/g, ' ')} must be an amount from 0 to 1,000,000,000,000 with up to 2 decimal places.`);
   }
 }
@@ -114,11 +110,11 @@ function payable(conditions, amount, met) {
   if (met.some(([, value]) => value === false)) return false;
   const missing = met.find(([, value]) => value === null);
   if (missing?.[0] === TEN_PERCENT) {
-    refuseGovernmentSuper('government_super_amounts.no_total_income', 'Total income is nil, so the 10% eligible income '
+    refuse('government_super_amounts.no_total_income', 'Total income is nil, so the 10% eligible income '
       + `test (s 6(1)(b)) has no share to measure, and it decides the ${amount.replace(/_/g, ' ')}.`);
   }
   if (missing) {
-    refuseGovernmentSuper('government_super_amounts.fact_not_supplied',
+    refuse('government_super_amounts.fact_not_supplied',
       `${missing[0].replace(/_/g, ' ')} decides the ${amount.replace(/_/g, ' ')} and was not given.`);
   }
   return true;
@@ -127,25 +123,25 @@ function payable(conditions, amount, met) {
 /** The refusals the command makes before any amount: scope, year, spouse inputs, visa and residency.
  * @param {GovernmentSuperFacts} facts */
 function admit(facts) {
-  if (facts.scope_confirmed !== true) refuseGovernmentSuper('scope.not_confirmed', 'Establish all stated scope conditions before calculating.');
+  if (facts.scope_confirmed !== true) refuse('scope.not_confirmed', 'Establish all stated scope conditions before calculating.');
   const year = String(facts.year);
   if (!GOVERNMENT_SUPER_YEARS.includes(year)) {
-    refuseGovernmentSuper('period.unsupported', `This calculator covers ${GOVERNMENT_SUPER_YEARS[0]} to `
+    refuse('period.unsupported', `This calculator covers ${GOVERNMENT_SUPER_YEARS[0]} to `
       + `${GOVERNMENT_SUPER_YEARS.at(-1)}. From 2027-28 Act No. 8 of 2026 changes LISTO, and the 2027-28 co-contribution thresholds are not published.`);
   }
   const given = SPOUSE_INPUTS.filter((name) => name in facts);
   if (given.length && given.length < SPOUSE_INPUTS.length) {
-    refuseGovernmentSuper('input.missing_field', `${SPOUSE_INPUTS.find((name) => !(name in facts))} is required with the other spouse inputs.`);
+    refuse('input.missing_field', `${SPOUSE_INPUTS.find((name) => !(name in facts))} is required with the other spouse inputs.`);
   }
   if (flag(facts, 'temporary_visa_held')) {
-    refuseGovernmentSuper('government_super_amounts.temporary_visa', 'A temporary visa held in the year: the exceptions for New '
+    refuse('government_super_amounts.temporary_visa', 'A temporary visa held in the year: the exceptions for New '
       + 'Zealand citizens and prescribed visas (Co-contribution Act ss 6(1)(f) and 12C(1)(d)) are not worked out here.');
   }
   if (NOT_RESIDENT.includes(String(facts.residency))) {
-    refuseGovernmentSuper('income_tests.residency_unsupported', 'The income measures are worked for a person resident in Australia for the whole year only.');
+    refuse('income_tests.residency_unsupported', 'The income measures are worked for a person resident in Australia for the whole year only.');
   }
   if (facts.residency !== 'full_year_resident') {
-    refuseGovernmentSuper('input.residency_invalid', 'residency must be full_year_resident, part_year_resident, working_holiday_maker or foreign_resident.');
+    refuse('input.residency_invalid', 'residency must be full_year_resident, part_year_resident, working_holiday_maker or foreign_resident.');
   }
   return { year, spouse: given.length > 0 };
 }
@@ -160,7 +156,7 @@ function measures(facts) {
     r = incomeTests(parts);
   } catch (error) {
     const { message } = /** @type {Error} */ (error);
-    refuseGovernmentSuper(/cannot exceed/.test(message) ? 'income_tests.components_inconsistent' : 'input.amount_invalid', message);
+    refuse(/cannot exceed/.test(message) ? 'income_tests.components_inconsistent' : 'input.amount_invalid', message);
   }
   const values = [r.taxableWithoutFhss, r.fringeTotal, r.adjustedFringe, r.losses, r.contributions, r.adjustedTaxableIncome,
     r.coEmployer, r.coContributionIncome];
@@ -177,7 +173,7 @@ function personFacts(facts, testTotal) {
   const [lodged, under71] = [flag(facts, 'return_lodged'), flag(facts, 'under_71')];
   const [nonConcessional, balance] = [stated(facts, 'non_concessional_within_cap'), stated(facts, 'total_super_balance_below_cap')];
   if (eligible > testTotal) {
-    refuseGovernmentSuper('government_super_amounts.fact_conflict',
+    refuse('government_super_amounts.fact_conflict',
       'Eligible income exceeds total income before business deductions, of which it is a part (s 8(3)).');
   }
   const tenPercent = testTotal === 0n ? null : eligible * 10n >= testTotal;
@@ -215,11 +211,11 @@ function listo(p, ati, conditions) {
 function spouseOffset(facts, conditions) {
   const [made, assessable, fhss, fringe, employer, excess] = SPOUSE_INPUTS.slice(0, 6).map((name) => amount(facts, name));
   if (fhss > assessable) {
-    refuseGovernmentSuper('government_super_amounts.fact_conflict', 'The spouse’s assessable FHSS released amount exceeds the '
+    refuse('government_super_amounts.fact_conflict', 'The spouse’s assessable FHSS released amount exceeds the '
       + 'spouse’s assessable income, which includes it (ITAA 1997 s 313-20).');
   }
   if (excess > assessable) {
-    refuseGovernmentSuper('government_super_amounts.fact_conflict', 'The spouse’s excess concessional contributions exceed the '
+    refuse('government_super_amounts.fact_conflict', 'The spouse’s excess concessional contributions exceed the '
       + 'spouse’s assessable income, which includes them (ITAA 1997 s 291-15(a)).');
   }
   const income = assessable - fhss + fringe + most(0n, employer - excess);

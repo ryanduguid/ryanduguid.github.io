@@ -8,6 +8,7 @@
 // s 115-25(3)(hb), (hc)) and Subdivision 122-A (wholly-owned company: ss 122-15 to 122-70; s 115-34(1)(c)(i), (2)).
 
 import { addMonths, field, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents, yearStart } from './aa-command.mjs';
+import { Fields as BaseFields } from './crypto-cgt.mjs';
 
 export const CGT_ROLLOVER_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const CGT_ROLLOVER_MODES = ['marriage_breakdown', 'small_business', 'wholly_owned_company'];
@@ -97,39 +98,7 @@ function disregardedPair(proceeds, cost, reduced) {
 }
 
 /** Stated facts of one roll-over or item, read in AA order. */
-class Fields {
-  /** @param {string} what @param {Record<string, unknown>} fields */
-  constructor(what, fields) {
-    this.what = what;
-    this.fields = fields;
-    /** @type {string[]} */
-    this.taken = [];
-  }
-
-  /** @param {string} key @param {string} expected @returns {never} */
-  invalid(key, expected) {
-    return refuse('cgt_parcels.fact_invalid', `${this.what}: ${key} must be ${expected}.`);
-  }
-
-  /** @param {string} key */
-  has(key) {
-    this.taken.push(key);
-    return Object.hasOwn(this.fields, key);
-  }
-
-  /** @param {string} key */
-  required(key) {
-    if (!Object.hasOwn(this.fields, key)) refuse('cgt_parcels.fact_missing', `${this.what}: ${key} is required.`);
-    this.taken.push(key);
-    return this.fields[key];
-  }
-
-  /** @param {string} key @returns {string} */
-  text(key) {
-    const value = this.required(key);
-    return typeof value === 'string' && value.trim() ? value : this.invalid(key, 'a non-empty string');
-  }
-
+class Fields extends BaseFields {
   /** @param {string} key @param {readonly string[]} allowed */
   choice(key, allowed) {
     const value = this.text(key);
@@ -140,11 +109,6 @@ class Fields {
   yes(key) {
     const value = this.required(key);
     return typeof value === 'boolean' ? value : this.invalid(key, 'a JSON boolean');
-  }
-
-  /** @param {string} key */
-  date(key) {
-    return parseDate(this.required(key)) ?? this.invalid(key, 'a YYYY-MM-DD date from 1900 to 2100');
   }
 
   /** @param {string} key @param {boolean} optional @returns {Dec | null} */
@@ -159,11 +123,6 @@ class Fields {
     } catch {
       return this.invalid(key, 'a finite non-negative decimal string, at most 2dp and 1e12');
     }
-  }
-
-  noneLeft() {
-    const extra = Object.keys(this.fields).find((k) => !this.taken.includes(k));
-    if (extra !== undefined) refuse('input.field_unknown', `${this.what}: ${extra} is not a fact it takes beside its other facts.`);
   }
 }
 

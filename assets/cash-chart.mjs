@@ -30,7 +30,6 @@
 
 export const PLOT_LEFT = 12;
 export const PLOT_RIGHT = 382;
-export const PLOT_TOP = 31;
 export const PLOT_DAYS = 91;
 export const ZERO_Y = 182;
 export const Y_SCALE = 0.0015;
@@ -160,7 +159,7 @@ export function buildStepPath(states) {
 }
 
 /**
- * Extract contiguous negative segments as `[segmentStates, exitX]`.
+ * Extract contiguous negative segments as `{ seg, endX }` runs.
  * @param {ReadonlyArray<readonly [number, number]>} states
  * @returns {Array<{ seg: ReadonlyArray<readonly [number, number]>, endX: number }>}
  */

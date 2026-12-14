@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! scripts/test_visibility_benchmark.py: the validator, summariser and command line.
+mod common;
+
+use common::json;
 use site_tools::pyjson::{self, Json};
 use site_tools::visibility::{
     Named, Prompts, answer_key_sha256, check_capture, check_capture_data, load_capture,
@@ -35,10 +38,6 @@ fn prompt_text(id: &str) -> Json {
         .get("prompt")
         .unwrap()
         .clone()
-}
-
-fn json(text: &str) -> Json {
-    pyjson::loads(text).unwrap()
 }
 
 fn set(value: &mut Json, key: &str, new: Json) {
