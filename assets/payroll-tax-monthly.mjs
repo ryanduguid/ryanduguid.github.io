@@ -380,7 +380,7 @@ export function payrollMonthlyAmounts(call) {
   return payrollTaxMonthly(call).amounts;
 }
 
-const PLACE_NAMES = new Map([
+export const PLACE_NAMES = new Map([
   ['nsw', 'New South Wales'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['wa', 'Western Australia'],
   ['sa', 'South Australia'], ['tas', 'Tasmania'], ['act', 'the Australian Capital Territory'], ['nt', 'the Northern Territory'],
 ]);

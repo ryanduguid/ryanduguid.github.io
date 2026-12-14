@@ -6,11 +6,10 @@
 
 import { refuse } from './aa-command.mjs';
 import { ACTS, FACT_TESTS, payrollTaxGroup } from './payroll-tax-group.mjs';
+import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
 
 const PERSONS_ON_PAGE = ['A', 'B', 'C', 'D'];
 const LINKS_ON_PAGE = 4;
-const PLACE_NAMES = new Map([['nsw', 'New South Wales'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['wa', 'Western Australia'],
-  ['sa', 'South Australia'], ['tas', 'Tasmania'], ['act', 'the Australian Capital Territory'], ['nt', 'the Northern Territory']]);
 
 /**
  * The command's result, refusing a member of the group whose interstate wages are not stated. Every Act's deduction
