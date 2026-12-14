@@ -4,24 +4,12 @@
 //! Pass 2 coverage tests for site_contracts, seo_core, check_seo and llms_full.
 use crate::common;
 
+use crate::{s, write};
 use site_tools::check_seo;
 use site_tools::llms_full;
 use site_tools::pyjson;
 use site_tools::seo_core;
 use site_tools::site_contracts as contracts;
-use std::path::Path;
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).unwrap();
-    }
-    std::fs::write(path, text).unwrap();
-}
 
 #[test]
 fn site_contracts_pages_cover_article_calculator_shell_and_breadcrumb_failures() {

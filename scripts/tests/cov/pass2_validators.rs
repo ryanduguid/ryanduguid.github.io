@@ -5,6 +5,7 @@
 //! check_publication, ozzit_reference, visibility and agent_files.
 use crate::common;
 
+use crate::{s, write};
 use site_tools::agent_files;
 use site_tools::check_design::{self, UpdateError};
 use site_tools::check_links::{self, NetError, Opener};
@@ -17,24 +18,11 @@ use site_tools::release_record::{self, Live, LiveError};
 use site_tools::visibility;
 use std::io::{ErrorKind, Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::Path;
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
 };
 use std::time::{Duration, Instant};
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).unwrap();
-    }
-    std::fs::write(path, text).unwrap();
-}
 
 /// Loopback HTTP server that reads complete request headers with bounded I/O and
 /// tears down cleanly on drop without relying on a `/shutdown` request.

@@ -3,6 +3,7 @@
 
 //! Coverage tests for CLI commands, loopback HTTP server edge cases, HTML parser
 //! unclosed constructs and ISO-8601 date/time variants.
+use crate::s;
 use site_tools::agent_files;
 use site_tools::check_links;
 use site_tools::check_publication;
@@ -15,10 +16,6 @@ use site_tools::serve_site;
 use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::path::Path;
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 fn send_http(addr: std::net::SocketAddr, request: &[u8]) -> String {
     let mut stream = TcpStream::connect(addr).unwrap();

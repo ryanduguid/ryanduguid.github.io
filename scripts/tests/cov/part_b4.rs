@@ -3,14 +3,11 @@
 
 //! Failed writes and live checks that reach no network: `pin_rates`,
 //! `build_effective_life` and `release_record --verify-live`.
+use crate::s;
 use site_tools::{pin_rates, release_record};
 #[cfg(target_os = "linux")]
 use std::path::Path;
 use std::process::Command;
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 /// `site-tools build_effective_life` in `root` with its stdout or stderr on /dev/full.
 #[cfg(target_os = "linux")]

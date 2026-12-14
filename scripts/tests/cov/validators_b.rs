@@ -4,6 +4,7 @@
 //! Coverage tests for serve_site, check_links, release_record, check_publication, visibility and site_contracts.
 use crate::common;
 
+use crate::s;
 use site_tools::check_links::{self, Checker, Clock, NetError, Opened, Opener};
 use site_tools::check_publication;
 use site_tools::pyjson::{self, Json};
@@ -14,10 +15,6 @@ use site_tools::visibility;
 use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 #[test]
 fn serve_site_covers_mime_dates_and_http_requests() {

@@ -7,6 +7,7 @@
 //! `ozzit_reference` and `build_site`.
 use crate::common;
 
+use crate::s;
 use site_tools::{
     agent_skills, build_site, effective_life, effective_life_pages, extract_xero_badge,
     favicon_render, fetch, ozzit_reference, pin_rates, rates_json,
@@ -16,10 +17,6 @@ use std::net::TcpListener;
 use std::path::Path;
 use std::process::Command;
 use std::time::Duration;
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 fn copy_file(src: &Path, dst: &Path) {
     if let Some(parent) = dst.parent() {
