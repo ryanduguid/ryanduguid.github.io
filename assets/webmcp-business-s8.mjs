@@ -97,9 +97,18 @@ export function partnershipTool(kit, run) {
   });
 }
 
+/** The trust loss test facts an agent states yes, no or unknown, by the command's names. */
+const TRUST_FACTS = [
+  'fifty_percent_stake_test_passed', 'alternative_stake_test_passed',
+  'income_distributed_in_income_year_or_2_months_after', 'income_distributed_in_6_earlier_years',
+  'capital_distributed_in_income_year_or_2_months_after', 'capital_distributed_in_6_earlier_years',
+  'pattern_of_distributions_test_passed', 'previously_failed_pattern_test', 'individuals_had_over_50_percent_stake',
+  'stake_maintained', 'group_began_to_control', 'income_injection_scheme',
+];
+
 /** @param {ToolKit} kit @param {BusinessCalculators['trustLossTests']} run */
 export function trustLossTool(kit, run) {
-  const { text, choice, whole, record, tool, CALCULATORS } = kit;
+  const { text, choice, whole, record, tool, CALCULATORS, camel } = kit;
   const FACT = choice(['yes', 'no', 'unknown'], 'yes, no, or unknown when not established; unknown when omitted.');
   const share = record({ individual: { type: 'string', description: 'The individual\'s name.' },
     percent: text('consumption', 'The percentage of the distribution they received, 0 to 100.') }, ['individual', 'percent']);
@@ -118,28 +127,17 @@ export function trustLossTool(kit, run) {
       trustKind: choice(['fixed', 'non_fixed'], 'A fixed trust or a non-fixed trust.'),
       exceptedTrust: choice(['family_trust', 'complying_superannuation_fund', 'complying_approved_deposit_fund', 'pooled_superannuation_trust',
         'deceased_estate', 'exempt_entity_unit_trust', 'designated_infrastructure_project_entity'], 'An excepted trust under s 272-100 at all times in the test period, if any.'),
-      fiftyPercentStakeTestPassed: FACT, alternativeStakeTestPassed: FACT,
-      incomeDistributedInIncomeYearOr2MonthsAfter: FACT, incomeDistributedIn6EarlierYears: FACT,
-      capitalDistributedInIncomeYearOr2MonthsAfter: FACT, capitalDistributedIn6EarlierYears: FACT,
-      patternOfDistributionsTestPassed: FACT, previouslyFailedPatternTest: FACT, individualsHadOver50PercentStake: FACT,
-      stakeMaintained: FACT, groupBeganToControl: FACT, incomeInjectionScheme: FACT,
+      ...Object.fromEntries(TRUST_FACTS.map((name) => [camel(name), FACT])),
       testYearDistributions: record({
         income: { type: 'array', maxItems: 7, items: distribution, description: 'Income test year distributions.' },
         capital: { type: 'array', maxItems: 7, items: distribution, description: 'Capital test year distributions.' },
       }, []),
     }, ['incomeYear', 'lossYear', 'trustKind']),
     run(input) {
-      const keys = /** @type {const} */ ([['fiftyPercentStakeTestPassed', 'fifty_percent_stake_test_passed'], ['alternativeStakeTestPassed', 'alternative_stake_test_passed'],
-        ['incomeDistributedInIncomeYearOr2MonthsAfter', 'income_distributed_in_income_year_or_2_months_after'],
-        ['incomeDistributedIn6EarlierYears', 'income_distributed_in_6_earlier_years'],
-        ['capitalDistributedInIncomeYearOr2MonthsAfter', 'capital_distributed_in_income_year_or_2_months_after'],
-        ['capitalDistributedIn6EarlierYears', 'capital_distributed_in_6_earlier_years'], ['patternOfDistributionsTestPassed', 'pattern_of_distributions_test_passed'],
-        ['previouslyFailedPatternTest', 'previously_failed_pattern_test'], ['individualsHadOver50PercentStake', 'individuals_had_over_50_percent_stake'],
-        ['stakeMaintained', 'stake_maintained'], ['groupBeganToControl', 'group_began_to_control'], ['incomeInjectionScheme', 'income_injection_scheme']]);
       /** @type {Record<string, unknown>} */
       const call = { financial_year: Number(input.incomeYear.slice(0, 4)) + 1, loss_year: input.lossYear, deduction: 'prior_year_tax_loss', trust_kind: input.trustKind };
       if (input.exceptedTrust !== undefined) call.excepted_trust = input.exceptedTrust;
-      for (const [from, to] of keys) call[to] = tri(input[from]); // eslint-disable-line security/detect-object-injection -- keys are this module's own constants
+      for (const name of TRUST_FACTS) call[name] = tri(input[camel(name)]); // eslint-disable-line security/detect-object-injection -- names are this module's own constants
       const asObject = (/** @type {{individual: string, percent: string}[][] | undefined} */ list) => (list ?? [])
         .map((dist) => {
           const names = dist.map((x) => x.individual);
