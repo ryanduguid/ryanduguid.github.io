@@ -190,21 +190,18 @@ fn block_text(body: &str) -> String {
     // Removing hidden link context can strand a space before the next comma or stop.
     // Only punctuation that ends a word counts, so ".claude/skills/" keeps its space.
     let stranded = re(r"(?<!\s)\s+([,.;:!?])(?=\s|$)", 0);
-    let blocks: Vec<String> = re(r"\n\s*\n", 0)
-        .split(&body)
-        .into_iter()
-        .map(|block| {
-            let block = py::strip(&re(r"\s+", 0).sub(" ", block)).to_owned();
-            stranded.sub_with(&block, |m| m[1].to_owned())
-        })
-        .collect();
     let mut text = String::new();
     let mut previous = "text";
-    for block in blocks.iter().filter(|b| !b.is_empty()) {
-        let kind = block_kind(block);
+    for block in re(r"\n\s*\n", 0).split(&body) {
+        let block = py::strip(&re(r"\s+", 0).sub(" ", block)).to_owned();
+        let block = stranded.sub_with(&block, |m| m[1].to_owned());
+        if block.is_empty() {
+            continue;
+        }
+        let kind = block_kind(&block);
         let joined = kind != "text" && kind == previous;
         text.push_str(if joined { "\n" } else { "\n\n" });
-        text.push_str(block);
+        text.push_str(&block);
         previous = kind;
     }
     text
