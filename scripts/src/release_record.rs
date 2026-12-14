@@ -868,12 +868,9 @@ pub fn release_tags(
             {
                 continue;
             }
-            let name = match release.get("tag_name") {
-                Some(tag) => live_str(tag)?,
-                None => String::new(),
-            };
-            if name.starts_with(prefix) {
-                tags.push(live_str(live_item(release, "tag_name")?)?);
+            let name = release.get("tag_name").map(live_str).transpose()?;
+            if name.as_deref().unwrap_or("").starts_with(prefix) {
+                tags.push(name.ok_or_else(|| LiveError::key("tag_name"))?);
             }
         }
         // A short page is the last page.
