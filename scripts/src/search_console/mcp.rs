@@ -296,18 +296,10 @@ pub fn handle_line(
     store: &dyn CredentialStore,
     http: &dyn HttpTransport,
 ) -> Option<Value> {
-    let Ok(Value::Object(obj)) = serde_json::from_str::<Value>(line) else {
-        let code = if serde_json::from_str::<Value>(line).is_ok() {
-            -32600
-        } else {
-            -32700
-        };
-        let msg = if code == -32700 {
-            "Parse error"
-        } else {
-            "Invalid Request"
-        };
-        return Some(error_response(Value::Null, code, msg));
+    let obj = match serde_json::from_str::<Value>(line) {
+        Ok(Value::Object(obj)) => obj,
+        Ok(_) => return Some(error_response(Value::Null, -32600, "Invalid Request")),
+        Err(_) => return Some(error_response(Value::Null, -32700, "Parse error")),
     };
     let Some(id_opt) = valid_id(obj.get("id")) else {
         return Some(error_response(Value::Null, -32600, "Invalid Request"));
@@ -317,14 +309,13 @@ pub fn handle_line(
         .get("method")
         .and_then(Value::as_str)
         .filter(|m| !m.is_empty());
-    if !jsonrpc_ok || method.is_none() {
+    let (true, Some(method)) = (jsonrpc_ok, method) else {
         return Some(error_response(
             id_opt.unwrap_or(Value::Null),
             -32600,
             "Invalid Request",
         ));
-    }
-    let method = method.expect("checked Some");
+    };
     let Some(req_id) = id_opt else {
         // Notifications (including `notifications/initialized`) never emit a reply.
         return None;
