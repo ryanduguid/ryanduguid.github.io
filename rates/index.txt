@@ -8,9 +8,9 @@ Source: https://duguid.com.au/rates/
 
 Australian rates across 11 enacted tables and one table of announced measures. Each entry links to its source and CSV.
 
-Rate changes Depreciation BAS due dates
+Rate changes Year-pinned CSVs Depreciation BAS due dates
 
-Last reviewed 13 December 2026.
+Last reviewed 15 December 2026.
 
 ## Super guarantee rate history
 
@@ -501,6 +501,7 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 ## Links
 
 - Rate changes: https://duguid.com.au/rates/changelog/
+- Year-pinned CSVs: https://duguid.com.au/rates/changelog/#year-pinned-csvs
 - Depreciation: https://duguid.com.au/tools/depreciation-rates/
 - BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/

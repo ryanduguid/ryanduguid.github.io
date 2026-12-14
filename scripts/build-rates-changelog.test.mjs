@@ -6,9 +6,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import {
+  buildYearPinnedCsvs,
   escapeText,
   extractChanges,
   extractSingleSchedules,
+  extractYearPinnedSummary,
   formatDate,
   formatDollars,
   incomeYearStart,
@@ -116,32 +118,93 @@ test('extractChanges ignores unknown individual-income-tax components', () => {
   assert.equal(extractChanges(clone).length, extractChanges(ratesData).length);
 });
 
-test('runCli supports --write, --check, missing file, drift and invalid usage', () => {
+test('extractYearPinnedSummary covers all 6 income-year tables and falls back to slug', () => {
+  const summary = extractYearPinnedSummary(ratesData);
+  assert.deepEqual(
+    summary.map((s) => s.table),
+    [
+      'car-limit',
+      'cents-per-kilometre',
+      'div7a-benchmark-rate',
+      'individual-income-tax',
+      'maximum-contribution-base',
+      'study-loan-repayment',
+    ],
+  );
+  assert.equal(summary.reduce((n, s) => n + s.years.length, 0), 40);
+  const custom = {
+    tables: [
+      {
+        table: 'custom-table',
+        csv: 'https://duguid.com.au/rates/custom-table/custom-table.csv',
+        rows: [{ income_year: '2026-27' }],
+      },
+    ],
+  };
+  assert.equal(extractYearPinnedSummary(custom).at(0).label, 'custom-table');
+});
+
+test('runCli supports --write, --check, missing/stale CSVs, drift and invalid usage', () => {
+  const root = resolve('.');
+  const summary = extractYearPinnedSummary(ratesData);
   const store = new Map([[RATES_JSON, JSON.stringify(ratesData)]]);
+  const dirs = new Map();
+  for (const entry of summary) {
+    const srcPath = resolve(root, entry.sourceRel);
+    store.set(srcPath, readFileSync(srcPath, 'utf8'));
+    dirs.set(resolve(root, 'rates', entry.table), [entry.sourceRel.split('/').at(-1)]);
+  }
   const target = 'memory/rates-changelog.out';
   const created = [];
   const io = {
     mkdirSync: (p) => { created.push(p); },
+    readdirSync: (p) => dirs.get(p) ?? [],
     readFileSync: (p) => {
       if (!store.has(p)) throw new Error('ENOENT');
       return store.get(p);
     },
-    writeFileSync: (p, data) => { store.set(p, data); },
+    writeFileSync: (p, data) => {
+      store.set(p, data);
+      const dir = resolve(p, '..');
+      const name = p.split(/[\\/]/).at(-1);
+      if (dirs.has(dir) && !dirs.get(dir).includes(name)) dirs.get(dir).push(name);
+    },
   };
-  const paths = { ratesJson: RATES_JSON, outputPath: target };
+  const paths = { ratesJson: RATES_JSON, outputPath: target, root };
   assert.equal(runCli(['--bad'], paths, io).status, 2);
   assert.equal(runCli(['--check'], paths, io).status, 1);
   assert.equal(runCli(['--write'], paths, io).status, 0);
-  assert.equal(created.length, 1);
+  assert.ok(created.length > 1);
   assert.equal(runCli(['--check'], paths, io).status, 0);
   store.set(target, 'stale\n');
   assert.equal(runCli(['--check'], paths, io).status, 1);
+  store.set(target, renderRatesChangelogHtml(ratesData));
+  const firstCsv = resolve(root, 'rates/car-limit/car-limit-2026-27.csv');
+  const firstCsvContent = store.get(firstCsv);
+  store.delete(firstCsv);
+  assert.equal(runCli(['--check'], paths, io).status, 1);
+  store.set(firstCsv, 'stale\n');
+  assert.equal(runCli(['--check'], paths, io).status, 1);
+  store.set(firstCsv, firstCsvContent);
+  dirs.get(resolve(root, 'rates/car-limit')).push('car-limit-1999-00.csv');
+  assert.equal(runCli(['--check'], paths, io).status, 1);
 });
 
-test('committed rates/changelog/index.html matches deterministic output with 0 CRLF bytes', () => {
+test('committed rates/changelog/index.html and all 40 year-pinned CSVs match deterministic output with 0 CRLF bytes', () => {
   const result = runCli(['--check'], { ratesJson: RATES_JSON, outputPath: OUTPUT_PATH });
   assert.equal(result.status, 0, result.message);
   const committed = readFileSync(OUTPUT_PATH, 'utf8');
   assert.equal(committed.includes('\r'), false);
   assert.equal(committed, renderRatesChangelogHtml(ratesData));
+  const yearCsvs = buildYearPinnedCsvs(ratesData);
+  assert.equal(yearCsvs.length, 40);
+  for (const file of yearCsvs) {
+    const disk = readFileSync(resolve(file.relPath), 'utf8');
+    assert.equal(disk.includes('\r'), false, file.relPath);
+    assert.equal(disk, file.content, file.relPath);
+    const sourceLines = readFileSync(resolve(file.sourceRel), 'utf8').replaceAll('\r\n', '\n').trimEnd().split('\n');
+    const expectedRows = sourceLines.slice(1).filter((line) => line.startsWith(`${file.year},`));
+    assert.equal(disk, `${sourceLines[0]}\n${expectedRows.join('\n')}\n`, file.relPath);
+    assert.ok(committed.includes(`href="${file.href}"`), `changelog missing link to ${file.href}`);
+  }
 });

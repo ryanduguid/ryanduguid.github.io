@@ -776,9 +776,24 @@ pub fn check_register(register: &Path, today: Option<Date>) -> Result<Vec<String
     Ok(failures)
 }
 
+/// True for year-pinned CSV editions named `<table>-YYYY-YY.csv`.
+pub fn is_year_pinned_csv(name: &str) -> bool {
+    let Some(stem) = name.strip_suffix(".csv") else {
+        return false;
+    };
+    let b = stem.as_bytes();
+    b.len() > 8
+        && b[b.len() - 8] == b'-'
+        && b[b.len() - 7..b.len() - 3].iter().all(u8::is_ascii_digit)
+        && b[b.len() - 3] == b'-'
+        && b[b.len() - 2..].iter().all(u8::is_ascii_digit)
+}
+
 /// The rate CSVs, `rates/<table>/<name>.csv`, sorted, with a failure for each table
-/// directory that holds none. The announced measures record a status rather than a rate
-/// and carry their own `checked_at` and source columns; `changelog` and `register` hold no CSV.
+/// directory that holds none. Year-pinned editions (`<table>-YYYY-YY.csv`) are subsets
+/// of their rolling table and are skipped here. The announced measures record a status
+/// rather than a rate and carry their own `checked_at` and source columns; `changelog`
+/// and `register` hold no CSV.
 pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Vec<PathBuf>> {
     // Directory and metadata errors name their path; `metadata` follows a link, so a
     // linked table is read and a dangling one is an error rather than a skipped file.
@@ -802,10 +817,10 @@ pub(crate) fn rate_tables(rates: &Path, failures: &mut Vec<String>) -> Result<Ve
         let before = tables.len();
         for file in std::fs::read_dir(&directory).map_err(at(&directory))? {
             let path = file.map_err(at(&directory))?.path();
-            if path
-                .file_name()
-                .is_some_and(|n| crate::glob_suffix(&n.to_string_lossy(), ".csv"))
-                && std::fs::metadata(&path).map_err(at(&path))?.is_file()
+            if path.file_name().is_some_and(|n| {
+                let name = n.to_string_lossy();
+                crate::glob_suffix(&name, ".csv") && !is_year_pinned_csv(&name)
+            }) && std::fs::metadata(&path).map_err(at(&path))?.is_file()
             {
                 tables.push(path);
             }

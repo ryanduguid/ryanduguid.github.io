@@ -60,7 +60,7 @@
       "8b22dbb513134443d5bfe93b0e82877afe568483a68f06ce6e9acc08dcf5a99f"
     ],
     "rates/changelog/index.html": [
-      "8c1e0b3fd6d9146643e0431b91eeb891f62ec77d9b3f962cf9764c8af4cea702"
+      "238578a373e9ae499ff60dcf7bbe73ca3781b48ab20c5370911e227b67014a8e"
     ],
     "rates/div7a-benchmark-rate/index.html": [
       "19bb1b684b5600eeb6eac7811cad1f16736d8b213297eee8f8aafc59d0283e71"
@@ -72,7 +72,7 @@
       "05b66ef8bbd4354b1f3f3354f4545748508fbfa474917eebd2d4b7b7c2063518"
     ],
     "rates/index.html": [
-      "f3d8894c5a863acfdc779236132ac5cd3d5debe7406b1cbfeab81fd0ddb66dd9"
+      "9425420906f996a9f193f115389c5146a1b5f394a9e59331f74670072a29ea0b"
     ],
     "rates/individual-income-tax/index.html": [
       "102fa81229ce496eca3eac9d04f25d6219f8fd6c138a290de7a5608fda7d4377"
@@ -614,7 +614,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "3149bc0d70c6dee2e99935886d5d3c05309a0c5dbdd029f5b411a6edf31b8695"
+    "sitemap.xml": "0409e132aa1cc165c3b96a71e3dcb1bf674e22922e81c0fce106e4f56a1d56c3"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

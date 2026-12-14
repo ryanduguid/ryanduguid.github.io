@@ -1,0 +1,6 @@
+income_year,component,income_from,income_to,base_amount,rate_percent,notes,source_url,checked_at
+2019-20,resident_tax,0,18200,0,0,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2019-20,resident_tax,18201,37000,0,19,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2019-20,resident_tax,37001,90000,3572,32.5,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2019-20,resident_tax,90001,180000,20797,37,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
+2019-20,resident_tax,180001,,54097,45,,https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents,2026-11-14
