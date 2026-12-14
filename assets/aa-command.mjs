@@ -125,7 +125,7 @@ export function dateArg(value, name) {
 export const formatDay = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
 
 /** @param {number} day @returns {[number, number, number]} */
-const civil = (day) => {
+export const civil = (day) => {
   const date = new Date(day * 86400000);
   return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
 };

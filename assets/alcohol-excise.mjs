@@ -72,9 +72,7 @@ function required(value, n, key) {
 /** A line's yes or no field, false when absent. @param {Map<string, unknown>} line @param {number} n @param {string} key */
 function boolean(line, n, key) {
   if (!line.has(key)) return false;
-  const value = line.get(key);
-  if (typeof value !== 'boolean') refuse('input.flag_invalid', `line ${n}: ${key} must be a boolean.`);
-  return value;
+  return flag(line.get(key), `line ${n}: ${key}`);
 }
 
 /** Whether a beer container takes the draught rate: over 48 litres, or 8 to 48 litres designed to connect to a pressurised gas

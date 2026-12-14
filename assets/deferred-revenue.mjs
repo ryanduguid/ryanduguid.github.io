@@ -8,7 +8,7 @@
 // gives the contract liability or the contract asset, and what is billed and unpaid the receivable (paras 105 to 108).
 // The paragraphs are those of the AASB 15 compilation no. 8 (31 December 2022), read on 30 November 2026.
 
-import { addMonths, dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { addMonths, civil, dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
 export const DEFERRED_REVENUE_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const MOST_MONTHS = 120;
@@ -17,12 +17,6 @@ const MOST_MILESTONES = 100;
 const MOST_CONSIDERATION = 500;
 /** The white space Rust's `str::trim` removes (Unicode White_Space). */
 const BLANK = /^[\t-\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
-
-/** @param {number} day @returns {[number, number, number]} */
-const civil = (day) => {
-  const date = new Date(day * 86400000);
-  return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
-};
 
 /** A dated amount in cents: a milestone (which also needs a label of at most 200 characters), a billing or a receipt.
  * @param {unknown} v @param {string} code @param {string} what @param {number} n @returns {[number, bigint]} */
