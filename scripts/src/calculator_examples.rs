@@ -371,32 +371,24 @@ fn collect_example(
     key: String,
     calculator: &Value,
 ) -> std::result::Result<Example, String> {
-    let Some(example) = calculator.get("example") else {
-        return Ok(Example {
-            key,
-            url,
-            sentence: None,
-        });
-    };
-    let mut case = calculator["rows"][0].clone();
-    if let Some(row) = case.as_object_mut() {
-        row.remove("checked");
-        if let Some(checked) = calculator.get("checked") {
-            row.insert("checked".to_owned(), checked.clone());
-        }
-    }
-    let rendered = match example.as_str() {
-        Some(text) => render(text, &case),
-        None => Err("is not a template string".to_owned()),
-    };
-    match rendered {
-        Ok(sentence) => Ok(Example {
-            key,
-            url,
-            sentence: Some(sentence),
-        }),
-        Err(error) => Err(format!("{rel}: {key}: worked example {error}")),
-    }
+    let sentence = calculator
+        .get("example")
+        .map(|example| {
+            let mut case = calculator["rows"][0].clone();
+            if let Some(row) = case.as_object_mut() {
+                row.remove("checked");
+                if let Some(checked) = calculator.get("checked") {
+                    row.insert("checked".to_owned(), checked.clone());
+                }
+            }
+            example
+                .as_str()
+                .ok_or_else(|| "is not a template string".to_owned())
+                .and_then(|text| render(text, &case))
+                .map_err(|error| format!("{rel}: {key}: worked example {error}"))
+        })
+        .transpose()?;
+    Ok(Example { key, url, sentence })
 }
 
 /// Every calculator in the case files, and a failure for each example that cannot render.
