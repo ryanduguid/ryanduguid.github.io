@@ -1277,29 +1277,16 @@ const RAW: &str = "https://raw.githubusercontent.com/ryanduguid/Ozzit/v3.4.2/src
 /// Successes, a 503 and 429 retried to success, a 404, a transport failure, and a
 /// GitHub file whose 500 falls back to its raw copy.
 fn scripted_answers() -> std::sync::Arc<Vec<(String, Vec<Answer>)>> {
-    use site_tools::check_links::{NetError, Opened};
-    let ok = |url: &str| -> Answer {
-        Ok(Opened {
-            status: 200,
-            url: url.into(),
-            body: Vec::new(),
-        })
-    };
-    let http = |code: u16| -> Answer {
-        Err(NetError::Http {
-            code,
-            reason: "Error".into(),
-            retry_after: None,
-        })
-    };
+    use site_tools::check_links::NetError;
+    let success = |url: &str| ok(200, url, "");
     std::sync::Arc::new(vec![
         (
             "https://example.com/a".into(),
-            vec![ok("https://example.com/a")],
+            vec![success("https://example.com/a")],
         ),
         (
             "https://example.com/b".into(),
-            vec![http(503), http(429), ok("https://example.com/final")],
+            vec![http(503), http(429), success("https://example.com/final")],
         ),
         ("https://example.com/c".into(), vec![http(404)]),
         (
@@ -1307,7 +1294,7 @@ fn scripted_answers() -> std::sync::Arc<Vec<(String, Vec<Answer>)>> {
             vec![Err(NetError::Url("transport failure".into()))],
         ),
         (BLOB.into(), vec![http(500)]),
-        (RAW.into(), vec![ok(RAW)]),
+        (RAW.into(), vec![success(RAW)]),
     ])
 }
 
@@ -1390,15 +1377,9 @@ fn prefetched_links_report_exactly_as_the_sequential_pass() {
 /// GitHub API answers: a live repository, an archived one behind a 503, and one
 /// transferred elsewhere; a fourth name gets no answer.
 fn verdict_answers() -> std::sync::Arc<Vec<(String, Vec<Answer>)>> {
-    use site_tools::check_links::{NetError, Opened};
+    use site_tools::check_links::NetError;
     let api = |name: &str| format!("https://api.github.com/repos/ryanduguid/{name}");
-    let body = |text: &str| -> Answer {
-        Ok(Opened {
-            status: 200,
-            url: String::new(),
-            body: text.as_bytes().to_vec(),
-        })
-    };
+    let body = |text: &str| ok(200, "", text);
     let busy: Answer = Err(NetError::Http {
         code: 503,
         reason: "Service Unavailable".into(),
