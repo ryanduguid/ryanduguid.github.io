@@ -6,6 +6,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
 
+// The figure in a form's result row with this exact label.
+const row = (form, label) => form.locator('output .result-row').filter({ has: form.page().getByText(label, { exact: true }) }).locator('strong');
+
 // Each individual tax calculator opens on the ATO's worked example, its first boundary case, already worked.
 const CALCULATORS = { 'income-tax': '$510.00', 'take-home-pay': '$60,212.00', 'study-loan': '$2,527.80',
   'sole-trader': '$5,939.00', 'lump-sum-arrears': '$1,688.25', 'division-293': '$750.00', 'income-tests': '$73,810.00',
@@ -134,9 +137,8 @@ test('lump sum in arrears gives no offset below the 10% test and refuses a non-r
   await context.setOffline(true);
   await form.getByLabel(/^Taxable income of that year/).fill('1000000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('10% of normal taxable income less the arrears')).toHaveText('$98,900.00');
-  await expect(row('Lump sum payment in arrears tax offset')).toHaveText('$0.00');
+  await expect(row(form, '10% of normal taxable income less the arrears')).toHaveText('$98,900.00');
+  await expect(row(form, 'Lump sum payment in arrears tax offset')).toHaveText('$0.00');
   await form.locator('[name="resident"][value="no"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText('This calculator works the offset only for a person resident in Australia for the '
@@ -155,10 +157,9 @@ test('catch-up carries nothing forward at a $500,000 balance and refuses a defin
   await form.getByLabel(/^Total super balance on 30 June before the year/).fill('500000');
   await form.getByLabel(/^Concessional contributions for the year so far/).fill('40000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Concessional cap available')).toHaveText('$30,000.00');
-  await expect(row('Excess concessional contributions')).toHaveText('$10,000.00');
-  await expect(row('2019-20 unused cap left, lapses after 2024-25')).toHaveText('$14,000.00');
+  await expect(row(form, 'Concessional cap available')).toHaveText('$30,000.00');
+  await expect(row(form, 'Excess concessional contributions')).toHaveText('$10,000.00');
+  await expect(row(form, '2019-20 unused cap left, lapses after 2024-25')).toHaveText('$14,000.00');
   await form.locator('[name="defined-benefit"][value="yes"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText(
@@ -172,9 +173,8 @@ test('a foreign resident pays no Medicare levy or surcharge and gets no offset',
   await form.getByLabel('Foreign resident').check();
   await form.getByLabel('Taxable income (whole dollars)').fill('100000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Total tax, levies and repayment')).toHaveText('$30,000.00');
-  await expect(row('Amount owing estimate')).toHaveText('$9,000.00');
+  await expect(row(form, 'Total tax, levies and repayment')).toHaveText('$30,000.00');
+  await expect(row(form, 'Amount owing estimate')).toHaveText('$9,000.00');
   await expect(form.locator('output .result-note')).toHaveText(
     'A foreign resident gets no low income tax offset and pays no Medicare levy or surcharge.');
 });
@@ -189,9 +189,8 @@ test('a part-year resident gets the pro-rated threshold and a reduced Medicare l
   await form.getByLabel('Months in which you were a resident (1 to 12)').fill('9');
   await form.getByLabel('Days in the year you were not a resident').fill('106');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Tax-free threshold')).toHaveText('$17,016.00');
-  await expect(row('Medicare levy')).toHaveText('$851.51');
+  await expect(row(form, 'Tax-free threshold')).toHaveText('$17,016.00');
+  await expect(row(form, 'Medicare levy')).toHaveText('$851.51');
 });
 
 test('the private health insurance rebate refunds at nil income, the zone questions follow the area, and a loading is refused offline', async ({ page, context }) => {
@@ -200,7 +199,6 @@ test('the private health insurance rebate refunds at nil income, the zone questi
   await waitForCalculator(form);
   await context.setOffline(true);
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   // G1: nil income in 2025-26, $1,000 of premiums under code 30 and no rebate received: 24.288% is refunded.
   await form.locator('input[name=year][value="2025-26"]').check();
   await form.getByLabel('Taxable income (whole dollars)').fill('0');
@@ -210,7 +208,7 @@ test('the private health insurance rebate refunds at nil income, the zone questi
   await form.locator('input[name=phi][value=yes]').check();
   await form.locator('#income-tax-phi-lines').fill('30 1000 0');
   await calculate.click();
-  await expect(row('Private health insurance tax offset, refundable')).toHaveText('$242.88');
+  await expect(row(form, 'Private health insurance tax offset, refundable')).toHaveText('$242.88');
   // Overseas forces asks only for the days; a zone also asks about residence.
   await form.locator('input[name=zone][value=overseas_forces]').check();
   await expect(form.locator('#income-tax-zone-days')).toBeVisible();
@@ -230,17 +228,16 @@ test('the net medical expenses offset works for a 2018-19 return beside the inco
   await waitForCalculator(form);
   await context.setOffline(true);
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Net medical expenses tax offset')).toHaveText('$1,524.60');
+  await expect(row(form, 'Net medical expenses tax offset')).toHaveText('$1,524.60');
   // A spouse's income is asked for only when married on 30 June, and counts with your own.
   await expect(form.getByLabel('Your spouse’s adjusted taxable income for rebates (dollars and cents)')).toBeHidden();
   await form.locator('input[name=nme-spouse][value=yes]').check();
   await form.getByLabel('Your adjusted taxable income for rebates (dollars and cents)').fill('100000');
   await form.getByLabel('Your spouse’s adjusted taxable income for rebates (dollars and cents)').fill('80001');
   await calculate.click();
-  await expect(row('Net medical expenses tax offset')).toHaveText('$439.10');
-  await expect(row('Threshold, family')).toHaveText('$180,000');
+  await expect(row(form, 'Net medical expenses tax offset')).toHaveText('$439.10');
+  await expect(row(form, 'Threshold, family')).toHaveText('$180,000');
   await expect(form.locator('.sources-applied')).toBeVisible();
 });
 
@@ -249,7 +246,6 @@ test('foreign income converts beside the income tax calculator, and the offset a
   const fx = page.locator('#foreign-income-conversion form');
   await waitForCalculator(fx);
   await context.setOffline(true);
-  const row = (form, label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await fx.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(row(fx, 'Australian dollars')).toHaveText('$8,843.04');
   // Each kind asks for its own dates.
@@ -276,24 +272,23 @@ test('a minor’s unearned income is taxed beside the income tax calculator, wit
   await waitForCalculator(form);
   await context.setOffline(true);
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Basic income tax')).toHaveText('$385.44');
+  await expect(row(form, 'Basic income tax')).toHaveText('$385.44');
   await expect(form.locator('input[name=mi-ft-4][value=yes]')).toBeHidden();
   await form.getByLabel('Excepted person').selectOption('full_time_occupation');
   await expect(form.locator('input[name=mi-dependent][value=yes]')).toBeHidden();
   await form.locator('input[name=mi-ft-4][value=yes]').check();
   await calculate.click();
-  await expect(row('Basic income tax')).toHaveText('$385.44');
+  await expect(row(form, 'Basic income tax')).toHaveText('$385.44');
   await form.locator('input[name=mi-ft-4][value=no]').check();
   await calculate.click();
-  await expect(row('Basic income tax')).toHaveText('$0.00');
+  await expect(row(form, 'Basic income tax')).toHaveText('$0.00');
   await form.getByLabel('Excepted person').selectOption('none');
   await form.getByLabel('Taxable income (whole dollars)', { exact: true }).fill('30000');
   await form.getByLabel('Employment income (dollars and cents)', { exact: true }).fill('28000');
   await form.getByLabel('Other assessable income (dollars and cents)', { exact: true }).fill('2000');
   await calculate.click();
-  await expect(row('Basic income tax')).toHaveText('$2,468.00');
+  await expect(row(form, 'Basic income tax')).toHaveText('$2,468.00');
   await expect(form.locator('.sources-applied')).toBeVisible();
 });
 
@@ -303,9 +298,8 @@ test('the sole trader page says whether a non-commercial loss is deferred, askin
   await waitForCalculator(form);
   await context.setOffline(true);
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Deferred')).toHaveText('$1,000.00');
+  await expect(row(form, 'Deferred')).toHaveText('$1,000.00');
   const estimate = form.locator('#ncl-estimate');
   const otherIncome = form.locator('#ncl-other-income');
   await expect(estimate).toBeHidden();
@@ -314,13 +308,13 @@ test('the sole trader page says whether a non-commercial loss is deferred, askin
   await form.locator('#ncl-income').fill('8000');
   await estimate.fill('22000');
   await calculate.click();
-  await expect(row('Deductible this year')).toHaveText('$2,000.00');
+  await expect(row(form, 'Deductible this year')).toHaveText('$2,000.00');
   await form.locator('input[name=ncl-part-year][value=no]').check();
   await expect(estimate).toBeHidden();
   await form.locator('input[name=ncl-activity][value=primary_production]').check();
   await otherIncome.fill('39999.99');
   await calculate.click();
-  await expect(row('Deferred')).toHaveText('$0.00');
+  await expect(row(form, 'Deferred')).toHaveText('$0.00');
   await expect(form.locator('.sources-applied')).toBeVisible();
 });
 
@@ -331,9 +325,8 @@ test('income tests count section 57A benefits at 53% and refuse a person not res
   await context.setOffline(true);
   await form.getByLabel(/^Reportable fringe benefits from employers exempt under section 57A/).fill('4567');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Adjusted fringe benefits total')).toHaveText('$6,980.00');
-  await expect(row('Rebate income')).toHaveText('$73,650.00');
+  await expect(row(form, 'Adjusted fringe benefits total')).toHaveText('$6,980.00');
+  await expect(row(form, 'Rebate income')).toHaveText('$73,650.00');
   await form.locator('[name="resident"][value="no"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toHaveText(
@@ -350,10 +343,9 @@ test('a 2026-27 fortnightly pay shows PAYG withheld beside the year spread evenl
   await form.getByLabel(/^Salary sacrificed to super/).fill('200');
   await form.locator('input[name="study-loan"][value="yes"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('PAYG withheld each fortnight, with the study loan component')).toHaveText('$554.00');
-  await expect(row('Pay after withholding each fortnight')).toHaveText('$2,246.00');
-  await expect(row('Amount owing estimate')).toHaveText('$212.80');
+  await expect(row(form, 'PAYG withheld each fortnight, with the study loan component')).toHaveText('$554.00');
+  await expect(row(form, 'Pay after withholding each fortnight')).toHaveText('$2,246.00');
+  await expect(row(form, 'Amount owing estimate')).toHaveText('$212.80');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$58,183.20');
 });
 
@@ -375,8 +367,7 @@ test('take-home pay shows only the chosen schedule’s questions and works Sched
   await form.locator('#take-home-ws-additional').fill('20');
   await form.locator('input[name="ws-exemption"][value="full"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Schedule 14: amount to withhold')).toHaveText('$43.00');
+  await expect(row(form, 'Schedule 14: amount to withhold')).toHaveText('$43.00');
 });
 
 test('take-home pay uses the supplied salary dates for super', async ({ page }) => {
@@ -406,9 +397,8 @@ test('super projection works one year and refuses salary sacrifice over the cap'
   await waitForCalculator(form);
   await form.getByLabel(/^Your age now/).fill('66');
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Balance at 67 in future dollars')).toHaveText('$60,829.25');
+  await expect(row(form, 'Balance at 67 in future dollars')).toHaveText('$60,829.25');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$58,658.87');
   await expect(form.locator('output')).toContainText('not intended to be relied on');
   await form.getByLabel(/^Salary sacrifice/).fill('25000');
@@ -426,14 +416,13 @@ test('salary packaging works the ATO’s FBT example and the hospital cap', asyn
   await form.getByLabel(/^Salary packaged meal entertainment/).fill('3300');
   await form.getByLabel('No: Type 2').check();
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Grossed-up amount liable to FBT')).toHaveText('$4,226.00');
-  await expect(row('FBT on it at 47%')).toHaveText('$1,986.22');
+  await expect(row(form, 'Grossed-up amount liable to FBT')).toHaveText('$4,226.00');
+  await expect(row(form, 'FBT on it at 47%')).toHaveText('$1,986.22');
   await form.getByLabel('A public or not-for-profit hospital').check();
   await calculate.click();
-  await expect(row('Cap for a hospital or ambulance service')).toHaveText('$17,000.00');
-  await expect(row('FBT on it at 47%')).toHaveText('$8,096.22');
+  await expect(row(form, 'Cap for a hospital or ambulance service')).toHaveText('$17,000.00');
+  await expect(row(form, 'FBT on it at 47%')).toHaveText('$8,096.22');
 });
 
 test('novated lease names the exemption condition a plug-in hybrid fails, applies it under a commitment, then refuses it for luxury car tax at another supply', async ({ page }) => {
@@ -444,23 +433,22 @@ test('novated lease names the exemption condition a plug-in hybrid fails, applie
   await form.getByLabel(/^Date the car was first held and used/).fill('2024-07-01');
   await form.getByRole('group', { name: /first retail sale/ }).getByLabel('2024-25').check();
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Electric car exemption')).toHaveText(/only under a commitment/);
+  await expect(row(form, 'Electric car exemption')).toHaveText(/only under a commitment/);
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$1,465.69');
   await form.getByRole('group', { name: /^Plug-in hybrid only/ }).getByLabel('Yes').check();
   await calculate.click();
-  await expect(row('Electric car exemption')).toHaveText('applies');
+  await expect(row(form, 'Electric car exemption')).toHaveText('applies');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$6,047.48');
   await form.getByRole('group', { name: /other supply of the car/ }).getByLabel('Yes').check();
   await calculate.click();
   await expect(form.locator('output')).toContainText('This calculator needs one treatment for the year.');
   await form.getByLabel('After all those benefits').check();
   await calculate.click();
-  await expect(row('Electric car exemption')).toHaveText('applies');
+  await expect(row(form, 'Electric car exemption')).toHaveText('applies');
   await form.getByLabel('Before all those benefits').check();
   await calculate.click();
-  await expect(row('Electric car exemption')).toHaveText(/another supply or an importation/);
+  await expect(row(form, 'Electric car exemption')).toHaveText(/another supply or an importation/);
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$1,465.69');
 });
 
@@ -495,9 +483,8 @@ test('Method B works a back payment over 2 years by B(i) and B(ii), as the ATO�
     await form.getByLabel(label).fill(amount);
   }
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Less what was withheld, times 2 pays (B(i) steps 4 and 5)')).toHaveText('$754.00');
-  await expect(row('Withheld from the payment, the lesser (B(ii) step 10)')).toHaveText('$4,104.00');
+  await expect(row(form, 'Less what was withheld, times 2 pays (B(i) steps 4 and 5)')).toHaveText('$754.00');
+  await expect(row(form, 'Withheld from the payment, the lesser (B(ii) step 10)')).toHaveText('$4,104.00');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$6,492.00');
 });
 
@@ -510,13 +497,12 @@ test('Division 293 leaves out the excess over the cap until unused cap carried f
   await form.getByLabel(/^Concessional contributions/).fill('45000');
   await form.getByLabel(/^Unused concessional cap/).fill('20000');
   const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
   await calculate.click();
-  await expect(row('Excess concessional contributions')).toHaveText('$12,500.00');
+  await expect(row(form, 'Excess concessional contributions')).toHaveText('$12,500.00');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$3,825.00');
   await form.getByLabel('Under $500,000').check();
   await calculate.click();
-  await expect(row('Unused cap carried forward that raises it')).toHaveText('$12,500.00');
+  await expect(row(form, 'Unused cap carried forward that raises it')).toHaveText('$12,500.00');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$5,700.00');
   await form.getByLabel('A defined benefit interest').check();
   await calculate.click();
@@ -534,11 +520,10 @@ test('a GST-registered sole trader with no job keeps one share of each invoice f
   await form.getByLabel(/^GST credits for the year/).fill('1200');
   await form.getByLabel(/^One invoice, GST included/).fill('1100');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('Small business income tax offset')).toHaveText('$1,000.00');
-  await expect(row('GST on the business income')).toHaveText('$9,000.00');
-  await expect(row('Share of each invoice, GST included, to set aside')).toHaveText('21.54%');
-  await expect(row('From an invoice of $1,100.00, set aside')).toHaveText('$236.89');
+  await expect(row(form, 'Small business income tax offset')).toHaveText('$1,000.00');
+  await expect(row(form, 'GST on the business income')).toHaveText('$9,000.00');
+  await expect(row(form, 'Share of each invoice, GST included, to set aside')).toHaveText('21.54%');
+  await expect(row(form, 'From an invoice of $1,100.00, set aside')).toHaveText('$236.89');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$21,320.00');
 });
 
@@ -550,9 +535,8 @@ test('a 2025-26 fortnightly pay with a loan shows both Schedule 8 components', a
   await form.getByLabel(/^Salary for each pay period/).fill('3000');
   await form.locator('input[name="study-loan"][value="yes"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  const row = (label) => form.locator('output .result-row').filter({ has: page.getByText(label, { exact: true }) }).locator('strong');
-  await expect(row('PAYG withheld each fortnight, with the study loan component')).toHaveText('$672.00');
-  await expect(row('Refund estimate')).toHaveText('$74.00');
+  await expect(row(form, 'PAYG withheld each fortnight, with the study loan component')).toHaveText('$672.00');
+  await expect(row(form, 'Refund estimate')).toHaveText('$74.00');
   await expect(form.locator('output .result-note')).toContainText('Pays before 24 September 2025 had $106.00 withheld');
 });
 
