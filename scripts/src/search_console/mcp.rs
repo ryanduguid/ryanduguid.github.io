@@ -284,8 +284,7 @@ fn dispatch_request(
 fn valid_id(value: Option<&Value>) -> Option<Option<Value>> {
     match value {
         None => Some(None),
-        Some(v @ (Value::String(_) | Value::Null)) => Some(Some(v.clone())),
-        Some(v @ Value::Number(_)) => Some(Some(v.clone())),
+        Some(v @ (Value::String(_) | Value::Null | Value::Number(_))) => Some(Some(v.clone())),
         Some(_) => None,
     }
 }

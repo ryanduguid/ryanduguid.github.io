@@ -740,12 +740,6 @@ pub(crate) fn citation_events(text: &str) -> (Vec<Positioned>, Option<CitationCo
     (events, context)
 }
 
-/// Like [`parse`], but closes raw-text and script elements by WHATWG HTML5 rules even when
-/// written with a trailing slash.
-pub fn parse_html5_raw(text: &str) -> Vec<Positioned> {
-    citation_events(text).0
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -756,7 +750,7 @@ mod tests {
 
     #[test]
     fn foreign_style_does_not_swallow_the_following_html() {
-        let parsed = parse_html5_raw("<svg><style/></svg><cite>A—B</cite>");
+        let parsed = citation_events("<svg><style/></svg><cite>A—B</cite>").0;
         assert_eq!(parsed.last().unwrap().event, Event::EndTag("cite".into()));
     }
 
