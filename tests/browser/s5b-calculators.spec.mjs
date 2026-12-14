@@ -42,8 +42,41 @@ test('without JavaScript every calculator and the FBT category remain reachable'
   await expect(page).toHaveURL(/#cat-fbt$/);
   await expect(page.locator('#cat-fbt')).toBeInViewport();
   await expect(page.locator('.calculator-list > li:visible')).toHaveCount(106);
+
+  await page.goto('/tools/individual-tax/');
+  await expect(page.locator('#calc-filter')).toBeHidden();
+  await expect(page.locator('.calculator-list > li:visible')).toHaveCount(25);
   await context.close();
 });
+
+for (const hub of [
+  { path: '/tools/business-calculators/', count: 106, heading: '#cat-pricing-loans', query: 'division 7a' },
+  { path: '/tools/individual-tax/', count: 25, heading: '#cat-tax-pay', query: 'take-home' },
+]) {
+  test(`${hub.path} keeps its layout steady while hub-routes.mjs loads`, async ({ page }) => {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/assets/hub-routes.mjs', async route => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto(hub.path, { waitUntil: 'commit' });
+    const headingTop = () => page.locator(hub.heading).evaluate(el => el.getBoundingClientRect().top + window.scrollY);
+    let initial;
+    try {
+      await expect(page.locator('#calc-filter')).toBeVisible();
+      await expect(page.locator('#calc-count')).toHaveText(`Showing all ${hub.count} calculators.`);
+      await page.evaluate(() => document.fonts.ready);
+      initial = await headingTop();
+    } finally {
+      release();
+    }
+    await page.waitForLoadState('load');
+    expect(await headingTop()).toBe(initial);
+    await page.locator('#calc-search').fill(hub.query);
+    await expect(page.locator('#calc-count')).toContainText(`of ${hub.count} calculators.`);
+  });
+}
 
 test('Back restores this directory search and the matching calculator links together', async ({ page }) => {
   await page.goto('/tools/business-calculators/');
