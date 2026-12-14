@@ -18,12 +18,13 @@ import { smsfMemberAllocationTool } from './webmcp-smsf-member-allocation.mjs';
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
+const flag = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: `${what}; false when omitted.` });
+
 /** @param {ToolKit} kit @param {BusinessCalculators['smsfTax']} smsfTax @param {readonly string[]} years */
 export function smsfTaxTool(kit, smsfTax, years) {
   const { tool, text, choice, record, CALCULATORS } = kit;
   const dollarsIn = (/** @type {string} */ what) => text('trillionCost', `${what} in whole AUD; "0" when omitted.`);
   const centsIn = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD; "0" when omitted.`);
-  const flag = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: `${what}; false when omitted.` });
   return tool({
     name: 'calculate_smsf_tax',
     title: 'SMSF tax calculator',
@@ -119,7 +120,6 @@ export function tradingStockTool(kit, tradingStock, years) {
 /** @param {ToolKit} kit @param {BusinessCalculators['prepayments']} prepayments @param {readonly string[]} years */
 export function prepaymentsTool(kit, prepayments, years) {
   const { tool, text, choice, record, CALCULATORS } = kit;
-  const flag = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: `${what}; false when omitted.` });
   return tool({
     name: 'calculate_prepayments',
     title: 'Prepaid expenses calculator',

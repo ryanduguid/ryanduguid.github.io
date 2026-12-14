@@ -8,7 +8,7 @@
 // 328-181 on the ATO's legal database, and Treasury Laws Amendment (Tax Reform No. 2) Act 2026 (No. 71 of 2026)
 // Sch 2 items 3 and 15. The rule texts below are the command's own.
 
-import { parseDay } from './gst-adjustments.mjs';
+import { parseDay, refuse } from './gst-adjustments.mjs';
 
 export const IAWO_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const FIELDS = ['entity', 'acquired', 'first_used', 'cost', 'taxable_use', 'year', 'scope_confirmed'];
@@ -33,11 +33,6 @@ const POOL = 'Not written off: the taxable purpose proportion goes to the genera
 const POOL_2020_21 = 'Not written off: the taxable purpose proportion goes to the general small business pool (ITAA 1997 s 328-185), at 57.5% in its first year where backing business investment applies (IT(TP)A 1997 s 328-182).';
 const DIVISION_40 = 'Not written off: work out the asset\'s decline in value under Division 40\'s methods.';
 export const IAWO_FULL_EXPENSING = '2020-21 to 2022-23 are temporary full expensing years: a small business entity using simplified depreciation cannot opt out of it for an asset it held, and first used or installed ready for use, from 7.30 pm AEDT on 6 October 2020 to 30 June 2023 (IT(TP)A 1997 s 328-181(2)); for other entities this command refuses those assets.';
-
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 /** @typedef {{c: bigint, e: number, neg: boolean}} Dec A decimal: coefficient times 10 to the exponent; `neg` for a minus sign. */
 
