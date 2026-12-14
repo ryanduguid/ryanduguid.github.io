@@ -66,7 +66,7 @@ const unitsText = (u) => {
 const conflict = (message) => refuse('cgt_parcels.fact_conflict', message);
 
 /** The stated facts of one parcel or disposal, each read once. */
-class Fields {
+export class Fields {
   /** @param {string} what @param {Record<string, unknown>} fields */
   constructor(what, fields) {
     this.what = what;
