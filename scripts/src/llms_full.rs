@@ -238,12 +238,10 @@ pub fn main_text(html: &str, page_url: &str) -> Result<String, String> {
         return Err(error);
     }
     if !links.is_empty() {
-        text.push_str("\n\n## Links\n\n");
-        let lines: Vec<String> = links
-            .iter()
-            .map(|(url, label)| format!("- {label}: {url}"))
-            .collect();
-        text.push_str(&lines.join("\n"));
+        text.push_str("\n\n## Links\n");
+        for (url, label) in &links {
+            text.push_str(&format!("\n- {label}: {url}"));
+        }
     }
     Ok(py::strip(&text).to_owned())
 }
