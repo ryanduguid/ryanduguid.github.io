@@ -30,7 +30,7 @@ pub enum Check {
     Tool(&'static [&'static str]),
     /// `cargo test` for these suites in `scripts/tests`.
     Tests(&'static [&'static str]),
-    /// A command with its own runtime. A leading `python` selects the platform interpreter.
+    /// A command with its own runtime.
     External(&'static [&'static str]),
 }
 
@@ -147,14 +147,7 @@ impl Check {
                         .flat_map(|s| ["--test".to_owned(), (*s).to_owned()]),
                 )
                 .collect(),
-            Check::External(args) => args
-                .iter()
-                .enumerate()
-                .map(|(index, &arg)| match (index, arg) {
-                    (0, "python") if !cfg!(windows) => "python3".to_owned(),
-                    _ => arg.to_owned(),
-                })
-                .collect(),
+            Check::External(args) => args.iter().map(|a| (*a).to_owned()).collect(),
         }
     }
 }
@@ -769,17 +762,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Check, paragraph_spans};
-
-    #[test]
-    fn only_the_executable_selects_the_python_interpreter() {
-        let check = Check::External(&["python", "check.py", "python"]);
-        let interpreter = if cfg!(windows) { "python" } else { "python3" };
-        assert_eq!(
-            check.argv("site-tools"),
-            [interpreter, "check.py", "python"]
-        );
-    }
+    use super::paragraph_spans;
 
     #[test]
     fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
