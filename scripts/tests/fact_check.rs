@@ -1658,7 +1658,10 @@ fn rates_hub_queries_type_every_csv_column() {
         }
         for file in std::fs::read_dir(directory.path()).unwrap().flatten() {
             let name = file.file_name().to_string_lossy().into_owned();
-            if file.path().is_file() && site_tools::glob_suffix(&name, ".csv") {
+            if file.path().is_file()
+                && site_tools::glob_suffix(&name, ".csv")
+                && !site_tools::rates_register::is_year_pinned_csv(&name)
+            {
                 csvs.push(format!(
                     "rates/{}/{name}",
                     directory.file_name().to_string_lossy()

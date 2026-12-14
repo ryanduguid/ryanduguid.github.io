@@ -1877,9 +1877,9 @@ Source: https://duguid.com.au/rates/
 
 Australian rates across 11 enacted tables and one table of announced measures. Each entry links to its source and CSV.
 
-Rate changes Depreciation BAS due dates
+Rate changes Year-pinned CSVs Depreciation BAS due dates
 
-Last reviewed 13 December 2026.
+Last reviewed 15 December 2026.
 
 ## Super guarantee rate history
 
@@ -2370,6 +2370,7 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 ## Links
 
 - Rate changes: https://duguid.com.au/rates/changelog/
+- Year-pinned CSVs: https://duguid.com.au/rates/changelog/#year-pinned-csvs
 - Depreciation: https://duguid.com.au/tools/depreciation-rates/
 - BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
@@ -2426,7 +2427,7 @@ Source: https://duguid.com.au/rates/changelog/
 
 Chronological before-and-after record of 69 enacted rate and threshold changes derived directly from rates.json (12 CSVs: 11 enacted rate tables and 1 announced-measures table). Announced proposals not yet law stay separate on announced tax measures.
 
-Published 7 December 2026. Last reviewed 9 December 2026. Latest rate-table source check 12 December 2026.
+Published 7 December 2026. Last reviewed 15 December 2026. Latest rate-table source check 12 December 2026.
 
 ## Enacted rate and threshold changes
 
@@ -2521,6 +2522,18 @@ Tasmania | 21 October 2013 | 4.5% | SRO Tasmania (checked 15 November 2026)
 Queensland | 21 September 2012 | 5.75% | Queensland Revenue Office (checked 15 November 2026)
 South Australia | 5 September 2002 | 5.5% | RevenueSA (checked 15 November 2026)
 
+## Year-pinned CSV editions
+
+Each annual rate table with an income year column also publishes one CSV snapshot per financial year at rates/<table>/<table>-YYYY-YY.csv. Citing a year-pinned file keeps the referenced rows fixed when later years are added to the rolling CSV.
+
+Rate table | Year-pinned CSV snapshots
+Car limit for depreciation | car-limit-2026-27.csv, car-limit-2025-26.csv, car-limit-2024-25.csv, car-limit-2023-24.csv, car-limit-2022-23.csv, car-limit-2021-22.csv, car-limit-2020-21.csv, car-limit-2019-20.csv
+Cents per kilometre car expense rate | cents-per-kilometre-2026-27.csv, cents-per-kilometre-2025-26.csv, cents-per-kilometre-2024-25.csv
+Division 7A benchmark interest rate | div7a-benchmark-rate-2026-27.csv, div7a-benchmark-rate-2025-26.csv, div7a-benchmark-rate-2024-25.csv, div7a-benchmark-rate-2023-24.csv, div7a-benchmark-rate-2022-23.csv, div7a-benchmark-rate-2021-22.csv, div7a-benchmark-rate-2020-21.csv, div7a-benchmark-rate-2019-20.csv
+Individual income tax rates | individual-income-tax-2026-27.csv, individual-income-tax-2025-26.csv, individual-income-tax-2024-25.csv, individual-income-tax-2023-24.csv, individual-income-tax-2022-23.csv, individual-income-tax-2021-22.csv, individual-income-tax-2020-21.csv, individual-income-tax-2019-20.csv
+Maximum super contribution base | maximum-contribution-base-2026-27.csv, maximum-contribution-base-2025-26.csv, maximum-contribution-base-2024-25.csv, maximum-contribution-base-2023-24.csv, maximum-contribution-base-2022-23.csv, maximum-contribution-base-2021-22.csv
+Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv, study-loan-repayment-2025-26.csv, study-loan-repayment-2024-25.csv, study-loan-repayment-2023-24.csv, study-loan-repayment-2022-23.csv, study-loan-repayment-2021-22.csv, study-loan-repayment-2020-21.csv
+
 ## Related
 
 - All maintained Australian accounting rates
@@ -2568,6 +2581,46 @@ South Australia | 5 September 2002 | 5.5% | RevenueSA (checked 15 November 2026)
 - SRO Tasmania: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
 - Queensland Revenue Office: https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/
 - RevenueSA: https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty
+- car-limit-2026-27.csv: https://duguid.com.au/rates/car-limit/car-limit-2026-27.csv
+- car-limit-2025-26.csv: https://duguid.com.au/rates/car-limit/car-limit-2025-26.csv
+- car-limit-2024-25.csv: https://duguid.com.au/rates/car-limit/car-limit-2024-25.csv
+- car-limit-2023-24.csv: https://duguid.com.au/rates/car-limit/car-limit-2023-24.csv
+- car-limit-2022-23.csv: https://duguid.com.au/rates/car-limit/car-limit-2022-23.csv
+- car-limit-2021-22.csv: https://duguid.com.au/rates/car-limit/car-limit-2021-22.csv
+- car-limit-2020-21.csv: https://duguid.com.au/rates/car-limit/car-limit-2020-21.csv
+- car-limit-2019-20.csv: https://duguid.com.au/rates/car-limit/car-limit-2019-20.csv
+- cents-per-kilometre-2026-27.csv: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-2026-27.csv
+- cents-per-kilometre-2025-26.csv: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-2025-26.csv
+- cents-per-kilometre-2024-25.csv: https://duguid.com.au/rates/cents-per-kilometre/cents-per-kilometre-2024-25.csv
+- div7a-benchmark-rate-2026-27.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2026-27.csv
+- div7a-benchmark-rate-2025-26.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2025-26.csv
+- div7a-benchmark-rate-2024-25.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2024-25.csv
+- div7a-benchmark-rate-2023-24.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2023-24.csv
+- div7a-benchmark-rate-2022-23.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2022-23.csv
+- div7a-benchmark-rate-2021-22.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2021-22.csv
+- div7a-benchmark-rate-2020-21.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2020-21.csv
+- div7a-benchmark-rate-2019-20.csv: https://duguid.com.au/rates/div7a-benchmark-rate/div7a-benchmark-rate-2019-20.csv
+- individual-income-tax-2026-27.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2026-27.csv
+- individual-income-tax-2025-26.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2025-26.csv
+- individual-income-tax-2024-25.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2024-25.csv
+- individual-income-tax-2023-24.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2023-24.csv
+- individual-income-tax-2022-23.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2022-23.csv
+- individual-income-tax-2021-22.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2021-22.csv
+- individual-income-tax-2020-21.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2020-21.csv
+- individual-income-tax-2019-20.csv: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-2019-20.csv
+- maximum-contribution-base-2026-27.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2026-27.csv
+- maximum-contribution-base-2025-26.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2025-26.csv
+- maximum-contribution-base-2024-25.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2024-25.csv
+- maximum-contribution-base-2023-24.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2023-24.csv
+- maximum-contribution-base-2022-23.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2022-23.csv
+- maximum-contribution-base-2021-22.csv: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base-2021-22.csv
+- study-loan-repayment-2026-27.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2026-27.csv
+- study-loan-repayment-2025-26.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2025-26.csv
+- study-loan-repayment-2024-25.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2024-25.csv
+- study-loan-repayment-2023-24.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2023-24.csv
+- study-loan-repayment-2022-23.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2022-23.csv
+- study-loan-repayment-2021-22.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2021-22.csv
+- study-loan-repayment-2020-21.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2020-21.csv
 - All maintained Australian accounting rates: https://duguid.com.au/rates/
 - Evidence behind the tools: https://duguid.com.au/evidence/
 - Site and tool release changelog: https://duguid.com.au/changelog/

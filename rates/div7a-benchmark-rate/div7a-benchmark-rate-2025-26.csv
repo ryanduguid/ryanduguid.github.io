@@ -1,0 +1,2 @@
+income_year,benchmark_rate_percent,rba_series_month,notes,source_url,checked_at
+2025-26,8.37,2025-05,30 June year end; derived from RBA F5 FILRHLBVS last published before 1 July; June 2025 was 8.27 and does not apply,https://www.rba.gov.au/statistics/tables/csv/f5-data.csv,2026-11-13

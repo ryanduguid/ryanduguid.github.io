@@ -587,6 +587,40 @@ fn the_announced_measures_keep_their_own_source_columns() {
     );
 }
 
+#[test]
+fn year_pinned_csvs_are_recognised_and_skipped_as_rolling_tables() {
+    use site_tools::rates_register::is_year_pinned_csv;
+    assert!(is_year_pinned_csv("car-limit-2026-27.csv"));
+    assert!(is_year_pinned_csv("individual-income-tax-2019-20.csv"));
+    assert!(!is_year_pinned_csv("car-limit.csv"));
+    assert!(!is_year_pinned_csv("-2026-27.csv"));
+    assert!(!is_year_pinned_csv("car-limit-2026-27.txt"));
+    assert!(!is_year_pinned_csv("car-limit-2026-ab.csv"));
+    let rates = tempfile::tempdir().unwrap();
+    let table = rates.path().join("car-limit");
+    std::fs::create_dir(&table).unwrap();
+    std::fs::write(
+        table.join("car-limit-2026-27.csv"),
+        "income_year,car_limit,source_url,checked_at\n\
+         2026-27,69883,https://www.ato.gov.au/x,2026-11-03\n",
+    )
+    .unwrap();
+    assert_eq!(
+        check_tables(rates.path(), today()).unwrap(),
+        ["car-limit: no rate CSV"]
+    );
+    std::fs::write(
+        table.join("car-limit.csv"),
+        "income_year,car_limit,source_url,checked_at\n\
+         2026-27,69883,https://www.ato.gov.au/x,2026-11-03\n",
+    )
+    .unwrap();
+    assert_eq!(
+        check_tables(rates.path(), today()).unwrap(),
+        Vec::<String>::new()
+    );
+}
+
 fn site_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
