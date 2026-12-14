@@ -160,7 +160,7 @@ export function takeHomePay(pay) {
   const concessional = superGuarantee + sacrifice;
   const overCap = Math.max(0, concessional - CONCESSIONAL_CAP[pay.year] * 100);
   const taxableContributions = division293(taxable * 100, concessional);
-  const payslip = pay.payslipWithheld !== undefined ? amountCents(pay.payslipWithheld) : null;
+  const payslip = pay.payslipWithheld !== undefined ? (amountCents(pay.payslipWithheld) || 0) : null;
   let withheld = null;
   if (pay.residency !== 'working-holiday' && pay.period !== 'year') {
     const earnings = nearest(paid, pays);

@@ -857,7 +857,8 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'weekly, fortnightly or monthly pay of a resident (scale 2, tax-free threshold claimed) or a foreign resident '
   + '(scale 3) it also gives the PAYG withheld each pay under the year\'s Schedules 1 and 8 and the refund or amount '
   + 'owing over the year; for a working holiday maker it gives none. With payslipWithheld it compares one payslip\'s tax '
-  + 'withheld with the schedules for a weekly, fortnightly or monthly pay. For 2025-26 every pay takes the study loan '
+  + 'withheld with the schedules for a weekly, fortnightly or monthly pay (refused for an annual salary or a working holiday maker). '
+  + 'For 2025-26 every pay takes the study loan '
   + 'component from 24 September 2025, and so do the year\'s withholding and the refund or amount owing; the component '
   + 'before that date is given beside it and not mixed in. '
   + 'It names, but does not work, concessional contributions above the cap and Division 293 taxable '
@@ -1289,6 +1290,9 @@ function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, commands) {
     }, ['incomeYear', 'residency', 'salary']),
     run({ incomeYear, residency, salary, payPeriod = 'year', includesSuper = false, salarySacrifice = '0', studyLoan = false,
       privateHospitalCover = true, payslipWithheld, datedPay, otherSchedule }) {
+      if (payslipWithheld !== undefined && (payPeriod === 'year' || residency === 'working-holiday')) {
+        throw new Error('payslipWithheld applies only to a weekly, fortnightly or monthly salary for a resident or foreign resident.');
+      }
       const { command, ...scheduleInput } = otherSchedule ?? {};
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,

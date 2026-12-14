@@ -53,7 +53,15 @@ test('a payslip’s tax is checked against the schedules for the pay', () => {
   assert.match(more.note, /A payslip can differ from the schedules/);
   const less = check('600');
   assert.equal(row(less, 'Payslip withholds less than the schedules by'), '$70.00');
-  assert.match(less.note, /53-week or 27-fortnight year/);
+  assert.match(less.note, /no TFN quoted \(47%\).*53-week or 27-fortnight year/);
+  const zero = check('-0');
+  assert.match(zero.inputs, /payslip tax withheld \$0\.00/);
+  const foreign = result('take-home-pay', { year: '2026-27', residency: 'foreign', period: 'fortnight', salary: '3000', 'payslip-withheld': '800' });
+  assert.match(foreign.note, /no TFN quoted \(45%\).*53-week or 27-fortnight year/);
+  assert.doesNotMatch(foreign.note, /offsets|Medicare levy|tax-free threshold/);
+  const monthly = result('take-home-pay', { year: '2026-27', residency: 'resident', period: 'month', salary: '6500', 'payslip-withheld': '1000' });
+  assert.match(monthly.note, /no TFN quoted \(47%\)/);
+  assert.doesNotMatch(monthly.note, /53-week or 27-fortnight year/);
   assert.throws(() => check('-1'), { message: /between 0 and 1000000000/ });
   assert.throws(() => check('abc'), { message: /digits only/ });
   assert.throws(() => check('670.123'), { message: /no more than 2 decimal places/ });

@@ -648,6 +648,10 @@ test('takeHomePay compares optional payslip tax withheld against the pay’s sch
   assert.equal(over.withheld?.payslipDifference, 30.5);
   const under = takeHomePay({ ...base, payslipWithheld: '600' });
   assert.equal(under.withheld?.payslipDifference, -70);
+  const zero = takeHomePay({ ...base, payslipWithheld: '0' });
+  assert.equal(Object.is(zero.withheld?.payslipWithheld, 0), true);
+  assert.equal(zero.withheld?.payslipDifference, -670);
+  assert.equal(Object.is(takeHomePay({ ...base, payslipWithheld: '-0' }).withheld?.payslipWithheld, 0), true);
   assert.equal(takeHomePay({ ...base, period: 'year', payslipWithheld: '500' }).withheld, null);
   assert.throws(() => takeHomePay({ ...base, payslipWithheld: '-1' }), /between 0 and 1000000000/);
 });
