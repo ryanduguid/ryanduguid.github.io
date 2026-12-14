@@ -5,28 +5,7 @@
 //! must not split inside HTML character references such as `&amp;`, and every calculator include
 //! in the repository must render clean label|figure rows.
 mod common;
-use std::ffi::OsString;
-use std::path::PathBuf;
 use std::process::Command;
-
-fn which(name: &str) -> PathBuf {
-    let extensions: Vec<OsString> = if cfg!(windows) {
-        std::env::var("PATHEXT")
-            .unwrap_or_else(|_| ".COM;.EXE;.BAT;.CMD".into())
-            .split(';')
-            .filter(|e| !e.is_empty())
-            .map(|e| format!("{name}{}", e.to_lowercase()).into())
-            .collect()
-    } else {
-        vec![name.into()]
-    };
-    std::env::var_os("PATH")
-        .into_iter()
-        .flat_map(|path| std::env::split_paths(&path).collect::<Vec<_>>())
-        .flat_map(|dir| extensions.iter().map(move |name| dir.join(name)))
-        .find(|candidate| candidate.is_file())
-        .unwrap_or_else(|| name.into())
-}
 
 /// Renders `_includes/calculator-example.html` with Ruby's bundled Liquid engine so the exact
 /// Liquid syntax Jekyll executes is tested directly.
@@ -54,7 +33,7 @@ fn render_examples(items: &[serde_json::Value]) -> Vec<String> {
         .expect("write temporary Ruby helper");
     let script_path = script_file.into_temp_path();
     let payload = serde_json::to_string(items).unwrap();
-    let mut child = Command::new(which("bundle"))
+    let mut child = Command::new(site_tools::build_site::which("bundle"))
         .current_dir(&repo)
         .args(["exec", &gemfile, "ruby"])
         .arg(&script_path)
