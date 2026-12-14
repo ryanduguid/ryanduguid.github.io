@@ -117,7 +117,7 @@ const statedForm = (changes) => fhssForm({ mode: 'stated', 'determination-date':
 
 test('the FHSS estimate request date, its help text and descriptions stop at the last verified SIC day', () => {
   const page = readFileSync('_includes/calculators/fhss.html', 'utf8');
-  const input = (name) => page.split('<input').slice(1).map((tag) => tag.split('>')[0]).find((tag) => tag.includes(`name="${name}"`));
+  const input = (name) => page.match(/<input [^>]*>/g).find((tag) => tag.includes(`name="${name}"`));
   const day = new Date(`${LAST_SIC_DAY}T00:00Z`);
   const longDay = day.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const nextDay = new Date(day.getTime() + 86400000).toISOString().slice(0, 10);
