@@ -30,7 +30,6 @@
 
 export const PLOT_LEFT = 12;
 export const PLOT_RIGHT = 382;
-export const PLOT_TOP = 31;
 export const PLOT_DAYS = 91;
 export const ZERO_Y = 182;
 export const Y_SCALE = 0.0015;

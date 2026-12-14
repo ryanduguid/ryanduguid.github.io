@@ -15,7 +15,6 @@ import { add, cents, cmp, dec, div, halfUp, int, max, mul, q, sub } from './with
 /** @typedef {import('./aa-command.mjs').Field} Field */
 
 export const PAYROLL_MONTHLY_YEARS = ['2026-27'];
-export const PAYROLL_MONTHLY_READ = '2026-12-02';
 export const PAYROLL_MONTHLY_PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
 export const PAYROLL_MONTHLY_MONTHS = [
   '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12',

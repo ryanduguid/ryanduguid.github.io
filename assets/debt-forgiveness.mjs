@@ -212,9 +212,6 @@ export function debtForgiveness(call) {
 /** The total and its application: what a boundary case on the page states. @param {Record<string, unknown>} call */
 export const debtForgivenessAmounts = (call) => debtForgiveness(call).amounts;
 
-/** The rows the page's form offers for each list. */
-export const DEBT_FORGIVENESS_ROWS = { debts: [1, 2], tax_losses: [1, 2], net_capital_losses: [1, 2], expenditures: [1, 2], cost_bases: [1, 2] };
-
 /** The command's call from the page's form. Debt 1 is always sent; a later debt or an item row is sent when its amount is
  * entered, its description defaulting to the row's name. @param {(name: string) => string} value */
 export function debtForgivenessFormInput(value) {
@@ -224,7 +221,7 @@ export function debtForgivenessFormInput(value) {
   const amounts = (/** @type {number} */ n) => Object.fromEntries([['amount_offset', 'offset'], ['assessable_income', 'income'],
     ['deductions_reduced', 'deductions'], ['cost_bases_reduced', 'bases']].filter(([, name]) => given(`${name}-${n}`))
     .map(([key, name]) => [key, value(`${name}-${n}`)]));
-  const debts = DEBT_FORGIVENESS_ROWS.debts.filter((n) => n === 1 || given(`value-${n}`)).map((n) => {
+  const debts = [1, 2].filter((n) => n === 1 || given(`value-${n}`)).map((n) => {
     const debtors = value(`debtors-${n}`);
     return { label: label(`debt-label-${n}`, `Debt ${n}`), commercial_debt: yes(`commercial-${n}`), excluded: yes(`excluded-${n}`),
       value: value(`value-${n}`), ...amounts(n), debtors: /^\d{1,3}$/.test(debtors) ? Number(debtors) : debtors,

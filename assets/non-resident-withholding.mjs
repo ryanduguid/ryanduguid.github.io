@@ -244,7 +244,6 @@ function nrwOutput(v, amounts, r, steps) {
   };
 }
 
-const TYPE_WORDS = { dividend: 'dividend', interest: 'interest', royalty: 'royalty' };
 const percentOf = (/** @type {string} */ rate) => String(Number((Number(rate) * 100).toFixed(6)));
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
@@ -260,7 +259,7 @@ export function nrwFormInput(value) {
 
 /** How a call reads on the page. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function nrwInputsText(x, aud) {
-  const parts = [`${x.year}; ${TYPE_WORDS[/** @type {keyof typeof TYPE_WORDS} */ (x.payment_type)] ?? x.payment_type} of ${aud(Number(x.payment))}`];
+  const parts = [`${x.year}; ${x.payment_type} of ${aud(Number(x.payment))}`];
   if (x.payment_type === 'dividend') parts.push(`franked ${aud(Number(x.franked_amount))}, conduit foreign income ${aud(Number(x.conduit_foreign_income))}`);
   parts.push(x.treaty_rate === null ? 'no treaty rate' : `treaty rate ${percentOf(x.treaty_rate)}%`);
   if (x.exempt) parts.push('exempt');

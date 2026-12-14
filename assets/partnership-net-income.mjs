@@ -21,7 +21,6 @@ const OUT_OF_SCOPE = /** @type {const} */ ([
   ['segregated_or_pension_asset_interest', "a partner's interest that is a segregated exempt asset or segregated current pension asset takes no loss deduction", 's 92(2A) ITAA 1936'],
   ['partner_salaries_or_interest', "salary or interest allocated to partners changes each partner's individual interest and is not modelled", 's 92 ITAA 1936'],
 ]);
-export const PARTNERSHIP_OUT_OF_SCOPE = OUT_OF_SCOPE.map(([key, what]) => /** @type {const} */ ([key, what]));
 
 const STEPS = [
   'The partnership lodges a return but is not liable to tax on its income (s 91).',
