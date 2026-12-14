@@ -844,18 +844,7 @@ fn check_font_sizes(
 
 /// `baseline.get(key, {})` iterated: a dict's keys, a list's items or a string's characters.
 fn baseline_keys(baseline: &Json, key: &str) -> Result<Vec<Json>, String> {
-    Ok(match baseline.get(key) {
-        None => vec![],
-        Some(Json::Object(pairs)) => pairs.iter().map(|(k, _)| Json::Str(k.clone())).collect(),
-        Some(Json::Array(items)) => items.clone(),
-        Some(Json::Str(text)) => text.chars().map(|c| Json::Str(c.to_string())).collect(),
-        Some(other) => {
-            return Err(format!(
-                "TypeError: '{}' object is not iterable",
-                type_name(other)
-            ));
-        }
-    })
+    baseline.get(key).map_or(Ok(vec![]), crate::pyobj::iterate)
 }
 
 /// `baseline.get(key, {}).items()`.
