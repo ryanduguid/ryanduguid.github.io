@@ -116,21 +116,22 @@ const statedForm = (changes) => fhssForm({ mode: 'stated', 'determination-date':
   'non-concessional': '5000', 'associated-earnings': '850', ...changes });
 
 test('the FHSS estimate request date, its help text and descriptions stop at the last verified SIC day', () => {
-  const html = readFileSync('_includes/calculators/fhss.html', 'utf8');
-  const input = (name) => html.match(new RegExp(`<input [^>]*name="${name}"[^>]*>`))[0];
+  const page = readFileSync('_includes/calculators/fhss.html', 'utf8');
+  const input = (name) => page.split('<input').slice(1).map((tag) => tag.split('>')[0]).find((tag) => tag.includes(`name="${name}"`));
   const day = new Date(`${LAST_SIC_DAY}T00:00Z`);
   const longDay = day.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const nextDay = new Date(day.getTime() + 86400000).toISOString().slice(0, 10);
-  assert.match(input('determination-requested'), new RegExp(` max="${LAST_SIC_DAY}" `));
+  assert.ok(input('determination-requested').includes(` max="${LAST_SIC_DAY}" `));
   for (const shared of ['determination-date', 'release-request-date']) assert.doesNotMatch(input(shared), / max=/);
-  assert.equal(html.split(`determinations through ${longDay}.`).length, 3);
+  assert.equal(page.split(`determinations through ${longDay}.`).length, 3);
   assert.ok(readFileSync('llms.txt', 'utf8').includes(`SIC quarters through ${longDay}.`));
   const tool = fhssTools({ fhss }).fhss;
   assert.ok(tool.description.includes(`verified SIC rates through ${longDay};`));
   assert.ok(tool.inputSchema.properties.determinationDate.description.includes(`through ${LAST_SIC_DAY} for estimate mode`));
   const ledger = (date) => fhssForm({ contributions: '2024-01-01,7000,personal', 'determination-date': date, 'determination-requested': date });
   assert.match(new Map(fhssResult(ledger(LAST_SIC_DAY), aud).rows).get('Estimated maximum release amount'), /^\$[\d,]+\.\d\d$/);
-  assert.throws(() => fhssResult(ledger(nextDay), aud), { code: 'fhss.rate_unpublished', message: new RegExp(`through ${longDay},`) });
+  assert.throws(() => fhssResult(ledger(nextDay), aud),
+    (error) => error.code === 'fhss.rate_unpublished' && error.message.includes(`through ${longDay},`));
   assert.equal(new Map(fhssResult(statedForm({ 'determination-date': nextDay, 'release-request-date': nextDay }), aud).rows)
     .get('Maximum release amount'), '$14,350.00');
 });
