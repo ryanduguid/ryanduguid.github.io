@@ -9260,6 +9260,7 @@ const PSI_PREMISES: [&str; 5] = ["times", "mainly", "exclusive", "private", "cli
 
 /// One row of PSI: its cents, the 5 ticks in `PSI_FLAGS` order, the earlier row (from 1) whose
 /// payer it is, if any, and its client label for s 87-20(1)(a), if any.
+#[derive(Clone)]
 struct PsiRow {
     cents: u64,
     flags: [bool; 5],
@@ -9621,13 +9622,12 @@ fn the_psi_oracle_joins_a_payers_rows() {
         row(3_900, "offer", Some(1)),
         row(2_100, "", None),
     ];
-    assert_eq!(psi_oracle(&case(trust))["refused"], "clients-needed");
+    assert_eq!(
+        psi_oracle(&case(trust.clone()))["refused"],
+        "clients-needed"
+    );
     let labelled = |labels: [usize; 3]| {
-        let mut rows = vec![
-            row(4_000, "offer", None),
-            row(3_900, "offer", Some(1)),
-            row(2_100, "", None),
-        ];
+        let mut rows = trust.clone();
         for (row, label) in rows.iter_mut().zip(labels) {
             row.client = Some(label);
         }
