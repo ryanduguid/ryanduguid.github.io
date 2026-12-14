@@ -23,7 +23,7 @@ import { aud, formReader, readCalculatorInclude } from './form-fields.mjs';
 const FORMS = new Map([
   ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
   ...['residency-days', 'pension-minimum', 'rental-property', 'contractor-employee', 'sgc-payday', 'cgt',
-    'franking-account', 'luxury-car-tax', 'lease'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]),
+    'franking-account', 'luxury-car-tax', 'lease'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]), // eslint-disable-line security/detect-non-literal-fs-filename -- name is one of the fixed calculator includes
 ]);
 const page = (name, changes = {}) => formReader(/** @type {string} */ (FORMS.get(name)), changes);
 const rowsOf = (/** @type {{rows: string[][]}} */ r) => new Map(r.rows);

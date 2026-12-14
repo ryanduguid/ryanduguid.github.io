@@ -20,7 +20,7 @@ const form = (values) => {
   const entries = new Map(Object.entries(values));
   return (name) => entries.get(name) ?? '';
 };
-const fixture = (slug) => require(`./${slug}-engine-differential.json`).cases;
+const fixture = (slug) => require(`./${slug}-engine-differential.json`).cases; // eslint-disable-line security/detect-non-literal-require -- slug is one of the 4 fixed fixture names
 const codeOf = (run) => {
   try {
     run();

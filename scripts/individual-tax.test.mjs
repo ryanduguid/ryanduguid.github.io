@@ -302,7 +302,7 @@ const FORM_CALLS = {
   governmentSuperAmounts: (f) => [governmentSuperFormFacts((name) => ({ ...f, scope: 'yes' })[name] ?? '')],
   transferBalanceCases: (f) => (f.calc === 'transfer' ? ['transfer-balance', tbaFormInput((name) => f[name] ?? '')]
     : ['excess-contributions', excessFormInput((name) => f[name] ?? '')]),
-  pensionMinimumAmounts: (f) => [pensionMinimumFormInput((name) => f[name] ?? '')],
+  pensionMinimumAmounts: (f) => [pensionMinimumFormInput((name) => f[name] ?? '')], // eslint-disable-line security/detect-object-injection -- a form's own field names
   helpIndexationAmounts: (f) => [helpIndexationFormInput((name) => f[name] ?? '')],
   essDiscountAmounts: (f) => [essDiscountFormInput((name) => f[name] ?? '')],
   residencyDaysCases: (f) => [f.year, residencyFormPresence((name) => f[name] ?? ''), f['usual-abode-outside'] === 'yes', f['intends-residence'] === 'yes'],

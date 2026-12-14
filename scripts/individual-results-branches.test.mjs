@@ -14,7 +14,7 @@ import { aud, formReader, openingFields, readCalculatorInclude } from './form-fi
 const FORMS = new Map([
   ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
   ...['take-home-pay', 'bonus-withholding', 'division-293', 'concessional-catch-up', 'study-loan', 'sole-trader',
-    'salary-packaging', 'novated-lease', 'lump-sum-arrears', 'income-tests'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]),
+    'salary-packaging', 'novated-lease', 'lump-sum-arrears', 'income-tests'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]), // eslint-disable-line security/detect-non-literal-fs-filename -- name is one of the fixed calculator includes
 ]);
 const result = (page, changes) => individualResult(page, formReader(FORMS.get(page), changes), aud);
 const row = (r, label) => r.rows.find(([name]) => name === label)?.[1];
