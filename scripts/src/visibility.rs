@@ -477,7 +477,7 @@ pub fn validated(paths: &[Named], prompts: &Prompts) -> Result<(Vec<Json>, Vec<S
     Ok((captures, failures))
 }
 
-#[derive(Default, Clone)]
+#[derive(Default)]
 struct Bucket {
     complete: usize,
     mentioned: usize,
@@ -488,7 +488,8 @@ struct Bucket {
 
 /// Report visibility and accuracy separately, with explicit denominators.
 pub fn summarise(captures: &[Json], prompts: &Prompts, include_fixtures: bool) -> Result<String> {
-    let mut counts: Vec<((String, bool, String, bool), Bucket)> = Vec::new();
+    let mut counts: std::collections::BTreeMap<(String, bool, String, bool), Bucket> =
+        std::collections::BTreeMap::new();
     let mut fixtures_skipped = 0;
     for capture in captures {
         if matches!(capture.get("fixture"), Some(Json::Bool(true))) && !include_fixtures {
@@ -525,14 +526,7 @@ pub fn summarise(captures: &[Json], prompts: &Prompts, include_fixtures: bool) -
             let not_fresh =
                 complete && matches!(observation.get("fresh_session"), Some(Json::Bool(false)));
             let key = (system, item(prompt, "branded")?.truthy(), search, not_fresh);
-            let index = match counts.iter().position(|(k, _)| *k == key) {
-                Some(i) => i,
-                None => {
-                    counts.push((key, Bucket::default()));
-                    counts.len() - 1
-                }
-            };
-            let bucket = &mut counts[index].1;
+            let bucket = counts.entry(key).or_default();
             if !complete {
                 bucket.excluded += 1;
                 continue;
@@ -550,7 +544,6 @@ pub fn summarise(captures: &[Json], prompts: &Prompts, include_fixtures: bool) -
                 usize::from(!observation.get("factual_errors").is_some_and(Json::truthy));
         }
     }
-    counts.sort_by(|a, b| a.0.cmp(&b.0));
     let mut lines = vec![
         "Assistant visibility and accuracy, by system and prompt group".to_owned(),
         String::new(),
