@@ -130,11 +130,14 @@ pub fn render_index(root: &Path) -> Result<String> {
             "Every named formula in the {tag} index must be unique"
         )));
     }
-    let anchors = rows
-        .iter()
-        .map(|row| field_text(row, "function", "removeprefix").map(anchor))
-        .collect::<Result<BTreeSet<_>>>()?;
-    if anchors.len() != rows.len() {
+    let mut anchors = Vec::new();
+    for row in &rows {
+        anchors.push(anchor(field_text(row, "function", "removeprefix")?));
+    }
+    let mut unique = anchors.clone();
+    unique.sort();
+    unique.dedup();
+    if unique.len() != anchors.len() {
         return Err(value_error("Two functions share a fragment id"));
     }
     let mut modules: Vec<(Option<&str>, Vec<&DictRow>)> = Vec::new();

@@ -475,10 +475,9 @@ pub fn main_with(
     out: &mut dyn Write,
 ) -> Result<u8, String> {
     let configured = resolve_worker_count(workers, parallelism, table.mutations.len())?;
-    let work = tempfile::Builder::new()
-        .prefix("mutation-check-")
-        .tempdir()
-        .map_err(|e| e.to_string())?;
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("mutation-check-");
+    let work = builder.tempdir().map_err(|e| e.to_string())?;
     let work = work.path();
     let template = prepare_template(root, work, table)?;
     let suites = run_baselines(runner, &template, table)?;
