@@ -10,8 +10,7 @@
 /** @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'rentAssistance' | 'RENT_ASSISTANCE_YEARS' | 'RENT_ASSISTANCE_SITUATIONS' | 'RENT_ASSISTANCE_FACTS'>} calculate */
 export function rentAssistanceTool(kit, calculate) {
-  const { tool, text, choice, record, camel, CALCULATORS } = kit;
-  const boolean = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('boolean'), description });
+  const { tool, text, choice, record, camel, CALCULATORS, flag: boolean } = kit;
   return tool({
     name: 'calculate_rent_assistance',
     title: 'Rent assistance calculator',

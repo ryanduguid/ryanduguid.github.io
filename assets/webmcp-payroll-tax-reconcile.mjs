@@ -10,8 +10,7 @@
 /** @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'payrollTaxReconcile' | 'PAYROLL_RECONCILE_PLACES' | 'PAYROLL_RECONCILE_YEARS'>} calculate */
 export function payrollTaxReconcileTool(kit, calculate) {
-  const { tool, text, choice, record, CALCULATORS } = kit;
-  const flag = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('boolean'), description });
+  const { tool, text, choice, record, CALCULATORS, flag } = kit;
   return tool({
     name: 'calculate_payroll_tax_reconcile',
     title: 'Annual payroll tax reconciliation calculator',

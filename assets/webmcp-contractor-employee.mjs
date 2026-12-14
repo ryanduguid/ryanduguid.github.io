@@ -8,9 +8,8 @@
 
 /** @param {ToolKit} kit @param {readonly string[]} years */
 function schema(kit, years) {
-  const { text, choice, record } = kit;
+  const { text, choice, record, flag } = kit;
   /** @param {string} description */
-  const flag = (description) => ({ type: /** @type {const} */ ('boolean'), description });
   return record({
     incomeYear: choice([...years], `Income year, ${years.at(-1)} to ${years[0]}.`),
     hoursPerWeek: text('percent', 'Hours worked each week, more than 0 and at most 168, at most 2 decimal places.'),

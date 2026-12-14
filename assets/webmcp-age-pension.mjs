@@ -10,8 +10,7 @@
 /** @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'agePension' | 'agePensionYear' | 'AGE_PENSION_FACTS' | 'AGE_PENSION_CIRCUMSTANCES'>} calculate */
 export function agePensionTool(kit, calculate) {
-  const { tool, text, choice, record, camel, CALCULATORS } = kit;
-  const boolean = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('boolean'), description });
+  const { tool, text, choice, record, camel, CALCULATORS, flag: boolean } = kit;
   return tool({
     name: 'calculate_age_pension',
     title: 'Age pension calculator',

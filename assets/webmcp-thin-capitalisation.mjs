@@ -19,11 +19,10 @@ const AMOUNTS = [['averageAustralianAssets', 'average_australian_assets'], ['ave
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'thinCapitalisation' | 'THIN_CAPITALISATION_YEARS'>} calculate */
 export function thinCapitalisationTool(kit, calculate) {
-  const { text, choice, record, tool, CALCULATORS } = kit;
+  const { text, choice, record, tool, CALCULATORS, flag: fact } = kit;
   const years = calculate.THIN_CAPITALISATION_YEARS;
   const amount = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
   const signed = (/** @type {string} */ what) => text('signedTrillionCost', `${what} in AUD, negative allowed.`);
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const fixedOrGroup = 'Fixed ratio and group ratio tests only, required there';
   const optional = 'Fixed ratio and group ratio tests only, optional';
   const groupOnly = 'Group ratio test only, required there';

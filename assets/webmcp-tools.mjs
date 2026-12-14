@@ -1051,6 +1051,9 @@ const NOVATED_LEASE_DESCRIPTION = 'A novated car lease in AUD for one year again
   + 'taken less the employer\'s GST credit. It does not compute lease payments, the residual, the operating cost method '
   + `or other income. Sources on ${INDIVIDUAL}novated-lease/.`;
 
+/** A true or false input. @param {string} description */
+const flag = (description) => ({ type: /** @type {const} */ ('boolean'), description });
+
 /** The fact names an agent passes, in camel case, by the command's names. @param {string} key */
 const camel = (key) => key.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
 
@@ -1060,10 +1063,10 @@ const camel = (key) => key.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpper
  *   text: typeof text, choice: typeof choice, whole: typeof whole, record: typeof record,
  *   tool: typeof tool, dollars: typeof dollars, dollarsOnly: typeof dollarsOnly,
  *   centsText: typeof centsText, borrowingLoanText: typeof borrowingLoanText, CALCULATORS: string, INDIVIDUAL: string, INCOME_TEST_INPUTS: typeof INCOME_TEST_INPUTS,
- *   camel: typeof camel
+ *   camel: typeof camel, flag: typeof flag
  * }} ToolKit
  */
-const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, centsText, borrowingLoanText, CALCULATORS, INDIVIDUAL, INCOME_TEST_INPUTS, camel };
+const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, centsText, borrowingLoanText, CALCULATORS, INDIVIDUAL, INCOME_TEST_INPUTS, camel, flag };
 
 /**
  * WebMCP descriptors for the 12 individual tax calculators wired through assets/individual-tax-results.mjs,

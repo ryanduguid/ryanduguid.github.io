@@ -10,8 +10,7 @@
 /** @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'jobseekerPayment' | 'JOBSEEKER_YEARS' | 'JOBSEEKER_FACTS' | 'JOBSEEKER_SITUATIONS' | 'JOBSEEKER_PARTNERS'>} calculate */
 export function jobseekerPaymentTool(kit, calculate) {
-  const { tool, text, choice, record, camel, CALCULATORS } = kit;
-  const boolean = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('boolean'), description });
+  const { tool, text, choice, record, camel, CALCULATORS, flag: boolean } = kit;
   return tool({
     name: 'calculate_jobseeker_payment',
     title: 'JobSeeker payment calculator',
