@@ -21,7 +21,6 @@ const OUT_OF_SCOPE = /** @type {const} */ ([
   ['segregated_or_pension_asset_interest', "a partner's interest that is a segregated exempt asset or segregated current pension asset takes no loss deduction", 's 92(2A) ITAA 1936'],
   ['partner_salaries_or_interest', "salary or interest allocated to partners changes each partner's individual interest and is not modelled", 's 92 ITAA 1936'],
 ]);
-export const PARTNERSHIP_OUT_OF_SCOPE = OUT_OF_SCOPE.map(([key, what]) => /** @type {const} */ ([key, what]));
 
 const STEPS = [
   'The partnership lodges a return but is not liable to tax on its income (s 91).',
@@ -37,7 +36,7 @@ const HUNDRED = d('100');
 /** A refusal as the command words one. @param {string} reason @param {string} provision */
 export const refusal = (reason, provision) => `refused: ${reason} (${provision})`;
 /** @param {string} message */
-const fail = (message) => Object.assign(new Error(message), { code: 'refused' });
+export const fail = (message) => Object.assign(new Error(message), { code: 'refused' });
 
 /** @param {Record<string, unknown>} v @param {string} key */
 const absent = (v, key) => v[key] === undefined || v[key] === null; // eslint-disable-line security/detect-object-injection -- the key is a literal from this module's own call sites

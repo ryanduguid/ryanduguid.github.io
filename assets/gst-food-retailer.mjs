@@ -144,7 +144,6 @@ function money(dec, message = AMOUNT) {
     || dec.coefficient * TEN ** BigInt(2 + dec.exponent) > 10n ** 14n) refuse('input.amount_invalid', message);
   return { neg: dec.negative, c: dec.coefficient, e: dec.exponent };
 }
-/** An optional input as the command passed it: a decimal string parsed, else its raw value. */
 /** @typedef {import('./aa-command.mjs').Field} Field */
 /** @param {Field} f */
 const fieldMoney = (f) => money(f.dec);
@@ -374,7 +373,7 @@ const share = (a, b, c) => div(mul(a, b), c);
 /** @param {Given} given @param {string[]} allowed */
 function role(given, allowed) {
   const value = given.need('stock_role').value;
-  if (typeof value === 'string' && ['converter', 'reseller'].includes(value) && allowed.includes(value)) return value;
+  if (typeof value === 'string' && allowed.includes(value)) return value;
   return refuse('gst_food_retailer_sam.stock_role_invalid', `stock_role must be ${allowed.join(' or ')} for method ${given.method} (F2017L01274 s 6(1) and s 8: the stock purchases methods are for resellers only).`);
 }
 /** @param {Given} given */

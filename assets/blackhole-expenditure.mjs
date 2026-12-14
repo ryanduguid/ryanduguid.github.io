@@ -317,7 +317,7 @@ export const BLACKHOLE_PAGE_ITEMS = 2;
 const BUSINESS_WORDS = /** @type {Record<string, string>} */ ({ current: 'your business', former: 'a former business',
   proposed: 'a proposed business', wind_up: 'winding up a company, partnership or trust' });
 
-/** Moves a decimal point in digit text: `shift(text, -2)` divides by 100. @param {string} whole @param {string} part @param {number} by */
+/** Moves a decimal point in digit text: `shift(whole, part, -2)` divides by 100. @param {string} whole @param {string} part @param {number} by */
 function shift(whole, part, by) {
   const all = `${whole}${part}`;
   const at = whole.length + by;

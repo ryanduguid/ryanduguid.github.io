@@ -8,7 +8,7 @@
 // context (withholding-decimal.mjs). Thresholds and maximum rates are DSS Social Security Guide 5.1.7.10 and 5.2.6.10
 // and Services Australia's rent assistance pages and guide, read 2 December 2026.
 
-import { field, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { field, longDay as rentAssistanceDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { cents, cmp, dec, div, int, max, mul, q, sub } from './withholding-decimal.mjs';
 
 export const RENT_ASSISTANCE_YEARS = ['2026-27'];
@@ -130,9 +130,7 @@ export function rentAssistanceFormInput(value) {
     facts, year: RENT_ASSISTANCE_YEARS[0], scope_confirmed: true };
 }
 
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-export const rentAssistanceDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
+export { rentAssistanceDay };
 
 /** How the page writes the input. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function rentAssistanceInputsText(x, aud) {

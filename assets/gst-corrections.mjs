@@ -9,7 +9,7 @@
 // Regulations 2019 compilation 5 (F2025C01015) reg 29-80.01 and the Taxation Administration Act 1953 Sch 1
 // s 155-35, all on 24 November 2026 and reread on 29 November 2026.
 
-import { dateArg, field, flag, formatDay, money, monthsEnd, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, formatDay, longDay as day, money, monthsEnd, readFields, refuse, scope } from './aa-command.mjs';
 
 export const GST_CORRECTION_YEARS = ['2024-25', '2025-26', '2026-27'];
 
@@ -177,9 +177,6 @@ export function gstCorrection(worksheet, input) {
 
 /** The conditions not met, in words. @param {string[]} ids */
 const unmet = (ids) => (ids.length ? ids.map((id) => id.replaceAll('_', ' ')).join('; ') : 'None');
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function gstCorrectionsFormInput(value) {

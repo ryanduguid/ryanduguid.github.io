@@ -8,7 +8,7 @@
 // compilation 32 (C2026C00149) ss 25-5 and 31-10 and the WET Regulations 2019 (F2019L01154) Division 25, read on
 // 24 November 2026 and reread on 29 November 2026. The External Territory route (s 168-5(1A)) is not worked.
 
-import { dateArg, field, flag, money, parseDecimal, parseDate, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { dateArg, field, flag, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
 export const TOURIST_REFUND_YEARS = ['2025-26', '2026-27'];
 /** The GST Regulations compilation read starts on this day. */
@@ -230,9 +230,6 @@ export function touristRefundAmounts(call) {
 const FORM_ITEMS = [1, 2, 3];
 /** The conditions not met, in words. @param {string[]} ids */
 const unmet = (ids) => (ids.length ? ids.map((id) => id.replaceAll('_', ' ')).join('; ') : 'None');
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
 /** The financial year holding a YYYY-MM-DD day; the first year read for any other text, so its date refusal shows.
  * @param {string} iso */

@@ -9,7 +9,7 @@
 // read them; on 2 December 2026 the Direction was unamended, so the page takes any day from 1 October 2025 to 30 June
 // 2027 within the financial year and states that check instead.
 
-import { field, money, parseDate, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { field, longDay as day, money, parseDate, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
 export const HOME_GUARANTEE_YEARS = ['2025-26', '2026-27'];
 export const HOME_GUARANTEE_STREAMS = /** @type {const} */ (['first_home', 'family_home']);
@@ -188,9 +188,6 @@ export function homeGuarantee(call) {
 }
 
 const STREAMS = { first_home: 'First Home Guarantee', family_home: 'Family Home Guarantee' };
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function homeGuaranteeFormInput(value) {

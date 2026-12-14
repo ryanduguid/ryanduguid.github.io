@@ -74,8 +74,6 @@ export function parcelsInput(value) {
 }
 
 /** @param {string} text */
-const amount = (text) => Number(text);
-/** @param {string} text */
 const wholeAud = (text) => `$${Math.trunc(Number(text)).toLocaleString('en-AU')}`;
 
 /** The result the page shows. @param {(name: string) => string} value @param {(amount: number) => string} aud */
@@ -91,11 +89,11 @@ export function cgtParcelsResult(value, aud) {
   const a = new Map(Object.entries(r.amounts));
   /** Every amount named here is in the command's result. @param {string} key */
   const got = (key) => /** @type {string} */ (a.get(key));
-  const money = (/** @type {string} */ key) => aud(amount(got(key)));
+  const money = (/** @type {string} */ key) => aud(Number(got(key)));
   /** @type {[string, string][]} */
   const rows = r.matches.map((m) => [`Sale ${m.disposal} of ${m.units} ${m.security} from parcel ${m.parcel} (bought ${m.acquired})`,
-    `${m.counted ? '' : `Sold in ${m.income_year}, outside the year: `}proceeds ${aud(amount(m.capital_proceeds))}, cost base `
-    + `${aud(amount(m.cost_base))}, ${m.capital_loss === '0.00' ? `gain ${aud(amount(m.capital_gain))}` : `loss ${aud(amount(m.capital_loss))}`}`
+    `${m.counted ? '' : `Sold in ${m.income_year}, outside the year: `}proceeds ${aud(Number(m.capital_proceeds))}, cost base `
+    + `${aud(Number(m.cost_base))}, ${m.capital_loss === '0.00' ? `gain ${aud(Number(m.capital_gain))}` : `loss ${aud(Number(m.capital_loss))}`}`
     + `${m.discount && m.counted ? (m.discount.startsWith('discount') ? ', a discount capital gain' : ', no discount') : ''}`]);
   rows.push(['Total current year capital gains (label H)', money('total_capital_gains')], ['Capital losses', money('capital_losses')]);
   const none = r.rates.discount_numerator === '0';
@@ -106,7 +104,7 @@ export function cgtParcelsResult(value, aud) {
   if (got('net_capital_losses_carried_forward') !== '0.00') {
     rows.push(['Net capital losses carried forward (label V), whole dollars', wholeAud(got('net_capital_losses_carried_forward'))]);
   }
-  for (const h of r.holdings) rows.push([`Still held: parcel ${h.parcel}, ${h.units} ${h.security}`, `cost base ${aud(amount(h.cost_base))}`]);
+  for (const h of r.holdings) rows.push([`Still held: parcel ${h.parcel}, ${h.units} ${h.security}`, `cost base ${aud(Number(h.cost_base))}`]);
   const inputs = `${input.parcels.length} parcel${input.parcels.length === 1 ? '' : 's'} and ${input.disposals.length} sale`
     + `${input.disposals.length === 1 ? '' : 's'}, matched ${input.identification === 'selected' ? 'as selected' : 'first in, first out'}, for ${r.period}`;
   return { inputs, rows, principal, note: 'Each parcel is a separate CGT asset; costs and proceeds are shared between units in proportion, '

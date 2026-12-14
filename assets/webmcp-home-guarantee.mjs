@@ -7,9 +7,6 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-/** @param {string} key */
-const camel = (key) => key.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
-
 /**
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'homeGuarantee' | 'HOME_GUARANTEE_YEARS' | 'HOME_GUARANTEE_STREAMS'
@@ -17,7 +14,7 @@ const camel = (key) => key.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpper
  *   | 'HOME_GUARANTEE_LOAN_FACTS'>} calculate
  */
 export function homeGuaranteeTool(kit, calculate) {
-  const { tool, text, choice, whole, record, CALCULATORS } = kit;
+  const { tool, text, choice, whole, record, camel, CALCULATORS } = kit;
   const years = calculate.HOME_GUARANTEE_YEARS;
   const sharedKeys = new Set([...calculate.HOME_GUARANTEE_LOAN_FACTS.map(([k]) => String(k)), 'adult_citizen_or_resident']);
   const firstOnly = calculate.HOME_GUARANTEE_FIRST_FACTS.filter(([k]) => !sharedKeys.has(k));

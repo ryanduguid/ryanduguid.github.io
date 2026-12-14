@@ -4,6 +4,7 @@
 // The food retailer calculator page: the form's fields read as the `gst-food-retailer-sam` command's call, the inputs
 // as the page writes them, and the result shown. The engine is assets/gst-food-retailer.mjs.
 
+import { longDay } from './aa-command.mjs';
 import { gstFoodConditions, gstFoodRetailer } from './gst-food-retailer.mjs';
 
 const METHOD_WORDS = { business_norms: 'business norms', stock_purchases_every_period: 'stock purchases, every tax period',
@@ -13,9 +14,6 @@ const METHOD_WORDS = { business_norms: 'business norms', stock_purchases_every_p
   restaurant_purchases_snapshot: 'purchases snapshot' };
 const STEP_WORDS = { gst_free_sales: 'GST-free sales', other_sales: 'Other sales', gst_free_purchases: 'GST-free purchases',
   other_purchases: 'Other purchases', trading_stock_input_tax_credits: 'Trading stock input tax credits' };
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const longDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 /** @param {string} key */
 const words = (key) => key.replaceAll('_', ' ').replace(/\b(gst|sam|pbs|otc)\b/g, (s) => s.toUpperCase()).replaceAll('GST free', 'GST-free')
   .replace('section 7 3', 'section 7(3)').replace('5 percent', '5%');

@@ -9,9 +9,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'touristRefund' | 'TOURIST_REFUND_YEARS'>} calculate */
 export function touristRefundTool(kit, calculate) {
-  const { tool, text, choice, record, whole, CALCULATORS } = kit;
+  const { tool, text, choice, record, whole, CALCULATORS, flag: fact } = kit;
   const years = calculate.TOURIST_REFUND_YEARS;
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const item = record({
     date: text('date', 'Day bought, YYYY-MM-DD, on or before the departure.'),
     goods: choice(['general', 'wine', 'other_alcohol', 'tobacco'], 'Kind of goods.'),

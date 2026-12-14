@@ -6,22 +6,12 @@
 // string too long or unreadable; then scope and the year), the amounts, flags and dates they take, and
 // Python's half up rendering of an amount to cents.
 
+import { stripSpace } from './gst-adjustments.mjs';
+
 /** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
 export function refuse(code, message) {
   throw Object.assign(new Error(message), { code });
 }
-
-/** Python's whitespace, which the commands strip from a decimal before reading it. */
-const SPACE = /[\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/; // eslint-disable-line no-control-regex -- Python's whitespace includes U+001C to U+001F
-
-/** @param {string} text */
-const stripSpace = (text) => {
-  let start = 0;
-  let end = text.length;
-  while (start < end && SPACE.test(text.charAt(start))) start += 1;
-  while (end > start && SPACE.test(text.charAt(end - 1))) end -= 1;
-  return text.slice(start, end);
-};
 
 /**
  * A decimal as Python's Decimal holds it: a sign, a coefficient and an exponent, or a non-finite value.
@@ -131,11 +121,14 @@ export function dateArg(value, name) {
   return day;
 }
 
+const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** A YYYY-MM-DD date in words, such as 1 July 2026. @param {string} iso */
+export const longDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 /** A day number as YYYY-MM-DD. @param {number} day */
 export const formatDay = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
 
 /** @param {number} day @returns {[number, number, number]} */
-const civil = (day) => {
+export const civil = (day) => {
   const date = new Date(day * 86400000);
   return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
 };

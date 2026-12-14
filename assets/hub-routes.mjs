@@ -42,8 +42,6 @@ const calcForm = document.getElementById('calc-filter');
 const calcInput = calcForm?.querySelector('#calc-search');
 const calcCount = calcForm?.querySelector('#calc-count');
 if (calcForm && calcInput && calcCount) {
-  const input = calcInput;
-  const count = calcCount;
   const lists = [...document.querySelectorAll('.calculator-list')];
   const categoryLinks = [...document.querySelectorAll('.calc-category-bar a')];
   const categories = categoryLinks[0]?.closest('details');
@@ -63,7 +61,7 @@ if (calcForm && calcInput && calcCount) {
       : `No calculators match. Clear the search to show all ${items.length}.`;
   let timer;
   const filter = () => {
-    const words = normalise(input.value).split(' ').filter(Boolean);
+    const words = normalise(calcInput.value).split(' ').filter(Boolean);
     for (const item of items) item.hidden = !words.every(word => haystack.get(item).includes(word));
     for (const list of lists) {
       const empty = !list.querySelector(':scope > li:not([hidden])');
@@ -77,21 +75,21 @@ if (calcForm && calcInput && calcCount) {
       summary.textContent = shown === items.length ? allCategories : 'Browse matching categories';
     }
     clearTimeout(timer);
-    timer = setTimeout(() => { count.textContent = describe(shown); }, 180);
+    timer = setTimeout(() => { calcCount.textContent = describe(shown); }, 180);
   };
   // Keep the directory search and position on this history entry. No calculator inputs
   // or search terms go into a URL, a cookie or shared browser storage.
   const remember = calculatorScroll => {
     try {
-      history.replaceState({ ...history.state, calculatorSearch: input.value, calculatorScroll }, '');
+      history.replaceState({ ...history.state, calculatorSearch: calcInput.value, calculatorScroll }, '');
     } catch { /* Filtering also works when history updates are unavailable. */ }
   };
   const restore = () => {
-    if (typeof history.state?.calculatorSearch === 'string') input.value = history.state.calculatorSearch;
+    if (typeof history.state?.calculatorSearch === 'string') calcInput.value = history.state.calculatorSearch;
     else remember();
     filter();
   };
-  input.addEventListener('input', () => {
+  calcInput.addEventListener('input', () => {
     filter();
     remember();
   });
@@ -105,7 +103,7 @@ if (calcForm && calcInput && calcCount) {
   // Same-page category links keep their own scroll targets.
   window.addEventListener('popstate', () => setTimeout(restore, 0));
   calcForm.addEventListener('submit', event => event.preventDefault());
-  count.textContent = describe(items.length);
+  calcCount.textContent = describe(items.length);
   restore();
   calcForm.hidden = false;
 }

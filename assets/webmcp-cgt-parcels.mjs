@@ -6,8 +6,8 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-/** @param {ToolKit} kit */
-function schema(kit) {
+/** @param {ToolKit} kit @param {BusinessCalculators['cgtParcels']} cgtParcels */
+export function cgtParcelsTool(kit, cgtParcels) {
   const { text, choice, record } = kit;
   const units = text('quantity', 'Number of shares or units, above 0, at most 4 decimal places.');
   const name = { type: /** @type {const} */ ('string'), description: 'A name for the parcel, used once.' };
@@ -26,22 +26,6 @@ function schema(kit) {
     capital_proceeds: text('cost', 'Sale proceeds in AUD.'), incidental_costs: text('cost', 'Brokerage and other selling costs in AUD.'),
     parcels: { type: 'array', maxItems: 1000, items: pick, description: 'With selected identification only: the parcels and units sold.' },
   }, ['security', 'date', 'units', 'capital_proceeds', 'incidental_costs']);
-  return record({
-    entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'], 'Who made the sales; individual means an Australian resident individual.'),
-    identification: choice(['first_in_first_out', 'selected'], 'Earliest parcels first, or the parcels the taxpayer selects.'),
-    parcels: { type: 'array', maxItems: 1000, items: parcel, description: 'Each parcel acquired, 1 to 1000.' },
-    disposals: { type: 'array', maxItems: 1000, items: disposal, description: 'Each sale, 1 to 1000.' },
-    other_discount_capital_gains: text('cost', 'Other discount capital gains this year in AUD; 0 for a company.'),
-    other_capital_gains: text('cost', 'Other capital gains this year that are not discount capital gains in AUD.'),
-    other_capital_losses: text('cost', 'Other capital losses this year in AUD.'),
-    prior_net_capital_losses: text('cost', 'Net capital losses from earlier years in AUD.'),
-    year: choice(['2025-26', '2026-27'], 'Income year of the sales.'),
-  }, ['entity', 'identification', 'parcels', 'disposals', 'other_discount_capital_gains', 'other_capital_gains',
-    'other_capital_losses', 'prior_net_capital_losses', 'year']);
-}
-
-/** @param {ToolKit} kit @param {BusinessCalculators['cgtParcels']} cgtParcels */
-export function cgtParcelsTool(kit, cgtParcels) {
   return kit.tool({
     name: 'calculate_cgt_share_parcels',
     title: 'CGT on share and unit parcels',
@@ -51,7 +35,18 @@ export function cgtParcelsTool(kit, cgtParcels) {
       + 'forward under s 102-5, and the parcels still held, for 2025-26 and 2026-27. Refuses parcels bought at or before 21 '
       + 'September 1999 (indexation or pre-CGT), and does not apply Division 152 concessions, roll-overs or cost base adjustments. '
       + 'An individual is an Australian resident: it does not cover foreign or temporary residents, whose discount is reduced or nil for assets acquired after 8 May 2012.',
-    inputSchema: schema(kit),
+    inputSchema: record({
+      entity: choice(['individual', 'trust', 'complying_superannuation_entity', 'company'], 'Who made the sales; individual means an Australian resident individual.'),
+      identification: choice(['first_in_first_out', 'selected'], 'Earliest parcels first, or the parcels the taxpayer selects.'),
+      parcels: { type: 'array', maxItems: 1000, items: parcel, description: 'Each parcel acquired, 1 to 1000.' },
+      disposals: { type: 'array', maxItems: 1000, items: disposal, description: 'Each sale, 1 to 1000.' },
+      other_discount_capital_gains: text('cost', 'Other discount capital gains this year in AUD; 0 for a company.'),
+      other_capital_gains: text('cost', 'Other capital gains this year that are not discount capital gains in AUD.'),
+      other_capital_losses: text('cost', 'Other capital losses this year in AUD.'),
+      prior_net_capital_losses: text('cost', 'Net capital losses from earlier years in AUD.'),
+      year: choice(['2025-26', '2026-27'], 'Income year of the sales.'),
+    }, ['entity', 'identification', 'parcels', 'disposals', 'other_discount_capital_gains', 'other_capital_gains',
+      'other_capital_losses', 'prior_net_capital_losses', 'year']),
     run: (input) => ({ ...cgtParcels({ ...input, scope_confirmed: true }), currency: 'AUD',
       source: `${kit.CALCULATORS}cgt/#cgt-parcels` }),
   });

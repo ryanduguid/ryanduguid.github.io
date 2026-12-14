@@ -280,7 +280,7 @@ function rentalSubSchemas(kit) {
  * @param {Pick<BusinessCalculators, 'rentalProperty' | 'RENTAL_YEARS'>} calculate
  */
 export function rentalPropertyTool(kit, calculate) {
-  const { text, choice, whole, record, tool, dollars, centsText, CALCULATORS } = kit;
+  const { text, choice, whole, record, tool, dollars, borrowingLoanText, CALCULATORS } = kit;
   const { expenseSchema, loanSchema, borrowingLoanSchema, worksSchema, assetSchema } = rentalSubSchemas(kit);
   return tool({
     name: 'calculate_rental_property',
@@ -336,14 +336,7 @@ export function rentalPropertyTool(kit, calculate) {
         depreciatingAssets: r.assets.map((a) => ({
           declineInValue: dollars(a.decline), acquired: a.acquired, reasonNil: a.why, deduction: dollars(a.deduction),
         })),
-        borrowingLoans: r.borrowingLoans.map((l) => ({
-          loan: l.loan, periodTo: l.to, periodBasis: l.basis, spread: l.spread, totalDeduction: centsText(l.total),
-          years: l.rows.map((row) => ({
-            incomeYear: row.income_year, remaining: centsText(row.remaining), daysInYear: row.days, daysLeft: row.left,
-            maximum: centsText(row.maximum), deduction: centsText(row.deduction), section26_155: row.section_26_155,
-            projected: row.projected,
-          })),
-        })),
+        borrowingLoans: r.borrowingLoans.map(borrowingLoanText),
         currency: 'AUD',
         source: `${CALCULATORS}rental-property/`,
       };

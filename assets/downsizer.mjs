@@ -8,6 +8,7 @@
 // contract entered into on or after 1 July 2018 (Act No. 132 of 2017 Sch 2 item 4), a contribution within
 // 90 days after the change of ownership (s 292-102(1)(g)) and the lesser of the 2 limits of s 292-102(3).
 // The other criteria are the user's statement. Amounts are integer cents.
+import { flag, refuse } from './aa-command.mjs';
 import { decimalParts } from './money.mjs';
 
 /** The inputs, all given or none, in the order the command reads them. */
@@ -18,11 +19,6 @@ const AMOUNTS = new Set(['downsizer_contribution', 'downsizer_capital_proceeds',
 /** s 292-102(3)(a): $300,000 for each person, in cents. */
 const PERSON_LIMIT = 30000000n;
 const DAY = 86400000;
-
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 /** Whether any downsizer input is given. @param {Record<string, unknown>} given */
 export const downsizerGiven = (given) => DOWNSIZER_INPUTS.some((key) => Object.hasOwn(given, key));
@@ -66,11 +62,6 @@ function dayNumber(value, name) {
   return time / DAY;
 }
 
-/** @param {unknown} value @param {string} name */
-function flag(value, name) {
-  if (typeof value !== 'boolean') refuse('input.flag_invalid', `${name} must be a boolean.`);
-  return value;
-}
 
 /** The days from the change of ownership to the contribution, and the contract day, checked.
  * @param {Record<string, unknown>} given @param {string} year */

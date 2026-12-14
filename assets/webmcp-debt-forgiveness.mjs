@@ -31,9 +31,8 @@ const describe = (years) => `For one debtor's commercial debts forgiven in one i
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'debtForgiveness' | 'DEBT_FORGIVENESS_YEARS'>} calculate */
 export function debtForgivenessTool(kit, calculate) {
-  const { tool, text, choice, record, whole, CALCULATORS } = kit;
+  const { tool, text, choice, record, whole, CALCULATORS, flag: fact } = kit;
   const years = calculate.DEBT_FORGIVENESS_YEARS;
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const label = { type: /** @type {const} */ ('string'), minLength: 1, maxLength: 80, description: 'Description.' };
   const aud = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD.`);
   const list = (/** @type {Schema} */ item, /** @type {string} */ what) => ({ type: /** @type {const} */ ('array'), maxItems: 200, items: item,

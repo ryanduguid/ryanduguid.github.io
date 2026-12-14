@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { number, cents, ratioCents } from './money.mjs';
-import { FREQUENCIES, financeSchedule, interestByIncomeYear, periodsAfter, presentValue } from './finance-schedule.mjs';
+import { FREQUENCIES, financeSchedule, interestByIncomeYear, longDate, periodsAfter, presentValue, shortDate, yearStarting } from './finance-schedule.mjs';
 import { parseLife, schedule as declineInValue } from './depreciation-rates.mjs';
 
 // A lessee's lease under AASB 16 Leases (compiled standard F2024C00049, compilation 8 of
@@ -40,11 +40,6 @@ const DAY = 86400000;
 const dayOf = (iso) => Date.parse(`${iso}T00:00:00Z`) / DAY;
 /** @param {number} day */
 const isoDay = (day) => new Date(day * DAY).toISOString().slice(0, 10);
-/** The calendar year in which the income year holding `day` starts. @param {number} day */
-const yearStarting = (day) => {
-  const date = new Date(day * DAY);
-  return date.getUTCFullYear() - (date.getUTCMonth() < 6 ? 1 : 0);
-};
 /** '2026-27' for the income year starting 1 July 2026. @param {number} first */
 const yearLabel = (first) => `${first}-${String((first + 1) % 100).padStart(2, '0')}`;
 /** @param {bigint} value */
@@ -285,10 +280,6 @@ export function leaseComparison(terms, purchase) {
     hpPayment: hp.payment, lastYear: yearLabel(lastYear) };
 }
 
-/** A date as the tables write it: '1 Aug 2026'. @param {string} iso */
-const shortDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-/** A date as a sentence writes it: '1 August 2026'. @param {string} iso */
-const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const GST_CASES = { credit: 'GST charged and claimed in full', 'no-credit': 'GST charged and not claimed', none: 'no GST charged' };
 const OPTIONS = /** @type {const} */ ([['lease', 'Lease'], ['hirePurchase', 'Hire purchase'], ['buy', 'Buying outright']]);
 /** The lease form's amounts that are left out of its inputs sentence when nil, and how each reads. */

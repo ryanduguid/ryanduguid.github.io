@@ -22,9 +22,6 @@ function fail(message) {
   throw new Error(message);
 }
 
-
-/** @typedef {{c: bigint, e: number} | null} Exact A finite decimal, coefficient times 10 to the exponent; null when not finite. */
-
 /** Python's Decimal of a string, finite or not. @param {string} text
  * @returns {{c: bigint, e: number, negative: boolean, digits: number} | null | undefined} undefined when unreadable */
 function parse(text) {
@@ -58,7 +55,7 @@ function decimal(v, key) {
   const x = parse(t);
   if (x === undefined) fail(`${key}: not a decimal amount`);
   if (x !== null) {
-    const adjusted = x.e + /** @type {{digits: number}} */ (/** @type {unknown} */ (x)).digits - 1;
+    const adjusted = x.e + x.digits - 1;
     if (Math.abs(x.e) > 10000 || Math.abs(adjusted) > 10000) fail(`${key}: decimal exponent or adjusted exponent exceeds 10000`);
   }
   return x;
@@ -170,9 +167,6 @@ const OUT_OF_SCOPE = /** @type {const} */ ([
   ['shipping_exempt_income', 'net exempt income relating to shipping exempt income is partly disregarded', 'ss 36-10(5), 36-17(4A) ITAA 1997'],
 ]);
 
-/** The stated outcome of the loss tests, as ss 165-10 and 165-15 leave it. */
-export const LOSS_TESTS = /** @type {const} */ (['continuity_of_ownership', 'same_business', 'similar_business', 'failed', 'part_year']);
-
 /** @param {unknown} raw @param {number} fy */
 function loss(raw, fy) {
   const e = object(raw);
@@ -233,8 +227,6 @@ const PERMANENT = /** @type {const} */ ([['corporate_tax_entity_throughout', 's 
   ['no_transferred_losses', 's 160-25(1)(a), (2)'], ['no_excess_franking_offset_losses', 's 160-25(1)(b)'], ['no_integrity_scheme', 's 160-30']]);
 /** The conditions each version of Division 160 asks to be stated true, by claim year. */
 export const CARRY_BACK_CONDITIONS = { temporary: TEMPORARY.map(([key]) => key), permanent: PERMANENT.map(([key]) => key) };
-/** Claim years with a loss carry back tax offset, as income years ending 30 June. */
-export const CARRY_BACK_YEARS = [2021, 2022, 2023, 2027];
 
 /** The loss carried from each loss year to each earlier year, inside the years the claim year's rules allow.
  * @param {Record<string, unknown>} lcb @param {number} fy @param {boolean} permanent */
