@@ -525,37 +525,22 @@ fn seo_core_check_seo_and_llms_full_cover_remaining_branches() {
         "index.html",
         r##"<!doctype html><html><head><title>Short</title></head><body><main><a href="/linked/">L</a><a href="/about/index.html">A</a><a href="mailto:x@example.com">M</a><a href="#top">T</a></main></body></html>"##,
     );
-    write(
-        root,
-        "linked/index.html",
-        "<!doctype html><html><head><title>Linked</title></head><body><main><h1>Linked</h1></main></body></html>",
-    );
-    write(
-        root,
-        "orphan/index.html",
-        "<!doctype html><html><head><title>Orphan</title></head><body><main><h1>Orphan</h1></main></body></html>",
-    );
-    write(
-        root,
-        "about/index.html",
-        "<!doctype html><html><head><title>About</title></head><body><main><h1>About</h1></main></body></html>",
-    );
-    write(
-        root,
-        contracts::MCP_REL,
-        "<!doctype html><html><head><title>MCP</title></head><body><main><h1>MCP</h1></main></body></html>",
-    );
-    write(
-        root,
-        contracts::EVIDENCE_REL,
-        "<!doctype html><html><head><title>Evidence</title></head><body><main><h1>Evidence</h1></main></body></html>",
-    );
-    for ex in &contracts::WORKED_EXAMPLES {
+    let page = |rel: &str, title: &str| {
         write(
             root,
-            ex.rel,
-            "<!doctype html><html><head><title>Ex</title></head><body><main><h1>Ex</h1></main></body></html>",
+            rel,
+            &format!(
+                "<!doctype html><html><head><title>{title}</title></head><body><main><h1>{title}</h1></main></body></html>"
+            ),
         );
+    };
+    page("linked/index.html", "Linked");
+    page("orphan/index.html", "Orphan");
+    page("about/index.html", "About");
+    page(contracts::MCP_REL, "MCP");
+    page(contracts::EVIDENCE_REL, "Evidence");
+    for ex in &contracts::WORKED_EXAMPLES {
+        page(ex.rel, "Ex");
     }
     write(root, contracts::AI_ROBOTS_LIST_REL, "{}");
     write(root, "robots.txt", "User-agent: *\nAllow: /\n");
