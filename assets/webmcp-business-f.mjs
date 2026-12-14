@@ -1,9 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort F (the 4 calculators added on 26 November 2026):
-// SMSF tax, trading stock, prepayments and alcohol excise, with consolidation eliminations, thin capitalisation and
-// commercial debt forgiveness (30 November 2026), and CGT roll-overs and the book-to-tax reconciliation (1 December 2026). Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort F. Imported by assets/webmcp-tools.mjs.
 
 import { cgtRolloverTool } from './webmcp-cgt-rollover.mjs';
 import { bookToTaxTool } from './webmcp-book-to-tax.mjs';

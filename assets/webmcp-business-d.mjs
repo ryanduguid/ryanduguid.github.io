@@ -1,10 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort D (the final 11 calculators):
-// business days, Division 296 tax and redundancy/ETP withholding here, plus the 6 FBT
-// tools from webmcp-business-d-fbt.mjs and webmcp-business-d-fbt2.mjs and land tax and
-// transfer duty from webmcp-business-d-property.mjs. Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort D. Imported by assets/webmcp-tools.mjs.
 
 import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 import {

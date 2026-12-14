@@ -1,10 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort E (the 3 calculators
-// added on 24 November 2026: R&D tax offset, GST adjustments and deferred tax;
-// and trust streaming, added on 26 November 2026; AASB 15 deferred revenue and AASB 136 impairment test, 30 November 2026).
-// Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort E. Imported by assets/webmcp-tools.mjs.
 
 import { agePensionTool } from './webmcp-age-pension.mjs';
 import { deferredRevenueTool } from './webmcp-deferred-revenue.mjs';

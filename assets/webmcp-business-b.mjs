@@ -1,12 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (12 calculators):
-// 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
-// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping,
-// annual payroll tax reconciliation, monthly payroll tax,
-// salary against dividends, SGC and Payday Super, and staff cost.
-// Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort B. Imported by assets/webmcp-tools.mjs.
 
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
@@ -329,20 +324,9 @@ export function div7aScheduleTool(kit, div7aSchedule) {
  * @param {(value: number) => string} dollars
  */
 function formatFhogTransferDuty(place, home, contractDate, value, dutyFrom, firstHomeDuty, dollars) {
-  if (home === 'built') {
-    return {
-      computed: false,
-      reason: 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.',
-      firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null,
-    };
-  }
-  if (contractDate < dutyFrom) {
-    return {
-      computed: false,
-      reason: `Transfer duty rates cover contracts from ${dutyFrom}.`,
-      firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null,
-    };
-  }
+  const reason = home === 'built' ? 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.'
+    : contractDate < dutyFrom ? `Transfer duty rates cover contracts from ${dutyFrom}.` : null;
+  if (reason !== null) return { computed: false, reason, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
   const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
   const f = firstHomeDuty(String(value), scale, place, home === 'bought' ? 'new' : 'established');
   return {
