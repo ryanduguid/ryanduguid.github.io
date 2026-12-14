@@ -56,7 +56,8 @@ const nearest = (numerator, denominator) => Math.floor((2 * numerator + denomina
 /**
  * @typedef {{payday: string, grossSalary: string, superEarnings: string}} DatedPay
  * @typedef {{year: string, residency: string, salary: string, period: string, includesSuper: boolean,
- *   sacrifice: string, studyLoan: boolean, hospitalCover: boolean, datedPay?: DatedPay[]}} Pay
+ *   sacrifice: string, studyLoan: boolean, hospitalCover: boolean, datedPay?: DatedPay[],
+ *   payslipWithheld?: string}} Pay
  */
 
 export const MAX_DATED_PAYMENTS = 1000;
@@ -159,12 +160,15 @@ export function takeHomePay(pay) {
   const concessional = superGuarantee + sacrifice;
   const overCap = Math.max(0, concessional - CONCESSIONAL_CAP[pay.year] * 100);
   const taxableContributions = division293(taxable * 100, concessional);
+  const payslip = pay.payslipWithheld !== undefined ? (amountCents(pay.payslipWithheld) || 0) : null;
   let withheld = null;
   if (pay.residency !== 'working-holiday' && pay.period !== 'year') {
     const earnings = nearest(paid, pays);
     const each = withholding(earnings, pay.period, resident ? 2 : 3, pay.studyLoan, pay.year);
+    const payslipCheck = payslip !== null ? { payslipWithheld: payslip / 100,
+      payslipDifference: (payslip - each.total * 100) / 100 } : {};
     withheld = { ...each, earnings: earnings / 100, afterWithholding: (earnings - each.total * 100) / 100,
-      year: each.total * pays, refund: (each.total * pays * 100 - owed) / 100 };
+      year: each.total * pays, refund: (each.total * pays * 100 - owed) / 100, ...payslipCheck };
   }
   return { salary: salary / 100, sacrifice: sacrifice / 100, superGuarantee: superGuarantee / 100,
     concessional: concessional / 100, overCap: overCap / 100, division293: taxableContributions / 100,
