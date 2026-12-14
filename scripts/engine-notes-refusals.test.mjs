@@ -22,15 +22,8 @@ import { aud, formReader, readCalculatorInclude } from './form-fields.mjs';
 
 const FORMS = new Map([
   ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
-  ['residency-days', readFileSync('_includes/calculators/residency-days.html', 'utf8')],
-  ['pension-minimum', readFileSync('_includes/calculators/pension-minimum.html', 'utf8')],
-  ['rental-property', readFileSync('_includes/calculators/rental-property.html', 'utf8')],
-  ['contractor-employee', readFileSync('_includes/calculators/contractor-employee.html', 'utf8')],
-  ['sgc-payday', readFileSync('_includes/calculators/sgc-payday.html', 'utf8')],
-  ['cgt', readFileSync('_includes/calculators/cgt.html', 'utf8')],
-  ['franking-account', readFileSync('_includes/calculators/franking-account.html', 'utf8')],
-  ['luxury-car-tax', readFileSync('_includes/calculators/luxury-car-tax.html', 'utf8')],
-  ['lease', readFileSync('_includes/calculators/lease.html', 'utf8')],
+  ...['residency-days', 'pension-minimum', 'rental-property', 'contractor-employee', 'sgc-payday', 'cgt',
+    'franking-account', 'luxury-car-tax', 'lease'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]),
 ]);
 const page = (name, changes = {}) => formReader(/** @type {string} */ (FORMS.get(name)), changes);
 const rowsOf = (/** @type {{rows: string[][]}} */ r) => new Map(r.rows);
