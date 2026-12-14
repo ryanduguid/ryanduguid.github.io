@@ -10,9 +10,7 @@
 <button type="submit" class="button">Calculate</button></fieldset>
 <p class="field-note" id="insurance-duty-note">Enter the premium the duty is charged on, as the insurer states it. Only the questions for the chosen state or territory are used.</p>
 {% include calculator-example.html inputs="VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01" rows="Premium|$1,000.00;Rate|10%;Insurance duty|$100.00" principal="2" note="Duties Act 2000 (Vic) s 179(1): 10% of the premium" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>New South Wales: Revenue NSW, <a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/insurance-duty/types-of-insurance">Types of insurance</a>, read 24 November 2026 (Duties Act 1997 (NSW) Chapter 8).</li>
 <li>Victoria: sections 3(1) and 179 of the <a href="https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000">Duties Act 2000 (Vic)</a> (authorised version 141), read 24 November 2026.</li>
 <li>Queensland: section 362 of the <a href="https://www.legislation.qld.gov.au/view/html/inforce/current/act-2001-071">Duties Act 2001 (Qld)</a>, read 24 November 2026.</li>
@@ -21,8 +19,7 @@
 <li>Tasmania: section 166 of the <a href="https://www.legislation.tas.gov.au/view/html/inforce/current/act-2001-015">Duties Act 2001 (Tas)</a>, read 24 November 2026.</li>
 <li>ACT: the <a href="https://www.legislation.act.gov.au/a/1999-7/">Duties Act 1999 (ACT)</a> endnotes (chapter 8 omitted from 1 July 2017), read 24 November 2026.</li>
 <li>Northern Territory: Schedule 1 clause 6(3) of the <a href="https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978">Stamp Duty Act 1978 (NT)</a>, read 24 November 2026.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the insurance duty calculator works</h2><p>The calculator works out the duty on one general insurance premium for a contract effected or renewed in 2026-27, at the rate each state’s Act sets for the class you choose. New South Wales charges 9% (Type A) or 5% (Type B), and Type C at 2.5% only for a policy taken out by 31 December 2017; Victoria 10%, or 7% for business insurance; Queensland 9% for class 1 and class 2, and 10 cents on each CTP premium; Western Australia, Tasmania and the Northern Territory 10%; South Australia 11%; and nil in the ACT, whose duty ended on 1 July 2017. The duty is rounded to the cent, half up, with the exact figure kept. It is a port of the insurance-duty command in the australian-accounting repository, checked against that command case by case.</p>
 <h2>What the insurance duty calculator does not cover</h2><p>The calculator does not decide which class a policy falls in, what the premium includes, or whether an exemption applies: you state those facts. It does not work life insurance, Queensland accident insurance or CTP insurance outside Queensland, and it refuses a Northern Territory policy for more than one year, whose charge on a whole-term premium the Act leaves unsettled. It does not add GST, the fire services levy or other charges. Results are planning estimates: check them against the insurer’s notice.</p>

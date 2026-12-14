@@ -7,14 +7,11 @@
 {% include calculator-example.html inputs="amount financed $60,000.00, 7.5% annual nominal rate, 60 monthly payments in arrears, balloon $18,000.00, starting 1 July 2026; working out the payment" rows="Monthly payment|$954.09;Last payment, 1 July 2031|$954.35;Number of payments|60;Amount financed|$60,000.00;Annual nominal rate|7.5%;Balloon, due 1 July 2031|$18,000.00;Total paid, with the balloon|$75,245.66;Total interest|$15,245.66" principal="0" note="The last payment is $954.35, not $954.09: it is what the balance needs after each period’s interest is rounded to the cent" %}
 <div class="table-scroll" role="region" aria-label="Loan repayment schedule" tabindex="0" hidden><table data-results="schedule"><caption>Calculated repayment schedule (AUD)</caption><thead><tr><th scope="col">Payment</th><th scope="col">Date</th><th scope="col">Opening balance</th><th scope="col">Payment</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Closing balance</th></tr></thead><tbody></tbody></table></div>
 <button type="button" data-csv="loan-schedule.csv" disabled>Download schedule CSV</button>
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>Formula: payment = (amount financed − balloon × (1 + r) raised to −n) × r / (1 − (1 + r) raised to −n), with r the annual nominal rate divided by the payments a year (52, 26, 12, 4 or 1) and n the number of payments; payments in advance divide that by (1 + r). At zero interest, payment = (amount financed − balloon) / n. No fees.</li>
 <li>Rounding: each payment worked out is rounded half up to the cent once. Each period’s interest is r times the balance, rounded half up to the cent. Every payment but the last is the rounded payment; the last is what the balance then needs, so the schedule closes on the balloon exactly.</li>
 <li>Figures: supplied by you. No statutory rate or threshold is applied. The interest rate is yours, not a market or lender rate. No external source is applied.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2 id="loan-chart">Loan balance chart</h2>
 <figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="loan">

@@ -45,13 +45,10 @@
 <p class="field-note">Whether the obligation is satisfied over time, and which measure of progress depicts it faithfully, are your judgements under AASB 15 paragraphs 35 to 37 and B14.</p>
 {% include calculator-example.html inputs="2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025" rows="Revenue recognised to date|$9,008.22;Contract liability|$2,991.78;Contract asset|$0.00;Receivable|$0.00;Revenue not yet recognised|$2,991.78" principal="0" %}
 <div class="table-scroll" role="region" aria-label="Schedule by period end" tabindex="0" hidden><table data-results="periods"><caption>Schedule by period end</caption><thead><tr><th scope="col">Period end</th><th scope="col">Revenue in the period</th><th scope="col">Revenue to date</th><th scope="col">Contract liability</th><th scope="col">Contract asset</th><th scope="col">Receivable</th></tr></thead><tbody></tbody></table></div>
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>AASB 15 <em>Revenue from Contracts with Customers</em>: the <a href="https://standards.aasb.gov.au/aasb-15-dec-2022">compilation no. 8 of 31 December 2022</a> and <a href="https://standards.aasb.gov.au/aasb-15-dec-2022-0">compilation no. 9</a>, paragraphs 39, 40, 43, 105 to 108, B14, B15 and B18, read 30 November 2026.</li>
 <li>Supplied by you: the price, the performance period, the measure of progress, the period ends, each amount due and each payment.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2 id="deferred-revenue-chart">Revenue and liability chart</h2>
 <figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="deferred-revenue">

@@ -27,17 +27,14 @@
 {% include calculator-example.html inputs="2021-22; another entity with aggregated turnover of $150,000,000.00, assets of $400,000,000.00 and financial assets of $120,000,000.00; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals, a qualifying security; compounding" rows="Overall gain or loss|$10,736.00;Rate of return per interval|20.0000000000%;Gain or loss for 2021-22|$2,000.00;Gain or loss for 2022-23|$2,400.00;Gain or loss for 2023-24|$2,880.00;Gain or loss for 2024-25|$3,456.00" principal="2" %}
 <div class="table-scroll" role="region" aria-label="Intervals" tabindex="0" hidden><table data-results="intervals"><caption>Accruals by interval</caption><thead><tr><th scope="col">Interval</th><th scope="col">Dates</th><th scope="col">Opening balance</th><th scope="col">Accrual</th><th scope="col">Financial benefits</th><th scope="col">Closing balance</th></tr></thead><tbody></tbody></table></div>
 <div class="table-scroll" role="region" aria-label="Income years" tabindex="0" hidden><table data-results="years"><caption>Gain or loss by income year</caption><thead><tr><th scope="col">Income year</th><th scope="col">Compounding accruals</th><th scope="col">Straight line</th></tr></thead><tbody></tbody></table></div>
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>When Division 230 applies: <em>Income Tax Assessment Act 1997</em> section 230-455(1) to (9), compilation 268 (<a href="https://www.legislation.gov.au/C2004A05138/latest/text">C2026C00471</a>, in force from 1 October 2026), read 30 November 2026.</li>
 <li>The accruals method for a sufficiently certain overall gain or loss: sections 230-100(2), (4) and (5), 230-105, 230-115 and 230-130(1) of the same compilation.</li>
 <li>Spreading by compounding accruals or an approximation, with intervals of at most 12 months: section 230-135(2) to (8); the effective interest method’s conditions: section 230-140(3).</li>
 <li>Allocating each interval to income years, a straddling interval by days as a reasonable basis: section 230-170(1) and (2).</li>
 <li>The ATO’s <a href="https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/taxation-of-financial-arrangements-tofa/guide-to-the-taxation-of-financial-arrangements-tofa/default-methods">Guide to the taxation of financial arrangements, Default methods</a>, read 30 November 2026: the Chris Co loan the form opens on ($10,000 lent for 4 years at 20% compounding, a $10,736 gain; dated from 1 July 2013 there and from 1 July 2021 here) and the Iron Co zero coupon bond.</li>
 <li>Supplied by you: the dates, each financial benefit, your kind of entity and its figures, and each fact outside the worksheet.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2 id="tofa-accruals-chart">Tax value and accrual chart</h2>
 <figure class="bklit-chart-root calculator-chart" data-bklit-chart="calculator" data-calculator="tofa-accruals">

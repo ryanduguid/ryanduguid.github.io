@@ -19,14 +19,11 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2026-27; balance $600,000.00; age 67; held on 1 July" rows="Account balance|$600,000.00;Percentage factor at your age|5%;Days counted|All 365;Minimum before rounding|$30,000.00;Minimum annual payment, to the nearest $10|$30,000.00" principal="4" note="The whole year from 1 July; $5 rounds up" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>Minimum payment: <a href="https://www.legislation.gov.au/F1996B00580/latest/text">Superannuation Industry (Supervision) Regulations 1994</a> Schedule 7 clauses 1 to 5, the source the australian-accounting <code>pension-minimum</code> command cites, read for it on 24 September 2026; and the ATO’s <a href="https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments">Income stream (pension) rules and payments</a> (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it.</li>
 <li>The calculator agrees with the command on 1,847 test cases, refusals included.</li>
 <li>Supplied by you: the year, the account balance, the age, any start day and whether the pension is a transition to retirement income stream.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the pension minimum calculator works</h2>
 <p>The minimum annual payment from an account-based pension is the account balance on 1 July times the percentage factor for your age on that day. The factor is 4% under 65, 5% from 65 to 74, 6% from 75 to 79, 7% from 80 to 84, 9% from 85 to 89, 11% from 90 to 94 and 14% at 95 or more. It is rounded to the nearest $10, and an amount ending in exactly $5 rounds up.</p>

@@ -18,14 +18,11 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26; s 27H formula; received $20,000.00" rows="Deductible amount|$11,217.05;Excluded from assessable income|$11,217.05;Assessable foreign pension or annuity|$8,782.95" principal="1" note="Relevant share 1 × (price less residual value) ÷ relevant number 17.83" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>The deductible amount: <a href="https://www.ato.gov.au/law/view/document?docid=PAC/19360027/27H">Income Tax Assessment Act 1936 s 27H</a> on the ATO’s legal database, read 27 November 2026, the source the australian-accounting <code>foreign-pension-upp</code> command cites with the ATO’s 2026 supplementary tax return instructions for question D11, whose UK and Dutch rates it applies for 2025-26.</li>
 <li>The calculator agrees with the command on 182 test cases, refusals included.</li>
 <li>Supplied by you: the year, the method, the pension in Australian dollars and the formula’s figures or the UK category.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the foreign pension undeducted purchase price calculator works</h2>
 <p>A foreign pension or annuity that you or someone else bought with money that was never deducted has an undeducted purchase price. Section 27H excludes a deductible amount from the pension each year: your share of the annuity, times the purchase price less any residual capital value, divided by the relevant number. The amount excluded cannot be more than the pension, and the rest is assessable income.</p>
