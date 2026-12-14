@@ -258,14 +258,9 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
         } else if (calcName === 'super-projection' && engines?.superProjectionSchedule) {
           previewExtra = engines.superProjectionSchedule(superProjectionInputs());
         } else if (calcName === 'loan') {
-          previewResult = calculate.financeResult({ solve: value('solve'), amount: value('amount'), rate: value('rate'), payments: value('payments'),
-            payment: value('payment'), balloon: value('balloon'), balloonKind: value('balloon-kind'), frequency: value('frequency'),
-            timing: value('timing'), start: value('start') }, aud, null);
+          previewResult = calculate.financeResult(financeInput(value), aud, null);
         } else if (calcName === 'div7a-schedule') {
-          const yes = name => value(name) === 'yes';
-          previewResult = calculate.div7aScheduleResult({ made: value('made'), amount: value('amount'), term: value('term'),
-            assumedRate: value('assumed-rate'), repayments: value('repayments'), marginalRate: value('marginal-rate'),
-            franking: value('franking'), lodgment: yes('lodgment'), refinanced: yes('refinanced'), interposed: yes('interposed') }, aud);
+          previewResult = calculate.div7aScheduleResult(div7aScheduleInput(value), aud);
         } else if (calcName === 'tofa-accruals') {
           previewResult = calculate.tofaResult(value, aud);
         } else if (calcName === 'deferred-revenue') {
@@ -290,13 +285,7 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const showTables = (tables) => {
       for (const table of form.querySelectorAll('table[data-results]')) {
         const rows = tables[table.dataset.results];
-        if (!rows) continue;
-        table.tBodies[0].replaceChildren(...rows.map(cells => {
-          const tr = document.createElement('tr');
-          tr.append(...cells.map((text, i) => Object.assign(document.createElement(i ? 'td' : 'th'), { textContent: text }, i ? {} : { scope: 'row' })));
-          return tr;
-        }));
-        table.parentElement.hidden = false;
+        if (rows) renderTableRows(table, rows);
       }
     };
     form.addEventListener('submit', event => {
@@ -922,12 +911,25 @@ const TABLE_VALUE_AUD = new Map([
   ['impairment-test', (c, v, a) => c.impairmentTestResult(v, a)],
 ]);
 
+/** The loan and lease engine's input from the form. @param {(name: string) => string} value */
+function financeInput(value) {
+  return { solve: value('solve'), amount: value('amount'), rate: value('rate'), payments: value('payments'),
+    payment: value('payment'), balloon: value('balloon'), balloonKind: value('balloon-kind'), frequency: value('frequency'),
+    timing: value('timing'), start: value('start') };
+}
+
+/** The Division 7A schedule engine's input from the form. @param {(name: string) => string} value */
+function div7aScheduleInput(value) {
+  const yes = (/** @type {string} */ name) => value(name) === 'yes';
+  return { made: value('made'), amount: value('amount'), term: value('term'),
+    assumedRate: value('assumed-rate'), repayments: value('repayments'), marginalRate: value('marginal-rate'),
+    franking: value('franking'), lodgment: yes('lodgment'), refinanced: yes('refinanced'), interposed: yes('interposed') };
+}
+
 function financeHandler({ form, calculate, value, showTables }) {
   const kind = form.dataset.calculator;
   const result = kind === 'lease' ? calculate.leaseResult(value, aud)
-    : calculate.financeResult({ solve: value('solve'), amount: value('amount'), rate: value('rate'), payments: value('payments'),
-      payment: value('payment'), balloon: value('balloon'), balloonKind: value('balloon-kind'), frequency: value('frequency'),
-      timing: value('timing'), start: value('start') }, aud, kind === 'loan' ? null : value('agreement'));
+    : calculate.financeResult(financeInput(value), aud, kind === 'loan' ? null : value('agreement'));
   showTables(result.tables);
   return { result, csv: result.csv };
 }
@@ -980,10 +982,7 @@ const CUSTOM_HANDLERS = new Map([
       rows: [['Minimum yearly repayment', aud(r.repayment)], ['Interest for the year, if repaid on 30 June', aud(r.interest)], ['Principal, if repaid on 30 June', aud(r.principal)]] } };
   }],
   ['div7a-schedule', ({ form, calculate, value }) => {
-    const yes = name => value(name) === 'yes';
-    const result = calculate.div7aScheduleResult({ made: value('made'), amount: value('amount'), term: value('term'),
-      assumedRate: value('assumed-rate'), repayments: value('repayments'), marginalRate: value('marginal-rate'),
-      franking: value('franking'), lodgment: yes('lodgment'), refinanced: yes('refinanced'), interposed: yes('interposed') }, aud);
+    const result = calculate.div7aScheduleResult(div7aScheduleInput(value), aud);
     renderTableRows(form.querySelector('#div7a-schedule-results'), result.table);
     return { result };
   }],
