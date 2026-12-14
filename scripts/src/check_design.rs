@@ -454,21 +454,15 @@ fn token_get<'a>(properties: &'a [(String, String)], name: &str) -> Option<&'a s
 
 fn relative_luminance(colour: &str) -> f64 {
     let value = colour.strip_prefix('#').unwrap_or(colour);
-    let channels: Vec<f64> = [0, 2, 4]
-        .iter()
-        .map(|i| f64::from(u8::from_str_radix(&value[*i..*i + 2], 16).unwrap_or(0)) / 255.0)
-        .collect();
-    let linear: Vec<f64> = channels
-        .iter()
-        .map(|c| {
-            if *c <= 0.04045 {
-                c / 12.92
-            } else {
-                ((c + 0.055) / 1.055).powf(2.4)
-            }
-        })
-        .collect();
-    0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+    let [r, g, b] = [0, 2, 4].map(|i| {
+        let c = f64::from(u8::from_str_radix(&value[i..i + 2], 16).unwrap_or(0)) / 255.0;
+        if c <= 0.04045 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    });
+    0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
 fn contrast_ratio(first: &str, second: &str) -> f64 {
