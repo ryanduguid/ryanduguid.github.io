@@ -58,14 +58,14 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
         return refuse("Unreadable API pagination");
     }
     let mut found = Vec::new();
-    let mut total: Option<Option<Json>> = None;
+    let mut total: Option<Option<&Json>> = None;
     for page in pages {
         let (Json::Object(_), Some(Json::Array(values))) = (page, page.get(key)) else {
             return refuse("Unreadable API page");
         };
-        let count = page.get("total_count").cloned();
-        let total = total.get_or_insert(count.clone());
-        let consistent = match (total.as_ref(), count.as_ref()) {
+        let count = page.get("total_count");
+        let total = total.get_or_insert(count);
+        let consistent = match (*total, count) {
             (Some(t @ Json::Int(_)), Some(c)) => t.py_eq(c),
             _ => false,
         };
@@ -79,9 +79,7 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
             found.push(value.clone());
         }
     }
-    let total = int(total.as_ref().and_then(Option::as_ref))
-        .expect("checked int")
-        .clone();
+    let total = int(total.flatten()).expect("checked int").clone();
     let mut ids: Vec<&BigInt> = found.iter().filter_map(|v| int(v.get("id"))).collect();
     ids.sort();
     ids.dedup();
