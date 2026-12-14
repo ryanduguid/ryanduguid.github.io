@@ -216,7 +216,7 @@ impl Parser<'_> {
                 } else if rest.starts_with("<!--") {
                     self.parse_comment(i)
                 } else if rest.starts_with("<?") {
-                    self.parse_pi(i)
+                    self.parse_to_gt(i, Event::Pi)
                 } else if rest.starts_with("<!") {
                     self.parse_html_declaration(i)
                 } else if i + 1 < n || end {
@@ -254,7 +254,7 @@ impl Parser<'_> {
                     } else if rest.starts_with("<!") {
                         self.emit(Event::Comment(rest[2..].to_owned()));
                     } else {
-                        // Only parse_pi is left to have returned -1, so rest starts "<?".
+                        // Only the processing instruction parse is left to have returned -1, so rest starts "<?".
                         self.emit(Event::Pi(rest[2..].to_owned()));
                     }
                     k = n as isize;
@@ -345,7 +345,7 @@ impl Parser<'_> {
                 }
             }
         } else {
-            self.parse_bogus_comment(i)
+            self.parse_to_gt(i, Event::Comment)
         }
     }
 
@@ -362,23 +362,14 @@ impl Parser<'_> {
         end as isize
     }
 
-    fn parse_bogus_comment(&mut self, i: usize) -> isize {
+    /// A bogus comment or processing instruction: the text after its 2 opening characters,
+    /// up to the next `>`.
+    fn parse_to_gt(&mut self, i: usize, make: fn(String) -> Event) -> isize {
         match self.rawdata[i + 2..].find('>') {
             None => -1,
             Some(pos) => {
                 let body = self.rawdata[i + 2..i + 2 + pos].to_owned();
-                self.emit(Event::Comment(body));
-                (i + 2 + pos + 1) as isize
-            }
-        }
-    }
-
-    fn parse_pi(&mut self, i: usize) -> isize {
-        match self.rawdata[i + 2..].find('>') {
-            None => -1,
-            Some(pos) => {
-                let body = self.rawdata[i + 2..i + 2 + pos].to_owned();
-                self.emit(Event::Pi(body));
+                self.emit(make(body));
                 (i + 2 + pos + 1) as isize
             }
         }
@@ -470,7 +461,7 @@ impl Parser<'_> {
             if self.rawdata[i + 2..].starts_with('>') {
                 return (i + 3) as isize;
             }
-            return self.parse_bogus_comment(i);
+            return self.parse_to_gt(i, Event::Comment);
         }
         let m = re(LOCATETAGEND, 0)
             .match_at(&self.rawdata, i + 2)

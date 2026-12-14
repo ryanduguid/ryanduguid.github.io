@@ -235,28 +235,14 @@ pub fn raster(seal: &Seal, size: u32) -> Result<Vec<u8>, FaviconError> {
     Ok(pixels)
 }
 
-fn crc32(bytes: &[u8]) -> u32 {
-    let mut crc = 0xFFFF_FFFFu32;
-    for &byte in bytes {
-        crc ^= u32::from(byte);
-        for _ in 0..8 {
-            crc = if crc & 1 != 0 {
-                (crc >> 1) ^ 0xEDB8_8320
-            } else {
-                crc >> 1
-            };
-        }
-    }
-    !crc
-}
-
 pub fn chunk(tag: &[u8], payload: &[u8]) -> Vec<u8> {
     let mut out = (payload.len() as u32).to_be_bytes().to_vec();
     out.extend_from_slice(tag);
     out.extend_from_slice(payload);
-    let mut checked = tag.to_vec();
-    checked.extend_from_slice(payload);
-    out.extend_from_slice(&crc32(&checked).to_be_bytes());
+    let mut crc = flate2::Crc::new();
+    crc.update(tag);
+    crc.update(payload);
+    out.extend_from_slice(&crc.sum().to_be_bytes());
     out
 }
 
