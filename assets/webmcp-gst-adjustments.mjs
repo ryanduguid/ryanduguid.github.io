@@ -52,7 +52,7 @@ const SPECIAL_RULES = [
 ];
 
 /** @param {ToolKit} kit @param {readonly string[]} worksheets @param {readonly string[]} years @returns {Record<string, Schema>} */
-function gstSchema(kit, worksheets, years) {
+function gstCoreSchema(kit, worksheets, years) {
   const { text, choice, whole } = kit;
   return {
     worksheet: choice([...worksheets], 'GST adjustment worksheet or test to run.'),
@@ -68,6 +68,13 @@ function gstSchema(kit, worksheets, years) {
     taxPeriodMonths: whole(1, 12, 'creditable-purpose: tax period length in months (1 monthly, 3 quarterly, or 12 annual).'),
     endedOn: text('date', 'creditable-purpose optional: YYYY-MM-DD when disposed of, lost, stolen, destroyed or expired.'),
     division132Disposal: { type: 'boolean', description: 'creditable-purpose with endedOn: true when disposal had a Division 132 adjustment; false when omitted.' },
+  };
+}
+
+/** @param {ToolKit} kit @returns {Record<string, Schema>} */
+function gstMoreSchema(kit) {
+  const { text, choice } = kit;
+  return {
     smallBusinessEntity: { type: 'boolean', description: 'annual-apportionment: true when a small business entity (not via ITAA 1997 s 328-110(4)).' },
     carriesOnBusiness: { type: 'boolean', description: 'annual-apportionment: true when carrying on a business.' },
     gstTurnover: text('trillionCost', 'annual-apportionment: GST turnover in AUD; required only when smallBusinessEntity and carriesOnBusiness are both false.'),
@@ -92,6 +99,13 @@ function gstSchema(kit, worksheets, years) {
     carriedOnUntilSupply: { type: 'boolean', description: 'going-concern: true when carried on until the day of supply.' },
     farmLand: { type: 'boolean', description: 'going-concern optional: true for farm land supplied for farming (refused); false when omitted.' },
     partOutsideArrangement: { type: 'boolean', description: 'going-concern optional: true when part is outside the arrangement (refused); false when omitted.' },
+  };
+}
+
+/** @param {ToolKit} kit @returns {Record<string, Schema>} */
+function gstTailSchema(kit) {
+  const { text, choice } = kit;
+  return {
     consideration: text('trillionCost', 'second-hand-goods: consideration given for the goods in AUD.'),
     resupplyGst: text('trillionCost', 'second-hand-goods: GST on taxable resupply in AUD; required above $300, refused at $300 or less.'),
     acquiredForSaleOrExchange: { type: 'boolean', description: 'second-hand-goods: true when acquired for sale or exchange (not manufacture) in ordinary course of business.' },
@@ -209,7 +223,7 @@ export function gstAdjustmentsTool(kit, calculate) {
       + 'Division 21 / Subdivision 136-A bad debt adjustment. Refuses fields from another worksheet and excluded '
       + 'facts such as cars, reduced credit acquisitions, farm land, divided resupplies, valuable metal and special bad debt rules.',
     inputSchema: record(
-      gstSchema(kit, calculate.GST_WORKSHEETS, calculate.GST_ADJUSTMENT_YEARS),
+      { ...gstCoreSchema(kit, calculate.GST_WORKSHEETS, calculate.GST_ADJUSTMENT_YEARS), ...gstMoreSchema(kit), ...gstTailSchema(kit) },
       ['worksheet', 'year'],
     ),
     run(input) {
