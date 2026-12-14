@@ -324,7 +324,7 @@ impl Git for SystemGit<'_> {
             .args(args)
             .current_dir(self.root)
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
+            .stderr(Stdio::null())
             .spawn()
             .map_err(|_| GitError::Os)?;
         let read = |mut pipe: Box<dyn std::io::Read + Send>| {
@@ -335,7 +335,6 @@ impl Git for SystemGit<'_> {
             })
         };
         let stdout = read(Box::new(child.stdout.take().expect("piped")));
-        let stderr = read(Box::new(child.stderr.take().expect("piped")));
         let started = Instant::now();
         let status = loop {
             match child.try_wait().map_err(|_| GitError::Os)? {
@@ -349,7 +348,6 @@ impl Git for SystemGit<'_> {
             }
         };
         let bytes = stdout.join().unwrap_or_default();
-        let _ = stderr.join();
         let text = String::from_utf8(bytes).map_err(|_| GitError::Unicode)?;
         if !status.success() {
             return Err(GitError::Called);
