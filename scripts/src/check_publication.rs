@@ -42,10 +42,7 @@ fn int(value: Option<&Json>) -> Option<&BigInt> {
 }
 
 fn text<'a>(value: &'a Json, key: &str) -> Option<&'a str> {
-    match value.get(key) {
-        Some(Json::Str(s)) => Some(s),
-        _ => None,
-    }
+    value.get(key).and_then(Json::as_str)
 }
 
 fn is(value: &Json, key: &str, expected: &str) -> bool {

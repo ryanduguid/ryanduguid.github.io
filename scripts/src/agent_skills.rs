@@ -43,10 +43,7 @@ type Fetch<'a> = &'a dyn Fn(&str) -> Result<Vec<u8>>;
 
 /// The manifest path as Python holds it, `ROOT / ".well-known" / "agent-skills" / "index.json"`.
 fn manifest_path(root: &Path) -> PathBuf {
-    py::resolve(root)
-        .join(".well-known")
-        .join("agent-skills")
-        .join("index.json")
+    py::resolve(root).join(manifest_rel())
 }
 
 fn manifest_rel() -> String {

@@ -369,13 +369,9 @@ pub fn serve_with<R: BufRead, W: Write>(
 
 /// Run the stdio JSON-RPC 2.0 MCP server until stdin closes.
 pub fn serve_stdio() -> Result<(), String> {
-    let stdin = io::stdin();
-    let stdout = io::stdout();
-    let mut reader = stdin.lock();
-    let mut writer = stdout.lock();
     serve_with(
-        &mut reader,
-        &mut writer,
+        &mut io::stdin().lock(),
+        &mut io::stdout().lock(),
         &DefaultCredentialStore,
         &UreqTransport::default(),
     )
