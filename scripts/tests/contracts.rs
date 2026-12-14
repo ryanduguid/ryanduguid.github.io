@@ -659,7 +659,8 @@ fn public_contracts_page_and_site_checks() {
         &mut failures,
     );
     assert_clean("page contracts", &failures);
-    let checks: [(&str, fn(&Path) -> Result<Vec<String>, String>); 8] = [
+    type Check = fn(&Path) -> Result<Vec<String>, String>;
+    let checks: [(&str, Check); 8] = [
         ("evidence surface", contracts::check_evidence_page),
         (
             "Xero evaluation summary",
