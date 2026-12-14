@@ -144,7 +144,6 @@ function money(dec, message = AMOUNT) {
     || dec.coefficient * TEN ** BigInt(2 + dec.exponent) > 10n ** 14n) refuse('input.amount_invalid', message);
   return { neg: dec.negative, c: dec.coefficient, e: dec.exponent };
 }
-/** An optional input as the command passed it: a decimal string parsed, else its raw value. */
 /** @typedef {import('./aa-command.mjs').Field} Field */
 /** @param {Field} f */
 const fieldMoney = (f) => money(f.dec);

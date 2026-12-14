@@ -265,8 +265,7 @@ const blank = (/** @type {string} */ text) => text.trim() === '';
 
 /** The command's input from the form: each line with a kind chosen, with only the fields its kind
  * shows. A blank optional amount is left out; a blank rating means the car has none. Lines are
- * filled in order, so the command's line numbers are the form's. A refund without a supply year
- * takes the tax period's, as the command does.
+ * filled in order, so the command's line numbers are the form's.
  * @param {(name: string) => string} value */
 export function lctFormInput(value) {
   const year = value('year');

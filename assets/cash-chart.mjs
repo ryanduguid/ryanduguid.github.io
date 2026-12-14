@@ -159,7 +159,7 @@ export function buildStepPath(states) {
 }
 
 /**
- * Extract contiguous negative segments as `[segmentStates, exitX]`.
+ * Extract contiguous negative segments as `{ seg, endX }` runs.
  * @param {ReadonlyArray<readonly [number, number]>} states
  * @returns {Array<{ seg: ReadonlyArray<readonly [number, number]>, endX: number }>}
  */

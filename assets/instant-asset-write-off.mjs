@@ -85,9 +85,10 @@ function heldFrom(acquired, budget) {
 
 /** @typedef {{limit: string, rule: string}} Limit `limit` in dollars, 'none' or 'not_applicable'. */
 
+const on = (/** @type {string} */ text) => /** @type {number} */ (parseDay(text));
+
 /** A small business entity's limit by the date of first use. @param {number} acquired @param {number} used @returns {Limit} */
 function smallBusinessLimit(acquired, used) {
-  const on = (/** @type {string} */ text) => /** @type {number} */ (parseDay(text));
   if (used >= on('2026-07-01')) return { limit: '20000', rule: IAWO_RULES.rule2026 };
   if (used <= on('2023-06-30') && heldFrom(acquired, BUDGET_2020)) return { limit: 'none', rule: IAWO_RULES.fullExpensing };
   const increased = used <= on('2021-06-30') ? { limit: '150000', rule: IAWO_RULES.rule4A }
@@ -98,7 +99,6 @@ function smallBusinessLimit(acquired, used) {
 /** A medium sized business's or any other entity's limit, refusing an asset temporary full expensing may cover.
  * @param {string} entity @param {number} acquired @param {number} used @returns {Limit} */
 function otherLimit(entity, acquired, used) {
-  const on = (/** @type {string} */ text) => /** @type {number} */ (parseDay(text));
   if (used >= on(BUDGET_2020) && used <= on('2023-06-30')) {
     refuse('instant_asset_write_off.temporary_full_expensing', 'An asset first used or installed ready for use from 7.30 pm AEDT on 6 October 2020 to 30 June 2023 may be fully expensed under IT(TP)A 1997 Subdivision 40-BB, which displaces section 40-82; whether it was turns on facts the calculator does not decide.');
   }

@@ -55,7 +55,7 @@ function decimal(v, key) {
   const x = parse(t);
   if (x === undefined) fail(`${key}: not a decimal amount`);
   if (x !== null) {
-    const adjusted = x.e + /** @type {{digits: number}} */ (/** @type {unknown} */ (x)).digits - 1;
+    const adjusted = x.e + x.digits - 1;
     if (Math.abs(x.e) > 10000 || Math.abs(adjusted) > 10000) fail(`${key}: decimal exponent or adjusted exponent exceeds 10000`);
   }
   return x;
