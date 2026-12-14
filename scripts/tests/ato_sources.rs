@@ -1874,35 +1874,10 @@ fn a_dead_read_needs_one_at_least_three_days_old_to_agree() {
 #[cfg(unix)]
 #[test]
 fn a_dead_link_fails_a_sweep_only_when_a_later_read_agrees() {
-    let bin = fake_nodriver(site_tools::ato_sources::NODRIVER[0]);
-    let root = tempfile::tempdir().unwrap();
-    let site = root.path().join("site");
-    write(
-        &site.join("rates/index.html"),
-        &format!(r#"<a href="{PAGE}">GIC</a>"#),
-    );
-    let (baseline, out, issue) = (
-        root.path().join("baseline"),
-        root.path().join("out"),
-        root.path().join("issue.md"),
-    );
-    let path = format!("{}:/usr/bin:/bin", bin.path().display());
-    let marker = baseline.join(dead_marker(PAGE));
-    let run = |status: &str| {
-        Command::new(env!("CARGO_BIN_EXE_site-tools"))
-            .args(["check_ato_sources", "--baseline"])
-            .arg(&baseline)
-            .arg("--out")
-            .arg(&out)
-            .arg("--issue")
-            .arg(&issue)
-            .arg(&site)
-            .env("PATH", &path)
-            .env("PAGE_TEXT", TEXT)
-            .env("PAGE_STATUS", status)
-            .output()
-            .unwrap()
-    };
+    let sweep = Sweep::new(&[PAGE], None);
+    let marker = sweep.marker(PAGE);
+    let issue = sweep.root.path().join("issue.md");
+    let run = |status: &str| sweep.run(&[(PAGE, status, TEXT)]);
     assert_eq!(run("200").status.code(), Some(0));
 
     // The first dead read is noted and held, with its date on file.
