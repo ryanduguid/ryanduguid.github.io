@@ -198,9 +198,7 @@ fn direct_file_errors_fail_with_the_shared_attempt_and_wait_limits() {
         answers.extend((1..count).map(|_| http(status)));
         let harness = Harness::new(answers);
         let error = harness.run(|c| c.fetch_final_url(href)).unwrap_err();
-        assert!(
-            matches!(error, NetError::Http { code, .. } if code == if count == 1 { 503 } else { status })
-        );
+        assert!(matches!(error, NetError::Http { code, .. } if code == status));
         let mut expected = vec![href.to_owned()];
         expected.extend((1..count).map(|_| direct.to_owned()));
         assert_eq!(harness.requests(), expected);
