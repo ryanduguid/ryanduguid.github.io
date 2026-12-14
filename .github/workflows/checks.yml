@@ -715,7 +715,10 @@ jobs:
       - name: Install Chromium and system dependencies
         if: ${{ steps.metadata.outputs.metadata_only == 'false' }}
         # apt-get update fails when a runner package source returns a transient 403.
+        # Chromium needs nothing from the runner's Microsoft source, which has
+        # refused every retry for over a minute, so drop it first.
         run: |
+          (grep -rl packages.microsoft.com /etc/apt/sources.list.d || true) | xargs -r sudo rm -f
           for _ in 1 2 3; do
             ./node_modules/.bin/playwright install --with-deps chromium && exit 0
             sleep 20
