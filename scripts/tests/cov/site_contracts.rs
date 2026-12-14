@@ -13,6 +13,12 @@ use site_tools::release_record::{self, Live};
 use site_tools::seo_core;
 use site_tools::site_contracts as site_contract;
 
+/// A validator run on an empty site either fails or reports findings.
+#[track_caller]
+fn assert_refused(result: Result<Vec<String>, String>) {
+    assert!(!result.is_ok_and(|findings| findings.is_empty()));
+}
+
 #[test]
 fn rates_register_validation_failure_branches() {
     let dir = tempfile::tempdir().unwrap();
@@ -144,36 +150,11 @@ fn site_contracts_person_authority_and_robots_failures() {
     let _ = forbidden;
 
     let empty = tempfile::tempdir().unwrap();
-    assert!(
-        site_contract::check_evidence_page(empty.path()).is_err()
-            || !site_contract::check_evidence_page(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_authority_surface(empty.path()).is_err()
-            || !site_contract::check_authority_surface(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_crawler_classes(empty.path()).is_err()
-            || !site_contract::check_crawler_classes(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_collection_hubs(empty.path()).is_err()
-            || !site_contract::check_collection_hubs(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_task_routes(empty.path()).is_err()
-            || !site_contract::check_task_routes(empty.path())
-                .unwrap()
-                .is_empty()
-    );
+    assert_refused(site_contract::check_evidence_page(empty.path()));
+    assert_refused(site_contract::check_authority_surface(empty.path()));
+    assert_refused(site_contract::check_crawler_classes(empty.path()));
+    assert_refused(site_contract::check_collection_hubs(empty.path()));
+    assert_refused(site_contract::check_task_routes(empty.path()));
     let _ = site_contract::check_privacy_delivery_claims(empty.path());
 }
 
@@ -187,30 +168,13 @@ fn site_contracts_payday_evaluation_and_cards_failures() {
     assert!(!pe_f.is_empty());
 
     let empty = tempfile::tempdir().unwrap();
-    assert!(
-        site_contract::check_worked_examples(empty.path()).is_err()
-            || !site_contract::check_worked_examples(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_evaluation_packs(empty.path()).is_err()
-            || !site_contract::check_evaluation_packs(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_xero_evaluation_summary(empty.path()).is_err()
-            || !site_contract::check_xero_evaluation_summary(empty.path())
-                .unwrap()
-                .is_empty()
-    );
-    assert!(
-        site_contract::check_social_cards_for(empty.path(), "Heading").is_err()
-            || !site_contract::check_social_cards_for(empty.path(), "Heading")
-                .unwrap()
-                .is_empty()
-    );
+    assert_refused(site_contract::check_worked_examples(empty.path()));
+    assert_refused(site_contract::check_evaluation_packs(empty.path()));
+    assert_refused(site_contract::check_xero_evaluation_summary(empty.path()));
+    assert_refused(site_contract::check_social_cards_for(
+        empty.path(),
+        "Heading",
+    ));
     let _ = site_contract::check_calculator_dates(empty.path());
 }
 
