@@ -273,16 +273,13 @@ fn verify_workbook(record: &Json, tag: &str, sha256: &Json) -> Result<()> {
 pub fn render(root: &Path) -> Result<String> {
     let (tag, workbook_sha256) = documented_release(root)?;
     let rows = load_index(root)?;
-    let mut functions: Vec<(String, &DictRow)> = Vec::new();
+    let mut functions: std::collections::BTreeMap<String, &DictRow> = Default::default();
     for row in &rows {
         // A short row's None key cannot equal any example's function name.
         let key = field(row, "function")?
             .map_or("\u{0}None", |f| f)
             .to_owned();
-        match functions.iter_mut().find(|(k, _)| *k == key) {
-            Some(entry) => entry.1 = row,
-            None => functions.push((key, row)),
-        }
+        functions.insert(key, row);
     }
     let examples = load_json(root, EXAMPLES)?;
     let record = load_json(root, &format!("assets/ozzit-reference-{tag}.json"))?;
@@ -349,7 +346,7 @@ pub fn render(root: &Path) -> Result<String> {
         let function = subscript(example, &key("function"))?;
         hashable(&function)?;
         let row = match &function {
-            Json::Str(name) => functions.iter().find(|(k, _)| k == name).map(|(_, r)| *r),
+            Json::Str(name) => functions.get(name).copied(),
             _ => None,
         }
         .ok_or_else(|| format!("KeyError: {}", function.repr()))?;
