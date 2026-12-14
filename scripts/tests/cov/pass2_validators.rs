@@ -1232,57 +1232,31 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     std::fs::create_dir(root.join("assets")).unwrap();
     std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
     assert!(check_design::check_favicon_assets(root).is_err());
-    write(root, "assets/favicon.svg", "<svg bad");
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("not valid SVG"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r#"<svg viewBox="0 0 32 32"></svg>"#,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("0 0 64 64"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r#"<svg viewBox="0 0 64 64"><text>A</text></svg>"#,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("geometric shapes"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r##"<svg viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" fill="#123456"/></svg>"##,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("outside OLED palette"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r##"<svg viewBox="0 0 64 64"><rect x="1.5" y="0" width="64" height="64" fill="#000000"/></svg>"##,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("whole pixels"))
-    );
+    for (svg, expected) in [
+        ("<svg bad", "not valid SVG"),
+        (r#"<svg viewBox="0 0 32 32"></svg>"#, "0 0 64 64"),
+        (
+            r#"<svg viewBox="0 0 64 64"><text>A</text></svg>"#,
+            "geometric shapes",
+        ),
+        (
+            r##"<svg viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" fill="#123456"/></svg>"##,
+            "outside OLED palette",
+        ),
+        (
+            r##"<svg viewBox="0 0 64 64"><rect x="1.5" y="0" width="64" height="64" fill="#000000"/></svg>"##,
+            "whole pixels",
+        ),
+    ] {
+        write(root, "assets/favicon.svg", svg);
+        assert!(
+            check_design::check_favicon(root)
+                .unwrap()
+                .iter()
+                .any(|m| m.contains(expected)),
+            "{expected}"
+        );
+    }
     // Valid favicon.svg with missing/corrupt PNG rasters
     write(
         root,
