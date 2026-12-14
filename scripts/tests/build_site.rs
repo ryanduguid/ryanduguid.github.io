@@ -268,3 +268,45 @@ fn the_server_builds_and_minifies_a_site_without_a_prebuilt_directory() {
     let minified = std::fs::read_to_string(site.join("assets/c.css")).unwrap();
     assert!(minified.contains("body{color:red}"), "{minified:?}");
 }
+
+/// Jekyll runs without the tokens its caller holds for gh. The test runs itself again
+/// in a process that holds both, where a site plugin, the most a page could ever reach,
+/// writes what the build's environment gives it.
+#[test]
+fn the_jekyll_build_never_sees_a_github_token() {
+    const PROBE: &str = "SITE_TOOLS_TOKEN_PROBE";
+    if !locked_jekyll() {
+        eprintln!("skipped: the locked Jekyll is not installed (the Linux site checks run this)");
+        return;
+    }
+    if std::env::var_os(PROBE).is_none() {
+        let again = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "the_jekyll_build_never_sees_a_github_token"])
+            .env(PROBE, "held")
+            .env("GH_TOKEN", "held")
+            .env("GITHUB_TOKEN", "held")
+            .status()
+            .unwrap();
+        assert!(again.success());
+        return;
+    }
+    let source = tempfile::tempdir().unwrap();
+    // One file, so the build has a destination for the plugin to write beside.
+    std::fs::write(source.path().join("robots.txt"), "User-agent: *\n").unwrap();
+    std::fs::create_dir(source.path().join("_plugins")).unwrap();
+    std::fs::write(
+        source.path().join("_plugins/probe.rb"),
+        concat!(
+            "Jekyll::Hooks.register :site, :post_write do |site|\n",
+            "  seen = %w[SITE_TOOLS_TOKEN_PROBE GH_TOKEN GITHUB_TOKEN].map { |name| ENV[name] }\n",
+            "  File.write(File.join(site.dest, 'probe.txt'), seen.inspect)\n",
+            "end\n",
+        ),
+    )
+    .unwrap();
+    let site = site_tools::build_site::build(&repository(), source.path()).unwrap();
+    assert_eq!(
+        std::fs::read_to_string(site.join("probe.txt")).unwrap(),
+        r#"["held", nil, nil]"#
+    );
+}
