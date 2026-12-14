@@ -51,15 +51,11 @@ function lctLineInput(line) {
   return Object.fromEntries(out);
 }
 
+const LCT_MONEY = new Set(/** @type {readonly string[]} */ (LCT_MONEY_FIELDS));
+
 /** @param {import('./luxury-car-tax.mjs').LctWorked} line @param {(value: number) => string} dollars */
 function formatLctLine(line, dollars) {
-  const moneySet = new Set(/** @type {readonly string[]} */ (LCT_MONEY_FIELDS));
-  /** @type {Map<string, unknown>} */
-  const out = new Map();
-  for (const [key, val] of Object.entries(line)) {
-    out.set(key, moneySet.has(key) && typeof val === 'number' ? dollars(val) : val);
-  }
-  return Object.fromEntries(out);
+  return Object.fromEntries(Object.entries(line).map(([key, val]) => [key, LCT_MONEY.has(key) && typeof val === 'number' ? dollars(val) : val]));
 }
 
 /**
