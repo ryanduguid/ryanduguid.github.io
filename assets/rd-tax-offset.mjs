@@ -14,6 +14,7 @@
 //   instructions, Part E.
 // Rates are held in thousandths, so every product is exact; each amount is rounded half up to the cent once.
 
+import { refuse, stripSpace } from './gst-adjustments.mjs';
 import { ratioCents } from './money.mjs';
 
 export const RD_YEARS = ['2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
@@ -36,21 +37,6 @@ const MAX = 10n ** 14n;
 const THRESHOLD = 2000000n;
 const CAP = 15000000000n;
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
-
-/** Python's whitespace, which the command strips from a decimal before reading it. */
-const SPACE = /[\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/; // eslint-disable-line no-control-regex -- Python's whitespace includes U+001C to U+001F
-/** `text` without Python's whitespace at either end. @param {string} text */
-const stripSpace = (text) => {
-  let start = 0;
-  let end = text.length;
-  while (start < end && SPACE.test(text.charAt(start))) start += 1;
-  while (end > start && SPACE.test(text.charAt(end - 1))) end -= 1;
-  return text.slice(start, end);
-};
 
 /** A decimal input as the command reads it: cents, or null when readable but not an amount it takes
  * (not a string, not finite, below nil, above $1,000,000,000,000 or with more than 2 places).

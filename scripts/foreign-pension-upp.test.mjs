@@ -6,15 +6,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { foreignPensionResult, foreignPensionUpp } from '../assets/foreign-pension-upp.mjs';
-import { parityTest } from './super-income-cases.mjs';
+import { form, parityTest } from './super-income-cases.mjs';
 
 parityTest('foreign-pension-upp', 182, foreignPensionUpp, ['period', 'amounts', 'rates']);
-
-test('the foreign-pension-upp command refuses an input that is not an object', () => {
-  assert.throws(() => foreignPensionUpp(null), { code: 'input.not_object' });
-});
-
-const form = (fields) => (name) => new Map(Object.entries(fields)).get(name) ?? '';
 const fp = { year: '2025-26', annuity: '20000', method: 'formula', price: '200000', residual: '0', basis: 'life_expectation_factor', years: '17.83',
   total: '', 'whole-year': 'yes', commuted: 'no', 'uk-category': 'a' };
 const shown = (fields) => {

@@ -10,9 +10,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'tofaAccruals' | 'TOFA_YEARS' | 'TOFA_ELECTIONS' | 'TOFA_ENTITIES'>} calculate */
 export function tofaAccrualsTool(kit, calculate) {
-  const { tool, text, choice, record, whole, CALCULATORS } = kit;
+  const { tool, text, choice, record, whole, CALCULATORS, flag: fact } = kit;
   const years = calculate.TOFA_YEARS;
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   const figure = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD at the end of the income year before the one `
     + 'the arrangement starts in, or of the start year if the entity came into existence in it '
     + '(s 230-455(2) to (4)); assets and financial assets valued under s 230-455(5). Omit for an individual.');

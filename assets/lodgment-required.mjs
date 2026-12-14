@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { flag, refuse } from './aa-command.mjs';
+
 // Whether one individual must lodge their own income tax return for an income year from 2020-21 to
 // 2025-26, from the `lodgment-required` command of ryanduguid/australian-accounting: the same input,
 // the same conditions, exceptions, steps and due date, and the same refusal codes.
@@ -62,11 +64,6 @@ const INPUTS = ['residency', 'taxable_income', 'dividends_and_franking_credits',
   'working_holiday_maker', 'listed_payment', 'sapto', 'child_support_parent', 'year', 'scope_confirmed'];
 const DECIMALS = ['taxable_income', 'dividends_and_franking_credits'];
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
-
 /** @typedef {{cents: bigint, text: string}} Amount an amount in cents and as the command prints it */
 
 /** A decimal string as the command reads one: null for an infinity or NaN, which the amount check
@@ -122,9 +119,7 @@ function knownKeys(fields, item, allowed) {
 
 /** @param {Map<string, unknown>} fields @param {string} item @param {string} key */
 function boolean(fields, item, key) {
-  const given = required(fields, item, key);
-  if (typeof given !== 'boolean') refuse('input.flag_invalid', `${item}: ${key} must be a boolean.`);
-  return given;
+  return flag(required(fields, item, key), `${item}: ${key}`);
 }
 
 /** @param {unknown} value */
@@ -223,8 +218,7 @@ function factsOf(input, amounts) {
   const taxable = amount('taxable_income');
   const dividends = amount('dividends_and_franking_credits');
   const answered = triggers(input.get('triggers'));
-  const parent = input.get('child_support_parent');
-  if (typeof parent !== 'boolean') refuse('input.flag_invalid', 'child_support_parent must be a boolean.');
+  const parent = flag(input.get('child_support_parent'), 'child_support_parent');
   return { under18, studyLoan, resident, taxable, dividends, answered, parent };
 }
 

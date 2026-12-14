@@ -25,11 +25,6 @@ export const BENEFICIARY_KINDS = /** @type {const} */ (['individual', 'company',
 const GROSS_UP = { none: 1n, discount: 2n, small_business: 2n, both: 4n };
 const MAX = 1e9;
 
-/** @param {string} message @returns {never} */
-function refuse(message) {
-  throw new Error(message);
-}
-
 // Exact fractions [numerator, denominator] in cents; the denominator is always positive.
 /** @typedef {[bigint, bigint]} Fraction */
 /** @param {bigint} n @returns {Fraction} */
@@ -62,7 +57,7 @@ function amount(value, words, min = 0) {
   try {
     return BigInt(cents(String(value ?? ''), min));
   } catch (error) {
-    refuse(`${words}: ${/** @type {Error} */ (error).message}`);
+    throw new Error(`${words}: ${/** @type {Error} */ (error).message}`);
   }
 }
 
@@ -79,12 +74,12 @@ function amount(value, words, min = 0) {
  * @param {bigint} netFranked */
 function trustPerson(b, i, G, F, gainIncome, netFranked) {
   const label = String(b?.name ?? '').trim() || `Beneficiary ${i + 1}`;
-  if (!BENEFICIARY_KINDS.includes(/** @type {any} */ (b?.kind))) refuse(`${label}: choose individual, company or trust.`);
+  if (!BENEFICIARY_KINDS.includes(/** @type {any} */ (b?.kind))) throw new Error(`${label}: choose individual, company or trust.`);
   const entitlement = amount(b.present_entitlement, `${label}, present entitlement`);
   const gainBenefit = amount(b.capital_gain_entitled, `${label}, capital gain specifically entitled to`);
   const frankedBenefit = amount(b.franked_entitled, `${label}, franked distributions specifically entitled to`);
   if (gainBenefit + frankedBenefit > entitlement) {
-    refuse(`${label}: the amounts specifically entitled to are part of the present entitlement, so cannot exceed it.`);
+    throw new Error(`${label}: the amounts specifically entitled to are part of the present entitlement, so cannot exceed it.`);
   }
   return { name: label, kind: String(b.kind), entitlement, gainBenefit, frankedBenefit,
     // ss 115-228(1), 207-58(1): the gain or distribution times the share of its net financial benefit.
@@ -135,12 +130,12 @@ function personShares(p, t) {
   const { needed, base, gainLeft, frankedLeft, income6E, net6E, c } = t;
   const part = sub(sub(whole(p.entitlement), p.specificGain), p.specificFranked);
   if (needed && sign(part) < 0) {
-    refuse(`${p.name}: present entitlement less the amounts specifically entitled to is below nil, so the adjusted Division 6 percentage is not settled.`);
+    throw new Error(`${p.name}: present entitlement less the amounts specifically entitled to is below nil, so the adjusted Division 6 percentage is not settled.`);
   }
   const adjusted = needed ? div(part, base) : ZERO;
   const s = streams(add(p.specificGain, mul(gainLeft, adjusted)), add(p.specificFranked, mul(frankedLeft, adjusted)), c);
   const entitled6E = sub(whole(p.entitlement), s.inIncome);
-  if (income6E > 0n && sign(entitled6E) < 0) refuse(`${p.name}: the Division 6E present entitlement is below nil, which the calculator does not settle.`);
+  if (income6E > 0n && sign(entitled6E) < 0) throw new Error(`${p.name}: the Division 6E present entitlement is below nil, which the calculator does not settle.`);
   const percentage6E = income6E > 0n ? div(entitled6E, whole(income6E)) : ZERO;
   return { ...p, ...s, adjusted, percentage6E, division6: mul(net6E, percentage6E) };
 }
@@ -184,24 +179,24 @@ function trustAmounts(input) {
   const remaining = amount(input.capital_gain_remaining, 'Capital gain remaining after losses and concessions');
   const gainIncome = amount(input.capital_gain_trust_income, 'Capital gain in trust income');
   const concessions = /** @type {keyof typeof GROSS_UP} */ (input.capital_gain_concessions);
-  if (!CONCESSIONS.includes(/** @type {any} */ (concessions))) refuse('Choose the concessions applied to the capital gain.');
+  if (!CONCESSIONS.includes(/** @type {any} */ (concessions))) throw new Error('Choose the concessions applied to the capital gain.');
   const rows = Array.isArray(input.beneficiaries) ? input.beneficiaries : [];
-  if (rows.length > TRUST_STREAMING_ROWS) refuse(`Enter at most ${TRUST_STREAMING_ROWS} beneficiaries.`);
+  if (rows.length > TRUST_STREAMING_ROWS) throw new Error(`Enter at most ${TRUST_STREAMING_ROWS} beneficiaries.`);
 
-  if (frankedDeductions > franked) refuse('Deductions directly relevant to the franked distributions cannot exceed them.');
+  if (frankedDeductions > franked) throw new Error('Deductions directly relevant to the franked distributions cannot exceed them.');
   // A franking credit is at most 30/70 of the distribution (s 202-60), allowing that limit rounded to the nearest cent.
-  if (14n * credits > 6n * franked + 7n) refuse('Franking credits cannot exceed 30/70 of the franked distributions.');
-  if (gain === 0n && (remaining > 0n || gainIncome > 0n)) refuse('Enter the capital gain before losses and concessions, or nil for all 3 capital gain amounts.');
+  if (14n * credits > 6n * franked + 7n) throw new Error('Franking credits cannot exceed 30/70 of the franked distributions.');
+  if (gain === 0n && (remaining > 0n || gainIncome > 0n)) throw new Error('Enter the capital gain before losses and concessions, or nil for all 3 capital gain amounts.');
   if (gain > 0n && (remaining === 0n || remaining > gain)) {
-    refuse('The capital gain remaining after losses and concessions must be above nil and no more than the capital gain.');
+    throw new Error('The capital gain remaining after losses and concessions must be above nil and no more than the capital gain.');
   }
   const netFranked = franked - frankedDeductions;
   const netIncome = otherNet + remaining + netFranked + credits;
-  if (netIncome <= 0n) refuse('The trust has no net income, so Division 6 assesses nobody on it.');
+  if (netIncome <= 0n) throw new Error('The trust has no net income, so Division 6 assesses nobody on it.');
   // Below nil, net income without credits 'falls short of' even a nil streamed sum and the reduction would divide by nil.
   // At nil it falls short only of a streamed sum above nil (ss 115-225(2), 207-37(2)); with nothing streamed no reduction applies.
   if (netIncome - credits < 0n || (netIncome - credits === 0n && remaining + netFranked > 0n)) {
-    refuse('Net income without franking credits is nil or below: the rateable reduction in sections 115-225(3) and 207-37(3) is not settled for that case.');
+    throw new Error('Net income without franking credits is nil or below: the rateable reduction in sections 115-225(3) and 207-37(3) is not settled for that case.');
   }
   return { otherIncome, otherNet, franked, credits, gain, remaining, gainIncome, concessions, rows, netFranked,
     trustIncome: otherIncome + gainIncome + netFranked, netIncome, withoutCredits: netIncome - credits };
@@ -215,13 +210,13 @@ export function trustStreaming(input) {
   const F = whole(franked);
   const people = rows.map((b, i) => trustPerson(b, i, G, F, gainIncome, netFranked));
   const total = (/** @type {(p: typeof people[number]) => bigint} */ f) => people.reduce((t, p) => t + f(p), 0n);
-  if (total((p) => p.gainBenefit) > gainIncome) refuse('Specific entitlements to the capital gain cannot exceed the capital gain in trust income.');
+  if (total((p) => p.gainBenefit) > gainIncome) throw new Error('Specific entitlements to the capital gain cannot exceed the capital gain in trust income.');
   if (total((p) => p.frankedBenefit) > netFranked) {
-    refuse('Specific entitlements to the franked distributions cannot exceed them, less directly relevant deductions.');
+    throw new Error('Specific entitlements to the franked distributions cannot exceed them, less directly relevant deductions.');
   }
   // Trust income below nil leaves nothing to be entitled to.
   const unentitled = (trustIncome > 0n ? trustIncome : 0n) - total((p) => p.entitlement);
-  if (unentitled < 0n) refuse('Present entitlements cannot exceed the trust’s income.');
+  if (unentitled < 0n) throw new Error('Present entitlements cannot exceed the trust’s income.');
   const gainLeft = people.reduce((t, p) => sub(t, p.specificGain), G);
   const frankedLeft = people.reduce((t, p) => sub(t, p.specificFranked), F);
 
@@ -229,7 +224,7 @@ export function trustStreaming(input) {
   const base = people.reduce((t, p) => sub(sub(t, p.specificGain), p.specificFranked), whole(trustIncome));
   const needed = sign(gainLeft) > 0 || sign(frankedLeft) > 0;
   if (needed && sign(base) <= 0) {
-    refuse('Trust income less the amounts specifically entitled to is nil or below, so the adjusted Division 6 percentage of the rest of the capital gain or franked distributions is not defined.');
+    throw new Error('Trust income less the amounts specifically entitled to is nil or below, so the adjusted Division 6 percentage of the rest of the capital gain or franked distributions is not defined.');
   }
   const trusteeAdjusted = needed ? div(whole(unentitled), base) : ZERO;
 
@@ -247,7 +242,7 @@ export function trustStreaming(input) {
   const shared = people.map((p) => personShares(p, { needed, base, gainLeft, frankedLeft, income6E, net6E, c }));
   const trusteeShares = streams(mul(gainLeft, trusteeAdjusted), mul(frankedLeft, trusteeAdjusted), c);
   if (income6E > 0n && sign(sub(whole(unentitled), trusteeShares.inIncome)) < 0) {
-    refuse('The income no beneficiary is presently entitled to, less the trustee’s share of the streamed amounts, is below nil, which the calculator does not settle.');
+    throw new Error('The income no beneficiary is presently entitled to, less the trustee’s share of the streamed amounts, is below nil, which the calculator does not settle.');
   }
   const trusteeDivision6 = shared.reduce((t, p) => sub(t, p.division6), net6E);
 

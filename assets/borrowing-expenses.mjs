@@ -445,13 +445,12 @@ export function borrowingAccounting(input, tax) {
     // payments, rounded to the cent, differs from the contractual interest by rounding alone.
     const cost = expensed ? new Map([...amortised.cost.keys()].map((first) => [first, 0])) : amortised.cost;
     if (expensed) cost.set(yearOfDay(start), Number(totalCosts) / 100);
-    const { balances } = amortised;
     const writtenOff = expensed ? null : amortised.writtenOff;
     const notes = how ? [how.note] : [];
     if (writtenOff !== null) notes.push(`Repaid on ${isoOf(writtenOff)}: the loan is extinguished (AASB 9 para 3.3.1) and the unamortised borrowing expenses are written off in profit or loss (para 3.3.3).`);
     if (a.qualifying_asset) notes.push('A qualifying asset: these borrowing costs, with the interest, are capitalised as part of its cost for the capitalisation period (AASB 123 paras 8 and 17 to 25), which you decide; the column shows them before capitalisation.');
     return { loan: i + 1, effectiveAnnualRate: ((1 + r.monthly) ** 12 - 1) * 100, monthlyRate: r.monthly, initialCarrying: r.net,
-      years: centsByYear(cost, balances, totalCosts), test: how?.test ?? null, notes, qualifyingAsset: a.qualifying_asset };
+      years: centsByYear(cost, amortised.balances, totalCosts), test: how?.test ?? null, notes, qualifyingAsset: a.qualifying_asset };
   }));
 }
 

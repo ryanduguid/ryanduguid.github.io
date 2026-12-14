@@ -3,19 +3,13 @@
 
 //! Edge cases of seo_core: sitemap errors and duplicates, document dates, repeated
 //! attributes, unclosed sections, robots lines and FAQ answers that are not objects.
+use crate::write;
 use site_tools::effective_life_pages::SITEMAP_REL;
 use site_tools::pyjson::{self, Json};
 use site_tools::seo_core as core;
 use std::collections::HashSet;
-use std::path::Path;
 
 const SITE: &str = "https://example.com";
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    std::fs::write(path, text).unwrap();
-}
 
 fn page(modified: &str) -> String {
     format!(

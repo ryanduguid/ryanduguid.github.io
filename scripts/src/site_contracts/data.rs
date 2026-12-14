@@ -18,32 +18,25 @@ pub const ALLOWED_PENDING_SCHEMA_TERMS: [&str; 3] = [
 pub const PERSON_ID: &str = "https://duguid.com.au/about/#person";
 pub const EVIDENCE_REL: &str = "evidence/index.html";
 pub const EVIDENCE_URL: &str = "https://duguid.com.au/evidence/";
-pub const AUTHORITY_PATHS: [(&str, &str); 2] = [("adopt", "Adopt"), ("verify", "Verify")];
-/// The heading each authority route opens with: #adopt is the release
-/// register, #verify the reader route to About and Evidence.
-pub const AUTHORITY_STATEMENTS: [(&str, &str); 2] = [
-    ("adopt", "Try each tool with fictional data first"),
-    ("verify", "Review my work"),
-];
-/// The sentence of reader guidance each authority route keeps in a visible
-/// paragraph: check a tool's version and limits before installing it, and
-/// check the evidence behind each tool.
-pub const AUTHORITY_GUIDANCE: [(&str, &str); 2] = [
+/// Each authority route: its anchor and label; the heading it opens with (#adopt is the
+/// release register, #verify the reader route to About and Evidence); the sentence of reader
+/// guidance it keeps in a visible paragraph (check a tool's version and limits before
+/// installing it, and check the evidence behind each tool); and its destination.
+pub const AUTHORITIES: [(&str, &str, &str, &str, &str); 2] = [
     (
         "adopt",
+        "Adopt",
+        "Try each tool with fictional data first",
         "Check its version and limits in the setup guide before you install it.",
+        "https://duguid.com.au/tools/australian-tax-ai-agents/#install",
     ),
     (
         "verify",
+        "Verify",
+        "Review my work",
         "Read my background and credentials, then check the releases, source reviews and tests behind each tool.",
+        EVIDENCE_URL,
     ),
-];
-pub const AUTHORITY_URLS: [(&str, &str); 2] = [
-    (
-        "adopt",
-        "https://duguid.com.au/tools/australian-tax-ai-agents/#install",
-    ),
-    ("verify", EVIDENCE_URL),
 ];
 pub const CODEX_MCP_INSTALL_PATTERN: &str =
     r"\bcodex\s+mcp\s+add\s+aus-accounting\s+--\s+uvx\s+aus-accounting-mcp\b";

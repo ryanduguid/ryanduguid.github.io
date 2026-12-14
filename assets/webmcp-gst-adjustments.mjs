@@ -11,34 +11,6 @@ import { checkModeFields } from './webmcp-business-b-payroll.mjs';
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
 const GST_COMMON = new Set(['worksheet', 'year', 'scopeConfirmed']);
-const GST_ALLOWED = new Map([
-  ['creditable-purpose', new Set([
-    'gstExclusiveValue', 'relatesToBusinessFinance', 'fullInputTaxCredit', 'intendedOrFormerApplicationPercent',
-    'actualApplicationPercent', 'applicationBasis', 'attributedPeriodEnd', 'taxPeriodMonths', 'endedOn',
-    'division132Disposal',
-  ])],
-  ['annual-apportionment', new Set([
-    'smallBusinessEntity', 'carriesOnBusiness', 'gstTurnover', 'instalmentElection', 'annualTaxPeriodElection',
-    'electionMade', 'gstOnAcquisition', 'creditablePurposePercent', 'nonInputTaxedExtentPercent',
-    'considerationExtentPercent', 'car', 'reducedCreditAcquisition',
-  ])],
-  ['financial-acquisitions', new Set([
-    'gstGroup', 'currentFinancialCredits', 'currentTotalCredits', 'futureFinancialCredits', 'futureTotalCredits',
-  ])],
-  ['going-concern', new Set([
-    'forConsideration', 'recipientRegistration', 'writtenAgreement', 'allThingsNecessary', 'carriedOnUntilSupply',
-    'farmLand', 'partOutsideArrangement',
-  ])],
-  ['second-hand-goods', new Set([
-    'consideration', 'resupplyGst', 'acquiredForSaleOrExchange', 'animalsOrPlants', 'supplyToYou', 'imported',
-    'byWayOfHire', 'resupplyTaxable', 'dividedForResupply', 'valuableMetal', 'leasedBeforeSale',
-  ])],
-  ['bad-debt', new Set([
-    'party', 'event', 'amount', 'taxableOrCreditable', 'cashBasis', 'specialRule', 'attributed', 'overdueFrom',
-    'asAt', 'priorAdjustment', 'taxableProportionPercent', 'creditablePurposePercent', 'considerationExtentPercent',
-    'reducedCreditAcquisition', 'annualApportionment',
-  ])],
-]);
 const GST_REQUIRED = new Map([
   ['creditable-purpose', [
     'gstExclusiveValue', 'relatesToBusinessFinance', 'fullInputTaxCredit', 'intendedOrFormerApplicationPercent',
@@ -60,6 +32,19 @@ const GST_REQUIRED = new Map([
   ]],
   ['bad-debt', ['party', 'event', 'amount', 'taxableOrCreditable', 'cashBasis', 'specialRule']],
 ]);
+const GST_OPTIONAL = new Map([
+  ['creditable-purpose', ['endedOn', 'division132Disposal']],
+  ['annual-apportionment', [
+    'gstTurnover', 'nonInputTaxedExtentPercent', 'considerationExtentPercent', 'car', 'reducedCreditAcquisition',
+  ]],
+  ['going-concern', ['farmLand', 'partOutsideArrangement']],
+  ['second-hand-goods', ['resupplyGst', 'dividedForResupply', 'valuableMetal', 'leasedBeforeSale']],
+  ['bad-debt', [
+    'attributed', 'overdueFrom', 'asAt', 'priorAdjustment', 'taxableProportionPercent', 'creditablePurposePercent',
+    'considerationExtentPercent', 'reducedCreditAcquisition', 'annualApportionment',
+  ]],
+]);
+const GST_ALLOWED = new Map([...GST_REQUIRED].map(([mode, keys]) => [mode, new Set([...keys, ...(GST_OPTIONAL.get(mode) ?? [])])]));
 
 const SPECIAL_RULES = [
   'none', 'taxable_at_less_than_one_eleventh', 'gambling_supply', 'debt_assigned', 'transition_act_s15g',

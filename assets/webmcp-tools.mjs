@@ -141,6 +141,9 @@ function tool({ name, title, description, inputSchema, run }) {
 
 /** Dollars to 2 decimal places. @param {number} value */
 const dollars = (value) => value.toFixed(2);
+/** A finance or lease schedule row in dollars. @param {import('./finance-schedule.mjs').FinanceRow} row */
+const shown = (row) => ({ date: row.date, opening: dollars(row.opening), payment: dollars(row.payment), interest: dollars(row.interest),
+  principal: dollars(row.principal), closing: dollars(row.closing) });
 const CALCULATORS = 'https://duguid.com.au/tools/business-calculators/';
 
 /** @param {typeof import('./business-calculators.mjs').gst} gst */
@@ -228,9 +231,6 @@ const financeTool = ({ financeSchedule, interestByIncomeYear }, hirePurchase) =>
     const terms = { solve, amount, rate: annualRate, payments: payments === undefined ? '' : String(payments), payment, balloon,
       balloonKind, frequency, timing, start: startDate };
     const r = financeSchedule(terms);
-    /** @param {import('./finance-schedule.mjs').FinanceRow} row */
-    const shown = (row) => ({ date: row.date, opening: dollars(row.opening), payment: dollars(row.payment), interest: dollars(row.interest),
-      principal: dollars(row.principal), closing: dollars(row.closing) });
     return {
       payment: dollars(r.payment), lastPayment: dollars(r.finalPayment), payments: r.payments, amountFinanced: dollars(r.amount),
       annualRatePercent: solve === 'rate' ? r.rate.toFixed(4) : annualRate, balloon: dollars(r.balloon), balloonDue: r.balloonDate,
@@ -278,8 +278,7 @@ const leaseTool = (lease) => tool({
       depreciatedTo: r.depreciationEnd, shortTermElectionAvailable: r.shortTerm,
       incomeYears: r.years.map((y) => ({ year: y.year, interest: dollars(y.interest), payments: dollars(y.paid), leaseLiability: dollars(y.liability),
         depreciation: dollars(y.depreciation), rightOfUseAsset: dollars(y.asset) })),
-      schedule: r.rows.map((row) => ({ date: row.date, opening: dollars(row.opening), payment: dollars(row.payment), interest: dollars(row.interest),
-        principal: dollars(row.principal), closing: dollars(row.closing) })),
+      schedule: r.rows.map(shown),
       currency: 'AUD', source: `${CALCULATORS}lease/`,
     };
   },
@@ -481,6 +480,12 @@ const longServiceLeaveTool = (longServiceLeave) => tool({
 /** Whole cents as dollars to 2 decimal places. @param {bigint} cents */
 const centsText = (cents) => `${cents < 0n ? '-' : ''}${(cents < 0n ? -cents : cents) / 100n}.${String((cents < 0n ? -cents : cents) % 100n).padStart(2, '0')}`;
 
+/** One loan of a borrowing expenses schedule, its cents as dollars text.
+ * @param {ReturnType<typeof import('./business-calculators.mjs').borrowingSchedule>['loans'][number]} l */
+const borrowingLoanText = (l) => ({ loan: l.loan, periodTo: l.to, periodBasis: l.basis, spread: l.spread, totalDeduction: centsText(l.total),
+  years: l.rows.map((row) => ({ incomeYear: row.income_year, remaining: centsText(row.remaining), daysInYear: row.days, daysLeft: row.left,
+    maximum: centsText(row.maximum), deduction: centsText(row.deduction), section26_155: row.section_26_155, projected: row.projected })) });
+
 /** @param {typeof import('./business-calculators.mjs').borrowingSchedule} borrowingSchedule @param {string[]} years */
 const borrowingTool = (borrowingSchedule, years) => tool({
   name: 'calculate_borrowing_expenses',
@@ -513,9 +518,7 @@ const borrowingTool = (borrowingSchedule, years) => tool({
     return {
       year: r.year, borrowingExpenses: r.borrowingExpenses.toFixed(2), maximumDeduction: r.maximumDeduction.toFixed(2),
       deduction: r.deduction.toFixed(2), remainingAfterYear: r.remainingAfterYear.toFixed(2), currency: 'AUD',
-      loans: r.loans.map((l) => ({ loan: l.loan, periodTo: l.to, periodBasis: l.basis, spread: l.spread, totalDeduction: centsText(l.total),
-        years: l.rows.map((row) => ({ incomeYear: row.income_year, remaining: centsText(row.remaining), daysInYear: row.days, daysLeft: row.left,
-          maximum: centsText(row.maximum), deduction: centsText(row.deduction), section26_155: row.section_26_155, projected: row.projected })) })),
+      loans: r.loans.map(borrowingLoanText),
       warnings: r.warnings,
       basis: 'ITAA 1997 s 25-25 as read 19 November 2026. Each maximum is rounded half up to the cent and carried forward, '
         + 'as the ATO’s examples are. remainingAfterYear is before income-use apportionment. The deduction fields are section 25-25 '
@@ -674,8 +677,6 @@ export function calculatorTools(calculate) {
  * @param {Pick<typeof import('./depreciation-rates.mjs'), 'parseCents' | 'parseLife' | 'parseUse' | 'rates' | 'schedule'>} depreciation
  */
 export function depreciationTools({ parseCents, parseLife, parseUse, rates, schedule }) {
-  /** Whole cents as dollars to 2 decimal places. @param {bigint} cents */
-  const money = (cents) => `${cents / 100n}.${String(cents % 100n).padStart(2, '0')}`;
   return {
     declineInValue: tool({
       name: 'calculate_decline_in_value',
@@ -702,8 +703,8 @@ export function depreciationTools({ parseCents, parseLife, parseUse, rates, sche
           method, rate: method === 'prime-cost' ? rates(life).primeCost : rates(life).diminishingValue,
           years: lines.map((line) => ({
             incomeYear: `${line.yearEnd - 1}-${String(line.yearEnd % 100).padStart(2, '0')}`, daysHeld: line.days,
-            openingValue: money(line.opening), declineInValue: money(line.decline), deduction: money(line.deduction),
-            closingValue: money(line.closing),
+            openingValue: centsText(line.opening), declineInValue: centsText(line.decline), deduction: centsText(line.deduction),
+            closingValue: centsText(line.closing),
           })),
           currency: 'AUD', source: 'https://duguid.com.au/tools/depreciation-rates/#deduction',
         };
@@ -1050,15 +1051,22 @@ const NOVATED_LEASE_DESCRIPTION = 'A novated car lease in AUD for one year again
   + 'taken less the employer\'s GST credit. It does not compute lease payments, the residual, the operating cost method '
   + `or other income. Sources on ${INDIVIDUAL}novated-lease/.`;
 
+/** A true or false input. @param {string} description */
+const flag = (description) => ({ type: /** @type {const} */ ('boolean'), description });
+
+/** The fact names an agent passes, in camel case, by the command's names. @param {string} key */
+const camel = (key) => key.replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+
 /**
  * Shared schema and formatting helpers passed to cohort WebMCP tool modules.
  * @typedef {{
  *   text: typeof text, choice: typeof choice, whole: typeof whole, record: typeof record,
  *   tool: typeof tool, dollars: typeof dollars, dollarsOnly: typeof dollarsOnly,
- *   centsText: typeof centsText, CALCULATORS: string, INDIVIDUAL: string, INCOME_TEST_INPUTS: typeof INCOME_TEST_INPUTS
+ *   centsText: typeof centsText, borrowingLoanText: typeof borrowingLoanText, CALCULATORS: string, INDIVIDUAL: string, INCOME_TEST_INPUTS: typeof INCOME_TEST_INPUTS,
+ *   camel: typeof camel, flag: typeof flag
  * }} ToolKit
  */
-const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, centsText, CALCULATORS, INDIVIDUAL, INCOME_TEST_INPUTS };
+const TOOL_KIT = { text, choice, whole, record, tool, dollars, dollarsOnly, centsText, borrowingLoanText, CALCULATORS, INDIVIDUAL, INCOME_TEST_INPUTS, camel, flag };
 
 /**
  * WebMCP descriptors for the 12 individual tax calculators wired through assets/individual-tax-results.mjs,

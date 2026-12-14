@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Coverage tests for pyformat, htmlparser and pyjson.
+use crate::jint;
 use num_bigint::BigInt;
 use site_tools::htmlparser::{self, Event};
 use site_tools::pyformat;
 use site_tools::pyjson::{self, Dump, Json};
-
-fn jint(n: i64) -> Json {
-    Json::Int(BigInt::from(n))
-}
 
 #[test]
 fn pyformat_covers_strings_ints_floats_errors_templates_and_sum() {

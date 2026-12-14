@@ -14,7 +14,6 @@ use super::{
     render,
 };
 use crate::effective_life::DATA_REL;
-use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 
@@ -222,10 +221,7 @@ pub fn files(data_text: &str, map_text: Option<&str>, today: Option<&str>) -> Re
     let mut records = Vec::with_capacity(plan.pages.len());
     for page in &plan.pages {
         let html = render(&site, page);
-        let hash: String = Sha256::digest(html.as_bytes())
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect();
+        let hash = crate::sha256(&html);
         let (published, modified) = dates(&mut build, &map, page, &hash, today);
         let html = dated(&html, &published, &modified);
         let mirror = crate::llms_full::entry(&html, &format!("{ORIGIN}{}", page.url))?;

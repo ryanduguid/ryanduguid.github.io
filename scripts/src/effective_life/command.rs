@@ -7,19 +7,11 @@ use super::render::render;
 use super::*;
 use crate::py;
 use crate::pyjson::{self, Json};
-use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 
 /// A date given as YYYY-MM-DD.
 pub(super) fn iso(text: &str, what: &str) -> Result<Date> {
     crate::iso_day(text).ok_or_else(|| format!("{what}: '{text}' is not a date as YYYY-MM-DD"))
-}
-
-pub(super) fn sha256_hex(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect()
 }
 
 /// The data file's text for a source file, or the reasons it could not be built.
@@ -30,7 +22,7 @@ pub fn build(source_file: &Path, source: &Source) -> Result<String> {
         .map_err(|e| format!("{}: {e}", source_file.to_string_lossy()))?;
     let determination =
         parse(text, &NESTING_CORRECTIONS).map_err(|failures| failures.join("\n"))?;
-    Ok(render(&determination, &sha256_hex(&bytes), source))
+    Ok(render(&determination, &crate::sha256(&bytes), source))
 }
 
 pub(super) fn data_path(root: &Path) -> PathBuf {

@@ -4,17 +4,7 @@
 import {
   PAYROLL_RECONCILE_REDUCED, payrollTaxReconcile,
 } from './payroll-tax-reconcile.mjs';
-
-export const PLACE_NAMES = new Map([
-  ['nsw', 'New South Wales'],
-  ['vic', 'Victoria'],
-  ['qld', 'Queensland'],
-  ['wa', 'Western Australia'],
-  ['sa', 'South Australia'],
-  ['tas', 'Tasmania'],
-  ['act', 'the Australian Capital Territory'],
-  ['nt', 'the Northern Territory'],
-]);
+import { PLACE_NAMES } from './payroll-tax-monthly.mjs';
 
 /** The command's amounts map for boundary cases. @param {Record<string, any>} call */
 export function payrollReconcileAmounts(call) {

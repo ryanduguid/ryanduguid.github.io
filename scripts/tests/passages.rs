@@ -273,12 +273,8 @@ fn the_committed_pages_keep_the_passage_rules() {
     let mut found = Vec::new();
     for url in urls {
         let rel = url.trim_start_matches("https://duguid.com.au/");
+        // An empty rel joins as the root itself.
         let path = root.join(rel).join("index.txt");
-        let path = if rel.is_empty() {
-            root.join("index.txt")
-        } else {
-            path
-        };
         found.extend(page_failures(&url, &site_tools::read(&path).unwrap()));
     }
     assert_eq!(found, Vec::<String>::new());

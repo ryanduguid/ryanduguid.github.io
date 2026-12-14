@@ -18,6 +18,7 @@ use std::collections::HashMap;
 use std::io::Write;
 use std::num::NonZero;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 pub use tap::{Node, TapTracker};
 use targeting::{MAX_CANDIDATE_TESTS, MAX_PATTERN_LENGTH, MIN_SUITE_FOR_TARGETING};
@@ -418,19 +419,14 @@ fn run_queue(
     sources: &HashMap<&str, String>,
     results: Vec<Option<Status>>,
 ) -> Result<Vec<Option<Status>>, String> {
-    let next = Mutex::new(0);
+    let next = AtomicUsize::new(0);
     let shared = Mutex::new(results);
     let (next, shared) = (&next, &shared);
     let jobs = workers.iter().map(|(cwd, cache)| {
         move || -> Result<(), String> {
             loop {
-                let index = {
-                    let mut next = lock(next);
-                    let Some(&index) = queue.get(*next) else {
-                        return Ok(());
-                    };
-                    *next += 1;
-                    index
+                let Some(&index) = queue.get(next.fetch_add(1, Ordering::Relaxed)) else {
+                    return Ok(());
                 };
                 let mutation = &table.mutations[index];
                 let source = &sources[mutation.file.as_str()];

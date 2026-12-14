@@ -12,8 +12,6 @@
 import { field, flag, money, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 
 export const PAYROLL_GROUP_YEARS = ['2026-27'];
-/** The day the revenue offices' thresholds and rates were last read. */
-export const PAYROLL_GROUP_READ = '2026-11-30';
 
 const PARAMS = /** @type {const} */ ([['jurisdiction', 'raw'], ['employer', 'raw'], ['persons', 'raw'],
   ['employed_all_year', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);

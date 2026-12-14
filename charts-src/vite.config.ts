@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { asciiBundlePlugin, chartsBundleFileName } from "./src/lib/asciiBundle";
+import { asciiBundlePlugin } from "./src/lib/asciiBundle";
 import { licenceNoticesPlugin } from "./src/lib/licenceNotices";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +28,7 @@ export default defineConfig({
     lib: {
       entry: path.resolve(rootDir, "src/index.tsx"),
       formats: ["es"],
-      fileName: chartsBundleFileName,
+      fileName: () => "bklit-charts.mjs",
       cssFileName: "bklit-charts",
     },
     rollupOptions: {

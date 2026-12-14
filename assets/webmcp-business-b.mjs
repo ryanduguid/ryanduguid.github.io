@@ -1,16 +1,12 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// WebMCP tool descriptors for Business Calculators Cohort B (12 calculators):
-// 13-week cash forecast, depreciation pools and capital works, Division 7A loan schedule,
-// first home owner grant, PAYG instalments, payroll tax, payroll tax grouping,
-// annual payroll tax reconciliation, monthly payroll tax,
-// salary against dividends, SGC and Payday Super, and staff cost.
-// Imported by assets/webmcp-tools.mjs.
+// WebMCP tool descriptors for Business Calculators Cohort B. Imported by assets/webmcp-tools.mjs.
 
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
 } from './webmcp-business-b-payroll.mjs';
+import { assertRealDate } from './webmcp-business-c.mjs';
 import { payrollTaxGroupTool } from './webmcp-payroll-tax-group.mjs';
 import { payrollTaxMonthlyTool } from './webmcp-payroll-tax-monthly.mjs';
 import { payrollTaxReconcileTool } from './webmcp-payroll-tax-reconcile.mjs';
@@ -20,16 +16,12 @@ import { payrollTaxReconcileTool } from './webmcp-payroll-tax-reconcile.mjs';
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
 const POOL_COMMON = new Set(['worksheet', 'incomeYear', 'scopeConfirmed']);
-const POOL_ALLOWED = new Map([
-  ['low-value-pool', new Set(['previousClosingPoolBalance', 'lowCostAssets', 'lowValueAssets', 'secondElementCosts', 'terminationValues'])],
-  ['small-business-pool', new Set(['openingPoolBalance', 'additions', 'costAdditions', 'terminationValues'])],
-  ['capital-works', new Set(['constructionExpenditure', 'constructionStart', 'fourPercentManner', 'daysUsed', 'taxableUse', 'undeductedConstructionExpenditure'])],
-]);
 const POOL_REQUIRED = new Map([
   ['low-value-pool', ['previousClosingPoolBalance', 'lowCostAssets', 'lowValueAssets', 'secondElementCosts', 'terminationValues']],
   ['small-business-pool', ['openingPoolBalance', 'additions', 'costAdditions', 'terminationValues']],
   ['capital-works', ['constructionExpenditure', 'constructionStart', 'fourPercentManner', 'daysUsed', 'taxableUse', 'undeductedConstructionExpenditure']],
 ]);
+const POOL_ALLOWED = new Map([...POOL_REQUIRED].map(([mode, keys]) => [mode, new Set(keys)]));
 
 export const DUTY_SCALES = new Map([
   ['AU-NSW', '0,1600,20,0,excess-rounded-up-to-100;1600,18000,20,1.25,excess-rounded-up-to-100;18000,38000,225,1.5,excess-rounded-up-to-100;38000,103000,525,1.75,excess-rounded-up-to-100;103000,387000,1662,3.5,excess-rounded-up-to-100;387000,1290000,11602,4.5,excess-rounded-up-to-100;1290000,3870000,52237,5.5,excess-rounded-up-to-100;3870000,,194137,7,excess-rounded-up-to-100'],
@@ -329,20 +321,9 @@ export function div7aScheduleTool(kit, div7aSchedule) {
  * @param {(value: number) => string} dollars
  */
 function formatFhogTransferDuty(place, home, contractDate, value, dutyFrom, firstHomeDuty, dollars) {
-  if (home === 'built') {
-    return {
-      computed: false,
-      reason: 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.',
-      firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null,
-    };
-  }
-  if (contractDate < dutyFrom) {
-    return {
-      computed: false,
-      reason: `Transfer duty rates cover contracts from ${dutyFrom}.`,
-      firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null,
-    };
-  }
+  const reason = home === 'built' ? 'Duty on a building contract falls on the land, and first home buyer concessions on vacant land are not computed.'
+    : contractDate < dutyFrom ? `Transfer duty rates cover contracts from ${dutyFrom}.` : null;
+  if (reason !== null) return { computed: false, reason, firstHomeBuyerDuty: null, generalDuty: null, concessionApplies: null };
   const scale = /** @type {string[][]} */ (DUTY_SCALES.get(place));
   const f = firstHomeDuty(String(value), scale, place, home === 'bought' ? 'new' : 'established');
   return {
@@ -391,11 +372,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
     run({ place, contractDate, home, value, northOf26thParallel, capValue, facts }) {
-      const [y, m, d] = contractDate.split('-').map(Number);
-      const parsed = new Date(Date.UTC(y, m - 1, d));
-      if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() + 1 !== m || parsed.getUTCDate() !== d) {
-        throw new Error('contractDate must be a real calendar date as YYYY-MM-DD.');
-      }
+      assertRealDate(contractDate, 'contractDate');
       if (place !== 'AU-WA' && northOf26thParallel !== undefined) {
         throw new Error('northOf26thParallel applies only to Western Australia (AU-WA).');
       }

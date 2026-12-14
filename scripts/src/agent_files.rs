@@ -12,8 +12,9 @@
 use crate::py;
 use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Json};
-use crate::pyobj::type_name;
+use crate::pyobj::{dict_get as get, type_name};
 use crate::pyre::{fullmatch, re};
+use crate::read;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -498,16 +499,6 @@ fn installs_in(commands: &[(String, bool)]) -> Vec<Install> {
     found
 }
 
-fn get<'a>(value: &'a Json, key: &str) -> Result<Option<&'a Json>> {
-    match value {
-        Json::Object(_) => Ok(value.get(key)),
-        other => Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(other)
-        )),
-    }
-}
-
 fn rel_posix(path: &Path, root: &Path) -> Result<String> {
     let rel = path.strip_prefix(root).map_err(|_| {
         format!(
@@ -521,10 +512,6 @@ fn rel_posix(path: &Path, root: &Path) -> Result<String> {
         .map(|c| c.as_os_str().to_string_lossy().into_owned())
         .collect::<Vec<_>>()
         .join("/"))
-}
-
-fn read(path: &Path) -> Result<String> {
-    crate::read(path)
 }
 
 /// Every finding for the files below `root` against the reviewed `policy`.
@@ -618,7 +605,6 @@ pub fn load_policy(root: &Path) -> Result<Json> {
     .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
 }
 
-/// Report drift between the reviewed record and the public registries.
 /// The public registry page whose status says whether `package` is published.
 fn registry_url(registry: &str, package: &str) -> String {
     if registry == "pypi" {

@@ -1,6 +1,8 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { refuse } from './aa-command.mjs';
+
 // Non-resident withholding on dividends, interest and royalties: the amount a payer withholds from a payment to a
 // foreign resident under TAA 1953 Schedule 1 Subdivision 12-F for 2024-25 to 2026-27. The `non-resident-withholding`
 // command of ryanduguid/australian-accounting ported line for line for its dividend, interest and royalty payment
@@ -35,11 +37,6 @@ export const NRW_STEPS = {
   exempt_withholding: 'TAA Sch 1 s 12-300(a): no amount is required to be withheld when no withholding tax is payable',
   net_payment: 'Payment less amounts already withheld and withholding required now',
 };
-
-/** @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 // A decimal as a signed integer coefficient and a power of 10, as Python's Decimal keeps it (trailing zeros kept).
 // The command reads digits with an optional point and leading minus; Infinity and NaN read but are not finite.
@@ -244,7 +241,6 @@ function nrwOutput(v, amounts, r, steps) {
   };
 }
 
-const TYPE_WORDS = { dividend: 'dividend', interest: 'interest', royalty: 'royalty' };
 const percentOf = (/** @type {string} */ rate) => String(Number((Number(rate) * 100).toFixed(6)));
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
@@ -260,7 +256,7 @@ export function nrwFormInput(value) {
 
 /** How a call reads on the page. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function nrwInputsText(x, aud) {
-  const parts = [`${x.year}; ${TYPE_WORDS[/** @type {keyof typeof TYPE_WORDS} */ (x.payment_type)] ?? x.payment_type} of ${aud(Number(x.payment))}`];
+  const parts = [`${x.year}; ${x.payment_type} of ${aud(Number(x.payment))}`];
   if (x.payment_type === 'dividend') parts.push(`franked ${aud(Number(x.franked_amount))}, conduit foreign income ${aud(Number(x.conduit_foreign_income))}`);
   parts.push(x.treaty_rate === null ? 'no treaty rate' : `treaty rate ${percentOf(x.treaty_rate)}%`);
   if (x.exempt) parts.push('exempt');

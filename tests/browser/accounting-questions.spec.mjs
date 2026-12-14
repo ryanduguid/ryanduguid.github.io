@@ -437,10 +437,7 @@ for (const [id, inputs, expected] of [
   ['staff', { wages: '80000', super: '9600', other: '4000' }, '$93,600.00'],
 ]) {
   test(`${id} sends the entered values to its calculation offline`, async ({ page, context }) => {
-    await page.goto(`/tools/business-calculators/${id}/`);
-    const form = page.locator(`#${id} form`);
-    await waitForCalculator(form);
-    await context.setOffline(true);
+    const form = await openOffline(page, context, id);
     for (const [name, value] of Object.entries(inputs)) {
       const field = form.locator(`[name="${name}"]`);
       if (name === 'kind') await field.selectOption(value);

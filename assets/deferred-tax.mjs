@@ -16,12 +16,9 @@
 // 2026; the standard's wording is not reproduced. Every amount is exact in cents and ten-thousandths, rounded half up
 // (away from nil) to the cent where the command rounds.
 
-export const DEFERRED_TAX_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
+import { refuse, stripSpace } from './gst-adjustments.mjs';
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
+export const DEFERRED_TAX_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 
 const FIELDS = ['items', 'unused_tax_losses', 'opening_unused_tax_losses', 'unrecognised_deductible', 'opening_unrecognised_deductible',
   'unrecognised_used', 'accounting_profit', 'non_deductible_expenses', 'non_assessable_income', 'taxable_income', 'tax_offsets',
@@ -29,16 +26,6 @@ const FIELDS = ['items', 'unused_tax_losses', 'opening_unused_tax_losses', 'unre
   'outside_profit_or_loss', 'year', 'scope_confirmed'];
 const DECIMALS = FIELDS.slice(1, 11);
 
-/** Python's whitespace, which the command strips from a decimal before reading it. */
-const SPACE = /[\t\n\v\f\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/; // eslint-disable-line no-control-regex -- Python's whitespace includes U+001C to U+001F
-/** `text` without Python's whitespace at either end. @param {string} text */
-const stripSpace = (text) => {
-  let start = 0;
-  let end = text.length;
-  while (start < end && SPACE.test(text.charAt(start))) start += 1;
-  while (end > start && SPACE.test(text.charAt(end - 1))) end -= 1;
-  return text.slice(start, end);
-};
 /** Rust's whitespace, which an item's label may not be made of. */
 const LABEL_SPACE = /^[\t\n\v\f\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]*$/;
 

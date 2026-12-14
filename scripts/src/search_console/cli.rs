@@ -520,11 +520,7 @@ fn run_logout(args: &[String], store: &dyn CredentialStore) -> CliResult<u8> {
     Ok(0)
 }
 
-fn run_compare_live(
-    args: &[String],
-    store: &dyn CredentialStore,
-    http: &dyn HttpTransport,
-) -> CliResult<u8> {
+fn run_compare_live(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
     let flags = ["--end-date", "--days", "--dimensions", "--row-limit"];
     let c = comparison_options("compare_search_performance", args, &flags)?;
     print_json(&compare_search_performance_with(
@@ -532,27 +528,19 @@ fn run_compare_live(
         c.days,
         &c.dims,
         c.row_limit,
-        store,
-        http,
+        deps.store,
+        deps.http,
     )?)
 }
 
-fn run_inspect_live(
-    args: &[String],
-    store: &dyn CredentialStore,
-    http: &dyn HttpTransport,
-) -> CliResult<u8> {
+fn run_inspect_live(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
     let (url, _) = parse_url("inspect_url", args, &[])?;
-    print_json(&inspect_url_with(&url, store, http)?)
+    print_json(&inspect_url_with(&url, deps.store, deps.http)?)
 }
 
-fn run_list_sitemaps(
-    args: &[String],
-    store: &dyn CredentialStore,
-    http: &dyn HttpTransport,
-) -> CliResult<u8> {
+fn run_list_sitemaps(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
     parse_flags("list_sitemaps", args, &[])?;
-    print_json(&list_sitemaps_with(store, http)?)
+    print_json(&list_sitemaps_with(deps.store, deps.http)?)
 }
 
 fn dispatch(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
@@ -568,9 +556,9 @@ fn dispatch(args: &[String], deps: &RuntimeDeps<'_>) -> CliResult<u8> {
     match first.replace('-', "_").as_str() {
         "auth" => run_auth(rest, deps),
         "logout" => run_logout(rest, deps.store),
-        "compare_search_performance" => run_compare_live(rest, deps.store, deps.http),
-        "inspect_url" => run_inspect_live(rest, deps.store, deps.http),
-        "list_sitemaps" => run_list_sitemaps(rest, deps.store, deps.http),
+        "compare_search_performance" => run_compare_live(rest, deps),
+        "inspect_url" => run_inspect_live(rest, deps),
+        "list_sitemaps" => run_list_sitemaps(rest, deps),
         "comparison_windows" => run_comparison_windows(rest),
         "build_search_request" => run_build_search_request(rest),
         "validate_site_url" => run_validate_site_url(rest),

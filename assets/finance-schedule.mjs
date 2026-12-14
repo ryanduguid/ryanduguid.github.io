@@ -230,7 +230,7 @@ export function financeSchedule(terms) {
 }
 
 /** The calendar year in which the income year holding `day` starts on 1 July. @param {number} day */
-const yearStarting = (day) => {
+export const yearStarting = (day) => {
   const date = new Date(day * DAY);
   return date.getUTCFullYear() - (date.getUTCMonth() < 6 ? 1 : 0);
 };
@@ -268,9 +268,9 @@ const SOLVED = { payment: 'the payment', amount: 'the amount financed', term: 't
 /** The agreement types the hire purchase page takes, and the account its payments reduce. */
 const AGREEMENTS = { 'hire-purchase': ['hire purchase', 'Hire purchase liability'], 'chattel-mortgage': ['chattel mortgage', 'Chattel mortgage loan'] };
 /** A date as the tables write it: '1 Aug 2026'. @param {string} iso */
-const shortDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const shortDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 /** A date as a sentence writes it: '1 August 2026'. @param {string} iso */
-const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** The page's result for one schedule: its inputs sentence, summary rows with the solved figure
  * emphasised, a note, the tables and a CSV. On the hire purchase page `agreement` names the

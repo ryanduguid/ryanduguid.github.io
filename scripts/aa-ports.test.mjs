@@ -15,18 +15,12 @@ import { decText, parseDec } from '../assets/non-resident-withholding.mjs';
 import { calculatorTools } from '../assets/webmcp-tools.mjs';
 
 const require = createRequire(import.meta.url);
-const FIXTURES = new Map([
-  ['motor-vehicle-duty', () => require('./motor-vehicle-duty-engine-differential.json').cases],
-  ['insurance-duty', () => require('./insurance-duty-engine-differential.json').cases],
-  ['vic-property-taxes', () => require('./vic-property-taxes-engine-differential.json').cases],
-  ['non-resident-withholding', () => require('./non-resident-withholding-engine-differential.json').cases],
-]);
 const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
 const form = (values) => {
   const entries = new Map(Object.entries(values));
   return (name) => entries.get(name) ?? '';
 };
-const fixture = (slug) => FIXTURES.get(slug)();
+const fixture = (slug) => require(`./${slug}-engine-differential.json`).cases; // eslint-disable-line security/detect-non-literal-require -- slug is one of the 4 fixed fixture names
 const codeOf = (run) => {
   try {
     run();

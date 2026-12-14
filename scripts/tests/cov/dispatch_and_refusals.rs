@@ -3,20 +3,10 @@
 
 //! Each site-rooted command reaches its own module through the binary, and the
 //! refusal paths that only a missing, unreadable or malformed input takes.
+use crate::common::site_tools;
 use site_tools::pyjson;
 use site_tools::pyval::Val;
 use site_tools::seo_core as core;
-use std::path::Path;
-use std::process::{Command, Output};
-
-fn site_tools(root: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_site-tools"))
-        .args(args)
-        .current_dir(root)
-        .env("SITE_ROOT", root)
-        .output()
-        .unwrap()
-}
 
 #[test]
 fn every_site_rooted_command_refuses_an_empty_site_in_its_own_words() {

@@ -8,6 +8,7 @@
 // Income Tax Assessment (1997 Act) Regulations 2021 (from 2021-22). Ported from the
 // australian-accounting command foreign-income-conversion, with its refusal codes. Sources read 22
 // November 2026.
+import { addMonths, formatDay as iso } from './aa-command.mjs';
 import { decimalParts, ratioCents } from './money.mjs';
 import { parseDate } from './foreign-income-tax-offset.mjs';
 import { refuse, supportedYear } from './private-health-rebate.mjs';
@@ -58,9 +59,6 @@ function date(fields, name, key) {
 /** @param {Map<string, unknown>} fields @param {string} name @param {string} key */
 const required = (fields, name, key) => date(fields, name, key) ?? refuse('input.missing_field', `${name}: ${key} is required`);
 
-/** @param {number} day */
-const iso = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
-
 /** The rate's basis: a specific day's rate, which must be for the day the amount is translated on,
  * or an average over a period of at most 12 months that contains it.
  * @param {Map<string, unknown>} fields @param {string} name @param {string} kind @param {number} on */
@@ -78,9 +76,7 @@ function readBasis(fields, name, kind, on) {
   const from = required(fields, name, 'average_from');
   const to = required(fields, name, 'average_to');
   // A year on: the same day 12 months later, or that month's last day where it has fewer.
-  const start = new Date(from * 86400000);
-  const [y, m] = [start.getUTCFullYear() + 1, start.getUTCMonth()];
-  const yearOn = Date.UTC(y, m, Math.min(start.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / 86400000;
+  const yearOn = addMonths(from, 12);
   const why = to < from ? 'average_to is before average_from'
     : to >= yearOn ? 'the averaging period is longer than 12 months'
       : on < from || on > to ? 'the averaging period does not contain the day the amount is translated on' : null;

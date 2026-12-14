@@ -7,43 +7,18 @@
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
 
-/** The tool's camelCase inputs and the command's names for them. */
+/** The command's names for the tool's inputs, which take them in camel case. */
 const FIELDS = /** @type {const} */ ([
-  ['averageAustralianAssets', 'average_australian_assets'],
-  ['averageTotalAssets', 'average_total_assets'],
-  ['wholeYear', 'whole_year'],
-  ['inwardInvestmentVehicle', 'inward_investment_vehicle'],
-  ['foreignControlledAustralianEntity', 'foreign_controlled_australian_entity'],
-  ['averageDebtCapital', 'average_debt_capital'],
-  ['averageAssociateEntityDebt', 'average_associate_entity_debt'],
-  ['averagePeAssociateEntityDebt', 'average_pe_associate_entity_debt'],
-  ['averageControlledForeignEntityDebt', 'average_controlled_foreign_entity_debt'],
-  ['averageBorrowedSecuritiesAmount', 'average_borrowed_securities_amount'],
-  ['averageCostFreeDebtCapital', 'average_cost_free_debt_capital'],
-  ['averageAssets', 'average_assets'],
-  ['averageExcludedEquityInterests', 'average_excluded_equity_interests'],
-  ['averageAssociateEntityEquity', 'average_associate_entity_equity'],
-  ['averageControlledForeignEntityEquity', 'average_controlled_foreign_entity_equity'],
-  ['averageNonDebtLiabilities', 'average_non_debt_liabilities'],
-  ['averageZeroCapitalAmount', 'average_zero_capital_amount'],
-  ['averageAssociateEntityExcessAmount', 'average_associate_entity_excess_amount'],
-  ['averageOnLentAmount', 'average_on_lent_amount'],
-  ['averageWorldwideDebt', 'average_worldwide_debt'],
-  ['averageWorldwideEquity', 'average_worldwide_equity'],
-  ['statementWorldwideDebt', 'statement_worldwide_debt'],
-  ['statementWorldwideEquity', 'statement_worldwide_equity'],
-  ['statementWorldwideAssets', 'statement_worldwide_assets'],
-  ['statementAverageAustralianAssets', 'statement_average_australian_assets'],
-  ['auditedConsolidatedStatements', 'audited_consolidated_statements'],
-  ['averageAdiEquityCapital', 'average_adi_equity_capital'],
-  ['averageInterestFreePeLoans', 'average_interest_free_pe_loans'],
-  ['averageRiskWeightedAssets', 'average_risk_weighted_assets'],
-  ['averageTier1PrudentialCapitalDeductions', 'average_tier_1_prudential_capital_deductions'],
-  ['worldwideCapitalRiskWeightedAssets', 'worldwide_capital_risk_weighted_assets'],
-  ['worldwideCapitalTier1PrudentialCapitalDeductions', 'worldwide_capital_tier_1_prudential_capital_deductions'],
-  ['groupAverageTier1Capital', 'group_average_tier_1_capital'],
-  ['groupAverageRiskWeightedAssets', 'group_average_risk_weighted_assets'],
-  ['armLengthCapitalAmount', 'arm_length_capital_amount'],
+  'average_australian_assets', 'average_total_assets', 'whole_year', 'inward_investment_vehicle', 'foreign_controlled_australian_entity',
+  'average_debt_capital', 'average_associate_entity_debt', 'average_pe_associate_entity_debt', 'average_controlled_foreign_entity_debt',
+  'average_borrowed_securities_amount', 'average_cost_free_debt_capital', 'average_assets', 'average_excluded_equity_interests',
+  'average_associate_entity_equity', 'average_controlled_foreign_entity_equity', 'average_non_debt_liabilities',
+  'average_zero_capital_amount', 'average_associate_entity_excess_amount', 'average_on_lent_amount', 'average_worldwide_debt',
+  'average_worldwide_equity', 'statement_worldwide_debt', 'statement_worldwide_equity', 'statement_worldwide_assets',
+  'statement_average_australian_assets', 'audited_consolidated_statements', 'average_adi_equity_capital', 'average_interest_free_pe_loans',
+  'average_risk_weighted_assets', 'average_tier_1_prudential_capital_deductions', 'worldwide_capital_risk_weighted_assets',
+  'worldwide_capital_tier_1_prudential_capital_deductions', 'group_average_tier_1_capital', 'group_average_risk_weighted_assets',
+  'arm_length_capital_amount',
 ]);
 
 /** Property builders and phrases the schema parts share. @param {ToolKit} kit */
@@ -136,7 +111,7 @@ function inputSchema(kit, years) {
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'thinCapitalisationFinancialAdi' | 'THIN_CAPITALISATION_FINANCIAL_ADI_YEARS'>} calculate */
 export function thinCapitalisationFinancialAdiTool(kit, calculate) {
-  const { tool, CALCULATORS } = kit;
+  const { tool, camel, CALCULATORS } = kit;
   const years = calculate.THIN_CAPITALISATION_FINANCIAL_ADI_YEARS;
   return tool({
     name: 'calculate_thin_capitalisation_financial_adi',
@@ -174,7 +149,7 @@ export function thinCapitalisationFinancialAdiTool(kit, calculate) {
         year: input.year,
         scope_confirmed: input.scopeConfirmed,
       };
-      for (const [name, key] of FIELDS) if (input[name] !== undefined) call[key] = input[name]; // eslint-disable-line security/detect-object-injection -- name and key come from this tool's own field list
+      for (const key of FIELDS) if (input[camel(key)] !== undefined) call[key] = input[camel(key)]; // eslint-disable-line security/detect-object-injection -- key comes from this tool's own field list
       return {
         ...calculate.thinCapitalisationFinancialAdi(call),
         currency: 'AUD',

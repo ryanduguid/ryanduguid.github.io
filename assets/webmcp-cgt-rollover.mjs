@@ -5,27 +5,10 @@
 
 import { CGT_ROLLOVER_BASES, CGT_ROLLOVER_MODES } from './cgt-rollover.mjs';
 
-const TOP_FACTS = /** @type {const} */ ({
-  transferor: 'transferor', event: 'event', eventDate: 'event_date', basis: 'basis',
-  separatedAndBreakdownConnected: 'separated_and_breakdown_connected', tradingStock: 'trading_stock',
-  titlePasses: 'title_passes', transferorAcquired: 'transferor_acquired', costBase: 'cost_base',
-  reducedCostBase: 'reduced_cost_base', assetClass: 'asset_class', capitalProceeds: 'capital_proceeds',
-  expenditure: 'expenditure', basicConditionsMet: 'basic_conditions_met', capitalGain: 'capital_gain',
-  disregarded: 'disregarded', lastCgtEvent: 'last_cgt_event', earnoutLatestDue: 'earnout_latest_due',
-  case: 'case', conditionsMet: 'conditions_met', shares: 'shares', liabilities: 'liabilities',
-});
-const REP_KEYS = /** @type {const} */ ({
-  label: 'label', date: 'date', firstElementCostBase: 'first_element_cost_base',
-  incidentalCosts: 'incidental_costs', fourthElementExpenditure: 'fourth_element_expenditure', qualifies: 'qualifies',
-});
-const ASSET_KEYS = /** @type {const} */ ({
-  label: 'label', acquired: 'acquired', assetClass: 'asset_class', costBase: 'cost_base',
-  reducedCostBase: 'reduced_cost_base', marketValue: 'market_value', precluded: 'precluded',
-  capitalProceeds: 'capital_proceeds',
-});
-
-/** @param {Record<string, unknown>} src @param {Record<string, string>} keys */
-const mapKeys = (src, keys) => Object.fromEntries(Object.entries(src).map(([k, v]) => [keys[k], v]));
+/** A fact's camel case name in the command's snake case. @param {string} k */
+const snake = (k) => k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+/** @param {Record<string, unknown>} src */
+const mapKeys = (src) => Object.fromEntries(Object.entries(src).map(([k, v]) => [snake(k), v]));
 
 /** @param {import('./webmcp-tools.mjs').ToolKit} kit */
 function rolloverItemSchemas({ choice, record, text }) {
@@ -94,15 +77,6 @@ function rolloverInputSchema(kit, years) {
  *   CGT_ROLLOVER_YEARS: typeof import('./cgt-rollover.mjs').CGT_ROLLOVER_YEARS}} calculate
  */
 export function cgtRolloverTool(kit, { cgtRollover, CGT_ROLLOVER_YEARS }) {
-  return toolEntry(kit, cgtRollover, CGT_ROLLOVER_YEARS);
-}
-
-/**
- * @param {import('./webmcp-tools.mjs').ToolKit} kit
- * @param {typeof import('./cgt-rollover.mjs').cgtRollover} cgtRollover
- * @param {typeof import('./cgt-rollover.mjs').CGT_ROLLOVER_YEARS} CGT_ROLLOVER_YEARS
- */
-function toolEntry(kit, cgtRollover, CGT_ROLLOVER_YEARS) {
   const { tool, CALCULATORS } = kit;
   return tool({
     name: 'calculate_cgt_rollover',
@@ -117,9 +91,9 @@ function toolEntry(kit, cgtRollover, CGT_ROLLOVER_YEARS) {
       /** @type {Record<string, unknown>} */
       const mapped = {};
       for (const [k, v] of Object.entries(facts)) {
-        if (k === 'replacementAssets') mapped.replacement_assets = v.map((/** @type {Record<string, unknown>} */ r) => mapKeys(r, REP_KEYS));
-        else if (k === 'assets') mapped.assets = v.map((/** @type {Record<string, unknown>} */ a) => mapKeys(a, ASSET_KEYS));
-        else mapped[TOP_FACTS[/** @type {keyof typeof TOP_FACTS} */ (k)]] = v;
+        if (k === 'replacementAssets') mapped.replacement_assets = v.map((/** @type {Record<string, unknown>} */ r) => mapKeys(r));
+        else if (k === 'assets') mapped.assets = v.map((/** @type {Record<string, unknown>} */ a) => mapKeys(a));
+        else mapped[snake(k)] = v;
       }
       const { warnings: _w, ...out } = cgtRollover({ rollover, facts: mapped, year, scope_confirmed: scopeConfirmed });
       return { ...out, currency: 'AUD', source: `${CALCULATORS}cgt-rollover/` };

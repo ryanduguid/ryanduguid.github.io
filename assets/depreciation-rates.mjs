@@ -80,15 +80,7 @@ export const SYNONYMS = {
 
 /** The text with each stretch from a '(' to the next ')' replaced by a space. @param {string} text */
 function outsideBrackets(text) {
-  let kept = '';
-  let from = 0;
-  for (;;) {
-    const open = text.indexOf('(', from);
-    const close = open === -1 ? -1 : text.indexOf(')', open);
-    if (close === -1) return kept + text.slice(from);
-    kept += `${text.slice(from, open)} `;
-    from = close + 1;
-  }
+  return text.replace(/\([^)]*\)/g, ' ');
 }
 
 /**

@@ -9,9 +9,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'impairmentTest' | 'IMPAIRMENT_TEST_YEARS'>} calculate */
 export function impairmentTestTool(kit, calculate) {
-  const { tool, text, choice, record, CALCULATORS } = kit;
+  const { tool, text, choice, record, CALCULATORS, flag: fact } = kit;
   const years = calculate.IMPAIRMENT_TEST_YEARS;
-  const fact = (/** @type {string} */ what) => ({ type: /** @type {const} */ ('boolean'), description: what });
   return tool({
     name: 'calculate_impairment_test',
     title: 'Impairment test calculator',

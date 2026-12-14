@@ -10,6 +10,8 @@
 // Amounts are held in millionths of a dollar, so the 20% reduction and every factor are exact; each
 // amount shown is rounded half up to the cent once.
 
+import { formatDay as dateText, parseDate as day, refuse } from './aa-command.mjs';
+
 /** The income years, each ending on the 1 June its debt is indexed, newest first. */
 export const HELP_INDEXATION_YEARS = ['2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20'];
 
@@ -38,11 +40,6 @@ const OPTIONAL = ['previous_accumulated_debt', 'earlier_debts', 'voluntary_repay
   'assessment_reductions', 'current_debts', 'current_repayments', 'proposed_repayment', 'debts_already_reduced'];
 const REQUIRED = ['location_preferred', 'year', 'scope_confirmed'];
 const RAW = new Set(['earlier_debts', 'current_debts', 'voluntary_repayments', 'debts_already_reduced']);
-
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 /** Cents from a decimal string the command takes as an amount (finite, nil or more, at most 2 places and
  * $1,000,000,000,000); `undefined` when the text is no decimal at all, null when it is one but not an amount.
@@ -75,16 +72,6 @@ function money(read) {
   return read.cents * MICRO;
 }
 
-/** Days since 1 January 1970 from a `YYYY-MM-DD` string from 1900 to 2100, or null. @param {unknown} text */
-function day(text) {
-  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
-  const [y, m, d] = text.split('-').map(Number);
-  const back = new Date(Date.UTC(y, m - 1, d));
-  if (y < 1900 || y > 2100 || back.getUTCMonth() !== m - 1 || back.getUTCDate() !== d) return null;
-  return back.getTime() / 86400000;
-}
-/** @param {number} n */
-const dateText = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
 
 /** The objects of a list input, at most 100. @param {unknown} given @param {string} name @returns {Record<string, unknown>[]} */
 function objects(given, name) {

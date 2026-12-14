@@ -71,15 +71,11 @@ fn primary(c: char) -> u32 {
 // Other characters sort after it by code point, where ICU interleaves accented letters
 // with their base letters; use icu_collator if a cited URL ever holds one.
 pub fn locale_compare(a: &str, b: &str) -> Ordering {
-    let primaries = |s: &str| s.chars().map(primary).collect::<Vec<_>>();
-    let cases = |s: &str| {
-        s.chars()
-            .map(|c| c.is_ascii_uppercase())
-            .collect::<Vec<_>>()
-    };
-    primaries(a)
-        .cmp(&primaries(b))
-        .then_with(|| cases(a).cmp(&cases(b)))
+    let upper = |c: char| c.is_ascii_uppercase();
+    a.chars()
+        .map(primary)
+        .cmp(b.chars().map(primary))
+        .then_with(|| a.chars().map(upper).cmp(b.chars().map(upper)))
 }
 
 /// `a.localeCompare(b, 'en', { numeric: true })`: as [`locale_compare`], with each run of

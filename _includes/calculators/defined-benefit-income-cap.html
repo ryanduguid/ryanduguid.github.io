@@ -13,14 +13,11 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26; tax free and taxed $140,000.00; untaxed $0.00; other defined benefit income $0.00" rows="Defined benefit income cap|$125,000.00;Tax free and taxed amounts over the cap|$15,000.00;Assessable income: 50% of the excess|$7,500.00;Untaxed element offset after the reduction|$0.00" principal="2" note="Cap: the general transfer balance cap of $2,000,000.00 / 16; offset of $0.00 reduced by $1,500.00" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>The cap and its effects: <a href="https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-4">Income Tax Assessment Act 1997 s 303-4</a>, <a href="https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-2">s 303-2</a> and <a href="https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-3">s 303-3</a> on the ATO’s legal database, read 27 November 2026, with <a href="https://www.ato.gov.au/law/view/document?docid=COG/LCR20171/NAT/ATO/00001">LCR 2017/1</a>, read the same day: the sources the australian-accounting <code>defined-benefit-income-cap</code> command cites.</li>
 <li>The calculator agrees with the command on 192 test cases, refusals included.</li>
 <li>Supplied by you: the year, the 3 amounts and any first day.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the defined benefit income cap calculator works</h2>
 <p>The defined benefit income cap is the general transfer balance cap for the year divided by 16, rounded up to the dollar: $125,000 for 2025-26 and $131,250 for 2026-27. If the concessional treatment first applied to you during the year, the cap is pro-rated by the days from that day to 30 June. Defined benefit income that is not concessionally treated reduces the cap, but not below nil.</p>

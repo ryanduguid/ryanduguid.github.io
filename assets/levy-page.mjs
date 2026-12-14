@@ -36,10 +36,6 @@ const exactMoney = (cents) => (cents / 100).toLocaleString('en-AU', {
 
 function render(result, into, allMonetaryAmountsBlank = false) {
   const cents = result.eligibleWagesCents;
-  // Deviation from the brief's literal snippet: the brief hardcodes
-  // (cents * 27) / 1000 here, which duplicates the rate levy.mjs already
-  // exports. This page sources it from the engine's own constants
-  // instead. The numbers are identical either way.
   const exact = (cents * LEVY_RATE_NUMERATOR) / LEVY_RATE_DENOMINATOR;
   const rounded = levyCents(cents);
   into.innerHTML = '';
@@ -103,10 +99,6 @@ function render(result, into, allMonetaryAmountsBlank = false) {
     into.append(ignoredPolicy);
   }
 }
-
-// Wiring beyond the engine call: branch switching, bonus rows, the
-// per-employee table and CSV export. None of this touches the formulas
-// above; it only reads and displays what compute() and render() return.
 
 const calcForm = document.getElementById('calc-form');
 const branchFields = document.getElementById('branch-fields');

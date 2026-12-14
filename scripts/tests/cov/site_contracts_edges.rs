@@ -3,17 +3,9 @@
 
 //! Edge cases of site_contracts::site that the whole-site mutation tests do not reach:
 //! malformed nodes, retired claims, unreadable files and recipe whitespace.
+use crate::write;
 use site_tools::pyjson::{self, Json};
 use site_tools::site_contracts as contracts;
-use std::path::Path;
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).unwrap();
-    }
-    std::fs::write(path, text).unwrap();
-}
 
 fn has(failures: &[String], expected: &str) -> bool {
     failures.iter().any(|f| f.contains(expected))
@@ -146,12 +138,6 @@ fn pack_without_a_limitations_section_has_no_assurance_link() {
     );
 }
 
-fn escape(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-}
-
 #[test]
 fn evaluation_pack_recipes_ignore_trailing_blank_lines_and_need_one_code_block() {
     let tmp = tempfile::tempdir().unwrap();
@@ -159,7 +145,7 @@ fn evaluation_pack_recipes_ignore_trailing_blank_lines_and_need_one_code_block()
     write(root, "sitemap.xml", "<urlset></urlset>");
     write(root, "llms.txt", "");
     let [trailing, doubled, missing] = &contracts::EVALUATION_PACKS;
-    let recipe = escape(&trailing.reproduction_recipe.join("\n"));
+    let recipe = site_tools::html::escape(&trailing.reproduction_recipe.join("\n"), false);
     write(
         root,
         trailing.rel,

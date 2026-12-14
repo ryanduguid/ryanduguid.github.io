@@ -332,18 +332,17 @@ fn split_version(tag: &str) -> Option<(&str, &str)> {
 }
 
 /// The newest published stable tag of `prefix` followed by a version.
-fn latest<'a>(releases: &'a [Release], prefix: &str) -> Option<&'a str> {
-    let mut tags: Vec<&str> = releases
+/// `max_by` keeps the last of equal tags, as a stable sort then `last()` did.
+fn latest<'a>(releases: &'a [Release], prefix: &str) -> Option<&'a Release> {
+    releases
         .iter()
         .filter(|r| r.stable())
-        .map(|r| r.tag_name.as_str())
-        .filter(|name| {
-            name.strip_prefix(prefix)
+        .filter(|r| {
+            r.tag_name
+                .strip_prefix(prefix)
                 .is_some_and(|v| STABLE.is_match(v))
         })
-        .collect();
-    tags.sort_by(|a, b| node::numeric_compare(a, b));
-    tags.last().copied()
+        .max_by(|a, b| node::numeric_compare(&a.tag_name, &b.tag_name))
 }
 
 type Lookup<'a> = dyn FnMut(&str) -> Result<Vec<Release>, String> + 'a;
@@ -387,7 +386,9 @@ pub fn check_releases(html: &str, lookup: &mut Lookup<'_>) -> Result<Vec<String>
             ));
             continue;
         };
-        let latest = latest(&published, prefix).expect("the tag itself qualifies");
+        let latest = &latest(&published, prefix)
+            .expect("the tag itself qualifies")
+            .tag_name;
         let key = format!("{repository}/{latest}");
         if recorded.contains(&key) {
             continue;
@@ -457,7 +458,7 @@ pub fn check_tool_releases(
             .find(|(r, _)| r == repository)
             .expect("looked up")
             .1;
-        if let Some(latest) = latest(releases, prefix)
+        if let Some(latest) = latest(releases, prefix).map(|r| r.tag_name.as_str())
             && latest != tag
             && !html.contains(latest)
         {
@@ -491,10 +492,7 @@ fn sydney_date(timestamp: &str) -> Result<String, String> {
         .parse()
         .map_err(|_| "Invalid time value".to_owned())?;
     let date = crate::rates_register::sydney_date(jiff::tz::TimeZone::UTC.to_datetime(instant));
-    Ok(format!(
-        "{:04}-{:02}-{:02}",
-        date.year, date.month, date.day
-    ))
+    Ok(date.isoformat())
 }
 
 fn text<'a>(value: Option<&'a Value>, what: &str) -> Result<&'a str, String> {
@@ -526,12 +524,9 @@ pub fn build_tool_release_data(
             .find(|(r, _)| *r == repository)
             .expect("looked up")
             .1;
-        let tag = latest(releases, &prefix)
+        let release = latest(releases, &prefix)
             .ok_or_else(|| format!("{slug}: no published stable release"))?;
-        let release = releases
-            .iter()
-            .rfind(|r| r.tag_name == tag && r.stable())
-            .expect("listed");
+        let tag = release.tag_name.as_str();
         let date = sydney_date(release.published_at.as_deref().expect("stable"))?;
         let label = format_date(&date);
         let mut entry = Map::new();
@@ -1235,7 +1230,7 @@ impl Host for System {
     fn today(&self) -> String {
         // In Sydney, like the stamps, so an early-morning stamp is not in the future.
         let date = crate::rates_register::today();
-        format!("{:04}-{:02}-{:02}", date.year, date.month, date.day)
+        date.isoformat()
     }
 
     fn build_site(&mut self, root: &Path) -> Result<(), String> {

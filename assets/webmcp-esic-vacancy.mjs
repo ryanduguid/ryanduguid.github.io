@@ -8,9 +8,8 @@
 
 /** @param {ToolKit} kit @param {Pick<BusinessCalculators, 'esic' | 'ESIC_YEARS'>} calculate */
 export function esicTool(kit, calculate) {
-  const { text, choice, record, tool, CALCULATORS } = kit;
+  const { text, choice, record, tool, CALCULATORS, flag } = kit;
   const years = calculate.ESIC_YEARS;
-  const flag = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('boolean'), description });
   const amount = (/** @type {string} */ description) => text('trillionCost', `${description} in AUD.`);
   const yearOrNone = (/** @type {string} */ description) => ({ type: /** @type {const} */ ('string'), description: `${description}, as an income year such as 2024-25, or none.` });
   return tool({

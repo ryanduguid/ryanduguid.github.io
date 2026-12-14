@@ -325,9 +325,7 @@ fn days_in_month(year: i64, month: i64) -> i64 {
 pub fn now_utc_micros() -> i128 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| {
-            i128::from(d.as_secs()) * 1_000_000 + i128::from(d.subsec_micros())
-        })
+        .map_or(0, |d| d.as_micros() as i128)
 }
 
 #[cfg(test)]

@@ -4,14 +4,11 @@
 <label class="check-field"><input type="checkbox" name="inclusive" checked /> Amount includes GST</label></div>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="amount $110.00, includes GST" rows="Excluding GST|$100.00;GST|$10.00;Including GST|$110.00" principal="1" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>Rate: GST is 10% of the GST-exclusive value, so the GST in a GST-inclusive amount is one-eleventh of it. <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works">ATO: How GST works</a>, read 13 November 2026; <a href="https://www.legislation.gov.au/C2004A00446/latest/text">A New Tax System (Goods and Services Tax) Act 1999</a>.</li>
 <li><span data-when="exclusive">Applied to your figure as a GST-exclusive amount: GST = amount / 10, rounded once to cents.</span><span data-when="inclusive" hidden>Applied to your figure as a GST-inclusive amount: GST = amount / 11, rounded once to cents.</span></li>
 <li>Supplied by you: the amount, whether it includes GST and that the supply is wholly taxable. Mixed, GST-free and input-taxed supplies are not classified here.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the GST calculator works</h2><p>The GST calculator takes one amount for a wholly taxable supply and works out the GST, the GST-exclusive amount and the GST-inclusive amount. For a wholly taxable amount at 10% GST, exclusive amount / 10 gives GST; inclusive amount / 11 gives its GST component. Each result rounds once to cents.</p><p>The 10% rate and the one-eleventh fraction come from <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works">ATO: How GST works</a> and the <a href="https://www.legislation.gov.au/C2004A00446/latest/text">A New Tax System (Goods and Services Tax) Act 1999</a>.</p>
 <h2>What the GST calculator does not decide</h2><p>The GST calculator does not decide whether a supply is taxable, whether you must be registered for GST or what a BAS should report. Mixed, GST-free and input-taxed supplies need classification first.</p>

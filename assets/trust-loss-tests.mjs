@@ -8,10 +8,7 @@
 // 27 November 2026.
 
 import { add, cmp, d, str } from './exact-decimal.mjs';
-import { array, fact, integer, percentage, refusal, text, year } from './partnership-net-income.mjs';
-
-/** @param {string} message */
-const fail = (message) => Object.assign(new Error(message), { code: 'refused' });
+import { array, fact, fail, integer, partnershipYearText, percentage, refusal, text, year } from './partnership-net-income.mjs';
 
 const STAKE = 'ss 266-40, 267-40, 269-55 Sch 2F ITAA 1936';
 const PATTERN = 'ss 267-30, 269-60 Sch 2F ITAA 1936';
@@ -264,8 +261,7 @@ export function trustLossFormInput(value) {
 
 /** How the page writes the call. @param {Record<string, any>} x */
 export function trustLossInputsText(x) {
-  const yearText = (/** @type {number} */ fy) => `${fy - 1}-${String(fy % 100).padStart(2, '0')}`;
-  return `${yearText(x.financial_year)}; a ${x.trust_kind === 'fixed' ? 'fixed' : 'non-fixed'} trust deducting a tax loss from ${yearText(x.loss_year)}`
+  return `${partnershipYearText(x.financial_year)}; a ${x.trust_kind === 'fixed' ? 'fixed' : 'non-fixed'} trust deducting a tax loss from ${partnershipYearText(x.loss_year)}`
     + `${x.excepted_trust ? `; excepted trust: ${String(x.excepted_trust).replaceAll('_', ' ')}` : ''}`;
 }
 

@@ -5,15 +5,13 @@
 // in their 40-digit context: each result rounded half to even to 40 significant digits, as
 // Python's decimal module rounds it. A value is a fraction { n, d } of BigInts with d > 0.
 
+import { refuse } from './aa-command.mjs';
 import { commandCents } from './money.mjs';
+
+export { refuse };
 import { dayOf } from './residency-days.mjs';
 
 /** @typedef {{ n: bigint, d: bigint }} Exact */
-
-/** Throws a coded refusal. @param {string} code @param {string} message @returns {never} */
-export function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 /** @param {bigint} n @param {bigint} [d] @returns {Exact} */
 export const exact = (n, d = 1n) => ({ n, d });
