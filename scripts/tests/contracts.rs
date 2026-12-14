@@ -659,38 +659,25 @@ fn public_contracts_page_and_site_checks() {
         &mut failures,
     );
     assert_clean("page contracts", &failures);
-    assert_clean(
-        "evidence surface",
-        &contracts::check_evidence_page(root()).unwrap(),
-    );
-    assert_clean(
-        "Xero evaluation summary",
-        &contracts::check_xero_evaluation_summary(root()).unwrap(),
-    );
-    assert_clean(
-        "authority surface",
-        &contracts::check_authority_surface(root()).unwrap(),
-    );
-    assert_clean(
-        "evaluation packs",
-        &contracts::check_evaluation_packs(root()).unwrap(),
-    );
-    assert_clean(
-        "task routes",
-        &contracts::check_task_routes(root()).unwrap(),
-    );
-    assert_clean(
-        "privacy delivery claims",
-        &contracts::check_privacy_delivery_claims(root()).unwrap(),
-    );
-    assert_clean(
-        "collection hubs",
-        &contracts::check_collection_hubs(root()).unwrap(),
-    );
-    assert_clean(
-        "social cards",
-        &contracts::check_social_cards(root()).unwrap(),
-    );
+    let checks: [(&str, fn(&Path) -> Result<Vec<String>, String>); 8] = [
+        ("evidence surface", contracts::check_evidence_page),
+        (
+            "Xero evaluation summary",
+            contracts::check_xero_evaluation_summary,
+        ),
+        ("authority surface", contracts::check_authority_surface),
+        ("evaluation packs", contracts::check_evaluation_packs),
+        ("task routes", contracts::check_task_routes),
+        (
+            "privacy delivery claims",
+            contracts::check_privacy_delivery_claims,
+        ),
+        ("collection hubs", contracts::check_collection_hubs),
+        ("social cards", contracts::check_social_cards),
+    ];
+    for (label, check) in checks {
+        assert_clean(label, &check(root()).unwrap());
+    }
     expect_failure(
         "homepage headline changed without updating its card",
         &contracts::check_social_cards_for(root(), "An updated homepage headline").unwrap(),
