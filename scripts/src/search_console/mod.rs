@@ -472,11 +472,7 @@ pub fn compare_search_performance_with(
         .expect("endpoint");
     let current_body = json_to_serde(requests.get("current_request").expect("current_request"))?;
     let previous_body = json_to_serde(requests.get("previous_request").expect("previous_request"))?;
-    let client = auth::AuthorizedClient {
-        store,
-        http,
-        now: auth::now_epoch_secs,
-    };
+    let client = auth::AuthorizedClient::new(store, http);
     let current_payload = client.request_json(endpoint, Some(&current_body))?;
     let previous_payload = client.request_json(endpoint, Some(&previous_body))?;
     format_compare_response(
@@ -501,11 +497,7 @@ pub fn inspect_url_with(
         .and_then(Json::as_str)
         .expect("endpoint");
     let body = json_to_serde(request.get("body").expect("body"))?;
-    let client = auth::AuthorizedClient {
-        store,
-        http,
-        now: auth::now_epoch_secs,
-    };
+    let client = auth::AuthorizedClient::new(store, http);
     let payload = client.request_json(endpoint, Some(&body))?;
     format_inspect_response(url, &payload)
 }
@@ -515,11 +507,7 @@ pub fn list_sitemaps_with(
     store: &dyn store::CredentialStore,
     http: &dyn auth::HttpTransport,
 ) -> Result<Json> {
-    let client = auth::AuthorizedClient {
-        store,
-        http,
-        now: auth::now_epoch_secs,
-    };
+    let client = auth::AuthorizedClient::new(store, http);
     let payload = client.request_json(&sitemaps_endpoint(), None)?;
     format_sitemaps_response(&payload)
 }

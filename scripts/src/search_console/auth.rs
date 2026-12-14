@@ -286,7 +286,16 @@ pub struct AuthorizedClient<'a> {
     pub now: fn() -> i64,
 }
 
-impl AuthorizedClient<'_> {
+impl<'a> AuthorizedClient<'a> {
+    /// A client on the system clock; tests build the struct to fix the time.
+    pub fn new(store: &'a dyn CredentialStore, http: &'a dyn HttpTransport) -> Self {
+        AuthorizedClient {
+            store,
+            http,
+            now: now_epoch_secs,
+        }
+    }
+
     fn ensure_token(&self, creds: &mut StoredCredentials) -> Result<String, String> {
         let now = (self.now)();
         if creds.needs_refresh(now) {
