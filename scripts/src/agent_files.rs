@@ -14,6 +14,7 @@ use crate::pyargs::{Parsed, Parser};
 use crate::pyjson::{self, Json};
 use crate::pyobj::type_name;
 use crate::pyre::{fullmatch, re};
+use crate::read;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -523,10 +524,6 @@ fn rel_posix(path: &Path, root: &Path) -> Result<String> {
         .join("/"))
 }
 
-fn read(path: &Path) -> Result<String> {
-    crate::read(path)
-}
-
 /// Every finding for the files below `root` against the reviewed `policy`.
 pub fn check(root: &Path, policy: &Json) -> Result<Vec<Finding>> {
     let known = match policy {
@@ -618,7 +615,6 @@ pub fn load_policy(root: &Path) -> Result<Json> {
     .map_err(|e| format!("json.decoder.JSONDecodeError: {e}"))
 }
 
-/// Report drift between the reviewed record and the public registries.
 /// The public registry page whose status says whether `package` is published.
 fn registry_url(registry: &str, package: &str) -> String {
     if registry == "pypi" {

@@ -316,10 +316,6 @@ fn active_markup(raw_html: &str) -> String {
     re(r"<(script|style|template)\b[^>]*>.*?</\1>", I | S).sub(" ", &without_comments)
 }
 
-fn element_tag(node: roxmltree::Node<'_, '_>) -> String {
-    favicon_render::tag(node)
-}
-
 pub fn check_favicon(root: &Path) -> Result<Vec<String>, String> {
     let path = root.join("assets").join("favicon.svg");
     if !path.is_file() {
@@ -333,7 +329,7 @@ pub fn check_favicon(root: &Path) -> Result<Vec<String>, String> {
         Err(error) => return Ok(vec![format!("favicon is not valid SVG: {error}")]),
     };
     let svg = document.root_element();
-    if favicon_render::local(&element_tag(svg)) != "svg"
+    if favicon_render::local(&favicon_render::tag(svg)) != "svg"
         || svg.attribute("viewBox") != Some("0 0 64 64")
     {
         return Ok(vec!["favicon viewBox must be 0 0 64 64".into()]);
@@ -344,7 +340,7 @@ pub fn check_favicon(root: &Path) -> Result<Vec<String>, String> {
         .collect();
     if elements
         .iter()
-        .any(|e| favicon_render::local(&element_tag(*e)) == "text")
+        .any(|e| favicon_render::local(&favicon_render::tag(*e)) == "text")
     {
         return Ok(vec!["favicon must use geometric shapes, not text".into()]);
     }
