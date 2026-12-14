@@ -298,15 +298,17 @@ Object.assign(OUTPUTS, SUPER_OUTPUTS);
 // How assets/individual-tax-results.mjs passes each form's fields to its engine.
 const fhssExampleFields = fields => ({ ...fields, scope: 'yes', 'withholding-basis': 'unable', 'debt-offset': '0', transition: '' });
 const FORM_CALLS = {
+  /* eslint-disable security/detect-object-injection -- each reader takes a form's own field names */
   workExpenses: (f) => [workExpensesFormFacts((name) => ({ ...f, scope: 'yes' })[name] ?? '')],
   governmentSuperAmounts: (f) => [governmentSuperFormFacts((name) => ({ ...f, scope: 'yes' })[name] ?? '')],
   transferBalanceCases: (f) => (f.calc === 'transfer' ? ['transfer-balance', tbaFormInput((name) => f[name] ?? '')]
     : ['excess-contributions', excessFormInput((name) => f[name] ?? '')]),
-  pensionMinimumAmounts: (f) => [pensionMinimumFormInput((name) => f[name] ?? '')], // eslint-disable-line security/detect-object-injection -- a form's own field names
+  pensionMinimumAmounts: (f) => [pensionMinimumFormInput((name) => f[name] ?? '')],
   helpIndexationAmounts: (f) => [helpIndexationFormInput((name) => f[name] ?? '')],
   essDiscountAmounts: (f) => [essDiscountFormInput((name) => f[name] ?? '')],
   residencyDaysCases: (f) => [f.year, residencyFormPresence((name) => f[name] ?? ''), f['usual-abode-outside'] === 'yes', f['intends-residence'] === 'yes'],
   lodgmentRequiredCases: (f) => [lodgmentFormInput((name) => f[name] ?? '', (name) => Object.hasOwn(f, name))],
+  /* eslint-enable security/detect-object-injection */
   fhssAmounts: (f) => {
     const fixture = fhssExampleFields(f);
     return [Object.fromEntries(Object.entries(fhssFormFacts(name => fixture[name] ?? '')).filter(([, value]) => value !== ''))];
