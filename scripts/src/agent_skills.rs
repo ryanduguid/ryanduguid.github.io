@@ -51,12 +51,12 @@ fn manifest_rel() -> String {
 }
 
 /// The skills README's release route, checked out at the recorded commit.
-fn install_commands(commit: &str) -> Vec<String> {
-    vec![
-        format!("git clone https://github.com/{REPOSITORY}.git accounting-skills-release"),
-        format!("git -C accounting-skills-release checkout --detach {commit}"),
-        "npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy".into(),
-    ]
+fn install_commands(commit: &str) -> Json {
+    Json::Array(vec![
+        Json::Str(format!("git clone https://github.com/{REPOSITORY}.git accounting-skills-release")),
+        Json::Str(format!("git -C accounting-skills-release checkout --detach {commit}")),
+        Json::Str("npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy".into()),
+    ])
 }
 
 fn note_gives_pin_reason(note: &str, license: &str) -> bool {
@@ -136,12 +136,7 @@ fn check(root: &Path) -> Result<Vec<String>> {
             return Ok(failures);
         }
     };
-    let install = Json::Array(
-        install_commands(&commit)
-            .into_iter()
-            .map(Json::Str)
-            .collect(),
-    );
+    let install = install_commands(&commit);
     if !get(&source, "install")?.is_some_and(|i| i.py_eq(&install)) {
         failures.push(
             "source.install is not the clone, checkout and add sequence at source.commit".into(),
@@ -331,15 +326,7 @@ fn source_entry(commit: &str) -> Json {
         ("release".into(), s(RELEASE)),
         ("commit".into(), s(commit)),
         ("license".into(), s("Apache-2.0")),
-        (
-            "install".into(),
-            Json::Array(
-                install_commands(commit)
-                    .into_iter()
-                    .map(Json::Str)
-                    .collect(),
-            ),
-        ),
+        ("install".into(), install_commands(commit)),
     ])
 }
 
