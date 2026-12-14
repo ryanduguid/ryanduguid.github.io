@@ -26,7 +26,7 @@ const PCG_ALLOCATION_YEARS = new Map([
 ]);
 
 /** @param {string} value @param {string} name */
-function assertRealDate(value, name) {
+export function assertRealDate(value, name) {
   const [y, m, d] = value.split('-').map(Number);
   const parsed = new Date(Date.UTC(y, m - 1, d));
   if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() + 1 !== m || parsed.getUTCDate() !== d) {

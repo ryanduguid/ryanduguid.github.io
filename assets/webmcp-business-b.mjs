@@ -6,6 +6,7 @@
 import {
   checkModeFields, paygInstalmentsTool, payrollTaxTool, salaryDividendTool, sgcPaydayTool, staffCostTool,
 } from './webmcp-business-b-payroll.mjs';
+import { assertRealDate } from './webmcp-business-c.mjs';
 import { payrollTaxGroupTool } from './webmcp-payroll-tax-group.mjs';
 import { payrollTaxMonthlyTool } from './webmcp-payroll-tax-monthly.mjs';
 import { payrollTaxReconcileTool } from './webmcp-payroll-tax-reconcile.mjs';
@@ -375,11 +376,7 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
       facts: factsSchema,
     }, ['place', 'contractDate', 'home', 'value', 'facts']),
     run({ place, contractDate, home, value, northOf26thParallel, capValue, facts }) {
-      const [y, m, d] = contractDate.split('-').map(Number);
-      const parsed = new Date(Date.UTC(y, m - 1, d));
-      if (parsed.getUTCFullYear() !== y || parsed.getUTCMonth() + 1 !== m || parsed.getUTCDate() !== d) {
-        throw new Error('contractDate must be a real calendar date as YYYY-MM-DD.');
-      }
+      assertRealDate(contractDate, 'contractDate');
       if (place !== 'AU-WA' && northOf26thParallel !== undefined) {
         throw new Error('northOf26thParallel applies only to Western Australia (AU-WA).');
       }
