@@ -6,15 +6,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { scholarshipExemption, scholarshipResult } from '../assets/scholarship-exemption.mjs';
-import { parityTest } from './super-income-cases.mjs';
+import { form, parityTest } from './super-income-cases.mjs';
 
 parityTest('scholarship-exemption', 141, scholarshipExemption, ['period', 'payment_type', 'exempt', 'conditions_not_met']);
-
-test('the scholarship-exemption command refuses an input that is not an object', () => {
-  assert.throws(() => scholarshipExemption(null), { code: 'input.not_object' });
-});
-
-const form = (fields) => (name) => new Map(Object.entries(fields)).get(name) ?? '';
 
 // The command (7f3c3eb release build) gives exempt false, conditions_not_met ['full_time_student'] for this call.
 test('the page shows a part-time student as not exempt', () => {

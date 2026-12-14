@@ -6,15 +6,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dbIncomeCapResult, definedBenefitIncomeCap } from '../assets/defined-benefit-income-cap.mjs';
-import { parityTest } from './super-income-cases.mjs';
+import { form, parityTest } from './super-income-cases.mjs';
 
 parityTest('defined-benefit-income-cap', 192, definedBenefitIncomeCap, ['period', 'amounts', 'rates']);
-
-test('the defined-benefit-income-cap command refuses an input that is not an object', () => {
-  assert.throws(() => definedBenefitIncomeCap(null), { code: 'input.not_object' });
-});
-
-const form = (fields) => (name) => new Map(Object.entries(fields)).get(name) ?? '';
 const db = { year: '2025-26', 'tax-free-and-taxed': '140000', untaxed: '20000', other: '30000', 'first-day': '2025-10-01' };
 
 // Amounts from the australian-accounting command (7f3c3eb release build) for the same calls.

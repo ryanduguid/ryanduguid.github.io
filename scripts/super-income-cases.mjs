@@ -59,8 +59,12 @@ export const FORM_CALLS = {
   crystallisationCases: (f) => [crystallisationFormInput(reader(f))],
 };
 
+/** A form reader over `fields`, blank for a field it lacks. @param {Record<string, string>} fields */
+export const form = (fields) => (/** @type {string} */ name) => new Map(Object.entries(fields)).get(name) ?? '';
+
 /**
- * The page agrees with its command on every case of its differential fixture.
+ * The page agrees with its command on every case of its differential fixture, and the command refuses
+ * an input that is not an object.
  * @param {string} slug @param {number} count @param {(call: unknown) => Record<string, unknown>} run @param {string[]} keys
  */
 export function parityTest(slug, count, run, keys) {
@@ -83,5 +87,8 @@ export function parityTest(slug, count, run, keys) {
     }
     assert.equal(fixture.cases.length, count);
     assert.ok(page.includes(`agrees with the command on ${count} test cases`));
+  });
+  test(`the ${slug} command refuses an input that is not an object`, () => {
+    assert.throws(() => run(null), { code: 'input.not_object' });
   });
 }
