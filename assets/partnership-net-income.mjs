@@ -36,7 +36,7 @@ const HUNDRED = d('100');
 /** A refusal as the command words one. @param {string} reason @param {string} provision */
 export const refusal = (reason, provision) => `refused: ${reason} (${provision})`;
 /** @param {string} message */
-const fail = (message) => Object.assign(new Error(message), { code: 'refused' });
+export const fail = (message) => Object.assign(new Error(message), { code: 'refused' });
 
 /** @param {Record<string, unknown>} v @param {string} key */
 const absent = (v, key) => v[key] === undefined || v[key] === null; // eslint-disable-line security/detect-object-injection -- the key is a literal from this module's own call sites
