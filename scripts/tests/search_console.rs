@@ -5,6 +5,9 @@
 
 use serde_json::{Value, json};
 use site_tools::py::Date;
+mod common;
+
+use common::json;
 use site_tools::pyjson::{self, Dump, Json};
 use site_tools::search_console::auth::{
     AuthorizedClient, BrowserOpener, HttpResponse, HttpTransport, UreqTransport, authenticate_with,
@@ -38,10 +41,6 @@ use std::time::Duration;
 
 fn s(items: &[&str]) -> Vec<String> {
     items.iter().map(|item| (*item).to_owned()).collect()
-}
-
-fn json(text: &str) -> Json {
-    pyjson::loads(text).unwrap()
 }
 
 fn run_cli(args: &[&str], stdin_data: Option<&str>) -> Output {

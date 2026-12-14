@@ -6,7 +6,9 @@
 //! stubbed sources.
 mod common;
 
-use common::{SavedFile, assert_clean, copied_site, expect_failure, rendered, replace_file, root};
+use common::{
+    SavedFile, assert_clean, copied_site, expect_failure, json, rendered, replace_file, root,
+};
 use site_tools::pyformat::format_value;
 use site_tools::pyjson::{self, Json};
 use site_tools::release_record::{
@@ -595,10 +597,6 @@ fn states(probes: Vec<Probe>) -> HashMap<String, (&'static str, String)> {
 fn host_of(url: &str) -> String {
     site_tools::pyurl::hostname(&site_tools::pyurl::urlsplit(url).unwrap().netloc)
         .unwrap_or_default()
-}
-
-fn json(text: &str) -> Json {
-    pyjson::loads(text).unwrap()
 }
 
 fn timeout(what: &str) -> LiveError {

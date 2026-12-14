@@ -7,17 +7,14 @@
 //! question file without a list, a report path taken by a folder, an ordinal technical
 //! label and a light home block that sets one ink token.
 use crate::common::http::{connect, request, start};
+use crate::common::json;
 use site_tools::ato_sources::{QUESTIONS, answers_to_recheck, save_results};
 use site_tools::check_design;
-use site_tools::pyjson::{self, Json};
+use site_tools::pyjson::Json;
 use site_tools::release_record::{FOUND, Live, LiveError, check_record, live_versions};
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::path::Path;
-
-fn json(text: &str) -> Json {
-    pyjson::loads(text).unwrap()
-}
 
 /// A site holding one documented page, and the error `check_record` returns for `record`.
 fn record_error(record: &str) -> String {
