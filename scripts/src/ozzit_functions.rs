@@ -261,14 +261,9 @@ fn entry_text(function: &Value, parts: &mut Vec<String>, omitted: &mut bool) {
 }
 
 fn entry_parameters(function: &Value, name: &str, parts: &mut Vec<String>) {
-    let parameters = function["parameters"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>();
-    if parameters.is_empty() {
+    let Some(parameters) = function["parameters"].as_array().filter(|p| !p.is_empty()) else {
         return;
-    }
+    };
     parts.push("    <p>Parameters:</p>".into());
     parts.push(format!(
         "    <dl aria-label=\"Parameters of {}\">",
@@ -322,9 +317,7 @@ fn entry_extra(function: &Value, parts: &mut Vec<String>) {
 fn entry_examples(function: &Value, name: &str, parts: &mut Vec<String>) {
     let examples = function["examples"]
         .as_array()
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>();
+        .map_or(&[][..], Vec::as_slice);
     for (number, example) in examples.iter().enumerate() {
         let label = if examples.len() == 1 {
             format!("Example: {name}")
