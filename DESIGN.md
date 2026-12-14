@@ -437,6 +437,8 @@ Give each of the 3 routes a heading, one sentence and its links.
 - 'Answer a tax or payroll question' covers the 100 accounting questions and rate tables.
 - 'Review my work' leads to About and Evidence.
 
+One label maps to one intent.
+
 ### Fictional data first
 
 'Try each tool with fictional data first' links the reproducible evaluations
@@ -545,8 +547,11 @@ indexes. The evaluation's editorial date and JSON-LD digest, the sitemap digest
 and the llms.txt digest reflect this requested copy change. Existing release and
 fixture pins, legal review dates, rates, layout and disclaimer boundaries remain.
 
-The whole-file values protected after normalising only platform line endings are the
-`protected_files` pins in `scripts/design_baseline.json`.
+The following whole-file values are protected after normalising only platform line endings:
+
+- `llms.txt`: SHA-256 `08AC8CB9805B4139F8B5BCA398F1FCC28C507F5410643F39EB8DC9E7645EE5DC`
+- `robots.txt`: SHA-256 `28E5D429F1E7A23010A412ED0B6AB4186391398586558F122937F764E1F78242`
+- `sitemap.xml`: SHA-256 `89673A839CFA2F162761A37C417866134B39A7F80C347BD82BC15BB73BE075CB`
 
 Rate main text is protected by a semantic visible-text digest so shared head and
 footer delivery chrome can improve without changing a rate, date, source or
@@ -704,6 +709,8 @@ Lighthouse uses 3-run medians for the homepage, Tools, Evidence and Coal
 LSL calculator. Performance stays at or above 0.95; accessibility, best
 practices and SEO stay at 1; CLS stays at or below 0.01; LCP stays at or below
 2,500 ms; and total blocking time stays at or below 200 ms.
+
+The pull request must name the 3 selected gold-standard references, the supplementary Pliny influence, IBM Plex licence, copy changes and the deliberate refusals: no sales funnel, no intake form, no mascot, no purple or Pliny-style gradient, no generic CTA and no altered rates or advice boundaries.
 
 ## Synthetic forecasting presentation, 11 September 2026
 
