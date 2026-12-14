@@ -203,7 +203,9 @@ const OPENING_REVIEW_DATE_CONTEXTS: [(&str, &str); 3] = [
     ("tools/index.html", "article-header"),
     ("evidence/index.html", "article-header"),
 ];
-const OPENING_REVIEW_DATE_PATTERN: &str = r"^Last reviewed (?P<date>\d{1,2} [A-Z][a-z]+ \d{4})\.$";
+// Pattern.fullmatch: anchored at both ends, so a final newline cannot satisfy the end.
+const OPENING_REVIEW_DATE_PATTERN: &str =
+    r"\ALast reviewed (?P<date>\d{1,2} [A-Z][a-z]+ \d{4})\.\Z";
 const EMOJI_PATTERN: &str = r"[\u2600-\u26ff\u2700-\u27bf\U0001f300-\U0001faff]";
 
 pub fn calculator_csp_meta() -> String {
@@ -1298,16 +1300,9 @@ pub fn check_opening_review_dates(root: &Path) -> Result<Vec<String>, String> {
             continue;
         }
         let label = tree.text(dates[0]);
-        // Pattern.fullmatch: anchored at both ends, $ cannot stop before a final newline.
-        let visible = re(
-            &format!(
-                r"\A(?:{})\Z",
-                &OPENING_REVIEW_DATE_PATTERN[1..OPENING_REVIEW_DATE_PATTERN.len() - 1]
-            ),
-            0,
-        )
-        .search(&label)
-        .map(|m| m["date"].to_owned());
+        let visible = re(OPENING_REVIEW_DATE_PATTERN, 0)
+            .search(&label)
+            .map(|m| m["date"].to_owned());
         let Some(visible) = visible else {
             failures.push(format!(
                 "{rel}: opening page-meta must use 'Last reviewed D Month YYYY.'"
