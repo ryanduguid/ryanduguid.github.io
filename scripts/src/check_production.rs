@@ -183,15 +183,10 @@ pub fn inspect_html(
     base: Option<&str>,
 ) -> Result<Findings, String> {
     let mut findings = Findings::default();
-    let mut mailtos: Vec<&str> = Vec::new();
+    let mut mailtos = std::collections::HashSet::new();
     for capture in MAILTO.captures_iter(source_html) {
         let href = capture.get(1).expect("group").as_str();
-        if !mailtos.contains(&href) {
-            mailtos.push(href);
-        }
-    }
-    for href in mailtos {
-        if !delivered_html.contains(&format!(r#"href="{href}""#)) {
+        if mailtos.insert(href) && !delivered_html.contains(&format!(r#"href="{href}""#)) {
             findings.failures.push(format!(
                 "{path}: a mailto link is not delivered intact (missing or obfuscated)"
             ));
