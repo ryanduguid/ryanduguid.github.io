@@ -61,57 +61,49 @@ fn ro_annotations() -> Value {
     })
 }
 
-fn compare_tool_def() -> Value {
-    json!({
-        "name": "compare_search_performance",
-        "description": "Compare adjacent finalised periods and rank click/impression changes.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "end_date": { "type": "string", "description": "Finalised inclusive end date in YYYY-MM-DD format." },
-                "days": { "type": "integer", "default": DEFAULT_DAYS, "minimum": 1, "maximum": MAX_DAYS },
-                "dimensions": { "type": "array", "items": { "type": "string", "enum": ALLOWED_DIMENSIONS }, "default": ["page", "query"], "minItems": 1 },
-                "row_limit": { "type": "integer", "default": MAX_ROWS, "minimum": 1, "maximum": MAX_ROWS }
-            },
-            "required": ["end_date"],
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
-fn inspect_tool_def() -> Value {
-    json!({
-        "name": "inspect_url",
-        "description": "Read Google's index status for one exact same-site HTTPS URL.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "url": { "type": "string", "description": "Exact HTTPS URL on duguid.com.au or www.duguid.com.au." }
-            },
-            "required": ["url"],
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
-fn sitemaps_tool_def() -> Value {
-    json!({
-        "name": "list_sitemaps",
-        "description": "List the sitemaps currently reported for the fixed property.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {},
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
 fn tool_definitions() -> Value {
     json!({
-        "tools": [compare_tool_def(), inspect_tool_def(), sitemaps_tool_def()]
+        "tools": [
+            {
+                "name": "compare_search_performance",
+                "description": "Compare adjacent finalised periods and rank click/impression changes.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "end_date": { "type": "string", "description": "Finalised inclusive end date in YYYY-MM-DD format." },
+                        "days": { "type": "integer", "default": DEFAULT_DAYS, "minimum": 1, "maximum": MAX_DAYS },
+                        "dimensions": { "type": "array", "items": { "type": "string", "enum": ALLOWED_DIMENSIONS }, "default": ["page", "query"], "minItems": 1 },
+                        "row_limit": { "type": "integer", "default": MAX_ROWS, "minimum": 1, "maximum": MAX_ROWS }
+                    },
+                    "required": ["end_date"],
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            },
+            {
+                "name": "inspect_url",
+                "description": "Read Google's index status for one exact same-site HTTPS URL.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "url": { "type": "string", "description": "Exact HTTPS URL on duguid.com.au or www.duguid.com.au." }
+                    },
+                    "required": ["url"],
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            },
+            {
+                "name": "list_sitemaps",
+                "description": "List the sitemaps currently reported for the fixed property.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            }
+        ]
     })
 }
 
