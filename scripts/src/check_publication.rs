@@ -42,10 +42,7 @@ fn int(value: Option<&Json>) -> Option<&BigInt> {
 }
 
 fn text<'a>(value: &'a Json, key: &str) -> Option<&'a str> {
-    match value.get(key) {
-        Some(Json::Str(s)) => Some(s),
-        _ => None,
-    }
+    value.get(key).and_then(Json::as_str)
 }
 
 fn is(value: &Json, key: &str, expected: &str) -> bool {
@@ -607,23 +604,17 @@ fn api_json(program: &str, limit: Duration, endpoint: &str, paginate: bool) -> R
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+        .stderr(Stdio::null())
         .spawn()
         .map_err(|_| Refusal::External)?;
     let mut stdout = child.stdout.take().expect("piped");
-    let mut stderr = child.stderr.take().expect("piped");
     let out = std::thread::spawn(move || {
         let mut buffer = Vec::new();
         let _ = stdout.read_to_end(&mut buffer);
         buffer
     });
-    let err = std::thread::spawn(move || {
-        let mut buffer = Vec::new();
-        let _ = stderr.read_to_end(&mut buffer);
-    });
     let status = wait_up_to(&mut child, limit)?;
     let stdout = out.join().unwrap_or_default();
-    let _ = err.join();
     if !status.success() {
         return Err(Refusal::External);
     }

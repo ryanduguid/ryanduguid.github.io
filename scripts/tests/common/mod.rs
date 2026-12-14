@@ -421,6 +421,10 @@ pub fn is_site_source(
 }
 
 /// `Path.write_text(text, encoding="utf-8")`: newlines become the platform's.
+pub fn json(text: &str) -> site_tools::pyjson::Json {
+    site_tools::pyjson::loads(text).unwrap()
+}
+
 pub fn write_text(path: &Path, text: &str) {
     let text = if cfg!(windows) {
         text.replace('\n', "\r\n")

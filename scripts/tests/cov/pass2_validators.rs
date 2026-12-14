@@ -5,6 +5,7 @@
 //! check_publication, ozzit_reference, visibility and agent_files.
 use crate::common;
 
+use crate::{s, write};
 use site_tools::agent_files;
 use site_tools::check_design::{self, UpdateError};
 use site_tools::check_links::{self, NetError, Opener};
@@ -17,24 +18,11 @@ use site_tools::release_record::{self, Live, LiveError};
 use site_tools::visibility;
 use std::io::{ErrorKind, Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::Path;
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
 };
 use std::time::{Duration, Instant};
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).unwrap();
-    }
-    std::fs::write(path, text).unwrap();
-}
 
 /// Loopback HTTP server that reads complete request headers with bounded I/O and
 /// tears down cleanly on drop without relying on a `/shutdown` request.
@@ -1154,34 +1142,27 @@ fn check_publication_visibility_agent_files_and_ozzit_reference_cover_cli_and_er
         "scripts/release_record.json",
         r#"{"components":{"ozzit":{"documented":{"tag":"v1.0.0","version":"1.0.0","asset_sha256":"abc"},"published":{"version":"1.0.0","asset_sha256":"abc"}}}}"#,
     );
-    // Duplicate function name in CSV
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Foo(x),Core,desc\noz.Foo,Foo(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Duplicate fragment anchor (oz.Foo_Bar and oz.Foo-Bar)
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo_Bar,Foo_Bar(x),Core,desc\noz.Foo-Bar,Foo-Bar(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Unknown module page
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Foo(x),NoSuchModule,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Bad signature
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Bar(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
+    for (label, csv) in [
+        (
+            "Duplicate function name in CSV",
+            "function,signature,module,description\noz.Foo,Foo(x),Core,desc\noz.Foo,Foo(x),Core,desc\n",
+        ),
+        (
+            "Duplicate fragment anchor (oz.Foo_Bar and oz.Foo-Bar)",
+            "function,signature,module,description\noz.Foo_Bar,Foo_Bar(x),Core,desc\noz.Foo-Bar,Foo-Bar(x),Core,desc\n",
+        ),
+        (
+            "Unknown module page",
+            "function,signature,module,description\noz.Foo,Foo(x),NoSuchModule,desc\n",
+        ),
+        (
+            "Bad signature",
+            "function,signature,module,description\noz.Foo,Bar(x),Core,desc\n",
+        ),
+    ] {
+        write(oz, "assets/ozzit-functions-v1.0.0.csv", csv);
+        assert!(ozzit_reference::render_index(oz).is_err(), "{label}");
+    }
     // Missing asset_sha256 in release_record
     write(
         oz,
@@ -1244,57 +1225,31 @@ fn validators_pass2b_covers_design_favicon_rates_supersedes_release_lag_ozzit_an
     std::fs::create_dir(root.join("assets")).unwrap();
     std::fs::write(root.join("assets/favicon.svg"), [0xff]).unwrap();
     assert!(check_design::check_favicon_assets(root).is_err());
-    write(root, "assets/favicon.svg", "<svg bad");
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("not valid SVG"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r#"<svg viewBox="0 0 32 32"></svg>"#,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("0 0 64 64"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r#"<svg viewBox="0 0 64 64"><text>A</text></svg>"#,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("geometric shapes"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r##"<svg viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" fill="#123456"/></svg>"##,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("outside OLED palette"))
-    );
-    write(
-        root,
-        "assets/favicon.svg",
-        r##"<svg viewBox="0 0 64 64"><rect x="1.5" y="0" width="64" height="64" fill="#000000"/></svg>"##,
-    );
-    assert!(
-        check_design::check_favicon(root)
-            .unwrap()
-            .iter()
-            .any(|m| m.contains("whole pixels"))
-    );
+    for (svg, expected) in [
+        ("<svg bad", "not valid SVG"),
+        (r#"<svg viewBox="0 0 32 32"></svg>"#, "0 0 64 64"),
+        (
+            r#"<svg viewBox="0 0 64 64"><text>A</text></svg>"#,
+            "geometric shapes",
+        ),
+        (
+            r##"<svg viewBox="0 0 64 64"><rect x="0" y="0" width="64" height="64" fill="#123456"/></svg>"##,
+            "outside OLED palette",
+        ),
+        (
+            r##"<svg viewBox="0 0 64 64"><rect x="1.5" y="0" width="64" height="64" fill="#000000"/></svg>"##,
+            "whole pixels",
+        ),
+    ] {
+        write(root, "assets/favicon.svg", svg);
+        assert!(
+            check_design::check_favicon(root)
+                .unwrap()
+                .iter()
+                .any(|m| m.contains(expected)),
+            "{expected}"
+        );
+    }
     // Valid favicon.svg with missing/corrupt PNG rasters
     write(
         root,

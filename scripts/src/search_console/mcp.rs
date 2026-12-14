@@ -61,57 +61,49 @@ fn ro_annotations() -> Value {
     })
 }
 
-fn compare_tool_def() -> Value {
-    json!({
-        "name": "compare_search_performance",
-        "description": "Compare adjacent finalised periods and rank click/impression changes.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "end_date": { "type": "string", "description": "Finalised inclusive end date in YYYY-MM-DD format." },
-                "days": { "type": "integer", "default": DEFAULT_DAYS, "minimum": 1, "maximum": MAX_DAYS },
-                "dimensions": { "type": "array", "items": { "type": "string", "enum": ALLOWED_DIMENSIONS }, "default": ["page", "query"], "minItems": 1 },
-                "row_limit": { "type": "integer", "default": MAX_ROWS, "minimum": 1, "maximum": MAX_ROWS }
-            },
-            "required": ["end_date"],
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
-fn inspect_tool_def() -> Value {
-    json!({
-        "name": "inspect_url",
-        "description": "Read Google's index status for one exact same-site HTTPS URL.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "url": { "type": "string", "description": "Exact HTTPS URL on duguid.com.au or www.duguid.com.au." }
-            },
-            "required": ["url"],
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
-fn sitemaps_tool_def() -> Value {
-    json!({
-        "name": "list_sitemaps",
-        "description": "List the sitemaps currently reported for the fixed property.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {},
-            "additionalProperties": false
-        },
-        "annotations": ro_annotations()
-    })
-}
-
 fn tool_definitions() -> Value {
     json!({
-        "tools": [compare_tool_def(), inspect_tool_def(), sitemaps_tool_def()]
+        "tools": [
+            {
+                "name": "compare_search_performance",
+                "description": "Compare adjacent finalised periods and rank click/impression changes.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "end_date": { "type": "string", "description": "Finalised inclusive end date in YYYY-MM-DD format." },
+                        "days": { "type": "integer", "default": DEFAULT_DAYS, "minimum": 1, "maximum": MAX_DAYS },
+                        "dimensions": { "type": "array", "items": { "type": "string", "enum": ALLOWED_DIMENSIONS }, "default": ["page", "query"], "minItems": 1 },
+                        "row_limit": { "type": "integer", "default": MAX_ROWS, "minimum": 1, "maximum": MAX_ROWS }
+                    },
+                    "required": ["end_date"],
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            },
+            {
+                "name": "inspect_url",
+                "description": "Read Google's index status for one exact same-site HTTPS URL.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "url": { "type": "string", "description": "Exact HTTPS URL on duguid.com.au or www.duguid.com.au." }
+                    },
+                    "required": ["url"],
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            },
+            {
+                "name": "list_sitemaps",
+                "description": "List the sitemaps currently reported for the fixed property.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                },
+                "annotations": ro_annotations()
+            }
+        ]
     })
 }
 
@@ -284,8 +276,7 @@ fn dispatch_request(
 fn valid_id(value: Option<&Value>) -> Option<Option<Value>> {
     match value {
         None => Some(None),
-        Some(v @ (Value::String(_) | Value::Null)) => Some(Some(v.clone())),
-        Some(v @ Value::Number(_)) => Some(Some(v.clone())),
+        Some(v @ (Value::String(_) | Value::Null | Value::Number(_))) => Some(Some(v.clone())),
         Some(_) => None,
     }
 }
@@ -297,18 +288,10 @@ pub fn handle_line(
     store: &dyn CredentialStore,
     http: &dyn HttpTransport,
 ) -> Option<Value> {
-    let Ok(Value::Object(obj)) = serde_json::from_str::<Value>(line) else {
-        let code = if serde_json::from_str::<Value>(line).is_ok() {
-            -32600
-        } else {
-            -32700
-        };
-        let msg = if code == -32700 {
-            "Parse error"
-        } else {
-            "Invalid Request"
-        };
-        return Some(error_response(Value::Null, code, msg));
+    let obj = match serde_json::from_str::<Value>(line) {
+        Ok(Value::Object(obj)) => obj,
+        Ok(_) => return Some(error_response(Value::Null, -32600, "Invalid Request")),
+        Err(_) => return Some(error_response(Value::Null, -32700, "Parse error")),
     };
     let Some(id_opt) = valid_id(obj.get("id")) else {
         return Some(error_response(Value::Null, -32600, "Invalid Request"));
@@ -318,14 +301,13 @@ pub fn handle_line(
         .get("method")
         .and_then(Value::as_str)
         .filter(|m| !m.is_empty());
-    if !jsonrpc_ok || method.is_none() {
+    let (true, Some(method)) = (jsonrpc_ok, method) else {
         return Some(error_response(
             id_opt.unwrap_or(Value::Null),
             -32600,
             "Invalid Request",
         ));
-    }
-    let method = method.expect("checked Some");
+    };
     let Some(req_id) = id_opt else {
         // Notifications (including `notifications/initialized`) never emit a reply.
         return None;
@@ -370,13 +352,9 @@ pub fn serve_with<R: BufRead, W: Write>(
 
 /// Run the stdio JSON-RPC 2.0 MCP server until stdin closes.
 pub fn serve_stdio() -> Result<(), String> {
-    let stdin = io::stdin();
-    let stdout = io::stdout();
-    let mut reader = stdin.lock();
-    let mut writer = stdout.lock();
     serve_with(
-        &mut reader,
-        &mut writer,
+        &mut io::stdin().lock(),
+        &mut io::stdout().lock(),
         &DefaultCredentialStore,
         &UreqTransport::default(),
     )

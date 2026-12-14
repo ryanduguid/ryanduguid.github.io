@@ -195,7 +195,6 @@ fn words_drop_accents_and_punctuation() {
     );
 }
 
-/// The titles of the site's other pages, which no family page may repeat.
 /// The titles, descriptions and H1s of every other page on the site.
 fn other_heads() -> [HashSet<String>; 3] {
     let family = root().join("tools/depreciation-rates");

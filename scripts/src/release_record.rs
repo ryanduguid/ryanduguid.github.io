@@ -11,7 +11,7 @@
 use crate::py;
 use crate::pyformat::{format_value, py_str};
 use crate::pyjson::{self, Json};
-use crate::pyobj::type_name;
+use crate::pyobj::{dict_get as get_key, type_name};
 use crate::pyre::{I, S, re};
 use crate::seo_core as core;
 use std::path::{Path, PathBuf};
@@ -219,17 +219,6 @@ fn item<'a>(value: &'a Json, key: &str) -> Result<&'a Json> {
         Json::Array(_) => Err("TypeError: list indices must be integers or slices, not str".into()),
         Json::Str(_) => Err("TypeError: string indices must be integers, not 'str'".into()),
         other => Err(not_subscriptable(other)),
-    }
-}
-
-/// `value.get(key)` for a dict value.
-fn get_key<'a>(value: &'a Json, key: &str) -> Result<Option<&'a Json>> {
-    match value {
-        Json::Object(_) => Ok(value.get(key)),
-        other => Err(format!(
-            "AttributeError: '{}' object has no attribute 'get'",
-            type_name(other)
-        )),
     }
 }
 
@@ -815,20 +804,11 @@ fn registry_version(live: &mut dyn Live, published: &Json) -> LiveResult<String>
         .map_err(|e| LiveError::Error("AttributeError".into(), e))? // LCOV_EXCL_LINE: needs the network: a live registry record of the wrong shape
         .map_err(|e| LiveError::value(&e))?;
     if !claimed.is_empty() {
-        let official = match payload.get("_meta") {
-            Some(meta @ Json::Object(_)) => meta
-                .get("io.modelcontextprotocol.registry/official")
-                .cloned()
-                .unwrap_or(Json::Object(Vec::new())),
-            _ => Json::Object(Vec::new()),
-        };
-        let official = if matches!(official, Json::Object(_)) {
-            official
-        } else {
-            Json::Object(Vec::new())
-        };
+        let official = payload
+            .get("_meta")
+            .and_then(|meta| meta.get("io.modelcontextprotocol.registry/official"));
         if claimed.iter().any(|c| c == "active") {
-            match official.get("status") {
+            match official.and_then(|o| o.get("status")) {
                 Some(Json::Str(status)) if !status.is_empty() => {
                     if status != "active" {
                         return Err(LiveError::Contradiction(format!(
@@ -845,7 +825,7 @@ fn registry_version(live: &mut dyn Live, published: &Json) -> LiveResult<String>
             }
         }
         if claimed.iter().any(|c| c == "latest") {
-            match official.get("isLatest") {
+            match official.and_then(|o| o.get("isLatest")) {
                 Some(Json::Bool(true)) => {}
                 Some(Json::Bool(false)) => {
                     return Err(LiveError::Contradiction(

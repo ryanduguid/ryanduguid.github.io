@@ -3,6 +3,7 @@
 
 //! Additional coverage for reachable edge paths across `site_tools`.
 use super::{common, run_in_isolated_child};
+use crate::write;
 use site_tools::check_site::{Git, GitError, SystemGit, ci_offline};
 use site_tools::effective_life::{
     self, Counts, Determination, Division, Life, Row, Section, Source,
@@ -18,12 +19,6 @@ use site_tools::{
 };
 use std::collections::HashSet;
 use std::path::Path;
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    std::fs::write(path, text).unwrap();
-}
 
 fn minimal_outlineless_woff2() -> Vec<u8> {
     let mut cmap = Vec::from([

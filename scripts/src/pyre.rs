@@ -249,8 +249,8 @@ impl Parser<'_> {
         char::from_u32(u32::from_str_radix(&text, 16).expect("hex escape")).expect("code point")
     }
 
-    fn atom(&mut self, in_class: bool) -> Atom {
-        let c = self.next();
+    /// The atom that `c`, already consumed, opens.
+    fn atom(&mut self, c: char, in_class: bool) -> Atom {
         if c != '\\' {
             return Atom::Char(c);
         }
@@ -305,12 +305,14 @@ impl Parser<'_> {
                 break;
             }
             first = false;
-            match self.atom(true) {
+            let c = self.next();
+            match self.atom(c, true) {
                 Atom::Char(lo)
                     if self.peek(0) == Some('-') && self.peek(1).is_some_and(|c| c != ']') =>
                 {
                     self.i += 1;
-                    let Atom::Char(hi) = self.atom(true) else {
+                    let c = self.next();
+                    let Atom::Char(hi) = self.atom(c, true) else {
                         panic!("bad range in {:?}", self.pattern)
                     };
                     hex_escape(out, lo);
@@ -450,40 +452,22 @@ fn translate_with(pattern: &str, flags: u8, native: bool) -> String {
     };
     let mut out = String::with_capacity(pattern.len() * 2);
     while let Some(c) = p.peek(0) {
+        p.i += 1;
         match c {
-            '[' => {
-                p.i += 1;
-                p.class(&mut out, flags);
-            }
-            '(' => {
-                p.i += 1;
-                p.group(&mut out, flags);
-            }
-            '{' => {
-                p.i += 1;
-                p.brace(&mut out, flags);
-            }
-            ')' | '|' | '*' | '+' | '?' => {
-                p.i += 1;
-                out.push(c);
-            }
-            '.' => {
-                p.i += 1;
-                out.push_str(if flags & S != 0 { "(?s:.)" } else { "." });
-            }
-            '^' => {
-                p.i += 1;
-                out.push_str(if flags & M != 0 { "(?m:^)" } else { "^" });
-            }
+            '[' => p.class(&mut out, flags),
+            '(' => p.group(&mut out, flags),
+            '{' => p.brace(&mut out, flags),
+            ')' | '|' | '*' | '+' | '?' => out.push(c),
+            '.' => out.push_str(if flags & S != 0 { "(?s:.)" } else { "." }),
+            '^' => out.push_str(if flags & M != 0 { "(?m:^)" } else { "^" }),
             '$' => {
-                p.i += 1;
                 out.push_str(if flags & M != 0 {
                     "(?m:$)"
                 } else {
                     "(?=\\n?\\z)"
                 });
             }
-            _ => match p.atom(false) {
+            _ => match p.atom(c, false) {
                 Atom::Char(c) => literal(&mut out, c, flags),
                 Atom::Class(table, false) => out.push_str(table),
                 Atom::Class(table, true) => {

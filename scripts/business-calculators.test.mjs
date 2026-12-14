@@ -24,6 +24,13 @@ import { BUSINESS_DAY_PLACES, BUSINESS_DAYS_COVERAGE, STATE_ONLY_HOLIDAYS } from
 import './aa-ports.test.mjs';
 import { ENDORSEMENT_QUESTIONS } from '../assets/endorsement-review.mjs';
 
+// The opening example include on a calculator page: with a note, with an optional note, and without one.
+const exampleTag = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/;
+const exampleTagMaybeNote = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/;
+const exampleTagNoNote = /\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/;
+// A result's opening example fields, in the include's order.
+const exampleFields = (result) => [result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note];
+
 test('finite-decimal calculations round half cents up without binary drift', () => {
   assert.equal(businessUse('20.15', '50').share, 10.08);
   assert.equal(businessUse('4.27', '50').share, 2.14);
@@ -216,7 +223,6 @@ test('the missing element is refused where no answer exists', () => {
     { message: 'The payment does not reach the balloon within 50 payments, 50 years.' });
   assert.throws(() => finance({ solve: 'amount', rate: '0', payment: '10', balloon: '100', balloonKind: 'percent' }),
     { message: 'At nil interest a 100% balloon leaves the payments nothing to repay, so no amount fits.' });
-  // $0.01 at 100% a year over 600 months grows past what the page can show to the cent.
   // At 4.27% a month over 498 months a half cent of rounding grows about a billionfold, so the
   // last payment cannot take it.
   assert.throws(() => finance({ amount: '893155987.49', rate: '51.2498', payments: '498', balloon: '0' }),
@@ -2168,8 +2174,7 @@ test('PSI page states its consequences, sources and the expense allocation it le
   const view = calculations.psiDeterminationResult((name) => fields[name], (name) => fields[name],
     (value) => `$${value.toLocaleString('en-AU', { minimumFractionDigits: 2 })}`);
   const example = html.match(/\{% include calculator-example\.html inputs="([^"]+)" rows="([^"]+)" principal="(\d+)" note="([^"]+)" %\}/);
-  assert.deepEqual([view.inputs, view.rows.map((row) => row.join('|')).join(';'), String(view.principal), view.note],
-    example.slice(1));
+  assert.deepEqual(exampleFields(view), example.slice(1));
   assert.match(view.note, /^The PSI is still reported in the tax return, and Part IVA can still apply/);
   // Without liability for defects the results test fails, so the Division 85 or 86 consequences show.
   const noDefects = (name) => name !== 'defects-1' && fields[name];
@@ -2739,13 +2744,10 @@ test('Division 296 refuses an unanswered exception and figures it cannot work', 
 });
 
 test('the Division 296 page opens on the result its calculation gives for the form’s inputs', () => {
-  const example = division296Html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = division296Html.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const result = calculations.division296Result({ balance: '4000000', earnings: '100000', ...noException }, division296Year, aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   assert.equal(result.note, DIVISION_296_LIABILITY.liable);
 });
 
@@ -2906,11 +2908,10 @@ test('the Division 7A schedule refuses what its sources do not cover', () => {
 });
 
 test('the Division 7A schedule page opens on the result its calculation gives for the form’s inputs', () => {
-  const example = div7aScheduleHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = div7aScheduleHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const result = calculations.div7aScheduleResult(scheduleLoan, aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note],
-    example.slice(1, 5));
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   assert.deepEqual(result.table.map((row) => row[1]), ['8.27%', '8.77%', '8.37%', '8.77%', '8.77% assumed', '8.77% assumed', '8.77% assumed']);
   assert.equal(div7aScheduleHtml.match(/<th scope="col">/g).length, result.table[0].length);
   const short = calculations.div7aScheduleResult({ ...scheduleLoan, repayments: '; 10000' }, aud);
@@ -3674,14 +3675,11 @@ test('payroll tax refuses wages it cannot work', () => {
 });
 
 test('the payroll tax page opens on the result its calculation gives for the form’s inputs', () => {
-  const example = payrollTaxHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = payrollTaxHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(payrollTaxHtml);
   const result = calculations.payrollTaxResult(fields.wages, fields.australian, fields.jurisdiction, aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
 });
 
 // Company tax and franking, foreign purchaser surcharges and business days: how each call and
@@ -3784,9 +3782,9 @@ test('the GST margin scheme requires an approved valuation as at the statutory d
 test('the GST margin scheme page opens on GSTR 2006/8 Example 6 as its calculation gives it', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const html = calculatorInclude('gst-margin-scheme');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const example = html.match(exampleTag).slice(1);
   const r = calculations.gstMarginSchemeResult(FORM_CALLS.gstMarginScheme(formDefaults(html))[0], aud);
-  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], example);
+  assert.deepEqual(exampleFields(r), example);
   assert.equal(r.rows[r.principal][1], '$13,636.36');
 });
 
@@ -4051,8 +4049,8 @@ test('business days refuse an unusable table, an impossible date and a count the
 
 test('the company tax, foreign surcharge, business days, loan and hire purchase pages open on the result their calculations give', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
-  const example = (page) => calculatorInclude(page).match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
-  const shown = (result) => [result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note];
+  const example = (page) => calculatorInclude(page).match(exampleTag).slice(1);
+  const shown = (result) => exampleFields(result);
   const opening = (page) => FORM_CALLS[shownCases[page].function](formDefaults(calculatorInclude(page)))[0];
   assert.deepEqual(shown(calculations.companyTaxResult(opening('company-tax'), aud)), example('company-tax'));
   const fields = formDefaults(calculatorInclude('foreign-surcharge'));
@@ -4348,10 +4346,10 @@ test('Payday Super cashflow loads when sgc-payday.mjs is the first module import
 
 test('the Payday Super cashflow page opens on the result its calculation gives', () => {
   const html = calculatorInclude('payday-cashflow');
-  const [inputs, rows, principal, note] = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const [inputs, rows, principal, note] = html.match(exampleTag).slice(1);
   const fields = formDefaults(html);
   const r = calculations.paydayCashflowResult((name) => fields[name] ?? '', aud);
-  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], [inputs, rows, principal, note]);
+  assert.deepEqual(exampleFields(r), [inputs, rows, principal, note]);
   const december = { ...fields, quarter: '2', cycle: 'weekly', 'first-payday': '2026-10-01' };
   assert.equal(calculations.paydayCashflowResult((name) => december[name] ?? '', aud).note,
     'Earliest possible dates for the 29 October 2026, 17 December 2026 and 24 December 2026 paydays: 3 November 2026, '
@@ -4383,14 +4381,11 @@ test('the SGC page refuses malformed, nil and out-of-range money instead of read
 });
 
 test('the SGC page opens on the result its calculation gives for the form’s inputs, and cites each source with its date', () => {
-  const example = sgcHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = sgcHtml.match(exampleTagMaybeNote);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(sgcHtml);
   const result = calculations.sgcPaydayResult((name) => fields[name], aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const cited of ['(Compilation No. 78, 1 July 2026), read 18 November 2026', '(Compilation No. 8, 1 July 2026), read 18 November 2026',
     '(last updated 29 September 2026), read 18 November 2026', '(last updated 17 April 2026), read 18 November 2026',
     '(last updated 4 September 2026), read 18 November 2026', '(Compilation No. 77)', '(Compilation No. 7)']) {
@@ -4698,14 +4693,11 @@ test('the CGT page refuses malformed, out-of-range and missing figures instead o
 });
 
 test('the CGT page opens on the result its calculation gives for the form’s inputs, and cites each source with its date', () => {
-  const example = cgtHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = cgtHtml.match(exampleTagMaybeNote);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(cgtHtml);
   const result = calculations.cgtResult((name) => fields[name], (name) => fields[name], aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const cited of ['as at 21 May 2026 (Compilation No. 264), read 19 November 2026', '(Act No. 49 of 2026, read 19 November 2026)',
     '(Guide to capital gains tax 2026, last updated 30 May 2026), read 19 November 2026', '(published 30 May 2026), read 19 November 2026',
     '(last updated 30 May 2026), read 19 November 2026', 'label H of $289,755 and label A of $144,877',
@@ -5027,14 +5019,11 @@ test('unused leave agrees with australian-tax-calculators 1.0.0 on every recorde
 });
 
 test('the unused leave page opens on Norman’s result and cites each source with its date', () => {
-  const example = leaveHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = leaveHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(leaveHtml);
   const result = calculations.unusedLeaveResult((name) => fields[name], aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   assert.equal(result.rows.at(-1).join('|'), 'Total to withhold from the leave|$6,786.00');
   for (const cited of ['read on the ATO Legal Database 19 November 2026', '(published 17 June 2026, for payments from 1 July 2026), read 19 November 2026',
     '(both last updated 1 May 2020), read 19 November 2026', '(last updated 23 October 2026), read 4 December 2026']) {
@@ -5060,11 +5049,11 @@ const lsl = (change) => calculations.longServiceLeave({ place: 'AU-NSW', start: 
   taken: '0', mode: 'employed', reason: 'redundancy', pay: '1500', ...change });
 
 test('the long service leave page opens on the result its calculation gives, and cites each Act with its version and date read', () => {
-  const example = lslHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = lslHtml.match(exampleTagMaybeNote);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(lslHtml);
   const result = calculations.longServiceLeaveResult((name) => fields[name], aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['(version for 1 July 2025 to date), read 19 November 2026', '(Authorised Version No. 006, as at 12 December 2025), read 19 November 2026',
     '(reprint current from 1 January 2026), read 19 November 2026','(official version 04-m0-00, as at 31 January 2025), read 19 November 2026',
     '(version of 1 July 2017), read 19 November 2026', '(version current from 10 December 2018), read 19 November 2026',
@@ -5406,11 +5395,10 @@ test('franking account agrees with the franking-account command on every recorde
 const frankingAud = (value) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(value).replace(/^-/, '−');
 
 test('the franking account page opens on EKW Ltd’s result and cites each source with its date', () => {
-  const example = frankingHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = frankingHtml.match(exampleTag);
   const fields = formDefaults(frankingHtml);
   const result = calculations.frankingAccountResult((name) => fields[name], frankingAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note],
-    example.slice(1, 5).map((text) => text.replaceAll('&amp;', '&')));
+  assert.deepEqual(exampleFields(result), example.slice(1, 5).map((text) => text.replaceAll('&amp;', '&')));
   assert.equal(result.rows[result.principal].join('|'), 'Franking tax payable (label E), due 31 July 2026|$80,000.00');
   assert.equal(result.tables.ledger.length, 6);
   for (const cited of ['read on the ATO Legal Database 19 November 2026', 'read on the Federal Register of Legislation 19 November 2026',
@@ -5542,13 +5530,10 @@ test('the salary against dividends page offers each year the engine covers and o
   const years = [...salaryDividendHtml.matchAll(/name="year" value="([^"]+)"/g)].map(([, year]) => year);
   assert.deepEqual(years, SALARY_DIVIDEND_YEARS);
   assert.deepEqual(SALARY_DIVIDEND_YEARS, ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22']);
-  const example = salaryDividendHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = salaryDividendHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const result = calculations.salaryDividendResult(ownerPay, aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const cited of ['(last updated 17 April 2026), read 19 November 2026', '(last updated 4 September 2026), read 19 November 2026',
     'last updated 24 August 2026, read 19 November 2026', 'paragraph 26(1)(a) of the Income Tax Rates Act 1986, read 19 November 2026']) {
     assert.ok(salaryDividendHtml.includes(cited), cited);
@@ -5637,13 +5622,10 @@ test('sole trader against company refuses what it does not cover', () => {
 test('the sole trader against company page offers each year the engine covers and opens on its example', () => {
   const years = [...soleTraderCompanyHtml.matchAll(/name="year" value="([^"]+)"/g)].map(([, year]) => year);
   assert.deepEqual(years, SOLE_TRADER_COMPANY_YEARS);
-  const example = soleTraderCompanyHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = soleTraderCompanyHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const result = calculations.soleTraderCompanyResult(structures, aud);
-  assert.equal(result.inputs, example[1]);
-  assert.equal(result.rows.map((row) => row.join('|')).join(';'), example[2]);
-  assert.equal(String(result.principal), example[3]);
-  assert.equal(result.note, example[4]);
+  assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const leftOut of ['personal services income', 'Division 7A', 'small business CGT concessions', 'state taxes',
     'the cost of running a company']) {
     assert.ok(soleTraderCompanyHtml.includes(leftOut), leftOut);
@@ -5685,10 +5667,10 @@ const worked = (run) => {
 
 test('the lease page opens on the result its calculation gives for the form’s inputs', () => {
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
-  const example = leaseHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = leaseHtml.match(exampleTag);
   const fields = formDefaults(leaseHtml);
   const result = calculations.leaseResult((name) => fields[name], aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(Object.keys(result.tables), ['years', 'schedule', 'commencement', 'comparison']);
   assert.equal(calculations.leaseResult((name) => ({ ...fields, compare: 'no' })[name], aud).tables.comparison, undefined);
 });
@@ -5811,11 +5793,11 @@ const ok = (change) => {
 };
 
 test('the workers compensation page opens on the result its calculation gives, names every scheme and cites each source with the date read', () => {
-  const example = wcHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = wcHtml.match(exampleTag);
   const aud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' }).replace(/^-/, '−');
   const fields = formDefaults(wcHtml);
   const result = calculations.workersCompensationResult((name) => fields[name], aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   const radios = [...wcHtml.matchAll(/name="jurisdiction" value="([^"]+)"(?: checked)? \/> ([^<]+)</g)].map(([, code, name]) => [code, name]);
   assert.deepEqual(radios, Object.entries(calculations.WC_SCHEMES).map(([code, { name }]) => [code, name]));
   for (const cited of ['Guidelines 2026</a>, for policies issued or renewed from 4 pm on 30 June 2026, read 19 November 2026',
@@ -5983,10 +5965,10 @@ const ftc = (year, lines, more = {}) => calculations.fuelTaxCredits({ year, line
 const ftcCode = (input) => code(() => calculations.fuelTaxCredits(input));
 
 test('the borrowing expenses page opens on the result its calculation gives, and dates its sources', () => {
-  const example = borrowHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = borrowHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(borrowHtml);
   const result = calculations.borrowingResult((name) => fields[name] ?? '', borrowAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['section 25-25</a> of the Income Tax Assessment Act 1997 at the ATO’s legal database, read 19 November 2026',
     '(last updated 22 May 2026), read 19 November 2026', 'section 26-155</a>, read 19 November 2026',
     '/aasb-9-feb-2025">compilation 6</a> covers periods beginning from January to June 2026',
@@ -6164,10 +6146,10 @@ test('borrowing expenses agree with the australian-accounting command on every d
 });
 
 test('the fuel tax credit page opens on the result its calculation gives, and names the average price source', () => {
-  const example = ftcHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = ftcHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(ftcHtml);
   const result = calculations.fuelTaxCreditsResult((name) => fields[name] ?? '', ftcAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.ok(ftcHtml.includes('<a href="https://aip.com.au/pricing/pump-prices-retail/">'));
   for (const cited of ['(last updated 29 July 2026)', '2022-23</a> (27 June 2024)', '2024-25</a> (29 January 2025)', '2025-26</a> (28 April 2026)',
     '(last updated 2 June 2021), both read 19 November 2026', 'PCG 2016/2</a>, read 19 November 2026']) {
@@ -6329,10 +6311,10 @@ const works = (year, expenditure, start, four, days, use, undeducted) => calcula
 const poolCode = code;
 
 test('the depreciation pools page opens on the ATO’s John and dates its sources', () => {
-  const example = poolHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = poolHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(poolHtml);
   const result = calculations.depreciationPoolsResult((name) => fields[name] ?? '', poolAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['Low-value pool</a> (last updated 26 June 2025)', 'Guide to depreciating assets 2026</a> (John’s printer), read 22 November 2026',
     'Small business pool calculations</a> (last updated 16 June 2025)', 'LCR 2021/3</a> (example 13), read 22 November 2026',
     '($20,000 for income years ending 1 July 2023 to 30 June 2026)', '(no limit for income years ending 6 October 2020 to 30 June 2023)',
@@ -6492,10 +6474,10 @@ const wetRetail = (price, more = {}) => ({ kind: 'retail_sale', retail_price_inc
 const wetRow = (r, n) => { const d = r.dealings[n]; return [d.taxableValue, d.wineTax, d.gst, d.priceIncludingWetAndGst]; };
 
 test('the WET page opens on the ATO’s rebate table and dates its sources', () => {
-  const example = wetHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = wetHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(wetHtml);
   const result = calculations.wineEqualisationTaxResult((name) => fields[name] ?? '', wetAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.tables.dealings.map((row) => row.at(-1)), ['$2,900.00', '$8,700.00', '$4,350.00', '$0.00', '$290.00']);
   for (const cited of ['raised the cap from $350,000 to $400,000 for assessable dealings on or after 1 July 2026, read on the Federal Register of Legislation 22 November 2026',
     '(29% of the taxable value)', 'Producer rebate</a> (last updated 30 June 2026)', 'Instructions for completing your BAS</a> (last updated 14 September 2026), read 22 November 2026']) {
@@ -6664,10 +6646,10 @@ const rentalAsset = (decline, acquired, firstUsed, held, privateUse, more = {}) 
   first_used: firstUsed, held_when_first_used: held, residence_or_private_use: privateUse, low_value_pool: false, ...more });
 
 test('the rental property page opens on the guide’s Example 33 worksheet and dates its sources', () => {
-  const example = rentalHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = rentalHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(rentalHtml);
   const result = calculations.rentalPropertyResult((name) => fields[name] ?? '', rentalAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.rows.map((row) => row[1]), ['$9,300.00', '$20,193.33', '−$10,893.33', '$17,788.00', '$14,520.10', '$3,267.90']);
   assert.ok(result.tables.deductions.some(([line, amount]) => line.startsWith('Capital works 1: building begun 1 August 1991, 2.5% for 346 days')
     && amount === '$2,744.30'));
@@ -6802,10 +6784,10 @@ const asicAud = aud;
 const asicLate = (due, received, fee = 'late-review-payment') => calculations.asicFee({ fee, due, received });
 
 test('the ASIC fees page opens on a payment exactly one month late and dates its sources', () => {
-  const example = asicHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = asicHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(asicHtml);
   const result = calculations.asicFeesResult((name) => fields[name] ?? '', asicAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['(Compilation No. 11), Schedule 1 Part 3 items 1 and 2', '(Compilation No. 41), Schedule 2 item 14, read 22 November 2026',
     'sections 2G and 36 of the', 'Both pages say GST does not apply to ASIC fees.', 'GST does not apply to ASIC fees.</p>']) {
     assert.ok(asicHtml.includes(cited), cited);
@@ -6904,11 +6886,10 @@ const lctForm = (change = {}) => {
 };
 
 test('the luxury car tax page opens on the result its calculation gives, and dates its sources', () => {
-  const example = lctHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = lctHtml.match(exampleTagNoNote);
   const fields = formDefaults(lctHtml);
   const result = calculations.luxuryCarTaxResult((name) => fields[name] ?? '', ftcAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note],
-    [...example.slice(1), undefined]);
+  assert.deepEqual(exampleFields(result), [...example.slice(1), undefined]);
   assert.equal(result.rows[result.principal][0], 'Label 1E on the BAS, in whole dollars');
   assert.equal((lctHtml.match(/read 22 November 2026/g) ?? []).length, 6);
   const years = [...lctHtml.match(/<select name="year"[^>]*>(.*?)<\/select>/s)[1].matchAll(/value="([^"]+)"/g)].map(([, y]) => y);
@@ -7015,7 +6996,7 @@ const fhogResult = (change = {}, facts = {}) => {
 };
 
 test('the first home owner grant page opens on the result its calculation gives, and dates its sources', () => {
-  const example = fhogHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = fhogHtml.match(exampleTagNoNote);
   const result = fhogResult();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
   assert.equal((fhogHtml.match(/read 22 November 2026/gi) ?? []).length, 8);
@@ -7316,10 +7297,10 @@ const sbtForm = (change = {}) => {
 };
 
 test('the super lump sum tax page opens on the result its calculation gives, and dates its sources', () => {
-  const example = sbtHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = sbtHtml.match(exampleTag);
   const fields = formDefaults(sbtHtml);
   const result = calculations.superBenefitTaxResult((name) => fields[name] ?? '', ftcAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.equal(result.rows[result.principal][0], 'Most income tax on the lump sum, before Medicare levy');
   assert.equal((sbtHtml.match(/read 22 November 2026/g) ?? []).length, 6);
   const years = [...sbtHtml.match(/<select name="year"[^>]*>(.*?)<\/select>/s)[1].matchAll(/value="([^"]+)"/g)].map(([, y]) => y);
@@ -7403,9 +7384,9 @@ const atoCode = (input) => code(() => ato(input));
 const atoFields = (more) => { const fields = { ...formDefaults(atoHtml), ...more }; return (name) => fields[name] ?? ''; };
 
 test('the ATO penalties page opens on spec G9 and dates its sources', () => {
-  const example = atoHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = atoHtml.match(exampleTagMaybeNote);
   const result = calculations.atoPenaltiesInterestResult(atoFields({}), atoAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
     ['1 January 2026 to 31 March 2026', '90 days', '10.65% a year'], ['1 April 2026 to 30 June 2026', '91 days', '10.96% a year']]);
   for (const cited of ['General interest charge (GIC) rates</a> (last updated 7 December 2026)', 'Penalty units</a> (last updated 26 June 2026), read 22 November 2026',
@@ -7531,7 +7512,7 @@ const rdCode = (input) => code(() => calculations.rdTaxOffset(input));
 const rdFour = (r) => ['tax_offset', 'adjusted_offset', 'deduction_amount', 'clawback_income'].map((key) => r.amounts[key]);
 
 test('the R&D tax offset page opens on the ATO’s Company V and dates its sources', () => {
-  const example = rdHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = rdHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(rdHtml);
   const result = calculations.rdTaxOffsetResult((name) => fields[name] ?? '', rdAud);
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';').replaceAll('R&D', 'R&amp;D'), String(result.principal), result.note],
@@ -7636,10 +7617,10 @@ const gstShg = (more) => ({ consideration: '5500.00', acquired_for_sale_or_excha
   scope_confirmed: true, ...more });
 
 test('the GST adjustments page opens on GSTR 2000/24’s Bill and dates its sources', () => {
-  const example = gstHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = gstHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(gstHtml);
   const result = calculations.gstAdjustmentsResult((name) => fields[name] ?? '', gstAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1', 'C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_2',
     'C2004A00446/2020-04-01/2020-04-01/text/original/epub/OEBPS/document_1', 'C2004A00446/2020-04-01/2020-04-01/text/original/epub/OEBPS/document_2',
     'F2019L00417', 'GSTR200024', 'GSTR20039', 'GSTR20025', 'GSTD20126', 'GSTR20002', 'annual-private-apportionment-of-gst/eligibility',
@@ -7795,10 +7776,10 @@ scope_confirmed: true, ...more });
 const dtCode = (input) => code(() => calculations.deferredTax(input));
 
 test('the deferred tax page opens on 3 items at 30% and dates its sources', () => {
-  const example = deferredHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = deferredHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(deferredHtml);
   const result = calculations.deferredTaxResult((name) => fields[name] ?? '', deferredAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['aasb-112-sep-2023', 'AASB112_08-15_COMPmar20_07-21.pdf', 'AASB18_06-24_AppendixD_0.pdf', 'ad-aasb-112-12-12-dec-2012',
     'C2004A03348/2026-07-01', 'tax-rates-201112-to-202021', 'tax-rates-2025-26', 'read 22 November 2026']) {
     assert.ok(deferredHtml.includes(cited), cited);
@@ -7979,10 +7960,10 @@ const blackholeHtml = readFileSync(new URL('../_includes/calculators/blackhole-e
 const blackholeAud = aud;
 
 test('the blackhole expenditure page opens on its example and cites section 40-880 read on 26 November 2026', () => {
-  const example = blackholeHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = blackholeHtml.match(exampleTag);
   const fields = formDefaults(blackholeHtml);
   const r = calculations.blackholeResult((name) => fields[name] ?? '', blackholeAud);
-  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], example.slice(1));
+  assert.deepEqual(exampleFields(r), example.slice(1));
   assert.match(blackholeHtml, /docid=PAC\/19970038\/40-880">section 40-880 of the <em>Income Tax Assessment Act 1997<\/em><\/a> on the ATO’s legal database, read 26 November 2026/);
   assert.match(blackholeHtml, /<h2>What the blackhole expenditure calculator does not cover<\/h2>/);
 });
@@ -8451,10 +8432,10 @@ const coRefusal = (more) => {
 };
 
 test('the casual and overtime pay page opens on its first case, names the Fair Work tools and dates its sources', () => {
-  const example = coHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = coHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(coHtml);
   const result = calculations.casualOvertimeResult((name) => fields[name] ?? '', coAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['https://calculate.fairwork.gov.au/', 'https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides',
     'C2004A04402', 'SGR/SGR20092/NAT/ATO/00001', 'LCR2026D1', '(last updated 2 September 2026)', 'applies no award', 'VID204of2025',
     // Review round 1: no hour counted twice, and only a loading wholly for lost overtime is left out.
@@ -8508,10 +8489,10 @@ const ceBase = calculations.contractorFormInput((name) => formDefaults(ceHtml)[n
 const ce = (more) => calculations.contractorEmployee({ ...ceBase, ...more });
 
 test('the contractor against employee page shows its engine’s example and dates its sources', () => {
-  const example = ceHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = ceHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(ceHtml);
   const result = calculations.contractorEmployeeResult((name) => fields[name] ?? '', ceAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.equal(result.rows[result.principal][0], 'Cost to the business: employee less contractor');
   for (const cited of ['C2004A04402', 'TXR/TR20234', 'Compilation No. 78, 1 July 2026', 'C2009A00028', 'Compilation No. 73, 7 July 2026',
     'both read 26 November 2026', 'does not decide whether the person is an employee']) {
@@ -8691,10 +8672,10 @@ const invoice = (more) => calculations.taxInvoice({ ...invoiceBase, ...more });
 const invoiceLine = (unit_price, treatment = 'taxable', quantity = '1') => ({ description: 'Item', quantity, unit_price, treatment });
 
 test('the tax invoice page opens on GSTR 2013/1 example 2 and dates its sources', () => {
-  const example = invoiceHtmlSource.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = invoiceHtmlSource.match(exampleTagMaybeNote);
   const fields = formDefaults(invoiceHtmlSource);
   const result = calculations.taxInvoiceResult((name) => fields[name] ?? '', invoiceAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['C2004A00446/2026-01-01/text', '(last updated 18 September 2026)', 'GSTR20131', 'F2023L00785', 'Help/AbnFormat',
     'read 26 November 2026']) {
     assert.ok(invoiceHtmlSource.includes(cited), cited);
@@ -8836,10 +8817,10 @@ const trailerpark = (more) => calculations.trustStreaming({ ...trustZero, other_
   beneficiaries: [trustPerson('Ricky', '40000'), trustPerson('Julian', '150000', '110000')], ...more });
 
 test('the trust streaming page opens on its example and dates its sources', () => {
-  const example = trustHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = trustHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(trustHtml);
   const result = calculations.trustStreamingResult((name) => fields[name] ?? '', trustAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['PAC/19360027/102UY', 'PAC/19970038/115-225', 'PAC/19970038/207-55', 'PAC/19860107/12', 'rateable-reduction',
     'read 26 November 2026', 'section 100A', 'bucket company', 'family trust']) {
     assert.ok(trustHtml.includes(cited), cited);
@@ -8979,11 +8960,10 @@ const iawo = (more) => calculations.instantAssetWriteOff({ ...iawoBase, ...more 
 const iawoCode = (input) => code(() => calculations.instantAssetWriteOff(input));
 
 test('the instant asset write-off page opens on the ATO’s Fiona and dates its sources', () => {
-  const example = iawoHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = iawoHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(iawoHtml);
   const result = calculations.instantAssetWriteOffResult((name) => fields[name] ?? '', iawoAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note],
-    example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['Instant asset write-off for eligible businesses</a> (last updated 28 August 2026), read 26 November 2026',
     'PAC/19970038/328-180', 'PAC/19970038/40-82', 'PAC/19970040/328-181', 'C2026A00071']) {
     assert.ok(iawoHtml.includes(cited), cited);
@@ -9033,11 +9013,10 @@ const provisionsAud = aud;
 const provisionsCode = (input) => code(() => calculations.leaveProvisions(input));
 
 test('the leave provisions page opens on its example and dates its sources', () => {
-  const example = provisionsHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = provisionsHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(provisionsHtml);
   const result = calculations.leaveProvisionsResult((name) => fields[name] ?? '', provisionsAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note],
-    example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   for (const cited of ['F2015L01612/latest/text">AASB 119 Employee Benefits</a> on the Federal Register of Legislation, compilation no. 6 of 30 June 2026',
     'F2015L01626/latest/text">AASB 101 Presentation of Financial Statements</a>, compilation no. 6 of 31 December 2022', 'read 26 November 2026']) {
     assert.ok(provisionsHtml.includes(cited), cited);
@@ -9335,14 +9314,6 @@ test('the alcohol excise page shows the command’s duty for every case its form
 // The command reader the ported engines share, against Python's Decimal (whitespace stripped, infinities and NaNs
 // read as non-finite) and the Acts Interpretation Act 1901 s 2G(2) period of months.
 test('the shared command reader reads decimals, fields, amounts and dates as the commands do', () => {
-  const code = (run) => {
-    try {
-      run();
-    } catch (error) {
-      return error.code;
-    }
-    return 'computed';
-  };
   assert.deepEqual(aaCommand.parseDecimal('\u00a0 -12.50\t\u3000'), { finite: true, negative: true, coefficient: 1250n, exponent: -2 });
   for (const text of ['Infinity', '-inf', 'sNaN12', 'nan']) assert.deepEqual(aaCommand.parseDecimal(text), { finite: false }, text);
   assert.equal(aaCommand.parseDecimal('1e5'), null);
@@ -9564,7 +9535,7 @@ const tcPage = (more = {}) => calculations.thinCapitalisationResult((name) => ({
 
 test('the thin capitalisation page states the example its form works on arrival', () => {
   const html = calculatorInclude('thin-capitalisation');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = html.match(exampleTagNoNote);
   const result = tcPage();
   // The include escapes the ampersand in 'R&D', as HTML must for the served markup to match the browser's.
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)],
@@ -9649,8 +9620,8 @@ test('the crypto CGT page opens on the ATO’s swap example and dates its source
   const html = calculatorInclude('crypto-cgt');
   const fields = formDefaults(html);
   const r = calculations.cryptoCgtResult((name) => fields[name] ?? '', aud);
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
-  assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note], example.slice(1));
+  const example = html.match(exampleTag);
+  assert.deepEqual(exampleFields(r), example.slice(1));
   for (const cited of ['Katrina’s examples; last updated 22 June 2026', 'docid=PAC/19970038/115-25', 'last updated 29 June 2026', 'read 29 November 2026', 'crypto-asset-investments/crypto-chain-splits']) {
     assert.ok(html.includes(cited), cited);
   }
@@ -9880,10 +9851,10 @@ test('a GST correction takes 30 June in its year, a return lodged on the due dat
 
 test('the GST corrections page states the example its form works on arrival', () => {
   const html = calculatorInclude('gst-corrections');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = html.match(exampleTagMaybeNote);
   const fields = formDefaults(html);
   const result = calculations.gstCorrectionsResult((name) => fields[name] ?? '', aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
 });
 
 test('the GST corrections page refuses an unknown worksheet and shows each worksheet’s conditions', () => {
@@ -9999,10 +9970,10 @@ test('the 32-character limit on a tourist refund item amount counts UTF-8 bytes,
 
 test('the tourist refund page states the example its form works on arrival', () => {
   const html = calculatorInclude('tourist-refund');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = html.match(exampleTag);
   const fields = formDefaults(html);
   const result = calculations.touristRefundResult((name) => fields[name] ?? '', aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.rows[0], ['Total refund', '$53.59']);
   assert.deepEqual(result.tables.items, [['Item 1', 'Yes', 'None', '$0.00'], ['Item 2', 'Yes', 'None', '$14.50']]);
   assert.equal(result.tables.conditions.length, 8);
@@ -10080,7 +10051,7 @@ for (const [command, port, tests, all, refusals] of [['deferred-revenue', 'defer
 test('the deferred revenue and impairment test pages open on their worked examples', () => {
   for (const [page, result] of [['deferred-revenue', calculations.deferredRevenueResult], ['impairment-test', calculations.impairmentTestResult]]) {
     const html = calculatorInclude(page);
-    const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+    const example = html.match(exampleTagNoNote);
     const fields = formDefaults(html);
     const r = result((name) => fields[name] ?? '', aud);
     assert.deepEqual([r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)], example.slice(1), page);
@@ -10428,10 +10399,10 @@ test('the food retailer sample must fall within 1 June to 31 July for July to De
 
 test('the food retailer page states the example its form works on arrival', () => {
   const html = calculatorInclude('gst-food-retailer');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = html.match(exampleTag);
   const fields = formDefaults(html);
   const result = calculations.gstFoodResult((name) => fields[name] ?? '', aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.tables.rates, [['sales norm percent', '50%'], ['purchases norm percent', '75%']]);
   assert.equal(result.tables.steps.length, 4);
   // Every eligibility field the form holds is one of the conditions of some method, named as the command names it.
@@ -10538,10 +10509,10 @@ const apNil = (more = {}, stated = {}) => { const c = apBase(); Object.assign(c,
 const apCode = (call) => code(() => calculations.agePension(call));
 
 test('the age pension page opens on its example and dates its rates and sources', () => {
-  const example = apHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = apHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(apHtml);
   const result = calculations.agePensionResult((name) => fields[name] ?? '', apAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.equal(result.rows[0][1], '$1,036.70');
   for (const cited of ['C2004A04121', 'compilation 234, in force from 20 September 2026', 'social-security-guide/5/1/8/10',
     'social-security-guide/5/2/2/10', 'social-security-guide/5/2/8/10', 'social-security-guide/5/1/9/10', 'social-security-guide/4/4/1/10', 'social-security-guide/4/10/3', 'how-much-age-pension-you-can-get',
@@ -10687,10 +10658,10 @@ const jsBase = () => structuredClone(shownCases['jobseeker-payment'].rows[0].cal
 const jsCode = (call) => code(() => calculations.jobseekerPayment(call));
 
 test('the JobSeeker payment page opens on its example and dates its rates and sources', () => {
-  const example = jsHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = jsHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(jsHtml);
   const result = calculations.jobseekerResult((name) => fields[name] ?? '', jsAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.equal(result.rows[0][1], '$694.30');
   for (const cited of ['C2004A04121/2026-09-20/text', 'compilation 234, in force from 20 September 2026',
     'social-security-guide/5/1/8/20', 'social-security-guide/5/1/10/20', 'how-much-jobseeker-payment-you-can-get',
@@ -10913,13 +10884,13 @@ test('the Help to Buy property interest answer follows s 17(e) and s 18', () => 
 
 test('the worked Help to Buy example is separate from the unanswered form', () => {
   const html = calculatorInclude('help-to-buy');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = html.match(exampleTagMaybeNote);
   const fields = formDefaults(html);
   for (const name of Object.keys(htbConfirmed)) assert.equal(fields[name], '', name);
   assert.throws(() => calculations.helpToBuyResult((name) => fields[name] ?? '', aud), { code: 'help_to_buy.facts_not_stated' });
   const answered = { ...fields, ...htbConfirmed };
   const result = calculations.helpToBuyResult((name) => answered[name] ?? '', aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(calculations.helpToBuyFormInput((name) => answered[name] ?? ''), htbBase());
 });
 
@@ -11112,7 +11083,6 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
   /** @type {Record<string, string>} */
   const form = { jurisdiction: 'nsw', employer: 'A', 'taxable-a': '2000000', 'interstate-a': '0', 'taxable-b': '1000000', 'interstate-b': '1000000',
     'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' };
-  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const on = (/** @type {Record<string, string>} */ more) => (/** @type {string} */ name) => ({ ...form, ...more })[name] ?? '';
   const r = calculations.payrollGroupResult(on({}), aud);
   assert.equal(r.rows[r.principal][1], '$900,000.00');
@@ -11136,7 +11106,6 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
 // Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: the
 // command refuses the blank only in New South Wales, Tasmania and the Northern Territory, and the page in every place.
 test('the payroll tax grouping page refuses a group member whose interstate wages are blank, in every place', () => {
-  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
     { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
   // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
@@ -11293,7 +11262,7 @@ const dfPage = (more = {}) => calculations.debtForgivenessResult((name) => ({ ..
 
 test('the debt forgiveness page states the example its form works on arrival', () => {
   const html = calculatorInclude('debt-forgiveness');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = html.match(exampleTagNoNote);
   const result = dfPage();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
   assert.deepEqual(result.tables.debts, [['Loan', 'Yes', '$40.00', '$0.00', '$0.00', '$40.00']]);
@@ -11485,13 +11454,13 @@ test('the Home Guarantee Scheme page agrees with the australian-accounting comma
 
 test('the worked Home Guarantee Scheme example is separate from the unanswered form and handles all UI branches', () => {
   const html = calculatorInclude('home-guarantee');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = html.match(exampleTagMaybeNote);
   const fields = formDefaults(html);
   for (const name of Object.keys(hgConfirmed)) assert.equal(fields[name], '', name);
   assert.throws(() => calculations.homeGuaranteeResult((name) => fields[name] ?? '', aud), { code: 'home_guarantee.facts_not_stated' });
   const answered = { ...fields, ...hgConfirmed };
   const result = calculations.homeGuaranteeResult((name) => answered[name] ?? '', aud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   const familyOut = calculations.homeGuaranteeResult((name) => ({ ...fields, ...hgFamilyConfirmed, stream: 'family_home',
     borrowers: '2', value: '500000', loan: '490000', area: 'sa_other' })[name] ?? '', aud);
   assert.equal(familyOut.rows[1][1], 'No');
@@ -11535,7 +11504,7 @@ test('the TOFA accruals form passes the command the call its fields describe', (
   assert.deepEqual(extra.financial_benefits[1], { date: '2025-06-30', amount: '20736.00', extra: '500' });
   assert.equal(tofaRefusal(extra), 'tofa_accruals.benefits_invalid');
   const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)];
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  const example = html.match(exampleTagNoNote).slice(1);
   assert.deepEqual(shown(calculations.tofaResult((name) => fields[name] ?? '', tofaAud)), example);
   // Each select offers what the command takes; the interval select every length from 1 to 12 months.
   const options = (name) => [...html.match(new RegExp(`<select name="${name}"[^>]*>(.*?)</select>`, 's'))[1].matchAll(/value="([^"]*)"/g)].map((m) => m[1]);
@@ -11687,9 +11656,9 @@ const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...
 
 test('the CGT roll-overs page opens on its worked example and handles every branch and table', () => {
   const html = calculatorInclude('cgt-rollover');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/);
+  const example = html.match(exampleTag);
   const result = cgtRoPage();
-  assert.deepEqual([result.inputs, result.rows.map((r) => r.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.match(html.match(/<input[^>]*/)[0], /name="rollover"/);
 
   // Marriage breakdown: agreement basis, B1 event, creation event, and no proceeds.
@@ -11797,7 +11766,7 @@ const b2tPage = (more = {}, aud = b2tAud) => calculations.bookToTaxResult((name)
 
 test('the book-to-tax page states the example its form works on arrival', () => {
   const html = calculatorInclude('book-to-tax');
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = html.match(exampleTagNoNote);
   const result = b2tPage();
   assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal)], example.slice(1));
 });
@@ -11932,8 +11901,8 @@ test('the monthly payroll tax form and result match the page example and cover a
   const waInter = form({ jurisdiction: 'wa', interstate: '0', 'estimated-interstate': '1000', 'stated-deduction': '10000' });
   assert.equal(waInter.stated_deduction, '10000');
 
-  const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal), r.note];
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const shown = (r) => exampleFields(r);
+  const example = html.match(exampleTag).slice(1);
   assert.deepEqual(shown(calculations.payrollMonthlyResult((name) => fields[name] ?? '', tofaAud)), example);
   const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
     interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
@@ -12048,7 +12017,7 @@ test('the SMSF member allocation form maps text areas, rejects unknown tx accoun
   const fields = formDefaults(html);
   assert.deepEqual(FORM_CALLS.smsfMemberAllocationAmounts(fields)[0], shownCases['smsf-member-allocation'].rows[0].call[0]);
   const shown = (r) => [r.inputs, r.rows.map((row) => row.join('|')).join(';'), String(r.principal)];
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/).slice(1);
+  const example = html.match(exampleTagNoNote).slice(1);
   assert.deepEqual(shown(calculations.smsfMemberAllocationResult((name) => fields[name] ?? '', tofaAud)), example);
   const page = (change) => calculations.smsfMemberAllocationResult((name) => ({ ...fields, ...change })[name] ?? '', tofaAud);
   // Extra columns and unknown account labels in transactions reach refusals cleanly.
@@ -12169,9 +12138,9 @@ test('the annual payroll tax reconciliation page opens on Victoria and covers al
   assert.match(html.match(/<input[^>]*/)[0], /id="ptr-taxable-wages"/);
   const fields = formDefaults(html);
   assert.deepEqual(FORM_CALLS.payrollReconcileAmounts(fields), shownCases['payroll-tax-reconcile'].rows[0].call);
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" note="([^"]*)" %\}/).slice(1);
+  const example = html.match(exampleTag).slice(1);
   const open = calculations.payrollTaxReconcileResult((name) => fields[name] ?? '', prAud);
-  assert.deepEqual([open.inputs, open.rows.map((row) => row.join('|')).join(';'), String(open.principal), open.note], example);
+  assert.deepEqual(exampleFields(open), example);
   const page = (more) => calculations.payrollTaxReconcileResult((name) => ({ ...fields, ...more })[name] ?? '', prAud);
   const over = page({ 'periodic-tax': '190000.00', 'other-refunds': '5000.00' });
   assert.equal(over.principal, over.rows.findIndex(([k]) => k === 'Adjustment refund'));
@@ -12638,7 +12607,7 @@ test('the thin capitalisation financial and ADI page matches its served example 
   const html = calculatorInclude('thin-capitalisation-financial-adi');
   const fields = formDefaults(html);
   const page = (more = {}) => calculations.thinCapitalisationFinancialAdiResult((name) => ({ ...fields, ...more })[name] ?? '', tcAud);
-  const example = html.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)" %\}/);
+  const example = html.match(exampleTagNoNote);
   const landed = page();
   assert.deepEqual([landed.inputs, landed.rows.map((row) => row.join('|')).join(';'), String(landed.principal)], example.slice(1));
   assert.deepEqual(landed.tables, {
@@ -12705,10 +12674,10 @@ const raBase = () => structuredClone(shownCases['rent-assistance'].rows[0].call[
 const raCode = (call) => code(() => calculations.rentAssistance(call));
 
 test('the rent assistance page opens on its example, covers all 8 situations and cites its live sources', () => {
-  const example = raHtml.match(/\{% include calculator-example\.html inputs="([^"]*)" rows="([^"]*)" principal="(\d+)"(?: note="([^"]*)")? %\}/);
+  const example = raHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(raHtml);
   const result = calculations.rentAssistanceResult((name) => fields[name] ?? '', raAud);
-  assert.deepEqual([result.inputs, result.rows.map((row) => row.join('|')).join(';'), String(result.principal), result.note], example.slice(1));
+  assert.deepEqual(exampleFields(result), example.slice(1));
   assert.equal(result.rows[0][1], '$181.65');
   assert.equal(result.tables.working[3][2], '$4,722.90 a year (26 fortnights)');
   const both = calculations.rentAssistanceResult((name) => ({ ...fields, situation: 'couple_both_receive' })[name] ?? '', raAud);
@@ -12851,10 +12820,9 @@ test('ftbPartB form helpers, branches, optional senior_secondary and extra fact 
 
 // A blank amount or date on these 4 pages is asked for, never read as nil: the sole row of a list is the only blank dropped.
 test('the thin capitalisation financial, JobSeeker, rent assistance and FTB Part B pages refuse a blank amount', () => {
-  const blankAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const pageOf = (slug, result, more = {}) => {
     const fields = { ...formDefaults(calculatorInclude(slug)), ...more };
-    return (over = {}) => result((name) => ({ ...fields, ...over })[name] ?? '', blankAud);
+    return (over = {}) => result((name) => ({ ...fields, ...over })[name] ?? '', aud);
   };
   const refuses = (run, over, pattern) => {
     assert.doesNotThrow(() => run(), 'the page opens on a worked case');

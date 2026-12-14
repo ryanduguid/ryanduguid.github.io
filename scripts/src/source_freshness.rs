@@ -491,10 +491,7 @@ fn sydney_date(timestamp: &str) -> Result<String, String> {
         .parse()
         .map_err(|_| "Invalid time value".to_owned())?;
     let date = crate::rates_register::sydney_date(jiff::tz::TimeZone::UTC.to_datetime(instant));
-    Ok(format!(
-        "{:04}-{:02}-{:02}",
-        date.year, date.month, date.day
-    ))
+    Ok(date.isoformat())
 }
 
 fn text<'a>(value: Option<&'a Value>, what: &str) -> Result<&'a str, String> {
@@ -1235,7 +1232,7 @@ impl Host for System {
     fn today(&self) -> String {
         // In Sydney, like the stamps, so an early-morning stamp is not in the future.
         let date = crate::rates_register::today();
-        format!("{:04}-{:02}-{:02}", date.year, date.month, date.day)
+        date.isoformat()
     }
 
     fn build_site(&mut self, root: &Path) -> Result<(), String> {

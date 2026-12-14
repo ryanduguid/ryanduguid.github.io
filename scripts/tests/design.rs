@@ -337,7 +337,6 @@ fn design_contracts_current_site() {
         "rate breadcrumb is outside the protected content digest",
         &repository(site.path()),
     );
-    let _ = baseline(root());
 }
 
 #[test]

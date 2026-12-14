@@ -12,17 +12,9 @@ import { zoneOffset } from '../assets/individual-offsets.mjs';
 import { aud, formReader, openingFields, readCalculatorInclude } from './form-fields.mjs';
 
 const FORMS = new Map([
-  ['take-home-pay', readFileSync('_includes/calculators/take-home-pay.html', 'utf8')],
-  ['bonus-withholding', readFileSync('_includes/calculators/bonus-withholding.html', 'utf8')],
-  ['division-293', readFileSync('_includes/calculators/division-293.html', 'utf8')],
-  ['concessional-catch-up', readFileSync('_includes/calculators/concessional-catch-up.html', 'utf8')],
   ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
-  ['study-loan', readFileSync('_includes/calculators/study-loan.html', 'utf8')],
-  ['sole-trader', readFileSync('_includes/calculators/sole-trader.html', 'utf8')],
-  ['salary-packaging', readFileSync('_includes/calculators/salary-packaging.html', 'utf8')],
-  ['novated-lease', readFileSync('_includes/calculators/novated-lease.html', 'utf8')],
-  ['lump-sum-arrears', readFileSync('_includes/calculators/lump-sum-arrears.html', 'utf8')],
-  ['income-tests', readFileSync('_includes/calculators/income-tests.html', 'utf8')],
+  ...['take-home-pay', 'bonus-withholding', 'division-293', 'concessional-catch-up', 'study-loan', 'sole-trader',
+    'salary-packaging', 'novated-lease', 'lump-sum-arrears', 'income-tests'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]),
 ]);
 const result = (page, changes) => individualResult(page, formReader(FORMS.get(page), changes), aud);
 const row = (r, label) => r.rows.find(([name]) => name === label)?.[1];

@@ -4,16 +4,13 @@
 //! Coverage tests for rates_register, check_design, agent_files and check_site.
 use crate::common;
 
+use crate::s;
 use site_tools::agent_files;
 use site_tools::check_design;
 use site_tools::check_site::{self, Git, GitError, Host};
 use site_tools::py::Date;
 use site_tools::rates_register;
 use std::path::{Path, PathBuf};
-
-fn s(items: &[&str]) -> Vec<String> {
-    items.iter().map(|v| (*v).to_owned()).collect()
-}
 
 #[test]
 fn rates_register_covers_dst_boundaries_sha256_crlf_and_table_checks() {

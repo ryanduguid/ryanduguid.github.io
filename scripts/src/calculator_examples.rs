@@ -371,32 +371,24 @@ fn collect_example(
     key: String,
     calculator: &Value,
 ) -> std::result::Result<Example, String> {
-    let Some(example) = calculator.get("example") else {
-        return Ok(Example {
-            key,
-            url,
-            sentence: None,
-        });
-    };
-    let mut case = calculator["rows"][0].clone();
-    if let Some(row) = case.as_object_mut() {
-        row.remove("checked");
-        if let Some(checked) = calculator.get("checked") {
-            row.insert("checked".to_owned(), checked.clone());
-        }
-    }
-    let rendered = match example.as_str() {
-        Some(text) => render(text, &case),
-        None => Err("is not a template string".to_owned()),
-    };
-    match rendered {
-        Ok(sentence) => Ok(Example {
-            key,
-            url,
-            sentence: Some(sentence),
-        }),
-        Err(error) => Err(format!("{rel}: {key}: worked example {error}")),
-    }
+    let sentence = calculator
+        .get("example")
+        .map(|example| {
+            let mut case = calculator["rows"][0].clone();
+            if let Some(row) = case.as_object_mut() {
+                row.remove("checked");
+                if let Some(checked) = calculator.get("checked") {
+                    row.insert("checked".to_owned(), checked.clone());
+                }
+            }
+            example
+                .as_str()
+                .ok_or_else(|| "is not a template string".to_owned())
+                .and_then(|text| render(text, &case))
+                .map_err(|error| format!("{rel}: {key}: worked example {error}"))
+        })
+        .transpose()?;
+    Ok(Example { key, url, sentence })
 }
 
 /// Every calculator in the case files, and a failure for each example that cannot render.
@@ -482,15 +474,13 @@ const PARSER: Parser = Parser {
     required: true,
 };
 
-/// What the case files make of the data file and `llms.txt`, and what stops them.
-struct Outputs {
-    sentences: Map<String, Value>,
-    llms: String,
-    failures: Vec<String>,
-    calculators: usize,
-}
-
-fn outputs(root: &Path) -> Result<Outputs> {
+pub fn run(root: &Path, args: &[String]) -> Result<u8> {
+    let write = match PARSER.parse(args) {
+        Parsed::Flags(flags) => flags.contains(&"--write"),
+        Parsed::Exit(code) => return Ok(code),
+    };
+    let say = |text: &str| crate::print_text(text, false).map_err(|e| e.to_string());
+    // What the case files make of the data file and `llms.txt`, and what stops them.
     let (examples, mut failures) = collect(root)?;
     let data = root.join(OUTPUT);
     let old: Map<String, Value> = if data.is_file() {
@@ -514,26 +504,6 @@ fn outputs(root: &Path) -> Result<Outputs> {
             sentences.insert(example.key.clone(), sentence.into());
         }
     }
-    Ok(Outputs {
-        sentences,
-        llms,
-        failures,
-        calculators: examples.len(),
-    })
-}
-
-pub fn run(root: &Path, args: &[String]) -> Result<u8> {
-    let write = match PARSER.parse(args) {
-        Parsed::Flags(flags) => flags.contains(&"--write"),
-        Parsed::Exit(code) => return Ok(code),
-    };
-    let say = |text: &str| crate::print_text(text, false).map_err(|e| e.to_string());
-    let Outputs {
-        sentences,
-        llms,
-        failures,
-        calculators,
-    } = outputs(root)?;
     for failure in &failures {
         say(&format!("{failure}\n"))?;
     }
@@ -563,7 +533,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     }
     let count = sentences.len();
     say(&format!(
-        "{count} of {calculators} calculators state a worked example from their boundary cases\n"
+        "{count} of {} calculators state a worked example from their boundary cases\n",
+        examples.len()
     ))?;
     Ok(0)
 }

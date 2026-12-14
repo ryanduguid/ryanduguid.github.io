@@ -91,6 +91,17 @@ pub fn subscript(value: &Json, key: &Json) -> Result<Json> {
     }
 }
 
+/// `value.get(key)` for a dict value.
+pub fn dict_get<'a>(value: &'a Json, key: &str) -> Result<Option<&'a Json>> {
+    match value {
+        Json::Object(_) => Ok(value.get(key)),
+        other => Err(format!(
+            "AttributeError: '{}' object has no attribute 'get'",
+            type_name(other)
+        )),
+    }
+}
+
 /// `list(value)`.
 pub fn iterate(value: &Json) -> Result<Vec<Json>> {
     match value {

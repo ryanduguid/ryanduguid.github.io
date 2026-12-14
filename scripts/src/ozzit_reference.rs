@@ -14,6 +14,7 @@ use crate::pyformat;
 use crate::pyjson::{self, Json};
 use crate::pyobj::{Dict, hashable, iterate, py_len, set, set_eq, subscript, type_name};
 use crate::pyre::{I, re};
+use std::collections::BTreeSet;
 use std::path::Path;
 
 const EXAMPLES: &str = "scripts/ozzit_reference_examples.json";
@@ -120,26 +121,20 @@ pub fn anchor(function: &str) -> String {
 pub fn render_index(root: &Path) -> Result<String> {
     let (tag, _) = documented_release(root)?;
     let rows = load_index(root)?;
-    let mut names: Vec<Option<&str>> = Vec::new();
-    for row in &rows {
-        let name = field(row, "function")?;
-        if !names.contains(&name) {
-            names.push(name);
-        }
-    }
+    let names = rows
+        .iter()
+        .map(|row| field(row, "function"))
+        .collect::<Result<BTreeSet<_>>>()?;
     if names.len() != rows.len() {
         return Err(value_error(&format!(
             "Every named formula in the {tag} index must be unique"
         )));
     }
-    let mut anchors = Vec::new();
-    for row in &rows {
-        anchors.push(anchor(field_text(row, "function", "removeprefix")?));
-    }
-    let mut unique = anchors.clone();
-    unique.sort();
-    unique.dedup();
-    if unique.len() != anchors.len() {
+    let anchors = rows
+        .iter()
+        .map(|row| field_text(row, "function", "removeprefix").map(anchor))
+        .collect::<Result<BTreeSet<_>>>()?;
+    if anchors.len() != rows.len() {
         return Err(value_error("Two functions share a fragment id"));
     }
     let mut modules: Vec<(Option<&str>, Vec<&DictRow>)> = Vec::new();
@@ -408,7 +403,7 @@ pub fn render(root: &Path) -> Result<String> {
 
 /// The distinct numbers a count pattern captures in `text`, in ascending order.
 fn stated_counts(pattern: &crate::pyre::Re, text: &str) -> Result<Vec<num_bigint::BigInt>> {
-    let mut stated = Vec::new();
+    let mut stated = BTreeSet::<num_bigint::BigInt>::new();
     for value in pattern.findall_groups(text).into_iter().flatten() {
         if value.is_empty() {
             continue;
@@ -418,12 +413,9 @@ fn stated_counts(pattern: &crate::pyre::Re, text: &str) -> Result<Vec<num_bigint
                 "invalid literal for int() with base 10: '{value}'"
             ))
         })?;
-        if !stated.contains(&value) {
-            stated.push(value);
-        }
+        stated.insert(value);
     }
-    stated.sort();
-    Ok(stated)
+    Ok(stated.into_iter().collect())
 }
 
 /// Every count a page states for the library must match the index.

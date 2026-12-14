@@ -6,21 +6,11 @@
 //! page outside the link checker's root, a failed copy or launch, a missing `bundle`
 //! and llms.txt outputs that cannot be written.
 use crate::common;
+use crate::{s as args, write};
 use site_tools::check_links::{Checker, Clock, NetError, Opened, Opener};
 use site_tools::check_site::{Host, System};
 use site_tools::{agent_files, favicon_render, llms_full, pyjson, rates_json, schema_vocab};
-use std::path::Path;
 use std::process::Command;
-
-fn write(root: &Path, rel: &str, text: &str) {
-    let path = root.join(rel);
-    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    std::fs::write(path, text).unwrap();
-}
-
-fn args(values: &[&str]) -> Vec<String> {
-    values.iter().map(|v| (*v).to_owned()).collect()
-}
 
 #[test]
 fn a_type_whose_parent_is_not_a_known_type_is_outside_a_property_domain() {

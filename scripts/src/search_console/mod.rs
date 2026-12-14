@@ -144,8 +144,8 @@ fn window_json(start: Date, end: Date) -> Json {
     ])
 }
 
-/// Return adjacent inclusive current and previous reporting windows.
-pub fn comparison_windows(end_date: Date, days: i64) -> Result<Json> {
+/// The current and previous windows as (start, end) pairs.
+fn window_bounds(end_date: Date, days: i64) -> Result<[(Date, Date); 2]> {
     if !(1..=MAX_DAYS).contains(&days) {
         return Err("days must be an integer from 1 to 90".into());
     }
@@ -153,10 +153,21 @@ pub fn comparison_windows(end_date: Date, days: i64) -> Result<Json> {
     let current_start = end_date.add_days(-(days - 1)).ok_or(overflow)?;
     let previous_end = current_start.add_days(-1).ok_or(overflow)?;
     let previous_start = previous_end.add_days(-(days - 1)).ok_or(overflow)?;
-    Ok(Json::Object(vec![
-        ("current".into(), window_json(current_start, end_date)),
+    Ok([(current_start, end_date), (previous_start, previous_end)])
+}
+
+fn windows_json(
+    [(current_start, current_end), (previous_start, previous_end)]: [(Date, Date); 2],
+) -> Json {
+    Json::Object(vec![
+        ("current".into(), window_json(current_start, current_end)),
         ("previous".into(), window_json(previous_start, previous_end)),
-    ]))
+    ])
+}
+
+/// Return adjacent inclusive current and previous reporting windows.
+pub fn comparison_windows(end_date: Date, days: i64) -> Result<Json> {
+    Ok(windows_json(window_bounds(end_date, days)?))
 }
 
 /// Validate and build a bounded Search Analytics request body.
@@ -318,21 +329,6 @@ pub fn extract_rows(payload: &Json) -> Result<Vec<Json>> {
     Ok(items.clone())
 }
 
-fn window_dates(window: &Json, label: &str) -> Result<(Date, Date)> {
-    let start = window
-        .get("start_date")
-        .and_then(Json::as_str)
-        .ok_or_else(|| format!("{label} start_date missing"))?; // LCOV_EXCL_LINE: cannot run in a passing suite: comparison_windows always sets both dates
-    let end = window
-        .get("end_date")
-        .and_then(Json::as_str)
-        .ok_or_else(|| format!("{label} end_date missing"))?; // LCOV_EXCL_LINE: cannot run in a passing suite: comparison_windows always sets both dates
-    Ok((
-        parse_date(start, &format!("{label} start date"))?,
-        parse_date(end, &format!("{label} end date"))?,
-    ))
-}
-
 /// Validate comparison parameters and build both period request payloads.
 pub fn build_compare_requests(
     end_date: Date,
@@ -340,16 +336,13 @@ pub fn build_compare_requests(
     dimensions: &[String],
     row_limit: i64,
 ) -> Result<Json> {
-    let windows = comparison_windows(end_date, days)?;
-    let cur = windows.get("current").expect("current window");
-    let prev = windows.get("previous").expect("previous window");
-    let (cur_start, cur_end) = window_dates(cur, "current")?;
-    let (prev_start, prev_end) = window_dates(prev, "previous")?;
+    let bounds = window_bounds(end_date, days)?;
+    let [(cur_start, cur_end), (prev_start, prev_end)] = bounds;
     let current_request = build_search_request(cur_start, cur_end, dimensions, row_limit)?;
     let previous_request = build_search_request(prev_start, prev_end, dimensions, row_limit)?;
     Ok(Json::Object(vec![
         ("endpoint".into(), Json::Str(search_analytics_endpoint())),
-        ("windows".into(), windows),
+        ("windows".into(), windows_json(bounds)),
         ("current_request".into(), current_request),
         ("previous_request".into(), previous_request),
     ]))

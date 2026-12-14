@@ -6900,10 +6900,6 @@ fn cgt_money(cents: i128) -> String {
     }
 }
 
-fn cgt_iso(day: Date) -> String {
-    day.to_string()
-}
-
 /// The days that are not the main residence, as periods: before moving in unless that was as soon
 /// as practicable, each absence not chosen, and each chosen rented day past the 6 years that
 /// start on the absence's first rented day.
@@ -7158,20 +7154,20 @@ fn cgt_oracle(sale: &Sale) -> Value {
 /// The sale as the form passes it.
 fn cgt_input(sale: &Sale) -> Value {
     let cost = |entry: Option<&(u64, Date)>| match entry {
-        Some(&(amount, day)) => json!({"amount": dollars(amount), "date": cgt_iso(day)}),
+        Some(&(amount, day)) => json!({"amount": dollars(amount), "date": day.to_string()}),
         None => json!({"amount": "0", "date": ""}),
     };
     let blank_home = json!({"purchased": "", "sold": "", "movedIn": "", "practicable": "yes", "exclusions": "none",
         "away": (0..4).map(|_| json!({"from": "", "to": "", "rented": false, "choose": false})).collect::<Vec<_>>(),
         "partPercent": "0", "partFrom": "", "partTo": "", "market": "0"});
     let home = sale.home.as_ref().map_or(blank_home, |home| {
-        let mut away: Vec<Value> = home.away.iter().map(|a| json!({"from": cgt_iso(a.from), "to": cgt_iso(a.to),
+        let mut away: Vec<Value> = home.away.iter().map(|a| json!({"from": a.from.to_string(), "to": a.to.to_string(),
             "rented": a.rented, "choose": a.choose})).collect();
         away.resize(4, json!({"from": "", "to": "", "rented": false, "choose": false}));
         let (percent, from, to) = home.part.map_or(("0".to_owned(), String::new(), String::new()), |(p, from, to)| {
-            (format!("{}.{:02}", p / 100, p % 100), cgt_iso(from), cgt_iso(to))
+            (format!("{}.{:02}", p / 100, p % 100), from.to_string(), to.to_string())
         });
-        json!({"purchased": cgt_iso(home.purchased), "sold": cgt_iso(home.sold), "movedIn": cgt_iso(home.moved_in),
+        json!({"purchased": home.purchased.to_string(), "sold": home.sold.to_string(), "movedIn": home.moved_in.to_string(),
             "practicable": if home.practicable { "yes" } else { "no" }, "exclusions": "none", "away": away,
             "partPercent": percent, "partFrom": from, "partTo": to, "market": dollars(home.market)})
     });
@@ -7182,7 +7178,7 @@ fn cgt_input(sale: &Sale) -> Value {
         Owner::Company => "company",
     };
     json!({"sale": {"entity": owner, "resident": "yes", "kind": if sale.home.is_some() { "home" } else { "investment" },
-        "acquired": cgt_iso(sale.acquired), "event": cgt_iso(sale.event), "proceeds": dollars(sale.proceeds),
+        "acquired": sale.acquired.to_string(), "event": sale.event.to_string(), "proceeds": dollars(sale.proceeds),
         "price": dollars(sale.price), "buying": cost(sale.buying.as_ref()),
         "improvements": [cost(sale.improvements.first()), cost(sale.improvements.get(1))],
         "selling": dollars(sale.selling), "owning": dollars(sale.owning), "works": dollars(sale.works),

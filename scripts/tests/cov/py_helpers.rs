@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Coverage tests for py, pytime, pyobj, pyurl, pyre, pyargs, pyval, pycsv and node.
+use crate::jint;
 use num_bigint::BigInt;
 use serde_json::json;
 use site_tools::node::{self, Ended};
@@ -17,10 +18,6 @@ use site_tools::pyval::{self, Val};
 use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::time::Duration;
-
-fn jint(n: i64) -> Json {
-    Json::Int(BigInt::from(n))
-}
 
 #[test]
 fn py_helpers_cover_unicode_numbers_paths_utf8_and_dates() {
