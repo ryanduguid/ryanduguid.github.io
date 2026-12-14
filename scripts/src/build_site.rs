@@ -46,6 +46,7 @@ pub fn build(root: &Path, source: &Path) -> Result<PathBuf, String> {
         .arg(&destination)
         // The build needs no GitHub access, so the token a caller holds for gh stays here.
         .env_remove("GH_TOKEN")
+        .env_remove("GITHUB_TOKEN")
         .current_dir(&source)
         .status()
         .map_err(|e| format!("{}: {e}", bundle.display()))?;

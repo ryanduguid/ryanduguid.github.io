@@ -571,23 +571,26 @@ pub(crate) fn is_object_id(text: &str) -> bool {
 
 /// The Git blob id of the LICENSE file in `directory` of `repository` as of `reference`.
 /// Git names a blob by its bytes, so two references with one id hold the same file byte
-/// for byte. The id comes from the directory's listing, which reports a symbolic link as
-/// one instead of following it, so a link never answers for the file it points to.
+/// for byte. The id comes from the directory's Git tree, which gives each entry's mode,
+/// so a symbolic link or a submodule never answers for a regular file.
 pub fn licence_blob(
     host: &mut dyn Host,
     repository: &str,
     directory: &str,
     reference: &str,
 ) -> Result<String, String> {
-    let mut query = url::form_urlencoded::Serializer::new(String::new());
-    query.append_pair("ref", reference);
-    let endpoint = format!("repos/{repository}/contents/{directory}?{}", query.finish());
+    let tree = match directory {
+        "" => reference.to_owned(),
+        directory => format!("{reference}:{directory}"),
+    };
+    let tree: String = url::form_urlencoded::byte_serialize(tree.as_bytes()).collect();
+    let endpoint = format!("repos/{repository}/git/trees/{tree}");
     let answer = host.gh(
         &[
             "api",
             &endpoint,
             "--jq",
-            r#".[] | select(.name == "LICENSE" and .type == "file") | .sha"#,
+            r#".tree[] | select(.path == "LICENSE" and .type == "blob" and (.mode == "100644" or .mode == "100755")) | .sha"#,
         ],
         Some(GH_TIMEOUT),
     )?;
@@ -1040,7 +1043,8 @@ fn write_tool_releases(root: &Path, host: &mut dyn Host, build: bool) -> Result<
         host.build_site(root)?;
     }
     if !carried.is_empty() {
-        // A named page is finished, so its structured data is pinned as the build renders it.
+        // A named page is finished, so its structured data is pinned as the build renders
+        // it. A build or a pin that fails fails the refresh, which the next run repeats.
         let baseline = root.join("scripts/design_baseline.json");
         let pinned = crate::check_design::pin_json_ld(
             &node::read(&baseline)?,

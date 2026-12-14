@@ -290,8 +290,10 @@ jobs:
           # the refresh to read once every other file has passed; any other file
           # must be a text mirror, which build_llms_full --check regenerates byte
           # for byte. A refresh that names no licence is checked without reading
-          # a licence file, so a failed read in the job that wrote it costs only
-          # the name; a failed read here refuses a carried name until the next run.
+          # a licence file, so a failed read in the job that wrote it then costs
+          # only the name. A refresh that names one must name exactly what this
+          # job derives from its own reads, so a failed read in either job then
+          # refuses it until the next run.
           tools="$RUNNER_TEMP/site-tools/site-tools"
           chmod +x "$tools"
           mapfile -t changed < <(git diff --cached --name-only --no-renames)

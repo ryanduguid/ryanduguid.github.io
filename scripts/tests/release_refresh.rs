@@ -493,7 +493,7 @@ fn the_command_exits_on_what_it_found() {
     );
 }
 
-/// A host whose gh answers each licence listing with `blob`'s id and whose build is the
+/// A host whose gh answers each licence tree with `blob`'s id and whose build is the
 /// `_site` the test has already written.
 struct Licensed {
     blob: fn(&str) -> Result<String, String>,
@@ -502,7 +502,7 @@ struct Licensed {
 
 impl Host for Licensed {
     fn gh(&mut self, args: &[&str], _: Option<std::time::Duration>) -> Result<String, String> {
-        assert!(args[1].contains("/Ozzit/contents/?ref="), "{}", args[1]);
+        assert!(args[1].contains("/Ozzit/git/trees/"), "{}", args[1]);
         (self.blob)(args[1])
     }
     fn env(&self, _: &str) -> Option<String> {
@@ -523,7 +523,7 @@ fn same_file(_: &str) -> Result<String, String> {
 }
 
 fn changed_file(endpoint: &str) -> Result<String, String> {
-    Ok(if endpoint.ends_with("?ref=refs%2Ftags%2Fv9.9.9") {
+    Ok(if endpoint.ends_with("/git/trees/refs%2Ftags%2Fv9.9.9") {
         OTHER_BLOB.into()
     } else {
         BLOB.into()
@@ -532,7 +532,7 @@ fn changed_file(endpoint: &str) -> Result<String, String> {
 
 const CARRIED_PATHS: [&str; 4] = [PATH, TOOL_DATA, BASELINE, OZZIT];
 
-/// What the check finds when gh answers the licence listings with `blob`, and whether it
+/// What the check finds when gh answers the licence trees with `blob`, and whether it
 /// built the refresh.
 fn licensed(
     root: &Path,

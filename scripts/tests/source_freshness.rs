@@ -1190,7 +1190,7 @@ fn refresh_site(
         if args[1].contains("/commits?") {
             return Ok(json!({"sha": levy["version"], "date": format!("{}T00:00:00Z", levy["date"].as_str().unwrap())}).to_string());
         }
-        if args[1].contains("/contents/") {
+        if args[1].contains("/git/trees/") {
             return blob(args[1]);
         }
         let list = by_repository
@@ -1821,7 +1821,7 @@ fn licensed() -> [Map<String, Value>; 3] {
     .map(tools)
 }
 
-/// `carry_licences` over `tools`, with each listing it asks gh for, which `blob` answers.
+/// `carry_licences` over `tools`, with each tree it asks gh for, which `blob` answers.
 fn carry(
     tools: &mut Map<String, Value>,
     was: &Map<String, Value>,
@@ -1853,12 +1853,12 @@ fn an_unchanged_licence_file_carries_its_name_to_the_new_version() {
     assert_eq!(
         asked,
         [
-            "repos/owner/monorepo/contents/packages/package?ref=refs%2Ftags%2Fpackage%2Fv1.1.0"
+            "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.1.0%3Apackages%2Fpackage"
                 .to_owned(),
-            "repos/owner/monorepo/contents/packages/package?ref=refs%2Ftags%2Fpackage%2Fv1.2.0"
+            "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.2.0%3Apackages%2Fpackage"
                 .to_owned(),
-            format!("repos/owner/site/contents/?ref={OLD_COMMIT}"),
-            format!("repos/owner/site/contents/?ref={NEW_COMMIT}"),
+            format!("repos/owner/site/git/trees/{OLD_COMMIT}"),
+            format!("repos/owner/site/git/trees/{NEW_COMMIT}"),
         ]
     );
     // The name is the one given to the version the tool leaves, added after the others.
@@ -1897,7 +1897,7 @@ fn a_changed_licence_file_never_carries_a_name() {
     let original = tools.clone();
     let (carried, left_alone, asked) = carry(&mut tools, &was, &now, |endpoint| {
         Ok(
-            if endpoint.ends_with("v1.2.0") || endpoint.ends_with(NEW_COMMIT) {
+            if endpoint.contains("v1.2.0") || endpoint.ends_with(NEW_COMMIT) {
                 OTHER_BLOB.into()
             } else {
                 BLOB.into()
@@ -1961,7 +1961,7 @@ fn a_licence_file_that_cannot_be_read_carries_nothing() {
         now.remove("levy");
         let original = tools.clone();
         let (carried, left_alone, asked) = carry(&mut tools, &was, &now, move |endpoint| {
-            if endpoint.ends_with(unreadable) {
+            if endpoint.contains(unreadable) {
                 Err("HTTP 404: Not Found".into())
             } else {
                 Ok(BLOB.into())
@@ -2011,7 +2011,7 @@ fn only_a_version_that_moved_and_has_no_entry_is_considered() {
 }
 
 #[test]
-fn a_licence_blob_is_read_from_the_listing_of_its_directory() {
+fn a_licence_blob_is_read_from_the_tree_of_its_directory() {
     let mut host = Fake::new(|_| Ok(format!("{BLOB}\n")));
     assert_eq!(
         licence_blob(
@@ -2022,15 +2022,15 @@ fn a_licence_blob_is_read_from_the_listing_of_its_directory() {
         ),
         Ok(BLOB.to_owned())
     );
-    // Only a regular file named LICENSE answers: the listing reports a link as a link.
+    // Only a regular file named LICENSE answers: a link or a submodule has another mode.
     assert_eq!(
         host.asked,
         [(
             [
                 "api",
-                "repos/owner/monorepo/contents/packages/package?ref=refs%2Ftags%2Fpackage%2Fv1.2.0",
+                "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.2.0%3Apackages%2Fpackage",
                 "--jq",
-                r#".[] | select(.name == "LICENSE" and .type == "file") | .sha"#
+                r#".tree[] | select(.path == "LICENSE" and .type == "blob" and (.mode == "100644" or .mode == "100755")) | .sha"#
             ]
             .map(str::to_owned)
             .to_vec(),
@@ -2050,7 +2050,7 @@ fn a_licence_blob_is_read_from_the_listing_of_its_directory() {
         assert_eq!(
             licence_blob(&mut host, "owner/site", "", OLD_COMMIT),
             Err(format!(
-                "repos/owner/site/contents/?ref={OLD_COMMIT}: no LICENSE file with a blob id"
+                "repos/owner/site/git/trees/{OLD_COMMIT}: no LICENSE file with a blob id"
             )),
             "{answer:?}"
         );
@@ -2135,16 +2135,16 @@ fn the_refresh_names_the_licence_of_an_unchanged_file_and_pins_the_page() {
             )
         ]
     );
-    let listings = |host: &Fake| -> Vec<String> {
+    let trees = |host: &Fake| -> Vec<String> {
         host.asked
             .iter()
             .map(|(args, _)| args[1].clone())
-            .filter(|endpoint| endpoint.contains("/contents/"))
+            .filter(|endpoint| endpoint.contains("/git/trees/"))
             .collect()
     };
     let read =
-        [&old, &new].map(|at| format!("repos/ryanduguid/ryanduguid.github.io/contents/?ref={at}"));
-    assert_eq!(listings(&host), read);
+        [&old, &new].map(|at| format!("repos/ryanduguid/ryanduguid.github.io/git/trees/{at}"));
+    assert_eq!(trees(&host), read);
     // The tool data gains exactly the line a person would add by hand.
     let entry = format!("      \"{old}\": \"{LEVY_LICENCE}\"");
     assert_eq!(before.matches(&entry).count(), 1);
@@ -2183,7 +2183,22 @@ fn the_refresh_names_the_licence_of_an_unchanged_file_and_pins_the_page() {
         Ok(vec![])
     );
     assert!(host.built);
-    assert_eq!(listings(&host), [read.clone(), read].concat());
+    assert_eq!(trees(&host), [read.clone(), read].concat());
+}
+
+#[test]
+fn a_carried_name_whose_page_cannot_be_pinned_fails_the_refresh() {
+    let (root, mut host, ..) = moved_levy(|_| Ok(format!("{BLOB}\n")));
+    // The fake host builds nothing, so there is no rendered page to pin.
+    let code = main_with(
+        root.path(),
+        &["--write-tool-releases".to_owned()],
+        &mut host,
+    );
+    assert_eq!(code, 2);
+    let (message, error) = host.said.last().unwrap();
+    assert!(*error, "{message}");
+    assert!(!message.starts_with("licence names carried"), "{message}");
 }
 
 #[test]
