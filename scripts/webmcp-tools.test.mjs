@@ -565,6 +565,24 @@ test('take-home pay tool gives PAYG withholding for a pay in any year and none f
     payPeriod: 'fortnight', salarySacrifice: '200', studyLoan: true });
   assert.deepEqual(r.paygWithholding, { eachPay: '554.00', studyLoanComponent: '20.00',
     studyLoanComponentBefore24September2025: null, year: '14404.00', refund: '0.00', amountOwing: '212.80' });
+  const exact = await individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    payPeriod: 'fortnight', salarySacrifice: '200', studyLoan: true, payslipWithheld: '554' });
+  assert.equal(exact.paygWithholding.payslipWithheld, '554.00');
+  assert.equal(exact.paygWithholding.payslipDifference, '0.00');
+  const checked = await individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    payPeriod: 'fortnight', salarySacrifice: '200', studyLoan: true, payslipWithheld: '584.50' });
+  assert.equal(checked.paygWithholding.payslipWithheld, '584.50');
+  assert.equal(checked.paygWithholding.payslipDifference, '30.50');
+  const under = await individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    payPeriod: 'fortnight', salarySacrifice: '200', studyLoan: true, payslipWithheld: '500' });
+  assert.equal(under.paygWithholding.payslipDifference, '-54.00');
+  await assert.rejects(individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '3000',
+    payPeriod: 'fortnight', payslipWithheld: '-1' }), /payslipWithheld/);
+  await assert.rejects(individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'resident', salary: '75000',
+    payPeriod: 'year', payslipWithheld: '500' }), /payslipWithheld applies only/);
+  await assert.rejects(individual['take-home-pay'].execute({ incomeYear: '2026-27', residency: 'working-holiday', salary: '3000',
+    payPeriod: 'fortnight', payslipWithheld: '500' }), /payslipWithheld applies only/);
+  assert.match(individual['take-home-pay'].description, /refused for an annual salary or a working holiday maker/);
   const late = await individual['take-home-pay'].execute({ incomeYear: '2025-26', residency: 'resident', salary: '3000',
     payPeriod: 'fortnight', studyLoan: true });
   assert.deepEqual(late.paygWithholding, { eachPay: '672.00', studyLoanComponent: '64.00',

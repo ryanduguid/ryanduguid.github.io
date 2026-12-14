@@ -856,7 +856,9 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'person\'s with no dependants, and the study loan repayment assumes the debt is at least the repayment. For a '
   + 'weekly, fortnightly or monthly pay of a resident (scale 2, tax-free threshold claimed) or a foreign resident '
   + '(scale 3) it also gives the PAYG withheld each pay under the year\'s Schedules 1 and 8 and the refund or amount '
-  + 'owing over the year; for a working holiday maker it gives none. For 2025-26 every pay takes the study loan '
+  + 'owing over the year; for a working holiday maker it gives none. With payslipWithheld it compares one payslip\'s tax '
+  + 'withheld with the schedules for a weekly, fortnightly or monthly pay (refused for an annual salary or a working holiday maker). '
+  + 'For 2025-26 every pay takes the study loan '
   + 'component from 24 September 2025, and so do the year\'s withholding and the refund or amount owing; the component '
   + 'before that date is given beside it and not mixed in. '
   + 'It names, but does not work, concessional contributions above the cap and Division 293 taxable '
@@ -1276,6 +1278,7 @@ function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, commands) {
       salarySacrifice: text('amount', 'Salary sacrificed to super each pay period in AUD; "0" when omitted.'),
       studyLoan: { type: 'boolean', description: 'true when the person has a HELP or other study or training loan.' },
       privateHospitalCover: { type: 'boolean', description: 'false when the person had no private patient hospital cover all year; true when omitted.' },
+      payslipWithheld: text('amount', 'Optional tax withheld on a payslip for one pay in AUD with at most 2 decimal places, to compare with the schedules for a weekly, fortnightly or monthly pay.'),
       datedPay: { type: 'array', maxItems: 1000, description: 'Optional payments from one employer in the selected income year. '
         + 'Gross salary must total the salary for the year and exclude employer super.',
       items: record({
@@ -1286,11 +1289,14 @@ function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, commands) {
       otherSchedule: otherScheduleSchema(commands),
     }, ['incomeYear', 'residency', 'salary']),
     run({ incomeYear, residency, salary, payPeriod = 'year', includesSuper = false, salarySacrifice = '0', studyLoan = false,
-      privateHospitalCover = true, datedPay, otherSchedule }) {
+      privateHospitalCover = true, payslipWithheld, datedPay, otherSchedule }) {
+      if (payslipWithheld !== undefined && (payPeriod === 'year' || residency === 'working-holiday')) {
+        throw new Error('payslipWithheld applies only to a weekly, fortnightly or monthly salary for a resident or foreign resident.');
+      }
       const { command, ...scheduleInput } = otherSchedule ?? {};
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,
-        sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay });
+        sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay, payslipWithheld });
       const cents = (/** @type {number} */ value) => Math.round(value * 100);
       return {
         salaryForYear: dollars(r.salary), salarySacrificed: dollars(r.sacrifice), superGuarantee: dollars(r.superGuarantee),
@@ -1303,7 +1309,11 @@ function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, commands) {
         paygWithholding: r.withheld ? { eachPay: dollars(r.withheld.total), studyLoanComponent: dollars(r.withheld.studyLoan),
           studyLoanComponentBefore24September2025: r.withheld.earlierStudyLoan === null ? null
             : dollars(r.withheld.earlierStudyLoan),
-          year: dollars(r.withheld.year), ...settled(r.withheld.refund) } : null,
+          year: dollars(r.withheld.year), ...settled(r.withheld.refund),
+          ...(r.withheld.payslipDifference !== undefined ? {
+            payslipWithheld: dollars(r.withheld.payslipWithheld),
+            payslipDifference: dollars(r.withheld.payslipDifference),
+          } : {}) } : null,
         ...(other ? { otherSchedule: { command, ...other } } : {}),
         currency: 'AUD', source: `${INDIVIDUAL}take-home-pay/`,
       };

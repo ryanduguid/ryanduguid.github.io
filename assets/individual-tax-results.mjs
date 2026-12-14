@@ -111,8 +111,9 @@ function takeHomeResult(value, aud) {
   const period = value('period');
   const year = value('year');
   const datedPay = datedPayments(value('dated-pay'));
+  const payslipWithheld = value('payslip-withheld').trim() || undefined;
   const r = takeHomePay({ year, residency: value('residency'), salary: value('salary'), period,
-    includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay });
+    includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld });
   const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
   const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
     [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],
@@ -128,6 +129,18 @@ function takeHomeResult(value, aud) {
     rows.push([`PAYG withheld each ${period}${loan ? ', with the study loan component' : ''}`, aud(r.withheld.total)],
       [`Pay after withholding each ${period}`, aud(r.withheld.afterWithholding)],
       ['PAYG withheld over the year', aud(r.withheld.year)], settle(r.withheld.refund, aud));
+    if (r.withheld.payslipDifference !== undefined) {
+      const gap = r.withheld.payslipDifference;
+      rows.push([gap ? `Payslip withholds ${gap > 0 ? 'more' : 'less'} than the schedules by` : 'Payslip matches the schedules',
+        aud(Math.abs(gap))]);
+      if (gap) {
+        const extraPay = period !== 'month' ? 'optional extra withholding for a 53-week or 27-fortnight year, ' : '';
+        const basis = value('residency') === 'resident'
+          ? 'a withholding declaration claiming offsets, a Medicare levy variation, no tax-free threshold, no TFN quoted (47%), '
+          : 'no TFN quoted (45%), ';
+        notes.push(`A payslip can differ from the schedules for ${basis}${extraPay}other payments in the pay or an extra amount the payee asked for`);
+      }
+    }
     notes.push(`The take-home rows spread the year’s tax evenly; PAYG withheld is what the ${year} Schedule 1`
       + `${loan ? ' and Schedule 8' : ''} take from each pay, and the refund or amount owing is the difference over the year`);
     if (loan && year === '2025-26' && r.withheld.earlierStudyLoan !== null) {
@@ -137,6 +150,9 @@ function takeHomeResult(value, aud) {
     }
   } else {
     notes.push('The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay');
+    if (payslipWithheld !== undefined) {
+      notes.push('The payslip check needs a weekly, fortnightly or monthly salary and is not worked for a working holiday maker');
+    }
   }
   if (r.overCap) {
     notes.push(`Concessional contributions of ${aud(r.concessional)} exceed the year’s cap by ${aud(r.overCap)}: the figures `
@@ -151,7 +167,8 @@ function takeHomeResult(value, aud) {
   if (other) notes.push(other.note);
   return { inputs: `${value('year')}, ${RESIDENCY[value('residency')]}, salary ${aud(Number(value('salary')))} ${PERIOD[period]} `
     + `${included ? 'including' : 'plus'} super, ${aud(Number(value('sacrifice')))} ${PERIOD[period]} sacrificed to super, `
-    + `${loan ? 'with a' : 'no'} study or training loan, ${covered ? 'with' : 'no'} private hospital cover${other?.inputs ?? ''}`, principal: 8,
+    + `${loan ? 'with a' : 'no'} study or training loan, ${covered ? 'with' : 'no'} private hospital cover`
+    + `${payslipWithheld !== undefined ? `, payslip tax withheld ${aud(Number(payslipWithheld.replace(/[$,]/g, '')) || 0)}` : ''}${other?.inputs ?? ''}`, principal: 8,
   rows, note: notes.join('. ') };
 }
 

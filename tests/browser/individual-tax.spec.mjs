@@ -124,10 +124,25 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   await expect(form.locator('output')).toBeVisible();
   await expect(working).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
+  const requested = form.locator('#fhss-determination-requested');
+  await form.locator('#fhss-determined').fill('2027-03-31');
+  await requested.fill('2027-03-31');
+  await calculate.click();
+  await expect(form.locator('.result-row--principal strong')).toHaveText(/^\$[\d,]+\.\d\d$/);
+  await expect(working).toBeVisible();
+  await requested.fill('2027-04-01');
+  await calculate.click();
+  await expect(requested).toBeFocused();
+  await expect(requested).toHaveAttribute('aria-invalid', 'true');
+  await requested.fill('2027-03-31');
   await form.locator('#fhss-determined').fill('2027-04-01');
   await calculate.click();
   await expect(form.locator('output')).toContainText('through 31 March 2027');
   await expect(form.locator('table[data-results]')).toBeHidden();
+  await form.getByRole('radio', { name: 'ATO determination' }).check();
+  await form.locator('#fhss-release-requested').fill('2027-04-01');
+  await calculate.click();
+  await expect(form.locator('.result-row--principal strong')).toHaveText('$14,350.00');
 });
 
 test('lump sum in arrears gives no offset below the 10% test and refuses a non-resident or a termination payment offline', async ({ page, context }) => {
@@ -347,6 +362,30 @@ test('a 2026-27 fortnightly pay shows PAYG withheld beside the year spread evenl
   await expect(row(form, 'Pay after withholding each fortnight')).toHaveText('$2,246.00');
   await expect(row(form, 'Amount owing estimate')).toHaveText('$212.80');
   await expect(form.locator('output .result-row--principal strong')).toHaveText('$58,183.20');
+});
+
+test('take-home pay checks a payslip’s tax withheld against the schedules', async ({ page }) => {
+  await page.goto('/tools/individual-tax/take-home-pay/');
+  const form = page.locator('#take-home-pay form');
+  await waitForCalculator(form);
+  await form.getByLabel('2021-22').check();
+  await form.getByLabel('A fortnight').check();
+  await form.getByLabel(/^Salary for each pay period/).fill('3000');
+  const payslip = form.locator('#take-home-payslip');
+  await payslip.fill('670');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(row(form, 'PAYG withheld each fortnight')).toHaveText('$670.00');
+  await expect(row(form, 'Payslip matches the schedules')).toHaveText('$0.00');
+  await payslip.fill('700.50');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(row(form, 'Payslip withholds more than the schedules by')).toHaveText('$30.50');
+  await expect(form.locator('output .result-note')).toContainText('53-week or 27-fortnight year');
+  await payslip.fill('600');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(row(form, 'Payslip withholds less than the schedules by')).toHaveText('$70.00');
+  await page.setViewportSize({ width: 320, height: 844 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflow).toBe(false);
 });
 
 test('take-home pay shows only the chosen schedule’s questions and works Schedule 14 beside the year offline', async ({ page, context }) => {
