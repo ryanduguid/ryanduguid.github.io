@@ -2493,6 +2493,18 @@ fn json_ld_pin(file: &Path, html: &str) -> Result<Json, UpdateError> {
     Ok(Json::Array(values.into_iter().map(Json::Str).collect()))
 }
 
+/// The baseline as scripts/design_baseline.json holds it.
+fn baseline_text(baseline: &Json) -> String {
+    pyjson::dumps(
+        baseline,
+        Dump {
+            indent: Some(2),
+            ensure_ascii: false,
+            ..Default::default()
+        },
+    ) + "\n"
+}
+
 fn write_baseline(root: &Path, build: &Path) -> Result<PathBuf, UpdateError> {
     let path = root.join("scripts").join("design_baseline.json");
     let mut baseline = pyjson::loads(&crate::read(&path)?)
@@ -2521,18 +2533,33 @@ fn write_baseline(root: &Path, build: &Path) -> Result<PathBuf, UpdateError> {
         }
     }
     refresh_page_entries(build, &pages, sections)?;
-    let text = pyjson::dumps(
-        &baseline,
-        Dump {
-            indent: Some(2),
-            ensure_ascii: false,
-            ..Default::default()
-        },
-    ) + "\n";
+    let text = baseline_text(&baseline);
     // Always write LF line endings so Windows and Linux match scripts/design_baseline.json.
     std::fs::write(&path, &text)
         .map_err(|e| py::oserror_str(&e, &path.to_string_lossy(), py::OsStyle::Errno))?;
     Ok(path)
+}
+
+/// `baseline`, the text of scripts/design_baseline.json, with the JSON-LD of `pages`
+/// alone pinned as the completed build at `published` renders them and every other pin
+/// as it was. The release refresh uses this for the tool pages it has finished;
+/// `update_published_baseline` would also accept any other drift.
+pub fn pin_json_ld(baseline: &str, published: &Path, pages: &[String]) -> Result<String, String> {
+    let mut baseline =
+        pyjson::loads(baseline).map_err(|e| format!("scripts/design_baseline.json: {e}"))?;
+    if let Json::Object(sections) = &mut baseline
+        && let Some((_, Json::Object(entries))) = sections.iter_mut().find(|(k, _)| k == "json_ld")
+    {
+        for (rel, entry) in entries.iter_mut().filter(|(rel, _)| pages.contains(rel)) {
+            let file = published.join(rel.as_str());
+            let (digests, failures) = json_ld_in_html(&file, &crate::read(&file)?);
+            if !failures.is_empty() {
+                return Err(failures.join("; "));
+            }
+            *entry = Json::Array(digests.into_iter().map(Json::Str).collect());
+        }
+    }
+    Ok(baseline_text(&baseline))
 }
 
 /// Discover structured data at its published path.

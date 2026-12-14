@@ -31,8 +31,10 @@ const CHECKED: [&str; 6] = [
 ];
 /// The publish job's test that it holds the patch check-tool-releases checked.
 const DIGEST: &str = "echo \"$PATCH_SHA256  $RUNNER_TEMP/tool-releases/tool-releases.patch\" | sha256sum --check --strict";
-const PATHSPECS: [&str; 9] = [
+const PATHSPECS: [&str; 11] = [
     ":(exclude)_data/tool_releases.json",
+    ":(exclude)_data/tools.json",
+    ":(exclude)scripts/design_baseline.json",
     ":(exclude)index.html",
     ":(exclude)sitemap.xml",
     ":(exclude)llms.txt",
@@ -118,8 +120,10 @@ fn refused(specs: &[String], base: &[&str], changes: &[&str]) -> Vec<String> {
     out
 }
 
-const GENERATED: [&str; 13] = [
+const GENERATED: [&str; 15] = [
     "_data/tool_releases.json",
+    "_data/tools.json",
+    "scripts/design_baseline.json",
     "index.html",
     "index.txt",
     "sitemap.xml",
@@ -188,7 +192,8 @@ fn in_order(lines: &[&str], wanted: &[&str]) {
 }
 
 /// check-tool-releases holds the patch's content to what wrote it without a write token,
-/// and the publish job pushes only the patch whose digest that job checked.
+/// reading the licence files with the read-only one, and the publish job pushes only the
+/// patch whose digest that job checked.
 #[test]
 fn the_published_patch_is_the_checked_one() {
     let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
@@ -199,6 +204,13 @@ fn the_published_patch_is_the_checked_one() {
             .iter()
             .any(|line| line.contains("secrets.") || line.contains("app-token")),
         "check-tool-releases must hold no write token"
+    );
+    assert!(
+        check.contains(&"GH_TOKEN: ${{ github.token }}")
+            && check
+                .windows(3)
+                .any(|lines| lines == ["permissions:", "contents: read", "steps:"]),
+        "check-tool-releases reads the licence files with a token that can only read"
     );
     let publish = job(&text, "publish-tool-releases");
     assert!(
@@ -261,15 +273,17 @@ fn allow_list_admits_only_rewrites_of_generated_files() {
     let mut base = GENERATED.to_vec();
     base.extend([
         "README.md",
-        "_data/tools.json",
+        "_data/social_cards.json",
         "changelog/index.html",
         "scripts/src/main.rs",
+        "scripts/release_record.json",
     ]);
     for file in [
         "README.md",
-        "_data/tools.json",
+        "_data/social_cards.json",
         "changelog/index.html",
         "scripts/src/main.rs",
+        "scripts/release_record.json",
     ] {
         assert_eq!(refused(&specs, &base, &[file]), [file], "{file}");
     }
@@ -328,4 +342,21 @@ fn tracked_files_the_globs_match_are_declared_generated() {
     assert!(!tracked.is_empty());
     let undeclared = site_tools::review_generated::undeclared(&root, tracked.lines()).unwrap();
     assert!(undeclared.is_empty(), "{undeclared:#?}");
+}
+
+/// A carried licence name makes both the job that writes the refresh and the job that
+/// checks it build the site, so each must install the locked gems.
+#[test]
+fn the_jobs_that_carry_a_licence_name_can_build_the_site() {
+    let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
+    for name in ["tool-releases", "check-tool-releases"] {
+        let lines = job(&text, name);
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("- uses: ruby/setup-ruby@"))
+                && lines.contains(&"bundler-cache: true"),
+            "{name} must set up Ruby and the bundle"
+        );
+    }
 }

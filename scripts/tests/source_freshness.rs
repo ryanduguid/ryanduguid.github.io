@@ -3,9 +3,10 @@
 mod common;
 use serde_json::{Map, Value, json};
 use site_tools::source_freshness::{
-    Host, Release, build_calculator_revision, build_tool_release_data, check_html, check_releases,
-    check_tool_releases, fetch_releases, format_date, main_with, stamp_html, stamp_latest_releases,
-    stamp_mcp_index, stamp_register_facts, stamp_tool_metadata, stamp_tool_sitemap,
+    Host, Release, UNNAMED_LICENCE, build_calculator_revision, build_tool_release_data,
+    carry_licences, check_html, check_releases, check_tool_releases, fetch_releases, format_date,
+    licence_blob, main_with, stamp_html, stamp_latest_releases, stamp_mcp_index,
+    stamp_register_facts, stamp_tool_metadata, stamp_tool_sitemap,
 };
 use std::cell::Cell;
 use std::path::Path;
@@ -1142,17 +1143,23 @@ fn a_commit_late_in_a_utc_day_is_stamped_with_its_sydney_date() {
 }
 
 /// The repository files a tool release refresh reads and writes.
-const REFRESHED: [&str; 6] = [
+const REFRESHED: [&str; 7] = [
     "_data/tools.json",
     "_data/tool_releases.json",
+    "scripts/design_baseline.json",
     "tools/index.html",
     "sitemap.xml",
     "index.html",
     "llms.txt",
 ];
 
-#[test]
-fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
+/// A copy of the files a release refresh reads and writes, and a gh that answers with the
+/// releases the committed snapshot records, the calculator at revision `levy` and `blob`
+/// for each licence file it is asked for.
+fn refresh_site(
+    levy: Value,
+    mut blob: impl FnMut(&str) -> Result<String, String> + 'static,
+) -> (tempfile::TempDir, Fake) {
     let repository = common::repository();
     let root = tempfile::tempdir().unwrap();
     for rel in REFRESHED {
@@ -1166,9 +1173,7 @@ fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
         std::fs::create_dir_all(root.path().join(format!("tools/{slug}"))).unwrap();
         std::fs::copy(repository.join(&rel), root.path().join(&rel)).unwrap();
     }
-    // gh answers with exactly the releases and calculator revision the snapshot records.
     let snapshot = object(&repository.join("_data/tool_releases.json"));
-    let levy = snapshot["coal-lsl-levy"].clone();
     let mut by_repository: Vec<(String, Vec<Value>)> = Vec::new();
     for (slug, entry) in &snapshot {
         let Some(tag) = entry.get("tag") else {
@@ -1181,9 +1186,12 @@ fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
             None => by_repository.push((repository, vec![release])),
         }
     }
-    let mut host = Fake::new(move |args| {
+    let host = Fake::new(move |args| {
         if args[1].contains("/commits?") {
             return Ok(json!({"sha": levy["version"], "date": format!("{}T00:00:00Z", levy["date"].as_str().unwrap())}).to_string());
+        }
+        if args[1].contains("/git/trees/") {
+            return blob(args[1]);
         }
         let list = by_repository
             .iter()
@@ -1191,6 +1199,15 @@ fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
             .map_or(Vec::new(), |(_, list)| list.clone());
         Ok(Value::from(list).to_string())
     });
+    (root, host)
+}
+
+#[test]
+fn a_tool_release_refresh_from_the_snapshot_reproduces_the_snapshot() {
+    let repository = common::repository();
+    // gh answers with exactly the releases and calculator revision the snapshot records.
+    let levy = object(&repository.join("_data/tool_releases.json"))["coal-lsl-levy"].clone();
+    let (root, mut host) = refresh_site(levy, |asked| panic!("no version moved: {asked}"));
     assert_eq!(
         main_with(root.path(), &["--build".to_owned()], &mut host),
         0,
@@ -1767,4 +1784,478 @@ fn a_gh_call_past_its_time_limit_is_an_outage() {
         .status()
         .unwrap();
     assert!(status.success());
+}
+
+const BLOB: &str = "d645695673349e3947e8e5ae42332d0ac3164cd7";
+const OTHER_BLOB: &str = "cd068a482d6594440bd1226d66c5d4243f040d6f";
+const OLD_COMMIT: &str = "46543b9f4fc764d35a5d0316ad56e3963bc24ead";
+const NEW_COMMIT: &str = "d448f6eaabb9a10cead58fe5065c32d84e3f27f0";
+
+/// A tagged package and a tool documented at a source commit, with the snapshot each
+/// leaves and the one that moves both to a new version.
+fn licensed() -> [Map<String, Value>; 3] {
+    [
+        json!({
+            "package": {
+                "repository": "owner/monorepo",
+                "tagPrefix": "package/v",
+                "path": "packages/package",
+                "licences": {"1.0.0": "MIT License", "1.1.0": "Apache License 2.0"}
+            },
+            "levy": {
+                "repository": "owner/site",
+                "tagPrefix": null,
+                "path": "assets",
+                "licences": {OLD_COMMIT: "Apache License 2.0"}
+            }
+        }),
+        json!({
+            "package": {"version": "1.1.0", "tag": "package/v1.1.0"},
+            "levy": {"version": OLD_COMMIT}
+        }),
+        json!({
+            "package": {"version": "1.2.0", "tag": "package/v1.2.0"},
+            "levy": {"version": NEW_COMMIT}
+        }),
+    ]
+    .map(tools)
+}
+
+/// `carry_licences` over `tools`, with each tree it asks gh for, which `blob` answers.
+fn carry(
+    tools: &mut Map<String, Value>,
+    was: &Map<String, Value>,
+    now: &Map<String, Value>,
+    mut blob: impl FnMut(&str) -> Result<String, String> + 'static,
+) -> (Vec<String>, Vec<String>, Vec<String>) {
+    let mut host = Fake::new(move |args| blob(args[1]));
+    let (carried, left) = carry_licences(tools, was, now, &mut host);
+    let asked = host.asked.into_iter().map(|(args, _)| args[1].clone());
+    (carried, left, asked.collect())
+}
+
+fn unread(endpoint: &str) -> Result<String, String> {
+    panic!("read {endpoint}")
+}
+
+fn left(slug: &str, version: &str, why: &str) -> String {
+    format!("{slug}: the licence for {version} is left for a person to name: {why}")
+}
+
+#[test]
+fn an_unchanged_licence_file_carries_its_name_to_the_new_version() {
+    let [mut tools, was, now] = licensed();
+    let (carried, left, asked) = carry(&mut tools, &was, &now, |_| Ok(BLOB.into()));
+    assert_eq!(carried, ["package", "levy"]);
+    assert_eq!(left, Vec::<String>::new());
+    // Each file is read where the page links it: beside the tagged package at its release
+    // tags, named in full, and at the repository root for the tool documented at a commit.
+    assert_eq!(
+        asked,
+        [
+            "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.1.0%3Apackages%2Fpackage"
+                .to_owned(),
+            "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.2.0%3Apackages%2Fpackage"
+                .to_owned(),
+            format!("repos/owner/site/git/trees/{OLD_COMMIT}"),
+            format!("repos/owner/site/git/trees/{NEW_COMMIT}"),
+        ]
+    );
+    // The name is the one given to the version the tool leaves, added after the others.
+    let versions: Vec<&String> = tools["package"]["licences"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .collect();
+    assert_eq!(versions, ["1.0.0", "1.1.0", "1.2.0"]);
+    assert_eq!(
+        Value::Object(tools),
+        json!({
+            "package": {
+                "repository": "owner/monorepo",
+                "tagPrefix": "package/v",
+                "path": "packages/package",
+                "licences": {
+                    "1.0.0": "MIT License",
+                    "1.1.0": "Apache License 2.0",
+                    "1.2.0": "Apache License 2.0"
+                }
+            },
+            "levy": {
+                "repository": "owner/site",
+                "tagPrefix": null,
+                "path": "assets",
+                "licences": {OLD_COMMIT: "Apache License 2.0", NEW_COMMIT: "Apache License 2.0"}
+            }
+        })
+    );
+}
+
+#[test]
+fn a_changed_licence_file_never_carries_a_name() {
+    let [mut tools, was, now] = licensed();
+    let original = tools.clone();
+    let (carried, left_alone, asked) = carry(&mut tools, &was, &now, |endpoint| {
+        Ok(
+            if endpoint.contains("v1.2.0") || endpoint.ends_with(NEW_COMMIT) {
+                OTHER_BLOB.into()
+            } else {
+                BLOB.into()
+            },
+        )
+    });
+    assert_eq!(carried, Vec::<String>::new());
+    assert_eq!(
+        left_alone,
+        [
+            left(
+                "package",
+                "1.2.0",
+                "packages/package/LICENSE changed after 1.1.0"
+            ),
+            left(
+                "levy",
+                NEW_COMMIT,
+                &format!("LICENSE changed after {OLD_COMMIT}")
+            ),
+        ]
+    );
+    assert_eq!(asked.len(), 4);
+    assert_eq!(tools, original);
+}
+
+#[test]
+fn a_version_nobody_named_carries_nothing_and_reads_no_file() {
+    // The version the tool leaves has no entry, the placeholder, an empty or blank name
+    // or a name that is no text; or the tool has no licences at all.
+    for licences in [
+        json!({"1.0.0": "MIT License"}),
+        json!({"1.1.0": UNNAMED_LICENCE}),
+        json!({"1.1.0": ""}),
+        json!({"1.1.0": " \t"}),
+        json!({"1.1.0": ["Apache License 2.0"]}),
+        Value::Null,
+    ] {
+        let [mut tools, was, mut now] = licensed();
+        now.remove("levy");
+        tools["package"]["licences"] = licences.clone();
+        let original = tools.clone();
+        assert_eq!(
+            carry(&mut tools, &was, &now, unread),
+            (
+                vec![],
+                vec![left("package", "1.2.0", "no licence is named for 1.1.0")],
+                vec![]
+            ),
+            "{licences}"
+        );
+        assert_eq!(tools, original, "{licences}");
+    }
+}
+
+#[test]
+fn a_licence_file_that_cannot_be_read_carries_nothing() {
+    // Either reference failing is enough, and the first failure ends the lookups.
+    for (unreadable, lookups) in [("v1.1.0", 1), ("v1.2.0", 2)] {
+        let [mut tools, was, mut now] = licensed();
+        now.remove("levy");
+        let original = tools.clone();
+        let (carried, left_alone, asked) = carry(&mut tools, &was, &now, move |endpoint| {
+            if endpoint.contains(unreadable) {
+                Err("HTTP 404: Not Found".into())
+            } else {
+                Ok(BLOB.into())
+            }
+        });
+        assert_eq!(carried, Vec::<String>::new());
+        assert_eq!(
+            left_alone,
+            [left("package", "1.2.0", "HTTP 404: Not Found")]
+        );
+        assert_eq!(asked.len(), lookups);
+        assert_eq!(tools, original);
+    }
+}
+
+#[test]
+fn only_a_version_that_moved_and_has_no_entry_is_considered() {
+    let [tools, was, now] = licensed();
+    // Nothing moved.
+    let mut same = tools.clone();
+    assert_eq!(
+        carry(&mut same, &was, &was, unread),
+        (vec![], vec![], vec![])
+    );
+    // A person has already written the entry, whatever it says.
+    let mut named = tools.clone();
+    named["package"]["licences"]["1.2.0"] = "MIT License".into();
+    named["levy"]["licences"][NEW_COMMIT] = UNNAMED_LICENCE.into();
+    let before = named.clone();
+    assert_eq!(
+        carry(&mut named, &was, &now, unread),
+        (vec![], vec![], vec![])
+    );
+    assert_eq!(named, before);
+    // A tool absent from either snapshot, or a version that is no text, has nothing to
+    // carry: the first refresh of a new tool is named by a person.
+    let none = Map::new();
+    let no_text = self::tools(json!({"levy": {"version": 7}, "package": {"version": null}}));
+    for (was, now) in [(&none, &now), (&was, &none), (&was, &no_text)] {
+        let mut unmoved = tools.clone();
+        assert_eq!(
+            carry(&mut unmoved, was, now, unread),
+            (vec![], vec![], vec![])
+        );
+        assert_eq!(unmoved, tools);
+    }
+}
+
+#[test]
+fn a_licence_blob_is_read_from_the_tree_of_its_directory() {
+    let mut host = Fake::new(|_| Ok(format!("{BLOB}\n")));
+    assert_eq!(
+        licence_blob(
+            &mut host,
+            "owner/monorepo",
+            "packages/package",
+            "refs/tags/package/v1.2.0"
+        ),
+        Ok(BLOB.to_owned())
+    );
+    // Only a regular file named LICENSE answers: a link or a submodule has another mode.
+    assert_eq!(
+        host.asked,
+        [(
+            [
+                "api",
+                "repos/owner/monorepo/git/trees/refs%2Ftags%2Fpackage%2Fv1.2.0%3Apackages%2Fpackage",
+                "--jq",
+                r#".tree[] | select(.path == "LICENSE" and .type == "blob" and (.mode == "100644" or .mode == "100755")) | .sha"#
+            ]
+            .map(str::to_owned)
+            .to_vec(),
+            Some(Duration::from_secs(15))
+        )]
+    );
+    // No such file answers nothing; anything else that is not one id is refused too.
+    for answer in [
+        "",
+        "\n",
+        "null\n",
+        "D645695673349E3947E8E5AE42332D0AC3164CD7\n",
+        "d6456956\n",
+        "d645695673349e3947e8e5ae42332d0ac3164cd7\ncd068a482d6594440bd1226d66c5d4243f040d6f\n",
+    ] {
+        let mut host = Fake::new(move |_| Ok(answer.to_owned()));
+        assert_eq!(
+            licence_blob(&mut host, "owner/site", "", OLD_COMMIT),
+            Err(format!(
+                "repos/owner/site/git/trees/{OLD_COMMIT}: no LICENSE file with a blob id"
+            )),
+            "{answer:?}"
+        );
+    }
+    let mut host = Fake::new(|_| Err("Command failed: gh api".into()));
+    assert_eq!(
+        licence_blob(&mut host, "owner/site", "", OLD_COMMIT),
+        Err("Command failed: gh api".to_owned())
+    );
+}
+
+#[test]
+fn the_placeholder_is_the_one_the_page_shows_and_no_tool_carries_it() {
+    let repository = common::repository();
+    let include = site_tools::read(&repository.join("_includes/tool-meta.html")).unwrap();
+    assert!(include.contains(&format!(
+        "tool.licences[release.version] | default: '{UNNAMED_LICENCE}'"
+    )));
+    // The carry rewrites the tool data whole, so the committed file must already be laid
+    // out as it writes it; then a carried name is the only line that changes.
+    let text = site_tools::read(&repository.join("_data/tools.json")).unwrap();
+    let data: Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(text, format!("{}\n", site_tools::node::stringify(&data)));
+    assert!(!text.contains(UNNAMED_LICENCE));
+}
+
+const LEVY: &str = "coal-lsl-levy";
+const LEVY_PAGE: &str = "tools/coal-lsl-levy/index.html";
+const LEVY_LICENCE: &str = "Apache License 2.0";
+const TOOL_DATA: &str = "_data/tools.json";
+const BASELINE: &str = "scripts/design_baseline.json";
+const REFRESHED_MESSAGE: &str =
+    "tool releases refreshed from published GitHub tags; browser levy from source revision";
+
+/// A refresh site whose gh reports the calculator moved to a new source revision. The
+/// revision it leaves is named here, so the fixture holds whatever the checkout names.
+/// Returns the site, its host, both revisions and the tool data as the fixture has it.
+fn moved_levy(
+    blob: impl FnMut(&str) -> Result<String, String> + 'static,
+) -> (tempfile::TempDir, Fake, [String; 2], String) {
+    let new = "f".repeat(40);
+    let (root, host) = refresh_site(json!({"version": new, "date": "2026-12-14"}), blob);
+    let old = object(&root.path().join("_data/tool_releases.json"))[LEVY]["version"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let mut tools = object(&root.path().join(TOOL_DATA));
+    tools[LEVY]["licences"] = json!({old.as_str(): LEVY_LICENCE});
+    let text = format!("{}\n", site_tools::node::stringify(&Value::Object(tools)));
+    std::fs::write(root.path().join(TOOL_DATA), &text).unwrap();
+    (root, host, [old, new], text)
+}
+
+fn write_tool_releases(root: &Path, host: &mut Fake) {
+    let code = main_with(root, &["--write-tool-releases".to_owned()], host);
+    assert_eq!(code, 0, "{:?}", host.said);
+}
+
+#[test]
+fn the_refresh_names_the_licence_of_an_unchanged_file_and_pins_the_page() {
+    let (root, mut host, [old, new], before) = moved_levy(|_| Ok(format!("{BLOB}\n")));
+    // The check job starts from the same site before the refresh.
+    let (base, ..) = moved_levy(unread);
+    // The fake host builds nothing, so the rendered page is put where a build leaves it.
+    let rendered = root.path().join("_site").join(LEVY_PAGE);
+    std::fs::create_dir_all(rendered.parent().unwrap()).unwrap();
+    std::fs::write(
+        &rendered,
+        r#"<script type="application/ld+json">{"name": "rendered"}</script>"#,
+    )
+    .unwrap();
+    write_tool_releases(root.path(), &mut host);
+    // The page is pinned from a build even though --build was not given.
+    assert!(host.built);
+    assert_eq!(
+        host.said,
+        [
+            (REFRESHED_MESSAGE.to_owned(), false),
+            (
+                format!("licence names carried forward from unchanged licence files: {LEVY}"),
+                false
+            )
+        ]
+    );
+    let trees = |host: &Fake| -> Vec<String> {
+        host.asked
+            .iter()
+            .map(|(args, _)| args[1].clone())
+            .filter(|endpoint| endpoint.contains("/git/trees/"))
+            .collect()
+    };
+    let read =
+        [&old, &new].map(|at| format!("repos/ryanduguid/ryanduguid.github.io/git/trees/{at}"));
+    assert_eq!(trees(&host), read);
+    // The tool data gains exactly the line a person would add by hand.
+    let entry = format!("      \"{old}\": \"{LEVY_LICENCE}\"");
+    assert_eq!(before.matches(&entry).count(), 1);
+    assert_eq!(
+        site_tools::read(&root.path().join(TOOL_DATA)).unwrap(),
+        before.replacen(
+            &entry,
+            &format!("{entry},\n      \"{new}\": \"{LEVY_LICENCE}\""),
+            1
+        )
+    );
+    // The baseline moves that page's JSON-LD pin, the line after its key, and no other byte.
+    let was = site_tools::read(&base.path().join(BASELINE)).unwrap();
+    let now = site_tools::read(&root.path().join(BASELINE)).unwrap();
+    let moved: Vec<usize> = (0..was.lines().count())
+        .filter(|&at| was.lines().nth(at) != now.lines().nth(at))
+        .collect();
+    let key = was
+        .lines()
+        .position(|line| line.contains(&format!("\"{LEVY_PAGE}\"")))
+        .unwrap();
+    assert_eq!(moved, [key + 1]);
+    assert_eq!(was.len(), now.len());
+    // The read-only job, reading the same licence files, accepts exactly this refresh.
+    let changed: Vec<String> = ["_data/tool_releases.json", TOOL_DATA, BASELINE, LEVY_PAGE]
+        .map(str::to_owned)
+        .into();
+    host.built = false;
+    assert_eq!(
+        site_tools::release_refresh::refresh_failures(
+            root.path(),
+            base.path(),
+            &changed,
+            &mut host
+        ),
+        Ok(vec![])
+    );
+    assert!(host.built);
+    assert_eq!(trees(&host), [read.clone(), read].concat());
+}
+
+#[test]
+fn a_carried_name_whose_page_cannot_be_pinned_fails_the_refresh() {
+    let (root, mut host, ..) = moved_levy(|_| Ok(format!("{BLOB}\n")));
+    // The fake host builds nothing, so there is no rendered page to pin.
+    let code = main_with(
+        root.path(),
+        &["--write-tool-releases".to_owned()],
+        &mut host,
+    );
+    assert_eq!(code, 2);
+    let (message, error) = host.said.last().unwrap();
+    assert!(*error, "{message}");
+    assert!(!message.starts_with("licence names carried"), "{message}");
+}
+
+#[test]
+fn the_refresh_leaves_a_changed_or_unread_licence_file_for_a_person() {
+    type Answer = fn(&str) -> Result<String, String>;
+    let changed: Answer = |endpoint| {
+        Ok(if endpoint.ends_with(&"f".repeat(40)) {
+            OTHER_BLOB.into()
+        } else {
+            BLOB.into()
+        })
+    };
+    let unreadable: Answer = |_| Err("HTTP 404: Not Found".into());
+    for (answer, why) in [
+        (changed, "LICENSE changed after "),
+        (unreadable, "HTTP 404: Not Found"),
+    ] {
+        let (root, mut host, [old, new], before) = moved_levy(answer);
+        let (base, ..) = moved_levy(unread);
+        let why = if why.ends_with(' ') {
+            format!("{why}{old}")
+        } else {
+            why.to_owned()
+        };
+        write_tool_releases(root.path(), &mut host);
+        assert!(!host.built);
+        assert_eq!(
+            host.said,
+            [
+                (left(LEVY, &new, &why), true),
+                (REFRESHED_MESSAGE.to_owned(), false)
+            ]
+        );
+        // The snapshot moves, and the licence entry and the pin are left for a person.
+        assert_eq!(
+            object(&root.path().join("_data/tool_releases.json"))[LEVY]["version"],
+            new.as_str()
+        );
+        assert_eq!(
+            site_tools::read(&root.path().join(TOOL_DATA)).unwrap(),
+            before
+        );
+        assert_eq!(
+            std::fs::read(root.path().join(BASELINE)).unwrap(),
+            std::fs::read(base.path().join(BASELINE)).unwrap()
+        );
+        // The read-only job passes a refresh that names nothing without reading a file.
+        let asked = host.asked.len();
+        assert_eq!(
+            site_tools::release_refresh::refresh_failures(
+                root.path(),
+                base.path(),
+                &["_data/tool_releases.json".to_owned(), LEVY_PAGE.to_owned()],
+                &mut host
+            ),
+            Ok(vec![])
+        );
+        assert_eq!(host.asked.len(), asked);
+    }
 }
