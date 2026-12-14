@@ -65,6 +65,7 @@ for (const hub of [
     let initial;
     try {
       await expect(page.locator('#calc-filter')).toBeVisible();
+      await expect(page.locator('#calc-search')).toBeDisabled();
       await expect(page.locator('#calc-count')).toHaveText(`Showing all ${hub.count} calculators.`);
       await page.evaluate(() => document.fonts.ready);
       initial = await headingTop();
@@ -72,9 +73,19 @@ for (const hub of [
       release();
     }
     await page.waitForLoadState('load');
+    await expect(page.locator('#calc-search')).toBeEnabled();
     expect(await headingTop()).toBe(initial);
     await page.locator('#calc-search').fill(hub.query);
     await expect(page.locator('#calc-count')).toContainText(`of ${hub.count} calculators.`);
+  });
+
+  test(`${hub.path} keeps the search input disabled if hub-routes.mjs fails to load`, async ({ page }) => {
+    await page.route('**/assets/hub-routes.mjs', route => route.abort());
+    await page.goto(hub.path);
+    await expect(page.locator('#calc-filter')).toBeVisible();
+    await expect(page.locator('#calc-search')).toBeDisabled();
+    await expect(page.locator('#calc-count')).toHaveText(`Showing all ${hub.count} calculators.`);
+    await expect(page.locator('.calculator-list > li:visible')).toHaveCount(hub.count);
   });
 }
 

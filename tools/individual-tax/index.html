@@ -58,7 +58,7 @@
       </header>
       <div class="site-shell accounting-content">
         <form class="tool-filter" id="calc-filter" method="dialog" role="search" aria-label="Filter individual tax calculators">
-          <label class="field" for="calc-search">Search {{ site.data.individual_tax_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
+          <label class="field" for="calc-search">Search {{ site.data.individual_tax_cases | size }} calculators<input type="search" id="calc-search" name="q" autocomplete="off" disabled placeholder="e.g. take-home pay, HELP, super, novated lease" /></label>
           <p id="calc-count" class="field-note" role="status">Showing all {{ site.data.individual_tax_cases | size }} calculators.</p>
         </form>
         <nav class="calc-category-bar" aria-label="Calculator categories">
