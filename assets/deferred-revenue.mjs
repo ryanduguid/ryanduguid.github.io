@@ -8,7 +8,7 @@
 // gives the contract liability or the contract asset, and what is billed and unpaid the receivable (paras 105 to 108).
 // The paragraphs are those of the AASB 15 compilation no. 8 (31 December 2022), read on 30 November 2026.
 
-import { addMonths, civil, dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { addMonths, civil, dateArg, field, flag, formatDay, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
 export const DEFERRED_REVENUE_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const MOST_MONTHS = 120;
@@ -199,9 +199,6 @@ export function deferredRevenueFormInput(value) {
     significant_financing_component: yes('financing'), estimate_changed: yes('changed'), year: value('year'), scope_confirmed: true };
 }
 
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-const day = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 
 /** How the page writes a call. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function deferredRevenueInputsText(x, aud) {

@@ -9,7 +9,7 @@
 // November 2026, for each day from 20 September 2025 to 19 March 2027. The command also gives the disability support
 // pension and carer payment rates through this calculator; their own facts differ, so the page works the age pension.
 
-import { field, flag, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { field, flag, longDay as agePensionDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, div, down, int, max, mul, q, sub } from './withholding-decimal.mjs';
 
 export const AGE_PENSION_YEARS = ['2025-26', '2026-27'];
@@ -239,9 +239,7 @@ export function agePensionFormInput(value) {
     financial_assets: value('financial'), assets: value('assets'), facts: stated, year: agePensionYear(date), scope_confirmed: true };
 }
 
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-export const agePensionDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
+export { agePensionDay };
 /** The circumstances stated true, as the page names them. */
 const SHOWN = { underage_de_facto: 'an under-age de facto relationship', advance_deduction: 'an advance deduction',
   armed_services_payment: 'the armed services rate limit', remote_area: 'remote area allowance',

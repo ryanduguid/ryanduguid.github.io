@@ -9,7 +9,7 @@
 // and Services Australia's guides and JobSeeker pages, read on 2 December 2026, for days from 1 July 2026
 // to 19 March 2027 (pharmaceutical allowance to 31 December 2026).
 
-import { field, flag, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { field, flag, longDay as jobseekerDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, div, int, max, mul, q, sub } from './withholding-decimal.mjs';
 
 export const JOBSEEKER_YEARS = ['2026-27'];
@@ -222,9 +222,7 @@ export function jobseekerFormInput(value) {
   };
 }
 
-const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {string} iso */
-export const jobseekerDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
+export { jobseekerDay };
 
 const SITUATION_LABELS = new Map([
   ['single', 'Single, no dependent children'],

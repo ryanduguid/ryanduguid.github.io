@@ -121,6 +121,9 @@ export function dateArg(value, name) {
   return day;
 }
 
+const longDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** A YYYY-MM-DD date in words, such as 1 July 2026. @param {string} iso */
+export const longDay = (iso) => longDate.format(new Date(`${iso}T00:00:00Z`));
 /** A day number as YYYY-MM-DD. @param {number} day */
 export const formatDay = (day) => new Date(day * 86400000).toISOString().slice(0, 10);
 
