@@ -84,26 +84,7 @@ fn effective_life_command_write_and_check_roundtrip() {
         effective_life::run(dir.path(), &s(&["--write", "--source", &src])).unwrap(),
         2
     );
-    assert_eq!(
-        effective_life::run(
-            dir.path(),
-            &s(&[
-                "--write",
-                "--source",
-                &src,
-                "--register-id",
-                "F2025L00001",
-                "--registered",
-                "2025-09-02",
-                "--source-url",
-                "https://www.legislation.gov.au/F2025L00001",
-                "--read",
-                "2026-11-24",
-            ])
-        )
-        .unwrap(),
-        0
-    );
+    assert_eq!(write_effective_life_data(dir.path()).unwrap(), 0);
     // --check matches committed file
     assert_eq!(
         effective_life::run(dir.path(), &s(&["--check", "--source", &src])).unwrap(),
@@ -126,31 +107,7 @@ fn effective_life_command_write_and_check_roundtrip() {
 
 #[test]
 fn effective_life_pages_command_write_check_and_indexnow() {
-    let dir = tempfile::tempdir().unwrap();
-    let source = dir.path().join("det.html");
-    std::fs::write(&source, sample_effective_life_html()).unwrap();
-    std::fs::create_dir_all(dir.path().join(effective_life::DATA_REL).parent().unwrap()).unwrap();
-    let src = source.to_string_lossy().into_owned();
-    assert_eq!(
-        effective_life::run(
-            dir.path(),
-            &s(&[
-                "--write",
-                "--source",
-                &src,
-                "--register-id",
-                "F2025L00001",
-                "--registered",
-                "2025-09-02",
-                "--source-url",
-                "https://www.legislation.gov.au/F2025L00001",
-                "--read",
-                "2026-11-24",
-            ])
-        )
-        .unwrap(),
-        0
-    );
+    let dir = effective_life_site();
 
     // --indexnow without map fails
     assert!(effective_life_pages::run(dir.path(), &s(&["--indexnow"])).is_err());
@@ -207,25 +164,7 @@ fn effective_life_pages_command_write_check_and_indexnow() {
 #[test]
 fn effective_life_pages_check_and_indexnow_refusals() {
     use site_tools::effective_life_pages::map::{AddressMap, MAP_REL, Record};
-    let dir = tempfile::tempdir().unwrap();
-    let source = dir.path().join("det.html");
-    std::fs::write(&source, sample_effective_life_html()).unwrap();
-    std::fs::create_dir_all(dir.path().join(effective_life::DATA_REL).parent().unwrap()).unwrap();
-    let src = source.to_string_lossy().into_owned();
-    let read = [
-        "--write",
-        "--source",
-        &src,
-        "--register-id",
-        "F2025L00001",
-        "--registered",
-        "2025-09-02",
-        "--source-url",
-        "https://www.legislation.gov.au/F2025L00001",
-        "--read",
-        "2026-11-24",
-    ];
-    assert_eq!(effective_life::run(dir.path(), &s(&read)).unwrap(), 0);
+    let dir = effective_life_site();
     let pages = |flag: &str| effective_life_pages::run(dir.path(), &s(&[flag]));
     assert_eq!(pages("--write").unwrap(), 0);
     let page = std::fs::read_dir(dir.path().join("tools/depreciation-rates/asset"))
