@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { refuse } from './aa-command.mjs';
 import { ratioCents } from './money.mjs';
 
 // Luxury car tax on one tax period's lines, the `luxury-car-tax` command of
@@ -58,11 +59,6 @@ export const LCT_CLAIMANTS = { primary_producer: 'primary producer', tourism_ope
 const WORDS = /** @type {Record<string, string>} */ ({ luxury_car_tax_value: 'the luxury car tax value', corrected_luxury_car_tax_value: 'the corrected luxury car tax value',
   lct_previously_payable: 'the luxury car tax already payable on the car', previously_attributed_lct: 'the luxury car tax previously attributed',
   lct_payable_on_supply: 'the luxury car tax payable on the supply', lct_borne: 'the luxury car tax borne' });
-
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
-}
 
 /** A decimal string of at most 32 characters as a whole number of 10^-places, or null.
  * `-0` is nil, as the command's decimal reads it. @param {unknown} value @param {number} places */
