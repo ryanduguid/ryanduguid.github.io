@@ -91,11 +91,8 @@ pub fn items(payload: &Json, key: &str) -> Result<Vec<Json>> {
     Ok(found)
 }
 
-fn ids(values: &[Json]) -> Vec<BigInt> {
-    values
-        .iter()
-        .filter_map(|v| int(v.get("id")).cloned())
-        .collect()
+fn ids(values: &[Json]) -> impl Iterator<Item = &BigInt> {
+    values.iter().filter_map(|v| int(v.get("id")))
 }
 
 pub type Fetch<'a> = dyn FnMut(&str, bool) -> Result<Json> + 'a;
@@ -105,7 +102,7 @@ pub fn stable_items(fetch: &mut Fetch, endpoint: &str, key: &str) -> Result<Vec<
     let mut previous = items(&fetch(endpoint, true)?, key)?;
     for _ in 0..3 {
         let current = items(&fetch(endpoint, true)?, key)?;
-        if ids(&previous) == ids(&current) {
+        if ids(&previous).eq(ids(&current)) {
             return Ok(current);
         }
         previous = current;
