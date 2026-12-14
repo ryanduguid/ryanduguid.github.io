@@ -552,10 +552,15 @@ pub fn check_referrer_policy(html: &str, rel: &str, failures: &mut Vec<String>) 
 
 const STYLE_HIDDEN: &str = r"(?:display\s*:\s*none\b|visibility\s*:\s*hidden\b)";
 
+/// HTML without script, style and template elements or comments.
+pub fn strip_non_rendered(html: &str) -> String {
+    let html = re(r"<(script|style|template)\b.*?</\1>", S | I).sub(" ", html);
+    re(r"<!--.*?-->", S).sub(" ", &html)
+}
+
 /// HTML with non-rendered, hidden and comment content removed.
 pub fn visible_html(html: &str) -> String {
-    let html = re(r"<(script|style|template)\b.*?</\1>", S | I).sub(" ", html);
-    let html = re(r"<!--.*?-->", S).sub(" ", &html);
+    let html = strip_non_rendered(html);
     let tag_pattern = re(
         r"<(?P<closing>/)?(?P<name>[a-z][\w:-]*)\b(?P<attrs>[^>]*)>",
         I,
