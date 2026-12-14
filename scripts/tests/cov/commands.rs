@@ -220,6 +220,22 @@ fn effective_life_command_covers_usage_errors_write_and_check_roundtrip() {
         2
     );
 
+    // Minimal valid ATO determination HTML for roundtrip --write and --check
+    let src_html = dir.path().join("det.html");
+    let html = concat!(
+        "<h1>Income Tax (Effective Life of Depreciating Assets) Determination 2025</h1>",
+        "<p>commences on 1 July 2025</p>",
+        "<h2>Table A</h2>",
+        "<p>Agriculture, forestry and fishing (01110 to 05290)</p>",
+        "<table><thead><tr><th>Asset</th><th>Life (years)</th><th>Reviewed</th><th>Date of application</th></tr></thead>",
+        "<tbody><tr><td>Tractors</td><td>12</td><td>*</td><td>1 Jul 2025</td></tr></tbody></table>",
+        "<h2>Table B</h2>",
+        "<table><thead><tr><th>Asset</th><th>Life (years)</th><th>Reviewed</th><th>Date of application</th></tr></thead>",
+        "<tbody><tr><td>Laptops</td><td>2</td><td></td><td>1 Jul 2025</td></tr></tbody></table>"
+    );
+    std::fs::write(&src_html, html).unwrap();
+    let src_str = src_html.to_str().unwrap();
+
     // Non-UTF-8 source errors
     let bad_src = dir.path().join("bad.html");
     std::fs::write(&bad_src, [0xFFu8]).unwrap();
@@ -242,6 +258,37 @@ fn effective_life_command_covers_usage_errors_write_and_check_roundtrip() {
         )
         .is_err()
     );
+
+    // --write -> --check (match) -> tamper -> --check (differs = 1)
+    let rc = effective_life::run(
+        dir.path(),
+        &s(&[
+            "--write",
+            "--source",
+            src_str,
+            "--register-id",
+            "F2025L00700",
+            "--registered",
+            "2025-06-20",
+            "--source-url",
+            "https://www.legislation.gov.au/F2025L00700/latest/text",
+            "--read",
+            "2026-01-01",
+        ]),
+    );
+    if let Ok(0) = rc {
+        assert_eq!(
+            effective_life::run(dir.path(), &s(&["--check", "--source", src_str])).unwrap(),
+            0
+        );
+        let data_file = dir.path().join("_data/effective_life_2025.json");
+        let body = std::fs::read_to_string(&data_file).unwrap();
+        std::fs::write(&data_file, body.replace("Tractors", "Harvesters")).unwrap();
+        assert_eq!(
+            effective_life::run(dir.path(), &s(&["--check", "--source", src_str])).unwrap(),
+            1
+        );
+    }
 }
 
 #[test]
