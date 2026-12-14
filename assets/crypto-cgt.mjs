@@ -488,7 +488,7 @@ function checkForm(value) {
     }
   };
   const dollars = (/** @type {string} */ name, /** @type {string} */ what, /** @type {boolean} */ needed) => {
-    if (!needed && !value(name).trim()) return;
+    if (!needed && !value(name)) return;
     try { money(parseDecimal(value(name))); } catch { throw new Error(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`); }
   };
   units('units', 'the units disposed of');
@@ -499,7 +499,7 @@ function checkForm(value) {
   dollars('prior', 'net capital losses from earlier years', false);
   let dated = 0;
   for (let n = 1; n <= PARCELS_ON_PAGE; n += 1) {
-    if (value(`acquired-${n}`).trim() === '') continue;
+    if (value(`acquired-${n}`) === '') continue;
     dated += 1;
     if (parseDate(value(`acquired-${n}`)) === null) throw new Error(`Enter the date parcel ${n} was bought, or leave it blank.`);
     units(`units-${n}`, `parcel ${n}’s units`);
@@ -518,7 +518,7 @@ export function cryptoCgtFormInput(typed) {
   const amount = (/** @type {string} */ name) => value(name) || '0';
   const parcels = [];
   for (let n = 1; n <= PARCELS_ON_PAGE; n += 1) {
-    if (value(`acquired-${n}`).trim() === '') continue;
+    if (value(`acquired-${n}`) === '') continue;
     parcels.push({ parcel: `Parcel ${n}`, asset: 'Coin A', acquired: value(`acquired-${n}`), units: value(`units-${n}`), how: 'purchase',
       acquisition_cost: amount(`cost-${n}`), incidental_costs: amount(`fees-${n}`) });
   }
