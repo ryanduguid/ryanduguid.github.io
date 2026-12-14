@@ -411,23 +411,23 @@ when Lighthouse CI's dependency chain uses a version without `extract-zip`.
 
 The `qs` override pins Lighthouse CI's query parser to 6.16.0, which fixes
 [query-parser denial-of-service issues](https://github.com/advisories/GHSA-4mjr-xmp4-gh2g).
-Remove it when Express allows a fixed release without the override. Run the browser,
-capture, and Lighthouse checks when changing it.
+Remove it when Express allows a fixed release without the override.
 
 The `basic-ftp` override pins Lighthouse CI's FTP client to 6.2.6, which fixes a
 [directory-listing denial-of-service issue](https://github.com/advisories/GHSA-c475-qrg2-pj4r)
 in every release up to 6.2.0. `get-uri` 6.0.5 asks for `^5.0.2`, but it calls only
 `Client`, `access`, `lastMod`, `downloadTo`, `list` and `close`, which 6.2.6 keeps.
-Remove it when `get-uri` accepts a fixed release. Run the browser, capture, and
-Lighthouse checks when changing it.
+Remove it when `get-uri` accepts a fixed release.
 
 The `js-yaml` override gives Lighthouse CI's `js-yaml` 3.15.2 `argparse` 2.0.1,
 which drops `sprintf-js` 1.0.3 and its
 [unbounded-precision denial-of-service issue](https://github.com/advisories/GHSA-hp3w-g68c-fv3c),
 which has no fixed release. Only the `js-yaml` command-line tool uses `argparse`,
 and nothing here runs it; `@lhci/utils` uses the library to read configuration.
-Remove it when Lighthouse CI moves to `js-yaml` 4. Run the browser, capture, and
-Lighthouse checks when changing it.
+Remove it when Lighthouse CI moves to `js-yaml` 4.
+
+Run the browser, capture and Lighthouse checks when changing the `qs`, `basic-ftp` or
+`js-yaml` override.
 
 GitHub runners cannot fetch [SBR](https://www.sbr.gov.au/) or
 [SuperStream standards](https://softwaredevelopers.ato.gov.au/SuperStreamStandard).
@@ -592,7 +592,6 @@ site-tools visibility_benchmark --check docs/visibility-benchmark/captures/round
 site-tools visibility_benchmark --summary docs/visibility-benchmark/captures/round.json
 ```
 
-Each command names the same file, so what you validate is what you summarise.
 With no path, `--check` and `--summary` read every capture in that directory. A
 named file that does not exist fails rather than being skipped. The template is
 deliberately unfinished: it needs a recorder, and an observation marked complete

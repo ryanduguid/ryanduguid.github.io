@@ -6,13 +6,10 @@
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="wages $51.30, super $0.00, other costs $0.00" rows="Annual staff cost|$51.30;Monthly average|$4.28" principal="0" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>Formulas: annual cost = wages + super amount + other annual costs; monthly average = annual cost / 12.</li>
 <li>Figures: supplied by you. No statutory rate or threshold is applied. The super amount is the figure you enter; the <a href="/rates/super-guarantee/">super guarantee rate</a> is a separate table and is not applied by this calculator.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the staff cost calculator works</h2><p>The staff cost calculator adds up the annual cost of one staff member from figures you supply. Annual cost = wages + supplied super amount + other annual costs. Monthly average = annual cost / 12. Include expected insurance, payroll tax, recruitment, relief staff and equipment in other costs. Paid leave already within salary must not be added again.</p><p>No statutory rate or threshold is applied.</p>
 <h2>What the staff cost calculator does not decide</h2><p>The staff cost calculator does not work out super, payroll tax or award pay. The super amount is the figure you enter; the <a href="/rates/super-guarantee/">super guarantee rate</a> is a separate table and is not applied by this calculator.</p><p><a href="/tools/accounting-questions/payroll-super/#q50">Staff cost checklist</a></p>

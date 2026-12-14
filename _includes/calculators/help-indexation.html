@@ -30,15 +30,12 @@
 <button type="submit" class="button">Calculate</button>
 </fieldset>
 {% include calculator-example.html inputs="2025-26; debt on 1 June 2025 $30,000.00" rows="Accumulated HELP debt on 1 June 2025|$30,000.00;Plus debts incurred 1 January to 30 June 2025|$0.00;Less voluntary and compulsory repayments|$0.00;Amount indexed|$30,000.00;Indexation at 2.8%|$840.00;Plus debts incurred 1 July to 31 December 2025|$0.00;Accumulated HELP debt on 1 June 2026|$30,840.00" principal="6" note="Cents are dropped from the debt on 1 June 2026" %}
-<div class="sources-applied" hidden>
-<h2>Sources applied</h2>
-<ul class="sources">
+{% capture sources %}
 <li>The steps: <a href="https://www.legislation.gov.au/C2004A01234/latest/text">Higher Education Support Act 2003</a> ss 137-19A, 140-5, 140-10, 140-25, 140-26 and 140-30, Compilation No. 105 (17 October 2026), read 27 November 2026, the source the australian-accounting <code>help-indexation</code> command cites.</li>
 <li>The rates: the ATO’s <a href="https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates">Study and training loan indexation rates</a> (last updated 17 April 2026), read 27 November 2026: 2.8% for 2026, 3.2% for 2025, 4% for 2024 (previously 4.7%), 3.2% for 2023 (previously 7.1%), 3.9% for 2022, 0.6% for 2021 and 1.8% for 2020.</li>
 <li>The calculator agrees with the command on 671 test cases, refusals included.</li>
 <li>Supplied by you: the year, the earlier balance, each debt, each repayment and its day.</li>
-</ul>
-</div>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 <h2>How the HELP indexation calculator works</h2>
 <p>Each 1 June your HELP debt is indexed. The calculator follows the method statement in s 140-5 of the Higher Education Support Act 2003. It takes your accumulated HELP debt from the 1 June a year earlier, adds debts incurred from 1 January to 30 June before that day (each course’s total cut to whole dollars), and subtracts voluntary repayments made from that earlier 1 June to 31 May and compulsory repayments assessed in the same period. It multiplies the result by the indexation factor for the year, then adds debts incurred from 1 July to 31 December, which are not indexed until the next year. Cents are dropped.</p>

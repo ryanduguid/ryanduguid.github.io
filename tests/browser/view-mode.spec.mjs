@@ -38,8 +38,7 @@ test('the published stylesheet and Markdown editions load from the served site',
 
 test('page content renders while the view script loads and then restores Machine', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('duguid-view-mode', 'machine'));
-  let release;
-  const pending = new Promise(resolve => { release = resolve; });
+  const { promise: pending, resolve: release } = Promise.withResolvers();
   await page.route('**/assets/view-mode.mjs?*', async route => {
     await pending;
     await route.continue();
@@ -57,8 +56,7 @@ test('page content renders while the view script loads and then restores Machine
 for (const mode of ['idle', 'keyboard']) {
   test(`the mobile question index keeps its height while the view script loads (${mode})`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 823 });
-    let release;
-    const pending = new Promise(resolve => { release = resolve; });
+    const { promise: pending, resolve: release } = Promise.withResolvers();
     await page.route('**/assets/view-mode.mjs?*', async route => {
       await pending;
       await route.continue();
@@ -363,8 +361,7 @@ test('machine-view status text stays out of ordinary extraction but loads at run
     expect(extracted).not.toContain(status);
   }
 
-  let release;
-  const pending = new Promise((resolve) => { release = resolve; });
+  const { promise: pending, resolve: release } = Promise.withResolvers();
   await page.route('**/index.txt', async (route) => {
     await pending;
     await route.continue();
@@ -496,8 +493,7 @@ async function headerLayout(page) {
 
 test('a stored Light Mode choice paints before the view script runs and the switch never shifts the header', async ({ page }, testInfo) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
-  let release;
-  const pending = new Promise(resolve => { release = resolve; });
+  const { promise: pending, resolve: release } = Promise.withResolvers();
   await page.route('**/assets/view-mode.mjs?*', async route => {
     await pending;
     await route.continue();
@@ -820,8 +816,7 @@ test('mobile links and view controls work when the theme bootstrap fails', async
 test('mobile primary navigation remains operable and unclipped when view-mode.mjs fails', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('duguid-theme', 'light'));
   for (const width of [320, 390]) {
-    let abort;
-    const pending = new Promise(resolve => { abort = resolve; });
+    const { promise: pending, resolve: abort } = Promise.withResolvers();
     await page.route('**/assets/view-mode.mjs?*', async (route) => {
       await pending;
       await route.abort();
