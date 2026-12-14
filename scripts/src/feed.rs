@@ -41,16 +41,8 @@ pub fn parse_date(text: &str) -> Result<Date, String> {
         if fields.len() != 3 {
             return None;
         }
-        let year = py::parse_int(fields[2], 10)
-            .ok()?
-            .to_string()
-            .parse::<i16>()
-            .ok()?;
-        let day = py::parse_int(fields[0], 10)
-            .ok()?
-            .to_string()
-            .parse::<i8>()
-            .ok()?;
+        let year = i16::try_from(py::parse_int(fields[2], 10).ok()?).ok()?;
+        let day = i8::try_from(py::parse_int(fields[0], 10).ok()?).ok()?;
         let month = MONTHS.iter().position(|m| *m == fields[1])? as i8 + 1;
         (1..=9999)
             .contains(&year)
