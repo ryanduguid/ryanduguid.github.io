@@ -7,7 +7,6 @@
 //! Windows' 260-character limit.
 use super::Result;
 use super::load::{Entry, Group, Table};
-use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use unicode_normalization::UnicodeNormalization;
 
@@ -99,11 +98,7 @@ fn candidates(path: &[String]) -> Vec<String> {
 
 /// The first hex digits of a text's SHA-256.
 pub fn digest(text: &str) -> String {
-    let hex: String = Sha256::digest(text.as_bytes())
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect();
-    hex[..DIGEST_LEN].to_owned()
+    crate::sha256(text)[..DIGEST_LEN].to_owned()
 }
 
 fn digest_slug(group: &str, path: &[String]) -> String {
