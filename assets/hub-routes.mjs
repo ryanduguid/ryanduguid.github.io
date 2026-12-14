@@ -105,5 +105,4 @@ if (calcForm && calcInput && calcCount) {
   calcForm.addEventListener('submit', event => event.preventDefault());
   calcCount.textContent = describe(items.length);
   restore();
-  calcForm.hidden = false;
 }
