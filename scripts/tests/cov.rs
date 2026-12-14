@@ -62,7 +62,9 @@ fn jint(n: i64) -> site_tools::pyjson::Json {
 /// Writes `text` to `root/rel`, creating its parent folders.
 fn write(root: &std::path::Path, rel: &str, text: &str) {
     let path = root.join(rel);
-    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).unwrap();
+    }
     std::fs::write(path, text).unwrap();
 }
 
