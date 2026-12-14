@@ -9335,14 +9335,6 @@ test('the alcohol excise page shows the command’s duty for every case its form
 // The command reader the ported engines share, against Python's Decimal (whitespace stripped, infinities and NaNs
 // read as non-finite) and the Acts Interpretation Act 1901 s 2G(2) period of months.
 test('the shared command reader reads decimals, fields, amounts and dates as the commands do', () => {
-  const code = (run) => {
-    try {
-      run();
-    } catch (error) {
-      return error.code;
-    }
-    return 'computed';
-  };
   assert.deepEqual(aaCommand.parseDecimal('\u00a0 -12.50\t\u3000'), { finite: true, negative: true, coefficient: 1250n, exponent: -2 });
   for (const text of ['Infinity', '-inf', 'sNaN12', 'nan']) assert.deepEqual(aaCommand.parseDecimal(text), { finite: false }, text);
   assert.equal(aaCommand.parseDecimal('1e5'), null);
@@ -11112,7 +11104,6 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
   /** @type {Record<string, string>} */
   const form = { jurisdiction: 'nsw', employer: 'A', 'taxable-a': '2000000', 'interstate-a': '0', 'taxable-b': '1000000', 'interstate-b': '1000000',
     'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A' };
-  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const on = (/** @type {Record<string, string>} */ more) => (/** @type {string} */ name) => ({ ...form, ...more })[name] ?? '';
   const r = calculations.payrollGroupResult(on({}), aud);
   assert.equal(r.rows[r.principal][1], '$900,000.00');
@@ -11136,7 +11127,6 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
 // Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: the
 // command refuses the blank only in New South Wales, Tasmania and the Northern Territory, and the page in every place.
 test('the payroll tax grouping page refuses a group member whose interstate wages are blank, in every place', () => {
-  const aud = (/** @type {number} */ v) => v.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
     { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
   // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
@@ -12851,10 +12841,9 @@ test('ftbPartB form helpers, branches, optional senior_secondary and extra fact 
 
 // A blank amount or date on these 4 pages is asked for, never read as nil: the sole row of a list is the only blank dropped.
 test('the thin capitalisation financial, JobSeeker, rent assistance and FTB Part B pages refuse a blank amount', () => {
-  const blankAud = (value) => value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
   const pageOf = (slug, result, more = {}) => {
     const fields = { ...formDefaults(calculatorInclude(slug)), ...more };
-    return (over = {}) => result((name) => ({ ...fields, ...over })[name] ?? '', blankAud);
+    return (over = {}) => result((name) => ({ ...fields, ...over })[name] ?? '', aud);
   };
   const refuses = (run, over, pattern) => {
     assert.doesNotThrow(() => run(), 'the page opens on a worked case');
