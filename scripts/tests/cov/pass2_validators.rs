@@ -1142,34 +1142,27 @@ fn check_publication_visibility_agent_files_and_ozzit_reference_cover_cli_and_er
         "scripts/release_record.json",
         r#"{"components":{"ozzit":{"documented":{"tag":"v1.0.0","version":"1.0.0","asset_sha256":"abc"},"published":{"version":"1.0.0","asset_sha256":"abc"}}}}"#,
     );
-    // Duplicate function name in CSV
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Foo(x),Core,desc\noz.Foo,Foo(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Duplicate fragment anchor (oz.Foo_Bar and oz.Foo-Bar)
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo_Bar,Foo_Bar(x),Core,desc\noz.Foo-Bar,Foo-Bar(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Unknown module page
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Foo(x),NoSuchModule,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
-    // Bad signature
-    write(
-        oz,
-        "assets/ozzit-functions-v1.0.0.csv",
-        "function,signature,module,description\noz.Foo,Bar(x),Core,desc\n",
-    );
-    assert!(ozzit_reference::render_index(oz).is_err());
+    for (label, csv) in [
+        (
+            "Duplicate function name in CSV",
+            "function,signature,module,description\noz.Foo,Foo(x),Core,desc\noz.Foo,Foo(x),Core,desc\n",
+        ),
+        (
+            "Duplicate fragment anchor (oz.Foo_Bar and oz.Foo-Bar)",
+            "function,signature,module,description\noz.Foo_Bar,Foo_Bar(x),Core,desc\noz.Foo-Bar,Foo-Bar(x),Core,desc\n",
+        ),
+        (
+            "Unknown module page",
+            "function,signature,module,description\noz.Foo,Foo(x),NoSuchModule,desc\n",
+        ),
+        (
+            "Bad signature",
+            "function,signature,module,description\noz.Foo,Bar(x),Core,desc\n",
+        ),
+    ] {
+        write(oz, "assets/ozzit-functions-v1.0.0.csv", csv);
+        assert!(ozzit_reference::render_index(oz).is_err(), "{label}");
+    }
     // Missing asset_sha256 in release_record
     write(
         oz,
