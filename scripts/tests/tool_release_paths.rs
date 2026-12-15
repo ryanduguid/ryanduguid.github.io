@@ -352,7 +352,16 @@ fn tracked_files_the_globs_match_are_declared_generated() {
 #[test]
 fn pending_edits_and_the_checked_stamp_patch_are_protected() {
     let text = std::fs::read_to_string(repository().join(Path::new(WORKFLOW))).unwrap();
-    assert!(job(&text, "pending").contains(&"pull-requests: read"));
+    let pending = job(&text, "pending");
+    assert!(pending.contains(&"pull-requests: read"));
+    assert!(pending.contains(
+        &"if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)"
+    ));
+    assert!(
+        job(&text, "tool-releases")
+            .iter()
+            .any(|line| line.contains("needs.pending.result == 'success'"))
+    );
     for (name, output) in [("tool-releases", "releases"), ("stamp", "stamps")] {
         assert!(job(&text, name).iter().any(|line| {
             line.starts_with("if:")
@@ -375,7 +384,6 @@ fn pending_edits_and_the_checked_stamp_patch_are_protected() {
         );
     }
     assert!(release.contains(&r#"branch="$RELEASE_BRANCH-$(git rev-parse HEAD)""#));
-    let pending = job(&text, "pending");
     assert!(pending.iter().any(|l| l.contains("gh api --paginate")));
     for branch in ["BRANCH", "RELEASE_BRANCH"] {
         let pattern = format!("^{dollar}{branch}(-[0-9a-f]{{40}})?$", dollar = '$');

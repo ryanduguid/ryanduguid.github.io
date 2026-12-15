@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       releases_only:
-        description: Check release references without refreshing dates or checking the live site
+        description: Check release references and the tracking issue only
         type: boolean
         default: false
 
@@ -51,7 +51,7 @@ jobs:
   # Keep the live checks running during editorial review, but do not regenerate
   # a patch, build the site or mint a publication token for an open refresh.
   pending:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -222,9 +222,9 @@ jobs:
   # version only when the licence file the page links is byte for byte the one
   # at the version it leaves (the same Git blob), and that page's JSON-LD is then
   # pinned in the design baseline; a changed or unread file, or a version nobody
-  # named, is left for a person. Capability prose, the changelog row a tagged
-  # release needs and any other licence name stay editorial, so that pull
-  # request is never set to auto-merge: its checks show what is left to write.
+  # named, is left for a person. The refresh adds dated links and feed entries.
+  # Review capability prose, install commands and any changed licence in the
+  # draft before merging it.
   # Like the stamp job, this job runs the tools read-only and hands a patch on.
   tool-releases:
     needs: [release-tools, releases, pending]

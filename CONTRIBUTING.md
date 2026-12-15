@@ -136,9 +136,9 @@ pages (one line per package for the changelog) and one for the release record,
 comments when the list changes, and the first clean run closes it. A check that
 only failed to reach its sources exits 2; with no drift elsewhere, that leaves
 the issue as it was. For a release-only verification after a fix, dispatch `source-freshness.yml`
-with `releases_only=true`. This runs the release check without the date-refresh or
-production jobs. Scheduled runs and manual runs with the default
-input on `main` still run every job. Date refreshes in GitHub Actions require
+with `releases_only=true`. This checks the releases and updates the tracking
+issue. It skips production checks and leaves pull requests alone. Daily runs
+still prepare release drafts. Date refreshes in GitHub Actions require
 `main`; a manual run from another ref fails before refreshing dates.
 
 When a date moves, the publish job verifies the checked patch digest, pushes
