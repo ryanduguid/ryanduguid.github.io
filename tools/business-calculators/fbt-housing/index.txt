@@ -1,0 +1,84 @@
+# FBT housing fringe benefits calculator: Division 6
+
+Source: https://duguid.com.au/tools/business-calculators/fbt-housing/
+
+> Taxable value, Type 2 or Type 1 gross-up, 47% FBT and $2,000 RFBA threshold on a housing fringe benefit (ss 25-28), with 2026-27 indexation and s 58ZC exemption.
+
+# FBT housing fringe benefits calculator
+
+Taxable value, grossed-up value, FBT and standalone reportable fringe benefits on a housing fringe benefit under Division 6 (sections 25 to 28) and section 58ZC.
+
+Published 15 December 2026. Last checked 15 December 2026.
+
+JavaScript runs the calculator; formulas and sources follow below.
+
+Inputs for one housing fringe benefit, 2026-27 FBT year
+
+Valuation rule (Division 6, s 26 and s 58ZC) Base year (non-remote Australia): market rent (s 26(1)(c), s 26(2)(a)) Indexed year (non-remote Australia): prior annual value × factor (s 26(2)(b), s 28) Accommodation business (hotel, motel, hostel, caravan, mobile home; s 26(1)(b)) Outside Australia (except Christmas and Cocos Islands): market rent (s 26(1)(a)) Remote area: all s 58ZC conditions met (exempt) Market rent (AUD; base year, accommodation business or outside Australia) Accommodation business: in-house offering (s 26(1)(b)(iv))? Yes: 75% No: 100% (s 26(1)(b)(v)) Prior statutory annual value (AUD; indexed) State or territory (2026-27 indexation factor, s 28) NSW (Jervis Bay): 1.040 VIC: 1.044 QLD: 1.051 SA: 1.051 WA: 1.073 TAS: 0.999 NT (Christmas, Cocos Islands): 1.029 ACT: 1.007
+
+Last base year ending 31 March (2018 to 2026; indexed) Tenancy days in 2026-27 (base 1 to 365; indexed 0 to 365) Recipient’s rent / employee contribution (AUD) Entitled to GST credits for providing the benefit? No (residential premises): Type 2, 1.8868 Yes (commercial residential premises): Type 1, 2.0802
+
+Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, work travel and ss 60 and 61C.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
+
+## How the FBT housing fringe benefits calculator works
+
+The FBT housing fringe benefits calculator values one housing fringe benefit for 1 April 2026 to 31 March 2027 (365 days) under Division 6 (sections 25 to 28) and section 58ZC of the Fringe Benefits Tax Assessment Act 1986. A housing fringe benefit arises when an employer grants an employee a lease or licence to occupy a unit of accommodation as their usual place of residence (section 25).
+
+Non-remote Australian houses, flats and units follow paragraph 26(1)(c). In a base year, subsection 26(2)(a) annualises market rent for the tenancy period (disregarding occupancy expenses paid by another person and onerous employment conditions under section 27) across 365 days. For up to 9 following years, subsection 26(2)(b) indexes the prior statutory annual value by the ATO’s Table 11 state factor (section 28): NSW 1.040, VIC 1.044, QLD 1.051, SA 1.051, WA 1.073, TAS 0.999, NT 1.029 and ACT 1.007. Subsection 28(5) deems Jervis Bay Territory part of NSW, and Christmas Island and Cocos (Keeling) Islands part of NT. After 9 non-base years (paragraph 26(3)(c)), or a material alteration changing market rent by 10% or more (subsection 26(5)), a new base year starts.
+
+Caravans, mobile homes and hotel, motel, hostel or guesthouse units provided by an accommodation business follow paragraph 26(1)(b): 75% of market rent if the benefit would otherwise be an in-house residual benefit (subparagraph 26(1)(b)(iv)), or 100% otherwise (subparagraph 26(1)(b)(v)). Accommodation outside Australia (including external territories other than Christmas and Cocos Islands) takes market rent under paragraph 26(1)(a). Recipient’s rent reduces the gross value, floored at $0.00. Confirmed remote area housing under section 58ZC is exempt with nil FBT and nil reportable fringe benefits.
+
+Input-taxed residential premises carry no GST credit entitlement, so Type 2 gross-up (1.8868) is the default; Type 1 (2.0802) applies only where GST credits are claimable (such as qualifying commercial residential premises). FBT applies at 47%. Under section 135P, a standalone taxable value above $2,000 gives a reportable fringe benefits amount at the Type 2 rate in whole dollars with cents dropped. On the opening example ($41,600.00 rent over 365 days, $5,200.00 paid, Type 2), taxable value is $36,400.00, grossed-up value is $68,679.25, FBT is $32,279.25 and standalone reportable fringe benefits are $68,679.00. Enter taxable value at item 23F of the FBT return calculator.
+
+## What the FBT housing fringe benefits calculator does not cover
+
+The calculator does not decide whether accommodation is an employee’s usual place of residence (section 25), whether a location is remote (section 58ZC or subsection 140(1A)), whether GST credits apply, or whether material alterations reached 10% (subsection 26(5)). Accommodation for an employee living away from home or travelling for work is not a housing fringe benefit.
+
+Temporary accommodation relocation reductions (section 61C), remote area housing assistance reductions (section 60), weighted-average multi-tenancy base years (sub-subparagraph 26(2)(b)(i)(B)), PCG 2016/14 retirement village discounts and Bankruptcy Regulations 2021 modifications are excluded. Each run values one benefit for a taxable employer without not-for-profit rebates (section 65J) or capping thresholds (section 57A). Confirm the figures with the ATO’s guide or a registered tax agent.
+
+## Worked example
+
+A non-remote Australian housing fringe benefit in its base year with $41,600.00 of market rent over 365 days and $5,200.00 of recipient’s rent has a $41,600.00 statutory annual value and $36,400.00 taxable value. With Type 2 gross-up, its grossed-up value is $68,679.25, FBT is $32,279.25 and standalone reportable fringe benefits are $68,679.00. The calculator above opens on this case.
+
+## Boundary cases
+
+Last verified 2026-12-15 Sources & method
+
+Each row is a test: scripts/business-calculators.test.mjs runs this calculator on these fictional inputs and fails if the result differs from the one shown.
+
+Boundary cases: FBT housing fringe benefits calculator
+
+Case | Inputs | Result
+FBT return item 23F example 11: base year $41,600 rent over 365 days, $5,200 paid, Type 2 | base-year, market rent $41,600.00, 365 days, recipient’s rent $5,200.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(a), taxable housing benefit, statutory annual value $41,600.00, gross taxable value $41,600.00, recipient’s rent applied $5,200.00, excess rent $0.00, taxable value $36,400.00, grossed-up taxable value $68,679.25, FBT $32,279.25, RFBA reportable, standalone RFBA $68,679.00
+ATO guide 10.5 part-year base year: $11,820 over 274 days annualises to $15,745.62 | base-year, market rent $11,820.00, 274 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(a), taxable housing benefit, statutory annual value $15,745.62, gross taxable value $11,820.00, recipient’s rent applied $0.00, excess rent $0.00, taxable value $11,820.00, grossed-up taxable value $22,301.89, FBT $10,481.89, RFBA reportable, standalone RFBA $22,301.00
+ATO guide 10.5 indexed in 2026-27 (NSW 1.040): $15,745.62 for 91 days gives $4,082.64 | indexed, prior statutory annual value $15,745.62, NSW, last base year 2025, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(b), s 28, taxable housing benefit, statutory annual value $16,375.44, indexation factor 1.040, gross taxable value $4,082.64, recipient’s rent applied $0.00, excess rent $0.00, taxable value $4,082.64, grossed-up taxable value $7,703.09, FBT $3,620.45, RFBA reportable, standalone RFBA $7,703.00
+Indexed year with TAS 0.999 deflationary factor and 0 tenancy days produces nil FBT whilst carrying forward statutory annual value | indexed, prior statutory annual value $20,000.00, TAS, last base year 2026, 0 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(b), s 28, taxable housing benefit, statutory annual value $19,980.00, indexation factor 0.999, gross taxable value $0.00, recipient’s rent applied $0.00, excess rent $0.00, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00, RFBA nil taxable value, standalone RFBA $0.00
+Accommodation business in-house (s 26(1)(b)(iv), 75%) with Type 1 gross-up still uses Type 2 for RFBA | accommodation-business, in-house, market rent $10,000.01, recipient’s rent $0.00, Type 1; FBT year ending 31 March 2027 | Provision s 26(1)(b)(iv), taxable housing benefit, in-house factor 0.75, gross taxable value $7,500.01, recipient’s rent applied $0.00, excess rent $0.00, taxable value $7,500.01, grossed-up taxable value $15,601.64, FBT $7,332.77, RFBA reportable, standalone RFBA $14,150.00
+Accommodation business non-in-house (s 26(1)(b)(v), 100%) with Type 2 gross-up | accommodation-business, non-in-house, market rent $10,000.01, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(b)(v), taxable housing benefit, in-house factor 1, gross taxable value $10,000.01, recipient’s rent applied $0.00, excess rent $0.00, taxable value $10,000.01, grossed-up taxable value $18,867.94, FBT $8,867.93, RFBA reportable, standalone RFBA $18,867.00
+Outside Australia (s 26(1)(a)) where recipient’s rent exceeds market value floors taxable value at nil | outside-australia, market rent $30,000.00, recipient’s rent $31,000.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(a), taxable housing benefit, gross taxable value $30,000.00, recipient’s rent applied $30,000.00, excess rent $1,000.00, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00, RFBA nil taxable value, standalone RFBA $0.00
+Taxable value of exactly $2,000.00 does not exceed the section 135P RFBA threshold standalone | base-year, market rent $2,000.00, 365 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(a), taxable housing benefit, statutory annual value $2,000.00, gross taxable value $2,000.00, recipient’s rent applied $0.00, excess rent $0.00, taxable value $2,000.00, grossed-up taxable value $3,773.58, FBT $1,773.58, RFBA at or below $2,000 threshold, standalone RFBA $0.00
+Taxable value of $2,000.01 triggers a $3,773 standalone RFBA (ATO Table 4) | base-year, market rent $2,000.01, 365 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Provision s 26(1)(c), s 26(2)(a), taxable housing benefit, statutory annual value $2,000.01, gross taxable value $2,000.01, recipient’s rent applied $0.00, excess rent $0.00, taxable value $2,000.01, grossed-up taxable value $3,773.60, FBT $1,773.59, RFBA reportable, standalone RFBA $3,773.00
+Confirmed remote area housing benefit under section 58ZC is exempt and not reportable | remote-area-exempt; FBT year ending 31 March 2027 | Provision s 58ZC, exempt remote area housing benefit, gross taxable value $0.00, recipient’s rent applied $0.00, excess rent $0.00, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00, RFBA exempt (not reportable), standalone RFBA $0.00
+Base year with 0 tenancy days is refused because section 26(2)(a) divides by tenancy days | base-year, market rent $41,600.00, 0 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: tenancy days must be a whole number from 1 to 365 under the base year rule
+Indexed year more than 9 years after last base year is refused (paragraph 26(3)(c)) | indexed, prior statutory annual value $15,745.62, NSW, last base year 2017, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: the last base year must be an FBT year ending 31 March 2018 to 2026: after 9 years without a base year, this year is a base year (paragraph 26(3)(c)), so use the base year rule
+Invalid state code under indexed rule is refused with section 28(5) territory mapping | indexed, prior statutory annual value $15,745.62, JBT, last base year 2025, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: choose NSW, VIC, QLD, SA, WA, TAS, NT or ACT for the unit of accommodation: the Jervis Bay Territory is part of NSW, and Christmas Island and the Cocos (Keeling) Islands are part of NT (subsection 28(5))
+
+One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- FBT rate and gross-up rates
+- FBT return calculator
+- FBT residual fringe benefits calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
+- FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/

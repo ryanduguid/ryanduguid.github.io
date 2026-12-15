@@ -139,6 +139,13 @@ fbt-expense-payment:
     url: /tools/business-calculators/fbt-property/
   - label: FBT loan calculator
     url: /tools/business-calculators/fbt-loan/
+fbt-housing:
+  - label: FBT rate and gross-up rates
+    url: /rates/fbt-rate/
+  - label: FBT return calculator
+    url: /tools/business-calculators/fbt-return/
+  - label: FBT residual fringe benefits calculator
+    url: /tools/business-calculators/fbt-residual/
 fbt-loan:
   - label: FBT rate and gross-up rates
     url: /rates/fbt-rate/

@@ -7,7 +7,7 @@ import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 import {
   fbtCarParkingTool, fbtCarTool, fbtLoanTool, fbtMealEntertainmentTool,
 } from './webmcp-business-d-fbt.mjs';
-import { fbtDebtWaiverTool, fbtExpensePaymentTool, fbtPropertyTool, fbtResidualTool } from './webmcp-business-d-fbt2.mjs';
+import { fbtDebtWaiverTool, fbtExpensePaymentTool, fbtHousingTool, fbtPropertyTool, fbtResidualTool } from './webmcp-business-d-fbt2.mjs';
 import { landTaxTool, transferDutyTool } from './webmcp-business-d-property.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -237,11 +237,11 @@ export function terminationPaymentTool(kit, terminationPayment) {
 }
 
 /**
- * Business Calculators Cohort D (13 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort D (14 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'businessDays' | 'businessDaysResult' | 'division296' | 'fbtCar' | 'fbtEvExemption'
- *   | 'fbtCarParking' | 'fbtDebtWaiver' | 'fbtExpensePayment' | 'fbtLoan' | 'fbtMealEntertainment' | 'fbtProperty'
- *   | 'fbtResidual' | 'landTaxYear' | 'terminationPayment' | 'transferDuty' | 'firstHomeDuty'>} calculate
+ *   | 'fbtCarParking' | 'fbtDebtWaiver' | 'fbtExpensePayment' | 'fbtHousing' | 'fbtLoan' | 'fbtMealEntertainment'
+ *   | 'fbtProperty' | 'fbtResidual' | 'landTaxYear' | 'terminationPayment' | 'transferDuty' | 'firstHomeDuty'>} calculate
  */
 export function businessCohortDTools(kit, calculate) {
   return {
@@ -251,6 +251,7 @@ export function businessCohortDTools(kit, calculate) {
     'fbt-car-parking': fbtCarParkingTool(kit, calculate.fbtCarParking),
     'fbt-debt-waiver': fbtDebtWaiverTool(kit, calculate.fbtDebtWaiver),
     'fbt-expense-payment': fbtExpensePaymentTool(kit, calculate.fbtExpensePayment),
+    'fbt-housing': fbtHousingTool(kit, calculate.fbtHousing),
     'fbt-loan': fbtLoanTool(kit, calculate.fbtLoan),
     'fbt-meal-entertainment': fbtMealEntertainmentTool(kit, calculate.fbtMealEntertainment),
     'fbt-property': fbtPropertyTool(kit, calculate.fbtProperty),

@@ -8,9 +8,9 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 See the formula, assumptions and source. Calculator inputs stay in your browser.
 
-Search 108 calculators
+Search 109 calculators
 
-Showing all 108 calculators.
+Showing all 109 calculators.
 
 Browse 12 categories
 
@@ -44,6 +44,7 @@ Published 11 September 2026. Last checked 15 December 2026, the newest of the ca
 - FBT car parking calculator Whether car parking fringe benefits arise against the $11.48 threshold, and their taxable value by any of the 5 methods, for the FBT year ending 31 March 2027.
 - FBT debt waiver calculator Taxable value, Type 2 gross-up and 47% FBT on a waived employee debt under sections 14 and 15, with the genuine commercial bad debt exclusion.
 - FBT expense payment calculator Taxable value of an expense payment fringe benefit, external with the otherwise deductible rule or in-house by the in-house rules, for the FBT year ending 31 March 2027.
+- FBT housing fringe benefits calculator Taxable value, Type 2 or Type 1 gross-up, 47% FBT and $2,000 RFBA threshold on a housing fringe benefit under Division 6 (sections 25 to 28), with 2026-27 state indexation and section 58ZC remote area exemption.
 - FBT loan calculator Taxable value of a loan fringe benefit at the 8.27% statutory interest rate, with the otherwise deductible rule, for the FBT year ending 31 March 2027.
 - Meal entertainment calculator Taxable value of meal entertainment fringe benefits by the 50/50 split or 12-week register method, for the FBT year ending 31 March 2027.
 - FBT return calculator One employer’s FBT return from its benefits’ taxable values: the gross-up at items 14 to 16, item 23, reportable fringe benefits amounts, the rebate or caps of a not-for-profit employer, and a quarter’s FBT instalment.
@@ -201,6 +202,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT car parking calculator: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
 - FBT debt waiver calculator: https://duguid.com.au/tools/business-calculators/fbt-debt-waiver/
 - FBT expense payment calculator: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- FBT housing fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-housing/
 - FBT loan calculator: https://duguid.com.au/tools/business-calculators/fbt-loan/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/

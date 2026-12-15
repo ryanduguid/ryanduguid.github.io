@@ -811,6 +811,46 @@ test('FBT residual works all 11 regression cases including s 58P, s 62, period r
   await expect(out).toContainText('airline transport (paragraphs 48(ab) and 49(ab))');
 });
 
+test('FBT housing works base year, indexed, accommodation business, outside Australia, remote area s 58ZC and refusals offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'fbt-housing');
+  const submit = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const out = form.locator('output');
+  // Opening example (item 23F example 11): $41,600 market rent over 365 days, $5,200 paid, Type 2.
+  await submit();
+  await expect(out).toContainText('Statutory valuation rule: s 26(1)(c), s 26(2)(a).');
+  await expect(out).toContainText('Taxable value: $36,400.00.');
+  await expect(out).toContainText('FBT at 47%: $32,279.25.');
+  await expect(out).toContainText('Reportable fringe benefits amount (standalone, s 135P): $68,679.00.');
+  // Indexed year NSW 1.040 (ATO guide 10.5: $15,745.62 for 91 days -> $4,082.64).
+  await form.getByLabel('Australia (non-remote), indexed year').check();
+  await form.getByLabel('Base year (1 to 365) or indexed year (0 to 365)').fill('91');
+  await form.getByLabel('Recipient’s rent / employee contribution (AUD)').fill('0');
+  await submit();
+  await expect(out).toContainText('State indexation factor (s 28): 1.040.');
+  await expect(out).toContainText('Statutory annual value: $16,375.44.');
+  await expect(out).toContainText('Taxable value: $4,082.64.');
+  // Accommodation business in-house 75% with Type 1 gross-up vs Type 2 RFBA.
+  await form.getByLabel('Australia (non-remote), accommodation business').check();
+  await form.getByLabel('Base year, accommodation business or outside Australia').fill('10000.01');
+  await form.getByLabel('Yes (for example, qualifying commercial residential premises)').check();
+  await submit();
+  await expect(out).toContainText('Statutory valuation rule: s 26(1)(b)(iv).');
+  await expect(out).toContainText('Taxable value: $7,500.01.');
+  await expect(out).toContainText('Grossed-up taxable value (Type 1): $15,601.64.');
+  await expect(out).toContainText('Reportable fringe benefits amount (standalone, s 135P): $14,150.00.');
+  // Remote area housing exemption (s 58ZC).
+  await form.getByLabel('Remote area of Australia: all section 58ZC conditions confirmed').check();
+  await submit();
+  await expect(out).toContainText('Statutory valuation rule: s 58ZC.');
+  await expect(out).toContainText('Taxable value: $0.00.');
+  await expect(out).toContainText('Exempt: not reportable (s 58ZC).');
+  // Base year with 0 tenancy days refused.
+  await form.getByLabel('Australia (non-remote), base year').check();
+  await form.getByLabel('Base year (1 to 365) or indexed year (0 to 365)').fill('0');
+  await submit();
+  await expect(out).toContainText('Tenancy days must be a whole number from 1 to 365 under the base year rule.');
+});
+
 test('FBT expense payment refuses the otherwise deductible rule in-house, then works the guide’s petroleum offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-expense-payment');
   await form.getByLabel('In-house goods the seller bought for its business').check();
@@ -2085,7 +2125,7 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-housing', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',

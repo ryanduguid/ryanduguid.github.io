@@ -736,6 +736,17 @@ Object.assign(INPUTS, {
     + `notional value ${dollars(e.notional)}, in-house reduction left ${dollars(e.available)}`,
   fbtDebtWaiver: (d) => `${d.fbtYear}, waived ${dollars(d.waived)}, `
     + `${d.commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}`,
+  fbtHousing: (h, y) => {
+    if (h.method === 'remote-area-exempt') return `remote-area-exempt; FBT year ending 31 March ${y.ended}`;
+    const rent = `recipient’s rent ${dollars(h.contribution)}, Type ${h.type}; FBT year ending 31 March ${y.ended}`;
+    if (h.method === 'outside-australia') return `outside-australia, market rent ${dollars(h.marketValue)}, ${rent}`;
+    if (h.method === 'accommodation-business') {
+      return `accommodation-business, ${h.inHouse ? 'in-house' : 'non-in-house'}, market rent ${dollars(h.marketValue)}, ${rent}`;
+    }
+    if (h.method === 'base-year') return `base-year, market rent ${dollars(h.marketValue)}, ${h.tenancyDays} days, ${rent}`;
+    return `indexed, prior statutory annual value ${dollars(h.priorStatutoryAnnualValue)}, ${h.state}, `
+      + `last base year ${h.baseYearEnded}, ${h.tenancyDays} days, ${rent}`;
+  },
   fbtResidual: (b, y) => `${b.method}, ${b.periodType === 'period' ? `period ${b.periodStart} to ${b.periodEnd}` : 'non-period'}, `
     + `amount ${dollars(b.amount)}, contribution ${dollars(b.contribution)}, s 62 left ${dollars(b.available)}, Type ${b.type}; `
     + `FBT year ending 31 March ${y.ended}`,
@@ -755,6 +766,25 @@ Object.assign(ENGINE_LABELS, {
   fbtExpensePayment: BENEFIT_LABELS,
   fbtDebtWaiver: { fringeBenefit: (v) => (v ? 'debt waiver fringe benefit' : 'no debt waiver fringe benefit'),
     grossedUp: 'grossed-up taxable value', fbt: 'FBT' },
+  fbtHousing: {
+    provision: (v) => `provision ${v}`,
+    exempt: (v) => (v ? 'exempt remote area housing benefit' : 'taxable housing benefit'),
+    statutoryAnnualValue: 'statutory annual value',
+    indexationFactor: (v) => `indexation factor ${v}`,
+    inHouseFactor: (v) => `in-house factor ${v}`,
+    gross: 'gross taxable value',
+    contributionApplied: 'recipient’s rent applied',
+    excess: 'excess rent',
+    grossedUp: 'grossed-up taxable value',
+    fbt: 'FBT',
+    rfbaStatus: (v) => ({
+      'exempt-not-reportable': 'RFBA exempt (not reportable)',
+      'nil-taxable-value': 'RFBA nil taxable value',
+      'at-or-below-threshold': 'RFBA at or below $2,000 threshold',
+      reportable: 'RFBA reportable',
+    }[v]),
+    rfba: 'standalone RFBA',
+  },
   fbtResidual: {
     provision: (v) => `provision ${v}`,
     inHouse: (v) => (v ? 'in-house' : 'external'),
@@ -1572,6 +1602,19 @@ Object.assign(FORM_CALLS, {
   fbtExpensePayment: (f) => [{ method: f.method, expenditure: f.expenditure, paid: f.paid, contribution: f.contribution,
     incomeUse: f['income-use'], portionDeduction: f['portion-deduction'], price: f.price, notional: f.notional, available: f.available }],
   fbtDebtWaiver: (f) => [{ waived: f.waived, fbtYear: f['fbt-period'], commercialBadDebt: f['commercial-bad-debt'] === 'yes' }],
+  fbtHousing: (f) => {
+    const { fbtRate, yearEnded, yearDays } = fbtBenefitYear('fbt-housing');
+    const call = { method: f.method };
+    if (f.method === 'base-year') Object.assign(call, { marketValue: f['market-value'], tenancyDays: f['tenancy-days'] });
+    else if (f.method === 'indexed') {
+      Object.assign(call, { priorStatutoryAnnualValue: f['prior-annual'], state: f.state,
+        baseYearEnded: f['base-year-ended'], tenancyDays: f['tenancy-days'] });
+    } else if (f.method === 'accommodation-business') {
+      Object.assign(call, { marketValue: f['market-value'], inHouse: f['in-house'] === 'yes' });
+    } else if (f.method === 'outside-australia') call.marketValue = f['market-value'];
+    if (f.method !== 'remote-area-exempt') Object.assign(call, { contribution: f.contribution, type: f.type });
+    return [call, { fbtRate, ended: yearEnded, days: yearDays }];
+  },
   fbtResidual: (f) => {
     const { fbtRate, yearEnded } = fbtBenefitYear('fbt-residual');
     return [{ method: f.method, periodType: f['period-type'], amount: f.amount, contribution: f.contribution,
@@ -3224,6 +3267,133 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
   assert.throws(() => run({ amount: '0' }), { message: 'Enter an amount between 0.01 and 1000000000.' });
   assert.throws(() => run({ available: '1000.01' }), { message: 'Enter an amount between 0 and 1000.' });
   assert.throws(() => run({ type: '3' }), { message: 'Choose a gross-up type.' });
+});
+
+// FBTAA 1986 Division 6 (ss 25-28), s 58ZC and s 135P: verifies HTML form parameters against the
+// FBT rate table and ATO Table 11 indexation factors, plus all 5 methods, 2026 & 2027 chains,
+// Type 1/2 gross-up, RFBA $2,000 boundary, s 58ZC exemption, form rendering and every refusal.
+test('FBT housing rates and Table 11 indexation factors match the rate table and HTML form for 2026-27', () => {
+  const html = readFileSync(new URL('../_includes/calculators/fbt-housing.html', import.meta.url), 'utf8');
+  assert.deepEqual(fbtBenefitYear('fbt-housing'), { calculator: 'fbt-housing', fbtRate: fbtRow[1], yearEnded: '2027', yearDays: '365' });
+  const types = [...html.matchAll(/<input type="radio" name="type" value="(\d)" data-gross-up="([^"]+)"/g)];
+  assert.deepEqual(types.map(([, type, rate]) => [type, rate]), [['2', fbtRow[3]], ['1', fbtRow[2]]]);
+  const factors = Object.fromEntries([...html.matchAll(/<option value="([A-Z]+)" data-factor="([^"]+)"/g)].map(([, s, f]) => [s, f]));
+  assert.deepEqual(factors, { NSW: '1.040', VIC: '1.044', QLD: '1.051', SA: '1.051', WA: '1.073', TAS: '0.999', NT: '1.029', ACT: '1.007' });
+  assert.deepEqual(calculations.FBT_HOUSING_YEAR.indexation, factors);
+  assert.match(html, /Table 11 housing indexation factors for the year ending 31 March 2027/);
+});
+
+test('FBT housing engine and form cover all 5 methods, ATO examples, RFBA boundary, s 58ZC and refusals', () => {
+  const year = { fbtRate: '47', ended: '2027', days: '365' };
+  const stateOptions = Object.entries(calculations.FBT_HOUSING_INDEXATION[2027]).map(([value, factor]) => ({ value, dataset: { factor } }));
+  const makeForm = (withOptions = true) => ({
+    dataset: { calculator: 'fbt-housing', fbtRate: '47', yearEnded: '2027', yearDays: '365' },
+    ...(withOptions ? { elements: { namedItem: (name) => (name === 'state' ? { options: stateOptions } : null) } } : {}),
+  });
+  const run = (fields = {}, withOptions = true) => {
+    const defaults = { method: 'base-year', 'market-value': '41600', 'in-house': 'yes', 'prior-annual': '15745.62',
+      state: 'NSW', 'base-year-ended': '2025', 'tenancy-days': '365', contribution: '5200', type: '2', ...fields };
+    const value = (name) => defaults[name] ?? '';
+    return fbtBenefitResult(makeForm(withOptions), calculations,
+      { aud: (n) => `$${n.toFixed(2)}`, value, money: (name) => `$${Number(value(name)).toFixed(2)}` });
+  };
+  // Opening example (FBT return 2026 item 23F example 11): $41,600 - $5,200 = $36,400, Type 2, RFBA $68,679.
+  const opening = run();
+  assert.equal(opening.principal, 7);
+  assert.deepEqual(opening.rows.map(([, v]) => v), [
+    's 26(1)(c), s 26(2)(a)', '$41600.00', '$41600.00', '$5200.00', '$0.00', '$36400.00', '$68679.25', '$32279.25', '$68679.00',
+  ]);
+  assert.match(opening.note, /input-taxed supply/);
+
+  // ATO guide 10.5 base-year examples: 274 days ($15,745.62 SAV), 121 days ($15,685.95 SAV), 273 days ($18,250.00 SAV), 1 day ($36,500.00 SAV).
+  const g274 = calculations.fbtHousing({ method: 'base-year', marketValue: '11820', tenancyDays: '274', contribution: '0', type: '2' }, year);
+  assert.deepEqual([g274.statutoryAnnualValue, g274.gross, g274.taxableValue], [15745.62, 11820, 11820]);
+  const g121 = calculations.fbtHousing({ method: 'base-year', marketValue: '5200', tenancyDays: '121', contribution: '0', type: '2' }, year);
+  assert.deepEqual([g121.statutoryAnnualValue, g121.taxableValue], [15685.95, 5200]);
+  const g273 = calculations.fbtHousing({ method: 'base-year', marketValue: '13650', tenancyDays: '273', contribution: '1950', type: '2' }, year);
+  assert.deepEqual([g273.statutoryAnnualValue, g273.taxableValue], [18250, 11700]);
+  const g1 = calculations.fbtHousing({ method: 'base-year', marketValue: '100', tenancyDays: '1', contribution: '0', type: '2' }, year);
+  assert.deepEqual([g1.statutoryAnnualValue, g1.gross], [36500, 100]);
+
+  // ATO guide 10.5 indexed 2026 -> 2027 chain & all 8 states/territories for both 2026 and 2027.
+  const idxForm = run({ method: 'indexed', 'prior-annual': '15745.62', state: 'NSW', 'base-year-ended': '2025', 'tenancy-days': '91', contribution: '0' });
+  assert.equal(idxForm.rows[1][1], '1.040');
+  assert.equal(idxForm.rows[2][1], '$16375.44');
+  assert.equal(idxForm.rows[6][1], '$4082.64');
+  assert.match(idxForm.note, /subsection 26\(5\)/);
+  // Fallback when form has no state options element (uses FBT_HOUSING_INDEXATION[ended]).
+  const idxFallback = run({ method: 'indexed', 'prior-annual': '20000', state: 'TAS', 'base-year-ended': '2026', 'tenancy-days': '0', contribution: '0' }, false);
+  assert.equal(idxFallback.rows[2][1], '$19980.00');
+  assert.equal(idxFallback.rows[6][1], '$0.00');
+  assert.equal(idxFallback.rows[9][1], 'Not needed (nil taxable value)');
+  const y2026 = { fbtRate: '47', ended: '2026', days: '365' };
+  const c2026 = calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '15745.62', state: 'NSW', baseYearEnded: '2025', tenancyDays: '91', contribution: '0', type: '2' }, y2026);
+  assert.deepEqual([c2026.statutoryAnnualValue, c2026.gross], [16942.29, 4223.97]);
+  const c2027 = calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '16942.29', state: 'NSW', baseYearEnded: '2025', tenancyDays: '243', contribution: '0', type: '2' }, year);
+  assert.deepEqual([c2027.statutoryAnnualValue, c2027.taxableValue], [17619.98, 11730.56]);
+  for (const state of calculations.FBT_HOUSING_STATES) {
+    assert.equal(calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '10000', state, baseYearEnded: '2025', tenancyDays: '365', contribution: '0', type: '2' }, y2026).indexationFactor,
+      calculations.FBT_HOUSING_INDEXATION[2026][state]);
+    assert.equal(calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '10000', state, baseYearEnded: '2026', tenancyDays: '365', contribution: '0', type: '2' }, year).indexationFactor,
+      calculations.FBT_HOUSING_INDEXATION[2027][state]);
+  }
+
+  // Accommodation business (in-house 75% Type 1 vs non-in-house 100% Type 2) & outside Australia excess rent.
+  const hotel = run({ method: 'accommodation-business', 'market-value': '10000.01', 'in-house': 'yes', contribution: '0', type: '1' });
+  assert.equal(hotel.rows[0][1], 's 26(1)(b)(iv)');
+  assert.equal(hotel.rows[1][1], '0.75');
+  assert.equal(hotel.rows[5][1], '$7500.01');
+  assert.equal(hotel.rows[6][1], '$15601.64');
+  assert.equal(hotel.rows[7][1], '$7332.77');
+  assert.equal(hotel.rows[8][1], '$14150.00');
+  assert.match(hotel.note, /commercial residential premises/);
+  const hotelOut = run({ method: 'accommodation-business', 'market-value': '10000.01', 'in-house': 'no', contribution: '0', type: '2' });
+  assert.equal(hotelOut.rows[0][1], 's 26(1)(b)(v)');
+  assert.equal(hotelOut.rows[5][1], '$10000.01');
+  const overseas = run({ method: 'outside-australia', 'market-value': '30000', contribution: '31000', type: '2' });
+  assert.equal(overseas.rows[0][1], 's 26(1)(a)');
+  assert.equal(overseas.rows[3][1], '$1000.00');
+  assert.equal(overseas.rows[4][1], '$0.00');
+
+  // RFBA $2,000.00 vs $2,000.01 threshold boundary (ATO Table 4: $2,000.01 -> $3,773).
+  const atThreshold = run({ method: 'base-year', 'market-value': '2000', 'tenancy-days': '365', contribution: '0', type: '2' });
+  assert.equal(atThreshold.rows[8][1], 'Not triggered standalone ($2,000.00 or less)');
+  assert.match(atThreshold.note, /does not exceed \$2,000/);
+  const overThreshold = run({ method: 'base-year', 'market-value': '2000.01', 'tenancy-days': '365', contribution: '0', type: '2' });
+  assert.equal(overThreshold.rows[8][1], '$3773.00');
+
+  // Remote area housing exemption (s 58ZC): nil taxable value, nil FBT, not reportable.
+  const remote = run({ method: 'remote-area-exempt' });
+  assert.deepEqual(remote.rows, [
+    ['Statutory valuation rule', 's 58ZC'],
+    ['Taxable value', '$0.00'],
+    ['FBT at 47%', '$0.00'],
+    ['Reportable fringe benefits amount (s 135P)', 'Exempt: not reportable (s 58ZC)'],
+  ]);
+  assert.equal(remote.principal, 2);
+  assert.match(remote.note, /subsection 58ZC\(2\)/);
+
+  // Refusals: unknown methods, base-year 0/366 days, indexed 366 days, 10-year base year, future base year,
+  // invalid state / JBT / lowercase, unsupported year without indexation table, non-boolean inHouse, bad gross-up type.
+  for (const badMethod of ['remote_area', 'constructor', '__proto__', 'unknown']) {
+    assert.throws(() => run({ method: badMethod }), { message: 'Choose a valuation rule.' });
+  }
+  assert.throws(() => run({ method: 'base-year', 'tenancy-days': '0' }), /from 1 to 365 under the base year rule/);
+  assert.throws(() => run({ method: 'base-year', 'tenancy-days': '366' }), /from 1 to 365 under the base year rule/);
+  assert.throws(() => run({ method: 'indexed', 'tenancy-days': '366' }), /from 0 to 365 under the indexed rule/);
+  assert.throws(() => run({ method: 'indexed', 'base-year-ended': '2017' }), /31 March 2018 to 2026.*paragraph 26\(3\)\(c\)/);
+  assert.throws(() => run({ method: 'indexed', 'base-year-ended': '2027' }), /31 March 2018 to 2026/);
+  for (const badState of ['JBT', 'nsw', 'constructor', 1]) {
+    assert.throws(() => calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '10000', state: badState,
+      baseYearEnded: '2025', tenancyDays: '91', contribution: '0', type: '2' }, year), /subsection 28\(5\)/);
+  }
+  assert.throws(() => calculations.fbtHousing({ method: 'indexed', priorStatutoryAnnualValue: '10000', state: 'NSW',
+    baseYearEnded: '2024', tenancyDays: '91', contribution: '0', type: '2' }, { fbtRate: '47', ended: '2025', days: '365' }),
+  /No housing indexation table is loaded for the FBT year ending 31 March 2025/);
+  assert.throws(() => calculations.fbtHousing({ method: 'accommodation-business', marketValue: '1000', inHouse: 1, contribution: '0', type: '2' }, year),
+    { message: 'Say whether the benefit would be an in-house residual fringe benefit.' });
+  assert.throws(() => run({ type: '3' }), { message: 'Choose a gross-up type.' });
+  assert.throws(() => run({ method: 'remote-area-exempt', type: '3' }), { message: 'Choose a gross-up type.' });
 });
 
 // s 19(1)(ba): RD above GD leaves no notional deduction, so the value is not increased. Worked by hand at
