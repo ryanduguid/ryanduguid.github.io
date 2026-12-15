@@ -119,7 +119,7 @@ const engines = new Map([
 function loadEngine(name, suffix) {
   const url = new URL(`./${name}.mjs`, import.meta.url);
   url.search = suffix;
-  return import(url.href);
+  return import(url.href); // eslint-disable-line no-unsanitized/method -- only allowlisted engine names form the path, retries change URL.search only
 }
 
 export async function loadBusinessCalculators(kinds, suffix = '') {

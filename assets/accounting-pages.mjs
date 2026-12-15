@@ -346,14 +346,14 @@ function initialiseCalculators([calculate, fieldErrors, fbtForms, { individualRe
     const markProblem = (error, fallback) => {
       const name = error?.field;
       const control = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
-      if (!(control instanceof HTMLElement) || control.matches(':disabled')) {
+      if (control instanceof HTMLElement && !control.matches(':disabled')) {
+        fieldErrors.showFieldError(control, inputMessage(error), false);
+        const drawer = control.closest('details');
+        if (drawer) drawer.open = true;
+        control.focus();
+      } else {
         fallback?.();
-        return;
       }
-      fieldErrors.showFieldError(control, inputMessage(error), false);
-      const drawer = control.closest('details');
-      if (drawer) drawer.open = true;
-      control.focus();
     };
     form.addEventListener('submit', event => {
       event.preventDefault();
