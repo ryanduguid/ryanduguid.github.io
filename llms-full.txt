@@ -1029,7 +1029,7 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 13 December 2026.
+Last reviewed 15 December 2026.
 
 ## Results you can check
 
@@ -1158,7 +1158,7 @@ Install commands are under Adopt. The package, release, compatibility and licenc
 - Aus Accounting MCP: MCP Registry, PyPI, repository, releases, engine compatibility source and GNU Affero General Public License v3.0 or later (v0.15.0).
 - payday-super-checker: PyPI, repository, releases, release records and Apache License 2.0 (v0.2.3).
 - ATO benchmarks, trust distributions and company tax: ato-benchmark-compare repository, releases and Apache License 2.0 (v0.2.2); Solomon’s Sword repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0); The Exchequer Tally repository, releases and GNU Affero General Public License v3.0 or later (v1.0.0).
-- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.10.0); Hardhat Ledger, releases and Apache License 2.0 (v0.10.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
+- Agent skills and construction WIP: Australian Accounting Skills, releases and Apache License 2.0 (v0.13.0); Hardhat Ledger, releases and Apache License 2.0 (v0.13.0); TheWIPTally repository and Apache License 2.0 (v0.2.0).
 - Xero export and Workpaper Review Gate: xero-trial-balance-export repository, releases, release and compatibility record and MIT License (v0.1.15); Workpaper Review Gate repository, release record and GNU Affero General Public License v3.0 or later (v1.1.0).
 - Coal LSL calculator: site repository and Apache License 2.0 (be0f154).
 
@@ -1290,7 +1290,7 @@ I publish evaluations of fixed releases on the Evaluations page. I use feedback 
 - GNU Affero General Public License v3.0 or later (v1.0.0): https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.0/packages/the-exchequer-tally/LICENSE
 - Australian Accounting Skills: https://github.com/ryanduguid/australian-accounting-skills
 - releases: https://github.com/ryanduguid/australian-accounting-skills/releases
-- Apache License 2.0 (v0.10.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
+- Apache License 2.0 (v0.13.0): https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/LICENSE
 - TheWIPTally repository: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
 - Apache License 2.0 (v0.2.0): https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.2.0/packages/the-wip-tally/LICENSE
 - xero-trial-balance-export repository: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
@@ -4818,7 +4818,7 @@ Source: https://duguid.com.au/tools/ai-governance-accounting-firms/
 
 Deterministic calculations, documented human oversight and reproducible evidence support compliance with applicable professional and statutory obligations. This guide maps Australian legislation, professional standards, regulator guidance and voluntary governance controls for accounting firms adopting AI in 2026-27; it is not legal advice.
 
-Published 9 December 2026. Last reviewed 9 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
+Published 9 December 2026. Last reviewed 15 December 2026. Covers APP 1.7-1.9 commencing from 10 December 2026, TPB(GS) 55/2026 (issued 22 July 2026) and ATO 25 November 2026 draft AI guidance (consultation closing 15 January 2027).
 
 ## Four levels of authority
 
@@ -4898,7 +4898,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Works with Claude: hosted Streamable HTTP evaluation route for fictional inputs alongside local stdio setup and cloud-model boundary notes.
 - Monthly Close Controls: deterministic month-end close checks and exception outputs designed for human sign-off.
 - Reproducible evaluations and Evidence and Assurance: pinned test cases, release provenance and explicit review boundaries.
-- au-ai-governance-tpb-privacy skill: structured governance workflow on the main branch of australian-accounting-skills (ahead of tagged release v0.10.0).
+- au-ai-governance-tpb-privacy skill: structured governance workflow in tagged release v0.13.0 of australian-accounting-skills.
 
 ## Links
 
@@ -4910,7 +4910,7 @@ Deterministic local tools separate statutory arithmetic from language-model draf
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Reproducible evaluations: https://duguid.com.au/evaluate/
 - Evidence and Assurance: https://duguid.com.au/evidence/
-- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/main/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
+- au-ai-governance-tpb-privacy skill: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/.claude/skills/au-ai-governance-tpb-privacy/SKILL.md
 
 ---
 
@@ -5956,7 +5956,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.13.0, 14 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 10 December 2026.
+Current release australian-accounting-skills v0.13.0, 14 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 15 December 2026.
 
 Delivery
 
@@ -6011,7 +6011,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.10.0 (commit b37b6b96), published on 8 December 2026. It has 118 skills, including these 10 workflows, under the Apache License 2.0, with 252 validation cards. Its Claude Code plugin pins Aus Accounting MCP 0.14.2, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.10.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the four core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.13.0 (commit 7c16676a), published on 14 December 2026. It has 125 skills, including these 10 workflows, under the Apache License 2.0, with 271 validation cards and Python behavioural tests covering all 125 skills. Its Claude Code plugin pins Aus Accounting MCP 0.15.0 and pairs with calculators 2.1.1, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.13.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -6049,8 +6049,6 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
-- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -6373,7 +6371,7 @@ Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v0.15.0, 12 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 13 December 2026.
+Current release aus-accounting-mcp v0.15.0, 12 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 15 December 2026.
 
 Delivery
 
@@ -6457,7 +6455,7 @@ Each route runs its own server and calculators versions:
 
 - Standalone. The Claude Code and Codex commands below start the server from PyPI, 0.15.0 when this page was reviewed. Install calculators 2.1.1 separately and put it on PATH or set AUS_TAX_CALCULATORS_BIN to its absolute path. The server verifies the exact version and the executable’s SHA-256. It recognises the released x86-64 Linux and Windows digests. For a source build, set AUS_TAX_CALCULATORS_SHA256 to its verified digest. The server needs permission to run the verified copy from its temporary directory.
 - Claude Desktop bundle. aus-accounting-mcp-bundle/v0.15.0 installs server 0.15.0 from PyPI on first launch and includes the calculators executable for x86-64 Linux and Windows. On other platforms, the server release notes describe a source build.
-- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.10.0 (commit b37b6b96) starts server 0.14.2 from its release commit and uses calculators 2.0.0. Install calculators 2.0.0 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
+- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.13.0 (commit 7c16676a) starts server 0.15.0 from its release commit and uses calculators 2.1.1. Install calculators 2.1.1 separately for it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
 ### Release v0.10.0
 
@@ -6499,12 +6497,12 @@ codex mcp add aus-accounting -- uvx aus-accounting-mcp
 
 Skills
 
-Needs Git and Node. This installs the 118 workflows in v0.10.0 (commit b37b6b96) under the Apache License 2.0.
+Needs Git and Node. This installs the 125 workflows in v0.13.0 (commit 7c16676a) under the Apache License 2.0.
 
 ```
 # Run from the project where you want the released skills
 git clone https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release
-git -C accounting-skills-release checkout --detach v0.10.0
+git -C accounting-skills-release checkout --detach v0.13.0
 npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy
 ```
 
@@ -6514,7 +6512,7 @@ Clone once per project. To repeat or retry from that directory, rerun only the c
 
 Development installation
 
-This command installs the default branch, which can be ahead of the v0.10.0 release.
+This command installs the default branch, which can be ahead of the v0.13.0 release.
 
 ```
 npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
@@ -6524,7 +6522,7 @@ npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 
 The MCP install commands above are unpinned. uvx may reuse a cached environment or an already installed tool, so an unpinned command does not guarantee the latest release on every run. Upgrade deliberately, and check which version you are running before you compare a result with anything. The pinned command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
-The Skills commands pin the installer to version 1.5.22. The installation above pins v0.10.0 (commit b37b6b96), published on 8 December 2026, with 118 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
+The Skills commands pin the installer to version 1.5.22. The installation above pins v0.13.0 (commit 7c16676a), published on 14 December 2026, with 125 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
 aus-accounting-mcp is published on PyPI and from its source repository. Source on GitHub, PyPI and registry record. payday-super-checker is already on PyPI. The official Model Context Protocol registry lists this server as io.github.ryanduguid/aus-accounting.
 
@@ -6610,14 +6608,14 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v0.2.8/apps/aus-accounting-mcp/LICENSE
 - calculator release 2.1.1: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.1
 - aus-accounting-mcp-bundle/v0.15.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle/v0.15.0
-- Skills v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/README.md#install
+- Skills v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/README.md#install
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.10.0/LICENSE
-- v0.10.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.10.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.13.0/LICENSE
+- v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
 - registry record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
 - PyPI: https://pypi.org/project/payday-super-checker/
@@ -6843,6 +6841,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+15 December 2026 | Updated the AI tools installation guide, subcontract ledger guide, evidence register, agent skills manifest and machine indexes for Australian Accounting Skills v0.13.0 (125 workflows, 271 validation cards, Apache License 2.0, Claude Code plugin pinning Aus Accounting MCP 0.15.0 and calculators 2.1.1, including the failure to lodge penalty and Northern Territory payroll tax corrections).
 7 December 2026 | Added answer-first fictional worked examples showing period, basis, primary source and checked date to 11 tax and duty rate pages, 2026-27 BAS due dates, Payday Super business days and all 10 topics in 100 Australian accounting questions. The business days calculator now flags 24 December and 31 December 2026 alongside 28 September and 3 November 2026 for ‘Any state or territory’ and notes that the ATO’s lodgment and payment tables treat all 4 as holidays.
 7 December 2026 | The Payday Super business days calendar now marks WA King’s Birthday (28 September 2026) and Melbourne Cup Day (3 November 2026) as unresolved alongside 24 and 31 December 2026, SGC and Payday Super withholds deadlines that turn on any of the 4 days, and Payday Super cashflow shows the earliest possible date when a payday is affected.
 6 December 2026 | The BAS due dates page now gives the next business day for each date that falls on a weekend or a public holiday in the ATO’s tables, such as Tuesday 2 March 2027 for quarter 2 after Western Australia’s Labour Day, with the law, the ATO’s guidance and a dated public holiday table. The published dates are unchanged.
@@ -7050,6 +7049,7 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+14 December 2026 | Subcontract ledger skills | v0.13.0
 12 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.15.0
 12 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.6.1
 12 December 2026 | Ozzit | v3.13.0
@@ -7154,11 +7154,16 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 13 December 2026.
+Published 30 August 2026. Last reviewed 15 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- AI tools installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
+- evidence register: https://duguid.com.au/evidence/
+- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
+- Australian Accounting Skills v0.13.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.13.0
 - tax and duty rate pages: https://duguid.com.au/rates/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
@@ -7325,7 +7330,6 @@ Published 30 August 2026. Last reviewed 13 December 2026.
 - the-exchequer-tally/v0.1.6: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v0.1.6
 - v0.2.1: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.2.1
 - evaluations: https://duguid.com.au/evaluate/
-- evidence register: https://duguid.com.au/evidence/
 
 ---
 
