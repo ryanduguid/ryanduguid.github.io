@@ -560,10 +560,24 @@ void businessSet['business-days'].execute({ mode: 'count', place: 'NSW', startDa
 void businessSet['division-296'].execute({ totalSuperBalance: '4000000', totalSuperEarnings: '100000' });
 void businessSet['fbt-car'].execute({ method: 'statutory', costPrice: '60000', daysAvailable: 182, gstCreditEntitled: true });
 void businessSet['fbt-car-parking'].execute({ method: 'station', firstBusinessDayFee: '12.36', benefits: 22, feePerBenefit: '12.36' });
+void businessSet['fbt-debt-waiver'].execute({ amountWaived: '5000', fbtYear: '2026-27', commercialBadDebt: false });
+const debtWaiverFbt: number = calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: false }).fbt;
+// @ts-expect-error Whether the write-off is a genuine commercial bad debt is a boolean, not text.
+calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: 'no' });
+void debtWaiverFbt;
 void businessSet['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '250', incomeUsePercent: '80', portionDeduction: '200' });
 void businessSet['fbt-loan'].execute({ totalDailyBalances: '18250000', interestAccrued: '2000', incomeUsePercent: '60', deductionForAccruedInterest: '1200' });
 void businessSet['fbt-meal-entertainment'].execute({ method: 'split', expenses: '4000' });
 void businessSet['fbt-property'].execute({ method: 'in-house-public-price', price: '900', employeeContribution: '500' });
+void businessSet['fbt-residual'].execute({ method: 'in-house-public-price', valuationAmount: '1000', employeeContribution: '100', gstCreditEntitled: true });
+const residualFbt: number = calculate.fbtResidual({
+  method: 'in-house-public-price', periodType: 'non-period', amount: '1000', contribution: '100', available: '0', type: '1',
+}, { fbtRate: '47', ended: '2027' }).fbt;
+// @ts-expect-error Gross-up type must be '1' or '2', not a number.
+calculate.fbtResidual({ method: 'in-house-public-price', periodType: 'non-period', amount: '1000', contribution: '100', available: '0', type: 1 }, { fbtRate: '47', ended: '2027' });
+// @ts-expect-error Year parameters (fbtRate and ended) are required with no default rate.
+calculate.fbtResidual({ method: 'in-house-public-price', periodType: 'non-period', amount: '1000', contribution: '100', available: '0', type: '1' });
+void residualFbt;
 void businessSet['land-tax'].execute({ place: 'AU-NSW', taxableLandValue: 1100000 });
 void businessSet['termination-payment'].execute({ genuineRedundancyPayment: '48000', completedYearsOfService: 5, codeOTaxableComponent: '17678', otherTaxablePayments: '140000', dateOfBirth: '1996-08-01' });
 void businessSet['transfer-duty'].execute({ place: 'AU-NSW', dutiableValue: 1350000 });

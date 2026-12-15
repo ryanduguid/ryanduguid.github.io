@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { number, cents, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
+import { fbtGrossUp } from './fbt-benefits.mjs';
 export * from './business-calculators-exports.mjs';
 
 // Planning arithmetic. Rates, eligibility and classifications belong to the caller.
@@ -264,16 +265,9 @@ export function fbtCar(car, year) {
   // charges, so nil means none were entered, not a car that cost nothing to run.
   if (operating !== null && cents(car.costs) === 0) throw new Error('Enter the car’s operating costs for the year to use the operating cost method.');
   const taxable = Math.min(statutory, operating ?? statutory);
-  if (!['1', '2'].includes(year.type)) throw new Error('Choose a gross-up type.');
-  // The FBT rate in basis points, b. Type 1, (rate + 10%) / ((1 - rate) x 1.1 x rate), is
-  // 100,000 (b + 1,000) / (11 b (10,000 - b)); Type 2, 1 / (1 - rate), is 10,000 / (10,000 - b).
-  const b = BigInt(Math.round(number(year.fbtRate, { min: 0.01, max: 99.99 }) * 100));
-  const [num, den] = year.type === '1' ? [100000n * (b + 1000n), 11n * b * (10000n - b)] : [10000n, 10000n - b];
-  const exact = BigInt(taxable) * num;
-  const grossedUp = ratioCents(exact, den);
-  const fbt = ratioCents(exact * b, den * 10000n);
+  const { grossedUp, fbt } = fbtGrossUp(BigInt(taxable), year.type, year.fbtRate);
   return { baseValue: ratioMoney(base, 3n), statutory: statutory / 100, operating: operating === null ? null : operating / 100,
-    taxableValue: taxable / 100, grossedUp: Number(grossedUp) / 100, fbt: Number(fbt) / 100 };
+    taxableValue: taxable / 100, grossedUp, fbt };
 }
 
 /** @param {string} wages @param {string} superAmount @param {string} other */

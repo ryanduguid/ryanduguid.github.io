@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "8f03e5c81b817e0105e260c82360ae0aa4fb620089df44690abbef4ccad5c58d"
+      "f18b71d3b114e9764b059b7cad4f3d571f344b64031b170ef3b25cebd8791c70"
     ],
     "canary/index.html": [
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
@@ -42,7 +42,7 @@
       "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
-      "71a9c81ed12e14a34163cc40cefeb35d8169931571de27b8ece184b81f10d18d"
+      "e8abc6ab5c6f705dd10ace6aacf8305c78f35c68d1b83f727a8ec110032145ca"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -233,6 +233,9 @@
     "tools/business-calculators/fbt-car/index.html": [
       "40386a86480fb32eada91dc4832d12e974875115d340aeab3515ee9a024d9d15"
     ],
+    "tools/business-calculators/fbt-debt-waiver/index.html": [
+      "574d8100a45680849efb0d5106d13c6e253f5a85c91e3d7fe76fb4a1a592c0cb"
+    ],
     "tools/business-calculators/fbt-expense-payment/index.html": [
       "f17705ac9972b274bf85872c2866a24c665c8b4e2804b2b039359077e62fa192"
     ],
@@ -244,6 +247,9 @@
     ],
     "tools/business-calculators/fbt-property/index.html": [
       "07e42ba739f6d623f294db90379905130f183fd1ffddcf1d2a110a72126e35b3"
+    ],
+    "tools/business-calculators/fbt-residual/index.html": [
+      "6fc330108f9cb0924add1b0db5c7d6bee7e762d179d6ff57beeabe1b2540df2f"
     ],
     "tools/business-calculators/fbt-return/index.html": [
       "25dd8c6c78e591ac15e1ee7456d338472f4e1943d65b10a79bf06a55404beceb"
@@ -303,7 +309,7 @@
       "7f32d4a71744fc32c44f60d3ba6398fa8d7fbb7563f5ef29a68f7617932beac8"
     ],
     "tools/business-calculators/index.html": [
-      "967f9a69b8dfd31b85179d9fb26921fb836d9a3ac505a8a43d43f6400e7ca329"
+      "0ee8e79519724ea0b9690c0f88b7d9b000ac165f17ed5d553288d4c78e8fb86e"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "6971df28b7445bbd839771159f0183fc5e366f38b8cb99da111046e975215889"
@@ -614,7 +620,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "0409e132aa1cc165c3b96a71e3dcb1bf674e22922e81c0fce106e4f56a1d56c3"
+    "sitemap.xml": "6ed56bc7c6192d7a2c5ac9f669ad32796b616d64f2765d2d5429a9eb7c033b31"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -684,7 +690,7 @@
     "rates/super-guarantee/index.html": "d0dc51473a251a9fc8b4fe11605fd72a451eaa1e34c81dc4cf543a5de88dda31"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7874,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7876,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }

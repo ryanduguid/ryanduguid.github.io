@@ -130,7 +130,7 @@ Exempt electric car only: its notional taxable value, for reporting (AUD)
 
 Calculate
 
-Enter each benefit’s gross taxable value, employee contribution and taxable value as worked out for it, such as on this site’s FBT car, loan, expense payment, property, car parking and meal entertainment calculators. Give a benefit shared by employees, or partly type 1, as separate benefits.
+Enter each benefit’s gross taxable value, employee contribution and taxable value as worked out for it, such as on this site’s FBT car, debt waiver, loan, expense payment, property, residual, car parking and meal entertainment calculators. Give a benefit shared by employees, or partly type 1, as separate benefits.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ended 31 March 2026, a taxable employer; A 23A type 1 $10,000.00; staff 23P type 1 $1,000.00 excluded; B 23E type 2 $6,000.00; C 23E type 2 $3,000.00 excluded. Item 14A, type 1 aggregate grossed up, to the dollar $22,882.00 Item 14B, type 2 aggregate grossed up, to the dollar $16,981.00 Item 15, fringe benefits taxable amount $39,863.00 Item 16, tax on the taxable amount at 47% $18,735.61 Item 19, amount of tax payable $18,735.61 Item 23A, car fringe benefits, statutory formula, taxable value $10,000.00 Item 23E, expense payment fringe benefits, taxable value $9,000.00 Item 23P, meal entertainment fringe benefits, taxable value $1,000.00 A: reportable fringe benefits amount $18,867.00 B: reportable fringe benefits amount $11,320.00 Type 1 benefits are grossed up by the exact s 5B formulas, about 2.0802, and type 2 about 1.8868, so items 14A and 14B can be a few dollars above a figure worked at those rounded rates; a reportable amount appears only above $2,000 of an employee’s benefits that are not excluded.
 
@@ -181,11 +181,11 @@ The ATO’s NFP worked example 2: a public benevolent institution pays FBT only 
 The ATO’s NFP worked example 3: a public hospital and the $17,000 cap | FBT year ended 31 March 2026, a public hospital, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded | fringe benefits taxable amount $35,005.00, tax payable $16,452.35, payment due $452.35
 Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 March 2026, a taxable employer, instalments reported $59,736.75; A 23D type 1 $40,779.82; C 23E type 2 $19,244.81 | fringe benefits taxable amount $121,142.00, tax payable $56,936.74, credit due $2,800.01
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 108 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 108 business calculators: https://duguid.com.au/tools/business-calculators/
