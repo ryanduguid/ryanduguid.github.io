@@ -188,9 +188,8 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   lightBtn.dataset.themeValue = 'light';
   const darkBtn = new FakeElement('button', doc, { class: 'theme-mode__option' });
   darkBtn.dataset.themeValue = 'dark';
-  themeMode.append(lightBtn, darkBtn);
+  themeMode.append(darkBtn, lightBtn);
 
-  const displayToggle = new FakeElement('button', doc, { class: 'site-display-toggle' });
   const navToggle = new FakeElement('button', doc, { class: 'site-nav-toggle' });
   const nav = new FakeElement('nav', doc, { class: 'site-nav' });
   const navLink = new FakeElement('a', doc, { href: '#sec-1' });
@@ -200,7 +199,7 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
   const humanRadio = new FakeElement('input', doc, { value: 'human' });
   const machineRadio = new FakeElement('input', doc, { value: 'machine' });
   viewMode.append(humanRadio, machineRadio);
-  header.append(themeMode, navToggle, nav, displayToggle, viewMode);
+  header.append(themeMode, navToggle, nav, viewMode);
 
   const main = new FakeElement('main', doc, { id: 'main' });
   main.textContent = 'Human body copy';
@@ -320,7 +319,6 @@ function makeHarness({ canonical = 'https://duguid.com.au/evidence/', storage = 
     lightBtn,
     darkBtn,
     navToggle,
-    displayToggle,
     nav,
     navLink,
     viewMode,
@@ -435,7 +433,7 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
 
   // Switch Human -> Machine whilst scrolled: header stays unhidden and non-inert!
   h.win.scrollY = 460;
-  h.viewMode.dispatch('change', { target: { value: 'machine' } });
+  h.viewMode.dispatch('change', { target: h.machineRadio });
   await Promise.resolve();
   await Promise.resolve();
   assert.equal(h.header.hidden, false);
@@ -447,25 +445,21 @@ test('initViewMode coordinates persistent header, button theme toggle, mobile na
   assert.equal(h.navToggle.getAttribute('aria-expanded'), 'false');
   assert.equal(h.navToggle.hidden, true);
   assert.equal(h.navToggle.inert, true);
-  assert.equal(h.displayToggle.hidden, true);
-  assert.equal(h.displayToggle.inert, true);
+  assert.equal(h.themeMode.hidden, false);
+  assert.equal(h.viewMode.inert, false);
   assert.equal(h.machineView.getAttribute('role'), 'main');
   assert.equal(h.machineView.focused, true);
   assert.equal(h.machineText.textContent, '# Evidence\nLine two\n\nAdvice notice\n\nABN 59 834 031 764');
   assert.deepEqual(h.scrollCalls, [0]);
 
   // Repeated Machine enter skips duplicate fetch; switch back restores Human scrollY.
-  h.viewMode.dispatch('change', { target: { value: 'human' } });
+  h.viewMode.dispatch('change', { target: h.humanRadio });
   assert.equal(h.main.hidden, false);
   assert.equal(h.main.inert, false);
   assert.equal(h.machineView.getAttribute('role'), null);
   assert.deepEqual(h.scrollCalls, [0, 460]);
-  assert.equal(h.displayToggle.focused, true);
-  assert.equal(h.displayToggle.inert, false);
-  h.win.matchMedia = () => ({ matches: true });
-  h.viewMode.dispatch('change', { target: { value: 'machine' } });
-  h.viewMode.dispatch('change', { target: { value: 'human' } });
-  assert.equal(h.navToggle.focused, true);
+  assert.equal(h.doc.activeElement, h.humanRadio);
+  assert.equal(h.navToggle.inert, false);
 
   // Storage event cross-tab sync + storage.clear() null key reset.
   h.win.dispatch('storage', { key: THEME_KEY, newValue: 'dark' });

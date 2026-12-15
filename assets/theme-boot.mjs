@@ -14,13 +14,12 @@
   root.dataset.theme = theme;
 
   // The header has yet to parse. Keep Menu usable even if the view module stalls.
-  const toggles = '.site-nav-toggle, .site-display-toggle';
-  const expanded = () => doc.querySelector('.site-header [aria-expanded="true"]');
+  const expanded = () => doc.querySelector('.site-nav-toggle[aria-expanded="true"]');
   const close = () => expanded()?.setAttribute('aria-expanded', 'false');
   doc.addEventListener('click', (event) => {
-    const button = event.target.closest(toggles);
+    const button = event.target.closest('.site-nav-toggle');
     if (button) button.setAttribute('aria-expanded', String(button !== expanded()));
-    else if (!event.target.closest('.display-options')) close();
+    else close();
   });
   doc.addEventListener('focusin', (event) => {
     if (!event.target.closest('.site-header')) close();
@@ -34,7 +33,7 @@
     }
   });
   // Capture focus before the new layout can hide a button or navigation link.
-  const layout = window.matchMedia?.('(max-width: 56rem)');
+  const layout = window.matchMedia?.('(max-width: 40rem)');
   if (layout?.addEventListener) {
     const applyLayout = compact => { root.dataset.navReady = compact ? 'compact' : 'wide'; };
     layout.addEventListener('change', ({ matches }) => {
@@ -42,8 +41,7 @@
       close();
       applyLayout(matches);
       if (!active?.closest('.site-header') || active.getClientRects().length) return;
-      const wideTarget = root.dataset.controlsReady ? '.site-display-toggle' : '.site-nav a';
-      doc.querySelector(matches ? '.site-nav-toggle' : wideTarget).focus();
+      doc.querySelector(matches ? '.site-nav-toggle' : '.site-nav a').focus();
     });
     applyLayout(layout.matches);
   }

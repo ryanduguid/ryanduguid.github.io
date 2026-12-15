@@ -53,7 +53,7 @@ test('Menu works as the header parses, before the view module runs', async () =>
     addEventListener(type, fn) { events[type] = fn; },
     activeElement,
     querySelector(selector) {
-      if (selector !== '.site-header [aria-expanded="true"]') {
+      if (selector !== '.site-nav-toggle[aria-expanded="true"]') {
         target = selector;
         return button;
       }
@@ -66,7 +66,7 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.change({ matches: true });
   assert.equal(root.navReady, 'compact');
   button = {
-    closest: (selector) => selector === '.site-nav-toggle, .site-display-toggle' || selector === '.site-header' ? button : null,
+    closest: (selector) => selector === '.site-nav-toggle' || selector === '.site-header' ? button : null,
     getAttribute: () => expanded,
     setAttribute(name, value) { assert.equal(name, 'aria-expanded'); expanded = value; },
     focus() { focused = true; },
@@ -89,9 +89,10 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: button });
   assert.equal(expanded, 'false');
   events.click({ target: button });
-  const controls = { closest: selector => selector === '.display-options' };
+  const controls = { closest: selector => selector === '.site-header' };
   events.click({ target: controls });
-  assert.equal(expanded, 'true');
+  assert.equal(expanded, 'false');
+  events.click({ target: button });
   const outside = { closest: () => null };
   events.focusin({ target: outside });
   assert.equal(expanded, 'false');
@@ -99,16 +100,13 @@ test('Menu works as the header parses, before the view module runs', async () =>
   events.click({ target: outside });
   assert.equal(expanded, 'false');
   activeElement.closest = selector => selector === '.site-header';
-  events.change({ matches: false });
-  assert.equal(target, '.site-nav a');
-  root.controlsReady = 'true';
   for (const matches of [true, false]) {
     focused = false;
     events.click({ target: button });
     events.change({ matches });
     assert.equal(expanded, 'false');
     assert.equal(focused, true);
-    assert.equal(target, matches ? '.site-nav-toggle' : '.site-display-toggle');
+    assert.equal(target, matches ? '.site-nav-toggle' : '.site-nav a');
   }
   focused = false;
   activeElement.getClientRects = () => [{}];
