@@ -2645,7 +2645,7 @@ Published 20 September 2026. Last reviewed 15 December 2026. Source checked 20 N
 
 Last verified 2026-12-15 Sources & method
 
-Read from the ATO’s latest news on tax and superannuation law and policy (QC43473) on 20 November 2026: Budget 2026-27 legislated rows were rechecked on 15 December 2026 after the ATO’s 11 December 2026 update, and all 14 legislated rows were rechecked against the Federal Register of Legislation on 15 December 2026 (MYEFO 2025-26 rows keep their 20 November 2026 ATO summary text because that list rotated off QC43473). Pending rows remain as checked on 20 November 2026. The status column repeats the ATO summary. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
+The status column summarises the ATO’s latest news on tax and superannuation law and policy (QC43473). The 13 pending measures were checked against the ATO summary on 20 November 2026. The 11 legislated Budget 2026-27 measures were checked on 15 December 2026 against the ATO’s 11 December 2026 update. The 3 legislated MYEFO 2025-26 measures retain the ATO summary checked on 13 November 2026 because the ATO has since replaced that list. All 14 legislated measures were checked against the Federal Register of Legislation on 15 December 2026. The private health row uses the registered Act title. The ATO summary retains ‘[No. 2]’ from the bill. TBD alone does not establish whether a consultation draft, bill or instrument exists. Various identifies a package whose components may be at different stages.
 
 ## Not yet legislated in the ATO summary
 
