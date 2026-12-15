@@ -742,6 +742,10 @@ Object.assign(INPUTS, {
     + `notional value ${dollars(e.notional)}, in-house reduction left ${dollars(e.available)}`,
   fbtDebtWaiver: (d) => `${d.fbtYear}, waived ${dollars(d.waived)}, `
     + `${d.commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}`,
+  fbtLafha: (x, y) => `${x.method}, year ending 31 March ${y.ended}, allowance ${dollars(x.allowance)}`
+    + (x.method === 'other' ? '' : `, accommodation ${dollars(x.accommodationComponent)}, eligible rent ${dollars(x.accommodationExpenses)}`
+      + `, food ${dollars(x.foodComponent)}, eligible food ${dollars(x.foodExpenses)}, usual costs deducted ${dollars(x.normalFoodAmount)}`
+      + `, adult days ${x.adultDays}, child days ${x.childDays}`),
   fbtHousing: (h, y) => {
     if (h.method === 'remote-area-exempt') return `remote-area-exempt; FBT year ending 31 March ${y.ended}`;
     const rent = `recipient’s rent ${dollars(h.contribution)}, Type ${h.type}; FBT year ending 31 March ${y.ended}`;
@@ -772,6 +776,17 @@ Object.assign(ENGINE_LABELS, {
   fbtExpensePayment: BENEFIT_LABELS,
   fbtDebtWaiver: { fringeBenefit: (v) => (v ? 'debt waiver fringe benefit' : 'no debt waiver fringe benefit'),
     grossedUp: 'grossed-up taxable value', fbt: 'FBT' },
+  fbtLafha: {
+    exemptAccommodation: 'exempt accommodation',
+    statutoryFoodTotal: 'statutory food total',
+    applicableStatutoryFoodTotal: 'statutory food still to deduct',
+    exemptFood: 'exempt food',
+    totalReductions: 'total reductions',
+    taxableValue: 'taxable value',
+    grossedUp: 'grossed-up taxable value',
+    fbt: 'FBT',
+    rfba: 'standalone RFBA',
+  },
   fbtHousing: {
     provision: (v) => `provision ${v}`,
     exempt: (v) => (v ? 'exempt remote area housing benefit' : 'taxable housing benefit'),
@@ -1608,6 +1623,12 @@ Object.assign(FORM_CALLS, {
   fbtExpensePayment: (f) => [{ method: f.method, expenditure: f.expenditure, paid: f.paid, contribution: f.contribution,
     incomeUse: f['income-use'], portionDeduction: f['portion-deduction'], price: f.price, notional: f.notional, available: f.available }],
   fbtDebtWaiver: (f) => [{ waived: f.waived, fbtYear: f['fbt-period'], commercialBadDebt: f['commercial-bad-debt'] === 'yes' }],
+  fbtLafha: (f) => [{
+    method: f.method, allowance: f.allowance, accommodationComponent: f['accommodation-component'],
+    accommodationExpenses: f['accommodation-expenses'], foodComponent: f['food-component'],
+    foodExpenses: f['food-expenses'], normalFoodAmount: f['normal-food-amount'],
+    adultDays: f['adult-days'], childDays: f['child-days'],
+  }, { fbtRate: fbtBenefitYear('fbt-lafha').fbtRate, ended: f.ended }],
   fbtHousing: (f) => {
     const { fbtRate, yearEnded, yearDays } = fbtBenefitYear('fbt-housing');
     const call = { method: f.method };
@@ -3285,6 +3306,55 @@ test('FBT housing rates and Table 11 indexation factors match the rate table and
   assert.deepEqual(factors, { NSW: '1.040', VIC: '1.044', QLD: '1.051', SA: '1.051', WA: '1.073', TAS: '0.999', NT: '1.029', ACT: '1.007' });
   assert.deepEqual(calculations.FBT_HOUSING_YEAR.indexation, factors);
   assert.match(html, /Table 11 housing indexation factors for the year ending 31 March 2027/);
+});
+
+test('LAFHA separates eligible expenses from food substantiation thresholds', () => {
+  const food = calculations.lafhaReasonableFood;
+  assert.equal(food('2026', '1', '0', '7'), 341);
+  assert.equal(food('2026', '2', '2', '7'), 684);
+  assert.equal(food('2027', '2', '1', '7'), 619);
+  assert.equal(food('2027', '1', '0', '5'), 252.14);
+  for (const [i, weekly] of [173, 237, 319, 392, 528, 656].entries()) {
+    assert.equal(food('2027', '2', '1', '7', String(i + 1)), weekly * 1.75);
+  }
+  assert.throws(() => food('2025', '1', '0', '7'), /FBT year/);
+  assert.throws(() => food('2026', '1', '0', '0'));
+  assert.throws(() => food('2027', '1', '0', '7', '7'));
+});
+
+test('LAFHA checks components, person-days and both reporting rules in the form', () => {
+  const input = { method: 'maintains-home', allowance: '100', accommodationComponent: '80',
+    accommodationExpenses: '100', foodComponent: '20', foodExpenses: '20', adultDays: '7', childDays: '0' };
+  const run = (changes) => calculations.fbtLafha({ ...input, ...changes });
+  assert.equal(run({}).taxableValue, 20);
+  assert.equal(run({ normalFoodAmount: '60' }).taxableValue, 0);
+  assert.equal(run({ method: 'fly-in-fly-out' }).provision, 's 31A');
+  assert.throws(() => run({ method: 'unknown' }), /valuation rule/);
+  assert.throws(() => run({ childDays: '0.5' }));
+  assert.throws(() => run({ adultDays: '-1' }));
+  assert.throws(() => run({ allowance: '99.99' }), /components together/);
+  assert.throws(() => run({ foodExpenses: '0.001' }));
+  for (const year of [{ ended: '2025', fbtRate: '47' }, { ended: '2027', fbtRate: '48' }]) {
+    assert.throws(() => calculations.fbtLafha(input, year), /47% rate/);
+  }
+  const dataset = fbtBenefitYear('fbt-lafha');
+  assert.equal(dataset.fbtRate, calculations.FBT_LAFHA_YEAR.fbtRate);
+  const fields = { method: 'maintains-home', allowance: '23640', ended: '2027', 'accommodation-component': '14000',
+    'accommodation-expenses': '14000', 'food-component': '9640', 'food-expenses': '9640', 'normal-food-amount': '0',
+    'adult-days': '280', 'child-days': '0' };
+  const form = () => fbtBenefitResult({ dataset }, calculations,
+    { aud: dollars, value: (key) => fields[key], money: (key) => dollars(fields[key]) });
+  const opening = form();
+  assert.equal(opening.rows[opening.principal][1], '$1,489.81');
+  assert.match(opening.inputs, /adult days 280/);
+  assert.match(opening.note, /declaration/);
+  fields.method = 'other';
+  fields.allowance = '2000.01';
+  const full = form();
+  assert.match(full.inputs, /s 31B$/);
+  assert.match(full.note, /full allowance/);
+  assert.equal(full.rows[full.principal][1], '$1,773.59');
+  assert.equal(full.rows.at(-1)[1], '$3,773.00');
 });
 
 test('FBT housing engine and form cover all 5 methods, ATO examples, RFBA boundary, s 58ZC and refusals', () => {

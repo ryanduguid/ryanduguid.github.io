@@ -4037,11 +4037,11 @@ fn the_vehicle_engine_agrees_with_the_oracle_on_every_seeded_case() {
 
 /// Runs the FBT benefit engines, as `HARNESS` runs the others.
 const FBT_BENEFIT_HARNESS: &str = r"
-import { fbtLoan, fbtMealEntertainment, fbtCarParking, fbtProperty, fbtExpensePayment, fbtHousing } from './assets/business-calculators.mjs';
+import { fbtLoan, fbtMealEntertainment, fbtCarParking, fbtProperty, fbtExpensePayment, fbtHousing, fbtLafha } from './assets/business-calculators.mjs';
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
 const engines = { loan: fbtLoan, meal: fbtMealEntertainment, parking: fbtCarParking, property: fbtProperty,
-  expense: fbtExpensePayment, housing: fbtHousing };
+  expense: fbtExpensePayment, housing: fbtHousing, lafha: fbtLafha };
 const run = ({ kind, inputs, year }) => {
   try {
     return Object.fromEntries(Object.entries(engines[kind](inputs, year))
@@ -4937,6 +4937,73 @@ fn the_fbt_housing_engine_agrees_with_the_oracle_on_every_seeded_case() {
     let (cases, expected): (Vec<Value>, Vec<Value>) = (0..FBT_HOUSING_CASES)
         .map(|_| fbt_housing_case(&mut rng))
         .unzip();
+    let actual = run_node(FBT_BENEFIT_HARNESS, &cases);
+    assert_eq!(actual.len(), cases.len());
+    for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
+        assert_eq!(got, want, "{case}");
+    }
+}
+
+/// Check the two expense caps and the allowance left over, using integer cents.
+fn fbt_lafha_case(rng: &mut Seeded) -> (Value, Value) {
+    let (method, provision) = rng.pick(&[
+        ("maintains-home", "s 31"),
+        ("fly-in-fly-out", "s 31A"),
+        ("other", "s 31B"),
+    ]);
+    let mut allowance = rng.cents(500_000);
+    let mut inputs = json!({"method": method});
+    let (rent, statutory, applicable, meals) = if method == "other" {
+        (0, 0, 0, 0)
+    } else {
+        let rent = rng.cents(3_000_000);
+        let paid = rng.cents(3_000_000);
+        let food = rng.cents(1_500_000);
+        let spent = rng.cents(1_500_000);
+        let normal = rng.cents(200_000);
+        let adults = rng.below(731);
+        let children = rng.below(731);
+        allowance += rent + food;
+        inputs = json!({"method": method, "accommodationComponent": dollars(rent),
+            "accommodationExpenses": dollars(paid), "foodComponent": dollars(food),
+            "foodExpenses": dollars(spent), "normalFoodAmount": dollars(normal),
+            "adultDays": adults.to_string(), "childDays": children.to_string()});
+        let statutory = (adults * 4200 + children * 2100) / 7;
+        let applicable = statutory.saturating_sub(normal);
+        (
+            rent.min(paid),
+            statutory,
+            applicable,
+            food.saturating_sub(applicable).min(spent),
+        )
+    };
+    inputs["allowance"] = dollars(allowance).into();
+    let year = json!({"fbtRate": "47", "ended": rng.pick(&["2026", "2027"])});
+    let taxable = allowance - rent - meals;
+    let (gross, tax) = fbt_housing_gross_up(taxable, "2");
+    let (status, reportable) = match taxable {
+        0 => ("nil-taxable-value", 0),
+        1..=200_000 => ("at-or-below-threshold", 0),
+        _ => ("reportable", taxable / 53),
+    };
+    (
+        json!({"kind": "lafha", "inputs": inputs, "year": year}),
+        json!({"provision": provision, "exemptAccommodation": shown(rent),
+            "statutoryFoodTotal": shown(statutory), "applicableStatutoryFoodTotal": shown(applicable),
+            "exemptFood": shown(meals), "totalReductions": shown(rent + meals),
+            "taxableValue": shown(taxable), "grossedUp": shown(gross), "fbt": shown(tax),
+            "rfbaStatus": status, "rfba": reportable.to_string()}),
+    )
+}
+
+#[test]
+fn the_lafha_engine_agrees_with_the_oracle_on_every_seeded_case() {
+    if !common::rendered() {
+        return;
+    }
+    let mut rng = Seeded(0x2026_1216_FB70_0007);
+    let (cases, expected): (Vec<Value>, Vec<Value>) =
+        (0..200).map(|_| fbt_lafha_case(&mut rng)).unzip();
     let actual = run_node(FBT_BENEFIT_HARNESS, &cases);
     assert_eq!(actual.len(), cases.len());
     for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {

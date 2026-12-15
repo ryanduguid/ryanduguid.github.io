@@ -566,6 +566,11 @@ const debtWaiverFbt: number = calculate.fbtDebtWaiver({ waived: '5000', fbtYear:
 calculate.fbtDebtWaiver({ waived: '5000', fbtYear: '2026-27', commercialBadDebt: 'no' });
 void debtWaiverFbt;
 void businessSet['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '250', incomeUsePercent: '80', portionDeduction: '200' });
+void businessSet['fbt-lafha'].execute({ method: 'other', allowance: '2000.01' });
+const lafhaFbt: number = calculate.fbtLafha({ method: 'other', allowance: '2000.01' }).fbt;
+void lafhaFbt;
+// @ts-expect-error Money inputs are decimal strings.
+calculate.fbtLafha({ method: 'other', allowance: 2000 });
 void businessSet['fbt-housing'].execute({ method: 'base-year', marketValue: '41600', tenancyDays: 365, employeeContribution: '5200' });
 const housingFbt: number = calculate.fbtHousing({
   method: 'base-year', marketValue: '41600', tenancyDays: '365', contribution: '5200', type: '2',

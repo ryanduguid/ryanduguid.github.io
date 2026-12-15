@@ -65,7 +65,7 @@ Base year with 0 tenancy days is refused because section 26(2)(a) divides by ten
 Indexed year more than 9 years after last base year is refused (paragraph 26(3)(c)) | indexed, prior statutory annual value $15,745.62, NSW, last base year 2017, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: the last base year must be an FBT year ending 31 March 2018 to 2026: after 9 years without a base year, this year is a base year (paragraph 26(3)(c)), so use the base year rule
 Invalid state code under indexed rule is refused with section 28(5) territory mapping | indexed, prior statutory annual value $15,745.62, JBT, last base year 2025, 91 days, recipient’s rent $0.00, Type 2; FBT year ending 31 March 2027 | Refused: choose NSW, VIC, QLD, SA, WA, TAS, NT or ACT for the unit of accommodation: the Jervis Bay Territory is part of NSW, and Christmas Island and the Cocos (Keeling) Islands are part of NT (subsection 28(5))
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -80,6 +80,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/

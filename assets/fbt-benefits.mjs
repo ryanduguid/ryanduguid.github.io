@@ -343,6 +343,19 @@ export function fbtExpensePayment(e) {
 /** Supported FBT years (1 April to 31 March) for FBT debt waiver: 47% FBT rate, Type 1 2.0802, Type 2 1.8868. */
 export const FBT_DEBT_WAIVER_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 
+// s 135P(1): reportable fringe benefits threshold is an individual fringe benefits amount over $2,000.
+const RFBA_THRESHOLD_CENTS = 200000n;
+
+/** Standalone reportable fringe benefits status and amount under FBTAA s 135P (strictly over
+ * $2,000, grossed up at 1 / (1 - FBT rate) in whole dollars with cents dropped).
+ * @param {bigint} taxableCents @param {bigint} fbtRateBps
+ * @returns {{rfbaStatus: 'nil-taxable-value' | 'at-or-below-threshold' | 'reportable', rfba: number}} */
+export function standaloneRfba(taxableCents, fbtRateBps) {
+  if (taxableCents === 0n) return { rfbaStatus: 'nil-taxable-value', rfba: 0 };
+  if (taxableCents <= RFBA_THRESHOLD_CENTS) return { rfbaStatus: 'at-or-below-threshold', rfba: 0 };
+  return { rfbaStatus: 'reportable', rfba: Number((taxableCents * 100n) / (10000n - fbtRateBps)) };
+}
+
 /** Grossed-up taxable value and FBT in dollars from a taxable value in integer cents, using
  * the statutory Type 1 (s 5B(1B)) or Type 2 (s 5B(1C)) exact ratio at `fbtRate`%.
  * @param {bigint} taxableCents @param {string} type @param {string} fbtRate */

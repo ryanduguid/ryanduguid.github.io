@@ -1,0 +1,83 @@
+# FBT living-away-from-home allowance calculator (LAFHA)
+
+Source: https://duguid.com.au/tools/business-calculators/fbt-lafha/
+
+> Calculate taxable value, Type 2 gross-up, FBT and the standalone reportable amount for one living-away-from-home allowance (LAFHA) period.
+
+# FBT living-away-from-home allowance calculator
+
+Calculate taxable value, Type 2 gross-up, FBT and the standalone reportable amount for one living-away-from-home allowance (LAFHA) period.
+
+Published 16 December 2026. Last checked 16 December 2026.
+
+JavaScript runs the calculator; formulas and sources follow below.
+
+One allowance period
+
+FBT year ending 31 March 2027 2026 Which rule applies to this period? Maintaining an Australian home within the first 12 months (s 31) Qualifying fly-in fly-out or drive-in drive-out arrangement (s 31A) Other period, full allowance taxable (s 31B) Total allowance paid (AUD) Accommodation and food reductions Accommodation part of the allowance (AUD) Substantiated accommodation costs (AUD) Food and drink part of the allowance (AUD) Eligible food and drink expenses after checking records (AUD) Usual food costs already deducted when setting the allowance (AUD) Total eligible adult days Total eligible child days
+
+For section 31B, only the year and total allowance count. Otherwise enter the expenses supported by your records. Add the days for each eligible person. Two adults away for 7 days give 14 adult days. Count anyone who turned 12 before 1 April at the start of the FBT year as an adult.
+
+Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Year ending 31 March 2027, allowance $23,640.00, s 31, accommodation $14,000.00, accepted rent $14,000.00, food $9,640.00, accepted food $9,640.00, normal food already deducted $0.00, adult days 280, child days 0. Allowance paid $23,640.00 Exempt accommodation $14,000.00 Statutory food total $1,680.00 Statutory food amount still to deduct $1,680.00 Exempt food $7,960.00 Total reductions $21,960.00 Taxable value $1,680.00 Grossed-up taxable value (Type 2) $3,169.81 FBT at 47% $1,489.81 Standalone reportable amount $0.00 Check the declaration, period and expense records. Combine all reportable benefits for this employee before applying the $2,000 threshold.
+
+## How the FBT living-away-from-home allowance calculator works
+
+The FBT living-away-from-home allowance calculator values one allowance for one period in the FBT year ending 31 March 2026 or 2027. A $23,640 allowance with $14,000 of exempt rent and $7,960 of exempt food leaves $1,680 taxable. Type 2 gross-up gives $3,169.81 and FBT at 47% is $1,489.81.
+
+First confirm the employee lives away from their normal home for work. For section 31, check that the employee or spouse maintains an Australian home available for immediate use, the employee expects to return and the period falls within the first 12 months at that work location. Check the declaration before claiming a reduction. Separate paused periods and exclude days at home from the food calculation.
+
+Section 31A has separate rules for qualifying FIFO and DIDO employees. Check the roster, accommodation near work, return trips on days off, industry practice, commuting distance and declaration. The Australian home and 12-month tests do not apply to this rule. For other periods, section 31B taxes the full allowance. Run each period separately.
+
+## Which LAFHA costs reduce taxable value?
+
+Exempt accommodation is the lower of the accommodation component and substantiated expenses. For food, allow $42 per adult and $21 per child each week for normal costs. Subtract any normal costs already deducted, down to zero. Deduct the balance from the food component, down to zero, then cap the exemption at eligible expenses. Any amount paid for disadvantage stays taxable.
+
+Check food records under section 31G before entering eligible expenses. For one adult in Australia the weekly reasonable amount is $341 in 2025-26 and $353 in 2026-27. These amounts guide record keeping. They do not establish what the employee spent. If costs exceed the applicable amount, obtain evidence for the whole expense. Where records are missing, check example 3 in the relevant ATO determination before using a reduction. The calculator does not decide that case.
+
+## Where does the LAFHA go on the FBT return?
+
+Use item 23G in the FBT return calculator. This cash allowance uses Type 2 gross-up (1.8868 displayed). The calculator uses the full ratio and rounds FBT to cents. It shows the standalone reportable amount in whole dollars for taxable values above $2,000. Combine the employee’s reportable benefits and check exclusions before reporting.
+
+The calculator excludes business travel, reimbursements, employer rebates and caps. For an employee’s usual residence, see the housing fringe benefits calculator.
+
+## Worked example
+
+A living-away-from-home allowance of $23,640.00 with $14,000.00 of exempt accommodation and $7,960.00 of exempt food leaves $1,680.00 taxable. The Type 2 grossed-up value is $3,169.81 and FBT is $1,489.81. The calculator above opens on this case.
+
+## Boundary cases
+
+Sources & method
+
+The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
+
+Boundary cases: FBT living-away-from-home allowance calculator
+
+Case | Inputs | Result
+First 40 weeks at a work location | maintains-home, year ending 31 March 2027, allowance $23,640.00, accommodation $14,000.00, eligible rent $14,000.00, food $9,640.00, eligible food $9,640.00, usual costs deducted $0.00, adult days 280, child days 0 | exempt accommodation $14,000.00, statutory food total $1,680.00, statutory food still to deduct $1,680.00, exempt food $7,960.00, total reductions $21,960.00, taxable value $1,680.00, grossed-up taxable value $3,169.81, FBT $1,489.81, standalone RFBA $0.00
+Last 12 weeks after the 12-month limit | other, year ending 31 March 2026, allowance $7,092.00 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $7,092.00, grossed-up taxable value $13,381.13, FBT $6,289.13, standalone RFBA $13,381.00
+Usual food costs already deducted | maintains-home, year ending 31 March 2026, allowance $933.00, accommodation $700.00, eligible rent $700.00, food $233.00, eligible food $233.00, usual costs deducted $42.00, adult days 7, child days 0 | exempt accommodation $700.00, statutory food total $42.00, statutory food still to deduct $0.00, exempt food $233.00, total reductions $933.00, taxable value $0.00, grossed-up taxable value $0.00, FBT $0.00, standalone RFBA $0.00
+Food costs below the component and a separate disadvantage payment | maintains-home, year ending 31 March 2026, allowance $900.00, accommodation $500.00, eligible rent $500.00, food $320.00, eligible food $260.00, usual costs deducted $0.00, adult days 7, child days 0 | exempt accommodation $500.00, statutory food total $42.00, statutory food still to deduct $42.00, exempt food $260.00, total reductions $760.00, taxable value $140.00, grossed-up taxable value $264.15, FBT $124.15, standalone RFBA $0.00
+Only $233 of eligible food costs | maintains-home, year ending 31 March 2026, allowance $730.00, accommodation $350.00, eligible rent $350.00, food $300.00, eligible food $233.00, usual costs deducted $0.00, adult days 7, child days 0 | exempt accommodation $350.00, statutory food total $42.00, statutory food still to deduct $42.00, exempt food $233.00, total reductions $583.00, taxable value $147.00, grossed-up taxable value $277.36, FBT $130.36, standalone RFBA $0.00
+Shared rent and 5 days for one adult and 2 children | maintains-home, year ending 31 March 2027, allowance $750.00, accommodation $450.00, eligible rent $225.00, food $300.00, eligible food $300.00, usual costs deducted $0.00, adult days 5, child days 10 | exempt accommodation $225.00, statutory food total $60.00, statutory food still to deduct $60.00, exempt food $240.00, total reductions $465.00, taxable value $285.00, grossed-up taxable value $537.74, FBT $252.74, standalone RFBA $0.00
+52 weeks of qualifying fly-in fly-out work | fly-in-fly-out, year ending 31 March 2027, allowance $39,156.00, accommodation $20,800.00, eligible rent $20,800.00, food $18,356.00, eligible food $18,356.00, usual costs deducted $0.00, adult days 364, child days 0 | exempt accommodation $20,800.00, statutory food total $2,184.00, statutory food still to deduct $2,184.00, exempt food $16,172.00, total reductions $36,972.00, taxable value $2,184.00, grossed-up taxable value $4,120.75, FBT $1,936.75, standalone RFBA $4,120.00
+Standalone taxable value equals the reporting threshold | other, year ending 31 March 2027, allowance $2,000.00 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $2,000.00, grossed-up taxable value $3,773.58, FBT $1,773.58, standalone RFBA $0.00
+One cent above the reporting threshold | other, year ending 31 March 2027, allowance $2,000.01 | exempt accommodation $0.00, statutory food total $0.00, statutory food still to deduct $0.00, exempt food $0.00, total reductions $0.00, taxable value $2,000.01, grossed-up taxable value $3,773.60, FBT $1,773.59, standalone RFBA $3,773.00
+
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+
+## Related
+
+- FBT rate and gross-up rates
+- FBT return calculator
+- FBT housing fringe benefits calculator
+
+Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
+
+## Links
+
+- FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
+- housing fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-housing/
+- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
+- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/

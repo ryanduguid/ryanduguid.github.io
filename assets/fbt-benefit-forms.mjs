@@ -1,10 +1,12 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// The FBT car parking, debt waiver, housing, loan, meal entertainment, property, expense payment and residual forms: each reads its fields, runs its
+// The FBT car parking, debt waiver, housing, LAFHA, loan, meal entertainment, property, expense payment and residual forms: each reads its fields, runs its
 // engine from assets/fbt-benefits.mjs or assets/fbt-housing.mjs and returns the rows assets/accounting-pages.mjs renders.
 // The year's rate, threshold and days come from the form's data attributes, which the Node
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
+
+import { lafha } from './fbt-lafha-page.mjs';
 
 const PARKING_METHODS = { station: 'commercial parking station method', market: 'market value method',
   average: 'average cost method', register: '12-week register method', spaces: 'spaces method' };
@@ -429,7 +431,7 @@ function housing(form, calculate, { aud, value, money }) {
  * @param {{aud: Function, value: Function, money: Function}} format the page's helpers */
 export function fbtBenefitResult(form, calculate, format) {
   const result = new Map([['fbt-car-parking', parking], ['fbt-debt-waiver', debtWaiver], ['fbt-housing', housing],
-    ['fbt-loan', loan], ['fbt-meal-entertainment', meal], ['fbt-property', property],
+    ['fbt-lafha', lafha], ['fbt-loan', loan], ['fbt-meal-entertainment', meal], ['fbt-property', property],
     ['fbt-expense-payment', expensePayment], ['fbt-residual', residual]])
     .get(form.dataset.calculator);
   if (!result) throw new Error('Unknown calculator.');

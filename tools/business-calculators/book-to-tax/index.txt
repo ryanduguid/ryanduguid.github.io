@@ -64,7 +64,7 @@ A $20,000 accounting loss with $5,000 of exempt income leaves a $20,000 tax loss
 Net exempt income of $8,000 absorbs $8,000 of the earlier losses before any choice | 2025-26; accounting profit $50,000.00; net exempt income $8,000.00; earlier tax losses $12,000.00; tax losses chosen $4,000.00 | Permanent additions $0.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $50,000.00, excess deductions $0.00, net exempt income left $8,000.00, losses against net exempt income $8,000.00, taxable income $46,000.00, tax loss for the year $0.00, losses carried forward $0.00, temporary difference change $0.00
 Choosing a nil amount leaves every earlier loss to carry forward | 2025-26; accounting profit $40,000.00; Fines (permanent, add) $1,500.00; net exempt income $0.00; earlier tax losses $25,000.00; tax losses chosen $0.00 | Permanent additions $1,500.00, permanent subtractions $0.00, temporary additions $0.00, temporary subtractions $0.00, net income before tax losses $41,500.00, excess deductions $0.00, net exempt income left $0.00, losses against net exempt income $0.00, taxable income $41,500.00, tax loss for the year $0.00, losses carried forward $25,000.00, temporary difference change $0.00
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -77,6 +77,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Deferred tax calculator: https://duguid.com.au/tools/business-calculators/deferred-tax/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/

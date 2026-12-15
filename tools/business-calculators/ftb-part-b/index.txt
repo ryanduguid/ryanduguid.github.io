@@ -76,7 +76,7 @@ Couple grandparent with youngest aged 16 (senior secondary) and energy supplemen
 2025-26 rates on exact limit ($120,007.00), age 5 with energy supplement | 2025-26; youngest FTB child age 5; single, adjusted taxable income $120,007.00; no income support, not grandparent, energy supplement | Part B rate $4,029.60, maximum $4,029.60
 Aged 16 without senior secondary school confirmation: refused | 2026-27; youngest FTB child age 16; single, adjusted taxable income $0.00; no income support, not grandparent | Refused: not computed: the worksheet covers only the stated case; not stated: the youngest FTB child, aged 16 or over, is a senior secondary school child (clause 29(3))
 
-One of the 109 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -89,6 +89,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
-- 109 business calculators: https://duguid.com.au/tools/business-calculators/
+- 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Rent assistance calculator: https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/

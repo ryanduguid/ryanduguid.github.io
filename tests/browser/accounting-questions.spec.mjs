@@ -825,6 +825,33 @@ test('FBT residual works all 11 regression cases including s 58P, s 62, period r
   await expect(out).toContainText('airline transport (paragraphs 48(ab) and 49(ab))');
 });
 
+test('LAFHA checks the allowance and switches to the full value offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'fbt-lafha');
+  const submit = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const out = form.locator('output');
+  await submit();
+  await expect(out).toContainText('Exempt food: $7,960.00.');
+  await expect(out).toContainText('Taxable value: $1,680.00.');
+  await expect(out).toContainText('FBT at 47%: $1,489.81.');
+  await form.getByLabel('Qualifying fly-in fly-out').check();
+  await form.getByLabel('Total eligible adult days').fill('7');
+  await submit();
+  await expect(out).toContainText('Taxable value: $42.00.');
+  await form.getByLabel('Total allowance paid (AUD)').fill('2000.01');
+  await submit();
+  await expect(form).toContainText('components together cannot exceed');
+  const days = form.getByLabel('Total eligible adult days');
+  await days.fill('1.5');
+  await form.getByLabel('Other period, full allowance taxable').check();
+  await expect(days).toBeDisabled();
+  await submit();
+  await expect(out).toContainText('Standalone reportable amount: $3,773.00.');
+  await expect(out).not.toContainText('Exempt food');
+  await form.getByLabel('Maintaining an Australian home').check();
+  await expect(days).toBeEnabled();
+  await expect(days).toHaveValue('1.5');
+});
+
 test('FBT housing works base year, indexed, accommodation business, outside Australia, remote area s 58ZC and refusals offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-housing');
   const submit = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
@@ -2139,7 +2166,7 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-housing', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-housing', 'fbt-lafha', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',

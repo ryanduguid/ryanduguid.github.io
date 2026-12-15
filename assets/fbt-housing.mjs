@@ -9,7 +9,7 @@
 // rounding statutory annual value and gross taxable value half up to the cent.
 
 import { number, ratioCents } from './money.mjs';
-import { fbtGrossUp } from './fbt-benefits.mjs';
+import { fbtGrossUp, standaloneRfba } from './fbt-benefits.mjs';
 
 /** Valid state and territory codes for FBTAA s 28 housing indexation (s 28(5) deems Jervis Bay
  * Territory part of NSW, and Christmas Island and the Cocos (Keeling) Islands part of NT). */
@@ -41,9 +41,6 @@ export const FBT_HOUSING_YEAR = {
   rfbaThreshold: '2000',
   indexation: FBT_HOUSING_INDEXATION[2027],
 };
-
-// s 135P(1): reportable fringe benefits threshold is an individual fringe benefits amount over $2,000.
-const RFBA_THRESHOLD_CENTS = 200000n;
 
 /**
  * @typedef {'base-year' | 'indexed' | 'accommodation-business' | 'outside-australia' | 'remote-area-exempt'} HousingMethod
@@ -138,16 +135,6 @@ function housingGross(h, ended, daysNum, days, indexation) {
   return housingIndexed(h, ended, daysNum, days, indexation);
 }
 
-/** Standalone reportable fringe benefits status and amount under FBTAA s 135P (strictly over
- * $2,000, grossed up at 1 / (1 - FBT rate) in whole dollars with cents dropped).
- * @param {bigint} taxableCents @param {bigint} fbtRateBps
- * @returns {{rfbaStatus: HousingRfbaStatus, rfba: number}} */
-function housingRfba(taxableCents, fbtRateBps) {
-  if (taxableCents === 0n) return { rfbaStatus: 'nil-taxable-value', rfba: 0 };
-  if (taxableCents <= RFBA_THRESHOLD_CENTS) return { rfbaStatus: 'at-or-below-threshold', rfba: 0 };
-  return { rfbaStatus: 'reportable', rfba: Number((taxableCents * 100n) / (10000n - fbtRateBps)) };
-}
-
 /** Taxable value, grossed-up value, FBT and standalone reportable fringe benefits amount for one
  * housing fringe benefit under FBTAA 1986 Division 6 (ss 25-28) and s 58ZC.
  * @param {FbtHousing} h @param {FbtHousingYear} year @returns {FbtHousingValue} */
@@ -186,6 +173,6 @@ export function fbtHousing(h, year) {
     taxableValue: Number(taxableCents) / 100,
     grossedUp,
     fbt,
-    ...housingRfba(taxableCents, b),
+    ...standaloneRfba(taxableCents, b),
   };
 }

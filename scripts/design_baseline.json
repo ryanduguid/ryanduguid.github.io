@@ -12,7 +12,7 @@
   },
   "json_ld": {
     "about/index.html": [
-      "06ffd9c44296c7d27c837a3b355c7a0de96b8ba554f7ed719115be221cc6ac95"
+      "34db0f786a8e2594ba2c75bdba2532295de4b0d82ca6f01f86baae666feabfb4"
     ],
     "canary/index.html": [
       "82d37a3fdd2ab6bf2be6f219bf293144e039c995a32373b630bf56e92fd32b8a"
@@ -42,7 +42,7 @@
       "3b381a2b998f7f554d97439fe3d21f7892562289f4d10589b0fd7fed085559b6"
     ],
     "index.html": [
-      "d1406a020f9c258bee8262784a6e10b301d120560049879c4c2a306f177650db"
+      "ed318049ebe8f339d77da50b2b81add99873d6b3c8d8647614798e2ceed6c7ab"
     ],
     "licence/index.html": [
       "a9ed4143a3bae1350fa384ce68cb3494c112d8bf8d4675fd3a584128b3a760fb"
@@ -241,6 +241,9 @@
     ],
     "tools/business-calculators/fbt-housing/index.html": [
       "046fa6f1866b8adbe2b2ac08a4220fdc9532281ee00e028a4848b593ddc06686"
+    ],
+    "tools/business-calculators/fbt-lafha/index.html": [
+      "b072c44f6664b178daffd21c366fa6cec6f55d3926e436dc98276651b42c0755"
     ],
     "tools/business-calculators/fbt-loan/index.html": [
       "90c6f1648abfda2d60997446eca592f7f68fd694250dce64890ed6fdf8bf1518"
@@ -623,7 +626,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "65665d0b0a3ce41c2f0c3565cb103e76b057107dcb3db92bdb6535dc667c2c49"
+    "sitemap.xml": "2747755f5103686edb03786f7c41860a65a074363e8258f90354ac6448d833cc"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -693,7 +696,7 @@
     "rates/super-guarantee/index.html": "62906ac078c232726529b62e2fb7ebf66bd672fd06eb7be1d91680135b7944b5"
   },
   "protected_text": {
-    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7877,
+    "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 7878,
     "Nothing here is accounting, tax, legal or financial advice. The tools are review aids for a qualified professional, not compliance determinations.": 1,
     "This site does not offer tax or BAS agent services or take requests for tax advice or lodgement.": 1
   }
