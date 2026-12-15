@@ -351,6 +351,22 @@ fn a_tag_is_recorded_once_and_published_ids_survive() {
 }
 
 #[test]
+fn a_release_without_a_display_name_leaves_the_changelog_and_feed_intact() {
+    let (base, refreshed) = refreshed();
+    let root = base.path();
+    let data = object(&refreshed.path().join(PATH));
+    let mut tools = object(&root.join(TOOL_DATA));
+    tools["ozzit"]["name"] = Value::from("");
+    let read = |file: &str| std::fs::read(root.join(file)).unwrap();
+    let html = read("changelog/index.html");
+    let feed = read("feed.xml");
+    let err = apply_tool_releases(root, &tools, &data).unwrap_err();
+    assert_eq!(err, "ozzit: missing tool name");
+    assert_eq!(read("changelog/index.html"), html);
+    assert_eq!(read("feed.xml"), feed);
+}
+
+#[test]
 fn new_rows_use_release_dates_and_escape_the_display_name() {
     let root = site();
     let mut tools = object(&root.path().join(TOOL_DATA));
