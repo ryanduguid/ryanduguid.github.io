@@ -786,7 +786,7 @@ test('FBT residual works all 11 regression cases including s 58P, s 62, period r
   await form.getByLabel('Valuation amount').fill('200');
   await submit();
   await expect(out).toContainText('Taxable value: $150.00.');
-  await expect(out).toContainText('Not available (in-house residual benefit, s 58P(1)(a))');
+  await expect(out).toContainText('Not available (in-house residual benefit, s 58P(1)(c))');
   // Case 11: Type 1 vs Type 2 on $1,000 external.
   await form.getByLabel('External, other: notional value').check();
   await form.getByLabel('Valuation amount').fill('1000');

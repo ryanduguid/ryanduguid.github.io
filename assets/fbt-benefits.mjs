@@ -14,9 +14,9 @@
 
 import { number, ratioCents, ratioPercent } from './money.mjs';
 
-/** A decimal string of AUD to cents, from 0 to `max` dollars.
- * @param {string} value @param {number} [max] */
-const money = (value, max = 1e9) => BigInt(Math.round(number(value, { max, money: true }) * 100));
+/** A decimal string of AUD to cents, from `min` to `max` dollars.
+ * @param {string} value @param {number} [max] @param {number} [min] */
+const money = (value, max = 1e9, min = 0) => BigInt(Math.round(number(value, { min, max, money: true }) * 100));
 /** A percentage with up to 2 decimal places, in hundredths of 1%.
  * @param {string} value @param {number} [min] */
 const hundredths = (value, min = 0) => BigInt(Math.round(number(value, { min, max: 100 }) * 100));
@@ -372,7 +372,7 @@ export function fbtGrossUp(taxableCents, type, fbtRate) {
 export function fbtDebtWaiver(d) {
   if (!FBT_DEBT_WAIVER_YEARS.includes(d.fbtYear)) throw new Error('Choose a supported FBT year from 2017-18 to 2026-27.');
   if (typeof d.commercialBadDebt !== 'boolean') throw new Error('Say whether the debt was written off solely as a commercial bad debt.');
-  const waived = BigInt(Math.round(number(d.waived, { min: 0.01, max: 1e9, money: true }) * 100));
+  const waived = money(d.waived, 1e9, 0.01);
   const { grossedUp, fbt } = fbtGrossUp(waived, '2', '47');
   if (d.commercialBadDebt) return { fringeBenefit: false, taxableValue: 0, grossedUp: 0, fbt: 0 };
   return { fringeBenefit: true, taxableValue: dollars(waived), grossedUp, fbt };
@@ -409,22 +409,26 @@ export const RESIDUAL_METHODS = [
 ];
 
 /** Division 12 (ss 48-51) valuation rules: in-house (ss 48, 49) and external (ss 50, 51).
- * @type {Map<string, {inHouse: boolean, salaryPackaged: boolean, nonPeriod: string, period: string, value: (cents: bigint) => bigint}>} */
-const RESIDUAL_VALUATION_RULES = new Map([
-  ['in-house-public-price', { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(a)', period: 's 49(a)', value: quarters }],
-  ['in-house-notional', { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(b)', period: 's 49(b)', value: quarters }],
-  ['in-house-salary-packaging', { inHouse: true, salaryPackaged: true, nonPeriod: 's 48(aa)', period: 's 49(aa)', value: (c) => c }],
-  ['external-cost-price', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(a)', period: 's 51(a)', value: (c) => c }],
-  ['external-expenditure', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(b)', period: 's 51(b)', value: (c) => c }],
-  ['external-notional', { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(c)', period: 's 51(c)', value: (c) => c }],
-]);
+ * @type {Record<string, {inHouse: boolean, salaryPackaged: boolean, nonPeriod: string, period: string, value: (cents: bigint) => bigint}>} */
+const RESIDUAL_VALUATION_RULES = {
+  'in-house-public-price': { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(a)', period: 's 49(a)', value: quarters },
+  'in-house-notional': { inHouse: true, salaryPackaged: false, nonPeriod: 's 48(b)', period: 's 49(b)', value: quarters },
+  'in-house-salary-packaging': { inHouse: true, salaryPackaged: true, nonPeriod: 's 48(aa)', period: 's 49(aa)', value: (c) => c },
+  'external-cost-price': { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(a)', period: 's 51(a)', value: (c) => c },
+  'external-expenditure': { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(b)', period: 's 51(b)', value: (c) => c },
+  'external-notional': { inHouse: false, salaryPackaged: false, nonPeriod: 's 50(c)', period: 's 51(c)', value: (c) => c },
+};
 
 /** Parses an ISO YYYY-MM-DD calendar date and identifies the FBT year (ending 31 March) it belongs to.
  * @param {unknown} text @param {string} label */
 function isoDate(text, label) {
+  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    throw new Error(`Enter the ${label} as a calendar date.`);
+  }
   const date = new Date(`${text}T00:00:00Z`);
-  if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text) || !Number.isFinite(date.getTime())
-    || date.toISOString().slice(0, 10) !== text) throw new Error(`Enter the ${label} as a calendar date.`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== text) {
+    throw new Error(`Enter the ${label} as a calendar date.`);
+  }
   const yr = Number(text.slice(0, 4));
   const mo = Number(text.slice(5, 7));
   return { iso: text, ms: date.getTime(), fbtEnded: mo >= 4 ? yr + 1 : yr };
@@ -437,9 +441,10 @@ function residualPeriodDays(startText, endText, ended) {
   const end = isoDate(endText, 'period end date');
   if (start.iso > end.iso) throw new Error('The period start date must be on or before the period end date.');
   if (start.fbtEnded !== end.fbtEnded) {
-    throw new Error(`This period crosses 31 March (section 46): a period residual benefit extending across two FBT years `
-      + `is treated as a separate benefit for each FBT year, with billing-period allocation under subsection 46(2) `
-      + `where applicable. Enter the portion wholly within 1 April ${ended - 1} to 31 March ${ended} rather than annualising.`);
+    throw new Error(`This period crosses 31 March (section 46): a period residual benefit extending across 2 FBT years `
+      + `is treated as a separate benefit for each FBT year, with each billing period treated as a separate benefit `
+      + `provided when payment is due and payable under subsection 46(2) where applicable. Enter the portion wholly `
+      + `within 1 April ${ended - 1} to 31 March ${ended} rather than annualising.`);
   }
   if (start.fbtEnded !== ended) {
     throw new Error(`The benefit period must fall wholly within the FBT year 1 April ${ended - 1} to 31 March ${ended} (section 46).`);
@@ -448,7 +453,7 @@ function residualPeriodDays(startText, endText, ended) {
 }
 
 /** Section 58P minor benefits status: strictly < $300 for external benefits only (never exempt automatically);
- * in-house residual benefits are excluded under paragraph 58P(1)(a).
+ * in-house residual benefits are excluded under paragraph 58P(1)(c).
  * @param {boolean} inHouse @param {bigint} taxableCents @returns {MinorBenefitStatus} */
 function residualMinorStatus(inHouse, taxableCents) {
   if (inHouse) return 'excluded-in-house';
@@ -462,7 +467,7 @@ function residualMinorStatus(inHouse, taxableCents) {
  * 75% fallback notional value and 100% salary-packaged notional value, and external non-period (s 50)
  * and period (s 51) rules. Explicitly refuses airline transport and specialist concessions (ss 48(ab), 49(ab))
  * and period spans crossing 31 March (s 46). Flags external benefits strictly under $300 for s 58P review
- * without exempting automatically, excludes in-house benefits from s 58P (s 58P(1)(a)), applies an independently
+ * without exempting automatically, excludes in-house benefits from s 58P (s 58P(1)(c)), applies an independently
  * confirmed remaining s 62 balance up to $1,000 for eligible in-house benefits outside salary packaging only
  * (s 62(2)), and leaves the s 52 otherwise deductible rule and ss 47/47A exemptions outside scope.
  * @param {FbtResidual} b @param {FbtResidualYear} year @returns {FbtResidualValue} */
@@ -471,14 +476,14 @@ export function fbtResidual(b, year) {
     throw new Error('This calculator does not value airline transport (paragraphs 48(ab) and 49(ab)) or other '
       + 'specialist residual valuation concessions: value the benefit separately under its specific provision.');
   }
-  const rule = RESIDUAL_VALUATION_RULES.get(b.method);
-  if (!rule) throw new Error('Choose a valuation rule.');
+  if (!Object.hasOwn(RESIDUAL_VALUATION_RULES, b.method)) throw new Error('Choose a valuation rule.');
+  const rule = RESIDUAL_VALUATION_RULES[b.method];
   if (!['non-period', 'period'].includes(b.periodType)) {
     throw new Error('Choose whether the benefit is a non-period or period residual benefit.');
   }
   const ended = number(year.ended, { min: 2000, max: 2100, integer: true });
   const periodDays = b.periodType === 'period' ? residualPeriodDays(b.periodStart, b.periodEnd, ended) : undefined;
-  const baseCents = BigInt(Math.round(number(b.amount, { min: 0.01, max: 1e9, money: true }) * 100));
+  const baseCents = money(b.amount, 1e9, 0.01);
   const contributionCents = money(b.contribution);
   const availableCents = money(b.available, 1000);
   const grossCents = rule.value(baseCents);

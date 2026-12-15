@@ -252,12 +252,12 @@ export function fbtResidualTool(kit, fbtResidual) {
       + 'year ending 31 March 2027 under Division 12 (sections 45 to 52) of the Fringe Benefits Tax Assessment Act 1986 '
       + '(Compilation No. 97, C2026C00332, 1 July 2026): in-house non-period (s 48) and period (s 49) rules distinguishing '
       + '75% lowest public price, 75% fallback notional value and 100% salary-packaged notional value, and external '
-      + 'non-period (s 50) and period (s 51) rules. Uses 47% FBT rate and exact statutory Type 1 (2.0802, s 5B(1B), where '
-      + 'the employer or provider is entitled to GST credits for providing the benefit, not merely GST on an invoice) or '
-      + 'Type 2 (1.8868, s 5B(1C)) gross-up. Explicitly refuses airline transport and specialist concessions '
-      + '("specialist-airline-transport", ss 48(ab) and 49(ab)) and period spans crossing 31 March (s 46). Flags external '
-      + 'benefits strictly under $300 for s 58P minor benefits review without exempting automatically, marks in-house benefits as '
-      + 'ineligible for s 58P (s 58P(1)(a)), applies an optional remaining annual s 62 balance up to $1,000 for eligible '
+      + 'non-period (s 50) and period (s 51) rules. Uses 47% FBT rate and exact statutory Type 1 (s 5B(1B), published as '
+      + '2.0802, where the employer or provider is entitled to GST credits for providing the benefit, not merely GST on an '
+      + 'invoice) or Type 2 (s 5B(1C), published as 1.8868) gross-up. Explicitly refuses airline transport and specialist '
+      + 'concessions ("specialist-airline-transport", ss 48(ab) and 49(ab)) and period spans crossing 31 March (s 46). Flags '
+      + 'external benefits strictly under $300 for s 58P minor benefits review without exempting automatically, marks '
+      + 'in-house benefits as ineligible for s 58P (s 58P(1)(c)), applies an optional remaining annual s 62 balance up to '
       + 'non-salary-packaged in-house benefits only (default "0"; refused for external and salary-packaged benefits under '
       + 's 62(2)), and excludes the s 52 otherwise deductible rule and ss 47 and 47A exemptions.',
     inputSchema: record({

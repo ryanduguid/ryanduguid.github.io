@@ -268,7 +268,7 @@ const RESIDUAL_LABELS = new Map([
 ]);
 
 const MINOR_BENEFIT_LABELS = new Map([
-  ['excluded-in-house', 'Not available (in-house residual benefit, s 58P(1)(a))'],
+  ['excluded-in-house', 'Not available (in-house residual benefit, s 58P(1)(c))'],
   ['review-required', 'Review required (under $300; not automatically exempt)'],
   ['above-threshold', 'Not available ($300 or more, s 58P(1)(e))'],
   ['nil-taxable-value', 'Not needed (nil taxable value)'],
@@ -281,7 +281,7 @@ function residualNote(r) {
       + 'infrequency, regularity, associated benefits and surrounding circumstances under paragraph 58P(1)(f) and TR 2007/12');
   } else if (r.minorBenefitStatus === 'excluded-in-house') {
     parts.push('In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless '
-      + 'of value (paragraph 58P(1)(a))');
+      + 'of value (paragraph 58P(1)(c))');
   } else if (r.minorBenefitStatus === 'above-threshold') {
     parts.push('A benefit with a notional taxable value of $300 or more fails the section 58P(1)(e) minor benefits threshold');
   }

@@ -3105,7 +3105,7 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
   assert.equal(c1.rows[8][1], '$1352.14');
   assert.equal(c1.rows[9][1], '$635.51');
   assert.equal(c1.principal, 9);
-  assert.match(c1.note, /paragraph 58P\(1\)\(a\)/);
+  assert.match(c1.note, /paragraph 58P\(1\)\(c\)/);
   assert.match(c1.note, /section 52 otherwise deductible rule/);
 
   // Case 2 & Case 8: Salary-packaged in-house notional value $1,000, contribution $100 -> $900 (100%, no 75%, no s 62 even with available=1000).
@@ -3144,7 +3144,26 @@ test('FBT residual engine and form cover all 11 regression cases, period rules a
   // Case 7: In-house benefit under $300 -> explicitly no s 58P exemption.
   const c7 = run({ method: 'in-house-public-price', amount: '200', contribution: '0' });
   assert.equal(c7.rows[6][1], '$150.00');
-  assert.equal(c7.rows[7][1], 'Not available (in-house residual benefit, s 58P(1)(a))');
+  assert.equal(c7.rows[7][1], 'Not available (in-house residual benefit, s 58P(1)(c))');
+
+  // Section 62 clamp: available > valueAfterContribution clamps taxableValue to $0.00.
+  const s62Clamp = calculations.fbtResidual({ method: 'in-house-public-price', periodType: 'non-period',
+    amount: '400', contribution: '0', available: '1000', type: '1' }, year);
+  assert.deepEqual([s62Clamp.gross, s62Clamp.valueAfterContribution, s62Clamp.inHouseReduction, s62Clamp.taxableValue,
+    s62Clamp.grossedUp, s62Clamp.fbt], [300, 300, 300, 0, 0, 0]);
+
+  // Verify remaining 5 statutory provision labels across non-period and period branches.
+  for (const [method, periodType, expectedProvision] of [
+    ['in-house-notional', 'non-period', 's 48(b)'],
+    ['in-house-public-price', 'period', 's 49(a)'],
+    ['in-house-salary-packaging', 'period', 's 49(aa)'],
+    ['external-cost-price', 'period', 's 51(a)'],
+    ['external-expenditure', 'period', 's 51(b)'],
+  ]) {
+    const res = calculations.fbtResidual({ method, periodType, amount: '1000', contribution: '0', available: '0',
+      type: '1', ...(periodType === 'period' ? { periodStart: '2026-07-01', periodEnd: '2026-09-30' } : {}) }, year);
+    assert.equal(res.provision, expectedProvision, `${method}/${periodType}`);
+  }
 
   // Valid in-year period benefits: multi-day (92 days) and single-day (1 day, month <= 3).
   const pMulti = run({ method: 'in-house-notional', 'period-type': 'period', 'period-start': '2026-07-01',
