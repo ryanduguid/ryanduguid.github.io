@@ -160,6 +160,13 @@ fbt-property:
     url: /tools/business-calculators/fbt-expense-payment/
   - label: Meal entertainment calculator
     url: /tools/business-calculators/fbt-meal-entertainment/
+fbt-residual:
+  - label: FBT rate and gross-up rates
+    url: /rates/fbt-rate/
+  - label: FBT return calculator
+    url: /tools/business-calculators/fbt-return/
+  - label: FBT property calculator
+    url: /tools/business-calculators/fbt-property/
 vehicle-class:
   - label: Car limit for depreciation
     url: /rates/car-limit/

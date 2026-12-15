@@ -8,9 +8,9 @@ Source: https://duguid.com.au/tools/business-calculators/
 
 See the formula, assumptions and source. Calculator inputs stay in your browser.
 
-Search 107 calculators
+Search 108 calculators
 
-Showing all 107 calculators.
+Showing all 108 calculators.
 
 Browse 12 categories
 
@@ -48,6 +48,7 @@ Published 11 September 2026. Last checked 15 December 2026, the newest of the ca
 - Meal entertainment calculator Taxable value of meal entertainment fringe benefits by the 50/50 split or 12-week register method, for the FBT year ending 31 March 2027.
 - FBT return calculator One employer’s FBT return from its benefits’ taxable values: the gross-up at items 14 to 16, item 23, reportable fringe benefits amounts, the rebate or caps of a not-for-profit employer, and a quarter’s FBT instalment.
 - FBT property calculator Taxable value of a property fringe benefit by the in-house or external rules, with the otherwise deductible rule and the $1,000 in-house reduction, for the FBT year ending 31 March 2027.
+- FBT residual fringe benefits calculator Taxable value, Type 1 or Type 2 gross-up and 47% FBT on an in-house or external residual fringe benefit under Division 12 (sections 45 to 52), with section 58P under $300 review and section 62 $1,000 in-house reduction.
 - Vehicle classifier Whether a vehicle is a car, and what follows for the car limit, the GST credit, luxury car tax, FBT and records.
 
 ## Division 7A, professional firms and GIC
@@ -204,6 +205,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/
+- FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/
 - Vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Check this year’s Division 7A minimum repayment: https://duguid.com.au/tools/business-calculators/div7a/
 - Score a profit allocation’s risk zone: https://duguid.com.au/tools/business-calculators/pcg-2021-4/

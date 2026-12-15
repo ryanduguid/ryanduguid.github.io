@@ -740,6 +740,77 @@ test('FBT debt waiver works Type 2 gross-up across years and genuine commercial 
   await expect(form.locator('output')).toContainText('No debt waiver fringe benefit arises');
 });
 
+test('FBT residual works all 11 regression cases including s 58P, s 62, period refusal and specialist refusal offline', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'fbt-residual');
+  const submit = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const out = form.locator('output');
+  // Case 1: Opening example (in-house public price $1,000, contribution $100, Type 1 -> $650 taxable, $1,352.14 grossed-up, $635.51 FBT).
+  await submit();
+  await expect(out).toContainText('Statutory valuation rule: s 48(a).');
+  await expect(out).toContainText('Taxable value: $650.00.');
+  await expect(out).toContainText('Grossed-up taxable value (Type 1): $1,352.14.');
+  await expect(out).toContainText('FBT at 47%: $635.51.');
+  // Case 2 & Case 8: Salary-packaged in-house notional $1,000, contribution $100, s 62 box $1,000 -> $900 taxable (100%, no s 62).
+  await form.getByLabel('In-house under salary packaging').check();
+  await form.getByLabel('Eligible in-house rules outside salary packaging only').fill('1000');
+  await submit();
+  await expect(out).toContainText('Taxable value: $900.00.');
+  await expect(out).toContainText('Not available (salary-packaged, s 62(2))');
+  // Case 3: External arm's-length cost $1,000, contribution $100 -> $900.
+  await form.getByLabel('External, purchased at arm’s length').check();
+  await form.getByLabel('Eligible in-house rules outside salary packaging only').fill('0');
+  await submit();
+  await expect(out).toContainText('Statutory valuation rule: s 50(a).');
+  await expect(out).toContainText('Taxable value: $900.00.');
+  // Case 4: Contributions exceed valuation -> $0 taxable value.
+  await form.getByLabel('External, third-party provider').check();
+  await form.getByLabel('Valuation amount').fill('500');
+  await form.getByLabel('Employee contribution').fill('600');
+  await form.getByLabel('No: Type 2 gross-up').check();
+  await submit();
+  await expect(out).toContainText('Taxable value: $0.00.');
+  await expect(out).toContainText('FBT at 47%: $0.00.');
+  // Case 5: External $299.99 -> s 58P review required (NOT auto-exempt).
+  await form.getByLabel('External, purchased at arm’s length').check();
+  await form.getByLabel('Valuation amount').fill('299.99');
+  await form.getByLabel('Employee contribution').fill('0');
+  await submit();
+  await expect(out).toContainText('Taxable value: $299.99.');
+  await expect(out).toContainText('Review required (under $300; not automatically exempt)');
+  // Case 6: External $300.00 -> fails s 58P threshold.
+  await form.getByLabel('Valuation amount').fill('300');
+  await submit();
+  await expect(out).toContainText('Not available ($300 or more, s 58P(1)(e))');
+  // Case 7: In-house under $300 -> explicitly no s 58P exemption.
+  await form.getByLabel('In-house, identical benefit provided to the public').check();
+  await form.getByLabel('Valuation amount').fill('200');
+  await submit();
+  await expect(out).toContainText('Taxable value: $150.00.');
+  await expect(out).toContainText('Not available (in-house residual benefit, s 58P(1)(c))');
+  // Case 11: Type 1 vs Type 2 on $1,000 external.
+  await form.getByLabel('External, other: notional value').check();
+  await form.getByLabel('Valuation amount').fill('1000');
+  await form.getByLabel('Yes: Type 1 gross-up').check();
+  await submit();
+  await expect(out).toContainText('Grossed-up taxable value (Type 1): $2,080.22.');
+  await expect(out).toContainText('FBT at 47%: $977.70.');
+  await form.getByLabel('No: Type 2 gross-up').check();
+  await submit();
+  await expect(out).toContainText('Grossed-up taxable value (Type 2): $1,886.79.');
+  await expect(out).toContainText('FBT at 47%: $886.79.');
+  // Case 9: Period crossing 31 March -> explicit refusal.
+  await form.getByLabel('Period residual benefit wholly within').check();
+  await form.getByLabel('Period benefits only: start date').fill('2027-01-01');
+  await form.getByLabel('Period benefits only: end date').fill('2027-06-30');
+  await submit();
+  await expect(out).toContainText('This period crosses 31 March (section 46)');
+  // Case 10: Specialist airline transport -> explicit refusal.
+  await form.getByLabel('Non-period residual benefit').check();
+  await form.getByLabel('Airline transport or other specialist valuation concession').check();
+  await submit();
+  await expect(out).toContainText('airline transport (paragraphs 48(ab) and 49(ab))');
+});
+
 test('FBT expense payment refuses the otherwise deductible rule in-house, then works the guide’s petroleum offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-expense-payment');
   await form.getByLabel('In-house goods the seller bought for its business').check();
@@ -2014,7 +2085,7 @@ test('first home owner grant page works its example, a northern WA home and a re
 // Each calculator opens on a fictional example, its first boundary case, already worked.
 const CALCULATORS = ['gst', 'business-use', 'margin', 'break-even', 'hourly', 'fixed-fee', 'variance', 'loan', 'hire-purchase', 'div7a',
   'fbt-car', 'vehicle-class', 'pcg-2021-4', 'pcg-2021-4-allocation', 'gic-payment-plan', 'staff', 'cash', 'objection-deadline', 'payg-instalments',
-  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-expense-payment',
+  'termination-payment', 'age-pension', 'jobseeker-payment', 'ftb-part-b', 'transfer-duty', 'first-home-owner-grant', 'help-to-buy', 'home-guarantee', 'land-tax', 'fbt-car-parking', 'fbt-debt-waiver', 'fbt-loan', 'fbt-meal-entertainment', 'fbt-property', 'fbt-residual', 'fbt-expense-payment',
   'div7a-schedule', 'division-296', 'payroll-tax', 'payroll-tax-group', 'payroll-tax-monthly', 'payroll-tax-reconcile', 'psi-determination', 'cgt-concessions',
   'franking-account', 'company-tax', 'salary-dividend', 'foreign-surcharge', 'business-days', 'sgc-payday', 'cgt', 'long-service-leave', 'unused-leave', 'borrowing-expenses',
   'workers-compensation', 'fuel-tax-credits', 'luxury-car-tax', 'super-benefit-tax', 'lease', 'gst-margin-scheme', 'wine-equalisation-tax', 'tourist-refund', 'consolidation-eliminations', 'thin-capitalisation', 'debt-forgiveness', 'book-to-tax', 'asic-fees', 'depreciation-pools', 'ato-penalties-interest', 'rental-property', 'rd-tax-offset', 'casual-overtime', 'contractor-employee',
