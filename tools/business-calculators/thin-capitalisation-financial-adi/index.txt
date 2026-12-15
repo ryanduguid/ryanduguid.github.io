@@ -93,7 +93,7 @@ Inward investing ADI (Global Bank): permanent establishment equity plus interest
 Debt deductions with associates of $2 million or less on an ADI: exempt under section 820-35 | 2025-26; minimum capital amount test; an outward investing ADI; whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Deposits $2,000,000.00; debt deductions with associates $2,000,000.00 | Exempt, disallowed $0.00
 Part-year entity: refused | 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); part of the income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00 | Refused: an entity in its class for only part of the income year is tested period by period under ss 820-120, 820-225, 820-330 or 820-420 (or, where s 820-46(2) makes it a general class investor, under Subdivision 820-AA), which this worksheet does not apply
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -101,4 +101,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/

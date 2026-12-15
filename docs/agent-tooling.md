@@ -37,7 +37,7 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `check_small_business_cgt_concessions`, `score_pcg_2021_4_risk`, `calculate_pcg_2021_4_allocation`, `check_psi_rules`,
 `calculate_rental_property`, `calculate_super_benefit_tax`, `calculate_unused_leave_withholding`,
 `calculate_workers_compensation_premium`, `calculate_business_days`, `calculate_division_296_tax`,
-`calculate_fbt_car`, `calculate_fbt_car_parking`, `calculate_fbt_expense_payment`, `calculate_fbt_loan`,
+`calculate_fbt_car`, `calculate_fbt_car_parking`, `calculate_fbt_debt_waiver`, `calculate_fbt_expense_payment`, `calculate_fbt_loan`,
 `calculate_fbt_meal_entertainment`, `calculate_fbt_property`, `calculate_land_tax`,
 `calculate_termination_payment`, `calculate_transfer_duty`,
 `calculate_rd_tax_offset`, `calculate_gst_adjustments`, `calculate_age_pension`, `calculate_jobseeker_payment`, `calculate_help_to_buy`, `calculate_home_guarantee`, `calculate_gst_corrections`, `calculate_gst_food_retailer_sam`, `calculate_deferred_tax`, `calculate_sole_trader_vs_company`, `calculate_trust_streaming`, `calculate_blackhole_expenditure`,
@@ -48,7 +48,7 @@ through the draft [WebMCP](https://webmachinelearning.github.io/webmcp/)
 `calculate_foreign_resident_withholding`, `calculate_partnership_net_income`, `check_trust_loss_tests`,
 `calculate_motor_vehicle_duty`, `calculate_insurance_duty`, `calculate_vic_property_taxes`
 and `calculate_non_resident_withholding`
-on the 106 business calculator pages,
+on the 107 business calculator pages,
 `estimate_income_tax`, `calculate_take_home_pay`, `calculate_study_loan_repayment`, `calculate_sole_trader_set_aside`,
 `calculate_lump_sum_arrears`, `calculate_division_293_tax`, `calculate_income_tests`, `calculate_concessional_catch_up`,
 `calculate_bonus_withholding`, `calculate_salary_packaging`, `calculate_novated_lease`, `project_super_balance`,

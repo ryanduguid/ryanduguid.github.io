@@ -98,7 +98,7 @@ A sale to an associate is refused | Freehold, bought under the margin scheme, so
 A valuation for property acquired after 1 July 2000 is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, valuation $400,000.00, 200,000 of 2,000,000 | Refused: an approved valuation sets the margin only for property held since before 1 July 2000 (subsection 75-10(3)); use the consideration you paid for property acquired later
 A part larger than the whole is refused | Freehold, bought under the margin scheme; price $190,000.00 GST-inclusive, cost $400,000.00, 2,000,001 of 2,000,000 | Refused: this sale’s part cannot be more than the whole it is part of
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -111,7 +111,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
 - Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
@@ -212,14 +212,14 @@ The armed services limit holds a couple member to $3,247.40 a year | Each member
 An advance deduction is refused with its provision | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00; with an advance deduction | Refused: not computed: s 1064-A1 step 12(a) and (b) subtract the advance deductions, whose amounts Services Australia sets; this calculator does not work that case
 Financial assets above all assets are refused | Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $400,000.01, assets $400,000.00 | Refused: financial assets cannot be more than assets, which include them (s 1118 and Division 1B of Part 3.10)
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -299,7 +299,7 @@ Partnered with a pensioner partner: combined ordinary income is halved | Partner
 On 19 September 2026, before indexation on 20 September 2026 | Single, no dependent children, 19 September 2026; own ordinary income $0.00 a fortnight | Rate $817.50, maximum $817.50, ordinary income reduction $0.00
 Pharmaceutical allowance on 1 January 2027 is refused after 31 December 2026 | Single, no dependent children, pharmaceutical allowance, 1 January 2027; own ordinary income $0.00 a fortnight | Refused: not computed: pharmaceutical allowance is indexed on 1 January and its rate was read for days to 31 December 2026 only
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -312,7 +312,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
@@ -390,14 +390,14 @@ Temporarily separated member of a couple on 15 August 2026 | Couple temporarily 
 A day before 1 July 2026 is refused | Single, 30 June 2026; fortnightly rent $400.00 | Refused: not computed: date must be a YYYY-MM-DD day from 1 July 2026 to 19 March 2027, the days the indexed rates were read for
 A family with dependent children is refused with Family Tax Benefit Part A | Single, 1 October 2026; fortnightly rent $400.00 | Refused: not computed: the worksheet covers only the stated case; not stated: the person has no dependent child: rent assistance for a family with children is paid with family tax benefit Part A (A New Tax System (Family Assistance) Act 1999 Schedule 1 clauses 38B to 38H)
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -479,14 +479,14 @@ Couple grandparent with youngest aged 16 (senior secondary) and energy supplemen
 2025-26 rates on exact limit ($120,007.00), age 5 with energy supplement | 2025-26; youngest FTB child age 5; single, adjusted taxable income $120,007.00; no income support, not grandparent, energy supplement | Part B rate $4,029.60, maximum $4,029.60
 Aged 16 without senior secondary school confirmation: refused | 2026-27; youngest FTB child age 16; single, adjusted taxable income $0.00; no income support, not grandparent | Refused: not computed: the worksheet covers only the stated case; not stated: the youngest FTB child, aged 16 or over, is a senior secondary school child (clause 29(3))
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -572,14 +572,14 @@ GSTR 2000/2’s ABC: $660 at 40% taxable, decreasing $24 | 2025-26 bad debt; sup
 GSTR 2000/2’s Isabella: recipient, $1,100 at 60% creditable, increasing $60 | 2025-26 bad debt; recipient, written off, $1,100.00, a creditable acquisition, not cash basis, special rule none, attributed, creditable purpose 60%, not reduced credit, not annually apportioned | increasing adjustment, $60.00
 A margin scheme supply is refused: Subdivision 136-B | 2025-26 bad debt; supplier, written off, $550.00, a taxable supply, not cash basis, special rule taxable at less than one eleventh, attributed | Refused: the supply or acquisition was taxable or creditable at less than 1/11 of the price, such as under the margin scheme: Subdivision 136-B works the adjustment (ss 136-30 to 136-45)
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -659,14 +659,14 @@ A restaurant’s purchases snapshot from a 4-week July sample | 2026-27; purchas
 A 4-week purchases sample ending 31 July qualifies | 2025-26; stock purchases, 2 samples a year, 1 July 2025 to 30 September 2025; trading stock purchases $203,000.00; total sales $219,000.00; reseller; purchases sample 4 July 2025 to 31 July 2025, $29,400.00 GST-free of $60,000.00; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no | GST-free sales $107,310.00, other sales $111,690.00, GST-free purchases $99,470.00, other purchases $103,530.00
 A 4-week purchases sample ending 1 August is refused | 2025-26; stock purchases, 2 samples a year, 1 July 2025 to 30 September 2025; trading stock purchases $203,000.00; total sales $219,000.00; reseller; purchases sample 5 July 2025 to 1 August 2025, $29,400.00 GST-free of $60,000.00; eligibility: same premises taxable and GST-free food yes, SAM turnover $600,000.00, adequate point of sale equipment no | Refused: purchases_sample: the sample must fall within 2025-06-01 to 2025-07-31
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -784,7 +784,7 @@ A supplier ABN with a wrong digit is refused | Issued by the supplier on 2026-11
 RCTI: both ABNs (the recipient’s from ASIC’s worked example ACN), GST payable by the supplier | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Recipient created tax invoice, total price $1,100.00, GST $100.00
 RCTI without confirming the Determination allows it is refused | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Refused: to be a recipient created tax invoice, enter confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -792,4 +792,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - ABN Lookup: https://abr.business.gov.au/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/

@@ -734,6 +734,8 @@ Object.assign(INPUTS, {
   fbtExpensePayment: (e) => `${e.method}, expenditure ${dollars(e.expenditure)}, paid ${dollars(e.paid)}, contribution `
     + `${dollars(e.contribution)}, income use ${e.incomeUse}%, deduction ${dollars(e.portionDeduction)}, price ${dollars(e.price)}, `
     + `notional value ${dollars(e.notional)}, in-house reduction left ${dollars(e.available)}`,
+  fbtDebtWaiver: (d) => `${d.fbtYear}, waived ${dollars(d.waived)}, `
+    + `${d.commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}, Type ${d.type} gross-up`,
 });
 const BENEFIT_LABELS = { gross: 'value before contributions', recipientsPortion: 'recipient’s portion',
   contributionApplied: 'contribution applied', excess: 'excess contribution', valueAfterContribution: 'value after the contribution',
@@ -748,6 +750,8 @@ Object.assign(ENGINE_LABELS, {
     annual: 'annual value', statutoryBenefit: 'total statutory benefit' },
   fbtProperty: BENEFIT_LABELS,
   fbtExpensePayment: BENEFIT_LABELS,
+  fbtDebtWaiver: { fringeBenefit: (v) => (v ? 'debt waiver fringe benefit' : 'no debt waiver fringe benefit'),
+    grossedUp: 'grossed-up taxable value', fbt: 'FBT' },
 });
 // The electric cars exemption cases: the car's facts and the verdict with the threshold it applied.
 Object.assign(INPUTS, {
@@ -1545,6 +1549,7 @@ Object.assign(FORM_CALLS, {
     incomeUse: f['income-use'], contributionDeduction: f['contribution-deduction'], available: f.available }],
   fbtExpensePayment: (f) => [{ method: f.method, expenditure: f.expenditure, paid: f.paid, contribution: f.contribution,
     incomeUse: f['income-use'], portionDeduction: f['portion-deduction'], price: f.price, notional: f.notional, available: f.available }],
+  fbtDebtWaiver: (f) => [{ waived: f.waived, type: f.type, fbtYear: f['fbt-year'], commercialBadDebt: f['commercial-bad-debt'] === 'yes' }],
 });
 Object.assign(FORM_CALLS, { asicFee: (f) => [calculations.asicFeeFormInput((name) => f[name] ?? '')] });
 Object.assign(FORM_CALLS, { atoPenaltiesInterest: (f) => [calculations.atoPenaltiesFormInput((name) => f[name] ?? '')] });
@@ -2985,6 +2990,55 @@ test('FBT property and expense payment forms show the rule’s figures and the n
   assert.equal(contributed.rows.at(-1)[1], '40');
   assert.throws(() => run('fbt-property', { method: 'in-house-airline' }), { message: 'Choose a valuation rule.' });
   assert.throws(() => run('fbt-expense-payment', { method: 'external-cost-price' }), { message: 'Choose a valuation rule.' });
+});
+
+// FBTAA 1986 Division 3, ss 14-15: taxable value is the full amount of the payment or repayment waived,
+// with no recipient's contribution reduction and no otherwise deductible rule; genuine commercial bad debts
+// are not debt waiver fringe benefits. Gross-up uses the exact statutory Type 1 (s 5B(1B)) and Type 2 (s 5B(1C)) ratios.
+test('FBT debt waiver engine and form handle employment waivers, commercial bad debts, years and refusals', () => {
+  const run = (fields) => {
+    const value = (name) => fields[name] ?? '';
+    return fbtBenefitResult({ dataset: { calculator: 'fbt-debt-waiver' } }, calculations,
+      { aud: (n) => `$${n.toFixed(2)}`, value, money: (name) => `$${value(name)}` });
+  };
+  // Opening example: $5,000 in 2026-27, Type 2 (100/53 = 1.88679245... -> $9,433.96; 47% -> $4,433.96).
+  const type2 = run({ 'fbt-year': '2026-27', waived: '5000', 'commercial-bad-debt': 'no', type: '2' });
+  assert.equal(type2.inputs, 'FBT year 2026-27, amount waived $5000, employment-related waiver, Type 2 gross-up');
+  assert.deepEqual(type2.rows, [['Taxable value', '$5000.00'], ['Grossed-up taxable value', '$9433.96'], ['FBT at 47%', '$4433.96']]);
+  assert.equal(type2.principal, 2);
+  assert.match(type2.note, /Under section 15, the taxable value is the full amount waived/);
+  // Type 1: $5,000 * 57000 / 27401 = $10,401.08; 47% -> $4,888.51.
+  const type1 = run({ 'fbt-year': '2025-26', waived: '5000', 'commercial-bad-debt': 'no', type: '1' });
+  assert.deepEqual(type1.rows, [['Taxable value', '$5000.00'], ['Grossed-up taxable value', '$10401.08'], ['FBT at 47%', '$4888.51']]);
+  // Genuine commercial bad debt: nil taxable value and note citing s 14 / chapter 10.
+  const badDebt = run({ 'fbt-year': '2026-27', waived: '5000', 'commercial-bad-debt': 'yes', type: '2' });
+  assert.equal(badDebt.inputs, 'FBT year 2026-27, amount waived $5000, genuine commercial bad debt, Type 2 gross-up');
+  assert.deepEqual(badDebt.rows, [['Taxable value', '$0.00']]);
+  assert.equal(badDebt.principal, 0);
+  assert.match(badDebt.note, /No debt waiver fringe benefit arises: a genuine bad debt written off solely for commercial reasons/);
+  // Boundary FBT year (2017-18) and direct fbtGrossUp default fbtRate ('47').
+  assert.deepEqual(calculations.fbtDebtWaiver({ waived: '1000', type: '2', fbtYear: '2017-18', commercialBadDebt: false }),
+    { fringeBenefit: true, taxableValue: 1000, grossedUp: 1886.79, fbt: 886.79 });
+  assert.deepEqual(calculations.fbtGrossUp(100000n, '2'), { grossedUp: 1886.79, fbt: 886.79 });
+  // Refusals: unsupported FBT year, non-boolean commercialBadDebt, zero/negative/non-finite/over-max waived, invalid type.
+  assert.throws(() => calculations.fbtDebtWaiver({ waived: '5000', type: '2', fbtYear: '2016-17', commercialBadDebt: false }),
+    { message: 'Choose a supported FBT year from 2017-18 to 2026-27.' });
+  assert.throws(() => calculations.fbtDebtWaiver({ waived: '5000', type: '2', fbtYear: '2027-28', commercialBadDebt: false }),
+    { message: 'Choose a supported FBT year from 2017-18 to 2026-27.' });
+  assert.throws(() => calculations.fbtDebtWaiver({ waived: '5000', type: '2', fbtYear: '2026-27', commercialBadDebt: 'no' }),
+    { message: 'Say whether the debt was written off solely as a commercial bad debt.' });
+  for (const waived of ['0', '-10', '1000000000.01']) {
+    assert.throws(() => calculations.fbtDebtWaiver({ waived, type: '2', fbtYear: '2026-27', commercialBadDebt: false }),
+      { message: 'Enter an amount between 0.01 and 1000000000.' });
+  }
+  for (const waived of ['NaN', 'Infinity', 'abc', '1e3']) {
+    assert.throws(() => calculations.fbtDebtWaiver({ waived, type: '2', fbtYear: '2026-27', commercialBadDebt: false }),
+      { message: 'Enter a number using digits only.' });
+  }
+  assert.throws(() => calculations.fbtDebtWaiver({ waived: '10.005', type: '2', fbtYear: '2026-27', commercialBadDebt: false }),
+    { message: 'Enter a number with no more than 2 decimal places.' });
+  assert.throws(() => calculations.fbtDebtWaiver({ waived: '5000', type: '3', fbtYear: '2026-27', commercialBadDebt: true }),
+    { message: 'Choose a gross-up type.' });
 });
 
 // s 19(1)(ba): RD above GD leaves no notional deduction, so the value is not increased. Worked by hand at

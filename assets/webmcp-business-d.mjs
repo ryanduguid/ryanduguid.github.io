@@ -7,7 +7,7 @@ import { checkModeFields } from './webmcp-business-c-workforce.mjs';
 import {
   fbtCarParkingTool, fbtCarTool, fbtLoanTool, fbtMealEntertainmentTool,
 } from './webmcp-business-d-fbt.mjs';
-import { fbtExpensePaymentTool, fbtPropertyTool } from './webmcp-business-d-fbt2.mjs';
+import { fbtDebtWaiverTool, fbtExpensePaymentTool, fbtPropertyTool } from './webmcp-business-d-fbt2.mjs';
 import { landTaxTool, transferDutyTool } from './webmcp-business-d-property.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
@@ -237,10 +237,10 @@ export function terminationPaymentTool(kit, terminationPayment) {
 }
 
 /**
- * Business Calculators Cohort D (the final 11 tools), keyed by each form's `data-calculator` slug.
+ * Business Calculators Cohort D (12 tools), keyed by each form's `data-calculator` slug.
  * @param {ToolKit} kit
  * @param {Pick<BusinessCalculators, 'businessDays' | 'businessDaysResult' | 'division296' | 'fbtCar' | 'fbtEvExemption'
- *   | 'fbtCarParking' | 'fbtExpensePayment' | 'fbtLoan' | 'fbtMealEntertainment' | 'fbtProperty'
+ *   | 'fbtCarParking' | 'fbtDebtWaiver' | 'fbtExpensePayment' | 'fbtLoan' | 'fbtMealEntertainment' | 'fbtProperty'
  *   | 'landTaxYear' | 'terminationPayment' | 'transferDuty' | 'firstHomeDuty'>} calculate
  */
 export function businessCohortDTools(kit, calculate) {
@@ -249,6 +249,7 @@ export function businessCohortDTools(kit, calculate) {
     'division-296': division296Tool(kit, calculate.division296),
     'fbt-car': fbtCarTool(kit, calculate),
     'fbt-car-parking': fbtCarParkingTool(kit, calculate.fbtCarParking),
+    'fbt-debt-waiver': fbtDebtWaiverTool(kit, calculate.fbtDebtWaiver),
     'fbt-expense-payment': fbtExpensePaymentTool(kit, calculate.fbtExpensePayment),
     'fbt-loan': fbtLoanTool(kit, calculate.fbtLoan),
     'fbt-meal-entertainment': fbtMealEntertainmentTool(kit, calculate.fbtMealEntertainment),

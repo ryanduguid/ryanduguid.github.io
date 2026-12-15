@@ -1,10 +1,10 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// Taxable values of 5 fringe benefits under the Fringe Benefits Tax Assessment Act 1986
-// (Compilation No. 97, 1 July 2026): a loan (Division 4), meal entertainment (Division 9A)
-// and car parking (Division 10A), ported from the fbt-loan, fbt-meal-entertainment and
-// fbt-car-parking worksheets of ryanduguid/australian-accounting's
+// Taxable values of 6 fringe benefits under the Fringe Benefits Tax Assessment Act 1986
+// (Compilation No. 97, 1 July 2026): a debt waiver (Division 3, ss 14-15), a loan (Division 4),
+// meal entertainment (Division 9A) and car parking (Division 10A), ported from the fbt-loan,
+// fbt-meal-entertainment and fbt-car-parking worksheets of ryanduguid/australian-accounting's
 // australian-tax-calculators at 376607610d73c4e13a3dbc8ea316bc4490fbb19a; an expense payment
 // (Division 5) and property (Division 11), ported from its fbt-expense-payment and
 // fbt-property worksheets at 60e834aa9d9580ddd7a3c5065dde430fadd82c47. Amounts work in
@@ -337,4 +337,40 @@ export function fbtExpensePayment(e) {
       + '(subparagraph 24(1)(b)(i)): enter 0% income use and no deduction.');
   }
   return { recipientsPortion: dollars(portion), ...benefitValue(e.method, rule(e), portion, e.available) };
+}
+
+/** Supported FBT years (1 April to 31 March) for FBT debt waiver: 47% FBT rate, Type 1 2.0802, Type 2 1.8868. */
+export const FBT_DEBT_WAIVER_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
+
+/** Grossed-up taxable value and FBT in dollars from a taxable value in integer cents, using
+ * the statutory Type 1 (s 5B(1B)) or Type 2 (s 5B(1C)) exact ratio at `fbtRate`%.
+ * @param {bigint} taxableCents @param {'1' | '2'} type @param {string} [fbtRate] */
+export function fbtGrossUp(taxableCents, type, fbtRate = '47') {
+  if (!['1', '2'].includes(type)) throw new Error('Choose a gross-up type.');
+  // The FBT rate in basis points, b. Type 1, (rate + 10%) / ((1 - rate) x 1.1 x rate), is
+  // 100,000 (b + 1,000) / (11 b (10,000 - b)); Type 2, 1 / (1 - rate), is 10,000 / (10,000 - b).
+  const b = BigInt(Math.round(number(fbtRate, { min: 0.01, max: 99.99 }) * 100));
+  const [num, den] = type === '1' ? [100000n * (b + 1000n), 11n * b * (10000n - b)] : [10000n, 10000n - b];
+  const exact = taxableCents * num;
+  return { grossedUp: dollars(ratioCents(exact, den)), fbt: dollars(ratioCents(exact * b, den * 10000n)) };
+}
+
+/**
+ * @typedef {{waived: string, type: '1' | '2', fbtYear: string, commercialBadDebt: boolean}} FbtDebtWaiver
+ * @typedef {{fringeBenefit: boolean, taxableValue: number, grossedUp: number, fbt: number}} FbtDebtWaiverValue
+ */
+
+/** A debt waiver fringe benefit's taxable value, grossed-up value and FBT (Division 3, ss 14-15).
+ * Under s 15 the taxable value is the amount of the payment or repayment waived, with no recipient's
+ * contribution reduction and no otherwise deductible rule. A genuine bad debt written off solely for
+ * commercial reasons is not provided in respect of employment and is not a debt waiver fringe benefit.
+ * @param {FbtDebtWaiver} d
+ * @returns {FbtDebtWaiverValue} */
+export function fbtDebtWaiver(d) {
+  if (!FBT_DEBT_WAIVER_YEARS.includes(d.fbtYear)) throw new Error('Choose a supported FBT year from 2017-18 to 2026-27.');
+  if (typeof d.commercialBadDebt !== 'boolean') throw new Error('Say whether the debt was written off solely as a commercial bad debt.');
+  const waived = BigInt(Math.round(number(d.waived, { min: 0.01, max: 1e9, money: true }) * 100));
+  const { grossedUp, fbt } = fbtGrossUp(waived, d.type, '47');
+  if (d.commercialBadDebt) return { fringeBenefit: false, taxableValue: 0, grossedUp: 0, fbt: 0 };
+  return { fringeBenefit: true, taxableValue: dollars(waived), grossedUp, fbt };
 }

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// The FBT car parking, loan, meal entertainment, property and expense payment forms: each reads its fields, runs its
+// The FBT car parking, debt waiver, loan, meal entertainment, property and expense payment forms: each reads its fields, runs its
 // engine from assets/fbt-benefits.mjs and returns the rows assets/accounting-pages.mjs renders.
 // The year's rate, threshold and days come from the form's data attributes, which the Node
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
@@ -237,12 +237,32 @@ export function fbtEvResult(form, calculate, { aud, value, money }) {
       ['Electric cars exemption, section 8A', e.exempt ? 'applies' : 'does not apply']] };
 }
 
+function debtWaiver(_form, calculate, { aud, value, money }) {
+  const fbtYear = value('fbt-year');
+  const type = value('type');
+  const commercialBadDebt = value('commercial-bad-debt') === 'yes';
+  const r = calculate.fbtDebtWaiver({ waived: value('waived'), type, fbtYear, commercialBadDebt });
+  const inputs = `FBT year ${fbtYear}, amount waived ${money('waived')}, `
+    + `${commercialBadDebt ? 'genuine commercial bad debt' : 'employment-related waiver'}, Type ${type} gross-up`;
+  if (!r.fringeBenefit) {
+    return { inputs, rows: [['Taxable value', aud(0)]], principal: 0,
+      note: 'No debt waiver fringe benefit arises: a genuine bad debt written off solely for commercial reasons is not '
+        + 'provided in respect of employment (section 14; ATO FBT guide, chapter 10). Check income tax bad debt and '
+        + 'commercial debt forgiveness rules instead' };
+  }
+  return { inputs, principal: 2,
+    rows: [['Taxable value', aud(r.taxableValue)], ['Grossed-up taxable value', aud(r.grossedUp)], ['FBT at 47%', aud(r.fbt)]],
+    note: 'Under section 15, the taxable value is the full amount waived: neither recipient’s contributions nor the '
+      + 'otherwise deductible rule reduce a debt waiver fringe benefit. If the employee’s total reportable fringe benefits '
+      + 'taxable value for the year is more than $2,000, report it at the Type 2 gross-up rate (1.8868) unless excluded' };
+}
+
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.
  * @param {HTMLFormElement} form @param {Record<string, Function>} calculate the engines
  * @param {{aud: Function, value: Function, money: Function}} format the page's helpers */
 export function fbtBenefitResult(form, calculate, format) {
-  const result = new Map([['fbt-car-parking', parking], ['fbt-loan', loan], ['fbt-meal-entertainment', meal],
-    ['fbt-property', property], ['fbt-expense-payment', expensePayment]])
+  const result = new Map([['fbt-car-parking', parking], ['fbt-debt-waiver', debtWaiver], ['fbt-loan', loan],
+    ['fbt-meal-entertainment', meal], ['fbt-property', property], ['fbt-expense-payment', expensePayment]])
     .get(form.dataset.calculator);
   if (!result) throw new Error('Unknown calculator.');
   return result(form, calculate, format);

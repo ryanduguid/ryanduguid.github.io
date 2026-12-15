@@ -75,7 +75,7 @@ Exactly 12 months: rewards received 30 June 2025 and 1 July 2025, sold 30 June 2
 A personal use asset costing $10,000: its $500 gain is disregarded | 2025-26; a resident individual; 1 Coin A bought 2025-08-01 for $10,000.00, for personal use; sold 1 Coin A on 2025-08-02 for $10,500.00 | Total capital gains $0.00, net capital gain $0.00
 A sale of the swapped coins listed before the swap on the same day is refused | 2025-26; a resident individual; 100 Coin A bought 2025-07-05 for $15,000.00; sold 10 Coin B on 2025-11-15 for $700.00; swapped 20 Coin A on 2025-11-15 for 100 Coin B worth $6,000.00 | Refused: disposal 1: it takes units of parcel Received, which disposal 2 receives in a swap on the same day; list the swap first
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Common questions
 
@@ -97,7 +97,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Capital gains tax calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
 
@@ -190,14 +190,14 @@ An exercised option: the option fee comes off the base | Contract 2026-01-10; ta
 Every vendor gave a clearance certificate | Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, a clearance certificate; vendor 2: interest 50, a clearance certificate | Withholding base $1,200,000.00, amount to pay the ATO $0.00, nothing to withhold: every vendor gave a clearance certificate: s 14-210(1) applies to none (s 14-210(2))
 A variation whose maximum sale price is below the sale price gives the full rate | Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 1, a notice of variation at 5% up to $1,000,000.00 | Withholding base $1,200,000.00, amount to pay the ATO $180,000.00, withholding applies
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -276,14 +276,14 @@ The page’s example: $10,000 of the deductions under section 290-150 or Divisio
 Deductions above the assessable income: a partnership loss | 2025-26; assessable income $80,000.00, deductions $95,000.00; partners: Alex 50%, Sam 30%, Jo 20% | Deductions counted $95,000.00, net income $0.00, partnership loss $15,000.00
 Excluded deductions turn a loss into net income | 2025-26; assessable income $100,000.00, deductions $110,000.00 ($15,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20% | Deductions counted $95,000.00, net income $5,000.00, partnership loss $0.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -372,14 +372,14 @@ A fixed trust that passed the 50% stake test | 2025-26; a fixed trust deducting 
 A family trust with the income injection question unanswered | 2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: family trust | Deductibility not established
 A deceased estate: outside every test, including income injection | 2025-26; a non-fixed trust deducting a tax loss from 2022-23; excepted trust: deceased estate | Prior-year loss deductible
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -484,7 +484,7 @@ FIRB Guidance Note 10, example 3: the fee is 3 times for an established dwelling
 Under $75,000 the lower fee applies | Residential land without an established dwelling, consideration $74,999.00 | Fee $4,600.00
 Above $40 million the fee stops at its maximum | Residential land without an established dwelling, consideration $40,000,001.00 | Fee $1,245,500.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -501,7 +501,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -588,14 +588,14 @@ A $75.01 supply with no tax invoice: not claimable | 2025-26 credit time limit; 
 Assessed on the last day of the 4 years: claimable | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 28 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Claimable, tax invoice needed, entitlement ends 28 October 2025
 Assessed the day after the 4 years: the credit has lapsed | 2025-26 credit time limit; supply value $500.00, return due 28 October 2021, tax invoice held from 15 September 2025, return given 20 October 2025, assessed 29 October 2025; no earlier attributable return, no section 29-10(5) election, supplier’s period of review not ended without a tax invoice | Not claimable, tax invoice needed, entitlement ends 28 October 2025
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -673,14 +673,14 @@ Occupied 183 days: no fee | 2025-26; vacancy year from 2025-08-01; 183 days occu
 A vacancy year before 9 April 2024 with a stated fee: not doubled | 2023-24; vacancy year from 2023-08-01; 100 days occupied; notified, sole; application fee $13,200.00 | Application fee basis $13,200.00, vacancy fee payable $13,200.00
 An established dwelling notified from 9 April 2024: the fee tripled, then doubled | 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; established dwelling notified 2025-05-01 | Application fee basis $88,500.00, vacancy fee payable $177,000.00
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 
 ---
 
@@ -784,7 +784,7 @@ ASIC code A53 | Annual review fee, special purpose company that is not a proprie
 ASIC code BZA or BZC | Register or renew a business name for 1 year | Fee $47.00, ASIC code BZA or BZC
 ASIC code BZB or BZD | Register or renew a business name for 3 years | Fee $108.00, ASIC code BZB or BZD
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -797,7 +797,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Starting a business questions: https://duguid.com.au/tools/accounting-questions/business-setup/
 - Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - Company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
@@ -864,7 +864,7 @@ An end before the start is refused | New South Wales, Wednesday 18 November 2026
 Victoria skips the Grand Final holiday | Victoria, Thursday 30 September 2027 to Friday 1 October 2027 | 0 business days
 Counting past 31 December 2027 is refused | New South Wales, 20 business days after Monday 20 December 2027 | Refused: this page has public holidays from 1 January 2026 to 31 December 2027 for New South Wales; choose dates in that range
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 ## Related
 
@@ -880,6 +880,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
 - Objection deadline checker: https://duguid.com.au/tools/business-calculators/objection-deadline/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/

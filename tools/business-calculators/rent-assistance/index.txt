@@ -69,11 +69,11 @@ Temporarily separated member of a couple on 15 August 2026 | Couple temporarily 
 A day before 1 July 2026 is refused | Single, 30 June 2026; fortnightly rent $400.00 | Refused: not computed: date must be a YYYY-MM-DD day from 1 July 2026 to 19 March 2027, the days the indexed rates were read for
 A family with dependent children is refused with Family Tax Benefit Part A | Single, 1 October 2026; fortnightly rent $400.00 | Refused: not computed: the worksheet covers only the stated case; not stated: the person has no dependent child: rent assistance for a family with children is paid with family tax benefit Part A (A New Tax System (Family Assistance) Act 1999 Schedule 1 clauses 38B to 38H)
 
-One of the 106 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
+One of the 107 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- 106 business calculators: https://duguid.com.au/tools/business-calculators/
+- 107 business calculators: https://duguid.com.au/tools/business-calculators/
